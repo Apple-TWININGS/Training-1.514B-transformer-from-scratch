@@ -19,7 +19,7 @@ import hashlib
 import pathlib
 import re
 
-SRC = pathlib.Path(r"E:\_cpa_notes")
+SRC = pathlib.Path(r"D:\my_projects\Training-a-transformer-from-scratch\小模型语料\CPA")
 OUT = pathlib.Path("docs/sft/buckets_final4/sft_cpa_qa.jsonl")
 REPORT = pathlib.Path("docs/sft/_cpa_qc.md")
 

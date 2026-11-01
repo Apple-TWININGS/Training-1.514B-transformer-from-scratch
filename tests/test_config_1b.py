@@ -34,7 +34,7 @@ CONFIG = PROJECT / "config-1b.yaml"
 TRAINER = PROJECT / "ops" / "train" / "_train_1b_stream.py"
 
 #: 主实验的真实规模；改这个数就同时改 config-1b.yaml 的 meta.budget_tokens
-EXPECTED_PARAMS = 1_178_800_128   #: d2048/L24/h16/kv2/hidden6912（实测计数）   #: 1.171B（d2048/L23/h16/kv2），实测值见 002 冒烟
+EXPECTED_PARAMS = 1_195_600_000   #: tie=True · d2048/L28/h16/kv2/hidden6912（实测计数）   #: d2048/L24/h16/kv2/hidden6912（实测计数）   #: 1.171B（d2048/L23/h16/kv2），实测值见 002 冒烟
 
 
 def _trainer_tree() -> ast.Module:
