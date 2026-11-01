@@ -1,0 +1,113 @@
+# ============================================================================
+# 上机前的地基验证（S 档，跑在**真实语料**上）
+#
+# 它有两个职责，都不是"科学结论"：
+#
+#   1. **验通整条链路**：目录语料 → 6 个分词器 → 训练 → 探针评测，在真实语料
+#      和真实配置上跑一遍。花 ~4 卡时买保险，避免 140 卡时的 pilot-l 在第 100
+#      小时死于一个低级错误（设备、显存、路径、分词缓存、探针构造）。
+#      这一步会顺带把 wiki-330m 的**全量分词化**做完并落盘缓存 —— 那笔开销
+#      本来就要付一次，pilot-l 会直接复用。
+#   2. **一个很弱的早期信号**：18 个 run 跑完能看出两个排序的苗头。
+#      ⚠️ 但 S 档只训 164M token，模型远未充分训练，**这里的 verdict 不可当结论**。
+#      真正的决策依据是 pilot-l（2B token）。不要把 S 的结果写进论文。
+#
+# 为什么用同一份语料（wiki-330m）而不是另建小语料：
+#   若 S 和 L 用不同语料，规模差异就与语料差异混淆，RQ4（结论是否依赖规模）
+#   无法回答。同一份语料、只改规模，scale 才是唯一变量。
+#
+# 规模：S 档（非嵌入参数 10.6M），330M 汉字，164M token 预算
+#       6 分词器 × 3 seed = 18 run ≈ 4 卡时 ≈ ¥33
+#
+# 用法：
+#   python -m research.sweep --sweep research/sweeps/pilot-s.yaml \
+#       --out research/results/pilot-s.jsonl
+#   python -m research.aggregate --results research/results/pilot-s.jsonl \
+#       --out research/results/pilot-s.md --pilot
+#
+#   多卡（run 级并行，总卡时不变）：
+#   ... --shard 0/2 --device cuda:0 &
+#   ... --shard 1/2 --device cuda:1 &
+#
+# 语料：corpus/wiki-330m（中文维基，CC BY-SA，corpus_version 3b93269852cf）
+#       由 `python -m data.pipeline sample --sources wikipedia-zh-dump --tier main \
+#              --target-tokens 3.3e8 --val-frac 0.02 --min-chars 200 \
+#              --shard-chars 3e7 --out corpus/wiki-330m` 生成
+# ============================================================================
+
+name: pilot-s
+
+defaults:
+  model:
+    # S 档：见 research/scales.py 的 SCALES —— 唯一真源，不要把超参抄到别处
+    n_layer: 6
+    n_head: 6
+    n_embd: 384
+    block_size: 512
+    dropout: 0.0
+
+  train:
+    # 164M token / (batch 32 × seq 512) = 10000 步。
+    # **等算力协议（规模内）**：同一档内所有分词器共用同一组 steps × batch × seq_len。
+    # **pilot 不扫学习率**：扫 LR 是为了主实验的公平性；这里只要一个对各方都
+    # 合理的值。若排序在此 LR 下不一致，再谈"是否因 LR 不公平"才有意义。
+    steps: 10000
+    batch: 32
+    grad_accum: 1
+    lr: 1.0e-3
+    min_lr_ratio: 0.1
+    warmup_steps: 500
+    weight_decay: 0.01
+    grad_clip: 1.0
+    eval_every: 1000
+    eval_train: true          # 同步记 train BPB，用于差异过拟合诊断
+
+  data:
+    corpus: corpus/wiki-330m
+    seq_len: 512
+    val_frac: 0.02            # 目录语料下由 pipeline 的切分决定，此值仅参与 run_id
+    eval_windows: 64
+    probes: true              # 关键：开启机械探针评测
+    probe_window: 512
+    probe_n_per_group: 32
+    # ⚠️ 与 pilot-l 一致：把模型侧词表统一补到 32000，否则「等算力协议」不成立
+    #   （总参数跨 28%、每 token 算力跨 23.4%，且系统性偏袒大词表分词器）。
+    #   三段式里每一段都必须用同一个协议，否则 S 与 L 的结果不可比。
+    vocab_pad: 32000
+
+  cost:
+    # 实际租用价（AutoDL A800 80GB，2026-10-01）。早先写的 8.0 是市场参考价，
+    # 不是我们付的钱 —— 而这张表是用来决定「要不要跑」的，该用真价。
+    price_per_gpu_hour: 5.59
+    # S 档**实测**：18 个真实 run 反推 75.2 TFLOPS（原假设值 30.0 偏保守 2.5 倍）。
+    # 见 research/scales.py 的 ASSUMED_TFLOPS 与 research/calibrate.py。
+    assumed_tflops: 75.2
+
+seeds: [0, 1, 2]
+
+variants:
+  # 覆盖「细 → 粗」的完整谱系。缺 BLT 式熵动态分块与子字符（Si et al. 2023），
+  # 那两条是主实验必须补的现代基线；这里只测 char↔BPE 这条主轴即可。
+  - name: char
+    overrides:
+      data: {tokenizer: char}
+
+  - name: byte
+    overrides:
+      data: {tokenizer: byte}
+
+  - name: bpe-4000
+    overrides:
+      data: {tokenizer: bpe-4000}
+
+  - name: bpe-8000
+    overrides:
+      data: {tokenizer: bpe-8000}
+
+  - name: bpe-16000
+    overrides:
+      data: {tokenizer: bpe-16000}
+
+  - name: bpe-32000
+    overrides:
+      data: {tokenizer: bpe-32000}

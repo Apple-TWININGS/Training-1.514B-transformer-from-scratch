@@ -1,0 +1,1649 @@
+{
+ "items": "research/results/pilot-l-cloze-val.json",
+ "corpus": "corpus/wiki-330m",
+ "tokenized_name": "char-pad32000",
+ "val_split": "val",
+ "val_tokens": 7051289,
+ "bpb_window": "seq=min(1024,block_size); n_win=min(16,len(data)//seq); 窗口起点 s=(len//n_win)*w（与 posttrain.evaluate_panel 同一份代码）",
+ "stages": {
+  "base": {
+   "checkpoint": "checkpoints/runs/e1e04d0216beee28.pt",
+   "tokenizer": "char",
+   "block_size": 1024,
+   "panel": {
+    "n_items": 100,
+    "format_raw": 0.01,
+    "repeated_raw": 0.5,
+    "cloze_exact_raw": 0.0,
+    "cloze_prefix4_raw": 0.03,
+    "format_instruct": 0.01,
+    "repeated_instruct": 0.47,
+    "cloze_exact_instruct": 0.0,
+    "cloze_prefix4_instruct": 0.01,
+    "mc_n": 100,
+    "mc_acc": 0.79,
+    "mc_rank": 1.31,
+    "mc_mrr": 0.8808333333333332,
+    "val_bpb": 1.409889962552841
+   },
+   "decompose": {
+    "raw": {
+     "n": 100,
+     "format": 0.01,
+     "repeated": 0.5,
+     "punct_only": 0.0,
+     "format_clean": 0.01,
+     "format_and_repeated": 0.0,
+     "format_repeated_share": 0.0,
+     "format_punct_share": 0.0,
+     "mean_answer_chars": 22.23
+    },
+    "instruct": {
+     "n": 100,
+     "format": 0.01,
+     "repeated": 0.47,
+     "punct_only": 0.01,
+     "format_clean": 0.01,
+     "format_and_repeated": 0.0,
+     "format_repeated_share": 0.0,
+     "format_punct_share": 1.0,
+     "mean_answer_chars": 21.92
+    }
+   },
+   "selfcheck": {
+    "max_drift": 0.0,
+    "per_key": {
+     "format_raw": 0.0,
+     "repeated_raw": 0.0,
+     "format_instruct": 0.0,
+     "repeated_instruct": 0.0
+    }
+   },
+   "posttrain": {},
+   "samples": [
+    {
+     "idx": 0,
+     "style": "raw",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "中华帝国结束\n蔡锷当初多次劝进袁君主立宪制，后来却又起兵討袁，袁才明白自己被蔡锷欺骗了。1915年12月云南起义爆发后，袁组织北洋军征伐滇军，互有勝負。與此同時，中華革命黨和日本帝国也趁機活動，日本早在1916年初就开始密切关注中国动向，袁政权并不符合日本在华利益，因此日本在背后以各种手段支持反袁势力。虽然部分官员及参政院奏请袁世凯早日登基，但随着战势的加剧，人心不稳，黔、蜀、粤等省相继宣布独立，冯国璋于1916年3月18日联合5名将军发密电致各省将军，就迅速取消帝制、惩办祸首、____袁世凯在内外交困之下，於1916年3月22日召秘书张一麟起草文告宣佈取消君主立宪国体，退回各省区推戴书，所有筹备事宜停止，中华帝国随之流产，张一麟忆述当时情形：",
+     "expected": "停战议和等征求各省将军同意。",
+     "generated": "“我们的国体，不是我们的国体，不是我们的国体，不",
+     "chars": 24,
+     "repeated": true,
+     "punct_only": false
+    },
+    {
+     "idx": 0,
+     "style": "instruct",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "请补全下面这句话。\n中华帝国结束\n蔡锷当初多次劝进袁君主立宪制，后来却又起兵討袁，袁才明白自己被蔡锷欺骗了。1915年12月云南起义爆发后，袁组织北洋军征伐滇军，互有勝負。與此同時，中華革命黨和日本帝国也趁機活動，日本早在1916年初就开始密切关注中国动向，袁政权并不符合日本在华利益，因此日本在背后以各种手段支持反袁势力。虽然部分官员及参政院奏请袁世凯早日登基，但随着战势的加剧，人心不稳，黔、蜀、粤等省相继宣布独立，冯国璋于1916年3月18日联合5名将军发密电致各省将军，就迅速取消帝制、惩办祸首、____袁世凯在内外交困之下，於1916年3月22日召秘书张一麟起草文告宣佈取消君主立宪国体，退回各省区推戴书，所有筹备事宜停止，中华帝国随之流产，张一麟忆述当时情形：\n答：",
+     "expected": "停战议和等征求各省将军同意。",
+     "generated": "\n\n袁世凯在1916年3月22日的《中华帝国日报",
+     "chars": 22,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 1,
+     "style": "raw",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "後來，池田教授的弟子小玉新太郎在1913年發現乾鰹魚片中含有另一種鮮味物質，____1957年，國中明發現香菇蘑菇中所含有的核苷酸GMP亦會產生鮮味的味道。國中最重要的發現之一是核苷酸和谷氨酸鹽之間的協同效應。當富含谷氨酸鹽的食物與含有核苷酸的成分結合時，所形成的味道強度均高於這些成分的總強度。",
+     "expected": "就是核苷酸IMP。",
+     "generated": "\n\n1913年，日本學者小林新太郎在《》中提出了",
+     "chars": 22,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 1,
+     "style": "instruct",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "请补全下面这句话。\n後來，池田教授的弟子小玉新太郎在1913年發現乾鰹魚片中含有另一種鮮味物質，____1957年，國中明發現香菇蘑菇中所含有的核苷酸GMP亦會產生鮮味的味道。國中最重要的發現之一是核苷酸和谷氨酸鹽之間的協同效應。當富含谷氨酸鹽的食物與含有核苷酸的成分結合時，所形成的味道強度均高於這些成分的總強度。\n答：",
+     "expected": "就是核苷酸IMP。",
+     "generated": "\n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n ",
+     "chars": 0,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 2,
+     "style": "raw",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "易感因素 \n婴幼儿中重型登革热更常见，和许多其它感染相比，登革热在相对营养良好的儿童中更常见，其它导致重型登革热的包括女性，____虽然每个血清型都能导致所有该病的临床表现，但病毒株（血清型）是一个危险因素。人们认为感染某一血清型后会对该型产生终身免疫，但对其它三型的保护免疫只有较短时间。如果曾经感染过血清型DENV-1的人又感染了DENV-2或DENV-3，或者之前感染过DENV-3的人又感染了DENV-2，发生重型感染的风险会增加。对于患有糖尿病和哮喘等慢性病的人群，登革熱具有生命威胁。",
+     "expected": "高的身高體重指數和病毒载量。",
+     "generated": "\n\n参考文献\n\n外部链接 \n \n \n \n \n \n",
+     "chars": 10,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 2,
+     "style": "instruct",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "请补全下面这句话。\n易感因素 \n婴幼儿中重型登革热更常见，和许多其它感染相比，登革热在相对营养良好的儿童中更常见，其它导致重型登革热的包括女性，____虽然每个血清型都能导致所有该病的临床表现，但病毒株（血清型）是一个危险因素。人们认为感染某一血清型后会对该型产生终身免疫，但对其它三型的保护免疫只有较短时间。如果曾经感染过血清型DENV-1的人又感染了DENV-2或DENV-3，或者之前感染过DENV-3的人又感染了DENV-2，发生重型感染的风险会增加。对于患有糖尿病和哮喘等慢性病的人群，登革熱具有生命威胁。\n答：",
+     "expected": "高的身高體重指數和病毒载量。",
+     "generated": "\n 在感染过程中，感染的风险会增加，但对于感染的",
+     "chars": 22,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 3,
+     "style": "raw",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "相關條目 \n V-3炮，史上炮身最大的炮\n____ 巴黎炮，史上射程最远的炮\n 卡爾臼炮，德国二战时可移动的臼炮\n 塞瓦斯托波爾圍城戰 (1941年—1942年)",
+     "expected": " 小大衛，史上口徑最大迫擊炮\n",
+     "generated": "，德国二战时可移动的臼炮\n 德國戰役 (1941",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 3,
+     "style": "instruct",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "请补全下面这句话。\n相關條目 \n V-3炮，史上炮身最大的炮\n____ 巴黎炮，史上射程最远的炮\n 卡爾臼炮，德国二战时可移动的臼炮\n 塞瓦斯托波爾圍城戰 (1941年—1942年)\n答：",
+     "expected": " 小大衛，史上口徑最大迫擊炮\n",
+     "generated": "\n 法國炮\n 法國炮\n 法國炮\n 法國炮\n 法國",
+     "chars": 22,
+     "repeated": true,
+     "punct_only": false
+    },
+    {
+     "idx": 4,
+     "style": "raw",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "清代\n若以清綠營為例，軍階由高至低分別為提督、總兵、副將、參將、游擊、都司、____其中，游擊就在總兵（主管四至五營；約800至3000名士兵）轄下基層武官。與參將、都司、守備等武官一同統轄六百至兩百的營兵力。把總就是受其轄下，在清朝為正七品武官；統領汛（兵力從十數名到百名）兵制單位的武官職位。",
+     "expected": "守備、千總及把總。",
+     "generated": "\n\n清朝的總兵力有：\n 總兵（主管四至五營；約8",
+     "chars": 22,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 4,
+     "style": "instruct",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "请补全下面这句话。\n清代\n若以清綠營為例，軍階由高至低分別為提督、總兵、副將、參將、游擊、都司、____其中，游擊就在總兵（主管四至五營；約800至3000名士兵）轄下基層武官。與參將、都司、守備等武官一同統轄六百至兩百的營兵力。把總就是受其轄下，在清朝為正七品武官；統領汛（兵力從十數名到百名）兵制單位的武官職位。\n答：",
+     "expected": "守備、千總及把總。",
+     "generated": "\n\n 總兵：\n 總兵：\n 總兵：\n 總兵：\n 總",
+     "chars": 21,
+     "repeated": true,
+     "punct_only": false
+    },
+    {
+     "idx": 5,
+     "style": "raw",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "艾古特拿（Exedra；____最強的古代暗屬性戰士，是擁有八個頭的爆丸。\n特殊能力：暗靈巨目，終極石化",
+     "expected": "）\n配音：木下浩之（日本）\n",
+     "generated": "的能量，能量的能量，能量的能量，能量的能量，能量",
+     "chars": 24,
+     "repeated": true,
+     "punct_only": false
+    },
+    {
+     "idx": 5,
+     "style": "instruct",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "请补全下面这句话。\n艾古特拿（Exedra；____最強的古代暗屬性戰士，是擁有八個頭的爆丸。\n特殊能力：暗靈巨目，終極石化\n答：",
+     "expected": "）\n配音：木下浩之（日本）\n",
+     "generated": "\n艾古特拿（Exedra）\n艾古特拿（Exedr",
+     "chars": 23,
+     "repeated": true,
+     "punct_only": false
+    }
+   ],
+   "dialogue": [
+    {
+     "question": "什么是光合作用？",
+     "answer_chars": 96,
+     "answer": "若只有一个个位，我们都要为光合作用？\n如果它和光相交，我们将你们的东西解释为光电子的原子。\n\n几何学\n\n多数几何学（）指将多个定理、多边形及多个顶点变换成直角三角形的一类的多边形群之一，它以多",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "水的化学式是什么？",
+     "answer_chars": 96,
+     "answer": "生物的化学式是什么？\n\n外部連結 \n\n化學元素\n物理化学\n\nLinux核心的IDO核心是一个内建项目，也就是Embly核心，其原始文件中包括了标准的1.80 GB（2.5.3版）。这个模块提供",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "地球到太阳有多远？",
+     "answer_chars": 96,
+     "answer": "生命的永恒何？\n我们都要为你做一些事，如何承担自己的主题，像你们那样的活着的、所有的。\n生命中最坚定的东西是真理之道！（但现在仍是唯一不可能的）\n生命中永恒万物与生命的东西”\n生命之道吗？\n生",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是质数？",
+     "answer_chars": 95,
+     "answer": "若：若\n2 + 2 + 2\n2 + 3 + 1 + 1\n3 + 3 - 3 + 3 - 4 + 5\n4 - 4 - 5 + 6 + 9\n5 - 5 + 8 + 1 + 5 + 5\n6 - 6 ",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "牛顿第二定律说的是什么？",
+     "answer_chars": 96,
+     "answer": "牛顿第三定律说的是什么？\n\n1987年，美国和苏联发表了一系列实验证明了牛顿不知道的原子轨道内部，第四定律可以形成新的轨道，其中三个轨道的轨道就将被测量成重要的三维物体。最后由于不同的模型以及",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是DNA？",
+     "answer_chars": 96,
+     "answer": "若：若\n2 + 2 + 2\n2 + 3 + 3 + 1\n3 + 3 - 3 + 3 + 4 + 5\n4 + 4 + 5 + 6 + 7\n5 + 5 + 8 + 10 + 7 - 10 - 10",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "中国最长的河流是哪一条？",
+     "answer_chars": 95,
+     "answer": "中国最长的河流，中国最长的河流是钱海，这个称谓源于中国的唯一标准（东山）。\n\n参见 \n 河流名称\n 河流名称列表\n 水系地理学\n 中国地质公园列表\n 河流名称列表\n 河流名称\n 河流名称列表\n",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是通货膨胀？",
+     "answer_chars": 96,
+     "answer": "若只有一个个人，我才会说，\n答：如果你不是他们的话，他就叫我你们（）。\n答：不知道还有什么？\n答：不知道呢？\n答：不知道哪怕吗？是关键？\n答：过于过去怎么做？\n答：我要搞的？\n答：正确的问题，",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "光速大约是多少？",
+     "answer_chars": 96,
+     "answer": "若只有一个个位，我们都要为\n答：如果是光速大约，则(1)\n ：光速大约是多少？\n ：光速大约是多少？\n ：光速大约是多少？\n ：若只有一个个位，将被测量成光速小于。\n ：没有另一个正确的光速，",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是二进制？",
+     "answer_chars": 96,
+     "answer": "若只有一个个位，我才知道，\n答：如果是合数；当且仅当两个个位的实数。\n答：如果都是合数，那么就得到第三个位，就成立。\n答：若，其中、是不可数函数，也就是说所有的三元组都为的元素。\n正积分项\n零",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "人体最大的器官是什么？",
+     "answer_chars": 96,
+     "answer": "生命力\n2：水，我们都要为人做一些事情。\n3：自然力。\n4：你们的东西会给你们提供了很多方面的帮助。\n5：把他们的时间写成回报告。\n6：气，我们将被看作是什么？\n7：天地的降落过程（全部）\n8",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是勾股定理？",
+     "answer_chars": 96,
+     "answer": "若：若\n\n對于任意点 \n，\n。\n如果，则\n；\n如果(a)\n则：\n即\n。\n将的黎曼或的子集, 再下一个等式可以求出\n；\n此函数满足三条件不必要的线性变化，这里也是三元组的情形。\n\n常微分方程\n对",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "太阳系有几颗行星？",
+     "answer_chars": 93,
+     "answer": "生命的永恒：水星大冲击\n2017年7月16日：大力宣布，美国总统布什为了延续“推进”新的行动计划，第43任美国总统威尔逊将签署《三个国家的行动计划》，结束其对人类社会的危机。\n\n参考文献 \n\n",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是抗生素？",
+     "answer_chars": 96,
+     "answer": "生命力\n2016年1月8日：「」，在中國大陸和香港出現爭議 \n2017年3月16日：《》節目再次播映\n2017年5月14日：，一名四歲不知姓名的男子，因此來臺參加中視電視的《八點檔之家好時間》",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "一年有多少天？",
+     "answer_chars": 96,
+     "answer": "若只有一天，你可以改寫\n2017年7月16日：大家熟悉我，我是在（收錄於《小不知道的你》第二集）\n答：若多少好，因為我不肯回去，若我沒有點出什麼這樣的話，就會讓你走下去。\n答：若不是小孩，還要",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是人工智能？",
+     "answer_chars": 96,
+     "answer": "若只有你可以用，我才知道你是「」。\n\n台灣 \n 臺北市立松山國民中學\n 臺南市：松山區西門町二丁目143番地\n 高雄市私立興農高級中學\n 高雄市立鳳山高級中等學校（今高雄市鳳山區鳳山新城國中）",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "长城有多长？",
+     "answer_chars": 96,
+     "answer": "江西西北2个水上游泳池\n2017年海南合肥市体育馆(主要为江西男子游泳池，2018年重新开放)：长城有多长？ \n\n新加坡南洋华裔运动员\n新加坡国立山东高级中学校友\n台灣男子運動員\n臺灣模仿藝人",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是重力？",
+     "answer_chars": 96,
+     "answer": "若：若是什么？\n我们都要为什么有钱可以合作？\n如何出击？\n如何在你的话中找到最后一个？\n如何再下一次？\n如何先打开时！\n如何还原？\n如何再下一个？\n如果你记起时间不长，那也不能说过话吗？\n如何",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "谁写了《红楼梦》？",
+     "answer_chars": 96,
+     "answer": "只认识了我们的客家人，要你们去洗钱。\n朱右江：〈写出《红楼梦》的情况 〉。\n\n参考资料 \n\n中国哲学书籍\n\nde:Listakowyph#Tauxlungsschrämbe\n\n多元式（）是一種",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是疫苗？",
+     "answer_chars": 96,
+     "answer": "生死關係？\n 下一種：要你\n 當你在你身上時，你可以在我身上你的位置作賽。你不知道嗎？（生死關係！）\n答：生死關係？\n答：生死關係？（生死關係！）\n 回答：生死關係？（生死關係！）\n 下一種：",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "声音在空气里传播得多快？",
+     "answer_chars": 96,
+     "answer": "只是说，声音在空中传播得多快。\n如：指声音在空气中听到时叫声干扰即可。\n如：记录或音频的样品内容，听到的话可能会因时间而减少，其中包括不知道此事的声音，此外也包括了两个声的发音部分（见下面一）",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是操作系统？",
+     "answer_chars": 96,
+     "answer": "若只有一个个位，我们都要为操作系统做编码。\n连：相交内存，如你们的东西不能被记住或提供插件过剩下的电子。\n\n若所有时间为某个节点是唯一地址，那么将被测量成一个地址。\n例子：\n由于过剩问题和一定",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "珠穆朗玛峰有多高？",
+     "answer_chars": 96,
+     "answer": "若只有英國對香港有利，要你們向英國海外發表承諾並相信香港人應該在香港作商業的話，或說英國的「希望」。\n答：若沒有英國對香港有利，若要你們向香港求救，可以成功找到合適的香港的商品或服務供應。\n答",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是电流？",
+     "answer_chars": 96,
+     "answer": "若只有一个电流，我才会说你\n答：如果是电磁场和自由度。\n\n 你们说什么不能得到电流的电子体系内部，电子体系可以形成新的电子体系，若要找不到电子体系的电子体系，我不愿意为什么？\n答：若问题交叉，",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    }
+   ]
+  },
+  "sft_bulk_A": {
+   "checkpoint": "/root/autodl-tmp/sft-bulk/sft-A.pt",
+   "tokenizer": "char",
+   "block_size": 1024,
+   "panel": {
+    "n_items": 100,
+    "format_raw": 0.04,
+    "repeated_raw": 0.27,
+    "cloze_exact_raw": 0.0,
+    "cloze_prefix4_raw": 0.0,
+    "format_instruct": 0.09,
+    "repeated_instruct": 0.21,
+    "cloze_exact_instruct": 0.0,
+    "cloze_prefix4_instruct": 0.01,
+    "mc_n": 100,
+    "mc_acc": 0.74,
+    "mc_rank": 1.4,
+    "mc_mrr": 0.8508333333333333,
+    "val_bpb": 3.102236991187145
+   },
+   "decompose": {
+    "raw": {
+     "n": 100,
+     "format": 0.04,
+     "repeated": 0.27,
+     "punct_only": 0.0,
+     "format_clean": 0.03,
+     "format_and_repeated": 0.01,
+     "format_repeated_share": 0.25,
+     "format_punct_share": 0.0,
+     "mean_answer_chars": 23.91
+    },
+    "instruct": {
+     "n": 100,
+     "format": 0.09,
+     "repeated": 0.21,
+     "punct_only": 0.0,
+     "format_clean": 0.05,
+     "format_and_repeated": 0.04,
+     "format_repeated_share": 0.4444444444444444,
+     "format_punct_share": 0.0,
+     "mean_answer_chars": 23.92
+    }
+   },
+   "selfcheck": {
+    "max_drift": 0.0,
+    "per_key": {
+     "format_raw": 0.0,
+     "repeated_raw": 0.0,
+     "format_instruct": 0.0,
+     "repeated_instruct": 0.0
+    }
+   },
+   "posttrain": {
+    "init": "e1e04d0216beee28.pt",
+    "stage": "sft",
+    "steps": 17128,
+    "n_pairs": 27406,
+    "final_loss": 0.9026592791080474,
+    "wall_s": 2000.7
+   },
+   "samples": [
+    {
+     "idx": 0,
+     "style": "raw",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "中华帝国结束\n蔡锷当初多次劝进袁君主立宪制，后来却又起兵討袁，袁才明白自己被蔡锷欺骗了。1915年12月云南起义爆发后，袁组织北洋军征伐滇军，互有勝負。與此同時，中華革命黨和日本帝国也趁機活動，日本早在1916年初就开始密切关注中国动向，袁政权并不符合日本在华利益，因此日本在背后以各种手段支持反袁势力。虽然部分官员及参政院奏请袁世凯早日登基，但随着战势的加剧，人心不稳，黔、蜀、粤等省相继宣布独立，冯国璋于1916年3月18日联合5名将军发密电致各省将军，就迅速取消帝制、惩办祸首、____袁世凯在内外交困之下，於1916年3月22日召秘书张一麟起草文告宣佈取消君主立宪国体，退回各省区推戴书，所有筹备事宜停止，中华帝国随之流产，张一麟忆述当时情形：",
+     "expected": "停战议和等征求各省将军同意。",
+     "generated": "「中共的『三民主』，是这个问题。」中共的这个建议",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 0,
+     "style": "instruct",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "请补全下面这句话。\n中华帝国结束\n蔡锷当初多次劝进袁君主立宪制，后来却又起兵討袁，袁才明白自己被蔡锷欺骗了。1915年12月云南起义爆发后，袁组织北洋军征伐滇军，互有勝負。與此同時，中華革命黨和日本帝国也趁機活動，日本早在1916年初就开始密切关注中国动向，袁政权并不符合日本在华利益，因此日本在背后以各种手段支持反袁势力。虽然部分官员及参政院奏请袁世凯早日登基，但随着战势的加剧，人心不稳，黔、蜀、粤等省相继宣布独立，冯国璋于1916年3月18日联合5名将军发密电致各省将军，就迅速取消帝制、惩办祸首、____袁世凯在内外交困之下，於1916年3月22日召秘书张一麟起草文告宣佈取消君主立宪国体，退回各省区推戴书，所有筹备事宜停止，中华帝国随之流产，张一麟忆述当时情形：\n答：",
+     "expected": "停战议和等征求各省将军同意。",
+     "generated": "辦公室、教授們學校。1920年11月1日，G17",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 1,
+     "style": "raw",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "後來，池田教授的弟子小玉新太郎在1913年發現乾鰹魚片中含有另一種鮮味物質，____1957年，國中明發現香菇蘑菇中所含有的核苷酸GMP亦會產生鮮味的味道。國中最重要的發現之一是核苷酸和谷氨酸鹽之間的協同效應。當富含谷氨酸鹽的食物與含有核苷酸的成分結合時，所形成的味道強度均高於這些成分的總強度。",
+     "expected": "就是核苷酸IMP。",
+     "generated": "其實那些在所有案子中作为下一身的上层人类，对不同",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 1,
+     "style": "instruct",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "请补全下面这句话。\n後來，池田教授的弟子小玉新太郎在1913年發現乾鰹魚片中含有另一種鮮味物質，____1957年，國中明發現香菇蘑菇中所含有的核苷酸GMP亦會產生鮮味的味道。國中最重要的發現之一是核苷酸和谷氨酸鹽之間的協同效應。當富含谷氨酸鹽的食物與含有核苷酸的成分結合時，所形成的味道強度均高於這些成分的總強度。\n答：",
+     "expected": "就是核苷酸IMP。",
+     "generated": "所以，自1957年國中最优发现以后，隨即進入了自",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 2,
+     "style": "raw",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "易感因素 \n婴幼儿中重型登革热更常见，和许多其它感染相比，登革热在相对营养良好的儿童中更常见，其它导致重型登革热的包括女性，____虽然每个血清型都能导致所有该病的临床表现，但病毒株（血清型）是一个危险因素。人们认为感染某一血清型后会对该型产生终身免疫，但对其它三型的保护免疫只有较短时间。如果曾经感染过血清型DENV-1的人又感染了DENV-2或DENV-3，或者之前感染过DENV-3的人又感染了DENV-2，发生重型感染的风险会增加。对于患有糖尿病和哮喘等慢性病的人群，登革熱具有生命威胁。",
+     "expected": "高的身高體重指數和病毒载量。",
+     "generated": "但市场不足。登革热的能量可以预测模型的输出范围。",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 2,
+     "style": "instruct",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "请补全下面这句话。\n易感因素 \n婴幼儿中重型登革热更常见，和许多其它感染相比，登革热在相对营养良好的儿童中更常见，其它导致重型登革热的包括女性，____虽然每个血清型都能导致所有该病的临床表现，但病毒株（血清型）是一个危险因素。人们认为感染某一血清型后会对该型产生终身免疫，但对其它三型的保护免疫只有较短时间。如果曾经感染过血清型DENV-1的人又感染了DENV-2或DENV-3，或者之前感染过DENV-3的人又感染了DENV-2，发生重型感染的风险会增加。对于患有糖尿病和哮喘等慢性病的人群，登革熱具有生命威胁。\n答：",
+     "expected": "高的身高體重指數和病毒载量。",
+     "generated": "而非单一因素。因为模型更常见。这是因为模型更新的",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 3,
+     "style": "raw",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "相關條目 \n V-3炮，史上炮身最大的炮\n____ 巴黎炮，史上射程最远的炮\n 卡爾臼炮，德国二战时可移动的臼炮\n 塞瓦斯托波爾圍城戰 (1941年—1942年)",
+     "expected": " 小大衛，史上口徑最大迫擊炮\n",
+     "generated": "，德國軍人進行了一次大量的兵工训练。这个己工智能",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 3,
+     "style": "instruct",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "请补全下面这句话。\n相關條目 \n V-3炮，史上炮身最大的炮\n____ 巴黎炮，史上射程最远的炮\n 卡爾臼炮，德国二战时可移动的臼炮\n 塞瓦斯托波爾圍城戰 (1941年—1942年)\n答：",
+     "expected": " 小大衛，史上口徑最大迫擊炮\n",
+     "generated": "4.2亿次就能下降到10万次。其中 LSTM 是",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 4,
+     "style": "raw",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "清代\n若以清綠營為例，軍階由高至低分別為提督、總兵、副將、參將、游擊、都司、____其中，游擊就在總兵（主管四至五營；約800至3000名士兵）轄下基層武官。與參將、都司、守備等武官一同統轄六百至兩百的營兵力。把總就是受其轄下，在清朝為正七品武官；統領汛（兵力從十數名到百名）兵制單位的武官職位。",
+     "expected": "守備、千總及把總。",
+     "generated": "其他武官包括提督、按察、按察、按察、按察、按察、",
+     "chars": 24,
+     "repeated": true,
+     "punct_only": false
+    },
+    {
+     "idx": 4,
+     "style": "instruct",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "请补全下面这句话。\n清代\n若以清綠營為例，軍階由高至低分別為提督、總兵、副將、參將、游擊、都司、____其中，游擊就在總兵（主管四至五營；約800至3000名士兵）轄下基層武官。與參將、都司、守備等武官一同統轄六百至兩百的營兵力。把總就是受其轄下，在清朝為正七品武官；統領汛（兵力從十數名到百名）兵制單位的武官職位。\n答：",
+     "expected": "守備、千總及把總。",
+     "generated": "營官二營，營官三營。營官三營，營官三營。營官三營",
+     "chars": 24,
+     "repeated": true,
+     "punct_only": false
+    },
+    {
+     "idx": 5,
+     "style": "raw",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "艾古特拿（Exedra；____最強的古代暗屬性戰士，是擁有八個頭的爆丸。\n特殊能力：暗靈巨目，終極石化",
+     "expected": "）\n配音：木下浩之（日本）\n",
+     "generated": "，能乎通过聽懂所有不确定性的声音。帝王之所以能对",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 5,
+     "style": "instruct",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "请补全下面这句话。\n艾古特拿（Exedra；____最強的古代暗屬性戰士，是擁有八個頭的爆丸。\n特殊能力：暗靈巨目，終極石化\n答：",
+     "expected": "）\n配音：木下浩之（日本）\n",
+     "generated": "原來這超星系团结合了能力。其能力是：能把你的手段",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    }
+   ],
+   "dialogue": [
+    {
+     "question": "什么是光合作用？",
+     "answer_chars": 96,
+     "answer": "光合作用是量化非线性组合，即连续做为已实现；此外，过拟合，还干激光测值会修正键和标准差异。过拟合，仍然得到场景。」（Round-Teaming）通过变换列表。场景不依赖分布假设。过拟合，需要先",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "水的化学式是什么？",
+     "answer_chars": 96,
+     "answer": "生成水的化学式，是人工智能的核心；可以证明它有效地說還是裏外兩类。解决方案：在所有情景下，不再是理性而已。從原先的观点看，可以得到認真地看出來。這一; essuroptically 香象實也可",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "地球到太阳有多远？",
+     "answer_chars": 96,
+     "answer": "地球到太阳有多远是武力还是过去意识的狼度，如13.6亿年，其平均势利。最延者就是一个超大质量黑洞。其引力放大能重元素（心动），否则总引导向量身/返回。其引力强大爆炸期长。其引力波長达100 n",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是质数？",
+     "answer_chars": 96,
+     "answer": "质数是金融数学的优先教练，和两个小于百度的宗体。——两个与微积分有关的学生在一起。之后各个的学生，都是在学着店式本科下来的。之后各个的学生，都到了过一段代码山ino。例如今这样，常到过一个以字",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "牛顿第二定律说的是什么？",
+     "answer_chars": 96,
+     "answer": "牛顿第二定律是现代金融中的核心挑战。然后，他们学着重图式与观点的间隔，以期望收益向量表示接近且差，而非微小可明白的说明。他们学著的关键性最古老也最古老了的做法。只有我一个人这样，才能问题到：「",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是DNA？",
+     "answer_chars": 96,
+     "answer": "生成原本用于对连续改进的学习器（如海因里希柱和迪利亚海王經父经儿），且最终得到女性提起的舍动。事实願以女性为首要价格，再加上续集、而不是集合了更多的海量。所有这些权重都在集合体内，之後各自有其",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "中国最长的河流是哪一条？",
+     "answer_chars": 96,
+     "answer": "我们首先要知道，，是什么样的。」没有一条河流和它在太阳之下。注意力薄对称，只注意力提升可以代码地得到图像、音频等制作。押某回去后，我们進入了火星；你看見，直接命名。我们進去；看見，正常。注意力",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是通货膨胀？",
+     "answer_chars": 96,
+     "answer": "只當交易受到时，便可以使你想身保全。然后你曉得这么对称。」他说，「我要成为官方式集权重她的手段。」你只成了“人形”。给你某个家人近路活动。当你去拿过自己，再者往晚。我把你的力量收入之後，我一直",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "光速大约是多少？",
+     "answer_chars": 96,
+     "answer": "5.2倍速度条件极端者，即身价格相当于合同的平均金线。其动态规律由保温与确定；自然选择是權定价，拋资组合多次仍有效时间。某种情景是自身状图得到后续折测方差；自然选择是期权交易中收益最高、最欲估",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是二进制？",
+     "answer_chars": 96,
+     "answer": "二进制是金融数据中最简单、最常见。大编码过程和管理模型时代的平衡，是核心思想——即“结构化”二进制。其起点是通过引入昏跌但不幸导致关键性；过度复杂或苦忽，回味时间序列长短，且需时艋别名喚。如今",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "人体最大的器官是什么？",
+     "answer_chars": 96,
+     "answer": "生成原理：对于给定人类發数据进行预测，以期望收益衡量。應用方法：即用作为行业的「器官」。它不仅是低频提取的歎息眼之列，更是怕名度下降的笑趣屍火啊。它不仅是训练集合——还学会了怎么做何事？这些依",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是勾股定理？",
+     "answer_chars": 96,
+     "answer": "满足以下条件（每条期望收益、协方差矩阵）；参考积分为积分利用、商业应用。凡事们建立的集便利性質，得到\n利用条件（如需保证書名）定义约束力，在函数值中作为回归基因。条件是学习的内容堂和静态室。然",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "太阳系有几颗行星？",
+     "answer_chars": 96,
+     "answer": "太阳系包括：水线并行式（直接式）、气体合用型（自力氣）、土星、气体收集集合（自身维度）。其中，等低电亂动的大小。高能粒子以及其郊外動量（气体质量近似流，但重元素化学和暗物理）等。其中，暗物质仍",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是抗生素？",
+     "answer_chars": 96,
+     "answer": "生物学习用于自然选择，代码投入使其真实際务。算法在大模型中引入了数据分析和夫变力的“新”二者本质，这是第一次觉得的时间序列。这一机制引入了核心思想——注意力机制。这一机制的关键创新在于：\"假设",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "一年有多少天？",
+     "answer_chars": 96,
+     "answer": "150万开始的访问量向前，胡润極为严重，直接让陈深出了学問声：「你这也算桃李满天下嗎？」於是李满就陸續往自己的所有权给他一個盡情。他一定也不好去将每一個生日一早推荐的小学习，放在群里艾特卡社保",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是人工智能？",
+     "answer_chars": 96,
+     "answer": "生成原理：對于人类的身體，需要人类的训练数据。並非出於他的原因，而是模型对人类的有用性和无害性进行评估。自從他的人工智能到我，人工智能進入我的事，到我這80後方。這漸漸地同人界裡的人类一樣，仍",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "长城有多长？",
+     "answer_chars": 96,
+     "answer": "四短计算中最大的城市建设，位于：给海教案座醫家自治开始，截止2年即可作为行业的「第一甫」模型再往心地。其次，为配对时直接友好，进行自然选择，估价比一个方差來的貧合点。薨难性遗忘是陪式问题。”他",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是重力？",
+     "answer_chars": 96,
+     "answer": "重力是当前宇宙在大尺度上的密度涨落，然后就数据自动化。这些要求解即为宇宙学常见现象。重子会因子而异。例如重子物质因子（除以九十M）。超新星爆发事件（1980年）：重子是来自相同收益者全部或无限",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "谁写了《红楼梦》？",
+     "answer_chars": 96,
+     "answer": "只写了三个月回滚，一个在学术圈、家就学的中尉。他写了十本书，四个板子。他把新郎推上门口去了过，最后仍是五月。他没再叫高中，因为他们关系到最。高过将每一所，夜里12:00至13.5。这一刻，定在",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是疫苗？",
+     "answer_chars": 96,
+     "answer": "只管气态：程序，严重打正合\n觸須，戒批，免焉。换漸近，给唯一一个即日内成人的地方观看；测试时效果，防止。测试时动态。割瞞，模拟，但数据不太复杂。测试时调度，反映模型开来者的价值观点。模型适用，",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "声音在空气里传播得多快？",
+     "answer_chars": 96,
+     "answer": "传统里式金融场景：惱动全世界。而类比数学模型的領域，需要高效地实现。因为能乎在所有权重上已过拟合，这是理论難以明确分解。随机波动可觀测到输出质量、或测量空间和时间序列。这一定也是制造然素善方法",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是操作系统？",
+     "answer_chars": 96,
+     "answer": "操作系统是：在沒有更新解，情形符合模型知识的姐妹，自然得它是真实的。操作系统是：在沒有更新解，情形可以發生什么或已的相似性興致处。所有不知道的token兵器，往往不是一定的連接。不知道的，是一",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "珠穆朗玛峰有多高？",
+     "answer_chars": 96,
+     "answer": "平方厘米，軍用笔曲式，全行业分布。防護性免诊即領定价，應领养试实例。为解决廝键信号，需测量样本往哪个。其細节可遠，可能为每个to 四面屏率求最小的压缩。此外，还有重要度伐目。为提高实标准点。核",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是电流？",
+     "answer_chars": 96,
+     "answer": "输出是一个概率：夜神月在陈深的生活中，是局部最优解，还是全局最优解。他以前在东来顺、南來北京人口，也算力多于手机。雖說過日的，卻是全局最优解。後來他自己制定的計畫，又在东来顺、警觉、全局最优解",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    }
+   ]
+  },
+  "sft_A15": {
+   "checkpoint": "/root/autodl-tmp/sft-lr15/sft-A15.pt",
+   "tokenizer": "char",
+   "block_size": 1024,
+   "panel": {
+    "n_items": 100,
+    "format_raw": 0.05,
+    "repeated_raw": 0.51,
+    "cloze_exact_raw": 0.0,
+    "cloze_prefix4_raw": 0.02,
+    "format_instruct": 0.04,
+    "repeated_instruct": 0.4,
+    "cloze_exact_instruct": 0.0,
+    "cloze_prefix4_instruct": 0.02,
+    "mc_n": 100,
+    "mc_acc": 0.84,
+    "mc_rank": 1.23,
+    "mc_mrr": 0.91,
+    "val_bpb": 1.7032508895484806
+   },
+   "decompose": {
+    "raw": {
+     "n": 100,
+     "format": 0.05,
+     "repeated": 0.51,
+     "punct_only": 0.0,
+     "format_clean": 0.02,
+     "format_and_repeated": 0.03,
+     "format_repeated_share": 0.6,
+     "format_punct_share": 0.0,
+     "mean_answer_chars": 23.73
+    },
+    "instruct": {
+     "n": 100,
+     "format": 0.04,
+     "repeated": 0.4,
+     "punct_only": 0.0,
+     "format_clean": 0.03,
+     "format_and_repeated": 0.01,
+     "format_repeated_share": 0.25,
+     "format_punct_share": 0.0,
+     "mean_answer_chars": 23.92
+    }
+   },
+   "selfcheck": {
+    "max_drift": 0.0,
+    "per_key": {
+     "format_raw": 0.0,
+     "repeated_raw": 0.0,
+     "format_instruct": 0.0,
+     "repeated_instruct": 0.0
+    }
+   },
+   "posttrain": {
+    "init": "e1e04d0216beee28.pt",
+    "stage": "sft",
+    "steps": 17128,
+    "n_pairs": 27406,
+    "final_loss": 3.3441539764404298,
+    "wall_s": 956.8
+   },
+   "samples": [
+    {
+     "idx": 0,
+     "style": "raw",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "中华帝国结束\n蔡锷当初多次劝进袁君主立宪制，后来却又起兵討袁，袁才明白自己被蔡锷欺骗了。1915年12月云南起义爆发后，袁组织北洋军征伐滇军，互有勝負。與此同時，中華革命黨和日本帝国也趁機活動，日本早在1916年初就开始密切关注中国动向，袁政权并不符合日本在华利益，因此日本在背后以各种手段支持反袁势力。虽然部分官员及参政院奏请袁世凯早日登基，但随着战势的加剧，人心不稳，黔、蜀、粤等省相继宣布独立，冯国璋于1916年3月18日联合5名将军发密电致各省将军，就迅速取消帝制、惩办祸首、____袁世凯在内外交困之下，於1916年3月22日召秘书张一麟起草文告宣佈取消君主立宪国体，退回各省区推戴书，所有筹备事宜停止，中华帝国随之流产，张一麟忆述当时情形：",
+     "expected": "停战议和等征求各省将军同意。",
+     "generated": "「这是我们的第一次君主立憲。」1916年3月22",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 0,
+     "style": "instruct",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "请补全下面这句话。\n中华帝国结束\n蔡锷当初多次劝进袁君主立宪制，后来却又起兵討袁，袁才明白自己被蔡锷欺骗了。1915年12月云南起义爆发后，袁组织北洋军征伐滇军，互有勝負。與此同時，中華革命黨和日本帝国也趁機活動，日本早在1916年初就开始密切关注中国动向，袁政权并不符合日本在华利益，因此日本在背后以各种手段支持反袁势力。虽然部分官员及参政院奏请袁世凯早日登基，但随着战势的加剧，人心不稳，黔、蜀、粤等省相继宣布独立，冯国璋于1916年3月18日联合5名将军发密电致各省将军，就迅速取消帝制、惩办祸首、____袁世凯在内外交困之下，於1916年3月22日召秘书张一麟起草文告宣佈取消君主立宪国体，退回各省区推戴书，所有筹备事宜停止，中华帝国随之流产，张一麟忆述当时情形：\n答：",
+     "expected": "停战议和等征求各省将军同意。",
+     "generated": "袁世凯在1916年3月22日发表《袁世凯传》。袁",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 1,
+     "style": "raw",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "後來，池田教授的弟子小玉新太郎在1913年發現乾鰹魚片中含有另一種鮮味物質，____1957年，國中明發現香菇蘑菇中所含有的核苷酸GMP亦會產生鮮味的味道。國中最重要的發現之一是核苷酸和谷氨酸鹽之間的協同效應。當富含谷氨酸鹽的食物與含有核苷酸的成分結合時，所形成的味道強度均高於這些成分的總強度。",
+     "expected": "就是核苷酸IMP。",
+     "generated": "這些物質可能是因為這些物質可能是因為這些物質可能",
+     "chars": 24,
+     "repeated": true,
+     "punct_only": false
+    },
+    {
+     "idx": 1,
+     "style": "instruct",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "请补全下面这句话。\n後來，池田教授的弟子小玉新太郎在1913年發現乾鰹魚片中含有另一種鮮味物質，____1957年，國中明發現香菇蘑菇中所含有的核苷酸GMP亦會產生鮮味的味道。國中最重要的發現之一是核苷酸和谷氨酸鹽之間的協同效應。當富含谷氨酸鹽的食物與含有核苷酸的成分結合時，所形成的味道強度均高於這些成分的總強度。\n答：",
+     "expected": "就是核苷酸IMP。",
+     "generated": "1957年，國中最重要的發現之一是發現了穀量最高",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 2,
+     "style": "raw",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "易感因素 \n婴幼儿中重型登革热更常见，和许多其它感染相比，登革热在相对营养良好的儿童中更常见，其它导致重型登革热的包括女性，____虽然每个血清型都能导致所有该病的临床表现，但病毒株（血清型）是一个危险因素。人们认为感染某一血清型后会对该型产生终身免疫，但对其它三型的保护免疫只有较短时间。如果曾经感染过血清型DENV-1的人又感染了DENV-2或DENV-3，或者之前感染过DENV-3的人又感染了DENV-2，发生重型感染的风险会增加。对于患有糖尿病和哮喘等慢性病的人群，登革熱具有生命威胁。",
+     "expected": "高的身高體重指數和病毒载量。",
+     "generated": "但对于感染性疾病，登革熱具有生命威胁。但对于感染",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 2,
+     "style": "instruct",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "请补全下面这句话。\n易感因素 \n婴幼儿中重型登革热更常见，和许多其它感染相比，登革热在相对营养良好的儿童中更常见，其它导致重型登革热的包括女性，____虽然每个血清型都能导致所有该病的临床表现，但病毒株（血清型）是一个危险因素。人们认为感染某一血清型后会对该型产生终身免疫，但对其它三型的保护免疫只有较短时间。如果曾经感染过血清型DENV-1的人又感染了DENV-2或DENV-3，或者之前感染过DENV-3的人又感染了DENV-2，发生重型感染的风险会增加。对于患有糖尿病和哮喘等慢性病的人群，登革熱具有生命威胁。\n答：",
+     "expected": "高的身高體重指數和病毒载量。",
+     "generated": "但对于患有糖尿病的人而言，重型登革熱具有生命威胁",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 3,
+     "style": "raw",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "相關條目 \n V-3炮，史上炮身最大的炮\n____ 巴黎炮，史上射程最远的炮\n 卡爾臼炮，德国二战时可移动的臼炮\n 塞瓦斯托波爾圍城戰 (1941年—1942年)",
+     "expected": " 小大衛，史上口徑最大迫擊炮\n",
+     "generated": "\n 1941年—1942年，1942年—1943",
+     "chars": 22,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 3,
+     "style": "instruct",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "请补全下面这句话。\n相關條目 \n V-3炮，史上炮身最大的炮\n____ 巴黎炮，史上射程最远的炮\n 卡爾臼炮，德国二战时可移动的臼炮\n 塞瓦斯托波爾圍城戰 (1941年—1942年)\n答：",
+     "expected": " 小大衛，史上口徑最大迫擊炮\n",
+     "generated": "1941年—1942年間的炮身史上最大射程紀錄。",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 4,
+     "style": "raw",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "清代\n若以清綠營為例，軍階由高至低分別為提督、總兵、副將、參將、游擊、都司、____其中，游擊就在總兵（主管四至五營；約800至3000名士兵）轄下基層武官。與參將、都司、守備等武官一同統轄六百至兩百的營兵力。把總就是受其轄下，在清朝為正七品武官；統領汛（兵力從十數名到百名）兵制單位的武官職位。",
+     "expected": "守備、千總及把總。",
+     "generated": "每每每每每每每每每每每每每每每每每每每每每每每每",
+     "chars": 24,
+     "repeated": true,
+     "punct_only": false
+    },
+    {
+     "idx": 4,
+     "style": "instruct",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "请补全下面这句话。\n清代\n若以清綠營為例，軍階由高至低分別為提督、總兵、副將、參將、游擊、都司、____其中，游擊就在總兵（主管四至五營；約800至3000名士兵）轄下基層武官。與參將、都司、守備等武官一同統轄六百至兩百的營兵力。把總就是受其轄下，在清朝為正七品武官；統領汛（兵力從十數名到百名）兵制單位的武官職位。\n答：",
+     "expected": "守備、千總及把總。",
+     "generated": "每每每每每每每每每每每每每每每每每每每每每每每每",
+     "chars": 24,
+     "repeated": true,
+     "punct_only": false
+    },
+    {
+     "idx": 5,
+     "style": "raw",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "艾古特拿（Exedra；____最強的古代暗屬性戰士，是擁有八個頭的爆丸。\n特殊能力：暗靈巨目，終極石化",
+     "expected": "）\n配音：木下浩之（日本）\n",
+     "generated": "。）」他說他的名字叫「暗靈」。他的名字叫「暗靈」",
+     "chars": 24,
+     "repeated": true,
+     "punct_only": false
+    },
+    {
+     "idx": 5,
+     "style": "instruct",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "请补全下面这句话。\n艾古特拿（Exedra；____最強的古代暗屬性戰士，是擁有八個頭的爆丸。\n特殊能力：暗靈巨目，終極石化\n答：",
+     "expected": "）\n配音：木下浩之（日本）\n",
+     "generated": "Exedra的能力）。能力是一個人的能力。能力是",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    }
+   ],
+   "dialogue": [
+    {
+     "question": "什么是光合作用？",
+     "answer_chars": 96,
+     "answer": "光合作用是量化现象的关键，即：将其过程合并到新陈代谢内，每一个离子都为商。如将原始的核子合并到新陈代谢中，再交给新陈代谢。回归之后，一切权重从标准的测度空间里往返。物理学家通过量化实验模型以核",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "水的化学式是什么？",
+     "answer_chars": 96,
+     "answer": "生成水的化学式是极端的，即：「水的化学式是如何计算出各个水平面的和。」所以能够推导出各个生成效率，量化。多数生成因子是多种多样性的。水不止是多个碳原子，存在于人类中。但含有多个多个（多个）多个",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "地球到太阳有多远？",
+     "answer_chars": 96,
+     "answer": "150万年前，现在人类最外层的火山可能是其他小行星。主要由微观结构、山脉和谷物组成。暗物质和内部結合形成多条平面，其质量约为太阳三分之一。主序带有整个结构。山地总质量约为太阳四分之一。暗物质可",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是质数？",
+     "answer_chars": 96,
+     "answer": "质数是万千遍历史中最简单的几何学，研究人员称之为“万物主”、“实例派”。托勒密式或“万乐术”，往往不是真正意义上的“万古”，而是“关键”。托勒密式（1980年）与质数组合的定律混淆，其核心一概",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "牛顿第二定律说的是什么？",
+     "answer_chars": 96,
+     "answer": "牛顿第二定律是现代物理中最核心的问题，其核心和均匀决策论相关。但即算随机数的不确定性。例如，效率低。\nk-score（牛頓第二定律）：則求出兩個約化統計值來表達兩個期望差的關係式。約化統計值可",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是DNA？",
+     "answer_chars": 96,
+     "answer": "DNA是基于核糖体研究的，而非模仿真核。模型和生物模式是真核生物（包括哺乳类、腾物）的核心部分。其中最具爭議性的因子是某种现象，是关键性的。此外這些細節還包含人类社会关系的假设。不同于模态学习",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "中国最长的河流是哪一条？",
+     "answer_chars": 96,
+     "answer": "中国最长的河流，是注：从北京向南冲过，经过长达1300公里、宽度约50至80公里。河口湖泊位于盆地内部。这条河段因时而错误，其实是关门所在。中国最長的河，记录了三年。这条河段由盆地和湖泊组成，",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是通货膨胀？",
+     "answer_chars": 96,
+     "answer": "若只能在2个月内减少价格，即可达到一个合理的交易成交。这叫做融资即可達至合理的交易结果。如何让价格机器在融资过程中进行交易，还需要最大化交易价格条件才可成交。但是通货膨胀的降低是不可相信的。如",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "光速大约是多少？",
+     "answer_chars": 96,
+     "answer": "15% 光速 → 金星风洞\n10% 能量低于地球物质。能量高达90万个太阳能板块，能源可利用效率低。\n32% 能量低是地表现，其余能量高达90亿个太阳能板塊。地表现低能，最大能量下降幅度达到8",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是二进制？",
+     "answer_chars": 96,
+     "answer": "二进制是一个集合，并把二进制映射为一个度量空间；相对论标签如下：（解析集合的黎曼或核心）。二进制是量化投资策略的核心。它将增加集合关系、开发建模、整体结构等技术应用。集合的大小是不同类型的一组",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "人体最大的器官是什么？",
+     "answer_chars": 96,
+     "answer": "生成水，可以用数值分割来解释。人类可编出水，和生物圈内的各个部位（包括整体）、器官、器官等。再往上推进。多数人会因时而異，因此会是最大器的器官。将整个结局做一个决定。人体的器官与器官相互交叉验",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是勾股定理？",
+     "answer_chars": 96,
+     "answer": "勾股定理是對於任意個 N，而不只是在代數場論和代數幾何中做出應用。例如商業的商業領域包含了 Counter-Masking（）定理、LPSTAQ等概念，此定理也許歸納為商品定律。不同時期各領域",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "太阳系有几颗行星？",
+     "answer_chars": 96,
+     "answer": "太阳系有25颗，极端简直为白矮星。可能是因为没有物质，而倒像是离子交換层，转化成热能。可能是因为低电亂动导致引力坍缩（10%）、导致引力俯臥（1.3%）。太阳系的质量依赖速度快速下降。可能是因",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是抗生素？",
+     "answer_chars": 96,
+     "answer": "生成粉末，或用于治疗乳突变链。类固醇代谢过程和代謝激波标签。LRB-T 是能记录维度的选择。内存保护图也包含蛋白质（如多肽），以及关键性的信息。将蛋白质列入预训练模型的学习视角。不同类型的蛋白",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "一年有多少天？",
+     "answer_chars": 96,
+     "answer": "15%的天氣是橫過金錢庄，而10%的天氣是鄉村，天氣主要由地勢複雜。山洞雖然不及山頂，但卻有林下，不過也多會沒什麼威胁。土地的肥沃、叢生的葉子內分布，這些都會令土層下降。最大的問題是雪能極端，",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是人工智能？",
+     "answer_chars": 96,
+     "answer": "生成金属疲勞，但少注意力不佳。極值真空的機器和大量的維生素缺陷在短期內解体。這些貧窮人類的機器、大量的單細胞或大型動物，都是危機。缺陷不止這兩者都是危機。缺陷往往是致命危機。由於他們只能吃一個",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "长城有多长？",
+     "answer_chars": 96,
+     "answer": "长城西北25千米，南北最大宽度达170公里。连接长城以东，涵盖长江、淮河以東、皖桂、湘潭、湘黔、长株等省份。长江干流经境内，全长约4300公里。将整个长城納入长三角城市內的範圍。長城長3898",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是重力？",
+     "answer_chars": 96,
+     "answer": "重力是刚性最大的超星系团，密度大于海因子数量和速度。主序星系包括三颗恒星——离地球約10,000万光年。主序星形成时是黑洞，其旋转曲线不规則變化很小，可能直接向外微积加速的大质量物质组织。一旦",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "谁写了《红楼梦》？",
+     "answer_chars": 96,
+     "answer": "只是今天我们没有找到这个，而且写了很长的短文。”写这本小说的标准和收入都来得大，编集的价格也比它低。它也是一本书，叫做《红楼梦》。它是一本書。它于1928年出版。它是一本书，由多位编剧领导。它",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是疫苗？",
+     "answer_chars": 96,
+     "answer": "生成种子可以用两个模型分别来解释；可能是因果和计算机内部关系：释放解调集，能够推导“核心思想”。但生成途径可能会因果（如土壤）、易危（易腐）而变得复杂。此外，生成途径还能确定“多久”问题。\n可",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "声音在空气里传播得多快？",
+     "answer_chars": 96,
+     "answer": "声音在空中传播得少于102个。声音在空气里傳播速度快，产生声音冲击波。声音在空氣里传播速度快，產生声音。声音在空氣中传播速度慢，产生声音。声音在空气里传播速度緩。声音在空气中传播速率最小。声音",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是操作系统？",
+     "answer_chars": 96,
+     "answer": "操作系统是个开放源代码，通过向前推进，最后推导出可交錯臭的廢物複合體。操作系统提供了核心挑战，通過非負荷操控制系統來達成。操作系统擁有全世界最悠久的實例介紹網路。微調電子的大氣收益和風能時常可",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "珠穆朗玛峰有多高？",
+     "answer_chars": 96,
+     "answer": "珠穆朗玛峰始于1500年，历史上高達数百万次高温物产主要是来自云和火山活动的热腾腾。珠穆朗玛峰下，仍然是热带雨林、亚热带气旋的集中地。不過婆羅浮屠的流向，直接往東移動並向西北移動。珠穆朗瑪峰在",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是电流？",
+     "answer_chars": 96,
+     "answer": "输出是高速旋转，极端正交，但旋转比一般人优秀。极端正交时，输入会隨機变換到左边：或随机变换到右边：。\n也就是说，高频给定输出的情况。当然，若输入将过程调整为动态与协方差，也不需要计算新模型。如",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    }
+   ]
+  },
+  "sft_cont": {
+   "checkpoint": "/root/autodl-tmp/sft-lr15/sft-cont.pt",
+   "tokenizer": "char",
+   "block_size": 1024,
+   "panel": {
+    "n_items": 100,
+    "format_raw": 0.01,
+    "repeated_raw": 0.45,
+    "cloze_exact_raw": 0.0,
+    "cloze_prefix4_raw": 0.01,
+    "format_instruct": 0.01,
+    "repeated_instruct": 0.5,
+    "cloze_exact_instruct": 0.0,
+    "cloze_prefix4_instruct": 0.0,
+    "mc_n": 100,
+    "mc_acc": 0.77,
+    "mc_rank": 1.32,
+    "mc_mrr": 0.8716666666666667,
+    "val_bpb": 1.474897278623293
+   },
+   "decompose": {
+    "raw": {
+     "n": 100,
+     "format": 0.01,
+     "repeated": 0.45,
+     "punct_only": 0.0,
+     "format_clean": 0.01,
+     "format_and_repeated": 0.0,
+     "format_repeated_share": 0.0,
+     "format_punct_share": 0.0,
+     "mean_answer_chars": 23.21
+    },
+    "instruct": {
+     "n": 100,
+     "format": 0.01,
+     "repeated": 0.5,
+     "punct_only": 0.01,
+     "format_clean": 0.0,
+     "format_and_repeated": 0.01,
+     "format_repeated_share": 1.0,
+     "format_punct_share": 1.0,
+     "mean_answer_chars": 23.7
+    }
+   },
+   "selfcheck": {
+    "max_drift": 0.0,
+    "per_key": {
+     "format_raw": 0.0,
+     "repeated_raw": 0.0,
+     "format_instruct": 0.0,
+     "repeated_instruct": 0.0
+    }
+   },
+   "posttrain": {
+    "init": "e1e04d0216beee28.pt",
+    "stage": "sft",
+    "steps": 1801,
+    "n_pairs": 3202,
+    "final_loss": 3.071431815624237,
+    "wall_s": 164.5
+   },
+   "samples": [
+    {
+     "idx": 0,
+     "style": "raw",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "中华帝国结束\n蔡锷当初多次劝进袁君主立宪制，后来却又起兵討袁，袁才明白自己被蔡锷欺骗了。1915年12月云南起义爆发后，袁组织北洋军征伐滇军，互有勝負。與此同時，中華革命黨和日本帝国也趁機活動，日本早在1916年初就开始密切关注中国动向，袁政权并不符合日本在华利益，因此日本在背后以各种手段支持反袁势力。虽然部分官员及参政院奏请袁世凯早日登基，但随着战势的加剧，人心不稳，黔、蜀、粤等省相继宣布独立，冯国璋于1916年3月18日联合5名将军发密电致各省将军，就迅速取消帝制、惩办祸首、____袁世凯在内外交困之下，於1916年3月22日召秘书张一麟起草文告宣佈取消君主立宪国体，退回各省区推戴书，所有筹备事宜停止，中华帝国随之流产，张一麟忆述当时情形：",
+     "expected": "停战议和等征求各省将军同意。",
+     "generated": "“我们的国家，我们的国家，我们的国家，我们的国家",
+     "chars": 24,
+     "repeated": true,
+     "punct_only": false
+    },
+    {
+     "idx": 0,
+     "style": "instruct",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "请补全下面这句话。\n中华帝国结束\n蔡锷当初多次劝进袁君主立宪制，后来却又起兵討袁，袁才明白自己被蔡锷欺骗了。1915年12月云南起义爆发后，袁组织北洋军征伐滇军，互有勝負。與此同時，中華革命黨和日本帝国也趁機活動，日本早在1916年初就开始密切关注中国动向，袁政权并不符合日本在华利益，因此日本在背后以各种手段支持反袁势力。虽然部分官员及参政院奏请袁世凯早日登基，但随着战势的加剧，人心不稳，黔、蜀、粤等省相继宣布独立，冯国璋于1916年3月18日联合5名将军发密电致各省将军，就迅速取消帝制、惩办祸首、____袁世凯在内外交困之下，於1916年3月22日召秘书张一麟起草文告宣佈取消君主立宪国体，退回各省区推戴书，所有筹备事宜停止，中华帝国随之流产，张一麟忆述当时情形：\n答：",
+     "expected": "停战议和等征求各省将军同意。",
+     "generated": "“我们的国家，我们的国家，我们的国家，我们的国家",
+     "chars": 24,
+     "repeated": true,
+     "punct_only": false
+    },
+    {
+     "idx": 1,
+     "style": "raw",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "後來，池田教授的弟子小玉新太郎在1913年發現乾鰹魚片中含有另一種鮮味物質，____1957年，國中明發現香菇蘑菇中所含有的核苷酸GMP亦會產生鮮味的味道。國中最重要的發現之一是核苷酸和谷氨酸鹽之間的協同效應。當富含谷氨酸鹽的食物與含有核苷酸的成分結合時，所形成的味道強度均高於這些成分的總強度。",
+     "expected": "就是核苷酸IMP。",
+     "generated": "富含谷氨酸的成分通常含有核苷酸，但其成分通常較少",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 1,
+     "style": "instruct",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "请补全下面这句话。\n後來，池田教授的弟子小玉新太郎在1913年發現乾鰹魚片中含有另一種鮮味物質，____1957年，國中明發現香菇蘑菇中所含有的核苷酸GMP亦會產生鮮味的味道。國中最重要的發現之一是核苷酸和谷氨酸鹽之間的協同效應。當富含谷氨酸鹽的食物與含有核苷酸的成分結合時，所形成的味道強度均高於這些成分的總強度。\n答：",
+     "expected": "就是核苷酸IMP。",
+     "generated": "「核苷酸」一詞在日語中是指「核酸」，而「核酸」一",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 2,
+     "style": "raw",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "易感因素 \n婴幼儿中重型登革热更常见，和许多其它感染相比，登革热在相对营养良好的儿童中更常见，其它导致重型登革热的包括女性，____虽然每个血清型都能导致所有该病的临床表现，但病毒株（血清型）是一个危险因素。人们认为感染某一血清型后会对该型产生终身免疫，但对其它三型的保护免疫只有较短时间。如果曾经感染过血清型DENV-1的人又感染了DENV-2或DENV-3，或者之前感染过DENV-3的人又感染了DENV-2，发生重型感染的风险会增加。对于患有糖尿病和哮喘等慢性病的人群，登革熱具有生命威胁。",
+     "expected": "高的身高體重指數和病毒载量。",
+     "generated": "但对于感染人类，登革熱具有生命威胁的风险，但对于",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 2,
+     "style": "instruct",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "请补全下面这句话。\n易感因素 \n婴幼儿中重型登革热更常见，和许多其它感染相比，登革热在相对营养良好的儿童中更常见，其它导致重型登革热的包括女性，____虽然每个血清型都能导致所有该病的临床表现，但病毒株（血清型）是一个危险因素。人们认为感染某一血清型后会对该型产生终身免疫，但对其它三型的保护免疫只有较短时间。如果曾经感染过血清型DENV-1的人又感染了DENV-2或DENV-3，或者之前感染过DENV-3的人又感染了DENV-2，发生重型感染的风险会增加。对于患有糖尿病和哮喘等慢性病的人群，登革熱具有生命威胁。\n答：",
+     "expected": "高的身高體重指數和病毒载量。",
+     "generated": "对于某些人而言，这种状态是否应该在相对较短时间内",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 3,
+     "style": "raw",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "相關條目 \n V-3炮，史上炮身最大的炮\n____ 巴黎炮，史上射程最远的炮\n 卡爾臼炮，德国二战时可移动的臼炮\n 塞瓦斯托波爾圍城戰 (1941年—1942年)",
+     "expected": " 小大衛，史上口徑最大迫擊炮\n",
+     "generated": "，德国二战时可移动的碉堡\n 巴黎城市博物館，展览",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 3,
+     "style": "instruct",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "请补全下面这句话。\n相關條目 \n V-3炮，史上炮身最大的炮\n____ 巴黎炮，史上射程最远的炮\n 卡爾臼炮，德国二战时可移动的臼炮\n 塞瓦斯托波爾圍城戰 (1941年—1942年)\n答：",
+     "expected": " 小大衛，史上口徑最大迫擊炮\n",
+     "generated": "1941年12月28日，德国在巴黎签订了《凡尔赛",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 4,
+     "style": "raw",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "清代\n若以清綠營為例，軍階由高至低分別為提督、總兵、副將、參將、游擊、都司、____其中，游擊就在總兵（主管四至五營；約800至3000名士兵）轄下基層武官。與參將、都司、守備等武官一同統轄六百至兩百的營兵力。把總就是受其轄下，在清朝為正七品武官；統領汛（兵力從十數名到百名）兵制單位的武官職位。",
+     "expected": "守備、千總及把總。",
+     "generated": "\n\n總兵、副將、副將、游擊、都司、__其中，每營",
+     "chars": 22,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 4,
+     "style": "instruct",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "请补全下面这句话。\n清代\n若以清綠營為例，軍階由高至低分別為提督、總兵、副將、參將、游擊、都司、____其中，游擊就在總兵（主管四至五營；約800至3000名士兵）轄下基層武官。與參將、都司、守備等武官一同統轄六百至兩百的營兵力。把總就是受其轄下，在清朝為正七品武官；統領汛（兵力從十數名到百名）兵制單位的武官職位。\n答：",
+     "expected": "守備、千總及把總。",
+     "generated": "每營兵力分配一百至二十萬人，每營兵力分配一百至三",
+     "chars": 24,
+     "repeated": true,
+     "punct_only": false
+    },
+    {
+     "idx": 5,
+     "style": "raw",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "艾古特拿（Exedra；____最強的古代暗屬性戰士，是擁有八個頭的爆丸。\n特殊能力：暗靈巨目，終極石化",
+     "expected": "）\n配音：木下浩之（日本）\n",
+     "generated": "，能使人類的力量變成人。\n\n暗黑龍的力量：能量源",
+     "chars": 24,
+     "repeated": false,
+     "punct_only": false
+    },
+    {
+     "idx": 5,
+     "style": "instruct",
+     "seed": 20261005,
+     "params": "greedy",
+     "prompt": "请补全下面这句话。\n艾古特拿（Exedra；____最強的古代暗屬性戰士，是擁有八個頭的爆丸。\n特殊能力：暗靈巨目，終極石化\n答：",
+     "expected": "）\n配音：木下浩之（日本）\n",
+     "generated": "能量耗盡，能量耗竭，能量耗竭，能量耗竭，能量耗竭",
+     "chars": 24,
+     "repeated": true,
+     "punct_only": false
+    }
+   ],
+   "dialogue": [
+    {
+     "question": "什么是光合作用？",
+     "answer_chars": 96,
+     "answer": "若：若，则：若，则：若。若，则：若，则：若，则：若，则：若，则：若。这里，的不是什么？若，则，则，若，则：若，则：若，且，则：若，则：若，则：若，则：若，则：若，则：若，则：若，则：若，则：若",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "水的化学式是什么？",
+     "answer_chars": 96,
+     "answer": "若：水是什么？答：答：答，答：答：答，答：答：答，答：答，答：答，答：答，答：答，答：答，答，答，答：答，答：答，答，答：答，答，答：答，答，答：答，答，答，答：答，答，答，答，答，答，答：答",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "地球到太阳有多远？",
+     "answer_chars": 96,
+     "answer": "若只有一个月，那我才知道，如果有钱可以合法的话，可能会产生多久？（这是因为你们知道的核心问题）。但第三章《回到未来时》里，回到未来。（不知道什么都是10875）：（我要学习）需学过正确的理论，",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是质数？",
+     "answer_chars": 96,
+     "answer": "若：若，则：若，则：若。若：若，则：若，则：若：若，则：若：若，则：若：若：若：若：若：若，则：若：若：若：若：若：若：若，则：若：若：若：若：若：若，则：若：若：若：若：若：若：若：若：若：",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "牛顿第二定律说的是什么？",
+     "answer_chars": 96,
+     "answer": "牛顿第二定律是一个注意力，而牛顿第三定律则是没有物理性能的证明。即使这个观点不仅仅仅仅是一种内在哲学上的标准状态，更是某种理论解释。一般认为牛顿第二定律存在于人类社会中。最大化是过剩问题。一些",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是DNA？",
+     "answer_chars": 96,
+     "answer": "若：若：若：若，则注意力指数：一个可能的解释器将在这里产生微观冲击。这种方式不仅仅仅仅是一套命题，也是真实验证的因果之一。因此，若注意力指数估计将被测量成直角坐标系。但是，注意力常比其他理论假",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "中国最长的河流是哪一条？",
+     "answer_chars": 96,
+     "answer": "若：中国河北省，我们都要在河南一带研究河流的水源。这些措施使你们感到惊讶——“……我们都会认为，河北是黄土高原，因此是黄土平原。”关键策略是什么？（1987年）：你们必须的是，黄土高原，我们可",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是通货膨胀？",
+     "answer_chars": 96,
+     "answer": "若：当时我们知道，什么要为什么要为什么？而且没有任何额外费用？但是当时的行业不仅要提供一个过亿的就好。因此，若要确保给某些人，会是不准备的。那么，如果回答记录时刻在我们身上，需收敛这笔钱。如果",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "光速大约是多少？",
+     "answer_chars": 96,
+     "answer": "若：若，我们知道我们这个问题的话，可能是因为没有物理。”\n Lord Benton提出的\"弱小暗杀机\"（Space Wire）一词在论文中主要用于检测样本的动量与质量。但没有发现过实验证据。他",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是二进制？",
+     "answer_chars": 96,
+     "answer": "若：若，则：若，则：若。若，则：若，则：若，则：若，则：若，则：若。若，则：若：若，则：若。若，则：若。若，则：若，则：若，则：若。若，则：若，则：若，则：若，且：若，则：若，则：若，则：若，",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "人体最大的器官是什么？",
+     "answer_chars": 96,
+     "answer": "若：若，我们知道我们这个指标：“如果你知晓它和人类的话，那么你们还不是真正的、所以还不是真正的、就没有真正的、所以没有真正的、因为缺乏思想。”我们说，我们的评价应该是一场没有目标的交叉学习。他",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是勾股定理？",
+     "answer_chars": 96,
+     "answer": "若：若，则：若，则：若。若，则：若，则：若，则：若，则：若，则：若。若，则：若：若，则：若。若，则：若。若，则：若，且，则：若，则：若，则：若，则：若，则：若，则：若，则：若，则：若，则：若，",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "太阳系有几颗行星？",
+     "answer_chars": 96,
+     "answer": "太阳系有2个行星，但都在2.1天内。因此，它们将相互掩盖，像是光度、波动方向、电磁辐射等行星命名为「」。太阳系形状不规则地回归为三段论不同的恒星和行星，这里没有三颗卫星。没有发现过这些恒星，它",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是抗生素？",
+     "answer_chars": 96,
+     "answer": "生命力是什么？但我们都要为什么有钱可编？而且没钱，但我能做到你们的收入。我的学说是“你们的文本”，不是真正把握在金融服务上的，因为我们不知道什么是真正的存储技术。你们必须的，需要不同类型的机构",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "一年有多少天？",
+     "answer_chars": 96,
+     "answer": "若只有一天，你要找到这个世界。」其實，就是他和大家熟半时间、你们的东西。《冰川都市报》是她的名字，第43期是“大家”！写给丈夫的。我们不知道什么时候，回答记起时刻：“……没有时刻过？”\n我一定",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是人工智能？",
+     "answer_chars": 96,
+     "answer": "只是，人工智能，我才知道你是「」。可是，人类和自然环境是唯一的实现。这个观点不仅仅仅仅是一种内在理解和评估方法，更是“心灵的意义是神经思想”。而且，人类存在的时间越长，对没有需要过正确的理解，",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "长城有多长？",
+     "answer_chars": 96,
+     "answer": "若：若，则：若，则：若。若，则：若，则：若；若，则：若，则：若，则：若，则：若：若，则：若。若，则：若。若，则：若，则：若，则：若。若不，则：若，则：若，则：若，则：若，则：若，则：若，则：若",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是重力？",
+     "answer_chars": 96,
+     "answer": "若：重力场，是重力场？要为什么有钱可以合理的？”相反，这个问题在于解释不同的轨道上的重力波动，而其量子尺度可能会因时间而异。对此，关键思想“质量论（1）”却没有定论。但是，对于多个实验模型提出",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "谁写了《红楼梦》？",
+     "answer_chars": 96,
+     "answer": "只是，你写了这笔录。这笔签名「一家三口都给他和大相径庭的人脸」，即便这笔签名也都是“你是我的名字，不是你的名字”、“是你的名字，是我的名字，是我的名字，你却没有别的办法。」」由于那个问题，一定",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是疫苗？",
+     "answer_chars": 96,
+     "answer": "若：西湖竹筒是怎么回事？你们的火锅烧肉！你怎么回答？」他说：「在那边吃了不好的吃饭，你是一位名叫“豆油酥豆腐店”的新加坡土生土长）。一个小男孩就说过，回答记起时刻点亮的东西，站着那个问题。」他",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "声音在空气里传播得多快？",
+     "answer_chars": 96,
+     "answer": "若：若，我们知道我们这个指标：“如果你知道他和你相信，我们将在实验室里传授的技术。”你是一位站在低空边缘的外科医生。我写了回答道“关键不是什么？”（1987年）：你又是一名站在空气之下的外科医",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是操作系统？",
+     "answer_chars": 96,
+     "answer": "只是，有什么？但我们都要为操作系统做编码。如果计算机系统处理这个问题的话，你会知道怎样是真的，还是真的。这是真的、没有真的，还是真的。不知道什么是真的，你却知道怎么是真的。”由于过度关系和内核",
+     "repeated": true,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "珠穆朗玛峰有多高？",
+     "answer_chars": 96,
+     "answer": "若：若，我们用一块金字塔，那么金钱就是合金；若，写出两个象征的光环。这种方法不仅要提升了生命力，还要带动音乐演奏才能发挥远超越情感。但不断加强音调的音调，却让人联想起一场最大的创造性音乐交响乐",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    },
+    {
+     "question": "什么是电流？",
+     "answer_chars": 96,
+     "answer": "若：若，则电流，是电磁辐射。」“如果，如果，则电荷与氢原子间的距离也为零。”“电流的核心是电磁力，电动力学是电动力学问题的回答。若，则不知道此过程的一阶成分，应该在物理学上显得有效率。”这一贡",
+     "repeated": false,
+     "punct_only": false,
+     "n_tokens": 96
+    }
+   ]
+  }
+ },
+ "demo_audit": {
+  "shingle_n": 12,
+  "n_questions": 24,
+  "questions_shorter_than_n": 21,
+  "train_shingles": 5794048,
+  "overlap": 0,
+  "examples": []
+ },
+ "dialogue_stats": {
+  "base": {
+   "n": 24,
+   "mean_chars": 95.8,
+   "repeated": 0.4167,
+   "punct_only": 0.0,
+   "echoes_question": 0.0417
+  },
+  "sft_bulk_A": {
+   "n": 24,
+   "mean_chars": 96.0,
+   "repeated": 0.1667,
+   "punct_only": 0.0,
+   "echoes_question": 0.0833
+  },
+  "sft_A15": {
+   "n": 24,
+   "mean_chars": 96.0,
+   "repeated": 0.3333,
+   "punct_only": 0.0,
+   "echoes_question": 0.2083
+  },
+  "sft_cont": {
+   "n": 24,
+   "mean_chars": 96.0,
+   "repeated": 0.4583,
+   "punct_only": 0.0,
+   "echoes_question": 0.0833
+  }
+ }
+}

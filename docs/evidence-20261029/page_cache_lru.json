@@ -1,0 +1,67 @@
+{
+  "date": "2026-10-29",
+  "topic": "本机对话页推理提速：KV cache 透传 + LRU 多槽缓存 + 后台预热",
+  "root_causes": [
+    "页面适配器 _Flat500 把 past 丢掉（return self._m(x), None）⇒ 每步重算整段，O(T²)",
+    "桌面快捷方式指向归档副本 D:\\my_projects\\_dsh_gpu\\webchat.py（3364 行 / 10-28 11:04），仓库内 ops/chat/webchat.py 的所有修复从未生效",
+    "单槽 _CACHE：每换一次臂都要冷载 1.9 GB 权重（12–16 s）",
+    "torch 线程数默认一半核心（8），实测 12 线程最快"
+  ],
+  "fixes": [
+    "ops/chat/webchat.py + research/pretrain500.py: wrap_cached(model) 透传 past/use_cache",
+    "_CACHE 改 OrderedDict LRU，WEBCHAT_KEEP 默认 3",
+    "线程默认 (_NCPU*3)//4 = 12（WEBCHAT_THREADS 可覆盖）",
+    "main() 里后台线程预热 ARM_DEFAULT",
+    "ops/serve/start_webchat.ps1 指向仓库内 ops/chat/webchat.py（归档副本只保留作对照）",
+    "把归档副本独有的 2 个臂（xlv16 / xlv17）与 _PATH_FIX 表并入仓库版，臂数 89 → 91"
+  ],
+  "measured": {
+    "device": "i7-1260P / 16 逻辑核 / 39.7 GB RAM / torch 2.11.0+cpu",
+    "per_token_before_after": {
+      "M500L_S16": [
+        300.4,
+        145.8
+      ],
+      "N336S6": [
+        291.9,
+        133.1
+      ],
+      "note": "前一组来自 ops/eval/_kv_page_bench.py（同进程 A/B，逐 token 相同）"
+    },
+    "page_wall": {
+      "默认臂 r22L（预热）": {
+        "wall_s": 1.23,
+        "decode_s": 1.03,
+        "tokens": 9
+      },
+      "M500L_S16 冷载": {
+        "wall_s": 17.85,
+        "decode_s": 2.89,
+        "tokens": 22
+      },
+      "M500L_S16 命中缓存": {
+        "wall_s": 2.97,
+        "decode_s": 2.97,
+        "tokens": 22
+      },
+      "默认臂命中缓存": {
+        "wall_s": 1.04,
+        "decode_s": 1.02,
+        "tokens": 9
+      }
+    },
+    "rss_after_prewarm_mb": 2261,
+    "arms": 91,
+    "ms_per_token": {
+      "r22L": 113.3,
+      "M500L_S16": 131.4
+    }
+  },
+  "rejected": {
+    "bf16 autocast": "220.9 ms/token，比 fp32 还慢",
+    "int8 动态量化": "151.0 ms/token 无收益且有损",
+    "权重整体转 bf16": "137.3 ms/token（省 17%）但 64 步里 32 步输出变了 ⇒ 不改默认",
+    "flush_denormal": "收益 ≤5%"
+  },
+  "server": "http://127.0.0.1:8765/"
+}

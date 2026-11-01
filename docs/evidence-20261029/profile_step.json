@@ -1,0 +1,21 @@
+{
+ "world": 1,
+ "micro": 8,
+ "accum": 2,
+ "seq": 2048,
+ "steps": 80,
+ "tok_per_step": 32768,
+ "ms": {
+  "dataload": 0.3,
+  "fwd_bwd": 1407.8,
+  "opt_step": 330.7,
+  "total": 1738.8
+ },
+ "pct": {
+  "dataload": 0.0,
+  "fwd_bwd": 81.0,
+  "opt_step": 19.0
+ },
+ "tok_per_s": 18844.8,
+ "note": "allreduce 已由 no_sync 去掉前 accum-1 次；剩余 allreduce 含在 fwd_bwd 里，需对比 --no-sync-off 才能分离"
+}

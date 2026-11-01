@@ -1,0 +1,62 @@
+name: CI
+
+# 开发机是 Windows，训练机是 Linux（A800）。两边都跑：
+# 只跑一边的话，另一边的路径 / 编码 / 换行差异要等到上机付了钱才暴露。
+#
+# ⚠️ 状态：本文件写于 GitHub 推送被阻塞期间（账号是 Google 登录，10.13 前推不上去），
+#    因此**尚未在真实 runner 上跑过**。第一次 push 后请确认两个 matrix 都真的绿了，
+#    再把它当成把关。已能本地复现的部分是 `--check` 与 `pytest` 两条命令。
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+# 同一个分支连续推送时取消前一次 —— 省 runner 时间，也避免「旧提交的结果」误导。
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # 本仓库的注释、文档、测试断言、失败信息里全是中文。Windows runner 的控制台
+  # 代码页不是 UTF-8，不设这两个会让**失败信息本身**变成乱码 —— 而排查时
+  # 最需要看清的就是它。（开发机上已经因此误判过一次「文件被写坏」。）
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: "utf-8"
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / py${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest #   训练机的环境：这里绿了才说明 A800 上能跑
+            python: "3.12"
+          - os: windows-latest #  开发机的环境（本机实测 Python 3.14.4）
+            python: "3.14"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      # 先装 CPU 版 torch：CI 不训练，没理由下载约 2.5 GB 的 CUDA wheel。
+      # 必须用显式 index-url —— requirements.txt 里的 `torch>=2.0` 在 Linux 上
+      # 会解析到 CUDA 版。
+      - name: 安装 CPU 版 torch
+        run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: 安装其余依赖
+        run: python -m pip install -r requirements.txt
+
+      # 这一步单独拎出来、放在测试之前：它是本仓库最要紧的 CI 职责。
+      # 文档里的成本表由 research/sweeps/*.yaml 生成，配置改了而文档没跟上
+      # 就是「论文里的数字与实际要跑的东西不一致」。让它先失败、且报错直白。
+      - name: 配置与文档是否漂移（成本表）
+        run: python -m research.budget --check
+
+      - name: 测试
+        run: python -m pytest tests/ -q

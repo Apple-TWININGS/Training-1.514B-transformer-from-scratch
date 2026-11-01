@@ -1,0 +1,216 @@
+{
+ "per_industry": [
+  {
+   "industry": "subject_education_education",
+   "zh_files": 82,
+   "zh_bytes": 69384802586,
+   "en_files": 269,
+   "en_bytes": 141191664018
+  },
+  {
+   "industry": "medicine_health_psychology_traditional_chinese_medicine",
+   "zh_files": 58,
+   "zh_bytes": 48646362476,
+   "en_files": 249,
+   "en_bytes": 112359349600
+  },
+  {
+   "industry": "law_judiciary",
+   "zh_files": 59,
+   "zh_bytes": 41198642589,
+   "en_files": 172,
+   "en_bytes": 94049248248
+  },
+  {
+   "industry": "finance_economics",
+   "zh_files": 51,
+   "zh_bytes": 40847675194,
+   "en_files": 95,
+   "en_bytes": 49571550735
+  },
+  {
+   "industry": "current_affairs_government_administration",
+   "zh_files": 47,
+   "zh_bytes": 38942444910,
+   "en_files": 233,
+   "en_bytes": 128902302994
+  },
+  {
+   "industry": "computer_communication",
+   "zh_files": 42,
+   "zh_bytes": 33665386366,
+   "en_files": 113,
+   "en_bytes": 59124393698
+  },
+  {
+   "industry": "real_estate_construction",
+   "zh_files": 40,
+   "zh_bytes": 32840367631,
+   "en_files": 56,
+   "en_bytes": 30559260423
+  },
+  {
+   "industry": "film_entertainment",
+   "zh_files": 38,
+   "zh_bytes": 32330114686,
+   "en_files": 181,
+   "en_bytes": 104769092316
+  },
+  {
+   "industry": "literature_emotion",
+   "zh_files": 31,
+   "zh_bytes": 27930338661,
+   "en_files": 81,
+   "en_bytes": 43554820133
+  },
+  {
+   "industry": "agriculture_forestry_animal_husbandry_fishery",
+   "zh_files": 33,
+   "zh_bytes": 27751838409,
+   "en_files": 83,
+   "en_bytes": 41490278901
+  },
+  {
+   "industry": "other_manufacturing",
+   "zh_files": 26,
+   "zh_bytes": 20498723785,
+   "en_files": 18,
+   "en_bytes": 8516076596
+  },
+  {
+   "industry": "tourism_geography",
+   "zh_files": 23,
+   "zh_bytes": 19135951204,
+   "en_files": 45,
+   "en_bytes": 23570506856
+  },
+  {
+   "industry": "sports",
+   "zh_files": 25,
+   "zh_bytes": 18912690427,
+   "en_files": 251,
+   "en_bytes": 143764092183
+  },
+  {
+   "industry": "electric_power_energy",
+   "zh_files": 19,
+   "zh_bytes": 15002087164,
+   "en_files": 51,
+   "en_bytes": 25552956863
+  },
+  {
+   "industry": "automobile",
+   "zh_files": 17,
+   "zh_bytes": 13500266980,
+   "en_files": 20,
+   "en_bytes": 10551591468
+  },
+  {
+   "industry": "petrochemical",
+   "zh_files": 17,
+   "zh_bytes": 13107659938,
+   "en_files": 24,
+   "en_bytes": 11582435670
+  },
+  {
+   "industry": "technology_scientific_research",
+   "zh_files": 16,
+   "zh_bytes": 12321453092,
+   "en_files": 96,
+   "en_bytes": 45919815216
+  },
+  {
+   "industry": "transportation",
+   "zh_files": 14,
+   "zh_bytes": 10554630275,
+   "en_files": 29,
+   "en_bytes": 14591449447
+  },
+  {
+   "industry": "accommodation_catering_hotel",
+   "zh_files": 12,
+   "zh_bytes": 8398752110,
+   "en_files": 19,
+   "en_bytes": 9867008132
+  },
+  {
+   "industry": "game",
+   "zh_files": 11,
+   "zh_bytes": 8105995748,
+   "en_files": 29,
+   "en_bytes": 15186857525
+  },
+  {
+   "industry": "biomedicine",
+   "zh_files": 10,
+   "zh_bytes": 7269158500,
+   "en_files": 68,
+   "en_bytes": 27187750582
+  },
+  {
+   "industry": "water_resources_ocean",
+   "zh_files": 7,
+   "zh_bytes": 4474982561,
+   "en_files": 17,
+   "en_bytes": 7767376556
+  },
+  {
+   "industry": "aerospace",
+   "zh_files": 6,
+   "zh_bytes": 4259063916,
+   "en_files": 38,
+   "en_bytes": 19723816382
+  },
+  {
+   "industry": "news_media",
+   "zh_files": 4,
+   "zh_bytes": 2567022487,
+   "en_files": 54,
+   "en_bytes": 30264749114
+  },
+  {
+   "industry": "mining",
+   "zh_files": 4,
+   "zh_bytes": 2329631027,
+   "en_files": 8,
+   "en_bytes": 3090640182
+  },
+  {
+   "industry": "artificial_intelligence_machine_learning",
+   "zh_files": 4,
+   "zh_bytes": 1411152958,
+   "en_files": 6,
+   "en_bytes": 2186398520
+  },
+  {
+   "industry": "fire_safety_food_safety",
+   "zh_files": 4,
+   "zh_bytes": 1086324078,
+   "en_files": 4,
+   "en_bytes": 1461826381
+  },
+  {
+   "industry": "computer_programming_code",
+   "zh_files": 3,
+   "zh_bytes": 739813379,
+   "en_files": 12,
+   "en_bytes": 5001760185
+  },
+  {
+   "industry": "mathematics_statistics",
+   "zh_files": 3,
+   "zh_bytes": 370339890,
+   "en_files": 170,
+   "en_bytes": 74862951888
+  },
+  {
+   "industry": "other_information_services_information_security",
+   "zh_files": 3,
+   "zh_bytes": 348642636,
+   "en_files": 3,
+   "en_bytes": 652698137
+  }
+ ],
+ "zh_bytes": 557932315663,
+ "en_bytes": 1286874718949
+}

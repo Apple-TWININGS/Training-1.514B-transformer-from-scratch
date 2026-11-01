@@ -1,0 +1,30 @@
+{
+ "params": 225,
+ "params_b": 1.032,
+ "rel_err_pct": 1.6547,
+ "per_param_ms": 319.1,
+ "batched_ms": 275.9,
+ "speedup": 1.16,
+ "chunks": [
+  {
+   "chunk": null,
+   "ms": 319.1
+  },
+  {
+   "chunk": 4,
+   "ms": 288.0
+  },
+  {
+   "chunk": 8,
+   "ms": 281.0
+  },
+  {
+   "chunk": 16,
+   "ms": 276.9
+  },
+  {
+   "chunk": 32,
+   "ms": 278.6
+  }
+ ]
+}

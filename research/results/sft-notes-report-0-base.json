@@ -1,0 +1,20 @@
+{
+ "init": "e1e04d0216beee28.pt",
+ "stage": "eval",
+ "panel": {
+  "n_items": 100,
+  "format_raw": 0.01,
+  "repeated_raw": 0.5,
+  "cloze_exact_raw": 0.0,
+  "cloze_prefix4_raw": 0.03,
+  "format_instruct": 0.01,
+  "repeated_instruct": 0.47,
+  "cloze_exact_instruct": 0.0,
+  "cloze_prefix4_instruct": 0.01,
+  "mc_n": 100,
+  "mc_acc": 0.79,
+  "mc_rank": 1.31,
+  "mc_mrr": 0.8808333333333332,
+  "val_bpb": 1.409889962552841
+ }
+}

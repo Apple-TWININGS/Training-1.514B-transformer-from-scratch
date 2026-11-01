@@ -1,0 +1,912 @@
+[
+ {
+  "dir": "Training-a-transformer-from-scratch",
+  "code_mb": 3.4331,
+  "doc_mb": 12718.092447,
+  "data_mb": 10687.832058,
+  "weight_mb": 2658.842886,
+  "code_files": 332,
+  "doc_files": 410,
+  "data_files": 495
+ },
+ {
+  "dir": "Laniakea-HMMP",
+  "code_mb": 1.01219,
+  "doc_mb": 2.320843,
+  "data_mb": 6420.493062,
+  "weight_mb": 11.178914,
+  "code_files": 150,
+  "doc_files": 58,
+  "data_files": 510
+ },
+ {
+  "dir": "研究主力",
+  "code_mb": 0.435069,
+  "doc_mb": 1.052871,
+  "data_mb": 721.424126,
+  "weight_mb": 0.0,
+  "code_files": 62,
+  "doc_files": 28,
+  "data_files": 5551
+ },
+ {
+  "dir": "SMAVE",
+  "code_mb": 0.850535,
+  "doc_mb": 2.859238,
+  "data_mb": 703.796188,
+  "weight_mb": 0.0,
+  "code_files": 74,
+  "doc_files": 43,
+  "data_files": 393
+ },
+ {
+  "dir": "异构图学习框架",
+  "code_mb": 0.461576,
+  "doc_mb": 37.362691,
+  "data_mb": 600.130986,
+  "weight_mb": 85.8064,
+  "code_files": 53,
+  "doc_files": 21,
+  "data_files": 235
+ },
+ {
+  "dir": "_dsh_gpu",
+  "code_mb": 5.25148,
+  "doc_mb": 203.082565,
+  "data_mb": 225.370346,
+  "weight_mb": 441.730305,
+  "code_files": 965,
+  "doc_files": 756,
+  "data_files": 1088
+ },
+ {
+  "dir": "_gev",
+  "code_mb": 0.171366,
+  "doc_mb": 0.042296,
+  "data_mb": 226.176416,
+  "weight_mb": 0.0,
+  "code_files": 70,
+  "doc_files": 15,
+  "data_files": 54
+ },
+ {
+  "dir": "_sft250m",
+  "code_mb": 0.0,
+  "doc_mb": 3.414964,
+  "data_mb": 100.564054,
+  "weight_mb": 82407.105974,
+  "code_files": 0,
+  "doc_files": 2,
+  "data_files": 58
+ },
+ {
+  "dir": "_k12_work",
+  "code_mb": 0.039039,
+  "doc_mb": 9.713159,
+  "data_mb": 57.47049,
+  "weight_mb": 0.0,
+  "code_files": 12,
+  "doc_files": 1,
+  "data_files": 21
+ },
+ {
+  "dir": "光芯片",
+  "code_mb": 0.816227,
+  "doc_mb": 35.394547,
+  "data_mb": 19.762142,
+  "weight_mb": 4912.864048,
+  "code_files": 79,
+  "doc_files": 19,
+  "data_files": 46
+ },
+ {
+  "dir": "HTML",
+  "code_mb": 0.124553,
+  "doc_mb": 41.973789,
+  "data_mb": 0.000396,
+  "weight_mb": 0.0,
+  "code_files": 20,
+  "doc_files": 187,
+  "data_files": 1
+ },
+ {
+  "dir": "千节点Raft架构方案",
+  "code_mb": 1.21422,
+  "doc_mb": 31.578693,
+  "data_mb": 0.433562,
+  "weight_mb": 0.0,
+  "code_files": 92,
+  "doc_files": 53,
+  "data_files": 94
+ },
+ {
+  "dir": "_refmodels",
+  "code_mb": 0.0,
+  "doc_mb": 2.69176,
+  "data_mb": 29.299586,
+  "weight_mb": 7042.178984,
+  "code_files": 0,
+  "doc_files": 11,
+  "data_files": 26
+ },
+ {
+  "dir": "_wt_sftbulk_mc",
+  "code_mb": 2.037536,
+  "doc_mb": 1.587742,
+  "data_mb": 23.825941,
+  "weight_mb": 0.0,
+  "code_files": 149,
+  "doc_files": 51,
+  "data_files": 93
+ },
+ {
+  "dir": "LoRA领域大模型微调与对齐",
+  "code_mb": 0.328313,
+  "doc_mb": 0.089208,
+  "data_mb": 19.208752,
+  "weight_mb": 0.0,
+  "code_files": 53,
+  "doc_files": 10,
+  "data_files": 79
+ },
+ {
+  "dir": "long_output_inference",
+  "code_mb": 0.323169,
+  "doc_mb": 12.491761,
+  "data_mb": 0.21977,
+  "weight_mb": 0.0,
+  "code_files": 71,
+  "doc_files": 19,
+  "data_files": 30
+ },
+ {
+  "dir": "camel",
+  "code_mb": 10.151678,
+  "doc_mb": 1.8943,
+  "data_mb": 0.367591,
+  "weight_mb": 0.0,
+  "code_files": 1136,
+  "doc_files": 221,
+  "data_files": 28
+ },
+ {
+  "dir": "_local_models",
+  "code_mb": 0.0,
+  "doc_mb": 1.671839,
+  "data_mb": 9.816684,
+  "weight_mb": 2335.843887,
+  "code_files": 0,
+  "doc_files": 1,
+  "data_files": 5
+ },
+ {
+  "dir": "EMPR",
+  "code_mb": 0.219646,
+  "doc_mb": 0.068979,
+  "data_mb": 11.174104,
+  "weight_mb": 0.0,
+  "code_files": 26,
+  "doc_files": 17,
+  "data_files": 55
+ },
+ {
+  "dir": "_artcheck",
+  "code_mb": 0.0,
+  "doc_mb": 10.849601,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 16,
+  "data_files": 0
+ },
+ {
+  "dir": "Project of ChenShen",
+  "code_mb": 0.464632,
+  "doc_mb": 8.526211,
+  "data_mb": 0.098395,
+  "weight_mb": 8.45915,
+  "code_files": 95,
+  "doc_files": 67,
+  "data_files": 4
+ },
+ {
+  "dir": "POMPD",
+  "code_mb": 0.0,
+  "doc_mb": 5.83164,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 3,
+  "data_files": 0
+ },
+ {
+  "dir": "TAG",
+  "code_mb": 0.540068,
+  "doc_mb": 0.672856,
+  "data_mb": 4.457557,
+  "weight_mb": 0.0,
+  "code_files": 86,
+  "doc_files": 23,
+  "data_files": 98
+ },
+ {
+  "dir": "量化",
+  "code_mb": 0.074035,
+  "doc_mb": 4.532229,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 3,
+  "doc_files": 8,
+  "data_files": 0
+ },
+ {
+  "dir": "_eos_evidence",
+  "code_mb": 0.034374,
+  "doc_mb": 0.008959,
+  "data_mb": 4.413617,
+  "weight_mb": 1325.187681,
+  "code_files": 9,
+  "doc_files": 1,
+  "data_files": 11
+ },
+ {
+  "dir": "IOS AGENT",
+  "code_mb": 0.287795,
+  "doc_mb": 0.027308,
+  "data_mb": 3.983949,
+  "weight_mb": 0.0,
+  "code_files": 33,
+  "doc_files": 3,
+  "data_files": 1
+ },
+ {
+  "dir": "_stories",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 4.129026,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 11
+ },
+ {
+  "dir": "大模型工伤",
+  "code_mb": 0.512139,
+  "doc_mb": 0.314121,
+  "data_mb": 2.992657,
+  "weight_mb": 0.0,
+  "code_files": 83,
+  "doc_files": 18,
+  "data_files": 201
+ },
+ {
+  "dir": "陈深的世界",
+  "code_mb": 0.003708,
+  "doc_mb": 3.782758,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 1,
+  "doc_files": 11,
+  "data_files": 0
+ },
+ {
+  "dir": "代码资产",
+  "code_mb": 0.843395,
+  "doc_mb": 2.715974,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 227,
+  "doc_files": 28,
+  "data_files": 0
+ },
+ {
+  "dir": "carbon-aware-serving",
+  "code_mb": 1.601425,
+  "doc_mb": 0.376017,
+  "data_mb": 1.516205,
+  "weight_mb": 0.0,
+  "code_files": 151,
+  "doc_files": 10,
+  "data_files": 136
+ },
+ {
+  "dir": "_backup_carbon-aware-serving_2026-09-18",
+  "code_mb": 1.573749,
+  "doc_mb": 0.321548,
+  "data_mb": 1.504372,
+  "weight_mb": 0.0,
+  "code_files": 150,
+  "doc_files": 11,
+  "data_files": 135
+ },
+ {
+  "dir": "_backup_carbon-aware-serving_2026-09-17",
+  "code_mb": 1.378691,
+  "doc_mb": 0.224458,
+  "data_mb": 1.400604,
+  "weight_mb": 0.0,
+  "code_files": 135,
+  "doc_files": 10,
+  "data_files": 133
+ },
+ {
+  "dir": "DSA+HMMP",
+  "code_mb": 1.429746,
+  "doc_mb": 1.468128,
+  "data_mb": 0.032692,
+  "weight_mb": 0.0,
+  "code_files": 241,
+  "doc_files": 102,
+  "data_files": 11
+ },
+ {
+  "dir": "计算机组成与分布式系统",
+  "code_mb": 0.0,
+  "doc_mb": 2.417307,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 19,
+  "data_files": 0
+ },
+ {
+  "dir": "lumyn_v14",
+  "code_mb": 0.599748,
+  "doc_mb": 0.591624,
+  "data_mb": 1.150494,
+  "weight_mb": 0.0,
+  "code_files": 108,
+  "doc_files": 15,
+  "data_files": 13
+ },
+ {
+  "dir": "排序算法与工程",
+  "code_mb": 0.0,
+  "doc_mb": 2.284256,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 1,
+  "data_files": 0
+ },
+ {
+  "dir": "Professional Agent",
+  "code_mb": 0.930404,
+  "doc_mb": 0.593752,
+  "data_mb": 0.6076,
+  "weight_mb": 0.0,
+  "code_files": 66,
+  "doc_files": 51,
+  "data_files": 74
+ },
+ {
+  "dir": "具身智能",
+  "code_mb": 0.828484,
+  "doc_mb": 0.785816,
+  "data_mb": 0.000775,
+  "weight_mb": 0.0,
+  "code_files": 100,
+  "doc_files": 49,
+  "data_files": 2
+ },
+ {
+  "dir": "CGA",
+  "code_mb": 0.424112,
+  "doc_mb": 0.568183,
+  "data_mb": 0.282766,
+  "weight_mb": 1737.931858,
+  "code_files": 49,
+  "doc_files": 13,
+  "data_files": 10
+ },
+ {
+  "dir": "GPU-System-standalone-src",
+  "code_mb": 0.260358,
+  "doc_mb": 0.917685,
+  "data_mb": 0.040015,
+  "weight_mb": 0.0,
+  "code_files": 40,
+  "doc_files": 12,
+  "data_files": 23
+ },
+ {
+  "dir": "_readme_audit",
+  "code_mb": 0.038132,
+  "doc_mb": 1.119435,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 7,
+  "doc_files": 63,
+  "data_files": 0
+ },
+ {
+  "dir": "GEV-SASA",
+  "code_mb": 0.546208,
+  "doc_mb": 0.134537,
+  "data_mb": 0.428129,
+  "weight_mb": 0.0,
+  "code_files": 62,
+  "doc_files": 10,
+  "data_files": 37
+ },
+ {
+  "dir": "_回收_陈深的世界_20260925",
+  "code_mb": 0.0,
+  "doc_mb": 0.927787,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 3,
+  "data_files": 0
+ },
+ {
+  "dir": "_OSS Guard",
+  "code_mb": 0.083178,
+  "doc_mb": 0.805473,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 26,
+  "doc_files": 11,
+  "data_files": 0
+ },
+ {
+  "dir": "LaniakeaMind_EF_final",
+  "code_mb": 0.510743,
+  "doc_mb": 0.082955,
+  "data_mb": 0.009241,
+  "weight_mb": 0.0,
+  "code_files": 65,
+  "doc_files": 9,
+  "data_files": 3
+ },
+ {
+  "dir": "Comic Video Diffusion",
+  "code_mb": 0.43957,
+  "doc_mb": 0.079821,
+  "data_mb": 0.024811,
+  "weight_mb": 0.0,
+  "code_files": 34,
+  "doc_files": 16,
+  "data_files": 3
+ },
+ {
+  "dir": "_lesson9",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 0.537148,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 4
+ },
+ {
+  "dir": "HCG-Hierarchical-Context-Gating",
+  "code_mb": 0.330272,
+  "doc_mb": 0.148523,
+  "data_mb": 0.013184,
+  "weight_mb": 0.0,
+  "code_files": 45,
+  "doc_files": 9,
+  "data_files": 28
+ },
+ {
+  "dir": "分子动力学 (MD) + 图神经网络 (GNN) + 强化学习 (RL)",
+  "code_mb": 0.159206,
+  "doc_mb": 0.036531,
+  "data_mb": 0.28795,
+  "weight_mb": 0.093953,
+  "code_files": 32,
+  "doc_files": 5,
+  "data_files": 14
+ },
+ {
+  "dir": "_lesson3",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 0.470714,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 7
+ },
+ {
+  "dir": "_merge250",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 0.455769,
+  "weight_mb": 5735.662705,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 2
+ },
+ {
+  "dir": "Ising-Decoding",
+  "code_mb": 0.151381,
+  "doc_mb": 0.053929,
+  "data_mb": 0.237971,
+  "weight_mb": 0.0,
+  "code_files": 24,
+  "doc_files": 8,
+  "data_files": 7
+ },
+ {
+  "dir": "_tool",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 0.421065,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 2
+ },
+ {
+  "dir": "_recipe5",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 0.402632,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 5
+ },
+ {
+  "dir": "QUANT",
+  "code_mb": 0.250657,
+  "doc_mb": 0.093225,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 42,
+  "doc_files": 5,
+  "data_files": 0
+ },
+ {
+  "dir": "_box_pull_45932",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 0.323241,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 127
+ },
+ {
+  "dir": "_merge_screen",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 0.306444,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 8
+ },
+ {
+  "dir": "鲸鱼娘Q版",
+  "code_mb": 0.035344,
+  "doc_mb": 0.21862,
+  "data_mb": 0.052194,
+  "weight_mb": 0.0,
+  "code_files": 3,
+  "doc_files": 23,
+  "data_files": 5
+ },
+ {
+  "dir": "_lesson2",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 0.255474,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 9
+ },
+ {
+  "dir": "Classical Chinese-pl comparison",
+  "code_mb": 0.140343,
+  "doc_mb": 0.048747,
+  "data_mb": 0.007817,
+  "weight_mb": 0.0,
+  "code_files": 36,
+  "doc_files": 11,
+  "data_files": 4
+ },
+ {
+  "dir": "_rescued_from_game",
+  "code_mb": 0.011445,
+  "doc_mb": 0.040351,
+  "data_mb": 0.129445,
+  "weight_mb": 0.0,
+  "code_files": 7,
+  "doc_files": 2,
+  "data_files": 3
+ },
+ {
+  "dir": "_out_closeout",
+  "code_mb": 0.002651,
+  "doc_mb": 0.030641,
+  "data_mb": 0.147454,
+  "weight_mb": 0.0,
+  "code_files": 3,
+  "doc_files": 6,
+  "data_files": 3
+ },
+ {
+  "dir": "_lesson",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 0.152289,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 9
+ },
+ {
+  "dir": "_remote_diff",
+  "code_mb": 0.035285,
+  "doc_mb": 0.114298,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 1,
+  "doc_files": 2,
+  "data_files": 0
+ },
+ {
+  "dir": "扩散模型训练工程",
+  "code_mb": 0.10366,
+  "doc_mb": 0.023545,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 10,
+  "doc_files": 4,
+  "data_files": 0
+ },
+ {
+  "dir": "_lesson6",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 0.124391,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 1
+ },
+ {
+  "dir": "dsh-assistant",
+  "code_mb": 0.07587,
+  "doc_mb": 0.042609,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 19,
+  "doc_files": 9,
+  "data_files": 0
+ },
+ {
+  "dir": "RHLF",
+  "code_mb": 0.074872,
+  "doc_mb": 0.034386,
+  "data_mb": 0.003487,
+  "weight_mb": 0.0,
+  "code_files": 17,
+  "doc_files": 13,
+  "data_files": 5
+ },
+ {
+  "dir": "_lesson4",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 0.112118,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 2
+ },
+ {
+  "dir": "LORA",
+  "code_mb": 0.04927,
+  "doc_mb": 0.021475,
+  "data_mb": 0.026194,
+  "weight_mb": 0.0,
+  "code_files": 17,
+  "doc_files": 4,
+  "data_files": 6
+ },
+ {
+  "dir": "_lesson5",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 0.088192,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 4
+ },
+ {
+  "dir": "blocksparse-attn",
+  "code_mb": 0.080278,
+  "doc_mb": 0.007906,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 8,
+  "doc_files": 1,
+  "data_files": 0
+ },
+ {
+  "dir": "Raft分布式共识引擎",
+  "code_mb": 0.060933,
+  "doc_mb": 0.007571,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 3,
+  "doc_files": 2,
+  "data_files": 0
+ },
+ {
+  "dir": "_safepairs",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 0.05619,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 2
+ },
+ {
+  "dir": "_lesson7",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 0.05613,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 8
+ },
+ {
+  "dir": "lmss-reference-state",
+  "code_mb": 0.021031,
+  "doc_mb": 0.003949,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 10,
+  "doc_files": 1,
+  "data_files": 0
+ },
+ {
+  "dir": "_gear-agent-tools",
+  "code_mb": 0.007414,
+  "doc_mb": 0.006209,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 3,
+  "doc_files": 1,
+  "data_files": 0
+ },
+ {
+  "dir": "_dsh_tmp",
+  "code_mb": 0.007974,
+  "doc_mb": 0.0,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 1,
+  "doc_files": 0,
+  "data_files": 0
+ },
+ {
+  "dir": "_box_pull_47335",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 0.006255,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 6
+ },
+ {
+  "dir": "_ssh_backup",
+  "code_mb": 0.003547,
+  "doc_mb": 0.000772,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 1,
+  "doc_files": 1,
+  "data_files": 0
+ },
+ {
+  "dir": "_bgpick3",
+  "code_mb": 0.0,
+  "doc_mb": 0.002234,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 1,
+  "data_files": 0
+ },
+ {
+  "dir": "_audit",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 0
+ },
+ {
+  "dir": "_bgpick",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 0
+ },
+ {
+  "dir": "_bgpick2",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 0
+ },
+ {
+  "dir": "_data",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 0
+ },
+ {
+  "dir": "_downloads",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 0
+ },
+ {
+  "dir": "_merge336",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 0.0,
+  "weight_mb": 4445.903738,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 0
+ },
+ {
+  "dir": "_repo_junk_Laniakea_20260917",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 0
+ },
+ {
+  "dir": "_venv_broken_Laniakea-HMMP_20260915",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 0
+ },
+ {
+  "dir": "_withdrawn_logs_Laniakea_20260917",
+  "code_mb": 0.0,
+  "doc_mb": 0.0,
+  "data_mb": 0.0,
+  "weight_mb": 0.0,
+  "code_files": 0,
+  "doc_files": 0,
+  "data_files": 0
+ }
+]

@@ -1,0 +1,7 @@
+{
+ "batch": 16,
+ "peak_allocated_mib": 6473.8,
+ "peak_reserved_mib": 8110.0,
+ "s_per_step": 0.06,
+ "n_pairs_probe": 27406
+}

@@ -1,0 +1,2625 @@
+{
+  "corpus": "corpus/k12-mix",
+  "corpus_version": "ee3829c0237b",
+  "stats": {
+    "counters": {
+      "docs_read": 14513,
+      "docs_kept": 14513,
+      "duplicates": 0,
+      "too_short": 0,
+      "chars_kept": 9257824,
+      "bytes_kept": 22041182
+    },
+    "per_split": {
+      "train": {
+        "docs": 14201,
+        "chars": 9056792,
+        "bytes": 21551481
+      },
+      "val": {
+        "docs": 312,
+        "chars": 201032,
+        "bytes": 489701
+      }
+    },
+    "elapsed_s": 2.6,
+    "dedup_table_size": 0
+  },
+  "sample_chars": 200000,
+  "sample_source": "corpus/<语料>/raw/train-00000.txt 的前 N 字符",
+  "tokenizers": {
+    "bpe-16000-pad32000": {
+      "vocab_size": 16000,
+      "family": "bpe"
+    },
+    "bpe-32000-pad32000": {
+      "vocab_size": 32000,
+      "family": "bpe"
+    },
+    "bpe-4000-pad32000": {
+      "vocab_size": 4000,
+      "family": "bpe"
+    },
+    "bpe-8000-pad32000": {
+      "vocab_size": 8000,
+      "family": "bpe"
+    },
+    "byte-pad32000": {
+      "vocab_size": 257,
+      "family": "byte"
+    },
+    "char-pad32000": {
+      "vocab_size": 23316,
+      "family": "char"
+    },
+    "entropybpe-16000-pad32000": {
+      "vocab_size": 16000,
+      "family": "entropybpe"
+    },
+    "subchar-pad32000": {
+      "vocab_size": 26133,
+      "family": "subchar"
+    }
+  },
+  "math_symbols": {
+    "probe_chars": [
+      {
+        "ch": "+",
+        "codepoint": "U+002B",
+        "count_in_sample": 549,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "-",
+        "codepoint": "U+002D",
+        "count_in_sample": 777,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "×",
+        "codepoint": "U+00D7",
+        "count_in_sample": 117,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "÷",
+        "codepoint": "U+00F7",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "=",
+        "codepoint": "U+003D",
+        "count_in_sample": 150,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "∫",
+        "codepoint": "U+222B",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "π",
+        "codepoint": "U+03C0",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "0",
+        "codepoint": "U+0030",
+        "count_in_sample": 1162,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "1",
+        "codepoint": "U+0031",
+        "count_in_sample": 2386,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "2",
+        "codepoint": "U+0032",
+        "count_in_sample": 2792,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "3",
+        "codepoint": "U+0033",
+        "count_in_sample": 1271,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "4",
+        "codepoint": "U+0034",
+        "count_in_sample": 973,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "5",
+        "codepoint": "U+0035",
+        "count_in_sample": 778,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "6",
+        "codepoint": "U+0036",
+        "count_in_sample": 716,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "7",
+        "codepoint": "U+0037",
+        "count_in_sample": 621,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "8",
+        "codepoint": "U+0038",
+        "count_in_sample": 654,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "9",
+        "codepoint": "U+0039",
+        "count_in_sample": 588,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "²",
+        "codepoint": "U+00B2",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "³",
+        "codepoint": "U+00B3",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "¹",
+        "codepoint": "U+00B9",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "½",
+        "codepoint": "U+00BD",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "⁰",
+        "codepoint": "U+2070",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 3,
+          "bpe-32000-pad32000": 3,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 3,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 3,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "≈",
+        "codepoint": "U+2248",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 3,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 3,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "≠",
+        "codepoint": "U+2260",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 3,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 3,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "≤",
+        "codepoint": "U+2264",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 3,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 3,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "≥",
+        "codepoint": "U+2265",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 3,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 3,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "±",
+        "codepoint": "U+00B1",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "−",
+        "codepoint": "U+2212",
+        "count_in_sample": 1,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "√",
+        "codepoint": "U+221A",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "∞",
+        "codepoint": "U+221E",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "∝",
+        "codepoint": "U+221D",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "∂",
+        "codepoint": "U+2202",
+        "count_in_sample": 2,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "∇",
+        "codepoint": "U+2207",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "°",
+        "codepoint": "U+00B0",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "′",
+        "codepoint": "U+2032",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "″",
+        "codepoint": "U+2033",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "%",
+        "codepoint": "U+0025",
+        "count_in_sample": 99,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "‰",
+        "codepoint": "U+2030",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "∠",
+        "codepoint": "U+2220",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "⊥",
+        "codepoint": "U+22A5",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 3,
+          "bpe-32000-pad32000": 3,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 3,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 3,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "∥",
+        "codepoint": "U+2225",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "△",
+        "codepoint": "U+25B3",
+        "count_in_sample": 31,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 3,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "∴",
+        "codepoint": "U+2234",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "∵",
+        "codepoint": "U+2235",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "∈",
+        "codepoint": "U+2208",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "∉",
+        "codepoint": "U+2209",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "⊂",
+        "codepoint": "U+2282",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 3,
+          "bpe-32000-pad32000": 3,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 3,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 3,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "∪",
+        "codepoint": "U+222A",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "∩",
+        "codepoint": "U+2229",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "∑",
+        "codepoint": "U+2211",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "∏",
+        "codepoint": "U+220F",
+        "count_in_sample": 1,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 3,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "α",
+        "codepoint": "U+03B1",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "β",
+        "codepoint": "U+03B2",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "γ",
+        "codepoint": "U+03B3",
+        "count_in_sample": 4,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "δ",
+        "codepoint": "U+03B4",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "ε",
+        "codepoint": "U+03B5",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "θ",
+        "codepoint": "U+03B8",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "λ",
+        "codepoint": "U+03BB",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "μ",
+        "codepoint": "U+03BC",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "ρ",
+        "codepoint": "U+03C1",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "σ",
+        "codepoint": "U+03C3",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "τ",
+        "codepoint": "U+03C4",
+        "count_in_sample": 1,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "φ",
+        "codepoint": "U+03C6",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "χ",
+        "codepoint": "U+03C7",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "ψ",
+        "codepoint": "U+03C8",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "ω",
+        "codepoint": "U+03C9",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "Δ",
+        "codepoint": "U+0394",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "Σ",
+        "codepoint": "U+03A3",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "Ω",
+        "codepoint": "U+03A9",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 2,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 2,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "(",
+        "codepoint": "U+0028",
+        "count_in_sample": 332,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": ")",
+        "codepoint": "U+0029",
+        "count_in_sample": 332,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "[",
+        "codepoint": "U+005B",
+        "count_in_sample": 55,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "]",
+        "codepoint": "U+005D",
+        "count_in_sample": 55,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "{",
+        "codepoint": "U+007B",
+        "count_in_sample": 8,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "}",
+        "codepoint": "U+007D",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "/",
+        "codepoint": "U+002F",
+        "count_in_sample": 134,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "|",
+        "codepoint": "U+007C",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "^",
+        "codepoint": "U+005E",
+        "count_in_sample": 0,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "_",
+        "codepoint": "U+005F",
+        "count_in_sample": 81,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "*",
+        "codepoint": "U+002A",
+        "count_in_sample": 11,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "<",
+        "codepoint": "U+003C",
+        "count_in_sample": 1,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": ">",
+        "codepoint": "U+003E",
+        "count_in_sample": 46,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": ".",
+        "codepoint": "U+002E",
+        "count_in_sample": 1447,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": ",",
+        "codepoint": "U+002C",
+        "count_in_sample": 16,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": ":",
+        "codepoint": "U+003A",
+        "count_in_sample": 4,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": ";",
+        "codepoint": "U+003B",
+        "count_in_sample": 22,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "!",
+        "codepoint": "U+0021",
+        "count_in_sample": 13,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "?",
+        "codepoint": "U+003F",
+        "count_in_sample": 1,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "＋",
+        "codepoint": "U+FF0B",
+        "count_in_sample": 11,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 3
+        },
+        "errors": {}
+      },
+      {
+        "ch": "－",
+        "codepoint": "U+FF0D",
+        "count_in_sample": 3,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 5
+        },
+        "errors": {}
+      },
+      {
+        "ch": "＝",
+        "codepoint": "U+FF1D",
+        "count_in_sample": 19,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 3
+        },
+        "errors": {}
+      },
+      {
+        "ch": "％",
+        "codepoint": "U+FF05",
+        "count_in_sample": 19,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "（",
+        "codepoint": "U+FF08",
+        "count_in_sample": 1327,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 3
+        },
+        "errors": {}
+      },
+      {
+        "ch": "）",
+        "codepoint": "U+FF09",
+        "count_in_sample": 1328,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "【",
+        "codepoint": "U+3010",
+        "count_in_sample": 124,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "】",
+        "codepoint": "U+3011",
+        "count_in_sample": 124,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "、",
+        "codepoint": "U+3001",
+        "count_in_sample": 1785,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "。",
+        "codepoint": "U+3002",
+        "count_in_sample": 3018,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "，",
+        "codepoint": "U+FF0C",
+        "count_in_sample": 5104,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 3,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 4
+        },
+        "errors": {}
+      },
+      {
+        "ch": "x",
+        "codepoint": "U+0078",
+        "count_in_sample": 36,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "y",
+        "codepoint": "U+0079",
+        "count_in_sample": 48,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "z",
+        "codepoint": "U+007A",
+        "count_in_sample": 4,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "n",
+        "codepoint": "U+006E",
+        "count_in_sample": 337,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "a",
+        "codepoint": "U+0061",
+        "count_in_sample": 629,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "b",
+        "codepoint": "U+0062",
+        "count_in_sample": 102,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "c",
+        "codepoint": "U+0063",
+        "count_in_sample": 180,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "f",
+        "codepoint": "U+0066",
+        "count_in_sample": 40,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      },
+      {
+        "ch": "g",
+        "codepoint": "U+0067",
+        "count_in_sample": 287,
+        "tokens": {
+          "bpe-16000-pad32000": 1,
+          "bpe-32000-pad32000": 1,
+          "bpe-4000-pad32000": 1,
+          "bpe-8000-pad32000": 1,
+          "byte-pad32000": 1,
+          "char-pad32000": 1,
+          "entropybpe-16000-pad32000": 1,
+          "subchar-pad32000": 1
+        },
+        "errors": {}
+      }
+    ],
+    "n_single_token_by_tokenizer": {
+      "bpe-16000-pad32000": 58,
+      "bpe-32000-pad32000": 73,
+      "bpe-4000-pad32000": 48,
+      "bpe-8000-pad32000": 55,
+      "byte-pad32000": 42,
+      "char-pad32000": 108,
+      "entropybpe-16000-pad32000": 72,
+      "subchar-pad32000": 103
+    },
+    "n_chars": 108
+  },
+  "numbers": {
+    "literals": {
+      "7": {
+        "bpe-16000-pad32000": 1,
+        "bpe-32000-pad32000": 1,
+        "bpe-4000-pad32000": 1,
+        "bpe-8000-pad32000": 1,
+        "byte-pad32000": 1,
+        "char-pad32000": 1,
+        "entropybpe-16000-pad32000": 1,
+        "subchar-pad32000": 1
+      },
+      "42": {
+        "bpe-16000-pad32000": 1,
+        "bpe-32000-pad32000": 1,
+        "bpe-4000-pad32000": 1,
+        "bpe-8000-pad32000": 1,
+        "byte-pad32000": 2,
+        "char-pad32000": 2,
+        "entropybpe-16000-pad32000": 2,
+        "subchar-pad32000": 2
+      },
+      "365": {
+        "bpe-16000-pad32000": 2,
+        "bpe-32000-pad32000": 1,
+        "bpe-4000-pad32000": 2,
+        "bpe-8000-pad32000": 2,
+        "byte-pad32000": 3,
+        "char-pad32000": 3,
+        "entropybpe-16000-pad32000": 3,
+        "subchar-pad32000": 3
+      },
+      "2026": {
+        "bpe-16000-pad32000": 2,
+        "bpe-32000-pad32000": 2,
+        "bpe-4000-pad32000": 2,
+        "bpe-8000-pad32000": 2,
+        "byte-pad32000": 4,
+        "char-pad32000": 4,
+        "entropybpe-16000-pad32000": 3,
+        "subchar-pad32000": 4
+      },
+      "12345": {
+        "bpe-16000-pad32000": 2,
+        "bpe-32000-pad32000": 2,
+        "bpe-4000-pad32000": 3,
+        "bpe-8000-pad32000": 3,
+        "byte-pad32000": 5,
+        "char-pad32000": 5,
+        "entropybpe-16000-pad32000": 4,
+        "subchar-pad32000": 5
+      },
+      "987654321": {
+        "bpe-16000-pad32000": 5,
+        "bpe-32000-pad32000": 5,
+        "bpe-4000-pad32000": 6,
+        "bpe-8000-pad32000": 5,
+        "byte-pad32000": 9,
+        "char-pad32000": 9,
+        "entropybpe-16000-pad32000": 8,
+        "subchar-pad32000": 9
+      },
+      "1000000000": {
+        "bpe-16000-pad32000": 4,
+        "bpe-32000-pad32000": 3,
+        "bpe-4000-pad32000": 5,
+        "bpe-8000-pad32000": 4,
+        "byte-pad32000": 10,
+        "char-pad32000": 10,
+        "entropybpe-16000-pad32000": 4,
+        "subchar-pad32000": 10
+      }
+    },
+    "digit_runs_in_sample": 8238,
+    "digit_runs_measured": 8238,
+    "run_length_hist": {
+      "1": 5627,
+      "2": 1560,
+      "3": 899,
+      "4": 149,
+      "5": 2,
+      "8": 1
+    },
+    "per_digit": {
+      "bpe-16000-pad32000": {
+        "n_runs": 8238,
+        "tokens_per_digit_mean": 0.868835477866796,
+        "tokens_per_digit_min": 0.25,
+        "tokens_per_digit_max": 3.0
+      },
+      "bpe-32000-pad32000": {
+        "n_runs": 8238,
+        "tokens_per_digit_mean": 0.8496358339402768,
+        "tokens_per_digit_min": 0.25,
+        "tokens_per_digit_max": 3.0
+      },
+      "bpe-4000-pad32000": {
+        "n_runs": 8238,
+        "tokens_per_digit_mean": 0.9024247390143239,
+        "tokens_per_digit_min": 0.25,
+        "tokens_per_digit_max": 3.0
+      },
+      "bpe-8000-pad32000": {
+        "n_runs": 8238,
+        "tokens_per_digit_mean": 0.8770595613822124,
+        "tokens_per_digit_min": 0.25,
+        "tokens_per_digit_max": 3.0
+      },
+      "byte-pad32000": {
+        "n_runs": 8238,
+        "tokens_per_digit_mean": 1.0268471311807073,
+        "tokens_per_digit_min": 1.0,
+        "tokens_per_digit_max": 3.0
+      },
+      "char-pad32000": {
+        "n_runs": 8238,
+        "tokens_per_digit_mean": 1.0,
+        "tokens_per_digit_min": 1.0,
+        "tokens_per_digit_max": 1.0
+      },
+      "entropybpe-16000-pad32000": {
+        "n_runs": 8238,
+        "tokens_per_digit_mean": 0.9999645949664159,
+        "tokens_per_digit_min": 0.4,
+        "tokens_per_digit_max": 3.0
+      },
+      "subchar-pad32000": {
+        "n_runs": 8199,
+        "tokens_per_digit_mean": 1.0019514574948165,
+        "tokens_per_digit_min": 1.0,
+        "tokens_per_digit_max": 3.0
+      }
+    }
+  },
+  "expressions": {
+    "probe_exprs": [
+      {
+        "expr": "3+5=8",
+        "chars": 5,
+        "tokens": {
+          "bpe-16000-pad32000": 5,
+          "bpe-32000-pad32000": 5,
+          "bpe-4000-pad32000": 5,
+          "bpe-8000-pad32000": 5,
+          "byte-pad32000": 5,
+          "char-pad32000": 5,
+          "entropybpe-16000-pad32000": 5,
+          "subchar-pad32000": 5
+        },
+        "per_char": {
+          "bpe-16000-pad32000": 1.0,
+          "bpe-32000-pad32000": 1.0,
+          "bpe-4000-pad32000": 1.0,
+          "bpe-8000-pad32000": 1.0,
+          "byte-pad32000": 1.0,
+          "char-pad32000": 1.0,
+          "entropybpe-16000-pad32000": 1.0,
+          "subchar-pad32000": 1.0
+        },
+        "errors": {}
+      },
+      {
+        "expr": "12÷4=3",
+        "chars": 6,
+        "tokens": {
+          "bpe-16000-pad32000": 6,
+          "bpe-32000-pad32000": 6,
+          "bpe-4000-pad32000": 6,
+          "bpe-8000-pad32000": 6,
+          "byte-pad32000": 7,
+          "char-pad32000": 6,
+          "entropybpe-16000-pad32000": 7,
+          "subchar-pad32000": 6
+        },
+        "per_char": {
+          "bpe-16000-pad32000": 1.0,
+          "bpe-32000-pad32000": 1.0,
+          "bpe-4000-pad32000": 1.0,
+          "bpe-8000-pad32000": 1.0,
+          "byte-pad32000": 1.1666666666666667,
+          "char-pad32000": 1.0,
+          "entropybpe-16000-pad32000": 1.1666666666666667,
+          "subchar-pad32000": 1.0
+        },
+        "errors": {}
+      },
+      {
+        "expr": "2×3=6",
+        "chars": 5,
+        "tokens": {
+          "bpe-16000-pad32000": 5,
+          "bpe-32000-pad32000": 5,
+          "bpe-4000-pad32000": 6,
+          "bpe-8000-pad32000": 5,
+          "byte-pad32000": 6,
+          "char-pad32000": 5,
+          "entropybpe-16000-pad32000": 5,
+          "subchar-pad32000": 5
+        },
+        "per_char": {
+          "bpe-16000-pad32000": 1.0,
+          "bpe-32000-pad32000": 1.0,
+          "bpe-4000-pad32000": 1.2,
+          "bpe-8000-pad32000": 1.0,
+          "byte-pad32000": 1.2,
+          "char-pad32000": 1.0,
+          "entropybpe-16000-pad32000": 1.0,
+          "subchar-pad32000": 1.0
+        },
+        "errors": {}
+      },
+      {
+        "expr": "1/2+1/3=5/6",
+        "chars": 11,
+        "tokens": {
+          "bpe-16000-pad32000": 11,
+          "bpe-32000-pad32000": 11,
+          "bpe-4000-pad32000": 11,
+          "bpe-8000-pad32000": 11,
+          "byte-pad32000": 11,
+          "char-pad32000": 11,
+          "entropybpe-16000-pad32000": 11,
+          "subchar-pad32000": 11
+        },
+        "per_char": {
+          "bpe-16000-pad32000": 1.0,
+          "bpe-32000-pad32000": 1.0,
+          "bpe-4000-pad32000": 1.0,
+          "bpe-8000-pad32000": 1.0,
+          "byte-pad32000": 1.0,
+          "char-pad32000": 1.0,
+          "entropybpe-16000-pad32000": 1.0,
+          "subchar-pad32000": 1.0
+        },
+        "errors": {}
+      },
+      {
+        "expr": "x²+2x+1=0",
+        "chars": 9,
+        "tokens": {
+          "bpe-16000-pad32000": 10,
+          "bpe-32000-pad32000": 9,
+          "bpe-4000-pad32000": 10,
+          "bpe-8000-pad32000": 10,
+          "byte-pad32000": 10,
+          "char-pad32000": 9,
+          "entropybpe-16000-pad32000": 9,
+          "subchar-pad32000": 9
+        },
+        "per_char": {
+          "bpe-16000-pad32000": 1.1111111111111112,
+          "bpe-32000-pad32000": 1.0,
+          "bpe-4000-pad32000": 1.1111111111111112,
+          "bpe-8000-pad32000": 1.1111111111111112,
+          "byte-pad32000": 1.1111111111111112,
+          "char-pad32000": 1.0,
+          "entropybpe-16000-pad32000": 1.0,
+          "subchar-pad32000": 1.0
+        },
+        "errors": {}
+      },
+      {
+        "expr": "π≈3.14",
+        "chars": 6,
+        "tokens": {
+          "bpe-16000-pad32000": 8,
+          "bpe-32000-pad32000": 6,
+          "bpe-4000-pad32000": 8,
+          "bpe-8000-pad32000": 8,
+          "byte-pad32000": 9,
+          "char-pad32000": 6,
+          "entropybpe-16000-pad32000": 7,
+          "subchar-pad32000": 6
+        },
+        "per_char": {
+          "bpe-16000-pad32000": 1.3333333333333333,
+          "bpe-32000-pad32000": 1.0,
+          "bpe-4000-pad32000": 1.3333333333333333,
+          "bpe-8000-pad32000": 1.3333333333333333,
+          "byte-pad32000": 1.5,
+          "char-pad32000": 1.0,
+          "entropybpe-16000-pad32000": 1.1666666666666667,
+          "subchar-pad32000": 1.0
+        },
+        "errors": {}
+      },
+      {
+        "expr": "a²+b²=c²",
+        "chars": 8,
+        "tokens": {
+          "bpe-16000-pad32000": 11,
+          "bpe-32000-pad32000": 8,
+          "bpe-4000-pad32000": 11,
+          "bpe-8000-pad32000": 11,
+          "byte-pad32000": 11,
+          "char-pad32000": 8,
+          "entropybpe-16000-pad32000": 8,
+          "subchar-pad32000": 8
+        },
+        "per_char": {
+          "bpe-16000-pad32000": 1.375,
+          "bpe-32000-pad32000": 1.0,
+          "bpe-4000-pad32000": 1.375,
+          "bpe-8000-pad32000": 1.375,
+          "byte-pad32000": 1.375,
+          "char-pad32000": 1.0,
+          "entropybpe-16000-pad32000": 1.0,
+          "subchar-pad32000": 1.0
+        },
+        "errors": {}
+      },
+      {
+        "expr": "sin30°=0.5",
+        "chars": 10,
+        "tokens": {
+          "bpe-16000-pad32000": 8,
+          "bpe-32000-pad32000": 8,
+          "bpe-4000-pad32000": 9,
+          "bpe-8000-pad32000": 8,
+          "byte-pad32000": 11,
+          "char-pad32000": 10,
+          "entropybpe-16000-pad32000": 9,
+          "subchar-pad32000": 10
+        },
+        "per_char": {
+          "bpe-16000-pad32000": 0.8,
+          "bpe-32000-pad32000": 0.8,
+          "bpe-4000-pad32000": 0.9,
+          "bpe-8000-pad32000": 0.8,
+          "byte-pad32000": 1.1,
+          "char-pad32000": 1.0,
+          "entropybpe-16000-pad32000": 0.9,
+          "subchar-pad32000": 1.0
+        },
+        "errors": {}
+      },
+      {
+        "expr": "100%",
+        "chars": 4,
+        "tokens": {
+          "bpe-16000-pad32000": 2,
+          "bpe-32000-pad32000": 2,
+          "bpe-4000-pad32000": 2,
+          "bpe-8000-pad32000": 2,
+          "byte-pad32000": 4,
+          "char-pad32000": 4,
+          "entropybpe-16000-pad32000": 3,
+          "subchar-pad32000": 4
+        },
+        "per_char": {
+          "bpe-16000-pad32000": 0.5,
+          "bpe-32000-pad32000": 0.5,
+          "bpe-4000-pad32000": 0.5,
+          "bpe-8000-pad32000": 0.5,
+          "byte-pad32000": 1.0,
+          "char-pad32000": 1.0,
+          "entropybpe-16000-pad32000": 0.75,
+          "subchar-pad32000": 1.0
+        },
+        "errors": {}
+      },
+      {
+        "expr": "∫₀¹x²dx",
+        "chars": 7,
+        "tokens": {
+          "bpe-16000-pad32000": 12,
+          "bpe-32000-pad32000": 11,
+          "bpe-4000-pad32000": 13,
+          "bpe-8000-pad32000": 12,
+          "byte-pad32000": 13,
+          "char-pad32000": 7,
+          "entropybpe-16000-pad32000": 11,
+          "subchar-pad32000": 7
+        },
+        "per_char": {
+          "bpe-16000-pad32000": 1.7142857142857142,
+          "bpe-32000-pad32000": 1.5714285714285714,
+          "bpe-4000-pad32000": 1.8571428571428572,
+          "bpe-8000-pad32000": 1.7142857142857142,
+          "byte-pad32000": 1.8571428571428572,
+          "char-pad32000": 1.0,
+          "entropybpe-16000-pad32000": 1.5714285714285714,
+          "subchar-pad32000": 1.0
+        },
+        "errors": {}
+      },
+      {
+        "expr": "1+2+3+…+100",
+        "chars": 11,
+        "tokens": {
+          "bpe-16000-pad32000": 9,
+          "bpe-32000-pad32000": 9,
+          "bpe-4000-pad32000": 9,
+          "bpe-8000-pad32000": 9,
+          "byte-pad32000": 13,
+          "char-pad32000": 11,
+          "entropybpe-16000-pad32000": 10,
+          "subchar-pad32000": 11
+        },
+        "per_char": {
+          "bpe-16000-pad32000": 0.8181818181818182,
+          "bpe-32000-pad32000": 0.8181818181818182,
+          "bpe-4000-pad32000": 0.8181818181818182,
+          "bpe-8000-pad32000": 0.8181818181818182,
+          "byte-pad32000": 1.1818181818181819,
+          "char-pad32000": 1.0,
+          "entropybpe-16000-pad32000": 0.9090909090909091,
+          "subchar-pad32000": 1.0
+        },
+        "errors": {}
+      },
+      {
+        "expr": "−3<x≤7",
+        "chars": 6,
+        "tokens": {
+          "bpe-16000-pad32000": 8,
+          "bpe-32000-pad32000": 7,
+          "bpe-4000-pad32000": 10,
+          "bpe-8000-pad32000": 8,
+          "byte-pad32000": 10,
+          "char-pad32000": 6,
+          "entropybpe-16000-pad32000": 7,
+          "subchar-pad32000": 6
+        },
+        "per_char": {
+          "bpe-16000-pad32000": 1.3333333333333333,
+          "bpe-32000-pad32000": 1.1666666666666667,
+          "bpe-4000-pad32000": 1.6666666666666667,
+          "bpe-8000-pad32000": 1.3333333333333333,
+          "byte-pad32000": 1.6666666666666667,
+          "char-pad32000": 1.0,
+          "entropybpe-16000-pad32000": 1.1666666666666667,
+          "subchar-pad32000": 1.0
+        },
+        "errors": {}
+      },
+      {
+        "expr": "x∈R",
+        "chars": 3,
+        "tokens": {
+          "bpe-16000-pad32000": 4,
+          "bpe-32000-pad32000": 4,
+          "bpe-4000-pad32000": 5,
+          "bpe-8000-pad32000": 4,
+          "byte-pad32000": 5,
+          "char-pad32000": 3,
+          "entropybpe-16000-pad32000": 4,
+          "subchar-pad32000": 3
+        },
+        "per_char": {
+          "bpe-16000-pad32000": 1.3333333333333333,
+          "bpe-32000-pad32000": 1.3333333333333333,
+          "bpe-4000-pad32000": 1.6666666666666667,
+          "bpe-8000-pad32000": 1.3333333333333333,
+          "byte-pad32000": 1.6666666666666667,
+          "char-pad32000": 1.0,
+          "entropybpe-16000-pad32000": 1.3333333333333333,
+          "subchar-pad32000": 1.0
+        },
+        "errors": {}
+      },
+      {
+        "expr": "√2≈1.414",
+        "chars": 8,
+        "tokens": {
+          "bpe-16000-pad32000": 10,
+          "bpe-32000-pad32000": 9,
+          "bpe-4000-pad32000": 11,
+          "bpe-8000-pad32000": 10,
+          "byte-pad32000": 12,
+          "char-pad32000": 8,
+          "entropybpe-16000-pad32000": 10,
+          "subchar-pad32000": 8
+        },
+        "per_char": {
+          "bpe-16000-pad32000": 1.25,
+          "bpe-32000-pad32000": 1.125,
+          "bpe-4000-pad32000": 1.375,
+          "bpe-8000-pad32000": 1.25,
+          "byte-pad32000": 1.5,
+          "char-pad32000": 1.0,
+          "entropybpe-16000-pad32000": 1.25,
+          "subchar-pad32000": 1.0
+        },
+        "errors": {}
+      },
+      {
+        "expr": "5!=120",
+        "chars": 6,
+        "tokens": {
+          "bpe-16000-pad32000": 4,
+          "bpe-32000-pad32000": 4,
+          "bpe-4000-pad32000": 5,
+          "bpe-8000-pad32000": 4,
+          "byte-pad32000": 6,
+          "char-pad32000": 6,
+          "entropybpe-16000-pad32000": 4,
+          "subchar-pad32000": 6
+        },
+        "per_char": {
+          "bpe-16000-pad32000": 0.6666666666666666,
+          "bpe-32000-pad32000": 0.6666666666666666,
+          "bpe-4000-pad32000": 0.8333333333333334,
+          "bpe-8000-pad32000": 0.6666666666666666,
+          "byte-pad32000": 1.0,
+          "char-pad32000": 1.0,
+          "entropybpe-16000-pad32000": 0.6666666666666666,
+          "subchar-pad32000": 1.0
+        },
+        "errors": {}
+      }
+    ]
+  },
+  "normalize_versions": {
+    "rev": "b88e9b0^",
+    "available": true,
+    "source_sha1": "3dd92c82a477",
+    "per_source": {
+      "k12_val": {
+        "raw_chars": 200000,
+        "raw_bytes": 485569,
+        "lines": 13748,
+        "lines_differing": 0,
+        "pre_fix_chars": 200000,
+        "fixed_chars": 200000,
+        "bpe-16000-pad32000": {
+          "raw": 153295,
+          "raw_bytes": 485569,
+          "raw_bytes_per_token": 3.167546234384683,
+          "pre_fix": 153295,
+          "pre_fix_bytes": 485569,
+          "pre_fix_bytes_per_token": 3.167546234384683,
+          "fixed": 153295,
+          "fixed_bytes": 485569,
+          "fixed_bytes_per_token": 3.167546234384683,
+          "pre_fix_vs_fixed_pct": 0.0
+        },
+        "bpe-32000-pad32000": {
+          "raw": 142284,
+          "raw_bytes": 485569,
+          "raw_bytes_per_token": 3.412674650698603,
+          "pre_fix": 142284,
+          "pre_fix_bytes": 485569,
+          "pre_fix_bytes_per_token": 3.412674650698603,
+          "fixed": 142284,
+          "fixed_bytes": 485569,
+          "fixed_bytes_per_token": 3.412674650698603,
+          "pre_fix_vs_fixed_pct": 0.0
+        },
+        "bpe-4000-pad32000": {
+          "raw": 186672,
+          "raw_bytes": 485569,
+          "raw_bytes_per_token": 2.601188180337705,
+          "pre_fix": 186672,
+          "pre_fix_bytes": 485569,
+          "pre_fix_bytes_per_token": 2.601188180337705,
+          "fixed": 186672,
+          "fixed_bytes": 485569,
+          "fixed_bytes_per_token": 2.601188180337705,
+          "pre_fix_vs_fixed_pct": 0.0
+        },
+        "bpe-8000-pad32000": {
+          "raw": 166890,
+          "raw_bytes": 485569,
+          "raw_bytes_per_token": 2.9095152495655823,
+          "pre_fix": 166890,
+          "pre_fix_bytes": 485569,
+          "pre_fix_bytes_per_token": 2.9095152495655823,
+          "fixed": 166890,
+          "fixed_bytes": 485569,
+          "fixed_bytes_per_token": 2.9095152495655823,
+          "pre_fix_vs_fixed_pct": 0.0
+        },
+        "byte-pad32000": {
+          "raw": 485569,
+          "raw_bytes": 485569,
+          "raw_bytes_per_token": 1.0,
+          "pre_fix": 485569,
+          "pre_fix_bytes": 485569,
+          "pre_fix_bytes_per_token": 1.0,
+          "fixed": 485569,
+          "fixed_bytes": 485569,
+          "fixed_bytes_per_token": 1.0,
+          "pre_fix_vs_fixed_pct": 0.0
+        },
+        "char-pad32000": {
+          "raw": 200000,
+          "raw_bytes": 485569,
+          "raw_bytes_per_token": 2.427845,
+          "pre_fix": 200000,
+          "pre_fix_bytes": 485569,
+          "pre_fix_bytes_per_token": 2.427845,
+          "fixed": 200000,
+          "fixed_bytes": 485569,
+          "fixed_bytes_per_token": 2.427845,
+          "pre_fix_vs_fixed_pct": 0.0
+        },
+        "entropybpe-16000-pad32000": {
+          "raw": 171640,
+          "raw_bytes": 485569,
+          "raw_bytes_per_token": 2.8289967373572593,
+          "pre_fix": 171640,
+          "pre_fix_bytes": 485569,
+          "pre_fix_bytes_per_token": 2.8289967373572593,
+          "fixed": 171640,
+          "fixed_bytes": 485569,
+          "fixed_bytes_per_token": 2.8289967373572593,
+          "pre_fix_vs_fixed_pct": 0.0
+        },
+        "subchar-pad32000": {
+          "raw": "ERR KeyError",
+          "pre_fix": "ERR KeyError",
+          "fixed": "ERR KeyError"
+        }
+      },
+      "wiki_val_pre_fix": {
+        "raw_chars": 200000,
+        "raw_bytes": 505940,
+        "lines": 5945,
+        "lines_differing": 0,
+        "pre_fix_chars": 200000,
+        "fixed_chars": 200000,
+        "bpe-16000-pad32000": {
+          "raw": 136026,
+          "raw_bytes": 505940,
+          "raw_bytes_per_token": 3.7194359901783485,
+          "pre_fix": 136026,
+          "pre_fix_bytes": 505940,
+          "pre_fix_bytes_per_token": 3.7194359901783485,
+          "fixed": 136026,
+          "fixed_bytes": 505940,
+          "fixed_bytes_per_token": 3.7194359901783485,
+          "pre_fix_vs_fixed_pct": 0.0
+        },
+        "bpe-32000-pad32000": {
+          "raw": 124657,
+          "raw_bytes": 505940,
+          "raw_bytes_per_token": 4.058656954683652,
+          "pre_fix": 124657,
+          "pre_fix_bytes": 505940,
+          "pre_fix_bytes_per_token": 4.058656954683652,
+          "fixed": 124657,
+          "fixed_bytes": 505940,
+          "fixed_bytes_per_token": 4.058656954683652,
+          "pre_fix_vs_fixed_pct": 0.0
+        },
+        "bpe-4000-pad32000": {
+          "raw": 171299,
+          "raw_bytes": 505940,
+          "raw_bytes_per_token": 2.9535490574959575,
+          "pre_fix": 171299,
+          "pre_fix_bytes": 505940,
+          "pre_fix_bytes_per_token": 2.9535490574959575,
+          "fixed": 171299,
+          "fixed_bytes": 505940,
+          "fixed_bytes_per_token": 2.9535490574959575,
+          "pre_fix_vs_fixed_pct": 0.0
+        },
+        "bpe-8000-pad32000": {
+          "raw": 150636,
+          "raw_bytes": 505940,
+          "raw_bytes_per_token": 3.3586924772298787,
+          "pre_fix": 150636,
+          "pre_fix_bytes": 505940,
+          "pre_fix_bytes_per_token": 3.3586924772298787,
+          "fixed": 150636,
+          "fixed_bytes": 505940,
+          "fixed_bytes_per_token": 3.3586924772298787,
+          "pre_fix_vs_fixed_pct": 0.0
+        },
+        "byte-pad32000": {
+          "raw": 505940,
+          "raw_bytes": 505940,
+          "raw_bytes_per_token": 1.0,
+          "pre_fix": 505940,
+          "pre_fix_bytes": 505940,
+          "pre_fix_bytes_per_token": 1.0,
+          "fixed": 505940,
+          "fixed_bytes": 505940,
+          "fixed_bytes_per_token": 1.0,
+          "pre_fix_vs_fixed_pct": 0.0
+        },
+        "char-pad32000": {
+          "raw": 200000,
+          "raw_bytes": 505940,
+          "raw_bytes_per_token": 2.5297,
+          "pre_fix": 200000,
+          "pre_fix_bytes": 505940,
+          "pre_fix_bytes_per_token": 2.5297,
+          "fixed": 200000,
+          "fixed_bytes": 505940,
+          "fixed_bytes_per_token": 2.5297,
+          "pre_fix_vs_fixed_pct": 0.0
+        },
+        "entropybpe-16000-pad32000": {
+          "raw": 157019,
+          "raw_bytes": 505940,
+          "raw_bytes_per_token": 3.22215782803355,
+          "pre_fix": 157019,
+          "pre_fix_bytes": 505940,
+          "pre_fix_bytes_per_token": 3.22215782803355,
+          "fixed": 157019,
+          "fixed_bytes": 505940,
+          "fixed_bytes_per_token": 3.22215782803355,
+          "pre_fix_vs_fixed_pct": 0.0
+        },
+        "subchar-pad32000": {
+          "raw": 480363,
+          "raw_bytes": 505940,
+          "raw_bytes_per_token": 1.0532451500219626,
+          "pre_fix": 480363,
+          "pre_fix_bytes": 505940,
+          "pre_fix_bytes_per_token": 1.0532451500219626,
+          "fixed": 480363,
+          "fixed_bytes": 505940,
+          "fixed_bytes_per_token": 1.0532451500219626,
+          "pre_fix_vs_fixed_pct": 0.0
+        }
+      },
+      "code_raw": {
+        "raw_chars": 205551,
+        "raw_bytes": 216305,
+        "lines": 8108,
+        "lines_differing": 4821,
+        "pre_fix_chars": 163779,
+        "fixed_chars": 203916,
+        "bpe-16000-pad32000": {
+          "raw": 138576,
+          "raw_bytes": 216305,
+          "raw_bytes_per_token": 1.5609124235076781,
+          "pre_fix": 100553,
+          "pre_fix_bytes": 173529,
+          "pre_fix_bytes_per_token": 1.7257466211848478,
+          "fixed": 136439,
+          "fixed_bytes": 213666,
+          "fixed_bytes_per_token": 1.5660185137680576,
+          "pre_fix_vs_fixed_pct": 10.199630848071028
+        },
+        "bpe-32000-pad32000": {
+          "raw": 130282,
+          "raw_bytes": 216305,
+          "raw_bytes_per_token": 1.6602830782456517,
+          "pre_fix": 92262,
+          "pre_fix_bytes": 173529,
+          "pre_fix_bytes_per_token": 1.8808285101125057,
+          "fixed": 128148,
+          "fixed_bytes": 213666,
+          "fixed_bytes_per_token": 1.6673377657083996,
+          "pre_fix_vs_fixed_pct": 12.804288896641204
+        },
+        "bpe-4000-pad32000": {
+          "raw": 159153,
+          "raw_bytes": 216305,
+          "raw_bytes_per_token": 1.3591009908704204,
+          "pre_fix": 120520,
+          "pre_fix_bytes": 173529,
+          "pre_fix_bytes_per_token": 1.439835711915035,
+          "fixed": 157022,
+          "fixed_bytes": 213666,
+          "fixed_bytes_per_token": 1.3607392594668264,
+          "pre_fix_vs_fixed_pct": 5.812755963196103
+        },
+        "bpe-8000-pad32000": {
+          "raw": 148637,
+          "raw_bytes": 216305,
+          "raw_bytes_per_token": 1.4552567664847917,
+          "pre_fix": 110030,
+          "pre_fix_bytes": 173529,
+          "pre_fix_bytes_per_token": 1.577106243751704,
+          "fixed": 146504,
+          "fixed_bytes": 213666,
+          "fixed_bytes_per_token": 1.4584311691148364,
+          "pre_fix_vs_fixed_pct": 8.137173501914052
+        },
+        "byte-pad32000": {
+          "raw": 216305,
+          "raw_bytes": 216305,
+          "raw_bytes_per_token": 1.0,
+          "pre_fix": 173529,
+          "pre_fix_bytes": 173529,
+          "pre_fix_bytes_per_token": 1.0,
+          "fixed": 213666,
+          "fixed_bytes": 213666,
+          "fixed_bytes_per_token": 1.0,
+          "pre_fix_vs_fixed_pct": 0.0
+        },
+        "char-pad32000": {
+          "raw": 205551,
+          "raw_bytes": 216305,
+          "raw_bytes_per_token": 1.0523179162349003,
+          "pre_fix": 163779,
+          "pre_fix_bytes": 173529,
+          "pre_fix_bytes_per_token": 1.0595314417599326,
+          "fixed": 203916,
+          "fixed_bytes": 213666,
+          "fixed_bytes_per_token": 1.0478138056846937,
+          "pre_fix_vs_fixed_pct": 1.118293728491393
+        },
+        "entropybpe-16000-pad32000": {
+          "raw": 160498,
+          "raw_bytes": 216305,
+          "raw_bytes_per_token": 1.3477114979625915,
+          "pre_fix": 118921,
+          "pre_fix_bytes": 173529,
+          "pre_fix_bytes_per_token": 1.4591956004406286,
+          "fixed": 158357,
+          "fixed_bytes": 213666,
+          "fixed_bytes_per_token": 1.3492677936561062,
+          "pre_fix_vs_fixed_pct": 8.14721935121947
+        },
+        "subchar-pad32000": {
+          "raw": "ERR KeyError",
+          "pre_fix": "ERR KeyError",
+          "fixed": "ERR KeyError"
+        }
+      }
+    }
+  }
+}

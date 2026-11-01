@@ -1,0 +1,239 @@
+### line 535 | tag=kb_facts | source=sft-city-bj.json
+P: 问：北京通信电信博物馆是一座博物馆吗？ ⏎ 答：
+A: 是，北京通信电信博物馆是一座博物馆。
+
+### line 670 | tag=kb_facts | source=sft-city-bj.json
+P: 问：宣仁庙是一座博物馆吗？ ⏎ 答：
+A: 是，宣仁庙是一座博物馆。
+
+### line 1193 | tag=kb_facts | source=sft-city-bj.json
+P: 问：Q141657012是一座博物馆吗？ ⏎ 答：
+A: 是，Q141657012是一座博物馆。
+
+### line 1296 | tag=kb_facts | source=sft-city-bj.json
+P: 问：香港新聞博覽館位于哪个城市或城区？ ⏎ 答：
+A: 香港
+
+### line 1768 | tag=kb_facts | source=sft-wikidata.json
+P: 问：汉朝的国姓是什么？ ⏎ 答：
+A: 刘
+
+### line 2598 | tag=kb_facts | source=sft-wikidata.json
+P: 问：公元前1598年属于哪个朝代？ ⏎ 答：
+A: 商朝（公元前1600年—公元前1046年）
+
+### line 3420 | tag=kb_facts | source=sft-wikidata.json
+P: 问：公元前647年对应的朝代是哪个？ ⏎ 答：
+A: 周朝（公元前1046年—公元前256年）
+
+### line 3624 | tag=kb_facts | source=sft-wikidata.json
+P: 问：公元前459年对应的朝代是哪个？ ⏎ 答：
+A: 周朝（公元前1046年—公元前256年）
+
+### line 3745 | tag=kb_facts | source=sft-wikidata.json
+P: 问：公元前364年属于哪个朝代？ ⏎ 答：
+A: 周朝（公元前1046年—公元前256年）
+
+### line 3750 | tag=kb_facts | source=sft-wikidata.json
+P: 问：公元前359年属于哪个朝代？ ⏎ 答：
+A: 周朝（公元前1046年—公元前256年）
+
+### line 3964 | tag=kb_facts | source=sft-wikidata.json
+P: 问：公元前96年时中国处于哪个朝代？ ⏎ 答：
+A: 汉朝（公元前202年—220年）
+
+### line 4049 | tag=kb_facts | source=sft-wikidata.json
+P: 问：公元前35年时中国处于哪个朝代？ ⏎ 答：
+A: 汉朝（公元前202年—220年）
+
+### line 4433 | tag=kb_facts | source=sft-wikidata.json
+P: 问：514年属于哪个朝代？ ⏎ 答：
+A: 北朝（386年—581年），同期还有南朝（420年—589年）
+
+### line 5010 | tag=kb_facts | source=sft-wikidata.json
+P: 问：1005年对应的朝代是哪个？ ⏎ 答：
+A: 辽朝（916年—1125年），同期还有宋朝（960年—1279年）
+
+### line 6155 | tag=kb_facts | source=sft-wikidata.json
+P: 问：1840年属于哪个朝代？ ⏎ 答：
+A: 清朝（1636年—1912年）
+
+### line 7797 | tag=kb_facts | source=sft-wikidata.json
+P: 问：汉朝比蜀汉早多少年建立？ ⏎ 答：
+A: 423年
+
+### line 8398 | tag=kb_facts | source=sft-wikidata.json
+P: 问：新朝比后晋多延续多少年？ ⏎ 答：
+A: 3年
+
+### line 9229 | tag=kb_facts | source=sft-wikidata.json
+P: 问：东吴比蜀汉多延续多少年？ ⏎ 答：
+A: 16年
+
+### line 9393 | tag=kb_facts | source=sft-wikidata.json
+P: 问：蜀汉和马楚哪个更早？ ⏎ 答：
+A: 蜀汉更早（起始于221年，马楚起始于907年）
+
+### line 9615 | tag=kb_facts | source=sft-wikidata.json
+P: 问：东吴和后汉哪个更早？ ⏎ 答：
+A: 东吴更早（起始于222年，后汉起始于947年）
+
+### line 10623 | tag=kb_facts | source=sft-wikidata.json
+P: 问：十六国和清朝哪个更早？ ⏎ 答：
+A: 十六国更早（起始于304年，清朝起始于1636年）
+
+### line 11673 | tag=kb_facts | source=sft-wikidata.json
+P: 问：前燕比金朝早多少年建立？ ⏎ 答：
+A: 778年
+
+### line 11852 | tag=kb_facts | source=sft-wikidata.json
+P: 问：南宋比前秦多延续多少年？ ⏎ 答：
+A: 109年
+
+### line 12546 | tag=kb_facts | source=sft-wikidata.json
+P: 问：后凉和北宋哪个延续时间更长？ ⏎ 答：
+A: 北宋更长（167 年 vs 17 年）
+
+### line 12928 | tag=kb_facts | source=sft-wikidata.json
+P: 问：南燕和后唐哪个延续时间更长？ ⏎ 答：
+A: 后唐更长（14 年 vs 12 年）
+
+### line 13862 | tag=kb_facts | source=sft-wikidata.json
+P: 问：北魏和南明哪个更早？ ⏎ 答：
+A: 北魏更早（起始于386年，南明起始于1644年）
+
+### line 15368 | tag=kb_facts | source=sft-wikidata.json
+P: 问：武周和杨吴哪个更早？ ⏎ 答：
+A: 武周更早（起始于690年，杨吴起始于907年）
+
+### line 15828 | tag=kb_facts | source=sft-wikidata.json
+P: 问：后汉和前蜀哪个更早？ ⏎ 答：
+A: 前蜀更早（起始于907年，后汉起始于947年）
+
+### line 15893 | tag=kb_facts | source=sft-wikidata.json
+P: 问：后汉比金朝早多少年建立？ ⏎ 答：
+A: 168年
+
+### line 15962 | tag=kb_facts | source=sft-wikidata.json
+P: 问：后周和辽朝哪个更早？ ⏎ 答：
+A: 辽朝更早（起始于916年，后周起始于951年）
+
+### line 16054 | tag=kb_facts | source=sft-wikidata.json
+P: 问：十国比宋朝早多少年建立？ ⏎ 答：
+A: 53年
+
+### line 16129 | tag=kb_facts | source=sft-wikidata.json
+P: 问：前蜀和西辽哪个更早？ ⏎ 答：
+A: 前蜀更早（起始于907年，西辽起始于1124年）
+
+### line 16285 | tag=kb_facts | source=sft-wikidata.json
+P: 问：西辽比马楚多延续多少年？ ⏎ 答：
+A: 50年
+
+### line 16402 | tag=kb_facts | source=sft-wikidata.json
+P: 问：闽比南汉早多少年建立？ ⏎ 答：
+A: 8年
+
+### line 16734 | tag=kb_facts | source=sft-wikidata.json
+P: 问：北汉和明朝哪个更早？ ⏎ 答：
+A: 北汉更早（起始于951年，明朝起始于1368年）
+
+### line 16873 | tag=kb_facts | source=sft-wikidata.json
+P: 问：北宋和南宋哪个延续时间更长？ ⏎ 答：
+A: 北宋更长（167 年 vs 152 年）
+
+### line 17390 | tag=kb_facts | source=sft-wikidata.json
+P: 问：萨加玛塔国家公园位于哪个国家？ ⏎ 答：
+A: 尼泊尔
+
+### line 17719 | tag=kb_facts | source=sft-wikidata.json
+P: 问：艾什凯勒湖是哪一类世界遗产？ ⏎ 答：
+A: 自然遗产
+
+### line 17952 | tag=kb_facts | source=sft-wikidata.json
+P: 问：「From the Great Saltworks of Salins-les-Bains to the Royal Saltworks of Arc-et-Senans, the Production of Open-pan Salt」是哪一类世界遗产？ ⏎ 答：
+A: 文化遗产
+
+### line 18732 | tag=kb_facts | source=sft-wikidata.json
+P: 问：康提是哪一类世界遗产？ ⏎ 答：
+A: 文化遗产
+
+### line 20585 | tag=kb_facts | source=sft-wikidata.json
+P: 问：马罗提-德拉肯斯堡公园位于哪个国家？ ⏎ 答：
+A: 南非、莱索托
+
+### line 21103 | tag=kb_facts | source=sft-wikidata.json
+P: 问：贾特拉帕蒂·希瓦吉·摩诃罗阇终点站是中国的世界遗产吗？ ⏎ 答：
+A: 不是，它不在中国
+
+### line 21250 | tag=kb_facts | source=sft-wikidata.json
+P: 问：「Genoa: <i>Le Strade Nuove</i> and the system of the<i> Palazzi dei Rolli</i>」位于哪个国家？ ⏎ 答：
+A: 意大利
+
+### line 21336 | tag=kb_facts | source=sft-wikidata.json
+P: 问：拉沃葡萄园梯田是中国的世界遗产吗？ ⏎ 答：
+A: 不是，它不在中国
+
+### line 21767 | tag=kb_facts | source=sft-wikidata.json
+P: 问：塞利米耶清真寺属于哪个世界遗产地区？ ⏎ 答：
+A: 欧洲和北美地区
+
+### line 21833 | tag=kb_facts | source=sft-wikidata.json
+P: 问：西高止山脉是哪一类世界遗产？ ⏎ 答：
+A: 自然遗产
+
+### line 21977 | tag=kb_facts | source=sft-wikidata.json
+P: 问：古列斯坦宫位于哪个国家？ ⏎ 答：
+A: 伊朗
+
+### line 22618 | tag=kb_facts | source=sft-wikidata.json
+P: 问：团城演武厅位于中国哪个城市或地区？ ⏎ 答：
+A: 海淀区
+
+### line 22912 | tag=kb_facts | source=sft-wikidata.json
+P: 问：数据集中位于重庆市的博物馆有多少家？ ⏎ 答：
+A: 2 家
+
+### line 23070 | tag=kb_facts | source=sft-wikidata.json
+P: 问：中国国家博物馆收藏有「有关护法运动的材料」吗？ ⏎ 答：
+A: 是，中国国家博物馆收藏有「有关护法运动的材料」。
+
+### line 23153 | tag=kb_facts | source=sft-wikidata.json
+P: 问：中国国家博物馆收藏有「侨商陈作霖揭露荷官吏苛虐华人和清关税弊害禀文」吗？ ⏎ 答：
+A: 是，中国国家博物馆收藏有「侨商陈作霖揭露荷官吏苛虐华人和清关税弊害禀文」。
+
+### line 23783 | tag=kb_facts | source=sft-wikidata.json
+P: 问：河南博物院收藏有「民国木刻太上停刑符命、灵宝符命雕版」吗？ ⏎ 答：
+A: 是，河南博物院收藏有「民国木刻太上停刑符命、灵宝符命雕版」。
+
+### line 23900 | tag=kb_facts | source=sft-wikidata.json
+P: 问：河北省博物馆收藏有「民国木刻千佛请□表一卷雕版」吗？ ⏎ 答：
+A: 没有，「民国木刻千佛请□表一卷雕版」收藏于河南博物院。
+
+### line 23995 | tag=kb_facts | source=sft-wikidata.json
+P: 问：甘肃省博物馆收藏有「清仇英款清明上河图手卷」吗？ ⏎ 答：
+A: 是，甘肃省博物馆收藏有「清仇英款清明上河图手卷」。
+
+### line 24580 | tag=kb_facts | source=sft-wikidata.json
+P: 问：浙江省博物馆收藏有「南宋龙窑泉青瓷瓶」吗？ ⏎ 答：
+A: 是，浙江省博物馆收藏有「南宋龙窑泉青瓷瓶」。
+
+### line 26051 | tag=kb_facts | source=sft-wikidata.json
+P: 问：陕西省淳化县博物馆收藏有「明人骑长方铜印章」吗？ ⏎ 答：
+A: 没有，「明人骑长方铜印章」收藏于武汉博物馆。
+
+### line 26978 | tag=kb_facts | source=sft-wikidata.json
+P: 问：北京市密云区和大兴区哪个人口更多？ ⏎ 答：
+A: 大兴区更多（约 1,545,000 人 vs 约 478,000 人）
+
+### line 28276 | tag=kb_facts | source=sft-wikidata.json
+P: 问：深圳市大鹏新区比罗湖区大多少平方公里？ ⏎ 答：
+A: 216.57 平方公里
+
+### line 28876 | tag=kb_facts | source=sft-wikidata.json
+P: 问：成都市都江堰市和双流区哪个人口更多？ ⏎ 答：
+A: 双流区更多（约 1,254,000 人 vs 约 671,200 人）
+
+### line 28926 | tag=kb_facts | source=sft-wikidata.json
+P: 问：成都市郫都区和双流区哪个面积更大？ ⏎ 答：
+A: 双流区更大（1067.63 vs 437.5 平方公里）

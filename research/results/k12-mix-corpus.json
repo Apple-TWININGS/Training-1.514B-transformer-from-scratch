@@ -1,0 +1,277 @@
+{
+ "corpus": "corpus\\k12-mix",
+ "corpus_version": "ee3829c0237b",
+ "source": "RainPPR/china-textbook-2021-hf (教育部审定中小学教科书)",
+ "sources": [
+  "china-textbook-2021"
+ ],
+ "tier": "main",
+ "min_chars": 200,
+ "filters_applied_upstream": [
+  "normalize",
+  "min_chars",
+  "guard(12-gram)",
+  "dedup(doc_id)"
+ ],
+ "guard": {
+  "file": "data_cache\\k12-guard.json.gz",
+  "ngram": 12,
+  "n_guard_shingles": 1093654,
+  "docs_dropped": 1474,
+  "examples": [
+   {
+    "subject": "化学",
+    "book": "义务教育教科书·化学九年级上册",
+    "page": 3,
+    "shingle": " http://www."
+   },
+   {
+    "subject": "化学",
+    "book": "义务教育教科书·化学九年级上册",
+    "page": 46,
+    "shingle": "不正确的是（ ）。\nA."
+   },
+   {
+    "subject": "化学",
+    "book": "义务教育教科书·化学九年级上册",
+    "page": 57,
+    "shingle": "中正确的是（ ）。\nA."
+   },
+   {
+    "subject": "化学",
+    "book": "义务教育教科书·化学九年级上册",
+    "page": 70,
+    "shingle": "正确的是（ ）。\nA. "
+   },
+   {
+    "subject": "化学",
+    "book": "义务教育教科书·化学九年级上册",
+    "page": 103,
+    "shingle": "中正确的是（ ）。\nA."
+   },
+   {
+    "subject": "化学",
+    "book": "义务教育教科书·化学九年级上册",
+    "page": 134,
+    "shingle": ". 炒菜时油锅中的油不慎"
+   },
+   {
+    "subject": "化学",
+    "book": "义务教育教科书·化学九年级上册",
+    "page": 152,
+    "shingle": "不正确的是（ ）。\nA."
+   },
+   {
+    "subject": "化学",
+    "book": "普通高中教科书·化学必修 第一册",
+    "page": 3,
+    "shingle": " http://www."
+   },
+   {
+    "subject": "化学",
+    "book": "普通高中教科书·化学必修 第一册",
+    "page": 18,
+    "shingle": "\nC. ②③④\nD. ①"
+   },
+   {
+    "subject": "化学",
+    "book": "普通高中教科书·化学必修 第一册",
+    "page": 25,
+    "shingle": "，正确的是（ ）。\nA."
+   },
+   {
+    "subject": "化学",
+    "book": "普通高中教科书·化学必修 第一册",
+    "page": 32,
+    "shingle": "需要加入还原剂才能实现的"
+   },
+   {
+    "subject": "化学",
+    "book": "普通高中教科书·化学必修 第一册",
+    "page": 33,
+    "shingle": "，正确的是（ ）。\nA."
+   },
+   {
+    "subject": "化学",
+    "book": "普通高中教科书·化学必修 第一册",
+    "page": 36,
+    "shingle": "罐内，……然后逐层用煤炭"
+   },
+   {
+    "subject": "化学",
+    "book": "普通高中教科书·化学必修 第一册",
+    "page": 37,
+    "shingle": "，不正确的是（ ）。\nA"
+   },
+   {
+    "subject": "化学",
+    "book": "普通高中教科书·化学必修 第一册",
+    "page": 48,
+    "shingle": "，不正确的是（ ）。\nA"
+   },
+   {
+    "subject": "化学",
+    "book": "普通高中教科书·化学必修 第一册",
+    "page": 56,
+    "shingle": "，不正确的是（ ）。\nA"
+   },
+   {
+    "subject": "化学",
+    "book": "普通高中教科书·化学必修 第一册",
+    "page": 63,
+    "shingle": "00 mL 0.1 mo"
+   },
+   {
+    "subject": "化学",
+    "book": "普通高中教科书·化学必修 第一册",
+    "page": 65,
+    "shingle": " 配制一定物质的量浓度的"
+   },
+   {
+    "subject": "化学",
+    "book": "普通高中教科书·化学必修 第一册",
+    "page": 68,
+    "shingle": "，正确的是（ ）。\nA."
+   },
+   {
+    "subject": "化学",
+    "book": "普通高中教科书·化学必修 第一册",
+    "page": 70,
+    "shingle": "配制一定物质的量浓度的溶"
+   }
+  ]
+ },
+ "counters": {
+  "guard_hits": 1474,
+  "docs_kept": 14513,
+  "chars_kept": 9257824,
+  "bytes_kept": 22041182,
+  "duplicates": 14,
+  "too_short": 33
+ },
+ "per_subject": {
+  "化学": {
+   "docs": 714,
+   "chars": 436324,
+   "bytes": 1078639,
+   "books": 6,
+   "dropped_short": 0,
+   "dropped_dup": 4,
+   "dropped_guard": 93
+  },
+  "历史": {
+   "docs": 1223,
+   "chars": 745740,
+   "bytes": 2053197,
+   "books": 11,
+   "dropped_short": 0,
+   "dropped_dup": 0,
+   "dropped_guard": 155
+  },
+  "地理": {
+   "docs": 725,
+   "chars": 383192,
+   "bytes": 1032054,
+   "books": 7,
+   "dropped_short": 0,
+   "dropped_dup": 0,
+   "dropped_guard": 18
+  },
+  "政治": {
+   "docs": 1890,
+   "chars": 882829,
+   "bytes": 2485026,
+   "books": 29,
+   "dropped_short": 2,
+   "dropped_dup": 0,
+   "dropped_guard": 496
+  },
+  "数学": {
+   "docs": 1844,
+   "chars": 864042,
+   "bytes": 2247840,
+   "books": 17,
+   "dropped_short": 23,
+   "dropped_dup": 0,
+   "dropped_guard": 35
+  },
+  "物理": {
+   "docs": 1097,
+   "chars": 684316,
+   "bytes": 1786362,
+   "books": 9,
+   "dropped_short": 1,
+   "dropped_dup": 0,
+   "dropped_guard": 33
+  },
+  "生物": {
+   "docs": 803,
+   "chars": 565084,
+   "bytes": 1533629,
+   "books": 7,
+   "dropped_short": 0,
+   "dropped_dup": 0,
+   "dropped_guard": 82
+  },
+  "美术": {
+   "docs": 896,
+   "chars": 438311,
+   "bytes": 1214715,
+   "books": 16,
+   "dropped_short": 0,
+   "dropped_dup": 5,
+   "dropped_guard": 22
+  },
+  "英语": {
+   "docs": 1475,
+   "chars": 1892926,
+   "bytes": 2325267,
+   "books": 18,
+   "dropped_short": 2,
+   "dropped_dup": 2,
+   "dropped_guard": 343
+  },
+  "计算机": {
+   "docs": 1027,
+   "chars": 652530,
+   "bytes": 1709714,
+   "books": 8,
+   "dropped_short": 0,
+   "dropped_dup": 3,
+   "dropped_guard": 121
+  },
+  "语文": {
+   "docs": 2819,
+   "chars": 1712530,
+   "bytes": 4574739,
+   "books": 23,
+   "dropped_short": 5,
+   "dropped_dup": 0,
+   "dropped_guard": 76
+  }
+ },
+ "manifest_stats": {
+  "counters": {
+   "docs_read": 14513,
+   "docs_kept": 14513,
+   "duplicates": 0,
+   "too_short": 0,
+   "chars_kept": 9257824,
+   "bytes_kept": 22041182
+  },
+  "per_split": {
+   "train": {
+    "docs": 14201,
+    "chars": 9056792,
+    "bytes": 21551481
+   },
+   "val": {
+    "docs": 312,
+    "chars": 201032,
+    "bytes": 489701
+   }
+  },
+  "elapsed_s": 2.6,
+  "dedup_table_size": 0
+ }
+}

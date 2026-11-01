@@ -1,0 +1,10 @@
+{
+  "family": "bpe",
+  "name": "bpe-1000",
+  "vocab_size": 1000,
+  "vocab_source": "train",
+  "trained_on": "byte-level BPE，merge 规则仅在 train 文本上学习",
+  "special_tokens": [
+    "<pad>"
+  ]
+}

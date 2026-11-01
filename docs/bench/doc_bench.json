@@ -1,0 +1,542 @@
+{
+ "items": [
+  {
+   "id": 1,
+   "kind": "定位",
+   "doc": "runbook",
+   "q": "文档 runbook 里「Runbook — 在 GPU 机上跑决策实验」这一节主要讲什么？",
+   "expect": {
+    "lines": [
+     0,
+     12
+    ],
+    "keywords": [
+     "Runbook",
+     "GPU",
+     "BPB",
+     "smoke"
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "kind": "定位",
+   "doc": "runbook",
+   "q": "文档 runbook 里「三段式：smoke → pilot-s → pilot-l」这一节主要讲什么？",
+   "expect": {
+    "lines": [
+     3,
+     17
+    ],
+    "keywords": [
+     "smoke",
+     "pilot-s",
+     "pilot-l",
+     "python"
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "kind": "定位",
+   "doc": "runbook",
+   "q": "文档 runbook 里「⚠️ 作废判据（2026-10-05）—— 别再套用它们」这一节主要讲什么？",
+   "expect": {
+    "lines": [
+     44,
+     58
+    ],
+    "keywords": [
+     "2026",
+     "10",
+     "05",
+     "runbook"
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "kind": "定位",
+   "doc": "runbook",
+   "q": "文档 runbook 里「0. 环境（生死线）」这一节主要讲什么？",
+   "expect": {
+    "lines": [
+     73,
+     87
+    ],
+    "keywords": [
+     "bash",
+     "git",
+     "clone",
+     "https"
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "kind": "定位",
+   "doc": "runbook",
+   "q": "文档 runbook 里「⚠️⚠️ 关键一步：确认 torch 是 CUDA 版、且位数对得上」这一节主要讲什么？",
+   "expect": {
+    "lines": [
+     82,
+     96
+    ],
+    "keywords": [
+     "torch",
+     "CUDA",
+     "python",
+     "import"
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "kind": "定位",
+   "doc": "runbook",
+   "q": "文档 runbook 里「期望：2.11.0+cu128 12.8 True」这一节主要讲什么？",
+   "expect": {
+    "lines": [
+     85,
+     99
+    ],
+    "keywords": [
+     "2.11",
+     "cu128",
+     "12.8",
+     "True"
+    ]
+   }
+  },
+  {
+   "id": 7,
+   "kind": "定位",
+   "doc": "runbook",
+   "q": "文档 runbook 里「若打印 2.11.0+cpu False —— **装错了**，必须重装：」这一节主要讲什么？",
+   "expect": {
+    "lines": [
+     86,
+     100
+    ],
+    "keywords": [
+     "2.11",
+     "cpu",
+     "False",
+     "pip"
+    ]
+   }
+  },
+  {
+   "id": 8,
+   "kind": "定位",
+   "doc": "runbook",
+   "q": "文档 runbook 里「⚠️ 不要在这里写「应为 N passed」：每加一个测试这个数字就过期，」这一节主要讲什么？",
+   "expect": {
+    "lines": [
+     90,
+     104
+    ],
+    "keywords": [
+     "passed",
+     "README",
+     "failed",
+     "cu128"
+    ]
+   }
+  },
+  {
+   "id": 9,
+   "kind": "定位",
+   "doc": "sftbatch",
+   "q": "文档 sftbatch 里「批量 SFT 研究报告：数据 10 倍量之后，知识有没有真涨」这一节主要讲什么？",
+   "expect": {
+    "lines": [
+     0,
+     12
+    ],
+    "keywords": [
+     "SFT",
+     "10",
+     "research",
+     "sft_bulk_data.py"
+    ]
+   }
+  },
+  {
+   "id": 10,
+   "kind": "定位",
+   "doc": "sftbatch",
+   "q": "文档 sftbatch 里「1. 数据集：规模、来源分布、两个口径的倍数」这一节主要讲什么？",
+   "expect": {
+    "lines": [
+     3,
+     17
+    ],
+    "keywords": [
+     "27",
+     "406",
+     "961",
+     "9.3"
+    ]
+   }
+  },
+  {
+   "id": 11,
+   "kind": "定位",
+   "doc": "sftbatch",
+   "q": "文档 sftbatch 里「2. 与两把尺子零重叠的机械证据，与成品自查」这一节主要讲什么？",
+   "expect": {
+    "lines": [
+     34,
+     48
+    ],
+    "keywords": [
+     "12",
+     "shingle",
+     "cloze-val",
+     "pair"
+    ]
+   }
+  },
+  {
+   "id": 12,
+   "kind": "定位",
+   "doc": "sftbatch",
+   "q": "文档 sftbatch 里「3. 训练：配置、epoch、用时」这一节主要讲什么？",
+   "expect": {
+    "lines": [
+     49,
+     63
+    ],
+    "keywords": [
+     "epoch",
+     "e1e04d0216beee28.pt",
+     "CPT",
+     "SFT"
+    ]
+   }
+  },
+  {
+   "id": 13,
+   "kind": "定位",
+   "doc": "sftbatch",
+   "q": "文档 sftbatch 里「3b. 跨批可复现性对照（同权重 × 同面板 × 两次独立评测）」这一节主要讲什么？",
+   "expect": {
+    "lines": [
+     67,
+     81
+    ],
+    "keywords": [
+     "lr15",
+     "bulk",
+     "base",
+     "val_bpb"
+    ]
+   }
+  },
+  {
+   "id": 14,
+   "kind": "定位",
+   "doc": "sftbatch",
+   "q": "文档 sftbatch 里「4. 评测：知识有没有真涨（笔记探针 232 成品多选）」这一节主要讲什么？",
+   "expect": {
+    "lines": [
+     95,
+     109
+    ],
+    "keywords": [
+     "232",
+     "0.25",
+     "notes_probe.score_mc_items",
+     "mc_acc"
+    ]
+   }
+  },
+  {
+   "id": 15,
+   "kind": "定位",
+   "doc": "sftbatch",
+   "q": "文档 sftbatch 里「5. 评测：格式、复读、val BPB」这一节主要讲什么？",
+   "expect": {
+    "lines": [
+     126,
+     140
+    ],
+    "keywords": [
+     "val",
+     "BPB",
+     "format_instruct",
+     "0.01"
+    ]
+   }
+  },
+  {
+   "id": 16,
+   "kind": "定位",
+   "doc": "sftbatch",
+   "q": "文档 sftbatch 里「6. 原始输出（一字不改）与对话演示」这一节主要讲什么？",
+   "expect": {
+    "lines": [
+     170,
+     184
+    ],
+    "keywords": [
+     "12",
+     "shingle",
+     "24",
+     "21"
+    ]
+   }
+  },
+  {
+   "id": 17,
+   "kind": "综合",
+   "doc": "paper",
+   "q": "语料一共多少 token、其中代码占多少？",
+   "expect": {
+    "keywords": [
+     "14.77",
+     "12.5"
+    ]
+   }
+  },
+  {
+   "id": 18,
+   "kind": "综合",
+   "doc": "paper",
+   "q": "M500 的参数量和非 embedding 参数量分别是多少？",
+   "expect": {
+    "keywords": [
+     "500",
+     "416"
+    ]
+   }
+  },
+  {
+   "id": 19,
+   "kind": "综合",
+   "doc": "paper",
+   "q": "M500 用什么优化器、学习率是多少？",
+   "expect": {
+    "keywords": [
+     "Muon",
+     "0.02"
+    ]
+   }
+  },
+  {
+   "id": 20,
+   "kind": "综合",
+   "doc": "paper",
+   "q": "两次中途读数里，现代栈比旧栈领先多少 nat？",
+   "expect": {
+    "keywords": [
+     "0.246",
+     "0.204"
+    ]
+   }
+  },
+  {
+   "id": 21,
+   "kind": "综合",
+   "doc": "paper",
+   "q": "能力表里 Qwen 0.8B 和我们的 xlv16 维度等权分别是多少？",
+   "expect": {
+    "keywords": [
+     "63.0",
+     "12.3"
+    ]
+   }
+  },
+  {
+   "id": 22,
+   "kind": "综合",
+   "doc": "paper",
+   "q": "代码净化闸让最好的一臂从多少降到多少？",
+   "expect": {
+    "keywords": [
+     "27.9",
+     "23.2"
+    ]
+   }
+  },
+  {
+   "id": 23,
+   "kind": "综合",
+   "doc": "runbook",
+   "q": "三段式实验分别是哪三段？",
+   "expect": {
+    "keywords": [
+     "smoke",
+     "pilot"
+    ]
+   }
+  },
+  {
+   "id": 24,
+   "kind": "综合",
+   "doc": "runbook",
+   "q": "torch 期望的版本号是什么？",
+   "expect": {
+    "keywords": [
+     "2.11.0",
+     "cu128"
+    ]
+   }
+  },
+  {
+   "id": 25,
+   "kind": "综合",
+   "doc": "sftbatch",
+   "q": "SFT 语料里 ≤15 字的回复占多少、带结构的占多少？",
+   "expect": {
+    "keywords": [
+     "58",
+     "29.6"
+    ]
+   }
+  },
+  {
+   "id": 26,
+   "kind": "综合",
+   "doc": "sftbatch",
+   "q": "SFT 语料里小说和论坛问答各占多少？",
+   "expect": {
+    "keywords": [
+     "4.0",
+     "0.2"
+    ]
+   }
+  },
+  {
+   "id": 27,
+   "kind": "拒答",
+   "doc": "paper",
+   "q": "这篇论文里 Kubernetes 的部署步骤是什么？",
+   "expect": {
+    "absent": true,
+    "keywords": [
+     "kubernetes",
+     "部署"
+    ]
+   }
+  },
+  {
+   "id": 28,
+   "kind": "拒答",
+   "doc": "paper",
+   "q": "论文里报告的转基因大豆产量对比是多少？",
+   "expect": {
+    "absent": true,
+    "keywords": [
+     "转基因",
+     "大豆"
+    ]
+   }
+  },
+  {
+   "id": 29,
+   "kind": "拒答",
+   "doc": "runbook",
+   "q": "runbook 里怎么给公司股票期权做行权估值？",
+   "expect": {
+    "absent": true,
+    "keywords": [
+     "期权",
+     "行权"
+    ]
+   }
+  },
+  {
+   "id": 30,
+   "kind": "拒答",
+   "doc": "runbook",
+   "q": "runbook 里用 Go 泛型重写数据管线的步骤？",
+   "expect": {
+    "absent": true,
+    "keywords": [
+     "泛型",
+     "重写"
+    ]
+   }
+  },
+  {
+   "id": 31,
+   "kind": "拒答",
+   "doc": "sftbatch",
+   "q": "SFT 报告里量子退火机的采购报价是多少？",
+   "expect": {
+    "absent": true,
+    "keywords": [
+     "量子退火",
+     "报价"
+    ]
+   }
+  },
+  {
+   "id": 32,
+   "kind": "拒答",
+   "doc": "sftbatch",
+   "q": "报告里 2027 年世界杯的夺冠预测是什么？",
+   "expect": {
+    "absent": true,
+    "keywords": [
+     "世界杯",
+     "夺冠"
+    ]
+   }
+  },
+  {
+   "id": 33,
+   "kind": "拒答",
+   "doc": "paper",
+   "q": "论文附录里 Supabase 的数据库迁移脚本怎么跑？",
+   "expect": {
+    "absent": true,
+    "keywords": [
+     "supabase",
+     "迁移"
+    ]
+   }
+  },
+  {
+   "id": 34,
+   "kind": "拒答",
+   "doc": "runbook",
+   "q": "runbook 里如何配置 Redis 集群的主从复制？",
+   "expect": {
+    "absent": true,
+    "keywords": [
+     "redis",
+     "主从"
+    ]
+   }
+  },
+  {
+   "id": 35,
+   "kind": "拒答",
+   "doc": "sftbatch",
+   "q": "报告里有没有给出北京地铁 13 号线的早高峰客流数据？",
+   "expect": {
+    "absent": true,
+    "keywords": [
+     "地铁",
+     "客流"
+    ]
+   }
+  },
+  {
+   "id": 36,
+   "kind": "拒答",
+   "doc": "paper",
+   "q": "论文里报告的无人机编队控制实验参数是多少？",
+   "expect": {
+    "absent": true,
+    "keywords": [
+     "无人机",
+     "编队"
+    ]
+   }
+  }
+ ]
+}

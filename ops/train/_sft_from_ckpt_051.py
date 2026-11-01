@@ -1,0 +1,193 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""从任意 checkpoint 起跑 SFT（自己读 arch_cfg，不依赖 sft_modern 的固定配置）。
+
+为什么不用 `research/sft_modern.py`
+----------------------------------
+它按 `--arch legacy` 走**固定默认**（d=1024），而 M500L 是 d=1280/26 层/hidden 3456，
+直接 `load_state_dict` 就 `size mismatch`（2026-10-31 03:10 实测）。
+这里改成**从 checkpoint 的 meta.arch_cfg 建模型**，与评测器/网页那套读法一致。
+
+只对答案算 loss：prompt 段用 -100 遮掉（posttrain 的老口径）。
+
+用法
+----
+    python ops/train/_sft_from_ckpt_051.py \
+        --init /root/autodl-tmp/ckpt_base/M500L_base.pt \
+        --sft /root/autodl-tmp/data/arms/arm1.json \
+        --out /root/autodl-tmp/ckpt_arms/arm1.pt \
+        --steps 800 --batch 8 --seq 512 --lr 2e-5
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import pathlib
+import sys
+import time
+
+import torch
+import torch.nn.functional as F
+
+sys.path.insert(0, "/root/repo")
+from research.pretrain500 import GPT500  # noqa: E402
+
+EOS = 1
+TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+
+
+def log(m: str) -> None:
+    print(f"[{time.strftime('%H:%M:%S')}] {m}", flush=True)
+
+
+def build_from_ckpt(path: pathlib.Path):
+    ck = torch.load(path, map_location="cpu", weights_only=False, mmap=True)
+    meta = ck.get("meta") or {}
+    cfg = dict(meta.get("arch_cfg") or {})
+    m = ck["model"]
+    #: ⚠️ M500L.latest.pt 这类「从没做过 SFT」的基座**没有 meta**（`meta` 为 None），
+    #: 只用 meta 会退回 d=1024 的默认值 → `size mismatch`（2026-10-31 03:12 实测）。
+    #: 所以这里**从权重形状反推**架构，meta 只作为补充。
+    tok = m.get("tok_emb.weight")
+    if tok is not None and tok.dim() == 2:
+        cfg["vocab"] = int(tok.shape[0])
+        cfg["d"] = int(tok.shape[1])
+    wpe = m.get("wpe.weight")
+    max_seq = int(wpe.shape[0]) if wpe is not None else int(cfg.get("max_seq") or 2048)
+    layers = 0
+    while f"blocks.{layers}.ln1.weight" in m:
+        layers += 1
+    if layers:
+        cfg["layers"] = layers
+    wq = m.get("blocks.0.attn.wq.weight")
+    wk = m.get("blocks.0.attn.wk.weight")
+    if wq is not None and wk is not None:
+        d = int(wq.shape[0])
+        kv_dim = int(wk.shape[0])
+        n_head = int(cfg.get("heads") or d // 64)
+        cfg["heads"] = n_head
+        cfg["kv_heads"] = max(1, int(round(n_head * kv_dim / max(wq.shape[1], 1))))
+    fc = m.get("blocks.0.mlp.fc.weight")
+    if fc is not None and fc.dim() == 2:
+        cfg["hidden"] = int(fc.shape[0])
+    if wpe is None:
+        cfg["arch"] = "modern"
+    elif not cfg.get("arch"):
+        cfg["arch"] = "legacy"
+    cfg.setdefault("tie", False)
+    log(f"架构（从权重反推）: {cfg}")
+    model = GPT500(
+        vocab=int(cfg["vocab"]),
+        d=int(cfg["d"]),
+        n_layer=int(cfg["layers"]),
+        n_head=int(cfg["heads"]),
+        n_kv=int(cfg["kv_heads"]),
+        hidden=int(cfg["hidden"]),
+        max_seq=max(max_seq, 2048),
+        modern=str(cfg.get("arch")) == "modern",
+        tie=bool(cfg.get("tie", False)),
+    )
+    sd = {k: v.float() for k, v in ck["model"].items() if torch.is_tensor(v)}
+    head = ck.get("head")
+    #: ⚠️ M500L_base.pt 里 `head` 是一个**字符串**（tied 标记），不是 dict；
+    #: 直接 dict 解包会 `'str' object has no attribute 'float'`（2026-10-31 03:10 实测）。
+    if isinstance(head, dict):
+        sd.update({k: v.float() for k, v in head.items() if torch.is_tensor(v)})
+    elif head is not None:
+        log(f"head 不是 dict 而是 {type(head).__name__}，按 untied 处理（跳过）")
+    missing, unexpected = model.load_state_dict(sd, strict=False)
+    log(f"装权重：缺失 {len(missing)} · 多余 {len(unexpected)}")
+    if missing:
+        log(f"  缺失示例 {missing[:4]}")
+    return model, cfg
+
+
+def make_batches(rows: list[dict], tok, bs: int, seq: int, steps: int, seed: int = 0):
+    g = torch.Generator().manual_seed(seed)
+    encoded = []
+    for r in rows:
+        q = tok.encode(str(r["prompt"])).ids
+        a = tok.encode(str(r["answer"])).ids + [EOS]
+        if len(a) < 2:
+            continue
+        ids = (q + a)[:seq + 1]
+        lab = ([-100] * min(len(q), seq) + a)[:len(ids)]
+        if len(ids) < 16:
+            continue
+        encoded.append((torch.tensor(ids), torch.tensor(lab)))
+    log(f"可用样本 {len(encoded):,} / {len(rows):,}")
+    for _ in range(steps):
+        idx = torch.randint(0, len(encoded), (bs,), generator=g)
+        xs, ls = [], []
+        for i in idx.tolist():
+            x, l = encoded[i]
+            pad = seq + 1 - x.numel()
+            xs.append(torch.cat([x, torch.zeros(pad, dtype=torch.long)]))
+            ls.append(torch.cat([l, torch.full((pad,), -100, dtype=torch.long)]))
+        X = torch.stack(xs)[:, :seq].cuda()
+        Y = torch.stack(ls)[:, 1:seq + 1].cuda()
+        yield X, Y
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--init", required=True)
+    ap.add_argument("--sft", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--steps", type=int, default=800)
+    ap.add_argument("--batch", type=int, default=8)
+    ap.add_argument("--seq", type=int, default=512)
+    ap.add_argument("--lr", type=float, default=2e-5)
+    ap.add_argument("--warmup", type=int, default=50)
+    ap.add_argument("--log-every", type=int, default=100)
+    ap.add_argument("--seed", type=int, default=1337)
+    args = ap.parse_args()
+
+    from tokenizers import Tokenizer  # noqa: PLC0415
+    tok = Tokenizer.from_file(TOK)
+
+    rows = json.loads(pathlib.Path(args.sft).read_text(encoding="utf-8"))["sft"]
+    log(f"SFT {len(rows):,} 条 · steps {args.steps} · batch {args.batch} · seq {args.seq} · lr {args.lr}")
+    model, cfg = build_from_ckpt(pathlib.Path(args.init))
+    model = model.cuda()
+    n_par = sum(p.numel() for p in model.parameters())
+    log(f"模型 {n_par:,} 参数 · arch={cfg.get('arch', 'legacy')} d={cfg.get('d')} L={cfg.get('layers')}")
+
+    torch.backends.cuda.matmul.allow_tf32 = True
+    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, betas=(0.9, 0.95),
+                            weight_decay=0.05, fused=True)
+    model.train()
+    t0 = time.time()
+    seen = 0
+    for step, (X, Y) in enumerate(make_batches(rows, tok, args.batch, args.seq, args.steps), 1):
+        lr = args.lr * min(1.0, step / max(args.warmup, 1)) * 0.5 * (
+            1 + math.cos(math.pi * min(1.0, step / args.steps)))
+        for g in opt.param_groups:
+            g["lr"] = lr
+        with torch.autocast("cuda", dtype=torch.bfloat16):
+            logits = model(X)
+            loss = F.cross_entropy(logits.view(-1, logits.size(-1)).float(),
+                                   Y.view(-1), ignore_index=-100)
+        loss.backward()
+        opt.step()
+        opt.zero_grad(set_to_none=True)
+        seen += int((Y != -100).sum())
+        if step % args.log_every == 0 or step == args.steps:
+            el = time.time() - t0
+            log(f"  step {step}/{args.steps} loss {loss.item():.4f} · lr {lr:.2e} · "
+                f"{seen / el:,.0f} 答案token/s · 显存 {torch.cuda.max_memory_allocated() / 1e9:.1f}G")
+
+    out = pathlib.Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    meta = {"arch": cfg.get("arch", "legacy"), "arch_cfg": cfg, "tokenizer": "tok65k",
+            "sft_samples": len(rows), "steps": args.steps, "lr": args.lr, "seq": args.seq,
+            "posttrain": {"eos_id": EOS, "sft_samples": len(rows), "steps": args.steps,
+                          "lr": args.lr, "seq": args.seq}}
+    torch.save({"model": model.state_dict(), "head": None, "meta": meta}, out)
+    log(f"已存 {out}（{out.stat().st_size / 1e9:.2f} GB）")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

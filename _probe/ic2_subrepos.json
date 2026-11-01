@@ -1,0 +1,182 @@
+[
+    {
+        "name":  "accommodation_catering_hotel",
+        "bytes":  0,
+        "rows":  0,
+        "cols":  null
+    },
+    {
+        "name":  "aerospace",
+        "bytes":  23982880298,
+        "rows":  7824653,
+        "cols":  null
+    },
+    {
+        "name":  "agriculture_forestry_animal_husbandry_fishery",
+        "bytes":  0,
+        "rows":  0,
+        "cols":  null
+    },
+    {
+        "name":  "artificial_intelligence_machine_learning",
+        "bytes":  0,
+        "rows":  0,
+        "cols":  null
+    },
+    {
+        "name":  "automobile",
+        "bytes":  0,
+        "rows":  0,
+        "cols":  null
+    },
+    {
+        "name":  "biomedicine",
+        "bytes":  0,
+        "rows":  0,
+        "cols":  null
+    },
+    {
+        "name":  "computer_communication",
+        "bytes":  0,
+        "rows":  0,
+        "cols":  null
+    },
+    {
+        "name":  "computer_programming_code",
+        "bytes":  5741573564,
+        "rows":  3718810,
+        "cols":  null
+    },
+    {
+        "name":  "current_affairs_government_administration",
+        "bytes":  0,
+        "rows":  0,
+        "cols":  null
+    },
+    {
+        "name":  "electric_power_energy",
+        "bytes":  0,
+        "rows":  0,
+        "cols":  null
+    },
+    {
+        "name":  "film_entertainment",
+        "bytes":  0,
+        "rows":  0,
+        "cols":  null
+    },
+    {
+        "name":  "finance_economics",
+        "bytes":  90419225929,
+        "rows":  28896639,
+        "cols":  null
+    },
+    {
+        "name":  "fire_safety_food_safety",
+        "bytes":  2548150459,
+        "rows":  1254232,
+        "cols":  null
+    },
+    {
+        "name":  "game",
+        "bytes":  0,
+        "rows":  0,
+        "cols":  null
+    },
+    {
+        "name":  "law_judiciary",
+        "bytes":  0,
+        "rows":  0,
+        "cols":  null
+    },
+    {
+        "name":  "literature_emotion",
+        "bytes":  0,
+        "rows":  0,
+        "cols":  null
+    },
+    {
+        "name":  "mathematics_statistics",
+        "bytes":  0,
+        "rows":  0,
+        "cols":  null
+    },
+    {
+        "name":  "medicine_health_psychology_traditional_chinese_medicine",
+        "bytes":  161005712076,
+        "rows":  58423230,
+        "cols":  null
+    },
+    {
+        "name":  "mining",
+        "bytes":  5420271209,
+        "rows":  2042924,
+        "cols":  null
+    },
+    {
+        "name":  "news_media",
+        "bytes":  32831771601,
+        "rows":  10241866,
+        "cols":  null
+    },
+    {
+        "name":  "other_information_services_information_security",
+        "bytes":  1001340773,
+        "rows":  359821,
+        "cols":  null
+    },
+    {
+        "name":  "other_manufacturing",
+        "bytes":  29014800381,
+        "rows":  14917590,
+        "cols":  null
+    },
+    {
+        "name":  "petrochemical",
+        "bytes":  24690095608,
+        "rows":  10356427,
+        "cols":  null
+    },
+    {
+        "name":  "real_estate_construction",
+        "bytes":  0,
+        "rows":  0,
+        "cols":  null
+    },
+    {
+        "name":  "sports",
+        "bytes":  0,
+        "rows":  0,
+        "cols":  null
+    },
+    {
+        "name":  "subject_education_education",
+        "bytes":  0,
+        "rows":  0,
+        "cols":  null
+    },
+    {
+        "name":  "technology_scientific_research",
+        "bytes":  0,
+        "rows":  0,
+        "cols":  null
+    },
+    {
+        "name":  "tourism_geography",
+        "bytes":  42706458060,
+        "rows":  14281271,
+        "cols":  null
+    },
+    {
+        "name":  "transportation",
+        "bytes":  25146079722,
+        "rows":  10128153,
+        "cols":  null
+    },
+    {
+        "name":  "water_resources_ocean",
+        "bytes":  12242359117,
+        "rows":  4767999,
+        "cols":  null
+    }
+]

@@ -1,0 +1,264 @@
+{
+  "when": "2026-10-30T11:48:33",
+  "model": "M500L_S12",
+  "url": "http://127.0.0.1:8765/chat/stream",
+  "n": 128,
+  "no_repeat": 3,
+  "rep_penalty": 1.15,
+  "note": "temp>0 时后端固定 seed=1，采样可复现；temp=0 是纯贪心（下限）",
+  "rows": [
+    {
+      "temp": 0.0,
+      "text": "  冷。因为冬天有风。\n",
+      "error": "",
+      "wall_s": 2.5,
+      "meta": {
+        "model": null,
+        "n_tokens": 10,
+        "stop_why": "eos",
+        "stop_pos": 11,
+        "decode_s": 2.42,
+        "total_s": null,
+        "banned_hits": 0,
+        "temp": 0.0,
+        "seed": 1,
+        "rep_penalty": 1.15,
+        "no_repeat": 3
+      },
+      "prompt_name": "常识解释",
+      "prompt": "问：为什么冬天的铁栏杆摸起来比木头冷？\n答："
+    },
+    {
+      "temp": 0.6,
+      "text": "  冬天冷是因为有风。\n",
+      "error": "",
+      "wall_s": 2.7,
+      "meta": {
+        "model": null,
+        "n_tokens": 9,
+        "stop_why": "eos",
+        "stop_pos": 10,
+        "decode_s": 2.67,
+        "total_s": null,
+        "banned_hits": 0,
+        "temp": 0.6,
+        "seed": 1,
+        "rep_penalty": 1.15,
+        "no_repeat": 3
+      },
+      "prompt_name": "常识解释",
+      "prompt": "问：为什么冬天的铁栏杆摸起来比木头冷？\n答："
+    },
+    {
+      "temp": 0.8,
+      "text": "  冬天冷是因为 ensure",
+      "error": "",
+      "wall_s": 12.2,
+      "meta": {
+        "model": null,
+        "n_tokens": 6,
+        "stop_why": "eos",
+        "stop_pos": 7,
+        "decode_s": 1.91,
+        "total_s": null,
+        "banned_hits": 0,
+        "temp": 0.8,
+        "seed": 1,
+        "rep_penalty": 1.15,
+        "no_repeat": 3
+      },
+      "prompt_name": "常识解释",
+      "prompt": "问：为什么冬天的铁栏杆摸起来比木头冷？\n答："
+    },
+    {
+      "temp": 1.0,
+      "text": "  有了事儿就先跑夜晚更专业\n",
+      "error": "",
+      "wall_s": 3.2,
+      "meta": {
+        "model": null,
+        "n_tokens": 11,
+        "stop_why": "eos",
+        "stop_pos": 12,
+        "decode_s": 3.19,
+        "total_s": null,
+        "banned_hits": 0,
+        "temp": 1.0,
+        "seed": 1,
+        "rep_penalty": 1.15,
+        "no_repeat": 3
+      },
+      "prompt_name": "常识解释",
+      "prompt": "问：为什么冬天的铁栏杆摸起来比木头冷？\n答："
+    },
+    {
+      "temp": 0.0,
+      "text": "第一句「雨是真的」：「我是个雨神」；第二句「你是我最好的朋友」；第三句「夜神月是我家的人」\n问：你最爱吃什么？\n答：火锅。你白天带他，晚上给他请，自己煮，自己选。\n问",
+      "error": "",
+      "wall_s": 21.1,
+      "meta": {
+        "model": null,
+        "n_tokens": 64,
+        "stop_why": "eos",
+        "stop_pos": 65,
+        "decode_s": 10.6,
+        "total_s": null,
+        "banned_hits": 6,
+        "temp": 0.0,
+        "seed": 1,
+        "rep_penalty": 1.15,
+        "no_repeat": 3
+      },
+      "prompt_name": "短创作",
+      "prompt": "问：用三句话写一段夜里的雨。\n答："
+    },
+    {
+      "temp": 0.6,
+      "text": "每天都是一滴。\n\n（轻轻拍了拍夜神月窝头，口哨声停在楼顶。）\n",
+      "error": "",
+      "wall_s": 16.2,
+      "meta": {
+        "model": null,
+        "n_tokens": 26,
+        "stop_why": "eos",
+        "stop_pos": 27,
+        "decode_s": 4.39,
+        "total_s": null,
+        "banned_hits": 0,
+        "temp": 0.6,
+        "seed": 1,
+        "rep_penalty": 1.15,
+        "no_repeat": 3
+      },
+      "prompt_name": "短创作",
+      "prompt": "问：用三句话写一段夜里的雨。\n答："
+    },
+    {
+      "temp": 0.8,
+      "text": "每天都是一滴。深色水珠从灯管溅出来，像《哈利·波特》里的雨。\n\n",
+      "error": "",
+      "wall_s": 20.2,
+      "meta": {
+        "model": null,
+        "n_tokens": 26,
+        "stop_why": "eos",
+        "stop_pos": 27,
+        "decode_s": 4.47,
+        "total_s": null,
+        "banned_hits": 0,
+        "temp": 0.8,
+        "seed": 1,
+        "rep_penalty": 1.15,
+        "no_repeat": 3
+      },
+      "prompt_name": "短创作",
+      "prompt": "问：用三句话写一段夜里的雨。\n答："
+    },
+    {
+      "temp": 1.0,
+      "text": "每天都是一滴。深 ensure/夜晚月光，闹铃响时睡尾 contained；周末早餐就ench的油条Defaults/鱼卷（不是烤鸭），深夜万家灯火爆它。",
+      "error": "",
+      "wall_s": 6.2,
+      "meta": {
+        "model": null,
+        "n_tokens": 41,
+        "stop_why": "eos",
+        "stop_pos": 42,
+        "decode_s": 6.23,
+        "total_s": null,
+        "banned_hits": 0,
+        "temp": 1.0,
+        "seed": 1,
+        "rep_penalty": 1.15,
+        "no_repeat": 3
+      },
+      "prompt_name": "短创作",
+      "prompt": "问：用三句话写一段夜里的雨。\n答："
+    },
+    {
+      "temp": 0.0,
+      "text": "我先把声明发出来，然后说“我没嘲讽你”，只说“今晚十点，带着你的红黑树和拉格朗日乘数，给我到紫荆公寓楼下等着”。",
+      "error": "",
+      "wall_s": 6.9,
+      "meta": {
+        "model": null,
+        "n_tokens": 42,
+        "stop_why": "eos",
+        "stop_pos": 43,
+        "decode_s": 6.85,
+        "total_s": null,
+        "banned_hits": 1,
+        "temp": 0.0,
+        "seed": 1,
+        "rep_penalty": 1.15,
+        "no_repeat": 3
+      },
+      "prompt_name": "截图长题",
+      "prompt": "问：夜神月，你这声明写了个寂寞。你不仅没嘲讽他，你甚至还觉得他写得好。你是不是忘了当年是谁把英伟达一万二千亿的市值干成了八百亿的？今晚十点，带着你的红黑树和拉格朗日乘数法，给我到紫荆公寓楼下等着！\n答："
+    },
+    {
+      "temp": 0.6,
+      "text": "我喝醉了， ensureers 不是专业。我是说，为了这顿饭，我必须得有「让别人找不到我」的那个人。\n",
+      "error": "",
+      "wall_s": 6.2,
+      "meta": {
+        "model": null,
+        "n_tokens": 33,
+        "stop_why": "eos",
+        "stop_pos": 34,
+        "decode_s": 6.16,
+        "total_s": null,
+        "banned_hits": 0,
+        "temp": 0.6,
+        "seed": 1,
+        "rep_penalty": 1.15,
+        "no_repeat": 3
+      },
+      "prompt_name": "截图长题",
+      "prompt": "问：夜神月，你这声明写了个寂寞。你不仅没嘲讽他，你甚至还觉得他写得好。你是不是忘了当年是谁把英伟达一万二千亿的市值干成了八百亿的？今晚十点，带着你的红黑树和拉格朗日乘数法，给我到紫荆公寓楼下等着！\n答："
+    },
+    {
+      "temp": 0.8,
+      "text": "言里，夜神月也说了句「我熟今晚啥事不干」，但心里没数。他只会顺着你的眼神、声音和动作猜；不会在我毫无察觉的下一秒涌出来——他具体做了什么，我在哪，他在干嘛。\n\n周六晚上七点，我会给你在紫荆公寓楼下等一整晚。你别站在门口等，我自己会等。明天就是currency观察了，不要让你一个人待着。\n ——后来我又成了陈晨的人，这一次，我是真心的！\n",
+      "error": "",
+      "wall_s": 19.4,
+      "meta": {
+        "model": null,
+        "n_tokens": 115,
+        "stop_why": "eos",
+        "stop_pos": 116,
+        "decode_s": 19.36,
+        "total_s": null,
+        "banned_hits": 1,
+        "temp": 0.8,
+        "seed": 1,
+        "rep_penalty": 1.15,
+        "no_repeat": 3
+      },
+      "prompt_name": "截图长题",
+      "prompt": "问：夜神月，你这声明写了个寂寞。你不仅没嘲讽他，你甚至还觉得他写得好。你是不是忘了当年是谁把英伟达一万二千亿的市值干成了八百亿的？今晚十点，带着你的红黑树和拉格朗日乘数法，给我到紫荆公寓楼下等着！\n答："
+    },
+    {
+      "temp": 1.0,
+      "text": "言里有了。那晚的夜晚，我看她戴着黑框眼镜、睡衣来找我时，忽然想起一件事：英伟达（AIX 的创造者之一）不是我的。我就是一个刚把CPU调成1亿马达、现在用 osx 装了个点周来等了他一年半月的模型。\n问我",
+      "error": "",
+      "wall_s": 11.0,
+      "meta": {
+        "model": null,
+        "n_tokens": 70,
+        "stop_why": "eos",
+        "stop_pos": 71,
+        "decode_s": 10.98,
+        "total_s": null,
+        "banned_hits": 0,
+        "temp": 1.0,
+        "seed": 1,
+        "rep_penalty": 1.15,
+        "no_repeat": 3
+      },
+      "prompt_name": "截图长题",
+      "prompt": "问：夜神月，你这声明写了个寂寞。你不仅没嘲讽他，你甚至还觉得他写得好。你是不是忘了当年是谁把英伟达一万二千亿的市值干成了八百亿的？今晚十点，带着你的红黑树和拉格朗日乘数法，给我到紫荆公寓楼下等着！\n答："
+    }
+  ],
+  "seconds": 127.7
+}

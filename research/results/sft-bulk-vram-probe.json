@@ -1,0 +1,15 @@
+{
+ "config": {
+  "batch": 16,
+  "seq_len": 512,
+  "steps": 20,
+  "lr": 0.0001,
+  "alloc_conf": "expandable_segments:True"
+ },
+ "peak_allocated_mib": 6473.8,
+ "peak_reserved_mib": 8110.0,
+ "s_per_step": 0.125,
+ "wall_s": 2.5,
+ "final_loss": 4.572809171676636,
+ "note": "判据看 reserved（OOM 杀的是驱动实际占用）；门槛 20 GB"
+}

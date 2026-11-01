@@ -1,0 +1,203 @@
+──── 预检 ────
+  ❌ L 档队列(pid=175301)仍在跑 —— 不许起
+  ✅ GPU_OWNER 不存在
+  卡上现有进程：
+    175457, 27930 MiB
+    201028, 5600 MiB
+    100 %, 33545 MiB, 81920 MiB
+[2026-10-05 05:48:39] 预检未过 —— 退出
+[2026-10-05 05:48:39] GPU_OWNER 的 pid= 不是本进程(201892)，**不清理**（避免清掉别人的占用）
+──── 预检 ────
+  X L 档队列(pid=175301)仍在跑 —— 不许起
+  OK GPU_OWNER 不存在
+  X 卡上除 L 档队列外还有 2 个 GPU 进程 —— 不许起（要强行起请显式给 --allow-others）
+  卡上现有进程：
+    175457, 27930 MiB
+    201028, 5600 MiB
+    100 %, 33545 MiB, 81920 MiB
+[2026-10-05 05:49:30] 预检未过 —— 退出
+──── 预检 ────
+  X L 档队列(pid=175301)仍在跑 —— 不许起
+  OK GPU_OWNER 不存在
+  X 卡上除 L 档队列外还有 1 个 GPU 进程 —— 不许起（要强行起请显式给 --allow-others）
+  卡上现有进程：
+    175457, 27930 MiB
+    94 %, 27939 MiB, 81920 MiB
+[2026-10-05 05:52:59] 预检未过 —— 退出
+──── 预检 ────
+  X L 档队列(pid=175301)仍在跑 —— 不许起
+  OK GPU_OWNER 不存在
+  X 卡上除 L 档队列外还有 1 个 GPU 进程 —— 不许起（要强行起请显式给 --allow-others）
+  卡上现有进程：
+    175457, 27930 MiB
+    100 %, 27939 MiB, 81920 MiB
+[2026-10-05 05:53:11] 预检未过 —— 退出
+──── 预检 ────
+  ~ L 档队列(pid=175301)在跑 —— 允许并行（作者授权），它占 未知
+  OK GPU_OWNER 不存在
+  OK 除 L 档外没有别的 GPU 进程（others=0 allow=0）
+  卡上现有进程：
+    175457, 27930 MiB
+    100 %, 27939 MiB, 81920 MiB
+[2026-10-05 10:39:02] 只预检，未占卡。
+──── 预检 ────
+  ~ L 档队列(pid=175301)在跑 —— 允许并行（作者授权），它占 未知
+  OK GPU_OWNER 不存在
+  OK 除 L 档外没有别的 GPU 进程（others=0 allow=0）
+  卡上现有进程：
+    175457, 27930 MiB
+    100 %, 27939 MiB, 81920 MiB
+[2026-10-05 10:39:29] 已占用 GPU_OWNER（pid=272078 name=sft-bulk-probe）
+[2026-10-05 10:39:29] ==== 显存实测：batch 48 / seq_len 512 / 20 步（单进程）====
+    sft step 10/20 loss 4.5274
+    sft step 20/20 loss 4.6156
+  峰值 allocated 16490.9 MiB / reserved 30428.0 MiB / 5.8 s / 末步 loss 4.5715
+{
+ "config": {
+  "batch": 48,
+  "seq_len": 512,
+  "steps": 20,
+  "lr": 0.0001
+ },
+ "peak_allocated_mib": 16490.9,
+ "peak_reserved_mib": 30428.0,
+ "wall_s": 5.8,
+ "final_loss": 4.571515035629273,
+ "note": "单进程峰值；正式起全量前必须写清「L 档占 27.9 GB 时本进程会不会成为第二名」"
+}[2026-10-05 10:39:41] !! 峰值 30428.0 MiB > 20 GB —— 按硬约束**停在这里**，报人再定（不许硬跑）
+[2026-10-05 10:39:41] GPU_OWNER 已清（pid=272078 双核通过）
+──── 预检 ────
+  ~ L 档队列(pid=175301)在跑 —— 允许并行（作者授权）；它占约 0 MiB
+  OK GPU_OWNER 不存在
+  OK 除 L 档外没有别的 GPU 进程（others=0 allow=0）
+  卡上现有进程：
+    175457, 27930 MiB
+    100 %, 27939 MiB, 81920 MiB
+[2026-10-05 10:42:19] 只预检，未占卡。
+──── 预检 ────
+  ~ L 档队列(pid=175301)在跑 —— 允许并行（作者授权）；它占约 0 MiB
+  OK GPU_OWNER 不存在
+  OK 除 L 档外没有别的 GPU 进程（others=0 allow=0）
+  卡上现有进程：
+    175457, 27930 MiB
+    100 %, 27939 MiB, 81920 MiB
+[2026-10-05 10:42:19] 已占用 GPU_OWNER（pid=273237 name=sft-bulk-probe，L 档当时占 0 MiB）
+[2026-10-05 10:42:19] ==== 显存实测：batch 16 / seq_len 512 / 20 步（单进程，expandable_segments 已开）====
+  峰值 allocated 6473.8 MiB / reserved 8110.0 MiB / 0.130 s/步
+{
+ "config": {
+  "batch": 16,
+  "seq_len": 512,
+  "steps": 20,
+  "lr": 0.0001,
+  "alloc_conf": "expandable_segments:True"
+ },
+ "peak_allocated_mib": 6473.8,
+ "peak_reserved_mib": 8110.0,
+ "s_per_step": 0.13,
+ "wall_s": 2.6,
+ "final_loss": 4.716477012634277,
+ "note": "判据看 reserved（OOM 杀的是驱动实际占用）；门槛 20 GB"
+}[2026-10-05 10:42:29] 显存实测完成。**训练未开始** —— 等人工点头后加 --go 重跑。
+[2026-10-05 10:42:29] ! pid=273237 的 cmdline 已不是本脚本，**不清理**，留人工确认
+──── 预检 ────
+  ~ L 档队列(pid=175301)在跑 —— 允许并行（作者授权）；它占约 27930 MiB
+  OK GPU_OWNER 不存在
+  OK 除 L 档外没有别的 GPU 进程（others=0 allow=0）
+  卡上现有进程：
+    175457, 27930 MiB
+    100 %, 27939 MiB, 81920 MiB
+[2026-10-05 10:43:31] 只预检，未占卡。
+──── 预检 ────
+  ~ L 档队列(pid=175301)在跑 —— 允许并行（作者授权）；它占约 27930 MiB
+  OK GPU_OWNER 不存在
+  OK 除 L 档外没有别的 GPU 进程（others=0 allow=0）
+  卡上现有进程：
+    175457, 27930 MiB
+    100 %, 27939 MiB, 81920 MiB
+[2026-10-05 10:43:32] 已占用 GPU_OWNER（pid=273686 name=sft-bulk-probe，L 档当时占 27930 MiB）
+[2026-10-05 10:43:32] ==== 显存实测：batch 16 / seq_len 512 / 20 步（单进程，expandable_segments 已开）====
+  峰值 allocated 6473.8 MiB / reserved 8110.0 MiB / 0.125 s/步
+{
+ "config": {
+  "batch": 16,
+  "seq_len": 512,
+  "steps": 20,
+  "lr": 0.0001,
+  "alloc_conf": "expandable_segments:True"
+ },
+ "peak_allocated_mib": 6473.8,
+ "peak_reserved_mib": 8110.0,
+ "s_per_step": 0.125,
+ "wall_s": 2.5,
+ "final_loss": 4.661910831928253,
+ "note": "判据看 reserved（OOM 杀的是驱动实际占用）；门槛 20 GB"
+}[2026-10-05 10:43:41] 峰值 8110 MiB（< 20 GB 门槛）；与 L 档 27930 MiB 合计 36040 MiB，上限 81,920 ⇒ 余量 45880 MiB；本进程是 L 档的 29%
+[2026-10-05 10:43:41] 显存实测完成。**训练未开始** —— 等人工点头后加 --go 重跑。
+[2026-10-05 10:43:41] GPU_OWNER 已清（pid=273686 双核通过）
+──── 预检 ────
+  ~ L 档队列(pid=175301)在跑 —— 允许并行（作者授权）；它占约 27930 MiB
+  OK GPU_OWNER 不存在
+  OK 除 L 档外没有别的 GPU 进程（others=0 allow=0）
+  卡上现有进程：
+    175457, 27930 MiB
+    100 %, 27939 MiB, 81920 MiB
+[2026-10-05 10:43:50] 已占用 GPU_OWNER（pid=273958 name=sft-bulk-full，L 档当时占 27930 MiB）
+[2026-10-05 10:43:50] ==== 显存实测：batch 16 / seq_len 512 / 20 步（单进程，expandable_segments 已开）====
+  峰值 allocated 6473.8 MiB / reserved 8110.0 MiB / 0.125 s/步
+{
+ "config": {
+  "batch": 16,
+  "seq_len": 512,
+  "steps": 20,
+  "lr": 0.0001,
+  "alloc_conf": "expandable_segments:True"
+ },
+ "peak_allocated_mib": 6473.8,
+ "peak_reserved_mib": 8110.0,
+ "s_per_step": 0.125,
+ "wall_s": 2.5,
+ "final_loss": 4.572809171676636,
+ "note": "判据看 reserved（OOM 杀的是驱动实际占用）；门槛 20 GB"
+}[2026-10-05 10:43:59] 峰值 8110 MiB（< 20 GB 门槛）；与 L 档 27930 MiB 合计 36040 MiB，上限 81,920 ⇒ 余量 45880 MiB；本进程是 L 档的 29%
+[2026-10-05 10:43:59] 臂 A：27,406 条，batch 16，17128 步（epoch 9.9996）
+[2026-10-05 11:18:07] 臂 A 结束 rc=0；  指标 → /root/autodl-tmp/sft-bulk/1-sft-A.report.json
+[2026-10-05 11:18:07] 臂 B：52,406 条，batch 16，32753 步（epoch 9.9998）
+[2026-10-05 12:21:04] 臂 B 结束 rc=0；  指标 → /root/autodl-tmp/sft-bulk/2-sft-B.report.json
+[2026-10-05 12:21:04] 笔记探针重渲（232 成品多选，走 notes_probe.score_mc_items）
+成品多选 232 条（{'cloze': 176, 'code': 56}）；设备 cuda:0
+  [base] e1e04d0216beee28.pt 分词器=char 参数=110,418,432 block_size=1024
+      50/232  2.5s
+      100/232  4.9s
+      150/232  7.2s
+      200/232  9.6s
+    n=232 截断=3 acc=0.4440 rank=2.034 mrr=0.654  自洽=0.0e+00
+  [sft_bulk_A] sft-A.pt 分词器=char 参数=110,418,432 block_size=1024
+      50/232  2.3s
+      100/232  4.7s
+      150/232  7.0s
+      200/232  9.5s
+    n=232 截断=3 acc=0.4440 rank=2.030 mrr=0.655  自洽=0.0e+00
+  [sft_bulk_B] sft-B.pt 分词器=char 参数=110,418,432 block_size=1024
+      50/232  2.3s
+      100/232  4.7s
+      150/232  7.0s
+      200/232  9.4s
+    n=232 截断=3 acc=0.5129 rank=1.914 mrr=0.695  自洽=0.0e+00
+  → /root/autodl-tmp/sft-bulk/notes-probe-eval.json
+[2026-10-05 12:22:15] 探针重渲结束 rc=0
+[2026-10-05 12:22:15] 面板拆解 + 原样样本 + 对话演示
+面板题 100 条；val 窗口口径：seq=min(1024, block_size)，n_win=min(16, len//seq)，共 7,051,289 token
+  [base] e1e04d0216beee28.pt 分词器=char block_size=1024
+/root/autodl-tmp/Training-a-transformer-from-scratch/research/posttrain.py:387: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  scores.append(float(_seq_logp(model, pr + cids, len(pr), device, amp))
+    面板 {"format_raw": 0.01, "repeated_raw": 0.5, "cloze_exact_raw": 0.0, "cloze_prefix4_raw": 0.03, "format_instruct": 0.01, "repeated_instruct": 0.47, "cloze_exact_instruct": 0.0, "cloze_prefix4_instruct": 0.01, "mc_acc": 0.79, "mc_rank": 1.31, "mc_mrr": 0.8808, "val_bpb": 1.4099}
+  [sft_bulk_A] sft-A.pt 分词器=char block_size=1024
+    面板 {"format_raw": 0.04, "repeated_raw": 0.27, "cloze_exact_raw": 0.0, "cloze_prefix4_raw": 0.0, "format_instruct": 0.09, "repeated_instruct": 0.21, "cloze_exact_instruct": 0.0, "cloze_prefix4_instruct": 0.01, "mc_acc": 0.74, "mc_rank": 1.4, "mc_mrr": 0.8508, "val_bpb": 3.1022}
+  [sft_bulk_B] sft-B.pt 分词器=char block_size=1024
+    面板 {"format_raw": 0.06, "repeated_raw": 0.25, "cloze_exact_raw": 0.0, "cloze_prefix4_raw": 0.0, "format_instruct": 0.05, "repeated_instruct": 0.2, "cloze_exact_instruct": 0.0, "cloze_prefix4_instruct": 0.01, "mc_acc": 0.67, "mc_rank": 1.47, "mc_mrr": 0.8142, "val_bpb": 3.1867}
+  → /root/autodl-tmp/sft-bulk/panel.json
+[2026-10-05 12:27:00] 面板结束 rc=0
+[2026-10-05 12:27:00] ALL DONE（产物在 /root/autodl-tmp/sft-bulk：1-sft-A.report.json / 2-sft-B.report.json / notes-probe-eval.json / panel.json / sft-*.log / vram-probe.json）
+[2026-10-05 12:27:00] GPU_OWNER 已清（pid=273958 双核通过）

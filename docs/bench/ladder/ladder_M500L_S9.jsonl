@@ -1,0 +1,30 @@
+{"qid": 1, "difficulty": "易", "ok": false, "why": "工具选错：期望 get_weather，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {}}"}
+{"qid": 2, "difficulty": "易", "ok": false, "why": "工具选错：期望 note_add，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {}}"}
+{"qid": 3, "difficulty": "易", "ok": false, "why": "工具选错：期望 lookup_ce，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {}}"}
+{"qid": 4, "difficulty": "易", "ok": false, "why": "工具选错：期望 timer_set，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {}}"}
+{"qid": 5, "difficulty": "易", "ok": false, "why": "工具选错：期望 search_web，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {}}"}
+{"qid": 6, "difficulty": "易", "ok": false, "why": "工具选错：期望 translate，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {}}"}
+{"qid": 7, "difficulty": "易", "ok": false, "why": "工具选错：期望 send_email，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {}}"}
+{"qid": 8, "difficulty": "易", "ok": false, "why": "工具选错：期望 fx_rate，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {}}"}
+{"qid": 9, "difficulty": "易", "ok": false, "why": "工具选错：期望 room_book，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {}}"}
+{"qid": 10, "difficulty": "易", "ok": false, "why": "工具选错：期望 price_watch，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {}}"}
+{"qid": 11, "difficulty": "中", "ok": false, "why": "工具选错：期望 get_weather，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {}}"}
+{"qid": 12, "difficulty": "中", "ok": false, "why": "工具选错：期望 note_add，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {}}"}
+{"qid": 13, "difficulty": "中", "ok": false, "why": "工具选错：期望 calendar_add，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {}}"}
+{"qid": 14, "difficulty": "中", "ok": false, "why": "工具选错：期望 seat_check，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {}}"}
+{"qid": 15, "difficulty": "中", "ok": false, "why": "工具选错：期望 note_add，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {}}"}
+{"qid": 16, "difficulty": "中", "ok": false, "why": "工具选错：期望 search_web，实际 function", "text": "{\"tool\": \"function\", \"args\": {}}"}
+{"qid": 17, "difficulty": "中", "ok": false, "why": "工具选错：期望 timer_set，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {}}"}
+{"qid": 18, "difficulty": "中", "ok": false, "why": "工具选错：期望 translate，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {}}"}
+{"qid": 19, "difficulty": "中", "ok": false, "why": "应返回 none，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {\"city\": \"伦敦\"}}"}
+{"qid": 20, "difficulty": "中", "ok": false, "why": "工具选错：期望 lookup_ce，实际 resilient", "text": "{\"tool\": \"resilient\", \"args\": {}}"}
+{"qid": 21, "difficulty": "难", "ok": false, "why": "工具选错：期望 get_weather，实际 note_add", "text": "{\"tool\": \"note_add\", \"args\": {\"text\": \"北京天气\"}}"}
+{"qid": 22, "difficulty": "难", "ok": false, "why": "工具选错：期望 fx_rate，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {}}"}
+{"qid": 23, "difficulty": "难", "ok": false, "why": "工具选错：期望 timer_set，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {}}"}
+{"qid": 24, "difficulty": "难", "ok": false, "why": "工具选错：期望 note_add，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {}}"}
+{"qid": 25, "difficulty": "难", "ok": false, "why": "工具选错：期望 calendar_add，实际 note_add", "text": "{\"tool\": \"note_add\", \"args\": {\"text\": \"会议改到周五下午三点\"}}"}
+{"qid": 26, "difficulty": "难", "ok": false, "why": "工具选错：期望 price_watch，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {}}"}
+{"qid": 27, "difficulty": "难", "ok": false, "why": "工具选错：期望 room_book，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {}}"}
+{"qid": 28, "difficulty": "难", "ok": false, "why": "应返回 none，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {\"function\": \"建议\"}}"}
+{"qid": 29, "difficulty": "难", "ok": false, "why": "工具选错：期望 lookup_ce，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {}}"}
+{"qid": 30, "difficulty": "难", "ok": false, "why": "工具选错：期望 note_add，实际 函数名", "text": "{\"tool\": \"函数名\", \"args\": {}}"}

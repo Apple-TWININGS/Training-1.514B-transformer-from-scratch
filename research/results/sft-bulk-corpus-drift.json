@@ -1,0 +1,38 @@
+{
+ "n": 6,
+ "corpus_shingle_sizes": {
+  "A": 3312710,
+  "B": 5529890
+ },
+ "stages": {
+  "base": {
+   "n_outputs": 36,
+   "distinct_ngrams": 2155,
+   "in_A": 0.0014,
+   "hits_A": 3,
+   "in_B": 0.0176,
+   "hits_B": 38
+  },
+  "sft_bulk_A": {
+   "n_outputs": 36,
+   "distinct_ngrams": 2375,
+   "in_A": 0.0451,
+   "hits_A": 107,
+   "in_B": 0.0497,
+   "hits_B": 118
+  },
+  "sft_bulk_B": {
+   "n_outputs": 36,
+   "distinct_ngrams": 2329,
+   "in_A": 0.0073,
+   "hits_A": 17,
+   "in_B": 0.0313,
+   "hits_B": 73
+  }
+ },
+ "panel": "/root/autodl-tmp/sft-bulk/panel.json",
+ "train": {
+  "A": "/root/autodl-tmp/sft-bulk/sft-bulk-data.json",
+  "B": "/root/autodl-tmp/sft-bulk/sft-bulk-data-wiki.json"
+ }
+}

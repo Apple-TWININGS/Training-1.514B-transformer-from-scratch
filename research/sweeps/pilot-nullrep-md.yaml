@@ -1,0 +1,101 @@
+# ============================================================================
+# pilot-nullrep —— 零假设对照的**重复配对**（多域语料 md-mix）
+#
+# 它回答的问题只有一个，而且是 pilot-s-md 回答不了的那一个：
+#
+#   那个零点偏置的**数值**，到底准不准？
+#
+# 为什么单次测不出来
+# ------------------
+# 配对确定后，A/B 归属靠**一次掷硬币序列**决定。公平硬币下 E[组间差] = 0
+# （交换任一对就翻符号），所以量到的非零值里，「系统偏置」与「这一次抽样
+# 落在哪」是分不开的：若是后者，其标准差是 σ_配对内差值 / √n_pairs。
+#
+# ⚠️ 更要命的是：**所有分词器共用同一组配对、同一次掷硬币**。
+#    所以 pilot-s-md 里六个分词器「一致为负」**不构成偏置的证据** ——
+#    那不是六次独立抽样，是同一个抽样被量了六遍。
+#
+# 为什么不能靠「换个 seed 重训」代替
+# ----------------------------------
+# ``seed`` 同时改变窗口起点抽样，于是「配对实现的方差」与「换了一批窗口」
+# 混在一起，什么也说明不了。只有把 R 组独立配对放进**同一套探针**，
+# 才能把硬币方差单独隔出来 —— 而且探针评测不重训，代价只有 R 倍探针窗口
+# （实测每点约 0.3 s/16 万 token，R=8 额外开销可忽略）。
+#
+# 与 pilot-s-md 的关系
+# -----------------------
+# 第 0 组（``null_a`` / ``null_b``）的配对与掷硬币序列**逐位相同**，
+# 所以 ``null_a_minus_null_b`` 的含义没变，两臂可以直接对照。
+# r≥1 组叫 ``null_a_{r}`` / ``null_b_{r}``，只重掷硬币。
+#
+# 交叉组（判决依据）**一个字都没动** —— tests/test_compositional.py 里
+# 有测试钉住这一点，否则本臂与 pilot-s-md 就不可比了。
+#
+# 规模：S 档，6 变体 × 1 seed = 6 run ≈ 0.7 卡时 ≈ ¥4
+#       （偏置是**探针属性**，不是训练属性，1 个 seed 足够）
+# ============================================================================
+
+name: pilot-nullrep-md
+
+defaults:
+  model:
+    n_layer: 6
+    n_head: 6
+    n_embd: 384
+    block_size: 512
+    dropout: 0.0
+
+  train:
+    steps: 10000
+    batch: 32
+    grad_accum: 1
+    lr: 1.0e-3
+    min_lr_ratio: 0.1
+    warmup_steps: 500
+    weight_decay: 0.01
+    grad_clip: 1.0
+    eval_every: 1000
+    eval_train: true
+
+  data:
+    corpus: corpus/md-mix
+    seq_len: 512
+    val_frac: 0.02
+    eval_windows: 64
+    probes: true
+    probe_window: 512
+    probe_n_per_group: 32
+    # ★ 本臂存在的理由：8 组独立配对（含第 0 组）
+    probe_null_reps: 8
+    vocab_pad: 32000
+
+  cost:
+    price_per_gpu_hour: 5.59
+    assumed_tflops: 75.2
+
+seeds: [0]
+
+variants:
+  - name: char
+    overrides:
+      data: {tokenizer: char}
+
+  - name: byte
+    overrides:
+      data: {tokenizer: byte}
+
+  - name: bpe-4000
+    overrides:
+      data: {tokenizer: bpe-4000}
+
+  - name: bpe-8000
+    overrides:
+      data: {tokenizer: bpe-8000}
+
+  - name: bpe-16000
+    overrides:
+      data: {tokenizer: bpe-16000}
+
+  - name: bpe-32000
+    overrides:
+      data: {tokenizer: bpe-32000}

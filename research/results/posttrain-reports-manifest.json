@@ -1,0 +1,93 @@
+{
+ "machine": "NVIDIA A800 80GB PCIe (AutoDL connect.nma1); torch 2.11.0+cu128; cuda 12.8; device cuda:0",
+ "producer": "research/posttrain.py（--report 参数写出；每个阶段一份）",
+ "fetch": "python ssh_run.py --env gpu.env.nma1.bak get /tmp/cs-reports.tgz ./cs-reports.tgz && tar -xzf cs-reports.tgz -C <SRC> && python -m research.assemble_posttrain_reports --src <SRC>",
+ "note": "md5/sha256 由字节算出；tests/test_posttrain_reports.py 逐个对账",
+ "n_files": 12,
+ "files": [
+  {
+   "file": "posttrain-report-0-base.json",
+   "remote": "/root/autodl-tmp/posttrain/0-base.report.json",
+   "md5": "e9d78c239fa836fe0785490975f0e803",
+   "sha256": "35ca16b48b683d2dbce1ba5687f984f5588324723191a2fe6faa3ff9d17fc1fb",
+   "bytes": 338
+  },
+  {
+   "file": "posttrain-report-1-cpt-mdmix.json",
+   "remote": "/root/autodl-tmp/posttrain/1-cpt.report.json",
+   "md5": "2f184d2ea88ff61758d0879fded26238",
+   "sha256": "9f7fd309f527edaf2ed4d886f2a01bd180f6b2047a1908e236730e28bc2e3842",
+   "bytes": 441
+  },
+  {
+   "file": "posttrain-report-2-sft.json",
+   "remote": "/root/autodl-tmp/posttrain/2-sft.report.json",
+   "md5": "668a03175664deef00ce84d88f4e8ca9",
+   "sha256": "01061154ce474cec6662644f2b1e9836e84d96c5057ec82229fa1830ee9e7dbf",
+   "bytes": 424
+  },
+  {
+   "file": "posttrain-report-3-dpo.json",
+   "remote": "/root/autodl-tmp/posttrain/3-dpo.report.json",
+   "md5": "31bd3dbce086d2f8a574b5c131456c5d",
+   "sha256": "54f29f9a01c078aee99bb8298871491af382b6cb33b76eb65f7859bc0f9079ac",
+   "bytes": 425
+  },
+  {
+   "file": "posttrain-report-0-SUMMARY.md",
+   "remote": "/root/autodl-tmp/posttrain/SUMMARY.md",
+   "md5": "ebd2264c791792ad03cf3f5da115935b",
+   "sha256": "f0679744e54672eac3eb14fd3a1f68c6d93e4476dcab2bb322609688bbec93e8",
+   "bytes": 494
+  },
+  {
+   "file": "posttrain-report-cpt-classics-mix.json",
+   "remote": "/root/autodl-tmp/posttrain-classics/1-cpt.report.json",
+   "md5": "64529e6a0bff9872700a1646c993f42a",
+   "sha256": "3a79082b2ea735c327c37dd79683595771e874ee1dc21fe6c1c9b11d5e93fa27",
+   "bytes": 510
+  },
+  {
+   "file": "posttrain-report-cpt-classics-mix2.json",
+   "remote": "/root/autodl-tmp/posttrain-classics2/1-cpt.report.json",
+   "md5": "b1911ba4cc2c979885d536670904073d",
+   "sha256": "3eb2c1ebb7b6f2f8725f147efa7451acfd670e821f24d83de77f4486710c2bc9",
+   "bytes": 520
+  },
+  {
+   "file": "sft-notes-report-0-base.json",
+   "remote": "/root/autodl-tmp/posttrain-sft-notes/0-base.report.json",
+   "md5": "03a57dfb22ad21ac087de6185b7d117a",
+   "sha256": "aacac65ff4f62926aa5f2661f3219eca56dd8f7153fe7bc56b077dd5383813a4",
+   "bytes": 422
+  },
+  {
+   "file": "sft-notes-report-2-sft-a.json",
+   "remote": "/root/autodl-tmp/posttrain-sft-notes/2-sft-a.report.json",
+   "md5": "6fb1e3607a07dc4d72631c2c66202f6e",
+   "sha256": "7d477f75a712ce56a6d27f3b0a8df4cc2f865e5614bab90f39e78c4d55dccc58",
+   "bytes": 495
+  },
+  {
+   "file": "sft-notes-report-2-sft-b.json",
+   "remote": "/root/autodl-tmp/posttrain-sft-notes/2-sft-b.report.json",
+   "md5": "8a49d8866f218de1d932b9d06431562a",
+   "sha256": "05d5676a596cd2e2e260b4d971ff150e202918d25168ec1842d3a9d530b5d053",
+   "bytes": 505
+  },
+  {
+   "file": "sft-notes-report-2-sft-c.json",
+   "remote": "/root/autodl-tmp/posttrain-sft-notes/2-sft-c.report.json",
+   "md5": "a341a271043cdb8031d2e12635e35f56",
+   "sha256": "509724964455434e7a788cc4154e824adf25818db00fefd2086eca74675666e0",
+   "bytes": 495
+  },
+  {
+   "file": "sft-notes-report-2-sft-wiki.json",
+   "remote": "/root/autodl-tmp/posttrain-sft-notes/2-sft-wiki.report.json",
+   "md5": "f347736cc920ac1dc8c0b028b56a476e",
+   "sha256": "d38b153bd4264a1968cc3644fb0d723f5871fa7b631368e3dd4443e144ce212a",
+   "bytes": 411
+  }
+ ]
+}

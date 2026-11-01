@@ -1,0 +1,2066 @@
+{
+ "n_items": 100,
+ "max_new": 24,
+ "stages": {
+  "base": {
+   "n": 100,
+   "path": "checkpoints/runs/e1e04d0216beee28.pt",
+   "cells": {
+    "both": 0,
+    "compliant_only": 1,
+    "repeated_only": 47,
+    "neither": 52
+   },
+   "format_instruct_rerun": 0.01,
+   "repeated_instruct_rerun": 0.47,
+   "compliant_and_not_repeated": 0.01,
+   "rows": [
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n\n袁世凯在1916年3月22日的《中华帝国日报"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n\n \n\n \n\n \n\n \n\n \n\n \n\n \n\n "
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n 在感染过程中，感染的风险会增加，但对于感染的"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "\n 法國炮\n 法國炮\n 法國炮\n 法國炮\n 法國"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "\n\n 總兵：\n 總兵：\n 總兵：\n 總兵：\n 總"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "\n艾古特拿（Exedra）\n艾古特拿（Exedr"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "格特鲁德·康托罗维茨（Gertrud Kinel"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "\n芬里爾\n芬里爾的朋友，芬里爾的朋友，芬里爾的朋"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "阿法南方古猿的化石紀錄是在1990年代發現，但是"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n 《编年史》.13.21博斯普鲁斯战争后，Si"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "1975年10月1日，安哥拉獨立，1976年10"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "2006年7月19日，在美聯明星隊的第一場比賽中"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "）\n\n參考資料\n\n外部連結\n\n日本圍棋棋手\n日本"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "「小咪」、「小咪」、「小咪」、「小咪」、「小咪」"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "\n\nMe 163 A V4 \n\nMe 163 A"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n 2003年（平成15年）3月1日 - 橫濱市"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "\n1970年代\n1970年代\n1970年代\n19"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "“东瓯王”，《汉书》记为十世孙，《汉书》记为十世"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n\n這些恆星的光度是非常高的，因此它們的光度是非"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "「我們的棋子，我們的棋子，我們的棋子，我們的棋子"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "「公民抗命」是一種「公民抗命」，是一種「公民抗命"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n\n1985年1月1日，安盟在卡贊博的第二次軍事"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n“ho”為語助詞，《受詞+ho+主語+動詞（被"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "(acute accent，希臘語: , , ,"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "1931年12月1日，中共中央决定，将中共中央决"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "「Gackt的聲音」，是Gackt的聲音，5月7"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "《愛給的那麼多》\n_______________"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "1887年，1888年，1889年，1890年，"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "最後的約定（小宮山愛理）\n 2005年\n （小宮"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "\n 快速閱讀\n 快速閱讀\n 快速閱讀\n 快速閱讀"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "“我们不能说，我们不能说，我们不能说，我们不能说"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n 1996年\n 欧洲超级杯: 1 \n 1996"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "林子祥 飾（香港配音：伍秀霞）\n林子祥的父親，因"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "「我們的戰馬，我們的戰馬，我們的戰馬，我們的戰馬"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "「禮理門」\n\n學校設施\n\n校園環境\n\n校園環境\n"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "1995年球季的成績是1995年球季的成績是19"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "2009年开始的，2009年开始的，2010年开"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n\n \n \n \n \n \n \n \n \n \n \n \n"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n\n \n \n \n \n \n \n \n \n \n \n \n"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "1、1、2、3、4、5、6、7、8、10、11、"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "民進黨在2012年總統選舉敗選後，民進黨在201"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "\n1859年，李文茂率湘軍支援桂林，李文茂率湘軍"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "「天女媧」，是一個很好的女孩，她是天女媧的好朋友"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "「」（2000年1月1日）\n （2000年1月1"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "“琼”字为琼国的国名，“琼”字为琼国的国名，“琼"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "“北诗歌”是北岛的第一首诗，也是北岛的第一首诗。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "“宋案的真相，是宋案的真相。”\n 片中，宋案的真"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "2009年1月1日，他在对阵阿尔弗雷德·科尔曼的"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n\n \n \n \n \n \n \n \n \n \n \n \n"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n\n相關條目 \n日本鐵路車站列表\n\n參考資料\n\n"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "16%\n\n1990年代後期，美國的科學家們開始對"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "化學與生物學學院\n 生物科學學院\n 生物科學學院"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n 在2.7AU的溫度為170K（Hayashi"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n\n2008年台灣電視劇集\n2008年電視劇集\n"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n\n全县有林地面积133万亩，活立木蓄积量100"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n 告示牌音乐奖最佳女歌手（1994） \n 告示"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n\n車站月台\n\n利用狀況\n\n根據資料，本站每日旅"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "\n\n Windows - Windows - W"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "\n\n 大滿貫 ()\n 大滿貫 ()\n 大滿貫 ("
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "“我们要求你们要求你们要求你们要求你们要求你们要"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "\n 川名漁港\n 川名漁港\n 川名漁港\n 川名漁港"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "经济学\n 经济学\n 经济学\n 经济学\n 经济学\n"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "「我們的作品，是一個完整的故事，是一個完整的故事"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": " Peziza badia Pers.\n 球菌 "
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": " Termitomyces microcarpu"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n2005年，四技日間部增設商品設計系、企業管理"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "1.2km。\n 1984年\n 1月1日 新見 -"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "1947年1月1日，中華民國政府正式成立，194"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "台中市政府文化局於2011年1月1日起，將全台灣"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "1914年建立的教会大会，1914年建立的教会大"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "\n 《汤姆叔叔的小屋》是一部关于汤姆叔叔的小说，"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "張大千的學生，曾任國立臺灣師範大學美術研究所兼任"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "是供奉神嘉殿，供奉神嘉殿，供奉神嘉殿，供奉神嘉殿"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "物業管理公司或其他業務之事業。\n\n物業管理公司\n"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "2006年澳洲足球超级联赛. 因为澳洲足球超级联"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "| 小行星18630|| || 1998年2月2"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "\n MRB回應：\n MRB回應：\n MRB回應："
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "阿茲勒的搭擋，阿茲勒的搭擋，阿茲勒的搭擋，阿茲勒"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n 10次车改良了从6次车开始搭载的逃生梯，并将"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n家得寶在南美洲擁有一家分店，但在2003年後，"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "\n\n参见 \n ATP酶\n ATP酶\n ATP酶\n"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n\n \n \n \n \n \n \n \n \n \n \n \n"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n1917年1月1日，张行志部在陕甘宁边境的一处"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "\n\n Linux System Linux (1"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "\n\n 第一天：\n\n 第二天：\n\n 第三天：\n\n "
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "1982年12月，中共中央决定，将中国农业部、中"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n\n這是一個有趣的理論，因為它們的核子反應是由於"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n\n1921年12月25日，符腾堡号在德国海军服"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "2009/10賽季，他在對西汉姆联的比賽中，以3"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "最终幻想VIII（2003）\n最终幻想VIII（"
+    },
+    {
+     "compliant": true,
+     "repeated": false,
+     "text": "《黑豹》专辑在香港商业电台排行榜入主榜首位置。\n"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "、、、、、、、、、、、、、、、、、、、、、、、、"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "「我們的生活，我們的生活，我們的生活，我們的生活"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n\n1974年成立的音樂團體\n1974年解散的音"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "2000年10月1日，《大战役》的商品在全世界同"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "「我們的話，我們的話，我們的話，我們的話，我們的"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "S/1999 J 1, Callirrhoe 1"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "“我们的魔性，就是我们的魔性，就是我们的魔性。”"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "\n\n 第1军：第1军：第1军：第2军：第3军：第"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "「鐵橋」是指鐵橋，是指鐵橋，是指鐵橋，是指鐵橋，"
+    }
+   ]
+  },
+  "sft_wiki": {
+   "n": 100,
+   "path": "/root/autodl-tmp/posttrain/sft.pt",
+   "cells": {
+    "both": 49,
+    "compliant_only": 7,
+    "repeated_only": 24,
+    "neither": 20
+   },
+   "format_instruct_rerun": 0.56,
+   "repeated_instruct_rerun": 0.73,
+   "compliant_and_not_repeated": 0.07,
+   "rows": [
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "中国人民政治协商会议第一次会议。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "而且會在肝上腺素上腺素上腺素上腺素上腺素上腺素上"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "例如感染性感染性感染性感染性感染性感染性感染性感"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "1943年建立的國家或政權\n1941年建立的國家"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "都司、守備等。。。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "最強的古代暗屬性戰士。\n最強的古代暗屬性戰士。\n"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "他与格特鲁德·金内尔（Gertrud Kinel"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "\n阿爾巴尼亞\n阿爾巴尼亞\n阿爾巴尼亞\n阿爾巴尼亞"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "有些地方古猿已經滅絕。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "并被迫退休。。。。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "共產主義的革命。。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "並且在賽事中被擊出。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "女流棋聖。。。。。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "小犬、小犬、小犬、小犬、小犬、小犬。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "這些紀錄都是在戰後的數據。。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": " 2003年（平成15年）\n 1月1日 - 橫濱"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "1989年普查統計數據。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "《汉书》记载了越王的后裔。。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "這些區域的相互碰撞是非常罕見的。。。。。這些區域"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "。。。。。。。。。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "而不是絕對不了解。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "並且宣布成立了一個獨立的國家。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "\"你的意思。。。\n\"你的意思。。。\n\"你的意思。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": " (hepta) 用在長元音之後。。\n (hep"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "转由中共中央政治局委员、中纪委书记、中纪委书记。"
+    },
+    {
+     "compliant": true,
+     "repeated": false,
+     "text": "而且GACKPOID的銷售量也相當高。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "《愛給的那麼多》\n\n演唱會\n\n演唱會\n\n演唱會\n"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "1个孙子、1个孙子和1个孙子。。。他们的第一个孩"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": " （小宮山愛理）\n （小築）\n （小築）\n （小"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "這種方式的閱讀可以在網絡上的速度快速下快速下快速"
+    },
+    {
+     "compliant": true,
+     "repeated": false,
+     "text": "而且是全国性的港澳。。。。广州的发展目标是：。。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n 英格兰足球联赛冠军 \n 1996年\n 英格兰"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "香港配音員：黃麗芳 飾（香港配音：黃麗芳）。\n香"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "但是他認為這是他唯一的勝利。。。他認為這是他唯一"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "供學生使用。。。。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "在球員罷工前的成績是45勝。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "也是全国性的大学生。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "\n\n參考資料 。。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "用於高溫下的生物多樣性。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "第3月台供車輛使用。。第4月台供車輛使用。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": false,
+     "text": "民進黨在2013年總統選舉敗選。。。。。。」。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "桂林失守。。。。。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "青魅在山海界中央。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": " 小紅帽恰恰 片尾主題曲 （1995年12月25"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "琼崖安抚使馆成立。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "并在国内外推出《北岛》。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": " 片中的人民党党员和众议院议员都是由亲议院议员组"
+    },
+    {
+     "compliant": true,
+     "repeated": false,
+     "text": "克劳德·斯托曼等球员共同组成了他们的第一个赛季。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "而且客运和货运活动的差异也在不同。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "\n\n未通車\n未通車\n\n未通車\n未通車\n\n未通車\n"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": " 生物學：43%\n 生物學：43%\n 生物學：4"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": " 生物科學學院\n 人類科學院\n 人類科學院\n 人"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": " \n 在3AU的溫度為200K（Hayashi）"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "Avira 台灣總代理官方網站\n\nAvira 台"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "其中林地面积17.5万亩。。。林地面积17.5万"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": " 告示牌音乐奖最佳女歌手（1999）\n 告示牌音"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "月台則以北的列車長度為基準。。。。。。。。另外，"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "例如：OS、Windows NT。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "。。。。。。。。。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "他被提出了一个更加明确的自由。他被提出了一个更加"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": " 川名漁港\n 川名漁港\n 川名漁港\n 川名漁港\n"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": " 计算机与信息系统\n 计算机与计算机科学\n 计算"
+    },
+    {
+     "compliant": true,
+     "repeated": false,
+     "text": "並且把這些小說視為是「最終章的創作」。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": " 粗糙線蟲科 Pezizales\n 粗糙線蟲 （"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": " 小鼠白血球 （小鼠白血球） – Termito"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "進修部設計系；二專部商業管理系；三專部商業管理系"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": " 1983年\n 1月1日 廣石號誌站改線。\n 1"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "並在1949年成立中華民國國民政府。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "台北捷運文山線全線通車。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "丰收堂，丰收堂，丰收堂等。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "《汤姆叔叔的小屋》也是被广泛流传的。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "歷史博物館館藏品。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "為文化之地。。。。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "或委託業主委員會之事業。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "澳大利亚足球联赛年度最佳球员。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "862 || 1998年3月1日 || 拉西拉天"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "以及SIP INVITE。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "後來被阿茲勒使用。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "并将其中一个在车站附近的一个小岛上。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "家得寶在東亞和東南亞的分店。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "而不是ATP合酶的活性位点发生转化。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "核心的重元素會在核心的核心內。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "张行志部转战陕甘宁边境。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "也有不少的發行版。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "他們的創造和創造了一個新的時間。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "农牧业行政管理由农牧业行政管理。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "核子反應為何？。。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "并在1922年获得了它的第一批资产阶级。。。符腾"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "他在對陣中取得勝利。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n最终幻想VIIII（2003）\n最终幻想XII"
+    },
+    {
+     "compliant": true,
+     "repeated": false,
+     "text": "《黑豹》专辑在香港商业电台排行第四位。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": false,
+     "text": "合併成立館山市（是縣內唯一的自治體）。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "我就是這樣做。。。」。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n\n《愛的呼吸》（）是一部1970年代中期至19"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "大战役系列的销量也从未被发现。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "。。。。。。。。。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "它在1999年10月15日被發現。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "而不是像其他职业的女性。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "并消灭了德军的防线。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "經費不足。。。。。。。。。。。。。。。。。。。。"
+    }
+   ]
+  },
+  "sft_notes_a": {
+   "n": 100,
+   "path": "/root/autodl-tmp/posttrain-sft-notes/sft-a.pt",
+   "cells": {
+    "both": 5,
+    "compliant_only": 3,
+    "repeated_only": 36,
+    "neither": 56
+   },
+   "format_instruct_rerun": 0.08,
+   "repeated_instruct_rerun": 0.41,
+   "compliant_and_not_repeated": 0.03,
+   "rows": [
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "「这是我们的最大规模。」。」。」。1917年1月"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "而且，其效应可能会抑制谷氨酸和谷氨酸的味道。而非"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "持续学习中的认知识别人群。而非真正的感染。但在实"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "法国军队最强的农田，也是世界上最强的农田。它是世"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "都司派遣將軍階級武官。\n清朝為正七品武官。與副將"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "是宇宙中最具挑战性也最具前景的部分。其强化学说是"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "他们的生命早期生活在他们的生活中。他们的生活在他"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "是一个具备感知、适应、适应、适应的人类。动画版本"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "但在距离中仍有50-60万年。\n目前已知已知还有"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "《圣杯武士》.13.13.14.17.17.17"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "印第安人民解放军民。1993年起義軍民兵民兵民兵"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "以及2006年世界大赛。2008年世界大赛。20"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "女流指数、女流最强、女流最强、女流最强、女流最强"
+    },
+    {
+     "compliant": true,
+     "repeated": false,
+     "text": "和小咪組成「腔骨架”。\n和小咪組成“腔骨架”。\n"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "是真正超越 Meteros。也是真正超越 Met"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "以及JR西日本站为起点。）。JRapula Li"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "1990年至今\n\n2010年至今\n\n\n\n參考文献"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "东瓯王室姓贯，是越王勾践的后裔。他们是：越王勾践"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "而是在距离中心中心中心中心中心。因此，距离依赖了"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "被吸引的人群中，被吸引的人群中，被吸引的人群中，"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "而非真正意识的真正意志。」。\n2013年1月1日"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "而非北非人民抗敌军。而非北非人民抗敌军。」。但在"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "用 Goar shou。）。可以直接用 Goar"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "“besperosperosperosperos"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "抵抗军队的抗督。1931年12月，抵抗军军委员会"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "也因此被引入GACKPOID。其中一半用户会被打"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "我要求你的名字，我要求你的名字。我要求你的名字。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "1887年，卡洛琳·卡洛琳·卡洛琳·卡洛琳·卡洛"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "我的故事）\n2005年 START人生（小熊）\n"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "而是用在收集、分析、分析、检索、检索、检索等。它"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "他在世界是受欢迎的。他在世界是受欢迎的。他在世界"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "1 巴塞罗那 \n 2011年\n阿拉尼亚凯亚 \n "
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "曾因其简单高效而被捕入狱。），被捕入狱。被捕入狱"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "但實據考古人員的推断，考古学家认为，这些证据可能"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "隆重的文化情感。\n為了紀念這些禮義勇，學校委員會"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "在季后赛中跑了10场胜率。但在季后赛中跑了1场胜"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "基于经济、技术、技术等方式的共享与合作。高校扩招"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "營地下鐵1號線站舍\n乘胜地下鐵2号线车站\n乘胜地"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "如果能够通过多次反馈机制加速反馈出。这些特性能够"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "第2月台台供應港币，第3月台供应港币。第3月台供"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "「民進黨在台灣已然不再提升『正名運动』。」。」2"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "進攻桂林。進攻桂林。進攻桂林。進攻桂林。進攻桂林"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "也是唯一一次能够成功的人。」。\n也是唯一一次能够"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "Happy Christmas 片尾主题曲 & "
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "琼军改名为琼崖安抚使。\n琼军改名为琼崖安抚使。\n"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "“第一次创意”。”。”。“第二次创意”。“第三次"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "他们的生存策略、生态、经济、文化。他们的生存。」"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "印第安纳·戴维斯和印第安纳·戴维斯共同肩负起了1"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "而非运输方式。因为它们的差异性，因此更容易获取更"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "未通車。\n未通車。\n未通車。\n未通車。\n未通車。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "16% 的人士或許是真正意义上的智人种。而非真正"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "生命科学院\n 人类科学院\n 人类科学院\n 人类科"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "但它们的距离和速度相反。它们的形成和演化是宇宙学"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "Avira 台灣總代理官方網站。\nAvira 台"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "林地面积150万亩。全县总面积150万亩。全县总"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "194） ） \n \n 告示牌音乐奖最佳女群人（1"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "月台的列車行駛路径已经不再被停用。而是被停用的列"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "但在实际操作中，需要使用更新的方式。这种方式可以"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "也是一种\"胜利\"的胜地。但在实际运行中仍然可以看"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "他们的自由意志在自己的自传中自传会自传会自传会自"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "川名漁港\n 川名漁港\n 川名漁港\n 川名漁港\n "
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "自然语言处理。 PDE 语言。\n 语言 语言 语"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "」她又在网页上透露出版集体似作品。她也不是真正的"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "Collatis Bulleris (Boug."
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "小鼠 Ferm. Fer. Fer.） Simp"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "餐巾健行科技管理。\n2006年，停止教育暨商品尝"
+    },
+    {
+     "compliant": true,
+     "repeated": false,
+     "text": "「八雲号」改为 -{谷仓 - - 石船段”。\n "
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "抗戰勝利後將軍民從軍眷屬國民議題材。抗戰勝利後將"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "中国广东省博物馆新址新房落成。\n20111年\n2"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "北京街礼拜堂。北京街礼拜堂。北京街礼拜堂。北京街"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "而且它们的作品在各个时间段都能得到全面的推广。」"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "巴勃空间介入研究。他是中国历史人。他是中国历史人"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "東西二舍為主。西西七間。東西二舍為主。西六壁為主"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "管理物業事業。\n物業管理事業。\n物業管理事業。\n"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "是年度甲级足球联赛。其实际效力于中国足球超级联赛"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "阿夏夫 ||| E. Bager\n|-\n|-\n|"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "支持多个模式。线性模式：支持多个模式。支持多个模"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "因为它是人类最古老的部分。因为它是人类最古老的部"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "用于预测乘法。但因为距离比较远，且需要缩放所有可"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "在日本，家得寶在日本拥有十家分店。其中，沃尔玛是"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "通过在线粒体上加速分布。通过在线粒体上加速分布。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "但也可能是恒星形成的巨大结果。如此。\n，恒星形成"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "北洋军向东与北洋军第一及第二师交战，东西两面交战"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "基于Linux的操作系统。而非官方的操作系统。因"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "创造的时间和物体在一起。“创造的时间”。“创造的"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "农业部、农业部。1982年10月，农业部、农业部"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "但星际介质的演化和演化往往不是因子。而是因子。因"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "在1922年被开除。但在1923年被开除。在19"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "2010年1月1日對愛華頓的第1000场比赛。他"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "最终幻想X-2）。最终幻想X-2（203）。）。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "港版本《Don’t Break My Heart"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "安房郡、、、合併成立館山市（是縣內第一個自治體）"
+    },
+    {
+     "compliant": true,
+     "repeated": false,
+     "text": "但在2010年(约在196年)，我再也没有再婚。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "龐克摇滚乐团\n1997年成立的音乐团体\n1997"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "全世界也有推出推出推出推出推出推出推出推出推出推"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "「我的眼睛是一种特殊的感觉。」「我的眼睛是一种特"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "直到2011年1月10日被太空港口發射出海。\n直"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "而且，也能体会被敌人、双手捧着一声。这种世界的能"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "但在此之前，它仍是一个跨越数据中最广的战场。它是"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "跨越橋跨越橋跨越橋跨越橋跨越橋，橋跨越橋跨越橋跨"
+    }
+   ]
+  },
+  "sft_mix_c": {
+   "n": 100,
+   "path": "/root/autodl-tmp/posttrain-sft-notes/sft-c.pt",
+   "cells": {
+    "both": 45,
+    "compliant_only": 4,
+    "repeated_only": 32,
+    "neither": 19
+   },
+   "format_instruct_rerun": 0.49,
+   "repeated_instruct_rerun": 0.77,
+   "compliant_and_not_repeated": 0.04,
+   "rows": [
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "1917年1月22日，中国政府在南京签订《中国革"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "並且發現了一種新的核酸。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "但对于感染者来说，这种情况不可避免。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "1942年戰爭期間，盟軍進攻戰役。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "都司、守備等武官。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "能夠使用一種能夠使用一種能夠使用一種能夠使用的能"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "1911年，他们的父亲去世后，他们的父亲去世后，"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "與亞巴頓一起登場。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": false,
+     "text": "有些則是在阿法南方古猿的化石紀錄中發現。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "《编年史》.12.21博斯普鲁斯战争后，他的军队"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "共產主義的安哥拉民族革命黨。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "2007年12月24日，美聯明星隊在美國的第一次"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "女流棋聖）的棋士。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "小咪是一種很有興趣的小型小型小型小型小型小型小型"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "是一種新紀錄的戰機。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": " 2003年（平成20年）\n - 橫濱市營地下鐵"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "1989年武爾登（Walden）。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "《史记》记载：东吳時代的史家。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "這些區域的距離是非常接近的。。。這些區域的距離是"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "並且被打败。。。。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "而這一事件也是香港的公民抗命運動。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "並且宣住了一個師的國家。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "「ho」為語助詞。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "例如：(spiritus)。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "王明在上海的中央机关也开始转移。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "並且在GACKPOID的時候，發表了一個新的GA"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "《我的心》\n《我的心》\n《我的心》\n《我的心》\n"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "1个孙子：1个孙子：1个孙子：1个孙子：1个孙子"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": " （小宮山愛理）\n （小宮山愛理）\n （小宮山愛"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "而是用於網絡上的資料庫。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "他在1950年代初期的时候，在广州的一家名叫“广"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": " 2002年\n阿拉维斯 \n 2003年\n阿拉维斯"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "曾經被捕入獄。）。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "但他的支持者也沒有支持。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "「禮理門」。。。「禮理門」是指「禮理門」。。「禮"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "在球季的成績更差。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "教育部也表示不再提供教育部的培养。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "\nJR東日本\nJR東日本\nJR東日本\nJR東日本"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "例如海洋的淡水。。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "月台配置為1個月台，供車輛使用。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": false,
+     "text": "民進黨在台灣的支持率已經超過100%。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "桂林失守。。桂林失守。。桂林失守。。。桂林被打败"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "並在山海界中央地帶。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": " 小紅帽恰恰 片尾主題曲 （1995年3月21日"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "海南省政府成立后，海南省政府成立。。。海南省政府"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "北岛的艺术家、作家、编辑。。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": " 片中有众议员22人。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "约翰·斯图尔特和约翰·斯图尔特。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "客运和货运的差异也在不同。。。客运和货运的差异也"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "未通車\n未通車\n未通車\n未通車\n未通車\n未通車\n"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "20%。。。。。。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": " 生物科學院\n 生物科學院\n 生物科學院\n 生物"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": " 在2.7AU的溫度為100 K。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "Avirano官方網站\n\nAvira 台灣總代理"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "有林地面积100万亩，有林地面积10万亩。。林地"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": " 告示牌音乐奖最佳女艺人（1999） \n 告示牌"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "月台長度則為12卡車廂。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "但是不可以用户打包。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "橋牌術語是指一個字符串的字符串，其中包含了一個字"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "集会和向政府提出的自由意志。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": " 伊豆渔港\n 伊豆\n 伊豆渔港\n 伊豆渔港\n 伊"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": " 计算机科学\n 计算机科学\n 计算机科学\n 计算"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "並稱其為「企鵝」。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": " 羊肚菌 – Peziza Pers.\n 羊肚皮"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "小鼠油 – Termitomyces （Bull"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "會計系、企業管理系、會計系、企業管理系。。\n20"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": " 1984年\n 4月1日 - 石蟹間改線。\n 4"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "。。。。。。。。。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "台北捷運文山內湖線全線通車。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "朝鲜族兴工礼拜堂。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "而且是被称为“小说家”。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": " 《張大千研究》。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "位於內裏西北部。。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "或者使用業主委員會或其他業務。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "2007年澳大利亚足球甲级联赛。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "| 小行星18630|| | 1998年2月27"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "以及SIP。。。。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "與其說是同一個人。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "并将其改良为更新的车头。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "家得寶在南美洲擁有一家分店。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "将质子送到细胞内的能量加速，并将质子送到细胞内的"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "形成新一代的巨星。。。這些新一代的巨星是由巨大的"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "陕甘总督升，率部撤销陕甘总督，改为陕甘总督。。陕"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "並且使用者可以使用。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "“上帝就照著我的形像造人”。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "赵凡、张林池。。。。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "如何形成一個核子的物質，其物質為何會形成一個核子"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "在1930年代初期，它们被分为两个部分：一个部分"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "2009年12月22日對阵曼聯的比賽中，他以隊長"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "陆行鸟不思议迷宫2（2004）\n陆行鸟不思议迷宫"
+    },
+    {
+     "compliant": true,
+     "repeated": false,
+     "text": "《Breathel》专辑在香港一推出。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": true,
+     "text": "、、、、、、、、、、、、、、、、、、、、、、、、"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "「我是真的。」。」。。。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "\n1983年成立的音樂團體\n\n1985年解散的音"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "从此，这次全世界同步发行了。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": false,
+     "text": "「我的學問是在學問的時間。」。」。」。。。。。。"
+    },
+    {
+     "compliant": false,
+     "repeated": false,
+     "text": "是一颗行星，是木星的衛星。。。它在1999年10"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "这种说法，是一种极端的。。。。。。。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "但其中包括了一个防守阵地的防守阵地。。。。。。。"
+    },
+    {
+     "compliant": true,
+     "repeated": true,
+     "text": "並且需要跨越橋梁。。。。。。。。。。。。。。。。"
+    }
+   ]
+  }
+ }
+}

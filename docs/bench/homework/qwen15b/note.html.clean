@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+        }
+        .container {
+            text-align: center;
+        }
+        input[type="text"] {
+            width: 300px;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Note</h1>
+    <input type="text" id="noteInput" placeholder="Enter your note here...">
+    <button onclick="addNote()">Add Note</button>
+    <ul id="notesList"></ul>
+</div>
+
+<script>
+    function addNote() {
+        const input = document.getElementById('noteInput');
+        const notesList = document.getElementById('notesList');
+
+        if (input.value.trim()) {
+            const noteItem = document.createElement('li');
+            noteItem.textContent = input.value;
+            notesList.appendChild(noteItem);
+            localStorage.setItem('notes', JSON.stringify(notesList.children));
+        }
+
+        input.value = '';
+    }
+</script>
+
+</body>
+</html>

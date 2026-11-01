@@ -1,0 +1,111 @@
+{
+  "tokens_budget": 2000000000.0,
+  "corpus": "corpus/wiki-330m",
+  "tier": "L",
+  "compression": [
+    {
+      "name": "byte",
+      "vocab_size": 257,
+      "tokens_per_char": 2.5586,
+      "bytes_per_token": 1.0,
+      "corpus_tokens": 826310873,
+      "epochs": 2.42
+    },
+    {
+      "name": "char",
+      "vocab_size": 23316,
+      "tokens_per_char": 1.0,
+      "bytes_per_token": 2.559,
+      "corpus_tokens": 322956993,
+      "epochs": 6.193
+    },
+    {
+      "name": "bpe-4000",
+      "vocab_size": 4000,
+      "tokens_per_char": 0.8639,
+      "bytes_per_token": 2.962,
+      "corpus_tokens": 278987906,
+      "epochs": 7.169
+    },
+    {
+      "name": "bpe-8000",
+      "vocab_size": 8000,
+      "tokens_per_char": 0.7643,
+      "bytes_per_token": 3.347,
+      "corpus_tokens": 246846149,
+      "epochs": 8.102
+    },
+    {
+      "name": "bpe-16000",
+      "vocab_size": 16000,
+      "tokens_per_char": 0.6942,
+      "bytes_per_token": 3.686,
+      "corpus_tokens": 224194914,
+      "epochs": 8.921
+    },
+    {
+      "name": "bpe-32000",
+      "vocab_size": 32000,
+      "tokens_per_char": 0.6379,
+      "bytes_per_token": 4.011,
+      "corpus_tokens": 205999517,
+      "epochs": 9.709
+    }
+  ],
+  "params": [
+    {
+      "name": "byte",
+      "vocab_size": 257,
+      "non_embedding": 85056000,
+      "positional": 786432,
+      "embedding": 197376,
+      "total": 86039808,
+      "extra_vs_min": 0
+    },
+    {
+      "name": "char",
+      "vocab_size": 23316,
+      "non_embedding": 85056000,
+      "positional": 786432,
+      "embedding": 17906688,
+      "total": 103749120,
+      "extra_vs_min": 17709312
+    },
+    {
+      "name": "bpe-4000",
+      "vocab_size": 4000,
+      "non_embedding": 85056000,
+      "positional": 786432,
+      "embedding": 3072000,
+      "total": 88914432,
+      "extra_vs_min": 2874624
+    },
+    {
+      "name": "bpe-8000",
+      "vocab_size": 8000,
+      "non_embedding": 85056000,
+      "positional": 786432,
+      "embedding": 6144000,
+      "total": 91986432,
+      "extra_vs_min": 5946624
+    },
+    {
+      "name": "bpe-16000",
+      "vocab_size": 16000,
+      "non_embedding": 85056000,
+      "positional": 786432,
+      "embedding": 12288000,
+      "total": 98130432,
+      "extra_vs_min": 12090624
+    },
+    {
+      "name": "bpe-32000",
+      "vocab_size": 32000,
+      "non_embedding": 85056000,
+      "positional": 786432,
+      "embedding": 24576000,
+      "total": 110418432,
+      "extra_vs_min": 24378624
+    }
+  ]
+}

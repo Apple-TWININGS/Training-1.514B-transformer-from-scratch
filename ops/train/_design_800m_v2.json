@@ -1,0 +1,223 @@
+{
+ "recommended": {
+  "name": "1B-推荐",
+  "d": 1536,
+  "layers": 32,
+  "heads": 12,
+  "kv": 2,
+  "ffn": 5120,
+  "tied": true,
+  "vocab": 65536,
+  "hd": 128,
+  "total_params": 1031905280,
+  "parts": {
+   "embedding(tied)": 100663296,
+   "attn.q": 75497472,
+   "attn.kv": 25165824,
+   "attn.o": 75497472,
+   "attn.qk_norm": 8192,
+   "mlp.swiglu": 754974720,
+   "norms": 98304
+  },
+  "breakdown_pct": {
+   "embedding(tied)": 9.755090699797563,
+   "attn.q": 7.316318024848171,
+   "attn.kv": 2.4387726749493908,
+   "attn.o": 7.316318024848171,
+   "attn.qk_norm": 0.000793871313460088,
+   "mlp.swiglu": 73.16318024848172,
+   "norms": 0.009526455761521058
+  },
+  "qk_norm": true
+ },
+ "candidates": [
+  {
+   "name": "1B-推荐",
+   "d": 1536,
+   "layers": 32,
+   "heads": 12,
+   "kv": 2,
+   "ffn": 5120,
+   "hd": 128,
+   "total": 1031905280
+  },
+  {
+   "name": "1B-窄FFN",
+   "d": 1536,
+   "layers": 32,
+   "heads": 12,
+   "kv": 2,
+   "ffn": 4608,
+   "hd": 128,
+   "total": 956407808
+  },
+  {
+   "name": "1B-加宽",
+   "d": 1664,
+   "layers": 32,
+   "heads": 13,
+   "kv": 2,
+   "ffn": 4608,
+   "hd": 128,
+   "total": 1049739264
+  },
+  {
+   "name": "1B-更深",
+   "d": 1536,
+   "layers": 36,
+   "heads": 12,
+   "kv": 2,
+   "ffn": 4608,
+   "hd": 128,
+   "total": 1063375872
+  },
+  {
+   "name": "800M",
+   "d": 1536,
+   "layers": 32,
+   "heads": 12,
+   "kv": 2,
+   "ffn": 3584,
+   "hd": 128,
+   "total": 805412864
+  },
+  {
+   "name": "A2 目标803M",
+   "d": 1536,
+   "layers": 29,
+   "heads": 12,
+   "kv": 2,
+   "ffn": 4096,
+   "hd": 128,
+   "total": 807762176
+  },
+  {
+   "name": "A3 目标806M",
+   "d": 1536,
+   "layers": 36,
+   "heads": 12,
+   "kv": 2,
+   "ffn": 3200,
+   "hd": 128,
+   "total": 829805568
+  },
+  {
+   "name": "A 深而窄(880M)",
+   "d": 1536,
+   "layers": 32,
+   "heads": 12,
+   "kv": 2,
+   "ffn": 4096,
+   "hd": 128,
+   "total": 880910336
+  },
+  {
+   "name": "B 现有",
+   "d": 1664,
+   "layers": 24,
+   "heads": 13,
+   "kv": 4,
+   "ffn": 4480,
+   "hd": 128,
+   "total": 819673088
+  },
+  {
+   "name": "C 折中",
+   "d": 1664,
+   "layers": 26,
+   "heads": 13,
+   "kv": 2,
+   "ffn": 4480,
+   "hd": 128,
+   "total": 856747008
+  },
+  {
+   "name": "A' 更深",
+   "d": 1408,
+   "layers": 38,
+   "heads": 11,
+   "kv": 2,
+   "ffn": 3712,
+   "hd": 128,
+   "total": 866273280
+  },
+  {
+   "name": "A'' 再深",
+   "d": 1280,
+   "layers": 44,
+   "heads": 10,
+   "kv": 2,
+   "ffn": 3456,
+   "hd": 128,
+   "total": 840950784
+  }
+ ],
+ "sota": [
+  {
+   "name": "SmolLM2-1.7B",
+   "params": 1710000000.0,
+   "layers": 24,
+   "d": 2048,
+   "heads": 32,
+   "kv": 8,
+   "ctx": 2048,
+   "tokens": 11000000000000.0,
+   "tok_per_param": 6432.748538011696
+  },
+  {
+   "name": "Qwen2.5-1.5B",
+   "params": 1540000000.0,
+   "layers": 28,
+   "d": 1536,
+   "heads": 12,
+   "kv": 2,
+   "ctx": 32768,
+   "tokens": 18000000000000.0,
+   "tok_per_param": 11688.311688311689
+  },
+  {
+   "name": "Llama 3.2-1B",
+   "params": 1240000000.0,
+   "layers": 16,
+   "d": 2048,
+   "heads": 32,
+   "kv": 8,
+   "ctx": 131072,
+   "tokens": 9000000000000.0,
+   "tok_per_param": 7258.064516129032
+  },
+  {
+   "name": "Qwen3-0.6B",
+   "params": 600000000.0,
+   "layers": 28,
+   "d": 1024,
+   "heads": 16,
+   "kv": 8,
+   "ctx": 32768,
+   "tokens": 36000000000000.0,
+   "tok_per_param": 60000.0
+  },
+  {
+   "name": "MobileLLM-1.5B",
+   "params": 1500000000.0,
+   "layers": 42,
+   "d": 1600,
+   "heads": 25,
+   "kv": 5,
+   "ctx": 4096,
+   "tokens": 1000000000000.0,
+   "tok_per_param": 666.6666666666666
+  },
+  {
+   "name": "Gemma-2-2B",
+   "params": 2610000000.0,
+   "layers": 26,
+   "d": 2304,
+   "heads": 8,
+   "kv": 4,
+   "ctx": 8192,
+   "tokens": 2000000000000.0,
+   "tok_per_param": 766.2835249042146
+  }
+ ]
+}

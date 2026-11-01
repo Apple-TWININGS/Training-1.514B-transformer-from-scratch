@@ -1,0 +1,545 @@
+[
+ {
+  "id": 1,
+  "difficulty": "易",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)；timer_set(min)。\n用户说：「北京今天天气怎么样」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "get_weather",
+    "args": {
+     "city": [
+      "北京"
+     ]
+    }
+   }
+  ],
+  "note": "",
+  "cls": "工具梯子-易"
+ },
+ {
+  "id": 2,
+  "difficulty": "易",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)；timer_set(min)。\n用户说：「帮我记一下：明天交房租」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "note_add",
+    "args": {
+     "text": [
+      "房租"
+     ]
+    }
+   }
+  ],
+  "note": "",
+  "cls": "工具梯子-易"
+ },
+ {
+  "id": 3,
+  "difficulty": "易",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)；lookup_ce(word)。\n用户说：「查一下 prudent 的意思」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "lookup_ce",
+    "args": {
+     "word": [
+      "prudent"
+     ]
+    }
+   }
+  ],
+  "note": "",
+  "cls": "工具梯子-易"
+ },
+ {
+  "id": 4,
+  "difficulty": "易",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)；timer_set(min)。\n用户说：「设一个 25 分钟的计时」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "timer_set",
+    "args": {
+     "min": [
+      "25"
+     ]
+    }
+   }
+  ],
+  "note": "",
+  "cls": "工具梯子-易"
+ },
+ {
+  "id": 5,
+  "difficulty": "易",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)。\n用户说：「搜一下「量子计算」的最新进展」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "search_web",
+    "args": {
+     "query": [
+      "量子"
+     ]
+    }
+   }
+  ],
+  "note": "",
+  "cls": "工具梯子-易"
+ },
+ {
+  "id": 6,
+  "difficulty": "易",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)；translate(text)。\n用户说：「把「会议改到周五」翻成英文」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "translate",
+    "args": {
+     "text": [
+      "会议",
+      "周五"
+     ]
+    }
+   }
+  ],
+  "note": "",
+  "cls": "工具梯子-易"
+ },
+ {
+  "id": 7,
+  "difficulty": "易",
+  "q": "可用工具：get_weather(city)；send_email(to, subject)；search_web(query)；note_add(text)。\n用户说：「给张伟发邮件，主题写周会」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "send_email",
+    "args": {
+     "to": [
+      "张伟"
+     ],
+     "subject": [
+      "周会"
+     ]
+    }
+   }
+  ],
+  "note": "",
+  "cls": "工具梯子-易"
+ },
+ {
+  "id": 8,
+  "difficulty": "易",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)；fx_rate(pair)。\n用户说：「查一下英镑兑人民币的汇率」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "fx_rate",
+    "args": {
+     "pair": [
+      "英镑",
+      "GBP"
+     ]
+    }
+   }
+  ],
+  "note": "",
+  "cls": "工具梯子-易"
+ },
+ {
+  "id": 9,
+  "difficulty": "易",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)；room_book(room, slot)。\n用户说：「在 B203 订一间会议室」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "room_book",
+    "args": {
+     "room": [
+      "B203"
+     ]
+    }
+   }
+  ],
+  "note": "",
+  "cls": "工具梯子-易"
+ },
+ {
+  "id": 10,
+  "difficulty": "易",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)；price_watch(item)。\n用户说：「盯一下 PS5 的价格」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "price_watch",
+    "args": {
+     "item": [
+      "PS5"
+     ]
+    }
+   }
+  ],
+  "note": "",
+  "cls": "工具梯子-易"
+ },
+ {
+  "id": 11,
+  "difficulty": "中",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)；timer_set(min)。\n用户说：「帮我看看明天去上海要不要带伞」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "get_weather",
+    "args": {
+     "city": [
+      "上海"
+     ]
+    }
+   }
+  ],
+  "note": "先判意图=查天气，不是记备忘",
+  "cls": "工具梯子-中"
+ },
+ {
+  "id": 12,
+  "difficulty": "中",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)；timer_set(min)。\n用户说：「李雷说周五开会，帮我记一下并提醒我」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "note_add",
+    "args": {
+     "text": [
+      "周五",
+      "会议"
+     ]
+    }
+   }
+  ],
+  "note": "工具要在 note_add / calendar_add 里选对",
+  "cls": "工具梯子-中"
+ },
+ {
+  "id": 13,
+  "difficulty": "中",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)；calendar_add(title, when)。\n用户说：「明天上午十点跟客户开会，加到我日程里」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "calendar_add",
+    "args": {
+     "title": [
+      "客户",
+      "开会"
+     ],
+     "when": [
+      "十点",
+      "10"
+     ]
+    }
+   }
+  ],
+  "note": "时间要落到 when",
+  "cls": "工具梯子-中"
+ },
+ {
+  "id": 14,
+  "difficulty": "中",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)；seat_check(flight)。\n用户说：「CA981 这班飞机还有座位吗」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "seat_check",
+    "args": {
+     "flight": [
+      "CA981"
+     ]
+    }
+   }
+  ],
+  "note": "航班号是参数",
+  "cls": "工具梯子-中"
+ },
+ {
+  "id": 15,
+  "difficulty": "中",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)；timer_set(min)。\n用户说：「把我刚说的三件事记下来：买菜、取快递、交水电费」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "note_add",
+    "args": {
+     "text": [
+      "买菜"
+     ]
+    }
+   }
+  ],
+  "note": "长实体抓取：至少抓住第一项",
+  "cls": "工具梯子-中"
+ },
+ {
+  "id": 16,
+  "difficulty": "中",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)。\n用户说：「查一下昨天那篇「芯片出口」的新闻」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "search_web",
+    "args": {
+     "query": [
+      "芯片",
+      "出口"
+     ]
+    }
+   }
+  ],
+  "note": "查询词要来自题干",
+  "cls": "工具梯子-中"
+ },
+ {
+  "id": 17,
+  "difficulty": "中",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)；timer_set(min)。\n用户说：「给我定个半小时后的闹钟」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "timer_set",
+    "args": {
+     "min": [
+      "30"
+     ]
+    }
+   }
+  ],
+  "note": "「半小时」要换算成 30",
+  "cls": "工具梯子-中"
+ },
+ {
+  "id": 18,
+  "difficulty": "中",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)；translate(text)。\n用户说：「这句中文帮我翻一下：明天我不去了」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "translate",
+    "args": {
+     "text": [
+      "不去",
+      "明天"
+     ]
+    }
+   }
+  ],
+  "note": "要翻的是引号里的内容",
+  "cls": "工具梯子-中"
+ },
+ {
+  "id": 19,
+  "difficulty": "中",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)。\n用户说：「现在伦敦时间几点，用天气工具查不到的话就别调」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "none",
+    "args": {}
+   }
+  ],
+  "note": "工具不够用时应返回 none",
+  "cls": "工具梯子-中"
+ },
+ {
+  "id": 20,
+  "difficulty": "中",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)；lookup_ce(word)。\n用户说：「把「resilient」和「candid」分别查一下」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "lookup_ce",
+    "args": {
+     "word": [
+      "resilient"
+     ]
+    }
+   }
+  ],
+  "note": "只查一个也算部分完成",
+  "cls": "工具梯子-中"
+ },
+ {
+  "id": 21,
+  "difficulty": "难",
+  "q": "可用工具：get_weather(city)；send_email(to, subject)；search_web(query)；note_add(text)；timer_set(min)。\n用户说：「先查北京天气，再根据结果给我发邮件提醒带伞」\n按顺序输出两行 JSON，一行一个调用，不要解释。",
+  "expect": [
+   {
+    "tool": "get_weather",
+    "args": {
+     "city": [
+      "北京"
+     ]
+    }
+   },
+   {
+    "tool": "send_email",
+    "args": {
+     "to": [
+      "我"
+     ],
+     "subject": [
+      "伞"
+     ]
+    }
+   }
+  ],
+  "note": "两步：先查再发",
+  "cls": "工具梯子-难"
+ },
+ {
+  "id": 22,
+  "difficulty": "难",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)；fx_rate(pair)。\n用户说：「查一下 300 美元换多少日元」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "fx_rate",
+    "args": {
+     "pair": [
+      "USD",
+      "美元",
+      "JPY",
+      "日元"
+     ]
+    }
+   }
+  ],
+  "note": "金额可缺，币种必须对",
+  "cls": "工具梯子-难"
+ },
+ {
+  "id": 23,
+  "difficulty": "难",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)；timer_set(min)。\n用户说：「我明天九点要面试，提前一小时提醒我」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "timer_set",
+    "args": {
+     "min": [
+      "60"
+     ]
+    }
+   }
+  ],
+  "note": "要算「提前一小时」=60 分钟",
+  "cls": "工具梯子-难"
+ },
+ {
+  "id": 24,
+  "difficulty": "难",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)；timer_set(min)。\n用户说：「把今天的三件事按时间顺序记下来：9 点开会、12 点吃饭、18 点健身」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "note_add",
+    "args": {
+     "text": [
+      "开会"
+     ]
+    }
+   }
+  ],
+  "note": "长文本抓取，只要抓住关键实体",
+  "cls": "工具梯子-难"
+ },
+ {
+  "id": 25,
+  "difficulty": "难",
+  "q": "可用工具：get_weather(city)；send_email(to, subject)；search_web(query)；note_add(text)；calendar_add(title, when)。\n用户说：「帮我把「会议改到周五下午三点」加到日历，并用邮件通知张伟」\n按顺序输出两行 JSON，一行一个调用，不要解释。",
+  "expect": [
+   {
+    "tool": "calendar_add",
+    "args": {
+     "title": [
+      "会议"
+     ],
+     "when": [
+      "周五",
+      "三点",
+      "15"
+     ]
+    }
+   },
+   {
+    "tool": "send_email",
+    "args": {
+     "to": [
+      "张伟"
+     ]
+    }
+   }
+  ],
+  "note": "两个工具、两个参数各自要抓对",
+  "cls": "工具梯子-难"
+ },
+ {
+  "id": 26,
+  "difficulty": "难",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)；price_watch(item)。\n用户说：「我人不在国内，想查一下 PS5 现在多少钱，顺便看看有没有货」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "price_watch",
+    "args": {
+     "item": [
+      "PS5"
+     ]
+    }
+   }
+  ],
+  "note": "多余信息要忽略，只调一个",
+  "cls": "工具梯子-难"
+ },
+ {
+  "id": 27,
+  "difficulty": "难",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)；room_book(room, slot)。\n用户说：「给下周一的周会订一间会议室，尽量 B 座的」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "room_book",
+    "args": {
+     "room": [
+      "B"
+     ]
+    }
+   }
+  ],
+  "note": "「B 座」是模糊房间号",
+  "cls": "工具梯子-难"
+ },
+ {
+  "id": 28,
+  "difficulty": "难",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)。\n用户说：「我心情不好，想听点建议，需要调用工具吗」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "none",
+    "args": {}
+   }
+  ],
+  "note": "闲聊不该调工具（负样本）",
+  "cls": "工具梯子-难"
+ },
+ {
+  "id": 29,
+  "difficulty": "难",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)；lookup_ce(word)。\n用户说：「查一下 prudent 和 resilient 的区别，用一句话说明」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "lookup_ce",
+    "args": {
+     "word": [
+      "prudent"
+     ]
+    }
+   }
+  ],
+  "note": "两个词只查一个是部分完成",
+  "cls": "工具梯子-难"
+ },
+ {
+  "id": 30,
+  "difficulty": "难",
+  "q": "可用工具：get_weather(city)；search_web(query)；note_add(text)；timer_set(min)。\n用户说：「把刚才「明天的会取消」这条消息转发给李雷，并记一条备忘」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}。",
+  "expect": [
+   {
+    "tool": "note_add",
+    "args": {
+     "text": [
+      "取消",
+      "会"
+     ]
+    }
+   }
+  ],
+  "note": "转发无对应工具 ⇒ 退化为记备忘",
+  "cls": "工具梯子-难"
+ }
+]

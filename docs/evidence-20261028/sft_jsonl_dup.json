@@ -1,0 +1,348 @@
+{
+ "files": 54,
+ "total_items": 8976523,
+ "per_file": {
+  "sft-qa5-clong.json": {
+   "items": 231737,
+   "sampled": 3000,
+   "uniq8": 0.7224,
+   "rep_pct": 27.76
+  },
+  "sft-qa5-r16.json": {
+   "items": 124506,
+   "sampled": 3000,
+   "uniq8": 0.7917,
+   "rep_pct": 20.83
+  },
+  "sft-qa5-r17.json": {
+   "items": 130606,
+   "sampled": 3000,
+   "uniq8": 0.774,
+   "rep_pct": 22.6
+  },
+  "sft-qa5-r18.json": {
+   "items": 134206,
+   "sampled": 3000,
+   "uniq8": 0.7739,
+   "rep_pct": 22.61
+  },
+  "sft-qa5-r19.json": {
+   "items": 137791,
+   "sampled": 3000,
+   "uniq8": 0.7625,
+   "rep_pct": 23.75
+  },
+  "sft-qa5-r20.json": {
+   "items": 151736,
+   "sampled": 3000,
+   "uniq8": 0.7143,
+   "rep_pct": 28.57
+  },
+  "sft-qa5-r21.v1.json": {
+   "items": 163214,
+   "sampled": 3000,
+   "uniq8": 0.7198,
+   "rep_pct": 28.02
+  },
+  "sft-qa5-r21.v2.json": {
+   "items": 163688,
+   "sampled": 3000,
+   "uniq8": 0.7181,
+   "rep_pct": 28.19
+  },
+  "sft-qa5-r22.json": {
+   "items": 163760,
+   "sampled": 3000,
+   "uniq8": 0.7138,
+   "rep_pct": 28.62
+  },
+  "sft-qa5-r23.json": {
+   "items": 164088,
+   "sampled": 3000,
+   "uniq8": 0.7011,
+   "rep_pct": 29.89
+  },
+  "sft-qa5-v10.json": {
+   "items": 71291,
+   "sampled": 3000,
+   "uniq8": 0.8016,
+   "rep_pct": 19.84
+  },
+  "sft-qa5-v11.json": {
+   "items": 74135,
+   "sampled": 3000,
+   "uniq8": 0.7979,
+   "rep_pct": 20.21
+  },
+  "sft-qa5-v12.json": {
+   "items": 75352,
+   "sampled": 3000,
+   "uniq8": 0.8082,
+   "rep_pct": 19.18
+  },
+  "sft-qa5-v13.json": {
+   "items": 78538,
+   "sampled": 3000,
+   "uniq8": 0.8221,
+   "rep_pct": 17.79
+  },
+  "sft-qa5-v14.json": {
+   "items": 78513,
+   "sampled": 3000,
+   "uniq8": 0.8208,
+   "rep_pct": 17.92
+  },
+  "sft-qa5-v15.json": {
+   "items": 78035,
+   "sampled": 3000,
+   "uniq8": 0.8139,
+   "rep_pct": 18.61
+  },
+  "sft-qa5-v16.json": {
+   "items": 78035,
+   "sampled": 3000,
+   "uniq8": 0.8211,
+   "rep_pct": 17.89
+  },
+  "sft-qa5-v17-old4batch.json": {
+   "items": 78185,
+   "sampled": 3000,
+   "uniq8": 0.8157,
+   "rep_pct": 18.43
+  },
+  "sft-qa5-v17.json": {
+   "items": 78244,
+   "sampled": 3000,
+   "uniq8": 0.8231,
+   "rep_pct": 17.69
+  },
+  "sft-qa5-v18-old7batch.json": {
+   "items": 78244,
+   "sampled": 3000,
+   "uniq8": 0.8307,
+   "rep_pct": 16.93
+  },
+  "sft-qa5-v18.json": {
+   "items": 87194,
+   "sampled": 3000,
+   "uniq8": 0.8242,
+   "rep_pct": 17.58
+  },
+  "sft-qa5-v19.json": {
+   "items": 92187,
+   "sampled": 3000,
+   "uniq8": 0.8394,
+   "rep_pct": 16.06
+  },
+  "sft-qa5-v3bjfood.json": {
+   "items": 212474,
+   "sampled": 3000,
+   "uniq8": 0.7428,
+   "rep_pct": 25.72
+  },
+  "sft-qa5-v3ccom.json": {
+   "items": 210794,
+   "sampled": 3000,
+   "uniq8": 0.7477,
+   "rep_pct": 25.23
+  },
+  "sft-qa5-v3compare.json": {
+   "items": 208774,
+   "sampled": 3000,
+   "uniq8": 0.7326,
+   "rep_pct": 26.74
+  },
+  "sft-qa5-v3ctech.json": {
+   "items": 210954,
+   "sampled": 3000,
+   "uniq8": 0.7184,
+   "rep_pct": 28.16
+  },
+  "sft-qa5-v3ctl.json": {
+   "items": 202814,
+   "sampled": 3000,
+   "uniq8": 0.7228,
+   "rep_pct": 27.72
+  },
+  "sft-qa5-v3docs.json": {
+   "items": 211074,
+   "sampled": 3000,
+   "uniq8": 0.7268,
+   "rep_pct": 27.32
+  },
+  "sft-qa5-v3en100.json": {
+   "items": 221954,
+   "sampled": 3000,
+   "uniq8": 0.7472,
+   "rep_pct": 25.28
+  },
+  "sft-qa5-v3eng.json": {
+   "items": 212014,
+   "sampled": 3000,
+   "uniq8": 0.7584,
+   "rep_pct": 24.16
+  },
+  "sft-qa5-v3fmt.json": {
+   "items": 212854,
+   "sampled": 3000,
+   "uniq8": 0.7158,
+   "rep_pct": 28.42
+  },
+  "sft-qa5-v3kao.json": {
+   "items": 218969,
+   "sampled": 3000,
+   "uniq8": 0.7547,
+   "rep_pct": 24.53
+  },
+  "sft-qa5-v3know.json": {
+   "items": 217454,
+   "sampled": 3000,
+   "uniq8": 0.7666,
+   "rep_pct": 23.34
+  },
+  "sft-qa5-v3m250voice.json": {
+   "items": 208714,
+   "sampled": 3000,
+   "uniq8": 0.7327,
+   "rep_pct": 26.73
+  },
+  "sft-qa5-v3multi.json": {
+   "items": 218454,
+   "sampled": 3000,
+   "uniq8": 0.7254,
+   "rep_pct": 27.46
+  },
+  "sft-qa5-v3novel.json": {
+   "items": 213594,
+   "sampled": 3000,
+   "uniq8": 0.7671,
+   "rep_pct": 23.29
+  },
+  "sft-qa5-v3paraphrase.json": {
+   "items": 208854,
+   "sampled": 3000,
+   "uniq8": 0.7447,
+   "rep_pct": 25.53
+  },
+  "sft-qa5-v3place.json": {
+   "items": 216669,
+   "sampled": 3000,
+   "uniq8": 0.7418,
+   "rep_pct": 25.82
+  },
+  "sft-qa5-v3struct.json": {
+   "items": 217454,
+   "sampled": 3000,
+   "uniq8": 0.7515,
+   "rep_pct": 24.85
+  },
+  "sft-qa5-v3sub.json": {
+   "items": 216194,
+   "sampled": 3000,
+   "uniq8": 0.754,
+   "rep_pct": 24.6
+  },
+  "sft-qa5-v3wordprob.json": {
+   "items": 208854,
+   "sampled": 3000,
+   "uniq8": 0.7377,
+   "rep_pct": 26.23
+  },
+  "sft-qa5-v3yuwen.json": {
+   "items": 209114,
+   "sampled": 3000,
+   "uniq8": 0.7254,
+   "rep_pct": 27.46
+  },
+  "sft-qa5-v3zaoju.json": {
+   "items": 214454,
+   "sampled": 3000,
+   "uniq8": 0.7399,
+   "rep_pct": 26.01
+  },
+  "sft-qa5-v4.json": {
+   "items": 227489,
+   "sampled": 3000,
+   "uniq8": 0.7428,
+   "rep_pct": 25.72
+  },
+  "sft-qa5-v4dd.json": {
+   "items": 64870,
+   "sampled": 3000,
+   "uniq8": 0.7639,
+   "rep_pct": 23.61
+  },
+  "sft-qa5-v4k3.json": {
+   "items": 138060,
+   "sampled": 3000,
+   "uniq8": 0.7171,
+   "rep_pct": 28.29
+  },
+  "sft-qa5-v4xl.json": {
+   "items": 229789,
+   "sampled": 3000,
+   "uniq8": 0.7602,
+   "rep_pct": 23.98
+  },
+  "sft-qa5-v5.json": {
+   "items": 232345,
+   "sampled": 3000,
+   "uniq8": 0.748,
+   "rep_pct": 25.2
+  },
+  "sft-qa5-v5x24.json": {
+   "items": 234901,
+   "sampled": 3000,
+   "uniq8": 0.7331,
+   "rep_pct": 26.69
+  },
+  "sft-qa5-v5x48.json": {
+   "items": 240013,
+   "sampled": 3000,
+   "uniq8": 0.737,
+   "rep_pct": 26.3
+  },
+  "sft-qa5-v6.json": {
+   "items": 248145,
+   "sampled": 3000,
+   "uniq8": 0.7553,
+   "rep_pct": 24.47
+  },
+  "sft-qa5-v7.json": {
+   "items": 234205,
+   "sampled": 3000,
+   "uniq8": 0.7302,
+   "rep_pct": 26.98
+  },
+  "sft-qa5-v8.json": {
+   "items": 69892,
+   "sampled": 3000,
+   "uniq8": 0.7923,
+   "rep_pct": 20.77
+  },
+  "sft-qa5-v9.json": {
+   "items": 71045,
+   "sampled": 3000,
+   "uniq8": 0.7865,
+   "rep_pct": 21.35
+  }
+ },
+ "cross_file_dup_pct": 59.266,
+ "kind": {
+  "continuation": 162000
+ },
+ "subject": {
+  "note": 150642,
+  "story": 5774,
+  "fmt": 1107,
+  "wordprob": 1076,
+  "reason": 881,
+  "cot": 372,
+  "shape": 348,
+  "emo": 331,
+  "length": 242,
+  "pitfall": 218,
+  "lit": 174,
+  "letter": 172
+ }
+}

@@ -1,0 +1,66 @@
+============================================================
+pilot-s 开始  Thu Oct  1 10:38:46 CST 2026
+============================================================
+
+[10-01 10:38:46] ===== 阶段 1/4：重建 wiki-330m =====
+    "docs_read": 210104,
+    "docs_kept": 168326,
+    "duplicates": 2,
+    "too_short": 41776,
+    "chars_kept": 330001322,
+    "bytes_kept": 839971731
+  },
+  "per_split": {
+    "train": {
+      "docs": 164845,
+      "chars": 322956993,
+      "bytes": 822099049
+    },
+    "val": {
+      "docs": 3481,
+      "chars": 7044329,
+      "bytes": 17872682
+    }
+  },
+  "elapsed_s": 36.4,
+  "dedup_table_size": 168326
+}
+[10-01 10:39:24] sample 退出码 0，耗时 38s
+
+[10-01 10:39:24] ----- 与本地基准核对 -----
+  OK  corpus_version     '3b93269852cf'  期望 '3b93269852cf'
+  OK  chars_kept              330001322  期望 330001322
+  OK  train/chars             322956993  期望 322956993
+  OK  train/bytes             822099049  期望 822099049
+  OK  val/chars                 7044329  期望 7044329
+  OK  val/bytes                17872682  期望 17872682
+
+  与本地基准一致
+
+[10-01 10:39:24] ===== 阶段 2/4：6 个分词器并行预分词（vocab_pad=32000）=====
+[10-01 10:39:24]   启动 byte (PID 3237)
+[10-01 10:39:24]   启动 char (PID 3239)
+[10-01 10:39:24]   启动 bpe-4000 (PID 3241)
+[10-01 10:39:24]   启动 bpe-8000 (PID 3243)
+[10-01 10:39:24]   启动 bpe-16000 (PID 3245)
+[10-01 10:39:24]   启动 bpe-32000 (PID 3247)
+/root/autodl-tmp/pilot_s_pipeline.sh: line 86:  3243 Killed                  ( python -m data.pipeline tokenize --corpus corpus/wiki-330m --tokenizer "$tok" --vocab-pad 32000 > "logs/tok-$tok.log" 2>&1 )
+/root/autodl-tmp/pilot_s_pipeline.sh: line 86:  3245 Killed                  ( python -m data.pipeline tokenize --corpus corpus/wiki-330m --tokenizer "$tok" --vocab-pad 32000 > "logs/tok-$tok.log" 2>&1 )
+/root/autodl-tmp/pilot_s_pipeline.sh: line 86:  3247 Killed                  ( python -m data.pipeline tokenize --corpus corpus/wiki-330m --tokenizer "$tok" --vocab-pad 32000 > "logs/tok-$tok.log" 2>&1 )
+[10-01 10:50:58]   ✓ byte 完成
+[10-01 10:50:58]   ✓ char 完成
+[10-01 11:06:13]   ✓ bpe-4000 完成
+[10-01 11:06:13]   ✗ bpe-8000 失败（见 logs/tok-bpe-8000.log）
+[10-01 11:06:13]   ✗ bpe-16000 失败（见 logs/tok-bpe-16000.log）
+[10-01 11:06:13]   ✗ bpe-32000 失败（见 logs/tok-bpe-32000.log）
+[10-01 11:06:13] 预分词耗时 1609s，fail=1
+
+[10-01 11:06:13] ----- 产物核对 -----
+  !!! byte-pad32000        manifest 里没有登记
+  !!! char-pad32000        manifest 里没有登记
+  OK  bpe-4000-pad32000    tokens=  285,489,243  0.57 GB
+  !!! bpe-8000-pad32000    manifest 里没有登记
+  !!! bpe-16000-pad32000   manifest 里没有登记
+  !!! bpe-32000-pad32000   manifest 里没有登记
+      合计 0.57 GB
+[10-01 11:06:13] !!! 有分词器失败，停止（继续跑下去 pilot-s 会重复这步）

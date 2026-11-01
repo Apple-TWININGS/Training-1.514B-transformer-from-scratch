@@ -1,0 +1,137 @@
+{
+ "lqueue_pid": 175457,
+ "gpu_total_mib": 81920,
+ "why_this_file": "峰值显存与「我会不会成为最大消费者」的原始记账。judgement 看 reserved，不是 allocated；驱动侧另采一份。",
+ "sessions": {
+  "notes-rerun": {
+   "what": "notes-probe 重跑 5 档（amp=off）",
+   "torch_peak_allocated_mib": 787.7,
+   "torch_peak_reserved_mib": 836.0,
+   "nvidia_smi_per_process": {
+    "345597": {
+     "peak_mib": 1338,
+     "samples": 137,
+     "window_s": 138
+    },
+    "346525": {
+     "peak_mib": 976,
+     "samples": 241,
+     "window_s": 244
+    }
+   },
+   "nvidia_smi_my_peak_mib": 1338,
+   "lqueue_peak_mib_seen": 27938,
+   "wall_s": 140.6,
+   "render_error": null
+  },
+  "notes-rerun2": {
+   "what": "notes-probe 第二次重跑（base 用绝对路径）",
+   "torch_peak_allocated_mib": 787.7,
+   "torch_peak_reserved_mib": 836.0,
+   "nvidia_smi_per_process": {
+    "352504": {
+     "peak_mib": 1338,
+     "samples": 126,
+     "window_s": 127
+    }
+   },
+   "nvidia_smi_my_peak_mib": 1338,
+   "lqueue_peak_mib_seen": 27938,
+   "wall_s": 129.2,
+   "render_error": null
+  },
+  "persona-armA": {
+   "what": "人格渗漏 arm A（32×200 token）",
+   "torch_peak_allocated_mib": 460.6,
+   "torch_peak_reserved_mib": 474.0,
+   "nvidia_smi_per_process": {
+    "348514": {
+     "peak_mib": 976,
+     "samples": 239,
+     "window_s": 242
+    },
+    "350267": {
+     "peak_mib": 960,
+     "samples": 124,
+     "window_s": 125
+    },
+    "351406": {
+     "peak_mib": 964,
+     "samples": 151,
+     "window_s": 153
+    }
+   },
+   "nvidia_smi_my_peak_mib": 976,
+   "lqueue_peak_mib_seen": 27938,
+   "wall_s": 287.2,
+   "render_error": null
+  },
+  "persona-armB96": {
+   "what": "人格渗漏 arm B96（32×96 token）",
+   "torch_peak_allocated_mib": 446.0,
+   "torch_peak_reserved_mib": 458.0,
+   "nvidia_smi_per_process": {
+    "348514": {
+     "peak_mib": 976,
+     "samples": 239,
+     "window_s": 242
+    },
+    "350267": {
+     "peak_mib": 960,
+     "samples": 124,
+     "window_s": 125
+    },
+    "351406": {
+     "peak_mib": 964,
+     "samples": 151,
+     "window_s": 153
+    }
+   },
+   "nvidia_smi_my_peak_mib": 976,
+   "lqueue_peak_mib_seen": 27938,
+   "wall_s": 169.3,
+   "render_error": null
+  },
+  "persona-armB120": {
+   "what": "人格渗漏 arm B120（32×120 token）",
+   "torch_peak_allocated_mib": 449.3,
+   "torch_peak_reserved_mib": 462.0,
+   "nvidia_smi_per_process": {
+    "348514": {
+     "peak_mib": 976,
+     "samples": 239,
+     "window_s": 242
+    },
+    "350267": {
+     "peak_mib": 960,
+     "samples": 124,
+     "window_s": 125
+    },
+    "351406": {
+     "peak_mib": 964,
+     "samples": 151,
+     "window_s": 153
+    }
+   },
+   "nvidia_smi_my_peak_mib": 976,
+   "lqueue_peak_mib_seen": 27938,
+   "wall_s": 154.4,
+   "render_error": null
+  }
+ },
+ "summary": {
+  "my_peak_reserved_mib_across_sessions": 836.0,
+  "my_peak_reserved_mib_notes_eval": 836.0,
+  "my_peak_reserved_mib_persona": 474.0,
+  "my_peak_driver_side_mib_across_sessions": 1338,
+  "lqueue_mib": 27938,
+  "lqueue_share_of_card": 0.341,
+  "me_over_lqueue": 0.0479,
+  "would_i_be_the_largest_consumer": false,
+  "worst_case_total_mib": 29276,
+  "worst_case_free_mib": 52644,
+  "verdict": "不会 —— 我的峰值远小于 L 档，L 档始终是最大消费者",
+  "alloc_conf": "expandable_segments:True",
+  "note": "每次会话都是**一个** GPU 进程、串行；每次都在跑前写 /root/autodl-tmp/GPU_OWNER （记 pid/任务名/lqueue_pid/lqueue_mib_at_start），跑完 kill -0 与 /proc/<pid>/cmdline 双核通过后才清。全程没有碰过 L 档 pid 175457。"
+ }
+}

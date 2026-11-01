@@ -1,0 +1,16 @@
+{
+ "n": 3202,
+ "prompt_has_hole": 0,
+ "answer_in_prompt": 0,
+ "shingle_overlap": 0,
+ "answer_prefix_in_prompt": 0,
+ "kinds": {
+  "continuation": 3202
+ },
+ "frac_prompt_has_hole": 0.0,
+ "frac_answer_in_prompt": 0.0,
+ "frac_shingle_overlap": 0.0,
+ "frac_answer_prefix_in_prompt": 0.0,
+ "shingle_n": 12,
+ "data": "/root/autodl-tmp/sft-cont/cont-data.json"
+}

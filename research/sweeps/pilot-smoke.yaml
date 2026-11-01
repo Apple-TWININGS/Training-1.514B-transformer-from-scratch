@@ -1,0 +1,45 @@
+# 管线冒烟：验证「目录语料 → 分词器 → 训练 → 探针评测」整条链路。
+#
+# **这不是实验。** 4 步训练 + 1 seed 下，byte 模型的探针 BPB 会停在 8.00
+# （= 256 字节均匀分布的理论值），说明它什么都没学到，里面每个数字都是噪声。
+# 它的唯一用途是：在花 2 小时跑 pilot 之前，先花 1 分钟确认接口没问题。
+#
+#   python -m research.sweep --sweep research/sweeps/pilot-smoke.yaml \
+#       --out research/results/pilot-smoke.jsonl
+#
+# 前置：corpus/pilot-v1 必须已由 data/pipeline.py 生成。
+
+name: pilot-smoke
+
+defaults:
+  model:
+    n_layer: 2
+    n_head: 2
+    n_embd: 64
+    block_size: 128
+  train:
+    steps: 4
+    batch: 4
+    lr: 1.0e-3
+    warmup_steps: 2
+    eval_every: 4
+  data:
+    corpus: corpus/pilot-v1
+    seq_len: 128
+    eval_windows: 4
+    probes: true
+    probe_window: 512
+    probe_n_per_group: 8
+  cost:
+    price_per_gpu_hour: 8.0
+    assumed_tflops: 30.0
+
+seeds: [0]
+
+variants:
+  - name: char
+    overrides:
+      data: {tokenizer: char}
+  - name: byte
+    overrides:
+      data: {tokenizer: byte}

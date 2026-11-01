@@ -1,0 +1,560 @@
+{
+ "pdfs": 1791,
+ "groups": 1741,
+ "dup_groups": 33,
+ "drop": 50,
+ "drop_mb": 461.6,
+ "criteria": "同名(保留分卷号) + 同语种 + 同页数 + 体积差≤2%",
+ "drop_items": [
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\J离散数学  [ 22  册 ]\\[离散数学] 离散数学(美国)Richard.Johnsonbaugh.扫描版.pdf",
+   "name": "[离散数学] 离散数学(美国)Richard.Johnsonbaugh.扫描版.pdf",
+   "mb": 104.57,
+   "pages": 690,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\[离散数学] 离散数学(美国)Richard.Johnsonbaugh.扫描版.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\E 代数几何学  [ 15  册 ]\\[代数] 高等近世代数.(美国)Rotman.扫描版.pdf",
+   "name": "[代数] 高等近世代数.(美国)Rotman.扫描版.pdf",
+   "mb": 43.94,
+   "pages": 756,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\D 代数  [ 83  册 ]\\[代数] 高等近世代数.(美国)Rotman.扫描版.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\05_真题\\【Q】清华大学《826计算机专业综合，原912》（16-25，25无答案）(1)\\A1-2《计算机网络》\\4、计算机网络_练习题\\计算机网络.pdf",
+   "name": "计算机网络.pdf",
+   "mb": 39.28,
+   "pages": 8,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\05_真题\\【Q】清华大学《826计算机专业综合，原912》（16-25，25无答案）(1)\\A1-2《计算机网络》\\计算机网络.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\J离散数学  [ 22  册 ]\\[离散数学] 离散数学及其应用.pdf",
+   "name": "[离散数学] 离散数学及其应用.pdf",
+   "mb": 28.46,
+   "pages": 826,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\[离散数学] 离散数学及其应用.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\J离散数学  [ 22  册 ]\\[离散数学] 具体数学中文版.pdf",
+   "name": "[离散数学] 具体数学中文版.pdf",
+   "mb": 23.36,
+   "pages": 549,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\[离散数学] 具体数学中文版.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数=奥賽--走xan数==丛==大合\\代数学引论  [ 6  册 ]\\代数学引论(第3卷).(俄罗斯)柯斯特利金.扫描版.pdf",
+   "name": "代数学引论(第3卷).(俄罗斯)柯斯特利金.扫描版.pdf",
+   "mb": 22.29,
+   "pages": 250,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\D 代数  [ 83  册 ]\\代数学引论(第3卷).(俄罗斯)柯斯特利金.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数=奥賽--走xan数==丛==大合\\数学名著译丛（科学版）  [ 33  册 ]\\[数论中未解决的问题].(加)盖伊.清晰版.pdf",
+   "name": "[数论中未解决的问题].(加)盖伊.清晰版.pdf",
+   "mb": 21.13,
+   "pages": 343,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\B 数论  [ 53  册 ]\\数论中未解决的问题.(加)盖伊.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\J离散数学  [ 22  册 ]\\[离散数学] 图论(美国).pdf",
+   "name": "[离散数学] 图论(美国).pdf",
+   "mb": 21.09,
+   "pages": 658,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\[离散数学] 图论(美国).pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\J离散数学  [ 22  册 ]\\A3 全美经典 离散数学.pdf",
+   "name": "A3 全美经典 离散数学.pdf",
+   "mb": 9.85,
+   "pages": 416,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\A3 全美经典 离散数学.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数=奥賽--走xan数==丛==大合\\全美经典系列  [ 13  册 ]\\【全美经典】离散数学（S. 利普舒尔茨、M. 利普.pdf",
+   "name": "【全美经典】离散数学（S. 利普舒尔茨、M. 利普.pdf",
+   "mb": 9.84,
+   "pages": 416,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\J离散数学  [ 22  册 ]\\【全美经典】离散数学（S. 利普舒尔茨、M. 利普.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数=奥賽--走xan数==丛==大合\\通俗数学名著译丛目前最全33本  [ 33  册 ]\\通俗数学名著译丛-数学加德纳(戴维.克拉纳).pdf",
+   "name": "通俗数学名著译丛-数学加德纳(戴维.克拉纳).pdf",
+   "mb": 9.53,
+   "pages": 465,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数=奥賽--走xan数==丛==大合\\通俗数学名著译丛目前最全33本  [ 33  册 ]\\通俗数学名著译丛-数学 加德纳-戴维.克拉纳.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数=奥賽--走xan数==丛==大合\\代数学引论  [ 6  册 ]\\代数学引论(第1卷).(俄罗斯)柯斯特利金.扫描版.pdf",
+   "name": "代数学引论(第1卷).(俄罗斯)柯斯特利金.扫描版.pdf",
+   "mb": 9.01,
+   "pages": 242,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\D 代数  [ 83  册 ]\\代数学引论(第1卷).(俄罗斯)柯斯特利金.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数=奥賽--走xan数==丛==大合\\俄罗斯数学  [ 27  册 ]\\俄罗斯数学教材选译-代数学引论(第1卷)：基础代数(第2版)-[俄]柯斯特利金-高等教育出版社-2006.pdf",
+   "name": "俄罗斯数学教材选译-代数学引论(第1卷)：基础代数(第2版)-[俄]柯斯特利金-高等教育出版社-2006.pdf",
+   "mb": 9.01,
+   "pages": 242,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\E 代数几何学  [ 15  册 ]\\俄罗斯数学教材选译-代数学引论(第1卷)：基础代数(第2版)-[俄]柯斯特利金-高等教育出版社-2006.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\J离散数学  [ 22  册 ]\\离散数学导论.pdf",
+   "name": "离散数学导论.pdf",
+   "mb": 8.85,
+   "pages": 444,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\离散数学导论.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\J离散数学  [ 22  册 ]\\代数结构与组合数学（离散数学三分册）.pdf",
+   "name": "代数结构与组合数学（离散数学三分册）.pdf",
+   "mb": 8.84,
+   "pages": 400,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\D 代数  [ 83  册 ]\\代数结构与组合数学（离散数学三分册）.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数=奥賽--走xan数==丛==大合\\数学丛书  [ 82  册 ]\\数学丛书.-.[抽象代数学卷2].[.线性代数].pdf",
+   "name": "数学丛书.-.[抽象代数学卷2].[.线性代数].pdf",
+   "mb": 8.5,
+   "pages": 261,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\D 代数  [ 83  册 ]\\数学丛书.-.[抽象代数学卷2].[.线性代数].pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\J离散数学  [ 22  册 ]\\A3 离散数学-理论分析题解 左孝凌.pdf",
+   "name": "A3 离散数学-理论分析题解 左孝凌.pdf",
+   "mb": 8.16,
+   "pages": 568,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\A3 离散数学-理论分析题解 左孝凌.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\J离散数学  [ 22  册 ]\\离散数学及其在计算机中的应用.pdf",
+   "name": "离散数学及其在计算机中的应用.pdf",
+   "mb": 7.83,
+   "pages": 331,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\离散数学及其在计算机中的应用.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数=奥賽--走xan数==丛==大合\\数学名著译丛（科学版）  [ 33  册 ]\\数学名著译丛-代数几何-[美]R·哈茨霍恩-冯克勤＆刘木兰＆胥鸣伟(译)-科学出版社-1994.pdf",
+   "name": "数学名著译丛-代数几何-[美]R·哈茨霍恩-冯克勤＆刘木兰＆胥鸣伟(译)-科学出版社-1994.pdf",
+   "mb": 7.51,
+   "pages": 595,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\E 代数几何学  [ 15  册 ]\\数学名著译丛-代数几何-[美]R·哈茨霍恩-冯克勤＆刘木兰＆胥鸣伟(译)-科学出版社-1994.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\J离散数学  [ 22  册 ]\\离散数学 (陈莉 刘晓霞) .pdf",
+   "name": "离散数学 (陈莉 刘晓霞) .pdf",
+   "mb": 7.1,
+   "pages": 408,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\离散数学 (陈莉 刘晓霞) .pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\J离散数学  [ 22  册 ]\\离散估计导论.pdf",
+   "name": "离散估计导论.pdf",
+   "mb": 7.07,
+   "pages": 337,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\离散估计导论.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数=奥賽--走xan数==丛==大合\\数学丛书  [ 82  册 ]\\数学丛书.-.[数学名著].[常微分方程].pdf",
+   "name": "数学丛书.-.[数学名著].[常微分方程].pdf",
+   "mb": 5.79,
+   "pages": 320,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\I常微分方程  [ 31  册 ]\\数学丛书.-.[数学名著].[常微分方程].pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\J离散数学  [ 22  册 ]\\[离散数学] 集合论与图论.pdf",
+   "name": "[离散数学] 集合论与图论.pdf",
+   "mb": 4.94,
+   "pages": 390,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\[离散数学] 集合论与图论.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数=奥賽--走xan数==丛==大合\\揭秘系列  [ 25  册 ]\\揭秘系列-离散数学揭秘：自学向导(英文版)-[美]Steven.G.Krantz-麦格劳·希尔公司(McGraw-Hill)-2009.pdf",
+   "name": "揭秘系列-离散数学揭秘：自学向导(英文版)-[美]Steven.G.Krantz-麦格劳·希尔公司(McGraw-Hill)-2009.pdf",
+   "mb": 4.79,
+   "pages": 369,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\J离散数学  [ 22  册 ]\\揭秘系列-离散数学揭秘：自学向导(英文版)-[美]Steven.G.Krantz-麦格劳·希尔公司(McGraw-Hill)-2009.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数=奥賽--走xan数==丛==大合\\数学丛书  [ 82  册 ]\\常微分方程-数学名著译丛.常微分方程（阿诺尔德）.pdf",
+   "name": "常微分方程-数学名著译丛.常微分方程（阿诺尔德）.pdf",
+   "mb": 4.01,
+   "pages": 292,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\I常微分方程  [ 31  册 ]\\常微分方程-数学名著译丛.常微分方程（阿诺尔德）.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\I常微分方程  [ 31  册 ]\\代数体函数与常微分方程.pdf",
+   "name": "代数体函数与常微分方程.pdf",
+   "mb": 3.62,
+   "pages": 305,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\D 代数  [ 83  册 ]\\代数体函数与常微分方程.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\A.Zee\\Quantum field theory in a nutshell by A Zee (z-lib.org).pdf",
+   "name": "Quantum field theory in a nutshell by A Zee (z-lib.org).pdf",
+   "mb": 3.39,
+   "pages": 605,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\A.Zee\\量子场论\\Quantum Field Theory in a Nutshell by A.Zee.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\05_真题\\【Q】清华大学《826计算机专业综合，原912》（16-25，25无答案）(1)\\清华大学《912计算机专业基础综合》\\1、清华大学初试真题（2016~2025）\\2024年清华大学912计算机专业基础综合考研真题.pdf",
+   "name": "2024年清华大学912计算机专业基础综合考研真题.pdf",
+   "mb": 3.29,
+   "pages": 1,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\07_散装PDF\\2024年清华大学912计算机专业基础综合考研真题.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\J离散数学  [ 22  册 ]\\[离散数学] 初等数论(第三版）闽嗣鹤等+.pdf",
+   "name": "[离散数学] 初等数论(第三版）闽嗣鹤等+.pdf",
+   "mb": 3.0,
+   "pages": 230,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\[离散数学] 初等数论(第三版）闽嗣鹤等+.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\J离散数学  [ 22  册 ]\\[离散数学] 组合数学教程.A_Course_in_Combinatorics,2ed.pdf",
+   "name": "[离散数学] 组合数学教程.A_Course_in_Combinatorics,2ed.pdf",
+   "mb": 2.52,
+   "pages": 618,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\[离散数学] 组合数学教程.A_Course_in_Combinatorics,2ed.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\J离散数学  [ 22  册 ]\\[离散数学] 图论代数结构.pdf",
+   "name": "[离散数学] 图论代数结构.pdf",
+   "mb": 1.26,
+   "pages": 202,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\[离散数学] 图论代数结构.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\J离散数学  [ 22  册 ]\\[离散数学] [Universitext] A Course on Mathematical Logic - S.M.Srivastava (Springer 2008).pdf",
+   "name": "[离散数学] [Universitext] A Course on Mathematical Logic - S.M.Srivastava (Springer 2008).pdf",
+   "mb": 0.91,
+   "pages": 153,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\[离散数学] [Universitext] A Course on Mathematical Logic - S.M.Srivastava (Springer 2008).pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\北大刘川\\导航目录.pdf",
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "pages": 1,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\超对称\\导航目录.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\陈童合集\\导航目录.pdf",
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "pages": 1,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\超对称\\导航目录.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\A.Zee\\导航目录.pdf",
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "pages": 1,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\超对称\\导航目录.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\场的统计物理学\\导航目录.pdf",
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "pages": 1,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\超对称\\导航目录.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\电磁学合集\\梁灿彬\\导航目录.pdf",
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "pages": 1,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\超对称\\导航目录.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\A.Zee\\量子场论\\导航目录.pdf",
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "pages": 1,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\超对称\\导航目录.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\David Tong\\导航目录.pdf",
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "pages": 1,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\超对称\\导航目录.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\爱因斯坦\\爱因斯坦文集\\导航目录.pdf",
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "pages": 1,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\超对称\\导航目录.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\20世纪科普经典特藏(科学版6本)\\导航目录.pdf",
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "pages": 1,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\超对称\\导航目录.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\David Tong\\5.Fluid Mechanics\\导航目录.pdf",
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "pages": 1,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\超对称\\导航目录.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\David Tong\\2.Electromagnetism\\导航目录.pdf",
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "pages": 1,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\超对称\\导航目录.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\David Tong\\3.Quantum Mechanics\\导航目录.pdf",
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "pages": 1,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\超对称\\导航目录.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\David Tong\\1.Classical Mechanics\\导航目录.pdf",
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "pages": 1,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\超对称\\导航目录.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\David Tong\\4.Condensed Mechanics\\导航目录.pdf",
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "pages": 1,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\超对称\\导航目录.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\David Tong\\6.Statistical Physics\\导航目录.pdf",
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "pages": 1,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\超对称\\导航目录.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\David Tong\\8.Quantum Field Theory\\导航目录.pdf",
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "pages": 1,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\超对称\\导航目录.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\David Tong\\7.Gravitation and Cosmology\\导航目录.pdf",
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "pages": 1,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\超对称\\导航目录.pdf"
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\David Tong\\9.Supersymmetry and String Theory\\导航目录.pdf",
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "pages": 1,
+   "dup_of": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\超对称\\导航目录.pdf"
+  }
+ ],
+ "kept_of_each": [
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\超对称\\导航目录.pdf",
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "pages": 1
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\02_物理\\A.Zee\\量子场论\\Quantum Field Theory in a Nutshell by A.Zee.pdf",
+   "name": "Quantum Field Theory in a Nutshell by A.Zee.pdf",
+   "mb": 3.39,
+   "pages": 605
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\B 数论  [ 53  册 ]\\数论中未解决的问题.(加)盖伊.pdf",
+   "name": "数论中未解决的问题.(加)盖伊.pdf",
+   "mb": 21.15,
+   "pages": 343
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\D 代数  [ 83  册 ]\\[代数] 高等近世代数.(美国)Rotman.扫描版.pdf",
+   "name": "[代数] 高等近世代数.(美国)Rotman.扫描版.pdf",
+   "mb": 43.94,
+   "pages": 756
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\D 代数  [ 83  册 ]\\代数体函数与常微分方程.pdf",
+   "name": "代数体函数与常微分方程.pdf",
+   "mb": 3.62,
+   "pages": 305
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\D 代数  [ 83  册 ]\\代数学引论(第1卷).(俄罗斯)柯斯特利金.pdf",
+   "name": "代数学引论(第1卷).(俄罗斯)柯斯特利金.pdf",
+   "mb": 9.01,
+   "pages": 242
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\D 代数  [ 83  册 ]\\代数学引论(第3卷).(俄罗斯)柯斯特利金.pdf",
+   "name": "代数学引论(第3卷).(俄罗斯)柯斯特利金.pdf",
+   "mb": 22.29,
+   "pages": 250
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\D 代数  [ 83  册 ]\\代数结构与组合数学（离散数学三分册）.pdf",
+   "name": "代数结构与组合数学（离散数学三分册）.pdf",
+   "mb": 8.84,
+   "pages": 400
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\D 代数  [ 83  册 ]\\数学丛书.-.[抽象代数学卷2].[.线性代数].pdf",
+   "name": "数学丛书.-.[抽象代数学卷2].[.线性代数].pdf",
+   "mb": 8.5,
+   "pages": 261
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\E 代数几何学  [ 15  册 ]\\俄罗斯数学教材选译-代数学引论(第1卷)：基础代数(第2版)-[俄]柯斯特利金-高等教育出版社-2006.pdf",
+   "name": "俄罗斯数学教材选译-代数学引论(第1卷)：基础代数(第2版)-[俄]柯斯特利金-高等教育出版社-2006.pdf",
+   "mb": 9.01,
+   "pages": 242
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\E 代数几何学  [ 15  册 ]\\数学名著译丛-代数几何-[美]R·哈茨霍恩-冯克勤＆刘木兰＆胥鸣伟(译)-科学出版社-1994.pdf",
+   "name": "数学名著译丛-代数几何-[美]R·哈茨霍恩-冯克勤＆刘木兰＆胥鸣伟(译)-科学出版社-1994.pdf",
+   "mb": 7.51,
+   "pages": 595
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\[离散数学] [Universitext] A Course on Mathematical Logic - S.M.Srivastava (Springer 2008).pdf",
+   "name": "[离散数学] [Universitext] A Course on Mathematical Logic - S.M.Srivastava (Springer 2008).pdf",
+   "mb": 0.91,
+   "pages": 153
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\[离散数学] 具体数学中文版.pdf",
+   "name": "[离散数学] 具体数学中文版.pdf",
+   "mb": 23.36,
+   "pages": 549
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\[离散数学] 初等数论(第三版）闽嗣鹤等+.pdf",
+   "name": "[离散数学] 初等数论(第三版）闽嗣鹤等+.pdf",
+   "mb": 3.0,
+   "pages": 230
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\[离散数学] 图论(美国).pdf",
+   "name": "[离散数学] 图论(美国).pdf",
+   "mb": 21.09,
+   "pages": 658
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\[离散数学] 图论代数结构.pdf",
+   "name": "[离散数学] 图论代数结构.pdf",
+   "mb": 1.26,
+   "pages": 202
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\[离散数学] 离散数学(美国)Richard.Johnsonbaugh.扫描版.pdf",
+   "name": "[离散数学] 离散数学(美国)Richard.Johnsonbaugh.扫描版.pdf",
+   "mb": 104.57,
+   "pages": 690
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\[离散数学] 离散数学及其应用.pdf",
+   "name": "[离散数学] 离散数学及其应用.pdf",
+   "mb": 28.46,
+   "pages": 826
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\[离散数学] 组合数学教程.A_Course_in_Combinatorics,2ed.pdf",
+   "name": "[离散数学] 组合数学教程.A_Course_in_Combinatorics,2ed.pdf",
+   "mb": 2.52,
+   "pages": 618
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\[离散数学] 集合论与图论.pdf",
+   "name": "[离散数学] 集合论与图论.pdf",
+   "mb": 4.94,
+   "pages": 390
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\A3 全美经典 离散数学.pdf",
+   "name": "A3 全美经典 离散数学.pdf",
+   "mb": 9.85,
+   "pages": 416
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\A3 离散数学-理论分析题解 左孝凌.pdf",
+   "name": "A3 离散数学-理论分析题解 左孝凌.pdf",
+   "mb": 8.16,
+   "pages": 568
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\离散估计导论.pdf",
+   "name": "离散估计导论.pdf",
+   "mb": 7.07,
+   "pages": 337
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\离散数学 (陈莉 刘晓霞) .pdf",
+   "name": "离散数学 (陈莉 刘晓霞) .pdf",
+   "mb": 7.1,
+   "pages": 408
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\离散数学及其在计算机中的应用.pdf",
+   "name": "离散数学及其在计算机中的应用.pdf",
+   "mb": 7.83,
+   "pages": 331
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\F离散数学  [ 16  册 ]\\离散数学导论.pdf",
+   "name": "离散数学导论.pdf",
+   "mb": 8.85,
+   "pages": 444
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\I常微分方程  [ 31  册 ]\\常微分方程-数学名著译丛.常微分方程（阿诺尔德）.pdf",
+   "name": "常微分方程-数学名著译丛.常微分方程（阿诺尔德）.pdf",
+   "mb": 4.01,
+   "pages": 292
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\I常微分方程  [ 31  册 ]\\数学丛书.-.[数学名著].[常微分方程].pdf",
+   "name": "数学丛书.-.[数学名著].[常微分方程].pdf",
+   "mb": 5.79,
+   "pages": 320
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\J离散数学  [ 22  册 ]\\【全美经典】离散数学（S. 利普舒尔茨、M. 利普.pdf",
+   "name": "【全美经典】离散数学（S. 利普舒尔茨、M. 利普.pdf",
+   "mb": 9.84,
+   "pages": 416
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数-A--T数xu  大合\\J离散数学  [ 22  册 ]\\揭秘系列-离散数学揭秘：自学向导(英文版)-[美]Steven.G.Krantz-麦格劳·希尔公司(McGraw-Hill)-2009.pdf",
+   "name": "揭秘系列-离散数学揭秘：自学向导(英文版)-[美]Steven.G.Krantz-麦格劳·希尔公司(McGraw-Hill)-2009.pdf",
+   "mb": 4.79,
+   "pages": 369
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\03_数学\\数学1700册\\数=奥賽--走xan数==丛==大合\\通俗数学名著译丛目前最全33本  [ 33  册 ]\\通俗数学名著译丛-数学 加德纳-戴维.克拉纳.pdf",
+   "name": "通俗数学名著译丛-数学 加德纳-戴维.克拉纳.pdf",
+   "mb": 9.53,
+   "pages": 465
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\05_真题\\【Q】清华大学《826计算机专业综合，原912》（16-25，25无答案）(1)\\A1-2《计算机网络》\\计算机网络.pdf",
+   "name": "计算机网络.pdf",
+   "mb": 203.09,
+   "pages": 8
+  },
+  {
+   "path": "E:\\BaiduNetdiskDownload\\_语料_20261027\\07_散装PDF\\2024年清华大学912计算机专业基础综合考研真题.pdf",
+   "name": "2024年清华大学912计算机专业基础综合考研真题.pdf",
+   "mb": 3.02,
+   "pages": 1
+  }
+ ]
+}

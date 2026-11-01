@@ -1,0 +1,29 @@
+# ============================================================
+# 依赖
+#   pip install -r requirements.txt          # 宽松范围（开发）
+#   pip install -r requirements.lock.txt     # 精确锁定（复现实验，推荐）
+#
+# CPU 版 torch（默认）。GPU 版请按 CUDA 版本安装对应 wheel，并在云镜像中锁死版本，
+# 否则「同 seed 复现不出同曲线」——版本漂移是复现性事故的常见来源。
+# ============================================================
+
+# --- 核心：从零实现与训练 ---
+torch>=2.0
+numpy>=1.24
+PyYAML>=6.0
+matplotlib>=3.7
+pytest>=7.0
+
+# --- 研究级：分词（P0-3 已完成，见 docs/engineering-roadmap.md §7）---
+# tokenizers 是 Rust 后端，多家族多词表，并提供 BPB 所需的逐 token 字节表。
+tokenizers>=0.22
+
+# --- 下一步：语料管线（P0-4）---
+# datasets>=2.18          # 语料加载（Ultra-FineWeb-zh）
+# huggingface_hub>=0.23   # 预训练语料下载
+
+# --- 可选 ---
+# streamlit        # 监控面板 teaching/dashboard.py
+# tensorboard      # train.py --log-dir 实时曲线
+# python-docx      # data/build_corpus.py 解析 docx
+

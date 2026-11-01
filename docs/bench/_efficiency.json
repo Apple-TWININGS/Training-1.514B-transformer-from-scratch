@@ -1,0 +1,74 @@
+{
+ "xlv16": {
+  "arm": "xlv16",
+  "load_s": 4.4,
+  "decode_s": 2.5,
+  "n_tokens": 20,
+  "decode_tps": 8.0,
+  "rss_load_mb": 2682.0,
+  "peak_rss_mb": 2677.0,
+  "rss_delta_mb": 2459.0,
+  "sample": "大模型是参数量很大、在大量文本上训练出来的神经网络，靠预测下一个词学会语言规律。",
+  "stop_why": "eos"
+ },
+ "xlv17": {
+  "arm": "xlv17",
+  "load_s": 4.2,
+  "decode_s": 2.2,
+  "n_tokens": 17,
+  "decode_tps": 7.73,
+  "rss_load_mb": 2681.0,
+  "peak_rss_mb": 2676.0,
+  "rss_delta_mb": 2459.0,
+  "sample": "大模型在大模型里做题、散场充要 等待机柜子。",
+  "stop_why": "eos"
+ },
+ "xlv11": {
+  "arm": "xlv11",
+  "load_s": 3.8,
+  "decode_s": 1.02,
+  "n_tokens": 7,
+  "decode_tps": 6.88,
+  "rss_load_mb": 2678.0,
+  "peak_rss_mb": 2666.0,
+  "rss_delta_mb": 2450.0,
+  "sample": "给文本序列分配概率的模型。",
+  "stop_why": "eos"
+ },
+ "xlSFv3ctl": {
+  "arm": "xlSFv3ctl",
+  "load_s": 3.8,
+  "decode_s": 0.9,
+  "n_tokens": 7,
+  "decode_tps": 7.82,
+  "rss_load_mb": 2682.0,
+  "peak_rss_mb": 2669.0,
+  "rss_delta_mb": 2452.0,
+  "sample": "给文本序列分配概率的模型。",
+  "stop_why": "eos"
+ },
+ "qwen08-ali": {
+  "arm": "qwen08-ali",
+  "load_s": 18.6,
+  "decode_s": 134.08,
+  "n_tokens": 64,
+  "decode_tps": 0.48,
+  "rss_load_mb": 524.0,
+  "peak_rss_mb": 1985.0,
+  "rss_delta_mb": 1768.0,
+  "sample": "大模型（Large Language Model，LLM）是一种能够理解、生成和",
+  "stop_why": "enders"
+ },
+ "hy05": {
+  "arm": "hy05",
+  "load_s": 17.5,
+  "decode_s": 11.92,
+  "n_tokens": 64,
+  "decode_tps": 5.37,
+  "rss_load_mb": 2550.0,
+  "peak_rss_mb": 2570.0,
+  "rss_delta_mb": 2353.0,
+  "sample": "\n\n\n\n\n\n752752752\n\n\n\n（（（）（） （）    （（（ ）  （",
+  "stop_why": "full"
+ }
+}

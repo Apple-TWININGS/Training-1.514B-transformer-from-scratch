@@ -1,0 +1,39 @@
+{
+ "n_docs": 1236676,
+ "rounds": {
+  "R1_exact": {
+   "dropped_docs": 96,
+   "dropped_tokens": 1237863
+  },
+  "R2_near": {
+   "dropped_docs": 684,
+   "dropped_tokens": 2033971,
+   "candidates": 5309,
+   "exact_checked": 1910
+  },
+  "R3_template": {
+   "dropped_docs": 1069,
+   "dropped_tokens": 4421198,
+   "threshold": 20
+  },
+  "R4_degenerate": {
+   "dropped_docs": 37029,
+   "dropped_tokens": 101658025,
+   "p3_by_profile": {
+    "0": 0.5681,
+    "1": 0.4182,
+    "2": 0.8443,
+    "3": 0.6201,
+    "4": 0.5047,
+    "5": 0.5363,
+    "6": 0.5345,
+    "7": 0.5031,
+    "8": 0.6624,
+    "9": 0.4691
+   }
+  }
+ },
+ "kept_docs": 1197798,
+ "kept_tokens": 2220952862,
+ "dropped_total": 38878
+}

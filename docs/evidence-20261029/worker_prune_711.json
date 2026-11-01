@@ -1,0 +1,5680 @@
+{
+ "count": 707,
+ "total_mb": 4738.5,
+ "by_reason": {
+  "不在OCR队列": 700,
+  "已OCR": 5,
+  "已认领": 2
+ },
+ "by_kind": {
+  "text": 640,
+  "ocr": 65,
+  "empty": 1,
+  "openfail:FileDataError": 1
+ },
+ "by_topic": {
+  "其他": 406,
+  "数学": 131,
+  "计算机": 16,
+  "经管": 109,
+  "物理": 45
+ },
+ "items": [
+  {
+   "name": "哈佛商学院管理全书  第8-10册.pdf",
+   "mb": 280.57,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "4、《数据结构》考研真题1800题集锦（非常完整，含答案）.pdf",
+   "mb": 205.61,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "计算机",
+   "english": false
+  },
+  {
+   "name": "数据结构笔记.pdf",
+   "mb": 145.1,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "计算机",
+   "english": false
+  },
+  {
+   "name": "2018年新版FAR教材（带笔记）.pdf",
+   "mb": 116.69,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "新概念物理教程――量子物理 量子物理 (赵凯华 罗蔚茵) (Z-Library)_202505050045_46676.pdf",
+   "mb": 113.98,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "2018年新版REG教材（带笔记）.pdf",
+   "mb": 111.44,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "哈佛商学院管理全书  第5册.pdf",
+   "mb": 104.2,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "2018年新版AUD教材（带笔记）.pdf",
+   "mb": 103.99,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "哈佛商学院管理全书  第3册.pdf",
+   "mb": 102.43,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "哈佛商学院管理全书  第1册.pdf",
+   "mb": 98.99,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "哈佛商学院管理全书  第2册.pdf",
+   "mb": 98.12,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "哈佛商学院管理全书  第4册.pdf",
+   "mb": 94.3,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "3D 计算机图形学. 原书第3版. 11432672.pdf",
+   "mb": 83.7,
+   "reason": "已OCR",
+   "kind": "ocr",
+   "topic": "计算机",
+   "english": false
+  },
+  {
+   "name": "练习题C语言程序设计试题及答案解析.pdf",
+   "mb": 66.46,
+   "reason": "不在OCR队列",
+   "kind": "empty",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "思科网络技术学院教程(第三、四学期).pdf",
+   "mb": 63.56,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "计算机",
+   "english": false
+  },
+  {
+   "name": "基于GPT-3、ChatGPT、GPT-4等 Transformer 架构的自然语言处理(OCR).pdf",
+   "mb": 62.68,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "数学名著译丛-数学物理方法I-[德]R•柯朗＆D•希尔伯特-科学出版社-2011.pdf",
+   "mb": 41.2,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "2021年考研英语二真题解析.pdf",
+   "mb": 40.25,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "Quantum Field Theory, as Simply as Possible - A. Zee.pdf",
+   "mb": 32.7,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": true
+  },
+  {
+   "name": "2017年考研英语二真题解析.pdf",
+   "mb": 31.89,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2018年考研英语二真题解析.pdf",
+   "mb": 31.3,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "概率与位势（英文版－Claude Dellacherie).pdf",
+   "mb": 30.27,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": true
+  },
+  {
+   "name": "2012年考研英语二真题解析.pdf",
+   "mb": 29.14,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "[离散数学] 离散数学及其应用.pdf",
+   "mb": 28.46,
+   "reason": "已认领",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "[离散数学] 离散数学及其应用.pdf",
+   "mb": 28.46,
+   "reason": "已认领",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "80X86汇编语言基础教程.pdf",
+   "mb": 28.43,
+   "reason": "已OCR",
+   "kind": "ocr",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "《高等数学例题与习题集》4  常微分方程_И.И.利亚什科，A.K.博亚尔丘克等，共四册.pdf",
+   "mb": 28.28,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "2011年考研英语二真题解析.pdf",
+   "mb": 27.86,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2016年考研英语二真题解析.pdf",
+   "mb": 27.83,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2010年考研英语二真题解析.pdf",
+   "mb": 27.51,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2015年考研英语二真题解析.pdf",
+   "mb": 27.5,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2014年考研英语二真题解析.pdf",
+   "mb": 26.75,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2020年199管综真题.pdf",
+   "mb": 26.23,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2013年考研英语二真题解析.pdf",
+   "mb": 26.2,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "华章数学译丛 39 数论概论  （原书第三版）.pdf",
+   "mb": 25.9,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "06 从赵爽弦图谈起 李文林.pdf",
+   "mb": 25.83,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "图灵数学·统计学丛书49-普林斯顿微积分读本【配套英文版】-[美]A·班纳-普林斯顿大学出版-2007.pdf",
+   "mb": 25.26,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "数学名著译丛-数学物理方法II-[德]R•柯朗＆D•希尔伯特-科学出版社-1977.pdf",
+   "mb": 24.63,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "C程序设计(第三版)谭浩强.pdf",
+   "mb": 22.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "代数学引论(第3卷).(俄罗斯)柯斯特利金.扫描版.pdf",
+   "mb": 22.29,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "代数学引论(第3卷).(俄罗斯)柯斯特利金.pdf",
+   "mb": 22.29,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "Introduction to Supersymmetry by Harald J. W. Muller-Kirsten, Armin Wiedemann (z-lib.org).pdf",
+   "mb": 22.14,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "2006年考研英语真题解析.pdf",
+   "mb": 22.11,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2005年考研英语真题解析.pdf",
+   "mb": 21.96,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2009年考研英语真题解析.pdf",
+   "mb": 21.59,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2007年考研英语真题解析.pdf",
+   "mb": 21.23,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2008年考研英语真题解析.pdf",
+   "mb": 20.98,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "《世界500强企业培训精粹》人力资源经理、培训总监必看实用书.pdf",
+   "mb": 20.61,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "图灵数学·统计学丛书02-偏微分方程数值解(第2版)-[英]K·W·莫顿-人民邮电出版社-2006.pdf",
+   "mb": 20.0,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "22 统计知玄妙 杨虎.pdf",
+   "mb": 18.84,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "2019年考研英语二真题解析.pdf",
+   "mb": 18.55,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "01 遥望星空1-人类怎样开始认识太阳系 齐民友.pdf",
+   "mb": 18.39,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "27 数学与音乐 周明儒.pdf",
+   "mb": 18.1,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "02 遥望星空2-牛顿·微积分·万有引力定律的发现 齐民友.pdf",
+   "mb": 17.74,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "2021年199管综真题.pdf",
+   "mb": 17.23,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "03 几何学在文明中所扮演的角色-纪念陈省身先生的辉煌几何人生 项武义.pdf",
+   "mb": 16.83,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "吉米多维奇，工科数学分析.pdf",
+   "mb": 15.92,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "2020年考研英语二真题解析.pdf",
+   "mb": 15.75,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "代数学（第2卷英文版）（h.i.范德瓦尔登）.pdf",
+   "mb": 15.66,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "07 费马大定理的证明与启示 周明儒.pdf",
+   "mb": 15.31,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "[20世纪科普经典特藏-物理世界奇遇记(最新版)]_[美]乔治·伽莫夫，[英]罗素·斯坦纳德著.吴伯泽译.科学出版社.2008.高清版.pdf",
+   "mb": 15.22,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "11、十套《数据结构》练习试题与答案.pdf",
+   "mb": 15.21,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "计算机",
+   "english": false
+  },
+  {
+   "name": "2024年考研英语二真题【可复制搜索查词】.pdf",
+   "mb": 14.85,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "福布斯荐75本经商必读29-塔木德智慧全书.pdf",
+   "mb": 14.81,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "26 漫步数学之美 张士军.pdf",
+   "mb": 13.99,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "2017年199管综真题.pdf",
+   "mb": 13.16,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "09 数学中之类比 一种富有创造性的推理方法 王培甫.pdf",
+   "mb": 13.04,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "高等代数学(清华张贤科).pdf",
+   "mb": 12.6,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "Symmetry, Broken Symmetry, and Topology in Modern Physics（with solution）- MIKE GUIDRY.pdf",
+   "mb": 12.46,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "[哈代数论].(英)Hardy.扫描版.pdf",
+   "mb": 11.62,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "Cosmology - David Tong.pdf",
+   "mb": 11.42,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "[代数] 高等代数2(丘维声).pdf",
+   "mb": 11.4,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "A. Zee-Einstein gravity in a nutshell-Princeton University Press (2013).pdf",
+   "mb": 11.36,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": true
+  },
+  {
+   "name": "Fluid Mechanics - David Tong.pdf",
+   "mb": 11.34,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "黑弧奥美成都蔚蓝卡地亚整合推广提案2007（106页）.pdf",
+   "mb": 11.33,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2012年199管综真题.pdf",
+   "mb": 11.27,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2016年考研高等数学备考指导之常微分方程.pdf",
+   "mb": 10.94,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "常微分方程习题解.pdf",
+   "mb": 10.92,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "[A. Zee] Group Theory in a Nutshell for Physicists.pdf",
+   "mb": 10.52,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": true
+  },
+  {
+   "name": "2016年199管综真题.pdf",
+   "mb": 10.42,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "解析不等式.pdf",
+   "mb": 10.41,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[古典数学].[秦九韶与数书九章].pdf",
+   "mb": 10.38,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "2011年199管综真题.pdf",
+   "mb": 10.33,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2015年199管综真题.pdf",
+   "mb": 10.11,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "苏联中学生数学竞赛题解.pdf",
+   "mb": 9.77,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[现代数学基础丛书].[递归函数论].（莫绍揆）.pdf",
+   "mb": 9.66,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "[20世纪科普经典特藏-从一到无穷大：科学中的事实和臆测(修订版)]_[美]乔治·伽莫夫著.暴永宁译.科学出版社.2007.高清版.pdf",
+   "mb": 9.65,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2019年199管综真题.pdf",
+   "mb": 9.6,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "丢番图方程引论.pdf",
+   "mb": 9.6,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "2010年199管综真题.pdf",
+   "mb": 9.47,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "30 分形-颠覆传统的几何学 邱维元.pdf",
+   "mb": 9.45,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[控制论].[信号数学处理的数学原理].pdf",
+   "mb": 9.38,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "Algorithmic trading_Ernetst P.Chan.pdf",
+   "mb": 9.24,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "2018年199管综真题.pdf",
+   "mb": 9.24,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "代数学引论(第1卷).(俄罗斯)柯斯特利金.扫描版.pdf",
+   "mb": 9.01,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "代数学引论(第1卷).(俄罗斯)柯斯特利金.pdf",
+   "mb": 9.01,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "2013年199管综真题.pdf",
+   "mb": 8.99,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "[代数] Linear Algebra and Its Applications,4ed,David C.Lay.pdf",
+   "mb": 8.97,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": true
+  },
+  {
+   "name": "量子力学新讲-陈童.pdf",
+   "mb": 8.97,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "揭秘系列-Mathematica揭秘：自学向导(英文版)-[美]吉姆·霍斯德-麦格劳·希尔公司(McGraw-Hill)-2009.pdf",
+   "mb": 8.89,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "Fly by Night Physics How Physicists Use the Backs of Envelopes-A.Zee.pdf",
+   "mb": 8.87,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": true
+  },
+  {
+   "name": "组合数学(Richard+Brualdi)3ed.pdf",
+   "mb": 8.77,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": true
+  },
+  {
+   "name": "数学丛书.-.[数学名著].[数学——它的内容、方法和意义第三卷].pdf",
+   "mb": 8.7,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "高等代数解题方法(徐甫华，张贤科).pdf",
+   "mb": 8.67,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "热物理学 刘川.pdf",
+   "mb": 8.56,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[控制论].[具有适应性特色的自动控制系统].pdf",
+   "mb": 8.54,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[抽象代数学卷2].[.线性代数].pdf",
+   "mb": 8.5,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "[代数] [抽象代数学卷2].[.线性代数].pdf",
+   "mb": 8.5,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[抽象代数学卷2].[.线性代数].pdf",
+   "mb": 8.5,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "2014年199管综真题.pdf",
+   "mb": 8.47,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "通俗数学名着译丛.28 意料之外的绞刑和其他数学.pdf",
+   "mb": 8.41,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "图灵数学·统计学丛书24-近世代数概论(下册·第4版)【老版暂代】-[美]G·伯克霍夫.pdf",
+   "mb": 8.38,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "通俗数学名著译丛-意料之外的绞刑和其他数学娱乐.pdf",
+   "mb": 8.37,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "2009年199管综真题.pdf",
+   "mb": 8.28,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2023年考研英语二真题【可复制搜索查词】.pdf",
+   "mb": 8.28,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "常微分方程初边值问题数值解(Griffiths & Higham).pdf",
+   "mb": 8.22,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": true
+  },
+  {
+   "name": "揭秘系列-生物学揭秘：自学向导(英文版)-[美]戴尔·莱曼-麦格劳·希尔公司(McGraw-Hill)-2003.pdf",
+   "mb": 8.21,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "[数学与猜想2].(美国)Polya.扫描版.pdf",
+   "mb": 8.21,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[Sobolev空间].（Adams）.pdf",
+   "mb": 8.08,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": true
+  },
+  {
+   "name": "2000年考研英语真题（可复制、可搜索）.pdf",
+   "mb": 7.98,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "数学名著译丛-普林斯顿数学指南（配套英文原版）-[英]T·高尔斯-普林斯顿大学出版-2008.pdf",
+   "mb": 7.96,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[数学名著].[数学概观].pdf",
+   "mb": 7.93,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "数论中的三角和法_维诺格拉朵夫－俄语版.pdf",
+   "mb": 7.77,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "2022年考研英语二真题【可复制搜索查词】.pdf",
+   "mb": 7.74,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "1999年考研英语真题（可复制、可搜索）.pdf",
+   "mb": 7.73,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "12 漫话e 李大潜.pdf",
+   "mb": 7.59,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2020年考研英语二真题（可复制搜索查词）.pdf",
+   "mb": 7.46,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[古典数学].[数学史研究文集第四辑].pdf",
+   "mb": 7.45,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "揭秘系列-地球科学揭秘：自学向导(英文版)-[美]琳达·威廉斯-麦格劳·希尔公司(McGraw-Hill)-2004.pdf",
+   "mb": 7.42,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "揭秘系列-统计学揭秘：自学向导(英文版)-[美]斯坦·吉布里斯科-麦格劳·希尔公司(McGraw-Hill)-2004.pdf",
+   "mb": 7.4,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "2004年考研英语真题（可复制、可搜索）.pdf",
+   "mb": 7.36,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2003年考研英语真题（可复制、可搜索）.pdf",
+   "mb": 7.35,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2002年考研英语真题（可复制、可搜索）.pdf",
+   "mb": 7.31,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[现代数学基础丛书].[算子代数].（李炳仁）.pdf",
+   "mb": 7.28,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[古典数学].[九章算术与刘徽].pdf",
+   "mb": 7.23,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "MBA工商管理书：管理案例卷.pdf",
+   "mb": 7.19,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "图灵数学·统计学丛书48-实用微积分（第4版）【英文版暂代】-[美]D·休斯·哈利特-Wiley出版-2010.pdf",
+   "mb": 7.1,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "MBA工商管理书：经理素质卷.pdf",
+   "mb": 6.95,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[测度论].pdf",
+   "mb": 6.93,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[概率论].[概率论和数理统计].pdf",
+   "mb": 6.9,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "算法交易_制胜策略与原理 -- 欧内斯特·陈(Ernest P_Chan) -- Di 1 ban, 北京 Beijing, 2017 -- 机械工业出版社.pdf",
+   "mb": 6.83,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "计算机",
+   "english": false
+  },
+  {
+   "name": "常微分方程与动力系统.pdf",
+   "mb": 6.78,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "Advanced Classical Electromagnetism - Robert M. Wald(2022).pdf",
+   "mb": 6.78,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "Advanced Classical Electromagnetism.pdf",
+   "mb": 6.78,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "27、选择以及非选择-习题与答案.pdf",
+   "mb": 6.73,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "MBA工商管理书：金融投资.pdf",
+   "mb": 6.68,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "20 千古第一定理-勾股定理 蔡宗熹.pdf",
+   "mb": 6.68,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "Vector Calculus - David Tong.pdf",
+   "mb": 6.65,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "2021年考研英语二真题（可复制搜索查词）.pdf",
+   "mb": 6.64,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[线性代数].[线性算子谱理论Ⅱ不定度规空间上的算子理论].pdf",
+   "mb": 6.6,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[几何拓扑].[微分几何概论].（石原繁）.pdf",
+   "mb": 6.54,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "MBA工商管理书：股份制改造卷.pdf",
+   "mb": 6.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "现代数学基础11-整体微分几何初步(第3版)-沈一兵-高等教育出版社-2009.pdf",
+   "mb": 6.48,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "组合论(下册) (2).pdf",
+   "mb": 6.48,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "组合论(下册).pdf",
+   "mb": 6.48,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[现代数学基础丛书].[值分布].（杨乐）.pdf",
+   "mb": 6.44,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "MBA工商管理书：管理艺术.pdf",
+   "mb": 6.43,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "图灵数学·统计学丛书09-概率统计（第4版）【英文版暂代】-[美]莫里斯·H·德格鲁特-Addison·Wesley出版-2012.pdf",
+   "mb": 6.43,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[古典数学].[数学史研究文集第一辑].pdf",
+   "mb": 6.41,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "营销策划宝典《商业策划创意与实例全书》市场总监、营销经理实战教材.pdf",
+   "mb": 6.33,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "2005年考研英语真题（可复制、可搜索）.pdf",
+   "mb": 6.3,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "MBA工商管理书：营销管理卷.pdf",
+   "mb": 6.29,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "揭秘系列-C＋＋揭秘：自学向导(英文版)-[美]Kent.Jeff-麦格劳·希尔公司(McGraw-Hill)-2004.pdf",
+   "mb": 6.29,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2006年考研英语真题（可复制、可搜索）.pdf",
+   "mb": 6.27,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "Supersymmetric Quantum Mechanics - David Tong.pdf",
+   "mb": 6.25,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "2008年考研英语真题（可复制、可搜索）.pdf",
+   "mb": 6.24,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "DeepSeek从入门到精通（清华大学版）.pdf",
+   "mb": 6.21,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "揭秘系列-商务统计揭秘：自学向导(英文版)-[美]Steven.M.Kemp-麦格劳·希尔公司(McGraw-Hill)-2004.pdf",
+   "mb": 6.19,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "2007年考研英语真题（可复制、可搜索）.pdf",
+   "mb": 6.17,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "揭秘系列-大学代数揭秘：自学向导(英文版)-[美]Rhonda.Huettenmueller-麦格劳·希尔公司(McGraw-Hill)-2004.pdf",
+   "mb": 6.14,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": true
+  },
+  {
+   "name": "数学丛书.-.[控制论].[控制论引论].pdf",
+   "mb": 6.1,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "1998年考研英语真题解析.pdf",
+   "mb": 6.09,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[控制论].[质量控制].pdf",
+   "mb": 6.06,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "2001年考研英语真题（可复制、可搜索）.pdf",
+   "mb": 6.05,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "【数字经济学导论】重难点梳理讲义.pdf",
+   "mb": 6.02,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "Quantum Mechanics - Dvid Tong.pdf",
+   "mb": 6.02,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "MBA工商管理书：公司再造卷.pdf",
+   "mb": 6.01,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[古典数学].[数学史研究文集第三辑].pdf",
+   "mb": 6.01,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "2009年考研英语真题（可复制、可搜索）.pdf",
+   "mb": 6.0,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "第一学年·代数.5.Advanced.Modern.Algebra.-.J.Rotman.2003.pdf",
+   "mb": 5.92,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": true
+  },
+  {
+   "name": "19 同余式及其应用 徐诚浩.pdf",
+   "mb": 5.91,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "MBA工商管理书：财会管理卷.pdf",
+   "mb": 5.85,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[现代数学基础丛书].[公理集合论导引].pdf",
+   "mb": 5.84,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[控制论].[最优控制系统的微分方程理论].pdf",
+   "mb": 5.83,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[数学名著].[常微分方程].pdf",
+   "mb": 5.79,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[数学名著].[常微分方程].pdf",
+   "mb": 5.79,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "徐一鸿场论（超理汉化组）.pdf",
+   "mb": 5.78,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "揭秘系列-相对论揭秘：自学向导(英文版)-[美]D·麦克马洪-麦格劳·希尔公司(McGraw-Hill)-2006.pdf",
+   "mb": 5.77,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "MBA工商管理书：第三代管理卷.pdf",
+   "mb": 5.74,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "图灵数学·统计学丛书10-应用数值线性代数【英文版暂代】-[美]J·W·戴梅尔-SIAM出版-1997.pdf",
+   "mb": 5.74,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "清华大学第四弹：DeepSeek+DeepResearch：让科研像聊天一样简单.pdf",
+   "mb": 5.7,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "揭秘系列-几何学揭秘：自学向导(英文版)-[美]斯坦·吉布里斯科-麦格劳·希尔公司(McGraw-Hill)-2003.pdf",
+   "mb": 5.7,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "电动力学 刘川.pdf",
+   "mb": 5.69,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "29 探秘古希腊数学 王能超.pdf",
+   "mb": 5.68,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "2001年考研英语真题解析.pdf",
+   "mb": 5.66,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "揭秘系列-三角学揭秘：自学向导(英文版)-[美]斯坦·吉布里斯科-麦格劳·希尔公司(McGraw-Hill)-2003.pdf",
+   "mb": 5.66,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[数学分析].[数学分析新讲第三册北大教材].pdf",
+   "mb": 5.64,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "13 笛卡儿之梦 李文林.pdf",
+   "mb": 5.59,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[数学分析].[数学分析新讲第二册北大教材].pdf",
+   "mb": 5.54,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "【数字经济学导论】背诵笔记.pdf",
+   "mb": 5.46,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "华章数学译丛 13 微分方程与边界值问题.pdf",
+   "mb": 5.46,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "1999年考研英语真题解析.pdf",
+   "mb": 5.34,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "Encyclopedia of Trading Strategies_Jeffrey Katz.pdf",
+   "mb": 5.28,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "2003年考研英语真题解析.pdf",
+   "mb": 5.21,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "揭秘系列-药理学揭秘：自学向导(英文版)-[美]Mary.Kamienski-麦格劳·希尔公司(McGraw-Hill)-2006.pdf",
+   "mb": 5.16,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2000年考研英语真题解析.pdf",
+   "mb": 5.12,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2002年考研英语真题解析.pdf",
+   "mb": 5.05,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[控制论].[最优控制的数学理论].pdf",
+   "mb": 5.03,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[控制论].[系统灵敏度理论导论].pdf",
+   "mb": 5.02,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "揭秘系列-微分方程揭秘：自学向导(英文版)-[美]Steven.G.Krantz-麦格劳·希尔公司(McGraw-Hill)-2005.pdf",
+   "mb": 4.95,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "线性方程的群（庞加莱）.PDF",
+   "mb": 4.9,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "揭秘系列-MATLAB揭秘：自学向导(英文版)-[美]D·麦克马洪-麦格劳·希尔公司(McGraw-Hill)-2007.pdf",
+   "mb": 4.87,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "MBA工商管理书：管理制度卷.pdf",
+   "mb": 4.83,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "揭秘系列-离散数学揭秘：自学向导(英文版)-[美]Steven.G.Krantz-麦格劳·希尔公司(McGraw-Hill)-2009.pdf",
+   "mb": 4.79,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "揭秘系列-离散数学揭秘：自学向导(英文版)-[美]Steven.G.Krantz-麦格劳·希尔公司(McGraw-Hill)-2009.pdf",
+   "mb": 4.79,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[无穷维随机分析引论].pdf",
+   "mb": 4.72,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "揭秘系列-物理揭秘：自学向导(英文版)-[美]斯坦·吉布里斯科-麦格劳·希尔公司(McGraw-Hill)-2002.pdf",
+   "mb": 4.7,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "2004年考研英语真题解析.pdf",
+   "mb": 4.65,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[数学分析].[数学分析新讲第一册北大教材].pdf",
+   "mb": 4.63,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "揭秘系列-投资揭秘(英文版)-[美]李·保罗-麦格劳·希尔公司(McGraw-Hill)-2005.pdf",
+   "mb": 4.6,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[现代数学基础丛书].[半群的S-系理论].pdf",
+   "mb": 4.58,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "2010-2024年真题答案速查合集.pdf",
+   "mb": 4.53,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[控制论].[状态变量分析导论].pdf",
+   "mb": 4.47,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "抽象代数参考-打印版.pdf",
+   "mb": 4.43,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "数学分析学习指导书(下).pdf",
+   "mb": 4.33,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "揭秘系列-商品期货交易揭秘：自学向导(英文版)-[美]Scott.Frush-麦格劳·希尔公司(McGraw-Hill)-2008.pdf",
+   "mb": 4.27,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "和君创业培训课件--全面预算管理与内部控制.pdf",
+   "mb": 4.2,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "咨询师手册.pdf",
+   "mb": 4.19,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "揭秘系列-电子学揭秘：自学向导(英文版)-[美]斯坦·吉布里斯科-麦格劳·希尔公司(McGraw-Hill)-2005.pdf",
+   "mb": 4.19,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "Gauge Theory - David Tong.pdf",
+   "mb": 4.11,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "中国人工智能系列白皮书——大模型技术（2023+版）+(陶建华,+吴飞,+黄民烈,+文继荣,+王海峰,+刘知远,+刘静,+杨小康,+聂帅)+(Z-Library).pdf",
+   "mb": 4.03,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[测度论讲义].pdf",
+   "mb": 4.01,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "韦伊 代数簇的算术.PDF",
+   "mb": 3.99,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[概率论].[概率论基础和随机过程].pdf",
+   "mb": 3.97,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "数学名著译丛-微积分和数学分析引论(第1卷.第1分册)-[美]R.柯朗-科学出版社-1979.pdf",
+   "mb": 3.92,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "图灵数学·统计学丛书17-应用随机过程：概率模型导论(第9版)【英文版暂代】-[英]S·M·罗斯-Elsevier学术出版-2007.pdf",
+   "mb": 3.83,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "MBA《品质管理学》实战教师编著.pdf",
+   "mb": 3.82,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "【数字经济学导论】速成讲义.pdf",
+   "mb": 3.75,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "Quantitative Trading.pdf",
+   "mb": 3.71,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "数学丛书.-.[涡度法].pdf",
+   "mb": 3.7,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[随机逼近].pdf",
+   "mb": 3.7,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "毕马威 太原钢铁战略咨询建议.pdf",
+   "mb": 3.67,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "General Relativity - David Tong.pdf",
+   "mb": 3.64,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "毕博--供应商管理服务.PDF",
+   "mb": 3.63,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "揭秘系列-期权揭秘：自学向导(英文版)-[美]Thomas.McCafferty-麦格劳·希尔公司(McGraw-Hill)-2006.pdf",
+   "mb": 3.53,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "数学分析学习指导书(上).pdf",
+   "mb": 3.51,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "[美国数学本科生，研究生基础课程参考书目].1.Peter.Petersen.-.Riemannian.Geometry.pdf",
+   "mb": 3.48,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": true
+  },
+  {
+   "name": "Quantum field theory in a nutshell by A Zee (z-lib.org).pdf",
+   "mb": 3.39,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": true
+  },
+  {
+   "name": "Quantum Field Theory in a Nutshell by A.Zee.pdf",
+   "mb": 3.39,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": true
+  },
+  {
+   "name": "图灵数学·统计学丛书19-微分方程，动力系统与混沌导论(第2版)【英文版暂代】-[美]莫里斯·W·赫希-Elsevier学术出版-2004.pdf",
+   "mb": 3.35,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[现代数学基础丛书].[二阶椭圆型方程与椭圆型方程组].pdf",
+   "mb": 3.3,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "量子场论 刘川.pdf",
+   "mb": 3.3,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "揭秘系列-线性代数揭秘：自学向导(英文版)-[美]D·麦克马洪-麦格劳·希尔公司(McGraw-Hill)-2006.pdf",
+   "mb": 3.26,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[几何拓扑].[仿射微分几何].pdf",
+   "mb": 3.26,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "代数几何与算术曲线[Algebraic.Geometry.And.Arithmetic.Curves].Liu.Qing.pdf",
+   "mb": 3.24,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": true
+  },
+  {
+   "name": "平衡态统计物理 刘川.pdf",
+   "mb": 3.21,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "理论力学 刘川.pdf",
+   "mb": 3.21,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "麦肯锡--重庆金夫人婚纱连锁集团公司战略报告 .PDF",
+   "mb": 3.19,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[测度论基础].pdf",
+   "mb": 3.17,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "[美国数学本科生，研究生基础课程参考书目].9.-.Riemannian.Geometry.-.I.Chavel.pdf",
+   "mb": 3.15,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": true
+  },
+  {
+   "name": "2025年清华大学863数字经济基础真题+答案解析.pdf",
+   "mb": 3.14,
+   "reason": "已OCR",
+   "kind": "ocr",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "14 奇妙的无穷 李忠.pdf",
+   "mb": 3.1,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[分岔与奇异性].pdf",
+   "mb": 3.09,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[控制论].[最优控制计算方法].pdf",
+   "mb": 3.08,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "[代数] 计算机代数系统数学原理Bachelor-ChaoLi.pdf",
+   "mb": 3.08,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": true
+  },
+  {
+   "name": "经典力学新讲-陈童.pdf",
+   "mb": 3.08,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "PWC+普华永道关于安徽芜湖投资环境的考察报告.pdf",
+   "mb": 3.07,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "11 认识博弈的纳什均衡 王则柯.pdf",
+   "mb": 3.01,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "揭秘系列-概率论揭秘：自学向导(英文版)-[美]Allan.Bluman-麦格劳·希尔公司(McGraw-Hill)-2005.pdf",
+   "mb": 3.01,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "2024考研英语二真题答案.pdf",
+   "mb": 2.99,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2022年199管综真题.pdf",
+   "mb": 2.89,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "图灵数学·统计学丛书54-应用随机过程：概率模型导论(第10版)【英文版暂代】-[英]S·M·罗斯-Elsevier学术出版-2010.pdf",
+   "mb": 2.89,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[控制论].[控制论浅述].pdf",
+   "mb": 2.89,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "2024年清华大学912计算机专业基础综合真题参考答案.pdf",
+   "mb": 2.88,
+   "reason": "已OCR",
+   "kind": "ocr",
+   "topic": "计算机",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[齐次可列马尔可夫过程].pdf",
+   "mb": 2.86,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "《工厂7S管理》工厂管理MBA必修教材（图文并茂 经理必修）.pdf",
+   "mb": 2.82,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "04 圆周率π漫话 李大潜.pdf",
+   "mb": 2.8,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "《工厂7S管理》管理秘籍复制就用(325个表格66个要点77个模版）.pdf",
+   "mb": 2.74,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "揭秘系列-数学证明揭秘：自学向导(英文版)-[美]斯坦·吉布里斯科-麦格劳·希尔公司(McGraw-Hill)-2005.pdf",
+   "mb": 2.74,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[现代数学基础丛书].[非线性代数方程组与定理机器证明].（吴文俊）.pdf",
+   "mb": 2.73,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "2025年考研英语二真题【可复制搜索查词】.pdf",
+   "mb": 2.65,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "Statistical Field Theory - David Tong.pdf",
+   "mb": 2.65,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "中国经济管理大学新版《全国企业行政管理第一标准教材》全书.pdf",
+   "mb": 2.6,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "089麦肯锡_汽车产品开发流程.pdf",
+   "mb": 2.6,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2024-最新大厂AI面试题q2版121题：含答案及解析21.7.23.pdf",
+   "mb": 2.55,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "清华大学2012新版《管理学全书》.pdf",
+   "mb": 2.54,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "普华永道-国美公司战略与业务管理项目建议书.pdf",
+   "mb": 2.54,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "[离散数学] 组合数学教程.A_Course_in_Combinatorics,2ed.pdf",
+   "mb": 2.52,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": true
+  },
+  {
+   "name": "[离散数学] 组合数学教程.A_Course_in_Combinatorics,2ed.pdf",
+   "mb": 2.52,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": true
+  },
+  {
+   "name": "信道划分介质访问控制 .pdf",
+   "mb": 2.51,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "量子规范场论 刘川.pdf",
+   "mb": 2.44,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "非线性常微分方程泛函方法.pdf",
+   "mb": 2.43,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "热力学统计物理 刘川.pdf",
+   "mb": 2.43,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "The Complete TurtleTrader_Michael W Covel.pdf",
+   "mb": 2.39,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "Supersymmetric Field Theory - David Tong.pdf",
+   "mb": 2.39,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "福布斯荐75本经商必读18-国富论.pdf",
+   "mb": 2.38,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "34-基于lora的llama2二次预训练.pdf",
+   "mb": 2.37,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "中国人民大学EMBA《营销策划学》完整课件（徐传有教授主讲）.pdf",
+   "mb": 2.37,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "罗兰贝格 山东移动客户关系管理.pdf",
+   "mb": 2.34,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "05 黄金分割漫话 李大潜.pdf",
+   "mb": 2.34,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "MBA教材《人才测评学》实战教师编著.pdf",
+   "mb": 2.31,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "Solid State Physics - David Tong.pdf",
+   "mb": 2.28,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "14-基于LLM+向量库的文档对话 经验面.pdf",
+   "mb": 2.26,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "麦肯锡综合技能培训材料.pdf",
+   "mb": 2.25,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "16-LLM文档对话 —— pdf解析关键问题.pdf",
+   "mb": 2.24,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "揭秘系列-弦论揭秘：自学向导(英文版)-[美]D·麦克马洪-麦格劳·希尔公司(McGraw-Hill)-2009.pdf",
+   "mb": 2.24,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "Statistical Physics of Fields (Mehran Kardar) (Z-Library).pdf",
+   "mb": 2.22,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "2014年考研英语二真题（可复制搜索查词）.pdf",
+   "mb": 2.2,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "MBA《管理学原理》实战教师编著.pdf",
+   "mb": 2.19,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "OSI第二季.pdf",
+   "mb": 2.18,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "The Quantum Hall Effect - David Tong.pdf",
+   "mb": 2.18,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "麦肯锡2008年5月为广东移动做的方案.pdf",
+   "mb": 2.17,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "奇多重完全数.pdf",
+   "mb": 2.15,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "英语（二）2010-2006年答案解析.pdf",
+   "mb": 2.1,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "Topics in Quantum Mechanics - David Tong.pdf",
+   "mb": 2.09,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "罗兰贝格-新闻与出版物未来十年配件供应商成功指南.pdf",
+   "mb": 2.08,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "《目视管理》工厂管理MBA必修教材（图文并茂 经理必修）.pdf",
+   "mb": 2.08,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "福布斯荐75本经商必读21-沉静领导.pdf",
+   "mb": 2.07,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "《工厂设备管理》工厂管理MBA必修教材（图文并茂 经理必修）.pdf",
+   "mb": 2.02,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "罗兰贝格房地产行业报告2008.pdf",
+   "mb": 2.01,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "《社交金口财》社交高手培训教材、口才大师训练宝典.pdf",
+   "mb": 1.99,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "《工厂设备管理》管理秘籍复制就用(187个图片71个要点84个模版）.pdf",
+   "mb": 1.98,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "MBA《人力资源开发与管理》实战教师编著.pdf",
+   "mb": 1.98,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "韦伊 关于代数群和其次空间.PDF",
+   "mb": 1.98,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "《品质管理学》工厂管理MBA必修教材（图文并茂 经理必修）.pdf",
+   "mb": 1.97,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "《领导金口才》职业经理口才训练全书.pdf",
+   "mb": 1.96,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "10 连分数与历法 徐诚浩.pdf",
+   "mb": 1.96,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "赵凯华陈煕谋《电磁学》第三版的思考题和习题答案.pdf",
+   "mb": 1.96,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "Statistical Physics - David Tong.pdf",
+   "mb": 1.96,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "《工厂安全管理》管理秘籍复制就用(91个表格83个要点46个模版）.pdf",
+   "mb": 1.94,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "《生产现场管理》管理秘籍复制就用(169个表格67个要点92个模版）.pdf",
+   "mb": 1.93,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "经典场论新讲-陈童.pdf",
+   "mb": 1.91,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "《工厂现场管理》工厂管理MBA必修教材（图文并茂 经理必修）.pdf",
+   "mb": 1.89,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "2018年考研英语二真题（可复制搜索查词）.pdf",
+   "mb": 1.88,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "英语（二）2015-2011年答案解析.pdf",
+   "mb": 1.88,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "线性方程的不规则积分（庞加莱）.PDF",
+   "mb": 1.88,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "MBA《公共关系学》实战教师编著.pdf",
+   "mb": 1.87,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "数学丛书.-.[现代数学基础丛书].[辛几何引论].pdf",
+   "mb": 1.87,
+   "reason": "不在OCR队列",
+   "kind": "ocr",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "AI大模型基础环境搭建.pdf",
+   "mb": 1.86,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "《工厂安全管理》工厂管理MBA必修教材（图文并茂 经理必修）.pdf",
+   "mb": 1.86,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "2015年考研英语二真题（可复制搜索查词）.pdf",
+   "mb": 1.84,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2019年考研英语二真题（可复制搜索查词）.pdf",
+   "mb": 1.83,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "Electromagnetism - David Tong.pdf",
+   "mb": 1.83,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "2013年考研英语二真题（可复制搜索查词）.pdf",
+   "mb": 1.82,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2016年考研英语二真题（可复制搜索查词）.pdf",
+   "mb": 1.81,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "[Matteo Bertolini] Lectures on Supersymmetry SISSA  June 9, 2021.pdf",
+   "mb": 1.81,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "MBA《工作分析学》实战教师编著.pdf",
+   "mb": 1.75,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "麦肯锡：西安开发区战略2.pdf",
+   "mb": 1.73,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "MBA《财务分析学》实战教师编著.pdf",
+   "mb": 1.72,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "MBA《绩效管理学》实战教师编著.pdf",
+   "mb": 1.68,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "福布斯荐75本经商必读10-从优秀到卓越.pdf",
+   "mb": 1.67,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "揭秘系列-代数揭秘：自学向导(英文版)-[美]Rhonda.Huettenmueller-麦格劳·希尔公司(McGraw-Hill)-2003.pdf",
+   "mb": 1.67,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": true
+  },
+  {
+   "name": "Trends in quantitative finance_Frank J. Fabozzi.pdf",
+   "mb": 1.66,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "[专业书籍网络图书馆]-[哈佛图书馆墙上的训言].丹妮·冯.扫描版.pdf",
+   "mb": 1.66,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "计算机",
+   "english": false
+  },
+  {
+   "name": "福布斯荐75本经商必读19-贼巢.pdf",
+   "mb": 1.66,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "44-大模型（LLMs）分布式训练面.pdf",
+   "mb": 1.63,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "107罗兰贝格_连锁经营中的缺货管理.pdf",
+   "mb": 1.58,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "福布斯荐75本经商必读55-货币战争.pdf",
+   "mb": 1.57,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "MBA《物流管理学》实战教师编著.pdf",
+   "mb": 1.56,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "2017年考研英语二真题（可复制搜索查词）.pdf",
+   "mb": 1.56,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "MBA《市场营销学》实战教师编著.pdf",
+   "mb": 1.54,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "2022年199管综真题解析.pdf",
+   "mb": 1.54,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "MBA《财务管理学》实战教师编著.pdf",
+   "mb": 1.53,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "福布斯荐75本经商必读66-石油战争.pdf",
+   "mb": 1.53,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "45-图解分布式训练（一） —— 流水线并行（Pipeline Parallelism）.pdf",
+   "mb": 1.51,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "新华信--中国手机市场开拓战略报告.pdf",
+   "mb": 1.51,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "新华信—华为手机市场开拓战略咨询报告.pdf",
+   "mb": 1.51,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "物理层传输介质.pdf",
+   "mb": 1.5,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "MBA教材《薪酬管理》实战教师编著.pdf",
+   "mb": 1.47,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "1998-2009年真题答案合集【一键打印版】.pdf",
+   "mb": 1.47,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2025考研英语二真题答案.pdf",
+   "mb": 1.42,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2022年英语（二）答案解析.pdf",
+   "mb": 1.42,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2025年英语（二）答案解析.pdf",
+   "mb": 1.42,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2023年英语（二）答案解析.pdf",
+   "mb": 1.39,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "TASI Lectures on Solitons - David Tong.pdf",
+   "mb": 1.39,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "23-大模型（LLMs）RAG —— 关键痛点及对应解决方案.pdf",
+   "mb": 1.38,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "Hugging Face快速入门.pdf",
+   "mb": 1.38,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "2016年英语（二）答案解析.pdf",
+   "mb": 1.37,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2019年英语（二）答案解析.pdf",
+   "mb": 1.37,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "String Theory - David Tong.pdf",
+   "mb": 1.37,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "55-大模型（LLMs）agent 面.pdf",
+   "mb": 1.36,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "2018年英语（二）答案解析.pdf",
+   "mb": 1.36,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2020年英语（二）答案解析.pdf",
+   "mb": 1.36,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2021年英语（二）答案解析.pdf",
+   "mb": 1.36,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "MBA教材《员工选聘与培训管理》实战教师编著.pdf",
+   "mb": 1.34,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "2024年英语（二）答案解析.pdf",
+   "mb": 1.34,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "Quantum Field Theory - David Tong.pdf",
+   "mb": 1.34,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "2017年英语（二）答案解析.pdf",
+   "mb": 1.32,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "中国经济管理大学  学员用书教辅《市场总监培训教材》.pdf",
+   "mb": 1.31,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "MBA《企业管理学》案例集.pdf",
+   "mb": 1.3,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "毕博系列资料--绩效管理体系.pdf",
+   "mb": 1.29,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "绩效管理.pdf",
+   "mb": 1.29,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "毕博--业务流程重组及风险管理（PDF 63页）.pdf",
+   "mb": 1.29,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "50-图解分布式训练（六）—— Pytorch的 DeepSpeed 详细解析.pdf",
+   "mb": 1.28,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "[离散数学] 图论代数结构.pdf",
+   "mb": 1.26,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "[离散数学] 图论代数结构.pdf",
+   "mb": 1.26,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "MBA《质量管理学案例集》.pdf",
+   "mb": 1.24,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "MBA《人力资源管理》案例集.pdf",
+   "mb": 1.23,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "Dynamics and Relativity - David Tong.pdf",
+   "mb": 1.22,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "营销经理《营销管理实用工具箱》大全.pdf",
+   "mb": 1.21,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "福布斯荐75本经商必读12-杀手天使.pdf",
+   "mb": 1.2,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "人力资源《人力资源管理实用工具箱》.pdf",
+   "mb": 1.18,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "项目经理《项目管理实用工具箱》大全.pdf",
+   "mb": 1.18,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "[美国数学本科生，研究生基础课程参考书目].UTM.-.Axler.S.-.Linear.Algebra.done.387982590.(261s).pdf",
+   "mb": 1.18,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "采购经理《采购管理实用工具箱》大全.pdf",
+   "mb": 1.16,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "带位势项的半线性Schrodinger方程的整体解.pdf",
+   "mb": 1.16,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": true
+  },
+  {
+   "name": "电子邮件.pdf",
+   "mb": 1.15,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "【数字经济学导论】复试真题题库参考答案.pdf",
+   "mb": 1.15,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "最新工厂管理精品书《生产管理职位工作手册》(第二版).pdf",
+   "mb": 1.15,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "设备经理《设备管理实用工具箱》大全.pdf",
+   "mb": 1.15,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "王高雄等《常微分方程》第三版习题解答.pdf",
+   "mb": 1.14,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "2025年199管综真题解析.pdf",
+   "mb": 1.13,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "科尔尼德隆战略采购培训.pdf",
+   "mb": 1.12,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "揭秘系列-微观经济学揭秘：自学向导(英文版)-[美]Craig.Depken-麦格劳·希尔公司(McGraw-Hill)-2006.pdf",
+   "mb": 1.12,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "73-百川智能baichuan7B、13B、53B、baichuan2 总结篇.pdf",
+   "mb": 1.11,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "【数字经济学导论】全章节背诵资料.pdf",
+   "mb": 1.11,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "Student Solutions Manual to Symmetry, Broken Symmetry, and Topology in Modern Physics - Mike Guidry and Yang Sun.pdf",
+   "mb": 1.09,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "品质经理《品质管理实用工具箱》大全.pdf",
+   "mb": 1.08,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "Classical Dynamics - David Tong.pdf",
+   "mb": 1.08,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "2024年199管综真题解析.pdf",
+   "mb": 1.07,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "MBA《薪酬管理学》案例集.pdf",
+   "mb": 1.06,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "47-图解分布式训练（三） —— nn.parallel.DistributedDataParallel.pdf",
+   "mb": 1.02,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "Flash Boys_Michael Lewis.pdf",
+   "mb": 1.02,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "福布斯荐75本经商必读64-粮食危机.pdf",
+   "mb": 1.02,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "基于lora的llama2二次预训练.pdf",
+   "mb": 0.99,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "客户经理《客户管理实用工具箱》大全.pdf",
+   "mb": 0.99,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "生产经理《生产管理实用工具箱》大全.pdf",
+   "mb": 0.99,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "福布斯荐75本经商必读62-谁动了我的奶酪.pdf",
+   "mb": 0.98,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "行政总监《行政管理实用工具箱》大全.pdf",
+   "mb": 0.98,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "25-Graph RAG 面 — 一种 基于知识图谱的大模型检索增强实现策略.pdf",
+   "mb": 0.97,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "现代数学基础34-数论基础-潘承洞-高等教育出版社-2012.pdf",
+   "mb": 0.97,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "常微分方程教程_丁同仁(第二版)_习题解答.pdf",
+   "mb": 0.96,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "远卓－中国汽车零部件流通模式研究报告.pdf",
+   "mb": 0.95,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "59-怎么让英文大语言模型支持中文？（二） —— 继续预训练篇.pdf",
+   "mb": 0.94,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "停等协议.pdf",
+   "mb": 0.94,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "【数字经济学导论】精华背诵资料.pdf",
+   "mb": 0.94,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "32-大模型（LLMs）增量预训练篇.pdf",
+   "mb": 0.93,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "麦肯锡资料，如何设计集团中心.pdf",
+   "mb": 0.92,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "麦肯锡高层管理论丛：如何设计集团中心.pdf",
+   "mb": 0.92,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "[离散数学] [Universitext] A Course on Mathematical Logic - S.M.Srivastava (Springer 2008).pdf",
+   "mb": 0.91,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": true
+  },
+  {
+   "name": "[离散数学] [Universitext] A Course on Mathematical Logic - S.M.Srivastava (Springer 2008).pdf",
+   "mb": 0.91,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": true
+  },
+  {
+   "name": "仓储经理《仓储管理实用工具箱》大全.pdf",
+   "mb": 0.9,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "产品经理《产品管理实用工具箱》大全.pdf",
+   "mb": 0.89,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "63-LLM（大语言模型）部署加速方法——PagedAttention篇.pdf",
+   "mb": 0.87,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "69-大模型幻觉（LLM Hallucination）面.pdf",
+   "mb": 0.86,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "MBA《员工福利管理学》案例集.pdf",
+   "mb": 0.85,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "49-图解分布式训练（五） —— AMP混合精度训练 详细解析.pdf",
+   "mb": 0.84,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "DHCP协议.pdf",
+   "mb": 0.84,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "46-图解分布式训练（二） —— nn.DataParallel篇.pdf",
+   "mb": 0.83,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "MBA《绩效管理》实战教师编著.pdf",
+   "mb": 0.83,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "福布斯荐75本经商必读56-第六帝国：罗斯柴尔德家族秘史.pdf",
+   "mb": 0.82,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "物流经理《物流管理实用工具箱》大全.pdf",
+   "mb": 0.81,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "韬略咨询业务推介手册-2004.pdf",
+   "mb": 0.8,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2020年199管综真题解析.pdf",
+   "mb": 0.8,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "MBA《人力资源战略规划》案例集.pdf",
+   "mb": 0.79,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2019年199管综真题解析.pdf",
+   "mb": 0.79,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2021年199管综真题解析.pdf",
+   "mb": 0.79,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "福布斯荐75本经商必读35-领导力.pdf",
+   "mb": 0.78,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "编码与调制2.pdf",
+   "mb": 0.77,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2014年199管综真题解析.pdf",
+   "mb": 0.77,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "财务经理《财务管理实用工具箱》大全.pdf",
+   "mb": 0.77,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "DNS.pdf",
+   "mb": 0.76,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "19-大模型外挂知识库优化——如何利用大模型辅助召回？.pdf",
+   "mb": 0.75,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2026年清华大学616经济学原理+863数字经济基础 答案解析.pdf",
+   "mb": 0.75,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "41-大模型（LLMs）LLM生成SFT数据方法面.pdf",
+   "mb": 0.75,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "后退N帧协议（GBN）.pdf",
+   "mb": 0.75,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "福布斯荐75本经商必读49-小沃森自传.pdf",
+   "mb": 0.75,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "Kinetic Theory - David Tong.pdf",
+   "mb": 0.75,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "罗兰贝格examplesofdeliverable.pdf",
+   "mb": 0.74,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "125罗兰贝格_供应链管理.pdf",
+   "mb": 0.74,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "66-纯Python超轻量高性能LLM推理框架 —— LightLLM.pdf",
+   "mb": 0.73,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "计算机",
+   "english": true
+  },
+  {
+   "name": "7种大模型微调方法.pdf",
+   "mb": 0.73,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "物理层概念.pdf",
+   "mb": 0.73,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "对话李克正教授：为什么学习代数几何.pdf",
+   "mb": 0.73,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "20-大模型外挂知识库优化——负样本样本挖掘篇.pdf",
+   "mb": 0.72,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "68-SwiftInfer —— 大模型无限流式输入推理飙升46%，打破多轮对话长度限制.pdf",
+   "mb": 0.72,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "罗兰贝格咨询报告－客户忠诚度研究报告.pdf",
+   "mb": 0.72,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "21天掌握当众讲话诀窍.pdf",
+   "mb": 0.72,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "30-如何使用 PEFT库 中 LoRA？.pdf",
+   "mb": 0.71,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "IPv4地址.pdf",
+   "mb": 0.71,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "如何判断STP的根网桥、根端口、指定端口_百度经验.pdf",
+   "mb": 0.7,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "BGP协议.pdf",
+   "mb": 0.7,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2017年199管综真题解析.pdf",
+   "mb": 0.7,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "Introduction to Supersymmetry by Harald J. W. Muller-Kirsten, Armin Wiedemann（清晰版）.pdf",
+   "mb": 0.7,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "2025年199管理真题.pdf",
+   "mb": 0.69,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "2012年199管综真题解析.pdf",
+   "mb": 0.69,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2015年199管综真题解析  .pdf",
+   "mb": 0.69,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2018年199管综真题解析.pdf",
+   "mb": 0.69,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "福布斯荐75本经商必读46-君主论.pdf",
+   "mb": 0.69,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "54-pytorch 分布式计算 坑-bug 梳理篇.pdf",
+   "mb": 0.68,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "56-LLMs 位置编码篇.pdf",
+   "mb": 0.68,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "58-怎么让英文大语言模型支持中文？（一） —— 构建中文tokenization.pdf",
+   "mb": 0.68,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "64-大模型推理加速工具 —— vLLM.pdf",
+   "mb": 0.68,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "88-文本分类常见面试篇.pdf",
+   "mb": 0.68,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "埃森哲－XX电力公司人力资源咨询项目之KPI和胜任素质模型.pdf",
+   "mb": 0.68,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "科尔尼－上海市政府提高国际化水平战略思路评估与建议终期报告.pdf",
+   "mb": 0.67,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2011年199管综真题解析.pdf",
+   "mb": 0.67,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2016年199管综真题解析.pdf",
+   "mb": 0.67,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "福布斯荐75本经商必读08-谁说大象不能跳舞.pdf",
+   "mb": 0.67,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "51-图解分布式训练（七）—— accelerate 分布式训练 详细解析.pdf",
+   "mb": 0.66,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "11-大模型（LLMs）langchain 面.pdf",
+   "mb": 0.65,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "大模型 RAG 经验面.pdf",
+   "mb": 0.65,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "和君创业－新奥集团人力资源规划流.pdf",
+   "mb": 0.65,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "DHCP_百度百科.pdf",
+   "mb": 0.65,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "2024年199管综真题.pdf",
+   "mb": 0.65,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2013年199管综真题解析.pdf",
+   "mb": 0.65,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "【数字经济学导论】试题带答案-- (2).pdf",
+   "mb": 0.64,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "21-RAG（Retrieval-Augmented Generation）评测面.pdf",
+   "mb": 0.63,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "65-LLM（大语言模型）部署加速方法——Faster Transformer篇.pdf",
+   "mb": 0.63,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "华润万家战略3.pdf",
+   "mb": 0.63,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "129罗兰贝格-华润万佳咨询报告3.pdf",
+   "mb": 0.63,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2010年199管综真题解析.pdf",
+   "mb": 0.63,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "奥美的数字营销观点：新媒体与数字营销指南(完整版)(DOC90).pdf",
+   "mb": 0.62,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "Risk model handbook_Barra.pdf",
+   "mb": 0.61,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "福布斯荐75本经商必读43-商战--反败为胜.pdf",
+   "mb": 0.61,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "[Adel Bilal ] Introduction to Supersymmetry 0101055.pdf",
+   "mb": 0.61,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "选择重传协议（SR） .pdf",
+   "mb": 0.6,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "39-强化学习在自然语言处理下的应用篇.pdf",
+   "mb": 0.59,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "德勤咨询公司报告－日本沃尔玛.pdf",
+   "mb": 0.59,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "新华信-中海地产股份公司绩效考核和薪酬激励.pdf",
+   "mb": 0.59,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "数据交换方式.pdf",
+   "mb": 0.59,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "1998年考研英语真题（英语一、二通用）.pdf",
+   "mb": 0.59,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "【数字经济学导论】考试卷带解析-- (1).pdf",
+   "mb": 0.59,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "dns（域名系统）_百度百科.pdf",
+   "mb": 0.58,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2019考研英语二真题答案.pdf",
+   "mb": 0.58,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "流量控制与可靠传输机制.pdf",
+   "mb": 0.57,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "【数字经济学导论】考试卷带解析-- (5).pdf",
+   "mb": 0.57,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "Prof. Anthony Zee量子场论笔记完全版.pdf",
+   "mb": 0.57,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": true
+  },
+  {
+   "name": "罗兰贝格-客户服务建立金融机构的长期竞争优势.pdf",
+   "mb": 0.56,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "华润万家战略2.pdf",
+   "mb": 0.56,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "128罗兰贝格-华润万佳咨询报告2.pdf",
+   "mb": 0.56,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "【数字经济学导论】考试卷带解析-- (11).pdf",
+   "mb": 0.56,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "【数字经济学导论】考试卷带解析-- (3).pdf",
+   "mb": 0.56,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "【数字经济学导论】考试卷带解析-- (4).pdf",
+   "mb": 0.56,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "【数字经济学导论】考试卷带解析-- (8).pdf",
+   "mb": 0.56,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "【数字经济学导论】考试卷带解析-- (9).pdf",
+   "mb": 0.56,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "IP组播.pdf",
+   "mb": 0.55,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2009年199管综真题解析.pdf",
+   "mb": 0.55,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "【数字经济学导论】考试卷带解析-- (10).pdf",
+   "mb": 0.55,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "【数字经济学导论】考试卷带解析-- (6).pdf",
+   "mb": 0.55,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "【数字经济学导论】考试卷带解析-- (7).pdf",
+   "mb": 0.55,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "42-大模型（LLMs）显存问题面.pdf",
+   "mb": 0.54,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "【数字经济学导论】考试卷带解析-- (2).pdf",
+   "mb": 0.54,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "格点规范场论 刘川.pdf",
+   "mb": 0.53,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "埃森哲—建立世界级的财务和业绩管理能力.pdf",
+   "mb": 0.52,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "OSI参考模型.pdf",
+   "mb": 0.52,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "ICMP协议.pdf",
+   "mb": 0.52,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "IPv6.pdf",
+   "mb": 0.51,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2-Layer normalization 篇.pdf",
+   "mb": 0.5,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "TCP流量控制.pdf",
+   "mb": 0.5,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "网络层功能.pdf",
+   "mb": 0.5,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "计算机",
+   "english": false
+  },
+  {
+   "name": "18-大模型（LLMs）RAG 版面分析——文本分块面.pdf",
+   "mb": 0.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "差错控制（纠错编码）.pdf",
+   "mb": 0.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "TCP连接管理.pdf",
+   "mb": 0.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "电磁学合集.pdf",
+   "mb": 0.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "导航目录.pdf",
+   "mb": 0.49,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "RIP协议.pdf",
+   "mb": 0.47,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "移动IP.pdf",
+   "mb": 0.47,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "28-提示学习（Prompting）篇.pdf",
+   "mb": 0.46,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "UDP协议.pdf",
+   "mb": 0.46,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "网络应用模型.pdf",
+   "mb": 0.46,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "计算机",
+   "english": false
+  },
+  {
+   "name": "CSMA协议.pdf",
+   "mb": 0.45,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "2022考研英语二真题答案.pdf",
+   "mb": 0.44,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2023考研英语二真题答案.pdf",
+   "mb": 0.44,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "70-大模型的幻觉问题篇.pdf",
+   "mb": 0.43,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "数据链路层功能概述.pdf",
+   "mb": 0.43,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2011年考研英语二真题（可复制搜索查词）.pdf",
+   "mb": 0.43,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "福布斯荐75本经商必读65-富甲美国.pdf",
+   "mb": 0.43,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "4-Attention 升级面.pdf",
+   "mb": 0.42,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "89-文本摘要常见面试篇.pdf",
+   "mb": 0.42,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "网络模拟.pdf",
+   "mb": 0.42,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "计算机",
+   "english": false
+  },
+  {
+   "name": "差错控制（检错编码）.pdf",
+   "mb": 0.42,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "数据通信基础知识.pdf",
+   "mb": 0.42,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "物理层设备.pdf",
+   "mb": 0.42,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "物理",
+   "english": false
+  },
+  {
+   "name": "60-怎么让英文大语言模型支持中文？（三） —— 对预训练模型进行指令微调.pdf",
+   "mb": 0.41,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "和君创业-管理咨询技艺.pdf",
+   "mb": 0.41,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "性能指标2.pdf",
+   "mb": 0.41,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "TCP拥塞控制.pdf",
+   "mb": 0.41,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "徐工科技.pdf",
+   "mb": 0.4,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2010年考研英语二真题（可复制搜索查词）.pdf",
+   "mb": 0.4,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "33-增量预训练（Pretrain）样本拼接篇.pdf",
+   "mb": 0.39,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "57-LLMs Tokenizer 篇.pdf",
+   "mb": 0.39,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "CSMA_CD_百度百科.pdf",
+   "mb": 0.39,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "非屏蔽双绞线_百度百科.pdf",
+   "mb": 0.39,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2012年考研英语二真题（可复制搜索查词）.pdf",
+   "mb": 0.39,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "13-基于langchain RAG问答应用实战.pdf",
+   "mb": 0.38,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "3-LLMs 激活函数篇.pdf",
+   "mb": 0.38,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "罗兰贝格－变革管理.pdf",
+   "mb": 0.38,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "2011考研英语二真题答案.pdf",
+   "mb": 0.38,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "中国经济管理大学《营销MBA》9号语音案例.pdf",
+   "mb": 0.38,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "12-多轮对话中让AI保持长期记忆的8种优化方式篇.pdf",
+   "mb": 0.37,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "FTP.pdf",
+   "mb": 0.37,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "中国经济管理大学《营销MBA》7号语音案例.pdf",
+   "mb": 0.37,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "Strongart数学笔记：从吉米多维奇到哈大傻（附什么是数学科普鸡）.pdf",
+   "mb": 0.37,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "6-LLMs 损失函数篇.pdf",
+   "mb": 0.36,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "多轮对话中让AI保持长期记忆的8种优化方式篇.pdf",
+   "mb": 0.36,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "科尔尼_华侨城发展战略.pdf",
+   "mb": 0.36,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "CSMA_CD和CSMA_CA详解_msnblog_新浪博客.pdf",
+   "mb": 0.36,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "TCP_IP模型.pdf",
+   "mb": 0.36,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "ALOHA协议.pdf",
+   "mb": 0.36,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "中国经济管理大学《营销MBA》2号语音案例.pdf",
+   "mb": 0.36,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "79-LLMs 测试集 中 数据泄露 问题篇.pdf",
+   "mb": 0.35,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "中国经济管理大学《营销MBA》1号语音案例.pdf",
+   "mb": 0.35,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "中国经济管理大学《营销MBA》4号语音案例.pdf",
+   "mb": 0.35,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "《初等数论》习题集参考答案.pdf",
+   "mb": 0.35,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "麦肯锡：西安开发区战略1.pdf",
+   "mb": 0.34,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2012考研英语二真题答案.pdf",
+   "mb": 0.34,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "61-大模型（LLMs）加速篇.pdf",
+   "mb": 0.33,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "SJT2-Answers.pdf",
+   "mb": 0.33,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "STP协议_百度百科.pdf",
+   "mb": 0.33,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2013考研英语二真题答案.pdf",
+   "mb": 0.33,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "【数字经济学导论】试题带答案-- (4).pdf",
+   "mb": 0.33,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "SJT3-Answers.pdf",
+   "mb": 0.32,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "SJT4-Answers.pdf",
+   "mb": 0.32,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "麦肯锡运营效率咨询手册.pdf",
+   "mb": 0.32,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2015考研英语二真题答案.pdf",
+   "mb": 0.32,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "40-大模型（LLMs）训练集面.pdf",
+   "mb": 0.31,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "SJT1-Answers.pdf",
+   "mb": 0.31,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "华润万家战略1.pdf",
+   "mb": 0.31,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "127罗兰贝格-华润万佳咨询报告1.pdf",
+   "mb": 0.31,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "网络层设备.pdf",
+   "mb": 0.31,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "计算机",
+   "english": false
+  },
+  {
+   "name": "SJT5-Answers.pdf",
+   "mb": 0.3,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "和君创业-新奥集团任职资格等级制度.pdf",
+   "mb": 0.3,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "封装成帧和透明传输.pdf",
+   "mb": 0.3,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "高阶非线性薛定谔方程的精确解.pdf",
+   "mb": 0.3,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "71-如何缓解大模型幻觉？.pdf",
+   "mb": 0.29,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "SJT2-Questions.pdf",
+   "mb": 0.29,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "OSPF协议.pdf",
+   "mb": 0.29,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "38-大模型（LLMs）强化学习—— PPO 面.pdf",
+   "mb": 0.28,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "78-小样本提示学习篇.pdf",
+   "mb": 0.28,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "SJT1-Questions.pdf",
+   "mb": 0.28,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "SJT3-Questions.pdf",
+   "mb": 0.28,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "SJT4-Questions.pdf",
+   "mb": 0.28,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "SJT5-Questions.pdf",
+   "mb": 0.28,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "STP生成树协议之根端口 指定端口 阻塞端口 - HadoopSpark - 博客频道 - CSDN.pdf",
+   "mb": 0.28,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2016考研英语二真题答案.pdf",
+   "mb": 0.28,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2021考研英语二真题答案.pdf",
+   "mb": 0.28,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "矩阵与柯西不等式.pdf",
+   "mb": 0.28,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "TCP协议特点和TCP报文段.pdf",
+   "mb": 0.27,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "【数字经济学导论】思维导图一览.pdf",
+   "mb": 0.27,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "10-LLMs 训练经验帖.pdf",
+   "mb": 0.26,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "53-大模型分布式训练故障恢复篇.pdf",
+   "mb": 0.26,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "92-LLMs 其他 Trick.pdf",
+   "mb": 0.26,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "科尔尼给一拖的战略采购评估（中文）.pdf",
+   "mb": 0.26,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "【数字经济学导论】概念概要.pdf",
+   "mb": 0.26,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "62-LLMs 推理性能面.pdf",
+   "mb": 0.25,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "75-GPT 经验篇.pdf",
+   "mb": 0.25,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "新华信—郑州日产新产品调研建议书.pdf",
+   "mb": 0.25,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "16Mckinsey-如何同客户合作（项目）.pdf",
+   "mb": 0.25,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "19Mckinsey-如何同客户合作（项目）.pdf",
+   "mb": 0.25,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "奈氏准则和香农定理.pdf",
+   "mb": 0.25,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "IP数据报分片.pdf",
+   "mb": 0.25,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "一类二阶常微分方程无穷多点边值问题多个正解的存在性.pdf",
+   "mb": 0.24,
+   "reason": "不在OCR队列",
+   "kind": "openfail:FileDataError",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "5-transformers 操作篇.pdf",
+   "mb": 0.23,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "IP数据报格式.pdf",
+   "mb": 0.23,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "子网划分与子网掩码.pdf",
+   "mb": 0.23,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "佟大为QFT题解 - obxygen.pdf",
+   "mb": 0.23,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "罗兰贝格_如何在日本市场获得成功？.pdf",
+   "mb": 0.22,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "山推股份.pdf",
+   "mb": 0.22,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "水平分割_百度百科.pdf",
+   "mb": 0.22,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2017考研英语二真题答案.pdf",
+   "mb": 0.22,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2018考研英语二真题答案.pdf",
+   "mb": 0.22,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2020考研英语二真题答案.pdf",
+   "mb": 0.22,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "有限循环群同态的结构研究.pdf",
+   "mb": 0.22,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "2014考研英语二真题答案.pdf",
+   "mb": 0.21,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "[Martin Rocek] Introduction to Supersymmetry.pdf",
+   "mb": 0.21,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "131罗兰贝格－网络经济研究报告.pdf",
+   "mb": 0.2,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "计算机",
+   "english": false
+  },
+  {
+   "name": "线性代数必备知识点公式_免费下载.pdf",
+   "mb": 0.2,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "常微分方程的解法，建模，matlab算法.pdf",
+   "mb": 0.2,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "27-适配器微调（Adapter-tuning）篇.pdf",
+   "mb": 0.19,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "能被奇数整除的整数特征研究.pdf",
+   "mb": 0.19,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "83-自定义 CUDA 函数的轻量级包装器 —— bitsandbytes篇.pdf",
+   "mb": 0.18,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "传输层概述.pdf",
+   "mb": 0.18,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "无分类编址CIDR（构成超网）.pdf",
+   "mb": 0.17,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "ARP协议.pdf",
+   "mb": 0.16,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "On Becoming a Quant_Mark Joshi.pdf",
+   "mb": 0.15,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": true
+  },
+  {
+   "name": "现代数学基础11-整体微分几何初步(第3版)习题答案.pdf",
+   "mb": 0.15,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "非线性常微分方程的多项式逼近.pdf",
+   "mb": 0.15,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "数学",
+   "english": false
+  },
+  {
+   "name": "性能指标.pdf",
+   "mb": 0.14,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "路由算法及路由协议.pdf",
+   "mb": 0.14,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "计算机",
+   "english": false
+  },
+  {
+   "name": "85-Token及模型参数准备篇.pdf",
+   "mb": 0.13,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "麦肯锡聪明管理汽车的品牌策略.pdf",
+   "mb": 0.13,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "经管",
+   "english": false
+  },
+  {
+   "name": "码元.pdf",
+   "mb": 0.13,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "TCP可靠传输.pdf",
+   "mb": 0.13,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "网络地址转换（NAT）.pdf",
+   "mb": 0.12,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "计算机",
+   "english": false
+  },
+  {
+   "name": "编码与调制1.pdf",
+   "mb": 0.11,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "84-大模型（LLMs）软硬件配置面.pdf",
+   "mb": 0.1,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "罗兰贝格咨询-战略风险.PDF",
+   "mb": 0.09,
+   "reason": "不在OCR队列",
+   "kind": "text",
+   "topic": "其他",
+   "english": false
+  },
+  {
+   "name": "67-LLM推理技术之StreamingLLM：如何拥有无限长生成能力.pdf",
+   "mb": 0.04,
+   "reason": "已OCR",
+   "kind": "ocr",
+   "topic": "其他",
+   "english": true
+  }
+ ]
+}

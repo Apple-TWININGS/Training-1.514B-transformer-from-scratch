@@ -1,0 +1,1186 @@
+[
+ {
+  "path": "199管理类联考数学基础知识全景总结（约3000字）.md",
+  "ext": ".md",
+  "kind": "other",
+  "chars": 5254,
+  "cjk": 1735,
+  "code_hits": 0
+ },
+ {
+  "path": "826\\2016-2026真题-按照知识点.pdf",
+  "ext": ".pdf",
+  "kind": "other",
+  "chars": 63556,
+  "cjk": 28574,
+  "code_hits": 4
+ },
+ {
+  "path": "826\\2016-2026真题.pdf",
+  "ext": ".pdf",
+  "kind": "other",
+  "chars": 55313,
+  "cjk": 26956,
+  "code_hits": 4
+ },
+ {
+  "path": "826\\826升级版.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 2576,
+  "cjk": 1704,
+  "code_hits": 0
+ },
+ {
+  "path": "826\\826数据结构10道大题.html",
+  "ext": ".html",
+  "kind": "knowledge-课程",
+  "chars": 7348,
+  "cjk": 1082,
+  "code_hits": 25
+ },
+ {
+  "path": "826\\826知识点.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 6286,
+  "cjk": 2752,
+  "code_hits": 5
+ },
+ {
+  "path": "826\\复试.pdf",
+  "ext": ".pdf",
+  "kind": "other",
+  "chars": 1138,
+  "cjk": 371,
+  "code_hits": 0
+ },
+ {
+  "path": "826\\大模型考826.html",
+  "ext": ".html",
+  "kind": "knowledge-大模型",
+  "chars": 3202,
+  "cjk": 2524,
+  "code_hits": 0
+ },
+ {
+  "path": "826\\清华大学计算机系《操作系统》期末复习笔记.pdf",
+  "ext": ".pdf",
+  "kind": "other",
+  "chars": 6508,
+  "cjk": 2988,
+  "code_hits": 0
+ },
+ {
+  "path": "826\\清华大学计算机系《计算机组成原理》期末复习笔记.pdf",
+  "ext": ".pdf",
+  "kind": "other",
+  "chars": 6239,
+  "cjk": 2861,
+  "code_hits": 0
+ },
+ {
+  "path": "826\\清华大学计算机系《计算机网络》期末复习笔记.pdf",
+  "ext": ".pdf",
+  "kind": "other",
+  "chars": 6285,
+  "cjk": 3019,
+  "code_hits": 0
+ },
+ {
+  "path": "826\\清华大学计算机系数据结构期末复习笔记.docx",
+  "ext": ".docx",
+  "kind": "knowledge-课程",
+  "chars": 27980,
+  "cjk": 5808,
+  "code_hits": 0
+ },
+ {
+  "path": "826\\清华大学计算机系数据结构期末复习笔记.pdf",
+  "ext": ".pdf",
+  "kind": "knowledge-课程",
+  "chars": 8780,
+  "cjk": 4930,
+  "code_hits": 0
+ },
+ {
+  "path": "826\\清华大学计算机系本科数据结构期中期末.pdf",
+  "ext": ".pdf",
+  "kind": "knowledge-课程",
+  "chars": 16022,
+  "cjk": 6661,
+  "code_hits": 7
+ },
+ {
+  "path": "826\\清华计算机网络复习笔记.pdf",
+  "ext": ".pdf",
+  "kind": "other",
+  "chars": 14934,
+  "cjk": 8316,
+  "code_hits": 0
+ },
+ {
+  "path": "826\\管理类联考199.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 3058,
+  "cjk": 2035,
+  "code_hits": 0
+ },
+ {
+  "path": "826\\紫荆日记本+时钟+826知识点.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 294,
+  "cjk": 125,
+  "code_hits": 0
+ },
+ {
+  "path": "826\\紫荆日记本+番茄钟2！.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 338,
+  "cjk": 159,
+  "code_hits": 0
+ },
+ {
+  "path": "826\\紫荆日记本+番茄钟3.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 255,
+  "cjk": 108,
+  "code_hits": 0
+ },
+ {
+  "path": "826\\紫荆日记本最终版！.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 330,
+  "cjk": 137,
+  "code_hits": 0
+ },
+ {
+  "path": "826\\考研826.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 2490,
+  "cjk": 1629,
+  "code_hits": 0
+ },
+ {
+  "path": "826\\贵系826上岸.html",
+  "ext": ".html",
+  "kind": "knowledge-课程",
+  "chars": 765,
+  "cjk": 436,
+  "code_hits": 0
+ },
+ {
+  "path": "API\\火锅银杏FIT楼.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 258,
+  "cjk": 139,
+  "code_hits": 0
+ },
+ {
+  "path": "API\\王大锤.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 241,
+  "cjk": 126,
+  "code_hits": 0
+ },
+ {
+  "path": "Large Language Model (LLM).md",
+  "ext": ".md",
+  "kind": "knowledge-大模型",
+  "chars": 16648,
+  "cjk": 2371,
+  "code_hits": 0
+ },
+ {
+  "path": "Leetcode\\LeetCode 100 C++ 题解.md",
+  "ext": ".md",
+  "kind": "code-题解",
+  "chars": 57019,
+  "cjk": 2802,
+  "code_hits": 414
+ },
+ {
+  "path": "Leetcode\\Leetcode100题C++ Python双解法.md",
+  "ext": ".md",
+  "kind": "code-题解",
+  "chars": 102125,
+  "cjk": 4638,
+  "code_hits": 633
+ },
+ {
+  "path": "Leetcode\\Leetcode100题C++ Python双解法.pdf",
+  "ext": ".pdf",
+  "kind": "code-题解",
+  "chars": 71709,
+  "cjk": 4638,
+  "code_hits": 633
+ },
+ {
+  "path": "Leetcode\\无标题.docx",
+  "ext": ".docx",
+  "kind": "code-题解",
+  "chars": 144716,
+  "cjk": 4637,
+  "code_hits": 471
+ },
+ {
+  "path": "LeetCode Hot 100 C++ 题解.md",
+  "ext": ".md",
+  "kind": "other",
+  "chars": 57024,
+  "cjk": 2802,
+  "code_hits": 414
+ },
+ {
+  "path": "LLM技术原理、关键算法、工程实践.md",
+  "ext": ".md",
+  "kind": "knowledge-大模型",
+  "chars": 11026,
+  "cjk": 4625,
+  "code_hits": 12
+ },
+ {
+  "path": "MPA信息整理.pdf",
+  "ext": ".pdf",
+  "kind": "other",
+  "chars": 3782,
+  "cjk": 2586,
+  "code_hits": 0
+ },
+ {
+  "path": "NLP实验室\\清华NLP实验室.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 2013,
+  "cjk": 702,
+  "code_hits": 1
+ },
+ {
+  "path": "二校门.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 262,
+  "cjk": 174,
+  "code_hits": 0
+ },
+ {
+  "path": "全面论据 管综199.md",
+  "ext": ".md",
+  "kind": "other",
+  "chars": 4534,
+  "cjk": 2264,
+  "code_hits": 0
+ },
+ {
+  "path": "其他代码\\deepseek_html_20260605_561479.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 411,
+  "cjk": 252,
+  "code_hits": 0
+ },
+ {
+  "path": "其他代码\\deepseek_html_20260605_6a392e.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 377,
+  "cjk": 216,
+  "code_hits": 0
+ },
+ {
+  "path": "其他代码\\善逸决斗.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 264,
+  "cjk": 163,
+  "code_hits": 0
+ },
+ {
+  "path": "其他代码\\小艾魔法觉醒的祝福.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 254,
+  "cjk": 136,
+  "code_hits": 0
+ },
+ {
+  "path": "其他代码\\考研上岸宇宙 V3.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 388,
+  "cjk": 218,
+  "code_hits": 0
+ },
+ {
+  "path": "分布式训练及模型应用.md",
+  "ext": ".md",
+  "kind": "knowledge-大模型",
+  "chars": 326731,
+  "cjk": 26601,
+  "code_hits": 294
+ },
+ {
+  "path": "大模型\\大模型训练调参.html",
+  "ext": ".html",
+  "kind": "knowledge-大模型",
+  "chars": 2527,
+  "cjk": 720,
+  "code_hits": 0
+ },
+ {
+  "path": "大模型\\算力中心资产管理：技术体系与实践.md",
+  "ext": ".md",
+  "kind": "knowledge-大模型",
+  "chars": 41359,
+  "cjk": 15910,
+  "code_hits": 13
+ },
+ {
+  "path": "大模型全栈工程.md",
+  "ext": ".md",
+  "kind": "knowledge-大模型",
+  "chars": 24518,
+  "cjk": 7247,
+  "code_hits": 7
+ },
+ {
+  "path": "大模型全栈工程手册（学术版）.md",
+  "ext": ".md",
+  "kind": "knowledge-大模型",
+  "chars": 14605,
+  "cjk": 3582,
+  "code_hits": 7
+ },
+ {
+  "path": "大模型科学与工程.md",
+  "ext": ".md",
+  "kind": "knowledge-大模型",
+  "chars": 87400,
+  "cjk": 36910,
+  "code_hits": 17
+ },
+ {
+  "path": "太阳系与银河系\\lib\\three\\build\\three.min.js",
+  "ext": ".js",
+  "kind": "other",
+  "chars": 603445,
+  "cjk": 0,
+  "code_hits": 3677
+ },
+ {
+  "path": "太阳系与银河系\\lib\\three\\build\\three.module.js",
+  "ext": ".js",
+  "kind": "other",
+  "chars": 1140857,
+  "cjk": 0,
+  "code_hits": 6458
+ },
+ {
+  "path": "太阳系与银河系\\lib\\three\\examples\\js\\controls\\OrbitControls.js",
+  "ext": ".js",
+  "kind": "other",
+  "chars": 26375,
+  "cjk": 0,
+  "code_hits": 113
+ },
+ {
+  "path": "太阳系与银河系\\lib\\three\\examples\\js\\postprocessing\\EffectComposer.js",
+  "ext": ".js",
+  "kind": "other",
+  "chars": 6271,
+  "cjk": 0,
+  "code_hits": 24
+ },
+ {
+  "path": "太阳系与银河系\\lib\\three\\examples\\js\\postprocessing\\MaskPass.js",
+  "ext": ".js",
+  "kind": "other",
+  "chars": 2193,
+  "cjk": 0,
+  "code_hits": 6
+ },
+ {
+  "path": "太阳系与银河系\\lib\\three\\examples\\js\\postprocessing\\Pass.js",
+  "ext": ".js",
+  "kind": "other",
+  "chars": 1499,
+  "cjk": 0,
+  "code_hits": 5
+ },
+ {
+  "path": "太阳系与银河系\\lib\\three\\examples\\js\\postprocessing\\RenderPass.js",
+  "ext": ".js",
+  "kind": "other",
+  "chars": 1746,
+  "cjk": 0,
+  "code_hits": 4
+ },
+ {
+  "path": "太阳系与银河系\\lib\\three\\examples\\js\\postprocessing\\ShaderPass.js",
+  "ext": ".js",
+  "kind": "other",
+  "chars": 1416,
+  "cjk": 0,
+  "code_hits": 2
+ },
+ {
+  "path": "太阳系与银河系\\lib\\three\\examples\\js\\postprocessing\\UnrealBloomPass.js",
+  "ext": ".js",
+  "kind": "other",
+  "chars": 12612,
+  "cjk": 0,
+  "code_hits": 29
+ },
+ {
+  "path": "太阳系与银河系\\lib\\three\\examples\\js\\shaders\\CopyShader.js",
+  "ext": ".js",
+  "kind": "other",
+  "chars": 606,
+  "cjk": 0,
+  "code_hits": 1
+ },
+ {
+  "path": "太阳系与银河系\\lib\\three\\examples\\js\\shaders\\LuminosityHighPassShader.js",
+  "ext": ".js",
+  "kind": "other",
+  "chars": 1228,
+  "cjk": 0,
+  "code_hits": 2
+ },
+ {
+  "path": "太阳系与银河系\\lib\\three\\examples\\jsm\\controls\\OrbitControls.js",
+  "ext": ".js",
+  "kind": "other",
+  "chars": 25862,
+  "cjk": 0,
+  "code_hits": 113
+ },
+ {
+  "path": "太阳系与银河系\\lib\\three\\examples\\jsm\\postprocessing\\EffectComposer.js",
+  "ext": ".js",
+  "kind": "other",
+  "chars": 6428,
+  "cjk": 0,
+  "code_hits": 28
+ },
+ {
+  "path": "太阳系与银河系\\lib\\three\\examples\\jsm\\postprocessing\\MaskPass.js",
+  "ext": ".js",
+  "kind": "other",
+  "chars": 2136,
+  "cjk": 0,
+  "code_hits": 6
+ },
+ {
+  "path": "太阳系与银河系\\lib\\three\\examples\\jsm\\postprocessing\\Pass.js",
+  "ext": ".js",
+  "kind": "other",
+  "chars": 1565,
+  "cjk": 0,
+  "code_hits": 5
+ },
+ {
+  "path": "太阳系与银河系\\lib\\three\\examples\\jsm\\postprocessing\\RenderPass.js",
+  "ext": ".js",
+  "kind": "other",
+  "chars": 1750,
+  "cjk": 0,
+  "code_hits": 5
+ },
+ {
+  "path": "太阳系与银河系\\lib\\three\\examples\\jsm\\postprocessing\\ShaderPass.js",
+  "ext": ".js",
+  "kind": "other",
+  "chars": 1449,
+  "cjk": 0,
+  "code_hits": 3
+ },
+ {
+  "path": "太阳系与银河系\\lib\\three\\examples\\jsm\\postprocessing\\UnrealBloomPass.js",
+  "ext": ".js",
+  "kind": "other",
+  "chars": 12463,
+  "cjk": 0,
+  "code_hits": 32
+ },
+ {
+  "path": "太阳系与银河系\\lib\\three\\examples\\jsm\\shaders\\CopyShader.js",
+  "ext": ".js",
+  "kind": "other",
+  "chars": 546,
+  "cjk": 0,
+  "code_hits": 0
+ },
+ {
+  "path": "太阳系与银河系\\lib\\three\\examples\\jsm\\shaders\\LuminosityHighPassShader.js",
+  "ext": ".js",
+  "kind": "other",
+  "chars": 1156,
+  "cjk": 0,
+  "code_hits": 2
+ },
+ {
+  "path": "工具\\deepseek_算法工坊.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 435,
+  "cjk": 156,
+  "code_hits": 1
+ },
+ {
+  "path": "工具\\DS代码.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 271,
+  "cjk": 116,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\DS搜索.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 216,
+  "cjk": 78,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\OSS供应商评分准入模型.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 1788,
+  "cjk": 814,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\qingyun-newtab\\newtab.js",
+  "ext": ".js",
+  "kind": "tool-工具页",
+  "chars": 16087,
+  "cjk": 222,
+  "code_hits": 80
+ },
+ {
+  "path": "工具\\中台V2.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 660,
+  "cjk": 176,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\中台V3.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 740,
+  "cjk": 360,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\五道口租房.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 330,
+  "cjk": 199,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\供应商准入与评分系统.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 941,
+  "cjk": 439,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\大厂120.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 288,
+  "cjk": 135,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\大模型.html",
+  "ext": ".html",
+  "kind": "knowledge-大模型",
+  "chars": 3272,
+  "cjk": 1771,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\投资.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 618,
+  "cjk": 331,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\投资V2.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 553,
+  "cjk": 297,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\投资V3.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 483,
+  "cjk": 197,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\投资V4.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 576,
+  "cjk": 317,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\柏悦酒店.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 243,
+  "cjk": 130,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\清华ACM.html",
+  "ext": ".html",
+  "kind": "code-题解",
+  "chars": 664,
+  "cjk": 344,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\清华MEM.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 3406,
+  "cjk": 1643,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\清华极客.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 363,
+  "cjk": 255,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\清华计算机系课程表.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 234,
+  "cjk": 118,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\清华计算机系课程表V2.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 396,
+  "cjk": 93,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\清华食堂.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 970,
+  "cjk": 410,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\紫清云笔记加强版V3 pro.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 202,
+  "cjk": 100,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\英国旅游.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 2092,
+  "cjk": 1412,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\财经看板.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 450,
+  "cjk": 186,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\货币兑换.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 302,
+  "cjk": 37,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\贵系全能学长.html",
+  "ext": ".html",
+  "kind": "knowledge-课程",
+  "chars": 1093,
+  "cjk": 549,
+  "code_hits": 1
+ },
+ {
+  "path": "工具\\贵系培养方案.pdf",
+  "ext": ".pdf",
+  "kind": "knowledge-课程",
+  "chars": 3443,
+  "cjk": 1892,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\量化.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 317,
+  "cjk": 149,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\量子研究.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 363,
+  "cjk": 255,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\钢琴\\DS持仓建议.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 226,
+  "cjk": 114,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\钢琴\\持仓建议.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 232,
+  "cjk": 113,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\钢琴\\持仓管理分析.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 299,
+  "cjk": 153,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\钢琴\\持仓管理分析V2.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 432,
+  "cjk": 244,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\钢琴\\持仓管理分析V3.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 491,
+  "cjk": 272,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\钢琴\\星落湖.txt",
+  "ext": ".txt",
+  "kind": "tool-工具页",
+  "chars": 318,
+  "cjk": 13,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\钢琴\\晨曦酒庄.txt",
+  "ext": ".txt",
+  "kind": "tool-工具页",
+  "chars": 615,
+  "cjk": 0,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\钢琴\\璃月.txt",
+  "ext": ".txt",
+  "kind": "tool-工具页",
+  "chars": 397,
+  "cjk": 14,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\钢琴\\致爱丽丝.txt",
+  "ext": ".txt",
+  "kind": "tool-工具页",
+  "chars": 1410,
+  "cjk": 8,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\钢琴\\花之舞.txt",
+  "ext": ".txt",
+  "kind": "tool-工具页",
+  "chars": 2275,
+  "cjk": 48,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\钢琴\\花之舞元宝.txt",
+  "ext": ".txt",
+  "kind": "tool-工具页",
+  "chars": 4162,
+  "cjk": 18,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\钢琴\\蒙德.txt",
+  "ext": ".txt",
+  "kind": "tool-工具页",
+  "chars": 353,
+  "cjk": 22,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\钢琴\\铃芽之旅.txt",
+  "ext": ".txt",
+  "kind": "tool-工具页",
+  "chars": 1065,
+  "cjk": 7,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\钢琴\\降临持仓管理.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 226,
+  "cjk": 114,
+  "code_hits": 0
+ },
+ {
+  "path": "工具\\风控审合同.html",
+  "ext": ".html",
+  "kind": "tool-工具页",
+  "chars": 271,
+  "cjk": 135,
+  "code_hits": 0
+ },
+ {
+  "path": "新建文件夹\\我们在一起V1.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 220,
+  "cjk": 124,
+  "code_hits": 0
+ },
+ {
+  "path": "新建文件夹\\我们在一起V2.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 230,
+  "cjk": 124,
+  "code_hits": 0
+ },
+ {
+  "path": "新建文件夹\\我们在一起V3.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 269,
+  "cjk": 152,
+  "code_hits": 0
+ },
+ {
+  "path": "新建文件夹\\我们在一起V4.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 253,
+  "cjk": 155,
+  "code_hits": 0
+ },
+ {
+  "path": "校招\\Power BI.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 1813,
+  "cjk": 855,
+  "code_hits": 0
+ },
+ {
+  "path": "校招\\大摩介绍.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 1335,
+  "cjk": 904,
+  "code_hits": 0
+ },
+ {
+  "path": "校招\\贵系校招矩阵.html",
+  "ext": ".html",
+  "kind": "knowledge-课程",
+  "chars": 2109,
+  "cjk": 1493,
+  "code_hits": 0
+ },
+ {
+  "path": "校队ACM训练题集中高难度题200道.md",
+  "ext": ".md",
+  "kind": "code-题解",
+  "chars": 44200,
+  "cjk": 3940,
+  "code_hits": 160
+ },
+ {
+  "path": "清华大学计算机系数据结构期末复习笔记.md",
+  "ext": ".md",
+  "kind": "knowledge-课程",
+  "chars": 16285,
+  "cjk": 5810,
+  "code_hits": 0
+ },
+ {
+  "path": "清华紫番茄钟+计算器.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 242,
+  "cjk": 74,
+  "code_hits": 0
+ },
+ {
+  "path": "物理与天文学.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 13019,
+  "cjk": 10187,
+  "code_hits": 0
+ },
+ {
+  "path": "算力中心资产管理：技术体系与实践.md",
+  "ext": ".md",
+  "kind": "knowledge-大模型",
+  "chars": 40747,
+  "cjk": 15910,
+  "code_hits": 13
+ },
+ {
+  "path": "英语二高频词汇词组分类详解+模拟题.md",
+  "ext": ".md",
+  "kind": "knowledge-英语",
+  "chars": 38393,
+  "cjk": 6927,
+  "code_hits": 9
+ },
+ {
+  "path": "计算机科学与技术.md",
+  "ext": ".md",
+  "kind": "other",
+  "chars": 57794,
+  "cjk": 24768,
+  "code_hits": 9
+ },
+ {
+  "path": "计算机科学与技术系\\清华计科.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 208,
+  "cjk": 88,
+  "code_hits": 0
+ },
+ {
+  "path": "计算机考试\\deepseek_html_20260705_74e102.html",
+  "ext": ".html",
+  "kind": "knowledge-课程",
+  "chars": 249,
+  "cjk": 41,
+  "code_hits": 0
+ },
+ {
+  "path": "计算机考试\\一级人工智能与大模型基础——样题及参考答案.pdf",
+  "ext": ".pdf",
+  "kind": "knowledge-大模型",
+  "chars": 7928,
+  "cjk": 5315,
+  "code_hits": 0
+ },
+ {
+  "path": "计算机考试\\一级网络安全素质教育——样题及参考答案.pdf",
+  "ext": ".pdf",
+  "kind": "knowledge-课程",
+  "chars": 3806,
+  "cjk": 2364,
+  "code_hits": 0
+ },
+ {
+  "path": "计算机考试\\一级计算机基础及Photoshop应用——样题及参考答案.pdf",
+  "ext": ".pdf",
+  "kind": "knowledge-课程",
+  "chars": 3782,
+  "cjk": 2278,
+  "code_hits": 0
+ },
+ {
+  "path": "计算机考试\\三级信息安全技术——样题及参考答案.pdf",
+  "ext": ".pdf",
+  "kind": "knowledge-课程",
+  "chars": 6749,
+  "cjk": 3908,
+  "code_hits": 0
+ },
+ {
+  "path": "计算机考试\\三级数据库技术——样题及参考答案.pdf",
+  "ext": ".pdf",
+  "kind": "knowledge-课程",
+  "chars": 9396,
+  "cjk": 5391,
+  "code_hits": 0
+ },
+ {
+  "path": "计算机考试\\三级网络技术——样题及参考答案.pdf",
+  "ext": ".pdf",
+  "kind": "knowledge-课程",
+  "chars": 14160,
+  "cjk": 3275,
+  "code_hits": 0
+ },
+ {
+  "path": "计算机考试\\二级C++语言程序设计——样题及参考答案.pdf",
+  "ext": ".pdf",
+  "kind": "knowledge-课程",
+  "chars": 7052,
+  "cjk": 1868,
+  "code_hits": 41
+ },
+ {
+  "path": "计算机考试\\二级CAD设计与综合应用——样题及参考答案.pdf",
+  "ext": ".pdf",
+  "kind": "knowledge-课程",
+  "chars": 4795,
+  "cjk": 3261,
+  "code_hits": 0
+ },
+ {
+  "path": "计算机考试\\二级C语言程序设计——样题及参考答案.pdf",
+  "ext": ".pdf",
+  "kind": "knowledge-课程",
+  "chars": 8930,
+  "cjk": 1703,
+  "code_hits": 24
+ },
+ {
+  "path": "计算机考试\\二级MySQL数据库程序设计——样题及参考答案.pdf",
+  "ext": ".pdf",
+  "kind": "knowledge-课程",
+  "chars": 7515,
+  "cjk": 2783,
+  "code_hits": 1
+ },
+ {
+  "path": "计算机考试\\二级Python语言程序设计——样题及参考答案.pdf",
+  "ext": ".pdf",
+  "kind": "knowledge-课程",
+  "chars": 3711,
+  "cjk": 1229,
+  "code_hits": 5
+ },
+ {
+  "path": "计算机考试\\四级操作系统原理——样题及参考答案.pdf",
+  "ext": ".pdf",
+  "kind": "knowledge-课程",
+  "chars": 5298,
+  "cjk": 2833,
+  "code_hits": 0
+ },
+ {
+  "path": "计算机考试\\四级计算机组成与接口——样题及参考答案.pdf",
+  "ext": ".pdf",
+  "kind": "knowledge-课程",
+  "chars": 3414,
+  "cjk": 1731,
+  "code_hits": 0
+ },
+ {
+  "path": "计算机考试\\四级计算机网络——样题及参考答案.pdf",
+  "ext": ".pdf",
+  "kind": "knowledge-课程",
+  "chars": 3774,
+  "cjk": 2016,
+  "code_hits": 0
+ },
+ {
+  "path": "贵系课程\\清华大学课程表.html",
+  "ext": ".html",
+  "kind": "knowledge-课程",
+  "chars": 388,
+  "cjk": 91,
+  "code_hits": 0
+ },
+ {
+  "path": "贵系课程\\贵系课程.html",
+  "ext": ".html",
+  "kind": "knowledge-课程",
+  "chars": 3858,
+  "cjk": 2081,
+  "code_hits": 0
+ },
+ {
+  "path": "量化\\中台V5.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 714,
+  "cjk": 325,
+  "code_hits": 0
+ },
+ {
+  "path": "量化\\中台V6.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 1594,
+  "cjk": 290,
+  "code_hits": 4
+ },
+ {
+  "path": "量化\\清华极客量化.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 1773,
+  "cjk": 613,
+  "code_hits": 2
+ },
+ {
+  "path": "量化\\量化知识体系.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 2530,
+  "cjk": 1765,
+  "code_hits": 0
+ },
+ {
+  "path": "金融数学.html",
+  "ext": ".html",
+  "kind": "other",
+  "chars": 7308,
+  "cjk": 4786,
+  "code_hits": 0
+ }
+]

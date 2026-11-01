@@ -1,0 +1,12 @@
+{
+ "decision": "internal docs (xiangyu_train 26 + oss_rules 73) go to SFT, not pretraining",
+ "reason": "internal/company-confidential content must not enter pretraining weights; SFT allows per-sample removal",
+ "source_dir": "E:\\\\_internal_src",
+ "target_bucket": "docs/sft/buckets_final4/sft_internal_qa.jsonl",
+ "next": [
+  "extract clauses from each doc",
+  "teacher-generate Q&A pairs (Q: 制度怎么规定 X; A: 引用条款)",
+  "verify every answer cites an existing clause string",
+  "target 500-1500 pairs, dedupe by question hash"
+ ]
+}

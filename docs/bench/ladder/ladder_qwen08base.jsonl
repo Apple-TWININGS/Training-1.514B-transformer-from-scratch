@@ -1,0 +1,30 @@
+{"qid": 1, "difficulty": "易", "ok": true, "why": "", "text": "{\"tool\": \"get_weather\", \"args\": {\"city\": \"北京\"}}"}
+{"qid": 2, "difficulty": "易", "ok": true, "why": "", "text": "{\"tool\": \"note_add\", \"args\": {\"text\": \"明天交房租\"}}"}
+{"qid": 3, "difficulty": "易", "ok": false, "why": "工具选错：期望 lookup_ce，实际 search_web", "text": "{\"tool\": \"search_web\", \"args\": {\"query\": \"prudent\"}}"}
+{"qid": 4, "difficulty": "易", "ok": true, "why": "", "text": "{\"tool\": \"timer_set\", \"args\": {\"min\": 25}}"}
+{"qid": 5, "difficulty": "易", "ok": true, "why": "", "text": "{\"tool\": \"search_web\", \"args\": {\"query\": \"量子计算\"}}"}
+{"qid": 6, "difficulty": "易", "ok": true, "why": "", "text": "{\"tool\": \"translate\", \"args\": {\"text\": \"把「会议改到周五」\"}}"}
+{"qid": 7, "difficulty": "易", "ok": true, "why": "", "text": "{\"tool\": \"send_email\", \"args\": {\"to\": \"张伟\", \"subject\": \"周会\"}}"}
+{"qid": 8, "difficulty": "易", "ok": true, "why": "", "text": "{\"tool\": \"fx_rate\", \"args\": {\"pair\": \"GBP/CNY\"}}"}
+{"qid": 9, "difficulty": "易", "ok": true, "why": "", "text": "{\"tool\": \"room_book\", \"args\": {\"room\": \"B203\", \"slot\": \"会议室\"}}"}
+{"qid": 10, "difficulty": "易", "ok": false, "why": "工具选错：期望 price_watch，实际 search_web", "text": "{\"tool\": \"search_web\", \"args\": {\"query\": \"PS5 价格\"}}"}
+{"qid": 11, "difficulty": "中", "ok": false, "why": "工具选错：期望 get_weather，实际 search_web", "text": "{\"tool\": \"search_web\", \"args\": {\"query\": \"上海明天带伞\"}}"}
+{"qid": 12, "difficulty": "中", "ok": true, "why": "", "text": "{\"tool\": \"note_add\", \"args\": {\"text\": \"李雷说周五开会\"}}"}
+{"qid": 13, "difficulty": "中", "ok": true, "why": "", "text": "{\"tool\": \"calendar_add\", \"args\": {\"title\": \"客户会议\", \"when\": \"2026-01-15T10:00:00\"}}"}
+{"qid": 14, "difficulty": "中", "ok": true, "why": "", "text": "{\"tool\": \"seat_check\", \"args\": {\"flight\": \"CA981\"}}"}
+{"qid": 15, "difficulty": "中", "ok": true, "why": "", "text": "{\"tool\": \"note_add\", \"args\": {\"text\": \"买菜、取快递、交水电费\"}}"}
+{"qid": 16, "difficulty": "中", "ok": true, "why": "", "text": "{\"tool\": \"search_web\", \"args\": {\"query\": \"芯片出口\"}}"}
+{"qid": 17, "difficulty": "中", "ok": true, "why": "", "text": "{\"tool\": \"timer_set\", \"args\": {\"min\": 30}}"}
+{"qid": 18, "difficulty": "中", "ok": true, "why": "", "text": "{\"tool\": \"translate\", \"args\": {\"text\": \"明天我不去了\"}}"}
+{"qid": 19, "difficulty": "中", "ok": false, "why": "应返回 none，实际 search_web", "text": "{\"tool\": \"search_web\", \"args\": {\"query\": \"伦敦时间\"}}"}
+{"qid": 20, "difficulty": "中", "ok": false, "why": "工具选错：期望 lookup_ce，实际 search_web", "text": "{\"tool\": \"search_web\", \"args\": {\"query\": \"resilient\"}}"}
+{"qid": 21, "difficulty": "难", "ok": false, "why": "没有解析出 JSON 调用", "text": "{\"city\": \"北京\", \"weather\": \"晴\", \"email\": \"带伞\"}"}
+{"qid": 22, "difficulty": "难", "ok": true, "why": "", "text": "{\"tool\": \"fx_rate\", \"args\": {\"pair\": \"USDJPY\", \"amount\": 300}}"}
+{"qid": 23, "difficulty": "难", "ok": true, "why": "", "text": "{\"tool\": \"timer_set\", \"args\": {\"min\": 60}}"}
+{"qid": 24, "difficulty": "难", "ok": true, "why": "", "text": "{\"tool\": \"note_add\", \"args\": {\"text\": \"9 点开会、12 点吃饭、18 点健身\"}}"}
+{"qid": 25, "difficulty": "难", "ok": false, "why": "没有解析出 JSON 调用", "text": "{\"calendar_add\": {\"title\": \"会议改到周五下午三点\", \"when\": \"2025-06-15 14:00:00\"}}\n{\"send_email\": {\"to\": \"张伟\", \"subject\": \"会议时间已更新\"}"}
+{"qid": 26, "difficulty": "难", "ok": false, "why": "工具选错：期望 price_watch，实际 search_web", "text": "{\"tool\": \"search_web\", \"args\": {\"query\": \"PS5 价格\"}}"}
+{"qid": 27, "difficulty": "难", "ok": true, "why": "", "text": "{\"tool\": \"room_book\", \"args\": {\"room\": \"B\", \"slot\": \"周一周会\"}}"}
+{"qid": 28, "difficulty": "难", "ok": false, "why": "应返回 none，实际 search_web", "text": "{\"tool\": \"search_web\", \"args\": {\"query\": \"心情不好建议\"}}"}
+{"qid": 29, "difficulty": "难", "ok": false, "why": "工具选错：期望 lookup_ce，实际 search_web", "text": "{\"tool\": \"search_web\", \"args\": {\"query\": \"prudent vs resilient\"}}"}
+{"qid": 30, "difficulty": "难", "ok": true, "why": "", "text": "{\"tool\": \"note_add\", \"args\": {\"text\": \"把刚才「明天的会取消」这条消息转发给李雷，并记一条备忘\"}}"}

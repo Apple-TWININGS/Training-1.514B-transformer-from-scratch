@@ -1,0 +1,73 @@
+{
+ "depth": 5,
+ "seeds": {
+  "中国历史": {
+   "pages": 138386,
+   "bytes_sum": 1164387995,
+   "secs": 15.4
+  },
+  "中国地理": {
+   "pages": 170204,
+   "bytes_sum": 943173435,
+   "secs": 1.9
+  },
+  "考古学": {
+   "pages": 48362,
+   "bytes_sum": 536039239,
+   "secs": 7.1
+  },
+  "中国古代史": {
+   "pages": 81739,
+   "bytes_sum": 373856230,
+   "secs": 7.9
+  },
+  "中国朝代": {
+   "pages": 107910,
+   "bytes_sum": 710546356,
+   "secs": 10.5
+  },
+  "文物": {
+   "pages": 9758,
+   "bytes_sum": 82173457,
+   "secs": 3.1
+  },
+  "博物馆": {
+   "pages": 11174,
+   "bytes_sum": 95101639,
+   "secs": 3.4
+  },
+  "世界遗产": {
+   "pages": 5025,
+   "bytes_sum": 42985509,
+   "secs": 2.4
+  },
+  "文物保护单位": {
+   "pages": 22659,
+   "bytes_sum": 85727136,
+   "secs": 4.6
+  }
+ },
+ "depth_check": {
+  "中国历史_depth4": 65102,
+  "中国历史_depth5": 138386
+ },
+ "files": {
+  "histgeo": {
+   "path": "D:\\my_projects\\Training-a-transformer-from-scratch\\docs\\evidence-20261029\\zhwiki_histgeo_titles.txt",
+   "lines": 305626,
+   "bytes": 5004652
+  },
+  "histgeo_wide": {
+   "path": "D:\\my_projects\\Training-a-transformer-from-scratch\\docs\\evidence-20261029\\zhwiki_histgeo_titles_wide.txt",
+   "lines": 354978,
+   "bytes": 5797873
+  },
+  "wenbo": {
+   "path": "D:\\my_projects\\Training-a-transformer-from-scratch\\docs\\evidence-20261029\\zhwiki_wenbo_titles.txt",
+   "lines": 41491,
+   "bytes": 830374
+  }
+ },
+ "histgeo_bytes_sum": 2643600669,
+ "wenbo_bytes_sum": 305987741
+}

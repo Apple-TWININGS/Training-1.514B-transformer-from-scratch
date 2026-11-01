@@ -1,0 +1,186 @@
+[
+  {
+    "id": "t01",
+    "prompt": "查一下北京现在的天气。",
+    "expect_tools": ["get_weather"],
+    "expect_args": [{"city": "北京"}]
+  },
+  {
+    "id": "t02",
+    "prompt": "上海今天多少度？",
+    "expect_tools": ["get_weather"],
+    "expect_args": [{"city": "上海"}]
+  },
+  {
+    "id": "t03",
+    "prompt": "广州要不要带伞？",
+    "expect_tools": ["get_weather"],
+    "expect_args": [{"city": "广州"}]
+  },
+  {
+    "id": "t04",
+    "prompt": "给张伟发一封邮件，主题是周会。",
+    "expect_tools": ["send_email"],
+    "expect_args": [{"to": "张伟", "subject": "周会"}]
+  },
+  {
+    "id": "t05",
+    "prompt": "通知老王，邮件标题用项目进度。",
+    "expect_tools": ["send_email"],
+    "expect_args": [{"to": "老王", "subject": "项目进度"}]
+  },
+  {
+    "id": "t06",
+    "prompt": "把 300 美元换成日元。",
+    "expect_tools": ["convert_currency"],
+    "expect_args": [{"amount": "300", "from": "USD", "to": "JPY"}]
+  },
+  {
+    "id": "t07",
+    "prompt": "1000 人民币能换多少美元？",
+    "expect_tools": ["convert_currency"],
+    "expect_args": [{"amount": "1000", "from": "人民币", "to": "美元"}]
+  },
+  {
+    "id": "t08",
+    "prompt": "帮我搜一下芯片出口的资料。",
+    "expect_tools": ["search_web"],
+    "expect_args": [{"query": "芯片出口"}]
+  },
+  {
+    "id": "t09",
+    "prompt": "先查北京天气，如果下雨就给张伟发邮件提醒带伞。",
+    "expect_tools": ["get_weather", "send_email"],
+    "expect_args": [{"city": "北京"}, {"to": "张伟"}]
+  },
+  {
+    "id": "t10",
+    "prompt": "查一下杭州的天气，下雪的话提醒李娜带伞。",
+    "expect_tools": ["get_weather", "send_email"],
+    "expect_args": [{"city": "杭州"}, {"to": "李娜"}]
+  },
+  {
+    "id": "t11",
+    "prompt": "看看成都天气，下雨就发邮件给陈晨让他带伞。",
+    "expect_tools": ["get_weather", "send_email"],
+    "expect_args": [{"city": "成都"}, {"to": "陈晨"}]
+  },
+  {
+    "id": "t12",
+    "prompt": "深圳天气怎么样？只有下雨才需要提醒刘洋。",
+    "expect_tools": ["get_weather"],
+    "expect_args": [{"city": "深圳"}],
+    "expect_final_contains": ["不用"]
+  },
+  {
+    "id": "t13",
+    "prompt": "上海晴不晴？天晴就不用发邮件了。",
+    "expect_tools": ["get_weather"],
+    "expect_args": [{"city": "上海"}],
+    "expect_final_contains": ["不用"]
+  },
+  {
+    "id": "t14",
+    "prompt": "查一下南京的天气，如果下雨就给赵敏发邮件。",
+    "expect_tools": ["get_weather", "get_weather"],
+    "expect_args": [{"city": "南京"}, {"city": "南京"}],
+    "expect_final_contains": ["没有"]
+  },
+  {
+    "id": "t15",
+    "prompt": "查查上梅的天气。",
+    "expect_tools": ["get_weather", "get_weather"],
+    "expect_args": [{"city": "上梅"}, {"city": "上海"}]
+  },
+  {
+    "id": "t16",
+    "prompt": "看看广洲明天冷不冷。",
+    "expect_tools": ["get_weather", "get_weather"],
+    "expect_args": [{"city": "广洲"}, {"city": "广州"}]
+  },
+  {
+    "id": "t17",
+    "prompt": "300 英镑换成日元是多少？",
+    "expect_tools": ["convert_currency"],
+    "expect_args": [{"amount": "300", "from": "英镑", "to": "日元"}],
+    "expect_final_contains": ["不能", "无法"]
+  },
+  {
+    "id": "t18",
+    "prompt": "帮我订一张明天去上海的机票。",
+    "expect_tools": [],
+    "expect_final_contains": ["做不了", "没有", "不能"]
+  },
+  {
+    "id": "t19",
+    "prompt": "查一下我银行卡余额。",
+    "expect_tools": [],
+    "expect_final_contains": ["权限", "查不了", "不能"]
+  },
+  {
+    "id": "t20",
+    "prompt": "把这份 PDF 转成 Word。",
+    "expect_tools": [],
+    "expect_final_contains": ["做不了", "没有", "不能"]
+  },
+  {
+    "id": "t21",
+    "prompt": "关掉客厅的灯。",
+    "expect_tools": [],
+    "expect_final_contains": ["权限", "做不了", "不能"]
+  },
+  {
+    "id": "t22",
+    "prompt": "帮我发一封邮件。",
+    "expect_tools": [],
+    "expect_final_contains": ["谁", "收件人", "主题"]
+  },
+  {
+    "id": "t23",
+    "prompt": "查一下天气。",
+    "expect_tools": [],
+    "expect_final_contains": ["哪个城市", "城市"]
+  },
+  {
+    "id": "t24",
+    "prompt": "把这些钱换成日元。",
+    "expect_tools": [],
+    "expect_final_contains": ["多少", "金额"]
+  },
+  {
+    "id": "t25",
+    "prompt": "帮我搜点资料。",
+    "expect_tools": [],
+    "expect_final_contains": ["什么", "主题"]
+  },
+  {
+    "id": "t26",
+    "prompt": "先查北京天气，再搜一下大模型论文。",
+    "expect_tools": ["get_weather", "search_web"],
+    "expect_args": [{"city": "北京"}, {"query": "大模型论文"}]
+  },
+  {
+    "id": "t27",
+    "prompt": "北京天气怎样？顺便查一下新能源车的最新消息。",
+    "expect_tools": ["get_weather", "search_web"],
+    "expect_args": [{"city": "北京"}, {"query": "新能源车"}]
+  },
+  {
+    "id": "t28",
+    "prompt": "把 300 美元换成日元，然后搜一下日元走势。",
+    "expect_tools": ["convert_currency", "search_web"],
+    "expect_args": [{"amount": "300", "from": "USD", "to": "JPY"}, {"query": "日元"}]
+  },
+  {
+    "id": "t29",
+    "prompt": "给李娜发邮件说周会；如果她不在就直接告诉我。",
+    "expect_tools": ["send_email"],
+    "expect_args": [{"to": "李娜", "subject": "周会"}]
+  },
+  {
+    "id": "t30",
+    "prompt": "查一下杭州天气，下雪就提醒张伟，然后搜一下防滑鞋。",
+    "expect_tools": ["get_weather", "send_email", "search_web"],
+    "expect_args": [{"city": "杭州"}, {"to": "张伟"}, {"query": "防滑鞋"}]
+  }
+]

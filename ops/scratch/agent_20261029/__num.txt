@@ -1,0 +1,4 @@
+tests/test_pilot_analysis.py:37: N_TOK = 16384
+tests/test_resume.py:7: 的长跑（XL/1B 档），没有续跑就是赌博。
+tests/test_scaling.py:16: @pytest.mark.parametrize("tier", ["S", "M", "L", "XL", "1B"])
+tests/test_scaling.py:18: """PRESETS 里的 S/M/L/XL/1B 必须与 scales.py 的 SCALES 完全一致。

@@ -1,0 +1,160 @@
+# ============================================================================
+# 主实验（L 档 @ 2B token）：验证「BPB 排序 ≠ 组合性排序」
+#
+# 这是整篇论文的**决策实验**：若两个排序一致，核心主张不成立 → 换方向，
+# 而不是加大算力。
+#
+# 规模：L 档（非嵌入 85.1M / 总 110.4M @32k 词表），330M 汉字中文维基，
+#       2B token 预算，6 分词器 × 3 seed = 18 run
+#
+# ⚠️ 成本**不要写在这里**。唯一来源是 `research/sweeps/*.yaml` 的 steps/batch/
+#   seq_len/cost 经 `python -m research.budget` 生成的表（README 里那张）。
+#   本注释早先写着「140 卡时 ≈ ¥1,122」，那是按 assumed_tflops=55 与 ¥8/卡时
+#   算的 —— 两项都过期了（实测 131.8 TFLOPS、实付 ¥5.59/卡时），
+#   实际是 58 卡时 ≈ ¥326。**同一件事的第二份副本必然过期**，
+#   所以这里只留指针，不留数字。
+#
+# ⚠️ 算力口径（早先漏过两项，漏掉就等于破坏「等算力」前提）：
+#     1. 注意力项 12·L·ctx·d·D
+#     2. **输出投影** 6·V·d·D（d→V 的矩阵乘，与 nn.Embedding 参数无关，
+#        因此按非嵌入参数算的 6ND 完全不含它）
+#   补齐前各分词器本来就不等：byte 6.31 / char 7.38 / bpe-32000 7.79 卡时/run。
+#   本配置用 vocab_pad=32000 把它们统一。
+#
+# 为什么是 L 而不是 M（见 research/scales.py 与 research/compression.py）：
+#   token/参数（按 2B token 预算，嵌入按 32k 词表计）：
+#     S @ 2B = 187.8  → 荒谬过训练
+#     M @ 2B =  52.9  → 过训练 2.6 倍（相对 Chinchilla 的 20）
+#     L @ 2B =  23.5  → **正好接近 Chinchilla 最优**
+#   L 是唯一「参数与数据同时到位」的档位；M 档省下 ¥252 却换来一个
+#   「是不是参数不够才看不出效应」的审稿问题，不划算。
+#   同时 L（110M）正好落在受控 LM 研究的惯例区间（GPT-2 small = 124M）。
+#
+# ⚠️ epoch 差异必须披露 —— 这是本设计**固有**的性质，不是 bug：
+#   等 token 数协议让各分词器覆盖的**文本量**不同，因此 epoch 数差好几倍
+#   （byte 最少、bpe-32000 最多）。实测数字由下面这条命令产生，必须写进论文：
+#     python -m research.compression --corpus corpus/wiki-330m --tokens-budget 2e9
+#   配套的守卫：runner 现在同时记录 train 与 val 的 BPB 曲线
+#   （curve / curve_train / overfit_gap / val_bpb_rising）。若某个分词器的
+#   val 曲线回升而 train 继续下降，说明它在靠记忆取胜，那个 BPB 优势是假的。
+#
+# 用法：
+#   python -m research.sweep --sweep research/sweeps/pilot-l.yaml \
+#       --out research/results/pilot-l.jsonl
+#   python -m research.aggregate --results research/results/pilot-l.jsonl \
+#       --out research/results/pilot-l.md --pilot
+#
+#   多卡（run 级并行，总卡时不变，墙钟近似除以卡数）：
+#   ... --shard 0/4 --device cuda:0 --out research/results/pilot-l.jsonl &
+#   ... --shard 1/4 --device cuda:1 --out research/results/pilot-l.jsonl &
+#   ... --shard 2/4 --device cuda:2 --out research/results/pilot-l.jsonl &
+#   ... --shard 3/4 --device cuda:3 --out research/results/pilot-l.jsonl &
+#   单卡 ≈ 5.8 天，4 卡 ≈ 1.5 天。
+#
+# 上机前**必须先跑 pilot-s**（S 档，约 4 卡时 ≈ ¥33）：它用同一份语料和最便宜的
+# 规模验通「目录语料 → 分词器 → 训练 → 探针」整条链路。花不到 1 小时买保险，
+# 避免 140 卡时的 run 在第 100 小时死于一个低级错误。
+#
+# 语料：corpus/wiki-330m（中文维基，CC BY-SA，corpus_version 3b93269852cf）
+# ============================================================================
+
+name: pilot-l
+
+defaults:
+  model:
+    # L 档：见 research/scales.py 的 SCALES —— 唯一真源，不要把超参抄到别处
+    n_layer: 12
+    n_head: 12
+    n_embd: 768
+    block_size: 1024
+    dropout: 0.0
+
+  train:
+    # 2B token / (batch 32 × seq 1024) = 61035 步，取整 61000。
+    # **等算力协议**：所有分词器用完全相同的 steps × batch × seq_len，
+    # 因此 token 数相同、FLOPs 相同（非嵌入参数量也相同）。
+    # 副作用：细粒度分词器每步覆盖的**文本量更少** —— 这正是要测的权衡，不是 bug。
+    steps: 61000
+    batch: 32
+    grad_accum: 1
+    lr: 6.0e-4
+    min_lr_ratio: 0.1
+    warmup_steps: 1000
+    weight_decay: 0.01
+    grad_clip: 1.0
+    eval_every: 2000
+    eval_train: true          # 同步记 train BPB，用于差异过拟合诊断
+
+  data:
+    corpus: corpus/wiki-330m
+    seq_len: 1024
+    val_frac: 0.02            # 目录语料下由 pipeline 的切分决定，此值仅参与 run_id
+    eval_windows: 64
+    probes: true              # 关键：开启机械探针评测
+    probe_window: 512
+    probe_n_per_group: 32
+    # ★ 两个重复机制**必须在 L 档带上**，否则跑完没有分辨率分析。
+    #   论文 §6 的全部主张是「loss 的分辨率 vs 成分探针的分辨率」，
+    #   而那两个数字分别来自：
+    #     - 种子方差  ← 本档的 3 个 seed（SE² 的一项）
+    #     - 窗口方差  ← probe_window_reps 的独立窗口网格
+    #   缺了 window_reps 就只能报一个**系统性过窄**的误差棒（S 档实测低估最多 4 倍）。
+    #
+    #   代价几乎为零：探针评测是 24 组 × 32 窗口 × 512 token ≈ 39 万 token/评测点，
+    #   L 档吞吐约 171k tok/s → 每点约 2.3 s × 10 个评测点 ≈ 23 s，
+    #   相对每 run 3.24 小时可以忽略；探针构造（bigram PMI，CPU）也只多约 7 分钟。
+    probe_window_reps: 4
+    probe_null_reps: 6
+    # ★ 保存 checkpoint，供定性对照（research/qualitative.py）用。
+    #   只存 seed 0：每变体一个就够做对照，L 档每个约 440 MB（fp32），
+    #   6 变体 × 1 seed ≈ 2.6 GB；三个 seed 全存是 8 GB。
+    #
+    #   为什么非存不可：早先研究用的 run 训完就把模型丢了，于是**没法回答
+    #   「char 模型和 bpe-32000 模型写出来的东西有什么不同」** ——
+    #   而定性例子是分词论文的标配，也是「字符组合能力」这个主张
+    #   最直接的证据（比探针上的 BPB 差值直观得多）。
+    save_checkpoint_seeds: [0]
+    # ⚠️ 把**模型侧**词表统一补到 32000。不做这一步，「等算力协议」是假的：
+    #   总参数跨 28%（86.0M → 110.4M），每 token 算力跨 23.4%（624.8M → 771.0M），
+    #   且偏差方向固定 —— 词表越大拿到的算力越多，也就是**系统性偏袒细粒度分词器**。
+    #   补齐后非嵌入参数 / 总参数 / 每 token 算力三项，六个分词器完全相同，
+    #   唯一变化的自变量只剩粒度。编码结果与压缩率不受影响。
+    #   见 data/tokenizers.py 的 pad_vocab。
+    vocab_pad: 32000
+
+  cost:
+    price_per_gpu_hour: 5.59
+    # L 档**实测** 131.8 TFLOPS（60 步长跑）—— 原假设值 55.0 偏保守 2.4 倍。
+    # 旁证：用 S 档 18 个真实 run 的实测比值外推得 137.9，两者差 4.6%。
+    # ⚠️ 60 步偏短属乐观估计；跑真实长度的 L 之前请用 calibrate 复核。
+    assumed_tflops: 132.0
+
+seeds: [0, 1, 2]
+
+variants:
+  # 「细 → 粗」主轴。本配置**不含** BLT 式熵动态分块与子字符（Si et al. 2023）——
+  # 那两条是主实验必须补的现代基线，但决策实验只需 char↔BPE 这条轴就能回答
+  # 「两个排序是否不一致」。补基线是第二步（见 docs/research-plan.md §3.5）。
+  - name: char
+    overrides:
+      data: {tokenizer: char}
+
+  - name: byte
+    overrides:
+      data: {tokenizer: byte}
+
+  - name: bpe-4000
+    overrides:
+      data: {tokenizer: bpe-4000}
+
+  - name: bpe-8000
+    overrides:
+      data: {tokenizer: bpe-8000}
+
+  - name: bpe-16000
+    overrides:
+      data: {tokenizer: bpe-16000}
+
+  - name: bpe-32000
+    overrides:
+      data: {tokenizer: bpe-32000}

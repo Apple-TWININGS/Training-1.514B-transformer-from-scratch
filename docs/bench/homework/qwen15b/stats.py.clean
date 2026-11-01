@@ -1,0 +1,23 @@
+import csv
+
+def process_csv(file_path):
+    with open(file_path, mode='r', newline='', encoding='utf-8') as file:
+        reader = csv.DictReader(file)
+        for row in reader:
+            if not all(isinstance(value, (int, float)) for value in row.values()):
+                print("没有数值列")
+                return
+            column_names = list(row.keys())
+            average_values = [round(float(row[name]), 2) for name in column_names]
+            max_value = max(average_values)
+            min_value = min(average_values)
+            print(f"列名: 平均={','.join([f'{name}: {avg}' for name, avg in zip(column_names, average_values)])}, 最大={max_value:.2f}")
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) != 2:
+        print("Usage: python stats.py <csv_file>")
+        sys.exit(1)
+    
+    file_path = sys.argv[1]
+    process_csv(file_path)

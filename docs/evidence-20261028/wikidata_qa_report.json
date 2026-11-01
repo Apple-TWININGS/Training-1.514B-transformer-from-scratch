@@ -1,0 +1,757 @@
+{
+ "generated_at": "2026-10-28",
+ "output": "D:\\my_projects\\Training-a-transformer-from-scratch\\小模型语料\\sft-wikidata.json",
+ "total": 43403,
+ "by_source": {
+  "zh_dynasty_table": 24257,
+  "wikidata_dynasty": 25,
+  "unesco_whs_china": 385,
+  "unesco_whs_global": 8283,
+  "wikidata_museum": 569,
+  "wikidata_museum_item": 6928,
+  "wd_cities": 2956
+ },
+ "by_subject": {
+  "dynasty": 24282,
+  "whs": 8668,
+  "museum": 7497,
+  "district": 2956
+ },
+ "dedup": {
+  "raw": 44374,
+  "unique": 43403,
+  "dropped_self_dup": 0,
+  "dropped_already_in_sft_city_bj": 971
+ },
+ "reconciliation": [
+  {
+   "check": "北京现役市辖区数",
+   "expected": 16,
+   "actual": 16,
+   "ok": true,
+   "note": "bj_districts.json 里的 16 个现役区；另 3 个已撤销区划单独出题"
+  },
+  {
+   "check": "北京市下级区划数",
+   "expected": 16,
+   "actual": 16,
+   "ok": true,
+   "raw": 16,
+   "note": ""
+  },
+  {
+   "check": "上海市下级区划数",
+   "expected": 16,
+   "actual": 16,
+   "ok": true,
+   "raw": 16,
+   "note": ""
+  },
+  {
+   "check": "广州市下级区划数",
+   "expected": 11,
+   "actual": 11,
+   "ok": true,
+   "raw": 11,
+   "note": ""
+  },
+  {
+   "check": "深圳市下级区划数",
+   "expected": 11,
+   "actual": 10,
+   "ok": false,
+   "raw": 11,
+   "note": "Wikidata P150 列 11 个下级区划，其中有面积数据的 10 个；深汕特别合作区无面积/人口，未参与出题。官方 9 个行政区＋大鹏新区、深汕特别合作区 2 个功能区"
+  },
+  {
+   "check": "成都市下级区划数",
+   "expected": 20,
+   "actual": 20,
+   "ok": true,
+   "raw": 20,
+   "note": ""
+  },
+  {
+   "check": "杭州市下级区划数",
+   "expected": 13,
+   "actual": 11,
+   "ok": false,
+   "raw": 13,
+   "note": "Wikidata P150 列 13 个，其中有面积数据的 11 个；2021 年新设的临平区、钱塘区在 Wikidata 上缺面积/人口，未参与出题。官方 10 区＋1 县级市＋2 县"
+  },
+  {
+   "check": "南京市下级区划数",
+   "expected": 11,
+   "actual": 11,
+   "ok": true,
+   "raw": 11,
+   "note": "已剔除 2013 年撤销的下关区、白下区（并入鼓楼区、秦淮区）"
+  },
+  {
+   "check": "中国世界遗产项数（UNESCO XML，states 含 China）",
+   "expected": null,
+   "actual": 61,
+   "ok": null,
+   "note": "含丝绸之路等跨国项目；官方名录口径"
+  },
+  {
+   "check": "中国世遗项数（zh.wikipedia《中华人民共和国世界遗产列表》）",
+   "expected": 61,
+   "actual": 61,
+   "ok": true,
+   "note": "表格 61 行，与 UNESCO XML 的 61 项逐编号对齐"
+  },
+  {
+   "check": "旧资产里的中国世遗条数（wikidata_full.whs_china）",
+   "expected": null,
+   "actual": 87,
+   "ok": null,
+   "note": "Wikidata P1435=Q9259∧P17=CN 的口径，含分项/扩展项目，与名录「项」不可直接比"
+  },
+  {
+   "check": "全球世遗总数（UNESCO XML）",
+   "expected": null,
+   "actual": 1273,
+   "ok": null,
+   "note": ""
+  },
+  {
+   "check": "本数据集实际使用的全球世遗条数",
+   "expected": null,
+   "actual": 1000,
+   "ok": null,
+   "note": "按（列入年份, 编号）排序取前 1000 项"
+  },
+  {
+   "check": "博物馆家数（旧资产 wikidata_full.museums_cn）",
+   "expected": null,
+   "actual": 949,
+   "ok": null,
+   "note": ""
+  },
+  {
+   "check": "博物馆家数（Wikidata 全量 P31/P279* Q33506 ∧ P17=CN）",
+   "expected": null,
+   "actual": 1624,
+   "ok": null,
+   "note": "旧资产受原查询 LIMIT 1000 限制，只落了 949 个不同馆名"
+  },
+  {
+   "check": "有 P195 藏品记录的博物馆家数",
+   "expected": null,
+   "actual": 58,
+   "ok": null,
+   "note": ""
+  },
+  {
+   "check": "朝代条数（zh.wikipedia 表格）",
+   "expected": null,
+   "actual": 78,
+   "ok": null,
+   "note": ""
+  },
+  {
+   "check": "朝代实体数（Wikidata 三类合集）",
+   "expected": null,
+   "actual": 103,
+   "ok": null,
+   "note": ""
+  },
+  {
+   "check": "朝代年表与 Wikidata 起止年完全一致的行数",
+   "expected": null,
+   "actual": "52/69",
+   "ok": null,
+   "note": "Wikidata 侧含大量近似值/分段时间，不一致属数据源差异，明细见 dynasty_xcheck"
+  }
+ ],
+ "notes": [
+  "世界遗产：UNESCO 名录共 1273 项，本数据集按（列入年份, 编号）取前 1000 项；其中中文名 767 项，其余沿用 UNESCO 英文原名（题干用「」标出）。",
+  "世界遗产：12 项的所属国在 Wikidata 无中文标签、且英文国名反查失败，未出「位于哪个国家」题（不猜）。",
+  "朝代：年表取自 zh.wikipedia《中国朝代》表格；判断「某年属于哪个朝代」时，先剔除被同期政权完全包含的子时期（如 西周⊂周朝、西晋⊂晋朝），避免出现「晋朝，同期还有西晋」这种重复。",
+  "朝代：表格自带「國祚」列与（滅亡−建立）有 8 处不一致（如唐朝因武周中断：表列 274 年，年份差 289 年），本数据集统一用（滅亡−建立）。",
+  "博物馆：Wikidata 上只有 58 家中国博物馆有 P195 藏品记录；取样 3754 条藏品、其中 623 条带 P571 年代。",
+  "去重：与已有 sft-city-bj.json（1837 条）完全重复的 971 条已剔除，两个文件零交集。",
+  "校验：本文件每条都可由 _verify_wikidata_qa.py 从证据 JSON 独立重算，明细见 verification 段。"
+ ],
+ "facts": {
+  "dynasty_rows": 78,
+  "years_covered": 3944,
+  "dynasty_pairs": 3003,
+  "dynasty_succession_rows": 25,
+  "dynasty_xcheck": {
+   "matched": 69,
+   "exact": 52,
+   "mismatch": [
+    {
+     "dynasty": "夏朝",
+     "wiki": [
+      -2070,
+      -1600
+     ],
+     "wikidata": [
+      -2204,
+      -1599
+     ]
+    },
+    {
+     "dynasty": "商朝",
+     "wiki": [
+      -1600,
+      -1046
+     ],
+     "wikidata": [
+      -1599,
+      -1045
+     ]
+    },
+    {
+     "dynasty": "周朝",
+     "wiki": [
+      -1046,
+      -256
+     ],
+     "wikidata": [
+      -1045,
+      -255
+     ]
+    },
+    {
+     "dynasty": "西周",
+     "wiki": [
+      -1046,
+      -771
+     ],
+     "wikidata": [
+      -1045,
+      -770
+     ]
+    },
+    {
+     "dynasty": "东周",
+     "wiki": [
+      -770,
+      -256
+     ],
+     "wikidata": [
+      -770,
+      -255
+     ]
+    },
+    {
+     "dynasty": "秦朝",
+     "wiki": [
+      -221,
+      -207
+     ],
+     "wikidata": [
+      -220,
+      -205
+     ]
+    },
+    {
+     "dynasty": "汉朝",
+     "wiki": [
+      -202,
+      220
+     ],
+     "wikidata": [
+      -205,
+      220
+     ]
+    },
+    {
+     "dynasty": "西汉",
+     "wiki": [
+      -202,
+      9
+     ],
+     "wikidata": [
+      -201,
+      9
+     ]
+    },
+    {
+     "dynasty": "曹魏",
+     "wiki": [
+      220,
+      266
+     ],
+     "wikidata": [
+      220,
+      265
+     ]
+    },
+    {
+     "dynasty": "东吴",
+     "wiki": [
+      222,
+      280
+     ],
+     "wikidata": [
+      198,
+      280
+     ]
+    },
+    {
+     "dynasty": "西晋",
+     "wiki": [
+      266,
+      316
+     ],
+     "wikidata": [
+      265,
+      316
+     ]
+    },
+    {
+     "dynasty": "前秦",
+     "wiki": [
+      351,
+      394
+     ],
+     "wikidata": [
+      350,
+      394
+     ]
+    }
+   ],
+   "table_rows": 78,
+   "wikidata_entities": 103
+  },
+  "dynasty_span_diff": [
+   {
+    "dynasty": "周朝",
+    "span_calc": 790,
+    "span_table": 789
+   },
+   {
+    "dynasty": "汉朝",
+    "span_calc": 422,
+    "span_table": 406
+   },
+   {
+    "dynasty": "晋朝",
+    "span_calc": 154,
+    "span_table": 153
+   },
+   {
+    "dynasty": "西秦",
+    "span_calc": 46,
+    "span_table": 37
+   },
+   {
+    "dynasty": "南凉",
+    "span_calc": 17,
+    "span_table": 13
+   },
+   {
+    "dynasty": "唐朝",
+    "span_calc": 289,
+    "span_table": 274
+   },
+   {
+    "dynasty": "十国",
+    "span_calc": 72,
+    "span_table": 62
+   },
+   {
+    "dynasty": "南唐",
+    "span_calc": 39,
+    "span_table": 37
+   }
+  ],
+  "whs_unesco_total": 1273,
+  "whs_global_used": 1000,
+  "whs_china_rows": 61,
+  "whs_zh_name_coverage": 767,
+  "whs_dup_names": 1,
+  "whs_china_provinces": 30,
+  "whs_skipped_country_questions": 12,
+  "whs_global_countries": 172,
+  "whs_categories": {
+   "自然遗产": 197,
+   "文化遗产": 772,
+   "复合遗产": 31
+  },
+  "museum_names": 949,
+  "museum_cities": 327,
+  "museum_item_rows": 3754,
+  "museum_dated_rows": 623,
+  "museum_with_items": 58,
+  "museum_item_unique": 2269,
+  "museum_dated_unique": 613,
+  "bj_current": 16,
+  "districts_raw_北京市": 16,
+  "districts_北京市": 16,
+  "districts_raw_上海市": 16,
+  "districts_上海市": 16,
+  "districts_raw_广州市": 11,
+  "districts_广州市": 11,
+  "districts_raw_深圳市": 11,
+  "districts_深圳市": 10,
+  "districts_raw_成都市": 20,
+  "districts_成都市": 20,
+  "districts_raw_杭州市": 13,
+  "districts_杭州市": 11,
+  "districts_raw_南京市": 11,
+  "districts_南京市": 11,
+  "district_pairs": 1280,
+  "bj_abolished": 3
+ },
+ "samples": {
+  "zh_dynasty_table": [
+   {
+    "prompt": "夏朝建立于哪一年？",
+    "answer": "公元前2070年"
+   },
+   {
+    "prompt": "夏朝结束于哪一年？",
+    "answer": "公元前1600年"
+   },
+   {
+    "prompt": "夏朝延续了多少年？",
+    "answer": "470年"
+   }
+  ],
+  "wikidata_dynasty": [
+   {
+    "prompt": "秦朝取代（取代自）哪个政权？",
+    "answer": "战国"
+   },
+   {
+    "prompt": "秦朝之后由哪个政权接替？",
+    "answer": "汉朝"
+   },
+   {
+    "prompt": "汉朝之后由哪个政权接替？",
+    "answer": "东吴、蜀汉、曹魏"
+   }
+  ],
+  "unesco_whs_china": [
+   {
+    "prompt": "丝绸之路：长安—天山廊道的路网是哪一年被列入《世界遗产名录》的？",
+    "answer": "2014年"
+   },
+   {
+    "prompt": "丝绸之路：长安—天山廊道的路网的世界遗产列入年份是哪一年？",
+    "answer": "2014年"
+   },
+   {
+    "prompt": "丝绸之路：长安—天山廊道的路网位于中国哪个省级行政区？",
+    "answer": "河南省、陕西省、甘肃省、新疆维吾尔自治区"
+   }
+  ],
+  "unesco_whs_global": [
+   {
+    "prompt": "加拉帕戈斯群岛是哪一年列入世界遗产名录的？",
+    "answer": "1978年"
+   },
+   {
+    "prompt": "加拉帕戈斯群岛是在哪一年被联合国教科文组织列入世界遗产的？",
+    "answer": "1978年"
+   },
+   {
+    "prompt": "加拉帕戈斯群岛位于哪个国家？",
+    "answer": "厄瓜多尔"
+   }
+  ],
+  "wikidata_museum": [
+   {
+    "prompt": "柳州博物馆位于中国哪个城市或地区？",
+    "answer": "柳州市"
+   },
+   {
+    "prompt": "中国共产党第一次全国代表大会会址位于中国哪个城市或地区？",
+    "answer": "黄浦区"
+   },
+   {
+    "prompt": "故宫位于中国哪个城市或地区？",
+    "answer": "东城区"
+   }
+  ],
+  "wikidata_museum_item": [
+   {
+    "prompt": "「四川教案等资料」收藏于哪家博物馆？",
+    "answer": "中国国家博物馆"
+   },
+   {
+    "prompt": "中国国家博物馆收藏有「四川教案等资料」吗？",
+    "answer": "是，中国国家博物馆收藏有「四川教案等资料」。"
+   },
+   {
+    "prompt": "「赣州教民肇事折」收藏于哪家博物馆？",
+    "answer": "中国国家博物馆"
+   }
+  ],
+  "wd_cities": [
+   {
+    "prompt": "北京市密云区的人口大约是多少？",
+    "answer": "约 478,000 人"
+   },
+   {
+    "prompt": "北京市密云区的人口密度大约是多少？",
+    "answer": "约 215 人/平方公里"
+   },
+   {
+    "prompt": "密云区属于哪个城市？",
+    "answer": "北京市"
+   }
+  ]
+ },
+ "data_files": [
+  "_zh_dynasty_table.json",
+  "wd_dynasties.json",
+  "wd_whs.json",
+  "wikidata_full.json",
+  "wd_museum_items.json",
+  "bj_districts.json",
+  "wd_cities.json"
+ ],
+ "verification": {
+  "total": 43403,
+  "independently_recomputed": 43403,
+  "matched": 43403,
+  "failed": 0,
+  "unmatched": 0,
+  "families": {
+   "agg_dyn_earliest": {
+    "checked": 1,
+    "ok": 1,
+    "bad": 0
+   },
+   "agg_dyn_longest": {
+    "checked": 1,
+    "ok": 1,
+    "bad": 0
+   },
+   "agg_dyn_shortest": {
+    "checked": 1,
+    "ok": 1,
+    "bad": 0
+   },
+   "agg_dyn_succession": {
+    "checked": 25,
+    "ok": 25,
+    "bad": 0
+   },
+   "agg_museum_count": {
+    "checked": 1,
+    "ok": 1,
+    "bad": 0
+   },
+   "agg_whs_cn_count": {
+    "checked": 1,
+    "ok": 1,
+    "bad": 0
+   },
+   "agg_whs_cn_year": {
+    "checked": 19,
+    "ok": 19,
+    "bad": 0
+   },
+   "agg_whs_country_count": {
+    "checked": 172,
+    "ok": 172,
+    "bad": 0
+   },
+   "agg_whs_first": {
+    "checked": 1,
+    "ok": 1,
+    "bad": 0
+   },
+   "agg_whs_list_one": {
+    "checked": 97,
+    "ok": 97,
+    "bad": 0
+   },
+   "agg_whs_prov_count": {
+    "checked": 30,
+    "ok": 30,
+    "bad": 0
+   },
+   "agg_whs_prov_one": {
+    "checked": 30,
+    "ok": 30,
+    "bad": 0
+   },
+   "agg_whs_year_count": {
+    "checked": 37,
+    "ok": 37,
+    "bad": 0
+   },
+   "dist_area": {
+    "checked": 79,
+    "ok": 79,
+    "bad": 0
+   },
+   "dist_area_cmp": {
+    "checked": 640,
+    "ok": 640,
+    "bad": 0
+   },
+   "dist_area_diff": {
+    "checked": 640,
+    "ok": 640,
+    "bad": 0
+   },
+   "dist_city": {
+    "checked": 95,
+    "ok": 95,
+    "bad": 0
+   },
+   "dist_count": {
+    "checked": 7,
+    "ok": 7,
+    "bad": 0
+   },
+   "dist_density": {
+    "checked": 95,
+    "ok": 95,
+    "bad": 0
+   },
+   "dist_extreme": {
+    "checked": 25,
+    "ok": 25,
+    "bad": 0
+   },
+   "dist_pop": {
+    "checked": 95,
+    "ok": 95,
+    "bad": 0
+   },
+   "dist_pop_cmp": {
+    "checked": 640,
+    "ok": 640,
+    "bad": 0
+   },
+   "dist_pop_diff": {
+    "checked": 640,
+    "ok": 640,
+    "bad": 0
+   },
+   "dyn_clan": {
+    "checked": 72,
+    "ok": 72,
+    "bad": 0
+   },
+   "dyn_earlier": {
+    "checked": 2964,
+    "ok": 2964,
+    "bad": 0
+   },
+   "dyn_earlier_diff": {
+    "checked": 2964,
+    "ok": 2964,
+    "bad": 0
+   },
+   "dyn_end": {
+    "checked": 78,
+    "ok": 78,
+    "bad": 0
+   },
+   "dyn_first": {
+    "checked": 72,
+    "ok": 72,
+    "bad": 0
+   },
+   "dyn_last": {
+    "checked": 72,
+    "ok": 72,
+    "bad": 0
+   },
+   "dyn_people": {
+    "checked": 72,
+    "ok": 72,
+    "bad": 0
+   },
+   "dyn_span": {
+    "checked": 78,
+    "ok": 78,
+    "bad": 0
+   },
+   "dyn_span_cmp": {
+    "checked": 2986,
+    "ok": 2986,
+    "bad": 0
+   },
+   "dyn_span_diff": {
+    "checked": 2986,
+    "ok": 2986,
+    "bad": 0
+   },
+   "dyn_start": {
+    "checked": 78,
+    "ok": 78,
+    "bad": 0
+   },
+   "dyn_year": {
+    "checked": 11832,
+    "ok": 11832,
+    "bad": 0
+   },
+   "museum_city": {
+    "checked": 496,
+    "ok": 496,
+    "bad": 0
+   },
+   "museum_city_count": {
+    "checked": 72,
+    "ok": 72,
+    "bad": 0
+   },
+   "museum_has_item": {
+    "checked": 3433,
+    "ok": 3433,
+    "bad": 0
+   },
+   "museum_item_owner": {
+    "checked": 2882,
+    "ok": 2882,
+    "bad": 0
+   },
+   "museum_item_year": {
+    "checked": 613,
+    "ok": 613,
+    "bad": 0
+   },
+   "whs_category": {
+    "checked": 1061,
+    "ok": 1061,
+    "bad": 0
+   },
+   "whs_country": {
+    "checked": 1976,
+    "ok": 1976,
+    "bad": 0
+   },
+   "whs_is_china": {
+    "checked": 1000,
+    "ok": 1000,
+    "bad": 0
+   },
+   "whs_is_cultural": {
+    "checked": 1000,
+    "ok": 1000,
+    "bad": 0
+   },
+   "whs_province": {
+    "checked": 122,
+    "ok": 122,
+    "bad": 0
+   },
+   "whs_region": {
+    "checked": 1000,
+    "ok": 1000,
+    "bad": 0
+   },
+   "whs_year": {
+    "checked": 2122,
+    "ok": 2122,
+    "bad": 0
+   }
+  },
+  "failures": [],
+  "unmatched_prefix": {}
+ }
+}

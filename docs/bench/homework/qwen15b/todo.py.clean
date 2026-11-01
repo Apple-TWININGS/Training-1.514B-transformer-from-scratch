@@ -1,0 +1,26 @@
+# todo.py
+
+def main():
+    while True:
+        command = input().strip()
+        
+        if command == "quit":
+            print("退出程序")
+            break
+        
+        elif command.startswith("add"):
+            content = command.split()[1]
+            add_task(content)
+            
+        elif command.startswith("list"):
+            list_tasks()
+            
+        elif command.startswith("done"):
+            try:
+                task_number = int(command.split()[1])
+                done_task(task_number)
+            except ValueError:
+                print("无效的任务编号")
+
+if __name__ == "__main__":
+    main()

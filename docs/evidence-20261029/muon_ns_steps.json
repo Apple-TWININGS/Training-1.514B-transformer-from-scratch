@@ -1,0 +1,22 @@
+[
+ {
+  "ns_steps": 5,
+  "ms": 275.5,
+  "rel_vs_5_pct": 0.0
+ },
+ {
+  "ns_steps": 4,
+  "ms": 234.1,
+  "rel_vs_5_pct": 33.509
+ },
+ {
+  "ns_steps": 3,
+  "ms": 192.8,
+  "rel_vs_5_pct": 20.362
+ },
+ {
+  "ns_steps": 2,
+  "ms": 151.7,
+  "rel_vs_5_pct": 68.881
+ }
+]

@@ -1,0 +1,104 @@
+models/gpt.py:105: # 单步解码：只有 1 个 query，可关注全部缓存键，无需掩码
+tests/test_aggregate_verdict.py:135: 这正是修这个文件之前的状态：跑出来的 `probe_gaps` 有 5 个键，
+tests/test_aggregate_verdict.py:136: 而判决只看 3 个单轴键，交叉组被白白浪费。
+tests/test_bench_golden.py:35: # 最初人工标了 11 条，其中 6 条后来已被判据拦住（见文档末尾「复核更新」）
+tests/test_bench_golden.py:6: 1. `test_judge_matches_pinned_baseline` —— 47 题 × 4 条臂的判据结论被钉住。
+tests/test_bench_golden.py:11: （`qwen08base` 2 / `hunyuan-05b` 3：判据放过，人读下来是顺着说了）= 最初 11 条里被判据拦下 6 条。
+tests/test_bench_judge.py:30: #: 出分维度（9 个能力维；`iq` 并入 reasoning、`know`/`know2`/`no_name` 并入 knowledge）
+tests/test_budget.py:170: # 每档 18 个 run（6 分词 × 3 seed）—— 与 §4.7 表格里的 scope 一致
+tests/test_calibration_properties.py:3: ⚠️ **char 家族的 fertility 恒等式不在这里**：它由 `tests/test_char_identity.py`（9 条）
+tests/test_calibration_properties.py:23: - 字母表 = `"甲乙丙丁戊己"` **6 个字**（故意小：2-gram 重复频繁，p95 才是非平凡值；
+tests/test_calibration_properties.py:24: 用 115 个常用汉字时 p95 会饱和在 1~2，单调性就成了空转）；
+tests/test_char_identity.py:50: ⚠️ 词表外字符退化成一个 ``<unk>``，**仍然是 1 个 token** —— 所以恒等式照样成立。
+tests/test_checkpoint.py:10: 1. 默认**不存**（L 档 18 个 checkpoint 是 8 GB，不该悄悄产生）；
+tests/test_churn_vectors.py:43: 2 变体 × 2 seed = 4 档 → 6 对，三类各 2 对。分错类就换错了样本。
+tests/test_churn_vectors.py:103: 实测场景：只烟测了 1 档就去看对账表，第一版会把 5 个「缺」报成「不一致」，
+tests/test_comment_policy.py:28: #: :func:`iter_py` 的 ``rglob`` 扫到 —— 实测 10 个根目录 ``_scratch_*.py`` 各 1 条，
+tests/test_comment_policy.py:29: #: 把总量从 136 顶到 146。危害不是那 10 条，而是**谁在它们在场时跑一次 ``--update``，
+tests/test_comment_policy.py:39: #: ≥3 行的注释块必须含**实测数字**或 ⚠️ —— 这条把「有信息量的多行说明」与
+tests/test_comment_policy.py:3: 规矩见 :func:`check_file` 的三条。为什么先做棘轮而不是一次清完 157 条：
+tests/test_comment_policy.py:4: 一次性重写 50 个文件的注释，风险是把「不报错但结果错」那类注释一起删掉 ——
+tests/test_comment_policy.py:143: 这是比「某个文件多 10 条」严重得多的独立判据：那 10 条是暂时的（草稿文件迟早删掉），
+tests/test_compositional.py:223: 这是整个改动成立的前提：交叉组是判决依据，pilot-s-md 那 36 个 run
+tests/test_compositional.py:289: fixture 只有 608 个候选窗口，极值挑选对网格相位**不敏感**：
+tests/test_compositional.py:341: 实测：重构后 window_reps=1 产出 12 个组与重构前**逐位相同**，但版本号从
+tests/test_compositional.py:374: 导致 40 万字的散文里合格窗口只剩 3 个，探针根本构造不出来。
+tests/test_decomposition.py:6: 挪到 ``Unihan_IRGSources.txt``）→ 照文件名猜的结果是**解析出 0 个字且不报错**。
+tests/test_decomposition.py:33: 只认一种会**静默丢掉一半表**（实测：另一种形式有 74,751 行）。
+tests/test_entropy_patch.py:47: # 4 个字符 = 12 字节
+tests/test_entropy_patch.py:96: ⚠️ 自回归天生只给得出 n-1 个（第 i 个字节的熵由前文预测）。第一版就少了一个，
+tests/test_entropy_patch.py:167: ⚠️ 实测踩过：第一版用集合 + 去重，把 24 个边界折叠成 1 块 ——
+tests/test_entropybpe.py:312: 实测（写这条测试时踩到的）：64 个纯汉字的头部 + 英文语料 → 词表里最长的 ASCII
+tests/test_eval_windows.py:223: # 只有 1 个 seed → 明确不可用
+tests/test_eval_windows.py:207: 另外，seed 不足时必须明确报「算不出」，不能悄悄按 0 处理 ——
+tests/test_figures.py:160: # 中文按 1.7 个字符宽估（标题是英文，但留出余量）
+tests/test_figures.py:147: 阈值取「每英寸约 11 个字符」——fontsize 9 下的保守估计；图的宽度从
+tests/test_gen_metrics.py:45: # 4 个 "ab" 是最长的末尾重复块；"abab" 换周期写法后仍应报 (2, 4)
+tests/test_gitignore_tracks_results.py:34: # 原先只查 `pilot-` 前缀，非 pilot 的产物绕过了守卫 —— 实测 2026-10-04 漏了 8 个。
+tests/test_gitignore_tracks_results.py:17: 实测 2026-10-04：磁盘上 50 个产物里有 8 个真产物（`notes-probe` ×2、
+tests/test_jsonl.py:10: 只会在真跑 18 个 run 的夜里出现。
+tests/test_jsonl.py:31: 实测 80 处 / ``.json`` 9 处）。而 ``tests/test_text_encoding.py`` 把已跟踪文件里的
+tests/test_k12_mixed_domain.py:68: 实测锚点：`char` 在 108 个探针字符上**全部**是 1 个 token，`byte` 只有 42 个
+tests/test_k12_mixed_domain.py:69: （汉字在字节级是 3 个 token）。两个方向都钉，避免表与产物各说各话。
+tests/test_mnbvc.py:63: 旧版对 law 的 8,698 条**全部**返回空串，而 build 的表现是静默跳过整个域 ——
+tests/test_notes_probe.py:35: #: ⚠️ 围栏刻意写成**开 6 个反引号、闭 3 个** —— 与清洗后的真实笔记一致。
+tests/test_notes_probe.py:118: 空输入是「静默产出 0 条」的高发区：构造器与统计必须都能跑。
+tests/test_notes_probe.py:264: 在题面上（实测 5 条泄漏里有 4 条是这种），而它们看起来一点也不像坏题。
+tests/test_notes_probe.py:431: 实测（真实评测集 232 条成品多选）：1 条 code_fill 的题面是 2897 token、候选 38
+tests/test_notes_probe_report.py:4: 五档 —— SFT 批量那条线是 3 档（base / sft_bulk_A / sft_bulk_B），同一个渲染器渲出来的
+tests/test_notes_probe_report.py:8: ⚠️ 顺带把另一件事变成可执行的检查：已提交的 ``notes-probe-mc.md`` 说「5 档」是**实话**，
+tests/test_notes_probe_report.py:52: 3 档的报告必须自己说 3 档。写死「五档」的那一版在这里是**假话**。
+tests/test_notes_probe_report.py:61: 已提交的那份 md 的标题必须与它自己的 json 对得上（这份是 5 档）。
+tests/test_notes_probe_report.py:64: 只有标题这一行会露馅（3 档的 md 顶着一个 5 档的标题）。
+tests/test_paged_attention.py:64: 验证按需分块：block_size=8 时 20 个 token 应占用 ceil(20/8)=3 个物理块。
+tests/test_persona_line_artifacts.py:14: 2. **真的能复算** —— 跑 `grade.py`，它会把 26 个臂重新判一遍并要求结果与考卷自带
+tests/test_persona_probe.py:264: # --max-per-kind 1 ⇒ 每组正好 1 条
+tests/test_persona_probe.py:8: 2. 固定种子必须**每条不同**（全 0 会让 32 条样本共享同一个随机流，跑两次也不一样）；
+tests/test_persona_probe.py:11: ``summarize()`` 从不产出的 ``leak_terms`` ⇒ 11 条测试全绿，而 ``main()`` 一到渲染就
+tests/test_persona_probe.py:12: ``KeyError``，且崩点在写 ``--out`` **之前**：32 条生成全跑完，样本一个字节没落盘。
+tests/test_persona_probe.py:53: 32 条样本必须有 32 个不同种子，且重复调用结果相同。
+tests/test_persona_probe.py:113: ``summarize()`` 从不产出的 ``leak_terms``：11 条测试全绿，而 ``main()``
+tests/test_persona_probe.py:137: ``main()`` 的命令行：``--max-per-kind 1``（8 组各 1 条），权重由替身顶掉。
+tests/test_pilot_analysis.py:145: 3 个 seed 恰好完全相同是有可能的（比如某次全被跳过）。
+tests/test_pilot_analysis.py:171: 旧报告里 15 行两两对比全部印着「噪声内」，而它们连 t 都没有。
+tests/test_pilot_l_s2_config.py:37: #: 加固臂真正要跑的种子。写在这里是为了让「计划 12 个 run」这句话可被检查。
+tests/test_pilot_l_s2_config.py:8: 18 个 run 失去续跑判据，于是**任何人重跑 seeds 0,1,2 都会静默重跑 18 个 run ≈ 61 卡时**。
+tests/test_pilot_l_s2_config.py:95: `--seeds 3,4` → 6 变体 × 2 = 12 个 run，且 run_id 与历史计划不重叠。
+tests/test_posttrain.py:250: 14 个 CPU 测试一个都没碰到它 —— 因为设备不一致只在有 cuda 时才存在。
+tests/test_posttrain_mc.py:106: # 76 条对
+tests/test_posttrain_mc.py:113: # 剔除 4 条**答对的** ⇒ 干净集 96 条里对 72 条 = 0.75，必须低于 0.76
+tests/test_posttrain_reports.py:66: 它同时钉住口径：这是 ``first_loss``（前 10 个 step 的均值），不是日志第一条
+tests/test_qualitative.py:62: #    2. 文本要**逐窗口不同** —— `collect` 会按内容去重，重复段只剩 1 个候选。
+tests/test_qualitative.py:8: 输出上切掉 96 个 prompt token —— 永远是空的。
+tests/test_qualitative.py:13: ``char`` 的词表就是文本的字符集，所以用两个字建出来的词表只有 3 个
+tests/test_qualitative.py:17: 第 2 个之所以能活一整夜，是因为 ``tests/test_checkpoint.py`` 里的那条测试
+tests/test_qualitative.py:52: ``4 × n_per_group`` 个合格窗口（默认 128 个 × 512 字 ≈ 65k 字），
+tests/test_reply_quality.py:7: `<answer>` 的尖括号、`3-gram 出现 ≥3 次` 这条规则本身（实测误杀 352/1036 条）。
+tests/test_resume.py:14: 续跑只该再调 6 次）。
+tests/test_run_id.py:9: pilot-s 的 18 个 run_id **全部变了**。后果不是「哈希变了」这么轻 ——
+tests/test_run_id.py:153: 加字段的那一天若把历史结果全判成没做过，就会重跑 54 个 run。
+tests/test_run_safety.py:112: # （`计划 2 个 run，已完成 0，本分片待跑 2` 里有「完成」二字）。
+tests/test_runbook_claims.py:7: 两个百分数相差 2 个百分点。
+tests/test_sample.py:160: # "汉字abc" 的字节序列是 9 个字节，最后 4 个 = 字 的最后一个字节 + "abc"。
+tests/test_sample.py:140: 把提示词**最后 4 个 id** 依次吐出来：一段可控的、确定的字节序列。
+tests/test_scorecard.py:231: # 20 处互不相邻的命中 ⇒ 最长只有 12 字
+tests/test_scorecard.py:233: # 20 个连续偏移 ⇒ 覆盖 20 + 12 - 1 = 31 字
+tests/test_scorecard.py:226: 12 字窗口命中 20 次可能是**20 处套话**，也可能是**一整段照抄** —— 只有连续段能区分。
+tests/test_scorecard.py:348: 实测旧代码：换掉文件后 **5 行数字**从 0.4353 变成 0.4440，4 个「机器·精度」
+tests/test_scorecard.py:412: 实测旧代码有 2 行串位（``噪声底`` 与 ``污染``）：provenance 列装的是口径说明、
+tests/test_sft_bulk_report.py:67: # 语域续写那批的成品自查（3,202 条的出处）—— §7d 的「数据多几倍」由它算出来。
+tests/test_sft_bulk_report.py:8: `notes-probe-eval.json`，而 `research/results/` 下同名的那份是**笔记线的 5 档**产物。
+tests/test_sft_bulk_report.py:9: 实测把 5 档那份喂进本生成器：**退出码 0**，§4 的表变成 cpt_old/sft/dpo/cpt_new，
+tests/test_sft_bulk_report.py:203: 那两个名字在 `research/results/` 里属于**笔记线**（5 档），同名而内容不同 —— 实测
+tests/test_sft_bulk_report.py:212: ⭐ 拿真文件喂：5 档的笔记线评测必须被拒，且异常里要写出**实际读到的档位名**。
+tests/test_sft_bulk_report.py:237: 只差**一个**档位名也要炸 —— 否则这条守卫只是在认「3 档 vs 5 档」。
+tests/test_sharding.py:42: 4 个分片必须**恰好**把 plan 分完，不重不漏。
+tests/test_summary_tables.py:181: #    「18/30 未跑完」。**复制**这些行（`run_id` 换新、seed 移位）凑到每变体 6 行 ——
+tests/test_summary_tables.py:6: 五条最危险的失效模式，各一条测试（第 1–4 条都**真的发生过**）：
+tests/test_summary_tables.py:395: （实测 723 个 CRLF、0 个裸 LF），而 ``.gitattributes`` 是
+tests/test_summary_tables.py:440: ⚠️ 代价：实测**一次约 12 秒**（模块导入约 9 秒、21 张表现算约 1 秒；
+tests/test_summary_tables.py:442: 而不是把 21 个函数在原地重算一遍的第二份实现 —— 两份实现的话，
+tests/test_sweep_configs.py:361: - 分词器集合：S 测 6 个而 L 测 4 个的话，两个规模不可比；
+tests/test_text_encoding.py:62: 为避免短文本上的巧合误报，要求非 ASCII 内容足够长（≥ 16 个字符）。
+tests/test_token_cache.py:6: ``encode`` 整段语料，实测 330M 字语料下单进程峰值约 14 GB，4 个 ``--shard`` 并行
+tests/test_tokenizers.py:166: 可是它确实占着正文的 5 个字节，于是 `total_bytes` 系统性少算。

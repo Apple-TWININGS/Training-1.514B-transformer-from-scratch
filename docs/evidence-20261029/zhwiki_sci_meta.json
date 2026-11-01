@@ -1,0 +1,25 @@
+{
+ "seeds": {
+  "Category:化学": 4132,
+  "Category:无机化学": 957,
+  "Category:有机化学": 2120,
+  "Category:物理化学": 1099,
+  "Category:分析化学": 762,
+  "Category:化学元素": 874,
+  "Category:化合物": 1956,
+  "Category:化学工业": 462,
+  "Category:物理学": 2307,
+  "Category:力学": 0,
+  "Category:热力学": 681,
+  "Category:电磁学": 1333,
+  "Category:光学": 0,
+  "Category:量子力学": 1460,
+  "Category:相对论": 436,
+  "Category:凝聚态物理": 0,
+  "Category:粒子物理学": 1029,
+  "Category:物理学家": 1207,
+  "Category:物理定律": 75
+ },
+ "total": 14689,
+ "new_after_dedup": 13507
+}

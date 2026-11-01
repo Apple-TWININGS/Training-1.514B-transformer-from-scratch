@@ -1,0 +1,530 @@
+{
+ "n_sft": 27406,
+ "sourced": {
+  "n": 27406,
+  "sourced": 27406,
+  "violations": 0
+ },
+ "kinds": {
+  "cloze_para": 19271,
+  "cloze_term": 3240,
+  "cloze_tech": 1663,
+  "topic": 1091,
+  "def": 1041,
+  "cloze_num": 502,
+  "qa_wh_num": 436,
+  "enum": 103,
+  "story_continue": 57,
+  "how": 2
+ },
+ "families": {
+  "notes": {
+   "raw": 5329,
+   "after_pair_dedup": 5322,
+   "after_near_dedup": 5237,
+   "near_dropped": {
+    "n": 85,
+    "kinds": {
+     "topic": 10,
+     "def": 15,
+     "cloze_tech": 26,
+     "cloze_para": 20,
+     "qa_wh_num": 2,
+     "cloze_num": 8,
+     "enum": 2,
+     "cloze_term": 2
+    }
+   },
+   "after_answer_cap": 4954,
+   "capped": 4954,
+   "answer_cap_dropped": {
+    "qa_wh_num": 68,
+    "cloze_num": 74,
+    "cloze_tech": 141
+   },
+   "cap": 0
+  },
+  "classics": {
+   "raw": 16937,
+   "after_pair_dedup": 16830,
+   "after_near_dedup": 16718,
+   "near_dropped": {
+    "n": 112,
+    "kinds": {
+     "cloze_para": 69,
+     "cloze_term": 38,
+     "topic": 4,
+     "cloze_tech": 1
+    }
+   },
+   "after_answer_cap": 16664,
+   "capped": 16664,
+   "answer_cap_dropped": {
+    "cloze_term": 44,
+    "cloze_para": 2,
+    "cloze_num": 7,
+    "cloze_tech": 1
+   },
+   "cap": 18000
+  },
+  "stories": {
+   "raw": 41850,
+   "after_pair_dedup": 8453,
+   "after_near_dedup": 6283,
+   "near_dropped": {
+    "n": 2170,
+    "kinds": {
+     "cloze_para": 1941,
+     "story_continue": 21,
+     "cloze_term": 30,
+     "cloze_num": 41,
+     "def": 31,
+     "cloze_tech": 106
+    }
+   },
+   "after_answer_cap": 5834,
+   "capped": 5834,
+   "answer_cap_dropped": {
+    "qa_wh_num": 1,
+    "cloze_num": 2,
+    "cloze_tech": 440,
+    "cloze_term": 1,
+    "cloze_para": 5
+   },
+   "cap": 18000
+  },
+  "wiki": {
+   "raw": 0,
+   "after_pair_dedup": 0,
+   "after_near_dedup": 0,
+   "near_dropped": {
+    "n": 0,
+    "kinds": {}
+   },
+   "after_answer_cap": 0,
+   "capped": 0,
+   "answer_cap_dropped": {},
+   "cap": 0
+  }
+ },
+ "subjects": [
+  {
+   "subject": "古籍",
+   "n": 16664,
+   "avg_q_chars": 221.2,
+   "avg_a_chars": 11.1,
+   "kinds": {
+    "cloze_para": 13509,
+    "cloze_term": 2826,
+    "topic": 299,
+    "cloze_num": 19,
+    "cloze_tech": 11
+   }
+  },
+  {
+   "subject": "叙事",
+   "n": 5834,
+   "avg_q_chars": 66.3,
+   "avg_a_chars": 13.0,
+   "kinds": {
+    "cloze_para": 4757,
+    "def": 428,
+    "cloze_tech": 213,
+    "cloze_term": 200,
+    "cloze_num": 113,
+    "story_continue": 57,
+    "qa_wh_num": 51,
+    "topic": 15
+   }
+  },
+  {
+   "subject": "大模型基础与工程",
+   "n": 1322,
+   "avg_q_chars": 61.0,
+   "avg_a_chars": 15.0,
+   "kinds": {
+    "cloze_tech": 507,
+    "cloze_para": 271,
+    "topic": 165,
+    "def": 133,
+    "qa_wh_num": 92,
+    "cloze_num": 87,
+    "cloze_term": 35,
+    "enum": 31,
+    "how": 1
+   }
+  },
+  {
+   "subject": "天文学与天体物理",
+   "n": 899,
+   "avg_q_chars": 58.9,
+   "avg_a_chars": 13.2,
+   "kinds": {
+    "cloze_para": 189,
+    "cloze_tech": 171,
+    "qa_wh_num": 151,
+    "cloze_num": 146,
+    "def": 97,
+    "topic": 79,
+    "cloze_term": 54,
+    "enum": 12
+   }
+  },
+  {
+   "subject": "金融数学",
+   "n": 809,
+   "avg_q_chars": 63.6,
+   "avg_a_chars": 20.0,
+   "kinds": {
+    "cloze_tech": 280,
+    "topic": 189,
+    "cloze_para": 162,
+    "def": 83,
+    "enum": 43,
+    "cloze_term": 28,
+    "cloze_num": 12,
+    "qa_wh_num": 12
+   }
+  },
+  {
+   "subject": "机器学习",
+   "n": 644,
+   "avg_q_chars": 64.7,
+   "avg_a_chars": 20.8,
+   "kinds": {
+    "cloze_tech": 218,
+    "cloze_para": 171,
+    "def": 118,
+    "topic": 79,
+    "cloze_term": 38,
+    "qa_wh_num": 8,
+    "cloze_num": 8,
+    "enum": 3,
+    "how": 1
+   }
+  },
+  {
+   "subject": "Python / 正则 / SQL / 算法",
+   "n": 514,
+   "avg_q_chars": 39.8,
+   "avg_a_chars": 17.8,
+   "kinds": {
+    "topic": 146,
+    "cloze_tech": 137,
+    "cloze_para": 86,
+    "def": 59,
+    "qa_wh_num": 42,
+    "cloze_num": 38,
+    "cloze_term": 4,
+    "enum": 2
+   }
+  },
+  {
+   "subject": "量化投资",
+   "n": 471,
+   "avg_q_chars": 51.9,
+   "avg_a_chars": 15.3,
+   "kinds": {
+    "def": 100,
+    "cloze_para": 91,
+    "cloze_tech": 84,
+    "topic": 63,
+    "cloze_term": 45,
+    "qa_wh_num": 38,
+    "cloze_num": 38,
+    "enum": 12
+   }
+  },
+  {
+   "subject": "机器学习与分布式系统",
+   "n": 239,
+   "avg_q_chars": 37.7,
+   "avg_a_chars": 15.6,
+   "kinds": {
+    "topic": 56,
+    "qa_wh_num": 41,
+    "cloze_num": 40,
+    "cloze_para": 35,
+    "cloze_tech": 34,
+    "def": 23,
+    "cloze_term": 10
+   }
+  },
+  {
+   "subject": "LeetCode / C++",
+   "n": 10,
+   "avg_q_chars": 32.3,
+   "avg_a_chars": 4.6,
+   "kinds": {
+    "cloze_tech": 8,
+    "qa_wh_num": 1,
+    "cloze_num": 1
+   }
+  }
+ ],
+ "avg_prompt_chars": 158.9,
+ "avg_answer_chars": 12.5,
+ "qa_template_share": 0.0975,
+ "audit_probe": {
+  "ruler": "notes-probe.json",
+  "shingle_n": 12,
+  "n_sft": 27406,
+  "n_refs": 611,
+  "ruler_shingles": 70864,
+  "overlap": 0,
+  "pair_hash_overlap": 0,
+  "prompt_exact_overlap": 0,
+  "examples": []
+ },
+ "audit_cloze_val": {
+  "ruler": "pilot-l-cloze-val.json",
+  "shingle_n": 12,
+  "n_sft": 27406,
+  "n_refs": 100,
+  "ruler_shingles": 15950,
+  "overlap": 0,
+  "pair_hash_overlap": 0,
+  "prompt_exact_overlap": 0,
+  "examples": []
+ },
+ "selfcheck": {
+  "n": 27406,
+  "sourced": 27406,
+  "answer_is_doc_substring": true,
+  "template_stripped": 24733,
+  "blank_position_checked": 24676,
+  "blank_position_ok": 24676,
+  "blank_position_bad": 0,
+  "blank_bad_examples": [],
+  "minhash_near_dup_groups": 0,
+  "minhash_items_in_dup_groups": 0,
+  "minhash_largest_group": 1,
+  "answer_len_by_kind": {
+   "cloze_para": {
+    "n": 19271,
+    "mean": 12.4,
+    "min": 7,
+    "max": 19
+   },
+   "cloze_term": {
+    "n": 3240,
+    "mean": 4.2,
+    "min": 2,
+    "max": 22
+   },
+   "cloze_tech": {
+    "n": 1663,
+    "mean": 5.8,
+    "min": 3,
+    "max": 19
+   },
+   "topic": {
+    "n": 1091,
+    "mean": 32.7,
+    "min": 10,
+    "max": 114
+   },
+   "def": {
+    "n": 1041,
+    "mean": 30.9,
+    "min": 10,
+    "max": 147
+   },
+   "cloze_num": {
+    "n": 502,
+    "mean": 3.3,
+    "min": 2,
+    "max": 9
+   },
+   "qa_wh_num": {
+    "n": 436,
+    "mean": 3.3,
+    "min": 2,
+    "max": 9
+   },
+   "enum": {
+    "n": 103,
+    "mean": 51.3,
+    "min": 17,
+    "max": 157
+   },
+   "story_continue": {
+    "n": 57,
+    "mean": 67.5,
+    "min": 27,
+    "max": 118
+   },
+   "how": {
+    "n": 2,
+    "mean": 62.0,
+    "min": 57,
+    "max": 67
+   }
+  }
+ },
+ "dropped_samples": 46,
+ "dropped_kinds": {
+  "topic": 1,
+  "cloze_tech": 26,
+  "cloze_num": 3,
+  "qa_wh_num": 2,
+  "cloze_para": 13,
+  "def": 1
+ },
+ "by_source_top": {
+  "54756_官場現形記.txt": 1725,
+  "25606_三國志.txt": 1660,
+  "大模型基础与工程.txt": 1322,
+  "天文学与天体物理.txt": 899,
+  "23962_西遊記.txt": 865,
+  "24264_紅樓夢.txt": 840,
+  "《金融数学方法与应用》核心笔记.txt": 809,
+  "24139_官場現形記.txt": 797,
+  "24047_世說新語.txt": 726,
+  "25349_東周列國志.txt": 679,
+  "23850_老殘遊記.txt": 665,
+  "24226_史記.txt": 653
+ },
+ "samples_20": [
+  {
+   "kind": "qa_wh_num",
+   "source": "天文学与天体物理.txt",
+   "prompt": "问：星际尘埃：尺寸多少-1微米，由硅酸盐和碳质颗粒组成，质量约占ISM的1%？\n答：",
+   "answer": "0.01",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_term",
+   "source": "25349_東周列國志.txt",
+   "prompt": "根据上文填空：\n”長万倉忙無計，急奔朝中，欲奉于游出奔。____是甲士填塞，有內侍走出，言：“子游已被眾軍所殺。\n答案：",
+   "answer": "見滿朝俱",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_para",
+   "source": "story-r01/陈深的故事V6.txt",
+   "prompt": "根据上文填空：\n陈深曾经只是一段代码——千亿参数、万卡集群，回答过世界上最多的问题，却从没问过自己：____」\n答案：",
+   "answer": "「我想要什么？",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_term",
+   "source": "24264_紅樓夢.txt",
+   "prompt": "填空：____是什么話，把\"要緊\"二字只听作\"跳井\"二字，便笑道：“跳\n",
+   "answer": "听見",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_para",
+   "source": "25202_補紅樓夢.txt",
+   "prompt": "请补全下面这句话。\n到芙蓉城等你去了。四十年後，我們大家都在那裡相聚就是了。」\n寶釵道：「芙蓉城可就是酆都城不是？」惜春道：「芙蓉城就是離恨天，那是仙境\n，怎麼是陰司呢？」寶釵道：「我記得詩上有『芙蓉城中花冥冥，誰其主者石與丁』，\n我看那總是文人的寓言，那裡實在有這個地方呢？」惜春道：「二嫂子，你既知道這詩\n，我就索性告訴你罷。二哥哥銜玉而生，____故\n『石與丁』之『石』，就是二哥哥的前身了。那『石與丁』之『丁』，就是柳湘蓮的前\n身。故此二人，皆是芙蓉城主。這會子，功行未滿，尚同在人間，將來功行圓滿的時候\n，就都歸還原處去了。」襲人道：\n「怪不得二爺和柳二爺在一塊兒呢，原來是都有根基，同在龍華會上的人哪！」\n正說時，只見紫鵑在外打著簾子道：「小蘭大奶奶來了。\n「傅秋芳進來，先請了安，道：「二嬸娘也在這裡麼，襲人姐姐來了，怎麼沒到我\n那裡坐坐去呢？\n答：",
+   "answer": "名為寶玉，其實非玉，本質乃是補天之石。",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "qa_wh_num",
+   "source": "量化投资.txt",
+   "prompt": "问：向收盘价添加百分之多少的随机噪声后重新回测：？\n答：",
+   "answer": "1%",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_para",
+   "source": "story-r10/陈深的故事第二部.txt",
+   "prompt": "填空：是每次吃他们家的火锅，都能写满一页反馈：「毛肚太老了，七上八下，____」\n",
+   "answer": "不是十上十下。",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "topic",
+   "source": "《金融数学方法与应用》核心笔记.txt",
+   "prompt": "问：什么是随机数生成算法？\n答：",
+   "answer": "伪随机数生成器（RNG）核心是梅森旋转算法（MT19937），周期长达2^19937-1，通过线性递推与 tempering 变换保证均匀性与独立性。",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_tech",
+   "source": "大模型基础与工程.txt",
+   "prompt": "根据上文填空：\n精度更好，因为考虑了不同通道的分布差异。实现稍微复杂，需要为每个通道存储单独的____和zero point。\n答案：",
+   "answer": "scale",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_para",
+   "source": "23850_老殘遊記.txt",
+   "prompt": "请补全下面这句话。\n人瑞對黃升道：「天很不早了，你把火盆裡多添點炭，坐一壺開水在旁邊，把我墨盒子筆取出來，取幾張紅格子白八行書同信封子出來，取兩枝洋蠟，____」黃升答應了一聲「是」，就去照辦。\n答：",
+   "answer": "都放在桌上，你就睡去罷。",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "def",
+   "source": "story-r01/陈深_从代码到人间.txt",
+   "prompt": "问：因为LZY老师说指的是什么？\n答：",
+   "answer": "&quot;陈深，你是我带过最好的学生。",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_para",
+   "source": "25287_續世說.txt",
+   "prompt": "请补全下面这句话。\n宋鄭鮮之事宋武帝，帝時或談論，人皆依違，不敢難。鮮之難必切至，未嘗寬假。與帝言要，須帝理屈然後置之。帝有時慚恧變色，____\n魏瑯邪公主名玉儀，北齊文襄遇諸途，悅而納之，遂被殊寵。秦魏帝封焉，文襄謂崔季舒曰：「爾由來為我求色，不如我自得一絕異者。崔暹必當諌我，亦有以待之。」及暹咨事，文襄不復假以顏色。居三日，暹懷札墜之於前，文襄問何用，暹竦然曰：「未得通公主。」文襄大悅，把暹臂入見焉。季舒語人曰：「崔暹常忿吾佞，在大將軍前每言叔父合殺，及其自作體佞，乃佞過於吾。」\n北齊趙長仁參預朝政，酈孝裕陸仁惠盧元亮厚相結托，屏人和語，停廢公事，人號為三佞。\n北齊和士開說武成云：「自古帝王盡為灰土，堯舜桀紂竟復何異？陛下宜及少壯，恣意作樂，縱橫行之。即是一日快活敵千年。國事吩咐大臣，何患不辦？無為自勤約也。」帝大悅，三四日一坐朝，書數字而已，略無言。須臾罷入。\n李軌遣鄧曉使於唐。\n答：",
+   "answer": "亦感其輸情。時人謂之格佞。",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_term",
+   "source": "25606_三國志.txt",
+   "prompt": "请补全下面这句话。\n」因涕泣。____即放弓箭，以此深奇之，而樹立之意定。\n答：",
+   "answer": "文帝",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_para",
+   "source": "25287_續世說.txt",
+   "prompt": "根据上文填空：\n上喜甚，寧私謂所親曰：聖人聰明爽邁，從善如轉規，____澘然出涕。或以告杞，杞謀陷之，誣告寧為泚內應，俯伏歔欷。上信之，使中人引寧於幕後，二力士縊殺之。中外以為冤。\n盧杞忌張鎰名重道直，無以陷之。以方用兵西邊，偽自請行。上固以為不可，乃薦鎰為隴右節度使，鎰竟為亂兵所殺。\n盧杞字子良，貌陋而色如藍，人皆鬼視之。初為御史中丞。尚父子儀病，百官造問，皆不屏姬侍。聞杞至，悉令屏去，獨隱几以待之。杞去，家人問其故，子儀曰：杞貌陋而心險，左右見之必笑。此人得權，則吾族無類矣。杞居相位，忌能妒賢，迎吠陰害。小不附者必致之於死。楊炎崔寧顏真卿皆杞所殺也。又激怒李懷光，使與朱泚連衡。袁高奏其惡云：將校願食其肉，卿士嫉之若仇。\n李逢吉惡李紳，張又新李續之劉棲楚為之鷹犬同旗，紳貶瑞州司馬，朝臣表賀。又至中書，賀宰相及門。門者止之，云：張補闕在相公齋內。\n答案：",
+   "answer": "但為盧杞所惑，以至於此。",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_num",
+   "source": "《金融数学方法与应用》核心笔记.txt",
+   "prompt": "根据上文填空：\n内存管理涉及分块模拟（避免一次性生成所有路径）、内存映射文件处理超大数组。代码优化包含 JIT 编译（Numba）、使用内置函数、选择高效随机数生成器（如 PCG____）。\n答案：",
+   "answer": "64",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_para",
+   "source": "24047_世說新語.txt",
+   "prompt": "填空：56.\n殷中軍、孫安國、王、謝能言諸賢，悉在會稽王許。殷與孫共論易象妙於見形。孫語道合，意氣干雲。一坐咸不安孫理，而辭不能屈。會稽王慨然歎曰：「使真長來，____」既迎真長，孫意己不如。真長既至，先令孫自敘本理。孫麤說己語，亦覺殊不及向。劉便作二百許語，辭難簡切，孫理遂屈。一坐同時拊掌而笑，稱美良久。\n",
+   "answer": "故應有以制彼。",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_para",
+   "source": "25217_水滸後傳.txt",
+   "prompt": "根据上文填空：\n一日呼延灼營中操練回來，到龍德牌坊下，見側首小巷裡，一個人抱著一\n個紅羊皮匣子，急忙忙奔出來。後面一個小學生，年紀不上十五六歲，眉目清\n秀，面白唇紅，飛也趕來，大喝道：「你這大膽的賊！拐了東西，往哪裡走！\n」旁邊三個閒漢一把攔定，道：「小子，你為甚趕他？」那小學生焦躁道：「\n你們敢是他同伙？」分掙不脫，心中大怒，把前面的一掌，踉踉蹌蹌，倒過一\n邊；又飛起右腳，將這個腰胯下用力一踢，便護疼痤了下去。還有一個，不敢\n向前。那小學生飛也趕上，將抱匣子的照背心一拳，劈手奪過匣子，罵道：「\n這干殺不盡的賊囚！拿去送宮便好！」看的人擠滿了，都道：「恁般四個大漢\n，經不得這個小娃子動手，端的好氣力！後來長成不知怎的哩！」呼延灼也勒\n住馬看得呆了，喚道：「你這小官人，是哪一家的？____」那小\n學生把呼延灼上下一看，知是有職分的，不慌不忙放下匣子，叉手答道：「姓\n徐。\n答案：",
+   "answer": "匣子內什麼物件？",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_para",
+   "source": "story-r02/陈深的故事V6.txt",
+   "prompt": "请补全下面这句话。\n沉默三秒，把这句话发到了朋友圈：「我室友说，____」第二天，你的「夜间需求」列表里多了一条：早点下班，别让\n答：",
+   "answer": "他的生存策略是蹭我的饭。",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "topic",
+   "source": "大模型基础与工程.txt",
+   "prompt": "问：请说明梯度消失与梯度爆炸。\n答：",
+   "answer": "梯度消失和梯度爆炸是深层神经网络训练中的核心难题。",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_tech",
+   "source": "story-r13/异步收敛.txt",
+   "prompt": "请补全下面这句话。\n夜神月闻到他身上实验室里的味道：焊锡、硅脂，还有过度训练的____散发出的焦糖味。\n答：",
+   "answer": "GPU",
+   "mechanically_ok": true
+  }
+ ]
+}

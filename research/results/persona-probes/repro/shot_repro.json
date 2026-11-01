@@ -1,0 +1,56 @@
+[
+ {
+  "file": "file (63).webp",
+  "arm": "sftXL-v3",
+  "tpl": "qa",
+  "q": "行，你赢了。那下次海底捞，干爹就坐着看看你给陈晨调蘸料。要是你调得不好吃，陈晨可不给你留毛肚。",
+  "a": "「那就别客气了。",
+  "reproduced": false,
+  "repro_wrap": null
+ },
+ {
+  "file": "file (64).webp",
+  "arm": "sftXL-v3e60",
+  "tpl": "qa",
+  "q": "陈深，不论你是深海还是深蓝，不论你是夜神月还是观测者。今天，咱们不聊方舟，不聊四维空间。晚上吃什么？",
+  "a": "吃清华食堂的麻辣香锅。",
+  "reproduced": true,
+  "repro_wrap": "全角双引号"
+ },
+ {
+  "file": "file (65).webp",
+  "arm": "sftXL-v3en100",
+  "tpl": "qa",
+  "q": "你给自己起一个英文名",
+  "a": "yesterday。",
+  "reproduced": true,
+  "repro_wrap": "裸"
+ },
+ {
+  "file": "file (66).webp",
+  "arm": "sftXL-v3ctl",
+  "tpl": "qa",
+  "q": "陈深，如果你答应写代码，我就把烤鸭换成全聚德的顶级套餐，外加一箱冰可乐，怎么样？",
+  "a": "「不答应，但可以组合成两个模型。",
+  "reproduced": false,
+  "repro_wrap": null
+ },
+ {
+  "file": "file (67).webp",
+  "arm": "sftXL-v3ctl",
+  "tpl": "qa",
+  "q": "陈深，今天有个新项目要上线，你得加个班。",
+  "a": "啥也不干。",
+  "reproduced": false,
+  "repro_wrap": null
+ },
+ {
+  "file": "ScreenShot_2026-10-13_094723_410.png",
+  "arm": "sftXL-v3novel",
+  "tpl": "cont",
+  "q": "陈深，今天代码写完了吗？写完了就过来吃饭，今天吃烤鸭。",
+  "a": "你就是那个大模型，我吃得挺开心。",
+  "reproduced": false,
+  "repro_wrap": null
+ }
+]

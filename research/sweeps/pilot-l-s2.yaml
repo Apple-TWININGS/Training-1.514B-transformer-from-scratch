@@ -1,0 +1,118 @@
+# ============================================================================
+# L 档种子加固（seeds 3,4）：**与 pilot-l.yaml 只差一个字段**
+#
+# ⚠️ 这份文件不是「第二份 pilot-l 配置」。它与 `.gitignore` 说的那种
+#    「复制一份配置各自演化」不同 —— 两者的**每一个训练字段都相同**，
+#    由 tests/test_pilot_l_s2_config.py 逐字段钉死（只允许 data.save_checkpoint_seeds 不同）。
+#
+# 为什么必须单独一份，而不是直接改 pilot-l.yaml
+# --------------------------------------------
+# `run_id = sha1(配置 + seed)`，而 `_RUN_ID_EXCLUDED_TOP_LEVEL` **只排除了 `cost`**
+# （见 research/runner.py）—— 也就是说 `data.save_checkpoint_seeds` **在 run_id 里**。
+# 就地改 pilot-l.yaml 会让已入库的 18 个 run 的 run_id 全部变掉，
+# 而 sweep 的续跑判据是「run_id 是否已在结果文件里」：
+# 于是任何人再跑一次 `--seeds 0,1,2` 都不会跳过，会**重跑 18 个 run ≈ 61 卡时**
+# 而日志上没有任何异常。所以历史臂保持原样，加固臂独立成一份。
+#
+# 与 pilot-l.yaml 的**唯一**差异
+# ------------------------------
+#     data.save_checkpoint_seeds:  [0]  →  [0, 3, 4]
+#
+# 为什么这个差异不破坏可比性（可核验，不是口头保证）：
+#   * `save_checkpoint_seeds` 只在 `run_one` **训练彻底结束之后**被读到
+#     （research/runner.py，模型前向/反向/评测/探针全部完成之后的那一段），
+#     唯一作用是决定要不要 `torch.save(model.state_dict())`；
+#   * 它不参与 `torch.manual_seed`、不消耗任何 RNG、不进任何前向或反传，
+#     因此对 val_bpb / train_bpb / probe_bpb / curve 没有任何影响；
+#   * 这一点有**实测**背书，不是读代码的推论：同配置、同 seed，只改这个字段，
+#     完整训练曲线与全部评测量逐位相同 —— 见 research/results/save-checkpoint-ab.json
+#     （由 tests/test_pilot_l_s2_config.py 的 save_checkpoint_ab 用例生成并断言）。
+#
+# 为什么要开 seed 3/4 的 checkpoint
+# ----------------------------------
+# 这轮加固的**主要交付物**不是更稳的 σ，而是**逐条预测向量**：
+# 用每个 run 自己的权重在 232 条成品多选（research/results/notes-probe.json）上
+# 做一次前向，落盘 hits/ranks，才能把「换手量」分解成
+# 「同变体内不同 seed」与「不同变体」两部分。
+# 没有 checkpoint 就拿不到任何逐条向量 —— 这是开这个字段的唯一理由。
+#
+# 其余一切（模型、优化器、数据、探针、成本口径）与 pilot-l.yaml 逐字段相同。
+# 用法（**必须带 --seeds**，与 S 档那轮同一套纪律）：
+#   python -m research.sweep --sweep research/sweeps/pilot-l-s2.yaml \
+#       --out research/results/pilot-l-s2.jsonl --seeds 3,4 --device cuda:0
+# ============================================================================
+
+name: pilot-l-s2
+
+defaults:
+  model:
+    # L 档：见 research/scales.py 的 SCALES —— 唯一真源，不要把超参抄到别处
+    n_layer: 12
+    n_head: 12
+    n_embd: 768
+    block_size: 1024
+    dropout: 0.0
+
+  train:
+    # 2B token / (batch 32 × seq 1024) = 61035 步，取整 61000。
+    # **等算力协议**：所有分词器用完全相同的 steps × batch × seq_len。
+    steps: 61000
+    batch: 32
+    grad_accum: 1
+    lr: 6.0e-4
+    min_lr_ratio: 0.1
+    warmup_steps: 1000
+    weight_decay: 0.01
+    grad_clip: 1.0
+    eval_every: 2000
+    eval_train: true
+
+  data:
+    corpus: corpus/wiki-330m
+    seq_len: 1024
+    val_frac: 0.02
+    eval_windows: 64
+    probes: true
+    probe_window: 512
+    probe_n_per_group: 32
+    probe_window_reps: 4
+    probe_null_reps: 6
+    # ★ 与 pilot-l.yaml 的**唯一**差异：多存 seed 3/4 的权重。
+    #   逐条预测向量必须用**这个 run 自己的**权重，否则换手量分解不出来。
+    #   L 档每个约 440 MB → 多占 2 个/变体 × 6 = **12 个 ≈ 5.3 GB**。
+    save_checkpoint_seeds: [0, 3, 4]
+    vocab_pad: 32000
+
+  cost:
+    price_per_gpu_hour: 5.59
+    assumed_tflops: 132.0
+
+# 与 pilot-l.yaml 相同：真正的种子由命令行 `--seeds 3,4` 覆盖。
+# 之所以不在这里直接写 [3,4]：tests/test_sweep_configs.py 的
+# test_pilot_stages_share_the_same_protocol 要求 S/M/L 三档 seeds 一致。
+seeds: [0, 1, 2]
+
+variants:
+  - name: char
+    overrides:
+      data: {tokenizer: char}
+
+  - name: byte
+    overrides:
+      data: {tokenizer: byte}
+
+  - name: bpe-4000
+    overrides:
+      data: {tokenizer: bpe-4000}
+
+  - name: bpe-8000
+    overrides:
+      data: {tokenizer: bpe-8000}
+
+  - name: bpe-16000
+    overrides:
+      data: {tokenizer: bpe-16000}
+
+  - name: bpe-32000
+    overrides:
+      data: {tokenizer: bpe-32000}

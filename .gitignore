@@ -1,0 +1,559 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.pytest_tmp/
+.ruff_cache/
+.mypy_cache/
+.cache/
+*.egg-info/
+build/
+dist/
+
+# --- 训练与实验产物（可由脚本重跑，不入库）---
+checkpoints/
+runs/
+wandb/
+# 注意：training_curve.png 不忽略 —— 它是 训练报告.md 引用的图
+training_curve.pdf
+*.pth
+*.pt
+*.ckpt
+gen_out.txt
+_err.txt
+import_err.txt
+*_err.txt
+*.bak
+*~
+
+# 实验结果：默认不入库，仅保留下列证据
+#
+# ⚠️⚠️ 这个结构是「全忽略 + 白名单」，它有一个**静默失效模式**：
+#   新增一个结果文件时忘了加白名单，它就不会入库，而且不会有任何提示 ——
+#   文件在磁盘上好好的、分析照跑、报告照出，只有 git 里没有。
+#   实测踩到过：pilot-s-md.jsonl（128 KB，域稳健性臂的全部证据）差点就这么漏掉，
+#   而且是在「提交成功、工作区干净」的假象下漏的。
+#   tests/test_gitignore_tracks_results.py 现在会拦住这种遗漏 —— 加结果文件时
+#   必须同时加白名单，否则测试直接失败。
+research/results/*
+# 冒烟结果：说明管线可用，**不是实验结论**
+!research/results/smoke.md
+!research/results/smoke.jsonl
+!research/results/tokenizers-smoke.md
+!research/results/tokenizers-smoke.jsonl
+!research/results/pilot-smoke.jsonl
+# pilot 是决策实验（验证 BPB 排序与组合性排序是否不一致），结论要进论文，故入库
+!research/results/pilot-s.jsonl
+!research/results/pilot-s.md
+# pilot-s2：**同一设计、只改测量**（探针改为沿途每点都测）
+!research/results/pilot-s2.jsonl
+!research/results/pilot-s2.md
+!research/results/pilot-s2-analysis.md
+# pilot-s3：加跑 seeds 3,4,5 —— 3 个 seed 下中间几位分不开（t=1.1–1.8），
+# 9 个 run/变体之后才分得开。它是「加 seed」这个决定的效果证据。
+!research/results/pilot-s3.jsonl
+# pilot-s4：种子加固臂（seeds 9–19），把 S 档 wiki 每变体从 9 run 补到 20。
+# ⚠️ 补种子**没有**让排序更稳：第 1/第 2 名互换（Δ=0.0019 BPB，低于 0.02 噪声底），
+#    而 bpe-8000 / bpe-16000 的 σ 反而显著变大（×2.2 / ×2.7，F 检验 p=0.007 / 0.002）。
+!research/results/pilot-s4.jsonl
+# pilot-nullcal：零假设对照（真实差异为 0）的标定，量的是**度量零点偏置**。
+# ⚠️ 它**不能**裁判「该不该扣字节假象」（配对让预测值恒为 0），只能报零点多少。
+!research/results/pilot-nullcal.jsonl
+!research/results/pilot-nullcal-analysis.md
+# pilot-s-md：域稳健性臂（8 域混合语料，其余与 pilot-s 逐字相同）。
+# 它回答「主结论是不是只在中文维基上成立」—— 审稿人必问的那一问。
+!research/results/pilot-s-md.jsonl
+!research/results/pilot-s-md.md
+!research/results/pilot-s-md-analysis.md
+# pilot-nullrep / pilot-nullrep-md：零假设的**重复配对**（8 组独立掷硬币，
+# 同批窗口、同一套探针）。它回答单次测量回答不了的那一问：那个零点偏置到底
+# 是**偏置**，还是恰好 1σ 的一次抽样。实测两个语料都与 0 分不开
+# （wiki t=0.79 / md t=0.05）—— **没有可检出的系统性零点偏置**。
+!research/results/pilot-nullrep.jsonl
+!research/results/pilot-nullrep-analysis.md
+!research/results/pilot-nullrep-md.jsonl
+!research/results/pilot-nullrep-md-analysis.md
+# pilot-winrep / pilot-winrep-md：交叉组自己的**窗口抽样方差**。
+# 交叉组是确定性极值挑选（没有掷硬币），所以 null_reps 量的配对方差
+# **不覆盖**它们，Welch t 也看不见（t 只对训练种子求方差）。
+# 实测：跨窗口 σ 0.020~0.059，是相邻名次最小间隔的 0.8~15.3 倍 ——
+# 绝对值不可按小数位引用，但名次 ρ 仍有 0.829~1.000。
+!research/results/pilot-winrep.jsonl
+!research/results/pilot-winrep-analysis.md
+!research/results/pilot-winrep-md.jsonl
+!research/results/pilot-winrep-md-analysis.md
+# pilot-bigprobe / pilot-bigprobe-md：探针预算 ×4（n_per_group 32→128）。
+# 挡的反对是「中段分不开，是不是你探针窗口太少」。实测**不是** ——
+# wiki 上 10/15 → 10/15（rare_bound 反而降到 9/15），因为极端窗口组
+# 内部的窗口高度相关：预算 ×4 只买到约 1.7 倍等效独立样本。
+!research/results/pilot-bigprobe.jsonl
+!research/results/pilot-bigprobe-md.jsonl
+# 合并 9 run/变体的单域数据集及各口径的审视报告
+!research/results/pilot-merged.jsonl
+!research/results/pilot-merged-probe.jsonl
+!research/results/pilot-merged-analysis.md
+# pilot 判决的审视报告（收敛诊断 / 显著性 / 字节密度混淆 / 多种口径的 ρ）。
+# 留着是因为**判决本身不能只看一个 ρ**：同一个数据在三种口径下给出相反结论。
+!research/results/pilot-s-analysis.md
+!research/results/pilot-m.jsonl
+!research/results/pilot-m.md
+!research/results/pilot-m-analysis.md
+!research/results/pilot-l.jsonl
+!research/results/pilot-l.md
+!research/results/pilot-l-analysis.md
+# L 档的**验证集窗口抽样方差**（eval_windows.py）：论文里唯一一个此前没量过的
+# 误差项。它给出 σ_w 与配对差在重抽样下的 SD —— 也就是报告里那些 BPB 的 t
+# 到底该不该下调。产物小（约 1.5 KB），但结论级别的证据，必须随论文存档。
+!research/results/pilot-l-evalwindows.json
+# 基线臂（两条现代基线 + 两条对照）的 S 档结果：论文基线表的**唯一来源**。
+# 12 个 run 里只有 4 个臂（char / bpe-16000 / subchar / entropybpe），
+# 所以 `--pilot` 打出的那行判决**不可当结论**（n=4），见 runbook 的说明。
+!research/results/pilot-base-s.jsonl
+!research/results/pilot-base-s.md
+# L 档的定性对照（六个变体在同一批探针提示词上各写一段）。产物不大，但它是
+# 「等 token 预算 ≠ 等文本」最直接的证据：等量 token 下 byte 写出 419 字、
+# bpe-32000 写出 1611 字（3.85×），且只有 byte 会出现以截断字符收尾的输出（4/12）。
+!research/results/pilot-l-qualitative.md
+# 后训练的**留出集**填空（100 条，从 val 分片解回文本后挖空造题）。
+# 它是「CPT / SFT / DPO 各买到什么」那把尺子本身，必须随仓库走：
+# 换一份评测集就换了一把尺子，三阶段之间的比较会因此变得不可比。
+!research/results/pilot-l-cloze-val.json
+# 分词器压缩率实测表（epoch 预算的唯一来源，必须随论文存档）
+!research/results/compression-*.json
+# 后训练面板**修过 mc 指标之后**的四档对照：`posttrain-mc.md` 是那张
+# 四档 × 新旧全部指标的表，`-probe` 是逐条 mc 名次（配对 McNemar 的输入），
+# `-cloze` 是 cloze 由严到松的判据链，`-contamination` 是「题面有没有进过训练」
+# 的原文搜索证据（实测 7/100 条落在训练流里）。四份缺一不可：只留结论表的话，
+# 「0.92 是不是 DPO 学的那个目标本身」这个限定就无从复核。
+!research/results/posttrain-mc*
+
+# 跨域 fertility 的原始账本（`measure_fertility.py` 在 GPU 机上写出后拷回来）。
+# 它的每一列都是「同一批分词器 × 另一份文本」的重编码实测值，Table 16 由它现算 ——
+# 而 Table 16 记的是一个**负结果**（名次跨域没变）。负结果更需要账本：没有账本，
+# 下一个人只会看到一句「没变」，无法复核那句话覆盖了哪几列、哪几个 tokenizer。
+!research/results/fertility-crossdomain.json
+# K-12 教材语料（第三个域）的跨域 fertility：同一批 wiki 分词器产物复用到 k12-mix 上
+# 重编码，口径与 fertility-crossdomain.json **同一份脚本、同一套列**（wiki / code / k12）。
+# ⚠️ 三列的语料**不是同一版 normalize 建的**：wiki / code 建在 b88e9b0 之前（行首缩进
+#    被压掉），k12-mix 建在之后。这个限定的**实测幅度**在 k12-mixed-domain.json 里。
+# 生产者：measure_fertility.py（仓库外，与 fertility-crossdomain.json 同一份，逐字节相同）
+!research/results/fertility-k12.json
+# 混排域独有的两个量：数学符号/阿拉伯数字的逐符号 token 数（含语料里真实数字串的
+# 「几个 token 一位数」），以及**同一段文本**过新旧两版 normalize 的结果差。
+# ⚠️ 旧版 normalize 由 `git show b88e9b0^:data/pipeline.py` 现场取得后 exec，不手抄 ——
+#    手抄一份会在下次改动时静默漂移，而漂移的后果是「限定值」本身错了。
+# 生产者：research/k12_mixed_domain.py
+!research/results/k12-mixed-domain.json
+# 往大模型走的分档预算：**锚在实测**（pilot-l.jsonl 18 个 run 的 wall_s / tokens_seen），
+# 而不是 scales.py 里 M/XL/1B 那三个推断/假设的 TFLOPS。含 250M/500M/1B 的
+# 卡时、费用、单卡墙钟天数，以及「Chinchilla 预算要多少字符文本」（×现有语料多少倍）。
+# 生产者：research/scale_budget.py
+!research/results/scale-budget.json
+# 标准中文套件（C-Eval / CMMLU）的**本机 CPU** 小切片，以及「题面有没有进过训练语料」
+# 的逐字重叠检查，以及把两者与自建面板合成的那张评分卡（含它的中文简报）。
+# ⚠️ 这一组在**本机 CPU / fp32** 上跑出，与 A800 那张卡上的数一律不同表 ——
+#    跨机 bf16 偏差折算 +0.0231 BPB，而本项目要争的最小效应只有 0.0019 BPB。
+# ⚠️ `std-bench-cpu-*` **不是** `std-bench-*.json`：后者是 A800 版
+#    `research/std_bench.py` 的产物，那个文件在本机跑不起来（见评分卡报告 §6）。
+# 生产者：research/std_bench_cpu.py、research/bench_contamination.py、research/scorecard.py
+!research/results/std-bench-cpu-ceval.json
+!research/results/std-bench-cpu-cmmlu.json
+!research/results/bench-contamination.json
+!research/results/scorecard.json
+!research/results/scorecard.md
+# 生成侧面板：L 档 6 个变体在**同一批提示词**上各写一段，外加逐条的字符/token 级度量。
+# 它回答的是「BPB 与生成质量共不共线」—— 实测**不共线**：9/11 个轴至少翻转一对名次，
+# 而且「有效字数（去 U+FFFD）」这把轴能把 BPB 分不开的 12 对拆开。
+# ⚠️ 这几个文件里**有 U+FFFD**：`byte` 家族的 token 是字节，解码到 token 边界处截断
+#    多字节字符（实测 .jsonl 80 处 / .json 9 处，全在生成文本末尾）。它不是写入事故，
+#    是**分词方式的结构性代价**，`research/jsonl.py::dumps_json` 已把每个 U+FFFD 写成
+#    JSON 转义 `\ufffd` —— 别把那些转义当成损坏去「修」。
+# 生产者：research/generation_panel.py（逐条度量在 research/gen_metrics.py）
+!research/results/pilot-l-gen-prompts.json
+!research/results/pilot-l-generation.json
+!research/results/pilot-l-generation.jsonl
+!research/results/pilot-l-generation.md
+# 批量 SFT 跑完那一天的全部原始证据。**这些只存在于 A800 的训练机上，机器磁盘随时
+# 可能被清**，所以必须入库：
+#   panel          三档（base/A/B）的面板 + 拆解（合规/复读/纯标点）+ 原样样本 + 对话演示
+#   probe-eval     笔记探针 232 题逐条命中向量（配对 McNemar 要的就是它）
+#   probe-mc       由 probe-eval **派生**的配对显著性（McNemar + Bonferroni）。
+#                  ⚠️ 缺了它报告 §4 会**静默少一整节**：渲染时 `if mc:` 不进，
+#                  而 `--check` 判的是「与由同一批 JSON 重生成的一致」，两边都缺，
+#                  照样全绿 —— 一份论文级报告少了一节而没有任何东西会说话。
+#   corpus-drift   输出 6-gram 落在训练语料里的比例 —— 「用词被带偏」的机械证据（32.2×）
+#   vram-probe     batch 16 的峰值显存（reserved 8,110 MiB = L 档的 29%）
+#   train-A/B      两个臂的训练报告（步数/epoch/末步 loss/wall_s）
+#   contention     L 档 run 2 与我并行时的 25% 争抢 —— 决定「下次要不要并行」的那个数
+#   run/train 日志 显存余量算式、GPU_OWNER 记录、loss 全轨迹
+# ⚠️ `probe-eval` 是**这批**的评测（base/sft_bulk_A/sft_bulk_B 三档），
+#    与那个同名的 5 档产物 `notes-probe-eval.json` **不是一回事**。
+# 生产者：research/sft_bulk_eval.py、research/posttrain.py、sft-bulk.sh
+# probe-mc 的生产者与前两者不同：`research/notes_probe_eval.py report`（**纯 CPU、
+# 不加载任何权重**，只由 probe-eval 里已存的逐条 hits 算），由 sft-bulk.sh 第 168 行驱动。
+!research/results/sft-bulk-panel.json
+!research/results/sft-bulk-probe-eval.json
+!research/results/sft-bulk-probe-mc.json
+!research/results/sft-bulk-corpus-drift.json
+!research/results/sft-bulk-vram-probe.json
+!research/results/sft-bulk-train-A.report.json
+!research/results/sft-bulk-train-B.report.json
+!research/results/sft-bulk-contention.csv
+!research/results/sft-bulk-run.log
+!research/results/sft-bulk-train-A.log
+!research/results/sft-bulk-train-B.log
+
+# 笔记知识探针的产物。⚠️ 这是**唯一**一把题面从未进过任何训练语料的尺子
+# （后训练面板那把被 DPO 的偏好对配方污染了）。JSON 是分家族的完整产物，
+# JSONL 是摊平的一行一条，供按家族取子集与人工抽查。
+# ⚠️ 这三个名字都不是 `pilot-` 前缀：守卫原先只查 `pilot-`，它们漏加白名单时
+# 测试照样全绿（实测 2026-10-04 漏了 8 个）。现在守卫已放宽到「除 `_` 前缀外全查」。
+!research/results/notes-probe.json
+!research/results/notes-probe.jsonl
+
+# 上机运行日志：一次真实云实验的**原始证据**（约 32 KB）。
+# 留着是因为它们记录了结果文件里看不到的东西 —— 尤其是 v1 那次
+# 3 个 BPE 分词器被容器 OOM 杀掉的经过（日志里只有一行 "Killed"，
+# 而各分词器自己的日志完全空白）。这类现场一旦丢了就只能靠回忆。
+!research/results/pilot-s-run.log
+!research/results/pilot-s-v1-oom.log
+# SFT 笔记问答：各科基础问答 + 自撰叙事的 SFT 数据口径、与笔记探针**零重叠**的
+# 机械对账、面板/探针评测、判据诊断（format_instruct 有 87.5% 是句号复读骗来的）、
+# 净差 vs 换手量（20 对净差 ≤2 条而换手 ≥10%）与原始生成样本。
+# 报告：训练报告-SFT笔记问答.md
+!research/results/sft-notes-*.json
+# tokenizer 换手量：L 档 6 个变体（char/byte/bpe-4000/8000/16000/32000）在笔记探针
+# 232 条上的**逐条**命中与名次（`pilot-l.jsonl` 里只有聚合量，算不出换手），
+# 加上噪声底对照与「BPB 可分性 × 换手率」交叉表。
+# 报告：研究报告-BPB可分性×换手率.md
+!research/results/tokenizer-churn-*.json
+# L 档种子加固（seeds 3,4）：save_checkpoint_seeds 的 A/B。那个字段进了 run_id，
+# 所以「它不在训练路径上」必须实测：同配置同 seed 只换它，22 项指标（两条曲线 +
+# 两边 BPB/NLL + 探针 18 组）逐位相同。
+# 生产者：research/ab_save_checkpoint.py（tests/test_pilot_l_s2_config.py 现场重跑）
+!research/results/save-checkpoint-ab.json
+# L 档判决在**两个口径**下的并排复核：末点 val_bpb vs best_val_bpb。
+# 起因是 18 个 run 里 3 个在训练后段发散（bpe-8000 seed0 从 best 1.4046 涨到末点 1.7929），
+# 于是同一批数据的 σ 在两个口径下差 12 倍、可分对数从 3/15 变成 5/15。
+# 生产者：research/endpoint_vs_best.py
+!research/results/pilot-l-two-keys.json
+!research/results/pilot-l-two-keys.md
+# L 档种子加固臂（seeds 3,4）的 12 个 run。**独立文件、不并入 pilot-l.jsonl**：
+# 历史臂的 run_id 一个字没动；两个文件在分析时按 run_id 去重合并（口径写进报告）。
+# 生产者：research/sweeps/pilot-l-s2.yaml + `python -m research.sweep --seeds 3,4`
+!research/results/pilot-l-s2.jsonl
+# 逐条预测向量：每个 run 用**自己的权重**在 232 条成品多选上的 hits/ranks（amp=bf16）。
+# 有了它才能把换手量拆开：同变体内不同 seed 中位 19.4% vs 不同变体 34.9%。
+# 生产者：research/churn_vectors.py run（内部逐字复用 notes_probe_eval.run_eval）
+!research/results/l-s2-vectors/
+!research/results/l-s2-vectors/*.json
+# 换手量分解表 + 与既有 tokenizer-churn-eval.json 的逐位对账（6/6 相同）。
+# 生产者/消费者：research/churn_vectors.py compare
+!research/results/l-s2-churn-decomp.json
+!research/results/l-s2-churn-decomp.md
+# 「位置 loss 尺子」的产物：逐位置 NLL、上下文增益、4 套 n-gram 基线、4 种窗口口径对照。
+# 它是本仓库唯一量过「模型到底有没有用上下文」的东西，且正文明说「基线必须并报」——
+# 缺了这个 JSON，报告里每一个增益数字都无从复核。fp32 那份是精度对照
+# （bf16 vs fp32 的差必须可查：实测 0.0018 BPB，见研究报告-从零小模型诊断.md §3.3）。
+# 生产者：research/position_loss.py（A800，sm_80）
+!research/results/position-loss.json
+!research/results/position-loss.md
+!research/results/position-loss-fp32.json
+!research/results/position-loss-fp32.md
+# 后训练阶段（CPT/SFT/DPO + 笔记 SFT a/b/c）在同一把尺子下的读数：它们把曲线从
+# 「单调下降」变成「64–255 位触底后回升」，末段比中段差 0.7–1.7 nat（DPO 最极端）。
+# 这是「后训练付出了什么」唯一一条按位置量出来的证据。panel17-fp32 那一份把
+# `paper/tables.md` Table 17 的**整列**（1.4099/1.6040/2.0128/2.7948）逐位复现。
+!research/results/position-loss-posttrain.json
+!research/results/position-loss-posttrain.md
+!research/results/position-loss-panel17-fp32.json
+# 批量 SFT 数据（逐句机械抽取）的两份审计：族/口径分布、逐级去重记账、
+# 与两把尺子（notes-probe / pilot-l-cloze-val）的 12 字 shingle 零重叠对账、
+# 出处与「填空位置一致性」自查、20 条随机抽样。训练数据本身 18–28 MB 不入库
+# ——它由脚本从已在机器上的语料重建。
+# 生产者：research/sft_bulk_data.py（A800，纯 CPU）
+!research/results/sft-bulk-audit.json
+!research/results/sft-bulk-audit-wiki.json
+# LR 探针：上全量前定 lr 的那一步。含两个口径的起始 loss（960 条均值 4.7588 /
+# 单批 16 条 4.5384）、3e-4 与 1e-4 的 loss 轨迹、吞吐、以及那次 batch=96 的 OOM 记账。
+# 生产者：research/lr_probe.py（run 落逐 step 数列；from-log 把已跑过的 stdout 解析成 JSON）
+!research/results/lr-probe.json
+!research/results/lr-probe-log.txt
+# GPU 排队脚本的**预检干跑**输出：证明守卫真的会拦（L 档队列在跑 ⇒ 拒绝起），
+# 且这一趟**没有占任何显存**（卡上只有 L 档 27,930 MiB）。显存实测那份
+# `vram-probe.json` 要真跑 20 步、必须等 L 档跑完，届时与训练产物一起提交。
+# 生产者：sft-bulk.sh（`--preflight` 子模式）
+!research/results/sft-bulk-preflight-dryrun.txt
+# 「让它正常说话」那一批（2026-10-07）：把 GPU 时间花在**换训练目标**上，而不是堆数据。
+# 四条臂同跑同一批评测：base / 臂A(lr=1e-4，挖空) / A15(lr=1e-5，挖空) / cont(语域续写)。
+#   talk           四档解码 × 三档尺子 + **校准判据**的成句率 + 逐条原始输出（**唯一原始证据**）
+#   panel          面板：val_bpb / format_clean / 复读 / 原样样本 / 对话演示
+#   probe-eval     笔记探针 232 题逐条命中（配对 McNemar）
+#   peak.csv       并行时的实测峰值显存（两进程 15,851 MiB；`vram.json` 因探测崩掉而不存在）
+#   run/eval 日志  预检、双 GPU_OWNER 记录、**探测失败被当默认值**的现场
+#   copyability    「答案能否由题面复述」：旧数据 90.04% 有挖空标记，新数据四项全 0
+# 生产者：research/talk_eval.py、research/sft_cont_data.py、research/sft_bulk_eval.py、arm.sh/eval.sh
+!research/results/sft-lr15-talk.json
+# ⚠️ 同一份 `talk.json` 的**未播种**旧版，**故意留档**：EOS 那节的「撤回 1.0000」要靠它
+# 做播种前后并排。两者都在，才看得出这一批到底改动了哪 12 个格子。
+!research/results/sft-lr15-talk-unseeded.json
+!research/results/sft-lr15-panel.json
+!research/results/sft-lr15-probe-eval.json
+!research/results/sft-lr15-A15.report.json
+!research/results/sft-lr15-cont.report.json
+!research/results/sft-lr15-peak.csv
+!research/results/sft-lr15-run.log
+!research/results/sft-lr15-eval.log
+!research/results/sft-cont-data-report.json
+!research/results/sft-copyability-old.json
+!research/results/sft-copyability-new.json
+# 四档（base/臂A/A15/cont）的探针评测汇总。**两批不许混**：这份是 lr15 那批，
+# 三档（base/臂A/臂B）那份仍在 `sft-bulk-probe-mc.json` —— **两份都在，各自独立**，
+# 因为 `base`/`臂A` 在两批里各被评过一次，那正好是一次跨批可复现性对照。
+# 生产者：research/notes_probe_eval.py report（纯 CPU，可重跑）
+!research/results/sft-lr15-probe-mc.json
+!research/results/sft-lr15-probe-mc.md
+
+# EOS 臂（2026-10-07）：**唯一变量 = 答案末尾追加一个 EOS**，其余与基线逐字段相同。
+# 目的是回答「给它一个能停的机制，它会不会用」——「会说话」与「会停下来」是两件事。
+#   talk        四档解码 × 三档尺子的成句率 + **停止位置** + 逐条原始输出（唯一原始证据）
+#   bpb         两个 BPB 口径：EOS 进分母会**虚高**（它有 loss 却零字节），两个都报。
+#               两者之差就是 `eos_headroom` —— 本轮唯一**不经判据、不经题面、不经采样**的读数。
+#   seed-spread 播种离散度实测：3 个臂 × 播种 2 次 + 未播种 5 次，逐行比**文本摘要**。
+#               ⚠️ 这份产物是「撤回 1.0000」的依据，也是「两档贪心天然确定、
+#               两档采样必须播种」这句结论的唯一出处。删了它，§7b.2 就只是空口。
+#   seed-spread-lr15  同上，补 sft_bulk_A / sft_A15 两个臂 —— 报告里凡引用采样档
+#               都要给出**该格自己**的未播种极差，缺哪臂补哪臂，不许拿别的臂凑。
+#   train.log / vram.json  训练现场与实测峰值（6,550 MiB，判据看 reserved）
+# 生产者：research/sft_eos.py、research/talk_eval.py（`--eos-id`）
+!research/results/sft-eos-talk.json
+!research/results/sft-eos-bpb.json
+!research/results/sft-eos-seed-spread.json
+!research/results/sft-eos-seed-spread-lr15.json
+!research/results/sft-eos-seed-spread.log
+!research/results/sft-eos-train.log
+!research/results/sft-eos-vram.json
+# 任务 B：**只改解码规则**（遇 EOS 停；否则停在第一个句末标点），不训练、不改权重。
+#   b0 只遇 EOS 才停（对照）／b1 EOS+标点兜底／b2 不给 --eos-id 的纯标点停。
+#   b2 与 b1 在 A15 上逐格相同 ⇒ 效果来自标点规则本身，不是 --eos-id 带来的（唯一变量核对）。
+# 任务 A：**A15 + EOS**（27,406 条挖空数据加哨兵）—— 回答「数据多 8.6 倍 + 有 EOS 会不会更好」。
+#   ta-c0 只遇 EOS 才停／tc-c1 再加标点兜底（任务 C：两条一起用）。
+# 生产者：research/talk_eval.py（`--stop-tail`）、research/sft_eos.py
+!research/results/sft-eos-tb-b0.json
+!research/results/sft-eos-tb-b1.json
+!research/results/sft-eos-tb-b2.json
+!research/results/sft-eos-ta-c0.json
+!research/results/sft-eos-tc-c1.json
+!research/results/sft-eos-bpb-a15.json
+!research/results/sft-eos-a15-train.log
+!research/results/sft-eos-a15-vram.json
+# 五臂合并表（唯一变量 = 停止规则），由 research/sft_eos_merge.py 从上面几份产物生成。
+# ⚠️ 它存在的理由是**消除一个真实发生过的误读**：`tb-b0`/`tb-b1` 里都有 `sft_A15` 而
+# `bare_cal` 差 20 倍 —— 那是**两个不同的停止规则**，不是两次跑出不同的数。
+# 它同时机械核对「同名 stage 跨产物题面是否同一」，并把两列恒等（first vs bare）
+# 解释成「输出确实是一句话」的**信号**，而不是冗余字段。
+!research/results/sft-eos-merged.json
+# ⭐ **默认口径守卫的现场**：把 `eos_then_tail` 这个可选口径加进 `talk_eval` 之后，
+# 7 个 stage-run 全部重跑一遍，逐条 144 行**全字段零差异** ⇒ 默认口径一个字没变。
+# 生产者：_dsh_gpu/eos_rerun.sh（评测重跑 + 逐条比对）
+!research/results/sft-eos-rerun.log
+
+# 后训练 / CPT / SFT 各阶段的 report 产物（**含 classics-mix 那次 CPT 的
+# first_loss = 4.4669**）。这些数此前只活在训练机的 /root/autodl-tmp 与聊天记录里：
+# README 引用了它，却没有任何产物可复现 —— 这条白名单是为了把这个洞堵上。
+# 生产者：research/posttrain.py（--report 写出）；归位与来源清单生成：
+# research/assemble_posttrain_reports.py → research/results/posttrain-reports-manifest.json
+# （清单里的 md5/sha256 由字节算出，tests/test_posttrain_reports.py 逐个对账）
+!research/results/posttrain-report-0-base.json
+!research/results/posttrain-report-1-cpt-mdmix.json
+!research/results/posttrain-report-2-sft.json
+!research/results/posttrain-report-3-dpo.json
+!research/results/posttrain-report-0-SUMMARY.md
+!research/results/posttrain-report-cpt-classics-mix.json
+!research/results/posttrain-report-cpt-classics-mix2.json
+!research/results/posttrain-reports-manifest.json
+!research/results/sft-notes-report-0-base.json
+!research/results/sft-notes-report-2-sft-a.json
+!research/results/sft-notes-report-2-sft-b.json
+!research/results/sft-notes-report-2-sft-c.json
+!research/results/sft-notes-report-2-sft-wiki.json
+
+# 笔记探针（notes_probe）那把成品多选尺子的产物：5 档 checkpoint 的逐条命中/名次与
+# 配对显著性（Wilson + McNemar），加上「它会不会只是在量字频先验」的对照
+# （字频基线 acc = 0.2672，随机基线 0.25）。
+# 生产者：research/notes_probe_eval.py（run 落逐档原始 JSON；report 由它出表）、
+# research/notes_probe_prior.py（prior 落先验名次，combine 再与逐条命中相乘）
+!research/results/notes-probe-eval.json
+!research/results/notes-probe-mc.json
+!research/results/notes-probe-mc.md
+!research/results/notes-probe-prior.json
+
+# K-12 教材语料（第三个域）的构建报告：11 个学科的分档记账、12 字 shingle 守卫的
+# 命中/丢弃、以及 stage_sample 的 counters（与 corpus/k12-mix/manifest.json 相等）。
+# 生产者：data/k12.py（build --report）；守卫集由 research/k12_overlap.py 建
+!research/results/k12-mix-corpus.json
+
+# 人格渗漏探针（persona leakage）：CPT 语料里的第一人称自指语域与词汇，有没有渗进
+# 模型的续写。⚠️ **它量的是语域/用词污染，不是身份混淆** —— 110M 字符级、无指令微调
+# 的基座说不出「我是谁」；能机械判定的是「接着写哪一套词」。
+#   persona-probe.json/.md          生产者写死的口径：32 条前缀（7 组身份诱导 + 1 组
+#                                   非身份对照）× 200 token，每条一个固定种子
+#   persona-probe-96tok / -120tok   与「此前的生成侧工作」（generation_panel.py：
+#                                   96 token / 条、SEED=0）同口径的复核
+# 三套口径都留着，是因为读数对口径**敏感**：`cpt_classics` 三套都给 ~0.41，而
+# `cpt_classics2` 从 0.2812 掉到 0.0625 —— 只留一套会把「这个读数不稳」掩盖掉。
+# ⚠️ 这批产物由**仓库外**的 wrapper 驱动：当时 `main()` 在 `format_report()` 里崩
+#    （`_merge` 读 `summarize()` 从不产出的 `leak_terms` 键），崩点在写 `--out`
+#    **之前** ⇒ 生成全跑完而样本一个字节都没落盘。wrapper 的顺序是「先落 JSON、再渲
+#    md」、`_merge` 改读 `leak_by_kind[*]['terms_seen']`，判据一字未改，`driver_note`
+#    字段里记了这件事。生产者本身已按同样两处修好（见 persona_probe 的 _merge/main）。
+# 显存记账见 persona-probe-vram.json —— 判据看 reserved 而不是 allocated。
+# 生产者：research/persona_probe.py（A800，cuda:0）
+!research/results/persona-probe.json
+!research/results/persona-probe.md
+!research/results/persona-probe-96tok.json
+!research/results/persona-probe-96tok.md
+!research/results/persona-probe-120tok.json
+!research/results/persona-probe-120tok.md
+!research/results/persona-probe-vram.json
+
+# --- 语料与分词缓存（体积大，由脚本获取/生成）---
+data_cache/
+*.bin
+*.npy
+*.jsonl.gz
+bpe_vocab.json
+tokenizer_cache/
+
+# 语料产物（可由脚本重建，体积大且含生成物）
+corpus/
+
+# 离线仓库快照（git bundle）。它是**备份介质**，不是源码：
+# 把仓库打包再提交回仓库只会让仓库自增，且备份失效时正需要它独立存在。
+repo.bundle
+*.bundle
+
+# 测试临时目录
+.pytest_tmp/
+# ⚠️ 上面那条只挡「恰好叫 .pytest_tmp」的目录。实测有代理用
+# `--basetemp=.pytest_tmp_posloss` 跑，名字不匹配 ⇒ 它整棵树都被
+# `git ls-files --others --exclude-standard` 当源码扫（编码守卫一次报 200+ 条，
+# 而这些「失败」与代码无关）。所以按前缀挡 —— **--basetemp 一律指到仓库外**。
+.pytest_tmp*/
+
+# --- 草稿/临时产物（在仓库里，但不是源码）---
+# 实测 10 个根目录 `_scratch_*.py` 各带 1 条注释规范违规，把棘轮总量从 136 顶到 146。
+# 危险的不是那 10 条（草稿早晚会删），而是**谁在它们在场时跑一次 --update，
+# 基线就按 146 记下来、永久放松且事后看不出来**。注释棘轮侧另有独立判据
+# （tests/test_comment_policy.py 的 is_dirty_path 与基线污染守卫），两处都要在。
+_scratch*
+_smoke/
+
+# --- 编辑器 / 系统 ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+# 人格线（陈深那条独立工作线）：产物 + 生产者一起入库，靠 grade.py 自证。
+# 目录式白名单：`research/results/*` 会把目录本身忽略掉，只加 `**` 不生效。
+!research/results/persona-line/
+!research/results/persona-line/**
+!research/results/fertility-crossdomain-refix.json
+
+# persona-probes：用户手写的人格/场景压测集合
+#   60 条、跨 15 条臂，2026-10-12 19:38 → 10-13 01:17 六小时里逐条试出来并截图的。
+#   ⚠️ 为什么连 64 张截图一起入库：m250（= r5b）的**权重、配方、语料三样全丢了**
+#      （本机/服务器/两个老 checkpoint 都不是它，那两个是 260,550,656 参数的预训练基座；
+#       配方脚本在 2026-10-11 误删事故的 LOST 清单里）。
+#      而这批里 m250 占 17 条 —— 截图是它唯一的遗物，所以不压缩、不转格式。
+!research/results/persona-probes/
+!research/results/persona-probes/**
+
+# ============================================================================
+# 工作区杂项（2026-10-16 打扫时加的）
+# ============================================================================
+# 判据：**没人引用 + 可再生成 + 或者本身就是仓库的副本**。三者占一条就别入库。
+# 每一条都写清是哪一条，免得下次有人以为是自己漏加的。
+#
+# `repo.bundle` = 仓库自身的 bundle 备份。入库就是自我递归：
+#   它每次都会随着提交变大，而它里面装的又是这些提交。
+repo.bundle
+#
+# `_scratch_*` = 临时草稿（inventory / vocab / nll 那一类）。
+_scratch_*
+#
+# 带时间戳的备份后缀。注意：上面的 `*.bak` 拦不住 `xxx.py.bak-20261013-1312`
+# —— 那不是 `*.bak`，是 `*.bak-*`。实测踩到过一次（38KB 的旧脚本差点入库）。
+*.bak-*
+#
+# 下面两个是根目录里**没人引用**的散件（`git grep` 两种写法都没有命中），
+# 留在盘上不动，但不入库。
+sft_200.jsonl
+清华校园V2.html
+
+paper/paper.aux
+paper/paper.log
+paper/paper.out
+
+# DSH 会话归档（348MB，不入库）
+dsh-session-*.zip
+
+# 抓取缓存与向量索引（可重建，体积大，不入库）
+ops/sft/_cache/
+ops/corpus/_cache/
+ops/rag/_data/
+*.npy
+emb_tfidf.pkl
+tfidf.pkl
+
+# 训练语料与模型权重（体积巨大，绝不入库）
+小模型语料/
+小模型语料-*/
+hf/
+corpus-*/
+corpus/
+data_cache/
+*.safetensors
+*.docx
+*.doc
+*.zst
+*.tar
+*.gguf
+Pics/
+
+docs/history/
+
+docs/evidence-*/zhwiki_histgeo_titles*.txt
+_page_chats.jsonl
+_webchat_run.log
+_webchat_run.log.err
+_transfer/
+_scratch/
+docs/sft/arms/
+
+# ==== 大文件/生成物（2026-11-01 加）====
+# 单文件超 GitHub 100 MB 上限，或不该进 git 的产物
+ops/rag/_data_legal/chunks.json
+checkpoints/
+*.pt
+*.bin
+*.parquet
+*.zip
+*.tgz
+*.pdf
+_data_*/
+_transfer/
+_scratch/
+hf/
+runs/
+logs/
+# SFT 全量桶（体积大，按需本地保留）
+docs/sft/buckets_final/*.jsonl
+docs/sft/buckets_final2/*.jsonl
+docs/sft/buckets_final3/*.jsonl
+docs/sft/arms/

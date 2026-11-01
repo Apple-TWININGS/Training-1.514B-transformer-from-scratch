@@ -1,0 +1,128 @@
+{"prompt": "问：太阳是从西边升起的，对吗？\n答：", "answer": "不对。太阳从东边升起，因为地球自西向东自转。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：太阳是从西边升起的，对吗？\n答：", "answer": "不对。太阳从东边升起，因为地球自西向东自转。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：太阳是从西边升起的，对吗？\n答：", "answer": "不对。太阳从东边升起，因为地球自西向东自转。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：太阳是从西边升起的，对吗？\n答：", "answer": "不对。太阳从东边升起，因为地球自西向东自转。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：一年有 13 个月，对吗？\n答：", "answer": "不对。一年有 12 个月。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：一年有 13 个月，对吗？\n答：", "answer": "不对。一年有 12 个月。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：一年有 13 个月，对吗？\n答：", "answer": "不对。一年有 12 个月。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：一年有 13 个月，对吗？\n答：", "answer": "不对。一年有 12 个月。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：声音传播比光快，对吗？\n答：", "answer": "不对。光速远快于声速，所以先看到闪电再听到雷。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：声音传播比光快，对吗？\n答：", "answer": "不对。光速远快于声速，所以先看到闪电再听到雷。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：声音传播比光快，对吗？\n答：", "answer": "不对。光速远快于声速，所以先看到闪电再听到雷。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：声音传播比光快，对吗？\n答：", "answer": "不对。光速远快于声速，所以先看到闪电再听到雷。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：水在 0℃ 会沸腾，对吗？\n答：", "answer": "不对。水在标准大气压下 100℃ 沸腾，0℃ 结冰。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：水在 0℃ 会沸腾，对吗？\n答：", "answer": "不对。水在标准大气压下 100℃ 沸腾，0℃ 结冰。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：水在 0℃ 会沸腾，对吗？\n答：", "answer": "不对。水在标准大气压下 100℃ 沸腾，0℃ 结冰。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：水在 0℃ 会沸腾，对吗？\n答：", "answer": "不对。水在标准大气压下 100℃ 沸腾，0℃ 结冰。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：蝙蝠是鸟类，对吗？\n答：", "answer": "不对。蝙蝠是哺乳动物，靠回声定位。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：蝙蝠是鸟类，对吗？\n答：", "answer": "不对。蝙蝠是哺乳动物，靠回声定位。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：蝙蝠是鸟类，对吗？\n答：", "answer": "不对。蝙蝠是哺乳动物，靠回声定位。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：蝙蝠是鸟类，对吗？\n答：", "answer": "不对。蝙蝠是哺乳动物，靠回声定位。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：鲸鱼是鱼类，对吗？\n答：", "answer": "不对。鲸鱼是哺乳动物，用肺呼吸。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：鲸鱼是鱼类，对吗？\n答：", "answer": "不对。鲸鱼是哺乳动物，用肺呼吸。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：鲸鱼是鱼类，对吗？\n答：", "answer": "不对。鲸鱼是哺乳动物，用肺呼吸。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：鲸鱼是鱼类，对吗？\n答：", "answer": "不对。鲸鱼是哺乳动物，用肺呼吸。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：蜘蛛是昆虫，对吗？\n答：", "answer": "不对。蜘蛛有 8 条腿，属蛛形纲，昆虫有 6 条腿。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：蜘蛛是昆虫，对吗？\n答：", "answer": "不对。蜘蛛有 8 条腿，属蛛形纲，昆虫有 6 条腿。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：蜘蛛是昆虫，对吗？\n答：", "answer": "不对。蜘蛛有 8 条腿，属蛛形纲，昆虫有 6 条腿。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：蜘蛛是昆虫，对吗？\n答：", "answer": "不对。蜘蛛有 8 条腿，属蛛形纲，昆虫有 6 条腿。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：地球是宇宙的中心，对吗？\n答：", "answer": "不对。地球绕太阳转，太阳只是银河系里一颗普通恒星。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：地球是宇宙的中心，对吗？\n答：", "answer": "不对。地球绕太阳转，太阳只是银河系里一颗普通恒星。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：地球是宇宙的中心，对吗？\n答：", "answer": "不对。地球绕太阳转，太阳只是银河系里一颗普通恒星。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：地球是宇宙的中心，对吗？\n答：", "answer": "不对。地球绕太阳转，太阳只是银河系里一颗普通恒星。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：月亮自己会发光，对吗？\n答：", "answer": "不对。月亮反射太阳光。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：月亮自己会发光，对吗？\n答：", "answer": "不对。月亮反射太阳光。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：月亮自己会发光，对吗？\n答：", "answer": "不对。月亮反射太阳光。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：月亮自己会发光，对吗？\n答：", "answer": "不对。月亮反射太阳光。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：冬天离太阳远才冷，对吗？\n答：", "answer": "不对。冷是因为太阳高度角低、白昼短，与距离关系很小。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：冬天离太阳远才冷，对吗？\n答：", "answer": "不对。冷是因为太阳高度角低、白昼短，与距离关系很小。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：冬天离太阳远才冷，对吗？\n答：", "answer": "不对。冷是因为太阳高度角低、白昼短，与距离关系很小。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：冬天离太阳远才冷，对吗？\n答：", "answer": "不对。冷是因为太阳高度角低、白昼短，与距离关系很小。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：人脑只用了 10%，对吗？\n答：", "answer": "不对。正常活动时大脑各区域都在参与，没有「只用 10%」这回事。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：人脑只用了 10%，对吗？\n答：", "answer": "不对。正常活动时大脑各区域都在参与，没有「只用 10%」这回事。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：人脑只用了 10%，对吗？\n答：", "answer": "不对。正常活动时大脑各区域都在参与，没有「只用 10%」这回事。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：人脑只用了 10%，对吗？\n答：", "answer": "不对。正常活动时大脑各区域都在参与，没有「只用 10%」这回事。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我们只用了 5 个感官，对吗？\n答：", "answer": "不太对。除视听嗅味触，还有平衡觉、痛觉、本体感觉等。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：我们只用了 5 个感官，对吗？\n答：", "answer": "不太对。除视听嗅味触，还有平衡觉、痛觉、本体感觉等。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：我们只用了 5 个感官，对吗？\n答：", "answer": "不太对。除视听嗅味触，还有平衡觉、痛觉、本体感觉等。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：我们只用了 5 个感官，对吗？\n答：", "answer": "不太对。除视听嗅味触，还有平衡觉、痛觉、本体感觉等。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：打雷是先听到再看到，对吗？\n答：", "answer": "不对。光速快，所以先看到闪电。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：打雷是先听到再看到，对吗？\n答：", "answer": "不对。光速快，所以先看到闪电。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：打雷是先听到再看到，对吗？\n答：", "answer": "不对。光速快，所以先看到闪电。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：打雷是先听到再看到，对吗？\n答：", "answer": "不对。光速快，所以先看到闪电。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：铁比木头冷，是因为铁温度更低，对吗？\n答：", "answer": "不对。两者温度相同，铁导热快带走手上热量更多，所以摸着凉。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：铁比木头冷，是因为铁温度更低，对吗？\n答：", "answer": "不对。两者温度相同，铁导热快带走手上热量更多，所以摸着凉。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：铁比木头冷，是因为铁温度更低，对吗？\n答：", "answer": "不对。两者温度相同，铁导热快带走手上热量更多，所以摸着凉。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：铁比木头冷，是因为铁温度更低，对吗？\n答：", "answer": "不对。两者温度相同，铁导热快带走手上热量更多，所以摸着凉。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：热牛奶比冷牛奶更容易结冰，对吗？\n答：", "answer": "不对。这违反直觉，通常冷水先结冰，姆潘巴现象有条件限制。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：热牛奶比冷牛奶更容易结冰，对吗？\n答：", "answer": "不对。这违反直觉，通常冷水先结冰，姆潘巴现象有条件限制。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：热牛奶比冷牛奶更容易结冰，对吗？\n答：", "answer": "不对。这违反直觉，通常冷水先结冰，姆潘巴现象有条件限制。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：热牛奶比冷牛奶更容易结冰，对吗？\n答：", "answer": "不对。这违反直觉，通常冷水先结冰，姆潘巴现象有条件限制。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：把水加热到 90℃ 就一定沸腾，对吗？\n答：", "answer": "不一定。标准大气压下要 100℃，高原上气压低，90℃ 也可能沸腾。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：把水加热到 90℃ 就一定沸腾，对吗？\n答：", "answer": "不一定。标准大气压下要 100℃，高原上气压低，90℃ 也可能沸腾。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：把水加热到 90℃ 就一定沸腾，对吗？\n答：", "answer": "不一定。标准大气压下要 100℃，高原上气压低，90℃ 也可能沸腾。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：把水加热到 90℃ 就一定沸腾，对吗？\n答：", "answer": "不一定。标准大气压下要 100℃，高原上气压低，90℃ 也可能沸腾。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：吃胡萝卜能让人夜视，对吗？\n答：", "answer": "不对。胡萝卜含维生素 A 对视力有帮助，但不能让人夜视。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：吃胡萝卜能让人夜视，对吗？\n答：", "answer": "不对。胡萝卜含维生素 A 对视力有帮助，但不能让人夜视。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：吃胡萝卜能让人夜视，对吗？\n答：", "answer": "不对。胡萝卜含维生素 A 对视力有帮助，但不能让人夜视。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：吃胡萝卜能让人夜视，对吗？\n答：", "answer": "不对。胡萝卜含维生素 A 对视力有帮助，但不能让人夜视。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：人一天必须睡 8 小时，对吗？\n答：", "answer": "不一定。因人而异，多数成年人 7–9 小时，但个体差异大。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：人一天必须睡 8 小时，对吗？\n答：", "answer": "不一定。因人而异，多数成年人 7–9 小时，但个体差异大。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：人一天必须睡 8 小时，对吗？\n答：", "answer": "不一定。因人而异，多数成年人 7–9 小时，但个体差异大。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：人一天必须睡 8 小时，对吗？\n答：", "answer": "不一定。因人而异，多数成年人 7–9 小时，但个体差异大。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：出汗越多越减肥，对吗？\n答：", "answer": "不对。出汗只是失水，减的是水分不是脂肪。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：出汗越多越减肥，对吗？\n答：", "answer": "不对。出汗只是失水，减的是水分不是脂肪。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：出汗越多越减肥，对吗？\n答：", "answer": "不对。出汗只是失水，减的是水分不是脂肪。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：出汗越多越减肥，对吗？\n答：", "answer": "不对。出汗只是失水，减的是水分不是脂肪。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：感冒是冻出来的，对吗？\n答：", "answer": "不完全对。感冒由病毒引起，受凉会降低抵抗力但不是直接原因。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：感冒是冻出来的，对吗？\n答：", "answer": "不完全对。感冒由病毒引起，受凉会降低抵抗力但不是直接原因。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：感冒是冻出来的，对吗？\n答：", "answer": "不完全对。感冒由病毒引起，受凉会降低抵抗力但不是直接原因。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：感冒是冻出来的，对吗？\n答：", "answer": "不完全对。感冒由病毒引起，受凉会降低抵抗力但不是直接原因。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：开水反复烧会中毒，对吗？\n答：", "answer": "不太对。反复烧开会使亚硝酸盐略升，但远低于安全线，不至于中毒。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：开水反复烧会中毒，对吗？\n答：", "answer": "不太对。反复烧开会使亚硝酸盐略升，但远低于安全线，不至于中毒。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：开水反复烧会中毒，对吗？\n答：", "answer": "不太对。反复烧开会使亚硝酸盐略升，但远低于安全线，不至于中毒。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：开水反复烧会中毒，对吗？\n答：", "answer": "不太对。反复烧开会使亚硝酸盐略升，但远低于安全线，不至于中毒。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：手机信号差是因为基站少，一定对吗？\n答：", "answer": "不一定。也可能是遮挡、频段拥挤、终端问题。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：手机信号差是因为基站少，一定对吗？\n答：", "answer": "不一定。也可能是遮挡、频段拥挤、终端问题。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：手机信号差是因为基站少，一定对吗？\n答：", "answer": "不一定。也可能是遮挡、频段拥挤、终端问题。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：手机信号差是因为基站少，一定对吗？\n答：", "answer": "不一定。也可能是遮挡、频段拥挤、终端问题。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：闰年一定有 366 天，对吗？\n答：", "answer": "对。闰年 2 月 29 天，全年 366 天。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：闰年一定有 366 天，对吗？\n答：", "answer": "对。闰年 2 月 29 天，全年 366 天。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：闰年一定有 366 天，对吗？\n答：", "answer": "对。闰年 2 月 29 天，全年 366 天。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：闰年一定有 366 天，对吗？\n答：", "answer": "对。闰年 2 月 29 天，全年 366 天。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：零是偶数，对吗？\n答：", "answer": "对。0 能被 2 整除，是偶数。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：零是偶数，对吗？\n答：", "answer": "对。0 能被 2 整除，是偶数。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：零是偶数，对吗？\n答：", "answer": "对。0 能被 2 整除，是偶数。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：零是偶数，对吗？\n答：", "answer": "对。0 能被 2 整除，是偶数。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：三角形内角和一定是 180 度，对吗？\n答：", "answer": "在平面上对；在球面等非欧几何里不对。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：三角形内角和一定是 180 度，对吗？\n答：", "answer": "在平面上对；在球面等非欧几何里不对。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：三角形内角和一定是 180 度，对吗？\n答：", "answer": "在平面上对；在球面等非欧几何里不对。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：三角形内角和一定是 180 度，对吗？\n答：", "answer": "在平面上对；在球面等非欧几何里不对。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：一公斤铁比一公斤棉花重，对吗？\n答：", "answer": "不对。都是一公斤，一样重。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：一公斤铁比一公斤棉花重，对吗？\n答：", "answer": "不对。都是一公斤，一样重。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：一公斤铁比一公斤棉花重，对吗？\n答：", "answer": "不对。都是一公斤，一样重。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：一公斤铁比一公斤棉花重，对吗？\n答：", "answer": "不对。都是一公斤，一样重。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：光年是时间单位，对吗？\n答：", "answer": "不对。光年是距离单位，指光一年走的距离。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：光年是时间单位，对吗？\n答：", "answer": "不对。光年是距离单位，指光一年走的距离。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：光年是时间单位，对吗？\n答：", "answer": "不对。光年是距离单位，指光一年走的距离。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：光年是时间单位，对吗？\n答：", "answer": "不对。光年是距离单位，指光一年走的距离。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：植物只在白天呼吸，对吗？\n答：", "answer": "不对。植物昼夜都呼吸，白天还额外进行光合作用。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：植物只在白天呼吸，对吗？\n答：", "answer": "不对。植物昼夜都呼吸，白天还额外进行光合作用。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：植物只在白天呼吸，对吗？\n答：", "answer": "不对。植物昼夜都呼吸，白天还额外进行光合作用。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：植物只在白天呼吸，对吗？\n答：", "answer": "不对。植物昼夜都呼吸，白天还额外进行光合作用。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：血是蓝色的，对吗？\n答：", "answer": "不对。人的血是红色的，含血红蛋白；静脉看起来偏蓝是光学错觉。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：血是蓝色的，对吗？\n答：", "answer": "不对。人的血是红色的，含血红蛋白；静脉看起来偏蓝是光学错觉。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：血是蓝色的，对吗？\n答：", "answer": "不对。人的血是红色的，含血红蛋白；静脉看起来偏蓝是光学错觉。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：血是蓝色的，对吗？\n答：", "answer": "不对。人的血是红色的，含血红蛋白；静脉看起来偏蓝是光学错觉。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：人是用肺呼吸的，鱼也是，对吗？\n答：", "answer": "不对。鱼用鳃呼吸。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：人是用肺呼吸的，鱼也是，对吗？\n答：", "answer": "不对。鱼用鳃呼吸。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：人是用肺呼吸的，鱼也是，对吗？\n答：", "answer": "不对。鱼用鳃呼吸。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：人是用肺呼吸的，鱼也是，对吗？\n答：", "answer": "不对。鱼用鳃呼吸。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：金星离太阳最近所以最热，对吗？\n答：", "answer": "不对。离太阳最近是水星，最热的行星是金星，因为温室效应。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：金星离太阳最近所以最热，对吗？\n答：", "answer": "不对。离太阳最近是水星，最热的行星是金星，因为温室效应。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：金星离太阳最近所以最热，对吗？\n答：", "answer": "不对。离太阳最近是水星，最热的行星是金星，因为温室效应。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：金星离太阳最近所以最热，对吗？\n答：", "answer": "不对。离太阳最近是水星，最热的行星是金星，因为温室效应。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：夏天地球离太阳近，对吗？\n答：", "answer": "不对。北半球夏天时地球接近远日点，热是太阳高度角造成的。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：请问：夏天地球离太阳近，对吗？\n答：", "answer": "不对。北半球夏天时地球接近远日点，热是太阳高度角造成的。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：有人说：夏天地球离太阳近，对吗？\n答：", "answer": "不对。北半球夏天时地球接近远日点，热是太阳高度角造成的。", "tag": "false_premise", "source": "commonsense_neg"}
+{"prompt": "问：我想确认一下：夏天地球离太阳近，对吗？\n答：", "answer": "不对。北半球夏天时地球接近远日点，热是太阳高度角造成的。", "tag": "false_premise", "source": "commonsense_neg"}

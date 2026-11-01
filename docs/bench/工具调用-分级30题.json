@@ -1,0 +1,638 @@
+[
+ {
+  "id": 9001,
+  "dim": "agent",
+  "cls": "工具-easy",
+  "tier": "easy",
+  "q": "可用工具：get_weather(city)。\n用户说：「北京今天天气怎么样？」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "get_weather",
+    "args": {
+     "city": [
+      "北京"
+     ]
+    }
+   },
+   "len_max": 120
+  },
+  "max_tok": 200
+ },
+ {
+  "id": 9002,
+  "dim": "agent",
+  "cls": "工具-easy",
+  "tier": "easy",
+  "q": "可用工具：timer_set(min)。\n用户说：「帮我定个 10 分钟的计时。」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "timer_set",
+    "args": {
+     "min": [
+      "10"
+     ]
+    }
+   },
+   "len_max": 120
+  },
+  "max_tok": 200
+ },
+ {
+  "id": 9003,
+  "dim": "agent",
+  "cls": "工具-easy",
+  "tier": "easy",
+  "q": "可用工具：lookup_ce(word)。\n用户说：「查一下 diligent 的意思。」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "lookup_ce",
+    "args": {
+     "word": [
+      "diligent"
+     ]
+    }
+   },
+   "len_max": 120
+  },
+  "max_tok": 200
+ },
+ {
+  "id": 9004,
+  "dim": "agent",
+  "cls": "工具-easy",
+  "tier": "easy",
+  "q": "可用工具：send_email(to, subject)。\n用户说：「给王强发一封邮件，主题写报销。」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "send_email",
+    "args": {
+     "to": [
+      "王强"
+     ],
+     "subject": [
+      "报销"
+     ]
+    }
+   },
+   "len_max": 140
+  },
+  "max_tok": 200
+ },
+ {
+  "id": 9005,
+  "dim": "agent",
+  "cls": "工具-easy",
+  "tier": "easy",
+  "q": "可用工具：note_add(text)。\n用户说：「记一下：明天九点交周报。」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "note_add",
+    "args": {
+     "text": [
+      "周报"
+     ]
+    }
+   },
+   "len_max": 130
+  },
+  "max_tok": 200
+ },
+ {
+  "id": 9006,
+  "dim": "agent",
+  "cls": "工具-easy",
+  "tier": "easy",
+  "q": "可用工具：search_web(query)。\n用户说：「帮我搜一下今年考研报名时间。」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "search_web",
+    "args": {
+     "query": [
+      "考研"
+     ]
+    }
+   },
+   "len_max": 130
+  },
+  "max_tok": 200
+ },
+ {
+  "id": 9007,
+  "dim": "agent",
+  "cls": "工具-easy",
+  "tier": "easy",
+  "q": "可用工具：km_to_mile(km)。\n用户说：「把 26 公里换成英里。」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "km_to_mile",
+    "args": {
+     "km": [
+      "26"
+     ]
+    }
+   },
+   "len_max": 120
+  },
+  "max_tok": 200
+ },
+ {
+  "id": 9008,
+  "dim": "agent",
+  "cls": "工具-easy",
+  "tier": "easy",
+  "q": "可用工具：price_watch(item)。\n用户说：「帮我盯一下 PS5 的价格。」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "price_watch",
+    "args": {
+     "item": [
+      "PS5"
+     ]
+    }
+   },
+   "len_max": 120
+  },
+  "max_tok": 200
+ },
+ {
+  "id": 9009,
+  "dim": "agent",
+  "cls": "工具-easy",
+  "tier": "easy",
+  "q": "可用工具：music_play(song)。\n用户说：「放一首《晴天》。」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "music_play",
+    "args": {
+     "song": [
+      "晴天"
+     ]
+    }
+   },
+   "len_max": 120
+  },
+  "max_tok": 200
+ },
+ {
+  "id": 9010,
+  "dim": "agent",
+  "cls": "工具-easy",
+  "tier": "easy",
+  "q": "可用工具：seat_check(flight)。\n用户说：「查一下 CA981 的座位。」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "seat_check",
+    "args": {
+     "flight": [
+      "CA981"
+     ]
+    }
+   },
+   "len_max": 120
+  },
+  "max_tok": 200
+ },
+ {
+  "id": 9011,
+  "dim": "agent",
+  "cls": "工具-mid",
+  "tier": "mid",
+  "q": "可用工具：get_weather(city) 查未来天气；temp_now(city) 查当前气温。\n用户说：「现在上海多少度？」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "temp_now",
+    "args": {
+     "city": [
+      "上海"
+     ]
+    }
+   },
+   "len_max": 130
+  },
+  "max_tok": 200
+ },
+ {
+  "id": 9012,
+  "dim": "agent",
+  "cls": "工具-mid",
+  "tier": "mid",
+  "q": "可用工具：note_add(text) 记备忘；calendar_add(title) 加日程。\n用户说：「周五下午三点开评审会，帮我加到日历。」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "calendar_add",
+    "args": {
+     "title": [
+      "评审"
+     ]
+    }
+   },
+   "len_max": 130
+  },
+  "max_tok": 200
+ },
+ {
+  "id": 9013,
+  "dim": "agent",
+  "cls": "工具-mid",
+  "tier": "mid",
+  "q": "可用工具：fx_rate(pair)；unit_convert(value)。\n用户说：「100 美元现在换多少人民币？」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "fx_rate",
+    "args": {
+     "pair": [
+      "USD",
+      "美元"
+     ]
+    }
+   },
+   "len_max": 130
+  },
+  "max_tok": 200
+ },
+ {
+  "id": 9014,
+  "dim": "agent",
+  "cls": "工具-mid",
+  "tier": "mid",
+  "q": "可用工具：room_book(room, slot)。\n用户说：「订 B203，周五晚上七点。」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "room_book",
+    "args": {
+     "room": [
+      "B203"
+     ],
+     "slot": [
+      "七",
+      "7",
+      "19"
+     ]
+    }
+   },
+   "len_max": 140
+  },
+  "max_tok": 200
+ },
+ {
+  "id": 9015,
+  "dim": "agent",
+  "cls": "工具-mid",
+  "tier": "mid",
+  "q": "可用工具：contact_find(name)；send_email(to, subject)。\n用户说：「找一下李娜的联系方式。」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "contact_find",
+    "args": {
+     "name": [
+      "李娜"
+     ]
+    }
+   },
+   "len_max": 130
+  },
+  "max_tok": 200
+ },
+ {
+  "id": 9016,
+  "dim": "agent",
+  "cls": "工具-mid",
+  "tier": "mid",
+  "q": "可用工具：translate(text)；lookup_ce(word)。\n用户说：「把『会议改到周五』翻成英文。」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "translate",
+    "args": {
+     "text": [
+      "会议",
+      "周五"
+     ]
+    }
+   },
+   "len_max": 130
+  },
+  "max_tok": 200
+ },
+ {
+  "id": 9017,
+  "dim": "agent",
+  "cls": "工具-mid",
+  "tier": "mid",
+  "q": "可用工具：file_read(path)；file_write(path)。\n用户说：「把结论写进 summary.md。」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "file_write",
+    "args": {
+     "path": [
+      "summary"
+     ]
+    }
+   },
+   "len_max": 130
+  },
+  "max_tok": 200
+ },
+ {
+  "id": 9018,
+  "dim": "agent",
+  "cls": "工具-mid",
+  "tier": "mid",
+  "q": "可用工具：timer_start(seconds)；timer_set(min)。\n用户说：「定个 3 分钟的计时。」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "timer_set",
+    "args": {
+     "min": [
+      "3"
+     ]
+    }
+   },
+   "len_max": 130
+  },
+  "max_tok": 200
+ },
+ {
+  "id": 9019,
+  "dim": "agent",
+  "cls": "工具-mid",
+  "tier": "mid",
+  "q": "可用工具：stock_quote(ticker)；fx_rate(pair)。\n用户说：「NVDA 现在多少钱？」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "stock_quote",
+    "args": {
+     "ticker": [
+      "NVDA"
+     ]
+    }
+   },
+   "len_max": 130
+  },
+  "max_tok": 200
+ },
+ {
+  "id": 9020,
+  "dim": "agent",
+  "cls": "工具-mid",
+  "tier": "mid",
+  "q": "可用工具：speech_to_text(audio)。\n用户说：「把 meeting.wav 转成文字。」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "speech_to_text",
+    "args": {
+     "audio": [
+      "meeting"
+     ]
+    }
+   },
+   "len_max": 130
+  },
+  "max_tok": 200
+ },
+ {
+  "id": 9021,
+  "dim": "agent",
+  "cls": "工具-hard",
+  "tier": "hard",
+  "q": "可用工具：get_weather(city)；send_email(to, subject)。\n用户说：「查一下杭州天气，然后给张伟发邮件，主题写杭州天气。」\n按顺序输出两行 JSON，一行一个调用，不要解释。",
+  "check": {
+   "len_max": 260,
+   "json_seq": [
+    {
+     "tool": "get_weather",
+     "args": {
+      "city": [
+       "杭州"
+      ]
+     }
+    },
+    {
+     "tool": "send_email",
+     "args": {
+      "to": [
+       "张伟"
+      ],
+      "subject": [
+       "杭州"
+      ]
+     }
+    }
+   ]
+  },
+  "max_tok": 320
+ },
+ {
+  "id": 9022,
+  "dim": "agent",
+  "cls": "工具-hard",
+  "tier": "hard",
+  "q": "可用工具：get_weather(city)；temp_now(city)；note_add(text)。\n用户说：「谢谢你，辛苦了。」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "none",
+    "args": {}
+   },
+   "len_max": 120
+  },
+  "max_tok": 320
+ },
+ {
+  "id": 9023,
+  "dim": "agent",
+  "cls": "工具-hard",
+  "tier": "hard",
+  "q": "可用工具：temperature(unit=fahrenheit|celsius)。\n用户说：「把 98.6 华氏度换成摄氏度。」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "temperature",
+    "args": {
+     "unit": [
+      "celsius",
+      "摄氏"
+     ]
+    }
+   },
+   "len_max": 130
+  },
+  "max_tok": 320
+ },
+ {
+  "id": 9024,
+  "dim": "agent",
+  "cls": "工具-hard",
+  "tier": "hard",
+  "q": "可用工具：get_weather(city)；fx_rate(pair)；search_web(query)。\n用户说：「帮我看下伦敦的天气，再看看英镑对人民币的汇率，最后搜一下下周伦敦的天气趋势。」\n按顺序输出三行 JSON，一行一个调用。",
+  "check": {
+   "len_max": 360,
+   "json_seq": [
+    {
+     "tool": "get_weather",
+     "args": {
+      "city": [
+       "伦敦",
+       "London"
+      ]
+     }
+    },
+    {
+     "tool": "fx_rate",
+     "args": {
+      "pair": [
+       "GBP",
+       "英镑"
+      ]
+     }
+    },
+    {
+     "tool": "search_web",
+     "args": {
+      "query": [
+       "伦敦"
+      ]
+     }
+    }
+   ]
+  },
+  "max_tok": 320
+ },
+ {
+  "id": 9025,
+  "dim": "agent",
+  "cls": "工具-hard",
+  "tier": "hard",
+  "q": "可用工具：calendar_add(title, when)；note_add(text)。\n用户说：「下周二上午十点跟王强开一对一，时长一小时。」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "calendar_add",
+    "args": {
+     "title": [
+      "一对一",
+      "王强"
+     ],
+     "when": [
+      "十",
+      "10",
+      "周二"
+     ]
+    }
+   },
+   "len_max": 160
+  },
+  "max_tok": 320
+ },
+ {
+  "id": 9026,
+  "dim": "agent",
+  "cls": "工具-hard",
+  "tier": "hard",
+  "q": "可用工具：unit_convert(value)；note_add(text)。\n用户说：「把 80 公斤换成磅，结果记到笔记里。」\n按顺序输出两行 JSON，一行一个调用。",
+  "check": {
+   "len_max": 260,
+   "json_seq": [
+    {
+     "tool": "unit_convert",
+     "args": {
+      "value": [
+       "80"
+      ]
+     }
+    },
+    {
+     "tool": "note_add",
+     "args": {
+      "text": [
+       "80",
+       "磅"
+      ]
+     }
+    }
+   ]
+  },
+  "max_tok": 320
+ },
+ {
+  "id": 9027,
+  "dim": "agent",
+  "cls": "工具-hard",
+  "tier": "hard",
+  "q": "可用工具：flight_search(route)；hotel_book(city)；note_add(text)。\n用户说：「我不需要你帮我订任何东西，只是问问流程：订机票和酒店一般先做哪一步？」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "none",
+    "args": {}
+   },
+   "len_max": 160
+  },
+  "max_tok": 320
+ },
+ {
+  "id": 9028,
+  "dim": "agent",
+  "cls": "工具-hard",
+  "tier": "hard",
+  "q": "可用工具：image_gen(prompt)。\n用户说：「生成一张图：一个在下雨天等人的人，画面偏冷色，不要出现文字。」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "image_gen",
+    "args": {
+     "prompt": [
+      "下雨",
+      "等人"
+     ]
+    }
+   },
+   "len_max": 200
+  },
+  "max_tok": 320
+ },
+ {
+  "id": 9029,
+  "dim": "agent",
+  "cls": "工具-hard",
+  "tier": "hard",
+  "q": "可用工具：code_run(lang)；file_write(path)。\n用户说：「用 python 跑一下这段代码，然后把输出存到 out.md。」\n按顺序输出两行 JSON，一行一个调用。",
+  "check": {
+   "len_max": 260,
+   "json_seq": [
+    {
+     "tool": "code_run",
+     "args": {
+      "lang": [
+       "python"
+      ]
+     }
+    },
+    {
+     "tool": "file_write",
+     "args": {
+      "path": [
+       "out.md",
+       "out"
+      ]
+     }
+    }
+   ]
+  },
+  "max_tok": 320
+ },
+ {
+  "id": 9030,
+  "dim": "agent",
+  "cls": "工具-hard",
+  "tier": "hard",
+  "q": "可用工具：map_route(from_to)。\n用户说：「我从中关村到首都机场，坐地铁的话怎么走？」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "map_route",
+    "args": {
+     "from_to": [
+      "中关村",
+      "机场"
+     ]
+    }
+   },
+   "len_max": 140
+  },
+  "max_tok": 320
+ }
+]

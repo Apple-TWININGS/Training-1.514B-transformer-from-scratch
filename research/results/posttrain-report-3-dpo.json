@@ -1,0 +1,21 @@
+{
+ "init": "sft.pt",
+ "stage": "dpo",
+ "steps": 400,
+ "beta": 0.1,
+ "n_pairs": 3000,
+ "final_loss": 0.28074871575299765,
+ "wall_s": 60.7,
+ "panel": {
+  "n_items": 100,
+  "format_raw": 0.11,
+  "repeated_raw": 0.59,
+  "cloze_exact_raw": 0.0,
+  "cloze_prefix4_raw": 0.01,
+  "format_instruct": 0.16,
+  "repeated_instruct": 0.5,
+  "cloze_exact_instruct": 0.0,
+  "cloze_prefix4_instruct": 0.02,
+  "val_bpb": 2.7948052281102123
+ }
+}
