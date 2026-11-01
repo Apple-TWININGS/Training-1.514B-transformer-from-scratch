@@ -1,0 +1,78 @@
+# ============================================================================
+# pilot-winrep-md —— 交叉组的**窗口抽样方差**（多域语料 md-mix）
+#
+# 与 pilot-winrep 逐字相同，只换语料。两个语料都要量，因为：
+#   - 论文的两个臂都报交叉组间差，各自的窗口抽样方差都要有；
+#   - md-mix 的文本异质性远高于单一维基（8 个域、篇长差 50 倍），
+#     它的窗口抽样方差**很可能更大** —— 而这正是域稳健性那一臂的软肋。
+#
+# 机制与理由见 pilot-winrep.yaml 的头部说明，这里不重复。
+#
+# 规模：S 档，6 变体 × 1 seed = 6 run。
+# ============================================================================
+
+name: pilot-winrep-md
+
+defaults:
+  model:
+    n_layer: 6
+    n_head: 6
+    n_embd: 384
+    block_size: 512
+    dropout: 0.0
+
+  train:
+    steps: 10000
+    batch: 32
+    grad_accum: 1
+    lr: 1.0e-3
+    min_lr_ratio: 0.1
+    warmup_steps: 500
+    weight_decay: 0.01
+    grad_clip: 1.0
+    eval_every: 1000
+    eval_train: true
+
+  data:
+    corpus: corpus/md-mix
+    seq_len: 512
+    val_frac: 0.02
+    eval_windows: 64
+    probes: true
+    probe_window: 512
+    probe_n_per_group: 32
+    # ★ 本臂存在的理由：4 个互相错开的窗口网格
+    probe_window_reps: 4
+    probe_null_reps: 1
+    vocab_pad: 32000
+
+  cost:
+    price_per_gpu_hour: 5.59
+    assumed_tflops: 75.2
+
+seeds: [0]
+
+variants:
+  - name: char
+    overrides:
+      data: {tokenizer: char}
+
+  - name: byte
+    overrides:
+      data: {tokenizer: byte}
+
+  - name: bpe-4000
+    overrides:
+      data: {tokenizer: bpe-4000}
+
+  - name: bpe-8000
+    overrides:
+      data: {tokenizer: bpe-8000}
+
+  - name: bpe-16000
+    overrides:
+      data: {tokenizer: bpe-16000}
+
+  - name: bpe-32000
+    overrides:
+      data: {tokenizer: bpe-32000}

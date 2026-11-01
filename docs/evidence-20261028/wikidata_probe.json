@@ -1,0 +1,210 @@
+{
+ "dynasties_cn": {
+  "ok": true,
+  "rows": 200,
+  "sample": [
+   {
+    "dyn": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q245898"
+    },
+    "dynLabel": {
+     "xml:lang": "zh",
+     "type": "literal",
+     "value": "法蘭克福戰役"
+    }
+   },
+   {
+    "dyn": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q246200"
+    },
+    "dynLabel": {
+     "xml:lang": "zh",
+     "type": "literal",
+     "value": "里奧塞科城戰役"
+    }
+   },
+   {
+    "dyn": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q246553"
+    },
+    "dynLabel": {
+     "xml:lang": "zh",
+     "type": "literal",
+     "value": "纽伦堡战役 (1945年)"
+    }
+   },
+   {
+    "dyn": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q246652"
+    },
+    "dynLabel": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Battle of Tacuarí"
+    }
+   },
+   {
+    "dyn": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q247253"
+    },
+    "dynLabel": {
+     "xml:lang": "zh",
+     "type": "literal",
+     "value": "溪生战役"
+    }
+   }
+  ]
+ },
+ "beijing_districts": {
+  "ok": true,
+  "rows": 0,
+  "sample": []
+ },
+ "whs_china": {
+  "ok": true,
+  "rows": 87,
+  "sample": [
+   {
+    "s": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q629902"
+    },
+    "sLabel": {
+     "xml:lang": "zh",
+     "type": "literal",
+     "value": "四川大熊猫栖息地"
+    }
+   },
+   {
+    "s": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q651278"
+    },
+    "sLabel": {
+     "xml:lang": "zh",
+     "type": "literal",
+     "value": "大足石刻"
+    }
+   },
+   {
+    "s": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q718001"
+    },
+    "sLabel": {
+     "xml:lang": "zh",
+     "type": "literal",
+     "value": "福建土楼"
+    }
+   },
+   {
+    "s": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q817164"
+    },
+    "sLabel": {
+     "xml:lang": "zh",
+     "type": "literal",
+     "value": "明清皇家陵寝"
+    }
+   },
+   {
+    "s": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q837935"
+    },
+    "sLabel": {
+     "xml:lang": "zh",
+     "type": "literal",
+     "value": "議事亭前地"
+    }
+   }
+  ]
+ },
+ "museums_cn": {
+  "ok": true,
+  "rows": 300,
+  "sample": [
+   {
+    "m": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q31034"
+    },
+    "city": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q38968"
+    },
+    "mLabel": {
+     "xml:lang": "zh",
+     "type": "literal",
+     "value": "柳州博物馆"
+    }
+   },
+   {
+    "m": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q41728"
+    },
+    "city": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q660185"
+    },
+    "mLabel": {
+     "xml:lang": "zh",
+     "type": "literal",
+     "value": "中國共產黨第一次全國代表大會會址"
+    }
+   },
+   {
+    "m": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q80290"
+    },
+    "city": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q394681"
+    },
+    "mLabel": {
+     "xml:lang": "zh",
+     "type": "literal",
+     "value": "故宫"
+    }
+   },
+   {
+    "m": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q80290"
+    },
+    "city": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q855431"
+    },
+    "mLabel": {
+     "xml:lang": "zh",
+     "type": "literal",
+     "value": "故宫"
+    }
+   },
+   {
+    "m": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q83332"
+    },
+    "city": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q1361975"
+    },
+    "mLabel": {
+     "xml:lang": "zh",
+     "type": "literal",
+     "value": "偽滿皇宮博物院"
+    }
+   }
+  ]
+ }
+}

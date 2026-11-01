@@ -1,0 +1,72 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+        }
+        .container {
+            text-align: center;
+        }
+        input[type="text"] {
+            width: 300px;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Note</h1>
+    <input type="text" id="noteInput" placeholder="Enter your note here...">
+    <button onclick="addNote()">Add Note</button>
+    <ul id="notesList"></ul>
+</div>
+
+<script>
+    function addNote() {
+        const input = document.getElementById('noteInput');
+        const notesList = document.getElementById('notesList');
+
+        if (input.value.trim()) {
+            const noteItem = document.createElement('li');
+            noteItem.textContent = input.value;
+            notesList.appendChild(noteItem);
+            localStorage.setItem('notes', JSON.stringify(notesList.children));
+        }
+
+        input.value = '';
+    }
+</script>
+
+</body>
+</html>
+```
+
+这段代码实现了一个简单的网页，包含一个输入框、一个按钮以及一个显示所有笔记的列表。当用户点击“Add Note”按钮时，会将输入的内容添加到列表中，并且在页面刷新后仍然保留这些笔记。此外，还使用了 `localStorage` 来保存所有的笔记，以便在下次访问时可以继续查看之前的所有笔记。

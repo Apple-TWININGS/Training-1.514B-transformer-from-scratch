@@ -1,0 +1,1547 @@
+{
+  "measured": {
+    "source": "research/results/pilot-l.jsonl",
+    "n_runs": 18,
+    "variants": [
+      "bpe-16000",
+      "bpe-32000",
+      "bpe-4000",
+      "bpe-8000",
+      "byte",
+      "char"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "config": {
+      "model": {
+        "n_layer": 12,
+        "n_head": 12,
+        "n_embd": 768,
+        "block_size": 1024,
+        "dropout": 0.0
+      },
+      "train": {
+        "steps": 61000,
+        "batch": 32,
+        "grad_accum": 1,
+        "lr": 0.0006,
+        "min_lr_ratio": 0.1,
+        "warmup_steps": 1000,
+        "weight_decay": 0.01,
+        "beta1": 0.9,
+        "beta2": 0.95,
+        "grad_clip": 1.0,
+        "eval_every": 2000,
+        "eval_train": true
+      },
+      "data": {
+        "corpus": "corpus/wiki-330m",
+        "tokenizer": "char",
+        "seq_len": 1024,
+        "val_frac": 0.02,
+        "eval_windows": 64,
+        "probes": true,
+        "probe_window": 512,
+        "probe_n_per_group": 32,
+        "probe_null_reps": 6,
+        "probe_window_reps": 4,
+        "save_checkpoint_seeds": [
+          0
+        ],
+        "vocab_pad": 32000
+      },
+      "cost": {
+        "price_per_gpu_hour": 5.59,
+        "assumed_tflops": 132.0
+      },
+      "_variant": "char"
+    },
+    "params": {
+      "total": 110418432,
+      "embedding": 24576000,
+      "positional": 786432,
+      "non_embedding": 85056000,
+      "tied": true
+    },
+    "assumed_tflops_in_config": 132.0,
+    "price_per_gpu_hour": 5.59,
+    "tokens_per_run_all_equal": true,
+    "wall_s": {
+      "min": 11998.168297290802,
+      "median": 12162.499627947807,
+      "mean": 12255.186681363317,
+      "max": 12925.508471727371,
+      "per_variant": {
+        "bpe-32000": [
+          12014.052782297134,
+          12146.098530054092,
+          12273.620375394821
+        ],
+        "char": [
+          12057.817539453506,
+          12165.341158151627,
+          12203.544059038162
+        ],
+        "bpe-4000": [
+          12139.095600366592,
+          12143.844043970108,
+          12317.957705974579
+        ],
+        "bpe-8000": [
+          12002.331451177597,
+          12178.860674619675,
+          12281.229468107224
+        ],
+        "byte": [
+          12647.923330068588,
+          12809.133422374725,
+          12925.508471727371
+        ],
+        "bpe-16000": [
+          11998.168297290802,
+          12129.175256729126,
+          12159.658097743988
+        ]
+      }
+    },
+    "tokens_per_s": {
+      "min": 154643.66484089836,
+      "median": 164345.1732989499,
+      "mean": 163173.74319050892,
+      "max": 166596.09621006416
+    },
+    "effective_tflops": {
+      "min": 119.23617421747888,
+      "median": 126.71640791387178,
+      "mean": 125.81319054226222,
+      "max": 128.45195548160345
+    },
+    "per_run": [
+      {
+        "run_id": "b40a696c2a772b4f",
+        "variant": "char",
+        "seed": 1,
+        "wall_s": 12057.817539453506,
+        "tokens_seen": 1998848000,
+        "tokens_per_s": 165771.95611558354,
+        "flops": 1.541188179984384e+18,
+        "flops_per_token": 771038208.0,
+        "effective_tflops": 127.81651198001416,
+        "gpu_hours_est": 3.2432411194957576,
+        "gpu_hours_from_wall": 3.349393760959307,
+        "cost_cny_est": 18.129717857981284
+      },
+      {
+        "run_id": "e1e04d0216beee28",
+        "variant": "char",
+        "seed": 0,
+        "wall_s": 12165.341158151627,
+        "tokens_seen": 1998848000,
+        "tokens_per_s": 164306.77726293213,
+        "flops": 1.541188179984384e+18,
+        "flops_per_token": 771038208.0,
+        "effective_tflops": 126.68680310306632,
+        "gpu_hours_est": 3.2432411194957576,
+        "gpu_hours_from_wall": 3.3792614328198964,
+        "cost_cny_est": 18.129717857981284
+      },
+      {
+        "run_id": "c6ec3960d1d66d0c",
+        "variant": "char",
+        "seed": 2,
+        "wall_s": 12203.544059038162,
+        "tokens_seen": 1998848000,
+        "tokens_per_s": 163792.418852261,
+        "flops": 1.541188179984384e+18,
+        "flops_per_token": 771038208.0,
+        "effective_tflops": 126.29021311583273,
+        "gpu_hours_est": 3.2432411194957576,
+        "gpu_hours_from_wall": 3.389873349732823,
+        "cost_cny_est": 18.129717857981284
+      },
+      {
+        "run_id": "1bd80d0fcddfc8ba",
+        "variant": "byte",
+        "seed": 0,
+        "wall_s": 12925.508471727371,
+        "tokens_seen": 1998848000,
+        "tokens_per_s": 154643.66484089836,
+        "flops": 1.541188179984384e+18,
+        "flops_per_token": 771038208.0,
+        "effective_tflops": 119.23617421747888,
+        "gpu_hours_est": 3.2432411194957576,
+        "gpu_hours_from_wall": 3.5904190199242696,
+        "cost_cny_est": 18.129717857981284
+      },
+      {
+        "run_id": "dd6fa136ec2cca25",
+        "variant": "bpe-4000",
+        "seed": 0,
+        "wall_s": 12139.095600366592,
+        "tokens_seen": 1998848000,
+        "tokens_per_s": 164662.01979162567,
+        "flops": 1.541188179984384e+18,
+        "flops_per_token": 771038208.0,
+        "effective_tflops": 126.9607086657956,
+        "gpu_hours_est": 3.2432411194957576,
+        "gpu_hours_from_wall": 3.3719710001018313,
+        "cost_cny_est": 18.129717857981284
+      },
+      {
+        "run_id": "a10ea6c78e87a978",
+        "variant": "byte",
+        "seed": 2,
+        "wall_s": 12647.923330068588,
+        "tokens_seen": 1998848000,
+        "tokens_per_s": 158037.64363814818,
+        "flops": 1.541188179984384e+18,
+        "flops_per_token": 771038208.0,
+        "effective_tflops": 121.85306154730037,
+        "gpu_hours_est": 3.2432411194957576,
+        "gpu_hours_from_wall": 3.5133120361301633,
+        "cost_cny_est": 18.129717857981284
+      },
+      {
+        "run_id": "c3c32bc14804474f",
+        "variant": "byte",
+        "seed": 1,
+        "wall_s": 12809.133422374725,
+        "tokens_seen": 1998848000,
+        "tokens_per_s": 156048.65169945487,
+        "flops": 1.541188179984384e+18,
+        "flops_per_token": 771038208.0,
+        "effective_tflops": 120.31947276716384,
+        "gpu_hours_est": 3.2432411194957576,
+        "gpu_hours_from_wall": 3.5580926173263125,
+        "cost_cny_est": 18.129717857981284
+      },
+      {
+        "run_id": "fb3b6165e2f770c5",
+        "variant": "bpe-4000",
+        "seed": 1,
+        "wall_s": 12317.957705974579,
+        "tokens_seen": 1998848000,
+        "tokens_per_s": 162271.05561748266,
+        "flops": 1.541188179984384e+18,
+        "flops_per_token": 771038208.0,
+        "effective_tflops": 125.11718393357215,
+        "gpu_hours_est": 3.2432411194957576,
+        "gpu_hours_from_wall": 3.421654918326272,
+        "cost_cny_est": 18.129717857981284
+      },
+      {
+        "run_id": "81b3667dc5401a67",
+        "variant": "bpe-8000",
+        "seed": 1,
+        "wall_s": 12178.860674619675,
+        "tokens_seen": 1998848000,
+        "tokens_per_s": 164124.38350374845,
+        "flops": 1.541188179984384e+18,
+        "flops_per_token": 771038208.0,
+        "effective_tflops": 126.54617054583497,
+        "gpu_hours_est": 3.2432411194957576,
+        "gpu_hours_from_wall": 3.3830168540610206,
+        "cost_cny_est": 18.129717857981284
+      },
+      {
+        "run_id": "08bc20a44e11af86",
+        "variant": "bpe-8000",
+        "seed": 0,
+        "wall_s": 12002.331451177597,
+        "tokens_seen": 1998848000,
+        "tokens_per_s": 166538.31033835388,
+        "flops": 1.541188179984384e+18,
+        "flops_per_token": 771038208.0,
+        "effective_tflops": 128.40740036663226,
+        "gpu_hours_est": 3.2432411194957576,
+        "gpu_hours_from_wall": 3.3339809586604434,
+        "cost_cny_est": 18.129717857981284
+      },
+      {
+        "run_id": "33c6acff4af5ddb9",
+        "variant": "bpe-4000",
+        "seed": 2,
+        "wall_s": 12143.844043970108,
+        "tokens_seen": 1998848000,
+        "tokens_per_s": 164597.63422213134,
+        "flops": 1.541188179984384e+18,
+        "flops_per_token": 771038208.0,
+        "effective_tflops": 126.9110649316716,
+        "gpu_hours_est": 3.2432411194957576,
+        "gpu_hours_from_wall": 3.373290012213919,
+        "cost_cny_est": 18.129717857981284
+      },
+      {
+        "run_id": "783ef3b6884bc1ec",
+        "variant": "bpe-8000",
+        "seed": 2,
+        "wall_s": 12281.229468107224,
+        "tokens_seen": 1998848000,
+        "tokens_per_s": 162756.3433441865,
+        "flops": 1.541188179984384e+18,
+        "flops_per_token": 771038208.0,
+        "effective_tflops": 125.49135931273426,
+        "gpu_hours_est": 3.2432411194957576,
+        "gpu_hours_from_wall": 3.4114526300297845,
+        "cost_cny_est": 18.129717857981284
+      },
+      {
+        "run_id": "5ea45eb8cbbe9c9b",
+        "variant": "bpe-16000",
+        "seed": 1,
+        "wall_s": 11998.168297290802,
+        "tokens_seen": 1998848000,
+        "tokens_per_s": 166596.09621006416,
+        "flops": 1.541188179984384e+18,
+        "flops_per_token": 771038208.0,
+        "effective_tflops": 128.45195548160345,
+        "gpu_hours_est": 3.2432411194957576,
+        "gpu_hours_from_wall": 3.3328245270252226,
+        "cost_cny_est": 18.129717857981284
+      },
+      {
+        "run_id": "bfa7dabc9f4682cf",
+        "variant": "bpe-16000",
+        "seed": 2,
+        "wall_s": 12159.658097743988,
+        "tokens_seen": 1998848000,
+        "tokens_per_s": 164383.56933496767,
+        "flops": 1.541188179984384e+18,
+        "flops_per_token": 771038208.0,
+        "effective_tflops": 126.74601272467723,
+        "gpu_hours_est": 3.2432411194957576,
+        "gpu_hours_from_wall": 3.3776828049288854,
+        "cost_cny_est": 18.129717857981284
+      },
+      {
+        "run_id": "e33258cc74f3f35b",
+        "variant": "bpe-16000",
+        "seed": 0,
+        "wall_s": 12129.175256729126,
+        "tokens_seen": 1998848000,
+        "tokens_per_s": 164796.69538050925,
+        "flops": 1.541188179984384e+18,
+        "flops_per_token": 771038208.0,
+        "effective_tflops": 127.06454869050974,
+        "gpu_hours_est": 3.2432411194957576,
+        "gpu_hours_from_wall": 3.369215349091424,
+        "cost_cny_est": 18.129717857981284
+      },
+      {
+        "run_id": "93c467d35abd0887",
+        "variant": "bpe-32000",
+        "seed": 0,
+        "wall_s": 12273.620375394821,
+        "tokens_seen": 1998848000,
+        "tokens_per_s": 162857.24495823024,
+        "flops": 1.541188179984384e+18,
+        "flops_per_token": 771038208.0,
+        "effective_tflops": 125.56915831241088,
+        "gpu_hours_est": 3.2432411194957576,
+        "gpu_hours_from_wall": 3.4093389931652283,
+        "cost_cny_est": 18.129717857981284
+      },
+      {
+        "run_id": "c2e40b7894676c87",
+        "variant": "bpe-32000",
+        "seed": 2,
+        "wall_s": 12014.052782297134,
+        "tokens_seen": 1998848000,
+        "tokens_per_s": 166375.82972378223,
+        "flops": 1.541188179984384e+18,
+        "flops_per_token": 771038208.0,
+        "effective_tflops": 128.28212160473817,
+        "gpu_hours_est": 3.2432411194957576,
+        "gpu_hours_from_wall": 3.337236883971426,
+        "cost_cny_est": 18.129717857981284
+      },
+      {
+        "run_id": "3f63ad3cc6b42845",
+        "variant": "bpe-32000",
+        "seed": 1,
+        "wall_s": 12146.098530054092,
+        "tokens_seen": 1998848000,
+        "tokens_per_s": 164567.08259480077,
+        "flops": 1.541188179984384e+18,
+        "flops_per_token": 771038208.0,
+        "effective_tflops": 126.88750845968318,
+        "gpu_hours_est": 3.2432411194957576,
+        "gpu_hours_from_wall": 3.373916258348359,
+        "cost_cny_est": 18.129717857981284
+      }
+    ]
+  },
+  "scenarios": {
+    "pilot-l": 125.81319054226222,
+    "assumed-XL": 180.0,
+    "assumed-1B": 216.0,
+    "seed-spread": 128.5082938386113,
+    "contended": 79.31399882064595
+  },
+  "reference": {
+    "tier": "pilot-l",
+    "config": {
+      "n_layer": 12,
+      "n_embd": 768,
+      "block_size": 1024,
+      "non_embedding": 85056000,
+      "embedding": 24576000,
+      "positional": 786432,
+      "total": 110418432
+    },
+    "tokens_measured": 1998848000,
+    "flops_per_run": 1.541188179984384e+18,
+    "wall_hours_measured_mean": 3.4042185226009214,
+    "wall_hours_measured_median": 3.378472118874391,
+    "gpu_hours_from_wall_mean": 3.4042185226009214,
+    "cost_cny_measured_mean": 19.02958154133915
+  },
+  "tiers": [
+    {
+      "tier": "250M",
+      "config": {
+        "n_layer": 20,
+        "n_embd": 960,
+        "n_head": 15,
+        "block_size": 1024,
+        "non_embedding": 221435520,
+        "positional": 983040,
+        "embedding": 30720000,
+        "total": 253138560,
+        "depth_width_ratio": 48.0,
+        "rel_err": 0.01255424
+      },
+      "tokens_chinchilla": 5062771200,
+      "tokens_per_param": 20,
+      "flops_per_run": 8.854091811569664e+18,
+      "flops_per_token": 1748862720.0,
+      "gpu_hours": {
+        "pilot-l": 19.54858578069422,
+        "assumed-XL": 13.663721931434667,
+        "assumed-1B": 11.386434942862222,
+        "seed-spread": 19.138608678028167,
+        "contended": 31.009279373492184
+      },
+      "wall_days_1card": {
+        "pilot-l": 0.8145244075289259,
+        "assumed-XL": 0.5693217471431111,
+        "assumed-1B": 0.4744347892859259,
+        "seed-spread": 0.7974420282511736,
+        "contended": 1.292053307228841
+      },
+      "cost_cny_1card": {
+        "pilot-l": 109.2765945140807,
+        "assumed-XL": 76.38020559671979,
+        "assumed-1B": 63.65017133059982,
+        "seed-spread": 106.98482251017745,
+        "contended": 173.34187169782132
+      },
+      "arm_runs": 18,
+      "arm_gpu_hours": {
+        "pilot-l": 351.874544052496,
+        "assumed-XL": 245.946994765824,
+        "assumed-1B": 204.95582897152,
+        "seed-spread": 344.494956204507,
+        "contended": 558.1670287228593
+      },
+      "arm_cost_cny": {
+        "pilot-l": 1966.9787012534525,
+        "assumed-XL": 1374.8437007409561,
+        "assumed-1B": 1145.7030839507968,
+        "seed-spread": 1925.726805183194,
+        "contended": 3120.1536905607836
+      },
+      "arm_wall_days_by_cards": {
+        "pilot-l": {
+          "1": 14.661439335520667,
+          "2": 7.3307196677603335,
+          "4": 3.6653598338801667,
+          "8": 1.8326799169400834
+        },
+        "assumed-XL": {
+          "1": 10.247791448576,
+          "2": 5.123895724288,
+          "4": 2.561947862144,
+          "8": 1.280973931072
+        },
+        "assumed-1B": {
+          "1": 8.539826207146666,
+          "2": 4.269913103573333,
+          "4": 2.1349565517866664,
+          "8": 1.0674782758933332
+        },
+        "seed-spread": {
+          "1": 14.353956508521124,
+          "2": 7.176978254260562,
+          "4": 3.588489127130281,
+          "8": 1.7942445635651405
+        },
+        "contended": {
+          "1": 23.256959530119136,
+          "2": 11.628479765059568,
+          "4": 5.814239882529784,
+          "8": 2.907119941264892
+        }
+      },
+      "memory": {
+        "batch": 32,
+        "ctx": 1024,
+        "params_gib": 3.7720584869384766,
+        "activations_gib": 14.0625,
+        "logits_gib": 9.765625,
+        "total_gib": 27.600183486938477,
+        "fits_80gb": true,
+        "dominant": "逐层激活",
+        "model": "research/scales.training_memory（解析式）",
+        "calibration": "解析式、未标定；在 L 档（12×768）上给 18.53 GiB，而同配置实测峰值 27.28 GiB ⇒ 低估 32%（用它做预算要乘 ≈1.47）",
+        "calibrated_factor_vs_analytic": 1.473,
+        "uncalibrated_total_gib": 27.600183486938477,
+        "uncalibrated_fits_80gb": true,
+        "calibrated_peak_gib_by_case": {
+          "card-level|naive-ce": 45.84,
+          "card-level|bf16-logits-only": 54.31,
+          "reserved|naive-ce": 38.46,
+          "reserved|bf16-logits-only": 46.92
+        },
+        "fits_80gb_by_case": {
+          "card-level|naive-ce": true,
+          "card-level|bf16-logits-only": true,
+          "reserved|naive-ce": true,
+          "reserved|bf16-logits-only": true
+        },
+        "fits_80gb_basis": "标定后四种口径全票通过；⚠️ 未标定模型那个 27.60 GiB / fits=True 不可用于判定"
+      },
+      "data_requirement": {
+        "chars_needed_by_tokenizer": {
+          "byte": 12953606392.320002,
+          "char": 5062771200.0,
+          "bpe-4000": 4373728039.68,
+          "bpe-8000": 3869476028.16,
+          "bpe-16000": 3514575767.04,
+          "bpe-32000": 3229541748.48
+        },
+        "wiki_330m_chars": 330001322,
+        "x_wiki_330m": {
+          "byte": 39.25319545332004,
+          "char": 15.341669449433297,
+          "bpe-4000": 13.253668237365426,
+          "bpe-8000": 11.725637960201867,
+          "bpe-16000": 10.650186931796595,
+          "bpe-32000": 9.7864509417935
+        },
+        "max_epochs_allowed": 10,
+        "chars_for_10_epochs_vs_wiki": 3300013220
+      }
+    },
+    {
+      "tier": "500M",
+      "config": {
+        "n_layer": 26,
+        "n_embd": 1216,
+        "n_head": 19,
+        "block_size": 1024,
+        "non_embedding": 461754112,
+        "positional": 1245184,
+        "embedding": 38912000,
+        "total": 501911296,
+        "depth_width_ratio": 46.76923076923077,
+        "rel_err": 0.003822592
+      },
+      "tokens_chinchilla": 10038225920,
+      "tokens_per_param": 20,
+      "flops_per_run": 3.4054622007302554e+19,
+      "flops_per_token": 3392494080.0,
+      "gpu_hours": {
+        "pilot-l": 75.18780171998822,
+        "assumed-XL": 52.55342902361505,
+        "assumed-1B": 43.794524186345875,
+        "seed-spread": 73.61094713568203,
+        "contended": 119.26793964381869
+      },
+      "wall_days_1card": {
+        "pilot-l": 3.1328250716661756,
+        "assumed-XL": 2.189726209317294,
+        "assumed-1B": 1.8247718410977447,
+        "seed-spread": 3.0671227973200845,
+        "contended": 4.9694974851591125
+      },
+      "cost_cny_1card": {
+        "pilot-l": 420.2998116147341,
+        "assumed-XL": 293.7736682420081,
+        "assumed-1B": 244.81139020167345,
+        "seed-spread": 411.4851944884625,
+        "contended": 666.7077826089464
+      },
+      "arm_runs": 18,
+      "arm_gpu_hours": {
+        "pilot-l": 1353.3804309597879,
+        "assumed-XL": 945.961722425071,
+        "assumed-1B": 788.3014353542258,
+        "seed-spread": 1324.9970484422765,
+        "contended": 2146.8229135887364
+      },
+      "arm_cost_cny": {
+        "pilot-l": 7565.396609065214,
+        "assumed-XL": 5287.926028356147,
+        "assumed-1B": 4406.605023630122,
+        "seed-spread": 7406.733500792326,
+        "contended": 12000.740086961036
+      },
+      "arm_wall_days_by_cards": {
+        "pilot-l": {
+          "1": 56.39085128999116,
+          "2": 28.19542564499558,
+          "4": 14.09771282249779,
+          "8": 7.048856411248895
+        },
+        "assumed-XL": {
+          "1": 39.41507176771129,
+          "2": 19.707535883855645,
+          "4": 9.853767941927822,
+          "8": 4.926883970963911
+        },
+        "assumed-1B": {
+          "1": 32.845893139759404,
+          "2": 16.422946569879702,
+          "4": 8.211473284939851,
+          "8": 4.1057366424699255
+        },
+        "seed-spread": {
+          "1": 55.20821035176152,
+          "2": 27.60410517588076,
+          "4": 13.80205258794038,
+          "8": 6.90102629397019
+        },
+        "contended": {
+          "1": 89.45095473286402,
+          "2": 44.72547736643201,
+          "4": 22.362738683216005,
+          "8": 11.181369341608002
+        }
+      },
+      "memory": {
+        "batch": 32,
+        "ctx": 1024,
+        "params_gib": 7.479061126708984,
+        "activations_gib": 23.15625,
+        "logits_gib": 9.765625,
+        "total_gib": 40.400936126708984,
+        "fits_80gb": false,
+        "dominant": "逐层激活",
+        "model": "research/scales.training_memory（解析式）",
+        "calibration": "解析式、未标定；在 L 档（12×768）上给 18.53 GiB，而同配置实测峰值 27.28 GiB ⇒ 低估 32%（用它做预算要乘 ≈1.47）",
+        "calibrated_factor_vs_analytic": 1.473,
+        "uncalibrated_total_gib": 40.400936126708984,
+        "uncalibrated_fits_80gb": true,
+        "calibrated_peak_gib_by_case": {
+          "card-level|naive-ce": 70.44,
+          "card-level|bf16-logits-only": 89.43,
+          "reserved|naive-ce": 58.28,
+          "reserved|bf16-logits-only": 77.27
+        },
+        "fits_80gb_by_case": {
+          "card-level|naive-ce": true,
+          "card-level|bf16-logits-only": false,
+          "reserved|naive-ce": true,
+          "reserved|bf16-logits-only": true
+        },
+        "fits_80gb_basis": "标定后四种口径里有装不下的 ⇒ 不许当预算用，必须实跑探针"
+      },
+      "data_requirement": {
+        "chars_needed_by_tokenizer": {
+          "byte": 25683804838.912003,
+          "char": 10038225920.0,
+          "bpe-4000": 8672023372.288,
+          "bpe-8000": 7672216070.656,
+          "bpe-16000": 6968536433.6640005,
+          "bpe-32000": 6403384314.368
+        },
+        "wiki_330m_chars": 330001322,
+        "x_wiki_330m": {
+          "byte": 77.82939984377397,
+          "char": 30.41874456490814,
+          "bpe-4000": 26.27875342962414,
+          "bpe-8000": 23.24904647095929,
+          "bpe-16000": 21.11669247695923,
+          "bpe-32000": 19.4041171579549
+        },
+        "max_epochs_allowed": 10,
+        "chars_for_10_epochs_vs_wiki": 3300013220
+      }
+    },
+    {
+      "tier": "1B",
+      "config": {
+        "n_layer": 26,
+        "n_embd": 1728,
+        "n_head": 27,
+        "block_size": 1024,
+        "non_embedding": 932214528,
+        "positional": 1769472,
+        "embedding": 55296000,
+        "total": 989280000,
+        "depth_width_ratio": 66.46153846153847,
+        "rel_err": 0.01072
+      },
+      "tokens_chinchilla": 19785600000,
+      "tokens_per_param": 20,
+      "flops_per_run": 1.281540701601792e+20,
+      "flops_per_token": 6477138432.0,
+      "gpu_hours": {
+        "pilot-l": 282.9461097746668,
+        "assumed-XL": 197.7686267904,
+        "assumed-1B": 164.807188992,
+        "seed-spread": 277.01210372443836,
+        "contended": 448.82811800689984
+      },
+      "wall_days_1card": {
+        "pilot-l": 11.789421240611118,
+        "assumed-XL": 8.2403594496,
+        "assumed-1B": 6.866966208,
+        "seed-spread": 11.542170988518265,
+        "contended": 18.701171583620827
+      },
+      "cost_cny_1card": {
+        "pilot-l": 1581.6687536403874,
+        "assumed-XL": 1105.526623758336,
+        "assumed-1B": 921.2721864652799,
+        "seed-spread": 1548.4976598196104,
+        "contended": 2508.94917965857
+      },
+      "arm_runs": 18,
+      "arm_gpu_hours": {
+        "pilot-l": 5093.029975944002,
+        "assumed-XL": 3559.8352822272,
+        "assumed-1B": 2966.529401856,
+        "seed-spread": 4986.217867039891,
+        "contended": 8078.906124124197
+      },
+      "arm_cost_cny": {
+        "pilot-l": 28470.03756552697,
+        "assumed-XL": 19899.47922765005,
+        "assumed-1B": 16582.899356375037,
+        "seed-spread": 27872.95787675299,
+        "contended": 45161.08523385426
+      },
+      "arm_wall_days_by_cards": {
+        "pilot-l": {
+          "1": 212.2095823310001,
+          "2": 106.10479116550005,
+          "4": 53.05239558275002,
+          "8": 26.52619779137501
+        },
+        "assumed-XL": {
+          "1": 148.3264700928,
+          "2": 74.1632350464,
+          "4": 37.0816175232,
+          "8": 18.5408087616
+        },
+        "assumed-1B": {
+          "1": 123.60539174399999,
+          "2": 61.802695871999994,
+          "4": 30.901347935999997,
+          "8": 15.450673967999998
+        },
+        "seed-spread": {
+          "1": 207.75907779332877,
+          "2": 103.87953889666439,
+          "4": 51.93976944833219,
+          "8": 25.969884724166096
+        },
+        "contended": {
+          "1": 336.6210885051749,
+          "2": 168.31054425258745,
+          "4": 84.15527212629372,
+          "8": 42.07763606314686
+        }
+      },
+      "memory": {
+        "batch": 32,
+        "ctx": 1024,
+        "params_gib": 14.74142074584961,
+        "activations_gib": 32.90625,
+        "logits_gib": 9.765625,
+        "total_gib": 57.41329574584961,
+        "fits_80gb": false,
+        "dominant": "逐层激活",
+        "model": "research/scales.training_memory（解析式）",
+        "calibration": "解析式、未标定；在 L 档（12×768）上给 18.53 GiB，而同配置实测峰值 27.28 GiB ⇒ 低估 32%（用它做预算要乘 ≈1.47）",
+        "calibrated_factor_vs_analytic": 1.473,
+        "uncalibrated_total_gib": 57.41329574584961,
+        "uncalibrated_fits_80gb": true,
+        "calibrated_peak_gib_by_case": {
+          "card-level|naive-ce": 100.1,
+          "card-level|bf16-logits-only": 130.37,
+          "reserved|naive-ce": 82.83,
+          "reserved|bf16-logits-only": 113.1
+        },
+        "fits_80gb_by_case": {
+          "card-level|naive-ce": false,
+          "card-level|bf16-logits-only": false,
+          "reserved|naive-ce": false,
+          "reserved|bf16-logits-only": false
+        },
+        "fits_80gb_basis": "标定后四种口径里有装不下的 ⇒ 不许当预算用，必须实跑探针"
+      },
+      "data_requirement": {
+        "chars_needed_by_tokenizer": {
+          "byte": 50623436160.00001,
+          "char": 19785600000.0,
+          "bpe-4000": 17092779840.0,
+          "bpe-8000": 15122134080.0,
+          "bpe-16000": 13735163520.0,
+          "bpe-32000": 12621234240.0
+        },
+        "wiki_330m_chars": 330001322,
+        "x_wiki_330m": {
+          "byte": 153.40373745533057,
+          "char": 59.9561234484994,
+          "bpe-4000": 51.79609504715863,
+          "bpe-8000": 45.82446515168809,
+          "bpe-16000": 41.62154089794828,
+          "bpe-32000": 38.246011147797766
+        },
+        "max_epochs_allowed": 10,
+        "chars_for_10_epochs_vs_wiki": 3300013220
+      }
+    }
+  ],
+  "char_coverage": {
+    "source": "research/results/compression-330m.json",
+    "corpus": "corpus/wiki-330m",
+    "tokens_budget": 19785600000,
+    "rows": {
+      "byte": {
+        "vocab_size": 257,
+        "tokens_per_char": 2.5586,
+        "bytes_per_token": 1.0,
+        "chars_per_token": 0.3908387399359024,
+        "chars_covered_at_budget": 7732978972.875791,
+        "corpus_tokens": 826310873,
+        "epochs_at_budget": 23.944499154617805
+      },
+      "char": {
+        "vocab_size": 23316,
+        "tokens_per_char": 1.0,
+        "bytes_per_token": 2.559,
+        "chars_per_token": 1.0,
+        "chars_covered_at_budget": 19785600000.0,
+        "corpus_tokens": 322956993,
+        "epochs_at_budget": 61.26388475508254
+      },
+      "bpe-4000": {
+        "vocab_size": 4000,
+        "tokens_per_char": 0.8639,
+        "bytes_per_token": 2.962,
+        "chars_per_token": 1.1575413821044103,
+        "chars_covered_at_budget": 22902650769.76502,
+        "corpus_tokens": 278987906,
+        "epochs_at_budget": 70.91920321449346
+      },
+      "bpe-8000": {
+        "vocab_size": 8000,
+        "tokens_per_char": 0.7643,
+        "bytes_per_token": 3.347,
+        "chars_per_token": 1.3083867591259977,
+        "chars_covered_at_budget": 25887217061.36334,
+        "corpus_tokens": 246846149,
+        "epochs_at_budget": 80.15356966334524
+      },
+      "bpe-16000": {
+        "vocab_size": 16000,
+        "tokens_per_char": 0.6942,
+        "bytes_per_token": 3.686,
+        "chars_per_token": 1.4405070584845865,
+        "chars_covered_at_budget": 28501296456.352634,
+        "corpus_tokens": 224194914,
+        "epochs_at_budget": 88.25177898549474
+      },
+      "bpe-32000": {
+        "vocab_size": 32000,
+        "tokens_per_char": 0.6379,
+        "bytes_per_token": 4.011,
+        "chars_per_token": 1.5676438313215237,
+        "chars_covered_at_budget": 31016773788.99514,
+        "corpus_tokens": 205999517,
+        "epochs_at_budget": 96.04682713891994
+      }
+    }
+  },
+  "repo_tiers": [
+    {
+      "tier": "repo-S",
+      "config": {
+        "n_layer": 6,
+        "n_embd": 384,
+        "n_head": 6,
+        "block_size": 512,
+        "non_embedding": 10647552,
+        "positional": 196608,
+        "embedding": 12288000,
+        "total": 23132160
+      },
+      "tokens_chinchilla": 462643200,
+      "flops_per_run": 7.02149365334016e+16,
+      "gpu_hours": {
+        "pilot-l": 0.15502467549699658,
+        "assumed-XL": 0.1083563835392,
+        "assumed-1B": 0.09029698628266666,
+        "seed-spread": 0.1517734649994694,
+        "contended": 0.24591054955079306
+      },
+      "wall_days_1card": {
+        "pilot-l": 0.006459361479041525,
+        "assumed-XL": 0.0045148493141333335,
+        "assumed-1B": 0.003762374428444444,
+        "seed-spread": 0.006323894374977892,
+        "contended": 0.01024627289794971
+      }
+    },
+    {
+      "tier": "repo-M",
+      "config": {
+        "n_layer": 12,
+        "n_embd": 512,
+        "n_head": 8,
+        "block_size": 1024,
+        "non_embedding": 37829632,
+        "positional": 524288,
+        "embedding": 16384000,
+        "total": 54737920
+      },
+      "tokens_chinchilla": 1094758400,
+      "flops_per_run": 4.387564658098176e+17,
+      "gpu_hours": {
+        "pilot-l": 0.9687123864595321,
+        "assumed-XL": 0.6770933114349037,
+        "assumed-1B": 0.5642444261957531,
+        "seed-spread": 0.9483963440627662,
+        "contended": 1.5366366325052487
+      },
+      "wall_days_1card": {
+        "pilot-l": 0.040363016102480505,
+        "assumed-XL": 0.028212221309787653,
+        "assumed-1B": 0.023510184424823045,
+        "seed-spread": 0.03951651433594859,
+        "contended": 0.06402652635438537
+      }
+    },
+    {
+      "tier": "repo-L",
+      "config": {
+        "n_layer": 12,
+        "n_embd": 768,
+        "n_head": 12,
+        "block_size": 1024,
+        "non_embedding": 85056000,
+        "positional": 786432,
+        "embedding": 24576000,
+        "total": 110418432
+      },
+      "tokens_chinchilla": 2208368640,
+      "flops_per_run": 1.702736598788997e+18,
+      "gpu_hours": {
+        "pilot-l": 3.759402225743719,
+        "assumed-XL": 2.627679936402773,
+        "assumed-1B": 2.1897332803356444,
+        "seed-spread": 3.6805592419311073,
+        "contended": 5.963416239068491
+      },
+      "wall_days_1card": {
+        "pilot-l": 0.1566417594059883,
+        "assumed-XL": 0.10948666401678221,
+        "assumed-1B": 0.09123888668065185,
+        "seed-spread": 0.1533566350804628,
+        "contended": 0.24847567662785378
+      }
+    },
+    {
+      "tier": "repo-XL",
+      "config": {
+        "n_layer": 24,
+        "n_embd": 1024,
+        "n_head": 16,
+        "block_size": 1024,
+        "non_embedding": 302311424,
+        "positional": 1048576,
+        "embedding": 32768000,
+        "total": 336128000
+      },
+      "tokens_chinchilla": 6722560000,
+      "flops_per_run": 1.554569433710592e+19,
+      "gpu_hours": {
+        "pilot-l": 34.32270025393969,
+        "assumed-XL": 23.990269038743705,
+        "assumed-1B": 19.99189086561975,
+        "seed-spread": 33.60287727729847,
+        "contended": 54.444971772748374
+      },
+      "wall_days_1card": {
+        "pilot-l": 1.4301125105808206,
+        "assumed-XL": 0.9995945432809877,
+        "assumed-1B": 0.8329954527341563,
+        "seed-spread": 1.400119886554103,
+        "contended": 2.268540490531182
+      }
+    },
+    {
+      "tier": "repo-1B",
+      "config": {
+        "n_layer": 36,
+        "n_embd": 1536,
+        "n_head": 16,
+        "block_size": 1024,
+        "non_embedding": 1019937792,
+        "positional": 1572864,
+        "embedding": 49152000,
+        "total": 1070662656
+      },
+      "tokens_chinchilla": 21413253120,
+      "flops_per_run": 1.5190596024532992e+20,
+      "gpu_hours": {
+        "pilot-l": 335.3869326918707,
+        "assumed-XL": 234.42277815637334,
+        "assumed-1B": 195.3523151303111,
+        "seed-spread": 328.35312653936313,
+        "contended": 532.0132725064832
+      },
+      "wall_days_1card": {
+        "pilot-l": 13.974455528827946,
+        "assumed-XL": 9.767615756515555,
+        "assumed-1B": 8.139679797096296,
+        "seed-spread": 13.681380272473463,
+        "contended": 22.16721968777013
+      }
+    }
+  ],
+  "non_embedding_formula_check": [
+    {
+      "n_layer": 12,
+      "n_embd": 768,
+      "model_builder": 85056000,
+      "formula": 85056000,
+      "match": true
+    },
+    {
+      "n_layer": 36,
+      "n_embd": 1536,
+      "model_builder": 1019937792,
+      "formula": 1019937792,
+      "match": true
+    },
+    {
+      "n_layer": 24,
+      "n_embd": 1024,
+      "model_builder": 302311424,
+      "formula": 302311424,
+      "match": true
+    },
+    {
+      "n_layer": 16,
+      "n_embd": 640,
+      "model_builder": 78777600,
+      "formula": 78777600,
+      "match": true
+    }
+  ],
+  "vram_extrapolation": {
+    "anchor": {
+      "params": 134994432,
+      "peak_mib": 27938,
+      "batch": 32,
+      "seq": 1024,
+      "n_layer": 12,
+      "n_embd": 768,
+      "vocab": 32000,
+      "anchor_reserved_mib": 24310,
+      "anchor_card_gib": 27.2832,
+      "anchor_reserved_gib": 23.7402
+    },
+    "conversions": [
+      "params = anchor_state_dict × (n_layer×n_embd)/(12×768)",
+      "state = params × 16 B",
+      "logits = batch×seq×vocab×B_per_element",
+      "act = anchor_residual × (n_layer×n_embd) ratio × (batch×seq) ratio"
+    ],
+    "cases": {
+      "card-level|naive-ce": {
+        "peak_kind": "card-level",
+        "logit_bytes_per_element": 10,
+        "anchor_state_gib": 2.0116,
+        "anchor_logits_gib": 9.7656,
+        "anchor_act_residual_gib": 15.506,
+        "tiers": {
+          "250M": {
+            "n_layer": 20,
+            "n_embd": 960,
+            "params": 253138560,
+            "state_gib": 3.77,
+            "act_gib": 32.3,
+            "logits_gib": 9.77,
+            "peak_gib_batch32": 45.84,
+            "headroom_gib_batch32": 34.16,
+            "fits_80gb": true,
+            "meets_20gib_gate": true,
+            "max_batch_for_gate": 42
+          },
+          "500M": {
+            "n_layer": 26,
+            "n_embd": 1216,
+            "params": 501911296,
+            "state_gib": 7.48,
+            "act_gib": 53.19,
+            "logits_gib": 9.77,
+            "peak_gib_batch32": 70.44,
+            "headroom_gib_batch32": 9.56,
+            "fits_80gb": true,
+            "meets_20gib_gate": false,
+            "max_batch_for_gate": 26
+          },
+          "1B": {
+            "n_layer": 26,
+            "n_embd": 1728,
+            "params": 989280000,
+            "state_gib": 14.74,
+            "act_gib": 75.59,
+            "logits_gib": 9.77,
+            "peak_gib_batch32": 100.1,
+            "headroom_gib_batch32": -20.1,
+            "fits_80gb": false,
+            "meets_20gib_gate": false,
+            "max_batch_for_gate": 16
+          },
+          "cand-250M-A": {
+            "n_layer": 18,
+            "n_embd": 1024,
+            "params": 269988864,
+            "state_gib": 4.02,
+            "act_gib": 31.01,
+            "logits_gib": 9.77,
+            "peak_gib_batch32": 44.8,
+            "headroom_gib_batch32": 35.2,
+            "fits_80gb": true,
+            "meets_20gib_gate": true,
+            "max_batch_for_gate": 43
+          },
+          "cand-250M-B": {
+            "n_layer": 24,
+            "n_embd": 1024,
+            "params": 359985152,
+            "state_gib": 5.36,
+            "act_gib": 41.35,
+            "logits_gib": 9.77,
+            "peak_gib_batch32": 56.48,
+            "headroom_gib_batch32": 23.52,
+            "fits_80gb": true,
+            "meets_20gib_gate": true,
+            "max_batch_for_gate": 34
+          },
+          "cand-250M-C": {
+            "n_layer": 20,
+            "n_embd": 1152,
+            "params": 337486080,
+            "state_gib": 5.03,
+            "act_gib": 38.77,
+            "logits_gib": 9.77,
+            "peak_gib_batch32": 53.56,
+            "headroom_gib_batch32": 26.44,
+            "fits_80gb": true,
+            "meets_20gib_gate": true,
+            "max_batch_for_gate": 36
+          },
+          "cand-500M": {
+            "n_layer": 24,
+            "n_embd": 1280,
+            "params": 449981440,
+            "state_gib": 6.71,
+            "act_gib": 51.69,
+            "logits_gib": 9.77,
+            "peak_gib_batch32": 68.16,
+            "headroom_gib_batch32": 11.84,
+            "fits_80gb": true,
+            "meets_20gib_gate": false,
+            "max_batch_for_gate": 27
+          }
+        },
+        "peak_of_batch": "peak(b) = state + (act + logits) × b/32",
+        "grad_accum_500m": {
+          "batch": 16,
+          "grad_accum": 2,
+          "effective_batch": 32,
+          "peak_gib": 38.96
+        }
+      },
+      "card-level|bf16-logits-only": {
+        "peak_kind": "card-level",
+        "logit_bytes_per_element": 2,
+        "anchor_state_gib": 2.0116,
+        "anchor_logits_gib": 1.9531,
+        "anchor_act_residual_gib": 23.3185,
+        "tiers": {
+          "250M": {
+            "n_layer": 20,
+            "n_embd": 960,
+            "params": 253138560,
+            "state_gib": 3.77,
+            "act_gib": 48.58,
+            "logits_gib": 1.95,
+            "peak_gib_batch32": 54.31,
+            "headroom_gib_batch32": 25.69,
+            "fits_80gb": true,
+            "meets_20gib_gate": true,
+            "max_batch_for_gate": 35
+          },
+          "500M": {
+            "n_layer": 26,
+            "n_embd": 1216,
+            "params": 501911296,
+            "state_gib": 7.48,
+            "act_gib": 80.0,
+            "logits_gib": 1.95,
+            "peak_gib_batch32": 89.43,
+            "headroom_gib_batch32": -9.43,
+            "fits_80gb": false,
+            "meets_20gib_gate": false,
+            "max_batch_for_gate": 20
+          },
+          "1B": {
+            "n_layer": 26,
+            "n_embd": 1728,
+            "params": 989280000,
+            "state_gib": 14.74,
+            "act_gib": 113.68,
+            "logits_gib": 1.95,
+            "peak_gib_batch32": 130.37,
+            "headroom_gib_batch32": -50.37,
+            "fits_80gb": false,
+            "meets_20gib_gate": false,
+            "max_batch_for_gate": 12
+          },
+          "cand-250M-A": {
+            "n_layer": 18,
+            "n_embd": 1024,
+            "params": 269988864,
+            "state_gib": 4.02,
+            "act_gib": 46.64,
+            "logits_gib": 1.95,
+            "peak_gib_batch32": 52.61,
+            "headroom_gib_batch32": 27.39,
+            "fits_80gb": true,
+            "meets_20gib_gate": true,
+            "max_batch_for_gate": 36
+          },
+          "cand-250M-B": {
+            "n_layer": 24,
+            "n_embd": 1024,
+            "params": 359985152,
+            "state_gib": 5.36,
+            "act_gib": 62.18,
+            "logits_gib": 1.95,
+            "peak_gib_batch32": 69.5,
+            "headroom_gib_batch32": 10.5,
+            "fits_80gb": true,
+            "meets_20gib_gate": false,
+            "max_batch_for_gate": 27
+          },
+          "cand-250M-C": {
+            "n_layer": 20,
+            "n_embd": 1152,
+            "params": 337486080,
+            "state_gib": 5.03,
+            "act_gib": 58.3,
+            "logits_gib": 1.95,
+            "peak_gib_batch32": 65.28,
+            "headroom_gib_batch32": 14.72,
+            "fits_80gb": true,
+            "meets_20gib_gate": false,
+            "max_batch_for_gate": 29
+          },
+          "cand-500M": {
+            "n_layer": 24,
+            "n_embd": 1280,
+            "params": 449981440,
+            "state_gib": 6.71,
+            "act_gib": 77.73,
+            "logits_gib": 1.95,
+            "peak_gib_batch32": 86.39,
+            "headroom_gib_batch32": -6.39,
+            "fits_80gb": false,
+            "meets_20gib_gate": false,
+            "max_batch_for_gate": 21
+          }
+        },
+        "peak_of_batch": "peak(b) = state + (act + logits) × b/32",
+        "grad_accum_500m": {
+          "batch": 16,
+          "grad_accum": 2,
+          "effective_batch": 32,
+          "peak_gib": 48.45
+        }
+      },
+      "reserved|naive-ce": {
+        "peak_kind": "reserved",
+        "logit_bytes_per_element": 10,
+        "anchor_state_gib": 2.0116,
+        "anchor_logits_gib": 9.7656,
+        "anchor_act_residual_gib": 11.963,
+        "tiers": {
+          "250M": {
+            "n_layer": 20,
+            "n_embd": 960,
+            "params": 253138560,
+            "state_gib": 3.77,
+            "act_gib": 24.92,
+            "logits_gib": 9.77,
+            "peak_gib_batch32": 38.46,
+            "headroom_gib_batch32": 41.54,
+            "fits_80gb": true,
+            "meets_20gib_gate": true,
+            "max_batch_for_gate": 51
+          },
+          "500M": {
+            "n_layer": 26,
+            "n_embd": 1216,
+            "params": 501911296,
+            "state_gib": 7.48,
+            "act_gib": 41.04,
+            "logits_gib": 9.77,
+            "peak_gib_batch32": 58.28,
+            "headroom_gib_batch32": 21.72,
+            "fits_80gb": true,
+            "meets_20gib_gate": true,
+            "max_batch_for_gate": 33
+          },
+          "1B": {
+            "n_layer": 26,
+            "n_embd": 1728,
+            "params": 989280000,
+            "state_gib": 14.74,
+            "act_gib": 58.32,
+            "logits_gib": 9.77,
+            "peak_gib_batch32": 82.83,
+            "headroom_gib_batch32": -2.83,
+            "fits_80gb": false,
+            "meets_20gib_gate": false,
+            "max_batch_for_gate": 21
+          },
+          "cand-250M-A": {
+            "n_layer": 18,
+            "n_embd": 1024,
+            "params": 269988864,
+            "state_gib": 4.02,
+            "act_gib": 23.93,
+            "logits_gib": 9.77,
+            "peak_gib_batch32": 37.71,
+            "headroom_gib_batch32": 42.29,
+            "fits_80gb": true,
+            "meets_20gib_gate": true,
+            "max_batch_for_gate": 53
+          },
+          "cand-250M-B": {
+            "n_layer": 24,
+            "n_embd": 1024,
+            "params": 359985152,
+            "state_gib": 5.36,
+            "act_gib": 31.9,
+            "logits_gib": 9.77,
+            "peak_gib_batch32": 47.03,
+            "headroom_gib_batch32": 32.97,
+            "fits_80gb": true,
+            "meets_20gib_gate": true,
+            "max_batch_for_gate": 41
+          },
+          "cand-250M-C": {
+            "n_layer": 20,
+            "n_embd": 1152,
+            "params": 337486080,
+            "state_gib": 5.03,
+            "act_gib": 29.91,
+            "logits_gib": 9.77,
+            "peak_gib_batch32": 44.7,
+            "headroom_gib_batch32": 35.3,
+            "fits_80gb": true,
+            "meets_20gib_gate": true,
+            "max_batch_for_gate": 44
+          },
+          "cand-500M": {
+            "n_layer": 24,
+            "n_embd": 1280,
+            "params": 449981440,
+            "state_gib": 6.71,
+            "act_gib": 39.88,
+            "logits_gib": 9.77,
+            "peak_gib_batch32": 56.35,
+            "headroom_gib_batch32": 23.65,
+            "fits_80gb": true,
+            "meets_20gib_gate": true,
+            "max_batch_for_gate": 34
+          }
+        },
+        "peak_of_batch": "peak(b) = state + (act + logits) × b/32",
+        "grad_accum_500m": {
+          "batch": 16,
+          "grad_accum": 2,
+          "effective_batch": 32,
+          "peak_gib": 32.89
+        }
+      },
+      "reserved|bf16-logits-only": {
+        "peak_kind": "reserved",
+        "logit_bytes_per_element": 2,
+        "anchor_state_gib": 2.0116,
+        "anchor_logits_gib": 1.9531,
+        "anchor_act_residual_gib": 19.7755,
+        "tiers": {
+          "250M": {
+            "n_layer": 20,
+            "n_embd": 960,
+            "params": 253138560,
+            "state_gib": 3.77,
+            "act_gib": 41.2,
+            "logits_gib": 1.95,
+            "peak_gib_batch32": 46.92,
+            "headroom_gib_batch32": 33.08,
+            "fits_80gb": true,
+            "meets_20gib_gate": true,
+            "max_batch_for_gate": 41
+          },
+          "500M": {
+            "n_layer": 26,
+            "n_embd": 1216,
+            "params": 501911296,
+            "state_gib": 7.48,
+            "act_gib": 67.84,
+            "logits_gib": 1.95,
+            "peak_gib_batch32": 77.27,
+            "headroom_gib_batch32": 2.73,
+            "fits_80gb": true,
+            "meets_20gib_gate": false,
+            "max_batch_for_gate": 24
+          },
+          "1B": {
+            "n_layer": 26,
+            "n_embd": 1728,
+            "params": 989280000,
+            "state_gib": 14.74,
+            "act_gib": 96.41,
+            "logits_gib": 1.95,
+            "peak_gib_batch32": 113.1,
+            "headroom_gib_batch32": -33.1,
+            "fits_80gb": false,
+            "meets_20gib_gate": false,
+            "max_batch_for_gate": 14
+          },
+          "cand-250M-A": {
+            "n_layer": 18,
+            "n_embd": 1024,
+            "params": 269988864,
+            "state_gib": 4.02,
+            "act_gib": 39.55,
+            "logits_gib": 1.95,
+            "peak_gib_batch32": 45.53,
+            "headroom_gib_batch32": 34.47,
+            "fits_80gb": true,
+            "meets_20gib_gate": true,
+            "max_batch_for_gate": 43
+          },
+          "cand-250M-B": {
+            "n_layer": 24,
+            "n_embd": 1024,
+            "params": 359985152,
+            "state_gib": 5.36,
+            "act_gib": 52.73,
+            "logits_gib": 1.95,
+            "peak_gib_batch32": 60.05,
+            "headroom_gib_batch32": 19.95,
+            "fits_80gb": true,
+            "meets_20gib_gate": false,
+            "max_batch_for_gate": 31
+          },
+          "cand-250M-C": {
+            "n_layer": 20,
+            "n_embd": 1152,
+            "params": 337486080,
+            "state_gib": 5.03,
+            "act_gib": 49.44,
+            "logits_gib": 1.95,
+            "peak_gib_batch32": 56.42,
+            "headroom_gib_batch32": 23.58,
+            "fits_80gb": true,
+            "meets_20gib_gate": true,
+            "max_batch_for_gate": 34
+          },
+          "cand-500M": {
+            "n_layer": 24,
+            "n_embd": 1280,
+            "params": 449981440,
+            "state_gib": 6.71,
+            "act_gib": 65.92,
+            "logits_gib": 1.95,
+            "peak_gib_batch32": 74.58,
+            "headroom_gib_batch32": 5.42,
+            "fits_80gb": true,
+            "meets_20gib_gate": false,
+            "max_batch_for_gate": 25
+          }
+        },
+        "peak_of_batch": "peak(b) = state + (act + logits) × b/32",
+        "grad_accum_500m": {
+          "batch": 16,
+          "grad_accum": 2,
+          "effective_batch": 32,
+          "peak_gib": 42.38
+        }
+      }
+    },
+    "self_check": {
+      "card-level|naive-ce": {
+        "components_sum_gib": 27.283203,
+        "anchor_peak_gib": 27.283203,
+        "ok": true
+      },
+      "card-level|bf16-logits-only": {
+        "components_sum_gib": 27.283203,
+        "anchor_peak_gib": 27.283203,
+        "ok": true
+      },
+      "reserved|naive-ce": {
+        "components_sum_gib": 23.740234,
+        "anchor_peak_gib": 23.740234,
+        "ok": true
+      },
+      "reserved|bf16-logits-only": {
+        "components_sum_gib": 23.740234,
+        "anchor_peak_gib": 23.740234,
+        "ok": true
+      }
+    },
+    "caveats": [
+      "激活是**锚定外推**，不是实测；参数态与 logits 是解析式。",
+      "⚠️ 缩短 seq 不是免费的：mem ∝ B×T，seq 减半而 batch 不变 ⇒ step 数翻倍 ⇒ 时间翻倍；要保 token 就得 batch 加倍，内存回原点。500M 的正解是梯度累积。",
+      "⚠️ 梯度累积不改总 token 数（budget.py: tokens = steps×batch×accum×seq），也不改 optimizer step 数与 LR 调度 ⇒ 时间预算成立且实验仍可比。",
+      "⚠️ 显存外推成立的前提是 SDPA 没回退到 math 后端：回退则 (B,H,T,T) 落地（fp32 下单层 1.6 GB × 24 层），整张表作废。跑探针时必须同时确认后端。",
+      "⚠️ 上表只能当量级判断。真起跑前必须实跑 20 步显存探针，按 reserved 判、留 ≥20 GiB。"
+    ]
+  },
+  "memory_calibration": {
+    "analytic_L_gib": 18.5272,
+    "measured_L_gib": 27.2832,
+    "factor": 1.4726,
+    "note": "解析式、未标定；在 L 档（12×768）上给 18.53 GiB，而同配置实测峰值 27.28 GiB ⇒ 低估 32%（用它做预算要乘 ≈1.47）"
+  },
+  "constraints": {
+    "available_cards": 1,
+    "card": "NVIDIA A800 80GB PCIe",
+    "second_machine_usable": false,
+    "second_machine_reason": "4×5090 已关机；bf16 跨机偏差折算 +0.0231 BPB，是最小可争效应 0.0019 BPB 的 12.2 倍",
+    "price_per_gpu_hour": 5.59
+  },
+  "contended_hours_flag": {
+    "value_h": 5.4,
+    "in_repo_artifact": false,
+    "note": "18 个 run 的 wall_s 里没有 5.4 h 这一条；它只作上界场景，不作为点估计"
+  }
+}

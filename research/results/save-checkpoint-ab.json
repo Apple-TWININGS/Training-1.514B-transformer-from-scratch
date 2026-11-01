@@ -1,0 +1,177 @@
+{
+ "seed": 0,
+ "device_label": "auto",
+ "compared": [
+  "val_bpb",
+  "best_val_bpb",
+  "train_bpb",
+  "val_nll",
+  "train_nll",
+  "val_ppl",
+  "curve",
+  "curve_train",
+  "probe_bpb",
+  "probe_gaps",
+  "probe_curve",
+  "probe_version",
+  "tokens_seen",
+  "params",
+  "flops",
+  "gpu_hours_est",
+  "cost_cny_est",
+  "vocab_size",
+  "overfit_gap",
+  "val_bpb_rising",
+  "corpus_tokens",
+  "device"
+ ],
+ "expected_different": {
+  "checkpoint": "自变量本身：点名了就存、没点名就不存",
+  "run_id": "run_id = sha1(配置 + seed)，配置里改了 save_checkpoint_seeds 必然变",
+  "config": "同上：配置改了，记录下来的配置当然不同"
+ },
+ "code_sha256": {
+  "research\\runner.py": "59800824c75cf9d9d620024eb61b1e96cde16ffc4928fc65714193b1b43a4f05",
+  "models\\gpt.py": "4da37189b085cd04ec482fdf0a941c7ebe543be79ebed10e8e6a3a1d1eb1bc86"
+ },
+ "fields": [
+  {
+   "field": "val_bpb",
+   "identical": true,
+   "no_save": 3.6572596783596287,
+   "save": 3.6572596783596287
+  },
+  {
+   "field": "best_val_bpb",
+   "identical": true,
+   "no_save": 3.6572596783596287,
+   "save": 3.6572596783596287
+  },
+  {
+   "field": "train_bpb",
+   "identical": true,
+   "no_save": 4.06287492645521,
+   "save": 4.06287492645521
+  },
+  {
+   "field": "val_nll",
+   "identical": true,
+   "no_save": 7.063725471496582,
+   "save": 7.063725471496582
+  },
+  {
+   "field": "train_nll",
+   "identical": true,
+   "no_save": 6.7764097849528,
+   "save": 6.7764097849528
+  },
+  {
+   "field": "val_ppl",
+   "identical": true,
+   "no_save": 1168.791363838942,
+   "save": 1168.791363838942
+  },
+  {
+   "field": "curve",
+   "identical": true,
+   "no_save": "[[6, 3.776100345890143], [12, 3.6572596783596287]]",
+   "save": "[[6, 3.776100345890143], [12, 3.6572596783596287]]"
+  },
+  {
+   "field": "curve_train",
+   "identical": true,
+   "no_save": "[[6, 4.265650232632646], [12, 4.06287492645521]]",
+   "save": "[[6, 4.265650232632646], [12, 4.06287492645521]]"
+  },
+  {
+   "field": "probe_bpb",
+   "identical": true,
+   "no_save": "<dict len=18>",
+   "save": "<dict len=18>"
+  },
+  {
+   "field": "probe_gaps",
+   "identical": true,
+   "no_save": "<dict len=9>",
+   "save": "<dict len=9>"
+  },
+  {
+   "field": "probe_curve",
+   "identical": true,
+   "no_save": "<list len=2>",
+   "save": "<list len=2>"
+  },
+  {
+   "field": "probe_version",
+   "identical": true,
+   "no_save": "313de8248536",
+   "save": "313de8248536"
+  },
+  {
+   "field": "tokens_seen",
+   "identical": true,
+   "no_save": 6144,
+   "save": 6144
+  },
+  {
+   "field": "params",
+   "identical": true,
+   "no_save": "{\"embedding\": 121600, \"non_embedding\": 100096, \"positional\": 8192, \"tied\": true, \"total\": 229888}",
+   "save": "{\"embedding\": 121600, \"non_embedding\": 100096, \"positional\": 8192, \"tied\": true, \"total\": 229888}"
+  },
+  {
+   "field": "flops",
+   "identical": true,
+   "no_save": 9380560896.0,
+   "save": 9380560896.0
+  },
+  {
+   "field": "gpu_hours_est",
+   "identical": true,
+   "no_save": 1.9740237575757576e-08,
+   "save": 1.9740237575757576e-08
+  },
+  {
+   "field": "cost_cny_est",
+   "identical": true,
+   "no_save": 1.1034792804848485e-07,
+   "save": 1.1034792804848485e-07
+  },
+  {
+   "field": "vocab_size",
+   "identical": true,
+   "no_save": 1900,
+   "save": 1900
+  },
+  {
+   "field": "overfit_gap",
+   "identical": true,
+   "no_save": -0.40561524809558147,
+   "save": -0.40561524809558147
+  },
+  {
+   "field": "val_bpb_rising",
+   "identical": true,
+   "no_save": false,
+   "save": false
+  },
+  {
+   "field": "corpus_tokens",
+   "identical": true,
+   "no_save": 111298,
+   "save": 111298
+  },
+  {
+   "field": "device",
+   "identical": true,
+   "no_save": "cpu",
+   "save": "cpu"
+  }
+ ],
+ "fields_identical": true,
+ "probe_ran": true,
+ "n_probe_groups": 18,
+ "checkpoint_saved_only_when_asked": true,
+ "checkpoint_path_example": "C:\\Users\\wangx37\\AppData\\Local\\Temp\\tmpwmelo050\\ckpt\\runs\\406445640e4ac323.pt",
+ "all_ok": true
+}

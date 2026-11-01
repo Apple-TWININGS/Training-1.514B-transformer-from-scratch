@@ -1,0 +1,113 @@
+{
+ "docs": 796549,
+ "bad_total": 1492,
+ "bad_rate": 0.001873,
+ "by_kind": {
+  "ctrl": 0,
+  "mojibake": 14,
+  "html": 1478,
+  "json": 0,
+  "ps": 0
+ },
+ "per_shard": {
+  "my_code": {
+   "docs": 3,
+   "bad": {
+    "ctrl": 0,
+    "mojibake": 0,
+    "html": 0,
+    "json": 0,
+    "ps": 0
+   }
+  },
+  "ml_doc_zh": {
+   "docs": 12,
+   "bad": {
+    "ctrl": 0,
+    "mojibake": 0,
+    "html": 0,
+    "json": 0,
+    "ps": 0
+   }
+  },
+  "my_docs": {
+   "docs": 5,
+   "bad": {
+    "ctrl": 0,
+    "mojibake": 0,
+    "html": 0,
+    "json": 0,
+    "ps": 0
+   }
+  },
+  "math_web": {
+   "docs": 288,
+   "bad": {
+    "ctrl": 0,
+    "mojibake": 2,
+    "html": 1,
+    "json": 0,
+    "ps": 0
+   }
+  },
+  "math_web2": {
+   "docs": 575,
+   "bad": {
+    "ctrl": 0,
+    "mojibake": 1,
+    "html": 2,
+    "json": 0,
+    "ps": 0
+   }
+  },
+  "book_cs": {
+   "docs": 360,
+   "bad": {
+    "ctrl": 0,
+    "mojibake": 0,
+    "html": 0,
+    "json": 0,
+    "ps": 0
+   }
+  },
+  "humanities_en": {
+   "docs": 34844,
+   "bad": {
+    "ctrl": 0,
+    "mojibake": 3,
+    "html": 5,
+    "json": 0,
+    "ps": 0
+   }
+  },
+  "math_numina": {
+   "docs": 723010,
+   "bad": {
+    "ctrl": 0,
+    "mojibake": 1,
+    "html": 1468,
+    "json": 0,
+    "ps": 0
+   }
+  },
+  "math_arxiv": {
+   "docs": 37452,
+   "bad": {
+    "ctrl": 0,
+    "mojibake": 7,
+    "html": 2,
+    "json": 0,
+    "ps": 0
+   }
+  }
+ },
+ "samples": {
+  "mojibake": [
+   "×\nINTELLIGENT WORK FORUMS\nFOR ENGINEERING PROFESSIONALS\n\nAre you an\nEngineering professional?\nJoin Eng-Tips Forums!\n• Talk With Other Members\n• Be Notified Of R",
+   "# Lissajous Curve 3d\n\nTo get copyable parametric equations (Maple, Mathematica, MathML, TeX): digi-area. WikiZero Özgür Ansiklopedi - Wikipedia Okumanın En Kola"
+  ],
+  "html": [
+   "News\n\nAtom-Feed\nPublished on Saturday, 07 January 2017\n\nkramdown 1.13.2 released\n\nThis release fixes some minor issues - updating is recommended.\n\nChanges\n\n• 3 "
+  ]
+ }
+}

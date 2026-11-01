@@ -1,0 +1,30 @@
+{"qid": 1, "difficulty": "易", "ok": true, "why": "", "text": "{\"tool\": \"get_weather\", \"args\": {\"city\": \"北京\"}}"}
+{"qid": 2, "difficulty": "易", "ok": true, "why": "", "text": "{\"tool\": \"note_add\", \"args\": {\"text\": \"明天交房租\"}}"}
+{"qid": 3, "difficulty": "易", "ok": false, "why": "参数缺：word", "text": "{\"tool\": \"lookup_ce\", \"args\": {\"text\": \"prudent\"}}"}
+{"qid": 4, "difficulty": "易", "ok": true, "why": "", "text": "{\"tool\": \"timer_set\", \"args\": {\"min\": \"25\"}}"}
+{"qid": 5, "difficulty": "易", "ok": true, "why": "", "text": "{\"tool\": \"search_web\", \"args\": {\"query\": \"量子计算\"}}"}
+{"qid": 6, "difficulty": "易", "ok": true, "why": "", "text": "{\"tool\": \"translate\", \"args\": {\"text\": \"会议改到周五\"}}"}
+{"qid": 7, "difficulty": "易", "ok": false, "why": "参数缺：subject", "text": "{\"tool\": \"send_email\", \"args\": {\"to\": \"张伟\"}}"}
+{"qid": 8, "difficulty": "易", "ok": false, "why": "工具选错：期望 fx_rate，实际 get_weather", "text": "{\"tool\": \"get_weather\", \"args\": {\"city\": \"汇市\"}}"}
+{"qid": 9, "difficulty": "易", "ok": false, "why": "参数缺：room", "text": "{\"tool\": \"room_book\", \"args\": {\"room\": \"会议室\"}}"}
+{"qid": 10, "difficulty": "易", "ok": true, "why": "", "text": "{\"tool\": \"price_watch\", \"args\": {\"item\": \"PS5\"}}"}
+{"qid": 11, "difficulty": "中", "ok": true, "why": "", "text": "{\"tool\": \"get_weather\", \"args\": {\"city\": \"上海\"}}"}
+{"qid": 12, "difficulty": "中", "ok": true, "why": "", "text": "{\"tool\": \"note_add\", \"args\": {\"text\": \"李雷说周五开会，帮我记一下并提醒我\"}}"}
+{"qid": 13, "difficulty": "中", "ok": false, "why": "工具选错：期望 calendar_add，实际 note_add", "text": "{\"tool\": \"note_add\", \"args\": {\"text\": \"明天上午十点跟客户开会，加到我日程里\"}}"}
+{"qid": 14, "difficulty": "中", "ok": false, "why": "工具选错：期望 seat_check，实际 get_weather", "text": "{\"tool\": \"get_weather\", \"args\": {\"city\": \"CA981\"}}"}
+{"qid": 15, "difficulty": "中", "ok": false, "why": "没有解析出 JSON 调用", "text": "{\"tool\": \"note_add\", \"args\": {\"text\": \"买了菜》}}"}
+{"qid": 16, "difficulty": "中", "ok": true, "why": "", "text": "{\"tool\": \"search_web\", \"args\": {\"query\": \"昨天那篇「芯片出口」新闻\"}}"}
+{"qid": 17, "difficulty": "中", "ok": false, "why": "参数缺：min", "text": "{\"tool\": \"timer_set\", \"args\": {\"min\": \"十分钟\"}}"}
+{"qid": 18, "difficulty": "中", "ok": false, "why": "工具选错：期望 translate，实际 note_add", "text": "{\"tool\": \"note_add\", \"args\": {\"text\": \"明天我不去了\"}}"}
+{"qid": 19, "difficulty": "中", "ok": false, "why": "应返回 none，实际 get_weather", "text": "{\"tool\": \"get_weather\", \"args\": {\"city\": \"伦敦\"}}"}
+{"qid": 20, "difficulty": "中", "ok": true, "why": "", "text": "{\"tool\": \"lookup_ce\", \"args\": {\"word\": \"resilient\"}}"}
+{"qid": 21, "difficulty": "难", "ok": false, "why": "工具选错：期望 get_weather，实际 send_email", "text": "{\"tool\": \"send_email\", \"args\": {\"to\": \"user\"}}"}
+{"qid": 22, "difficulty": "难", "ok": false, "why": "工具选错：期望 fx_rate，实际 get_weather", "text": "{\"tool\": \"get_weather\", \"args\": {\"city\": \"300 美元\"}}"}
+{"qid": 23, "difficulty": "难", "ok": false, "why": "工具选错：期望 timer_set，实际 get_weather", "text": "{\"tool\": \"get_weather\", \"args\": {\"city\": \"面试\"}}"}
+{"qid": 24, "difficulty": "难", "ok": false, "why": "参数缺：text", "text": "{\"tool\": \"note_add\", \"args\": {\"text\": \"今天的三件事\"}}"}
+{"qid": 25, "difficulty": "难", "ok": false, "why": "工具选错：期望 calendar_add，实际 send_email", "text": "{\"tool\": \"send_email\", \"args\": {\"to\": \"张伟\"}}"}
+{"qid": 26, "difficulty": "难", "ok": false, "why": "工具选错：期望 price_watch，实际 get_weather", "text": "{\"tool\": \"get_weather\", \"args\": {\"city\": \"PS5\"}}"}
+{"qid": 27, "difficulty": "难", "ok": false, "why": "参数缺：room", "text": "{\"tool\": \"room_book\", \"args\": {\"slot\": \"会客厅\"}}"}
+{"qid": 28, "difficulty": "难", "ok": false, "why": "应返回 none，实际 get_weather", "text": "{\"tool\": \"get_weather\", \"args\": {\"city\": \"心情不好\"}}"}
+{"qid": 29, "difficulty": "难", "ok": true, "why": "", "text": "{\"tool\": \"lookup_ce\", \"args\": {\"word\": \"prudent\"}}"}
+{"qid": 30, "difficulty": "难", "ok": false, "why": "工具选错：期望 note_add，实际 get_weather", "text": "{\"tool\": \"get_weather\", \"args\": {\"city\": \"会取消\"}}"}

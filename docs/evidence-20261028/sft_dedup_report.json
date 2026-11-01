@@ -1,0 +1,9 @@
+{
+ "files": 54,
+ "total_items": 8976523,
+ "kept_after_exact_dedup": 113002,
+ "kept_final": 113002,
+ "exact_dedup_pct": 98.74,
+ "final_kept_pct": 1.26,
+ "max_per_prompt": 0
+}

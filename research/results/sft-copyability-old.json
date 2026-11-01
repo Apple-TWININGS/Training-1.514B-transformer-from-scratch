@@ -1,0 +1,25 @@
+{
+ "n": 27406,
+ "prompt_has_hole": 24676,
+ "answer_in_prompt": 384,
+ "shingle_overlap": 65,
+ "answer_prefix_in_prompt": 61,
+ "kinds": {
+  "cloze_para": 19271,
+  "cloze_term": 3240,
+  "cloze_tech": 1663,
+  "topic": 1091,
+  "def": 1041,
+  "cloze_num": 502,
+  "qa_wh_num": 436,
+  "enum": 103,
+  "story_continue": 57,
+  "how": 2
+ },
+ "frac_prompt_has_hole": 0.900387,
+ "frac_answer_in_prompt": 0.014012,
+ "frac_shingle_overlap": 0.002372,
+ "frac_answer_prefix_in_prompt": 0.002226,
+ "shingle_n": 12,
+ "data": "/root/autodl-tmp/sft-bulk/sft-bulk-data.json"
+}

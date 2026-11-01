@@ -1,0 +1,25 @@
+# 锁定版本 —— 由 .venv 实测导出（2026-09-22，Windows / Python 3.14.4）
+#
+# 用法：
+#     python -m venv .venv
+#     .venv/Scripts/pip install -r requirements.lock.txt     # Windows
+#     .venv/bin/pip     install -r requirements.lock.txt     # Linux
+#
+# ⚠️⚠️ torch 这一行**故意不写 +cpu**
+# 早先版本钉的是 `torch==2.11.0+cpu`，那是本机（无 NVIDIA 设备）的实测值。
+# 但把它拿到 A800 机上装，会装上 **CPU 版 torch** —— 有 GPU 也用不上，
+# pilot 从 6 分钟变成 58 小时，而且 `run_one` 会静默回退 CPU（现已改为报错）。
+# 写成 `torch==2.11.0` 更可移植：Linux 上 PyPI 默认给 CUDA wheel，
+# Windows 上给 CPU wheel。云端也可显式装：
+#     pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu126
+#
+# ⚠️ 本机 .venv 用 --system-site-packages 创建（全局环境已装好、且本机只有
+#    Python 3.14、torch wheel 需下载 124MB），因此它共享全局 site-packages。
+#    **锁文件才是复现性契约**，venv 只是便利外壳。
+
+torch==2.11.0
+tokenizers==0.22.2
+numpy==2.4.4
+PyYAML==6.0.3
+matplotlib==3.10.8
+pytest==9.1.1

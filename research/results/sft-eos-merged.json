@@ -1,0 +1,751 @@
+{
+ "rules": {
+  "eos_only": {
+   "base": {
+    "file": "sft-eos-talk.json",
+    "rows": 144,
+    "stop_rule": "未标注",
+    "stop_tail_chars": "未标注",
+    "stop_tail_ids": "未标注",
+    "eos_id": "未标注"
+   },
+   "sft_cont": {
+    "file": "sft-eos-talk.json",
+    "rows": 144,
+    "stop_rule": "未标注",
+    "stop_tail_chars": "未标注",
+    "stop_tail_ids": "未标注",
+    "eos_id": "未标注"
+   },
+   "sft_cont_eos": {
+    "file": "sft-eos-tb-b0.json",
+    "rows": 144,
+    "stop_rule": "eos_only",
+    "stop_tail_chars": null,
+    "stop_tail_ids": null,
+    "eos_id": 23316
+   },
+   "sft_A15": {
+    "file": "sft-eos-tb-b0.json",
+    "rows": 144,
+    "stop_rule": "eos_only",
+    "stop_tail_chars": null,
+    "stop_tail_ids": null,
+    "eos_id": 23316
+   },
+   "sft_A15_eos": {
+    "file": "sft-eos-ta-c0.json",
+    "rows": 144,
+    "stop_rule": "eos_only",
+    "stop_tail_chars": null,
+    "stop_tail_ids": null,
+    "eos_id": 23316
+   }
+  },
+  "eos_then_tail": {
+   "sft_cont_eos": {
+    "file": "sft-eos-tb-b1.json",
+    "rows": 144,
+    "stop_rule": "eos_then_tail",
+    "stop_tail_chars": "。！？…",
+    "stop_tail_ids": [
+     3294,
+     4043,
+     21859,
+     21889
+    ],
+    "eos_id": 23316
+   },
+   "sft_A15": {
+    "file": "sft-eos-tb-b1.json",
+    "rows": 144,
+    "stop_rule": "eos_then_tail",
+    "stop_tail_chars": "。！？…",
+    "stop_tail_ids": [
+     3294,
+     4043,
+     21859,
+     21889
+    ],
+    "eos_id": 23316
+   },
+   "sft_A15_eos": {
+    "file": "sft-eos-tc-c1.json",
+    "rows": 144,
+    "stop_rule": "eos_then_tail",
+    "stop_tail_chars": "。！？…",
+    "stop_tail_ids": [
+     3294,
+     4043,
+     21859,
+     21889
+    ],
+    "eos_id": 23316
+   }
+  }
+ },
+ "table": [
+  {
+   "rule": "eos_only",
+   "stage": "base",
+   "family": "对话（问/答模板）",
+   "mode": "greedy",
+   "n": 24,
+   "any_cal": 0,
+   "first_cal": 0,
+   "bare_cal": 0,
+   "repeated": 1,
+   "stopped": 0,
+   "stop_rate": 0.0,
+   "stop_pos_1": 0,
+   "one_sentence_out": 9,
+   "first_ne_bare": 0
+  },
+  {
+   "rule": "eos_only",
+   "stage": "base",
+   "family": "对话（问/答模板）",
+   "mode": "greedy_block3",
+   "n": 24,
+   "any_cal": 3,
+   "first_cal": 2,
+   "bare_cal": 0,
+   "repeated": 0,
+   "stopped": 0,
+   "stop_rate": 0.0,
+   "stop_pos_1": 0,
+   "one_sentence_out": 1,
+   "first_ne_bare": 2
+  },
+  {
+   "rule": "eos_only",
+   "stage": "base",
+   "family": "续写（留出笔记）",
+   "mode": "greedy",
+   "n": 12,
+   "any_cal": 0,
+   "first_cal": 0,
+   "bare_cal": 0,
+   "repeated": 3,
+   "stopped": 0,
+   "stop_rate": 0.0,
+   "stop_pos_1": 0,
+   "one_sentence_out": 12,
+   "first_ne_bare": 0
+  },
+  {
+   "rule": "eos_only",
+   "stage": "base",
+   "family": "续写（留出笔记）",
+   "mode": "greedy_block3",
+   "n": 12,
+   "any_cal": 4,
+   "first_cal": 3,
+   "bare_cal": 1,
+   "repeated": 0,
+   "stopped": 0,
+   "stop_rate": 0.0,
+   "stop_pos_1": 0,
+   "one_sentence_out": 5,
+   "first_ne_bare": 2
+  },
+  {
+   "rule": "eos_only",
+   "stage": "sft_cont",
+   "family": "对话（问/答模板）",
+   "mode": "greedy",
+   "n": 24,
+   "any_cal": 2,
+   "first_cal": 1,
+   "bare_cal": 0,
+   "repeated": 24,
+   "stopped": 0,
+   "stop_rate": 0.0,
+   "stop_pos_1": 0,
+   "one_sentence_out": 9,
+   "first_ne_bare": 1
+  },
+  {
+   "rule": "eos_only",
+   "stage": "sft_cont",
+   "family": "对话（问/答模板）",
+   "mode": "greedy_block3",
+   "n": 24,
+   "any_cal": 16,
+   "first_cal": 7,
+   "bare_cal": 0,
+   "repeated": 0,
+   "stopped": 0,
+   "stop_rate": 0.0,
+   "stop_pos_1": 0,
+   "one_sentence_out": 2,
+   "first_ne_bare": 7
+  },
+  {
+   "rule": "eos_only",
+   "stage": "sft_cont",
+   "family": "续写（留出笔记）",
+   "mode": "greedy",
+   "n": 12,
+   "any_cal": 2,
+   "first_cal": 2,
+   "bare_cal": 0,
+   "repeated": 9,
+   "stopped": 0,
+   "stop_rate": 0.0,
+   "stop_pos_1": 0,
+   "one_sentence_out": 10,
+   "first_ne_bare": 2
+  },
+  {
+   "rule": "eos_only",
+   "stage": "sft_cont",
+   "family": "续写（留出笔记）",
+   "mode": "greedy_block3",
+   "n": 12,
+   "any_cal": 3,
+   "first_cal": 3,
+   "bare_cal": 0,
+   "repeated": 0,
+   "stopped": 0,
+   "stop_rate": 0.0,
+   "stop_pos_1": 0,
+   "one_sentence_out": 6,
+   "first_ne_bare": 3
+  },
+  {
+   "rule": "eos_only",
+   "stage": "sft_cont_eos",
+   "family": "对话（问/答模板）",
+   "mode": "greedy",
+   "n": 24,
+   "any_cal": 1,
+   "first_cal": 1,
+   "bare_cal": 1,
+   "repeated": 9,
+   "stopped": 19,
+   "stop_rate": 0.7917,
+   "stop_pos_1": 0,
+   "one_sentence_out": 23,
+   "first_ne_bare": 0
+  },
+  {
+   "rule": "eos_only",
+   "stage": "sft_cont_eos",
+   "family": "对话（问/答模板）",
+   "mode": "greedy_block3",
+   "n": 24,
+   "any_cal": 10,
+   "first_cal": 10,
+   "bare_cal": 10,
+   "repeated": 0,
+   "stopped": 21,
+   "stop_rate": 0.875,
+   "stop_pos_1": 0,
+   "one_sentence_out": 23,
+   "first_ne_bare": 0
+  },
+  {
+   "rule": "eos_only",
+   "stage": "sft_cont_eos",
+   "family": "续写（留出笔记）",
+   "mode": "greedy",
+   "n": 12,
+   "any_cal": 3,
+   "first_cal": 3,
+   "bare_cal": 3,
+   "repeated": 6,
+   "stopped": 4,
+   "stop_rate": 0.3333,
+   "stop_pos_1": 0,
+   "one_sentence_out": 12,
+   "first_ne_bare": 0
+  },
+  {
+   "rule": "eos_only",
+   "stage": "sft_cont_eos",
+   "family": "续写（留出笔记）",
+   "mode": "greedy_block3",
+   "n": 12,
+   "any_cal": 6,
+   "first_cal": 6,
+   "bare_cal": 6,
+   "repeated": 0,
+   "stopped": 7,
+   "stop_rate": 0.5833,
+   "stop_pos_1": 0,
+   "one_sentence_out": 12,
+   "first_ne_bare": 0
+  },
+  {
+   "rule": "eos_only",
+   "stage": "sft_A15",
+   "family": "对话（问/答模板）",
+   "mode": "greedy",
+   "n": 24,
+   "any_cal": 6,
+   "first_cal": 5,
+   "bare_cal": 0,
+   "repeated": 24,
+   "stopped": 0,
+   "stop_rate": 0.0,
+   "stop_pos_1": 0,
+   "one_sentence_out": 7,
+   "first_ne_bare": 5
+  },
+  {
+   "rule": "eos_only",
+   "stage": "sft_A15",
+   "family": "对话（问/答模板）",
+   "mode": "greedy_block3",
+   "n": 24,
+   "any_cal": 17,
+   "first_cal": 13,
+   "bare_cal": 1,
+   "repeated": 0,
+   "stopped": 0,
+   "stop_rate": 0.0,
+   "stop_pos_1": 0,
+   "one_sentence_out": 0,
+   "first_ne_bare": 12
+  },
+  {
+   "rule": "eos_only",
+   "stage": "sft_A15",
+   "family": "续写（留出笔记）",
+   "mode": "greedy",
+   "n": 12,
+   "any_cal": 1,
+   "first_cal": 1,
+   "bare_cal": 0,
+   "repeated": 9,
+   "stopped": 0,
+   "stop_rate": 0.0,
+   "stop_pos_1": 0,
+   "one_sentence_out": 6,
+   "first_ne_bare": 1
+  },
+  {
+   "rule": "eos_only",
+   "stage": "sft_A15",
+   "family": "续写（留出笔记）",
+   "mode": "greedy_block3",
+   "n": 12,
+   "any_cal": 2,
+   "first_cal": 1,
+   "bare_cal": 0,
+   "repeated": 0,
+   "stopped": 0,
+   "stop_rate": 0.0,
+   "stop_pos_1": 0,
+   "one_sentence_out": 3,
+   "first_ne_bare": 1
+  },
+  {
+   "rule": "eos_only",
+   "stage": "sft_A15_eos",
+   "family": "对话（问/答模板）",
+   "mode": "greedy",
+   "n": 24,
+   "any_cal": 2,
+   "first_cal": 2,
+   "bare_cal": 2,
+   "repeated": 13,
+   "stopped": 22,
+   "stop_rate": 0.9167,
+   "stop_pos_1": 0,
+   "one_sentence_out": 24,
+   "first_ne_bare": 0
+  },
+  {
+   "rule": "eos_only",
+   "stage": "sft_A15_eos",
+   "family": "对话（问/答模板）",
+   "mode": "greedy_block3",
+   "n": 24,
+   "any_cal": 8,
+   "first_cal": 8,
+   "bare_cal": 8,
+   "repeated": 0,
+   "stopped": 22,
+   "stop_rate": 0.9167,
+   "stop_pos_1": 0,
+   "one_sentence_out": 24,
+   "first_ne_bare": 0
+  },
+  {
+   "rule": "eos_only",
+   "stage": "sft_A15_eos",
+   "family": "续写（留出笔记）",
+   "mode": "greedy",
+   "n": 12,
+   "any_cal": 1,
+   "first_cal": 0,
+   "bare_cal": 0,
+   "repeated": 6,
+   "stopped": 4,
+   "stop_rate": 0.3333,
+   "stop_pos_1": 0,
+   "one_sentence_out": 10,
+   "first_ne_bare": 0
+  },
+  {
+   "rule": "eos_only",
+   "stage": "sft_A15_eos",
+   "family": "续写（留出笔记）",
+   "mode": "greedy_block3",
+   "n": 12,
+   "any_cal": 1,
+   "first_cal": 1,
+   "bare_cal": 0,
+   "repeated": 0,
+   "stopped": 3,
+   "stop_rate": 0.25,
+   "stop_pos_1": 0,
+   "one_sentence_out": 6,
+   "first_ne_bare": 1
+  },
+  {
+   "rule": "eos_then_tail",
+   "stage": "sft_cont_eos",
+   "family": "对话（问/答模板）",
+   "mode": "greedy",
+   "n": 24,
+   "any_cal": 1,
+   "first_cal": 1,
+   "bare_cal": 1,
+   "repeated": 9,
+   "stopped": 19,
+   "stop_rate": 0.7917,
+   "stop_pos_1": 0,
+   "one_sentence_out": 24,
+   "first_ne_bare": 0
+  },
+  {
+   "rule": "eos_then_tail",
+   "stage": "sft_cont_eos",
+   "family": "对话（问/答模板）",
+   "mode": "greedy_block3",
+   "n": 24,
+   "any_cal": 10,
+   "first_cal": 10,
+   "bare_cal": 10,
+   "repeated": 0,
+   "stopped": 22,
+   "stop_rate": 0.9167,
+   "stop_pos_1": 0,
+   "one_sentence_out": 24,
+   "first_ne_bare": 0
+  },
+  {
+   "rule": "eos_then_tail",
+   "stage": "sft_cont_eos",
+   "family": "续写（留出笔记）",
+   "mode": "greedy",
+   "n": 12,
+   "any_cal": 3,
+   "first_cal": 3,
+   "bare_cal": 3,
+   "repeated": 6,
+   "stopped": 4,
+   "stop_rate": 0.3333,
+   "stop_pos_1": 0,
+   "one_sentence_out": 12,
+   "first_ne_bare": 0
+  },
+  {
+   "rule": "eos_then_tail",
+   "stage": "sft_cont_eos",
+   "family": "续写（留出笔记）",
+   "mode": "greedy_block3",
+   "n": 12,
+   "any_cal": 6,
+   "first_cal": 6,
+   "bare_cal": 6,
+   "repeated": 0,
+   "stopped": 7,
+   "stop_rate": 0.5833,
+   "stop_pos_1": 0,
+   "one_sentence_out": 12,
+   "first_ne_bare": 0
+  },
+  {
+   "rule": "eos_then_tail",
+   "stage": "sft_A15",
+   "family": "对话（问/答模板）",
+   "mode": "greedy",
+   "n": 24,
+   "any_cal": 5,
+   "first_cal": 5,
+   "bare_cal": 5,
+   "repeated": 14,
+   "stopped": 17,
+   "stop_rate": 0.7083,
+   "stop_pos_1": 0,
+   "one_sentence_out": 24,
+   "first_ne_bare": 0
+  },
+  {
+   "rule": "eos_then_tail",
+   "stage": "sft_A15",
+   "family": "对话（问/答模板）",
+   "mode": "greedy_block3",
+   "n": 24,
+   "any_cal": 13,
+   "first_cal": 13,
+   "bare_cal": 13,
+   "repeated": 0,
+   "stopped": 24,
+   "stop_rate": 1.0,
+   "stop_pos_1": 0,
+   "one_sentence_out": 24,
+   "first_ne_bare": 0
+  },
+  {
+   "rule": "eos_then_tail",
+   "stage": "sft_A15",
+   "family": "续写（留出笔记）",
+   "mode": "greedy",
+   "n": 12,
+   "any_cal": 1,
+   "first_cal": 1,
+   "bare_cal": 1,
+   "repeated": 4,
+   "stopped": 6,
+   "stop_rate": 0.5,
+   "stop_pos_1": 0,
+   "one_sentence_out": 12,
+   "first_ne_bare": 0
+  },
+  {
+   "rule": "eos_then_tail",
+   "stage": "sft_A15",
+   "family": "续写（留出笔记）",
+   "mode": "greedy_block3",
+   "n": 12,
+   "any_cal": 1,
+   "first_cal": 1,
+   "bare_cal": 1,
+   "repeated": 0,
+   "stopped": 9,
+   "stop_rate": 0.75,
+   "stop_pos_1": 0,
+   "one_sentence_out": 12,
+   "first_ne_bare": 0
+  },
+  {
+   "rule": "eos_then_tail",
+   "stage": "sft_A15_eos",
+   "family": "对话（问/答模板）",
+   "mode": "greedy",
+   "n": 24,
+   "any_cal": 2,
+   "first_cal": 2,
+   "bare_cal": 2,
+   "repeated": 13,
+   "stopped": 22,
+   "stop_rate": 0.9167,
+   "stop_pos_1": 0,
+   "one_sentence_out": 24,
+   "first_ne_bare": 0
+  },
+  {
+   "rule": "eos_then_tail",
+   "stage": "sft_A15_eos",
+   "family": "对话（问/答模板）",
+   "mode": "greedy_block3",
+   "n": 24,
+   "any_cal": 8,
+   "first_cal": 8,
+   "bare_cal": 8,
+   "repeated": 0,
+   "stopped": 23,
+   "stop_rate": 0.9583,
+   "stop_pos_1": 0,
+   "one_sentence_out": 24,
+   "first_ne_bare": 0
+  },
+  {
+   "rule": "eos_then_tail",
+   "stage": "sft_A15_eos",
+   "family": "续写（留出笔记）",
+   "mode": "greedy",
+   "n": 12,
+   "any_cal": 0,
+   "first_cal": 0,
+   "bare_cal": 0,
+   "repeated": 5,
+   "stopped": 7,
+   "stop_rate": 0.5833,
+   "stop_pos_1": 0,
+   "one_sentence_out": 12,
+   "first_ne_bare": 0
+  },
+  {
+   "rule": "eos_then_tail",
+   "stage": "sft_A15_eos",
+   "family": "续写（留出笔记）",
+   "mode": "greedy_block3",
+   "n": 12,
+   "any_cal": 1,
+   "first_cal": 1,
+   "bare_cal": 1,
+   "repeated": 0,
+   "stopped": 10,
+   "stop_rate": 0.8333,
+   "stop_pos_1": 0,
+   "one_sentence_out": 12,
+   "first_ne_bare": 0
+  }
+ ],
+ "first_vs_bare": {
+  "rows": 576,
+  "one_sentence_out": 420,
+  "first_ne_bare": 37,
+  "note": "`first_cal` 判**第一句**、`bare_cal` 判**整段**；两者**不是别名**。整段只有一句时二者必然相等 —— 而「输出正好一句」正是停止规则要的效果。"
+ },
+ "prompt_identity": {
+  "base": {
+   "files": [
+    "sft-eos-talk.json"
+   ],
+   "n_prompts": 72,
+   "n_files": 1,
+   "identical": true
+  },
+  "sft_cont": {
+   "files": [
+    "sft-eos-talk.json"
+   ],
+   "n_prompts": 72,
+   "n_files": 1,
+   "identical": true
+  },
+  "sft_cont_eos": {
+   "files": [
+    "sft-eos-tb-b0.json",
+    "sft-eos-tb-b1.json"
+   ],
+   "n_prompts": 72,
+   "n_files": 2,
+   "identical": true
+  },
+  "sft_A15": {
+   "files": [
+    "sft-eos-tb-b0.json",
+    "sft-eos-tb-b1.json"
+   ],
+   "n_prompts": 72,
+   "n_files": 2,
+   "identical": true
+  },
+  "sft_A15_eos": {
+   "files": [
+    "sft-eos-ta-c0.json",
+    "sft-eos-tc-c1.json"
+   ],
+   "n_prompts": 72,
+   "n_files": 2,
+   "identical": true
+  }
+ },
+ "cross_run": {
+  "eos_only|base": {
+   "rule": "eos_only",
+   "stage": "base",
+   "files": [
+    "sft-eos-talk.json"
+   ],
+   "n_files": 1,
+   "applicable": false,
+   "note": "该口径下只有一次跑，没有可比对象"
+  },
+  "eos_only|sft_cont": {
+   "rule": "eos_only",
+   "stage": "sft_cont",
+   "files": [
+    "sft-eos-talk.json"
+   ],
+   "n_files": 1,
+   "applicable": false,
+   "note": "该口径下只有一次跑，没有可比对象"
+  },
+  "eos_only|sft_cont_eos": {
+   "rule": "eos_only",
+   "stage": "sft_cont_eos",
+   "files": [
+    "sft-eos-talk.json",
+    "sft-eos-tb-b0.json"
+   ],
+   "n_files": 2,
+   "applicable": true,
+   "same": 72,
+   "total": 72
+  },
+  "eos_then_tail|sft_cont_eos": {
+   "rule": "eos_then_tail",
+   "stage": "sft_cont_eos",
+   "files": [
+    "sft-eos-tb-b1.json"
+   ],
+   "n_files": 1,
+   "applicable": false,
+   "note": "该口径下只有一次跑，没有可比对象"
+  },
+  "eos_only|sft_A15": {
+   "rule": "eos_only",
+   "stage": "sft_A15",
+   "files": [
+    "sft-eos-tb-b0.json"
+   ],
+   "n_files": 1,
+   "applicable": false,
+   "note": "该口径下只有一次跑，没有可比对象"
+  },
+  "eos_then_tail|sft_A15": {
+   "rule": "eos_then_tail",
+   "stage": "sft_A15",
+   "files": [
+    "sft-eos-tb-b1.json",
+    "sft-eos-tb-b2.json"
+   ],
+   "n_files": 2,
+   "applicable": true,
+   "same": 72,
+   "total": 72
+  },
+  "eos_only|sft_A15_eos": {
+   "rule": "eos_only",
+   "stage": "sft_A15_eos",
+   "files": [
+    "sft-eos-ta-c0.json"
+   ],
+   "n_files": 1,
+   "applicable": false,
+   "note": "该口径下只有一次跑，没有可比对象"
+  },
+  "eos_then_tail|sft_A15_eos": {
+   "rule": "eos_then_tail",
+   "stage": "sft_A15_eos",
+   "files": [
+    "sft-eos-tc-c1.json"
+   ],
+   "n_files": 1,
+   "applicable": false,
+   "note": "该口径下只有一次跑，没有可比对象"
+  }
+ },
+ "default_unchanged": {
+  "stage": "sft_cont_eos",
+  "old_file": "sft-eos-talk.json",
+  "new_file": "sft-eos-tb-b0.json",
+  "rows": 144,
+  "diff_rows": 0,
+  "diff_keys": [],
+  "new_keys": [
+   "n_gen_tokens",
+   "stop_kind"
+  ],
+  "note": "同口径（eos_only）、两次独立跑、逐条全字段比对；新增键本身不算差异（那是**新增**字段，不是被改的值）。"
+ }
+}

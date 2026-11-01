@@ -1,0 +1,57 @@
+[
+ {
+  "stage": "base",
+  "chars": 2400,
+  "end_marks": 41,
+  "per_100_chars": 1.71,
+  "seg_mean": 56.2,
+  "seg_median": 43.5,
+  "seg_max": 238,
+  "last_char_is_end": 0,
+  "n": 15
+ },
+ {
+  "stage": "sft_wiki",
+  "chars": 2400,
+  "end_marks": 587,
+  "per_100_chars": 24.46,
+  "seg_mean": 21.5,
+  "seg_median": 17.0,
+  "seg_max": 78,
+  "last_char_is_end": 7,
+  "n": 15
+ },
+ {
+  "stage": "sft_notes_a",
+  "chars": 2400,
+  "end_marks": 124,
+  "per_100_chars": 5.17,
+  "seg_mean": 18.5,
+  "seg_median": 16,
+  "seg_max": 50,
+  "last_char_is_end": 1,
+  "n": 15
+ },
+ {
+  "stage": "sft_notes_b",
+  "chars": 2400,
+  "end_marks": 181,
+  "per_100_chars": 7.54,
+  "seg_mean": 12.2,
+  "seg_median": 11.0,
+  "seg_max": 33,
+  "last_char_is_end": 1,
+  "n": 15
+ },
+ {
+  "stage": "sft_mix_c",
+  "chars": 2400,
+  "end_marks": 458,
+  "per_100_chars": 19.08,
+  "seg_mean": 20.3,
+  "seg_median": 19,
+  "seg_max": 58,
+  "last_char_is_end": 5,
+  "n": 15
+ }
+]

@@ -1,0 +1,76 @@
+版本核对通过：_with_dialogue 认 seed_for_measure
+题面 36 条，四档合计 144 行/次
+[base] e1e04d0216beee28.pt
+  seeded #1 完成（seed_for_measure=20261007）
+  seeded #2 完成（seed_for_measure=20261007）
+  unseeded #1 完成（seed_for_measure=None）
+  unseeded #2 完成（seed_for_measure=None）
+  unseeded #3 完成（seed_for_measure=None）
+  unseeded #4 完成（seed_for_measure=None）
+  unseeded #5 完成（seed_for_measure=None）
+[sft_cont] sft-cont.pt
+  seeded #1 完成（seed_for_measure=20261007）
+  seeded #2 完成（seed_for_measure=20261007）
+  unseeded #1 完成（seed_for_measure=None）
+  unseeded #2 完成（seed_for_measure=None）
+  unseeded #3 完成（seed_for_measure=None）
+  unseeded #4 完成（seed_for_measure=None）
+  unseeded #5 完成（seed_for_measure=None）
+[sft_cont_eos] sft-cont-eos.pt
+  seeded #1 完成（seed_for_measure=20261007）
+  seeded #2 完成（seed_for_measure=20261007）
+  unseeded #1 完成（seed_for_measure=None）
+  unseeded #2 完成（seed_for_measure=None）
+  unseeded #3 完成（seed_for_measure=None）
+  unseeded #4 完成（seed_for_measure=None）
+  unseeded #5 完成（seed_for_measure=None）
+
+→ /root/autodl-tmp/sft-eos/seed-spread.json
+
+========================================================================================================
+① 播种两次：**逐行文本摘要**是否完全一致
+  base          文本不同的行 0/144  ⇒ 播种后逐位可复现
+  sft_cont      文本不同的行 0/144  ⇒ 播种后逐位可复现
+  sft_cont_eos  文本不同的行 0/144  ⇒ 播种后逐位可复现
+
+========================================================================================================
+② 未播种 5 次：**逐行文本**有多少种（1 = 其实稳定；>1 = 真的不可复现）
+  臂            模式                     不同文本数/5            任何一次与另一次不同
+  base         greedy                    0/36                     否
+       any_cal 5 次：0.0000~0.0000（极差 0.0000）
+  base         greedy_block3             0/36                     否
+       any_cal 5 次：0.1944~0.1944（极差 0.0000）
+  base         t0.3_block4              36/36                     是
+       any_cal 5 次：0.0278~0.0556（极差 0.0278）
+  base         t0.8_block4              36/36                     是
+       any_cal 5 次：0.1944~0.4167（极差 0.2222）
+  sft_cont     greedy                    0/36                     否
+       any_cal 5 次：0.1111~0.1111（极差 0.0000）
+  sft_cont     greedy_block3             0/36                     否
+       any_cal 5 次：0.5278~0.5278（极差 0.0000）
+  sft_cont     t0.3_block4              36/36                     是
+       any_cal 5 次：0.3056~0.4167（极差 0.1111）
+  sft_cont     t0.8_block4              36/36                     是
+       any_cal 5 次：0.6111~0.7778（极差 0.1667）
+  sft_cont_eos greedy                    0/36                     否
+       any_cal 5 次：0.1111~0.1111（极差 0.0000）
+  sft_cont_eos greedy_block3             0/36                     否
+       any_cal 5 次：0.4444~0.4444（极差 0.0000）
+  sft_cont_eos t0.3_block4              36/36                     是
+       any_cal 5 次：0.2500~0.3611（极差 0.1111）
+  sft_cont_eos t0.8_block4              36/36                     是
+       any_cal 5 次：0.5278~0.6111（极差 0.0833）
+
+========================================================================================================
+③ 最坏格子：未播种 5 次的 any_cal 极差（排序）
+  极差 0.5000  sft_cont     续写（留/t0.8_block4     0.3333~0.8333
+  极差 0.4167  base         续写（留/t0.8_block4     0.0000~0.4167
+  极差 0.2500  sft_cont_eos 对话（问/t0.3_block4     0.1667~0.4167
+  极差 0.2500  sft_cont     续写（留/t0.3_block4     0.2500~0.5000
+  极差 0.2500  sft_cont     对话（问/t0.8_block4     0.5833~0.8333
+  极差 0.1667  sft_cont_eos 续写（留/t0.3_block4     0.2500~0.4167
+  极差 0.1667  base         续写（留/t0.3_block4     0.0000~0.1667
+  极差 0.1667  sft_cont_eos 续写（留/t0.8_block4     0.5000~0.6667
+  极差 0.1250  sft_cont_eos 对话（问/t0.8_block4     0.5000~0.6250
+  极差 0.1250  base         对话（问/t0.8_block4     0.2917~0.4167
+  ⇒ 未播种能造成的最大偏移：0.5000（sft_cont 续写（留/t0.8_block4）

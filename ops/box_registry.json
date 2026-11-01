@@ -1,0 +1,37 @@
+{
+ "policy": "只有 role=temp 且 never_shutdown 不为真、且本机现场检查（无训练进程/GPU 空闲）通过、且环境变量 DSH_ALLOW_SHUTDOWN 显式开启时，才允许关机。训练/数据盒子是**硬拒绝**，没有 --force 逃生口。",
+ "boxes": {
+  "gpu.env.nma1b": {
+   "role": "training",
+   "what": "M500 / M500L 预训练（500M 双卡）—— 主实验，关机=毁实验",
+   "shutdown_allowed": false,
+   "never_shutdown": true
+  },
+  "gpu.env.oldbox": {
+   "role": "training",
+   "what": "N336 / 336M 系列 SFT 与评测",
+   "shutdown_allowed": false,
+   "never_shutdown": false
+  },
+  "gpu.env.b1b": {
+   "role": "data",
+   "what": "语料搬运/切分 65k（将来是 1B 主跑机）",
+   "shutdown_allowed": false,
+   "never_shutdown": false
+  },
+  "gpu.env.new1": {
+   "role": "temp",
+   "what": "临时 1 卡 A800（Qwen 基线等一次性任务）",
+   "shutdown_allowed": true,
+   "never_shutdown": false,
+   "note": "已关机"
+  },
+  "gpu.env.a800c": {
+   "role": "temp",
+   "what": "临时 2 卡 A800（文档实验）",
+   "shutdown_allowed": true,
+   "never_shutdown": false,
+   "note": "已释放"
+  }
+ }
+}

@@ -1,0 +1,104 @@
+# ============================================================================
+# pilot-winrep —— 交叉组的**窗口抽样方差**（单域语料 wiki-330m）
+#
+# 它回答的问题是全部实验里**最该先回答、却一直没人量过**的那一个：
+#
+#   换一批候选窗口，那四个交叉组的组间差会动多少？
+#
+# 为什么必须有这一臂
+# ------------------
+# 全项目的判决都压在 `rare_free_minus_common_free` 与
+# `rare_bound_minus_common_bound` 这两个组间差上。而它们是**确定性极值挑选**
+# 出来的 —— 从一批抽出来的候选窗口里取稀有度极值，**没有掷硬币**。
+#
+# 于是：
+#   - `probe_null_reps` 量的是零假设组的**配对实现方差**（掷硬币），
+#     它**不覆盖**交叉组，两者连抽样机制都不同；
+#   - §2 的 Welch t 只对**训练种子**求方差，窗口抽样是固定死的，
+#     所以它看不见这一项。
+#
+# 结果就是：判决依据的稳定性**从来没有被量过**。如果某个变体的跨窗口标准差
+# 与它和邻居的组间差同量级，那个名次差异**换一批窗口就会消失** ——
+# 而所有现有数字都会显得比实际更确定。
+#
+# 机制
+# ----
+# `probe_window_reps: R` 在 R 个互相错开的窗口网格上重建**同一套**交叉组：
+# 规则不变、配对方式不变，只把网格整体平移。命名 `rare_free_1` / `common_free_1` …
+# 一次训练给出 R 个独立估计，不需要重训 R 遍。
+#
+# ⚠️ 网格偏移取 `stride` 的**分数倍**。取整数倍只平移一格，
+#    新旧候选几乎完全重叠，方差会被严重低估（`_windows` 的 docstring 有说明，
+#    `tests/test_compositional.py` 有断言钉住）。
+#
+# 规模：S 档，6 变体 × 1 seed = 6 run。
+#       偏置是**探针属性**不是训练属性，1 个 seed 足够。
+#       主要的墙钟成本在探针构建（R 趟窗口打分），不在训练。
+# ============================================================================
+
+name: pilot-winrep
+
+defaults:
+  model:
+    n_layer: 6
+    n_head: 6
+    n_embd: 384
+    block_size: 512
+    dropout: 0.0
+
+  train:
+    steps: 10000
+    batch: 32
+    grad_accum: 1
+    lr: 1.0e-3
+    min_lr_ratio: 0.1
+    warmup_steps: 500
+    weight_decay: 0.01
+    grad_clip: 1.0
+    eval_every: 1000
+    eval_train: true
+
+  data:
+    corpus: corpus/wiki-330m
+    seq_len: 512
+    val_frac: 0.02
+    eval_windows: 64
+    probes: true
+    probe_window: 512
+    probe_n_per_group: 32
+    # ★ 本臂存在的理由：4 个互相错开的窗口网格
+    probe_window_reps: 4
+    # 零假设的配对重复已经单独测过了（pilot-nullrep），这里不重复付那笔探针开销
+    probe_null_reps: 1
+    vocab_pad: 32000
+
+  cost:
+    price_per_gpu_hour: 5.59
+    assumed_tflops: 75.2
+
+seeds: [0]
+
+variants:
+  - name: char
+    overrides:
+      data: {tokenizer: char}
+
+  - name: byte
+    overrides:
+      data: {tokenizer: byte}
+
+  - name: bpe-4000
+    overrides:
+      data: {tokenizer: bpe-4000}
+
+  - name: bpe-8000
+    overrides:
+      data: {tokenizer: bpe-8000}
+
+  - name: bpe-16000
+    overrides:
+      data: {tokenizer: bpe-16000}
+
+  - name: bpe-32000
+    overrides:
+      data: {tokenizer: bpe-32000}

@@ -1,0 +1,102 @@
+# ============================================================================
+# pilot-bigprobe —— 探针预算翻四倍：中段分不开，是**预算不够**还是**真的分不开**？
+#
+# 要挡的那个反对
+# --------------
+# 改写过后的 H2 说「loss 分出了成分证据分不出的区别」。评审人一定会问：
+#
+#   **会不会只是你的探针窗口太少？**
+#
+# 这是个很硬的反对 —— 分辨率上限是用 `probe_n_per_group: 32` 量出来的。
+# 窗口翻四倍，中段很可能就分开了，那 H2 就退化成「在这个预算下」。
+#
+# ⚠️ 必须承认：加大 n_per_group **同时改变了估计目标**
+# ------------------------------------------------------
+# 组定义是「最稀有的 n 个窗口」。n=32 → 128 时，第 128 稀有的窗口不如第 32
+# 稀有，于是**效应本身可能缩小**（组变得不那么极端），同时**精度提高**。
+# 净效果不是显然的 —— 所以这不是单纯的「加功效」，而是**估计目标随预算移动**。
+#
+# 这恰恰是论文需要的那张图：**成分探针需要多少窗口，才能追上 loss 的分辨率？**
+# 若 n=128 就追上了 → H2 必须收回到「在匹配的探针预算下」；
+# 若 n=128 还追不上 → 加 n=512 得到一条功效曲线，那个曲线本身就是结果。
+#
+# 为什么 1 个 seed 就够（不必跑成主臂规模）
+# ------------------------------------------
+# 中段那些分不开的对，其不确定性**主要来自窗口网格**（实测 48~94%），
+# 而那一项用「1 seed × 4 网格」就能量。
+#
+# 种子那一项呢？关键不等式：**SE_种子(n=128) ≤ SE_种子(n=32)** ——
+# 模型自身的种子间起伏不会因为探针变准而变大，n=32 的估计只是多含了探针噪声。
+# 所以拿主臂（n=32，6~9 seed）的 SE_种子当**上界**是保守的，
+# 合并出来的检验只会更严，不会更松。
+#
+# 规模：S 档，6 变体 × 1 seed = 6 run。探针构建约 7 分钟（与 n 无关，
+#       因为构造要对**全部**约 126 万候选窗口打分），训练每个约 6 分钟。
+# ============================================================================
+
+name: pilot-bigprobe
+
+defaults:
+  model:
+    n_layer: 6
+    n_head: 6
+    n_embd: 384
+    block_size: 512
+    dropout: 0.0
+
+  train:
+    steps: 10000
+    batch: 32
+    grad_accum: 1
+    lr: 1.0e-3
+    min_lr_ratio: 0.1
+    warmup_steps: 500
+    weight_decay: 0.01
+    grad_clip: 1.0
+    eval_every: 1000
+    eval_train: true
+
+  data:
+    corpus: corpus/wiki-330m
+    seq_len: 512
+    val_frac: 0.02
+    eval_windows: 64
+    probes: true
+    probe_window: 512
+    # ★ 本臂存在的理由：32 → 128（四倍预算）
+    probe_n_per_group: 128
+    # 窗口网格重复：中段的不确定性主要来自这一项
+    probe_window_reps: 4
+    probe_null_reps: 1
+    vocab_pad: 32000
+
+  cost:
+    price_per_gpu_hour: 5.59
+    assumed_tflops: 75.2
+
+seeds: [0]
+
+variants:
+  - name: char
+    overrides:
+      data: {tokenizer: char}
+
+  - name: byte
+    overrides:
+      data: {tokenizer: byte}
+
+  - name: bpe-4000
+    overrides:
+      data: {tokenizer: bpe-4000}
+
+  - name: bpe-8000
+    overrides:
+      data: {tokenizer: bpe-8000}
+
+  - name: bpe-16000
+    overrides:
+      data: {tokenizer: bpe-16000}
+
+  - name: bpe-32000
+    overrides:
+      data: {tokenizer: bpe-32000}

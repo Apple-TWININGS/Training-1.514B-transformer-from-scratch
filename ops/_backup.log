@@ -1,0 +1,12 @@
+[M500] → E:\模型权重备份\500M\M500\20261018-170525
+  ✓ M500.latest.pt → M500.latest.pt（1169 MB，1.9 MB/s）
+  ✓ M500.best.pt → M500.best.pt（1169 MB，2.0 MB/s）
+  ✓ M500.jsonl → M500.jsonl（1 MB，0.2 MB/s）
+  ✓ M500.best.json → M500.best.json（0 MB，0.0 MB/s）
+[M500L] → E:\模型权重备份\500M\M500L\20261018-170525
+  ✓ M500L.latest.pt → M500L.latest.pt（1019 MB，1.7 MB/s）
+  ✓ M500L.best.pt → M500L.best.pt（1019 MB，2.1 MB/s）
+  ✓ M500L.jsonl → M500L.jsonl（1 MB，0.2 MB/s）
+  ✓ M500L.best.json → M500L.best.json（0 MB，0.0 MB/s）
+
+完成 4 个文件 · 目标 E:\模型权重备份\500M · 时间 2026-10-18 17:45:08

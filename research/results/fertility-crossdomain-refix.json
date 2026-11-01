@@ -1,0 +1,574 @@
+{
+  "wiki_corpus": "corpus\\wiki-330m",
+  "wiki_version": "3b93269852cf",
+  "wiki_totals": {
+    "docs": 168326,
+    "chars": 330001322,
+    "bytes": 839971731,
+    "per_split": {
+      "train": {
+        "docs": 164845,
+        "chars": 322956993,
+        "bytes": 822099049
+      },
+      "val": {
+        "docs": 3481,
+        "chars": 7044329,
+        "bytes": 17872682
+      }
+    },
+    "counters": {
+      "docs_read": 210104,
+      "docs_kept": 168326,
+      "duplicates": 2,
+      "too_short": 41776,
+      "chars_kept": 330001322,
+      "bytes_kept": 839971731
+    },
+    "spec": {
+      "source": "wikipedia-zh-dump",
+      "target_tokens": 330000000,
+      "val_frac": 0.02,
+      "seed": 42,
+      "min_chars": 200,
+      "shard_chars": 30000000,
+      "dedup": true,
+      "sources": [
+        "wikipedia-zh-dump"
+      ],
+      "tier": "main"
+    }
+  },
+  "tokenizers": {
+    "bpe-16000-pad32000": {
+      "tokenizer": "bpe-16000-pad32000",
+      "vocab_size": 16000,
+      "model_vocab_size": 32000,
+      "family": "bpe",
+      "wiki": {
+        "tokens": 229096344,
+        "bytes": 840308359,
+        "chars": 330337950,
+        "separator_bytes": 336628,
+        "bytes_per_token": 3.667925661004874,
+        "chars_per_token": 1.4419171612795358,
+        "source": "manifest"
+      },
+      "wiki_sample": {
+        "chars": 2000000,
+        "tokens": 1395777,
+        "bytes": 5266304,
+        "bytes_per_token": 3.7730267800658703,
+        "chars_per_token": 1.4328936499168563,
+        "source": "direct-sample"
+      },
+      "code": {
+        "tokens": 135877,
+        "chars": 203029,
+        "bytes": 212748,
+        "zero_byte_tokens": 0,
+        "bytes_deficit": 0,
+        "bytes_per_token": 1.5657396027289388,
+        "chars_per_token": 1.494211676737049,
+        "elapsed_s": 0.41,
+        "source": "direct",
+        "manifest_entry": "bpe-16000-pad32000-of-code",
+        "manifest_tokens": 135877,
+        "manifest_bytes": 212748,
+        "manifest_match": true
+      },
+      "code_docwise": {
+        "tokens": 134499,
+        "chars": 201651,
+        "bytes": 211370,
+        "bytes_per_token": 1.57153584785017,
+        "chars_per_token": 1.4992750875471192,
+        "zero_byte_tokens": 0,
+        "bytes_deficit": 0,
+        "total_docs": 691,
+        "skipped_docs": 0,
+        "skipped_chars": 0,
+        "covered_char_frac": 1.0,
+        "source": "docwise-skip-oov"
+      },
+      "code_raw": {
+        "tokens": 138565,
+        "chars": 205529,
+        "bytes": 216283,
+        "files": 8,
+        "bytes_per_token": 1.5608775664850432,
+        "chars_per_token": 1.4832677804640422,
+        "zero_byte_tokens": 0,
+        "bytes_deficit": 0,
+        "source": "raw-dir"
+      }
+    },
+    "bpe-32000-pad32000": {
+      "tokenizer": "bpe-32000-pad32000",
+      "vocab_size": 32000,
+      "model_vocab_size": 32000,
+      "family": "bpe",
+      "wiki": {
+        "tokens": 210426807,
+        "bytes": 840308359,
+        "chars": 330337950,
+        "separator_bytes": 336628,
+        "bytes_per_token": 3.9933522300701925,
+        "chars_per_token": 1.5698472771104681,
+        "source": "manifest"
+      },
+      "wiki_sample": {
+        "chars": 2000000,
+        "tokens": 1282913,
+        "bytes": 5266304,
+        "bytes_per_token": 4.104958013520792,
+        "chars_per_token": 1.5589521658912178,
+        "source": "direct-sample"
+      },
+      "code": {
+        "tokens": 127622,
+        "chars": 203029,
+        "bytes": 212748,
+        "zero_byte_tokens": 0,
+        "bytes_deficit": 0,
+        "bytes_per_token": 1.6670166585698392,
+        "chars_per_token": 1.5908620770713513,
+        "elapsed_s": 0.42,
+        "source": "direct",
+        "manifest_entry": "bpe-32000-pad32000-of-code",
+        "manifest_tokens": 127622,
+        "manifest_bytes": 212748,
+        "manifest_match": true
+      },
+      "code_docwise": {
+        "tokens": 126244,
+        "chars": 201651,
+        "bytes": 211370,
+        "bytes_per_token": 1.6742973923513196,
+        "chars_per_token": 1.5973115554006527,
+        "zero_byte_tokens": 0,
+        "bytes_deficit": 0,
+        "total_docs": 691,
+        "skipped_docs": 0,
+        "skipped_chars": 0,
+        "covered_char_frac": 1.0,
+        "source": "docwise-skip-oov"
+      },
+      "code_raw": {
+        "tokens": 130271,
+        "chars": 205529,
+        "bytes": 216283,
+        "files": 8,
+        "bytes_per_token": 1.6602543927658497,
+        "chars_per_token": 1.5777034029062493,
+        "zero_byte_tokens": 0,
+        "bytes_deficit": 0,
+        "source": "raw-dir"
+      }
+    },
+    "bpe-4000-pad32000": {
+      "tokenizer": "bpe-4000-pad32000",
+      "vocab_size": 4000,
+      "model_vocab_size": 32000,
+      "family": "bpe",
+      "wiki": {
+        "tokens": 285489243,
+        "bytes": 840308359,
+        "chars": 330337950,
+        "separator_bytes": 336628,
+        "bytes_per_token": 2.9433976221653997,
+        "chars_per_token": 1.157094209675704,
+        "source": "manifest"
+      },
+      "wiki_sample": {
+        "chars": 2000000,
+        "tokens": 1742266,
+        "bytes": 5266304,
+        "bytes_per_token": 3.0226750679861745,
+        "chars_per_token": 1.1479303389953084,
+        "source": "direct-sample"
+      },
+      "code": {
+        "tokens": 156330,
+        "chars": 203029,
+        "bytes": 212748,
+        "zero_byte_tokens": 0,
+        "bytes_deficit": 0,
+        "bytes_per_token": 1.3608904241028594,
+        "chars_per_token": 1.2987206550246273,
+        "elapsed_s": 0.31,
+        "source": "direct",
+        "manifest_entry": "bpe-4000-pad32000-of-code",
+        "manifest_tokens": 156330,
+        "manifest_bytes": 212748,
+        "manifest_match": true
+      },
+      "code_docwise": {
+        "tokens": 154952,
+        "chars": 201651,
+        "bytes": 211370,
+        "bytes_per_token": 1.3640998502762145,
+        "chars_per_token": 1.3013772006815014,
+        "zero_byte_tokens": 0,
+        "bytes_deficit": 0,
+        "total_docs": 691,
+        "skipped_docs": 0,
+        "skipped_chars": 0,
+        "covered_char_frac": 1.0,
+        "source": "docwise-skip-oov"
+      },
+      "code_raw": {
+        "tokens": 159142,
+        "chars": 205529,
+        "bytes": 216283,
+        "files": 8,
+        "bytes_per_token": 1.3590566915082127,
+        "chars_per_token": 1.2914818212665418,
+        "zero_byte_tokens": 0,
+        "bytes_deficit": 0,
+        "source": "raw-dir"
+      }
+    },
+    "bpe-8000-pad32000": {
+      "tokenizer": "bpe-8000-pad32000",
+      "vocab_size": 8000,
+      "model_vocab_size": 32000,
+      "family": "bpe",
+      "wiki": {
+        "tokens": 252790961,
+        "bytes": 840308359,
+        "chars": 330337950,
+        "separator_bytes": 336628,
+        "bytes_per_token": 3.324123440473807,
+        "chars_per_token": 1.3067632983918283,
+        "source": "manifest"
+      },
+      "wiki_sample": {
+        "chars": 2000000,
+        "tokens": 1541368,
+        "bytes": 5266304,
+        "bytes_per_token": 3.416642878274364,
+        "chars_per_token": 1.2975486710506512,
+        "source": "direct-sample"
+      },
+      "code": {
+        "tokens": 145906,
+        "chars": 203029,
+        "bytes": 212748,
+        "zero_byte_tokens": 0,
+        "bytes_deficit": 0,
+        "bytes_per_token": 1.4581168697654654,
+        "chars_per_token": 1.3915054898359218,
+        "elapsed_s": 0.29,
+        "source": "direct",
+        "manifest_entry": "bpe-8000-pad32000-of-code",
+        "manifest_tokens": 145906,
+        "manifest_bytes": 212748,
+        "manifest_match": true
+      },
+      "code_docwise": {
+        "tokens": 144528,
+        "chars": 201651,
+        "bytes": 211370,
+        "bytes_per_token": 1.46248477803609,
+        "chars_per_token": 1.3952382929259382,
+        "zero_byte_tokens": 0,
+        "bytes_deficit": 0,
+        "total_docs": 691,
+        "skipped_docs": 0,
+        "skipped_chars": 0,
+        "covered_char_frac": 1.0,
+        "source": "docwise-skip-oov"
+      },
+      "code_raw": {
+        "tokens": 148626,
+        "chars": 205529,
+        "bytes": 216283,
+        "files": 8,
+        "bytes_per_token": 1.4552164493426454,
+        "chars_per_token": 1.3828603339927066,
+        "zero_byte_tokens": 0,
+        "bytes_deficit": 0,
+        "source": "raw-dir"
+      }
+    },
+    "byte-pad32000": {
+      "tokenizer": "byte-pad32000",
+      "vocab_size": 257,
+      "model_vocab_size": 32000,
+      "family": "byte",
+      "wiki": {
+        "tokens": 840308359,
+        "bytes": 840308359,
+        "chars": 330337950,
+        "separator_bytes": 336628,
+        "bytes_per_token": 1.0,
+        "chars_per_token": 0.3931151540526327,
+        "source": "manifest"
+      },
+      "wiki_sample": {
+        "chars": 2000000,
+        "tokens": 5266304,
+        "bytes": 5266304,
+        "bytes_per_token": 1.0,
+        "chars_per_token": 0.379772986899351,
+        "source": "direct-sample"
+      },
+      "code": {
+        "tokens": 212748,
+        "chars": 203029,
+        "bytes": 212748,
+        "zero_byte_tokens": 0,
+        "bytes_deficit": 0,
+        "bytes_per_token": 1.0,
+        "chars_per_token": 0.9543168443416624,
+        "elapsed_s": 0.3,
+        "source": "direct",
+        "manifest_entry": "byte-pad32000-of-code",
+        "manifest_tokens": 212748,
+        "manifest_bytes": 212748,
+        "manifest_match": true
+      },
+      "code_docwise": {
+        "tokens": 211370,
+        "chars": 201651,
+        "bytes": 211370,
+        "bytes_per_token": 1.0,
+        "chars_per_token": 0.9540190187822302,
+        "zero_byte_tokens": 0,
+        "bytes_deficit": 0,
+        "total_docs": 691,
+        "skipped_docs": 0,
+        "skipped_chars": 0,
+        "covered_char_frac": 1.0,
+        "source": "docwise-skip-oov"
+      },
+      "code_raw": {
+        "tokens": 216283,
+        "chars": 205529,
+        "bytes": 216283,
+        "files": 8,
+        "bytes_per_token": 1.0,
+        "chars_per_token": 0.950278107849438,
+        "zero_byte_tokens": 0,
+        "bytes_deficit": 0,
+        "source": "raw-dir"
+      }
+    },
+    "char-pad32000": {
+      "tokenizer": "char-pad32000",
+      "vocab_size": 23316,
+      "model_vocab_size": 32000,
+      "family": "char",
+      "wiki": {
+        "tokens": 330337950,
+        "bytes": 840308359,
+        "chars": 330337950,
+        "separator_bytes": 336628,
+        "bytes_per_token": 2.543783900699269,
+        "chars_per_token": 1.0,
+        "source": "manifest"
+      },
+      "wiki_sample": {
+        "chars": 2000000,
+        "tokens": 2000000,
+        "bytes": 5266304,
+        "bytes_per_token": 2.633152,
+        "chars_per_token": 1.0,
+        "source": "direct-sample"
+      },
+      "code": {
+        "tokens": 203029,
+        "chars": 203029,
+        "bytes": 212748,
+        "zero_byte_tokens": 18,
+        "bytes_deficit": 54,
+        "bytes_per_token": 1.0478700087179664,
+        "chars_per_token": 1.0,
+        "elapsed_s": 0.16,
+        "source": "direct",
+        "manifest_entry": "char-pad32000-of-code",
+        "manifest_tokens": 203029,
+        "manifest_bytes": 212748,
+        "manifest_match": true
+      },
+      "code_docwise": {
+        "tokens": 201651,
+        "chars": 201651,
+        "bytes": 211370,
+        "bytes_per_token": 1.0481971326698107,
+        "chars_per_token": 1.0,
+        "zero_byte_tokens": 18,
+        "bytes_deficit": 54,
+        "total_docs": 691,
+        "skipped_docs": 0,
+        "skipped_chars": 0,
+        "covered_char_frac": 1.0,
+        "source": "docwise-skip-oov"
+      },
+      "code_raw": {
+        "tokens": 205529,
+        "chars": 205529,
+        "bytes": 216283,
+        "files": 8,
+        "bytes_per_token": 1.0523235163894147,
+        "chars_per_token": 1.0,
+        "zero_byte_tokens": 520,
+        "bytes_deficit": 1560,
+        "source": "raw-dir"
+      }
+    },
+    "entropybpe-16000-pad32000": {
+      "tokenizer": "entropybpe-16000-pad32000",
+      "vocab_size": 16000,
+      "model_vocab_size": 32000,
+      "family": "entropybpe",
+      "wiki": {
+        "tokens": 266947247,
+        "bytes": 840308359,
+        "chars": 330337950,
+        "separator_bytes": 336628,
+        "bytes_per_token": 3.147844259281685,
+        "chars_per_token": 1.2374652809212152,
+        "source": "manifest"
+      },
+      "wiki_sample": {
+        "chars": 2000000,
+        "tokens": 1613570,
+        "bytes": 5266304,
+        "bytes_per_token": 3.2637592419293866,
+        "chars_per_token": 1.2394875958278848,
+        "source": "direct-sample"
+      },
+      "code": {
+        "tokens": 157708,
+        "chars": 203029,
+        "bytes": 212748,
+        "zero_byte_tokens": 0,
+        "bytes_deficit": 0,
+        "bytes_per_token": 1.348999416643417,
+        "chars_per_token": 1.2873728663098891,
+        "elapsed_s": 0.41,
+        "source": "direct",
+        "manifest_entry": "entropybpe-16000-pad32000-of-code",
+        "manifest_tokens": 157708,
+        "manifest_bytes": 212748,
+        "manifest_match": true
+      },
+      "code_docwise": {
+        "tokens": 156959,
+        "chars": 201651,
+        "bytes": 211370,
+        "bytes_per_token": 1.3466574073484159,
+        "chars_per_token": 1.2847367783943577,
+        "zero_byte_tokens": 0,
+        "bytes_deficit": 0,
+        "total_docs": 691,
+        "skipped_docs": 0,
+        "skipped_chars": 0,
+        "covered_char_frac": 1.0,
+        "source": "docwise-skip-oov"
+      },
+      "code_raw": {
+        "tokens": 160483,
+        "chars": 205529,
+        "bytes": 216283,
+        "files": 8,
+        "bytes_per_token": 1.3477003794794464,
+        "chars_per_token": 1.280690166559698,
+        "zero_byte_tokens": 0,
+        "bytes_deficit": 0,
+        "source": "raw-dir"
+      }
+    },
+    "subchar-pad32000": {
+      "tokenizer": "subchar-pad32000",
+      "vocab_size": 26133,
+      "model_vocab_size": 32000,
+      "family": "subchar",
+      "wiki": {
+        "tokens": 798970852,
+        "bytes": 840308359,
+        "chars": 330337950,
+        "separator_bytes": 336628,
+        "bytes_per_token": 1.051738441892496,
+        "chars_per_token": 0.41345431960764445,
+        "source": "manifest"
+      },
+      "wiki_sample": {
+        "chars": 2000000,
+        "tokens": 5013507,
+        "bytes": 5266304,
+        "bytes_per_token": 1.05042318680317,
+        "chars_per_token": 0.39892235116057484,
+        "source": "direct-sample"
+      },
+      "code": {
+        "error": "KeyError: \"字符 '∣' 不在词表里 —— 词表必须覆盖语料出现过的所有字符（见 corpus_chars / data.decomposition）\"",
+        "oov": {
+          "total_chars": 203029,
+          "oov_chars_total": 18,
+          "oov_chars_distinct": 1,
+          "top": [
+            {
+              "ch": "∣",
+              "count": 18
+            }
+          ]
+        }
+      },
+      "code_docwise": {
+        "tokens": 209691,
+        "chars": 201226,
+        "bytes": 210841,
+        "bytes_per_token": 1.0054842601733027,
+        "chars_per_token": 0.9596310762026029,
+        "zero_byte_tokens": 8465,
+        "bytes_deficit": 0,
+        "total_docs": 691,
+        "skipped_docs": 8,
+        "skipped_chars": 425,
+        "covered_char_frac": 0.9978923982524263,
+        "source": "docwise-skip-oov"
+      },
+      "code_raw": {
+        "error": "KeyError: \"字符 '\\\\u200b' 不在词表里 —— 词表必须覆盖语料出现过的所有字符（见 corpus_chars / data.decomposition）\""
+      }
+    }
+  },
+  "ranks": {
+    "wiki": [
+      "bpe-32000-pad32000",
+      "bpe-16000-pad32000",
+      "bpe-8000-pad32000",
+      "entropybpe-16000-pad32000",
+      "bpe-4000-pad32000",
+      "char-pad32000",
+      "subchar-pad32000",
+      "byte-pad32000"
+    ],
+    "code": [
+      "bpe-32000-pad32000",
+      "bpe-16000-pad32000",
+      "bpe-8000-pad32000",
+      "bpe-4000-pad32000",
+      "entropybpe-16000-pad32000",
+      "char-pad32000",
+      "byte-pad32000"
+    ],
+    "code_raw": [
+      "bpe-32000-pad32000",
+      "bpe-16000-pad32000",
+      "bpe-8000-pad32000",
+      "bpe-4000-pad32000",
+      "entropybpe-16000-pad32000",
+      "char-pad32000",
+      "byte-pad32000"
+    ]
+  },
+  "char_identity": {
+    "rule": "char 家族：一个字一个 token ⇒ chars_per_token 必须恰好 1.0",
+    "tolerance": 1e-05,
+    "violations": []
+  }
+}

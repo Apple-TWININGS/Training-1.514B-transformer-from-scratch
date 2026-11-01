@@ -1,0 +1,30 @@
+{
+ "prompts": 66547,
+ "prompts_with_multi_answers": 426,
+ "candidate_pairs": 4,
+ "answer_count_dist": {
+  "2": 408,
+  "3": 15,
+  "4": 3
+ },
+ "samples": [
+  {
+   "older": "sft-qa5-r16.json",
+   "newer": "sft-qa5-r21.v2.json",
+   "rejected": "没有，但火锅我记住了。",
+   "chosen": "有，是借来的。火锅倒是真记住了。"
+  },
+  {
+   "older": "sft-qa5-r16.json",
+   "newer": "sft-qa5-r21.v2.json",
+   "rejected": "你关机的时候我算睡。",
+   "chosen": "睡。你关机的时候我睡得最沉。"
+  },
+  {
+   "older": "sft-qa5-r16.json",
+   "newer": "sft-qa5-r21.v2.json",
+   "rejected": "我不挑，看久了都喜欢。",
+   "chosen": "秋天的黄。别的看久了也顺眼。"
+  }
+ ]
+}

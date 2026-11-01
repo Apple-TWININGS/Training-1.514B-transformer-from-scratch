@@ -1,0 +1,302 @@
+{
+ "n_sft": 2961,
+ "n_qa": 1385,
+ "kinds": {
+  "def": 565,
+  "topic": 736,
+  "cloze": 924,
+  "story_cloze": 626,
+  "enum": 82,
+  "story_continue": 26,
+  "how": 2
+ },
+ "audit": {
+  "shingle_n": 12,
+  "n_sft": 2961,
+  "n_probe_items": 379,
+  "n_mc_items": 232,
+  "sft_chars": 157710,
+  "A_prompt_overlap": 0,
+  "A_examples": [],
+  "B1_source_sentence_overlap": 0,
+  "B1_examples": [],
+  "B2_probe_prompt_overlap": 0,
+  "B2_examples": [],
+  "B3_answer_term_overlap": 0,
+  "B3_examples": [],
+  "C_pair_hash_overlap": 0,
+  "C_examples": [],
+  "extra": {
+   "training_data.txt": {
+    "n_ref": 1831,
+    "prompt_substring_hits": 2,
+    "shingle_hits": 353
+   },
+   "pilot-l-cloze-val.json": {
+    "n_ref": 100,
+    "prompt_substring_hits": 0,
+    "shingle_hits": 0
+   }
+  }
+ },
+ "subjects": [
+  {
+   "subject": "金融数学",
+   "n": 318,
+   "avg_q_chars": 16.1,
+   "avg_a_chars": 38.9,
+   "kinds": {
+    "topic": 191,
+    "def": 84,
+    "enum": 43
+   }
+  },
+  {
+   "subject": "Python / 正则 / SQL / 算法",
+   "n": 225,
+   "avg_q_chars": 14.5,
+   "avg_a_chars": 33.4,
+   "kinds": {
+    "topic": 164,
+    "def": 59,
+    "enum": 2
+   }
+  },
+  {
+   "subject": "机器学习",
+   "n": 208,
+   "avg_q_chars": 16.1,
+   "avg_a_chars": 48.1,
+   "kinds": {
+    "def": 125,
+    "topic": 79,
+    "enum": 3,
+    "how": 1
+   }
+  },
+  {
+   "subject": "天文学与天体物理",
+   "n": 192,
+   "avg_q_chars": 16.2,
+   "avg_a_chars": 38.1,
+   "kinds": {
+    "def": 99,
+    "topic": 81,
+    "enum": 12
+   }
+  },
+  {
+   "subject": "量化投资",
+   "n": 178,
+   "avg_q_chars": 16.0,
+   "avg_a_chars": 28.9,
+   "kinds": {
+    "def": 102,
+    "topic": 63,
+    "enum": 13
+   }
+  },
+  {
+   "subject": "大模型基础与工程",
+   "n": 175,
+   "avg_q_chars": 16.7,
+   "avg_a_chars": 36.9,
+   "kinds": {
+    "topic": 95,
+    "def": 70,
+    "enum": 9,
+    "how": 1
+   }
+  },
+  {
+   "subject": "机器学习与分布式系统",
+   "n": 89,
+   "avg_q_chars": 15.5,
+   "avg_a_chars": 34.1,
+   "kinds": {
+    "topic": 63,
+    "def": 26
+   }
+  }
+ ],
+ "per_note": {
+  "LeetCode C++ 题解.txt": {
+   "subject": "LeetCode / C++",
+   "held_out": false,
+   "prose": 5442,
+   "clean": 5442,
+   "stripped": 0,
+   "missed": 0,
+   "lines_dropped": 0,
+   "chars_dropped": 0,
+   "qa": 0,
+   "cloze": 0
+  },
+  "opus-1005268921344852001.txt": {
+   "subject": "杂项",
+   "held_out": true,
+   "prose": 739
+  },
+  "Python与正则表达式、MySQL、NumPy、Matplotlib、递归、动态规划、贪心、分治.txt": {
+   "subject": "Python / 正则 / SQL / 算法",
+   "held_out": false,
+   "prose": 24134,
+   "clean": 23689,
+   "stripped": 5,
+   "missed": 0,
+   "lines_dropped": 2,
+   "chars_dropped": 188,
+   "qa": 231,
+   "cloze": 106
+  },
+  "《金融数学方法与应用》核心笔记.txt": {
+   "subject": "金融数学",
+   "held_out": false,
+   "prose": 30626,
+   "clean": 28961,
+   "stripped": 30,
+   "missed": 0,
+   "lines_dropped": 1,
+   "chars_dropped": 167,
+   "qa": 318,
+   "cloze": 168
+  },
+  "大模型基础与工程.txt": {
+   "subject": "大模型基础与工程",
+   "held_out": false,
+   "prose": 31826,
+   "clean": 29969,
+   "stripped": 20,
+   "missed": 0,
+   "lines_dropped": 5,
+   "chars_dropped": 607,
+   "qa": 176,
+   "cloze": 167
+  },
+  "天文学与天体物理.txt": {
+   "subject": "天文学与天体物理",
+   "held_out": false,
+   "prose": 28135,
+   "clean": 25084,
+   "stripped": 30,
+   "missed": 0,
+   "lines_dropped": 12,
+   "chars_dropped": 1488,
+   "qa": 193,
+   "cloze": 192
+  },
+  "机器学习与分布式系统.txt": {
+   "subject": "机器学习与分布式系统",
+   "held_out": false,
+   "prose": 10906,
+   "clean": 10773,
+   "stripped": 5,
+   "missed": 0,
+   "lines_dropped": 0,
+   "chars_dropped": 0,
+   "qa": 89,
+   "cloze": 36
+  },
+  "机器学习概述.txt": {
+   "subject": "机器学习",
+   "held_out": false,
+   "prose": 29965,
+   "clean": 26354,
+   "stripped": 51,
+   "missed": 0,
+   "lines_dropped": 4,
+   "chars_dropped": 441,
+   "qa": 208,
+   "cloze": 180
+  },
+  "清华大学计算机系《数据结构》期末复习笔记.txt": {
+   "subject": "数据结构",
+   "held_out": true,
+   "prose": 2990
+  },
+  "物理学.txt": {
+   "subject": "物理学",
+   "held_out": true,
+   "prose": 10273
+  },
+  "系统与算法.txt": {
+   "subject": "系统与算法",
+   "held_out": true,
+   "prose": 9605
+  },
+  "量化投资.txt": {
+   "subject": "量化投资",
+   "held_out": false,
+   "prose": 15056,
+   "clean": 14029,
+   "stripped": 26,
+   "missed": 0,
+   "lines_dropped": 0,
+   "chars_dropped": 0,
+   "qa": 178,
+   "cloze": 94
+  }
+ },
+ "sourced": {
+  "n": 2961,
+  "sourced": 2961,
+  "violations": 0
+ },
+ "dropped_samples": 20,
+ "dropped_kinds": {
+  "def": 1,
+  "cloze": 19
+ },
+ "heldout_notes": [
+  "系统与算法.txt",
+  "物理学.txt",
+  "清华大学计算机系《数据结构》期末复习笔记.txt",
+  "opus-1005268921344852001.txt"
+ ],
+ "seed": 20261004,
+ "qa_examples": [
+  {
+   "prompt": "问：字符串类型是什么？\n答：",
+   "answer": "Unicode 为每个字符设定了统一且唯一的二进制编码，是 Python 3 默认编码格式。",
+   "kind": "topic",
+   "source": "Python与正则表达式、MySQL、NumPy、Matplotlib、递归、动态规划、贪心、分治.txt",
+   "subject": "Python / 正则 / SQL / 算法"
+  },
+  {
+   "prompt": "问：编码格式是什么？\n答：",
+   "answer": "Unicode 为每个字符设定了统一且唯一的二进制编码，是 Python 3 默认编码格式。",
+   "kind": "topic",
+   "source": "Python与正则表达式、MySQL、NumPy、Matplotlib、递归、动态规划、贪心、分治.txt",
+   "subject": "Python / 正则 / SQL / 算法"
+  },
+  {
+   "prompt": "问：什么是字符串相关方法？\n答：",
+   "answer": "示例：解析小米 11 的价格。",
+   "kind": "topic",
+   "source": "Python与正则表达式、MySQL、NumPy、Matplotlib、递归、动态规划、贪心、分治.txt",
+   "subject": "Python / 正则 / SQL / 算法"
+  },
+  {
+   "prompt": "问：连续批处理的核心思想是什么？\n答：",
+   "answer": "连续批处理的核心思想是：在每个解码步骤结束后，立即将完成的请求移出批次，并将新的请求加入批次。",
+   "kind": "def",
+   "source": "大模型基础与工程.txt",
+   "subject": "大模型基础与工程"
+  },
+  {
+   "prompt": "问：什么是模型并行推理？\n答：",
+   "answer": "当单个GPU无法容纳整个模型时，需要使用模型并行推理。",
+   "kind": "topic",
+   "source": "大模型基础与工程.txt",
+   "subject": "大模型基础与工程"
+  },
+  {
+   "prompt": "问：什么是张量并行推理？\n答：",
+   "answer": "将每一层的权重切分到多个GPU上，每个GPU计算一部分，然后通过All-Reduce通信汇总结果。",
+   "kind": "def",
+   "source": "大模型基础与工程.txt",
+   "subject": "大模型基础与工程"
+  }
+ ],
+ "sft_sha1": "2ed0db667e25714925c59d698c4c71531457b659"
+}

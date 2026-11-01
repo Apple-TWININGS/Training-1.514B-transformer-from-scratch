@@ -1,0 +1,114 @@
+# ============================================================================
+# 降级备选（M 档 @ 2B token）：算力/时间不够时才用，**优先跑 pilot-l**
+#
+# 与 pilot-l 的唯一差别是模型规模（M 而非 L）。协议、语料、token 预算、
+# 分词器集合、seed 全部相同，因此两者可直接对比。
+#
+# 为什么不首选 M（见 research/scales.py 与 research/compression.py）：
+#   token/参数（按 2B token 预算，嵌入按 32k 词表计）：
+#     M @ 2B =  52.9  → 相对 Chinchilla 的 20 是**过训练 2.6 倍**，算力白花
+#     L @ 2B =  23.5  → 正好接近 Chinchilla 最优
+#   M 只省 ¥410（89 → 140 卡时），却换来一个审稿问题：
+#   「是不是参数不够，分词器效应才没显现/才显现？」L（110M）还正好落在
+#   受控 LM 研究的惯例区间（GPT-2 small = 124M）。
+#
+#   M 的合理用途有两个：
+#     a) 预算或墙钟不够，需要一个能出结果的版本；
+#     b) 想先用 12 卡时（4 卡）拿个早期读数，再决定是否上 L。
+#        代价是多一轮往返，且两者只差 1.6 倍算力 —— 差距不大，一般不值得。
+#
+# ⚠️ epoch 差异必须披露（与 pilot-l 相同，这是等 token 协议的固有性质）：
+#   各分词器覆盖的文本量不同，epoch 数差好几倍。实测：
+#     python -m research.compression --corpus corpus/wiki-330m --tokens-budget 2e9
+#   差异过拟合的守卫是 train/val 双曲线（curve / curve_train / overfit_gap /
+#   val_bpb_rising）：val 回升而 train 继续降 = 靠记忆取胜，那个 BPB 优势是假的。
+#
+# 用法：
+#   python -m research.sweep --sweep research/sweeps/pilot-m.yaml \
+#       --out research/results/pilot-m.jsonl
+#   python -m research.aggregate --results research/results/pilot-m.jsonl \
+#       --out research/results/pilot-m.md --pilot
+#
+#   多卡（run 级并行，总卡时不变，墙钟近似除以卡数）：
+#   ... --shard 0/2 --device cuda:0 &
+#   ... --shard 1/2 --device cuda:1 &
+#   单卡 ≈ 3.7 天，4 卡 ≈ 22 小时。
+#
+# 语料：corpus/wiki-330m（中文维基，CC BY-SA，corpus_version 3b93269852cf）
+# ============================================================================
+
+name: pilot-m
+
+defaults:
+  model:
+    # M 档：见 research/scales.py 的 SCALES —— 唯一真源，不要把超参抄到别处
+    n_layer: 12
+    n_head: 8
+    n_embd: 512
+    block_size: 1024
+    dropout: 0.0
+
+  train:
+    # 2B token / (batch 32 × seq 1024) = 61035 步，取整 61000。
+    # **等算力协议**：所有分词器用完全相同的 steps × batch × seq_len，
+    # 因此 token 数相同、FLOPs 相同（非嵌入参数量也相同）。
+    # 副作用：细粒度分词器每步覆盖的**文本量更少** —— 这正是要测的权衡，不是 bug。
+    steps: 61000
+    batch: 32
+    grad_accum: 1
+    lr: 6.0e-4
+    min_lr_ratio: 0.1
+    warmup_steps: 1000
+    weight_decay: 0.01
+    grad_clip: 1.0
+    eval_every: 2000
+    eval_train: true          # 同步记 train BPB，用于差异过拟合诊断
+
+  data:
+    corpus: corpus/wiki-330m
+    seq_len: 1024
+    val_frac: 0.02            # 目录语料下由 pipeline 的切分决定，此值仅参与 run_id
+    eval_windows: 64
+    probes: true              # 关键：开启机械探针评测
+    probe_window: 512
+    probe_n_per_group: 32
+    # ⚠️ 与 pilot-l 一致：把模型侧词表统一补到 32000，否则「等算力协议」不成立
+    #   （总参数跨 28%、每 token 算力跨 23.4%，且系统性偏袒大词表分词器）。
+    vocab_pad: 32000
+
+  cost:
+    price_per_gpu_hour: 5.59
+    # ⚠️ M 档**尚未实测**，这是推断值：按 S（实测）与 L（实测）两个比值的几何平均
+    #   √(2.51×2.40)=2.46 缩放原假设值 → 45 × 2.46 ≈ 110。
+    #   跑完 pilot-m 后应当用 `research.calibrate --from-results` 换成实测值。
+    assumed_tflops: 110.0
+
+seeds: [0, 1, 2]
+
+variants:
+  # 「细 → 粗」主轴。pilot **不含** BLT 式熵动态分块与子字符（Si et al. 2023）——
+  # 那两条是主实验必须补的现代基线，但 pilot 只需 char↔BPE 这条轴就能回答
+  # 「两个排序是否不一致」。
+  - name: char
+    overrides:
+      data: {tokenizer: char}
+
+  - name: byte
+    overrides:
+      data: {tokenizer: byte}
+
+  - name: bpe-4000
+    overrides:
+      data: {tokenizer: bpe-4000}
+
+  - name: bpe-8000
+    overrides:
+      data: {tokenizer: bpe-8000}
+
+  - name: bpe-16000
+    overrides:
+      data: {tokenizer: bpe-16000}
+
+  - name: bpe-32000
+    overrides:
+      data: {tokenizer: bpe-32000}

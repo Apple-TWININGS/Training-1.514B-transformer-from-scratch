@@ -1,0 +1,115 @@
+{
+ "mode": "from-log",
+ "log": "lrprobe.txt",
+ "seq_len": 512,
+ "seed": 0,
+ "baseline": {
+  "n_samples": 960,
+  "mean_over_batches": 4.7588,
+  "first_batch": 4.5384,
+  "batch": 16,
+  "seed": 0,
+  "text": "mean_over_batches 才是起始水平；first_batch 只是那一批的运气"
+ },
+ "arms": [
+  {
+   "lr": 0.0001,
+   "steps": 300,
+   "batch": 16,
+   "warmup": 30,
+   "window50": [
+    4.7343,
+    4.6111,
+    4.4727,
+    4.3911,
+    4.3259,
+    4.3354
+   ],
+   "series": null,
+   "s_per_step": [
+    0.274,
+    0.273,
+    0.274,
+    0.264,
+    0.257,
+    0.244
+   ],
+   "final_50_mean": 4.3354,
+   "wall_s": 73,
+   "verdict": {
+    "peak_window": 4.7343,
+    "peak_above_baseline": false,
+    "final_50_mean": 4.3354,
+    "fell_below_baseline": true
+   }
+  },
+  {
+   "lr": 0.0003,
+   "steps": 300,
+   "batch": 16,
+   "warmup": 30,
+   "window50": [
+    5.3386,
+    5.434,
+    4.9935,
+    4.7329,
+    4.5005,
+    4.4606
+   ],
+   "series": null,
+   "s_per_step": [
+    0.277,
+    0.275,
+    0.275,
+    0.273,
+    0.273,
+    0.273
+   ],
+   "final_50_mean": 4.4606,
+   "wall_s": 82,
+   "verdict": {
+    "peak_window": 5.434,
+    "peak_above_baseline": true,
+    "final_50_mean": 4.4606,
+    "fell_below_baseline": true
+   }
+  }
+ ],
+ "throughput": [
+  {
+   "batch": 16,
+   "steps": 15,
+   "wall_s": 2.4,
+   "s_per_step": 0.158,
+   "samples_per_s": 101.3
+  },
+  {
+   "batch": 48,
+   "steps": 15,
+   "wall_s": 5.9,
+   "s_per_step": 0.391,
+   "samples_per_s": 122.8
+  }
+ ],
+ "id_mismatch_log": 6.98,
+ "series_recorded": false,
+ "series_note": "这一次只打了每 50 步的窗口均值（临时脚本）；research.lr_probe run 会落逐 step 原始数列",
+ "oom": {
+  "tried_gib": 4.75,
+  "free_gib": 3.23,
+  "other_pid": 175457,
+  "other_gib": 27.28,
+  "this_process_gib": 35.64
+ },
+ "env": {
+  "machine": "NVIDIA A800 80GB PCIe, 580.105.08, 81920 MiB",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "checkpoint": "checkpoints/runs/e1e04d0216beee28.pt",
+  "checkpoint_sha256": "e12ed05a23de82ab7cdae2f362e0a833517e047a0d9fff8b9d74a9fbbcc295f1",
+  "checkpoint_bytes": 441730305,
+  "device": "cuda:0",
+  "amp": "bf16",
+  "note": "A800 单卡。探针运行时同机还有 L 档队列（pid 175457，27.9 GB）与另外两个别人的进程；探针在 batch=96 那一步自己 OOM。"
+ }
+}

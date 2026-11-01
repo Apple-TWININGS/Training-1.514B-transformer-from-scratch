@@ -1,0 +1,211 @@
+{
+ "new_docs": 1236676,
+ "new_tokens": 2330303919,
+ "rounds_keep_docs": 1197798,
+ "rounds_keep_tokens": 2220952862,
+ "exact_docs": 413314,
+ "exact_tokens": 928647540,
+ "near90_docs": 1123,
+ "near90_tokens": 586168,
+ "near90_extrapolated_docs": 71872,
+ "gray_docs": 1780,
+ "gray_tokens": 821911,
+ "drop_docs": 414437,
+ "drop_tokens": 929233708,
+ "out_docs": 796549,
+ "out_tokens": 1331070305,
+ "sample_every": 64,
+ "dup_from_v18_profile": {
+  "math_web2": {
+   "docs": 193382,
+   "tokens": 429229522
+  },
+  "math_web": {
+   "docs": 109375,
+   "tokens": 313338381
+  },
+  "math_plus": {
+   "docs": 87007,
+   "tokens": 117031529
+  },
+  "camel_astro": {
+   "docs": 2311,
+   "tokens": 15180041
+  },
+  "my_code": {
+   "docs": 2837,
+   "tokens": 6830668
+  },
+  "my_docs": {
+   "docs": 1124,
+   "tokens": 5336714
+  },
+  "ml_doc_zh": {
+   "docs": 4109,
+   "tokens": 2362877
+  }
+ },
+ "per_profile": {
+  "book_cs": {
+   "docs": 372,
+   "tokens": 2673437,
+   "rounds_keep_docs": 360,
+   "rounds_keep_tokens": 2564286,
+   "exact_docs": 0,
+   "exact_tokens": 0,
+   "near90_docs": 0,
+   "near90_tokens": 0,
+   "gray_docs": 0,
+   "gray_tokens": 0,
+   "dup_tokens": 0,
+   "dup_share_of_kept": 0.0,
+   "out_docs": 360,
+   "out_tokens": 2564286
+  },
+  "camel_astro": {
+   "docs": 2454,
+   "tokens": 16687439,
+   "rounds_keep_docs": 2311,
+   "rounds_keep_tokens": 15180041,
+   "exact_docs": 2377,
+   "exact_tokens": 16200278,
+   "near90_docs": 0,
+   "near90_tokens": 0,
+   "gray_docs": 0,
+   "gray_tokens": 0,
+   "dup_tokens": 16200278,
+   "dup_share_of_kept": 1.067209,
+   "out_docs": 0,
+   "out_tokens": 0
+  },
+  "humanities_en": {
+   "docs": 36291,
+   "tokens": 195426771,
+   "rounds_keep_docs": 34844,
+   "rounds_keep_tokens": 186938583,
+   "exact_docs": 0,
+   "exact_tokens": 0,
+   "near90_docs": 0,
+   "near90_tokens": 0,
+   "gray_docs": 0,
+   "gray_tokens": 0,
+   "dup_tokens": 0,
+   "dup_share_of_kept": 0.0,
+   "out_docs": 34844,
+   "out_tokens": 186938583
+  },
+  "math_arxiv": {
+   "docs": 38613,
+   "tokens": 800029560,
+   "rounds_keep_docs": 37452,
+   "rounds_keep_tokens": 764178304,
+   "exact_docs": 0,
+   "exact_tokens": 0,
+   "near90_docs": 0,
+   "near90_tokens": 0,
+   "gray_docs": 0,
+   "gray_tokens": 0,
+   "dup_tokens": 0,
+   "dup_share_of_kept": 0.0,
+   "out_docs": 37452,
+   "out_tokens": 764178304
+  },
+  "math_numina": {
+   "docs": 746820,
+   "tokens": 400000156,
+   "rounds_keep_docs": 724112,
+   "rounds_keep_tokens": 375845088,
+   "exact_docs": 0,
+   "exact_tokens": 0,
+   "near90_docs": 1121,
+   "near90_tokens": 579649,
+   "gray_docs": 1780,
+   "gray_tokens": 821911,
+   "dup_tokens": 579649,
+   "dup_share_of_kept": 0.001542,
+   "out_docs": 723010,
+   "out_tokens": 375278782
+  },
+  "math_web": {
+   "docs": 203255,
+   "tokens": 450000357,
+   "rounds_keep_docs": 196672,
+   "rounds_keep_tokens": 431188398,
+   "exact_docs": 202950,
+   "exact_tokens": 449149776,
+   "near90_docs": 2,
+   "near90_tokens": 6519,
+   "gray_docs": 0,
+   "gray_tokens": 0,
+   "dup_tokens": 449156295,
+   "dup_share_of_kept": 1.041671,
+   "out_docs": 288,
+   "out_tokens": 811969
+  },
+  "math_web2": {
+   "docs": 200489,
+   "tokens": 450005694,
+   "rounds_keep_docs": 193957,
+   "rounds_keep_tokens": 430491647,
+   "exact_docs": 199891,
+   "exact_tokens": 448571081,
+   "near90_docs": 0,
+   "near90_tokens": 0,
+   "gray_docs": 0,
+   "gray_tokens": 0,
+   "dup_tokens": 448571081,
+   "dup_share_of_kept": 1.041997,
+   "out_docs": 575,
+   "out_tokens": 1262125
+  },
+  "ml_doc_zh": {
+   "docs": 4249,
+   "tokens": 2550015,
+   "rounds_keep_docs": 4121,
+   "rounds_keep_tokens": 2375896,
+   "exact_docs": 4109,
+   "exact_tokens": 2362877,
+   "near90_docs": 0,
+   "near90_tokens": 0,
+   "gray_docs": 0,
+   "gray_tokens": 0,
+   "dup_tokens": 2362877,
+   "dup_share_of_kept": 0.99452,
+   "out_docs": 12,
+   "out_tokens": 13019
+  },
+  "my_code": {
+   "docs": 2935,
+   "tokens": 7085794,
+   "rounds_keep_docs": 2840,
+   "rounds_keep_tokens": 6838135,
+   "exact_docs": 2842,
+   "exact_tokens": 6848158,
+   "near90_docs": 0,
+   "near90_tokens": 0,
+   "gray_docs": 0,
+   "gray_tokens": 0,
+   "dup_tokens": 6848158,
+   "dup_share_of_kept": 1.001466,
+   "out_docs": 3,
+   "out_tokens": 7467
+  },
+  "my_docs": {
+   "docs": 1198,
+   "tokens": 5844696,
+   "rounds_keep_docs": 1129,
+   "rounds_keep_tokens": 5352484,
+   "exact_docs": 1145,
+   "exact_tokens": 5515370,
+   "near90_docs": 0,
+   "near90_tokens": 0,
+   "gray_docs": 0,
+   "gray_tokens": 0,
+   "dup_tokens": 5515370,
+   "dup_share_of_kept": 1.030432,
+   "out_docs": 5,
+   "out_tokens": 15770
+  }
+ },
+ "rule": "exact | est>=0.90 vs v18(1/64 sample)"
+}

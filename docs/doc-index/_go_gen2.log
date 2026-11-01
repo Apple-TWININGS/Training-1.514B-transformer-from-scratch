@@ -1,0 +1,171 @@
+✓ LRU 缓存：用 container/list + map 实现线程安全的 LRU 缓存，含… 2900 字符
+✗ 重试 1: ValueError 语法不完整
+✗ 重试 1: ValueError 语法不完整
+✗ 重试 1: ValueError 语法不完整
+✓ 基准测试：给一个字符串拼接函数写 Benchmark，并对比 strings.Builder… 3463 字符
+✓ 中间件：写一个 http.Handler 中间件：记录耗时并注入 request id 到 … 2918 字符
+✓ 管道模式：实现 3 级 pipeline（生成数字 → 平方 → 过滤偶数），全部用 cha… 2627 字符
+✗ 重试 2: ValueError 太短
+✗ 重试 2: ValueError 太短
+✓ 读写锁：用 sync.RWMutex 实现读多写少的缓存，读不阻塞读。要求写清楚边界情况。… 2615 字符
+✗ 重试 1: ValueError 语法不完整
+✓ LRU 缓存：用 container/list + map 实现线程安全的 LRU 缓存，含… 4108 字符
+✗ 重试 3: ValueError 语法不完整
+✓ select 多路：用 select 同时监听两个 channel 与 ctx.Done()… 2458 字符
+✗ 重试 3: ValueError 太短
+✗ 重试 2: ValueError 语法不完整
+✗ 重试 1: ValueError 语法不完整
+✗ 重试 1: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 3: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 1: ValueError 语法不完整
+✗ 重试 3: ValueError 语法不完整
+✗ 重试 3: ValueError 语法不完整
+✗ 重试 3: ValueError 太短
+✗ 重试 2: ValueError 太短
+✓ 取消传播：父 context 取消时，子 goroutine 立即退出并释放资源（含 def… 2954 字符
+✓ LRU 缓存：用 container/list + map 实现线程安全的 LRU 缓存，含… 3814 字符
+✓ 超时控制：用 context.WithTimeout 给一次 HTTP 请求加 2 秒超时，… 4046 字符
+✗ 重试 1: ValueError 太短
+✓ HTTP 服务：用 net/http 起一个带优雅关闭（signal + Shutdown）… 6136 字符
+✗ 重试 1: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 3: ValueError 太短
+✗ 重试 3: ValueError 语法不完整
+✗ 重试 3: ValueError 太短
+✗ 重试 1: ValueError 语法不完整
+✗ 重试 1: ValueError 太短
+✗ 重试 2: ValueError 太短
+✓ 切片技巧：实现去重、分块、原地反转，注意不共享底层数组的陷阱。要求并发安全。… 4217 字符
+✗ 重试 2: ValueError 太短
+✗ 重试 1: ValueError 语法不完整
+✗ 重试 3: ValueError 太短
+✗ 重试 3: TimeoutError The read operation timed out
+✗ 重试 2: ValueError 太短
+✗ 重试 3: ValueError 语法不完整
+✗ 重试 1: ValueError 语法不完整
+✓ 基准测试：给一个字符串拼接函数写 Benchmark，并对比 strings.Builder… 3696 字符
+✗ 重试 1: ValueError 太短
+✗ 重试 1: ValueError 太短
+✓ 切片技巧：实现去重、分块、原地反转，注意不共享底层数组的陷阱。要求写清楚边界情况。… 3647 字符
+✓ 基准测试：给一个字符串拼接函数写 Benchmark，并对比 strings.Builder… 4365 字符
+✗ 重试 1: ValueError 太短
+✓ HTTP 服务：用 net/http 起一个带优雅关闭（signal + Shutdown）… 6201 字符
+✗ 重试 2: ValueError 太短
+✗ 重试 1: ValueError 语法不完整
+✗ 重试 2: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 2: ValueError 语法不完整
+✗ 重试 3: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 3: ValueError 太短
+✗ 重试 3: ValueError 太短
+✓ 取消传播：父 context 取消时，子 goroutine 立即退出并释放资源（含 def… 2948 字符
+✗ 重试 1: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 1: ValueError 语法不完整
+✗ 重试 2: ValueError 语法不完整
+✗ 重试 2: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 3: ValueError 语法不完整
+✓ 取消传播：父 context 取消时，子 goroutine 立即退出并释放资源（含 def… 3394 字符
+✗ 重试 3: ValueError 太短
+✗ 重试 1: ValueError 太短
+✓ 取消传播：父 context 取消时，子 goroutine 立即退出并释放资源（含 def… 2913 字符
+✗ 重试 3: ValueError 太短
+✗ 重试 2: ValueError 语法不完整
+✗ 重试 1: ValueError 太短
+✓ 切片技巧：实现去重、分块、原地反转，注意不共享底层数组的陷阱。要求并发安全。… 3957 字符
+✗ 重试 1: ValueError 太短
+✗ 重试 3: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 1: ValueError 语法不完整
+✗ 重试 3: ValueError 语法不完整
+✗ 重试 3: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 3: ValueError 太短
+✓ HTTP 服务：用 net/http 起一个带优雅关闭（signal + Shutdown）… 4355 字符
+✓ 互斥锁：用 sync.Mutex 保护一个 map 的并发读写，并提供 Get/Set 方法… 2539 字符
+✓ 中间件：写一个 http.Handler 中间件：记录耗时并注入 request id 到 … 3391 字符
+✗ 重试 3: ValueError 语法不完整
+✓ 文件读写：按行读取一个大文件并统计词频，正确处理 bufio.Scanner 的错误。要求写… 3615 字符
+✗ 重试 1: ValueError 语法不完整
+✗ 重试 1: ValueError 语法不完整
+✗ 重试 1: ValueError 太短
+✗ 重试 2: ValueError 语法不完整
+✗ 重试 1: ValueError 语法不完整
+✗ 重试 2: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 3: ValueError 太短
+✓ 错误包装：用 errors.Is/As 与 %w 包装错误，并在上层分类处理。要求不用第三方… 3750 字符
+✗ 重试 2: ValueError 太短
+✓ 读写锁：用 sync.RWMutex 实现读多写少的缓存，读不阻塞读。要求不用第三方库。… 3382 字符
+✗ 重试 3: ValueError 太短
+✗ 重试 1: ValueError 语法不完整
+✓ errgroup：用 errgroup 并发跑 3 个任务，任一失败即取消其余任务并返回第一… 3069 字符
+✓ 超时控制：用 context.WithTimeout 给一次 HTTP 请求加 2 秒超时，… 3937 字符
+✗ 重试 2: ValueError 语法不完整
+✗ 重试 1: ValueError 太短
+✗ 重试 1: ValueError 语法不完整
+✓ 生产者消费者：用无缓冲 channel 实现严格交替打印（生产者一次、消费者一次）。要求处理… 2548 字符
+✓ 中间件：写一个 http.Handler 中间件：记录耗时并注入 request id 到 … 3293 字符
+✗ 重试 2: ValueError 语法不完整
+✗ 重试 3: ValueError 语法不完整
+✗ 重试 2: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 3: ValueError 太短
+✗ 重试 3: ValueError 太短
+✗ 重试 2: ValueError 语法不完整
+✗ 重试 1: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 3: ValueError 语法不完整
+✓ 互斥锁：用 sync.Mutex 保护一个 map 的并发读写，并提供 Get/Set 方法… 3374 字符
+✗ 重试 1: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 3: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 3: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 2: ValueError 语法不完整
+✗ 重试 1: ValueError 太短
+✓ 读写锁：用 sync.RWMutex 实现读多写少的缓存，读不阻塞读。要求写清楚边界情况。… 3695 字符
+✓ 基准测试：给一个字符串拼接函数写 Benchmark，并对比 strings.Builder… 3052 字符
+✗ 重试 2: ValueError 太短
+✗ 重试 3: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 1: ValueError 太短
+✓ 取消传播：父 context 取消时，子 goroutine 立即退出并释放资源（含 def… 2542 字符
+✗ 重试 3: ValueError 太短
+✗ 重试 1: ValueError 语法不完整
+✗ 重试 2: ValueError 语法不完整
+✗ 重试 1: ValueError 语法不完整
+✗ 重试 2: ValueError 太短
+✗ 重试 2: ValueError 语法不完整
+✗ 重试 3: ValueError 太短
+✗ 重试 1: ValueError 太短
+✓ HTTP 服务：用 net/http 起一个带优雅关闭（signal + Shutdown）… 4614 字符
+✗ 重试 3: ValueError 语法不完整
+✗ 重试 2: ValueError 太短
+✗ 重试 1: ValueError 语法不完整
+✗ 重试 1: ValueError 太短
+✓ 错误包装：用 errors.Is/As 与 %w 包装错误，并在上层分类处理。要求并发安全。… 3941 字符
+✗ 重试 1: ValueError 太短
+✓ 切片技巧：实现去重、分块、原地反转，注意不共享底层数组的陷阱。要求写清楚边界情况。… 3961 字符
+✗ 重试 3: ValueError 太短
+✓ select 多路：用 select 同时监听两个 channel 与 ctx.Done()… 3278 字符
+✗ 重试 2: ValueError 太短
+✗ 重试 3: ValueError 太短
+
+完成：本次 75 个任务 → docs\doc-index\go_teacher_raw.jsonl

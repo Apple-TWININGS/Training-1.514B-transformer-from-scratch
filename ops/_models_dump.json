@@ -1,0 +1,380 @@
+[
+ {
+  "tag": "r22L",
+  "desc": "r22L 训练最久（20000 步；41/58，目前最好）",
+  "file": "sft250m-r22L.pt",
+  "mb": 994.0
+ },
+ {
+  "tag": "r24b",
+  "desc": "r24b 少实体×20（40/58；考卷 10/12 最好）",
+  "file": "sft250m-r24b.pt",
+  "mb": 994.0
+ },
+ {
+  "tag": "r14b",
+  "desc": "r14b 会算加法（2000 条加法竖式；加法 L1~L5 39/40，其余不会）",
+  "file": "sft250m-r14b.pt",
+  "mb": 994.0
+ },
+ {
+  "tag": "r15b",
+  "desc": "r15b 最全能那一档（多了减法 + 一位乘竖式；40/58）",
+  "file": "sft250m-r15b.pt",
+  "mb": 994.0
+ },
+ {
+  "tag": "r16b",
+  "desc": "⭐ r16b —— 单句最好（我看下来这一句是 16 臂之最）：「我说我在等你说下一句，你把话说了一半。」另有「你得到的不是你的成功。」「一起上的人，一起吃饭。」",
+  "file": "sft250m-r16b.pt",
+  "mb": 994.0
+ },
+ {
+  "tag": "r17b",
+  "desc": "r17b（250M 阶梯第 17 版）",
+  "file": "sft250m-r17b.pt",
+  "mb": 994.0
+ },
+ {
+  "tag": "r18b",
+  "desc": "r18b（测**除法**语料那一版）",
+  "file": "sft250m-r18b.pt",
+  "mb": 994.0
+ },
+ {
+  "tag": "r19b",
+  "desc": "r19b（测**带括号多步**语料那一版）",
+  "file": "sft250m-r19b.pt",
+  "mb": 994.0
+ },
+ {
+  "tag": "r21b",
+  "desc": "r21b 形态覆盖最全（qform + scratch_add4；39/58，13 级算术全部 ≥5/8）",
+  "file": "sft250m-r21b.pt",
+  "mb": 994.0
+ },
+ {
+  "tag": "r23b",
+  "desc": "r23b（250M 阶梯第 23 版）",
+  "file": "sft250m-r23b.pt",
+  "mb": 994.0
+ },
+ {
+  "tag": "r25b",
+  "desc": "⚠️ r25b **反面教材**：`scratch` ×3→×1 被实测推翻（148→134/171）",
+  "file": "sft250m-r25b.pt",
+  "mb": 994.0
+ },
+ {
+  "tag": "r26b",
+  "desc": "r26b 只留 C（换皮 6/11 历史最好；145/171）",
+  "file": "sft250m-r26b.pt",
+  "mb": 994.0
+ },
+ {
+  "tag": "r27b",
+  "desc": "r27b 加内容（硬件+拒答+200字长文+人物档案；141/171）",
+  "file": "sft250m-r27b.pt",
+  "mb": 994.0
+ },
+ {
+  "tag": "r28b",
+  "desc": "r28b 补四缺口（写X裸壳/AI概念/安慰/短名介绍；136/171）",
+  "file": "sft250m-r28b.pt",
+  "mb": 994.0
+ },
+ {
+  "tag": "eos",
+  "desc": "EOS 臂（训练时见过「说完了就停」）",
+  "file": "sft-cont-eos.pt",
+  "mb": 421.3
+ },
+ {
+  "tag": "r29b",
+  "desc": "r29b 同语料加步数（epoch 1.97→2.32；136→145，证明是稀释不是学坏）",
+  "file": "sft250m-r29b.pt",
+  "mb": 994.0
+ },
+ {
+  "tag": "r30b",
+  "desc": "r30b 壳补齐（469 条，五壳全有的实体从 0 个往上涨；⚠️ 步数与别轮不同，总分不可直接比）",
+  "file": "sft250m-r30b.pt",
+  "mb": 994.0
+ },
+ {
+  "tag": "r31b",
+  "desc": "r31b 份额重配 + 250M 封档（scratch ×3.6；步数对齐 epoch 2.311）",
+  "file": "sft250m-r31b.pt",
+  "mb": 994.0
+ },
+ {
+  "tag": "xlSFv2",
+  "desc": "XL 336M BPE · SFT v2（r24 语料，考卷 140/171）",
+  "file": "sftXL-v2.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlSFv3",
+  "desc": "XL 336M BPE · SFT v3（r31 语料 + 4 个空缺批，考卷 126/171）",
+  "file": "sftXL-v3.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlSFv3fmt",
+  "desc": "XL · 选择题/流程格式｜选择题尺子 1/40 → 3/40 → 9/40，9 条**语义全对**；排序 0/24（1,560 行不够，见下）",
+  "file": "sftXL-v3fmt.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlSFv3yw",
+  "desc": "XL · 小学语文题型（660 行，0.32%）｜旧 58 题尺子 5/58 → 7/58，只有造句动了（0/10 → 2/10）",
+  "file": "sftXL-v3yuwen.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlSFv3en100",
+  "desc": "XL · 英语曝光 ×100（13,500 加权）",
+  "file": "sftXL-v3en100.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlSFv3ctl",
+  "desc": "XL · v3 对照臂（r31 语料**不含**我那 4 个空缺批，202,814 条）",
+  "file": "sftXL-v3ctl.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlSFv3e60",
+  "desc": "XL · v3 语料跑 60,000 步（末步 loss 0.0144，重记忆化）",
+  "file": "sftXL-v3e60.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlSFv0",
+  "desc": "XL · v0（r24 语料，lr 默认；欠拟合那一档）",
+  "file": "sftXL-v0-r24corpus.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlSFv1lr",
+  "desc": "XL · v1 只改 lr（1e-5 → 3e-5）",
+  "file": "sftXL-v1lr.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlSFv4xl",
+  "desc": "⭐ **v4xl —— 攒了 8 批语料合起来的一条臂**（N=229,789，新批占 **9.28%**）｜60,000 步（epoch 8.36）｜地点 3,135 + 家 3,640 + 清单 40 + 梗 1,400 + 北京小吃 4,020 + m250 声音 6,800 + 颜文字 2,300",
+  "file": "sftXL-v4xl.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlSFv3novel",
+  "desc": "XL · 小说 + 多行人设守卫（N=213,594）｜训练中，尺子还没跑",
+  "file": "sftXL-v3novel.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlSFv3compare",
+  "desc": "XL · v3 对照臂（N=208,774 · 30,000 步 · 末 loss 0.0617）",
+  "file": "sftXL-v3compare.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlSFv3eng",
+  "desc": "XL · v3 英文批（N=212,014 · 30,000 步 · 末 loss 0.2593）",
+  "file": "sftXL-v3eng.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlSFv3multi",
+  "desc": "XL · v3 多轮/多样批（N=218,454 · 30,000 步 · 末 loss 0.4800）",
+  "file": "sftXL-v3multi.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlSFv3paraphrase",
+  "desc": "XL · v3 改写批（N=208,854 · 30,000 步 · 末 loss 0.1265）",
+  "file": "sftXL-v3paraphrase.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlSFv3sub",
+  "desc": "XL · v3 替换批（N=216,194 · 30,000 步 · 末 loss 0.0577）",
+  "file": "sftXL-v3sub.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlSFv3know",
+  "desc": "XL · 知识 + 写作模板（N=217,454，llmnote/mldist/官综/writetpl）",
+  "file": "sftXL-v3know.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlSFv3wordprob",
+  "desc": "XL · 词语概率批（选词/搭配那个方向的形状）",
+  "file": "sftXL-v3wordprob.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlv4ctl",
+  "desc": "⭐ XL · **对照组**（v4xl 全量 229,789 行 · 64,628 步）｜今晚所有 A/B 的基准",
+  "file": "sftXL-xlv4ctl.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlv4dd",
+  "desc": "XL · **去重臂**（删掉 71.8% 逐字重复 · epoch 9 · 18,245 步）｜实测**欠训**：loss 0.87 而对照 0.013，连内容相同的那组都掉 48/60→9/60",
+  "file": "sftXL-xlv4dd.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlv5",
+  "desc": "XL · ①英语批 ×12（N=232,345 · 65,347 步）｜英语组 1/48→46/48，但**是背下来的**（没教过的词 1/186⇒5/186）",
+  "file": "sftXL-xlv5.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlv5x24",
+  "desc": "XL · ①英语批 ×24 剂量点（N=234,901 · 66,065 步）｜比 ×12 一点额外都没给 ⇒ 阈值 ≤×12",
+  "file": "sftXL-xlv5x24.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlv6",
+  "desc": "XL · 问法扩写批（N=248,145 · 69,791 步）",
+  "file": "sftXL-xlv6.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlclong",
+  "desc": "XL · 长文批（N=231,737 · 65,176 步）",
+  "file": "sftXL-xlclong.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlv5x48",
+  "desc": "XL · ①英语批 ×48 剂量点（N=240,013 · 67,504 步）｜×24 已无增益，此点预期同样",
+  "file": "sftXL-xlv5x48.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlv8",
+  "desc": "⭐ XL · **等算力 · 去重+新料**（N=71,045 · 65,870 步，与 xlv4ctl 同算力）｜删掉 72% 逐字重复 + 4,374 条新料（陷阱/文学/应用题/推理）",
+  "file": "sftXL-xlv8.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlv4k3",
+  "desc": "XL · 截断到每内容最多 3 份（N=138,060 · 38,829 步）｜步数曲线的中间点",
+  "file": "sftXL-xlv4k3.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlv11",
+  "desc": "⭐⭐ XL · **合并臂（最终版）**｜去重 + 新料全并进来：常识陷阱 / 文学 / 应用题 / 推理 / 格式约束 / 知识量级 / CoT / 截止声明 / 优雅拒绝｜等算力 65,870 步",
+  "file": "sftXL-xlv11.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlv16",
+  "desc": "XL · **V16 基座**（78,035 条 = 故事 2,697 / 笔记 4,540 / 语料 70,798）｜65,870 步 · lr 3e-5｜**不带那七批** —— 它是 xlv17 的对照",
+  "file": "sftXL-xlv16.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "xlv17",
+  "desc": "⭐⭐ XL · **V17 = V16 + 七批新料**（78,244 条，+209：语法 / 解释 / 解释-反例 / 拆解 / 拒绝 / 绑定 / 不知道 / 概念）｜65,870 步 · 末步 loss 0.1220｜与 xlv16 **只差这七批**，别的都一样",
+  "file": "sftXL-xlv17.pt",
+  "mb": 1285.3
+ },
+ {
+  "tag": "r4c",
+  "desc": "⭐ r4c —— **现存最老的一条臂**，与已失的 m250 同代同口音（实测逐字同 3/17，其中 2 条语料里没有）",
+  "file": "sft250m-r4c.pt",
+  "mb": 994.0
+ },
+ {
+  "tag": "r13b",
+  "desc": "⭐ r13b —— 均长 11.9（16 臂里最接近 m250 的短）；「会。那一年我最爱修。」「一个字一个脚，一个接一个。」「一首叫《红楼梦》的诗，一个字一个声音。」",
+  "file": "sft250m-r13b.pt",
+  "mb": 994.0
+ },
+ {
+  "tag": "r20b",
+  "desc": "r20b —— 极简派：「同事。」「他们的人身上有光。」「有，是陈深。」",
+  "file": "sft250m-r20b.pt",
+  "mb": 994.0
+ },
+ {
+  "tag": "a15",
+  "desc": "A15（27,406 条数据训的，没有 EOS）",
+  "file": "sft-A15.pt",
+  "mb": 421.3
+ },
+ {
+  "tag": "cont",
+  "desc": "cont（3,202 条语域续写，没有 EOS）",
+  "file": "sft-cont.pt",
+  "mb": 421.3
+ },
+ {
+  "tag": "qwen08-acc",
+  "desc": "Qwen3.5-0.8B · **口音 SFT**（raw 格式，229,789 条）｜非我们自己的底座，微调后考卷 68/171 · 学校卷 150/176",
+  "file": "qwen-acc-raw",
+  "mb": 1454.2
+ },
+ {
+  "tag": "qwen08-toolb",
+  "desc": "Qwen3.5-0.8B · **工具腿 stage2c 前身**（chat 格式，2,300 条）｜`_tool_ruler` 41/48 + `_calc_ruler` 36/40 —— 工具名保真最好的那一版",
+  "file": "qwen-s2toolb",
+  "mb": 1454.2
+ },
+ {
+  "tag": "qwen08-ali",
+  "desc": "阿里 **Qwen3.5-0.8B 官方版**（Instruct·多模态·会思考）｜文本骨干与我们两条臂同源，这一格是「没被我们动过的 0.8B」 · ⚠️ 本机 CPU 实测 0.48 token/s",
+  "file": "qwen08base",
+  "mb": 1688.0
+ },
+ {
+  "tag": "r1d15",
+  "desc": "DeepSeek-R1-Distill-Qwen-1.5B · **自带长 CoT**｜本机 CPU · 3.6 GB 权重 · L28/d1536 · ctx 131072 · **仅作对照，不参与训练**",
+  "file": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
+  "mb": 3396.3
+ },
+ {
+  "tag": "q2515",
+  "desc": "Qwen2.5-1.5B（阿里上一代 1.5B）｜本机 CPU · 3.1 GB 权重 · L28/d1536 · ctx 131072 · **仅作对照，不参与训练**",
+  "file": "8faed761d45a263340a0528343f099c05c9a4323",
+  "mb": 2955.4
+ },
+ {
+  "tag": "q1518",
+  "desc": "Qwen1.5-1.8B（更老一代，同量级）｜本机 CPU · 3.7 GB 权重 · L24/d2048 · ctx 32768 · **仅作对照，不参与训练**",
+  "file": "Qwen1.5-1.8B",
+  "mb": 3514.5
+ },
+ {
+  "tag": "olmo1b",
+  "desc": "OLMo-2-1B-Instruct（许可最干净：Apache-2.0）｜本机 CPU · 3.0 GB 权重 · L16/d2048 · ctx 4096 · **仅作对照，不参与训练**",
+  "file": "olmo2-1b-instruct",
+  "mb": 2841.5
+ },
+ {
+  "tag": "hy05",
+  "desc": "混元 0.5B-Instruct（腾讯）｜本机 CPU · 1.1 GB 权重 · L24/d1024 · ctx 262144 · **仅作对照，不参与训练**",
+  "file": "hunyuan-0.5b-instruct",
+  "mb": 1034.1
+ },
+ {
+  "tag": "q2505i",
+  "desc": "Qwen2.5-0.5B-Instruct（最小的一档，跑得快）｜本机 CPU · 1.0 GB 权重 · L24/d896 · ctx 32768 · **仅作对照，不参与训练**",
+  "file": "Qwen2.5-0.5B-Instruct",
+  "mb": 953.3
+ },
+ {
+  "tag": "q1505",
+  "desc": "Qwen1.5-0.5B（老一代 0.5B）｜本机 CPU · 1.2 GB 权重 · L24/d1024 · ctx 32768 · **仅作对照，不参与训练**",
+  "file": "Qwen1.5-0.5B",
+  "mb": 1192.7
+ }
+]

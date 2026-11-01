@@ -1,0 +1,27 @@
+[基线] 基座在 960 条随机样本上平均 loss = 4.7588（单批 16 条首步值 4.5384）
+  lr=3e-04 step 50/300 窗口均值 5.3386  (0.277 s/step)
+  lr=3e-04 step 100/300 窗口均值 5.4340  (0.275 s/step)
+  lr=3e-04 step 150/300 窗口均值 4.9935  (0.275 s/step)
+  lr=3e-04 step 200/300 窗口均值 4.7329  (0.273 s/step)
+  lr=3e-04 step 250/300 窗口均值 4.5005  (0.273 s/step)
+  lr=3e-04 step 300/300 窗口均值 4.4606  (0.273 s/step)
+  lr=3e-04 末 50 步均值 4.4606 用时 82s
+  lr=1e-04 step 50/300 窗口均值 4.7343  (0.274 s/step)
+  lr=1e-04 step 100/300 窗口均值 4.6111  (0.273 s/step)
+  lr=1e-04 step 150/300 窗口均值 4.4727  (0.274 s/step)
+  lr=1e-04 step 200/300 窗口均值 4.3911  (0.264 s/step)
+  lr=1e-04 step 250/300 窗口均值 4.3259  (0.257 s/step)
+  lr=1e-04 step 300/300 窗口均值 4.3354  (0.244 s/step)
+  lr=1e-04 末 50 步均值 4.3354 用时 73s
+[吞吐] batch=16 15 步 用时 2.4s → 0.158 s/step，样本/秒 101.3
+[吞吐] batch=48 15 步 用时 5.9s → 0.391 s/step，样本/秒 122.8
+Traceback (most recent call last):
+  File "<stdin>", line 77, in <module>
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/_tensor.py", line 631, in backward
+    torch.autograd.backward(
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/autograd/__init__.py", line 381, in backward
+    _engine_run_backward(
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/autograd/graph.py", line 869, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.75 GiB. GPU 0 has a total capacity of 79.25 GiB of which 3.23 GiB is free. Process 175457 has 27.28 GiB memory in use. Process 189310 has 13.08 GiB memory in use. Including non-PyTorch memory, this process has 35.64 GiB memory in use. Of the allocated memory 26.69 GiB is allocated by PyTorch, and 8.45 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

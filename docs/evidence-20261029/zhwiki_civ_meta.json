@@ -1,0 +1,63 @@
+{
+ "seeds": {
+  "Category:文明": {
+   "pages": 746,
+   "subcats": 13
+  },
+  "Category:古代文明": {
+   "pages": 1,
+   "subcats": 0
+  },
+  "Category:世界历史": {
+   "pages": 0,
+   "subcats": 0
+  },
+  "Category:神话": {
+   "pages": 1224,
+   "subcats": 11
+  },
+  "Category:传说": {
+   "pages": 0,
+   "subcats": 0
+  },
+  "Category:各国神话": {
+   "pages": 0,
+   "subcats": 0
+  },
+  "Category:希腊神话": {
+   "pages": 1216,
+   "subcats": 10
+  },
+  "Category:中国神话": {
+   "pages": 531,
+   "subcats": 13
+  },
+  "Category:埃及神话": {
+   "pages": 146,
+   "subcats": 5
+  },
+  "Category:失落城市": {
+   "pages": 0,
+   "subcats": 0
+  },
+  "Category:考古学文化": {
+   "pages": 111,
+   "subcats": 6
+  },
+  "Category:史前文化": {
+   "pages": 0,
+   "subcats": 0
+  },
+  "Category:博物馆": {
+   "pages": 447,
+   "subcats": 21
+  },
+  "Category:世界遗产": {
+   "pages": 513,
+   "subcats": 12
+  }
+ },
+ "total_pages": 4748,
+ "new_after_dedup": 2599,
+ "note": "只做知识型；不含考古学期刊；标题去重后按码点排序"
+}

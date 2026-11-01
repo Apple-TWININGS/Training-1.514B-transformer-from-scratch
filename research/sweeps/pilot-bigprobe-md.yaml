@@ -1,0 +1,79 @@
+# ============================================================================
+# pilot-bigprobe-md —— 探针预算翻四倍（多域语料 md-mix）
+#
+# 与 pilot-bigprobe 逐字相同，只换语料。两个语料都要跑，因为它们的
+# 分辨率本来就不一样：md-mix 的窗口方差更小（§7 实测 σ 只有 wiki 的 40%），
+# 中段在 n=32 时就已分开 13~15/15，而 wiki 只有 10/15。
+#
+# 所以预期是：**md-mix 上「加预算」的边际收益应该更小** ——
+# 如果它反而更大，说明 §7 的结论有问题，值得回头查。
+#
+# 设计与理由见 pilot-bigprobe.yaml 的头部说明（含「加 n 同时改变估计目标」
+# 这条必须承认的 caveat），这里不重复。
+# ============================================================================
+
+name: pilot-bigprobe-md
+
+defaults:
+  model:
+    n_layer: 6
+    n_head: 6
+    n_embd: 384
+    block_size: 512
+    dropout: 0.0
+
+  train:
+    steps: 10000
+    batch: 32
+    grad_accum: 1
+    lr: 1.0e-3
+    min_lr_ratio: 0.1
+    warmup_steps: 500
+    weight_decay: 0.01
+    grad_clip: 1.0
+    eval_every: 1000
+    eval_train: true
+
+  data:
+    corpus: corpus/md-mix
+    seq_len: 512
+    val_frac: 0.02
+    eval_windows: 64
+    probes: true
+    probe_window: 512
+    # ★ 本臂存在的理由：32 → 128（四倍预算）
+    probe_n_per_group: 128
+    probe_window_reps: 4
+    probe_null_reps: 1
+    vocab_pad: 32000
+
+  cost:
+    price_per_gpu_hour: 5.59
+    assumed_tflops: 75.2
+
+seeds: [0]
+
+variants:
+  - name: char
+    overrides:
+      data: {tokenizer: char}
+
+  - name: byte
+    overrides:
+      data: {tokenizer: byte}
+
+  - name: bpe-4000
+    overrides:
+      data: {tokenizer: bpe-4000}
+
+  - name: bpe-8000
+    overrides:
+      data: {tokenizer: bpe-8000}
+
+  - name: bpe-16000
+    overrides:
+      data: {tokenizer: bpe-16000}
+
+  - name: bpe-32000
+    overrides:
+      data: {tokenizer: bpe-32000}

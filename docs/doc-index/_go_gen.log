@@ -1,0 +1,489 @@
+✓ LRU 缓存：用 container/list + map 实现线程安全的 LRU 缓存，含… 4391 字符
+✓ JSON 编解码：定义结构体并实现自定义 UnmarshalJSON，兼容时间字符串与时间戳… 3373 字符
+✓ 原子操作：用 sync/atomic 实现一个无锁计数器，并在高并发下打印最终值。要求写清楚… 4026 字符
+✓ errgroup：用 errgroup 并发跑 3 个任务，任一失败即取消其余任务并返回第一… 3502 字符
+✓ 时间处理：解析多种时区的时间字符串，统一转成 UTC 并计算两个时间差的分钟数。… 1991 字符
+✓ select 多路：用 select 同时监听两个 channel 与 ctx.Done()… 2286 字符
+✓ 重试退避：实现带指数退避与 jitter 的重试函数，最多重试 4 次。要求并发安全。… 4069 字符
+✗ 重试 1: ValueError 太短
+✓ 对象池：用 sync.Pool 复用 []byte 缓冲，减少 GC 压力。要求并发安全。… 2765 字符
+✓ 扇入扇出：实现 fan-out/fan-in：一个输入 channel 分发给 N 个 wo… 2721 字符
+✗ 重试 1: ValueError 太短
+✓ map 排序：对 map 按 value 降序排序并稳定输出（相同 value 按 key … 2447 字符
+✓ 切片技巧：实现去重、分块、原地反转，注意不共享底层数组的陷阱。要求不用第三方库。… 2065 字符
+✓ 生产者消费者：用无缓冲 channel 实现严格交替打印（生产者一次、消费者一次）。要求有单… 2959 字符
+✓ 扇入扇出：实现 fan-out/fan-in：一个输入 channel 分发给 N 个 wo… 2125 字符
+✓ 超时控制：用 context.WithTimeout 给一次 HTTP 请求加 2 秒超时，… 1542 字符
+✓ 并发基础：起 3 个 goroutine 分别算子任务，用 WaitGroup 汇总结果并返… 807 字符
+✓ 对象池：用 sync.Pool 复用 []byte 缓冲，减少 GC 压力。要求不用第三方库… 1396 字符
+✗ 重试 1: ValueError 太短
+✓ 并发限流：用带缓冲 channel 实现一个并发上限为 5 的工作池，处理 20 个任务。要… 1300 字符
+✓ channel 关闭：安全地关闭 channel：多个生产者 + 一个消费者，用 WaitG… 2318 字符
+✓ 对象池：用 sync.Pool 复用 []byte 缓冲，减少 GC 压力。要求处理错误。… 3974 字符
+✓ map 排序：对 map 按 value 降序排序并稳定输出（相同 value 按 key … 2069 字符
+✓ 接口与多态：定义 Shape 接口，实现 Circle/Rectangle，并按面积排序输出… 3191 字符
+✓ 对象池：用 sync.Pool 复用 []byte 缓冲，减少 GC 压力。要求处理错误。… 3299 字符
+✗ 重试 1: ValueError 太短
+✓ 文件读写：按行读取一个大文件并统计词频，正确处理 bufio.Scanner 的错误。要求处… 2366 字符
+✓ 中间件：写一个 http.Handler 中间件：记录耗时并注入 request id 到 … 4856 字符
+✓ 并发基础：起 3 个 goroutine 分别算子任务，用 WaitGroup 汇总结果并返… 516 字符
+✓ 重试退避：实现带指数退避与 jitter 的重试函数，最多重试 4 次。要求不用第三方库。… 3850 字符
+✓ 互斥锁：用 sync.Mutex 保护一个 map 的并发读写，并提供 Get/Set 方法… 1414 字符
+✗ 重试 2: ValueError 太短
+✓ 扇入扇出：实现 fan-out/fan-in：一个输入 channel 分发给 N 个 wo… 432 字符
+✗ 重试 1: ValueError 太短
+✓ 泛型：用泛型写一个 Map/Filter 工具函数，支持任意类型切片。要求有单元测试思路。… 3948 字符
+✗ 重试 1: ValueError 太短
+✓ 对象池：用 sync.Pool 复用 []byte 缓冲，减少 GC 压力。要求处理错误。… 2326 字符
+✗ 重试 2: ValueError 太短
+✓ 并发基础：起 3 个 goroutine 分别算子任务，用 WaitGroup 汇总结果并返… 2867 字符
+✗ 重试 2: ValueError 太短
+✗ 重试 1: ValueError 太短
+✓ 令牌桶：用 time.Ticker 实现一个令牌桶限流器，提供 Allow() 方法。要求写… 331 字符
+✓ 文件读写：按行读取一个大文件并统计词频，正确处理 bufio.Scanner 的错误。要求有… 3879 字符
+✗ 重试 2: ValueError 太短
+✓ 读写锁：用 sync.RWMutex 实现读多写少的缓存，读不阻塞读。要求处理错误。… 488 字符
+✗ 重试 3: ValueError 太短
+✗ 重试 1: ValueError 太短
+✓ 生产者消费者：用无缓冲 channel 实现严格交替打印（生产者一次、消费者一次）。要求并发… 618 字符
+✓ 文件读写：按行读取一个大文件并统计词频，正确处理 bufio.Scanner 的错误。… 2271 字符
+✓ LRU 缓存：用 container/list + map 实现线程安全的 LRU 缓存，含… 3134 字符
+✓ 互斥锁：用 sync.Mutex 保护一个 map 的并发读写，并提供 Get/Set 方法… 1679 字符
+✓ 单次执行：用 sync.Once 保证昂贵的初始化只执行一次（含错误处理）。要求处理错误。… 2430 字符
+✗ 重试 2: ValueError 太短
+✓ 扇入扇出：实现 fan-out/fan-in：一个输入 channel 分发给 N 个 wo… 2563 字符
+✓ HTTP 服务：用 net/http 起一个带优雅关闭（signal + Shutdown）… 3400 字符
+✗ 重试 1: ValueError 太短
+✓ select 多路：用 select 同时监听两个 channel 与 ctx.Done()… 392 字符
+✓ 原子操作：用 sync/atomic 实现一个无锁计数器，并在高并发下打印最终值。要求处理错… 2352 字符
+✗ 重试 3: ValueError 太短
+✓ 信号处理：监听 SIGINT/SIGTERM，收到后完成收尾工作再退出，第二次信号强制退出。… 2430 字符
+✓ map 排序：对 map 按 value 降序排序并稳定输出（相同 value 按 key … 3339 字符
+✓ 接口与多态：定义 Shape 接口，实现 Circle/Rectangle，并按面积排序输出… 4545 字符
+✗ 重试 1: ValueError 太短
+✓ 原子操作：用 sync/atomic 实现一个无锁计数器，并在高并发下打印最终值。要求不用第… 1192 字符
+✓ 错误包装：用 errors.Is/As 与 %w 包装错误，并在上层分类处理。要求处理错误。… 3059 字符
+✓ 泛型：用泛型写一个 Map/Filter 工具函数，支持任意类型切片。要求并发安全。… 3738 字符
+✓ JSON 编解码：定义结构体并实现自定义 UnmarshalJSON，兼容时间字符串与时间戳… 3623 字符
+✗ 重试 2: ValueError 太短
+✓ 单次执行：用 sync.Once 保证昂贵的初始化只执行一次（含错误处理）。要求有单元测试思… 5162 字符
+✗ 重试 1: ValueError 太短
+✗ 重试 1: ValueError 太短
+✓ 时间处理：解析多种时区的时间字符串，统一转成 UTC 并计算两个时间差的分钟数。要求不用第三… 602 字符
+✗ 重试 3: ValueError 太短
+✓ 并发限流：用带缓冲 channel 实现一个并发上限为 5 的工作池，处理 20 个任务。要… 3608 字符
+✓ 文件读写：按行读取一个大文件并统计词频，正确处理 bufio.Scanner 的错误。要求并… 3384 字符
+✗ 重试 2: ValueError 太短
+✓ 基准测试：给一个字符串拼接函数写 Benchmark，并对比 strings.Builder… 2417 字符
+✓ 时间处理：解析多种时区的时间字符串，统一转成 UTC 并计算两个时间差的分钟数。要求处理错误… 619 字符
+✗ 重试 1: ValueError 太短
+✓ 单次执行：用 sync.Once 保证昂贵的初始化只执行一次（含错误处理）。要求写清楚边界情… 1480 字符
+✓ 并发基础：起 3 个 goroutine 分别算子任务，用 WaitGroup 汇总结果并返… 1502 字符
+✗ 重试 3: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 1: ValueError 太短
+✓ 接口与多态：定义 Shape 接口，实现 Circle/Rectangle，并按面积排序输出… 628 字符
+✓ 并发限流：用带缓冲 channel 实现一个并发上限为 5 的工作池，处理 20 个任务。要… 4421 字符
+✓ 超时控制：用 context.WithTimeout 给一次 HTTP 请求加 2 秒超时，… 2588 字符
+✗ 重试 3: ValueError 太短
+✓ channel 关闭：安全地关闭 channel：多个生产者 + 一个消费者，用 WaitG… 3366 字符
+✓ 接口与多态：定义 Shape 接口，实现 Circle/Rectangle，并按面积排序输出… 2642 字符
+✗ 重试 2: ValueError 太短
+✓ 管道模式：实现 3 级 pipeline（生成数字 → 平方 → 过滤偶数），全部用 cha… 2136 字符
+✗ 重试 1: ValueError 太短
+✓ 时间处理：解析多种时区的时间字符串，统一转成 UTC 并计算两个时间差的分钟数。要求处理错误… 2710 字符
+✓ 超时控制：用 context.WithTimeout 给一次 HTTP 请求加 2 秒超时，… 1849 字符
+✗ 重试 3: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 2: ValueError 太短
+✓ 信号处理：监听 SIGINT/SIGTERM，收到后完成收尾工作再退出，第二次信号强制退出。… 562 字符
+✗ 重试 1: ValueError 太短
+✓ 信号处理：监听 SIGINT/SIGTERM，收到后完成收尾工作再退出，第二次信号强制退出。… 700 字符
+✓ 重试退避：实现带指数退避与 jitter 的重试函数，最多重试 4 次。要求处理错误。… 3102 字符
+✓ 原子操作：用 sync/atomic 实现一个无锁计数器，并在高并发下打印最终值。要求不用第… 1562 字符
+✗ 重试 2: ValueError 太短
+✓ select 多路：用 select 同时监听两个 channel 与 ctx.Done()… 2097 字符
+✓ 重试退避：实现带指数退避与 jitter 的重试函数，最多重试 4 次。要求写清楚边界情况。… 5001 字符
+✓ map 排序：对 map 按 value 降序排序并稳定输出（相同 value 按 key … 1814 字符
+✓ channel 关闭：安全地关闭 channel：多个生产者 + 一个消费者，用 WaitG… 2115 字符
+✓ 时间处理：解析多种时区的时间字符串，统一转成 UTC 并计算两个时间差的分钟数。要求处理错误… 2830 字符
+✓ 切片技巧：实现去重、分块、原地反转，注意不共享底层数组的陷阱。要求处理错误。… 3711 字符
+✗ 重试 1: ValueError 太短
+✓ 生产者消费者：用无缓冲 channel 实现严格交替打印（生产者一次、消费者一次）。要求不用… 795 字符
+✗ 重试 3: ValueError 太短
+✓ channel 关闭：安全地关闭 channel：多个生产者 + 一个消费者，用 WaitG… 2566 字符
+✓ channel 关闭：安全地关闭 channel：多个生产者 + 一个消费者，用 WaitG… 3231 字符
+✓ 生产者消费者：用无缓冲 channel 实现严格交替打印（生产者一次、消费者一次）。要求有单… 237 字符
+✓ 单次执行：用 sync.Once 保证昂贵的初始化只执行一次（含错误处理）。要求处理错误。… 2609 字符
+✓ 信号处理：监听 SIGINT/SIGTERM，收到后完成收尾工作再退出，第二次信号强制退出。… 2600 字符
+✓ 生产者消费者：用无缓冲 channel 实现严格交替打印（生产者一次、消费者一次）。要求不用… 692 字符
+✓ 原子操作：用 sync/atomic 实现一个无锁计数器，并在高并发下打印最终值。要求并发安… 1612 字符
+✗ 重试 1: ValueError 太短
+✓ 重试退避：实现带指数退避与 jitter 的重试函数，最多重试 4 次。要求处理错误。… 3320 字符
+✓ map 排序：对 map 按 value 降序排序并稳定输出（相同 value 按 key … 2413 字符
+✓ JSON 编解码：定义结构体并实现自定义 UnmarshalJSON，兼容时间字符串与时间戳… 2286 字符
+✓ JSON 编解码：定义结构体并实现自定义 UnmarshalJSON，兼容时间字符串与时间戳… 969 字符
+✓ 取消传播：父 context 取消时，子 goroutine 立即退出并释放资源（含 def… 1180 字符
+✗ 重试 1: ValueError 太短
+✓ 读写锁：用 sync.RWMutex 实现读多写少的缓存，读不阻塞读。要求有单元测试思路。… 2087 字符
+✓ 切片技巧：实现去重、分块、原地反转，注意不共享底层数组的陷阱。要求不用第三方库。… 3043 字符
+✓ 信号处理：监听 SIGINT/SIGTERM，收到后完成收尾工作再退出，第二次信号强制退出。… 2609 字符
+✓ 扇入扇出：实现 fan-out/fan-in：一个输入 channel 分发给 N 个 wo… 2881 字符
+✗ 重试 2: ValueError 太短
+✓ JSON 编解码：定义结构体并实现自定义 UnmarshalJSON，兼容时间字符串与时间戳… 295 字符
+✓ JSON 编解码：定义结构体并实现自定义 UnmarshalJSON，兼容时间字符串与时间戳… 387 字符
+✗ 重试 1: ValueError 太短
+✓ 令牌桶：用 time.Ticker 实现一个令牌桶限流器，提供 Allow() 方法。要求有… 2720 字符
+✓ 切片技巧：实现去重、分块、原地反转，注意不共享底层数组的陷阱。要求有单元测试思路。… 539 字符
+✓ map 排序：对 map 按 value 降序排序并稳定输出（相同 value 按 key … 2398 字符
+✗ 重试 2: ValueError 太短
+✓ 中间件：写一个 http.Handler 中间件：记录耗时并注入 request id 到 … 3295 字符
+✓ select 多路：用 select 同时监听两个 channel 与 ctx.Done()… 2232 字符
+✓ 切片技巧：实现去重、分块、原地反转，注意不共享底层数组的陷阱。要求处理错误。… 3716 字符
+✗ 重试 1: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 3: ValueError 太短
+✓ 重试退避：实现带指数退避与 jitter 的重试函数，最多重试 4 次。要求写清楚边界情况。… 2440 字符
+✓ 信号处理：监听 SIGINT/SIGTERM，收到后完成收尾工作再退出，第二次信号强制退出。… 2299 字符
+✓ 原子操作：用 sync/atomic 实现一个无锁计数器，并在高并发下打印最终值。要求有单元… 4800 字符
+✗ 重试 2: ValueError 太短
+✓ 管道模式：实现 3 级 pipeline（生成数字 → 平方 → 过滤偶数），全部用 cha… 1708 字符
+✓ 互斥锁：用 sync.Mutex 保护一个 map 的并发读写，并提供 Get/Set 方法… 2393 字符
+✓ 重试退避：实现带指数退避与 jitter 的重试函数，最多重试 4 次。要求并发安全。… 3469 字符
+✓ errgroup：用 errgroup 并发跑 3 个任务，任一失败即取消其余任务并返回第一… 1761 字符
+✓ 超时控制：用 context.WithTimeout 给一次 HTTP 请求加 2 秒超时，… 2452 字符
+✓ errgroup：用 errgroup 并发跑 3 个任务，任一失败即取消其余任务并返回第一… 393 字符
+✓ 超时控制：用 context.WithTimeout 给一次 HTTP 请求加 2 秒超时，… 2301 字符
+✓ 错误包装：用 errors.Is/As 与 %w 包装错误，并在上层分类处理。要求有单元测试… 807 字符
+✗ 重试 3: ValueError 太短
+✓ JSON 编解码：定义结构体并实现自定义 UnmarshalJSON，兼容时间字符串与时间戳… 3442 字符
+✓ 管道模式：实现 3 级 pipeline（生成数字 → 平方 → 过滤偶数），全部用 cha… 2758 字符
+✗ 重试 1: ValueError 太短
+✓ 泛型：用泛型写一个 Map/Filter 工具函数，支持任意类型切片。要求处理错误。… 2274 字符
+✓ HTTP 服务：用 net/http 起一个带优雅关闭（signal + Shutdown）… 2844 字符
+✓ 重试退避：实现带指数退避与 jitter 的重试函数，最多重试 4 次。要求并发安全。… 3497 字符
+✓ 文件读写：按行读取一个大文件并统计词频，正确处理 bufio.Scanner 的错误。要求处… 2715 字符
+✓ map 排序：对 map 按 value 降序排序并稳定输出（相同 value 按 key … 2526 字符
+✗ 重试 2: ValueError 太短
+✓ 泛型：用泛型写一个 Map/Filter 工具函数，支持任意类型切片。要求处理错误。… 2141 字符
+✓ 令牌桶：用 time.Ticker 实现一个令牌桶限流器，提供 Allow() 方法。要求处… 3206 字符
+✗ 重试 1: ValueError 太短
+✓ 取消传播：父 context 取消时，子 goroutine 立即退出并释放资源（含 def… 2658 字符
+✓ 互斥锁：用 sync.Mutex 保护一个 map 的并发读写，并提供 Get/Set 方法… 4037 字符
+✓ LRU 缓存：用 container/list + map 实现线程安全的 LRU 缓存，含… 3496 字符
+✗ 重试 3: ValueError 太短
+✓ 取消传播：父 context 取消时，子 goroutine 立即退出并释放资源（含 def… 2851 字符
+✗ 重试 2: ValueError 太短
+✓ HTTP 服务：用 net/http 起一个带优雅关闭（signal + Shutdown）… 6411 字符
+✓ map 排序：对 map 按 value 降序排序并稳定输出（相同 value 按 key … 2684 字符
+✓ 泛型：用泛型写一个 Map/Filter 工具函数，支持任意类型切片。要求不用第三方库。… 2350 字符
+✓ 读写锁：用 sync.RWMutex 实现读多写少的缓存，读不阻塞读。要求处理错误。… 4574 字符
+✓ 文件读写：按行读取一个大文件并统计词频，正确处理 bufio.Scanner 的错误。要求并… 4013 字符
+✓ errgroup：用 errgroup 并发跑 3 个任务，任一失败即取消其余任务并返回第一… 1261 字符
+✓ 超时控制：用 context.WithTimeout 给一次 HTTP 请求加 2 秒超时，… 425 字符
+✓ 文件读写：按行读取一个大文件并统计词频，正确处理 bufio.Scanner 的错误。要求写… 1708 字符
+✓ 令牌桶：用 time.Ticker 实现一个令牌桶限流器，提供 Allow() 方法。要求写… 2704 字符
+✓ 切片技巧：实现去重、分块、原地反转，注意不共享底层数组的陷阱。要求处理错误。… 3058 字符
+✓ 切片技巧：实现去重、分块、原地反转，注意不共享底层数组的陷阱。要求写清楚边界情况。… 3796 字符
+✓ JSON 编解码：定义结构体并实现自定义 UnmarshalJSON，兼容时间字符串与时间戳… 2998 字符
+✗ 重试 1: ValueError 太短
+✓ 原子操作：用 sync/atomic 实现一个无锁计数器，并在高并发下打印最终值。要求处理错… 1886 字符
+✓ 重试退避：实现带指数退避与 jitter 的重试函数，最多重试 4 次。要求处理错误。… 3472 字符
+✓ 超时控制：用 context.WithTimeout 给一次 HTTP 请求加 2 秒超时，… 3560 字符
+✓ channel 关闭：安全地关闭 channel：多个生产者 + 一个消费者，用 WaitG… 1738 字符
+✗ 重试 1: ValueError 太短
+✗ 重试 2: ValueError 太短
+✓ channel 关闭：安全地关闭 channel：多个生产者 + 一个消费者，用 WaitG… 2284 字符
+✗ 重试 1: ValueError 太短
+✓ 切片技巧：实现去重、分块、原地反转，注意不共享底层数组的陷阱。要求有单元测试思路。… 1786 字符
+✗ 重试 2: ValueError 太短
+✗ 重试 3: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 3: ValueError 太短
+✓ 中间件：写一个 http.Handler 中间件：记录耗时并注入 request id 到 … 1778 字符
+✓ 读写锁：用 sync.RWMutex 实现读多写少的缓存，读不阻塞读。要求写清楚边界情况。… 1309 字符
+✗ 重试 3: ValueError 太短
+✓ 并发限流：用带缓冲 channel 实现一个并发上限为 5 的工作池，处理 20 个任务。要… 1908 字符
+✓ 原子操作：用 sync/atomic 实现一个无锁计数器，并在高并发下打印最终值。要求写清楚… 2784 字符
+✗ 重试 1: ValueError 太短
+✓ HTTP 服务：用 net/http 起一个带优雅关闭（signal + Shutdown）… 5116 字符
+✓ channel 关闭：安全地关闭 channel：多个生产者 + 一个消费者，用 WaitG… 2434 字符
+✗ 重试 1: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 2: ValueError 太短
+✓ 重试退避：实现带指数退避与 jitter 的重试函数，最多重试 4 次。要求有单元测试思路。… 4259 字符
+✗ 重试 2: ValueError 太短
+✓ 原子操作：用 sync/atomic 实现一个无锁计数器，并在高并发下打印最终值。要求并发安… 1800 字符
+✓ 重试退避：实现带指数退避与 jitter 的重试函数，最多重试 4 次。要求有单元测试思路。… 949 字符
+✗ 重试 3: ValueError 太短
+✓ 取消传播：父 context 取消时，子 goroutine 立即退出并释放资源（含 def… 2893 字符
+✓ 生产者消费者：用无缓冲 channel 实现严格交替打印（生产者一次、消费者一次）。要求并发… 727 字符
+✗ 重试 1: ValueError 太短
+✗ 重试 3: ValueError 太短
+✓ LRU 缓存：用 container/list + map 实现线程安全的 LRU 缓存，含… 3141 字符
+✓ select 多路：用 select 同时监听两个 channel 与 ctx.Done()… 1666 字符
+✓ 泛型：用泛型写一个 Map/Filter 工具函数，支持任意类型切片。要求有单元测试思路。… 3313 字符
+✓ errgroup：用 errgroup 并发跑 3 个任务，任一失败即取消其余任务并返回第一… 1593 字符
+✓ 文件读写：按行读取一个大文件并统计词频，正确处理 bufio.Scanner 的错误。… 2020 字符
+✓ 互斥锁：用 sync.Mutex 保护一个 map 的并发读写，并提供 Get/Set 方法… 4509 字符
+✗ 重试 1: ValueError 太短
+✓ channel 关闭：安全地关闭 channel：多个生产者 + 一个消费者，用 WaitG… 1387 字符
+✓ 泛型：用泛型写一个 Map/Filter 工具函数，支持任意类型切片。要求并发安全。… 2689 字符
+✓ 令牌桶：用 time.Ticker 实现一个令牌桶限流器，提供 Allow() 方法。要求处… 3282 字符
+✓ 管道模式：实现 3 级 pipeline（生成数字 → 平方 → 过滤偶数），全部用 cha… 1516 字符
+✓ 并发限流：用带缓冲 channel 实现一个并发上限为 5 的工作池，处理 20 个任务。要… 1611 字符
+✓ channel 关闭：安全地关闭 channel：多个生产者 + 一个消费者，用 WaitG… 1220 字符
+✓ JSON 编解码：定义结构体并实现自定义 UnmarshalJSON，兼容时间字符串与时间戳… 3442 字符
+✗ 重试 2: ValueError 太短
+✓ LRU 缓存：用 container/list + map 实现线程安全的 LRU 缓存，含… 2410 字符
+✓ LRU 缓存：用 container/list + map 实现线程安全的 LRU 缓存，含… 3433 字符
+✗ 重试 1: ValueError 太短
+✓ 并发限流：用带缓冲 channel 实现一个并发上限为 5 的工作池，处理 20 个任务。要… 3251 字符
+✗ 重试 3: ValueError 太短
+✓ 超时控制：用 context.WithTimeout 给一次 HTTP 请求加 2 秒超时，… 1548 字符
+✓ 单次执行：用 sync.Once 保证昂贵的初始化只执行一次（含错误处理）。要求处理错误。… 296 字符
+✓ 管道模式：实现 3 级 pipeline（生成数字 → 平方 → 过滤偶数），全部用 cha… 1342 字符
+✗ 重试 2: ValueError 太短
+✓ errgroup：用 errgroup 并发跑 3 个任务，任一失败即取消其余任务并返回第一… 1363 字符
+✗ 重试 1: ValueError 太短
+✓ 取消传播：父 context 取消时，子 goroutine 立即退出并释放资源（含 def… 3507 字符
+✓ 并发基础：起 3 个 goroutine 分别算子任务，用 WaitGroup 汇总结果并返… 591 字符
+✗ 重试 1: ValueError 太短
+✓ 中间件：写一个 http.Handler 中间件：记录耗时并注入 request id 到 … 5054 字符
+✗ 重试 1: ValueError 太短
+✗ 重试 1: ValueError 太短
+✓ 基准测试：给一个字符串拼接函数写 Benchmark，并对比 strings.Builder… 1387 字符
+✓ map 排序：对 map 按 value 降序排序并稳定输出（相同 value 按 key … 2106 字符
+✗ 重试 2: ValueError 太短
+✓ 信号处理：监听 SIGINT/SIGTERM，收到后完成收尾工作再退出，第二次信号强制退出。… 1289 字符
+✓ 文件读写：按行读取一个大文件并统计词频，正确处理 bufio.Scanner 的错误。要求并… 3775 字符
+✓ 对象池：用 sync.Pool 复用 []byte 缓冲，减少 GC 压力。要求写清楚边界情… 2155 字符
+✓ 错误包装：用 errors.Is/As 与 %w 包装错误，并在上层分类处理。要求不用第三方… 3366 字符
+✓ HTTP 服务：用 net/http 起一个带优雅关闭（signal + Shutdown）… 4157 字符
+✓ 时间处理：解析多种时区的时间字符串，统一转成 UTC 并计算两个时间差的分钟数。要求并发安全… 221 字符
+✗ 重试 1: ValueError 太短
+✓ 扇入扇出：实现 fan-out/fan-in：一个输入 channel 分发给 N 个 wo… 2305 字符
+✓ HTTP 服务：用 net/http 起一个带优雅关闭（signal + Shutdown）… 5540 字符
+✓ map 排序：对 map 按 value 降序排序并稳定输出（相同 value 按 key … 1471 字符
+✓ 管道模式：实现 3 级 pipeline（生成数字 → 平方 → 过滤偶数），全部用 cha… 2229 字符
+✓ 泛型：用泛型写一个 Map/Filter 工具函数，支持任意类型切片。要求处理错误。… 2223 字符
+✓ errgroup：用 errgroup 并发跑 3 个任务，任一失败即取消其余任务并返回第一… 2141 字符
+✗ 重试 2: ValueError 太短
+✓ 超时控制：用 context.WithTimeout 给一次 HTTP 请求加 2 秒超时，… 2732 字符
+✗ 重试 1: ValueError 太短
+✓ 切片技巧：实现去重、分块、原地反转，注意不共享底层数组的陷阱。要求并发安全。… 3808 字符
+✓ LRU 缓存：用 container/list + map 实现线程安全的 LRU 缓存，含… 4108 字符
+✓ 管道模式：实现 3 级 pipeline（生成数字 → 平方 → 过滤偶数），全部用 cha… 1226 字符
+✗ 重试 2: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 3: ValueError 太短
+✓ LRU 缓存：用 container/list + map 实现线程安全的 LRU 缓存，含… 4397 字符
+✓ channel 关闭：安全地关闭 channel：多个生产者 + 一个消费者，用 WaitG… 1071 字符
+✓ 互斥锁：用 sync.Mutex 保护一个 map 的并发读写，并提供 Get/Set 方法… 1819 字符
+✗ 重试 2: ValueError 太短
+✗ 重试 3: ValueError 太短
+✓ 单次执行：用 sync.Once 保证昂贵的初始化只执行一次（含错误处理）。要求并发安全。… 1668 字符
+✓ 单次执行：用 sync.Once 保证昂贵的初始化只执行一次（含错误处理）。要求不用第三方库… 2598 字符
+✓ 泛型：用泛型写一个 Map/Filter 工具函数，支持任意类型切片。要求不用第三方库。… 2485 字符
+✓ HTTP 服务：用 net/http 起一个带优雅关闭（signal + Shutdown）… 5537 字符
+✓ 中间件：写一个 http.Handler 中间件：记录耗时并注入 request id 到 … 473 字符
+✓ errgroup：用 errgroup 并发跑 3 个任务，任一失败即取消其余任务并返回第一… 1917 字符
+✗ 重试 1: ValueError 太短
+✓ 时间处理：解析多种时区的时间字符串，统一转成 UTC 并计算两个时间差的分钟数。… 2149 字符
+✓ 单次执行：用 sync.Once 保证昂贵的初始化只执行一次（含错误处理）。要求有单元测试思… 227 字符
+✓ 文件读写：按行读取一个大文件并统计词频，正确处理 bufio.Scanner 的错误。要求写… 3644 字符
+✓ 接口与多态：定义 Shape 接口，实现 Circle/Rectangle，并按面积排序输出… 2878 字符
+✓ 读写锁：用 sync.RWMutex 实现读多写少的缓存，读不阻塞读。要求不用第三方库。… 351 字符
+✓ HTTP 服务：用 net/http 起一个带优雅关闭（signal + Shutdown）… 4923 字符
+✗ 重试 2: ValueError 太短
+✓ 并发基础：起 3 个 goroutine 分别算子任务，用 WaitGroup 汇总结果并返… 1376 字符
+✓ errgroup：用 errgroup 并发跑 3 个任务，任一失败即取消其余任务并返回第一… 2372 字符
+✓ 超时控制：用 context.WithTimeout 给一次 HTTP 请求加 2 秒超时，… 2591 字符
+✓ LRU 缓存：用 container/list + map 实现线程安全的 LRU 缓存，含… 3962 字符
+✓ 泛型：用泛型写一个 Map/Filter 工具函数，支持任意类型切片。要求并发安全。… 2139 字符
+✓ 中间件：写一个 http.Handler 中间件：记录耗时并注入 request id 到 … 1948 字符
+✓ 信号处理：监听 SIGINT/SIGTERM，收到后完成收尾工作再退出，第二次信号强制退出。… 2582 字符
+✓ 互斥锁：用 sync.Mutex 保护一个 map 的并发读写，并提供 Get/Set 方法… 1837 字符
+✗ 重试 3: ValueError 太短
+✓ 超时控制：用 context.WithTimeout 给一次 HTTP 请求加 2 秒超时，… 3203 字符
+✓ 取消传播：父 context 取消时，子 goroutine 立即退出并释放资源（含 def… 2753 字符
+✗ 重试 1: ValueError 太短
+✓ 文件读写：按行读取一个大文件并统计词频，正确处理 bufio.Scanner 的错误。要求不… 2636 字符
+✗ 重试 1: ValueError 太短
+✓ 生产者消费者：用无缓冲 channel 实现严格交替打印（生产者一次、消费者一次）。要求处理… 2333 字符
+✗ 重试 1: ValueError 太短
+✗ 重试 2: ValueError 太短
+✓ HTTP 服务：用 net/http 起一个带优雅关闭（signal + Shutdown）… 1012 字符
+✓ 对象池：用 sync.Pool 复用 []byte 缓冲，减少 GC 压力。要求并发安全。… 2253 字符
+✓ 扇入扇出：实现 fan-out/fan-in：一个输入 channel 分发给 N 个 wo… 4768 字符
+✓ JSON 编解码：定义结构体并实现自定义 UnmarshalJSON，兼容时间字符串与时间戳… 3047 字符
+✓ 令牌桶：用 time.Ticker 实现一个令牌桶限流器，提供 Allow() 方法。要求处… 3110 字符
+✗ 重试 3: ValueError 太短
+✓ 接口与多态：定义 Shape 接口，实现 Circle/Rectangle，并按面积排序输出… 1019 字符
+✗ 重试 1: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 1: ValueError 太短
+✓ JSON 编解码：定义结构体并实现自定义 UnmarshalJSON，兼容时间字符串与时间戳… 1561 字符
+✗ 重试 2: ValueError 太短
+✓ 对象池：用 sync.Pool 复用 []byte 缓冲，减少 GC 压力。要求并发安全。… 2067 字符
+✓ HTTP 服务：用 net/http 起一个带优雅关闭（signal + Shutdown）… 2940 字符
+✓ 原子操作：用 sync/atomic 实现一个无锁计数器，并在高并发下打印最终值。要求并发安… 1313 字符
+✓ 文件读写：按行读取一个大文件并统计词频，正确处理 bufio.Scanner 的错误。… 2144 字符
+✓ 单次执行：用 sync.Once 保证昂贵的初始化只执行一次（含错误处理）。要求并发安全。… 1999 字符
+✗ 重试 1: ValueError 太短
+✓ 中间件：写一个 http.Handler 中间件：记录耗时并注入 request id 到 … 3272 字符
+✓ 对象池：用 sync.Pool 复用 []byte 缓冲，减少 GC 压力。要求写清楚边界情… 3101 字符
+✗ 重试 1: ValueError 太短
+✗ 重试 1: ValueError 太短
+✓ 读写锁：用 sync.RWMutex 实现读多写少的缓存，读不阻塞读。要求有单元测试思路。… 4814 字符
+✓ 读写锁：用 sync.RWMutex 实现读多写少的缓存，读不阻塞读。要求写清楚边界情况。… 3297 字符
+✓ 读写锁：用 sync.RWMutex 实现读多写少的缓存，读不阻塞读。要求不用第三方库。… 3093 字符
+✓ HTTP 服务：用 net/http 起一个带优雅关闭（signal + Shutdown）… 6379 字符
+✗ 重试 2: ValueError 太短
+✓ 文件读写：按行读取一个大文件并统计词频，正确处理 bufio.Scanner 的错误。要求处… 2827 字符
+✓ 超时控制：用 context.WithTimeout 给一次 HTTP 请求加 2 秒超时，… 4528 字符
+✓ LRU 缓存：用 container/list + map 实现线程安全的 LRU 缓存，含… 4350 字符
+✓ 管道模式：实现 3 级 pipeline（生成数字 → 平方 → 过滤偶数），全部用 cha… 2711 字符
+✓ HTTP 服务：用 net/http 起一个带优雅关闭（signal + Shutdown）… 1394 字符
+✗ 重试 3: ValueError 太短
+✗ 重试 1: ValueError 太短
+✓ 中间件：写一个 http.Handler 中间件：记录耗时并注入 request id 到 … 1227 字符
+✓ 生产者消费者：用无缓冲 channel 实现严格交替打印（生产者一次、消费者一次）。要求处理… 2338 字符
+✓ 文件读写：按行读取一个大文件并统计词频，正确处理 bufio.Scanner 的错误。要求不… 2499 字符
+✓ 信号处理：监听 SIGINT/SIGTERM，收到后完成收尾工作再退出，第二次信号强制退出。… 3381 字符
+✗ 重试 1: ValueError 太短
+✓ 管道模式：实现 3 级 pipeline（生成数字 → 平方 → 过滤偶数），全部用 cha… 369 字符
+✓ 生产者消费者：用无缓冲 channel 实现严格交替打印（生产者一次、消费者一次）。要求写清… 1466 字符
+✓ JSON 编解码：定义结构体并实现自定义 UnmarshalJSON，兼容时间字符串与时间戳… 3537 字符
+✓ 管道模式：实现 3 级 pipeline（生成数字 → 平方 → 过滤偶数），全部用 cha… 3625 字符
+✗ 重试 2: ValueError 太短
+✓ HTTP 服务：用 net/http 起一个带优雅关闭（signal + Shutdown）… 2411 字符
+✓ 并发基础：起 3 个 goroutine 分别算子任务，用 WaitGroup 汇总结果并返… 2467 字符
+✓ channel 关闭：安全地关闭 channel：多个生产者 + 一个消费者，用 WaitG… 879 字符
+✓ LRU 缓存：用 container/list + map 实现线程安全的 LRU 缓存，含… 3415 字符
+✓ 并发基础：起 3 个 goroutine 分别算子任务，用 WaitGroup 汇总结果并返… 875 字符
+✓ 并发限流：用带缓冲 channel 实现一个并发上限为 5 的工作池，处理 20 个任务。要… 1919 字符
+✓ 中间件：写一个 http.Handler 中间件：记录耗时并注入 request id 到 … 3636 字符
+✓ map 排序：对 map 按 value 降序排序并稳定输出（相同 value 按 key … 1092 字符
+✗ 重试 3: ValueError 太短
+✓ 错误包装：用 errors.Is/As 与 %w 包装错误，并在上层分类处理。要求处理错误。… 3722 字符
+✓ select 多路：用 select 同时监听两个 channel 与 ctx.Done()… 1723 字符
+✓ 并发限流：用带缓冲 channel 实现一个并发上限为 5 的工作池，处理 20 个任务。要… 1507 字符
+✓ 接口与多态：定义 Shape 接口，实现 Circle/Rectangle，并按面积排序输出… 2908 字符
+✗ 重试 1: ValueError 太短
+✓ 生产者消费者：用无缓冲 channel 实现严格交替打印（生产者一次、消费者一次）。要求处理… 234 字符
+✓ 错误包装：用 errors.Is/As 与 %w 包装错误，并在上层分类处理。要求并发安全。… 3605 字符
+✓ 接口与多态：定义 Shape 接口，实现 Circle/Rectangle，并按面积排序输出… 2504 字符
+✓ 中间件：写一个 http.Handler 中间件：记录耗时并注入 request id 到 … 3239 字符
+✓ 中间件：写一个 http.Handler 中间件：记录耗时并注入 request id 到 … 4186 字符
+✓ 切片技巧：实现去重、分块、原地反转，注意不共享底层数组的陷阱。要求并发安全。… 3615 字符
+✗ 重试 1: ValueError 太短
+✓ LRU 缓存：用 container/list + map 实现线程安全的 LRU 缓存，含… 3952 字符
+✗ 重试 1: ValueError 太短
+✗ 重试 1: ValueError 太短
+✓ 令牌桶：用 time.Ticker 实现一个令牌桶限流器，提供 Allow() 方法。要求有… 3952 字符
+✗ 重试 2: ValueError 太短
+✗ 重试 2: ValueError 太短
+✓ 基准测试：给一个字符串拼接函数写 Benchmark，并对比 strings.Builder… 1378 字符
+✓ 单次执行：用 sync.Once 保证昂贵的初始化只执行一次（含错误处理）。要求写清楚边界情… 1245 字符
+✓ 基准测试：给一个字符串拼接函数写 Benchmark，并对比 strings.Builder… 2821 字符
+✓ 单次执行：用 sync.Once 保证昂贵的初始化只执行一次（含错误处理）。要求并发安全。… 1977 字符
+✓ 并发限流：用带缓冲 channel 实现一个并发上限为 5 的工作池，处理 20 个任务。要… 943 字符
+✗ 重试 1: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 3: ValueError 太短
+✓ 接口与多态：定义 Shape 接口，实现 Circle/Rectangle，并按面积排序输出… 3749 字符
+✓ 接口与多态：定义 Shape 接口，实现 Circle/Rectangle，并按面积排序输出… 2035 字符
+✗ 重试 2: ValueError 太短
+✓ 并发基础：起 3 个 goroutine 分别算子任务，用 WaitGroup 汇总结果并返… 1634 字符
+✗ 重试 2: ValueError 太短
+✓ 错误包装：用 errors.Is/As 与 %w 包装错误，并在上层分类处理。要求不用第三方… 1018 字符
+✓ 信号处理：监听 SIGINT/SIGTERM，收到后完成收尾工作再退出，第二次信号强制退出。… 1091 字符
+✓ 互斥锁：用 sync.Mutex 保护一个 map 的并发读写，并提供 Get/Set 方法… 2608 字符
+✓ 时间处理：解析多种时区的时间字符串，统一转成 UTC 并计算两个时间差的分钟数。… 372 字符
+✗ 重试 3: ValueError 太短
+✓ 接口与多态：定义 Shape 接口，实现 Circle/Rectangle，并按面积排序输出… 4040 字符
+✓ 重试退避：实现带指数退避与 jitter 的重试函数，最多重试 4 次。要求不用第三方库。… 3871 字符
+✗ 重试 1: ValueError 太短
+✓ 切片技巧：实现去重、分块、原地反转，注意不共享底层数组的陷阱。要求写清楚边界情况。… 925 字符
+✗ 重试 1: ValueError 太短
+✗ 重试 1: ValueError 太短
+✓ select 多路：用 select 同时监听两个 channel 与 ctx.Done()… 1191 字符
+✓ 生产者消费者：用无缓冲 channel 实现严格交替打印（生产者一次、消费者一次）。要求写清… 1370 字符
+✗ 重试 1: ValueError 太短
+✗ 重试 1: ValueError 太短
+✓ 生产者消费者：用无缓冲 channel 实现严格交替打印（生产者一次、消费者一次）。要求并发… 743 字符
+✓ 错误包装：用 errors.Is/As 与 %w 包装错误，并在上层分类处理。要求处理错误。… 437 字符
+✓ 切片技巧：实现去重、分块、原地反转，注意不共享底层数组的陷阱。要求并发安全。… 3424 字符
+✗ 重试 2: ValueError 太短
+✗ 重试 1: ValueError 太短
+✓ 管道模式：实现 3 级 pipeline（生成数字 → 平方 → 过滤偶数），全部用 cha… 2652 字符
+✓ 原子操作：用 sync/atomic 实现一个无锁计数器，并在高并发下打印最终值。要求处理错… 3163 字符
+✓ 原子操作：用 sync/atomic 实现一个无锁计数器，并在高并发下打印最终值。要求有单元… 3243 字符
+✓ JSON 编解码：定义结构体并实现自定义 UnmarshalJSON，兼容时间字符串与时间戳… 712 字符
+✗ 重试 3: ValueError 太短
+✗ 重试 1: ValueError 太短
+✓ 读写锁：用 sync.RWMutex 实现读多写少的缓存，读不阻塞读。要求处理错误。… 2793 字符
+✓ 取消传播：父 context 取消时，子 goroutine 立即退出并释放资源（含 def… 1603 字符
+✓ select 多路：用 select 同时监听两个 channel 与 ctx.Done()… 1953 字符
+✓ 并发基础：起 3 个 goroutine 分别算子任务，用 WaitGroup 汇总结果并返… 1519 字符
+✗ 重试 2: ValueError 太短
+✓ 基准测试：给一个字符串拼接函数写 Benchmark，并对比 strings.Builder… 4281 字符
+✗ 重试 1: ValueError 太短
+✗ 重试 1: ValueError 太短
+✓ select 多路：用 select 同时监听两个 channel 与 ctx.Done()… 2021 字符
+✓ 取消传播：父 context 取消时，子 goroutine 立即退出并释放资源（含 def… 2491 字符
+✓ 时间处理：解析多种时区的时间字符串，统一转成 UTC 并计算两个时间差的分钟数。要求并发安全… 1943 字符
+✓ 扇入扇出：实现 fan-out/fan-in：一个输入 channel 分发给 N 个 wo… 427 字符
+✓ select 多路：用 select 同时监听两个 channel 与 ctx.Done()… 3244 字符
+✓ 基准测试：给一个字符串拼接函数写 Benchmark，并对比 strings.Builder… 3768 字符
+✓ 单次执行：用 sync.Once 保证昂贵的初始化只执行一次（含错误处理）。要求不用第三方库… 2105 字符
+✗ 重试 1: ValueError 太短
+✓ 接口与多态：定义 Shape 接口，实现 Circle/Rectangle，并按面积排序输出… 1730 字符
+✓ 并发限流：用带缓冲 channel 实现一个并发上限为 5 的工作池，处理 20 个任务。要… 3195 字符
+✗ 重试 1: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 2: ValueError 太短
+✓ 管道模式：实现 3 级 pipeline（生成数字 → 平方 → 过滤偶数），全部用 cha… 2040 字符
+✓ map 排序：对 map 按 value 降序排序并稳定输出（相同 value 按 key … 2700 字符
+✓ 基准测试：给一个字符串拼接函数写 Benchmark，并对比 strings.Builder… 2710 字符
+
+完成：本次 339 个任务 → docs\doc-index\go_teacher_raw.jsonl
+✓ 超时控制：用 context.WithTimeout 给一次 HTTP 请求加 2 秒超时，… 1634 字符
+✗ 重试 1: ValueError 太短
+✓ 中间件：写一个 http.Handler 中间件：记录耗时并注入 request id 到 … 106 字符
+✗ 重试 2: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 3: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 1: ValueError 太短
+✓ 重试退避：实现带指数退避与 jitter 的重试函数，最多重试 4 次。要求处理错误。… 727 字符
+✓ 基准测试：给一个字符串拼接函数写 Benchmark，并对比 strings.Builder… 798 字符
+✗ 重试 3: ValueError 太短
+✗ 重试 2: ValueError 太短
+✓ 管道模式：实现 3 级 pipeline（生成数字 → 平方 → 过滤偶数），全部用 cha… 306 字符
+✗ 重试 1: ValueError 太短
+✓ 互斥锁：用 sync.Mutex 保护一个 map 的并发读写，并提供 Get/Set 方法… 2465 字符
+✗ 重试 1: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 1: ValueError 太短
+✗ 重试 3: ValueError 太短
+✗ 重试 3: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 2: ValueError 太短
+✗ 重试 3: ValueError 太短
+✗ 重试 3: ValueError 太短
+✓ 管道模式：实现 3 级 pipeline（生成数字 → 平方 → 过滤偶数），全部用 cha… 427 字符
+✗ 重试 3: ValueError 太短
+
+完成：本次 375 个任务 → docs\doc-index\go_teacher_raw.jsonl

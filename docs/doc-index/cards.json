@@ -1,0 +1,3506 @@
+{
+ "工程师卡片": {
+  "var": "knowledgeData",
+  "items": [
+   {
+    "title": "LRU 缓存",
+    "points": [
+     "哈希表 + 双向链表。get和put均为O(1)。面试必考，手写实现。"
+    ],
+    "path": "/algorithm/cards[0]"
+   },
+   {
+    "title": "反转链表",
+    "points": [
+     "迭代：prev=null, cur=head。递归：head.next.next=head。"
+    ],
+    "path": "/algorithm/cards[1]"
+   },
+   {
+    "title": "两数之和",
+    "points": [
+     "遍历数组，用哈希表存储已遍历元素，O(n)时间。"
+    ],
+    "path": "/algorithm/cards[2]"
+   },
+   {
+    "title": "最大子数组和",
+    "points": [
+     "Kadane算法：dp[i] = max(nums[i], dp[i-1]+nums[i])。"
+    ],
+    "path": "/algorithm/cards[3]"
+   },
+   {
+    "title": "快速排序",
+    "points": [
+     "分治，选基准，partition递归。平均O(n log n)。"
+    ],
+    "path": "/algorithm/cards[4]"
+   },
+   {
+    "title": "二分查找",
+    "points": [
+     "有序数组中查找目标值，O(log n)。"
+    ],
+    "path": "/algorithm/cards[5]"
+   },
+   {
+    "title": "二叉树遍历",
+    "points": [
+     "前序(根左右)、中序(左根右)、后序(左右根)。"
+    ],
+    "path": "/algorithm/cards[6]"
+   },
+   {
+    "title": "BFS/DFS",
+    "points": [
+     "BFS用队列，DFS用栈(递归)。用于遍历、最短路径等。"
+    ],
+    "path": "/algorithm/cards[7]"
+   },
+   {
+    "title": "动态规划",
+    "points": [
+     "状态定义 + 转移方程 + 边界条件。经典题：背包、LCS、编辑距离。"
+    ],
+    "path": "/algorithm/cards[8]"
+   },
+   {
+    "title": "滑动窗口",
+    "points": [
+     "维护窗口内元素，用于子串/子数组问题。O(n)。"
+    ],
+    "path": "/algorithm/cards[9]"
+   },
+   {
+    "title": "并查集",
+    "points": [
+     "集合合并与查询，用于连通性问题。路径压缩 + 按秩合并。"
+    ],
+    "path": "/algorithm/cards[10]"
+   },
+   {
+    "title": "KMP 字符串匹配",
+    "points": [
+     "构建next数组，线性匹配O(n+m)。"
+    ],
+    "path": "/algorithm/cards[11]"
+   },
+   {
+    "title": "Dijkstra 最短路径",
+    "points": [
+     "优先队列优化，O((V+E)logV)。不能处理负权边。"
+    ],
+    "path": "/algorithm/cards[12]"
+   },
+   {
+    "title": "拓扑排序",
+    "points": [
+     "BFS入度法或DFS。用于有向无环图(DAG)。"
+    ],
+    "path": "/algorithm/cards[13]"
+   },
+   {
+    "title": "背包问题",
+    "points": [
+     "0/1背包：dp[i][w] = max(dp[i-1][w], dp[i-1][w-wt]+val)。"
+    ],
+    "path": "/algorithm/cards[14]"
+   },
+   {
+    "title": "AB实验设计",
+    "points": [
+     "样本量 = (Zα+Zβ)² * σ² / δ²。需考虑α=0.05, β=0.2。"
+    ],
+    "path": "/ds/cards[0]"
+   },
+   {
+    "title": "p-value 与置信区间",
+    "points": [
+     "p值：原假设成立时观察到当前结果的概率。置信区间：有95%概率包含真值。"
+    ],
+    "path": "/ds/cards[1]"
+   },
+   {
+    "title": "XGBoost vs RF",
+    "points": [
+     "XGBoost是梯度提升(串行)，RF是Bagging(并行)。XGBoost更准但易过拟合。"
+    ],
+    "path": "/ds/cards[2]"
+   },
+   {
+    "title": "AUC 含义",
+    "points": [
+     "随机选一个正例和一个负例，模型给正例打分更高的概率。AUC=0.5随机，1完美。"
+    ],
+    "path": "/ds/cards[3]"
+   },
+   {
+    "title": "过拟合解决",
+    "points": [
+     "正则化(L1/L2)、早停、交叉验证、增加数据、Dropout、简化模型。"
+    ],
+    "path": "/ds/cards[4]"
+   },
+   {
+    "title": "SQL 留存率",
+    "points": [
+     "用DATE_SUB和JOIN计算日/周/月留存。"
+    ],
+    "path": "/ds/cards[5]"
+   },
+   {
+    "title": "特征工程",
+    "points": [
+     "缺失值处理、编码、标准化、多项式、交叉特征、分箱、统计特征。"
+    ],
+    "path": "/ds/cards[6]"
+   },
+   {
+    "title": "因果推断",
+    "points": [
+     "RCT、DID、工具变量、断点回归、倾向得分匹配。"
+    ],
+    "path": "/ds/cards[7]"
+   },
+   {
+    "title": "逻辑回归",
+    "points": [
+     "损失函数 = -[y log(p) + (1-y) log(1-p)]，梯度下降优化。"
+    ],
+    "path": "/ds/cards[8]"
+   },
+   {
+    "title": "时间序列预测",
+    "points": [
+     "ARIMA、Prophet、XGBoost、LSTM、SARIMA。"
+    ],
+    "path": "/ds/cards[9]"
+   },
+   {
+    "title": "用户分层 RFM",
+    "points": [
+     "Recency(最近消费)、Frequency(频率)、Monetary(金额)。"
+    ],
+    "path": "/ds/cards[10]"
+   },
+   {
+    "title": "蒙特卡洛模拟",
+    "points": [
+     "通过大量随机采样估计数值结果。用于积分、风险分析、期权定价。"
+    ],
+    "path": "/ds/cards[11]"
+   },
+   {
+    "title": "聚类选K",
+    "points": [
+     "肘部法、轮廓系数、Gap统计量、稳定性分析。"
+    ],
+    "path": "/ds/cards[12]"
+   },
+   {
+    "title": "推荐系统评价",
+    "points": [
+     "离线：Recall@K、NDCG、Hit Rate。在线：CTR、CVR、GMV提升。"
+    ],
+    "path": "/ds/cards[13]"
+   },
+   {
+    "title": "贝叶斯公式",
+    "points": [
+     "P(A|B) = P(B|A)P(A)/P(B)。用于垃圾邮件分类、疾病检测。"
+    ],
+    "path": "/ds/cards[14]"
+   },
+   {
+    "title": "Spring IOC/AOP",
+    "points": [
+     "IOC控制反转，AOP面向切面。核心是Bean容器。"
+    ],
+    "path": "/backend/cards[0]"
+   },
+   {
+    "title": "MySQL 索引",
+    "points": [
+     "B+树，聚簇索引叶子存数据，非聚簇存主键。最左前缀原则。"
+    ],
+    "path": "/backend/cards[1]"
+   },
+   {
+    "title": "Redis 数据结构",
+    "points": [
+     "String、Hash、List、Set、ZSet。单线程+IO多路复用。"
+    ],
+    "path": "/backend/cards[2]"
+   },
+   {
+    "title": "事务 ACID",
+    "points": [
+     "原子性、一致性、隔离性、持久性。隔离级别：RU、RC、RR、Serializable。"
+    ],
+    "path": "/backend/cards[3]"
+   },
+   {
+    "title": "消息队列",
+    "points": [
+     "Kafka高吞吐，RabbitMQ可靠，RocketMQ金融级。用于解耦、削峰。"
+    ],
+    "path": "/backend/cards[4]"
+   },
+   {
+    "title": "分布式事务",
+    "points": [
+     "2PC、TCC、Saga、本地消息表。最终一致性。"
+    ],
+    "path": "/backend/cards[5]"
+   },
+   {
+    "title": "JVM 内存模型",
+    "points": [
+     "堆、栈、方法区、程序计数器、本地方法栈。GC Roots可达性分析。"
+    ],
+    "path": "/backend/cards[6]"
+   },
+   {
+    "title": "线程池参数",
+    "points": [
+     "corePoolSize、maxPoolSize、keepAliveTime、queue、handler。"
+    ],
+    "path": "/backend/cards[7]"
+   },
+   {
+    "title": "CAP 定理",
+    "points": [
+     "一致性、可用性、分区容错三选二。P必须保证，在CA间权衡。"
+    ],
+    "path": "/backend/cards[8]"
+   },
+   {
+    "title": "RESTful API",
+    "points": [
+     "资源导向，用HTTP方法操作。无状态，使用名词。"
+    ],
+    "path": "/backend/cards[9]"
+   },
+   {
+    "title": "微服务",
+    "points": [
+     "独立部署、独立扩展、技术异构。挑战：分布式、运维复杂。"
+    ],
+    "path": "/backend/cards[10]"
+   },
+   {
+    "title": "Nginx 反向代理",
+    "points": [
+     "转发请求、负载均衡、SSL termination、静态资源服务。"
+    ],
+    "path": "/backend/cards[11]"
+   },
+   {
+    "title": "Docker/K8s",
+    "points": [
+     "容器化封装环境，K8s编排管理容器。声明式API。"
+    ],
+    "path": "/backend/cards[12]"
+   },
+   {
+    "title": "一致性哈希",
+    "points": [
+     "哈希环解决动态扩缩容数据迁移。虚拟节点均衡负载。"
+    ],
+    "path": "/backend/cards[13]"
+   },
+   {
+    "title": "缓存穿透/击穿/雪崩",
+    "points": [
+     "穿透：布隆过滤器。击穿：互斥锁。雪崩：随机过期时间。"
+    ],
+    "path": "/backend/cards[14]"
+   },
+   {
+    "title": "React 生命周期",
+    "points": [
+     "挂载：constructor→render→componentDidMount。更新：shouldComponentUpdate→render→componentDidUpdate。"
+    ],
+    "path": "/frontend/cards[0]"
+   },
+   {
+    "title": "Vue 响应式原理",
+    "points": [
+     "Object.defineProperty 或 Proxy 劫持数据，Dep收集依赖，Watcher更新视图。"
+    ],
+    "path": "/frontend/cards[1]"
+   },
+   {
+    "title": "闭包与作用域",
+    "points": [
+     "函数可以访问其外部作用域的变量。用于封装、柯里化、模块化。"
+    ],
+    "path": "/frontend/cards[2]"
+   },
+   {
+    "title": "事件循环",
+    "points": [
+     "宏任务(setTimeout、setInterval)，微任务(Promise.then、MutationObserver)。"
+    ],
+    "path": "/frontend/cards[3]"
+   },
+   {
+    "title": "跨域 CORS",
+    "points": [
+     "浏览器同源策略限制，通过CORS头允许跨域请求。"
+    ],
+    "path": "/frontend/cards[4]"
+   },
+   {
+    "title": "虚拟 DOM",
+    "points": [
+     "用JS对象描述DOM结构，对比差异后批量更新。减少直接操作DOM。"
+    ],
+    "path": "/frontend/cards[5]"
+   },
+   {
+    "title": "Webpack 构建",
+    "points": [
+     "入口→loader转换→plugin扩展→输出。核心是模块打包。"
+    ],
+    "path": "/frontend/cards[6]"
+   },
+   {
+    "title": "浏览器渲染",
+    "points": [
+     "HTML→DOM树，CSS→CSSOM树，合并→渲染树，布局→绘制→合成。"
+    ],
+    "path": "/frontend/cards[7]"
+   },
+   {
+    "title": "HTTP/2 特性",
+    "points": [
+     "多路复用、头部压缩、服务器推送。基于二进制帧。"
+    ],
+    "path": "/frontend/cards[8]"
+   },
+   {
+    "title": "TypeScript 类型",
+    "points": [
+     "接口、泛型、联合类型、交叉类型、类型守卫。"
+    ],
+    "path": "/frontend/cards[9]"
+   },
+   {
+    "title": "防抖与节流",
+    "points": [
+     "防抖：延迟执行，连续触发只执行最后一次。节流：固定频率执行。"
+    ],
+    "path": "/frontend/cards[10]"
+   },
+   {
+    "title": "Flex/Grid 布局",
+    "points": [
+     "Flex一维布局，Grid二维布局。响应式设计基础。"
+    ],
+    "path": "/frontend/cards[11]"
+   },
+   {
+    "title": "SSR 服务端渲染",
+    "points": [
+     "在服务端生成HTML，提升首屏速度和SEO。Next.js/Nuxt.js。"
+    ],
+    "path": "/frontend/cards[12]"
+   },
+   {
+    "title": "WebSocket",
+    "points": [
+     "全双工通信，基于HTTP升级。适合实时应用。"
+    ],
+    "path": "/frontend/cards[13]"
+   },
+   {
+    "title": "性能优化",
+    "points": [
+     "代码分割、懒加载、图片优化、CDN、缓存策略、减少重排。"
+    ],
+    "path": "/frontend/cards[14]"
+   },
+   {
+    "title": "CI/CD 流程",
+    "points": [
+     "持续集成(CI)和持续部署(CD)。Jenkins、GitHub Actions、GitLab CI。"
+    ],
+    "path": "/devops/cards[0]"
+   },
+   {
+    "title": "Kubernetes 架构",
+    "points": [
+     "API Server、etcd、Scheduler、Controller、Kubelet、Proxy。"
+    ],
+    "path": "/devops/cards[1]"
+   },
+   {
+    "title": "监控体系",
+    "points": [
+     "Prometheus采集指标，Grafana可视化。告警用Alertmanager。"
+    ],
+    "path": "/devops/cards[2]"
+   },
+   {
+    "title": "日志系统",
+    "points": [
+     "ELK(Elasticsearch+Logstash+Kibana)或Loki。集中日志管理。"
+    ],
+    "path": "/devops/cards[3]"
+   },
+   {
+    "title": "微服务治理",
+    "points": [
+     "服务注册发现、配置中心、熔断降级、链路追踪。Istio/Consul。"
+    ],
+    "path": "/devops/cards[4]"
+   },
+   {
+    "title": "蓝绿发布",
+    "points": [
+     "两套环境切换，零停机。金丝雀发布逐步放量。"
+    ],
+    "path": "/devops/cards[5]"
+   },
+   {
+    "title": "Terraform IaC",
+    "points": [
+     "基础设施即代码，声明式配置云资源。支持AWS/Azure/GCP。"
+    ],
+    "path": "/devops/cards[6]"
+   },
+   {
+    "title": "Docker 网络",
+    "points": [
+     "bridge、host、overlay、macvlan。容器间通信和外部访问。"
+    ],
+    "path": "/devops/cards[7]"
+   },
+   {
+    "title": "SRE 原则",
+    "points": [
+     "SLI(服务指标)、SLO(目标)、Error Budget(错误预算)。"
+    ],
+    "path": "/devops/cards[8]"
+   },
+   {
+    "title": "数据库备份",
+    "points": [
+     "全量备份+增量备份。Binlog/归档日志。RTO和RPO。"
+    ],
+    "path": "/devops/cards[9]"
+   },
+   {
+    "title": "安全合规",
+    "points": [
+     "最小权限原则、密钥管理、漏洞扫描、合规审计。"
+    ],
+    "path": "/devops/cards[10]"
+   },
+   {
+    "title": "北极星指标",
+    "points": [
+     "唯一关键指标，反映产品核心价值。如DAU、GMV、NPS。"
+    ],
+    "path": "/product/cards[0]"
+   },
+   {
+    "title": "AB实验设计",
+    "points": [
+     "随机分桶，对比实验组和对照组。确定因果效应。"
+    ],
+    "path": "/product/cards[1]"
+   },
+   {
+    "title": "用户留存分析",
+    "points": [
+     "同期群分析(Cohort Analysis)，对比不同批次用户留存曲线。"
+    ],
+    "path": "/product/cards[2]"
+   },
+   {
+    "title": "需求优先级",
+    "points": [
+     "RICE(Reach, Impact, Confidence, Effort)和Kano模型。"
+    ],
+    "path": "/product/cards[3]"
+   },
+   {
+    "title": "用户画像",
+    "points": [
+     "人口属性、行为属性、偏好属性。用于精细化运营。"
+    ],
+    "path": "/product/cards[4]"
+   },
+   {
+    "title": "AARRR 漏斗",
+    "points": [
+     "Acquisition、Activation、Retention、Revenue、Referral。"
+    ],
+    "path": "/product/cards[5]"
+   },
+   {
+    "title": "MVP 最小可行产品",
+    "points": [
+     "用最小成本验证核心假设。快速迭代，快速学习。"
+    ],
+    "path": "/product/cards[6]"
+   },
+   {
+    "title": "用户故事地图",
+    "points": [
+     "从用户视角拆解产品功能，梳理用户旅程。"
+    ],
+    "path": "/product/cards[7]"
+   },
+   {
+    "title": "PMF 产品市场匹配",
+    "points": [
+     "产品满足真实市场需求。衡量：用户留存、NPS、需求强度。"
+    ],
+    "path": "/product/cards[8]"
+   },
+   {
+    "title": "定价策略",
+    "points": [
+     "价值定价、竞争定价、成本加成。价格锚点、阶梯定价。"
+    ],
+    "path": "/product/cards[9]"
+   },
+   {
+    "title": "竞品分析",
+    "points": [
+     "SWOT分析、功能对比、用户评价分析。发现差异化机会。"
+    ],
+    "path": "/product/cards[10]"
+   },
+   {
+    "title": "秒杀系统设计",
+    "points": [
+     "限流、缓存、MQ异步、分库分表。前端按钮防抖。"
+    ],
+    "path": "/system/cards[0]"
+   },
+   {
+    "title": "短链接系统",
+    "points": [
+     "哈希编码生成短码，存储映射关系，重定向。"
+    ],
+    "path": "/system/cards[1]"
+   },
+   {
+    "title": "分布式ID生成",
+    "points": [
+     "雪花算法(Snowflake)：时间戳+机器ID+序列号。"
+    ],
+    "path": "/system/cards[2]"
+   },
+   {
+    "title": "消息推送系统",
+    "points": [
+     "长连接(WebSocket/SSE)，消息队列，离线消息存储。"
+    ],
+    "path": "/system/cards[3]"
+   },
+   {
+    "title": "实时排行榜",
+    "points": [
+     "Redis ZSet，按分数排序。支持多维度排行。"
+    ],
+    "path": "/system/cards[4]"
+   },
+   {
+    "title": "feed流系统",
+    "points": [
+     "推拉结合模式。推模式给活跃用户，拉模式给不活跃用户。"
+    ],
+    "path": "/system/cards[5]"
+   },
+   {
+    "title": "搜索系统",
+    "points": [
+     "倒排索引，分词，相关性排序。Elasticsearch。"
+    ],
+    "path": "/system/cards[6]"
+   },
+   {
+    "title": "日志系统",
+    "points": [
+     "ELK栈：Logstash采集，ES存储，Kibana可视化。"
+    ],
+    "path": "/system/cards[7]"
+   },
+   {
+    "title": "限流算法",
+    "points": [
+     "令牌桶、漏桶、滑动窗口。Redis实现分布式限流。"
+    ],
+    "path": "/system/cards[8]"
+   },
+   {
+    "title": "负载均衡",
+    "points": [
+     "轮询、加权、一致性哈希、最少连接。LVS/Nginx。"
+    ],
+    "path": "/system/cards[9]"
+   }
+  ]
+ },
+ "工科卡片": {
+  "var": "knowledgeData",
+  "items": [
+   {
+    "title": "晶体管工作原理",
+    "points": [
+     "MOSFET由源极、漏极、栅极构成，栅极电压控制沟道导通。"
+    ],
+    "path": "/ee/cards[0]"
+   },
+   {
+    "title": "运算放大器",
+    "points": [
+     "差模放大、共模抑制。开环增益极大，用于放大、滤波、比较。"
+    ],
+    "path": "/ee/cards[1]"
+   },
+   {
+    "title": "滤波器设计",
+    "points": [
+     "低通、高通、带通、带阻。巴特沃斯、切比雪夫、贝塞尔。"
+    ],
+    "path": "/ee/cards[2]"
+   },
+   {
+    "title": "锁相环(PLL)",
+    "points": [
+     "鉴相器(PD)+低通滤波器(LPF)+压控振荡器(VCO)构成反馈环。"
+    ],
+    "path": "/ee/cards[3]"
+   },
+   {
+    "title": "ADC 工作原理",
+    "points": [
+     "逐次逼近型(SAR)、Sigma-Delta、Flash型。分辨率和速度权衡。"
+    ],
+    "path": "/ee/cards[4]"
+   },
+   {
+    "title": "电源拓扑",
+    "points": [
+     "Buck(降压)、Boost(升压)、Buck-Boost(升降压)。开关电源效率高。"
+    ],
+    "path": "/ee/cards[5]"
+   },
+   {
+    "title": "数字逻辑设计",
+    "points": [
+     "组合逻辑(门电路)和时序逻辑(触发器)。状态机设计。"
+    ],
+    "path": "/ee/cards[6]"
+   },
+   {
+    "title": "信号完整性",
+    "points": [
+     "反射、串扰、地弹、EMI。传输线阻抗匹配。"
+    ],
+    "path": "/ee/cards[7]"
+   },
+   {
+    "title": "嵌入式系统",
+    "points": [
+     "ARM Cortex-M、STM32、外设接口(UART/SPI/I2C)、中断系统。"
+    ],
+    "path": "/ee/cards[8]"
+   },
+   {
+    "title": "电磁兼容(EMC)",
+    "points": [
+     "电磁干扰(EMI)和电磁敏感度(EMS)。屏蔽、滤波、接地。"
+    ],
+    "path": "/ee/cards[9]"
+   },
+   {
+    "title": "无线电通信",
+    "points": [
+     "调制(AM/FM/QAM)、发射机/接收机架构。超外差架构。"
+    ],
+    "path": "/ee/cards[10]"
+   },
+   {
+    "title": "功率电子",
+    "points": [
+     "IGBT、MOSFET、SiC、GaN。逆变器、整流器、DCDC。"
+    ],
+    "path": "/ee/cards[11]"
+   },
+   {
+    "title": "传感器原理",
+    "points": [
+     "热电偶(温度)、压阻(压力)、光电(光)、霍尔(磁场)。"
+    ],
+    "path": "/ee/cards[12]"
+   },
+   {
+    "title": "电路分析基础",
+    "points": [
+     "KCL/KVL、戴维南/诺顿等效、叠加定理。一阶/二阶电路。"
+    ],
+    "path": "/ee/cards[13]"
+   },
+   {
+    "title": "硬件调试方法",
+    "points": [
+     "示波器测量、逻辑分析仪、JTAG/SWD调试、电源纹波测试。"
+    ],
+    "path": "/ee/cards[14]"
+   },
+   {
+    "title": "材料力学基础",
+    "points": [
+     "应力(σ=F/A)、应变(ε=ΔL/L)。弹性模量E、屈服强度、抗拉强度。"
+    ],
+    "path": "/mech/cards[0]"
+   },
+   {
+    "title": "机构与自由度",
+    "points": [
+     "自由度 = 3(N-1) - 2J - 3G（平面）。Kutzbach准则。"
+    ],
+    "path": "/mech/cards[1]"
+   },
+   {
+    "title": "齿轮传动",
+    "points": [
+     "模数m、齿数z、压力角α。传动比i = z2/z1。渐开线齿轮。"
+    ],
+    "path": "/mech/cards[2]"
+   },
+   {
+    "title": "轴承选型",
+    "points": [
+     "滚动轴承(球/滚子)和滑动轴承。寿命L10公式。"
+    ],
+    "path": "/mech/cards[3]"
+   },
+   {
+    "title": "公差与配合",
+    "points": [
+     "间隙配合、过盈配合、过渡配合。基孔制和基轴制。"
+    ],
+    "path": "/mech/cards[4]"
+   },
+   {
+    "title": "有限元分析(FEA)",
+    "points": [
+     "将连续体离散为有限单元。求解位移、应力、应变。"
+    ],
+    "path": "/mech/cards[5]"
+   },
+   {
+    "title": "机械振动",
+    "points": [
+     "单自由度系统：mẍ+cẋ+kx=F(t)。固有频率ωn=√(k/m)。"
+    ],
+    "path": "/mech/cards[6]"
+   },
+   {
+    "title": "制造工艺",
+    "points": [
+     "铸造、锻造、焊接、机加工(车铣刨磨)、3D打印。"
+    ],
+    "path": "/mech/cards[7]"
+   },
+   {
+    "title": "热力学基础",
+    "points": [
+     "热力学第一定律(能量守恒)和第二定律(熵增)。卡诺循环。"
+    ],
+    "path": "/mech/cards[8]"
+   },
+   {
+    "title": "流体力学",
+    "points": [
+     "伯努利方程：p + ½ρv² + ρgh = 常数。雷诺数Re=ρvD/μ。"
+    ],
+    "path": "/mech/cards[9]"
+   },
+   {
+    "title": "机械设计流程",
+    "points": [
+     "需求分析→方案设计→详细设计→CAE验证→样机制造→测试。"
+    ],
+    "path": "/mech/cards[10]"
+   },
+   {
+    "title": "传感器与测控",
+    "points": [
+     "应变片、LVDT、编码器、热电偶。数据采集与处理。"
+    ],
+    "path": "/mech/cards[11]"
+   },
+   {
+    "title": "CAD/CAE/CAM",
+    "points": [
+     "SolidWorks/CATIA建模、ANSYS仿真、Mastercam编程。"
+    ],
+    "path": "/mech/cards[12]"
+   },
+   {
+    "title": "可靠性工程",
+    "points": [
+     "浴盆曲线。MTBF(平均故障间隔时间)、失效率λ。"
+    ],
+    "path": "/mech/cards[13]"
+   },
+   {
+    "title": "质量控制",
+    "points": [
+     "SPC(统计过程控制)、控制图、Cp/Cpk能力指数。6σ。"
+    ],
+    "path": "/mech/cards[14]"
+   },
+   {
+    "title": "晶体结构",
+    "points": [
+     "BCC(体心立方)、FCC(面心立方)、HCP(密排六方)。配位数、致密度。"
+    ],
+    "path": "/materials/cards[0]"
+   },
+   {
+    "title": "相图与相变",
+    "points": [
+     "Fe-C相图、共晶、共析、包晶。杠杆定律。"
+    ],
+    "path": "/materials/cards[1]"
+   },
+   {
+    "title": "材料力学性能",
+    "points": [
+     "强度(屈服/抗拉)、塑性(延伸率/断面收缩率)、硬度(HV/HRC)。"
+    ],
+    "path": "/materials/cards[2]"
+   },
+   {
+    "title": "热处理工艺",
+    "points": [
+     "退火、正火、淬火、回火。C曲线(TTT)。"
+    ],
+    "path": "/materials/cards[3]"
+   },
+   {
+    "title": "高分子材料",
+    "points": [
+     "热塑性(PE/PP/PC)和热固性(EP/PF)。玻璃化转变温度Tg。"
+    ],
+    "path": "/materials/cards[4]"
+   },
+   {
+    "title": "陶瓷材料",
+    "points": [
+     "氧化物(Al2O3/ZrO2)、氮化物(Si3N4)、碳化物(SiC)。脆性大。"
+    ],
+    "path": "/materials/cards[5]"
+   },
+   {
+    "title": "复合材料",
+    "points": [
+     "纤维增强(碳纤/玻纤)、颗粒增强。界面结合是关键。"
+    ],
+    "path": "/materials/cards[6]"
+   },
+   {
+    "title": "腐蚀与防护",
+    "points": [
+     "电化学腐蚀、点蚀、晶间腐蚀。阴极保护、涂层防护。"
+    ],
+    "path": "/materials/cards[7]"
+   },
+   {
+    "title": "失效分析",
+    "points": [
+     "疲劳断裂、蠕变、脆性断裂。断口SEM分析。"
+    ],
+    "path": "/materials/cards[8]"
+   },
+   {
+    "title": "纳米材料",
+    "points": [
+     "量子尺寸效应、表面效应。制备方法：溶胶-凝胶、CVD。"
+    ],
+    "path": "/materials/cards[9]"
+   },
+   {
+    "title": "增材制造(3D打印)",
+    "points": [
+     "SLM、SLA、FDM。材料逐层堆积。"
+    ],
+    "path": "/materials/cards[10]"
+   },
+   {
+    "title": "XRD 物相分析",
+    "points": [
+     "布拉格定律：2d sinθ = nλ。物相定性定量分析。"
+    ],
+    "path": "/materials/cards[11]"
+   },
+   {
+    "title": "SEM 与 EDS",
+    "points": [
+     "扫描电镜观察微观形貌。EDS能谱分析元素成分。"
+    ],
+    "path": "/materials/cards[12]"
+   },
+   {
+    "title": "DSC 热分析",
+    "points": [
+     "差示扫描量热法测量热流。Tg、结晶、熔融。"
+    ],
+    "path": "/materials/cards[13]"
+   },
+   {
+    "title": "失效预防",
+    "points": [
+     "FMEA(失效模式分析)、无损检测(UT/RT/MT)。"
+    ],
+    "path": "/materials/cards[14]"
+   },
+   {
+    "title": "化工热力学",
+    "points": [
+     "状态方程(Van der Waals、Peng-Robinson)。逸度、活度。"
+    ],
+    "path": "/chem/cards[0]"
+   },
+   {
+    "title": "化学反应工程",
+    "points": [
+     "釜式反应器(CSTR)、管式反应器(PFR)。转化率、选择性。"
+    ],
+    "path": "/chem/cards[1]"
+   },
+   {
+    "title": "传质与分离",
+    "points": [
+     "蒸馏、吸收、萃取、膜分离。理论塔板数、HETP。"
+    ],
+    "path": "/chem/cards[2]"
+   },
+   {
+    "title": "传热学",
+    "points": [
+     "热传导(傅里叶定律)、对流、辐射。传热系数U。"
+    ],
+    "path": "/chem/cards[3]"
+   },
+   {
+    "title": "流体力学",
+    "points": [
+     "伯努利方程、压头损失、泵选型。管路计算。"
+    ],
+    "path": "/chem/cards[4]"
+   },
+   {
+    "title": "化工安全",
+    "points": [
+     "HAZOP分析、LOPA防护层。防火防爆。"
+    ],
+    "path": "/chem/cards[5]"
+   },
+   {
+    "title": "过程控制",
+    "points": [
+     "PID控制、串级控制。传递函数、稳定性分析。"
+    ],
+    "path": "/chem/cards[6]"
+   },
+   {
+    "title": "绿色化工",
+    "points": [
+     "原子经济性、废物减量、催化技术。生物质转化。"
+    ],
+    "path": "/chem/cards[7]"
+   },
+   {
+    "title": "聚合反应工程",
+    "points": [
+     "自由基聚合、缩聚。反应器选择。分子量控制。"
+    ],
+    "path": "/chem/cards[8]"
+   },
+   {
+    "title": "催化原理",
+    "points": [
+     "催化剂降低活化能。均相催化和多相催化。"
+    ],
+    "path": "/chem/cards[9]"
+   },
+   {
+    "title": "化工计算",
+    "points": [
+     "物料衡算、能量衡算。线性代数、数值方法。"
+    ],
+    "path": "/chem/cards[10]"
+   },
+   {
+    "title": "过程模拟",
+    "points": [
+     "Aspen Plus、HYSYS。化工流程模拟。"
+    ],
+    "path": "/chem/cards[11]"
+   },
+   {
+    "title": "腐蚀与防护",
+    "points": [
+     "电化学腐蚀。牺牲阳极、涂层防护。"
+    ],
+    "path": "/chem/cards[12]"
+   },
+   {
+    "title": "废水处理",
+    "points": [
+     "物理法(沉淀/过滤)、化学法(中和/氧化)、生物法(活性污泥)。"
+    ],
+    "path": "/chem/cards[13]"
+   },
+   {
+    "title": "化工项目管理",
+    "points": [
+     "PERT/CPM网络图。成本估算、风险评估。"
+    ],
+    "path": "/chem/cards[14]"
+   },
+   {
+    "title": "材料力学",
+    "points": [
+     "梁的弯曲、剪切、扭转。应力-应变关系。"
+    ],
+    "path": "/civil/cards[0]"
+   },
+   {
+    "title": "结构力学",
+    "points": [
+     "静定和超静定结构。力法、位移法。刚度矩阵。"
+    ],
+    "path": "/civil/cards[1]"
+   },
+   {
+    "title": "混凝土结构",
+    "points": [
+     "抗压强度、钢筋配置。极限状态设计法。"
+    ],
+    "path": "/civil/cards[2]"
+   },
+   {
+    "title": "钢结构",
+    "points": [
+     "钢材力学性能。连接方式(焊接/螺栓)。稳定设计。"
+    ],
+    "path": "/civil/cards[3]"
+   },
+   {
+    "title": "土力学与基础",
+    "points": [
+     "土的分类、有效应力、固结、抗剪强度。地基承载力。"
+    ],
+    "path": "/civil/cards[4]"
+   },
+   {
+    "title": "地基处理",
+    "points": [
+     "换填法、强夯、CFG桩、排水固结。"
+    ],
+    "path": "/civil/cards[5]"
+   },
+   {
+    "title": "工程地质",
+    "points": [
+     "岩土类型、地质构造、地下水。边坡稳定性分析。"
+    ],
+    "path": "/civil/cards[6]"
+   },
+   {
+    "title": "施工技术",
+    "points": [
+     "土方工程、混凝土施工、钢结构安装。施工组织。"
+    ],
+    "path": "/civil/cards[7]"
+   },
+   {
+    "title": "建筑材料",
+    "points": [
+     "水泥、混凝土、钢筋、砌体。材料性能与试验。"
+    ],
+    "path": "/civil/cards[8]"
+   },
+   {
+    "title": "工程测量",
+    "points": [
+     "水准测量、角度测量、距离测量。全站仪/GPS。"
+    ],
+    "path": "/civil/cards[9]"
+   },
+   {
+    "title": "结构动力学",
+    "points": [
+     "单自由度体系振动。地震反应分析。"
+    ],
+    "path": "/civil/cards[10]"
+   },
+   {
+    "title": "桥梁工程",
+    "points": [
+     "梁桥、拱桥、斜拉桥、悬索桥。桥墩和基础。"
+    ],
+    "path": "/civil/cards[11]"
+   },
+   {
+    "title": "地下工程",
+    "points": [
+     "新奥法(NATM)、盾构法。围岩分类。"
+    ],
+    "path": "/civil/cards[12]"
+   },
+   {
+    "title": "工程经济学",
+    "points": [
+     "净现值(NPV)、内部收益率(IRR)、投资回收期。"
+    ],
+    "path": "/civil/cards[13]"
+   },
+   {
+    "title": "建筑规范",
+    "points": [
+     "建筑抗震设计规范、混凝土规范、地基基础规范。"
+    ],
+    "path": "/civil/cards[14]"
+   },
+   {
+    "title": "水处理工艺",
+    "points": [
+     "混凝沉淀、过滤、消毒、膜处理。"
+    ],
+    "path": "/env/cards[0]"
+   },
+   {
+    "title": "大气污染控制",
+    "points": [
+     "除尘(布袋/电除尘)、脱硫(石灰石)、脱硝(SCR)。"
+    ],
+    "path": "/env/cards[1]"
+   },
+   {
+    "title": "固废处理",
+    "points": [
+     "填埋、焚烧、堆肥、资源回收。"
+    ],
+    "path": "/env/cards[2]"
+   },
+   {
+    "title": "环境监测",
+    "points": [
+     "水质COD/BOD、大气PM2.5/PM10、噪声监测。"
+    ],
+    "path": "/env/cards[3]"
+   },
+   {
+    "title": "环境影响评价",
+    "points": [
+     "环境影响评价流程。报告书编制。公众参与。"
+    ],
+    "path": "/env/cards[4]"
+   },
+   {
+    "title": "土壤修复",
+    "points": [
+     "物理修复(挖掘/气提)、化学修复(氧化/还原)、生物修复。"
+    ],
+    "path": "/env/cards[5]"
+   },
+   {
+    "title": "生态学基础",
+    "points": [
+     "生态系统、生物多样性、生态恢复。"
+    ],
+    "path": "/env/cards[6]"
+   },
+   {
+    "title": "环境法规",
+    "points": [
+     "环境保护法、水污染防治法、大气污染防治法。"
+    ],
+    "path": "/env/cards[7]"
+   },
+   {
+    "title": "碳达峰碳中和",
+    "points": [
+     "碳排放核算、CCUS(碳捕集利用封存)、碳交易。"
+    ],
+    "path": "/env/cards[8]"
+   },
+   {
+    "title": "噪声控制",
+    "points": [
+     "吸声、隔声、消声、减振。"
+    ],
+    "path": "/env/cards[9]"
+   },
+   {
+    "title": "清洁生产",
+    "points": [
+     "源头减量、过程控制、循环利用。"
+    ],
+    "path": "/env/cards[10]"
+   },
+   {
+    "title": "环境流体力学",
+    "points": [
+     "污染物扩散模型。高斯烟羽模型。"
+    ],
+    "path": "/env/cards[11]"
+   },
+   {
+    "title": "环境微生物学",
+    "points": [
+     "废水生物处理微生物。好氧/厌氧菌群。"
+    ],
+    "path": "/env/cards[12]"
+   },
+   {
+    "title": "环境规划",
+    "points": [
+     "环境功能区划、容量总量控制。"
+    ],
+    "path": "/env/cards[13]"
+   },
+   {
+    "title": "环境管理",
+    "points": [
+     "ISO14001环境管理体系。EMS框架。"
+    ],
+    "path": "/env/cards[14]"
+   },
+   {
+    "title": "热力学循环",
+    "points": [
+     "Rankine循环(蒸汽)、Brayton循环(燃气)、联合循环。"
+    ],
+    "path": "/energy/cards[0]"
+   },
+   {
+    "title": "可再生能源",
+    "points": [
+     "光伏、风电、水电、生物质、地热。"
+    ],
+    "path": "/energy/cards[1]"
+   },
+   {
+    "title": "电力系统",
+    "points": [
+     "发电、输电、配电、用电。电力系统稳定性。"
+    ],
+    "path": "/energy/cards[2]"
+   },
+   {
+    "title": "电力电子",
+    "points": [
+     "整流、逆变、斩波。变频调速。"
+    ],
+    "path": "/energy/cards[3]"
+   },
+   {
+    "title": "储能技术",
+    "points": [
+     "抽水蓄能、电池储能(锂电)、压缩空气、飞轮、氢能。"
+    ],
+    "path": "/energy/cards[4]"
+   },
+   {
+    "title": "核能工程",
+    "points": [
+     "核裂变、核聚变。压水堆(PWR)、沸水堆(BWR)。"
+    ],
+    "path": "/energy/cards[5]"
+   },
+   {
+    "title": "能源经济学",
+    "points": [
+     "能源定价、能源规划、能源安全。电力市场。"
+    ],
+    "path": "/energy/cards[6]"
+   },
+   {
+    "title": "照明技术",
+    "points": [
+     "LED、荧光灯、白炽灯。光效、色温、显色指数。"
+    ],
+    "path": "/energy/cards[7]"
+   },
+   {
+    "title": "建筑节能",
+    "points": [
+     "墙体保温、门窗节能、热回收、智能照明。"
+    ],
+    "path": "/energy/cards[8]"
+   },
+   {
+    "title": "智能电网",
+    "points": [
+     "AMI高级计量、分布式能源接入、需求响应。"
+    ],
+    "path": "/energy/cards[9]"
+   },
+   {
+    "title": "能源效率",
+    "points": [
+     "热电联产(CHP)、余热回收、变频控制。"
+    ],
+    "path": "/energy/cards[10]"
+   },
+   {
+    "title": "制氢技术",
+    "points": [
+     "电解水制氢、天然气重整、光解水制氢。"
+    ],
+    "path": "/energy/cards[11]"
+   },
+   {
+    "title": "供热系统",
+    "points": [
+     "集中供热、热泵系统、太阳能供热。"
+    ],
+    "path": "/energy/cards[12]"
+   },
+   {
+    "title": "能源政策",
+    "points": [
+     "能源发展规划、碳排放目标。可再生能源配额。"
+    ],
+    "path": "/energy/cards[13]"
+   },
+   {
+    "title": "电力市场与交易",
+    "points": [
+     "中长期交易、现货交易、辅助服务。容量机制。"
+    ],
+    "path": "/energy/cards[14]"
+   }
+  ]
+ },
+ "理科卡片": {
+  "var": "knowledgeData",
+  "items": [
+   {
+    "title": "微积分基本定理",
+    "points": [
+     "连接微分和积分：∫ₐᵇ f(x)dx = F(b)-F(a)，F'=f。"
+    ],
+    "path": "/math/cards[0]"
+   },
+   {
+    "title": "泰勒展开",
+    "points": [
+     "f(x)=Σ fⁿ(a)/n! (x-a)ⁿ。逼近函数。"
+    ],
+    "path": "/math/cards[1]"
+   },
+   {
+    "title": "傅里叶级数",
+    "points": [
+     "周期函数展开为正弦余弦级数。系数公式。"
+    ],
+    "path": "/math/cards[2]"
+   },
+   {
+    "title": "群论基础",
+    "points": [
+     "群：集合+运算，满足封闭、结合、单位元、逆元。"
+    ],
+    "path": "/math/cards[3]"
+   },
+   {
+    "title": "线性空间与线性变换",
+    "points": [
+     "向量空间、基、维数。线性变换保持加法数乘。"
+    ],
+    "path": "/math/cards[4]"
+   },
+   {
+    "title": "度量空间与拓扑",
+    "points": [
+     "度量定义：非负、对称、三角不等式。开集、闭集。"
+    ],
+    "path": "/math/cards[5]"
+   },
+   {
+    "title": "微分方程",
+    "points": [
+     "常微分方程(ODE)和偏微分方程(PDE)。初值问题。"
+    ],
+    "path": "/math/cards[6]"
+   },
+   {
+    "title": "复变函数",
+    "points": [
+     "解析函数满足Cauchy-Riemann方程。全纯函数。"
+    ],
+    "path": "/math/cards[7]"
+   },
+   {
+    "title": "数论基础",
+    "points": [
+     "素数、同余、欧拉定理、费马小定理、中国剩余定理。"
+    ],
+    "path": "/math/cards[8]"
+   },
+   {
+    "title": "概率论公理",
+    "points": [
+     "概率空间(Ω,F,P)。可加性、归一化。条件概率。"
+    ],
+    "path": "/math/cards[9]"
+   },
+   {
+    "title": "测度论基础",
+    "points": [
+     "测度满足可数可加性。Lebesgue测度扩展Riemann积分。"
+    ],
+    "path": "/math/cards[10]"
+   },
+   {
+    "title": "数值分析",
+    "points": [
+     "数值逼近、插值、积分。Newton法、Euler法。"
+    ],
+    "path": "/math/cards[11]"
+   },
+   {
+    "title": "泛函分析",
+    "points": [
+     "Banach空间、Hilbert空间。线性算子、泛函。"
+    ],
+    "path": "/math/cards[12]"
+   },
+   {
+    "title": "组合数学",
+    "points": [
+     "排列组合、生成函数、容斥原理、图论。"
+    ],
+    "path": "/math/cards[13]"
+   },
+   {
+    "title": "逻辑与证明",
+    "points": [
+     "命题逻辑、谓词逻辑。演绎证明、归纳法、反证法。"
+    ],
+    "path": "/math/cards[14]"
+   },
+   {
+    "title": "牛顿力学",
+    "points": [
+     "牛顿三定律：惯性、F=ma、作用力与反作用力。"
+    ],
+    "path": "/physics/cards[0]"
+   },
+   {
+    "title": "拉格朗日力学",
+    "points": [
+     "L = T - V，欧拉-拉格朗日方程 d/dt(∂L/∂q̇)=∂L/∂q。"
+    ],
+    "path": "/physics/cards[1]"
+   },
+   {
+    "title": "电磁学基础",
+    "points": [
+     "Maxwell方程组：∇·E=ρ/ε₀, ∇·B=0, ∇×E=-∂B/∂t, ∇×B=μ₀J+μ₀ε₀∂E/∂t。"
+    ],
+    "path": "/physics/cards[2]"
+   },
+   {
+    "title": "量子力学基础",
+    "points": [
+     "Schrödinger方程：iℏ∂ψ/∂t = Ĥψ。波函数概率解释。"
+    ],
+    "path": "/physics/cards[3]"
+   },
+   {
+    "title": "热力学定律",
+    "points": [
+     "0:热平衡传递性。1:ΔU=Q-W。2:熵增。3:S→0 as T→0。"
+    ],
+    "path": "/physics/cards[4]"
+   },
+   {
+    "title": "统计力学",
+    "points": [
+     "Boltzmann分布：P(E)∝e^(-E/kT)。配分函数Z=Σe^(-E_i/kT)。"
+    ],
+    "path": "/physics/cards[5]"
+   },
+   {
+    "title": "相对论基础",
+    "points": [
+     "狭义相对论：光速不变，E=mc²，时间膨胀，长度收缩。"
+    ],
+    "path": "/physics/cards[6]"
+   },
+   {
+    "title": "原子物理",
+    "points": [
+     "玻尔模型、电子能级、跃迁。量子数(n,l,m,s)。"
+    ],
+    "path": "/physics/cards[7]"
+   },
+   {
+    "title": "核物理",
+    "points": [
+     "核力、结合能、裂变、聚变。半衰期和衰变规律。"
+    ],
+    "path": "/physics/cards[8]"
+   },
+   {
+    "title": "固体物理",
+    "points": [
+     "晶格、布里渊区、能带理论。导体、半导体、绝缘体。"
+    ],
+    "path": "/physics/cards[9]"
+   },
+   {
+    "title": "光学",
+    "points": [
+     "几何光学：反射、折射、透镜。波动光学：干涉、衍射、偏振。"
+    ],
+    "path": "/physics/cards[10]"
+   },
+   {
+    "title": "流体力学",
+    "points": [
+     "伯努利方程、纳维-斯托克斯方程。层流和湍流。"
+    ],
+    "path": "/physics/cards[11]"
+   },
+   {
+    "title": "非线性动力学",
+    "points": [
+     "混沌系统对初值敏感。洛伦兹系统、双摆。"
+    ],
+    "path": "/physics/cards[12]"
+   },
+   {
+    "title": "粒子物理",
+    "points": [
+     "标准模型：夸克、轻子、规范玻色子。希格斯机制。"
+    ],
+    "path": "/physics/cards[13]"
+   },
+   {
+    "title": "宇宙学",
+    "points": [
+     "大爆炸理论、宇宙膨胀、CMB。暗物质和暗能量。"
+    ],
+    "path": "/physics/cards[14]"
+   },
+   {
+    "title": "原子结构",
+    "points": [
+     "量子数(n,l,m,s)、电子排布、洪特规则、泡利原理。"
+    ],
+    "path": "/chemistry/cards[0]"
+   },
+   {
+    "title": "分子轨道理论",
+    "points": [
+     "成键和反键轨道。键级=(N_bonding-N_antibonding)/2。"
+    ],
+    "path": "/chemistry/cards[1]"
+   },
+   {
+    "title": "热化学",
+    "points": [
+     "焓变、熵变、吉布斯自由能。ΔG=ΔH-TΔS。"
+    ],
+    "path": "/chemistry/cards[2]"
+   },
+   {
+    "title": "化学平衡",
+    "points": [
+     "平衡常数K。勒夏特列原理。温度对K的影响。"
+    ],
+    "path": "/chemistry/cards[3]"
+   },
+   {
+    "title": "酸碱理论",
+    "points": [
+     "Arrhenius、Brønsted-Lowry、Lewis酸碱。pH、pKa。"
+    ],
+    "path": "/chemistry/cards[4]"
+   },
+   {
+    "title": "电化学",
+    "points": [
+     "电极电势、能斯特方程、原电池、电解。"
+    ],
+    "path": "/chemistry/cards[5]"
+   },
+   {
+    "title": "化学动力学",
+    "points": [
+     "速率方程、反应级数、Arrhenius公式。过渡态理论。"
+    ],
+    "path": "/chemistry/cards[6]"
+   },
+   {
+    "title": "配位化学",
+    "points": [
+     "配体、配位数、异构现象。晶体场理论。"
+    ],
+    "path": "/chemistry/cards[7]"
+   },
+   {
+    "title": "有机化学基础",
+    "points": [
+     "官能团、异构体。SN1/SN2、E1/E2反应。"
+    ],
+    "path": "/chemistry/cards[8]"
+   },
+   {
+    "title": "光谱分析",
+    "points": [
+     "UV-Vis、IR、NMR、MS。各光谱原理和应用。"
+    ],
+    "path": "/chemistry/cards[9]"
+   },
+   {
+    "title": "化学键理论",
+    "points": [
+     "离子键、共价键、金属键、氢键。VSEPR理论。"
+    ],
+    "path": "/chemistry/cards[10]"
+   },
+   {
+    "title": "催化化学",
+    "points": [
+     "均相催化、多相催化、酶催化。吸附理论。"
+    ],
+    "path": "/chemistry/cards[11]"
+   },
+   {
+    "title": "高分子化学",
+    "points": [
+     "聚合反应、分子量分布。加聚和缩聚。"
+    ],
+    "path": "/chemistry/cards[12]"
+   },
+   {
+    "title": "表面化学",
+    "points": [
+     "表面张力、接触角、润湿。胶体、表面活性剂。"
+    ],
+    "path": "/chemistry/cards[13]"
+   },
+   {
+    "title": "绿色化学",
+    "points": [
+     "原子经济性、无毒溶剂、可再生原料。催化技术。"
+    ],
+    "path": "/chemistry/cards[14]"
+   },
+   {
+    "title": "细胞结构",
+    "points": [
+     "细胞膜、细胞质、细胞核。线粒体、内质网、高尔基体。"
+    ],
+    "path": "/biology/cards[0]"
+   },
+   {
+    "title": "DNA结构与复制",
+    "points": [
+     "双螺旋结构、半保留复制。DNA聚合酶、引物。"
+    ],
+    "path": "/biology/cards[1]"
+   },
+   {
+    "title": "转录与翻译",
+    "points": [
+     "DNA→RNA(转录)、RNA→蛋白质(翻译)。密码子、tRNA、核糖体。"
+    ],
+    "path": "/biology/cards[2]"
+   },
+   {
+    "title": "基因调控",
+    "points": [
+     "原核：操纵子。真核：转录因子、增强子、甲基化。"
+    ],
+    "path": "/biology/cards[3]"
+   },
+   {
+    "title": "遗传定律",
+    "points": [
+     "孟德尔分离定律和自由组合定律。基因连锁。"
+    ],
+    "path": "/biology/cards[4]"
+   },
+   {
+    "title": "进化理论",
+    "points": [
+     "自然选择、遗传漂变、基因流。种群遗传学。"
+    ],
+    "path": "/biology/cards[5]"
+   },
+   {
+    "title": "光合作用",
+    "points": [
+     "光反应和暗反应(Calvin循环)。叶绿体。"
+    ],
+    "path": "/biology/cards[6]"
+   },
+   {
+    "title": "细胞呼吸",
+    "points": [
+     "糖酵解、TCA循环、电子传递链、氧化磷酸化。ATP合成。"
+    ],
+    "path": "/biology/cards[7]"
+   },
+   {
+    "title": "免疫系统",
+    "points": [
+     "先天免疫和适应性免疫。B细胞、T细胞、抗体。"
+    ],
+    "path": "/biology/cards[8]"
+   },
+   {
+    "title": "神经系统",
+    "points": [
+     "神经元、突触、神经递质。动作电位传导。"
+    ],
+    "path": "/biology/cards[9]"
+   },
+   {
+    "title": "生物技术",
+    "points": [
+     "PCR、凝胶电泳、测序、基因编辑(CRISPR)。"
+    ],
+    "path": "/biology/cards[10]"
+   },
+   {
+    "title": "生态学",
+    "points": [
+     "种群、群落、生态系统。能量流动和物质循环。"
+    ],
+    "path": "/biology/cards[11]"
+   },
+   {
+    "title": "发育生物学",
+    "points": [
+     "胚胎发生、细胞分化、形态发生。HOX基因。"
+    ],
+    "path": "/biology/cards[12]"
+   },
+   {
+    "title": "生物信息学",
+    "points": [
+     "序列比对、数据库搜索、系统发育分析。BLAST。"
+    ],
+    "path": "/biology/cards[13]"
+   },
+   {
+    "title": "微生物学",
+    "points": [
+     "细菌、古菌、真菌、病毒。感染与免疫。"
+    ],
+    "path": "/biology/cards[14]"
+   },
+   {
+    "title": "描述性统计",
+    "points": [
+     "均值、中位数、众数、方差、标准差、四分位数。"
+    ],
+    "path": "/statistics/cards[0]"
+   },
+   {
+    "title": "概率分布",
+    "points": [
+     "正态、二项、泊松、指数、均匀分布。"
+    ],
+    "path": "/statistics/cards[1]"
+   },
+   {
+    "title": "假设检验",
+    "points": [
+     "H₀和H₁。p值、显著性水平α。I型和II型错误。"
+    ],
+    "path": "/statistics/cards[2]"
+   },
+   {
+    "title": "置信区间",
+    "points": [
+     "均值置信区间：x̄ ± t·s/√n。覆盖真实值概率1-α。"
+    ],
+    "path": "/statistics/cards[3]"
+   },
+   {
+    "title": "线性回归",
+    "points": [
+     "y=β₀+β₁x+ε。最小二乘法估计。R²和残差分析。"
+    ],
+    "path": "/statistics/cards[4]"
+   },
+   {
+    "title": "ANOVA",
+    "points": [
+     "比较多个组均值。F检验。组间和组内方差分解。"
+    ],
+    "path": "/statistics/cards[5]"
+   },
+   {
+    "title": "非参数检验",
+    "points": [
+     "不假设正态分布。Wilcoxon、Mann-Whitney、Kruskal-Wallis。"
+    ],
+    "path": "/statistics/cards[6]"
+   },
+   {
+    "title": "实验设计",
+    "points": [
+     "完全随机设计、随机区组设计、析因设计。"
+    ],
+    "path": "/statistics/cards[7]"
+   },
+   {
+    "title": "贝叶斯统计",
+    "points": [
+     "后验=似然×先验。先验分布、共轭先验。"
+    ],
+    "path": "/statistics/cards[8]"
+   },
+   {
+    "title": "时间序列",
+    "points": [
+     "平稳性、自相关、ARIMA模型。趋势和季节。"
+    ],
+    "path": "/statistics/cards[9]"
+   },
+   {
+    "title": "多元分析",
+    "points": [
+     "主成分分析(PCA)、因子分析、聚类分析。"
+    ],
+    "path": "/statistics/cards[10]"
+   },
+   {
+    "title": "机器学习基础",
+    "points": [
+     "交叉验证、过拟合、偏差-方差权衡。"
+    ],
+    "path": "/statistics/cards[11]"
+   },
+   {
+    "title": "抽样方法",
+    "points": [
+     "简单随机抽样、分层抽样、整群抽样、系统抽样。"
+    ],
+    "path": "/statistics/cards[12]"
+   },
+   {
+    "title": "统计软件",
+    "points": [
+     "R、Python、SPSS、SAS。数据操作和可视化。"
+    ],
+    "path": "/statistics/cards[13]"
+   },
+   {
+    "title": "因果推断",
+    "points": [
+     "RCT、DID、工具变量、断点回归、倾向得分匹配。"
+    ],
+    "path": "/statistics/cards[14]"
+   },
+   {
+    "title": "恒星演化",
+    "points": [
+     "主序星→红巨星→白矮星/中子星/黑洞。质量决定终局。"
+    ],
+    "path": "/astronomy/cards[0]"
+   },
+   {
+    "title": "星系分类",
+    "points": [
+     "椭圆星系、旋涡星系、不规则星系。哈勃序列。"
+    ],
+    "path": "/astronomy/cards[1]"
+   },
+   {
+    "title": "宇宙大爆炸",
+    "points": [
+     "约138亿年前。CMB、轻元素合成、宇宙膨胀。"
+    ],
+    "path": "/astronomy/cards[2]"
+   },
+   {
+    "title": "引力波",
+    "points": [
+     "爱因斯坦预言。LIGO首次探测。来自双黑洞并合。"
+    ],
+    "path": "/astronomy/cards[3]"
+   },
+   {
+    "title": "黑洞",
+    "points": [
+     "事件视界、奇点、史瓦西半径。Hawking辐射。"
+    ],
+    "path": "/astronomy/cards[4]"
+   },
+   {
+    "title": "系外行星",
+    "points": [
+     "径向速度法、凌星法。宜居带。"
+    ],
+    "path": "/astronomy/cards[5]"
+   },
+   {
+    "title": "天体测量",
+    "points": [
+     "视差测距离。光度、星等、光谱类型。"
+    ],
+    "path": "/astronomy/cards[6]"
+   },
+   {
+    "title": "太阳物理",
+    "points": [
+     "日核、辐射层、对流层、光球。太阳风和磁活动。"
+    ],
+    "path": "/astronomy/cards[7]"
+   },
+   {
+    "title": "暗物质与暗能量",
+    "points": [
+     "暗物质：引力作用不发光。暗能量：加速膨胀。"
+    ],
+    "path": "/astronomy/cards[8]"
+   },
+   {
+    "title": "光学望远镜",
+    "points": [
+     "折射望远镜和反射望远镜。分辨率受衍射限制。"
+    ],
+    "path": "/astronomy/cards[9]"
+   },
+   {
+    "title": "射电天文学",
+    "points": [
+     "射电望远镜接收射电波。VLBI甚长基线干涉。"
+    ],
+    "path": "/astronomy/cards[10]"
+   },
+   {
+    "title": "X射线天文学",
+    "points": [
+     "观测X射线源，如黑洞和中子星。Chandra、XMM-Newton。"
+    ],
+    "path": "/astronomy/cards[11]"
+   },
+   {
+    "title": "宇宙化学",
+    "points": [
+     "星际介质、分子云、化学演化。CO、H₂O、复杂分子。"
+    ],
+    "path": "/astronomy/cards[12]"
+   },
+   {
+    "title": "行星科学",
+    "points": [
+     "类地行星和类木行星。卫星、小行星、彗星。"
+    ],
+    "path": "/astronomy/cards[13]"
+   },
+   {
+    "title": "天文计算",
+    "points": [
+     "轨道计算、N体模拟、恒星演化模拟。"
+    ],
+    "path": "/astronomy/cards[14]"
+   },
+   {
+    "title": "板块构造",
+    "points": [
+     "地球岩石圈分为若干板块。板块边界：汇聚、离散、转换。"
+    ],
+    "path": "/geoscience/cards[0]"
+   },
+   {
+    "title": "矿物学基础",
+    "points": [
+     "矿物定义：天然、无机、结晶、固定化学式。硅酸盐矿物。"
+    ],
+    "path": "/geoscience/cards[1]"
+   },
+   {
+    "title": "岩石循环",
+    "points": [
+     "火成岩、沉积岩、变质岩。岩石循环相互转化。"
+    ],
+    "path": "/geoscience/cards[2]"
+   },
+   {
+    "title": "地震学",
+    "points": [
+     "地震波(P波、S波)。震中、震源。地震烈度。"
+    ],
+    "path": "/geoscience/cards[3]"
+   },
+   {
+    "title": "地球内部结构",
+    "points": [
+     "地壳、地幔、地核(外核+内核)。地震学证据。"
+    ],
+    "path": "/geoscience/cards[4]"
+   },
+   {
+    "title": "气候系统",
+    "points": [
+     "大气圈、水圈、冰冻圈、生物圈。温室效应。"
+    ],
+    "path": "/geoscience/cards[5]"
+   },
+   {
+    "title": "大气科学",
+    "points": [
+     "大气层结构。大气环流、季风。气团和锋面。"
+    ],
+    "path": "/geoscience/cards[6]"
+   },
+   {
+    "title": "水文循环",
+    "points": [
+     "蒸发→蒸腾→凝结→降水→径流。全球水分布。"
+    ],
+    "path": "/geoscience/cards[7]"
+   },
+   {
+    "title": "海洋学基础",
+    "points": [
+     "洋流、温跃层、盐度。潮汐。海浪。"
+    ],
+    "path": "/geoscience/cards[8]"
+   },
+   {
+    "title": "冰川学",
+    "points": [
+     "冰川形成、流动、消融。冰期和间冰期。"
+    ],
+    "path": "/geoscience/cards[9]"
+   },
+   {
+    "title": "地质年代",
+    "points": [
+     "地质年代表：显生宙→古生代→中生代→新生代。"
+    ],
+    "path": "/geoscience/cards[10]"
+   },
+   {
+    "title": "遥感与GIS",
+    "points": [
+     "卫星遥感、LiDAR、GIS空间分析。"
+    ],
+    "path": "/geoscience/cards[11]"
+   },
+   {
+    "title": "地球化学",
+    "points": [
+     "元素的分布和循环。同位素地球化学。"
+    ],
+    "path": "/geoscience/cards[12]"
+   },
+   {
+    "title": "地质灾害",
+    "points": [
+     "地震、火山、滑坡、海啸。灾害风险评估。"
+    ],
+    "path": "/geoscience/cards[13]"
+   },
+   {
+    "title": "环境地球科学",
+    "points": [
+     "环境污染、土壤退化、水资源管理。可持续发展。"
+    ],
+    "path": "/geoscience/cards[14]"
+   }
+  ]
+ },
+ "风控量化卡片": {
+  "var": "knowledgeData",
+  "items": [
+   {
+    "title": "Black-Scholes 期权定价",
+    "points": [
+     "欧式期权定价公式：C = S·N(d1) - K·e^(-rT)·N(d2)"
+    ],
+    "path": "/quant/cards[0]"
+   },
+   {
+    "title": "风险中性定价",
+    "points": [
+     "在风险中性世界中，资产期望收益率等于无风险利率。"
+    ],
+    "path": "/quant/cards[1]"
+   },
+   {
+    "title": "希腊字母 (Greeks)",
+    "points": [
+     "Delta(价格敏感度)、Gamma(Delta敏感度)、Theta(时间衰减)、Vega(波动率敏感度)、Rho(利率敏感度)。"
+    ],
+    "path": "/quant/cards[2]"
+   },
+   {
+    "title": "蒙特卡洛模拟",
+    "points": [
+     "随机抽样模拟资产价格路径，计算衍生品期望收益。"
+    ],
+    "path": "/quant/cards[3]"
+   },
+   {
+    "title": "高频交易策略",
+    "points": [
+     "利用微小价差和速度优势，做市或套利。延迟是关键。"
+    ],
+    "path": "/quant/cards[4]"
+   },
+   {
+    "title": "因子投资",
+    "points": [
+     "识别解释收益的系统性因子，如价值、动量、低波动、质量。"
+    ],
+    "path": "/quant/cards[5]"
+   },
+   {
+    "title": "回测与过拟合",
+    "points": [
+     "回测验证策略有效性。过拟合是最大陷阱，需样本外测试。"
+    ],
+    "path": "/quant/cards[6]"
+   },
+   {
+    "title": "对冲基金策略",
+    "points": [
+     "股票多空、全球宏观、事件驱动、相对价值、管理期货。"
+    ],
+    "path": "/quant/cards[7]"
+   },
+   {
+    "title": "VaR 与 CVaR",
+    "points": [
+     "VaR(在险价值)：给定置信水平下的最大损失。CVaR(条件VaR)：尾部损失期望。"
+    ],
+    "path": "/quant/cards[8]"
+   },
+   {
+    "title": "利率衍生品",
+    "points": [
+     "利率互换、利率期权、债券期权。用于利率风险管理。"
+    ],
+    "path": "/quant/cards[9]"
+   },
+   {
+    "title": "量化交易基础设施",
+    "points": [
+     "低延迟系统、数据源、执行引擎、风险监控。"
+    ],
+    "path": "/quant/cards[10]"
+   },
+   {
+    "title": "机器学习在量化中的应用",
+    "points": [
+     "预测价格方向、识别模式、优化执行。深度学习、强化学习。"
+    ],
+    "path": "/quant/cards[11]"
+   },
+   {
+    "title": "做市商策略",
+    "points": [
+     "提供流动性，买卖价差中获利。管理库存风险。"
+    ],
+    "path": "/quant/cards[12]"
+   },
+   {
+    "title": "波动率微笑",
+    "points": [
+     "隐含波动率随执行价格变化呈\"微笑\"形态。"
+    ],
+    "path": "/quant/cards[13]"
+   },
+   {
+    "title": "量化研究流程",
+    "points": [
+     "数据获取→因子挖掘→回测→优化→实盘→监控。"
+    ],
+    "path": "/quant/cards[14]"
+   },
+   {
+    "title": "信用风险",
+    "points": [
+     "交易对手未能履行合同义务的风险。包括违约风险、评级下降风险。"
+    ],
+    "path": "/risk/cards[0]"
+   },
+   {
+    "title": "市场风险",
+    "points": [
+     "市场价格变动导致的损失风险。含利率、汇率、股票、商品风险。"
+    ],
+    "path": "/risk/cards[1]"
+   },
+   {
+    "title": "操作风险",
+    "points": [
+     "内部流程、人员、系统或外部事件导致的风险。"
+    ],
+    "path": "/risk/cards[2]"
+   },
+   {
+    "title": "流动性风险",
+    "points": [
+     "无法以合理价格及时变现资产的风险。含融资流动性风险。"
+    ],
+    "path": "/risk/cards[3]"
+   },
+   {
+    "title": "压力测试",
+    "points": [
+     "极端市场条件下评估风险敞口。轻度和重度情景。"
+    ],
+    "path": "/risk/cards[4]"
+   },
+   {
+    "title": "风险偏好框架",
+    "points": [
+     "确定组织愿意承担的风险水平和类型。包括风险容忍度和限额。"
+    ],
+    "path": "/risk/cards[5]"
+   },
+   {
+    "title": "信用评级",
+    "points": [
+     "评估借款人的信用质量。内部评级和外部评级(标普、穆迪)。"
+    ],
+    "path": "/risk/cards[6]"
+   },
+   {
+    "title": "担保品管理",
+    "points": [
+     "通过收取抵押品降低信用风险。包括保证金和担保品折价。"
+    ],
+    "path": "/risk/cards[7]"
+   },
+   {
+    "title": "信用评分模型",
+    "points": [
+     "逻辑回归、决策树、评分卡。用于申请评分和行为评分。"
+    ],
+    "path": "/risk/cards[8]"
+   },
+   {
+    "title": "风险限额管理",
+    "points": [
+     "设置交易限额、止损限额、敞口限额。分级授权。"
+    ],
+    "path": "/risk/cards[9]"
+   },
+   {
+    "title": "监管框架",
+    "points": [
+     "巴塞尔协议III、MiFID II、GDPR、反洗钱法规、证券法。"
+    ],
+    "path": "/compliance/cards[0]"
+   },
+   {
+    "title": "KYC 客户尽职调查",
+    "points": [
+     "了解客户身份、业务性质、资金来源。最低标准。"
+    ],
+    "path": "/compliance/cards[1]"
+   },
+   {
+    "title": "利益冲突管理",
+    "points": [
+     "识别和管理投行、研究、资产管理之间的利益冲突。"
+    ],
+    "path": "/compliance/cards[2]"
+   },
+   {
+    "title": "内幕交易",
+    "points": [
+     "利用非公开信息进行交易。严格禁止，刑事处罚。"
+    ],
+    "path": "/compliance/cards[3]"
+   },
+   {
+    "title": "合规文化",
+    "points": [
+     "从高层倡导合规文化，全员参与。举报机制。"
+    ],
+    "path": "/compliance/cards[4]"
+   },
+   {
+    "title": "反洗钱(AML)",
+    "points": [
+     "防止非法资金通过金融系统洗白。包括可疑交易报告。"
+    ],
+    "path": "/compliance/cards[5]"
+   },
+   {
+    "title": "数据隐私",
+    "points": [
+     "保护客户数据，遵守GDPR、CCPA、个人信息保护法。"
+    ],
+    "path": "/compliance/cards[6]"
+   },
+   {
+    "title": "监管报告",
+    "points": [
+     "向监管机构定期和临时报告。包括资本充足率、流动性、风险敞口。"
+    ],
+    "path": "/compliance/cards[7]"
+   },
+   {
+    "title": "合规监测",
+    "points": [
+     "持续监控交易、通讯、行为，识别违规风险。"
+    ],
+    "path": "/compliance/cards[8]"
+   },
+   {
+    "title": "第三方风险管理",
+    "points": [
+     "外包服务商、供应商、合作伙伴的合规风险管理。"
+    ],
+    "path": "/compliance/cards[9]"
+   },
+   {
+    "title": "COSO 内部控制框架",
+    "points": [
+     "控制环境、风险评估、控制活动、信息与沟通、监督。"
+    ],
+    "path": "/audit/cards[0]"
+   },
+   {
+    "title": "内部审计流程",
+    "points": [
+     "计划→风险评估→审计实施→报告→整改跟踪。"
+    ],
+    "path": "/audit/cards[1]"
+   },
+   {
+    "title": "萨班斯-奥克斯利法案(SOX)",
+    "points": [
+     "要求上市公司建立有效的财务报告内控。CEO/CFO签字保证。"
+    ],
+    "path": "/audit/cards[2]"
+   },
+   {
+    "title": "风险管理审计",
+    "points": [
+     "评估风险管理过程的有效性。识别未覆盖的风险。"
+    ],
+    "path": "/audit/cards[3]"
+   },
+   {
+    "title": "合规审计",
+    "points": [
+     "评估对法律法规、内部政策的遵守情况。"
+    ],
+    "path": "/audit/cards[4]"
+   },
+   {
+    "title": "IT审计",
+    "points": [
+     "评估信息系统控制有效性。包括ITGC(一般控制)和ITAC(应用控制)。"
+    ],
+    "path": "/audit/cards[5]"
+   },
+   {
+    "title": "舞弊审计",
+    "points": [
+     "识别和调查欺诈行为。使用数据分析技术。"
+    ],
+    "path": "/audit/cards[6]"
+   },
+   {
+    "title": "审计报告",
+    "points": [
+     "向董事会和审计委员会报告。含审计发现、建议、管理层回应。"
+    ],
+    "path": "/audit/cards[7]"
+   },
+   {
+    "title": "内部控制自我评估(CSA)",
+    "points": [
+     "业务部门自行评估控制有效性。辅助审计工作。"
+    ],
+    "path": "/audit/cards[8]"
+   },
+   {
+    "title": "审计数据分析",
+    "points": [
+     "使用数据分析工具(ACL、Python)识别异常和趋势。"
+    ],
+    "path": "/audit/cards[9]"
+   },
+   {
+    "title": "FATF 反洗钱标准",
+    "points": [
+     "金融行动特别工作组(FATF)制定40条建议，国际标准。"
+    ],
+    "path": "/aml/cards[0]"
+   },
+   {
+    "title": "可疑交易报告(SAR)",
+    "points": [
+     "识别和报告可疑交易。银行和其他金融机构有报告义务。"
+    ],
+    "path": "/aml/cards[1]"
+   },
+   {
+    "title": "客户身份识别(CDD)",
+    "points": [
+     "核实客户身份、了解业务、识别实际受益人(UBO)。"
+    ],
+    "path": "/aml/cards[2]"
+   },
+   {
+    "title": "制裁筛查",
+    "points": [
+     "筛查交易和客户是否涉及制裁名单(OFAC、EU、UN)。"
+    ],
+    "path": "/aml/cards[3]"
+   },
+   {
+    "title": "洗钱三阶段",
+    "points": [
+     "处置(placement)、分层( layering )、融合(integration)。"
+    ],
+    "path": "/aml/cards[4]"
+   },
+   {
+    "title": "反洗钱合规官",
+    "points": [
+     "负责AML政策和程序的建立、执行、监督。向高管和董事会报告。"
+    ],
+    "path": "/aml/cards[5]"
+   },
+   {
+    "title": "支付审查",
+    "points": [
+     "监控异常支付模式：大额、高频、非常规币种。"
+    ],
+    "path": "/aml/cards[6]"
+   },
+   {
+    "title": "PEP 政治人物",
+    "points": [
+     "政治公众人物(PEP)需增强尽调。包括外国PEP和国内PEP。"
+    ],
+    "path": "/aml/cards[7]"
+   },
+   {
+    "title": "反洗钱技术",
+    "points": [
+     "AI/机器学习识别可疑交易模式。网络分析识别洗钱网络。"
+    ],
+    "path": "/aml/cards[8]"
+   },
+   {
+    "title": "跨境洗钱风险",
+    "points": [
+     "跨境资金转移掩盖来源。利用不同司法管辖区差异。"
+    ],
+    "path": "/aml/cards[9]"
+   },
+   {
+    "title": "违约概率(PD)",
+    "points": [
+     "借款人在给定时间范围内违约的概率。"
+    ],
+    "path": "/credit/cards[0]"
+   },
+   {
+    "title": "违约损失率(LGD)",
+    "points": [
+     "违约发生时损失的比率。1 - 回收率。"
+    ],
+    "path": "/credit/cards[1]"
+   },
+   {
+    "title": "违约风险敞口(EAD)",
+    "points": [
+     "违约时的预计风险敞口。含已使用和未使用额度。"
+    ],
+    "path": "/credit/cards[2]"
+   },
+   {
+    "title": "预期损失(EL)",
+    "points": [
+     "PD × LGD × EAD。是信用损失的前瞻性估计。"
+    ],
+    "path": "/credit/cards[3]"
+   },
+   {
+    "title": "信用评级模型",
+    "points": [
+     "Logistic回归、XGBoost、评分卡。预测违约。"
+    ],
+    "path": "/credit/cards[4]"
+   },
+   {
+    "title": "集中度风险",
+    "points": [
+     "风险敞口集中在单一客户、行业、地区。"
+    ],
+    "path": "/credit/cards[5]"
+   },
+   {
+    "title": "信用衍生品",
+    "points": [
+     "信用违约互换(CDS)、总收益互换。转移信用风险。"
+    ],
+    "path": "/credit/cards[6]"
+   },
+   {
+    "title": "资产证券化",
+    "points": [
+     "将贷款打包成证券出售。转移信用风险。"
+    ],
+    "path": "/credit/cards[7]"
+   },
+   {
+    "title": "信用组合管理",
+    "points": [
+     "在风险收益框架下管理信用风险组合。分散化、对冲、资产出售。"
+    ],
+    "path": "/credit/cards[8]"
+   },
+   {
+    "title": "宏观经济与信用风险",
+    "points": [
+     "GDP增长、利率、失业率影响违约率。"
+    ],
+    "path": "/credit/cards[9]"
+   },
+   {
+    "title": "VaR 计算方法",
+    "points": [
+     "参数法(方差-协方差)、历史模拟、蒙特卡洛。"
+    ],
+    "path": "/market/cards[0]"
+   },
+   {
+    "title": "波动率与相关性",
+    "points": [
+     "波动率度量价格波动幅度，相关性度量资产间联动。"
+    ],
+    "path": "/market/cards[1]"
+   },
+   {
+    "title": "久期与凸性",
+    "points": [
+     "久期度量价格对利率变化的敏感性，凸性修正二阶项。"
+    ],
+    "path": "/market/cards[2]"
+   },
+   {
+    "title": "利率风险",
+    "points": [
+     "利率变动导致的损失风险。含重定价风险和基差风险。"
+    ],
+    "path": "/market/cards[3]"
+   },
+   {
+    "title": "外汇风险",
+    "points": [
+     "汇率变动导致的损益风险。含交易风险和折算风险。"
+    ],
+    "path": "/market/cards[4]"
+   },
+   {
+    "title": "商品风险",
+    "points": [
+     "商品价格波动风险。含能源、金属、农产品。"
+    ],
+    "path": "/market/cards[5]"
+   },
+   {
+    "title": "压力测试",
+    "points": [
+     "极端市场情景下评估风险。用于资本规划。"
+    ],
+    "path": "/market/cards[6]"
+   },
+   {
+    "title": "市场风险限额",
+    "points": [
+     "设置VaR限额、止损限额、DV01限额。"
+    ],
+    "path": "/market/cards[7]"
+   },
+   {
+    "title": "预期尾部损失(ES)",
+    "points": [
+     "VaR超过后的平均损失。一致性风险度量。"
+    ],
+    "path": "/market/cards[8]"
+   },
+   {
+    "title": "市场风险对冲",
+    "points": [
+     "使用衍生品对冲市场风险敞口。德尔塔对冲、动态对冲。"
+    ],
+    "path": "/market/cards[9]"
+   }
+  ]
+ },
+ "大厂面试V2": {
+  "var": "companyData",
+  "items": [
+   {
+    "title": "如何设计AB实验？样本量怎么计算？",
+    "points": [
+     "样本量 = (Zα+Zβ)² * σ² / δ²。需考虑显著性水平(α=0.05)、功效(β=0.2)、最小可检测效应(MDE)、方差(σ²)。"
+    ],
+    "path": "/字节跳动/questions[0]"
+   },
+   {
+    "title": "用户留存率下降5%，怎么排查？",
+    "points": [
+     "1. 确认是否统计口径变化 2. 分维度拆解(渠道/版本/人群) 3. 看同期是否有产品改动 4. 检查外部因素(竞品/节假日) 5. 做用户访谈"
+    ],
+    "path": "/字节跳动/questions[1]"
+   },
+   {
+    "title": "SQL：计算7日复购率",
+    "points": [
+     "SELECT COUNT(DISTINCT user_id) FROM orders WHERE order_date >= DATE_SUB(NOW(), INTERVAL 7 DAY) GROUP BY user_id HAVING COUNT(order_id)>=2"
+    ],
+    "path": "/字节跳动/questions[2]"
+   },
+   {
+    "title": "解释 p-value 和置信区间",
+    "points": [
+     "p-value：在原假设为真时，观察到当前或更极端结果的概率。置信区间：在重复抽样中，有95%的概率包含总体真值的区间。"
+    ],
+    "path": "/字节跳动/questions[3]"
+   },
+   {
+    "title": "XGBoost 和 随机森林 的区别",
+    "points": [
+     "XGBoost是梯度提升树(串行)，RF是Bagging(并行)。XGBoost更准但易过拟合，RF更鲁棒。XGBoost支持正则化、早停、缺失值处理。"
+    ],
+    "path": "/字节跳动/questions[4]"
+   },
+   {
+    "title": "如何处理不平衡数据？",
+    "points": [
+     "过采样(SMOTE)、欠采样、调整class_weight、使用Focal Loss、使用AUC/PR曲线评价、异常检测方法。"
+    ],
+    "path": "/字节跳动/questions[5]"
+   },
+   {
+    "title": "Python：用Pandas计算用户活跃天数",
+    "points": [
+     "df.groupby(\"user_id\")[\"date\"].nunique().reset_index(name=\"active_days\")"
+    ],
+    "path": "/字节跳动/questions[6]"
+   },
+   {
+    "title": "指标波动怎么判断是异常还是正常？",
+    "points": [
+     "1. 看历史同期波动范围 2. 计算移动平均+3σ 3. 看是否有外部事件 4. 分段式AB实验 5. 用时间序列异常检测算法"
+    ],
+    "path": "/字节跳动/questions[7]"
+   },
+   {
+    "title": "解释过拟合和解决方法",
+    "points": [
+     "过拟合：模型在训练集上表现好，测试集差。解决：正则化(L1/L2)、早停、交叉验证、增加数据、Dropout、简化模型。"
+    ],
+    "path": "/字节跳动/questions[8]"
+   },
+   {
+    "title": "SQL：窗口函数求每个类目top3",
+    "points": [
+     "SELECT * FROM (SELECT *, ROW_NUMBER() OVER(PARTITION BY category ORDER BY sales DESC) as rn FROM products) t WHERE rn <= 3"
+    ],
+    "path": "/字节跳动/questions[9]"
+   },
+   {
+    "title": "如何评估推荐系统的效果？",
+    "points": [
+     "离线：Recall@K、Precision@K、NDCG、Hit Rate。在线：CTR、CVR、停留时长、GMV提升。需做AB实验验证。"
+    ],
+    "path": "/字节跳动/questions[10]"
+   },
+   {
+    "title": "逻辑回归的损失函数推导",
+    "points": [
+     "L = -[y log(p) + (1-y) log(1-p)]。采用极大似然估计，梯度下降优化。p = 1/(1+e^(-wx))"
+    ],
+    "path": "/字节跳动/questions[11]"
+   },
+   {
+    "title": "什么是辛普森悖论？",
+    "points": [
+     "分组数据中显示的趋势，在合并数据后消失或反转。例：某药在各组中有效率都低，但合并后反而高。需用分层分析。"
+    ],
+    "path": "/字节跳动/questions[12]"
+   },
+   {
+    "title": "如何做用户分层？",
+    "points": [
+     "RFM模型(Recency, Frequency, Monetary)、聚类分析(K-means)、决策树、用户画像标签体系。用于精细化运营。"
+    ],
+    "path": "/字节跳动/questions[13]"
+   },
+   {
+    "title": "Python：写一个快速实现k-means",
+    "points": [
+     "from sklearn.cluster import KMeans; model = KMeans(n_clusters=k); model.fit(X); labels = model.labels_"
+    ],
+    "path": "/字节跳动/questions[14]"
+   },
+   {
+    "title": "如何衡量广告投放效果？",
+    "points": [
+     "核心指标：ROI、CTR、CVR、CPA、LTV。需做AB实验，对比曝光组vs对照组，用因果推断方法(双重差分)。"
+    ],
+    "path": "/腾讯/questions[0]"
+   },
+   {
+    "title": "SQL：留存率计算",
+    "points": [
+     "SELECT date, COUNT(DISTINCT user_id)/total_users AS retention_rate FROM (SELECT user_id, MIN(date) as first_date FROM logs GROUP BY user_id) t JOIN logs l ON t.user_id=l.user_id AND l.date = t.first_date + 1 GROUP BY date"
+    ],
+    "path": "/腾讯/questions[1]"
+   },
+   {
+    "title": "贝叶斯公式应用场景",
+    "points": [
+     "垃圾邮件分类、疾病检测、AB实验贝叶斯更新、点击率平滑(贝叶斯平滑)。P(A|B) = P(B|A)P(A)/P(B)"
+    ],
+    "path": "/腾讯/questions[2]"
+   },
+   {
+    "title": "随机森林如何做特征重要性？",
+    "points": [
+     "1. 基于不纯度减少(基尼/信息增益) 2. 基于permutation importance(打乱特征看性能下降) 3. SHAP值"
+    ],
+    "path": "/腾讯/questions[3]"
+   },
+   {
+    "title": "AB实验的常见陷阱",
+    "points": [
+     "1. 样本量不足 2. 多重比较(P值膨胀) 3. 新奇效应(初期偏高) 4. 网络效应(用户间干扰) 5. 季节性因素 6. 实验污染"
+    ],
+    "path": "/腾讯/questions[4]"
+   },
+   {
+    "title": "如何做缺失值处理？",
+    "points": [
+     "1. 删除缺失值 2. 均值/中位数/众数填充 3. 插值法 4. 预测填充(用其他特征预测) 5. 使用能处理缺失的模型(XGBoost)。"
+    ],
+    "path": "/腾讯/questions[5]"
+   },
+   {
+    "title": "解释AUC和F1的区别",
+    "points": [
+     "AUC(ROC下面积)衡量排序能力，对不平衡数据鲁棒。F1是精确率和召回率的调和平均，受阈值影响。正例稀少时用PR-AUC更好。"
+    ],
+    "path": "/腾讯/questions[6]"
+   },
+   {
+    "title": "用户时长下降，怎么拆解？",
+    "points": [
+     "1. 分维度：渠道/版本/人群/时段 2. 拆解为：用户数×人均时长 3. 看是粘性下降还是新鲜度下降 4. 对比竞品 5. 用户调研"
+    ],
+    "path": "/腾讯/questions[7]"
+   },
+   {
+    "title": "梯度下降和SGD的区别",
+    "points": [
+     "梯度下降用全量数据计算梯度，SGD每次用1个样本。SGD更快但噪声大，Mini-batch SGD折中。SGD可逃离局部最优。"
+    ],
+    "path": "/腾讯/questions[8]"
+   },
+   {
+    "title": "SQL：连续登录天数",
+    "points": [
+     "WITH t AS (SELECT user_id, date - ROW_NUMBER() OVER(PARTITION BY user_id ORDER BY date) as grp FROM logs) SELECT user_id, COUNT(*) as consecutive_days FROM t GROUP BY user_id, grp"
+    ],
+    "path": "/腾讯/questions[9]"
+   },
+   {
+    "title": "怎么判断指标是否有显著性差异？",
+    "points": [
+     "做假设检验(检验/t检验)。看p值<0.05，同时考虑效应量(Cohen's d)。还需要检查样本量是否足够。"
+    ],
+    "path": "/腾讯/questions[10]"
+   },
+   {
+    "title": "特征工程常用方法",
+    "points": [
+     "1. 缺失值处理 2. 编码(One-hot/Label/Target) 3. 标准化/归一化 4. 多项式特征 5. 交叉特征 6. 分箱 7. 统计特征"
+    ],
+    "path": "/腾讯/questions[11]"
+   },
+   {
+    "title": "如何检测异常值？",
+    "points": [
+     "1. Z-score(>3σ) 2. IQR(>1.5*IQR) 3. 箱线图 4. 聚类(DBSCAN) 5. 隔离森林(Isolation Forest) 6. 业务规则"
+    ],
+    "path": "/腾讯/questions[12]"
+   },
+   {
+    "title": "推荐系统的冷启动怎么做？",
+    "points": [
+     "1. 热门推荐 2. 随机探索 3. 利用用户注册信息(性别/年龄/兴趣) 4. 跨域迁移(从其他平台) 5. 主动询问 6. 强化学习探索利用"
+    ],
+    "path": "/腾讯/questions[13]"
+   },
+   {
+    "title": "Python：写一个数据清洗函数",
+    "points": [
+     "def clean_data(df): df.drop_duplicates(inplace=True); df.fillna(df.median(), inplace=True); df = df[df[col] < df[col].quantile(0.99)]; return df"
+    ],
+    "path": "/腾讯/questions[14]"
+   },
+   {
+    "title": "什么是中心极限定理？",
+    "points": [
+     "从任意总体中抽取样本容量n足够大时，样本均值的分布近似正态分布，均值为总体均值，标准差为σ/√n。是统计推断的基础。"
+    ],
+    "path": "/阿里巴巴/questions[0]"
+   },
+   {
+    "title": "如何设计价格弹性的AB实验？",
+    "points": [
+     "1. 分层随机分桶 2. 设置不同价格折扣(0%,5%,10%,15%) 3. 计算需求价格弹性 = %Δ需求量/%Δ价格 4. 用DID分析因果效应"
+    ],
+    "path": "/阿里巴巴/questions[1]"
+   },
+   {
+    "title": "SQL：计算GMV及环比",
+    "points": [
+     "SELECT DATE, SUM(gmv) as gmv, LAG(SUM(gmv)) OVER(ORDER BY DATE) as prev, (SUM(gmv)-LAG(...))/LAG(...) as mom FROM orders GROUP BY DATE"
+    ],
+    "path": "/阿里巴巴/questions[2]"
+   },
+   {
+    "title": "L1和L2正则化的区别",
+    "points": [
+     "L1(Lasso)产生稀疏解，可用于特征选择。L2(Ridge)让系数趋近0但不为0，更稳定。L1对异常值鲁棒性差。"
+    ],
+    "path": "/阿里巴巴/questions[3]"
+   },
+   {
+    "title": "如何做用户画像？",
+    "points": [
+     "1. 人口属性(年龄/性别/地域) 2. 行为属性(浏览/购买/活跃) 3. 偏好属性(品类/价格段) 4. 社交属性 5. 通过聚类/标签系统构建。"
+    ],
+    "path": "/阿里巴巴/questions[4]"
+   },
+   {
+    "title": "解释偏差-方差权衡",
+    "points": [
+     "偏差：模型预测值与真实值的差异(欠拟合)。方差：不同训练集下模型的差异(过拟合)。两者权衡，目标是最小化总误差=偏差²+方差+噪声。"
+    ],
+    "path": "/阿里巴巴/questions[5]"
+   },
+   {
+    "title": "样本量不足时怎么办？",
+    "points": [
+     "1. 使用贝叶斯方法(先验) 2. 数据增强(合成) 3. 迁移学习(用相似数据) 4. 使用更简单的模型 5. 交叉验证 6. 重复测量"
+    ],
+    "path": "/阿里巴巴/questions[6]"
+   },
+   {
+    "title": "如何评估分类模型好坏？",
+    "points": [
+     "准确率、精确率、召回率、F1、AUC、混淆矩阵、KS统计量、Log Loss、Calibration Curve。根据业务目标选主要指标。"
+    ],
+    "path": "/阿里巴巴/questions[7]"
+   },
+   {
+    "title": "SQL：用户行为路径分析",
+    "points": [
+     "使用序列分析：SELECT user_id, GROUP_CONCAT(page ORDER BY timestamp) as path FROM logs GROUP BY user_id。再用正则或序列模式挖掘。"
+    ],
+    "path": "/阿里巴巴/questions[8]"
+   },
+   {
+    "title": "什么是多重共线性？怎么处理？",
+    "points": [
+     "特征间高度相关，导致系数估计不稳定。处理：1. 去除高相关特征 2. PCA降维 3. 正则化(Ridge) 4. 逐步回归 5. VIF诊断(>10则严重)"
+    ],
+    "path": "/阿里巴巴/questions[9]"
+   },
+   {
+    "title": "如何设计一个内容推荐策略？",
+    "points": [
+     "1. 冷启动用热门/随机 2. 协同过滤(用户-物品) 3. 基于内容的推荐 4. 深度学习模型(双塔) 5. 强化学习做探索利用 6. AB实验验证"
+    ],
+    "path": "/阿里巴巴/questions[10]"
+   },
+   {
+    "title": "聚类算法如何选K值？",
+    "points": [
+     "1. 肘部法(Elbow) 2. 轮廓系数(Silhouette) 3. Gap统计量 4. 稳定性分析 5. 业务解释性 6. 层次聚类树状图"
+    ],
+    "path": "/阿里巴巴/questions[11]"
+   },
+   {
+    "title": "时间序列预测的方法",
+    "points": [
+     "1. 统计方法：ARIMA/SARIMA/指数平滑 2. 机器学习：XGBoost/LightGBM 3. 深度学习：LSTM/Transformer 4. Prophet 5. 组合预测"
+    ],
+    "path": "/阿里巴巴/questions[12]"
+   },
+   {
+    "title": "如何做因果推断？",
+    "points": [
+     "1. 随机对照实验(RCT) 2. 双重差分(DID) 3. 工具变量(IV) 4. 断点回归(RDD) 5. 倾向得分匹配(PSM) 6. 因果图(DAG)"
+    ],
+    "path": "/阿里巴巴/questions[13]"
+   },
+   {
+    "title": "Python：实现一个简单的AB检验",
+    "points": [
+     "from scipy import stats; t_stat, p_value = stats.ttest_ind(control, treatment); if p_value < 0.05: print(\"显著差异\")"
+    ],
+    "path": "/阿里巴巴/questions[14]"
+   },
+   {
+    "title": "外卖配送时长优化，你怎么分析？",
+    "points": [
+     "1. 拆解为：接单时长+取餐时长+送餐时长 2. 分维度(区域/时段/天气/骑手) 3. 用回归分析影响因素 4. 优化调度算法 5. 实时ETA模型 6. AB实验验证"
+    ],
+    "path": "/美团/questions[0]"
+   },
+   {
+    "title": "SQL：计算商家月复购率",
+    "points": [
+     "SELECT month, COUNT(DISTINCT user_id)/total_users FROM orders WHERE month=某月 GROUP BY user_id HAVING COUNT(*)>=2"
+    ],
+    "path": "/美团/questions[1]"
+   },
+   {
+    "title": "解释P值和显著性水平",
+    "points": [
+     "P值：在零假设成立时，观察到当前结果的概率。显著性水平α：事先设定的阈值(通常0.05)。P<α则拒绝零假设。"
+    ],
+    "path": "/美团/questions[2]"
+   },
+   {
+    "title": "决策树的剪枝策略",
+    "points": [
+     "1. 预剪枝：提前停止(深度/样本量/不纯度阈值) 2. 后剪枝：先生成完整树，再用CCP(代价复杂度)剪枝 3. 交叉验证选最佳剪枝参数"
+    ],
+    "path": "/美团/questions[3]"
+   },
+   {
+    "title": "如何设计一个评分卡模型？",
+    "points": [
+     "1. 数据清洗和特征工程 2. 逻辑回归建模 3. 特征分箱(等频/等距/最优) 4. WOE编码 5. 评分转换：Score = A - B*log(odds) 6. 验证(KS/AUC)"
+    ],
+    "path": "/美团/questions[4]"
+   },
+   {
+    "title": "异常检测的常用方法",
+    "points": [
+     "1. 统计学方法(Z-score/IQR) 2. 聚类(DBSCAN) 3. 隔离森林 4. One-Class SVM 5. 自编码器(Autoencoder) 6. 时间序列异常检测"
+    ],
+    "path": "/美团/questions[5]"
+   },
+   {
+    "title": "业务指标拆解方法论",
+    "points": [
+     "1. 公式拆解：GMV = 流量×转化率×客单价 2. 维度拆解：用户/渠道/品类/时段 3. 漏斗拆解：曝光→点击→加购→支付 4. 同期群分析"
+    ],
+    "path": "/美团/questions[6]"
+   },
+   {
+    "title": "如何做A/B实验的AA检验？",
+    "points": [
+     "在实验开始前，将两组的指标做t检验，看是否有显著差异。如果有，说明分桶有问题，需要重新随机化。"
+    ],
+    "path": "/美团/questions[7]"
+   },
+   {
+    "title": "SQL：找出沉默用户",
+    "points": [
+     "SELECT user_id FROM users WHERE last_active_date < DATE_SUB(NOW(), INTERVAL 30 DAY) AND user_id NOT IN (SELECT user_id FROM orders WHERE order_date >= DATE_SUB(NOW(), INTERVAL 30 DAY))"
+    ],
+    "path": "/美团/questions[8]"
+   },
+   {
+    "title": "逻辑回归和SVM的适用场景",
+    "points": [
+     "LR：输出概率，可解释性强，适合大规模数据。SVM：高维空间效果好，适合小样本，核函数处理非线性。LR更快，SVM更准(小样本)。"
+    ],
+    "path": "/美团/questions[9]"
+   },
+   {
+    "title": "如何衡量用户满意度？",
+    "points": [
+     "1. NPS(净推荐值) 2. CSAT(满意度) 3. CES(费力指数) 4. 用户留存率 5. 负面反馈率 6. 用户调研 7. 行为指标(使用时长/频次)"
+    ],
+    "path": "/美团/questions[10]"
+   },
+   {
+    "title": "随机森林如何处理缺失值？",
+    "points": [
+     "随机森林在训练时对缺失值有两种处理：1. 使用代理变量(proximity) 2. 训练时忽略缺失值，用投票决定。也可先填充再训练。"
+    ],
+    "path": "/美团/questions[11]"
+   },
+   {
+    "title": "什么是分段式AB实验？",
+    "points": [
+     "将实验分为多个阶段，逐步放量。如：1%→5%→20%→50%→100%。在每个阶段检查指标，发现问题可及时停止，降低风险。"
+    ],
+    "path": "/美团/questions[12]"
+   },
+   {
+    "title": "如何做商品价格预测？",
+    "points": [
+     "1. 特征：历史价格、销量、竞品价格、季节、促销 2. 模型：XGBoost/随机森林/深度学习 3. 考虑需求价格弹性 4. 用时间序列+回归 5. 动态定价"
+    ],
+    "path": "/美团/questions[13]"
+   },
+   {
+    "title": "Python：写一个数据透视分析",
+    "points": [
+     "df.pivot_table(values=\"sales\", index=\"category\", columns=\"month\", aggfunc=\"sum\", fill_value=0)"
+    ],
+    "path": "/美团/questions[14]"
+   },
+   {
+    "title": "内容推荐的核心指标有哪些？",
+    "points": [
+     "1. CTR(点击率) 2. 完播率/阅读率 3. 互动率(点赞/评论/收藏) 4. 用户停留时长 5. 留存率提升 6. 内容多样性 7. 探索利用率"
+    ],
+    "path": "/小红书/questions[0]"
+   },
+   {
+    "title": "SQL：计算笔记互动率",
+    "points": [
+     "SELECT note_id, (likes+comments+shares)/views AS engagement_rate FROM notes"
+    ],
+    "path": "/小红书/questions[1]"
+   },
+   {
+    "title": "解释95%置信区间",
+    "points": [
+     "在重复抽样中，有95%的置信区间会包含总体真值。不是有95%的概率真值在区间内(真值是固定的)。"
+    ],
+    "path": "/小红书/questions[2]"
+   },
+   {
+    "title": "LightGBM vs XGBoost",
+    "points": [
+     "LightGBM更快(基于直方图)，更低内存，支持高效处理类别特征。XGBoost更稳定，支持更多参数调优。LightGBM对过拟合更敏感。"
+    ],
+    "path": "/小红书/questions[3]"
+   },
+   {
+    "title": "如何做用户增长分析？",
+    "points": [
+     "1. 拆解增长公式：新用户+老用户留存 2. 渠道归因(哪些渠道ROI高) 3. 用户生命周期分析 4. 病毒系数(K因子) 5. 北极星指标"
+    ],
+    "path": "/小红书/questions[4]"
+   },
+   {
+    "title": "双重差分法(DID)是什么？",
+    "points": [
+     "对比实验组和对照组在政策前后的差异。处理效应 = (实验组后-前) - (对照组后-前)。用于准实验设计。"
+    ],
+    "path": "/小红书/questions[5]"
+   },
+   {
+    "title": "如何处理高维稀疏特征？",
+    "points": [
+     "1. 降维(PCA/SVD) 2. 特征选择(卡方/互信息) 3. 嵌入学习(Word2Vec/Network Embedding) 4. 使用线性模型加正则化 5. 哈希技巧"
+    ],
+    "path": "/小红书/questions[6]"
+   },
+   {
+    "title": "SQL：用户留存曲线",
+    "points": [
+     "SELECT day, COUNT(DISTINCT user_id)/total_users FROM (SELECT user_id, MIN(date) as first_date FROM logs GROUP BY user_id) t JOIN logs l ON t.user_id=l.user_id GROUP BY DATEDIFF(l.date, t.first_date)"
+    ],
+    "path": "/小红书/questions[7]"
+   },
+   {
+    "title": "归因模型有哪些？",
+    "points": [
+     "1. 首次点击 2. 末次点击 3. 线性归因 4. 时间衰减 5. 位置归因 6. 数据驱动归因(夏普利值) 7. 马尔可夫链归因"
+    ],
+    "path": "/小红书/questions[8]"
+   },
+   {
+    "title": "如何选择分类阈值？",
+    "points": [
+     "1. 根据业务目标(提高精确率/召回率) 2. 看PR曲线 3. F1最大化 4. 成本收益分析 5. 若正例罕见，调低阈值 6. 使用Youden指数"
+    ],
+    "path": "/小红书/questions[9]"
+   },
+   {
+    "title": "什么是蒙特卡洛模拟？",
+    "points": [
+     "通过大量随机采样来估计数值结果。常用于：1. 积分计算 2. 风险分析 3. 期权定价 4. 贝叶斯推断 5. 实验样本量计算"
+    ],
+    "path": "/小红书/questions[10]"
+   },
+   {
+    "title": "嵌入式特征选择方法",
+    "points": [
+     "1. L1正则化(Lasso) 2. 树模型特征重要性 3. 随机森林的Gini重要性 4. XGBoost的gain重要性 5. SHAP值"
+    ],
+    "path": "/小红书/questions[11]"
+   },
+   {
+    "title": "如何衡量内容质量？",
+    "points": [
+     "1. 用户互动率 2. 完播率 3. 收藏率 4. 用户停留时长 5. 跳出率 6. 内容违规率 7. 用户反馈 8. 专家评分"
+    ],
+    "path": "/小红书/questions[12]"
+   },
+   {
+    "title": "时间序列的平稳性检验",
+    "points": [
+     "1. ADF检验(单位根) 2. KPSS检验 3. 看自相关图 4. 看趋势是否消除 5. 做差分后检验。非平稳需差分/取对数处理。"
+    ],
+    "path": "/小红书/questions[13]"
+   },
+   {
+    "title": "Python：实现一个简单的爬虫",
+    "points": [
+     "import requests; from bs4 import BeautifulSoup; r=requests.get(url); soup=BeautifulSoup(r.text); data=soup.find_all(\"div\", class_=\"content\")"
+    ],
+    "path": "/小红书/questions[14]"
+   },
+   {
+    "title": "预测用户购买概率用什么模型？",
+    "points": [
+     "1. 逻辑回归(可解释) 2. XGBoost/LightGBM(准确) 3. 随机森林 4. 神经网络 5. 使用用户行为特征和用户画像特征"
+    ],
+    "path": "/京东/questions[0]"
+   },
+   {
+    "title": "SQL：计算SKU动销率",
+    "points": [
+     "SELECT COUNT(DISTINCT sku_id) / total_skus FROM orders WHERE order_date >= DATE_SUB(NOW(), INTERVAL 30 DAY)"
+    ],
+    "path": "/京东/questions[1]"
+   },
+   {
+    "title": "假设检验的步骤",
+    "points": [
+     "1. 提出H0和H1 2. 确定显著性水平α 3. 选择检验统计量 4. 计算p值 5. 比较p与α 6. 得出结论"
+    ],
+    "path": "/京东/questions[2]"
+   },
+   {
+    "title": "如何做供应链需求预测？",
+    "points": [
+     "1. 时间序列(ARIMA/Prophet) 2. 考虑促销/季节/节假日 3. 机器学习(XGBoost) 4. 多层级预测(总→品类→SKU) 5. 安全库存计算 6. 误差监控"
+    ],
+    "path": "/京东/questions[3]"
+   },
+   {
+    "title": "什么是RFM模型？",
+    "points": [
+     "R(最近购买时间)、F(购买频率)、M(购买金额)。用三个维度给用户打分，分为8个群体，用于精细化运营和流失预警。"
+    ],
+    "path": "/京东/questions[4]"
+   },
+   {
+    "title": "如何处理类别特征？",
+    "points": [
+     "1. One-hot编码 2. Label编码 3. Target编码(用目标均值) 4. 频数编码 5. 嵌入(Embedding) 6. LightGBM可直接处理类别特征"
+    ],
+    "path": "/京东/questions[5]"
+   },
+   {
+    "title": "欠拟合和过拟合的诊断",
+    "points": [
+     "欠拟合：训练集和测试集误差都高。过拟合：训练集误差低，测试集误差高。用学习曲线诊断。"
+    ],
+    "path": "/京东/questions[6]"
+   },
+   {
+    "title": "SQL：计算用户生命周期价值",
+    "points": [
+     "SELECT user_id, SUM(gmv) as LTV FROM orders GROUP BY user_id。更精确：考虑留存和折现，用预测模型估算未来LTV。"
+    ],
+    "path": "/京东/questions[7]"
+   },
+   {
+    "title": "如何做价格敏感度分析？",
+    "points": [
+     "1. 价格弹性 = %Δ需求量/%Δ价格 2. PSM(价格敏感度测试) 3. 联合分析 4. AB实验不同价格 5. 关注需求曲线拐点"
+    ],
+    "path": "/京东/questions[8]"
+   },
+   {
+    "title": "朴素贝叶斯的优缺点",
+    "points": [
+     "优点：简单、快速、小样本效果好、处理缺失值。缺点：强假设(特征独立)、不适合特征相关的数据、概率估计不准。"
+    ],
+    "path": "/京东/questions[9]"
+   },
+   {
+    "title": "箱线图怎么看异常值？",
+    "points": [
+     "上边缘=Q3+1.5*IQR，下边缘=Q1-1.5*IQR。超出上下边缘的点为异常值。IQR=Q3-Q1。"
+    ],
+    "path": "/京东/questions[10]"
+   },
+   {
+    "title": "如何做用户流失预警？",
+    "points": [
+     "1. 定义流失：N天未活跃 2. 特征：活跃时长、互动频率、支付行为 3. 模型：XGBoost/随机森林 4. 预测概率>阈值则预警 5. 运营干预"
+    ],
+    "path": "/京东/questions[11]"
+   },
+   {
+    "title": "什么是双重机器学习？",
+    "points": [
+     "用于因果推断的机器学习方法。用ML估计倾向得分和结果，再用残差做回归。减少模型假设，更灵活的因果估计。"
+    ],
+    "path": "/京东/questions[12]"
+   },
+   {
+    "title": "推荐系统的评价指标",
+    "points": [
+     "离线：Recall@K, Precision@K, NDCG, MRR, Hit Rate。在线：CTR, CVR, GMV提升, 用户满意度, 多样性。"
+    ],
+    "path": "/京东/questions[13]"
+   },
+   {
+    "title": "Python：实现一个线性回归",
+    "points": [
+     "from sklearn.linear_model import LinearRegression; model = LinearRegression(); model.fit(X_train, y_train); pred = model.predict(X_test)"
+    ],
+    "path": "/京东/questions[14]"
+   },
+   {
+    "title": "游戏用户付费预测怎么做？",
+    "points": [
+     "1. 特征：游戏时长、关卡进度、社交互动、历史付费 2. 模型：XGBoost/逻辑回归 3. 处理不平衡(付费用户少) 4. 预测付费概率和LTV 5. 分群运营"
+    ],
+    "path": "/网易/questions[0]"
+   },
+   {
+    "title": "SQL：计算ARPU和ARPPU",
+    "points": [
+     "ARPU = GMV / 总用户数; ARPPU = GMV / 付费用户数"
+    ],
+    "path": "/网易/questions[1]"
+   },
+   {
+    "title": "正态分布的假设检验",
+    "points": [
+     "1. Shapiro-Wilk检验 2. KS检验 3. 偏度和峰度 4. Q-Q图 5. Jarque-Bera检验"
+    ],
+    "path": "/网易/questions[2]"
+   },
+   {
+    "title": "集成学习的Bagging和Boosting",
+    "points": [
+     "Bagging(并行)：随机森林，降低方差。Boosting(串行)：AdaBoost/XGBoost，降低偏差。Bagging更稳定，Boosting更准。"
+    ],
+    "path": "/网易/questions[3]"
+   },
+   {
+    "title": "如何做用户留存分析？",
+    "points": [
+     "1. 计算留存率(日/周/月) 2. 同期群分析(不同时间入群的留存曲线) 3. 分析流失原因 4. 做特征分析找出高留存用户的特征 5. 优化产品"
+    ],
+    "path": "/网易/questions[4]"
+   },
+   {
+    "title": "如何处理时间序列的缺失值？",
+    "points": [
+     "1. 前向填充/后向填充 2. 插值法(线性/样条) 3. 用季节分解填充 4. 预测填充(ARIMA) 5. 删除缺失段 6. 使用能处理缺失的模型"
+    ],
+    "path": "/网易/questions[5]"
+   },
+   {
+    "title": "模型上线后如何监控？",
+    "points": [
+     "1. 业务指标(CTR/CVR) 2. 模型稳定性(PSI) 3. 特征分布变化 4. 预测分布变化 5. 监控推断延迟 6. 设置告警阈值 7. 定期重训练"
+    ],
+    "path": "/网易/questions[6]"
+   },
+   {
+    "title": "SQL：用户行为漏斗分析",
+    "points": [
+     "SELECT step, COUNT(DISTINCT user_id) FROM (SELECT user_id, CASE WHEN page=\"home\" THEN \"home\" ... END as step FROM logs) GROUP BY step"
+    ],
+    "path": "/网易/questions[7]"
+   },
+   {
+    "title": "什么是贝叶斯优化？",
+    "points": [
+     "一种黑盒优化方法，用高斯过程/TPE建模目标函数，用采集函数(EI/UCB)选择下一组参数。用于超参数调优。"
+    ],
+    "path": "/网易/questions[8]"
+   },
+   {
+    "title": "PCA的原理和应用",
+    "points": [
+     "原理：找数据方差最大的方向进行投影，降维。应用：1. 降维可视化 2. 特征压缩 3. 去噪 4. 多重共线性处理 5. 图像压缩"
+    ],
+    "path": "/网易/questions[9]"
+   },
+   {
+    "title": "如何设计一个评分体系？",
+    "points": [
+     "1. 确定目标 2. 选择维度(质量/互动/信任) 3. 权重设计(AHP/熵权) 4. 分数计算 5. 阈值设定 6. 验证(与业务目标相关性)"
+    ],
+    "path": "/网易/questions[10]"
+   },
+   {
+    "title": "如何做异常流量检测？",
+    "points": [
+     "1. 统计方法(同比/环比) 2. 时间序列异常(3σ/STL) 3. 机器学习(隔离森林) 4. 规则检测(频次/IP) 5. 用户行为分析 6. 实时监控"
+    ],
+    "path": "/网易/questions[11]"
+   },
+   {
+    "title": "因果推断的常用方法",
+    "points": [
+     "1. RCT(黄金标准) 2. DID(双重差分) 3. 工具变量(IV) 4. RDD(断点回归) 5. PSM(倾向得分) 6. 因果图(DAG) 7. 因果森林"
+    ],
+    "path": "/网易/questions[12]"
+   },
+   {
+    "title": "如何做文本情感分析？",
+    "points": [
+     "1. 预处理(分词/去停用词) 2. 特征(TF-IDF/Word2Vec/BERT) 3. 模型(朴素贝叶斯/LSTM/Transformers) 4. 情感分类(正/负/中) 5. 情感强度分析"
+    ],
+    "path": "/网易/questions[13]"
+   },
+   {
+    "title": "Python：写一个A/B检验函数",
+    "points": [
+     "from scipy import stats; def ab_test(control, treatment): t, p = stats.ttest_ind(control, treatment); return {\"t_stat\":t, \"p_value\":p, \"significant\": p<0.05}"
+    ],
+    "path": "/网易/questions[14]"
+   },
+   {
+    "title": "智能硬件用户行为分析",
+    "points": [
+     "1. 设备使用数据(时长/频次) 2. 用户画像(年龄/地域) 3. 功能使用分析 4. 用户留存 5. 异常行为检测 6. 使用预测(故障/换新)"
+    ],
+    "path": "/小米/questions[0]"
+   },
+   {
+    "title": "SQL：计算设备活跃率",
+    "points": [
+     "SELECT COUNT(DISTINCT device_id) / total_devices FROM logs WHERE active_date >= DATE_SUB(NOW(), INTERVAL 1 DAY)"
+    ],
+    "path": "/小米/questions[1]"
+   },
+   {
+    "title": "最大似然估计和贝叶斯估计",
+    "points": [
+     "MLE：最大化似然函数，点估计。贝叶斯：先验+似然→后验，分布估计。MLE不考虑先验，贝叶斯可结合先验信息。"
+    ],
+    "path": "/小米/questions[2]"
+   },
+   {
+    "title": "如何做时间序列预测？",
+    "points": [
+     "1. 诊断平稳性 2. 选择模型(ARIMA/Prophet/LSTM) 3. 训练+验证 4. 预测 5. 误差评估(MAPE/RMSE) 6. 业务校准"
+    ],
+    "path": "/小米/questions[3]"
+   },
+   {
+    "title": "如何做用户分群？",
+    "points": [
+     "1. 基于人口属性 2. 基于行为(聚类) 3. 基于价值(RFM) 4. 基于偏好 5. 使用决策树解释分群 6. 验证分群的业务价值"
+    ],
+    "path": "/小米/questions[4]"
+   },
+   {
+    "title": "解释AUC的物理含义",
+    "points": [
+     "AUC = 随机选一个正例和负例，模型给正例打高分给负例打低分的概率。AUC=0.5是随机，1是完美。不受阈值影响。"
+    ],
+    "path": "/小米/questions[5]"
+   },
+   {
+    "title": "如何处理不平衡数据？",
+    "points": [
+     "1. 过采样(SMOTE/ADASYN) 2. 欠采样 3. 调整class_weight 4. 使用Focal Loss 5. 用AUC/PR曲线评价 6. 异常检测方法"
+    ],
+    "path": "/小米/questions[6]"
+   },
+   {
+    "title": "SQL：计算用户留存率",
+    "points": [
+     "SELECT DATEDIFF(l.date, t.first_date) as day, COUNT(DISTINCT user_id)/total_users as retention FROM (SELECT user_id, MIN(date) as first_date FROM logs GROUP BY user_id) t JOIN logs l ON t.user_id=l.user_id GROUP BY day"
+    ],
+    "path": "/小米/questions[7]"
+   },
+   {
+    "title": "如何评估模型的可解释性？",
+    "points": [
+     "1. 特征重要性 2. SHAP值(贡献度) 3. LIME(局部解释) 4. 部分依赖图 5. 决策树可视化 6. 系数解释(线性模型)"
+    ],
+    "path": "/小米/questions[8]"
+   },
+   {
+    "title": "什么是长尾分布？如何处理？",
+    "points": [
+     "长尾：少数头部占大部分，大量尾部稀疏。处理：1. 对数变换 2. 分箱 3. 重采样 4. 使用对长尾鲁棒的损失 5. 分层建模"
+    ],
+    "path": "/小米/questions[9]"
+   },
+   {
+    "title": "如何做竞品分析？",
+    "points": [
+     "1. 确定竞品 2. 拆解功能/体验/定价 3. 用户评价分析 4. 市场份额 5. SWOT分析 6. 差异化策略 7. 数据驱动决策"
+    ],
+    "path": "/小米/questions[10]"
+   },
+   {
+    "title": "特征选择的方法",
+    "points": [
+     "1. 过滤法(方差/卡方/互信息) 2. 包裹法(前向/后向/递归) 3. 嵌入法(L1/树重要性) 4. 混合法 5. 领域知识筛选"
+    ],
+    "path": "/小米/questions[11]"
+   },
+   {
+    "title": "如何做异常检测？",
+    "points": [
+     "1. 统计方法(Z-score/IQR) 2. 聚类(DBSCAN) 3. 隔离森林 4. One-Class SVM 5. 自编码器 6. 时间序列异常(3σ/STL)"
+    ],
+    "path": "/小米/questions[12]"
+   },
+   {
+    "title": "什么是用户生命周期？",
+    "points": [
+     "用户从接触到流失的完整过程：引入期→成长期→成熟期→衰退期→流失期。不同阶段运营策略不同。用LTV和留存率衡量。"
+    ],
+    "path": "/小米/questions[13]"
+   },
+   {
+    "title": "Python：实现一个聚类分析",
+    "points": [
+     "from sklearn.cluster import KMeans; from sklearn.preprocessing import StandardScaler; scaler=StandardScaler(); X_scaled=scaler.fit_transform(X); model=KMeans(n_clusters=3); model.fit(X_scaled); labels=model.labels_"
+    ],
+    "path": "/小米/questions[14]"
+   }
+  ]
+ }
+}

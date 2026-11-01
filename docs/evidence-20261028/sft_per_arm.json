@@ -1,0 +1,434 @@
+[
+ {
+  "file": "sft-qa5-clong.json",
+  "items": 231737,
+  "uniq_pairs": 65357,
+  "uniq_ratio": 0.282,
+  "uniq_prompts": 64688,
+  "new_vs_prev": null
+ },
+ {
+  "file": "sft-qa5-r16.json",
+  "items": 124506,
+  "uniq_pairs": 45051,
+  "uniq_ratio": 0.3618,
+  "uniq_prompts": 44620,
+  "new_vs_prev": 14
+ },
+ {
+  "file": "sft-qa5-r17.json",
+  "items": 130606,
+  "uniq_pairs": 45991,
+  "uniq_ratio": 0.3521,
+  "uniq_prompts": 45560,
+  "new_vs_prev": 947
+ },
+ {
+  "file": "sft-qa5-r18.json",
+  "items": 134206,
+  "uniq_pairs": 47191,
+  "uniq_ratio": 0.3516,
+  "uniq_prompts": 46754,
+  "new_vs_prev": 1200
+ },
+ {
+  "file": "sft-qa5-r19.json",
+  "items": 137791,
+  "uniq_pairs": 48386,
+  "uniq_ratio": 0.3512,
+  "uniq_prompts": 47949,
+  "new_vs_prev": 1195
+ },
+ {
+  "file": "sft-qa5-r20.json",
+  "items": 151736,
+  "uniq_pairs": 54395,
+  "uniq_ratio": 0.3585,
+  "uniq_prompts": 53958,
+  "new_vs_prev": 6011
+ },
+ {
+  "file": "sft-qa5-r21.v1.json",
+  "items": 163214,
+  "uniq_pairs": 59617,
+  "uniq_ratio": 0.3653,
+  "uniq_prompts": 59180,
+  "new_vs_prev": 5222
+ },
+ {
+  "file": "sft-qa5-r21.v2.json",
+  "items": 163688,
+  "uniq_pairs": 59909,
+  "uniq_ratio": 0.366,
+  "uniq_prompts": 59470,
+  "new_vs_prev": 2996
+ },
+ {
+  "file": "sft-qa5-r22.json",
+  "items": 163760,
+  "uniq_pairs": 59939,
+  "uniq_ratio": 0.366,
+  "uniq_prompts": 59500,
+  "new_vs_prev": 1810
+ },
+ {
+  "file": "sft-qa5-r23.json",
+  "items": 164088,
+  "uniq_pairs": 60171,
+  "uniq_ratio": 0.3667,
+  "uniq_prompts": 59732,
+  "new_vs_prev": 3585
+ },
+ {
+  "file": "sft-qa5-v10.json",
+  "items": 71291,
+  "uniq_pairs": 71291,
+  "uniq_ratio": 1.0,
+  "uniq_prompts": 70641,
+  "new_vs_prev": 14568
+ },
+ {
+  "file": "sft-qa5-v11.json",
+  "items": 74135,
+  "uniq_pairs": 74135,
+  "uniq_ratio": 1.0,
+  "uniq_prompts": 73489,
+  "new_vs_prev": 2915
+ },
+ {
+  "file": "sft-qa5-v12.json",
+  "items": 75352,
+  "uniq_pairs": 75352,
+  "uniq_ratio": 1.0,
+  "uniq_prompts": 74433,
+  "new_vs_prev": 1217
+ },
+ {
+  "file": "sft-qa5-v13.json",
+  "items": 78538,
+  "uniq_pairs": 78538,
+  "uniq_ratio": 1.0,
+  "uniq_prompts": 77619,
+  "new_vs_prev": 3186
+ },
+ {
+  "file": "sft-qa5-v14.json",
+  "items": 78513,
+  "uniq_pairs": 78513,
+  "uniq_ratio": 1.0,
+  "uniq_prompts": 77594,
+  "new_vs_prev": 34
+ },
+ {
+  "file": "sft-qa5-v15.json",
+  "items": 78035,
+  "uniq_pairs": 78035,
+  "uniq_ratio": 1.0,
+  "uniq_prompts": 77389,
+  "new_vs_prev": 38
+ },
+ {
+  "file": "sft-qa5-v16.json",
+  "items": 78035,
+  "uniq_pairs": 78035,
+  "uniq_ratio": 1.0,
+  "uniq_prompts": 77388,
+  "new_vs_prev": 1559
+ },
+ {
+  "file": "sft-qa5-v17-old4batch.json",
+  "items": 78185,
+  "uniq_pairs": 78185,
+  "uniq_ratio": 1.0,
+  "uniq_prompts": 77538,
+  "new_vs_prev": 150
+ },
+ {
+  "file": "sft-qa5-v17.json",
+  "items": 78244,
+  "uniq_pairs": 78244,
+  "uniq_ratio": 1.0,
+  "uniq_prompts": 77589,
+  "new_vs_prev": 59
+ },
+ {
+  "file": "sft-qa5-v18-old7batch.json",
+  "items": 78244,
+  "uniq_pairs": 78244,
+  "uniq_ratio": 1.0,
+  "uniq_prompts": 77589,
+  "new_vs_prev": 0
+ },
+ {
+  "file": "sft-qa5-v18.json",
+  "items": 87194,
+  "uniq_pairs": 80034,
+  "uniq_ratio": 0.9179,
+  "uniq_prompts": 79378,
+  "new_vs_prev": 1790
+ },
+ {
+  "file": "sft-qa5-v19.json",
+  "items": 92187,
+  "uniq_pairs": 83835,
+  "uniq_ratio": 0.9094,
+  "uniq_prompts": 83174,
+  "new_vs_prev": 3801
+ },
+ {
+  "file": "sft-qa5-v3bjfood.json",
+  "items": 212474,
+  "uniq_pairs": 62751,
+  "uniq_ratio": 0.2953,
+  "uniq_prompts": 62295,
+  "new_vs_prev": 714
+ },
+ {
+  "file": "sft-qa5-v3ccom.json",
+  "items": 210794,
+  "uniq_pairs": 63018,
+  "uniq_ratio": 0.299,
+  "uniq_prompts": 62472,
+  "new_vs_prev": 468
+ },
+ {
+  "file": "sft-qa5-v3compare.json",
+  "items": 208774,
+  "uniq_pairs": 62870,
+  "uniq_ratio": 0.3011,
+  "uniq_prompts": 62414,
+  "new_vs_prev": 320
+ },
+ {
+  "file": "sft-qa5-v3ctech.json",
+  "items": 210954,
+  "uniq_pairs": 63050,
+  "uniq_ratio": 0.2989,
+  "uniq_prompts": 62531,
+  "new_vs_prev": 500
+ },
+ {
+  "file": "sft-qa5-v3ctl.json",
+  "items": 202814,
+  "uniq_pairs": 61986,
+  "uniq_ratio": 0.3056,
+  "uniq_prompts": 61539,
+  "new_vs_prev": 0
+ },
+ {
+  "file": "sft-qa5-v3docs.json",
+  "items": 211074,
+  "uniq_pairs": 62812,
+  "uniq_ratio": 0.2976,
+  "uniq_prompts": 62311,
+  "new_vs_prev": 826
+ },
+ {
+  "file": "sft-qa5-v3en100.json",
+  "items": 221954,
+  "uniq_pairs": 62550,
+  "uniq_ratio": 0.2818,
+  "uniq_prompts": 62094,
+  "new_vs_prev": 0
+ },
+ {
+  "file": "sft-qa5-v3eng.json",
+  "items": 212014,
+  "uniq_pairs": 62906,
+  "uniq_ratio": 0.2967,
+  "uniq_prompts": 62447,
+  "new_vs_prev": 356
+ },
+ {
+  "file": "sft-qa5-v3fmt.json",
+  "items": 212854,
+  "uniq_pairs": 62770,
+  "uniq_ratio": 0.2949,
+  "uniq_prompts": 62314,
+  "new_vs_prev": 220
+ },
+ {
+  "file": "sft-qa5-v3kao.json",
+  "items": 218969,
+  "uniq_pairs": 64653,
+  "uniq_ratio": 0.2953,
+  "uniq_prompts": 64185,
+  "new_vs_prev": 2103
+ },
+ {
+  "file": "sft-qa5-v3know.json",
+  "items": 217454,
+  "uniq_pairs": 63350,
+  "uniq_ratio": 0.2913,
+  "uniq_prompts": 62894,
+  "new_vs_prev": 800
+ },
+ {
+  "file": "sft-qa5-v3m250voice.json",
+  "items": 208714,
+  "uniq_pairs": 62562,
+  "uniq_ratio": 0.2997,
+  "uniq_prompts": 62106,
+  "new_vs_prev": 12
+ },
+ {
+  "file": "sft-qa5-v3multi.json",
+  "items": 218454,
+  "uniq_pairs": 63050,
+  "uniq_ratio": 0.2886,
+  "uniq_prompts": 62594,
+  "new_vs_prev": 500
+ },
+ {
+  "file": "sft-qa5-v3novel.json",
+  "items": 213594,
+  "uniq_pairs": 63064,
+  "uniq_ratio": 0.2953,
+  "uniq_prompts": 62608,
+  "new_vs_prev": 514
+ },
+ {
+  "file": "sft-qa5-v3paraphrase.json",
+  "items": 208854,
+  "uniq_pairs": 62890,
+  "uniq_ratio": 0.3011,
+  "uniq_prompts": 62434,
+  "new_vs_prev": 340
+ },
+ {
+  "file": "sft-qa5-v3place.json",
+  "items": 216669,
+  "uniq_pairs": 64193,
+  "uniq_ratio": 0.2963,
+  "uniq_prompts": 63725,
+  "new_vs_prev": 1643
+ },
+ {
+  "file": "sft-qa5-v3struct.json",
+  "items": 217454,
+  "uniq_pairs": 67050,
+  "uniq_ratio": 0.3083,
+  "uniq_prompts": 66594,
+  "new_vs_prev": 4500
+ },
+ {
+  "file": "sft-qa5-v3sub.json",
+  "items": 216194,
+  "uniq_pairs": 62937,
+  "uniq_ratio": 0.2911,
+  "uniq_prompts": 62481,
+  "new_vs_prev": 387
+ },
+ {
+  "file": "sft-qa5-v3wordprob.json",
+  "items": 208854,
+  "uniq_pairs": 62950,
+  "uniq_ratio": 0.3014,
+  "uniq_prompts": 62494,
+  "new_vs_prev": 400
+ },
+ {
+  "file": "sft-qa5-v3yuwen.json",
+  "items": 209114,
+  "uniq_pairs": 63199,
+  "uniq_ratio": 0.3022,
+  "uniq_prompts": 62743,
+  "new_vs_prev": 649
+ },
+ {
+  "file": "sft-qa5-v3zaoju.json",
+  "items": 214454,
+  "uniq_pairs": 65550,
+  "uniq_ratio": 0.3057,
+  "uniq_prompts": 65094,
+  "new_vs_prev": 3000
+ },
+ {
+  "file": "sft-qa5-v4.json",
+  "items": 227489,
+  "uniq_pairs": 64410,
+  "uniq_ratio": 0.2831,
+  "uniq_prompts": 63940,
+  "new_vs_prev": 1860
+ },
+ {
+  "file": "sft-qa5-v4dd.json",
+  "items": 64870,
+  "uniq_pairs": 64870,
+  "uniq_ratio": 1.0,
+  "uniq_prompts": 64400,
+  "new_vs_prev": 460
+ },
+ {
+  "file": "sft-qa5-v4k3.json",
+  "items": 138060,
+  "uniq_pairs": 64870,
+  "uniq_ratio": 0.4699,
+  "uniq_prompts": 64400,
+  "new_vs_prev": 0
+ },
+ {
+  "file": "sft-qa5-v4xl.json",
+  "items": 229789,
+  "uniq_pairs": 64870,
+  "uniq_ratio": 0.2823,
+  "uniq_prompts": 64400,
+  "new_vs_prev": 0
+ },
+ {
+  "file": "sft-qa5-v5.json",
+  "items": 232345,
+  "uniq_pairs": 65083,
+  "uniq_ratio": 0.2801,
+  "uniq_prompts": 64613,
+  "new_vs_prev": 213
+ },
+ {
+  "file": "sft-qa5-v5x24.json",
+  "items": 234901,
+  "uniq_pairs": 65083,
+  "uniq_ratio": 0.2771,
+  "uniq_prompts": 64613,
+  "new_vs_prev": 0
+ },
+ {
+  "file": "sft-qa5-v5x48.json",
+  "items": 240013,
+  "uniq_pairs": 65083,
+  "uniq_ratio": 0.2712,
+  "uniq_prompts": 64613,
+  "new_vs_prev": 0
+ },
+ {
+  "file": "sft-qa5-v6.json",
+  "items": 248145,
+  "uniq_pairs": 68840,
+  "uniq_ratio": 0.2774,
+  "uniq_prompts": 68140,
+  "new_vs_prev": 3758
+ },
+ {
+  "file": "sft-qa5-v7.json",
+  "items": 234205,
+  "uniq_pairs": 65518,
+  "uniq_ratio": 0.2797,
+  "uniq_prompts": 64917,
+  "new_vs_prev": 649
+ },
+ {
+  "file": "sft-qa5-v8.json",
+  "items": 69892,
+  "uniq_pairs": 69892,
+  "uniq_ratio": 1.0,
+  "uniq_prompts": 69250,
+  "new_vs_prev": 4374
+ },
+ {
+  "file": "sft-qa5-v9.json",
+  "items": 71045,
+  "uniq_pairs": 71045,
+  "uniq_ratio": 1.0,
+  "uniq_prompts": 70397,
+  "new_vs_prev": 1153
+ }
+]

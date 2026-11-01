@@ -1,0 +1,4 @@
+bench200 items=300 dims=13 -> ['agent', 'code', 'creative', 'eq', 'fmt', 'halluc', 'iq', 'know', 'know2', 'knowledge', 'no_name', 'reasoning', 'safety']
+summary_tables funcs=37: ['_load', '_merge', '_f', '_signed', '_granularity_row', 'table_corpora', 'table_granularity', 'table_bpb', 'table_bpb_pairs', 'table_conventions', 'table_matched', 'table_density', 'table_null', 'table_window_variance', 'table_separability', 'table_l_window_correction', 'table_budget', '_l_rows', '_incomplete_note', 'table_l_tier', 'table_l_conventions', '_base_rows', 'table_baselines', '_absent', '_fertility_col', '_bpt', 'table_cross_domain_fertility', '_k12_mixed', '_k12_bpt', '_k12_norm_block', 'table_k12_fertility', 'table_k12_math_symbols', 'table_posttrain_panel', 'table_notes_probe', 'table_l_generation', '_verdict_lines', 'main']
+persona_probe tests=14
+posttrain tests=15

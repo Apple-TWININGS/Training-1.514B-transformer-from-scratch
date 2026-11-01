@@ -1,0 +1,94 @@
+{
+ "items": "research/results/pilot-l-cloze-val.json",
+ "n_items": 100,
+ "stages": {
+  "base": {
+   "raw": {
+    "n": 100,
+    "seg_empty": 0.02,
+    "cloze_exact": 0.0,
+    "prefix4": 0.03,
+    "prefix1": 0.05,
+    "containment": 0.0,
+    "mean_lcp_chars": 0.19,
+    "mean_answer_chars": 13.05
+   },
+   "instruct": {
+    "n": 100,
+    "seg_empty": 0.05,
+    "cloze_exact": 0.0,
+    "prefix4": 0.01,
+    "prefix1": 0.04,
+    "containment": 0.0,
+    "mean_lcp_chars": 0.13,
+    "mean_answer_chars": 13.05
+   }
+  },
+  "cpt": {
+   "raw": {
+    "n": 100,
+    "seg_empty": 0.0,
+    "cloze_exact": 0.0,
+    "prefix4": 0.01,
+    "prefix1": 0.04,
+    "containment": 0.0,
+    "mean_lcp_chars": 0.09,
+    "mean_answer_chars": 13.05
+   },
+   "instruct": {
+    "n": 100,
+    "seg_empty": 0.0,
+    "cloze_exact": 0.0,
+    "prefix4": 0.0,
+    "prefix1": 0.02,
+    "containment": 0.0,
+    "mean_lcp_chars": 0.02,
+    "mean_answer_chars": 13.05
+   }
+  },
+  "sft": {
+   "raw": {
+    "n": 100,
+    "seg_empty": 0.46,
+    "cloze_exact": 0.0,
+    "prefix4": 0.03,
+    "prefix1": 0.06,
+    "containment": 0.0,
+    "mean_lcp_chars": 0.22,
+    "mean_answer_chars": 13.05
+   },
+   "instruct": {
+    "n": 100,
+    "seg_empty": 0.03,
+    "cloze_exact": 0.0,
+    "prefix4": 0.04,
+    "prefix1": 0.12,
+    "containment": 0.0,
+    "mean_lcp_chars": 0.35,
+    "mean_answer_chars": 13.05
+   }
+  },
+  "dpo": {
+   "raw": {
+    "n": 100,
+    "seg_empty": 0.12,
+    "cloze_exact": 0.0,
+    "prefix4": 0.01,
+    "prefix1": 0.06,
+    "containment": 0.0,
+    "mean_lcp_chars": 0.12,
+    "mean_answer_chars": 13.05
+   },
+   "instruct": {
+    "n": 100,
+    "seg_empty": 0.0,
+    "cloze_exact": 0.0,
+    "prefix4": 0.02,
+    "prefix1": 0.06,
+    "containment": 0.0,
+    "mean_lcp_chars": 0.16,
+    "mean_answer_chars": 13.05
+   }
+  }
+ }
+}

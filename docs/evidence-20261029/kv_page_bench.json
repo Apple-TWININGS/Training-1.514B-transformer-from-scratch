@@ -1,0 +1,30 @@
+[
+  {
+    "ckpt": "checkpoints\\m500l\\M500L_S16.pt",
+    "arch": "legacy",
+    "params": 509678080,
+    "prompt_tokens": 32,
+    "new_tokens": 48,
+    "ms_per_token_plain": 300.4,
+    "ms_per_token_cached": 145.8,
+    "speedup": 2.06,
+    "tokens_identical": true,
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "where": "laptop CPU · 与 ops/chat/webchat.py 同一条 _load 路径"
+  },
+  {
+    "ckpt": "checkpoints\\n336\\N336S6.pt",
+    "arch": "modern",
+    "params": 337694720,
+    "prompt_tokens": 32,
+    "new_tokens": 48,
+    "ms_per_token_plain": 291.9,
+    "ms_per_token_cached": 133.1,
+    "speedup": 2.19,
+    "tokens_identical": true,
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "where": "laptop CPU · 与 ops/chat/webchat.py 同一条 _load 路径"
+  }
+]

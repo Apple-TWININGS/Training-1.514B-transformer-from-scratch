@@ -1,0 +1,60 @@
+──── 预检 ────
+  OK 卡上没有任何进程
+    0 %, 0 MiB, 81920 MiB
+[2026-10-07 00:39:10] 只预检，未起任务。
+──── 预检 ────
+  OK 卡上没有任何进程
+    0 %, 0 MiB, 81920 MiB
+[2026-10-07 00:39:26] ==== 峰值显存实测（batch 16 / 20 步，单进程）====
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+  File "/root/autodl-tmp/Training-a-transformer-from-scratch/research/posttrain.py", line 66, in load_ckpt
+    raw = torch.load(path, map_location="cpu", weights_only=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 1530, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'checkpoints/runs/e1e04d0216beee28.pt'
+[2026-10-07 00:39:28] 单进程峰值  MiB；**两进程并行**合计 0 MiB（+eval 阶段单进程）
+[2026-10-07 00:39:28] 余量算式：81,920 − 0 = 81920 MiB（≥20 GB 门槛：1）
+[2026-10-07 00:39:28] ==== 并行起 A 与 B ====
+[2026-10-07 00:39:30] A pid=735966  B pid=736035
+[2026-10-07 00:55:51] 两臂结束：A rc=0  B rc=0
+[2026-10-07 00:55:51] ==== 评测（串行）====
+[2026-10-07 00:55:51] 占用 GPU_OWNER.eval pid=737722
+[2026-10-07 00:55:51] ① 面板 + 原样样本 + 对话演示
+[2026-10-07 00:58:50] ① rc=0
+[2026-10-07 00:58:50] ② 笔记探针 232 题（走 score_mc_items）
+[2026-10-07 00:59:33] ② rc=0
+[2026-10-07 00:59:33] ③ 会说话的机械验收（四档解码 × 三档判据）
+[2026-10-07 01:01:10] ③ rc=0
+[2026-10-07 01:01:10] EVAL DONE
+[2026-10-07 01:01:10] GPU_OWNER.eval 已清（双核通过）
+[2026-10-07 01:01:10] 评测 rc=0
+[2026-10-07 01:01:10] ALL DONE（产物在 /root/autodl-tmp/sft-lr15）
+──── 预检 ────
+  OK 卡上没有任何进程
+    0 %, 0 MiB, 81920 MiB
+[2026-10-07 01:04:33] ==== 峰值显存实测（batch 16 / 20 步，单进程）====
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+  File "/root/autodl-tmp/Training-a-transformer-from-scratch/research/posttrain.py", line 66, in load_ckpt
+    raw = torch.load(path, map_location="cpu", weights_only=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 1530, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 776, in __init__
+    super().__init__(open(name, mode))  # noqa: SIM115
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'checkpoints/runs/NOPE.pt'
+[2026-10-07 01:04:35] !! 显存实测进程退出码 1 —— 不许起，报人

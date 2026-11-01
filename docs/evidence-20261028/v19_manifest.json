@@ -1,0 +1,1051 @@
+{
+ "eos": 1,
+ "vocab_size": 65536,
+ "tokenizer": "/root/autodl-tmp/tokenizer65k/tokenizer.json",
+ "corpus_version": "v19",
+ "derived_from": "corpus-v18（硬链）+ corpus-add-1026 经五轮闸与 v18 交叉比对后的余量",
+ "profiles": {
+  "arxiv_ml": {
+   "train_tokens": 367308058,
+   "shards": [
+    {
+     "file": "arxiv_ml.bin",
+     "tokens": 367308058,
+     "docs": 513645
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "camel_astro": {
+   "train_tokens": 15180450,
+   "shards": [
+    {
+     "file": "camel_astro.bin",
+     "tokens": 15180450,
+     "docs": 2313
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "code_plus": {
+   "train_tokens": 945995132,
+   "shards": [
+    {
+     "file": "code_plus.bin",
+     "tokens": 945995132,
+     "docs": 756059
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "cosmopedia": {
+   "train_tokens": 7749184,
+   "shards": [
+    {
+     "file": "cosmopedia.bin",
+     "tokens": 7749184
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "cpp_plus_dd": {
+   "train_tokens": 163534237,
+   "shards": [
+    {
+     "file": "cpp_plus_dd.bin",
+     "tokens": 163534237,
+     "docs": 82970
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "dialogue": {
+   "train_tokens": 13661109,
+   "shards": [
+    {
+     "file": "dialogue.bin",
+     "tokens": 13661109,
+     "docs": 306955
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "en_dedup": {
+   "train_tokens": 678436475,
+   "shards": [
+    {
+     "file": "en_dedup.bin",
+     "tokens": 678436475,
+     "docs": 10785184
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "en_plus3": {
+   "train_tokens": 6448550,
+   "shards": [
+    {
+     "file": "en_plus3.bin",
+     "tokens": 6448550
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "forum": {
+   "train_tokens": 59909221,
+   "shards": [
+    {
+     "file": "forum.bin",
+     "tokens": 59909221,
+     "docs": 590569
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "ic2_film": {
+   "train_tokens": 127950621,
+   "shards": [
+    {
+     "file": "ic2_film.bin",
+     "tokens": 127950621,
+     "docs": 1285429
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "ic2_lit": {
+   "train_tokens": 264956057,
+   "shards": [
+    {
+     "file": "ic2_lit.bin",
+     "tokens": 264956057,
+     "docs": 2098204
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "ic2_news": {
+   "train_tokens": 56404377,
+   "shards": [
+    {
+     "file": "ic2_news.bin",
+     "tokens": 56404377,
+     "docs": 592983
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "ic2_tech": {
+   "train_tokens": 121256798,
+   "shards": [
+    {
+     "file": "ic2_tech.bin",
+     "tokens": 121256798,
+     "docs": 1527375
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "jihu_java": {
+   "train_tokens": 61411115,
+   "shards": [
+    {
+     "file": "jihu_java.bin",
+     "tokens": 61411115,
+     "docs": 36682
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "math2": {
+   "train_tokens": 13070834,
+   "shards": [
+    {
+     "file": "math2.bin",
+     "tokens": 13070834,
+     "docs": 177999
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "math_gaokao_en": {
+   "train_tokens": 128460,
+   "shards": [
+    {
+     "file": "math_gaokao_en.bin",
+     "tokens": 128460
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "math_gaokao_human": {
+   "train_tokens": 161880,
+   "shards": [
+    {
+     "file": "math_gaokao_human.bin",
+     "tokens": 161880
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "math_gaokao_stem": {
+   "train_tokens": 593249,
+   "shards": [
+    {
+     "file": "math_gaokao_stem.bin",
+     "tokens": 593249,
+     "docs": 1129
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "math_instruct": {
+   "train_tokens": 22002749,
+   "shards": [
+    {
+     "file": "math_instruct.bin",
+     "tokens": 22002749,
+     "docs": 88458
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "math_metaqa": {
+   "train_tokens": 48856444,
+   "shards": [
+    {
+     "file": "math_metaqa.bin",
+     "tokens": 48856444,
+     "docs": 208753
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "math_numina": {
+   "train_tokens": 356802388,
+   "shards": [
+    {
+     "file": "math_numina.bin",
+     "tokens": 356802388,
+     "docs": 816279
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "math_plus": {
+   "train_tokens": 419326670,
+   "shards": [
+    {
+     "file": "math_plus.bin",
+     "tokens": 419326670,
+     "docs": 193996
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "math_web": {
+   "train_tokens": 448809076,
+   "shards": [
+    {
+     "file": "math_web.bin",
+     "tokens": 448809076,
+     "docs": 202704
+    }
+   ],
+   "origin": "019 math topup",
+   "cleaned": true
+  },
+  "math_web2": {
+   "train_tokens": 448571081,
+   "shards": [
+    {
+     "file": "math_web2.bin",
+     "tokens": 448571081,
+     "docs": 199891
+    }
+   ],
+   "origin": "019 math topup",
+   "cleaned": true
+  },
+  "md_book": {
+   "train_tokens": 76566403,
+   "shards": [
+    {
+     "file": "md_book.bin",
+     "tokens": 76566403,
+     "docs": 63730
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "md_code": {
+   "train_tokens": 288697930,
+   "shards": [
+    {
+     "file": "md_code.bin",
+     "tokens": 288697930,
+     "docs": 142340
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "md_finance": {
+   "train_tokens": 212011487,
+   "shards": [
+    {
+     "file": "md_finance.bin",
+     "tokens": 212011487,
+     "docs": 71422
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "md_gov": {
+   "train_tokens": 137016671,
+   "shards": [
+    {
+     "file": "md_gov.bin",
+     "tokens": 137016671,
+     "docs": 161695
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "md_law": {
+   "train_tokens": 238228238,
+   "shards": [
+    {
+     "file": "md_law.bin",
+     "tokens": 238228238,
+     "docs": 177742
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "md_math": {
+   "train_tokens": 22740062,
+   "shards": [
+    {
+     "file": "md_math.bin",
+     "tokens": 22740062,
+     "docs": 76950
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "md_news": {
+   "train_tokens": 140358561,
+   "shards": [
+    {
+     "file": "md_news.bin",
+     "tokens": 140358561,
+     "docs": 47886
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "md_wiki": {
+   "train_tokens": 111781975,
+   "shards": [
+    {
+     "file": "md_wiki.bin",
+     "tokens": 111781975,
+     "docs": 224847
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "med": {
+   "train_tokens": 57817489,
+   "shards": [
+    {
+     "file": "med.bin",
+     "tokens": 57817489,
+     "docs": 703080
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "med2": {
+   "train_tokens": 71331142,
+   "shards": [
+    {
+     "file": "med2.bin",
+     "tokens": 71331142,
+     "docs": 202581
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "ml_doc_zh": {
+   "train_tokens": 2362877,
+   "shards": [
+    {
+     "file": "ml_doc_zh.bin",
+     "tokens": 2362877,
+     "docs": 4109
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "ml_en": {
+   "train_tokens": 39369824,
+   "shards": [
+    {
+     "file": "ml_en.bin",
+     "tokens": 39369824,
+     "docs": 28910
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "ml_zh": {
+   "train_tokens": 4782692,
+   "shards": [
+    {
+     "file": "ml_zh.bin",
+     "tokens": 4782692,
+     "docs": 3864
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "my_code": {
+   "train_tokens": 6848158,
+   "shards": [
+    {
+     "file": "my_code.bin",
+     "tokens": 6848158,
+     "docs": 2842
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "my_docs": {
+   "train_tokens": 5423458,
+   "shards": [
+    {
+     "file": "my_docs.bin",
+     "tokens": 5423458,
+     "docs": 1135
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "news": {
+   "train_tokens": 331711564,
+   "shards": [
+    {
+     "file": "news.bin",
+     "tokens": 331711564,
+     "docs": 4295161
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "novel": {
+   "train_tokens": 404212544,
+   "shards": [
+    {
+     "file": "novel.bin",
+     "tokens": 404212544,
+     "docs": 7088940
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "public_domain": {
+   "train_tokens": 14379835,
+   "shards": [
+    {
+     "file": "public_domain.bin",
+     "tokens": 14379835
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "qa": {
+   "train_tokens": 205873031,
+   "shards": [
+    {
+     "file": "qa.bin",
+     "tokens": 205873031,
+     "docs": 343911
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "skypile_019": {
+   "train_tokens": 5550360568,
+   "shards": [
+    {
+     "file": "train-00004.bin",
+     "tokens": 1582537478,
+     "docs": 2725675
+    },
+    {
+     "file": "train-00005.bin",
+     "tokens": 1165217870,
+     "docs": 2022328
+    },
+    {
+     "file": "train-00006.bin",
+     "tokens": 1028393345,
+     "docs": 1760982
+    },
+    {
+     "file": "train-00007.bin",
+     "tokens": 837571540,
+     "docs": 1397601
+    },
+    {
+     "file": "train-00008.bin",
+     "tokens": 936640335,
+     "docs": 1580093
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "skypile_worker": {
+   "train_tokens": 5565911168,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 1999521901,
+     "docs": 3392834
+    },
+    {
+     "file": "train-00001.bin",
+     "tokens": 790250256,
+     "docs": 1347742
+    },
+    {
+     "file": "train-00002.bin",
+     "tokens": 1999308824,
+     "docs": 3480299
+    },
+    {
+     "file": "train-00003.bin",
+     "tokens": 776830187,
+     "docs": 1342437
+    }
+   ],
+   "origin": "worker skypile（4 片，开片已截到 state 边界）",
+   "cleaned": true
+  },
+  "wiki2": {
+   "train_tokens": 63967954,
+   "shards": [
+    {
+     "file": "wiki2.bin",
+     "tokens": 63967954,
+     "docs": 775987
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "wiki_zh": {
+   "train_tokens": 220621994,
+   "shards": [
+    {
+     "file": "wiki_zh.bin",
+     "tokens": 220621994,
+     "docs": 588288
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "za__00000": {
+   "train_tokens": 101760824,
+   "shards": [
+    {
+     "file": "za__00000.bin",
+     "tokens": 101760824,
+     "docs": 127347
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "za__00001": {
+   "train_tokens": 103159525,
+   "shards": [
+    {
+     "file": "za__00001.bin",
+     "tokens": 103159525,
+     "docs": 128939
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "za__00002": {
+   "train_tokens": 102710439,
+   "shards": [
+    {
+     "file": "za__00002.bin",
+     "tokens": 102710439,
+     "docs": 128138
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "za__00003": {
+   "train_tokens": 101459112,
+   "shards": [
+    {
+     "file": "za__00003.bin",
+     "tokens": 101459112,
+     "docs": 126773
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "za__00004": {
+   "train_tokens": 100883032,
+   "shards": [
+    {
+     "file": "za__00004.bin",
+     "tokens": 100883032,
+     "docs": 126437
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "za__00005": {
+   "train_tokens": 100067639,
+   "shards": [
+    {
+     "file": "za__00005.bin",
+     "tokens": 100067639,
+     "docs": 125368
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "za__00006": {
+   "train_tokens": 99105960,
+   "shards": [
+    {
+     "file": "za__00006.bin",
+     "tokens": 99105960,
+     "docs": 123655
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "za__00007": {
+   "train_tokens": 98951924,
+   "shards": [
+    {
+     "file": "za__00007.bin",
+     "tokens": 98951924,
+     "docs": 123736
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "za__00008": {
+   "train_tokens": 98424004,
+   "shards": [
+    {
+     "file": "za__00008.bin",
+     "tokens": 98424004,
+     "docs": 122985
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "za__00009": {
+   "train_tokens": 97510291,
+   "shards": [
+    {
+     "file": "za__00009.bin",
+     "tokens": 97510291,
+     "docs": 122084
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "za__00010": {
+   "train_tokens": 97126877,
+   "shards": [
+    {
+     "file": "za__00010.bin",
+     "tokens": 97126877,
+     "docs": 121690
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "za__00011": {
+   "train_tokens": 96971010,
+   "shards": [
+    {
+     "file": "za__00011.bin",
+     "tokens": 96971010,
+     "docs": 121537
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "za__00012": {
+   "train_tokens": 96538134,
+   "shards": [
+    {
+     "file": "za__00012.bin",
+     "tokens": 96538134,
+     "docs": 120971
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "za__00013": {
+   "train_tokens": 96067955,
+   "shards": [
+    {
+     "file": "za__00013.bin",
+     "tokens": 96067955,
+     "docs": 119953
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "za__00014": {
+   "train_tokens": 95879649,
+   "shards": [
+    {
+     "file": "za__00014.bin",
+     "tokens": 95879649,
+     "docs": 120447
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "za__00015": {
+   "train_tokens": 94946271,
+   "shards": [
+    {
+     "file": "za__00015.bin",
+     "tokens": 94946271,
+     "docs": 118973
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "za__00016": {
+   "train_tokens": 95393482,
+   "shards": [
+    {
+     "file": "za__00016.bin",
+     "tokens": 95393482,
+     "docs": 118646
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "za__00017": {
+   "train_tokens": 94335539,
+   "shards": [
+    {
+     "file": "za__00017.bin",
+     "tokens": 94335539,
+     "docs": 118461
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "za__00018": {
+   "train_tokens": 94253243,
+   "shards": [
+    {
+     "file": "za__00018.bin",
+     "tokens": 94253243,
+     "docs": 118141
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "za__00019": {
+   "train_tokens": 93475164,
+   "shards": [
+    {
+     "file": "za__00019.bin",
+     "tokens": 93475164,
+     "docs": 117142
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "zh_extra": {
+   "train_tokens": 533526813,
+   "shards": [
+    {
+     "file": "zh_extra.bin",
+     "tokens": 533526813,
+     "docs": 6816301
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "zn__00200": {
+   "train_tokens": 93010076,
+   "shards": [
+    {
+     "file": "zn__00200.bin",
+     "tokens": 93010076,
+     "docs": 116803
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "zn__00201": {
+   "train_tokens": 93466912,
+   "shards": [
+    {
+     "file": "zn__00201.bin",
+     "tokens": 93466912,
+     "docs": 116879
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "zn__00202": {
+   "train_tokens": 93324331,
+   "shards": [
+    {
+     "file": "zn__00202.bin",
+     "tokens": 93324331,
+     "docs": 116497
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "zn__00203": {
+   "train_tokens": 91965486,
+   "shards": [
+    {
+     "file": "zn__00203.bin",
+     "tokens": 91965486,
+     "docs": 115963
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "zn__00204": {
+   "train_tokens": 91980650,
+   "shards": [
+    {
+     "file": "zn__00204.bin",
+     "tokens": 91980650,
+     "docs": 115389
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "zn__00205": {
+   "train_tokens": 91617608,
+   "shards": [
+    {
+     "file": "zn__00205.bin",
+     "tokens": 91617608,
+     "docs": 115091
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "zn__00206": {
+   "train_tokens": 91133961,
+   "shards": [
+    {
+     "file": "zn__00206.bin",
+     "tokens": 91133961,
+     "docs": 114966
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "zn__00207": {
+   "train_tokens": 91784048,
+   "shards": [
+    {
+     "file": "zn__00207.bin",
+     "tokens": 91784048,
+     "docs": 115130
+    }
+   ],
+   "origin": "corpus-v16",
+   "cleaned": true
+  },
+  "add_1027": {
+   "train_tokens": 1331070305,
+   "docs": 796549,
+   "shards": [
+    {
+     "file": "book_cs.bin",
+     "tokens": 2564286,
+     "bytes": 5128572
+    },
+    {
+     "file": "humanities_en.bin",
+     "tokens": 186938583,
+     "bytes": 373877166
+    },
+    {
+     "file": "math_arxiv.bin",
+     "tokens": 764178304,
+     "bytes": 1528356608
+    },
+    {
+     "file": "math_numina.bin",
+     "tokens": 375278782,
+     "bytes": 750557564
+    },
+    {
+     "file": "math_web.bin",
+     "tokens": 811969,
+     "bytes": 1623938
+    },
+    {
+     "file": "math_web2.bin",
+     "tokens": 1262125,
+     "bytes": 2524250
+    },
+    {
+     "file": "ml_doc_zh.bin",
+     "tokens": 13019,
+     "bytes": 26038
+    },
+    {
+     "file": "my_code.bin",
+     "tokens": 7467,
+     "bytes": 14934
+    },
+    {
+     "file": "my_docs.bin",
+     "tokens": 15770,
+     "bytes": 31540
+    }
+   ],
+   "sources": {
+    "book_cs": {
+     "docs": 360,
+     "tokens": 2564286
+    },
+    "humanities_en": {
+     "docs": 34844,
+     "tokens": 186938583
+    },
+    "math_arxiv": {
+     "docs": 37452,
+     "tokens": 764178304
+    },
+    "math_numina": {
+     "docs": 723010,
+     "tokens": 375278782
+    },
+    "math_web": {
+     "docs": 288,
+     "tokens": 811969
+    },
+    "math_web2": {
+     "docs": 575,
+     "tokens": 1262125
+    },
+    "ml_doc_zh": {
+     "docs": 12,
+     "tokens": 13019
+    },
+    "my_code": {
+     "docs": 3,
+     "tokens": 7467
+    },
+    "my_docs": {
+     "docs": 5,
+     "tokens": 15770
+    }
+   }
+  }
+ },
+ "total_train_tokens": 22982800104,
+ "total_bytes": 45965600208,
+ "note": "R2 估计量已按 B 审计修正（bottom-k 集合交集）；短文档门槛 64→47；R4 只对新 profile 做。残余率 1/64 抽样见 /root/dedup5/residual.json。**内容清洗（HTML/mojibake/JSON）仍未做**。",
+ "dedup_checked": true,
+ "dedup_checked_evidence": {
+  "gate": "R1 精确 / R2 MinHash-LSH / R3 模板 / R4 退化（_dedup5.py rounds）",
+  "cross_v18": "doc_hash 精确 + v18 1/64 抽样近似（_cross_v18_lite.py）",
+  "new_kept_docs": 796549,
+  "new_kept_tokens": 1331070305,
+  "stamped_at": "2026-10-28 08:35:03"
+ }
+}

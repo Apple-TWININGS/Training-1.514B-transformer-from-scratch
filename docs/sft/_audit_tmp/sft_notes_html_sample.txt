@@ -1,0 +1,239 @@
+### line 2 | tag=notes_html | source=199管理类联考数学基础知识全景总结（约3000字）.md
+P: 问：讲讲「算术模块（整数、分数、比例、绝对值、平均数）」 ⏎ 答：
+A: 算术是应用题的数学语言底层，单独命题约4—7题，更多时候嵌进行程、工程、利润题中。 ⏎ **1. 整数与实数性质** ⏎ - 奇偶性：加减法“同偶异奇”，乘法“有偶则偶”；2是唯一偶质数。 ⏎ - 整除判别：末位判2/5，数字和判3/9；两整数关系满足 $m\times n=(m,n)\times[m,n]$（积=最大公约×最小公倍）。 ⏎ - 质数合数：40以内质数必背（2,3,5,7,11,13,17,19,23,29,31,37）；质因数分解常用于不定方程与计数。 ⏎ - 有理数±无理数=无理数；无理数估值 $\sqrt2\approx1.41,\ \sqrt3\approx1.73,\ \pi\approx3.14$。 ⏎ **2. 分数、百分数、比与比例** ⏎ - 连比桥接：甲:乙=a:b，乙:丙=c:d ⇒ 甲:乙:丙=ac:bc:bd。 ⏎ - 增长率：基期a，平均增长率x，n期后 $b=a(1+x)^n$；利润类、人口类、GDP类题直接套用。 ⏎ - 平均数：算术平均 $\bar x=\frac{\sum x_i}{n}$，加权平均数；几何平均 $\sqrt[n]{x_1\cdots x_n}$（正数）。 ⏎ **3. 绝对值** ⏎ - 非负性 $|a|\ge0,\ |a|^2=a^2,\ |ab|=|a||b|$。 ⏎ - 三角不等式 $||a|-|b||\le|a\pm b|\le|a|+|b|$。 ⏎ - 几何意义： $|x-a|$ 为数轴上x到a的距离； $|x-a|+|x-b|$ 最小值在 $a\le x\le b$ 取得，值为 $|a-b|$。 
+
+### line 83 | tag=notes_html | source=Leetcode\LeetCode 100 C++ 题解.md
+P: 问：讲讲「#73 矩阵置零」 ⏎ 答：
+A: **题目**：矩阵中有 0 则整行整列置零，原地 ⏎ ```cpp ⏎ class Solution { ⏎ public: ⏎  void setZeroes(vector<vector<int>>& matrix) { ⏎  int m = matrix.size(), n = matrix[0].size(); ⏎  bool firstRowZero = false, firstColZero = false; ⏎  for (int j = 0; j < n; j++) if (matrix[0][j] == 0) firstRowZero = true; ⏎  for (int i = 0; i < m; i++) if (matrix[i][0] == 0) firstColZero = true; ⏎   ⏎  for (int i = 1; i < m; i++) ⏎  for (int j = 1; j < n; j++) ⏎  if (matrix[i][j] == 0) ⏎  matrix[i][0] = 0, matrix[0][j] = 0; ⏎   ⏎  for (int i = 1; i < m; i++) ⏎  for (int j = 1; j < n; j++) ⏎  if (matrix[i][0] == 0 || matrix[0][j] == 0) ⏎  matrix[i][j] = 0; ⏎   ⏎  if (firstRowZero) for (int j = 0; j < n; j++) matrix[0][j] = 0; ⏎ 
+
+### line 91 | tag=notes_html | source=Leetcode\LeetCode 100 C++ 题解.md
+P: 问：讲讲「#20 有效的括号」 ⏎ 答：
+A: **题目**：判断括号字符串是否有效 ⏎ ```cpp ⏎ class Solution { ⏎ public: ⏎  bool isValid(string s) { ⏎  unordered_map<char, char> mp = {{')', '('}, {'}', '{'}, {']', '['}}; ⏎  stack<char> st; ⏎  for (char c : s) { ⏎  if (mp.count(c)) { ⏎  if (st.empty() || st.top() != mp[c]) return false; ⏎  st.pop(); ⏎  } else { ⏎  st.push(c); ⏎  } ⏎  } ⏎  return st.empty(); ⏎  } ⏎ }; ⏎ ```
+
+### line 106 | tag=notes_html | source=Leetcode\LeetCode 100 C++ 题解.md
+P: 问：讲讲「#2 两数相加」 ⏎ 答：
+A: **题目**：两个链表表示的数字相加 ⏎ ```cpp ⏎ class Solution { ⏎ public: ⏎  ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) { ⏎  ListNode* dummy = new ListNode(); ⏎  ListNode* cur = dummy; ⏎  int carry = 0; ⏎  while (l1 || l2 || carry) { ⏎  int v1 = l1 ? l1->val : 0; ⏎  int v2 = l2 ? l2->val : 0; ⏎  int total = v1 + v2 + carry; ⏎  carry = total / 10; ⏎  cur->next = new ListNode(total % 10); ⏎  cur = cur->next; ⏎  if (l1) l1 = l1->next; ⏎  if (l2) l2 = l2->next; ⏎  } ⏎  return dummy->next; ⏎  } ⏎ }; ⏎ ```
+
+### line 117 | tag=notes_html | source=Leetcode\LeetCode 100 C++ 题解.md
+P: 问：讲讲「题目**：是否存在根到叶子路径和等于 target ```c」 ⏎ 答：
+A: **题目**：是否存在根到叶子路径和等于 target ⏎ ```cpp ⏎ class Solution { ⏎ public: ⏎  bool hasPathSum(TreeNode* root, int targetSum) { ⏎  if (!root) return false; ⏎  if (!root->left && !root->right) return root->val == targetSum; ⏎  return hasPathSum(root->left, targetSum - root->val) || hasPathSum(root->right, targetSum - root->val); ⏎  } ⏎ }; ⏎ ```
+
+### line 119 | tag=notes_html | source=Leetcode\LeetCode 100 C++ 题解.md
+P: 问：讲讲「#236 二叉树的最近公共祖先」 ⏎ 答：
+A: **题目**：找两个节点的最近公共祖先 ⏎ ```cpp ⏎ class Solution { ⏎ public: ⏎  TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) { ⏎  if (!root || root == p || root == q) return root; ⏎  TreeNode* left = lowestCommonAncestor(root->left, p, q); ⏎  TreeNode* right = lowestCommonAncestor(root->right, p, q); ⏎  if (left && right) return root; ⏎  return left ? left : right; ⏎  } ⏎ }; ⏎ ```
+
+### line 144 | tag=notes_html | source=Leetcode\LeetCode 100 C++ 题解.md
+P: 问：讲讲「#416 分割等和子集」 ⏎ 答：
+A: **题目**：能否将数组分成两个和相等的子集 ⏎ ```cpp ⏎ class Solution { ⏎ public: ⏎  bool canPartition(vector<int>& nums) { ⏎  int total = accumulate(nums.begin(), nums.end(), 0); ⏎  if (total % 2) return false; ⏎  int target = total / 2; ⏎  vector<bool> dp(target + 1, false); ⏎  dp[0] = true; ⏎  for (int num : nums) { ⏎  for (int i = target; i >= num; i--) { ⏎  if (dp[i - num]) dp[i] = true; ⏎  } ⏎  } ⏎  return dp[target]; ⏎  } ⏎ }; ⏎ ```
+
+### line 145 | tag=notes_html | source=Leetcode\LeetCode 100 C++ 题解.md
+P: 问：讲讲「#121 买卖股票的最佳时机」 ⏎ 答：
+A: **题目**：一次交易的最大利润 ⏎ ```cpp ⏎ class Solution { ⏎ public: ⏎  int maxProfit(vector<int>& prices) { ⏎  int minPrice = INT_MAX; ⏎  int maxProfit = 0; ⏎  for (int price : prices) { ⏎  if (price < minPrice) minPrice = price; ⏎  else if (price - minPrice > maxProfit) maxProfit = price - minPrice; ⏎  } ⏎  return maxProfit; ⏎  } ⏎ }; ⏎ ```
+
+### line 177 | tag=notes_html | source=Leetcode\Leetcode100题C++ Python双解法.md
+P: 问：讲讲「9. #76 最小覆盖子串」 ⏎ 答：
+A: **题目**：s 中包含 t 所有字符的最短子串 ⏎ **Python** ⏎ ```python ⏎ class Solution: ⏎  def minWindow(self, s: str, t: str) -> str: ⏎  from collections import Counter ⏎  need = Counter(t) ⏎  missing = len(t) ⏎  l = 0 ⏎  start, end = 0, float('inf') ⏎  for r, ch in enumerate(s): ⏎  if need[ch] > 0: ⏎  missing -= 1 ⏎  need[ch] -= 1 ⏎  while missing == 0: ⏎  if r - l < end - start: ⏎  start, end = l, r ⏎  need[s[l]] += 1 ⏎  if need[s[l]] > 0: ⏎  missing += 1 ⏎  l += 1 ⏎  return s[start:end+1] if end != float('inf') else "" ⏎ ``` ⏎ **C++** ⏎ ```cpp ⏎ class Solution { ⏎ public: ⏎  string minWindow(string s, string t) { ⏎  vector<int> need(128, 0); ⏎  for (char c : t) need[c]++; ⏎  int missing = t.size(); ⏎  int l
+
+### line 182 | tag=notes_html | source=Leetcode\Leetcode100题C++ Python双解法.md
+P: 问：讲讲「14. #155 最小栈」 ⏎ 答：
+A: **题目**：设计栈，getMin O(1) ⏎ **Python** ⏎ ```python ⏎ class MinStack: ⏎  def __init__(self): ⏎  self.stack = [] ⏎  self.min_stack = [float('inf')] ⏎  def push(self, val: int) -> None: ⏎  self.stack.append(val) ⏎  self.min_stack.append(min(val, self.min_stack[-1])) ⏎  def pop(self) -> None: ⏎  self.stack.pop() ⏎  self.min_stack.pop() ⏎  def top(self) -> int: ⏎  return self.stack[-1] ⏎  def getMin(self) -> int: ⏎  return self.min_stack[-1] ⏎ ``` ⏎ **C++** ⏎ ```cpp ⏎ class MinStack { ⏎ private: ⏎  stack<int> st; ⏎  stack<int> min_st; ⏎ public: ⏎  MinStack() { ⏎  min_st.push(INT_MAX); ⏎  } ⏎   ⏎  void push(int val) { ⏎  st.push(val); ⏎  min_st.push(min(val, min_st.top())); ⏎  } ⏎   ⏎  void pop() { ⏎
+
+### line 206 | tag=notes_html | source=Leetcode\Leetcode100题C++ Python双解法.md
+P: 问：讲讲「38. #70 爬楼梯」 ⏎ 答：
+A: **题目**：爬 n 阶楼梯，每次 1 或 2 步，有多少种方法 ⏎ **Python** ⏎ ```python ⏎ class Solution: ⏎  def climbStairs(self, n: int) -> int: ⏎  if n <= 2: ⏎  return n ⏎  a, b = 1, 2 ⏎  for _ in range(3, n + 1): ⏎  a, b = b, a + b ⏎  return b ⏎ ``` ⏎ **C++** ⏎ ```cpp ⏎ class Solution { ⏎ public: ⏎  int climbStairs(int n) { ⏎  if (n <= 2) return n; ⏎  int a = 1, b = 2; ⏎  for (int i = 3; i <= n; i++) { ⏎  int tmp = a + b; ⏎  a = b; ⏎  b = tmp; ⏎  } ⏎  return b; ⏎  } ⏎ }; ⏎ ``` ⏎ **思路**：斐波那契数列，dp\[i\] = dp\[i-1\] + dp\[i-2\]，滚动变量优化空间。O(n)。 ⏎ ---
+
+### line 220 | tag=notes_html | source=Leetcode\Leetcode100题C++ Python双解法.md
+P: 问：讲讲「52. #69 x 的平方根」 ⏎ 答：
+A: **题目**：求 x 的整数平方根 ⏎ **Python** ⏎ ```python ⏎ class Solution: ⏎  def mySqrt(self, x: int) -> int: ⏎  l, r = 0, x ⏎  while l <= r: ⏎  mid = (l + r) // 2 ⏎  if mid * mid <= x < (mid + 1) * (mid + 1): ⏎  return mid ⏎  elif mid * mid < x: ⏎  l = mid + 1 ⏎  else: ⏎  r = mid - 1 ⏎  return 0 ⏎ ``` ⏎ **C++** ⏎ ```cpp ⏎ class Solution { ⏎ public: ⏎  int mySqrt(int x) { ⏎  long l = 0, r = x; ⏎  while (l <= r) { ⏎  long mid = l + (r - l) / 2; ⏎  if (mid * mid <= x && (mid + 1) * (mid + 1) > x) return mid; ⏎  if (mid * mid < x) l = mid + 1; ⏎  else r = mid - 1; ⏎  } ⏎  return 0; ⏎  } ⏎ }; ⏎ ``` ⏎ **思路**：二分查找，找到 mid² ≤ x \< (mid+1)²。O(log x)。 ⏎ ---
+
+### line 307 | tag=notes_html | source=NLP实验室\清华NLP实验室.html
+P: 问：讲讲「预训练 · 微调」 ⏎ 答：
+A: 预训练 (Pre-training) ⏎  在大规模无标注文本上学习通用语言知识， ⏎ 微调 (Fine-tuning) ⏎  在特定任务上调整模型。 ⏎   ⏎   ⏎ 自监督学习 ⏎ ：MLM、自回归、对比学习。 ⏎   ⏎ 数据规模 ⏎ ：预训练需 TB 级文本 (CommonCrawl, Wikipedia)。 ⏎   ⏎ 微调策略 ⏎ ：全量微调、LoRA、Prompt Tuning。 ⏎   ⏎ 评估指标 ⏎ ：Perplexity, BLEU, ROUGE, F1, Accuracy。 ⏎   ⏎   ⏎   ⏎  海量数据 ⏎   ⏎  LoRA ⏎   ⏎  评估指标
+
+### line 311 | tag=notes_html | source=NLP实验室\清华NLP实验室.html
+P: 问：讲讲「应用场景 · 行业落地」 ⏎ 答：
+A: 金融科技 ⏎   ⏎   ⏎ 智能投研报告生成 ⏎   ⏎ 舆情监控与情感分析 ⏎   ⏎ 合同审核与风险识别 ⏎   ⏎   ⏎   ⏎   ⏎ 医疗健康 ⏎   ⏎   ⏎ 病历结构化与ICD编码 ⏎   ⏎ 医学文献摘要 ⏎   ⏎ 智能问诊与导诊 ⏎   ⏎   ⏎   ⏎   ⏎ 教育科技 ⏎   ⏎   ⏎ 智能作文批改 ⏎   ⏎ 个性化学习推荐 ⏎   ⏎ 对话式辅导系统 ⏎   ⏎   ⏎   ⏎   ⏎   ⏎  清华 AI 实验室重点关注：大模型安全、多模态理解、高效微调、中文 NLP 等领域，欢迎同学参与研究与实践。 ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎  Hugging Face ⏎   ⏎  PyTorch ⏎   ⏎  ACL 官网 ⏎   ⏎  arXiv (cs.CL) ⏎   ⏎   ⏎   ⏎  清华 AI 实验室 ⏎   ⏎   ⏎   ⏎   ⏎  内容综合自 ACL / EMNLP / NeurIPS 论文、Hugging Face 文档及行业实践。NLP 领域快速发展，建议关注最新论文与开源项目。
+
+### line 319 | tag=notes_html | source=全面论据 管综199.md
+P: 问：讲讲「使用建议」 ⏎ 答：
+A: 1. **记"万能案例"而非海量素材**：华为、比亚迪、苹果/乔布斯、诺基亚（反）、屠呦呦、钱学森、同仁堂，这7-8个正反案例足够覆盖90%题目。 ⏎ 2. **先定分论点再选角度**：同一案例可在不同文章中侧重不同——华为可写"危机意识"也可写"自主创新"或"长期投入"。 ⏎ 3. **原理+案例+回扣分论点**：标准段落=提出分论点→引管理原理/名言→简述案例(1-2句)→分析扣题，不必大段叙述故事。 ⏎ 4. **反面案例要辩证**：诺基亚不证明"研发无用"而是"决策僵化+拒变"，写时注意限定表述。 ⏎ 如果需要我帮你按某一年的真题（如2017资金分配、2020尊重专家意见、2021实业与教育等）示范写成完整段落，可以直接说！ ⏎ <details><summary>引用 12 篇资料作为参考</summary> ⏎ 1. [在职考生管综论说文素材库:经典事例与高分论据精选合集-新东方网]( ⏎ 2. [MBA联考论说文核心素材精讲:从理论分类、案例解析到真题示范]( ⏎ 3. [管综论说文写作素材来了,建议收藏!]( ⏎ 4. [管理类联考综合-经典写作素材背诵.docx]( ⏎ 5. [2022年MBA管理类联考综合写作通用素材积累(3则故事)]( ⏎ 6. [【管理类联考】写作干货之思辨之道——常用双话题素材(第一期) - 今日头条]( ⏎ 7. [MBA、MPAcc写作论说文素材:敢想人物陈东升]( ⏎ 8. [MBA考研写作素材 管理类联考论说文——逆境]( ⏎ 9. [【干货收藏】管理类联考论说文写作素材——内因/外因]( ⏎ 10. [管综写作论说文万能素材
+
+### line 331 | tag=notes_html | source=分布式训练及模型应用.md
+P: 问：讲讲「1.3.1 3D 并行拓扑」 ⏎ 答：
+A: **Tensor Parallelism (TP)**：沿 hidden\_dim 切分 Linear 层的权重矩阵 ⏎ - TP=2：QKV 各切一半，需要 allreduce 汇总结果 ⏎ - 通信模式：`allreduce`（forward）/ `allreduce`（backward） ⏎ **Pipeline Parallelism (PP)**：按 Transformer 层数切分 ⏎ - PP=4：将 32 层分为 4 组，每组 8 层 ⏎ - 通信模式：P2P send/recv（点对点传输激活值） ⏎ - 存在 bubble（气泡）：`micro_batches > PP` 才能减小 bubble ⏎ **Data Parallelism (DP)**：跨多个 TP+PP 副本复制 ⏎ **推荐组合：** ⏎ ```bash
+
+### line 343 | tag=notes_html | source=分布式训练及模型应用.md
+P: 问：讲讲「3.1.1 PagedAttention 底层机制」 ⏎ 答：
+A: PagedAttention 的核心思想是将 KV Cache 分割成固定大小的块（pages），类似于操作系统虚拟内存的分页机制。 ⏎ **为什么需要 PagedAttention？** ⏎ - 传统方法：为每个请求预分配最大长度的连续显存，导致严重碎片化和浪费 ⏎ - PagedAttention：按需分配 page，非连续存储，消除内部碎片 ⏎ **Page 大小选择：** ⏎ ```python
+
+### line 349 | tag=notes_html | source=分布式训练及模型应用.md
+P: 问：讲讲「在 engine build 时启用」 ⏎ 答：
+A: --use_inflight_batching \ ⏎ --max_beam_width 1 \ # beam search 宽度 ⏎ --max_tokens_in_paged_kv_cache 16384 # KV cache 总容量 ⏎ ``` ⏎ **Inflight Batching 工作原理：** ⏎ 1. Batch 中的某个请求完成生成 → 立即从 KV cache 移除 ⏎ 2. 新请求进入 → 插入空出的 slot ⏎ 3. 不需要等待整个 batch 结束 ⏎ **性能提升：** ⏎ | 场景 | Without Inflight | With Inflight | ⏎ | --- | --- | --- | ⏎ | 吞吐量 (req/s) | 12 | 28 | ⏎ | p99 延迟 | 850ms | 420ms |
+
+### line 352 | tag=notes_html | source=分布式训练及模型应用.md
+P: 问：讲讲「3.3.2 config.pbtxt 编写」 ⏎ 答：
+A: **TRT-LLM Backend 配置：** ⏎ ```protobuf ⏎ name: "tensorrt_llm" ⏎ backend: "tensorrtllm" ⏎ max_batch_size: 64 ⏎ max_queue_delay_microseconds: 100 ⏎ input [ ⏎  { ⏎  name: "input_ids" ⏎  data_type: TYPE_INT32 ⏎  dims: [-1] ⏎  allow_ragged_batch: true ⏎  }, ⏎  { ⏎  name: "request_output_len" ⏎  data_type: TYPE_INT32 ⏎  dims: [1] ⏎  }, ⏎  { ⏎  name: "temperature" ⏎  data_type: TYPE_FP32 ⏎  dims: [1] ⏎  optional: true ⏎  }, ⏎  { ⏎  name: "top_p" ⏎  data_type: TYPE_FP32 ⏎  dims: [1] ⏎  optional: true ⏎  }, ⏎  { ⏎  name: "top_k" ⏎  data_type: TYPE_INT32 ⏎  dims: [1] ⏎  optional: true ⏎  }, ⏎  { ⏎  name: "beam_width" ⏎  data_type: TYPE_INT32 ⏎  dims: [1] ⏎  optional: true ⏎  } ⏎ ] ⏎ output [ ⏎  { ⏎  na
+
+### line 354 | tag=notes_html | source=分布式训练及模型应用.md
+P: 问：讲讲「4.1.1 BPE 算法实现原理」 ⏎ 答：
+A: Byte-Pair Encoding 的核心步骤： ⏎ 1. **初始化词汇表**：所有单字符（byte-level 则为 256 个 byte） ⏎ 2. **统计相邻 pair 频率** ⏎ 3. **合并最频繁的 pair**，加入词汇表 ⏎ 4. **重复步骤 2-3**，直到达到目标词汇表大小 ⏎ **HuggingFace Tokenizers 的 BPE 训练：** ⏎ ```python ⏎ from tokenizers import Tokenizer, models, trainers, pre_tokenizers, decoders ⏎ tokenizer = Tokenizer(models.BPE())
+
+### line 382 | tag=notes_html | source=分布式训练及模型应用.md
+P: 问：讲讲「6.1.1 连续扩散模型回顾」 ⏎ 答：
+A: 扩散模型通过逐步加噪和去噪来生成数据： ⏎ **前向过程（加噪）：** ⏎ ``` ⏎ q(x_t | x_{t-1}) = N(x_t; sqrt(1-β_t) * x_{t-1}, β_t * I) ⏎ ``` ⏎ **反向过程（去噪）：** ⏎ ``` ⏎ p_θ(x_{t-1} | x_t) = N(x_{t-1}; μ_θ(x_t, t), Σ_θ(x_t, t)) ⏎ ```
+
+### line 387 | tag=notes_html | source=分布式训练及模型应用.md
+P: 问：讲讲「6.2.3 Diffusion Decoder + AR Encoder」 ⏎ 答：
+A: 混合架构使用 AR Encoder 处理文本，Diffusion Decoder 生成图像： ⏎ ```python ⏎ class HybridMultimodalModel(torch.nn.Module): ⏎  def __init__(self, text_vocab_size=32000, image_codebook_size=16384): ⏎  super().__init__() ⏎  # AR Encoder（文本理解） ⏎  self.text_encoder = TransformerEncoder( ⏎  vocab_size=text_vocab_size, ⏎  num_layers=12, ⏎  d_model=768 ⏎  ) ⏎   ⏎  # Cross-Attention 模块 ⏎  self.cross_attn = torch.nn.MultiheadAttention(768, 12) ⏎   ⏎  # Diffusion Decoder（图像生成） ⏎  self.image_diffuser = DiffusionDecoder( ⏎  codebook_size=image_codebook_size, ⏎  d_model=768, ⏎  num_timesteps=1000 ⏎  ) ⏎   ⏎  # 文本到图像的投影 ⏎  self.text_to_image_proj = torch.nn.Linear(768, 768) ⏎   ⏎  def forward(self, text_tokens, noisy_imag
+
+### line 391 | tag=notes_html | source=分布式训练及模型应用.md
+P: 问：讲讲「7.1.3 Self-Play 在 RLHF 中的应用」 ⏎ 答：
+A: ```python ⏎ class SelfPlayRLHFTrainer: ⏎  def __init__(self, actor, critic, reward_model, config): ⏎  self.actor = actor # 策略网络 ⏎  self.critic = critic # 价值网络 ⏎  self.reward_model = reward_model ⏎  self.config = config ⏎   ⏎  # 自我对弈缓冲区 ⏎  self.game_buffer = deque(maxlen=10000) ⏎   ⏎  def collect_game_data(self, prompts): ⏎  """收集自我对弈数据""" ⏎  game_data = [] ⏎   ⏎  for prompt in prompts: ⏎  # 两个玩家各自生成响应 ⏎  player_a_response = self.actor.generate(prompt, temperature=0.7) ⏎  player_b_response = self.actor.generate(prompt, temperature=0.7) ⏎   ⏎  # 奖励模型评估 ⏎  reward_a = self.reward_model.score(prompt, player_a_response) ⏎  reward_b = self.reward_model.score(prompt, player_b_response) ⏎   ⏎  # 胜负判定
+
+### line 406 | tag=notes_html | source=分布式训练及模型应用.md
+P: 问：讲讲「LLaMA-70B 训练成本估算」 ⏎ 答：
+A: cost_70b = estimator.estimate_training_cost( ⏎  model_params=70e9, ⏎  tokens=1.4e12, # 1.4T tokens ⏎  hardware_config={"num_gpus": 256, "tp_size": 8, "pp_size": 4}, ⏎  cloud_provider="AWS", ⏎  instance_type="p4d.24xlarge", ⏎  pricing_model="spot", ⏎  storage_gb=10000 ⏎ ) ⏎ print("\n=== LLaMA-70B 训练成本估算 ===") ⏎ print(f"总成本: ${cost_70b['total_cost_usd']}") ⏎ print(f"训练时长: {cost_70b['metrics']['duration_days']} 天") ⏎ print(f"每百万 token 成本: ${cost_70b['metrics']['cost_per_million_tokens']}") ⏎ print("\n成本构成:") ⏎ for item, amount in cost_70b['breakdown'].items(): ⏎  print(f" {item}: ${amount}") ⏎ ```
+
+### line 412 | tag=notes_html | source=分布式训练及模型应用.md
+P: 问：讲讲「10.1.3 沟通机制与会议体系」 ⏎ 答：
+A: ```python ⏎ class MeetingCadence: ⏎  """会议节奏管理""" ⏎   ⏎  def __init__(self): ⏎  self.meetings = { ⏎  "daily_standup": { ⏎  "frequency": "每天", ⏎  "duration": "15分钟", ⏎  "participants": "各组内成员", ⏎  "agenda": [ ⏎  "昨天完成了什么", ⏎  "今天计划做什么", ⏎  "有什么阻塞项" ⏎  ], ⏎  "format": "站会，轮流发言" ⏎  }, ⏎  "weekly_sync": { ⏎  "frequency": "每周一", ⏎  "duration": "1小时", ⏎  "participants": "各组负责人 + PM", ⏎  "agenda": [ ⏎  "各组进度汇报（10分钟/组）", ⏎  "跨组依赖对齐", ⏎  "风险识别与应对", ⏎  "资源调配决策" ⏎  ], ⏎  "format": "PPT汇报 + 讨论", ⏎  "pre_read": "各组提前24小时提交周报" ⏎  }, ⏎  "biweekly_demo": { ⏎  "frequency": "每两周", ⏎  "duration": "1.5小时", ⏎  "participants": "全体研发 + 管理层", ⏎  "agenda": [ ⏎  "模型能力演示（对齐组）", ⏎  "性能优化成果（推理组）", ⏎  "数据质量改进（数据组）", ⏎  "
+
+### line 421 | tag=notes_html | source=分布式训练及模型应用.md
+P: 问：讲讲「11.1.3 用户增长策略」 ⏎ 答：
+A: ```python ⏎ class GrowthStrategy: ⏎  """用户增长策略""" ⏎   ⏎  def __init__(self): ⏎  self.growth_channels = [ ⏎  { ⏎  "channel": "开发者社区运营", ⏎  "type": "organic", ⏎  "investment": "中", ⏎  "time_to_impact": "3-6个月", ⏎  "description": "在GitHub、知乎、掘金等技术社区建立影响力", ⏎  "tactics": [ ⏎  "开源核心推理引擎，吸引开发者贡献", ⏎  "发布高质量技术博客和教程", ⏎  "举办黑客松和技术沙龙", ⏎  "在Stack Overflow回答问题建立权威" ⏎  ], ⏎  "metrics": { ⏎  "github_stars": "目标10K+", ⏎  "technical_blog_views": "100万+/月", ⏎  "community_members": "5K+" ⏎  }, ⏎  "estimated_cac": "$50-200", ⏎  "conversion_rate": "5-10%" ⏎  }, ⏎  { ⏎  "channel": "内容营销", ⏎  "type": "organic", ⏎  "investment": "低", ⏎  "time_to_impact": "1-3个月", ⏎  "description": "通过高质量内容吸引潜在客户", ⏎  "tactics": 
+
+### line 440 | tag=notes_html | source=分布式训练及模型应用.md
+P: 问：讲讲「模拟提交几个订单」 ⏎ 答：
+A: for i in range(5): ⏎  order = { ⏎  "symbol": "AAPL", ⏎  "side": random.choice(["buy", "sell"]), ⏎  "quantity": random.randint(100, 1000), ⏎  "order_type": "market", ⏎  "time_in_force": "day", ⏎  "account": "TEST001" ⏎  } ⏎   ⏎  order_id, fill = paper_trading.place_order(order) ⏎  if fill: ⏎  print(f"订单 {order_id} 成交: {fill['side']} {fill['quantity']}股 @ ${fill['price']:.2f}") ⏎  else: ⏎  print(f"订单 {order_id} 未成交") ⏎ paper_trading.get_portfolio_summary() ⏎ ```
+
+### line 489 | tag=notes_html | source=大模型\算力中心资产管理：技术体系与实践.md
+P: 问：讲讲「8.1 供应链风险管理」 ⏎ 答：
+A: 供应链风险是算力中心资产管理中最具威胁的风险之一。GPU的交期长达6-12个月，一旦供应链中断，可能导致业务停滞数月。 ⏎ **供应商风险评估模型**：建立多维度的供应商风险评估体系，从财务、产能、地缘政治、质量四个维度进行量化评估。 ⏎ - **财务风险（25%）**：信用评级、资产负债率、现金流状况 ⏎ - **产能风险（30%）**：产能利用率、产能扩张计划、关键物料依赖 ⏎ - **地缘政治风险（25%）**：出口管制、关税政策、汇率波动 ⏎ - **质量风险（20%）**：历史不良率、认证体系、召回记录 ⏎ **安全库存计算**：基于需求波动和供应不确定性，使用以下公式计算安全库存： ⏎ ``` ⏎ 安全库存 = Z × σ_d × √(LT + R) ⏎ ``` ⏎ 其中Z为服务水平对应的Z值（99%服务水平对应Z=2.33），σ\_d为日需求的标准差，LT为平均交货周期（天），R为补货周期（天）。 ⏎ **示例计算**：对于H100 GPU，日需求标准差σ\_d = 5张，平均交货周期LT = 120天，补货周期R = 30天，服务水平99%（Z=2.33）： ⏎ ``` ⏎ 安全库存 = 2.33 × 5 × √(120 + 30) ≈ 143张 ⏎ ``` ⏎ 这意味着需要保持143张GPU的安全库存，以应对供应中断风险。 ⏎ **多源供应策略**：降低单一供应商依赖的策略包括： ⏎ - **主供应商+备份供应商模式**：主供应商承担70%采购量，备份供应商承担30%。定期切换订单，保持备份供应商的生产线活跃。 ⏎ - **替代型号策略**：同时认证NVIDI
+
+### line 501 | tag=notes_html | source=大模型\算力中心资产管理：技术体系与实践.md
+P: 问：讲讲「10.6 边缘计算资产管理：被忽视的增长点」 ⏎ 答：
+A: 随着AI推理向边缘端迁移，边缘计算节点的资产管理正在成为一个快速增长但被严重忽视的领域。 ⏎ **边缘资产的特点**： ⏎ - **数量庞大**：一个典型的边缘计算部署可能包含数千到数万个节点，分布在全国甚至全球各地。 ⏎ - **环境恶劣**：边缘节点通常部署在工厂、仓库、户外等环境中，温度、湿度、灰尘等条件远比数据中心恶劣。 ⏎ - **无人值守**：大多数边缘节点没有专职运维人员，资产管理的难度远高于集中式数据中心。 ⏎ - **网络受限**：边缘节点的网络带宽和稳定性通常不如数据中心，远程管理面临挑战。 ⏎ **边缘资产管理的挑战**： ⏎ - **资产可见性**：如何确保所有边缘节点都被纳入管理范围？如何及时发现“幽灵节点”（未经授权私自接入的设备）？ ⏎ - **远程管理**：在网络受限的条件下，如何实现固件升级、配置变更、故障诊断等操作？ ⏎ - **安全风险**：边缘节点更容易受到物理攻击和网络攻击，如何确保资产安全？ ⏎ - **备件管理**：边缘节点的备件应该如何分布？是否需要每个站点都存放备件？ ⏎ **实施建议**：边缘计算资产管理应遵循“简化、自动化、远程化”的原则。选择支持带外管理的硬件（如IPMI/Redfish），部署轻量级的监控代理，建立远程故障诊断和恢复流程。对于关键节点，应配备冗余硬件和本地备件。对于非关键节点，可以采用“故障即替换”的策略，降低运维成本。
+
+### line 513 | tag=notes_html | source=大模型全栈工程.md
+P: 问：讲讲「**1.3.1 数据清洗流程**」 ⏎ 答：
+A: ```python ⏎ from datasets import load_dataset ⏎ dataset = load_dataset("json", data_files="raw_data.jsonl") ⏎ def quality_filter(example): ⏎  text = example["text"] ⏎  if len(text) < 100 or len(text) > 100000: ⏎  return False ⏎  if detect_language(text) != "en": ⏎  return False ⏎  special_ratio = sum(not c.isalnum() for c in text) / len(text) ⏎  if special_ratio > 0.5: ⏎  return False ⏎  return True ⏎ clean_dataset = dataset.filter(quality_filter) ⏎ ```
+
+### line 527 | tag=notes_html | source=大模型全栈工程.md
+P: 问：讲讲「**3.2.2 量化误差界**」 ⏎ 答：
+A: **定理3.3（均匀量化误差界）**：对于一个取值范围在 *\[**min, max\]* 内的权重 *w*，对其进行 *b* 位均匀量化，得到的量化值 *w'* 满足逐元素无穷范数误差上界： ⏎ $$ ⏎ \|w - w'\|_\infty \leq \frac{\max - \min}{2^{b+1}} \tag{3.2} ⏎ $$ ⏎ 由此可知，INT8量化的误差约为FP16精度的1/256，而INT4量化的误差约为1/16。 ⏎ **定理3.4（GPTQ的Hessian补偿）**：GPTQ在对权重矩阵的第 *i* 列进行量化时，会对剩余的未量化列进行最优补偿。该补偿量 *δ* 由下式给出： ⏎ $$ ⏎ \delta = -\frac{w_i - q_i}{(H^{-1})_{ii}} \cdot (H^{-1})_{:, i} \tag{3.3} ⏎ $$ ⏎ 其中，*H* 是损失函数关于权重的Hessian矩阵。该补偿保证了在二阶泰勒展开意义下，量化误差被最小化。 ⏎ **边界与局限**：当Hessian矩阵的条件数大于 *10⁴* 时，GPTQ的补偿效果会显著衰减。在这种情况下，应优先选择AWQ这类基于激活感知的量化方法。
+
+### line 547 | tag=notes_html | source=大模型全栈工程.md
+P: 问：讲讲「**附录A：核心定理与公式速查**」 ⏎ 答：
+A: | 编号 | 公式/定理 | 用途 | ⏎ | :--- | :--- | :--- | ⏎ | (1.1) | *M\_**load ≈ N × b × 1.2* | 硬件规划 | ⏎ | (1.2) | *M\_**total ≈ N × b × 1.2 + 4 × batch × seq\_**len × hidden\_**dim × num\_**layers* | 长上下文显存估算 | ⏎ | (1.3) | *C\_**all-reduce = 2ψ · (G-1)/G* | 分布式通信分析 | ⏎ | (2.1) | *W = W₀ + BA* | 参数高效微调 | ⏎ | (2.2) | \\mathbb{E}\[\|\\nabla L(\\theta\_T)\|^2\] \\leq O\\left(\\frac{1}{\\sqrt{T}}\\right) + O\\left(\\frac{C}{T}\\right) \\tag{2.2} | | ⏎ | (3.1) | *C\_**HBM = O(N²d/M)* | 推理加速理论 | ⏎ | (3.5) | *S = (t\_**d+t\_**v) / ((t\_**d/K+t\_**v)·α/(1-(1-α)^K))* | 推测解码加速比 | ⏎ | (3.6) | *Cost\_**per 1M = (GPU\_**hourly\_**price × time\_**for\_**1M) / utilization* | 推理经济账本 | ⏎ | (4.1) | *y\_**t = Σ\_**{i=1}^
+
+### line 548 | tag=notes_html | source=大模型全栈工程.md
+P: 问：讲讲「**附录B：缩略语表**」 ⏎ 答：
+A: | 缩写 | 全称 | 中文 | ⏎ | :--- | :--- | :--- | ⏎ | MFU | Model FLOPs Utilization | 模型算力利用率 | ⏎ | TTFT | Time To First Token | 首token延迟 | ⏎ | QPS | Queries Per Second | 每秒查询数 | ⏎ | HBM | High Bandwidth Memory | 高带宽显存 | ⏎ | SRAM | Static Random Access Memory | 静态随机存取存储器 | ⏎ | PEFT | Parameter-Efficient Fine-Tuning | 参数高效微调 | ⏎ | MoE | Mixture of Experts | 混合专家模型 | ⏎ | CPT | Continued Pre-Training | | ⏎ ---
+
+### line 559 | tag=notes_html | source=大模型全栈工程手册（学术版）.md
+P: 问：讲讲「**1.2.2 通信复杂度分析**」 ⏎ 答：
+A: **定理1.2（All-Reduce通信量）**：在 *G* 个GPU上进行数据并行，使用Ring All-Reduce算法，每步训练的总通信量为： ⏎ $$ ⏎ C_{\text{all-reduce}} = 2\psi \cdot \frac{G-1}{G} \tag{1.2} ⏎ $$ ⏎ 当 *G → ∞* 时，*C\_**all-reduce → 2ψ*。这表明，在理想情况下，Ring All-Reduce的通信量与参与计算的GPU数量无关，具有良好的可扩展性。 ⏎ **定理1.3（ZeRO-3显存下界）**：使用ZeRO-3策略在 *G* 个GPU上训练一个参数量为 *N* 的模型，每个GPU所需的最小显存（不计激活值）为： ⏎ $$ ⏎ M_{\text{ZeRO-3}} = \frac{16N}{G} + O(\text{activation}) \tag{1.3} ⏎ $$ ⏎ **示例**：训练175B参数的模型，使用256张A100 80GB GPU。根据式(1.3)，每卡用于存储模型状态的显存为 *16 × 175B / 256 ≈ 10.9 GB*。再加上约20-30GB的激活值，总显存需求约为30-40GB，远低于80GB的单卡容量，使得在该硬件配置下训练成为可能。
+
+### line 562 | tag=notes_html | source=大模型科学与工程.md
+P: 问：讲讲「1.1.1 大模型的定义与核心特征」 ⏎ 答：
+A: 大语言模型（Large Language Model, LLM）是指参数量达到亿级以上，基于深度神经网络，在海量无标注或弱标注文本数据上通过自监督学习获得强大语言理解与生成能力的深度学习模型。广义上的“大模型”还包括多模态大模型（Multimodal LLM），即能够同时处理文本、图像、音频等多种模态信息的统一模型。 ⏎ 大模型区别于传统深度学习模型的核心特征包括四个方面。第一，参数规模化。大模型的参数量从数十亿到数千亿不等，GPT-3拥有1750亿参数，PaLM拥有5400亿参数，而最新的混合专家模型（MoE）如DeepSeek V2虽然激活参数仅为210亿，但总参数量达到2360亿。第二，数据泛化性。大模型在海量、多源、异构的数据上进行训练，使其具备了跨领域、跨任务的知识迁移能力。第三，少样本与零样本学习能力。大模型可以通过上下文学习（In-Context Learning）在仅提供少量示例甚至不提供示例的情况下完成从未见过的任务，这是小规模模型所不具备的特性。第四，涌现性（Emergent Abilities）。当模型规模跨越某个临界阈值时，会突然展现出小模型完全不具有的能力，如算术推理、代码生成、多步逻辑推理等。这些能力并非通过显式编程或针对性训练获得，而是规模扩张带来的质变。
+
+### line 615 | tag=notes_html | source=大模型科学与工程.md
+P: 问：讲讲「3.1.4 Tokenization」 ⏎ 答：
+A: Tokenization是将文本分割为模型可处理的基本单元的过程。常见的分词方法包括BPE（Byte Pair Encoding）、WordPiece和SentencePiece。 ⏎ BPE最初是一种数据压缩算法，后被应用于NLP分词。其工作流程为：从字符级别开始，反复统计并合并出现频率最高的相邻字节对，直到达到预设的词汇表大小。BPE能够有效地处理未登录词——任何词都可以通过子词单元的拼接来表示。 ⏎ WordPiece与BPE类似，但合并标准不同。WordPiece选择合并后能使训练数据似然增加最多的相邻子词对，而非频率最高的对。 ⏎ SentencePiece是一种更灵活的tokenization方法，它将输入视为原始字节流，无需预先进行空格分词。这意味着SentencePiece可以处理任何语言的文本，包括中文、日文等不使用空格分隔单词的语言。 ⏎ 词汇表大小的选择需要在表示效率和计算效率之间权衡。词汇表越大，每个token携带的信息越多，序列长度越短，但嵌入层和输出层的参数量也越大。典型的词汇表大小为32K到128K。GPT-3使用50K的BPE词汇表，LLaMA使用32K的SentencePiece词汇表，DeepSeek使用128K的BPE词汇表。 ⏎ ---
+
+### line 641 | tag=notes_html | source=大模型科学与工程.md
+P: 问：讲讲「4.3.1 对齐问题的起源」 ⏎ 答：
+A: 预训练模型的目标是最大化训练数据的似然，而非最大化对人类的有用性和无害性。这导致模型可能生成有害、偏见或不诚实的内容。对齐（Alignment）的目标是让模型的行为符合人类的价值观和期望。 ⏎ 对齐的三个核心原则由Anthropic提出：有用性（Helpful）、诚实性（Honest）、无害性（Harmless），简称HHH原则。
+
+### line 647 | tag=notes_html | source=大模型科学与工程.md
+P: 问：讲讲「4.4.2 思维链」 ⏎ 答：
+A: 思维链（Chain-of-Thought, CoT）提示是一种特殊的ICL形式，通过在示例中展示推理过程来引导模型进行多步推理。 ⏎ 标准的CoT提示格式为： ⏎ ``` ⏎ 问题：小明有5个苹果，给了小红2个，又买了3个，现在有几个？ ⏎ 思考：一开始有5个，给了小红2个，剩下5-2=3个。又买了3个，现在有3+3=6个。 ⏎ 答案：6 ⏎ ``` ⏎ CoT的关键在于将推理过程显式化，让模型不是直接跳到答案，而是逐步推导。Wei等人（2022）的实验表明，CoT在数学推理（GSM8K）、符号推理和常识推理等需要多步推理的任务上带来了显著的性能提升。 ⏎ CoT的涌现性与模型规模密切相关。小模型（\<10B）在使用CoT时几乎没有提升，而大模型（\>100B）的提升非常显著。这表明CoT利用了大型模型在预训练中获得的世界知识和推理能力。
+
+### line 681 | tag=notes_html | source=大模型科学与工程.md
+P: 问：讲讲「6.4.2 Prompt版本管理」 ⏎ 答：
+A: 在实际应用中，Prompt需要像代码一样进行版本管理。Prompt的微小改动可能导致模型行为的显著变化，因此需要记录每次改动的效果和原因。 ⏎ Prompt版本管理的最佳实践包括：使用版本控制系统（如Git）管理Prompt文件、记录每次改动的预期效果和实际效果、建立Prompt评估基准（包括测试集和评估指标）、定期回顾和清理不再使用的Prompt。
+
+### line 695 | tag=notes_html | source=大模型科学与工程.md
+P: 问：讲讲「8.1.3 工具调用」 ⏎ 答：
+A: 工具调用是Agent与外部世界交互的主要方式。常见的工具类型包括： ⏎ **计算器**：执行数学计算，弥补语言模型在精确计算方面的不足。调用方式为 `calculator(expression)`，返回计算结果。 ⏎ **搜索引擎**：检索实时信息，弥补语言模型知识截止日期的限制。调用方式为 `search(query)`，返回搜索结果列表。 ⏎ **代码解释器**：执行代码并返回结果，适用于数据分析、图表绘制等任务。调用方式为 `execute_code(code)`，返回执行结果和错误信息。 ⏎ **API调用**：调用外部服务的API，如天气查询、股票行情、地图导航等。 ⏎ 工具调用的关键在于函数签名的设计和参数的传递。工具的函数签名应该清晰地描述工具的用途、参数类型和返回值格式。Agent需要根据任务需求选择合适的工具，并正确地传递参数。
+
+### line 714 | tag=notes_html | source=大模型科学与工程.md
+P: 问：讲讲「10.1.1 数据预处理中的数据结构」 ⏎ 答：
+A: 大模型的数据预处理涉及海量文本的处理，需要高效的数据结构支撑。 ⏎ **Trie树**在词汇表构建和BPE分词中发挥重要作用。BPE算法需要频繁查找和合并最频繁的相邻字节对，Trie树可以高效地支持前缀匹配和频率统计。在构建BPE词汇表时，Trie树用于存储所有子词单元及其出现频率，合并操作的时间复杂度为 $O(L)$，其中 $L$ 是子词长度。 ⏎ **哈希表**用于数据去重和快速查找。MinHash使用哈希函数将文档映射为签名，通过比较签名来判断文档的相似度。SimHash使用哈希函数将文档映射为固定长度的指纹，通过计算汉明距离来检测近似重复文档。布隆过滤器（Bloom Filter）用于快速判断一个文档是否已经存在于数据集中，以空间换时间，允许一定的误判率。 ⏎ **倒排索引**在基于关键词的检索中广泛应用。BM25算法基于倒排索引计算文档与查询的相关性得分。倒排索引的构建需要遍历所有文档，统计每个词在每篇文档中的出现频率和位置。
+
+### line 722 | tag=notes_html | source=大模型科学与工程.md
+P: 问：讲讲「10.3.3 图神经网络基础」 ⏎ 答：
+A: 图神经网络（GNN）是处理图结构数据的深度学习模型。GNN的核心思想是通过消息传递机制，让节点聚合邻居节点的信息来更新自身的表示。 ⏎ GCN（Graph Convolutional Network）的更新公式为： ⏎ $$ ⏎ h_u^{(l+1)} = \sigma \left( W^{(l)} \sum_{v \in \mathcal{N}(u) \cup \{u\}} \frac{h_v^{(l)}}{\sqrt{|\mathcal{N}(u)| \cdot |\mathcal{N}(v)|}} \right) ⏎ $$ ⏎ 其中 $h_u^{(l)}$ 是节点 $u$ 在第 $l$ 层的表示，$\mathcal{N}(u)$ 是 $u$ 的邻居节点集合。 ⏎ GNN在知识图谱补全、药物分子性质预测、社交网络分析等领域有广泛应用。在大模型中，GNN可用于编码结构化知识，或将模型内部的注意力模式解释为图结构。 ⏎ ---
+
+### line 725 | tag=notes_html | source=大模型科学与工程.md
+P: 问：讲讲「11.2.1 自注意力层实现」 ⏎ 答：
+A: 自注意力层的PyTorch实现需要高效地处理矩阵乘法和Softmax操作。 ⏎ ```python ⏎ class SelfAttention(nn.Module): ⏎  def __init__(self, d_model, n_heads, dropout=0.1): ⏎  super().__init__() ⏎  self.d_model = d_model ⏎  self.n_heads = n_heads ⏎  self.d_head = d_model // n_heads ⏎   ⏎  self.W_q = nn.Linear(d_model, d_model) ⏎  self.W_k = nn.Linear(d_model, d_model) ⏎  self.W_v = nn.Linear(d_model, d_model) ⏎  self.W_o = nn.Linear(d_model, d_model) ⏎  self.dropout = nn.Dropout(dropout) ⏎   ⏎  def forward(self, x, mask=None): ⏎  batch_size, seq_len, _ = x.shape ⏎   ⏎  # 线性变换并重塑为多头形式 ⏎  Q = self.W_q(x).view(batch_size, seq_len, self.n_heads, self.d_head).transpose(1, 2) ⏎  K = self.W_k(x).view(batch_size, seq_len, self.n_head
+
+### line 742 | tag=notes_html | source=工具\DS生图.html
+P: 问：讲讲「清华 · AI 绘图」 ⏎ 答：
+A: 二校门 · 紫荆 ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎  API 密钥 ⏎   ⏎   ⏎   ⏎   ⏎  保存 ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎  绘画描述 · 清华灵感 ⏎   ⏎   ⏎ 清华二校门雪景，朱自清荷塘月色意境，水彩风格，典雅 ⏎   ⏎   ⏎   ⏎   ⏎   ⏎  生成图片 ⏎   ⏎   ⏎   ⏎  清空结果 ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎ 输入描述，点击生成 ⏎   ⏎ 清华紫 · 创意无限 ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎  等待操作 ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎  密钥仅本地存储 · 接入 DeepSeek 图像 API · 自强不息 厚德载物
+
+### line 753 | tag=notes_html | source=工具\云笔记AI办公.html
+P: 问：讲讲「待办任务」 ⏎ 答：
+A: 0 字 ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎  .md ⏎   ⏎  Word ⏎   ⏎  导出 ⏎   ⏎  导入 ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎  刚刚 ⏎   ⏎   ⏎  已同步 ⏎   ⏎  清华大学 ⏎   ⏎  清华计算机 ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎  日志保存 ⏎   ⏎  PDF ⏎   ⏎  AI整理 ⏎   ⏎  翻译 ⏎   ⏎  润色
+
+### line 803 | tag=notes_html | source=工具\钢琴\花之舞.txt
+P: 问：讲讲「# --- A段 (主旋律进入) ---」 ⏎ 答：
+A: E5 0.2 0.1 ⏎ D5 0.2 0.1 ⏎ B4 0.4 0.2 ⏎ D5 0.2 0.1 ⏎ E5 0.2 0.1 ⏎ G5 0.4 0.2 ⏎ E5 0.2 0.1 ⏎ D5 0.2 0.1 ⏎ B4 0.4 0.2 ⏎ D5 0.2 0.1 ⏎ E5 0.2 0.1 ⏎ G5 0.4 0.2 ⏎ [A4, B4, D5, G5] 0.4 0.2 ⏎ [A4, B4, D5, G5] 0.4 0.2 ⏎ [A4, B4, D5, G5] 0.4 0.2 ⏎ [A4, B4, D5, G5] 0.2 0.1
+
+### line 810 | tag=notes_html | source=工具\钢琴\花之舞元宝.txt
+P: 问：讲讲「[D#4, G#4, B4, D#5] 0.167 0.15」」 ⏎ 答：
+A: [D#4, G#4, B4, D#5] 0.167 0.15 [C#4, G#4, B4, D#5] 0.167 0.15 [D#4, G#4, B4, D#5] 0.167 0.15 [C#4, E4, G#4, C#5] 0.167 0.15 [F#4, A#4, C#5, F#5] 0.167 0.15 [E4, G#4, B4, E5] 0.167 0.15 [D#4, G#4, B4, D#5] 0.167 0.15 [C#4, G#4, B4, D#5] 0.167 0.15 ⏎ [D#4, G#4, B4, D#5] 0.167 0.15 [C#4, G#4, B4, D#5] 0.167 0.15 [D#4, G#4, B4, D#5] 0.167 0.15 [C#4, E4, G#4, C#5] 0.167 0.15 [F#4, A#4, C#5, F#5] 0.167 0.15 [E4, G#4, B4, E5] 0.167 0.15 [D#4, G#4, B4, D#5] 0.167 0.15 [C#4, G#4, B4, D#5] 0.167 0.15 ⏎ [D#4, G#4, B4, D#5] 0.167 0.15 [C#4, G#4, B4, D#5] 0.167 0.15 [D#4, G#4, B4, D#5] 0.167 0.15 [C#4, E4, G#4, C#5] 0.167 0.15 [F#4, A#4, C#5, F#5] 0.167 0.15 [E4, G#4, B4, E5] 0.167 0.15 [D#4, G#4, B4, D#
+
+### line 823 | tag=notes_html | source=新建文件夹\我们在一起V1.html
+P: 问：讲讲「灵感阁楼 · 胡思乱想室」 ⏎ 答：
+A: 🪑 坐在地毯上，把想法钉上墙 ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎  钉上墙 ⏎   ⏎  清空 ⏎   ⏎   ⏎   ⏎   ⏎   ⏎  日记角落 ⏎   ⏎  保存 ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎  照片墙 ⏎   ⏎   ⏎ 🌅 ⏎   ⏎ 🌌 ⏎   ⏎ 🏔️ ⏎   ⏎ 🌸 ⏎   ⏎ 🌊 ⏎   ⏎ 🌿 ⏎   ⏎ 🎵 ⏎   ⏎ 📚 ⏎   ⏎   ⏎   ⏎   ⏎ 🌐 平行宇宙之窗 ⏎   ⏎ ✦ 你在的这个世界 ⏎   ⏎ ✦ 猫会说话的世界 ⏎   ⏎ ✦ 永远夏天的世界 ⏎   ⏎ ✦ 枫糖无限供应的世界 ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎  编辑卡片 ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎ 顶部色条 ⏎   ⏎   ⏎   ⏎  保存 ⏎   ⏎  删除 ⏎   ⏎  传送门 ⏎   ⏎   ⏎   ⏎   ⏎  壁纸 ⏎   ⏎ 银河
+
+### line 835 | tag=notes_html | source=校招\大摩介绍.html
+P: 问：讲讲「中国 · 三十年深耕」 ⏎ 答：
+A: 1994年 ⏎ ，摩根士丹利在北京、上海设立首批办事处，成为最早进入中国内地的国际投行之一。1995年参与成立 ⏎ 中金公司 ⏎ （中国首家合资投行）。 ⏎   ⏎ 如今，大摩在华拥有 ⏎ 证券、商业银行、公募基金、期货、人民币私募股权 ⏎ 等全牌照平台。2023年全资控股摩根士丹利基金，注册资本增至9.5亿元。 ⏎   ⏎   ⏎  全资控股 ⏎   ⏎  QFII牌照 ⏎   ⏎  中金公司
+
+### line 847 | tag=notes_html | source=校招\贵系校招矩阵.html
+P: 问：讲讲「Meituan 中关村的“时空数据宝库”」 ⏎ 答：
+A: Meituan ⏎   ⏎ 中关村的“时空数据宝库”。 ⏎ 美团的配送调度系统是世界级的难题，这里面涉及大量数学建模和实时计算。如果你觉得纯互联网太“飘”，想做有实体依托的硬核技术，美团的无人配送车和无人机项目非常适合贵系的“动手派”。 ⏎   ⏎ 本地生活 ⏎ 运筹优化 ⏎ 无人机 ⏎   ⏎ 📢 热招：算法 / 后端 / 数据挖掘 ⏎   ⏎   ⏎   ⏎   ⏎ 📹
+
+### line 889 | tag=notes_html | source=清华大学计算机系数据结构期末复习笔记.md
+P: 问：讲讲「6.1 存储结构对比」 ⏎ 答：
+A: | 结构 | 空间复杂度 | 查边(u,v) | 找邻接点 | 适用场景 | ⏎ | --- | --- | --- | --- | --- | ⏎ | **邻接矩阵** | $O(n^2)$ | $O(1)$ | $O(n)$ | 稠密图、需要频繁查边 | ⏎ | **邻接表** | $O(n+m)$ | $O(deg(u))$ | $O(deg(u))$ | 稀疏图、需要遍历邻接点 |
+
+### line 897 | tag=notes_html | source=清华大学计算机系数据结构期末复习笔记.md
+P: 问：讲讲「8.1 完全二叉堆」 ⏎ 答：
+A: **结构**：逻辑上完全二叉树，物理上数组存储。 ⏎ **操作**： ⏎ - **插入**：上滤（Percolate Up），$O(\log n)$。 ⏎ - **删除最小值**：下滤（Percolate Down），$O(\log n)$。 ⏎ - **建堆**：Floyd算法，自底向上下滤，$O(n)$（不是$O(n\log n)$）。 ⏎ **真题考点（2023 826）**： ⏎ > 对向量{3,8,0,6,1,13,11,2,9,5,4,14,7,10,12}用Floyd算法建大顶堆。 ⏎ **步骤**： ⏎ 1. 从最后一个非叶子节点（下标6，值11）开始下滤。 ⏎ 2. 依次处理下标5(13)、4(1)、3(6)、2(0)、1(8)、0(3)。 ⏎ 3. 最终大顶堆：{14,13,11,9,10,8,7,2,6,5,4,3,0,1,12}。
+
+### line 904 | tag=notes_html | source=清华大学计算机系数据结构期末复习笔记.md
+P: 问：讲讲「Day 2：攻克树与图（拿下30-35分）」 ⏎ 答：
+A: - **上午（3小时）**：二叉树 ⏎  - 遍历序列重构：先序+中序→后序 ⏎  - 后序第k个节点（利用size属性，O(depth)解法） ⏎  - Huffman编码构建与WPL计算 ⏎ - **下午（3小时）**：平衡树与查找 ⏎  - AVL树四种旋转（LL/LR/RR/RL） ⏎  - (3+4)-重构的七种情况 ⏎  - 真题：2021年AVL大题 ⏎ - **晚上（2小时）**：图算法 ⏎  - DFS边分类与后向边陷阱 ⏎  - BFS队列性质与最短路径 ⏎  - Dijkstra算法与Prim算法伪代码
+
+### line 927 | tag=notes_html | source=物理与天文学.html
+P: 问：讲讲「宇宙大尺度结构的形成与演化」 ⏎ 答：
+A: 冷暗物质（CDM）先形成晕，重子物质随后落入。等级成团形成纤维状宇宙网。缺失卫星星系和核心-尖点问题挑战CDM模型，温暗物质（WDM）或自相互作用暗物质（SIDM）可能是解决方案。红移巡天（SDSS、DESI）绘制了三维宇宙地图。空洞和巨引源是重要结构。宇宙大尺度结构是宇宙中最宏大的建筑，其形成和演化过程记录了宇宙自诞生以来的历史。从微小的量子涨落到横跨数亿光年的星系长城，宇宙结构的成长是一部由引力主导的史诗。根据当前的标准宇宙学模型（ΛCDM模型），宇宙大尺度结构的种子源于暴胀时期产生的原初密度扰动。这些扰动在宇宙早期极其微小，但随宇宙膨胀和冷却，在引力作用下逐渐放大，最终形成了我们今天观测到的星系、星系团、纤维状结构和巨大空洞。冷暗物质（CDM）在结构形成中扮演关键角色。由于暗物质不参与电磁相互作用，它能在普通物质之前率先坍缩成暗物质晕。这些暗物质晕通过等级成团过程，从小质量晕合并形成更大质量结构。重子物质（普通物质）随后落入暗物质势阱，通过辐射冷却、坍缩，最终形成恒星和星系。数值模拟（如Millennium Simulation和IllustrisTNG）成功重现了宇宙大尺度结构的观测特征，包括星系团的分布、纤维状网络的形态以及巨大空洞的存在。尽管冷暗物质模型取得了巨大成功，但仍面临一些小尺度问题。缺失卫星星系问题指出，模拟中暗物质晕的卫星星系数量远多于观测到的星系；核心-尖点问题表明，模拟中暗物质晕中心密度分布过于尖锐，与观测到的矮星系旋转曲线不符。这些差异可能源于对重子物理过程（如超新星反馈、活动星系核反馈）的理解不足，或者暗示暗物质可能具有某些非标准性质（如温暗物质
+
+### line 963 | tag=notes_html | source=计算机科学与技术.md
+P: 问：讲讲「11.2 一致性与CRDT」 ⏎ 答：
+A: **CAP 定理**：在网络分区发生时，必须在一致性（线性一致性）和可用性之间做出选择。工程中，系统通常选择在分区间保证最终一致性，在分区内保证强一致性。 ⏎ **向量时钟（Vector Clock）**：$[Node_1: Count_1, Node_2: Count_2, \ldots]$，用于确定事件的部分顺序。若 $VC(A) < VC(B)$（每个分量 $\le$ 且至少一个 $<$），则 $A$ 在 $B$ 之前；若不可比，则发生并发冲突。 ⏎ **CRDT（Conflict-free Replicated Data Type）**： ⏎ - 操作型 CRDT：操作可交换、可结合、幂等，如 PN-Counter（由两个 GCounter 组成） ⏎ - 状态型 CRDT：传递完整状态，合并函数定义为格上的最小上界（LUB）操作，如 G-Set（合并取并集） ⏎ **最后写入胜出（LWW）**：基于时间戳解决冲突，简单但可能导致数据丢失，需额外的墓碑和垃圾回收机制。 ⏎ ---
+
+### line 1005 | tag=notes_html | source=计算机科学与技术.md
+P: 问：讲讲「第三部分：同步与死锁」 ⏎ 答：
+A: 多线程访问共享资源时需要同步，硬件层面提供Test-and-Set、Compare-and-Swap等原子指令，操作系统在此基础上封装了信号量和管程。 ⏎ 典型场景是**生产者-消费者问题**：用empty、full、mutex三个信号量控制缓冲区访问。 ⏎ **死锁的四个必要条件**：互斥、持有并等待、非抢占、循环等待。 ⏎ - **预防**：破坏四个条件之一，比如要求进程一次性申请所有资源（破坏持有并等待）。 ⏎ - **避免**：银行家算法，在分配前模拟检测系统是否处于安全状态。 ⏎ - **检测**：构建资源分配图，检测图中是否存在环路。 ⏎ - **恢复**：选择牺牲进程回滚或撤销，优先级低、占用资源多的进程往往优先被牺牲。 ⏎ 以上是进程与线程管理、切换代价和死锁处理的核心要点。 ⏎ --- ⏎ **追问应对**： ⏎ | 追问 | 应对 | ⏎ | :--- | :--- | ⏎ | “TLB刷新为什么代价大？” | “TLB是硬件缓存，条目数有限（通常几十到几百），切换进程后大部分条目无效，新的地址转换需要重新走页表遍历，增加访存次数。” | ⏎ | “信号量P/V操作在单核和多核下实现有区别吗？” | “单核下关中断即可保证原子性；多核下需要用原子指令（如CAS）或自旋锁来保护信号量结构体。” | ⏎ | “银行家算法的复杂度？” | “O(m×n²)，m是资源类型数，n是进程数。实际系统中很少用，因为进程最大需求难以预知。” | ⏎ ---
+
+### line 1040 | tag=notes_html | source=贵系课程\贵系课程.html
+P: 问：讲讲「流处理 & Exactly-Once」 ⏎ 答：
+A: 事件时间/水印触发窗口，Flink分布式快照与两阶段提交实现端到端exactly-once，流表二象性（变更日志捕捉），数据库CDC实时湖仓一体。 ⏎   ⏎   ⏎   ⏎  参考文献：Sipser计算理论导引，CLRS算法导论，Hennessy&Patterson量化研究方法，DDIA，量子计算Nielsen&Chuang，以及Lamport Paxos/Raft论文。 ⏎   ⏎   ⏎   ⏎  清华大学计算机科学与技术系 · 理论深度与系统思维课程知识库  ⏎  涵盖可计算性、量子计算、体系结构、编译优化、分布式共识、数据库与安全 — 格物致知，止于至善。
+
+### line 1045 | tag=notes_html | source=量化\清华极客量化.html
+P: 问：讲讲「📊 因子IC值热力图 (动量/价值/波动率/质量)」 ⏎ 答：
+A: 🔥 热门策略讨论：双均线改进—基于微观结构噪音滤波器 | 回复 23 ⏎   ⏎ 📄 最新研报复现: 《BERT情绪分析预测沪深300日内收益率——基于GLM-4微调》 代码已开源 ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎ ⚡ 硬核教程 · 从Python到C++并行计算 ⏎   ⏎   ⏎   ⏎ L1 · 基础速通 ⏎   ⏎   ⏎ ✓ Pandas/Numpy 进阶：向量化回测 ⏎   ⏎ ✓ 因子IC/IR 计算框架 ⏎   ⏎ ✓ 回测引擎避坑指南 (幸存者偏差) ⏎   ⏎   ⏎ df['returns'].rolling(20).apply(lambda x: ...) ⏎   ⏎   ⏎   ⏎ L2 · 进阶-性能 ⏎   ⏎   ⏎ ✓ C++低延迟交易 & 内存池 ⏎   ⏎ ✓ 多线程数据清洗 (Rust 高频核心) ⏎   ⏎ ✓ 并行回测引擎设计 ⏎   ⏎   ⏎ std::atomic&lt;double&gt; latency_ns; ⏎   ⏎   ⏎   ⏎ L3 · 高阶-AI ⏎   ⏎   ⏎ ✓ Transformer时序预测局限性探讨 ⏎   ⏎ ✓ GNN组合管理 & 强化学习做市 ⏎   ⏎ ✓ 图神经网络因子挖掘 ⏎   ⏎   ⏎ import torch_geometric; model = GNNConv(...) ⏎   ⏎   ⏎   ⏎   ⏎   ⏎   ⏎ 📑 研报复现 · 论文阅读笔记
+
+### line 1049 | tag=notes_html | source=量化\量化知识体系.html
+P: 问：讲讲「因子投资 & Smart Beta」 ⏎ 答：
+A: 价值/动量/质量/低波，因子择时基于估值与拥挤度。多资产配置包含商品、通胀债券。 ⏎   ⏎   ⏎   ⏎  数字资产 · 链上分析与交易所风险 ⏎   ⏎ 警告： ⏎  FTX事件表明交易所风险是首要风险。链上数据(UTXO、矿工持仓)可作辅助，但避免“土狗币”。永续合约资金费率在单边行情中急剧扩大，需纳入模型。 ⏎   ⏎   ⏎  非线性崩溃 · 多层熔断与生存手册
+
+### line 1052 | tag=notes_html | source=金融数学.html
+P: 问：讲讲「1.1.1 微积分：动态优化」 ⏎ 答：
+A: 梯度向量指向函数上升最快方向，在投资组合优化中用于梯度下降。Hessian矩阵正定性确保局部极小值。链式法则是期权希腊字母（Delta, Vega）计算的理论基础。泰勒展开（Delta-Gamma近似）是VaR与动态对冲的核心。 ⏎   ⏎ 在金融实务中，梯度向量不仅用于传统均值-方差优化，还广泛应用于机器学习驱动的投资策略——例如以夏普比率为目标函数，通过梯度上升动态调整资产权重。Hessian矩阵则用于计算投资组合在极端压力情景下的风险（Delta-Gamma VaR），其曲率信息帮助交易员判断当前最优解的稳定性。

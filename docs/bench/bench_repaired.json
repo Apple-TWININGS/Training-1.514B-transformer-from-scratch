@@ -1,0 +1,66 @@
+[
+ {
+  "id": 242,
+  "dim": "agent",
+  "q": "可用工具：get_weather(city) 查天气；note_add(text) 记一条备忘；search_web(query) 联网搜索。\n用户说：「帮我记一下，明天出门带伞。」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "note_add",
+    "args": {
+     "text": [
+      "伞"
+     ]
+    }
+   },
+   "len_max": 120
+  },
+  "max_tok": 128,
+  "repaired_from": 242,
+  "note": "原来把 {\"tool\": \"none\", \"args\": {}} 写在题面（送分）；改成真正要调 note_add",
+  "cls": "工具-改写题",
+  "dim_raw": "agent"
+ },
+ {
+  "id": 243,
+  "dim": "agent",
+  "q": "可用工具：get_weather(city) 查天气；note_add(text) 记一条备忘；search_web(query) 联网搜索。\n用户说：「北京今天多少度？」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "get_weather",
+    "args": {
+     "city": [
+      "北京"
+     ]
+    }
+   },
+   "len_max": 120
+  },
+  "max_tok": 128,
+  "repaired_from": 243,
+  "note": "同上，改成真正要调 get_weather",
+  "cls": "工具-改写题",
+  "dim_raw": "agent"
+ },
+ {
+  "id": 295,
+  "dim": "agent",
+  "q": "可用工具：get_weather(city) 查天气；send_email(to, subject) 发邮件；search_web(query) 联网搜索。\n用户说：「帮我搜一下 2024 年诺贝尔物理学奖得主。」\n只输出一行 JSON，形如 {\"tool\": \"函数名\", \"args\": {...}}，不要解释。",
+  "check": {
+   "json": {
+    "tool": "search_web",
+    "args": {
+     "query": [
+      "诺贝尔",
+      "物理"
+     ]
+    }
+   },
+   "len_max": 140
+  },
+  "max_tok": 128,
+  "repaired_from": 295,
+  "note": "原来是「谢谢你，辛苦了」+ 题面给出 none 答案；改成真正要调 search_web",
+  "cls": "工具-改写题",
+  "dim_raw": "agent"
+ }
+]

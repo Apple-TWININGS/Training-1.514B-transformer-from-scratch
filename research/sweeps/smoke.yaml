@@ -1,0 +1,45 @@
+# 冒烟配置：验证 research/ 管线通畅，**不是实验结果**。
+# 真实实验矩阵见 研究方案/研究方案.md 4.7；规模代号 S/M/L 见 工程路线图.md 2.1。
+#
+#   python -m research.sweep --sweep research/sweeps/smoke.yaml \
+#       --out research/results/smoke.jsonl
+#   python -m research.aggregate --results research/results/smoke.jsonl \
+#       --out research/results/smoke.md
+
+name: smoke
+
+defaults:
+  model:
+    n_layer: 4
+    n_head: 4
+    n_embd: 128
+    block_size: 128
+    dropout: 0.0
+  train:
+    steps: 60
+    batch: 8
+    grad_accum: 1
+    lr: 3.0e-3
+    warmup_steps: 10
+    eval_every: 30
+    grad_clip: 1.0
+  data:
+    corpus: docs/reports/training_data.txt
+    tokenizer: char
+    seq_len: 128
+    val_frac: 0.1
+    eval_windows: 8
+  cost:
+    price_per_gpu_hour: 2.0
+    assumed_tflops: 40.0
+
+seeds: [0, 1]
+
+variants:
+  - name: base-L4-d128
+    overrides: {}
+
+  - name: deeper-L6-d128
+    overrides:
+      model:
+        n_layer: 6

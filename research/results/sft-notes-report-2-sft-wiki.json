@@ -1,0 +1,20 @@
+{
+ "init": "sft.pt",
+ "stage": "eval",
+ "panel": {
+  "n_items": 100,
+  "format_raw": 0.18,
+  "repeated_raw": 0.77,
+  "cloze_exact_raw": 0.0,
+  "cloze_prefix4_raw": 0.03,
+  "format_instruct": 0.56,
+  "repeated_instruct": 0.73,
+  "cloze_exact_instruct": 0.0,
+  "cloze_prefix4_instruct": 0.04,
+  "mc_n": 100,
+  "mc_acc": 0.75,
+  "mc_rank": 1.33,
+  "mc_mrr": 0.8641666666666667,
+  "val_bpb": 2.0128054414202907
+ }
+}

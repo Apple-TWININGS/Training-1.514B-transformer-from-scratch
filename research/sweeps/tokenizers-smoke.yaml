@@ -1,0 +1,59 @@
+# 跨分词器对比 —— 这是本项目的核心实验形态。
+#
+# ⚠️ 这是**冒烟验证**，不是实验结果：语料只有 ~0.1M token、只跑 60 步、只 1 个 seed。
+#    它的用途是证明「等算力下跨分词器比较 BPB」这条链路是通的。
+#    真实实验矩阵见 docs/research-plan.md §4.7。
+#
+#   python -m research.sweep --sweep research/sweeps/tokenizers-smoke.yaml \
+#       --out research/results/tokenizers-smoke.jsonl
+#   python -m research.aggregate --results research/results/tokenizers-smoke.jsonl \
+#       --out research/results/tokenizers-smoke.md
+#
+# 注意看输出里的两点：
+#   1. val BPB 可以跨分词器直接比较（PPL 不可以）；
+#   2. 「非嵌入参数」相同，而「词表/总参数」不同 —— 这正是必须控制的那个混淆。
+
+name: tokenizers-smoke
+
+defaults:
+  model:
+    n_layer: 4
+    n_head: 4
+    n_embd: 128
+    block_size: 128
+    dropout: 0.0
+  train:
+    steps: 60
+    batch: 8
+    grad_accum: 1
+    lr: 3.0e-3
+    warmup_steps: 10
+    eval_every: 30
+    grad_clip: 1.0
+  data:
+    corpus: docs/reports/training_data.txt
+    seq_len: 128
+    val_frac: 0.1
+    eval_windows: 8
+  cost:
+    price_per_gpu_hour: 2.0
+    assumed_tflops: 40.0
+
+seeds: [0]
+
+variants:
+  - name: char
+    overrides:
+      data: {tokenizer: char}
+
+  - name: byte
+    overrides:
+      data: {tokenizer: byte}
+
+  - name: bpe-1000
+    overrides:
+      data: {tokenizer: bpe-1000}
+
+  - name: bpe-4000
+    overrides:
+      data: {tokenizer: bpe-4000}

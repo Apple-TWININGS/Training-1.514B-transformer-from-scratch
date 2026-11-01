@@ -1,0 +1,39 @@
+{
+ "n_pairs": 181,
+ "eos_id": 23316,
+ "stages": {
+  "base": {
+   "checkpoint": "checkpoints/runs/e1e04d0216beee28.pt",
+   "n_pairs": 181,
+   "n_eos_tokens": 181,
+   "seq_len": 512,
+   "bpb_with_eos": 2.00747,
+   "bpb_without_eos": 1.70563,
+   "bytes_with_eos": 15525.0,
+   "bytes_without_eos": 15525.0,
+   "note": "BPB = 比特 ÷ **字节数**。EOS 有 loss 但零字节 ⇒ 不排除它时必然偏高；**两个口径都必须报**，否则拿新老 BPB 直接比会得出一堆假结论。"
+  },
+  "sft_cont": {
+   "checkpoint": "/root/autodl-tmp/sft-lr15/sft-cont.pt",
+   "n_pairs": 181,
+   "n_eos_tokens": 181,
+   "seq_len": 512,
+   "bpb_with_eos": 1.952407,
+   "bpb_without_eos": 1.666694,
+   "bytes_with_eos": 15525.0,
+   "bytes_without_eos": 15525.0,
+   "note": "BPB = 比特 ÷ **字节数**。EOS 有 loss 但零字节 ⇒ 不排除它时必然偏高；**两个口径都必须报**，否则拿新老 BPB 直接比会得出一堆假结论。"
+  },
+  "sft_cont_eos": {
+   "checkpoint": "/root/autodl-tmp/sft-eos/sft-cont-eos.pt",
+   "n_pairs": 181,
+   "n_eos_tokens": 181,
+   "seq_len": 512,
+   "bpb_with_eos": 1.674686,
+   "bpb_without_eos": 1.673086,
+   "bytes_with_eos": 15525.0,
+   "bytes_without_eos": 15525.0,
+   "note": "BPB = 比特 ÷ **字节数**。EOS 有 loss 但零字节 ⇒ 不排除它时必然偏高；**两个口径都必须报**，否则拿新老 BPB 直接比会得出一堆假结论。"
+  }
+ }
+}

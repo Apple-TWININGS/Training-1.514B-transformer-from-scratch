@@ -1,0 +1,65 @@
+conftest.py:6: __init__.py   || 没有它时，``tests/`` 里带 ``__init__.py`` 会让 pytest 把 *包父目录* 插入 sys.path，
+console_utf8.py:7: log.txt   || （``python -m research.sweep ... > log.txt``、``| Tee-Object``、CI 里捕获输出、
+console_utf8.py:17: _dsh_gpu/ssh_run.py   || 一次在 ``_dsh_gpu/ssh_run.py``（打印远程日志里的 ``¥`` 时崩，看起来像连不上）。
+models/gpt.py:229: generate.py   || #    generate.py 的 CLI 是开放的，传 0 就会撞到这里。
+models/gpt.py:3: LLM推理优化/gpt.py   || 本模块与仓库 `LLM推理优化/gpt.py` 同源，复制到本项目内以保证子项目自包含、
+models/paged_attention.py:7: gpt.py   || 与 `gpt.py` 里"整段连续拼接"的 KV Cache 相比，本模块实现了：
+tests/test_attention.py:1: test_attention.py   || test_attention.py — 模型前向与注意力掩码测试。
+tests/test_bench_judge.py:7: answers.json   || 3. **数据与判分器同源**：`answers.json` 里存着的 ✅/❌ 必须能被 `judge_item` 重算出来 ——
+tests/test_budget.py:7: research-plan.md   || 1. ``research-plan.md`` §1.3 的算力表停在「RTX 4090 / ¥2 卡时 / L=120M 参数」，
+tests/test_char_identity.py:7: fertility-k12.json   || 它确实抓到过：`fertility-k12.json` 的 wiki 列给 **1.0325**，而
+tests/test_char_identity.py:8: fertility-crossdomain.json   || `fertility-crossdomain.json` 给 **1.0000**。恒等式直接判定前者错 —— 根因是
+tests/test_char_identity.py:9: measure_fertility.py   || `measure_fertility.py` 拿**磁盘字节**（Windows 上被 CRLF 抬高过 10,730,158 B）
+tests/test_config.py:1: test_config.py   || test_config.py — 配置加载测试。
+tests/test_console_utf8.py:8: _dsh_gpu/ssh_run.py   || 2. ``_dsh_gpu/ssh_run.py`` 打印远程日志里的 ``¥`` 时抛
+tests/test_dataset.py:1: test_dataset.py   || test_dataset.py — 数据集与分词工具测试。
+tests/test_decomposition.py:5: Unihan_RadicalStrokeCounts.txt   || 1. 字段搬了家（Unicode 15.1 把 ``kRSUnicode`` 从 ``Unihan_RadicalStrokeCounts.txt``
+tests/test_decomposition.py:6: Unihan_IRGSources.txt   || 挪到 ``Unihan_IRGSources.txt``）→ 照文件名猜的结果是**解析出 0 个字且不报错**。
+tests/test_entropy_ngram.py:5: test_entropy_patch.py   || 这条臂（entropybpe）的全部可信度都压在两件事上：分块算法对（``test_entropy_patch.py``
+tests/test_entropybpe_pipeline.py:3: test_subchar_pipeline.py   || 与 ``test_subchar_pipeline.py`` 同一套理由：纯函数级测试（``test_entropybpe.py``）
+tests/test_entropybpe_pipeline.py:3: test_entropybpe.py   || 与 ``test_subchar_pipeline.py`` 同一套理由：纯函数级测试（``test_entropybpe.py``）
+tests/test_entropybpe_pipeline.py:5: entropy.npz   || 不是一条明确的错。这条臂还多两件必须随产物走的东西：**熵表**（``entropy.npz``）
+tests/test_entropybpe_pipeline.py:6: entropybpe.json   || 与 **θ / 切片长度**（``entropybpe.json``）—— 少任何一件，加载后的分块就与训练时
+tests/test_figures.py:92: pilot-l.json   || 跑到一半时 `pilot-l.jsonl` 可能只有 byte/char —— 那时画上去会得到一条
+tests/test_generation_panel.py:8: pilot-l.json   || 1. 均值取自 `pilot-l.jsonl`（加固前的 **3 seed**），而同一份产物里的「并列对」集合已经
+tests/test_gitignore_tracks_results.py:33: _smoke-evalwin.json   || # 除 `_` 开头的临时产物（`_smoke-evalwin.json` 这类）外，**每个**文件都要有白名单。
+tests/test_gitignore_tracks_results.py:6: research/results/pilot-s.json   || !research/results/pilot-s.jsonl
+tests/test_gitignore_tracks_results.py:12: pilot-s-md.json   || 实测踩到过（2026-10-02）：``pilot-s-md.jsonl``（128 KB，域稳健性臂的全部证据）
+tests/test_hf_wrapper.py:5: test_attention.py   || 而不是模型本身（后者由 ``test_attention.py`` 覆盖）。
+tests/test_jsonl.py:30: pilot-l-generation.json   || 截断多字节字符，于是**模型输出本身**里就有 U+FFFD（``pilot-l-generation.jsonl``
+tests/test_loss_guard.py:3: wait_then_cpt.py   || 这一批测试的由来是一个差点发生的误杀：``wait_then_cpt.py`` 用 ``LOSS_MAX = 4.5``
+tests/test_notes_probe_report.py:8: notes-probe-mc.md   || ⚠️ 顺带把另一件事变成可执行的检查：已提交的 ``notes-probe-mc.md`` 说「5 档」是**实话**，
+tests/test_notes_probe_report.py:9: notes-probe-eval.json   || 因为它的 ``notes-probe-eval.json`` 的 ``stages`` 正好是五档（base / cpt_old / cpt_new /
+tests/test_paged_attention.py:1: test_paged_attention.py   || test_paged_attention.py — 分页 KV 缓存正确性测试。
+tests/test_persona_line_artifacts.py:49: exams.json   || #: exams.json 的 md5 —— 产物被换掉时这里会红。改产物就要改这一行（故意的）。
+tests/test_persona_line_artifacts.py:120: grade.py   || # grade.py 用 raise SystemExit(main())
+tests/test_persona_line_artifacts.py:18: XL_STATUS.md   || 「明确弱于其余部分」—— 分数只存在于一台租来的 A800 和本地的 `XL_STATUS.md` 上。
+tests/test_pilot_l_s2_config.py:5: pilot-l-s2.yaml   || 1. **`pilot-l-s2.yaml` 与 `pilot-l.yaml` 只许差一个字段**（`data.save_checkpoint_seeds`）。
+tests/test_pilot_l_s2_config.py:5: pilot-l.yaml   || 1. **`pilot-l-s2.yaml` 与 `pilot-l.yaml` 只许差一个字段**（`data.save_checkpoint_seeds`）。
+tests/test_pilot_l_s2_config.py:12: save_checkpoint_ab.json   || `save_checkpoint_ab.json` 是同配置同 seed、只换该字段、逐字段比对的产物。
+tests/test_pretrain500_ckpt.py:4: latest.pt   || 事故形状（改之前就是这样）：`latest.pt` 是 1.0–1.2 GB 的单一文件，**原地覆盖**；
+tests/test_pretrain500_ckpt.py:6: best.pt   || `best.pt`。两条腿分别还要跑 78 h / 52 h，中间撞上一次就白跑。
+tests/test_qualitative.py:221: test_compositional.py   || 提示词来源被替换成固定的一段（探针构造本身由 ``test_compositional.py``
+tests/test_runbook_claims.py:3: test_draft_claims.py   || 为什么和 `test_draft_claims.py` 分开：那份管论文，这份管 runbook（上机流程）。
+tests/test_scaling.py:4: scaling.py   || ``scaling.py`` 与 ``research/scales.py`` 对同一档必须给出同样的参数量。
+tests/test_scaling.py:18: scales.py   || PRESETS 里的 S/M/L/XL/1B 必须与 scales.py 的 SCALES 完全一致。
+tests/test_scorecard.py:345: notes-probe-mc.json   || ⭐ 用**真产物**复现：另一条线的 mc 拷成 ``notes-probe-mc.json`` 必须当场炸。
+tests/test_scorecard.py:347: sft-bulk-probe-mc.json   || ``sft-bulk-probe-mc.json`` 自述 ``amp=bf16``，而这一行登记的是 ``amp=off``。
+tests/test_scorecard.py:391: posttrain-mc.json   || ⚠️ ``posttrain-mc.json`` **不自述** amp/device ⇒ 只能标「推断」，不许编一个值。
+tests/test_scorecard.py:445: scorecard.py   || 真实事故：``scorecard.py`` 里写死过 ``bpb_sep = 3``（n=3 的值），而 L 档已加固到
+tests/test_sft_bulk_report.py:52: talk.json   || # 同一份 `talk.json` 的**未播种**旧版（原样留档）。§7b.2 拿它做播种前后并排，
+tests/test_sft_bulk_report.py:8: notes-probe-eval.json   || `notes-probe-eval.json`，而 `research/results/` 下同名的那份是**笔记线的 5 档**产物。
+tests/test_sft_bulk_report.py:251: sft-bulk-probe-eval.json   || 这正是「靠改名约定」堵不住的口子：谁把笔记线那份拷成 `sft-bulk-probe-eval.json`，
+tests/test_sft_eos_id.py:5: sft_eos.py   || `sft_eos.py` 原先写死 `EOS_ID = 23316` —— 那是 **char-pad32000 的真实词表大小**
+tests/test_sharding.py:79: sweep.py   || `sweep.py` 改回切 pending，这条不会失败（它测的是本地复刻），
+tests/test_subchar.py:267: tokenizer.json   || 产物里必须有 ``tokenizer.json`` —— 下游用它判断「产物完整」。
+tests/test_subchar.py:270: tokenizer/tokenizer.json   || 用 `tokenizer/tokenizer.json` 是否存在来判断分词产物是否可用。
+tests/test_subchar_pipeline.py:8: meta.json   || * 产物里要写 `meta.json`（下游直接读它）；
+tests/test_subchar_pipeline.py:76: tokenizer.json   || 产物里必须有 meta.json / tokenizer.json / subchar.json 三件套。
+tests/test_subchar_pipeline.py:76: subchar.json   || 产物里必须有 meta.json / tokenizer.json / subchar.json 三件套。
+tests/test_summary_tables.py:159: pilot-l.json   || 造一个只含 wiki S 臂 + 一个假 `pilot-l.jsonl` 的结果目录。
+tests/test_sweep_configs.py:75: github/workflows/ci.yml   || ``.github/workflows/ci.yml`` 尤其需要这一条：GitHub 推送被阻塞期间
+tests/test_sweep_configs.py:121: pilot-s.yaml   || 纯复制粘贴的产物：把 pilot-s.yaml 复制成 pilot-l.yaml 后忘了改 ``name``。
+tests/test_sweep_configs.py:121: pilot-l.yaml   || 纯复制粘贴的产物：把 pilot-s.yaml 复制成 pilot-l.yaml 后忘了改 ``name``。
+tests/test_sweep_configs.py:122: budget.py   || 后果是结论与阶段标签错位 —— 而 ``budget.py`` 正是按配置里的 ``name``
+tests/test_text_encoding.py:44: 陈深的故事.docx   || #    的 `陈深的故事.docx` 被当文本扫出「不是合法 UTF-8：0x87」。详见 docs/engineering-traps.md。

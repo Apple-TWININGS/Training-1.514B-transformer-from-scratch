@@ -1,0 +1,24 @@
+{
+ "init": "e1e04d0216beee28.pt",
+ "stage": "sft",
+ "steps": 2400,
+ "n_pairs": 2961,
+ "final_loss": 0.386025232821703,
+ "wall_s": 69.0,
+ "panel": {
+  "n_items": 100,
+  "format_raw": 0.1,
+  "repeated_raw": 0.25,
+  "cloze_exact_raw": 0.0,
+  "cloze_prefix4_raw": 0.0,
+  "format_instruct": 0.08,
+  "repeated_instruct": 0.22,
+  "cloze_exact_instruct": 0.0,
+  "cloze_prefix4_instruct": 0.01,
+  "mc_n": 100,
+  "mc_acc": 0.62,
+  "mc_rank": 1.71,
+  "mc_mrr": 0.7616666666666667,
+  "val_bpb": 3.583264834920569
+ }
+}

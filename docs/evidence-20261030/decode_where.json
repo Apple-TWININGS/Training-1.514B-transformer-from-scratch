@@ -1,0 +1,147 @@
+{
+  "ckpt": "M500L_S16.pt",
+  "params": 509678080,
+  "threads": 12,
+  "prompt_tokens": 17,
+  "steps": 24,
+  "shape_evidence": [
+    "step0: cur=(1, 17) past_layers=0",
+    "step1: cur=(1, 1) past_layers=26 k0=(1, 4, 17, 80)",
+    "step2: cur=(1, 1) past_layers=26 k0=(1, 4, 18, 80)"
+  ],
+  "fp32": {
+    "ms_per_token": 117.41,
+    "tok_per_s": 8.52,
+    "prefill_ms": 149.2
+  },
+  "no_cache": {
+    "ms_per_token": 186.52,
+    "tok_per_s": 5.36,
+    "speedup": 1.59
+  },
+  "bf16": {
+    "ms_per_token": 110.99,
+    "tok_per_s": 9.01,
+    "same_tokens": 24,
+    "n": 24
+  },
+  "profile": {
+    "ms_per_token_total": 165.272,
+    "top_ops": [
+      {
+        "op": "aten::mm",
+        "self_ms": 133.97,
+        "share_pct": 81.1,
+        "calls_per_token": 157.0
+      },
+      {
+        "op": "aten::gelu",
+        "self_ms": 6.234,
+        "share_pct": 3.8,
+        "calls_per_token": 26.0
+      },
+      {
+        "op": "aten::matmul",
+        "self_ms": 4.208,
+        "share_pct": 2.5,
+        "calls_per_token": 157.0
+      },
+      {
+        "op": "aten::_scaled_dot_product_flash_attention_for_cpu",
+        "self_ms": 2.918,
+        "share_pct": 1.8,
+        "calls_per_token": 26.0
+      },
+      {
+        "op": "aten::cat",
+        "self_ms": 2.444,
+        "share_pct": 1.5,
+        "calls_per_token": 53.0
+      },
+      {
+        "op": "aten::native_layer_norm",
+        "self_ms": 1.944,
+        "share_pct": 1.2,
+        "calls_per_token": 53.0
+      },
+      {
+        "op": "aten::add",
+        "self_ms": 1.759,
+        "share_pct": 1.1,
+        "calls_per_token": 53.0
+      },
+      {
+        "op": "aten::t",
+        "self_ms": 1.758,
+        "share_pct": 1.1,
+        "calls_per_token": 157.0
+      },
+      {
+        "op": "aten::transpose",
+        "self_ms": 1.704,
+        "share_pct": 1.0,
+        "calls_per_token": 417.0
+      },
+      {
+        "op": "aten::linear",
+        "self_ms": 1.437,
+        "share_pct": 0.9,
+        "calls_per_token": 157.0
+      },
+      {
+        "op": "aten::_unsafe_view",
+        "self_ms": 1.297,
+        "share_pct": 0.8,
+        "calls_per_token": 157.0
+      },
+      {
+        "op": "aten::as_strided",
+        "self_ms": 1.12,
+        "share_pct": 0.7,
+        "calls_per_token": 426.0
+      }
+    ]
+  },
+  "shape_evidence_note": "step0 cur=(1,17) 无 past；step1+ cur=(1,1)、past 26 层、k 长度 17→18 —— cache 确实在用，不是「改了等于没改」",
+  "power_plan": [
+    {
+      "平衡(SCHEME_BALANCED)": {
+        "gemv_5120x1280_ms": 1.38,
+        "gb_per_s": 19.0,
+        "contig_read_2gib_gb_per_s": 19.0,
+        "decode_ms_per_token": 117.4,
+        "tok_per_s": 8.52
+      },
+      "高性能(SCHEME_MIN)": {
+        "gemv_5120x1280_ms": 0.81,
+        "gb_per_s": 32.2,
+        "gemv_65536x1280_ms": 12.6,
+        "gb_per_s_65536": 26.6,
+        "contig_read_2gib_gb_per_s": 26.6,
+        "decode_ms_per_token": 90.0,
+        "tok_per_s": 11.12
+      },
+      "verdict": "切高性能 +30%（117.4 → 90.0 ms/token）；这是本轮唯一有效的改动"
+    }
+  ],
+  "ceiling": [
+    {
+      "weights_per_token_gb": 2.039,
+      "measured_streaming_gb_per_s": 26.6,
+      "theoretical_ms_per_token": 76.6,
+      "measured_ms_per_token": 90.0,
+      "attainable_tok_s": 13.0,
+      "verdict": "模型已吃到本机内存流送上限的 ~85%：2.04 GB 权重 ÷ 26.6 GB/s = 77 ms。要靠 PyTorch 再快，只能少读字节：int8 实测 127.5 ms（更慢，本机无 VNNI 快路），bf16 111→91.6 ms（与 fp32 持平）。真正的下一档是 int4 + ggml/llama.cpp 内核，预计 20–30 tok/s，但要写自定义权重量化与 GQA 解码内核。"
+    }
+  ],
+  "page_after_power_plan": {
+    "M500L_S16": {
+      "ms_per_token": 101,
+      "tok_per_s": 9.9,
+      "note": "含页面每步整段 decode 的 O(n²) 文本还原"
+    },
+    "r22L": {
+      "ms_per_token": 105.6
+    }
+  }
+}

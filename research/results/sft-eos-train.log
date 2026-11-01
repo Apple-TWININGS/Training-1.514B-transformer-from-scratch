@@ -1,0 +1,40 @@
+  起始 e1e04d0216beee28.pt；EOS_ID=23316；3,202 条（答案末尾带哨兵）
+  分词器仍是 char/char-pad32000，vocab_size=23316 （**未改**）；模型 vocab_size=32000（**未改**）
+    sft step 50/1801 loss 4.2654
+    sft step 100/1801 loss 4.0660
+    sft step 150/1801 loss 3.9440
+    sft step 200/1801 loss 3.9097
+    sft step 250/1801 loss 3.7820
+    sft step 300/1801 loss 3.7177
+    sft step 350/1801 loss 3.6035
+    sft step 400/1801 loss 3.6183
+    sft step 450/1801 loss 3.5597
+    sft step 500/1801 loss 3.5279
+    sft step 550/1801 loss 3.4449
+    sft step 600/1801 loss 3.4639
+    sft step 650/1801 loss 3.3356
+    sft step 700/1801 loss 3.3108
+    sft step 750/1801 loss 3.2477
+    sft step 800/1801 loss 3.2276
+    sft step 850/1801 loss 3.2167
+    sft step 900/1801 loss 3.1348
+    sft step 950/1801 loss 3.1202
+    sft step 1000/1801 loss 3.1098
+    sft step 1050/1801 loss 3.0570
+    sft step 1100/1801 loss 3.0667
+    sft step 1150/1801 loss 3.0684
+    sft step 1200/1801 loss 2.9887
+    sft step 1250/1801 loss 3.0446
+    sft step 1300/1801 loss 2.9996
+    sft step 1350/1801 loss 3.0122
+    sft step 1400/1801 loss 2.9733
+    sft step 1450/1801 loss 2.9988
+    sft step 1500/1801 loss 3.0056
+    sft step 1550/1801 loss 2.9790
+    sft step 1600/1801 loss 2.9571
+    sft step 1650/1801 loss 2.9794
+    sft step 1700/1801 loss 2.9573
+    sft step 1750/1801 loss 2.9259
+    sft step 1800/1801 loss 2.9724
+  末步 loss 2.9735；用时 74.4s → /root/autodl-tmp/sft-eos/sft-cont-eos.pt
+  {"n_pairs": 181, "n_eos_tokens": 181, "seq_len": 512, "bpb_with_eos": 1.674686, "bpb_without_eos": 1.673086, "bytes_with_eos": 15525.0, "bytes_without_eos": 15525.0, "note": "BPB = 比特 ÷ **字节数**。EOS 有 loss 但零字节 ⇒ 不排除它时必然偏高；**两个口径都必须报**，否则拿新老 BPB 直接比会得出一堆假结论。"}

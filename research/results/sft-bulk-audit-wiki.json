@@ -1,0 +1,577 @@
+{
+ "n_sft": 52406,
+ "sourced": {
+  "n": 52406,
+  "sourced": 52406,
+  "violations": 0
+ },
+ "kinds": {
+  "cloze_para": 27780,
+  "cloze_term": 5097,
+  "def": 4620,
+  "qa_wh_num": 4521,
+  "cloze_tech": 4460,
+  "cloze_num": 4364,
+  "topic": 1093,
+  "enum": 398,
+  "story_continue": 57,
+  "how": 8,
+  "why": 7,
+  "diff": 1
+ },
+ "families": {
+  "notes": {
+   "raw": 5329,
+   "after_pair_dedup": 5322,
+   "after_near_dedup": 5237,
+   "near_dropped": {
+    "n": 85,
+    "kinds": {
+     "topic": 10,
+     "def": 15,
+     "cloze_tech": 26,
+     "cloze_para": 20,
+     "qa_wh_num": 2,
+     "cloze_num": 8,
+     "enum": 2,
+     "cloze_term": 2
+    }
+   },
+   "after_answer_cap": 4954,
+   "capped": 4954,
+   "answer_cap_dropped": {
+    "qa_wh_num": 68,
+    "cloze_num": 74,
+    "cloze_tech": 141
+   },
+   "cap": 0
+  },
+  "classics": {
+   "raw": 16937,
+   "after_pair_dedup": 16830,
+   "after_near_dedup": 16718,
+   "near_dropped": {
+    "n": 112,
+    "kinds": {
+     "cloze_para": 69,
+     "cloze_term": 38,
+     "topic": 4,
+     "cloze_tech": 1
+    }
+   },
+   "after_answer_cap": 16664,
+   "capped": 16664,
+   "answer_cap_dropped": {
+    "cloze_term": 44,
+    "cloze_para": 2,
+    "cloze_num": 7,
+    "cloze_tech": 1
+   },
+   "cap": 18000
+  },
+  "stories": {
+   "raw": 41850,
+   "after_pair_dedup": 8453,
+   "after_near_dedup": 6283,
+   "near_dropped": {
+    "n": 2170,
+    "kinds": {
+     "cloze_para": 1941,
+     "story_continue": 21,
+     "cloze_term": 30,
+     "cloze_num": 41,
+     "def": 31,
+     "cloze_tech": 106
+    }
+   },
+   "after_answer_cap": 5834,
+   "capped": 5834,
+   "answer_cap_dropped": {
+    "qa_wh_num": 1,
+    "cloze_num": 2,
+    "cloze_tech": 440,
+    "cloze_term": 1,
+    "cloze_para": 5
+   },
+   "cap": 18000
+  },
+  "wiki": {
+   "raw": 396959,
+   "after_pair_dedup": 396400,
+   "after_near_dedup": 378262,
+   "near_dropped": {
+    "n": 18138,
+    "kinds": {
+     "def": 576,
+     "qa_wh_num": 3614,
+     "cloze_term": 139,
+     "cloze_num": 12177,
+     "cloze_tech": 578,
+     "cloze_para": 1042,
+     "enum": 11,
+     "why": 1
+    }
+   },
+   "after_answer_cap": 144111,
+   "capped": 25000,
+   "answer_cap_dropped": {
+    "qa_wh_num": 117984,
+    "cloze_num": 110827,
+    "cloze_term": 70,
+    "cloze_tech": 5270
+   },
+   "cap": 25000
+  }
+ },
+ "subjects": [
+  {
+   "subject": "wiki",
+   "n": 25000,
+   "avg_q_chars": 100.0,
+   "avg_a_chars": 13.8,
+   "kinds": {
+    "cloze_para": 8509,
+    "qa_wh_num": 4085,
+    "cloze_num": 3862,
+    "def": 3579,
+    "cloze_tech": 2797,
+    "cloze_term": 1857,
+    "enum": 295,
+    "why": 7,
+    "how": 6,
+    "topic": 2,
+    "diff": 1
+   }
+  },
+  {
+   "subject": "古籍",
+   "n": 16664,
+   "avg_q_chars": 221.2,
+   "avg_a_chars": 11.1,
+   "kinds": {
+    "cloze_para": 13509,
+    "cloze_term": 2826,
+    "topic": 299,
+    "cloze_num": 19,
+    "cloze_tech": 11
+   }
+  },
+  {
+   "subject": "叙事",
+   "n": 5834,
+   "avg_q_chars": 66.3,
+   "avg_a_chars": 13.0,
+   "kinds": {
+    "cloze_para": 4757,
+    "def": 428,
+    "cloze_tech": 213,
+    "cloze_term": 200,
+    "cloze_num": 113,
+    "story_continue": 57,
+    "qa_wh_num": 51,
+    "topic": 15
+   }
+  },
+  {
+   "subject": "大模型基础与工程",
+   "n": 1322,
+   "avg_q_chars": 61.0,
+   "avg_a_chars": 15.0,
+   "kinds": {
+    "cloze_tech": 507,
+    "cloze_para": 271,
+    "topic": 165,
+    "def": 133,
+    "qa_wh_num": 92,
+    "cloze_num": 87,
+    "cloze_term": 35,
+    "enum": 31,
+    "how": 1
+   }
+  },
+  {
+   "subject": "天文学与天体物理",
+   "n": 899,
+   "avg_q_chars": 58.9,
+   "avg_a_chars": 13.2,
+   "kinds": {
+    "cloze_para": 189,
+    "cloze_tech": 171,
+    "qa_wh_num": 151,
+    "cloze_num": 146,
+    "def": 97,
+    "topic": 79,
+    "cloze_term": 54,
+    "enum": 12
+   }
+  },
+  {
+   "subject": "金融数学",
+   "n": 809,
+   "avg_q_chars": 63.6,
+   "avg_a_chars": 20.0,
+   "kinds": {
+    "cloze_tech": 280,
+    "topic": 189,
+    "cloze_para": 162,
+    "def": 83,
+    "enum": 43,
+    "cloze_term": 28,
+    "qa_wh_num": 12,
+    "cloze_num": 12
+   }
+  },
+  {
+   "subject": "机器学习",
+   "n": 644,
+   "avg_q_chars": 64.7,
+   "avg_a_chars": 20.8,
+   "kinds": {
+    "cloze_tech": 218,
+    "cloze_para": 171,
+    "def": 118,
+    "topic": 79,
+    "cloze_term": 38,
+    "qa_wh_num": 8,
+    "cloze_num": 8,
+    "enum": 3,
+    "how": 1
+   }
+  },
+  {
+   "subject": "Python / 正则 / SQL / 算法",
+   "n": 514,
+   "avg_q_chars": 39.8,
+   "avg_a_chars": 17.8,
+   "kinds": {
+    "topic": 146,
+    "cloze_tech": 137,
+    "cloze_para": 86,
+    "def": 59,
+    "qa_wh_num": 42,
+    "cloze_num": 38,
+    "cloze_term": 4,
+    "enum": 2
+   }
+  },
+  {
+   "subject": "量化投资",
+   "n": 471,
+   "avg_q_chars": 51.9,
+   "avg_a_chars": 15.3,
+   "kinds": {
+    "def": 100,
+    "cloze_para": 91,
+    "cloze_tech": 84,
+    "topic": 63,
+    "cloze_term": 45,
+    "cloze_num": 38,
+    "qa_wh_num": 38,
+    "enum": 12
+   }
+  },
+  {
+   "subject": "机器学习与分布式系统",
+   "n": 239,
+   "avg_q_chars": 37.7,
+   "avg_a_chars": 15.6,
+   "kinds": {
+    "topic": 56,
+    "qa_wh_num": 41,
+    "cloze_num": 40,
+    "cloze_para": 35,
+    "cloze_tech": 34,
+    "def": 23,
+    "cloze_term": 10
+   }
+  },
+  {
+   "subject": "LeetCode / C++",
+   "n": 10,
+   "avg_q_chars": 32.3,
+   "avg_a_chars": 4.6,
+   "kinds": {
+    "cloze_tech": 8,
+    "qa_wh_num": 1,
+    "cloze_num": 1
+   }
+  }
+ ],
+ "avg_prompt_chars": 130.8,
+ "avg_answer_chars": 13.1,
+ "qa_template_share": 0.2032,
+ "audit_probe": {
+  "ruler": "notes-probe.json",
+  "shingle_n": 12,
+  "n_sft": 52406,
+  "n_refs": 611,
+  "ruler_shingles": 70864,
+  "overlap": 0,
+  "pair_hash_overlap": 0,
+  "prompt_exact_overlap": 0,
+  "examples": []
+ },
+ "audit_cloze_val": {
+  "ruler": "pilot-l-cloze-val.json",
+  "shingle_n": 12,
+  "n_sft": 52406,
+  "n_refs": 100,
+  "ruler_shingles": 15950,
+  "overlap": 0,
+  "pair_hash_overlap": 0,
+  "prompt_exact_overlap": 0,
+  "examples": []
+ },
+ "selfcheck": {
+  "n": 52406,
+  "sourced": 52406,
+  "answer_is_doc_substring": true,
+  "template_stripped": 41758,
+  "blank_position_checked": 41701,
+  "blank_position_ok": 41701,
+  "blank_position_bad": 0,
+  "blank_bad_examples": [],
+  "minhash_near_dup_groups": 0,
+  "minhash_items_in_dup_groups": 0,
+  "minhash_largest_group": 1,
+  "answer_len_by_kind": {
+   "cloze_para": {
+    "n": 27780,
+    "mean": 12.7,
+    "min": 7,
+    "max": 19
+   },
+   "cloze_term": {
+    "n": 5097,
+    "mean": 5.1,
+    "min": 2,
+    "max": 22
+   },
+   "def": {
+    "n": 4620,
+    "mean": 39.8,
+    "min": 10,
+    "max": 225
+   },
+   "qa_wh_num": {
+    "n": 4521,
+    "mean": 4.3,
+    "min": 2,
+    "max": 14
+   },
+   "cloze_tech": {
+    "n": 4460,
+    "mean": 5.9,
+    "min": 3,
+    "max": 26
+   },
+   "cloze_num": {
+    "n": 4364,
+    "mean": 4.2,
+    "min": 2,
+    "max": 14
+   },
+   "topic": {
+    "n": 1093,
+    "mean": 32.7,
+    "min": 10,
+    "max": 114
+   },
+   "enum": {
+    "n": 398,
+    "mean": 49.5,
+    "min": 12,
+    "max": 215
+   },
+   "story_continue": {
+    "n": 57,
+    "mean": 67.5,
+    "min": 27,
+    "max": 118
+   },
+   "how": {
+    "n": 8,
+    "mean": 60.9,
+    "min": 14,
+    "max": 100
+   },
+   "why": {
+    "n": 7,
+    "mean": 38.7,
+    "min": 17,
+    "max": 76
+   },
+   "diff": {
+    "n": 1,
+    "mean": 49.0,
+    "min": 49,
+    "max": 49
+   }
+  }
+ },
+ "dropped_samples": 46,
+ "dropped_kinds": {
+  "cloze_num": 3,
+  "cloze_tech": 26,
+  "cloze_para": 13,
+  "qa_wh_num": 2,
+  "def": 1,
+  "topic": 1
+ },
+ "by_source_top": {
+  "54756_官場現形記.txt": 1725,
+  "25606_三國志.txt": 1660,
+  "大模型基础与工程.txt": 1322,
+  "wiki-train-00002": 1182,
+  "wiki-train-00013": 1176,
+  "wiki-train-00005": 1135,
+  "wiki-train-00001": 1121,
+  "wiki-train-00006": 1119,
+  "wiki-train-00022": 1115,
+  "wiki-train-00003": 1110,
+  "wiki-train-00004": 1079,
+  "wiki-train-00014": 1078
+ },
+ "samples_20": [
+  {
+   "kind": "cloze_para",
+   "source": "wiki-train-00017",
+   "prompt": "根据上文填空：\n广东高州中学；广东省一级学校，高州市重点中学，广东省第一批国家级示范性普通高中；1905年全国百所新式学堂之一\n 高州市第一中学；广东省一级学校\n 高州市第二中学；广东省一级学校\n____广东省一级学校\n 信宜中学；广东省一级学校，信宜市重点中学、广东省第一批国家级示范性普通高中\n 化州市第一中学；广东省一级学校，化州市重点中学、广东省第二批国家级示范性普通高中\n 茂名市电白区第一中学；广东省一级学校，电白县重点中学\n 茂名市电白区电海中学；广东省一级学校\n 电白中学；广东省一级学校\n答案：",
+   "answer": " 高州市第四中学；",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "def",
+   "source": "wiki-train-00006",
+   "prompt": "问：什么是伽利略？\n答：",
+   "answer": "伽利略是因為哥白尼而啟蒙，所以認為哥白尼所論為正，以比薩斜塔實驗、自製望遠鏡觀測星象，發現木星的四大衛星、土星有環，但亦使伽利略被認為是異端而遭受宗教審判。",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "qa_wh_num",
+   "source": "wiki-train-00002",
+   "prompt": "问：后秦弘始八年（哪一年），后秦安北将军、阳川侯赫连勃勃扣押柔然可汗送给后秦的八千匹马，然后假装在高平川（今宁夏南清水河）狩猎，袭杀后秦高平公没弈干？\n答：",
+   "answer": "407年",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_para",
+   "source": "wiki-train-00018",
+   "prompt": "填空：中子還可以用來檢測輕核的存在，____快中子和輕核碰撞時會損失大部分能量。通過測量被氫核減速後的中子，可以測定土壤中的含水量。\n",
+   "answer": "比如水分子中的氫核。",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_term",
+   "source": "wiki-train-00002",
+   "prompt": "填空：____是世界上少有的将远程电梯作为公共交通工具的城市，主城区有一处自动扶梯和一处升降式电梯，均位于主城区的渝中区，可通用公交IC卡。\n",
+   "answer": "重庆亦更",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_num",
+   "source": "wiki-train-00001",
+   "prompt": "请补全下面这句话。\n同第六次全国人口普查的27,452,____相比，十年共减少了3,379,362人，下降12.31%，年平均增长率为-1.31%。\n答：",
+   "answer": "815人",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_para",
+   "source": "51828_聊齋志異.txt",
+   "prompt": "填空：曆城殷天官，少貧，有膽略。邑有故家之第，廣數十畝，樓宇連亙。常見怪異，以故廢無居人。久之蓬蒿漸滿，白晝亦無敢入者。會公與諸生飲，或戲雲：“有能寄此一宿者，共醵爲筵。”公躍起曰：“是亦何難！”擕一席往。眾送諸門，____”公笑雲：“有鬼狐當捉證耳。”\n",
+   "answer": "戲曰：“吾等暫候之，如有所見，當急號。",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_tech",
+   "source": "wiki-train-00018",
+   "prompt": "请补全下面这句话。\nL[0].____ = i; // 把链表的结点连到备用链表的表头\n答：",
+   "answer": "cur",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_para",
+   "source": "story-r10/陈深的故事第二部.txt",
+   "prompt": "请补全下面这句话。\n什么？」「白色是雪，金色是银杏叶。清华的银杏叶，秋天的时候，____」\n答：",
+   "answer": "很漂亮。我想让这栋楼，也那么漂亮。",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_para",
+   "source": "25606_三國志.txt",
+   "prompt": "填空：秋七月，以夫人卞氏為王后。遣于禁助曹仁擊關羽。八月，漢水溢，____使徐晃救之。\n",
+   "answer": "灌禁軍，軍沒，羽獲禁，遂圍仁。",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "qa_wh_num",
+   "source": "wiki-train-00016",
+   "prompt": "问：波兰的国土面積312,679平方公里，位居歐洲第十；人口約多少萬人，位居歐洲第九、欧盟第五？\n答：",
+   "answer": "3,826",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "qa_wh_num",
+   "source": "wiki-train-00006",
+   "prompt": "问：多少奈秒 -- 光传播一米所使用的时间？\n答：",
+   "answer": "3.3",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_para",
+   "source": "wiki-train-00021",
+   "prompt": "根据上文填空：\n1872年6月，比才通知加拉贝尔：____和[卢多维克·]阿莱维正在為我的作品填詞。”该歌劇的主题是普羅斯佩·梅里美的短篇小说《卡門》。比才于1873年夏天开始為歌劇作曲，但喜剧歌剧院的管理层担心这个有伤风化的故事是否适合持續在老少咸宜的剧院上演，因此比才暂停為卡門編曲。比才开始為改编自路易斯·加莱和爱德华·布劳的熙德的《唐·罗德里格》作曲。他向包括歌剧院首席男中音让-巴蒂斯特·福雷在内的选定观众演奏了钢琴版本，希望觀衆能認可這部音樂，影响歌剧院的董事来上演这部作品。然而，在10月28日至29日晚上，歌剧院被烧毁了。在其他紧迫的问题中，董事们将唐·罗德里格放在一边。它从未完成；比才后来改编了最后一幕的一个主题，作为他1875年序曲《祖國》（Patrie）的基础。\n答案：",
+   "answer": "“我刚刚受命为歌剧院创作三幕歌劇。",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "qa_wh_num",
+   "source": "wiki-train-00002",
+   "prompt": "问：有些語言是用規格文件定義，例如C語言的規格文件也是ISO標準中一部份，2011年後的版本為ISO/IEC 多少:2017，而其他語言（例如Ada或者Perl）有一份文件，视为？\n答：",
+   "answer": "9899",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_para",
+   "source": "wiki-train-00008",
+   "prompt": "请补全下面这句话。\n人马座（，天文符号：♐），是一个南天黄道带星座，面积867.43平方度，占全天面积的2.103%，在全天88个星座中，面积排行第十五。人马座中亮于5.5等的恒星有65颗，最亮星为箕宿三（人马座ε），____每年7月7日子夜人马座中心经过上中天。\n答：",
+   "answer": "视星等为1.85。",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "def",
+   "source": "Python与正则表达式、MySQL、NumPy、Matplotlib、递归、动态规划、贪心、分治.txt",
+   "prompt": "问：思路是什么？\n答：",
+   "answer": "遍历目录找到 Python 文件并统计行数。",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_tech",
+   "source": "Python与正则表达式、MySQL、NumPy、Matplotlib、递归、动态规划、贪心、分治.txt",
+   "prompt": "请补全下面这句话。\n捕获指定异常；捕获类型与触发异常不一致时不能捕获，单个异常用 except ____ as e。\n答：",
+   "answer": "Exception",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "cloze_para",
+   "source": "24047_世說新語.txt",
+   "prompt": "填空：112.\n魏隱兄弟，少有學義，總角詣謝奉。奉與語，大說之，曰：「大宗雖衰，____」\n",
+   "answer": "魏氏已復有人。",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "qa_wh_num",
+   "source": "wiki-train-00003",
+   "prompt": "问：編輯過千的維基人約多少人，而他們的貢獻約佔中文維基百科編輯總次數的70.9%，而116名編輯過万的維基人貢獻了超過三分之一的編輯總次數？\n答：",
+   "answer": "1082人",
+   "mechanically_ok": true
+  },
+  {
+   "kind": "topic",
+   "source": "天文学与天体物理.txt",
+   "prompt": "问：什么是宇宙距离阶梯的构建？\n答：",
+   "answer": "宇宙距离测量采用阶梯式方法，因为没有任何单一技术能覆盖所有尺度。",
+   "mechanically_ok": true
+  }
+ ]
+}

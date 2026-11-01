@@ -1,0 +1,407 @@
+============================================================
+pilot-s v2 开始  Thu Oct  1 11:06:44 CST 2026
+容器内存上限: 128849018880 B
+============================================================
+
+[10-01 11:06:44] ===== 阶段 1/4：语料 =====
+[10-01 11:06:44] wiki-330m 已是目标版本（3b93269852cf），跳过重建
+[10-01 11:06:44] 阶段 1 用时 0s
+
+[10-01 11:06:44] ===== 阶段 2/4：预分词（vocab_pad=32000）=====
+[10-01 11:06:44] 注意：BPE **串行**（单个 ~75 GB，容器上限 120 GiB）
+[10-01 11:06:44] -- 2a: byte / char 并行 --
+[10-01 11:06:44]   启动 byte (PID 6613)  mem=3.3 GiB3.3 GiB
+[10-01 11:06:44]   启动 char (PID 6618)  mem=3.3 GiB3.3 GiB
+[10-01 11:18:45]   ✓ byte   mem=3.9 GiB3.9 GiB
+[10-01 11:18:45]   ✓ char   mem=3.9 GiB3.9 GiB
+[10-01 11:18:45] -- 2b: bpe-4000 串行 -- 启动前 mem=3.9 GiB3.9 GiB
+[10-01 11:18:47]   ✓ bpe-4000 完成，用时 2s，之后 mem=3.9 GiB3.9 GiB
+[10-01 11:18:47] -- 2b: bpe-8000 串行 -- 启动前 mem=3.9 GiB3.9 GiB
+[10-01 11:43:08]   ✓ bpe-8000 完成，用时 1461s，之后 mem=4.3 GiB4.3 GiB
+[10-01 11:43:08] -- 2b: bpe-16000 串行 -- 启动前 mem=4.3 GiB4.3 GiB
+[10-01 12:07:16]   ✓ bpe-16000 完成，用时 1448s，之后 mem=4.8 GiB4.8 GiB
+[10-01 12:07:16] -- 2b: bpe-32000 串行 -- 启动前 mem=4.8 GiB4.8 GiB
+[10-01 12:32:07]   ✓ bpe-32000 完成，用时 1491s，之后 mem=5.2 GiB5.2 GiB
+[10-01 12:32:07] 阶段 2 用时 5123s，fail=0
+
+[10-01 12:32:07] ----- 产物核对 -----
+  OK  byte-pad32000        tokens=  840,308,359  1.68 GB
+  OK  char-pad32000        tokens=  330,337,950  0.66 GB
+  OK  bpe-4000-pad32000    tokens=  285,489,243  0.57 GB
+  OK  bpe-8000-pad32000    tokens=  252,790,961  0.51 GB
+  OK  bpe-16000-pad32000   tokens=  229,096,344  0.46 GB
+  OK  bpe-32000-pad32000   tokens=  210,426,807  0.42 GB
+      合计 4.30 GB
+
+[10-01 12:32:07] ===== 阶段 3/4：pilot-s 18 个 run =====
+[env] python 3.12.3  |  torch 2.11.0+cu128
+[env] CUDA 可用：1 张卡  [NVIDIA A800 80GB PCIe]  bf16 autocast 将开启
+[sweep] pilot-s: 计划 18 个 run，已完成 0，本分片待跑 18
+  · char                   seed=0  run_id=ffed2837d5457668
+  · char                   seed=1  run_id=6e50e522647e3d61
+  · char                   seed=2  run_id=fc775b0a9eaedc2e
+  · byte                   seed=0  run_id=d0c7dfefe4bb63a3
+  · byte                   seed=1  run_id=fe3bd42d65e5f6c6
+  · byte                   seed=2  run_id=1ec0025553b72b15
+  · bpe-4000               seed=0  run_id=3c42758113bce531
+  · bpe-4000               seed=1  run_id=32eb71a6bd7837f8
+  · bpe-4000               seed=2  run_id=3f2abcce42531130
+  · bpe-8000               seed=0  run_id=02cf370bffe838be
+  · bpe-8000               seed=1  run_id=9bd310cee9689a92
+  · bpe-8000               seed=2  run_id=9f13cea27004eb8b
+  · bpe-16000              seed=0  run_id=78470a760866e242
+  · bpe-16000              seed=1  run_id=98900a907c7daee3
+  · bpe-16000              seed=2  run_id=2f01b1b50727f399
+  · bpe-32000              seed=0  run_id=346f950874fb8382
+  · bpe-32000              seed=1  run_id=f441281cb6ed7049
+  · bpe-32000              seed=2  run_id=2aa4fd33bea896db
+
+[1/18] char seed=0 …
+    [device] NVIDIA A800 80GB PCIe  bf16 autocast 已开启  torch 2.11.0+cu128
+    step   1000/10000  lr 9.94e-04  val_nll 5.6008  val_bpb 3.2365  train_bpb 3.2299  差 +0.0066
+    step   2000/10000  lr 9.46e-04  val_nll 4.8173  val_bpb 2.7837  train_bpb 2.7846  差 -0.0009
+    step   3000/10000  lr 8.55e-04  val_nll 4.3583  val_bpb 2.5185  train_bpb 2.5264  差 -0.0079
+    step   4000/10000  lr 7.31e-04  val_nll 3.9985  val_bpb 2.3105  train_bpb 2.3222  差 -0.0116
+    step   5000/10000  lr 5.87e-04  val_nll 3.7287  val_bpb 2.1547  train_bpb 2.1735  差 -0.0189
+    step   6000/10000  lr 4.40e-04  val_nll 3.5763  val_bpb 2.0666  train_bpb 2.0880  差 -0.0214
+    step   7000/10000  lr 3.04e-04  val_nll 3.4815  val_bpb 2.0118  train_bpb 2.0323  差 -0.0205
+    step   8000/10000  lr 1.95e-04  val_nll 3.4191  val_bpb 1.9757  train_bpb 1.9941  差 -0.0183
+    step   9000/10000  lr 1.24e-04  val_nll 3.3755  val_bpb 1.9505  train_bpb 1.9729  差 -0.0224
+    step  10000/10000  lr 1.00e-04  val_nll 3.3536  val_bpb 1.9379  train_bpb 1.9591  差 -0.0212
+  ✓ val_bpb=1.9379  val_ppl=28.6  non_emb=10,647,552  329.3s  497559 tok/s  (本 run 676.2s)
+
+[2/18] char seed=1 …
+    [device] NVIDIA A800 80GB PCIe  bf16 autocast 已开启  torch 2.11.0+cu128
+    step   1000/10000  lr 9.94e-04  val_nll 5.6971  val_bpb 3.2921  train_bpb 3.2799  差 +0.0122
+    step   2000/10000  lr 9.46e-04  val_nll 4.9480  val_bpb 2.8592  train_bpb 2.8679  差 -0.0087
+    step   3000/10000  lr 8.55e-04  val_nll 4.4984  val_bpb 2.5994  train_bpb 2.5937  差 +0.0058
+    step   4000/10000  lr 7.31e-04  val_nll 4.2147  val_bpb 2.4355  train_bpb 2.4361  差 -0.0006
+    step   5000/10000  lr 5.87e-04  val_nll 4.0153  val_bpb 2.3203  train_bpb 2.3190  差 +0.0012
+    step   6000/10000  lr 4.40e-04  val_nll 3.8116  val_bpb 2.2025  train_bpb 2.2046  差 -0.0021
+    step   7000/10000  lr 3.04e-04  val_nll 3.6592  val_bpb 2.1145  train_bpb 2.1277  差 -0.0132
+    step   8000/10000  lr 1.95e-04  val_nll 3.5674  val_bpb 2.0614  train_bpb 2.0749  差 -0.0135
+    step   9000/10000  lr 1.24e-04  val_nll 3.5145  val_bpb 2.0308  train_bpb 2.0443  差 -0.0135
+    step  10000/10000  lr 1.00e-04  val_nll 3.4849  val_bpb 2.0138  train_bpb 2.0279  差 -0.0142
+  ✓ val_bpb=2.0138  val_ppl=32.6  non_emb=10,647,552  328.8s  498368 tok/s  (本 run 330.3s)
+
+[3/18] char seed=2 …
+    [device] NVIDIA A800 80GB PCIe  bf16 autocast 已开启  torch 2.11.0+cu128
+    step   1000/10000  lr 9.94e-04  val_nll 5.7085  val_bpb 3.2987  train_bpb 3.2937  差 +0.0050
+    step   2000/10000  lr 9.46e-04  val_nll 4.8691  val_bpb 2.8136  train_bpb 2.8076  差 +0.0060
+    step   3000/10000  lr 8.55e-04  val_nll 4.3549  val_bpb 2.5165  train_bpb 2.5174  差 -0.0009
+    step   4000/10000  lr 7.31e-04  val_nll 3.9841  val_bpb 2.3022  train_bpb 2.3114  差 -0.0092
+    step   5000/10000  lr 5.87e-04  val_nll 3.7606  val_bpb 2.1731  train_bpb 2.1841  差 -0.0110
+    step   6000/10000  lr 4.40e-04  val_nll 3.6112  val_bpb 2.0868  train_bpb 2.1035  差 -0.0167
+    step   7000/10000  lr 3.04e-04  val_nll 3.5140  val_bpb 2.0306  train_bpb 2.0494  差 -0.0189
+    step   8000/10000  lr 1.95e-04  val_nll 3.4449  val_bpb 1.9906  train_bpb 2.0123  差 -0.0216
+    step   9000/10000  lr 1.24e-04  val_nll 3.4028  val_bpb 1.9663  train_bpb 1.9895  差 -0.0232
+    step  10000/10000  lr 1.00e-04  val_nll 3.3754  val_bpb 1.9505  train_bpb 1.9736  差 -0.0231
+  ✓ val_bpb=1.9505  val_ppl=29.2  non_emb=10,647,552  329.7s  496965 tok/s  (本 run 331.2s)
+
+[4/18] byte seed=0 …
+    [device] NVIDIA A800 80GB PCIe  bf16 autocast 已开启  torch 2.11.0+cu128
+    step   1000/10000  lr 9.94e-04  val_nll 2.5660  val_bpb 3.7020  train_bpb 3.7171  差 -0.0151
+    step   2000/10000  lr 9.46e-04  val_nll 2.1664  val_bpb 3.1254  train_bpb 3.1255  差 -0.0001
+    step   3000/10000  lr 8.55e-04  val_nll 1.8985  val_bpb 2.7389  train_bpb 2.7224  差 +0.0165
+    step   4000/10000  lr 7.31e-04  val_nll 1.7744  val_bpb 2.5600  train_bpb 2.5339  差 +0.0261
+    step   5000/10000  lr 5.87e-04  val_nll 1.7014  val_bpb 2.4546  train_bpb 2.4329  差 +0.0217
+    step   6000/10000  lr 4.40e-04  val_nll 1.6511  val_bpb 2.3821  train_bpb 2.3674  差 +0.0146
+    step   7000/10000  lr 3.04e-04  val_nll 1.6100  val_bpb 2.3227  train_bpb 2.3125  差 +0.0101
+    step   8000/10000  lr 1.95e-04  val_nll 1.5826  val_bpb 2.2832  train_bpb 2.2729  差 +0.0103
+    step   9000/10000  lr 1.24e-04  val_nll 1.5633  val_bpb 2.2554  train_bpb 2.2452  差 +0.0102
+    step  10000/10000  lr 1.00e-04  val_nll 1.5531  val_bpb 2.2406  train_bpb 2.2307  差 +0.0099
+  ✓ val_bpb=2.2406  val_ppl=4.7  non_emb=10,647,552  328.3s  499123 tok/s  (本 run 338.1s)
+
+[5/18] byte seed=1 …
+    [device] NVIDIA A800 80GB PCIe  bf16 autocast 已开启  torch 2.11.0+cu128
+    step   1000/10000  lr 9.94e-04  val_nll 2.4817  val_bpb 3.5803  train_bpb 3.6076  差 -0.0273
+    step   2000/10000  lr 9.46e-04  val_nll 2.0900  val_bpb 3.0152  train_bpb 3.0226  差 -0.0073
+    step   3000/10000  lr 8.55e-04  val_nll 1.8356  val_bpb 2.6482  train_bpb 2.6335  差 +0.0147
+    step   4000/10000  lr 7.31e-04  val_nll 1.7192  val_bpb 2.4802  train_bpb 2.4666  差 +0.0137
+    step   5000/10000  lr 5.87e-04  val_nll 1.6507  val_bpb 2.3815  train_bpb 2.3713  差 +0.0102
+    step   6000/10000  lr 4.40e-04  val_nll 1.6061  val_bpb 2.3171  train_bpb 2.3088  差 +0.0083
+    step   7000/10000  lr 3.04e-04  val_nll 1.5720  val_bpb 2.2679  train_bpb 2.2508  差 +0.0171
+    step   8000/10000  lr 1.95e-04  val_nll 1.5479  val_bpb 2.2332  train_bpb 2.2237  差 +0.0095
+    step   9000/10000  lr 1.24e-04  val_nll 1.5282  val_bpb 2.2047  train_bpb 2.1912  差 +0.0135
+    step  10000/10000  lr 1.00e-04  val_nll 1.5191  val_bpb 2.1916  train_bpb 2.1783  差 +0.0133
+  ✓ val_bpb=2.1916  val_ppl=4.6  non_emb=10,647,552  330.4s  495897 tok/s  (本 run 333.9s)
+
+[6/18] byte seed=2 …
+    [device] NVIDIA A800 80GB PCIe  bf16 autocast 已开启  torch 2.11.0+cu128
+    step   1000/10000  lr 9.94e-04  val_nll 2.4678  val_bpb 3.5602  train_bpb 3.5815  差 -0.0212
+    step   2000/10000  lr 9.46e-04  val_nll 2.0152  val_bpb 2.9073  train_bpb 2.8990  差 +0.0084
+    step   3000/10000  lr 8.55e-04  val_nll 1.8012  val_bpb 2.5986  train_bpb 2.5911  差 +0.0075
+    step   4000/10000  lr 7.31e-04  val_nll 1.7080  val_bpb 2.4641  train_bpb 2.4562  差 +0.0079
+    step   5000/10000  lr 5.87e-04  val_nll 1.6454  val_bpb 2.3738  train_bpb 2.3699  差 +0.0038
+    step   6000/10000  lr 4.40e-04  val_nll 1.6077  val_bpb 2.3195  train_bpb 2.3100  差 +0.0095
+    step   7000/10000  lr 3.04e-04  val_nll 1.5683  val_bpb 2.2625  train_bpb 2.2594  差 +0.0031
+    step   8000/10000  lr 1.95e-04  val_nll 1.5474  val_bpb 2.2324  train_bpb 2.2259  差 +0.0065
+    step   9000/10000  lr 1.24e-04  val_nll 1.5286  val_bpb 2.2053  train_bpb 2.2067  差 -0.0014
+    step  10000/10000  lr 1.00e-04  val_nll 1.5198  val_bpb 2.1926  train_bpb 2.1915  差 +0.0011
+  ✓ val_bpb=2.1926  val_ppl=4.6  non_emb=10,647,552  329.1s  497822 tok/s  (本 run 332.6s)
+
+[7/18] bpe-4000 seed=0 …
+    [device] NVIDIA A800 80GB PCIe  bf16 autocast 已开启  torch 2.11.0+cu128
+    step   1000/10000  lr 9.94e-04  val_nll 6.4660  val_bpb 3.0734  train_bpb 3.1190  差 -0.0456
+    step   2000/10000  lr 9.46e-04  val_nll 5.8715  val_bpb 2.7908  train_bpb 2.8370  差 -0.0462
+    step   3000/10000  lr 8.55e-04  val_nll 5.5501  val_bpb 2.6380  train_bpb 2.6746  差 -0.0366
+    step   4000/10000  lr 7.31e-04  val_nll 5.1843  val_bpb 2.4642  train_bpb 2.4964  差 -0.0322
+    step   5000/10000  lr 5.87e-04  val_nll 4.8035  val_bpb 2.2832  train_bpb 2.3027  差 -0.0195
+    step   6000/10000  lr 4.40e-04  val_nll 4.5676  val_bpb 2.1711  train_bpb 2.1884  差 -0.0173
+    step   7000/10000  lr 3.04e-04  val_nll 4.4170  val_bpb 2.0995  train_bpb 2.1182  差 -0.0187
+    step   8000/10000  lr 1.95e-04  val_nll 4.3134  val_bpb 2.0503  train_bpb 2.0722  差 -0.0219
+    step   9000/10000  lr 1.24e-04  val_nll 4.2623  val_bpb 2.0260  train_bpb 2.0455  差 -0.0195
+    step  10000/10000  lr 1.00e-04  val_nll 4.2296  val_bpb 2.0104  train_bpb 2.0267  差 -0.0163
+  ✓ val_bpb=2.0104  val_ppl=68.7  non_emb=10,647,552  329.7s  496960 tok/s  (本 run 336.5s)
+
+[8/18] bpe-4000 seed=1 …
+    [device] NVIDIA A800 80GB PCIe  bf16 autocast 已开启  torch 2.11.0+cu128
+    step   1000/10000  lr 9.94e-04  val_nll 6.4566  val_bpb 3.0690  train_bpb 3.1313  差 -0.0623
+    step   2000/10000  lr 9.46e-04  val_nll 6.0839  val_bpb 2.8918  train_bpb 2.9352  差 -0.0435
+    step   3000/10000  lr 8.55e-04  val_nll 5.6213  val_bpb 2.6719  train_bpb 2.7090  差 -0.0371
+    step   4000/10000  lr 7.31e-04  val_nll 5.2905  val_bpb 2.5147  train_bpb 2.5509  差 -0.0362
+    step   5000/10000  lr 5.87e-04  val_nll 4.9816  val_bpb 2.3679  train_bpb 2.4004  差 -0.0325
+    step   6000/10000  lr 4.40e-04  val_nll 4.7067  val_bpb 2.2372  train_bpb 2.2673  差 -0.0302
+    step   7000/10000  lr 3.04e-04  val_nll 4.5146  val_bpb 2.1459  train_bpb 2.1692  差 -0.0233
+    step   8000/10000  lr 1.95e-04  val_nll 4.4016  val_bpb 2.0922  train_bpb 2.1157  差 -0.0235
+    step   9000/10000  lr 1.24e-04  val_nll 4.3301  val_bpb 2.0582  train_bpb 2.0833  差 -0.0251
+    step  10000/10000  lr 1.00e-04  val_nll 4.2926  val_bpb 2.0403  train_bpb 2.0642  差 -0.0239
+  ✓ val_bpb=2.0403  val_ppl=73.2  non_emb=10,647,552  329.7s  496968 tok/s  (本 run 331.3s)
+
+[9/18] bpe-4000 seed=2 …
+    [device] NVIDIA A800 80GB PCIe  bf16 autocast 已开启  torch 2.11.0+cu128
+    step   1000/10000  lr 9.94e-04  val_nll 6.4667  val_bpb 3.0737  train_bpb 3.1267  差 -0.0530
+    step   2000/10000  lr 9.46e-04  val_nll 5.9005  val_bpb 2.8046  train_bpb 2.8418  差 -0.0371
+    step   3000/10000  lr 8.55e-04  val_nll 5.4659  val_bpb 2.5980  train_bpb 2.6387  差 -0.0406
+    step   4000/10000  lr 7.31e-04  val_nll 4.9720  val_bpb 2.3633  train_bpb 2.4029  差 -0.0396
+    step   5000/10000  lr 5.87e-04  val_nll 4.6275  val_bpb 2.1995  train_bpb 2.2324  差 -0.0329
+    step   6000/10000  lr 4.40e-04  val_nll 4.4215  val_bpb 2.1016  train_bpb 2.1299  差 -0.0283
+    step   7000/10000  lr 3.04e-04  val_nll 4.2927  val_bpb 2.0404  train_bpb 2.0666  差 -0.0261
+    step   8000/10000  lr 1.95e-04  val_nll 4.2054  val_bpb 1.9989  train_bpb 2.0226  差 -0.0237
+    step   9000/10000  lr 1.24e-04  val_nll 4.1531  val_bpb 1.9740  train_bpb 1.9967  差 -0.0226
+    step  10000/10000  lr 1.00e-04  val_nll 4.1263  val_bpb 1.9613  train_bpb 1.9837  差 -0.0224
+  ✓ val_bpb=1.9613  val_ppl=61.9  non_emb=10,647,552  329.8s  496777 tok/s  (本 run 331.4s)
+
+[10/18] bpe-8000 seed=0 …
+    [device] NVIDIA A800 80GB PCIe  bf16 autocast 已开启  torch 2.11.0+cu128
+    step   1000/10000  lr 9.94e-04  val_nll 6.6930  val_bpb 2.8808  train_bpb 2.8721  差 +0.0088
+    step   2000/10000  lr 9.46e-04  val_nll 6.0800  val_bpb 2.6170  train_bpb 2.6021  差 +0.0149
+    step   3000/10000  lr 8.55e-04  val_nll 5.7086  val_bpb 2.4571  train_bpb 2.4423  差 +0.0149
+    step   4000/10000  lr 7.31e-04  val_nll 5.3194  val_bpb 2.2896  train_bpb 2.2585  差 +0.0311
+    step   5000/10000  lr 5.87e-04  val_nll 4.9911  val_bpb 2.1483  train_bpb 2.1183  差 +0.0301
+    step   6000/10000  lr 4.40e-04  val_nll 4.7707  val_bpb 2.0534  train_bpb 2.0251  差 +0.0283
+    step   7000/10000  lr 3.04e-04  val_nll 4.6385  val_bpb 1.9966  train_bpb 1.9657  差 +0.0308
+    step   8000/10000  lr 1.95e-04  val_nll 4.5455  val_bpb 1.9565  train_bpb 1.9247  差 +0.0319
+    step   9000/10000  lr 1.24e-04  val_nll 4.4818  val_bpb 1.9291  train_bpb 1.8993  差 +0.0298
+    step  10000/10000  lr 1.00e-04  val_nll 4.4499  val_bpb 1.9153  train_bpb 1.8838  差 +0.0315
+  ✓ val_bpb=1.9153  val_ppl=85.6  non_emb=10,647,552  332.6s  492549 tok/s  (本 run 340.1s)
+
+[11/18] bpe-8000 seed=1 …
+    [device] NVIDIA A800 80GB PCIe  bf16 autocast 已开启  torch 2.11.0+cu128
+    step   1000/10000  lr 9.94e-04  val_nll 6.7031  val_bpb 2.8852  train_bpb 2.8799  差 +0.0054
+    step   2000/10000  lr 9.46e-04  val_nll 6.0939  val_bpb 2.6230  train_bpb 2.6160  差 +0.0070
+    step   3000/10000  lr 8.55e-04  val_nll 5.7620  val_bpb 2.4801  train_bpb 2.4729  差 +0.0072
+    step   4000/10000  lr 7.31e-04  val_nll 5.4059  val_bpb 2.3269  train_bpb 2.3074  差 +0.0195
+    step   5000/10000  lr 5.87e-04  val_nll 5.0674  val_bpb 2.1811  train_bpb 2.1508  差 +0.0304
+    step   6000/10000  lr 4.40e-04  val_nll 4.8246  val_bpb 2.0767  train_bpb 2.0421  差 +0.0345
+    step   7000/10000  lr 3.04e-04  val_nll 4.6742  val_bpb 2.0119  train_bpb 1.9773  差 +0.0346
+    step   8000/10000  lr 1.95e-04  val_nll 4.5804  val_bpb 1.9715  train_bpb 1.9366  差 +0.0350
+    step   9000/10000  lr 1.24e-04  val_nll 4.5162  val_bpb 1.9439  train_bpb 1.9111  差 +0.0328
+    step  10000/10000  lr 1.00e-04  val_nll 4.4795  val_bpb 1.9281  train_bpb 1.8940  差 +0.0341
+  ✓ val_bpb=1.9281  val_ppl=88.2  non_emb=10,647,552  331.8s  493781 tok/s  (本 run 333.4s)
+
+[12/18] bpe-8000 seed=2 …
+    [device] NVIDIA A800 80GB PCIe  bf16 autocast 已开启  torch 2.11.0+cu128
+    step   1000/10000  lr 9.94e-04  val_nll 6.7459  val_bpb 2.9036  train_bpb 2.8939  差 +0.0097
+    step   2000/10000  lr 9.46e-04  val_nll 6.2139  val_bpb 2.6746  train_bpb 2.6724  差 +0.0023
+    step   3000/10000  lr 8.55e-04  val_nll 5.7940  val_bpb 2.4939  train_bpb 2.4862  差 +0.0078
+    step   4000/10000  lr 7.31e-04  val_nll 5.4298  val_bpb 2.3371  train_bpb 2.3104  差 +0.0267
+    step   5000/10000  lr 5.87e-04  val_nll 5.0975  val_bpb 2.1941  train_bpb 2.1613  差 +0.0328
+    step   6000/10000  lr 4.40e-04  val_nll 4.8566  val_bpb 2.0904  train_bpb 2.0529  差 +0.0375
+    step   7000/10000  lr 3.04e-04  val_nll 4.6843  val_bpb 2.0162  train_bpb 1.9853  差 +0.0310
+    step   8000/10000  lr 1.95e-04  val_nll 4.5798  val_bpb 1.9713  train_bpb 1.9415  差 +0.0297
+    step   9000/10000  lr 1.24e-04  val_nll 4.5108  val_bpb 1.9416  train_bpb 1.9116  差 +0.0300
+    step  10000/10000  lr 1.00e-04  val_nll 4.4793  val_bpb 1.9280  train_bpb 1.8991  差 +0.0290
+  ✓ val_bpb=1.9280  val_ppl=88.2  non_emb=10,647,552  330.8s  495329 tok/s  (本 run 332.3s)
+
+[13/18] bpe-16000 seed=0 …
+    [device] NVIDIA A800 80GB PCIe  bf16 autocast 已开启  torch 2.11.0+cu128
+    step   1000/10000  lr 9.94e-04  val_nll 7.0656  val_bpb 2.7851  train_bpb 2.8292  差 -0.0440
+    step   2000/10000  lr 9.46e-04  val_nll 6.4163  val_bpb 2.5292  train_bpb 2.5838  差 -0.0546
+    step   3000/10000  lr 8.55e-04  val_nll 6.0303  val_bpb 2.3770  train_bpb 2.4316  差 -0.0546
+    step   4000/10000  lr 7.31e-04  val_nll 5.6842  val_bpb 2.2406  train_bpb 2.2928  差 -0.0522
+    step   5000/10000  lr 5.87e-04  val_nll 5.3668  val_bpb 2.1155  train_bpb 2.1624  差 -0.0469
+    step   6000/10000  lr 4.40e-04  val_nll 5.1875  val_bpb 2.0448  train_bpb 2.0861  差 -0.0412
+    step   7000/10000  lr 3.04e-04  val_nll 5.0316  val_bpb 1.9834  train_bpb 2.0277  差 -0.0443
+    step   8000/10000  lr 1.95e-04  val_nll 4.9366  val_bpb 1.9459  train_bpb 1.9869  差 -0.0409
+    step   9000/10000  lr 1.24e-04  val_nll 4.8757  val_bpb 1.9219  train_bpb 1.9557  差 -0.0338
+    step  10000/10000  lr 1.00e-04  val_nll 4.8409  val_bpb 1.9082  train_bpb 1.9407  差 -0.0325
+  ✓ val_bpb=1.9082  val_ppl=126.6  non_emb=10,647,552  331.4s  494341 tok/s  (本 run 338.1s)
+
+[14/18] bpe-16000 seed=1 …
+    [device] NVIDIA A800 80GB PCIe  bf16 autocast 已开启  torch 2.11.0+cu128
+    step   1000/10000  lr 9.94e-04  val_nll 7.0134  val_bpb 2.7646  train_bpb 2.8146  差 -0.0500
+    step   2000/10000  lr 9.46e-04  val_nll 6.3713  val_bpb 2.5115  train_bpb 2.5687  差 -0.0572
+    step   3000/10000  lr 8.55e-04  val_nll 5.9658  val_bpb 2.3516  train_bpb 2.4025  差 -0.0509
+    step   4000/10000  lr 7.31e-04  val_nll 5.6300  val_bpb 2.2193  train_bpb 2.2637  差 -0.0444
+    step   5000/10000  lr 5.87e-04  val_nll 5.3323  val_bpb 2.1019  train_bpb 2.1413  差 -0.0394
+    step   6000/10000  lr 4.40e-04  val_nll 5.1278  val_bpb 2.0213  train_bpb 2.0585  差 -0.0372
+    step   7000/10000  lr 3.04e-04  val_nll 4.9815  val_bpb 1.9636  train_bpb 2.0039  差 -0.0402
+    step   8000/10000  lr 1.95e-04  val_nll 4.8910  val_bpb 1.9279  train_bpb 1.9637  差 -0.0358
+    step   9000/10000  lr 1.24e-04  val_nll 4.8241  val_bpb 1.9016  train_bpb 1.9352  差 -0.0336
+    step  10000/10000  lr 1.00e-04  val_nll 4.7849  val_bpb 1.8861  train_bpb 1.9188  差 -0.0326
+  ✓ val_bpb=1.8861  val_ppl=119.7  non_emb=10,647,552  331.3s  494571 tok/s  (本 run 332.8s)
+
+[15/18] bpe-16000 seed=2 …
+    [device] NVIDIA A800 80GB PCIe  bf16 autocast 已开启  torch 2.11.0+cu128
+    step   1000/10000  lr 9.94e-04  val_nll 7.0205  val_bpb 2.7674  train_bpb 2.8176  差 -0.0502
+    step   2000/10000  lr 9.46e-04  val_nll 6.3400  val_bpb 2.4991  train_bpb 2.5538  差 -0.0547
+    step   3000/10000  lr 8.55e-04  val_nll 5.9742  val_bpb 2.3549  train_bpb 2.4065  差 -0.0516
+    step   4000/10000  lr 7.31e-04  val_nll 5.6544  val_bpb 2.2289  train_bpb 2.2817  差 -0.0529
+    step   5000/10000  lr 5.87e-04  val_nll 5.3870  val_bpb 2.1235  train_bpb 2.1633  差 -0.0398
+    step   6000/10000  lr 4.40e-04  val_nll 5.1623  val_bpb 2.0349  train_bpb 2.0790  差 -0.0441
+    step   7000/10000  lr 3.04e-04  val_nll 5.0242  val_bpb 1.9805  train_bpb 2.0209  差 -0.0404
+    step   8000/10000  lr 1.95e-04  val_nll 4.9199  val_bpb 1.9394  train_bpb 1.9777  差 -0.0383
+    step   9000/10000  lr 1.24e-04  val_nll 4.8605  val_bpb 1.9159  train_bpb 1.9505  差 -0.0346
+    step  10000/10000  lr 1.00e-04  val_nll 4.8174  val_bpb 1.8990  train_bpb 1.9349  差 -0.0359
+  ✓ val_bpb=1.8990  val_ppl=123.6  non_emb=10,647,552  331.0s  495007 tok/s  (本 run 332.5s)
+
+[16/18] bpe-32000 seed=0 …
+    [device] NVIDIA A800 80GB PCIe  bf16 autocast 已开启  torch 2.11.0+cu128
+    step   1000/10000  lr 9.94e-04  val_nll 7.2753  val_bpb 2.6295  train_bpb 2.6605  差 -0.0310
+    step   2000/10000  lr 9.46e-04  val_nll 6.6831  val_bpb 2.4154  train_bpb 2.4333  差 -0.0178
+    step   3000/10000  lr 8.55e-04  val_nll 6.3337  val_bpb 2.2892  train_bpb 2.2985  差 -0.0094
+    step   4000/10000  lr 7.31e-04  val_nll 6.0595  val_bpb 2.1901  train_bpb 2.1896  差 +0.0005
+    step   5000/10000  lr 5.87e-04  val_nll 5.7765  val_bpb 2.0878  train_bpb 2.0930  差 -0.0053
+    step   6000/10000  lr 4.40e-04  val_nll 5.5918  val_bpb 2.0210  train_bpb 2.0272  差 -0.0062
+    step   7000/10000  lr 3.04e-04  val_nll 5.4546  val_bpb 1.9714  train_bpb 1.9769  差 -0.0055
+    step   8000/10000  lr 1.95e-04  val_nll 5.3645  val_bpb 1.9389  train_bpb 1.9409  差 -0.0020
+    step   9000/10000  lr 1.24e-04  val_nll 5.3011  val_bpb 1.9160  train_bpb 1.9194  差 -0.0035
+    step  10000/10000  lr 1.00e-04  val_nll 5.2700  val_bpb 1.9047  train_bpb 1.9045  差 +0.0002
+  ✓ val_bpb=1.9047  val_ppl=194.4  non_emb=10,647,552  332.3s  492992 tok/s  (本 run 339.0s)
+
+[17/18] bpe-32000 seed=1 …
+    [device] NVIDIA A800 80GB PCIe  bf16 autocast 已开启  torch 2.11.0+cu128
+    step   1000/10000  lr 9.94e-04  val_nll 7.3180  val_bpb 2.6449  train_bpb 2.6790  差 -0.0341
+    step   2000/10000  lr 9.46e-04  val_nll 6.7007  val_bpb 2.4218  train_bpb 2.4396  差 -0.0178
+    step   3000/10000  lr 8.55e-04  val_nll 6.3510  val_bpb 2.2954  train_bpb 2.3047  差 -0.0093
+    step   4000/10000  lr 7.31e-04  val_nll 6.0802  val_bpb 2.1975  train_bpb 2.2034  差 -0.0059
+    step   5000/10000  lr 5.87e-04  val_nll 5.7890  val_bpb 2.0923  train_bpb 2.1039  差 -0.0117
+    step   6000/10000  lr 4.40e-04  val_nll 5.5931  val_bpb 2.0215  train_bpb 2.0289  差 -0.0074
+    step   7000/10000  lr 3.04e-04  val_nll 5.4460  val_bpb 1.9683  train_bpb 1.9769  差 -0.0086
+    step   8000/10000  lr 1.95e-04  val_nll 5.3596  val_bpb 1.9371  train_bpb 1.9472  差 -0.0100
+    step   9000/10000  lr 1.24e-04  val_nll 5.2987  val_bpb 1.9151  train_bpb 1.9222  差 -0.0071
+    step  10000/10000  lr 1.00e-04  val_nll 5.2652  val_bpb 1.9030  train_bpb 1.9101  差 -0.0071
+  ✓ val_bpb=1.9030  val_ppl=193.5  non_emb=10,647,552  332.0s  493452 tok/s  (本 run 333.5s)
+
+[18/18] bpe-32000 seed=2 …
+    [device] NVIDIA A800 80GB PCIe  bf16 autocast 已开启  torch 2.11.0+cu128
+    step   1000/10000  lr 9.94e-04  val_nll 7.2332  val_bpb 2.6143  train_bpb 2.6565  差 -0.0422
+    step   2000/10000  lr 9.46e-04  val_nll 6.7088  val_bpb 2.4247  train_bpb 2.4431  差 -0.0183
+    step   3000/10000  lr 8.55e-04  val_nll 6.3115  val_bpb 2.2811  train_bpb 2.2870  差 -0.0058
+    step   4000/10000  lr 7.31e-04  val_nll 5.9979  val_bpb 2.1678  train_bpb 2.1720  差 -0.0042
+    step   5000/10000  lr 5.87e-04  val_nll 5.7548  val_bpb 2.0800  train_bpb 2.0799  差 +0.0000
+    step   6000/10000  lr 4.40e-04  val_nll 5.5780  val_bpb 2.0160  train_bpb 2.0197  差 -0.0037
+    step   7000/10000  lr 3.04e-04  val_nll 5.4467  val_bpb 1.9686  train_bpb 1.9665  差 +0.0021
+    step   8000/10000  lr 1.95e-04  val_nll 5.3489  val_bpb 1.9332  train_bpb 1.9313  差 +0.0020
+    step   9000/10000  lr 1.24e-04  val_nll 5.2895  val_bpb 1.9118  train_bpb 1.9075  差 +0.0042
+    step  10000/10000  lr 1.00e-04  val_nll 5.2431  val_bpb 1.8950  train_bpb 1.8926  差 +0.0024
+  ✓ val_bpb=1.8950  val_ppl=189.3  non_emb=10,647,552  331.9s  493570 tok/s  (本 run 333.4s)
+
+[sweep] 结束，累计耗时 6356.5s
+[sweep] 成功 18/18 → research/results/pilot-s.jsonl
+[10-01 14:18:07] sweep 退出码 0，用时 6360s
+
+[10-01 14:18:07] ===== 阶段 4/4：聚合 + 判决 =====
+# 实验结果汇总
+
+- 结果文件：`pilot-s.jsonl`
+- 总 run 数：18
+
+## 主表（mean ± std，跨 seed）
+
+| 变体 | seeds | val BPB | train BPB | val PPL | 非嵌入参数 | 卡时/run | ¥/run |
+|---|---|---|---|---|---|---|---|
+| bpe-16000 | 3 | 1.8978 ± 0.0111 | 1.9314 ± 0.0114 | 123.3 ± 3.5 | 10,647,552.0 | 0.23 | 1.84 |
+| bpe-32000 | 3 | 1.9009 ± 0.0052 | 1.9024 ± 0.0089 | 192.4 ± 2.7 | 10,647,552.0 | 0.23 | 1.84 |
+| bpe-4000 | 3 | 2.0040 ± 0.0399 | 2.0249 ± 0.0403 | 67.9 ± 5.6 | 10,647,552.0 | 0.23 | 1.84 |
+| bpe-8000 | 3 | 1.9238 ± 0.0073 | 1.8923 ± 0.0078 | 87.3 ± 1.5 | 10,647,552.0 | 0.23 | 1.84 |
+| byte | 3 | 2.2083 ± 0.0280 | 2.2002 ± 0.0273 | 4.6 ± 0.1 | 10,647,552.0 | 0.23 | 1.84 |
+| char | 3 | 1.9674 ± 0.0406 | 1.9869 ± 0.0363 | 30.2 ± 2.2 | 10,647,552.0 | 0.23 | 1.84 |
+
+> **不要用 PPL 跨分词器比较**——PPL 是 per-token 量，词表变化即语义变化。
+> 主结论一律以 BPB 为准（见 `research/bpb.py` 的说明）。
+
+
+## Pilot 判决：BPB 排序 vs 组合性排序是否一致？
+
+指标说明：**组间差越小越好** —— 细粒度分词若保留字符级信息，它在组合性文本上的
+BPB 劣势应当更小。整体 BPB 越低越好。两者排序若一致，说明「靠 loss 选分词器」成立。
+
+**主轴是前两列（交叉组）**：它们把 n-gram 覆盖度控制住了，是唯一能挡住
+「细粒度只是背下了更多 n-gram」这句反驳的证据。后三列是单轴组，混杂了两个来源，
+只作对照，**不作为判决依据**。
+
+| 分词器 | val BPB ↓ | 稀有−常见（自由组合） ↓ | 稀有−常见（固定搭配） ↓ | 稀有−常见 ↓ | 固定搭配−自由组合 ↓ | 长词−短词 ↓ |
+|---|---|---|---|---|---|---|
+| bpe-16000 | 1.8978 | +0.7871 | +0.5936 | +0.8162 | -0.9873 | -1.0574 |
+| bpe-32000 | 1.9009 | +0.7233 | +0.5817 | +0.7660 | -1.0376 | -1.1189 |
+| bpe-4000 | 2.0040 | +0.7802 | +0.6554 | +0.8350 | -0.9924 | -1.0442 |
+| bpe-8000 | 1.9238 | +0.7830 | +0.6107 | +0.7973 | -0.9744 | -1.0102 |
+| byte | 2.2083 | +0.8083 | +0.6695 | +0.8302 | -1.1408 | -1.1384 |
+| char | 1.9674 | +0.7985 | +0.6228 | +0.7809 | -1.1909 | -1.1947 |
+
+### 主轴（判决依据）：交叉组
+
+- `rare_free_minus_common_free`（稀有−常见（自由组合））：Spearman ρ = **+0.429**  中间地带 → 证据不足
+- `rare_bound_minus_common_bound`（稀有−常见（固定搭配））：Spearman ρ = **+0.943**  **一致** → 该探针不支持「两个排序不一致」
+
+### 副轴（仅对照，不参与结论）：单轴组
+
+- `rare_minus_common`（稀有−常见）：Spearman ρ = **+0.543**
+- `bound_minus_free`（固定搭配−自由组合）：Spearman ρ = **-0.486**
+- `long_word_minus_short_word`（长词−短词）：Spearman ρ = **-0.257**
+
+### 汇总裁决
+
+⚠️ **主轴结论不一致（有的一致、有的不一致）** —— 证据不足，不要据此下结论。
+先看是哪个探针不一致、以及那个探针本身是否可靠。
+
+> ⚠️ **只有 3 个 seed 时，ρ 的估计极不稳定。** 这里只用于判断「值不值得继续投入」，
+> 不作为论文结论。论文里的结论需要主实验规模 + 正式统计检验。
+
+
+[aggregate] 已写入 research/results/pilot-s.md
+
+===== 用真实 run 反推吞吐（校准 ASSUMED_TFLOPS）=====
+
+====================================================================
+从真实 run 反推吞吐
+====================================================================
+结果文件        : research/results/pilot-s.jsonl
+run 数          : 18
+总 token        : 2,949,120,000
+每 token FLOPs  : 151.8 M
+总墙钟          : 5,950s（1.65 小时）
+
+有效吞吐        : 495,660.9 token/s
+含评测开销 TFLOPS: 75.2
+假设值（S 档）  : 30.0
+实测 / 假设     : 2.51×
+
+⚠️ 这个数**包含评测与探针开销** —— 也就是你实际按小时付费的部分。
+   纯训练 kernel 的 TFLOPS 会比它更高。排预算时用这个更保守。
+
+按分词器拆（等算力协议下本该基本相等；明显偏离说明有问题）：
+  分词器                    run       token/s    TFLOPS
+  bpe-16000                3       494,639      75.1
+  bpe-32000                3       493,338      74.9
+  bpe-4000                 3       496,902      75.4
+  bpe-8000                 3       493,884      75.0
+  byte                     3       497,610      75.5
+  char                     3       497,630      75.5
+====================================================================
+
+============================================================
+[10-01 14:18:10] pilot-s v2 结束，总耗时 11486s（约 191 分钟）
+============================================================

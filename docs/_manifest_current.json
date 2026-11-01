@@ -1,0 +1,1070 @@
+{
+ "tokenizer": "/root/autodl-tmp/tokenizer65k/tokenizer.json",
+ "tokenizer_md5": "d35c190f4e43d3ce8c15b1fb470ddb77",
+ "vocab_size": 65536,
+ "eos": 1,
+ "shard_tokens": 2000000000,
+ "caps": {
+  "zh": 3500000000,
+  "en": 1000000000,
+  "code": 500000000
+ },
+ "val_tokens_per_profile": 2000000,
+ "profiles": {
+  "zh": {
+   "train_tokens": 7001610515,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 2000123589
+    },
+    {
+     "file": "train-00001.bin",
+     "tokens": 2000097975
+    },
+    {
+     "file": "train-00002.bin",
+     "tokens": 2000036559
+    },
+    {
+     "file": "train-00003.bin",
+     "tokens": 1001352392
+    }
+   ],
+   "val_tokens": 2000000
+  },
+  "en": {
+   "train_tokens": 2001700651,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 2000020994
+    },
+    {
+     "file": "train-00001.bin",
+     "tokens": 1679657
+    }
+   ],
+   "val_tokens": 2000000
+  },
+  "code": {
+   "train_tokens": 1848955908,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 1848955908
+    }
+   ],
+   "val_tokens": 2000000
+  },
+  "novel": {
+   "train_tokens": 702162431,
+   "val_tokens": 0,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 702162431
+    }
+   ]
+  },
+  "wiki-zh": {
+   "train_tokens": 151559633,
+   "val_tokens": 0,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 151559633
+    }
+   ]
+  },
+  "news": {
+   "train_tokens": 456981267,
+   "val_tokens": 0,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 456981267
+    }
+   ]
+  },
+  "qa": {
+   "train_tokens": 311145821,
+   "val_tokens": 0,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 311145821
+    }
+   ]
+  },
+  "med": {
+   "train_tokens": 79110884,
+   "val_tokens": 0,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 79110884
+    }
+   ]
+  },
+  "wiki2": {
+   "train_tokens": 126177209,
+   "val_tokens": 0,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 126177209
+    }
+   ]
+  },
+  "forum": {
+   "train_tokens": 112914641,
+   "val_tokens": 0,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 112914641
+    }
+   ]
+  },
+  "dialogue": {
+   "train_tokens": 250392281,
+   "val_tokens": 0,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 250392281
+    }
+   ]
+  },
+  "classic": {
+   "train_tokens": 64145451,
+   "val_tokens": 0,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 64145451
+    }
+   ]
+  },
+  "med2": {
+   "train_tokens": 105702703,
+   "val_tokens": 0,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 105702703
+    }
+   ]
+  },
+  "qa2": {
+   "train_tokens": 211523669,
+   "val_tokens": 0,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 211523669
+    }
+   ]
+  },
+  "med3": {
+   "train_tokens": 9000132,
+   "val_tokens": 0,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 9000132
+    }
+   ]
+  },
+  "math2": {
+   "train_tokens": 100707196,
+   "val_tokens": 0,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 100707196
+    }
+   ]
+  },
+  "ic2_lit": {
+   "train_tokens": 403788411,
+   "val_tokens": 0,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 403788411
+    }
+   ]
+  },
+  "tool": {
+   "train_tokens": 72959624,
+   "val_tokens": 0,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 72959624
+    }
+   ]
+  },
+  "mathwp": {
+   "train_tokens": 67062346,
+   "val_tokens": 0,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 67062346
+    }
+   ]
+  },
+  "law": {
+   "train_tokens": 24019798,
+   "val_tokens": 0,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 24019798
+    }
+   ]
+  },
+  "ic2_code": {
+   "train_tokens": 61536017,
+   "val_tokens": 0,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 61536017
+    }
+   ]
+  },
+  "ic2_news": {
+   "train_tokens": 88123578,
+   "val_tokens": 0,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 88123578
+    }
+   ]
+  },
+  "math": {
+   "train_tokens": 3378972,
+   "val_tokens": 0,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 3378972
+    }
+   ]
+  },
+  "tool2": {
+   "train_tokens": 107320360,
+   "val_tokens": 0,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 107320360
+    }
+   ]
+  },
+  "ic2_tech": {
+   "train_tokens": 202170443,
+   "val_tokens": 0,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 202170443
+    }
+   ]
+  },
+  "ic2_film": {
+   "train_tokens": 202765019,
+   "val_tokens": 0,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 202765019
+    }
+   ]
+  },
+  "en_test": {
+   "train_tokens": 20057034,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 20057034
+    }
+   ],
+   "val_tokens": 2000000
+  },
+  "code_plus": {
+   "train_tokens": 2309782385,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 50000012
+    },
+    {
+     "file": "train-00001.bin",
+     "tokens": 50000414
+    },
+    {
+     "file": "train-00002.bin",
+     "tokens": 50004795
+    },
+    {
+     "file": "train-00003.bin",
+     "tokens": 50000358
+    },
+    {
+     "file": "train-00004.bin",
+     "tokens": 50002152
+    },
+    {
+     "file": "train-00005.bin",
+     "tokens": 50000974
+    },
+    {
+     "file": "train-00006.bin",
+     "tokens": 50011402
+    },
+    {
+     "file": "train-00007.bin",
+     "tokens": 50017328
+    },
+    {
+     "file": "train-00008.bin",
+     "tokens": 50000165
+    },
+    {
+     "file": "train-00009.bin",
+     "tokens": 50005073
+    },
+    {
+     "file": "train-00010.bin",
+     "tokens": 50002643
+    },
+    {
+     "file": "train-00011.bin",
+     "tokens": 50005149
+    },
+    {
+     "file": "train-00012.bin",
+     "tokens": 50002752
+    },
+    {
+     "file": "train-00013.bin",
+     "tokens": 50001621
+    },
+    {
+     "file": "train-00014.bin",
+     "tokens": 50001440
+    },
+    {
+     "file": "train-00015.bin",
+     "tokens": 50000098
+    },
+    {
+     "file": "train-00016.bin",
+     "tokens": 50003482
+    },
+    {
+     "file": "train-00017.bin",
+     "tokens": 50000139
+    },
+    {
+     "file": "train-00018.bin",
+     "tokens": 50000566
+    },
+    {
+     "file": "train-00019.bin",
+     "tokens": 50005916
+    },
+    {
+     "file": "train-00020.bin",
+     "tokens": 50001050
+    },
+    {
+     "file": "train-00021.bin",
+     "tokens": 50000714
+    },
+    {
+     "file": "train-00022.bin",
+     "tokens": 50004859
+    },
+    {
+     "file": "train-00023.bin",
+     "tokens": 50005556
+    },
+    {
+     "file": "train-00024.bin",
+     "tokens": 50003173
+    },
+    {
+     "file": "train-00025.bin",
+     "tokens": 50000825
+    },
+    {
+     "file": "train-00026.bin",
+     "tokens": 50005754
+    },
+    {
+     "file": "train-00027.bin",
+     "tokens": 50000190
+    },
+    {
+     "file": "train-00028.bin",
+     "tokens": 50001326
+    },
+    {
+     "file": "train-00029.bin",
+     "tokens": 50000133
+    },
+    {
+     "file": "train-00030.bin",
+     "tokens": 50007976
+    },
+    {
+     "file": "train-00031.bin",
+     "tokens": 50000172
+    },
+    {
+     "file": "train-00032.bin",
+     "tokens": 50003724
+    },
+    {
+     "file": "train-00033.bin",
+     "tokens": 50000757
+    },
+    {
+     "file": "train-00034.bin",
+     "tokens": 50008877
+    },
+    {
+     "file": "train-00035.bin",
+     "tokens": 50003282
+    },
+    {
+     "file": "train-00036.bin",
+     "tokens": 50000839
+    },
+    {
+     "file": "train-00037.bin",
+     "tokens": 50002995
+    },
+    {
+     "file": "train-00038.bin",
+     "tokens": 50001395
+    },
+    {
+     "file": "train-00039.bin",
+     "tokens": 50002178
+    },
+    {
+     "file": "train-00040.bin",
+     "tokens": 50000518
+    },
+    {
+     "file": "train-00041.bin",
+     "tokens": 50000143
+    },
+    {
+     "file": "train-00042.bin",
+     "tokens": 50001815
+    },
+    {
+     "file": "train-00043.bin",
+     "tokens": 50001744
+    },
+    {
+     "file": "train-00044.bin",
+     "tokens": 50002069
+    },
+    {
+     "file": "train-00045.bin",
+     "tokens": 50000438
+    },
+    {
+     "file": "train-00046.bin",
+     "tokens": 9653404
+    }
+   ],
+   "val_tokens": 2000000
+  },
+  "en_plus": {
+   "train_tokens": 343121595,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 50000194
+    },
+    {
+     "file": "train-00001.bin",
+     "tokens": 50000124
+    },
+    {
+     "file": "train-00002.bin",
+     "tokens": 50002097
+    },
+    {
+     "file": "train-00003.bin",
+     "tokens": 50000483
+    },
+    {
+     "file": "train-00004.bin",
+     "tokens": 50000839
+    },
+    {
+     "file": "train-00005.bin",
+     "tokens": 50003595
+    },
+    {
+     "file": "train-00006.bin",
+     "tokens": 43114263
+    }
+   ],
+   "val_tokens": 2000000
+  },
+  "go_plus": {
+   "train_tokens": 249078646,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 50001976
+    },
+    {
+     "file": "train-00001.bin",
+     "tokens": 50001143
+    },
+    {
+     "file": "train-00002.bin",
+     "tokens": 50005312
+    },
+    {
+     "file": "train-00003.bin",
+     "tokens": 50001214
+    },
+    {
+     "file": "train-00004.bin",
+     "tokens": 49069001
+    }
+   ],
+   "val_tokens": 2000000
+  },
+  "java_plus": {
+   "train_tokens": 1098485175,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 50007859
+    },
+    {
+     "file": "train-00001.bin",
+     "tokens": 50000261
+    },
+    {
+     "file": "train-00002.bin",
+     "tokens": 50000223
+    },
+    {
+     "file": "train-00003.bin",
+     "tokens": 50000237
+    },
+    {
+     "file": "train-00004.bin",
+     "tokens": 50000956
+    },
+    {
+     "file": "train-00005.bin",
+     "tokens": 50000042
+    },
+    {
+     "file": "train-00006.bin",
+     "tokens": 50000440
+    },
+    {
+     "file": "train-00007.bin",
+     "tokens": 50000661
+    },
+    {
+     "file": "train-00008.bin",
+     "tokens": 50000221
+    },
+    {
+     "file": "train-00009.bin",
+     "tokens": 50001140
+    },
+    {
+     "file": "train-00010.bin",
+     "tokens": 50001315
+    },
+    {
+     "file": "train-00011.bin",
+     "tokens": 50000657
+    },
+    {
+     "file": "train-00012.bin",
+     "tokens": 50000168
+    },
+    {
+     "file": "train-00013.bin",
+     "tokens": 50003167
+    },
+    {
+     "file": "train-00014.bin",
+     "tokens": 50000075
+    },
+    {
+     "file": "train-00015.bin",
+     "tokens": 50002582
+    },
+    {
+     "file": "train-00016.bin",
+     "tokens": 50000839
+    },
+    {
+     "file": "train-00017.bin",
+     "tokens": 50000393
+    },
+    {
+     "file": "train-00018.bin",
+     "tokens": 50000773
+    },
+    {
+     "file": "train-00019.bin",
+     "tokens": 50000103
+    },
+    {
+     "file": "train-00020.bin",
+     "tokens": 50001469
+    },
+    {
+     "file": "train-00021.bin",
+     "tokens": 48461594
+    }
+   ],
+   "val_tokens": 2000000
+  },
+  "jihu_c": {
+   "train_tokens": 84960162,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 50000695
+    },
+    {
+     "file": "train-00001.bin",
+     "tokens": 34959467
+    }
+   ],
+   "val_tokens": 2000000
+  },
+  "jihu_cpp": {
+   "train_tokens": 100472471,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 50004541
+    },
+    {
+     "file": "train-00001.bin",
+     "tokens": 50001308
+    },
+    {
+     "file": "train-00002.bin",
+     "tokens": 466622
+    }
+   ],
+   "val_tokens": 2000000
+  },
+  "jihu_go": {
+   "train_tokens": 37535057,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 37535057
+    }
+   ],
+   "val_tokens": 2000000
+  },
+  "jihu_java": {
+   "train_tokens": 151379923,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 50000119
+    },
+    {
+     "file": "train-00001.bin",
+     "tokens": 50013240
+    },
+    {
+     "file": "train-00002.bin",
+     "tokens": 50000608
+    },
+    {
+     "file": "train-00003.bin",
+     "tokens": 1365956
+    }
+   ],
+   "val_tokens": 2000000
+  },
+  "math_plus": {
+   "train_tokens": 446365279,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 50007774
+    },
+    {
+     "file": "train-00001.bin",
+     "tokens": 50000807
+    },
+    {
+     "file": "train-00002.bin",
+     "tokens": 50002227
+    },
+    {
+     "file": "train-00003.bin",
+     "tokens": 50000169
+    },
+    {
+     "file": "train-00004.bin",
+     "tokens": 50000287
+    },
+    {
+     "file": "train-00005.bin",
+     "tokens": 50000578
+    },
+    {
+     "file": "train-00006.bin",
+     "tokens": 50004402
+    },
+    {
+     "file": "train-00007.bin",
+     "tokens": 50000744
+    },
+    {
+     "file": "train-00008.bin",
+     "tokens": 46348291
+    }
+   ],
+   "val_tokens": 2000000
+  },
+  "cpp_plus": {
+   "train_tokens": 1669919221,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 50001188
+    },
+    {
+     "file": "train-00001.bin",
+     "tokens": 50000969
+    },
+    {
+     "file": "train-00002.bin",
+     "tokens": 50018983
+    },
+    {
+     "file": "train-00003.bin",
+     "tokens": 50000952
+    },
+    {
+     "file": "train-00004.bin",
+     "tokens": 50008478
+    },
+    {
+     "file": "train-00005.bin",
+     "tokens": 50000506
+    },
+    {
+     "file": "train-00006.bin",
+     "tokens": 50004761
+    },
+    {
+     "file": "train-00007.bin",
+     "tokens": 50007983
+    },
+    {
+     "file": "train-00008.bin",
+     "tokens": 50003575
+    },
+    {
+     "file": "train-00009.bin",
+     "tokens": 50000456
+    },
+    {
+     "file": "train-00010.bin",
+     "tokens": 50000856
+    },
+    {
+     "file": "train-00011.bin",
+     "tokens": 50000912
+    },
+    {
+     "file": "train-00012.bin",
+     "tokens": 50003051
+    },
+    {
+     "file": "train-00013.bin",
+     "tokens": 50004567
+    },
+    {
+     "file": "train-00014.bin",
+     "tokens": 50011693
+    },
+    {
+     "file": "train-00015.bin",
+     "tokens": 50000588
+    },
+    {
+     "file": "train-00016.bin",
+     "tokens": 50003361
+    },
+    {
+     "file": "train-00017.bin",
+     "tokens": 50004708
+    },
+    {
+     "file": "train-00018.bin",
+     "tokens": 50000774
+    },
+    {
+     "file": "train-00019.bin",
+     "tokens": 50002005
+    },
+    {
+     "file": "train-00020.bin",
+     "tokens": 50013457
+    },
+    {
+     "file": "train-00021.bin",
+     "tokens": 50001481
+    },
+    {
+     "file": "train-00022.bin",
+     "tokens": 50001495
+    },
+    {
+     "file": "train-00023.bin",
+     "tokens": 50003289
+    },
+    {
+     "file": "train-00024.bin",
+     "tokens": 50004963
+    },
+    {
+     "file": "train-00025.bin",
+     "tokens": 50001102
+    },
+    {
+     "file": "train-00026.bin",
+     "tokens": 50000805
+    },
+    {
+     "file": "train-00027.bin",
+     "tokens": 50000404
+    },
+    {
+     "file": "train-00028.bin",
+     "tokens": 50003557
+    },
+    {
+     "file": "train-00029.bin",
+     "tokens": 50000751
+    },
+    {
+     "file": "train-00030.bin",
+     "tokens": 50000395
+    },
+    {
+     "file": "train-00031.bin",
+     "tokens": 50002456
+    },
+    {
+     "file": "train-00032.bin",
+     "tokens": 50002054
+    },
+    {
+     "file": "train-00033.bin",
+     "tokens": 19802646
+    }
+   ],
+   "val_tokens": 2000000
+  },
+  "cpp_plus3": {
+   "train_tokens": 585871809,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 50000012
+    },
+    {
+     "file": "train-00001.bin",
+     "tokens": 50000414
+    },
+    {
+     "file": "train-00002.bin",
+     "tokens": 50004795
+    },
+    {
+     "file": "train-00003.bin",
+     "tokens": 50000358
+    },
+    {
+     "file": "train-00004.bin",
+     "tokens": 50002152
+    },
+    {
+     "file": "train-00005.bin",
+     "tokens": 50000974
+    },
+    {
+     "file": "train-00006.bin",
+     "tokens": 50011402
+    },
+    {
+     "file": "train-00007.bin",
+     "tokens": 50017328
+    },
+    {
+     "file": "train-00008.bin",
+     "tokens": 50000165
+    },
+    {
+     "file": "train-00009.bin",
+     "tokens": 50005073
+    },
+    {
+     "file": "train-00010.bin",
+     "tokens": 50002643
+    },
+    {
+     "file": "train-00011.bin",
+     "tokens": 35826493
+    }
+   ],
+   "val_tokens": 2000000
+  },
+  "en_plus3": {
+   "train_tokens": 365664642,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 50000194
+    },
+    {
+     "file": "train-00001.bin",
+     "tokens": 50000124
+    },
+    {
+     "file": "train-00002.bin",
+     "tokens": 50002097
+    },
+    {
+     "file": "train-00003.bin",
+     "tokens": 50000483
+    },
+    {
+     "file": "train-00004.bin",
+     "tokens": 50000839
+    },
+    {
+     "file": "train-00005.bin",
+     "tokens": 50003595
+    },
+    {
+     "file": "train-00006.bin",
+     "tokens": 50001745
+    },
+    {
+     "file": "train-00007.bin",
+     "tokens": 15655565
+    }
+   ],
+   "val_tokens": 2000000
+  },
+  "java_plus3": {
+   "train_tokens": 545115751,
+   "shards": [
+    {
+     "file": "train-00000.bin",
+     "tokens": 50007859
+    },
+    {
+     "file": "train-00001.bin",
+     "tokens": 50000261
+    },
+    {
+     "file": "train-00002.bin",
+     "tokens": 50000223
+    },
+    {
+     "file": "train-00003.bin",
+     "tokens": 50000237
+    },
+    {
+     "file": "train-00004.bin",
+     "tokens": 50000956
+    },
+    {
+     "file": "train-00005.bin",
+     "tokens": 50000042
+    },
+    {
+     "file": "train-00006.bin",
+     "tokens": 50000440
+    },
+    {
+     "file": "train-00007.bin",
+     "tokens": 50000661
+    },
+    {
+     "file": "train-00008.bin",
+     "tokens": 50000221
+    },
+    {
+     "file": "train-00009.bin",
+     "tokens": 50001140
+    },
+    {
+     "file": "train-00010.bin",
+     "tokens": 45103711
+    }
+   ],
+   "val_tokens": 2000000
+  }
+ },
+ "total_train_tokens": 14766914960,
+ "total_bytes": 29533829920,
+ "mix_actual": {
+  "zh": 0.4741,
+  "en": 0.1356,
+  "code": 0.1252,
+  "novel": 0.0475,
+  "wiki-zh": 0.0103,
+  "news": 0.0309,
+  "qa": 0.0211,
+  "med": 0.0054,
+  "wiki2": 0.0085,
+  "forum": 0.0076,
+  "dialogue": 0.017,
+  "classic": 0.0043,
+  "med2": 0.0072,
+  "qa2": 0.0143,
+  "med3": 0.0006,
+  "math2": 0.0068,
+  "ic2_lit": 0.0273,
+  "tool": 0.0049,
+  "mathwp": 0.0045,
+  "law": 0.0016,
+  "ic2_code": 0.0042,
+  "ic2_news": 0.006,
+  "math": 0.0002,
+  "tool2": 0.0073,
+  "ic2_tech": 0.0137,
+  "ic2_film": 0.0137
+ },
+ "_note": "wiki-zh 已删：5B 的配比是 7:2:1（zh/en/code），它会把这句话搞脏；重切只要 41 秒"
+}

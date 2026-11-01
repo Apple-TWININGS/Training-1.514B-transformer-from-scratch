@@ -1,0 +1,895 @@
+{
+ "source": "Wikidata SPARQL: P31∈{Q12857432 中国朝代, Q50068795 历史上的中华国家} ∪ (Q3024240 历史国家 ∧ P17=Q148)",
+ "rows": [
+  {
+   "qid": "Q4958",
+   "name": "辽朝",
+   "start": "0916-01-01T00:00:00Z",
+   "end": "1125-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q5066",
+   "name": "金朝",
+   "start": "1115-01-01T00:00:00Z",
+   "end": "1234-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q7183",
+   "name": "秦朝",
+   "start": "-0220-01-01T00:00:00Z",
+   "end": "-0205-01-01T00:00:00Z",
+   "follows": [
+    "战国"
+   ],
+   "followed_by": [
+    "汉朝"
+   ]
+  },
+  {
+   "qid": "Q7209",
+   "name": "汉朝",
+   "start": "-0205-01-01T00:00:00Z",
+   "end": "0220-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": [
+    "东吴",
+    "蜀汉",
+    "曹魏"
+   ]
+  },
+  {
+   "qid": "Q7313",
+   "name": "元朝",
+   "start": "1271-01-01T00:00:00Z",
+   "end": "1368-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": [
+    "明朝"
+   ]
+  },
+  {
+   "qid": "Q7352",
+   "name": "晋朝",
+   "start": "0266-01-01T00:00:00Z",
+   "end": "0420-01-01T00:00:00Z",
+   "follows": [
+    "三国"
+   ],
+   "followed_by": [
+    "南北朝"
+   ]
+  },
+  {
+   "qid": "Q7405",
+   "name": "隋朝",
+   "start": "0581-01-01T00:00:00Z",
+   "end": "0618-01-01T00:00:00Z",
+   "follows": [
+    "陈朝"
+   ],
+   "followed_by": []
+  },
+  {
+   "qid": "Q7427",
+   "name": "西夏",
+   "start": "1038-01-01T00:00:00Z",
+   "end": "1227-01-01T00:00:00Z",
+   "follows": [
+    "宋国"
+   ],
+   "followed_by": []
+  },
+  {
+   "qid": "Q7462",
+   "name": "宋朝",
+   "start": "0960-01-01T00:00:00Z",
+   "end": "1279-01-01T00:00:00Z",
+   "follows": [
+    "后周"
+   ],
+   "followed_by": []
+  },
+  {
+   "qid": "Q8733",
+   "name": "清朝",
+   "start": "1636-01-01T00:00:00Z",
+   "end": "1912-01-01T00:00:00Z",
+   "follows": [
+    "后金"
+   ],
+   "followed_by": []
+  },
+  {
+   "qid": "Q8959",
+   "name": "北元",
+   "start": "1368-01-31T00:00:00Z",
+   "end": "1691-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q9683",
+   "name": "唐朝",
+   "start": "0618-01-01T00:00:00Z",
+   "end": "0907-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": [
+    "后突厥汗国"
+   ]
+  },
+  {
+   "qid": "Q9903",
+   "name": "明朝",
+   "start": "1368-01-01T00:00:00Z",
+   "end": "1644-01-01T00:00:00Z",
+   "follows": [
+    "元朝",
+    "中國中古史"
+   ],
+   "followed_by": []
+  },
+  {
+   "qid": "Q49696",
+   "name": "南北朝",
+   "start": null,
+   "end": null,
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q49697",
+   "name": "刘宋",
+   "start": "0420-01-01T00:00:00Z",
+   "end": "0479-01-01T00:00:00Z",
+   "follows": [
+    "晋朝",
+    "东晋"
+   ],
+   "followed_by": [
+    "南齐"
+   ]
+  },
+  {
+   "qid": "Q62454",
+   "name": "陈朝",
+   "start": "0557-01-01T00:00:00Z",
+   "end": "0589-01-01T00:00:00Z",
+   "follows": [
+    "梁"
+   ],
+   "followed_by": [
+    "隋朝"
+   ]
+  },
+  {
+   "qid": "Q62456",
+   "name": "南齐",
+   "start": "0479-01-01T00:00:00Z",
+   "end": "0502-01-01T00:00:00Z",
+   "follows": [
+    "刘宋"
+   ],
+   "followed_by": [
+    "梁"
+   ]
+  },
+  {
+   "qid": "Q274488",
+   "name": "东吴",
+   "start": "0198-01-01T00:00:00Z",
+   "end": "0280-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q306928",
+   "name": "东晋",
+   "start": "0317-01-01T00:00:00Z",
+   "end": "0420-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q307069",
+   "name": "东魏",
+   "start": "0534-01-01T00:00:00Z",
+   "end": "0550-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q319460",
+   "name": "北宋",
+   "start": "0960-01-01T00:00:00Z",
+   "end": "1127-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q320925",
+   "name": "蜀汉",
+   "start": "0221-01-01T00:00:00Z",
+   "end": "0263-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q320930",
+   "name": "曹魏",
+   "start": "0220-01-01T00:00:00Z",
+   "end": "0265-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q504769",
+   "name": "新朝",
+   "start": "0009-01-01T00:00:00Z",
+   "end": "0023-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q526507",
+   "name": "后蜀",
+   "start": "0934-01-01T00:00:00Z",
+   "end": "0965-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q546282",
+   "name": "胡夏",
+   "start": "0407-01-01T00:00:00Z",
+   "end": "0431-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q551067",
+   "name": "北周",
+   "start": "0557-01-01T00:00:00Z",
+   "end": "0581-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q571453",
+   "name": "前蜀",
+   "start": "0907-01-01T00:00:00Z",
+   "end": "0925-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q783489",
+   "name": "后梁",
+   "start": "0907-01-01T00:00:00Z",
+   "end": "0923-01-01T00:00:00Z",
+   "follows": [
+    "唐朝"
+   ],
+   "followed_by": []
+  },
+  {
+   "qid": "Q845531",
+   "name": "冉魏",
+   "start": "0350-01-01T00:00:00Z",
+   "end": "0352-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q849770",
+   "name": "后梁",
+   "start": "0555-01-01T00:00:00Z",
+   "end": "0587-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q862304",
+   "name": "西辽",
+   "start": "1124-01-01T00:00:00Z",
+   "end": "1218-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q875305",
+   "name": "北魏",
+   "start": "0386-01-01T00:00:00Z",
+   "end": "0535-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q943392",
+   "name": "前凉",
+   "start": "0320-01-01T00:00:00Z",
+   "end": "0376-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q994451",
+   "name": "西凉",
+   "start": "0400-01-01T00:00:00Z",
+   "end": "0421-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1069829",
+   "name": "后汉",
+   "start": "0947-01-01T00:00:00Z",
+   "end": "0951-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": [
+    "后周"
+   ]
+  },
+  {
+   "qid": "Q1069868",
+   "name": "梁",
+   "start": "0502-01-01T00:00:00Z",
+   "end": "0587-01-01T00:00:00Z",
+   "follows": [
+    "南齐"
+   ],
+   "followed_by": [
+    "陈朝"
+   ]
+  },
+  {
+   "qid": "Q1069905",
+   "name": "成汉",
+   "start": "0304-01-01T00:00:00Z",
+   "end": "0347-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1072949",
+   "name": "西汉",
+   "start": "-0201-01-01T00:00:00Z",
+   "end": "0009-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1141471",
+   "name": "北汉",
+   "start": "0951-01-01T00:00:00Z",
+   "end": "0979-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1143126",
+   "name": "后唐",
+   "start": "0923-01-01T00:00:00Z",
+   "end": "0936-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1143164",
+   "name": "西魏",
+   "start": "0535-01-01T00:00:00Z",
+   "end": "0557-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1143524",
+   "name": "北齐",
+   "start": "0550-01-01T00:00:00Z",
+   "end": "0577-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1145470",
+   "name": "西晋",
+   "start": "0265-01-01T00:00:00Z",
+   "end": "0316-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1147037",
+   "name": "东汉",
+   "start": "0025-01-01T00:00:00Z",
+   "end": "0220-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1147043",
+   "name": "南宋",
+   "start": "1127-06-19T00:00:00Z",
+   "end": "1279-03-26T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1149230",
+   "name": "西燕",
+   "start": "0384-01-01T00:00:00Z",
+   "end": "0394-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1154540",
+   "name": "后晋",
+   "start": "0936-01-01T00:00:00Z",
+   "end": "0947-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1154556",
+   "name": "后周",
+   "start": "0951-01-01T00:00:00Z",
+   "end": "0960-01-01T00:00:00Z",
+   "follows": [
+    "后汉"
+   ],
+   "followed_by": [
+    "宋朝"
+   ]
+  },
+  {
+   "qid": "Q1192067",
+   "name": "闽",
+   "start": "0909-01-01T00:00:00Z",
+   "end": "0945-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1192347",
+   "name": "马楚",
+   "start": "0907-01-01T00:00:00Z",
+   "end": "0951-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1193822",
+   "name": "吴越国",
+   "start": "0907-01-01T00:00:00Z",
+   "end": "0978-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1196298",
+   "name": "仇池",
+   "start": "0300-01-01T00:00:00Z",
+   "end": "0443-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1198071",
+   "name": "南汉",
+   "start": "0917-01-01T00:00:00Z",
+   "end": "0971-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1198163",
+   "name": "南明",
+   "start": "1644-01-01T00:00:00Z",
+   "end": "1661-01-01T00:00:00Z",
+   "follows": [
+    "明朝"
+   ],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1323195",
+   "name": "杨吴",
+   "start": "0902-01-01T00:00:00Z",
+   "end": "0937-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1325075",
+   "name": "荆南",
+   "start": "0924-01-01T00:00:00Z",
+   "end": "0963-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1326742",
+   "name": "南唐",
+   "start": "0937-01-01T00:00:00Z",
+   "end": "0976-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1329439",
+   "name": "南燕",
+   "start": "0398-01-01T00:00:00Z",
+   "end": "0410-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1330290",
+   "name": "南凉",
+   "start": "0397-01-01T00:00:00Z",
+   "end": "0414-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1471995",
+   "name": "前秦",
+   "start": "0350-01-01T00:00:00Z",
+   "end": "0394-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1472004",
+   "name": "前燕",
+   "start": "0337-01-01T00:00:00Z",
+   "end": "0370-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1534482",
+   "name": "后燕",
+   "start": "0384-01-01T00:00:00Z",
+   "end": "0409-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1539360",
+   "name": "北凉",
+   "start": "0397-01-01T00:00:00Z",
+   "end": "0439-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1574107",
+   "name": "汉赵",
+   "start": "0304-01-01T00:00:00Z",
+   "end": "0329-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1668970",
+   "name": "西秦",
+   "start": "0385-01-01T00:00:00Z",
+   "end": "0431-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1730130",
+   "name": "后秦",
+   "start": "0384-01-01T00:00:00Z",
+   "end": "0417-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q2006864",
+   "name": "北燕",
+   "start": "0407-01-01T00:00:00Z",
+   "end": "0436-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q2314869",
+   "name": "后凉",
+   "start": "0386-01-01T00:00:00Z",
+   "end": "0403-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q2314907",
+   "name": "后赵",
+   "start": "0319-01-01T00:00:00Z",
+   "end": "0351-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q3560494",
+   "name": "东夏",
+   "start": "1215-01-01T00:00:00Z",
+   "end": "1233-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q4202348",
+   "name": "殷國",
+   "start": "0943-01-01T00:00:00Z",
+   "end": "0945-01-01T00:00:00Z",
+   "follows": [
+    "闽"
+   ],
+   "followed_by": [
+    "南唐"
+   ]
+  },
+  {
+   "qid": "Q4505481",
+   "name": "刘齐",
+   "start": "1130-01-01T00:00:00Z",
+   "end": "1137-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q9612075",
+   "name": "后魏",
+   "start": "0386-01-01T00:00:00Z",
+   "end": "0534-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q15647617",
+   "name": "譙蜀",
+   "start": "0405-01-01T00:00:00Z",
+   "end": "0413-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q15940658",
+   "name": "燕国",
+   "start": "0237-01-01T00:00:00Z",
+   "end": "0238-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q18110446",
+   "name": "中原王朝",
+   "start": null,
+   "end": null,
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q20716241",
+   "name": "十国",
+   "start": null,
+   "end": null,
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q49788484",
+   "name": "Zheng",
+   "start": "0619-01-01T00:00:00Z",
+   "end": "0621-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q97614066",
+   "name": "Wang Mang period",
+   "start": null,
+   "end": null,
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q118368082",
+   "name": "更始政權",
+   "start": null,
+   "end": null,
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q138637293",
+   "name": "帝制中国史",
+   "start": null,
+   "end": null,
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q35216",
+   "name": "周朝",
+   "start": "-1045-01-01T00:00:00Z",
+   "end": "-0255-01-01T00:00:00Z",
+   "follows": [
+    "商朝"
+   ],
+   "followed_by": [
+    "秦朝"
+   ]
+  },
+  {
+   "qid": "Q128938",
+   "name": "商朝",
+   "start": "-1599-01-01T00:00:00Z",
+   "end": "-1045-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q169705",
+   "name": "夏朝",
+   "start": "-2204-01-01T00:00:00Z",
+   "end": "-1599-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q242115",
+   "name": "五代十国",
+   "start": null,
+   "end": null,
+   "follows": [
+    "隋唐"
+   ],
+   "followed_by": [
+    "宋辽金夏"
+   ]
+  },
+  {
+   "qid": "Q307066",
+   "name": "东周",
+   "start": "-0770-01-01T00:00:00Z",
+   "end": "-0255-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q835435",
+   "name": "武周",
+   "start": "0690-01-01T00:00:00Z",
+   "end": "0705-03-07T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1069609",
+   "name": "西周",
+   "start": "-1045-01-01T00:00:00Z",
+   "end": "-0770-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q2370784",
+   "name": "大顺",
+   "start": "1644-01-01T00:00:00Z",
+   "end": "1644-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q5185064",
+   "name": "明朝皇族",
+   "start": null,
+   "end": null,
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q10948084",
+   "name": "清朝宗室",
+   "start": null,
+   "end": null,
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q27186538",
+   "name": "隋朝皇室",
+   "start": null,
+   "end": null,
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q139995174",
+   "name": "唐朝历史",
+   "start": null,
+   "end": null,
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1356151",
+   "name": "滕国",
+   "start": "-1045-01-01T00:00:00Z",
+   "end": "-0413-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q5364563",
+   "name": "那国",
+   "start": "http://www.wikidata.org/.well-known/genid/b40e0de597d9333cdd5728680b1893c1",
+   "end": "-0703-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q15220502",
+   "name": "英國",
+   "start": "http://www.wikidata.org/.well-known/genid/7376d0d75f25289bf58e6bfcaf3d3cd2",
+   "end": "http://www.wikidata.org/.well-known/genid/9c03b2c547e5f5c44cdb49261b342d2c",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q2097045",
+   "name": "夜郎",
+   "start": null,
+   "end": null,
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1057551",
+   "name": "楼兰",
+   "start": "-0200-01-01T00:00:00Z",
+   "end": "-0076-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1328546",
+   "name": "龟兹",
+   "start": "0111-01-01T00:00:00Z",
+   "end": "0648-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q1368026",
+   "name": "岭南",
+   "start": "0716-01-01T00:00:00Z",
+   "end": "0917-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q6830639",
+   "name": "大長和",
+   "start": "0902-01-01T00:00:00Z",
+   "end": "0928-01-01T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  },
+  {
+   "qid": "Q15524976",
+   "name": "遜清皇室小朝廷",
+   "start": "1912-02-12T00:00:00Z",
+   "end": "1924-11-05T00:00:00Z",
+   "follows": [],
+   "followed_by": []
+  }
+ ]
+}

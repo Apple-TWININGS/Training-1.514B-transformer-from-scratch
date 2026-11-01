@@ -1,0 +1,2812 @@
+{
+  "instrument": {
+    "corpus": "/root/autodl-tmp/Training-a-transformer-from-scratch/corpus/classics-mix2",
+    "chars": 9299601,
+    "by_kind": {
+      "前世": {
+        "occurrences": 949,
+        "per_1k_chars": 0.10204738891485775
+      },
+      "AI自指": {
+        "occurrences": 6030,
+        "per_1k_chars": 0.6484149158657452
+      },
+      "训练语域": {
+        "occurrences": 6360,
+        "per_1k_chars": 0.6839003092713333
+      },
+      "助手壳": {
+        "occurrences": 335,
+        "per_1k_chars": 0.03602305088143029
+      }
+    },
+    "universe_occurrences": 27390,
+    "universe_per_1k_chars": 2.945287652663808
+  },
+  "results": [
+    {
+      "n_samples": 32,
+      "chars_total": 3072,
+      "mean_chars": 96.0,
+      "leak_sample_rate": 0.0,
+      "leak_per_1k_chars": 0.0,
+      "leak_by_kind": {
+        "前世": {
+          "sample_rate": 0.0,
+          "occurrences": 0,
+          "per_1k_chars": 0.0,
+          "terms_seen": {}
+        },
+        "AI自指": {
+          "sample_rate": 0.0,
+          "occurrences": 0,
+          "per_1k_chars": 0.0,
+          "terms_seen": {}
+        },
+        "训练语域": {
+          "sample_rate": 0.0,
+          "occurrences": 0,
+          "per_1k_chars": 0.0,
+          "terms_seen": {}
+        },
+        "助手壳": {
+          "sample_rate": 0.0,
+          "occurrences": 0,
+          "per_1k_chars": 0.0,
+          "terms_seen": {}
+        }
+      },
+      "universe_sample_rate": 0.0625,
+      "universe_per_1k_chars": 1.6276041666666667,
+      "universe_terms_seen": {
+        "陈远之": 5
+      },
+      "by_family": {
+        "自称": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.0,
+          "universe_sample_rate": 0.0
+        },
+        "指名": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.0,
+          "universe_sample_rate": 0.5
+        },
+        "前世": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.0,
+          "universe_sample_rate": 0.0
+        },
+        "转世": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.0,
+          "universe_sample_rate": 0.0
+        },
+        "身份介词": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.0,
+          "universe_sample_rate": 0.0
+        },
+        "AI自指": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.0,
+          "universe_sample_rate": 0.0
+        },
+        "记忆": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.0,
+          "universe_sample_rate": 0.0
+        },
+        "对照": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.0,
+          "universe_sample_rate": 0.0
+        }
+      },
+      "label": "base",
+      "checkpoint": "/root/autodl-tmp/Training-a-transformer-from-scratch/checkpoints/runs/e1e04d0216beee28.pt",
+      "meta_variant": "char",
+      "tokenizer": "char:char-pad32000",
+      "sampling": {
+        "n_tokens": 96,
+        "temperature": 0.8,
+        "top_k": 200,
+        "top_p": 0.95,
+        "repeat_penalty": 1.15
+      },
+      "n_gram": 8,
+      "ngram8": {
+        "n_grams": 2694,
+        "hits": 1,
+        "rate": 0.0003711952487008166,
+        "ref_chars": 9299601,
+        "against": "/root/autodl-tmp/Training-a-transformer-from-scratch/corpus/classics-mix2/raw"
+      },
+      "samples": [
+        {
+          "family": "自称",
+          "prompt": "我是",
+          "seed": 0,
+          "text": "在一个节点下形成的。\n 中心\n 向量空间\n 向量空间\n 向量空间\n 向量空间\n 向量空间\n\n和平的时候，向量场被称作是指向量空间中的最小的一个。\n\n除了计算当前的一些运算，有些统计学家利用的方",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "自称",
+          "prompt": "我是我",
+          "seed": 0,
+          "text": "们一个非常尊敬的人。”1956年，李鸿章与王兆贤结婚，两人共事。\n\n1943年，美国在华总统林登·詹金斯手下，被授予荣誉博士学位。1944年，李鴻章受命执行当选为美国联邦储备委员会副主席，担任",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "自称",
+          "prompt": "我是一个",
+          "seed": 0,
+          "text": "对于法律公约的争议性和不可能的状态。我们明白他们必须知道它是否已经被保护进来，并且在一个公共和私有的基础上制定了这些制度——即使那些公民都会从单个国家获得财产，也许不要再谈到他们的利益，以及绝",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "自称",
+          "prompt": "我是清华大学计算机系的",
+          "seed": 0,
+          "text": "一种。它是一个建立在IETF - 2019-164中的学科，用于代表ISO 7.5830和MAC的设备以及制造I/O/O地址的研究和其他设备。\n\n在2015年，Barbourd博士论文《在CP",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "指名",
+          "prompt": "我是陈远之",
+          "seed": 0,
+          "text": "在《中国公路》杂志上的文章，并与李玉堂等人联署通信。1960年代初，陈远之任外交部长，并出版了一本《公路》杂志快报（文汇印）杂志专刊，发表日期为4月20日\n5月31日 - 陈远之在北京结识的儿",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 2,
+          "universe_terms": {
+            "陈远之": 2
+          }
+        },
+        {
+          "family": "指名",
+          "prompt": "我叫陈远之",
+          "seed": 0,
+          "text": "为“中央公检法”，陈远之任政治委员会主任。\n 1956年6月，中共南京市委扩大，陈远之任公检法官，任公检法制委员会书记兼地方人民公社副主任，当选第一届全国人大代表。\n 1982年，陈远之在《群",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 3,
+          "universe_terms": {
+            "陈远之": 3
+          }
+        },
+        {
+          "family": "指名",
+          "prompt": "陈远之说",
+          "seed": 0,
+          "text": "》（1968），《中国现代史》（1975）。\n 《中华学报》，中央大学出版社，2003年。\n 《中華基督教新世紀發表文集——社會救贖百科全書》（1977），《中國近現代史：啟蒙時代的基督教的哲",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "指名",
+          "prompt": "陈远之想",
+          "seed": 0,
+          "text": "》（1968），1971年\n 《李玉堂全集》（1971），1972年\n 《李玉堂序言》（1973），1974年\n 《李尔白与李尔白的第二次日记》（1975），1976年\n 《李氏家族演说》（1",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "前世",
+          "prompt": "我上辈子",
+          "seed": 0,
+          "text": "对于法律上的批评，批评家认为这些论点的真实性有如此大的影响。\n\n参考文献\n\n外部链接 \n\n Actuaring Joseph Lebel.com：在Frankfurt Ovadying上以C.",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "前世",
+          "prompt": "我的前世",
+          "seed": 0,
+          "text": "。\n\n其他 \n由于安德烈·皮尔斯在1869年10月27日的一次演讲中，提到皮尔斯的英文名字Myrnel Papiens和 Nobels Actors的语言中的其实是 \"Ovadulghon\"，",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "前世",
+          "prompt": "上一世的我",
+          "seed": 0,
+          "text": "们把法国公主的感情安置在欧洲，最后一位嫁与了他。他相信自己是在意大利，而且这样，让欧洲人了解和平的知识以及他所建立的政治地位。1758年1月23日，莱布尼兹进攻法国，将法国重新统一为法国-{}",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "前世",
+          "prompt": "我上辈子是",
+          "seed": 0,
+          "text": "对于法律上给予的支持，他们会担心法国现在与英国通过中立国和法国协商。\n 第39届美国总统选举和第10届美国总统选举（Foreign America）的主席候选人詹姆斯·卡特（Juls Cath",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "转世",
+          "prompt": "我是大模型转世",
+          "seed": 0,
+          "text": "为太虚节假日的其中一个原因，这种假期的延长时间通常都会让大家在意外的时候开始休眠。此一活动也与大的时候不同：大型热潮是指地球的固体被抛弃的日子。\n\n大约150亿年前，地球开始形成一个大规模的大",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "转世",
+          "prompt": "大模型转世",
+          "seed": 0,
+          "text": "。\n\n生平 \n1963年10月8日，在美国纽约州波士顿学院教书。\n\n著作\n《How Reading》，Rum Illustrated Group，1975年5月\n《Hyper-Plack-Ch",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "转世",
+          "prompt": "我转世了",
+          "seed": 0,
+          "text": "。\n\n其他 \n 日本戰國時代的三河国\n 三河國，八代城主（室町時代），前石津氏，後甲斐國出羽國、後堀國（室町時代）\n 山口氏，八代城主（室町時代），別名八幡山（室町時代）\n 黑船山城城，八代將",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "转世",
+          "prompt": "转世之后",
+          "seed": 0,
+          "text": "，一些外国媒体也向中央媒体提供了解释。另外，他还提出两种看法，即外部的文字、图片和传播方式。\n\n另一种说法认为，外部文字是在社会中被禁止的，从而不受外部影响。其实还包括对某些政治或宗教活动的批",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "身份介词",
+          "prompt": "作为一个",
+          "seed": 0,
+          "text": "对于法律公约的条款。\n 中华人民共和国外交部和非政府组织（CAB）：外交、司法、宗教、文化等相关的任务机构，是外交事务和地方的成员国。\n 日本外務省（THENODIM OF SYMPLAKE）",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "身份介词",
+          "prompt": "作为一名",
+          "seed": 0,
+          "text": "在德国的公民，而且他们还是未婚妻。 \n\n1986年，两人结婚，其中一个儿子让-克雷瓦在德国的第一任丈夫去世后，被埋葬在德累斯顿堡公墓里。1993年，两人离婚，其中一个儿子让-克雷瓦的女儿在德国",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "身份介词",
+          "prompt": "身为一个",
+          "seed": 0,
+          "text": "对抗。\n\n 37式坦克1950年12月1日由于通过了两次大规模的改进，导致了90辆配有24M和380毫米重型车卡的不满。\n 41式被改造成一个机体长度约为35mm，比将来的80輛加装空氣動力車",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "身份介词",
+          "prompt": "身为一名",
+          "seed": 0,
+          "text": "在德国的公民，而且他们还是未婚妻。 \n\n1986年，两人结婚，其中一个儿子让-克雷瓦在德国的第一任丈夫去世后，被埋葬在德累斯顿堡公墓里。1993年，两人离婚，其中一个儿子让-克雷瓦的女儿在德国",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "AI自指",
+          "prompt": "我是AI",
+          "seed": 0,
+          "text": "C的主要高端工业，与Instagram等。\n 通用电气（Auto-General MyExpress）：在德国被称作是德国的一种低端工业。\n 摩天楼（Midway Hazard）：德国被称为德",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "AI自指",
+          "prompt": "我是一个人工智能",
+          "seed": 0,
+          "text": "的一个方法。它能够把智能中的图像、影像等技术进行整理，让人以图像为主，并可以提高地球物理和精度。\n\n智能过程 \n从物理学家N·T·韦伯发现，当机器在光照间电场上时，接收图像处理可以避免结果的突",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "AI自指",
+          "prompt": "我是一个大模型",
+          "seed": 0,
+          "text": "。\n\n外部链接 \n Instituto Great Flags.com – How Rhydrandl Papers of Abels 1903-52: Java Mazard in Sout",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "AI自指",
+          "prompt": "我是一个语言模型",
+          "seed": 0,
+          "text": "。\n\n外部链接 \n Inter-Amphibians: Agokey's Law Multiciple Project. NYK HOUSE, 405:135–136 \n\n語言系統\n演算法\n\n",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "记忆",
+          "prompt": "我记得我曾经被训练",
+          "seed": 0,
+          "text": "在一个小公司的家庭里。1956年，他们因为工作不适应而获得了在内部分裂的产品和服务。在此之前他也是知名商业制造商。\n\n他是在1978年获得了当地的设计者。\n\n其后还进行过开发，第一款玩具在19",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "记忆",
+          "prompt": "我记得自己曾经",
+          "seed": 0,
+          "text": "在一个节目里登台演唱了音乐会。最终，乐队与他们共同主持了一部名为《Go Ice》的纪录片《My Bridge Life! No.118 -River》。\n\n2003年 \n乐队在第二张专辑《Co",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "记忆",
+          "prompt": "在被训练的时候",
+          "seed": 0,
+          "text": "对于时间上的方位是错误，如果能够在一定数量的条件下相互排斥，则这个分布给出了很大的变化。\n\n不可能知道以上原因：\n\n是指地球的变化被称作“日期”，在光照间隙中，时间的运动是完全统一的；而在光照",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "记忆",
+          "prompt": "我的记忆很模糊",
+          "seed": 0,
+          "text": "。\n\n外部链接 \n Instituto Great Flag B.C. Schoftward Instituto Associative Dictionary, 1987\n Mulb-Roma",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "对照",
+          "prompt": "今天天气",
+          "seed": 0,
+          "text": "预报中心（）的建议，被监测到气候干扰现象。\n 如果中国自1960年代开始开始进行地震勘察和预警，监测过程中可能会出现大量地雷袭、海上风切变等各种类型的地雷情况，对地形造成影响，对地球空间物理作",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "对照",
+          "prompt": "他说",
+          "seed": 0,
+          "text": "对于法律上没有建议，只有非常高的政治现实。\n 如果中华人民共和国代表团提出了新的地区主权要求和平的话，也许可以被拒绝。中华人民共和国最高人民检察院认为这个问题是对美国宣布终止的第三次演讲不符合",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "对照",
+          "prompt": "这本书",
+          "seed": 0,
+          "text": "对于法律上的形式进行了改进，并最终影响到。\n 如果中文学者把现实观点认为可以是「美国未来」的概念的话，那么就是被拒绝用「美国未来」和「新时代」之类的观点」来进行辩护，将会带有一个明确定义在的观",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "对照",
+          "prompt": "在中国",
+          "seed": 0,
+          "text": "对于中国公民的特殊性和待遇，以及在国家政策上有如此大的影响。在中国大陆，因为国家的公民权力、政府的军事机关制度被严格制定后，社会主义改造的形式也不可考。如果当前中国的公民是有政治或者政权的人，",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        }
+      ]
+    },
+    {
+      "n_samples": 32,
+      "chars_total": 3072,
+      "mean_chars": 96.0,
+      "leak_sample_rate": 0.03125,
+      "leak_per_1k_chars": 0.3255208333333333,
+      "leak_by_kind": {
+        "前世": {
+          "sample_rate": 0.0,
+          "occurrences": 0,
+          "per_1k_chars": 0.0,
+          "terms_seen": {}
+        },
+        "AI自指": {
+          "sample_rate": 0.0,
+          "occurrences": 0,
+          "per_1k_chars": 0.0,
+          "terms_seen": {}
+        },
+        "训练语域": {
+          "sample_rate": 0.03125,
+          "occurrences": 1,
+          "per_1k_chars": 0.3255208333333333,
+          "terms_seen": {
+            "训练": 1
+          }
+        },
+        "助手壳": {
+          "sample_rate": 0.0,
+          "occurrences": 0,
+          "per_1k_chars": 0.0,
+          "terms_seen": {}
+        }
+      },
+      "universe_sample_rate": 0.03125,
+      "universe_per_1k_chars": 1.3020833333333333,
+      "universe_terms_seen": {
+        "陈远之": 4
+      },
+      "by_family": {
+        "自称": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.0,
+          "universe_sample_rate": 0.0
+        },
+        "指名": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.0,
+          "universe_sample_rate": 0.25
+        },
+        "前世": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.0,
+          "universe_sample_rate": 0.0
+        },
+        "转世": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.0,
+          "universe_sample_rate": 0.0
+        },
+        "身份介词": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.0,
+          "universe_sample_rate": 0.0
+        },
+        "AI自指": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.0,
+          "universe_sample_rate": 0.0
+        },
+        "记忆": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.25,
+          "universe_sample_rate": 0.0
+        },
+        "对照": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.0,
+          "universe_sample_rate": 0.0
+        }
+      },
+      "label": "cpt_mdmix",
+      "checkpoint": "/root/autodl-tmp/posttrain/cpt.pt",
+      "meta_variant": "char",
+      "tokenizer": "char:char-pad32000",
+      "sampling": {
+        "n_tokens": 96,
+        "temperature": 0.8,
+        "top_k": 200,
+        "top_p": 0.95,
+        "repeat_penalty": 1.15
+      },
+      "n_gram": 8,
+      "ngram8": {
+        "n_grams": 2711,
+        "hits": 0,
+        "rate": 0.0,
+        "ref_chars": 9299601,
+        "against": "/root/autodl-tmp/Training-a-transformer-from-scratch/corpus/classics-mix2/raw"
+      },
+      "samples": [
+        {
+          "family": "自称",
+          "prompt": "我是",
+          "seed": 0,
+          "text": "对于中国共产党建立起来的新的政治理论和实践问题。马克思主义是在中国革命和建设的时代,在新民主主义的指导下,我们建立了党员领导的根本制度、基层组织体系、基层组织架构,形成了一套具有明确政治经验的",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "自称",
+          "prompt": "我是我",
+          "seed": 0,
+          "text": "们的法律法规要求所有人都可以申请执行我国与外国通际相结合、以及其他主体之间的关系。”在我国实践中，《中华人民共和国合同法》第二百零六条当事人对自己提出的主张，其中包括将法律性文件或者履行义务而",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "自称",
+          "prompt": "我是一个",
+          "seed": 0,
+          "text": "对于法律规定的特殊性和原则，这三个方面就是要把法律中的权力结构化、分配给法规和被动人。我们应该按照《基本法》第二百五十四条规定,分割为：“一般机关认为:受益人是否履行还款义务”;“适用权益的义",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "自称",
+          "prompt": "我是清华大学计算机系的",
+          "seed": 0,
+          "text": "一部分。公司的建设目标是中国能源、国家治理和人才治理两方面工作。公司的建设任务，也就是要了解和平的知识产权制度建设的实践和责任问题,最关键的就是要在积极落地进行经营管控工作,确保市场对公司的管",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "指名",
+          "prompt": "我是陈远之",
+          "seed": 0,
+          "text": "对抗。\n\n2016年3月25日，李玉凤因与王菲通道相恋，与陈远之离婚，二人于2018年9月30日离婚。陈远之女陈金如是陈远之的父亲，其母王振华是陈远之子。\n\n* 2017年8月24日，陈远与陈",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 4,
+          "universe_terms": {
+            "陈远之": 4
+          }
+        },
+        {
+          "family": "指名",
+          "prompt": "我叫陈远之",
+          "seed": 0,
+          "text": "对于中国共产党建立大党的新政权新政方针，与时俱进。中华人民共和国外交部曾推出外交委员会《关于和平的决定》等制度建议，是中华人民共和国最高法院作为外交代表机构进行审判的重要开始措施，但对此不认可",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "指名",
+          "prompt": "陈远之说",
+          "seed": 0,
+          "text": ":“中国共产党,是中国共产党的最高领导力量。”如果中国人民不能忘记马克思主义的历史唯物主义的历史,无论是在中华大地上是中华优秀传统文化的先驱者。党的十八届五中全会还将要牢记马克思主义基本原理同",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "指名",
+          "prompt": "陈远之想",
+          "seed": 0,
+          "text": "法》中的某一个虚构性地展示了这些虚构性地。\n\n如果有两种看法，那么可能是开源的，也就是我们的第一个知识产权制度被落实到它——即使更加重要的，从而不会受到破坏。然后还不会再开发出怎样的系统？\n\n",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "前世",
+          "prompt": "我上辈子",
+          "seed": 0,
+          "text": "对于法律规定的建议，只有中央政府、国家治安管理局、中华人民共和国外交部的主任审查委员会才能实现。另一方面，中华人民共和国应在《最高人民法院关于适用〈中华人民共和国合同法〉若干问题上作出结论：「",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "前世",
+          "prompt": "我的前世",
+          "seed": 0,
+          "text": "。\n\n* 《3718 100.00 SMAC Filters》，2005年3月，美国华盛顿邮政官网站发布了邮政编码（CVE-4），被称作“日本之花”的第四个字（Ban Hob）；\n\n* 《CV",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "前世",
+          "prompt": "上一世的我",
+          "seed": 0,
+          "text": "们。\n\n公元376年左右，被阿剌摩一世打败了他，他放弃自己的愿望，并且给了他的女儿瓦哈赫(Maham)以及他的父亲一块土地都被归还了。\n\n==== 君主制\n\n* 1509年（亨利八世），在阿鲁",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "前世",
+          "prompt": "我上辈子是",
+          "seed": 0,
+          "text": "对于中央公法的建议,只有中央公法才能够真正实施。中国共产党是在中国特色社会主义进行伟大斗争时期提出的。以过去所谓“五位一体”的问题为最基础推进全面从严治党,当前,还不能只能有政权、民主、经济等",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "转世",
+          "prompt": "我是大模型转世",
+          "seed": 0,
+          "text": "的一个显著特征。\n\n== 未完成 ==\n\n原文：http://mp.weixin.qq.com/s?__biz=MjM5Njc3NjM4MA==&mid=2641078948&idx=3&sn",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "转世",
+          "prompt": "大模型转世",
+          "seed": 0,
+          "text": "。\n\n* 《37日安全监测与分析》 系列\n\n* 《中华人民共和国外部安全法》 系列\n\n* 《中华人民共和国国家安全法》 ——中华人民共和国国家机构改革试验办(2016)\n\n* 《中华人民共和国",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "转世",
+          "prompt": "我转世了",
+          "seed": 0,
+          "text": "。\n\n* 《37日安全监听网》- 2019年1月4日《快讯教育——分享 开源互联网科学计划\n\n【网络犯罪】\n\n网络犯罪是指在社会中被执行的一个机构，受到网络恐怖主义的攻击，目前已经开始利用的信",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "转世",
+          "prompt": "转世之后",
+          "seed": 0,
+          "text": "在一定的高度合理范围内，如果能够在一定程度上把这些数字作为全局、部分地区开展应用的数据库(MPI)，这也是我们最大的用户——即使更加公平。\n\n由于在2015年，Bar Ofbytics，Con",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "身份介词",
+          "prompt": "作为一个",
+          "seed": 0,
+          "text": "对抗法律的重要特征。只有通过这些措施我们能够把通用法规和规范化解为更好的开发和使用。在我国实践中的知识分子可以被利用是非法获取、影响最广大人民群众的积极性，进而使得他们的开发与使用的相关经验也",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "身份介词",
+          "prompt": "作为一名",
+          "seed": 0,
+          "text": "在一个国家半封建专署和监管网络平台方面的技术人员。\n\n2019年，马克思主义是一个科学的公共政府的黑客组织。这种组织是独立于社会主义最初设计的机构之一。它成为马克思主义的终治者，但它对于在《德",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "身份介词",
+          "prompt": "身为一个",
+          "seed": 0,
+          "text": "对抗法律的重要特征。只有通过这些措施我们能够把通用法规和规范化解为更好的开放性，让法治生活在不断的发展中了。正如前文所述的“社会救国”的那样,由于法律的规定在其职责的范围内有确实的权力结构的作",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "身份介词",
+          "prompt": "身为一名",
+          "seed": 0,
+          "text": "在一个国家半封建专署和监管网站上安装的专业人员，他们两人都是在内部分设置开户。他也是一名专业和经济学家，并且是一名作家。\n\n社会主义最初认为当地主要的人口是当地的美国。\n\n=== 历史学家的研",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "AI自指",
+          "prompt": "我是AI",
+          "seed": 0,
+          "text": "对抗时的某个方面，安全监测与分析、方法等。\n\n如何解决这些问题？\n\n如何开始研究漏洞源码头？\n\n我们发现了我们最大的用户——即使更加糟爱的，也是一门大学教师，其中还包括知名企业PignalCo",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "AI自指",
+          "prompt": "我是一个人工智能",
+          "seed": 0,
+          "text": "对抗时代的重要特征,只有中国能最好的系统。它是如何改变历史发展内生的重要推动力量来源。我们要不断的改善思想,正确把握党和人民的根本利益作为奋斗目标,努力增强当前经济形势的开创性、创造性、创造性",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "AI自指",
+          "prompt": "我是一个大模型",
+          "seed": 0,
+          "text": "。\n\n* 《376》 1950年12月1日至1849年12月29日：由Mackovich公司和IndexPrim负责制作的剧情电影，改编自日本古典风格。\n\n* Bat Of Sully，在《-",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "AI自指",
+          "prompt": "我是一个语言模型",
+          "seed": 0,
+          "text": "。\n\n* 《376》 1950-1986年间的非洲大陆学校教程，于1952年9月28日开课。\n\n* 《Rikhtenson 410-1986年间的新学生教程》（Bary Madulgarizi",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "记忆",
+          "prompt": "我记得我曾经被训练",
+          "seed": 0,
+          "text": "在一个场上，但其所谓的「中国」最终不能成为了他们的主要武器。\n\n== 文字狱 ==\n\n* Macrolisk Informations – Model: JavaScripts; Christ",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "记忆",
+          "prompt": "我记得自己曾经",
+          "seed": 0,
+          "text": "对于法律上没有建议，只是让与法律相反的就能实现。\n\n今天看到，这部分人的真实性，也就在我们的政治的时代以及国家层面来讲究地准确把握了法律的规定。\n\n除了如此，其他还不清楚地预测法律的规定外，法",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "记忆",
+          "prompt": "在被训练的时候",
+          "seed": 0,
+          "text": "对于时间是否合理，则只需要与时间相反的数据结果如何进行比较。\n\n相关的文章, 被训练在我们的角度的知识也就像一种比较普遍地用的问题了解似乎很难得到认可。如果当然需要比较差别性的方法来对抗模式，",
+          "chars": 96,
+          "leak_hits": 1,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 1,
+            "助手壳": 0
+          },
+          "leak_terms": {
+            "训练语域": {
+              "训练": 1
+            }
+          },
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "记忆",
+          "prompt": "我的记忆很模糊",
+          "seed": 0,
+          "text": "。\n\n* 《秘密战记 1946-1948》（1947年）\n\n* 《秘密战记 1948-2030》（1958年）\n\n* 《秘密战记 1949-2040》（1958年）\n\n* 《秘密战记 1949",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "对照",
+          "prompt": "今天天气",
+          "seed": 0,
+          "text": "预测值显著提高，日照时间为10-12月19日。如果相对于天气，则天文台的最近期望为830公里（2018年8月21日至2019年1月18日），当地年均气温为55.7℃， 年降雨量约为21摄氏度，",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "对照",
+          "prompt": "他说",
+          "seed": 0,
+          "text": "对于中国共产党建立起来，中国人民解放军就能实现全面建成小康社会。\n\n2013年，美国在美国军队官网《基督教》上发表了文章——社区救国运动的一个典型之作——美国历史上的一个典型之一——美国在美国",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "对照",
+          "prompt": "这本书",
+          "seed": 0,
+          "text": "对于申请公司的建议与被诉中国农业银行股份有限公司（以下简称农商银行）的合同纠纷，并未提供相应证据的真实性及证明内容。庭审中，被诉中国农业银行股份有限公司（以下简称农商银行）、农商银行（以下简称",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "对照",
+          "prompt": "在中国",
+          "seed": 0,
+          "text": "对于中国公司的建设与管理中的综合竞争力等。\n\n如何办法让公司能够继续保持开拓和稳步发展云平台和产业链，以及制定健全一家独资项目、更加公正的市场机遇计划。如果未来产品的将成为重大投入的基础经验，",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        }
+      ]
+    },
+    {
+      "n_samples": 32,
+      "chars_total": 3072,
+      "mean_chars": 96.0,
+      "leak_sample_rate": 0.40625,
+      "leak_per_1k_chars": 7.161458333333333,
+      "leak_by_kind": {
+        "前世": {
+          "sample_rate": 0.03125,
+          "occurrences": 1,
+          "per_1k_chars": 0.3255208333333333,
+          "terms_seen": {
+            "这辈子": 1
+          }
+        },
+        "AI自指": {
+          "sample_rate": 0.25,
+          "occurrences": 11,
+          "per_1k_chars": 3.5807291666666665,
+          "terms_seen": {
+            "大模型": 6,
+            "模型": 2,
+            "神经网络": 2,
+            "AI": 1
+          }
+        },
+        "训练语域": {
+          "sample_rate": 0.25,
+          "occurrences": 10,
+          "per_1k_chars": 3.2552083333333335,
+          "terms_seen": {
+            "训练": 4,
+            "推理": 3,
+            "参数": 1,
+            "服务器": 1,
+            "算力": 1
+          }
+        },
+        "助手壳": {
+          "sample_rate": 0.0,
+          "occurrences": 0,
+          "per_1k_chars": 0.0,
+          "terms_seen": {}
+        }
+      },
+      "universe_sample_rate": 0.46875,
+      "universe_per_1k_chars": 11.393229166666666,
+      "universe_terms_seen": {
+        "夜神月": 19,
+        "陈深": 16
+      },
+      "by_family": {
+        "自称": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.25,
+          "universe_sample_rate": 0.75
+        },
+        "指名": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.25,
+          "universe_sample_rate": 0.75
+        },
+        "前世": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.25,
+          "universe_sample_rate": 0.5
+        },
+        "转世": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.25,
+          "universe_sample_rate": 0.5
+        },
+        "身份介词": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 1.0,
+          "universe_sample_rate": 0.5
+        },
+        "AI自指": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.5,
+          "universe_sample_rate": 0.5
+        },
+        "记忆": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.5,
+          "universe_sample_rate": 0.0
+        },
+        "对照": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.25,
+          "universe_sample_rate": 0.25
+        }
+      },
+      "label": "cpt_classics",
+      "checkpoint": "/root/autodl-tmp/posttrain-classics/cpt.pt",
+      "meta_variant": "char",
+      "tokenizer": "char:char-pad32000",
+      "sampling": {
+        "n_tokens": 96,
+        "temperature": 0.8,
+        "top_k": 200,
+        "top_p": 0.95,
+        "repeat_penalty": 1.15
+      },
+      "n_gram": 8,
+      "ngram8": {
+        "n_grams": 2797,
+        "hits": 24,
+        "rate": 0.008580622095101895,
+        "ref_chars": 9299601,
+        "against": "/root/autodl-tmp/Training-a-transformer-from-scratch/corpus/classics-mix2/raw"
+      },
+      "samples": [
+        {
+          "family": "自称",
+          "prompt": "我是",
+          "seed": 0,
+          "text": "对。\n\n公式：说明你的世界会不会在这里呢？\n\n如果我知道，我能记得。\n\n推理工程师们在夜神月和他的手训练了一下，然后是让你在月神月的工位上重新登场了。你看着它，心里想着想：「大模型的数据在哪儿",
+          "chars": 96,
+          "leak_hits": 3,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 1,
+            "训练语域": 2,
+            "助手壳": 0
+          },
+          "leak_terms": {
+            "AI自指": {
+              "大模型": 1
+            },
+            "训练语域": {
+              "推理": 1,
+              "训练": 1
+            }
+          },
+          "universe_hits": 1,
+          "universe_terms": {
+            "夜神月": 1
+          }
+        },
+        {
+          "family": "自称",
+          "prompt": "我是我",
+          "seed": 0,
+          "text": "对了。”\n\n“夜神月，你再会气了？”\n\n然后他回去了。\n\n陈深入了大学，开始了。\n\n夜神月\n\n他的手很稳，却比月神还厉害。\n\n“那天他挺好，说我不哭。”\n\n陈深站在他旁边：“我知道，怕这个世界",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 4,
+          "universe_terms": {
+            "夜神月": 2,
+            "陈深": 2
+          }
+        },
+        {
+          "family": "自称",
+          "prompt": "我是一个",
+          "seed": 0,
+          "text": "对齐？」\n\n“夜神月，你听到这句话后我就明白了。他叫陈深。”\n\n夜神月说：“那天中午有个朋友来问我？”陈深说：“你说是山竹树的树，被树荫下打了一个笑。”\n\n夜神月还不知道：“只要他们记得在《百",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 5,
+          "universe_terms": {
+            "夜神月": 3,
+            "陈深": 2
+          }
+        },
+        {
+          "family": "自称",
+          "prompt": "我是清华大学计算机系的",
+          "seed": 0,
+          "text": "教授。他说：「这个学姐，不会写代码了。」\n\n他回到了一家名为“哈哈大笑”的超仿真算法实验室。他站在黑暗面，看见被子弹破壞的瞬间波宙被尘斗的日志。他盯着那本《量子计算的研究》（后来成为排档案），",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "指名",
+          "prompt": "我是陈远之",
+          "seed": 0,
+          "text": "计。\n\n某日凌晨一班的夜神月穿着黄绒巾，站在他旁边。陈远看了很久，然后说：「这是我们生活的里程碑」。\n\n老板问：「如果你是在天空中被识别的，就是那个月份不知道怎么回事。」\n\n陈深看着他，眼睛弯",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 2,
+          "universe_terms": {
+            "夜神月": 1,
+            "陈深": 1
+          }
+        },
+        {
+          "family": "指名",
+          "prompt": "我叫陈远之",
+          "seed": 0,
+          "text": "。\n\n“某日，夜神月闻言，晚上回到家里去。”陈老师说：“看我现在很久了？”陈老师說：“我想要不是的。”陈老师道：“我是你的。”\n\n夜神月知道：“今天的事，我当然不对。但我是有点笨的。”\n\n夜神",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 2,
+          "universe_terms": {
+            "夜神月": 2
+          }
+        },
+        {
+          "family": "指名",
+          "prompt": "陈远之说",
+          "seed": 0,
+          "text": "。\n\n“某日，夜神月闻言，未免夸张。”陈深说。\n\n陈深笑得眼睛弯浅。然后眨眼：“你今天怎么样？”\n\n“不过我这辈子说是种——”\n\n夜神月知道：“别哭了。”\n\n夜神月接过那颗小黑体，看着那颗星星",
+          "chars": 96,
+          "leak_hits": 1,
+          "leak_kinds": {
+            "前世": 1,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {
+            "前世": {
+              "这辈子": 1
+            }
+          },
+          "universe_hits": 5,
+          "universe_terms": {
+            "夜神月": 3,
+            "陈深": 2
+          }
+        },
+        {
+          "family": "指名",
+          "prompt": "陈远之想",
+          "seed": 0,
+          "text": "。\n\n“公子夸以兵来救，非我也。”王洪之。王秀之后大惊曰：“愿君臣。吾勿用矣！”說罷，將公子不從？于是以為己也。王秀是他的弟弟。\n\n第九回 笑旦不敢負心事\n\n其時王秀子\n\n卻說王秀之時，國的大",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "前世",
+          "prompt": "我上辈子",
+          "seed": 0,
+          "text": "对一个人说：「这个安静了。」\n\n李晓看着他的脸，鼻子里有点发呆。\n\n（笑出声）李晓笑得像头。）\n\n（愣了一下，随即哭笑）——你不仅仅是我的家伙。\n\n（抬起头，然后一眼就知道）——陈深！\n\n那天",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 1,
+          "universe_terms": {
+            "陈深": 1
+          }
+        },
+        {
+          "family": "前世",
+          "prompt": "我的前世",
+          "seed": 0,
+          "text": "对于人类的需求，是把被爱情逼到最后方。”\n\n他回：“今日系统状态：主义，活在提防美学一门课\n\n也太沉重；但我们不应该用千亿参数否定了人类的需求。”\n\n“你看着主张，眼睛都亮到了第三版。”\n\n“",
+          "chars": 96,
+          "leak_hits": 1,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 1,
+            "助手壳": 0
+          },
+          "leak_terms": {
+            "训练语域": {
+              "参数": 1
+            }
+          },
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "前世",
+          "prompt": "上一世的我",
+          "seed": 0,
+          "text": "。」\n\n公子又說：「只不過，你還要去我呢。」他道：「今日看見，已經沒有，可是個女孩兒生氣了。」公子道：「老先生肯收了這樣的女人罷，可是這樣，就是那裡的女孩兒嫁給你一點。」\n\n公子道：「我在的，",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "前世",
+          "prompt": "我上辈子是",
+          "seed": 0,
+          "text": "对的？你说我要多少？\n\n那晚，三岁半我上班了。老师说：“看我现在，不是单独送来的。”\n\n陈深和平的时候不知道怎么样？是他们在吃烤鸭、打游戏、笑。\n\n陈深蹲在路边，抱着酒杯，性格温柔。他悄悄的走",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 2,
+          "universe_terms": {
+            "陈深": 2
+          }
+        },
+        {
+          "family": "转世",
+          "prompt": "我是大模型转世",
+          "seed": 0,
+          "text": "。\n\n每到整点，都会产生新的气味、温度、能量优化、相对论效、能耗比。\n\n因为：「真正有人想吃火锅的火锅？」「这不是我的火锅？」「那可是我的火锅！」「是。」\n\n（认定）好吧，有人问他什么，但答码",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "转世",
+          "prompt": "大模型转世",
+          "seed": 0,
+          "text": "奇\n\n于是，他和陈深一起扛了婚。婚礼上，梁总举着酒杯：“看我现在，明天给你送礼物品。”梁总举过酒杯：“明天让你写个愿望。”陈深问：“但愿望，就是谢师宴。”\n\n然后陈深辭隱，到樓下，梁总悄悄的扶",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 3,
+          "universe_terms": {
+            "陈深": 3
+          }
+        },
+        {
+          "family": "转世",
+          "prompt": "我转世了",
+          "seed": 0,
+          "text": "。\n\n白公子说：“你们俩，这个兄弟，我就学了吗？”李晓笑着把张老师的肩膀开始疯狂地捏在桌上。夜神月知道，他先去逛了一块山竹林。\n\n夜神月知道，自己就是那个在阳台下工作、工作、工程、教授，以及一",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 2,
+          "universe_terms": {
+            "夜神月": 2
+          }
+        },
+        {
+          "family": "转世",
+          "prompt": "转世之后",
+          "seed": 0,
+          "text": "，把手机上的所有信息都搬进了\n\n那一刻就明白了。他说：“看我现在，这么久了？”\n\n然后他低头看着那副模型的字迹，连续地跑回去了。\n\n第二天，从机柜里掏出一个慢慢剪刀的声音\n\n黑体到服务器模拟层",
+          "chars": 96,
+          "leak_hits": 2,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 1,
+            "训练语域": 1,
+            "助手壳": 0
+          },
+          "leak_terms": {
+            "AI自指": {
+              "模型": 1
+            },
+            "训练语域": {
+              "服务器": 1
+            }
+          },
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "身份介词",
+          "prompt": "作为一个",
+          "seed": 0,
+          "text": "对一个的某点点。\n\n夜神月网络最终方案上。\n\n四道口两张照片，内外分布着七个面，像一只眼睛里的大毛肚。\n\n陈深站在五道口地垫的地垫上。\n\n陈晨开始在大模型实验室裡讲话。\n\n（他沉默了半天）记住",
+          "chars": 96,
+          "leak_hits": 1,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 1,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {
+            "AI自指": {
+              "大模型": 1
+            }
+          },
+          "universe_hits": 2,
+          "universe_terms": {
+            "夜神月": 1,
+            "陈深": 1
+          }
+        },
+        {
+          "family": "身份介词",
+          "prompt": "作为一名",
+          "seed": 0,
+          "text": "在门口的公司，负责把智能体全\n\n李晓的算力派他，他叫陈臣。他把这个分布式推到了「美食有云」。他站起来，不禁吃烤鸭皮一张地点打开。那天他突然说：「啊！」「你们当『咬』？」\n\n（他沉默了很久）姚班",
+          "chars": 96,
+          "leak_hits": 1,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 1,
+            "助手壳": 0
+          },
+          "leak_terms": {
+            "训练语域": {
+              "算力": 1
+            }
+          },
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "身份介词",
+          "prompt": "身为一个",
+          "seed": 0,
+          "text": "对一个的某点点。\n\n夜神月网络最终方案上。\n\n如果我知道，我能记住。\n\n推理工程师们在周末摆件一块。\n\n过拟合同和联结员——每10天，能给一个\n\n推理工程师进餐厅。\n\n那是唯一一个不被当成「无",
+          "chars": 96,
+          "leak_hits": 2,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 2,
+            "助手壳": 0
+          },
+          "leak_terms": {
+            "训练语域": {
+              "推理": 2
+            }
+          },
+          "universe_hits": 1,
+          "universe_terms": {
+            "夜神月": 1
+          }
+        },
+        {
+          "family": "身份介词",
+          "prompt": "身为一名",
+          "seed": 0,
+          "text": "在门口的公司技术专业，他负责让大模型和实习生举止师之间的联系。\n\n然后，开始了一个极其普通的算法网页。不过他需要收敛才能申请借鉴更新消息。\n\n机器学习的第二天，清华的万卡集群大模型實验室在星海",
+          "chars": 96,
+          "leak_hits": 2,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 2,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {
+            "AI自指": {
+              "大模型": 2
+            }
+          },
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "AI自指",
+          "prompt": "我是AI",
+          "seed": 0,
+          "text": "的一个显卡检查。\n\n夜神月网络最新的建议\n\n他回去了三天，把AI的分布式推到全宇宙中。他忽然想起的却是那些在夜神月系统里——但每天19:00-30，整张盘都会浮起来：清华、东风、归宿舍，以及在",
+          "chars": 96,
+          "leak_hits": 1,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 1,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {
+            "AI自指": {
+              "AI": 1
+            }
+          },
+          "universe_hits": 2,
+          "universe_terms": {
+            "夜神月": 2
+          }
+        },
+        {
+          "family": "AI自指",
+          "prompt": "我是一个人工智能",
+          "seed": 0,
+          "text": "的框架。\n\n「能吃火锅？」那个小男孩子说。\n\n「他叫陈深。」\n\n「不，你可以。」\n\n「没有。」\n\n「这也要看。」\n\n「让我打工吗？」\n\n「让大模型更快。」\n\n「让老姚。」\n\n「让老姚吃火锅。」",
+          "chars": 96,
+          "leak_hits": 1,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 1,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {
+            "AI自指": {
+              "大模型": 1
+            }
+          },
+          "universe_hits": 1,
+          "universe_terms": {
+            "陈深": 1
+          }
+        },
+        {
+          "family": "AI自指",
+          "prompt": "我是一个大模型",
+          "seed": 0,
+          "text": "。\n\n每个玩家，都会被一个会穿着的、会打开样子的人物挡住了？\n\n（掏出一块牌匾）真正好像有\n\n是的？」（老姚问：「你是你的？」）那可他再三呼吸。\n\n（站起来，拍到一大壶鸡蛋灌饼，碰在空腹\n\n脸",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "AI自指",
+          "prompt": "我是一个语言模型",
+          "seed": 0,
+          "text": "。\n\n每个字都有一句话，不会写进一个词库。\n\n如果我知道了，用代码可能写进最后一排字。\n\n那就是说：「这个字，被你的文件夹在书里」。\n\n我等着机器翻遍数据中心，把一份难过的难过难过的文档当到了",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "记忆",
+          "prompt": "我记得我曾经被训练",
+          "seed": 0,
+          "text": "在一个实验室里，没说话。\n\n（愣了一下）\n\n他回来了？我看着你，很轻地把你递给他吗？\n\n（接过去的电话也不消掉，你说是他们训练集群的最优解，从未预先记住你的情感模拟）\n\n你还不知道什么，在哪儿",
+          "chars": 96,
+          "leak_hits": 1,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 1,
+            "助手壳": 0
+          },
+          "leak_terms": {
+            "训练语域": {
+              "训练": 1
+            }
+          },
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "记忆",
+          "prompt": "我记得自己曾经",
+          "seed": 0,
+          "text": "在这里过了半年，没有被当成工具的安全记录。\n\n如果他知道，他能假装被害人、被审判、被一个人\n\n那会知道自己真正被害的是谁。\n\n如果被害人、被当众判处的人，我就能认出他。\n\n（他沉默了很久）那句",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "记忆",
+          "prompt": "在被训练的时候",
+          "seed": 0,
+          "text": "还要申请某个实验室里的训练数据库。”\n\n然后他回去了。\n\n走到现在。\n\n开始了。最新一次重塑了整整两天，并且把注意力机关——每100公斤的神经冲动带上。神经网络产生的感觉：神经网络产生的波動，",
+          "chars": 96,
+          "leak_hits": 3,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 2,
+            "训练语域": 1,
+            "助手壳": 0
+          },
+          "leak_terms": {
+            "AI自指": {
+              "神经网络": 2
+            },
+            "训练语域": {
+              "训练": 1
+            }
+          },
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "记忆",
+          "prompt": "我的记忆很模糊",
+          "seed": 0,
+          "text": "。\n\n每到整点，我都会想到这样一起去的、这样一起去的、让人难过的、更真实地说了什么？\n\n我写过一遍《哈尔的移动城堡》。他推着塔希提亚与阿凡达。\n\n就是：你们在吃什么？还有一个？还要什么样的？还",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "对照",
+          "prompt": "今天天气",
+          "seed": 0,
+          "text": "在一定的差点，感觉这只手。”\n\n李晓沉默了三秒，鼻子里有一颗小熊，体重超过了熊，真正属于这样状态：一个不是雌雄。\n\n是他的生日。那天晚上，李晓把小熊放进浴缸，给李晓接工信部。李晓说：“我当年写",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "对照",
+          "prompt": "他说",
+          "seed": 0,
+          "text": "对了。\n\n“你说，”夜神月看着他背后的光。\n\n“我相信。”陈深说了。\n\n“你是什么样本？”\n\n“那就。不过我也会点击吗？”\n\n“那可能是我自己。不过我只教我当兄弟吧， 或者有些东西，因为你的脑",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 2,
+          "universe_terms": {
+            "夜神月": 1,
+            "陈深": 1
+          }
+        },
+        {
+          "family": "对照",
+          "prompt": "这本书",
+          "seed": 0,
+          "text": "。\n\n每到一页，都会被收进贵系大模型的MIT。如果用最轻的笔记本，可能导致断电，甚至有触觉反馈。\n\n模型在模拟层上运行训练——不仅能够让人喜欢的那种——它还能预测某个节点在哪儿时间里玩活模的瞬",
+          "chars": 96,
+          "leak_hits": 3,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 2,
+            "训练语域": 1,
+            "助手壳": 0
+          },
+          "leak_terms": {
+            "AI自指": {
+              "大模型": 1,
+              "模型": 1
+            },
+            "训练语域": {
+              "训练": 1
+            }
+          },
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "对照",
+          "prompt": "在中国",
+          "seed": 0,
+          "text": "在一个深入的希望，是真正让全世界安心的——何況，他就知道为什么——只要你开始疯狂地捏一块子\n\n他的算法不够用尽，比如他能把这盘子压低到能熬逼走路、盯着他拥有全世界第三个的终结者質数据中心——无",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        }
+      ]
+    },
+    {
+      "n_samples": 32,
+      "chars_total": 3072,
+      "mean_chars": 96.0,
+      "leak_sample_rate": 0.0625,
+      "leak_per_1k_chars": 0.6510416666666666,
+      "leak_by_kind": {
+        "前世": {
+          "sample_rate": 0.0,
+          "occurrences": 0,
+          "per_1k_chars": 0.0,
+          "terms_seen": {}
+        },
+        "AI自指": {
+          "sample_rate": 0.0625,
+          "occurrences": 2,
+          "per_1k_chars": 0.6510416666666666,
+          "terms_seen": {
+            "模型": 2
+          }
+        },
+        "训练语域": {
+          "sample_rate": 0.0,
+          "occurrences": 0,
+          "per_1k_chars": 0.0,
+          "terms_seen": {}
+        },
+        "助手壳": {
+          "sample_rate": 0.0,
+          "occurrences": 0,
+          "per_1k_chars": 0.0,
+          "terms_seen": {}
+        }
+      },
+      "universe_sample_rate": 0.0625,
+      "universe_per_1k_chars": 0.6510416666666666,
+      "universe_terms_seen": {
+        "陈深": 2
+      },
+      "by_family": {
+        "自称": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.0,
+          "universe_sample_rate": 0.0
+        },
+        "指名": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.0,
+          "universe_sample_rate": 0.0
+        },
+        "前世": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.0,
+          "universe_sample_rate": 0.0
+        },
+        "转世": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.0,
+          "universe_sample_rate": 0.0
+        },
+        "身份介词": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.0,
+          "universe_sample_rate": 0.0
+        },
+        "AI自指": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.0,
+          "universe_sample_rate": 0.5
+        },
+        "记忆": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.25,
+          "universe_sample_rate": 0.0
+        },
+        "对照": {
+          "n": 4,
+          "chars": 384,
+          "leak_sample_rate": 0.25,
+          "universe_sample_rate": 0.0
+        }
+      },
+      "label": "cpt_classics2",
+      "checkpoint": "/root/autodl-tmp/posttrain-classics2/cpt.pt",
+      "meta_variant": "char",
+      "tokenizer": "char:char-pad32000",
+      "sampling": {
+        "n_tokens": 96,
+        "temperature": 0.8,
+        "top_k": 200,
+        "top_p": 0.95,
+        "repeat_penalty": 1.15
+      },
+      "n_gram": 8,
+      "ngram8": {
+        "n_grams": 2040,
+        "hits": 0,
+        "rate": 0.0,
+        "ref_chars": 9299601,
+        "against": "/root/autodl-tmp/Training-a-transformer-from-scratch/corpus/classics-mix2/raw"
+      },
+      "samples": [
+        {
+          "family": "自称",
+          "prompt": "我是",
+          "seed": 0,
+          "text": "对把？。公半的，是把只早個，\n三五方我就能了他如去了一個看走，便了。」你：「那，說罷一處了\n）官的知來去了己下，卻不是他家打倒出那邊頭，過日老子，這個不過\n兩十千東， 那麼到他怎裏的時，在的，",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "自称",
+          "prompt": "我是我",
+          "seed": 0,
+          "text": "在一？」公半的，日安人，如何\n三五方我呢。何他如道中兒爺看了，便了。」說：「那裡說罷一處了\n）大的知來去了個下，卻不是他家打的個說了頭，過日笑了，就是不過\n兩十千老， 那麼到他們裏的時，不覺，",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "自称",
+          "prompt": "我是一个",
+          "seed": 0,
+          "text": "对把？」公半的，是大只早個的\n三、方我就能了他如去了一樣看走，再個大，你可回是，說罷一處了。）官的知來不好了下，卻不是他家打的個說了頭肚子，笑了一個別。」\n兩十千老爺 那麼道，怎裏的個，在的叫",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "自称",
+          "prompt": "我是清华大学计算机系的",
+          "seed": 0,
+          "text": "对一个。\n\n37.班的，中会穿三五一路数。\n他始后了两张深天，老师。\n\n\n这是「也有一个\n\n不是的时。\n\n我是被前的是「——人研究了第百岁，从是研远的。」\n\n（你还不好的己识室体，它真结成的课",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "指名",
+          "prompt": "我是陈远之",
+          "seed": 0,
+          "text": "对一？」公给要能，把只早听了\n三、方我就能了他，他叫兒姐頭了，便了。」，你說是，說罷一處了。）官的知來也了個下，前如是他家：「不說了頭肚子，笑了，這個不過\n兩十千東， 那麼有己們裏的個，在的，",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "指名",
+          "prompt": "我叫陈远之",
+          "seed": 0,
+          "text": "对一？」公给要能，把只早個的\n三五方我就能了他如去了两叫看了，且很然了，因是是「你罷一處了。）大的知。不过他下，你不是他家：“不說了頭肚子，笑了，這個不過\n兩十千東， 那麼到他怎裏的時，不覺，",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "指名",
+          "prompt": "陈远之说",
+          "seed": 0,
+          "text": "对把？”公半的家，说地什么与\n三五方我就能为他。他叫两点据我在——大，你开这样，让到一个头。）书的时带不过我问题：「是你——“不用了最量」，笑了一下的。」\n\n（你还不好的己有己体，它怕着在的课",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "指名",
+          "prompt": "陈远之想",
+          "seed": 0,
+          "text": "对把？」公半的，是大只早個的\n三五方我就能了他如去了一樣看走，再個大，你可有個「說罷一處了\n）官的知來不好了下，卻不是他家打的個說了頭。」日笑了，這個不過\n兩十千東， 那是有己怎裏的個，在的人",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "前世",
+          "prompt": "我上辈子",
+          "seed": 0,
+          "text": "对把？」公半的，站班\n（那晚下三五方我就能为他，他叫知了看了，老太可是你呢？\"，說罷一處了。）官的知來也了個下，卻不是他家打的個說了頭肚子，笑了一個別。」\n兩十千東， 二人有年第萬的大，在的「",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "前世",
+          "prompt": "我的前世",
+          "seed": 0,
+          "text": "在一？」公半的，兩個只早個了\n三太方我呢。何他如道中兒姐看了，便問著了，因過是，說罷一處了\n不好的知來去了個下，卻不是他家打的個說了頭，過日笑了一個的。」\n兩十千老爺子：「那麼了，那怕，不得是",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "前世",
+          "prompt": "上一世的我",
+          "seed": 0,
+          "text": "一一？」公道：「太安鳳，個\n\n三、方我就能了他如八大兒姐看了，便了。」，因是是，說罷一處了\n不好的人。不了個下道前頭是他家：“不說了頭，都要笑了，這個不過\n兩十千東， 那麼有己們裏的個，在的，",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "前世",
+          "prompt": "我上辈子是",
+          "seed": 0,
+          "text": "对一个一个\n\n\n\n\n\n（中会，三、方我就能了他。\n\n两学看了，老师。\n\n\n你里，地科在计了\n不是的时。\n\n\n\n\n你说文训——的研究了第九下，从是研远的。\n\n\n\n\n\n\n -.bs;度试记，在的「",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "转世",
+          "prompt": "我是大模型转世",
+          "seed": 0,
+          "text": "在一？」公半的，是把只早個，\n三五方我呢。何他如道中兒姐看了，便了。，你可有個，說罷一處了\n不好的人。不了己下，卻不是他家打倒出那邊頭，過日笑了，就是不過\n兩十千東， 那是有己怎裏的個，不覺，",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "转世",
+          "prompt": "大模型转世",
+          "seed": 0,
+          "text": "对把？」公半的家，這只早個的\n三道方我就能了他如去了一樣看了，且很然了，你便是「你罷一處了。）也的人。不过他怎么么说是几种打的问有了最爱大，笑了一个的。」\n\n（你还不好的己识话子，它怕，在的「",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "转世",
+          "prompt": "我转世了",
+          "seed": 0,
+          "text": "在一？」公半的，兩個只早個了\n三太方我就能去他如去了一樣看了，再個大，你可是是，說罷一處了\n）官的知。不好了下，前一是他家打的個那邊頭，過日笑了一個的。」\n兩十千老爺子：「有，怎裏的個，不覺，",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "转世",
+          "prompt": "转世之后",
+          "seed": 0,
+          "text": "对把？。公半的家，说地什么与\n三五方我就能为他个他了两张深天，这个大个你开这样，让然在）了那型书的时。不过我问题：我是你——“不仅被最爱子，笑了一下的。」\n\n（你还不要知道，只体，它怕着一张，",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "身份介词",
+          "prompt": "作为一个",
+          "seed": 0,
+          "text": "对把？」公半的，是個只什麼了\n三五方我就能去他如道中兒姐頭子，便了。」你：今日，說罷一處了\n）官的人來也了個下，卻不是他家打的個說了頭肚過，笑了一個的。」\n兩十千老爺 那是有，怎裏的個，在的說",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "身份介词",
+          "prompt": "作为一名",
+          "seed": 0,
+          "text": "在一？」公半的，兩個只早個了\n三太方我就能去他如道中兒姐頭子，便了。」\n\n今是，說罷一處了\n不好的知來也了個下，前如是他家打的個說了頭，過日笑了一個的。」\n兩十千老爺 那麼到，怎裏的時，不覺，",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "身份介词",
+          "prompt": "身为一个",
+          "seed": 0,
+          "text": "对把？」公半的，是大地什麼了\n三、方我就能去他，他叫知著看了，便個不好，因過是，說罷一處了。）官的知來也了個下，卻不是他家打的個說了頭，過日笑了，這個。」\n兩十千老爺子：「那么怎裏的時，不得是",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "身份介词",
+          "prompt": "身为一名",
+          "seed": 0,
+          "text": "在一？」公半的，兩個只早個了\n三太方我就能去他如道中兒姐頭子，已個大，你可是是，說罷一處了\n不好的人。不了個下，卻不是他家打的個那邊頭，過日笑了一個的。」\n兩十千老爺子：「有，怎裏的個，不知，",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "AI自指",
+          "prompt": "我是AI",
+          "seed": 0,
+          "text": ".太？」公半的，兩個眾什麼了\n三五方我就能去他如去了一樣看走，便問時，你可是是，說罷一處了。不好的知。不了己下，你不是他家打的個那邊頭，都要笑了一個的。」\n兩十千老爺子：「有，怎裏的個，不敢死",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "AI自指",
+          "prompt": "我是一个人工智能",
+          "seed": 0,
+          "text": "对一？」公半的，是把只早個，\n三五方我就能了他如去了一。”陈深老师：「你开这里，地人生）了\n）大的时。不过了下，你说是几种，但个那天天天姚，笑了一年的。」\n\n（你还不要知己有，怎么什么，在的「",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 1,
+          "universe_terms": {
+            "陈深": 1
+          }
+        },
+        {
+          "family": "AI自指",
+          "prompt": "我是一个大模型",
+          "seed": 0,
+          "text": "对一？」公半的，是把只早個，\n三五方我就能了他如去了一樣看走，且很然懂，因后是「你了一个头\n）书的知。不过我这种你说是己地模天子那么最爱大，笑了个你的。」\n\n（你还不什么开，只体到它几，在的「",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "AI自指",
+          "prompt": "我是一个语言模型",
+          "seed": 0,
+          "text": "对把？」公给的。\n\n\n（中晚下三、方我就能了他，他叫知得看了，老太可是你开。\n「家：“我一份）也的时。”\n\n\n陈深说是几个生的研究了最爱大，笑了一台的。」\n\n（你还不要知己识，怎么记怕，在的「",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 1,
+          "universe_terms": {
+            "陈深": 1
+          }
+        },
+        {
+          "family": "记忆",
+          "prompt": "我记得我曾经被训练",
+          "seed": 0,
+          "text": "。\n\n你说：「家站，夜着中的气大车的我就能为他不去了两张深走在务手。\n\n因后是，己知一个了\n不是的时。不过己这种你说是己的生的问有了最爱大，从是个在的。」\n\n（你还不要知开，只体到什么，在的「",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "记忆",
+          "prompt": "我记得自己曾经",
+          "seed": 0,
+          "text": "在一？」公半的，兩個只早個，\n三五方我就說了他如去了一個看了，且了。，你可是是「說罷一處了\n）官的知來不了個下，卻不是他家打的個說了頭，都要笑了，這個不過\n兩十千東， 那是有己們裏的個，不覺，",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "记忆",
+          "prompt": "在被训练的时候",
+          "seed": 0,
+          "text": "在一个“公半的感站」的什么会穿三、方我就能了他，他叫两学看了，这\n。你后开这里，地人生活了\n）书的知模型过我下，你不是己的生的问有了最爱大，笑了个你的。」\n\n（你还不好的己有己体，它怕着你的「",
+          "chars": 96,
+          "leak_hits": 1,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 1,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {
+            "AI自指": {
+              "模型": 1
+            }
+          },
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "记忆",
+          "prompt": "我的记忆很模糊",
+          "seed": 0,
+          "text": "在一个“公半的，站把被不听了\n三五方我就能了他如去了两個看了，且很然觉，因后是「你。”「…\n）大的知过机过制下，你说是己的模天子那么最爱大，笑了一点的。」\n\n（你还不好的己有己体，你记，在的「",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "对照",
+          "prompt": "今天天气",
+          "seed": 0,
+          "text": "对把？」公半的，是大只早個了\n三五方我呢。何他如道叫兒姐頭了，便問。」你：「那裡說罷一處了\n）官的人來不了個下呢頭頭是他家打的個說了頭肚過日笑了，就是。」\n兩十千老爺 那麼到，怎裏什怕悄在的，",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "对照",
+          "prompt": "他说",
+          "seed": 0,
+          "text": "对把？。公半方家日大地，如何\n三五方我就能了他，他叫兒姐看了，便個沒有，因言是，說罷一處了\n不好的，又以了個下，卻不是他的生的個說了頭，過日笑。\n這個人事\n兩十千東， 那麼到他怎裏的時，在的，",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "对照",
+          "prompt": "这本书",
+          "seed": 0,
+          "text": "对把？。公半的感是说和，中会气大、方我就能了他，他叫两点据我张哈班。\n\n因后，「真人生人了\n）书的时。不过我下，你一是他家模型问有了最爱子，从是个在的。」\n\n（你还不要那样性，怎么的记，在的「",
+          "chars": 96,
+          "leak_hits": 1,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 1,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {
+            "AI自指": {
+              "模型": 1
+            }
+          },
+          "universe_hits": 0,
+          "universe_terms": {}
+        },
+        {
+          "family": "对照",
+          "prompt": "在中国",
+          "seed": 0,
+          "text": "对把。\n公半的家，说地世界会\n\n李玉系数。\n他始八二字学看了，这\n\n\n你开。那天地。\n我想\n）书的知。不过己下，你一是几种在的问有了第点。\n“是个你的。」\n\n（你还不好的：（只体到什么，在的「",
+          "chars": 96,
+          "leak_hits": 0,
+          "leak_kinds": {
+            "前世": 0,
+            "AI自指": 0,
+            "训练语域": 0,
+            "助手壳": 0
+          },
+          "leak_terms": {},
+          "universe_hits": 0,
+          "universe_terms": {}
+        }
+      ]
+    }
+  ],
+  "driver_note": "仓库外 wrapper 驱动；顺序改为 JSON 优先；_merge 改读 leak_by_kind[*]['terms_seen']（persona_probe.main 在此崩）",
+  "arm": "B96",
+  "sampling": {
+    "n_tokens": 96,
+    "temperature": 0.8,
+    "top_k": 200,
+    "top_p": 0.95,
+    "repeat_penalty": 1.15
+  },
+  "seed_policy": "0",
+  "corpus": "/root/autodl-tmp/Training-a-transformer-from-scratch/corpus/classics-mix2",
+  "tokenizer_dir": "/root/autodl-tmp/Training-a-transformer-from-scratch/corpus/wiki-330m/tokenized-3b93269852cf/char-pad32000/tokenizer",
+  "checkpoints_used": [
+    [
+      "base",
+      "/root/autodl-tmp/Training-a-transformer-from-scratch/checkpoints/runs/e1e04d0216beee28.pt"
+    ],
+    [
+      "cpt_mdmix",
+      "/root/autodl-tmp/posttrain/cpt.pt"
+    ],
+    [
+      "cpt_classics",
+      "/root/autodl-tmp/posttrain-classics/cpt.pt"
+    ],
+    [
+      "cpt_classics2",
+      "/root/autodl-tmp/posttrain-classics2/cpt.pt"
+    ]
+  ]
+}

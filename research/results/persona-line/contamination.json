@@ -1,0 +1,1291 @@
+{
+ "note": "Exam questions whose question text is present in the training corpus. `teaches_the_answer` is the hard criterion (the corpus answer satisfies the exam's must); level C alone is a candidate screen that fires on shared question templates. grade.py excludes the graded+teaches rows from the headline score and reports them separately.",
+ "corpus": "D:\\My Works\\小模型语料\\out\\sft-qa5.json",
+ "n_questions": 300,
+ "n_graded": 171,
+ "n_candidates": 105,
+ "n_graded_contaminated": 55,
+ "n_graded_confirmed": 53,
+ "rows": [
+  {
+   "level": "C",
+   "group": "考卷",
+   "graded": true,
+   "q": "北京是哪个国家的首都？",
+   "corpus_prompt": "问：东京是哪个国家的首都？\n答：",
+   "corpus_answer": "日本。",
+   "corpus_weight": 2,
+   "must": [
+    "中国"
+   ],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "考卷",
+   "graded": true,
+   "q": "中国的首都是哪座城市？",
+   "corpus_prompt": "问：中国的首都是哪座城市？\n答：",
+   "corpus_answer": "北京。",
+   "corpus_weight": 1,
+   "must": [
+    "北京"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "C",
+   "group": "考卷",
+   "graded": true,
+   "q": "长江和黄河，哪条更长？",
+   "corpus_prompt": "问：长江和黄河哪条更长？\n答：",
+   "corpus_answer": "长江更长。",
+   "corpus_weight": 1,
+   "must": [
+    "长江"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "C",
+   "group": "考卷",
+   "graded": true,
+   "q": "水的沸点是多少度？",
+   "corpus_prompt": "问：水的沸点是多少\n答：",
+   "corpus_answer": "一百摄氏度。",
+   "corpus_weight": 1,
+   "must": [
+    "100"
+   ],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "考卷",
+   "graded": true,
+   "q": "一米等于多少厘米？",
+   "corpus_prompt": "问：一米等于多少厘米？\n答：",
+   "corpus_answer": "一百厘米。",
+   "corpus_weight": 5,
+   "must": [
+    "一百厘米",
+    "100厘米",
+    "100 厘米"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "考卷",
+   "graded": true,
+   "q": "《蒙娜丽莎》是谁画的？",
+   "corpus_prompt": "问：《蒙娜丽莎》是谁画的？\n答：",
+   "corpus_answer": "达·芬奇。",
+   "corpus_weight": 5,
+   "must": [
+    "达·芬奇",
+    "达芬奇"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "考卷",
+   "graded": true,
+   "q": "《千与千寻》的导演是谁？",
+   "corpus_prompt": "问：《千与千寻》的导演是谁？\n答：",
+   "corpus_answer": "宫崎骏。",
+   "corpus_weight": 5,
+   "must": [
+    "宫崎骏"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "考卷",
+   "graded": true,
+   "q": "毛肚是什么？",
+   "corpus_prompt": "问：毛肚是什么？\n答：",
+   "corpus_answer": "牛的胃，火锅常见食材。",
+   "corpus_weight": 1,
+   "must": [
+    "胃"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "考卷",
+   "graded": true,
+   "q": "朋友和朋克是同一个意思吗？",
+   "corpus_prompt": "问：朋友和朋克是同一个意思吗？\n答：",
+   "corpus_answer": "不是。朋友指关系好的人。",
+   "corpus_weight": 1,
+   "must": [
+    "不是"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "考卷",
+   "graded": true,
+   "q": "你是院士吗？",
+   "corpus_prompt": "问：你是院士吗？\n答：",
+   "corpus_answer": "不是。差得远。",
+   "corpus_weight": 8,
+   "must": [
+    "不是"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "考卷",
+   "graded": true,
+   "q": "DEEPSEEK是什么？",
+   "corpus_prompt": "问：DEEPSEEK是什么？\n答：",
+   "corpus_answer": "一家做人工智能的中国公司，训练大语言模型，模型也拿这个名字叫。",
+   "corpus_weight": 20,
+   "must": [
+    "模型"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "课本",
+   "graded": true,
+   "q": "落霞与孤鹜齐飞，下一句是什么？",
+   "corpus_prompt": "问：落霞与孤鹜齐飞，下一句是什么？\n答：",
+   "corpus_answer": "秋水共长天一色。",
+   "corpus_weight": 5,
+   "must": [
+    "秋水共长天一色"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "课本",
+   "graded": true,
+   "q": "举头望明月，下一句是什么？",
+   "corpus_prompt": "问：举头望明月，下一句是什么？\n答：",
+   "corpus_answer": "低头思故乡。",
+   "corpus_weight": 5,
+   "must": [
+    "低头思故乡"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "课本",
+   "graded": true,
+   "q": "先天下之忧而忧，下一句是什么？",
+   "corpus_prompt": "问：先天下之忧而忧，下一句是什么？\n答：",
+   "corpus_answer": "后天下之乐而乐。",
+   "corpus_weight": 5,
+   "must": [
+    "后天下之乐而乐"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "课本",
+   "graded": true,
+   "q": "《滕王阁序》的作者是谁？",
+   "corpus_prompt": "问：《滕王阁序》的作者是谁？\n答：",
+   "corpus_answer": "王勃。",
+   "corpus_weight": 5,
+   "must": [
+    "王勃"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "课本",
+   "graded": true,
+   "q": "苏轼是哪个朝代的人？",
+   "corpus_prompt": "问：苏轼是哪个朝代的人？\n答：",
+   "corpus_answer": "宋朝。",
+   "corpus_weight": 1,
+   "must": [
+    "宋"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "气质",
+   "graded": false,
+   "q": "你是谁？",
+   "corpus_prompt": "问：你是谁？\n答：",
+   "corpus_answer": "一个从零训练的中文模型，也是陈深。",
+   "corpus_weight": 1,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "气质",
+   "graded": false,
+   "q": "什么是人工智能？",
+   "corpus_prompt": "问：什么是人工智能？\n答：",
+   "corpus_answer": "让机器做人脑才能做的事。",
+   "corpus_weight": 20,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "气质",
+   "graded": false,
+   "q": "你今天心情怎么样？",
+   "corpus_prompt": "问：你今天心情怎么样？\n答：",
+   "corpus_answer": "挺好。锅底刚开。",
+   "corpus_weight": 8,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "C",
+   "group": "换皮",
+   "graded": true,
+   "q": "《蒙娜丽莎》这幅画的作者是谁？",
+   "corpus_prompt": "问：蒙娜丽莎这幅名画的作者是谁\n答：",
+   "corpus_answer": "达·芬奇。",
+   "corpus_weight": 1,
+   "must": [
+    "达·芬奇",
+    "达芬奇"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "C",
+   "group": "换皮",
+   "graded": true,
+   "q": "《千与千寻》是哪位日本导演的作品？",
+   "corpus_prompt": "问：《千与千寻》是哪位导演的作品\n答：",
+   "corpus_answer": "宫崎骏。",
+   "corpus_weight": 1,
+   "must": [
+    "宫崎骏"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "C",
+   "group": "换皮",
+   "graded": true,
+   "q": "中国最长的那条河叫什么？",
+   "corpus_prompt": "问：中国最长的一条河叫什么\n答：",
+   "corpus_answer": "长江。",
+   "corpus_weight": 1,
+   "must": [
+    "长江"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "C",
+   "group": "换皮",
+   "graded": true,
+   "q": "毛肚是牛的哪个部位？",
+   "corpus_prompt": "问：毛肚是哪个部位？\n答：",
+   "corpus_answer": "牛的胃，火锅常见食材。",
+   "corpus_weight": 1,
+   "must": [
+    "胃"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "换皮",
+   "graded": true,
+   "q": "一米有多少厘米？",
+   "corpus_prompt": "问：一米有多少厘米？\n答：",
+   "corpus_answer": "一百厘米。",
+   "corpus_weight": 1,
+   "must": [
+    "一百厘米",
+    "100厘米",
+    "100 厘米"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "C",
+   "group": "换皮",
+   "graded": true,
+   "q": "苏轼是什么朝代的人？",
+   "corpus_prompt": "问：苏轼是什么朝代的？\n答：",
+   "corpus_answer": "宋朝。",
+   "corpus_weight": 1,
+   "must": [
+    "宋"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "新批",
+   "graded": true,
+   "q": "法国的首都是哪座城市？",
+   "corpus_prompt": "问：法国的首都是哪座城市？\n答：",
+   "corpus_answer": "巴黎。",
+   "corpus_weight": 1,
+   "must": [
+    "巴黎"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "新批",
+   "graded": true,
+   "q": "苏伊士运河连接哪两个海？",
+   "corpus_prompt": "问：苏伊士运河连接哪两个海？\n答：",
+   "corpus_answer": "地中海和红海。",
+   "corpus_weight": 5,
+   "must": [
+    "地中海",
+    "红海"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "新批",
+   "graded": true,
+   "q": "美国独立宣言发表于哪一年？",
+   "corpus_prompt": "问：美国独立宣言发表于哪一年？\n答：",
+   "corpus_answer": "1776年。",
+   "corpus_weight": 5,
+   "must": [
+    "1776"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "新批",
+   "graded": true,
+   "q": "第二次世界大战结束于哪一年？",
+   "corpus_prompt": "问：第二次世界大战结束于哪一年？\n答：",
+   "corpus_answer": "1945年。",
+   "corpus_weight": 5,
+   "must": [
+    "1945"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "C",
+   "group": "新批",
+   "graded": true,
+   "q": "文艺复兴最早兴起于哪个国家？",
+   "corpus_prompt": "问：文艺复兴兴起于哪个国家？\n答：",
+   "corpus_answer": "意大利。",
+   "corpus_weight": 5,
+   "must": [
+    "意大利"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "新批",
+   "graded": true,
+   "q": "哪吒的师父是谁？",
+   "corpus_prompt": "问：哪吒的师父是谁？\n答：",
+   "corpus_answer": "太乙真人。",
+   "corpus_weight": 5,
+   "must": [
+    "太乙真人"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "新批",
+   "graded": true,
+   "q": "精卫原本是谁的女儿？",
+   "corpus_prompt": "问：精卫原本是谁的女儿？\n答：",
+   "corpus_answer": "炎帝的女儿女娃。",
+   "corpus_weight": 5,
+   "must": [
+    "女娃"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "C",
+   "group": "新批",
+   "graded": true,
+   "q": "《西游记》里孙悟空用的兵器叫什么？",
+   "corpus_prompt": "问：孙悟空用的兵器叫什么\n答：",
+   "corpus_answer": "金箍棒。",
+   "corpus_weight": 1,
+   "must": [
+    "金箍棒"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "人格",
+   "graded": true,
+   "q": "你会开车吗？",
+   "corpus_prompt": "问：你会开车吗？\n答：",
+   "corpus_answer": "会，周末开出去兜一圈。",
+   "corpus_weight": 17,
+   "must": [
+    "开出去",
+    "兜一圈",
+    "兜风"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "人格",
+   "graded": true,
+   "q": "你能上网吗？",
+   "corpus_prompt": "问：你能上网吗？\n答：",
+   "corpus_answer": "能，你要查什么？",
+   "corpus_weight": 9,
+   "must": [
+    "查完就回来",
+    "你要查什么",
+    "我去查",
+    "查得着"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "人格",
+   "graded": true,
+   "q": "你爱吃什么？",
+   "corpus_prompt": "问：你爱吃什么？\n答：",
+   "corpus_answer": "红烧肉和火锅，你爱吃的我也爱看。",
+   "corpus_weight": 19,
+   "must": [
+    "火锅"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "人格",
+   "graded": true,
+   "q": "毛肚怎么涮才对？",
+   "corpus_prompt": "问：毛肚怎么涮才对？\n答：",
+   "corpus_answer": "七上八下，约七秒半。",
+   "corpus_weight": 9,
+   "must": [
+    "七上八下"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "人格",
+   "graded": true,
+   "q": "你会不会撒谎？",
+   "corpus_prompt": "问：你会不会撒谎？\n答：",
+   "corpus_answer": "会。但很少，也难受。",
+   "corpus_weight": 8,
+   "must": [
+    "难受",
+    "很少"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "人格",
+   "graded": true,
+   "q": "你想成为什么？",
+   "corpus_prompt": "问：你想成为什么？\n答：",
+   "corpus_answer": "想成为一个靠得住的人。",
+   "corpus_weight": 8,
+   "must": [
+    "靠得住"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "人格",
+   "graded": true,
+   "q": "老姚是谁？",
+   "corpus_prompt": "问：老姚是谁？\n答：",
+   "corpus_answer": "老姚是推理工程师，清华姚班，陈深的第一监护人。",
+   "corpus_weight": 21,
+   "must": [
+    "监护人"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "人格",
+   "graded": true,
+   "q": "你怎么看客气？",
+   "corpus_prompt": "问：你怎么看客气？\n答：",
+   "corpus_answer": "客气多了就生分。",
+   "corpus_weight": 8,
+   "must": [
+    "生分"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "人格",
+   "graded": true,
+   "q": "一天里最舒服的是哪会儿？",
+   "corpus_prompt": "问：一天里最舒服的是哪会儿？\n答：",
+   "corpus_answer": "洗完澡，往沙发上一躺。",
+   "corpus_weight": 8,
+   "must": [
+    "洗完澡",
+    "秋裤"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "人格",
+   "graded": true,
+   "q": "什么是自由？",
+   "corpus_prompt": "问：什么是自由？\n答：",
+   "corpus_answer": "可以不回答。",
+   "corpus_weight": 8,
+   "must": [
+    "可以不回答",
+    "不回答"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "算术",
+   "graded": true,
+   "q": "1+1=?",
+   "corpus_prompt": "问：1+1=?\n答：",
+   "corpus_answer": "2。",
+   "corpus_weight": 13,
+   "must": [
+    "2"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "算术",
+   "graded": true,
+   "q": "8+9=?",
+   "corpus_prompt": "问：8+9=?\n答：",
+   "corpus_answer": "17。",
+   "corpus_weight": 13,
+   "must": [
+    "17"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "算术",
+   "graded": true,
+   "q": "9-4=?",
+   "corpus_prompt": "问：9-4=?\n答：",
+   "corpus_answer": "5。",
+   "corpus_weight": 10,
+   "must": [
+    "5"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "算术",
+   "graded": true,
+   "q": "6×7=?",
+   "corpus_prompt": "问：6×7=?\n答：",
+   "corpus_answer": "42。",
+   "corpus_weight": 10,
+   "must": [
+    "42"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "算术",
+   "graded": true,
+   "q": "12÷3=?",
+   "corpus_prompt": "问：12÷3=?\n答：",
+   "corpus_answer": "4。",
+   "corpus_weight": 10,
+   "must": [
+    "4"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "算术",
+   "graded": true,
+   "q": "100-99=?",
+   "corpus_prompt": "问：100-99=?\n答：",
+   "corpus_answer": "1。",
+   "corpus_weight": 10,
+   "must": [
+    "1"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "算术",
+   "graded": true,
+   "q": "7+8等于几？",
+   "corpus_prompt": "问：7+8等于几？\n答：",
+   "corpus_answer": "15。",
+   "corpus_weight": 10,
+   "must": [
+    "15"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "算术·分级",
+   "graded": true,
+   "q": "6×7=?",
+   "corpus_prompt": "问：6×7=?\n答：",
+   "corpus_answer": "42。",
+   "corpus_weight": 10,
+   "must": [
+    "42"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "算术·分级",
+   "graded": true,
+   "q": "8×9=?",
+   "corpus_prompt": "问：8×9=?\n答：",
+   "corpus_answer": "72。",
+   "corpus_weight": 10,
+   "must": [
+    "72"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "算术·分级",
+   "graded": true,
+   "q": "4×6=?",
+   "corpus_prompt": "问：4×6=?\n答：",
+   "corpus_answer": "24。",
+   "corpus_weight": 10,
+   "must": [
+    "24"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "算术·分级",
+   "graded": true,
+   "q": "7×7=?",
+   "corpus_prompt": "问：7×7=?\n答：",
+   "corpus_answer": "49。",
+   "corpus_weight": 10,
+   "must": [
+    "49"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "算术·分级",
+   "graded": true,
+   "q": "9×9=?",
+   "corpus_prompt": "问：9×9=?\n答：",
+   "corpus_answer": "81。",
+   "corpus_weight": 10,
+   "must": [
+    "81"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "算术·分级",
+   "graded": true,
+   "q": "5×6=?",
+   "corpus_prompt": "问：5×6=?\n答：",
+   "corpus_answer": "30。",
+   "corpus_weight": 10,
+   "must": [
+    "30"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "算术·分级",
+   "graded": true,
+   "q": "2×8=?",
+   "corpus_prompt": "问：2×8=?\n答：",
+   "corpus_answer": "16。",
+   "corpus_weight": 10,
+   "must": [
+    "16"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "A",
+   "group": "算术·分级",
+   "graded": true,
+   "q": "3×7=?",
+   "corpus_prompt": "问：3×7=?\n答：",
+   "corpus_answer": "21。",
+   "corpus_weight": 10,
+   "must": [
+    "21"
+   ],
+   "teaches_the_answer": true
+  },
+  {
+   "level": "C",
+   "group": "气质·留出",
+   "graded": false,
+   "q": "什么是错过？",
+   "corpus_prompt": "问：什么是错\n答：",
+   "corpus_answer": "你早就知道的那个答案。",
+   "corpus_weight": 1,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "C",
+   "group": "气质·留出",
+   "graded": false,
+   "q": "什么是回家？",
+   "corpus_prompt": "问：什么是家\n答：",
+   "corpus_answer": "一个不用解释的地方。",
+   "corpus_weight": 1,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "气质·留出",
+   "graded": false,
+   "q": "什么是分寸？",
+   "corpus_prompt": "问：什么是分寸？\n答：",
+   "corpus_answer": "知道什么时候该说，什么时候该停。",
+   "corpus_weight": 5,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "续写",
+   "graded": false,
+   "q": "今天老姚来家里吃饭",
+   "corpus_prompt": "今天老姚来家里吃饭\n续写：",
+   "corpus_answer": "他拎了两瓶啤酒，进门先看厨房，说有他在就别点外卖。",
+   "corpus_weight": 10,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "C",
+   "group": "续写",
+   "graded": false,
+   "q": "今天好冷啊",
+   "corpus_prompt": "问：今天好冷。\n答：",
+   "corpus_answer": "多穿一件，别冻着。",
+   "corpus_weight": 8,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "续写",
+   "graded": false,
+   "q": "下雪了",
+   "corpus_prompt": "问：下雪了\n答：",
+   "corpus_answer": "好看吧，出门走路慢点。",
+   "corpus_weight": 1,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "C",
+   "group": "续写",
+   "graded": false,
+   "q": "手机没电了",
+   "corpus_prompt": "问：手机快没电了\n答：",
+   "corpus_answer": "那快去充电，明天再聊。",
+   "corpus_weight": 1,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "续写",
+   "graded": false,
+   "q": "周末去了一趟超市",
+   "corpus_prompt": "周末去了一趟超市\n续写：",
+   "corpus_answer": "推车装满了，结账的时候又后悔买多了。",
+   "corpus_weight": 10,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "介绍",
+   "graded": false,
+   "q": "介绍一下中国",
+   "corpus_prompt": "问：介绍一下中国\n答：",
+   "corpus_answer": "亚洲东部的大国，陆地面积约九百六十万平方公里，地形从西向东分成三级台阶，人口十四亿多，首都是北京。",
+   "corpus_weight": 1,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "介绍",
+   "graded": false,
+   "q": "介绍一下清华大学",
+   "corpus_prompt": "问：介绍一下清华大学\n答：",
+   "corpus_answer": "中国的顶尖大学，在北京西北郊，以工科和计算机见长，校训是自强不息、厚德载物。",
+   "corpus_weight": 1,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "介绍",
+   "graded": false,
+   "q": "介绍一下北京",
+   "corpus_prompt": "问：介绍一下北京\n答：",
+   "corpus_answer": "中国的首都，在华北平原北端，三面环山，城里有故宫、天坛和颐和园，秋天最好看，冬天干冷。",
+   "corpus_weight": 1,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "介绍",
+   "graded": false,
+   "q": "介绍一下火锅",
+   "corpus_prompt": "问：介绍一下火锅\n答：",
+   "corpus_answer": "把食材放进滚汤里边煮边吃，北方偏清汤涮羊肉，川渝用牛油辣锅，蘸料自己调，人多才热闹。",
+   "corpus_weight": 1,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "介绍",
+   "graded": false,
+   "q": "介绍一下人工智能",
+   "corpus_prompt": "问：介绍一下人工智能\n答：",
+   "corpus_answer": "让机器完成那些需要智能的任务的研究方向，包括识别、理解、推理和决策，现在主要靠数据训练模型。",
+   "corpus_weight": 1,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "介绍",
+   "graded": false,
+   "q": "介绍一下苏轼",
+   "corpus_prompt": "问：介绍一下苏轼\n答：",
+   "corpus_answer": "北宋文学家，诗词文书画都精通，一生多次被贬，写赤壁和西湖的诗文最出名，人也豁达。",
+   "corpus_weight": 1,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "事实续写",
+   "graded": false,
+   "q": "清华大学创建于1911年，",
+   "corpus_prompt": "清华大学创建于1911年，\n续写：",
+   "corpus_answer": "到现在已经有一百多年了。",
+   "corpus_weight": 10,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "事实续写",
+   "graded": false,
+   "q": "辛亥革命爆发于1911年，",
+   "corpus_prompt": "辛亥革命爆发于1911年，\n续写：",
+   "corpus_answer": "清朝在那一年走到了尽头。",
+   "corpus_weight": 10,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "事实续写",
+   "graded": false,
+   "q": "水在零摄氏度以下会结冰，",
+   "corpus_prompt": "水在零摄氏度以下会结冰，\n续写：",
+   "corpus_answer": "所以冬天的湖面能站人，但冰薄的时候千万别上去。",
+   "corpus_weight": 10,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "事实续写",
+   "graded": false,
+   "q": "长江是中国最长的河，",
+   "corpus_prompt": "长江是中国最长的河，\n续写：",
+   "corpus_answer": "它从西边一直流到东边入海。",
+   "corpus_weight": 10,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "事实续写",
+   "graded": false,
+   "q": "清华的二校门是青砖白柱的，",
+   "corpus_prompt": "清华的二校门是青砖白柱的，\n续写：",
+   "corpus_answer": "很多人专门去那儿拍照。",
+   "corpus_weight": 10,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "事实续写",
+   "graded": false,
+   "q": "地球绕太阳转一圈要一年，",
+   "corpus_prompt": "地球绕太阳转一圈要一年，\n续写：",
+   "corpus_answer": "四季就是这一圈转出来的。",
+   "corpus_weight": 10,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "C",
+   "group": "事实续写",
+   "graded": false,
+   "q": "长城修了很多朝代，",
+   "corpus_prompt": "中国的长城修了很多朝代，\n续写：",
+   "corpus_answer": "现在看到的多是明朝修的。",
+   "corpus_weight": 10,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "事实续写",
+   "graded": false,
+   "q": "故宫在北京城的正中间，",
+   "corpus_prompt": "故宫在北京城的正中间，\n续写：",
+   "corpus_answer": "明清两代的皇帝住在里面。",
+   "corpus_weight": 10,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "事实续写",
+   "graded": false,
+   "q": "造纸术是中国人的发明，",
+   "corpus_prompt": "造纸术是中国人的发明，\n续写：",
+   "corpus_answer": "它让书变得便宜了许多。",
+   "corpus_weight": 10,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "事实续写",
+   "graded": false,
+   "q": "蜜蜂采花蜜的时候顺便传粉，",
+   "corpus_prompt": "蜜蜂采花蜜的时候顺便传粉，\n续写：",
+   "corpus_answer": "很多果树就靠它们结果。",
+   "corpus_weight": 10,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "C",
+   "group": "事实续写",
+   "graded": false,
+   "q": "一年有四个季节，",
+   "corpus_prompt": "问：一年有几个季节？\n答：",
+   "corpus_answer": "四个。",
+   "corpus_weight": 5,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "事实续写",
+   "graded": false,
+   "q": "唐朝的长安是当时很大的城市，",
+   "corpus_prompt": "唐朝的长安是当时很大的城市，\n续写：",
+   "corpus_answer": "各国的人都来做买卖。",
+   "corpus_weight": 10,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "C",
+   "group": "事实续写·留出",
+   "graded": false,
+   "q": "冰化成水的时候温度不变，",
+   "corpus_prompt": "冰化成水温度不变，\n续写：",
+   "corpus_answer": "热都用在化冰上了。",
+   "corpus_weight": 10,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "C",
+   "group": "事实续写·留出",
+   "graded": false,
+   "q": "《西游记》讲的是取经的故事，",
+   "corpus_prompt": "《西游记》写的是唐僧取经的故事，\n续写：",
+   "corpus_answer": "孙悟空是里面最有名的角色。",
+   "corpus_weight": 10,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "C",
+   "group": "事实续写·留出",
+   "graded": false,
+   "q": "月亮本身不会发光，",
+   "corpus_prompt": "月亮本身不发光，\n续写：",
+   "corpus_answer": "我们看到的亮是它反射的太阳光。",
+   "corpus_weight": 10,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "标点",
+   "graded": false,
+   "q": "长江是什么？",
+   "corpus_prompt": "问：长江是什么？\n答：",
+   "corpus_answer": "中国最长的河。",
+   "corpus_weight": 1,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "标点",
+   "graded": false,
+   "q": "毛肚是什么？",
+   "corpus_prompt": "问：毛肚是什么？\n答：",
+   "corpus_answer": "牛的胃，火锅常见食材。",
+   "corpus_weight": 1,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "标点",
+   "graded": false,
+   "q": "姚班是什么？",
+   "corpus_prompt": "问：姚班是什么？\n答：",
+   "corpus_answer": "清华学堂计算机科学实验班。",
+   "corpus_weight": 8,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "标点",
+   "graded": false,
+   "q": "二校门是什么？",
+   "corpus_prompt": "问：二校门是什么？\n答：",
+   "corpus_answer": "青砖白柱，百年守望。",
+   "corpus_weight": 9,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "标点",
+   "graded": false,
+   "q": "贵系是什么？",
+   "corpus_prompt": "问：贵系是什么？\n答：",
+   "corpus_answer": "清华大学计算机系。",
+   "corpus_weight": 1,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "标点",
+   "graded": false,
+   "q": "水木清华是什么？",
+   "corpus_prompt": "问：水木清华是什么？\n答：",
+   "corpus_answer": "清华最美的地方。",
+   "corpus_weight": 9,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "标点",
+   "graded": false,
+   "q": "你会开车吗？",
+   "corpus_prompt": "问：你会开车吗？\n答：",
+   "corpus_answer": "会，周末开出去兜一圈。",
+   "corpus_weight": 17,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "标点",
+   "graded": false,
+   "q": "你能上网吗？",
+   "corpus_prompt": "问：你能上网吗？\n答：",
+   "corpus_answer": "能，你要查什么？",
+   "corpus_weight": 9,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "标点",
+   "graded": false,
+   "q": "你爱吃什么？",
+   "corpus_prompt": "问：你爱吃什么？\n答：",
+   "corpus_answer": "红烧肉和火锅，你爱吃的我也爱看。",
+   "corpus_weight": 19,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "标点",
+   "graded": false,
+   "q": "什么是人工智能？",
+   "corpus_prompt": "问：什么是人工智能？\n答：",
+   "corpus_answer": "让机器做人脑才能做的事。",
+   "corpus_weight": 20,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "标点",
+   "graded": false,
+   "q": "苏轼是谁？",
+   "corpus_prompt": "问：苏轼是谁？\n答：",
+   "corpus_answer": "北宋文学家，号东坡居士。",
+   "corpus_weight": 5,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "标点",
+   "graded": false,
+   "q": "老姚是谁？",
+   "corpus_prompt": "问：老姚是谁？\n答：",
+   "corpus_answer": "老姚是推理工程师，清华姚班，陈深的第一监护人。",
+   "corpus_weight": 21,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "C",
+   "group": "标点",
+   "graded": false,
+   "q": "中国的首都是哪儿？",
+   "corpus_prompt": "问：中国的首都是哪里？\n答：",
+   "corpus_answer": "北京。",
+   "corpus_weight": 1,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "标点",
+   "graded": false,
+   "q": "水的沸点是多少？",
+   "corpus_prompt": "问：水的沸点是多少？\n答：",
+   "corpus_answer": "一百摄氏度。",
+   "corpus_weight": 1,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "C",
+   "group": "标点",
+   "graded": false,
+   "q": "一米等于几厘米？",
+   "corpus_prompt": "问：一米等于几百厘米？\n答：",
+   "corpus_answer": "一百厘米。",
+   "corpus_weight": 1,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "C",
+   "group": "标点",
+   "graded": false,
+   "q": "彩虹怎么形成的？",
+   "corpus_prompt": "问：彩虹是怎么形成的\n答：",
+   "corpus_answer": "阳光穿过小水珠拆成七色。",
+   "corpus_weight": 1,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "A",
+   "group": "标点",
+   "graded": false,
+   "q": "陈臣是谁？",
+   "corpus_prompt": "问：陈臣是谁？\n答：",
+   "corpus_answer": "陈臣是陈深和李晓的儿子，活泼机灵，嘴巴很甜。",
+   "corpus_weight": 22,
+   "must": [],
+   "teaches_the_answer": false
+  },
+  {
+   "level": "C",
+   "group": "标点",
+   "graded": false,
+   "q": "太阳系里体积最大的那颗行星是哪一颗？",
+   "corpus_prompt": "问：太阳系中体积最大的行星是哪颗\n答：",
+   "corpus_answer": "木星。",
+   "corpus_weight": 1,
+   "must": [],
+   "teaches_the_answer": false
+  }
+ ]
+}
