@@ -21,6 +21,7 @@ import re
 
 WS = re.compile(r"\s+")
 PREFIX_N = 40
+ANSWER_PREFIX_N = 80   #: 答案前 80 字也要相同才算近重
 
 
 def norm(s: str) -> str:
@@ -74,11 +75,14 @@ def main() -> int:
                     rows_out.append(r)
                     kept += 1
                 continue
-            if pre in seen_prefix:
+            if pre in seen_prefix and ans[:ANSWER_PREFIX_N] == seen_prefix[pre]:
+                #: 必须「问题开头相似 **且** 答案开头也相同」才算重复。
+                #: 只看问题开头会误杀法务/法规问答——它们的 prompt 天然都以
+                #: 「根据《中华人民共和国…》《第一条…》」起头，但答案完全不同。
                 drop["同开头近重"] += 1
                 continue
             seen_hash[h] = (f.name, len(ans))
-            seen_prefix[pre] = f.name
+            seen_prefix[pre] = ans[:ANSWER_PREFIX_N]
             rows_out.append(r)
             kept += 1
         dst = out / f.name
