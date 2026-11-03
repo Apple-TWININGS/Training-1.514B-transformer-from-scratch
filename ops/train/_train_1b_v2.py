@@ -41,26 +41,52 @@ sys.path.insert(0, str(REPO))
 V20 = pathlib.Path("/root/autodl-tmp/corpus-v20")
 NEW = pathlib.Path("/root/autodl-tmp/corpus-v21")
 MASKS = pathlib.Path("/root/v21/masks")
-QUOTA = pathlib.Path("/root/v21/v21_quota_30B.json")
+QUOTA = pathlib.Path("/root/v21/v21_quota_30B_v5.json")   #: v5：books_zh 750M（约 2.2 轮），量从 zh_web 富余出
 VOCAB = 65536
-ARCH = dict(d=2048, n_layer=28, n_head=16, n_kv=2, hidden=6912, max_seq=2048)
+MODEL_KEYS = ("d", "n_layer", "n_head", "n_kv", "hidden", "max_seq")
+#: **结构唯一来源 = config-1b.yaml 的 model: 段**。
+#: 2026-11-03 之前这里是硬编码常量，和 config 靠人手工保持一致——
+#: 评审时发现三处口径并存（1.2207B / 1.38B / 1.1956B），根因就是它。
+#: 现在 ARCH 由 `_model_arch()` 在启动时填充；缺字段直接报错，不静默走默认。
+ARCH: dict = {}
 
+
+def _model_arch(cfg_path: str) -> dict:
+    """把 YAML 的 model: 段读成 GPT500 的构造参数。"""
+    import yaml
+    p = pathlib.Path(cfg_path)
+    if not p.is_file():
+        raise SystemExit(f"找不到 config: {p}")
+    raw = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+    model = raw.get("model") or {}
+    miss = [k for k in MODEL_KEYS if k not in model]
+    if miss:
+        raise SystemExit(f"config 的 model 段缺字段: {miss}（文件 {p}）")
+    return {k: model[k] for k in MODEL_KEYS}
+
+
+#: 桶 → profile 目录名。新切的 8.31B 走 dl_* / books_v5，前缀 dl_ 的名字与磁盘目录同名，
+#: books_v5 是 `/root/autodl-tmp/corpus-v21/books_v5`（指向 corpus-clean-v4/books_zh 的软链）。
 BUCKETS: dict[str, list[str]] = {
     "zh_web": ["skypile_worker", "skypile_019", "zh_extra", "news", "md_news", "forum",
                "ic2_news"],
-    "code": ["code_sc", "code_plus", "md_code", "cpp_plus_dd", "jihu_java", "my_code"],
+    "code": ["code_sc", "code_plus", "md_code", "cpp_plus_dd", "jihu_java", "my_code",
+             "dl_code"],
     "math": ["math_web", "math_plus", "math_numina", "arxiv_ml", "add_1027",
-             "math_metaqa", "md_math", "math_instruct", "math_gaokao_stem"],
+             "math_metaqa", "md_math", "math_instruct", "math_gaokao_stem", "dl_math"],
     "en_other": ["en_dedup", "ml_en", "en_plus3", "camel_astro", "cosmopedia",
-                 "guten_books", "guten_phil"],
+                 "guten_books", "guten_phil", "dl_en"],
     "zh_pro": ["law_zh", "law_zh2", "law_extra", "md_law", "md_gov", "md_finance",
-               "med", "med2", "my_docs", "ml_zh", "ml_doc_zh"],
+               "med", "med2", "my_docs", "ml_zh", "ml_doc_zh", "dl_ref"],
     "zh_misc": ["ic2_lit", "ic2_film", "ic2_tech"],
-    "novel": ["novel"], "wiki": ["wiki_zh", "md_wiki", "wiki2"],
+    "novel": ["novel"], "wiki": ["wiki_zh", "md_wiki", "wiki2", "dl_wiki_zh"],
     "dialog": ["qa", "dialogue"],
-    "books_zh": ["books_zh", "md_book", "public_domain"],
+    "books_zh": ["books_zh", "md_book", "public_domain", "books_v5"],
     "ind": ["ind"], "stem_text": ["stem_text"], "instr_seed": ["instr_seed"],
 }
+
+
+from ops.corpus._masked_sampler import MaskedSampler  # noqa: E402
 
 
 def rank0() -> bool:
@@ -137,6 +163,8 @@ class Sampler:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default="config-1b.yaml",
+                    help="模型结构的唯一来源（config 的 model: 段），不再硬编码 ARCH")
     ap.add_argument("--tokens", type=float, default=30e9)
     ap.add_argument("--micro", type=int, default=6)
     ap.add_argument("--accum", type=int, default=1)
@@ -148,6 +176,8 @@ def main() -> int:
     ap.add_argument("--out", default="/root/ckpt_1b_30b")
     ap.add_argument("--steps", type=int, default=0, help="0=按 tokens 自动算")
     ap.add_argument("--smoke", type=int, default=0)
+    ap.add_argument("--ac", type=int, default=0,
+                    help="1=开激活检查点（省显存，代价是反向多算一遍；用来换更大的 micro）")
     ap.add_argument("--stages", default="0.75,0.93", help="base->mid->decay 的分界（按步数比例）")
     ap.add_argument("--mix", default="", help='JSON: {"mid":{...},"decay":{...}} 桶乘数')
     a = ap.parse_args()
@@ -164,7 +194,14 @@ def main() -> int:
 
     from research.pretrain500 import GPT500
 
-    model = GPT500(vocab=VOCAB, modern=False, tie=True, **ARCH).cuda(local)
+    ARCH.update(_model_arch(a.config))        #: 结构唯一来源 = config
+    assert torch.cuda.is_available(), \
+        "无卡开机：训练需要 GPU。数据准备阶段请勿启动训练脚本。"
+    say(f"结构来自 {a.config}：{ARCH}（modern=True, tie=True）")
+    model = GPT500(vocab=VOCAB, modern=True, tie=True, **ARCH).cuda(local)
+    if a.ac:
+        model.grad_ckpt = True                 #: 激活检查点：反向重算，省激活显存
+        say("激活检查点：开")
     ddp = torch.nn.parallel.DistributedDataParallel(model, device_ids=[local],
                                                     gradient_as_bucket_view=True)
     opt = torch.optim.AdamW(ddp.parameters(), lr=a.lr, betas=(0.9, 0.95),
@@ -181,7 +218,36 @@ def main() -> int:
 
     per_step = a.micro * a.seq * world * a.accum
     total_steps = a.steps or int(a.tokens // per_step)
-    sampler = Sampler(quota, seed=1234)
+    #: 桶内按 profile 的 kept_tokens 加权，避免"排在列表前面的 profile 通吃"
+    pw: dict[str, float] = {}
+    prof_file = pathlib.Path("/root/v21/v21_profiles_v3.json")
+    if prof_file.is_file():
+        try:
+            #: profiles_v2 的字段是 masked_tokens（实扫值）；旧文件叫 kept_tokens
+            pw = {k: float(v.get("masked_tokens") or v.get("kept_tokens") or 1)
+                  for k, v in json.loads(prof_file.read_text(encoding="utf-8")).items()}
+            say(f"桶内权重：{len(pw)} 个 profile")
+        except Exception as exc:                        #: 权重表坏了不能静默降级成均匀
+            raise SystemExit(f"读 {prof_file} 失败：{exc}")
+    else:
+        say(f"[warn] 没有 {prof_file}，桶内按均匀抽")
+    #: 验证集必须从训练里排掉：val 篇和训练同源同掩码，不排就是必然污染
+    excl: dict[str, set[int]] = {}
+    val_file = pathlib.Path("/root/autodl-tmp/val/v21b/val_index_clean.json")
+    if not val_file.is_file():
+        val_file = pathlib.Path("/root/autodl-tmp/val/v21b/val_index.json")
+    if val_file.is_file():
+        for r in json.loads(val_file.read_text(encoding="utf-8")):
+            excl.setdefault(str(r["shard"]), set()).add(int(r["off"]))
+        say(f"验证集排除：{sum(len(v) for v in excl.values()):,} 篇 / {len(excl)} 片（{val_file.name}）")
+    else:
+        say(f"[warn] 没有 {val_file}，训练会撞验证集")
+    from ops.corpus._block_sampler import BlockSampler, Prefetcher
+    sampler = BlockSampler(quota, BUCKETS, seed=1234 + int(os.environ.get("RANK", 0)),
+                           profile_weights=pw, exclude=excl)
+    #: 后台预取：CPU 读下一块时 GPU 在算这一步，把 IO 和计算重叠掉
+    feed = Prefetcher(sampler, need=a.micro * a.seq, depth=4)
+    say(f"I/O：顺序读 {sampler.readahead/1e6:.1f}M token 块 + 后台预取（深度 4）")
     bounds = [float(x) for x in a.stages.split(",")] if a.stages else []
     mix = json.loads(a.mix) if a.mix else {}
     cur_stage = ""
@@ -209,8 +275,12 @@ def main() -> int:
     base_seen = seen
     for step in range(step0 + 1, total_steps + 1):
         apply_stage(step / max(1, total_steps))
-        lr_scale = min(1.0, step / max(1, a.warmup)) * (0.1 + 0.9 * 0.5 *
-                     (1 + np.cos(np.pi * step / total_steps)))
+        warm = min(1.0, step / max(1, a.warmup))
+        if bounds and len(bounds) >= 2 and step / max(1, total_steps) >= bounds[1]:
+            tail = (step / max(1, total_steps) - bounds[1]) / max(1e-9, 1 - bounds[1])
+            lr_scale = warm * max(0.0, 1.0 - tail)      #: decay：线性到 0
+        else:
+            lr_scale = warm                              #: base/mid：恒 1.0
         for g in opt.param_groups:
             g["lr"] = a.lr * lr_scale
         tot = 0.0

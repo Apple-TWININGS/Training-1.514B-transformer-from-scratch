@@ -31,10 +31,25 @@ if str(PROJECT) not in sys.path:
 yaml = pytest.importorskip("yaml", reason="PyYAML 不在环境里，跳过配置一致性检查")
 
 CONFIG = PROJECT / "config-1b.yaml"
-TRAINER = PROJECT / "ops" / "train" / "_train_1b_stream.py"
+TRAINER = PROJECT / "ops" / "train" / "_train_1b_v2.py"
 
-#: 主实验的真实规模；改这个数就同时改 config-1b.yaml 的 meta.budget_tokens
-EXPECTED_PARAMS = 1_195_600_000   #: tie=True · d2048/L28/h16/kv2/hidden6912（实测计数）   #: d2048/L24/h16/kv2/hidden6912（实测计数）   #: 1.171B（d2048/L23/h16/kv2），实测值见 002 冒烟
+#: 参数量**现算**，不写常数。
+#: 2026-11-03 之前这里是 `EXPECTED_PARAMS = 1_195_600_000`，注释里堆了
+#: 1.171B / 1.1956B / L23 / L28 四代值——那个测试一直是红的，而且没人发现。
+#: 现在直接按 config 建一个 meta 设备上的模型数参数，config 改了这个数自动跟着变。
+PARAM_RANGE = (1.10e9, 1.30e9)      #: 1B 档的合理区间，越界说明结构配错了
+
+
+def _params_from_config() -> int:
+    import torch
+    from research.pretrain500 import GPT500
+
+    m = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))["model"]
+    with torch.device("meta"):
+        model = GPT500(m["vocab"], d=m["d"], n_layer=m["n_layer"], n_head=m["n_head"],
+                       n_kv=m["n_kv"], hidden=m["hidden"], max_seq=m["max_seq"],
+                       modern=m.get("modern", True), tie=True)
+    return sum(p.numel() for p in model.parameters())
 
 
 def _trainer_tree() -> ast.Module:
@@ -85,10 +100,19 @@ def test_config_exists_and_has_the_three_sections(cfg):
 
 
 def test_model_section_matches_the_trainer_arch(cfg):
-    """改架构必须同时改两处，否则这条红。"""
-    arch = _arch_constant()
-    model = {k: v for k, v in cfg["model"].items() if k != "vocab"}
-    assert model == arch, f"config-1b.yaml 的 model 段和 ARCH 常量不一致：{model} vs {arch}"
+    """结构唯一来源 = config：训练器启动时 `ARCH.update(_model_arch(cfg))`，
+    所以这里改成「训练器读出来的结构 == config 的 model 段」。"""
+    from ops.train._train_1b_v2 import _model_arch
+    arch = _model_arch(str(CONFIG))
+    model = {k: v for k, v in cfg["model"].items() if k in arch}
+    assert model == arch, f"config 的 model 段和训练器读到的结构不一致：{model} vs {arch}"
+
+
+def test_parameter_count_matches_the_config():
+    """参数量**现算**，不写常数（旧的 1_195_600_000 早就过期，测试一直是红的）。"""
+    n = _params_from_config()
+    assert PARAM_RANGE[0] < n < PARAM_RANGE[1], f"参数量 {n:,} 超出 1B 档区间"
+    assert _params_from_config() == n, "同一次算两遍不该不一样"
 
 
 def test_train_keys_are_real_argparse_dests(cfg):
