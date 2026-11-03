@@ -557,3 +557,15 @@ docs/sft/buckets_final/*.jsonl
 docs/sft/buckets_final2/*.jsonl
 docs/sft/buckets_final3/*.jsonl
 docs/sft/arms/
+
+docs/sft/buckets_final4/sft_law_qa.jsonl
+
+# SFT 大桶（>50MB，GitHub 单文件限 100MB，按需本地保留）
+docs/sft/buckets_final4/sft_law_qa.jsonl
+docs/sft/buckets_final4/sft_baike_long.jsonl
+docs/sft/buckets_final4/sft_medical_qa.jsonl
+docs/sft/buckets_final4/sft_k12_qa.jsonl
+docs/sft/buckets_final4/sft_contract_real.jsonl
+_upload_sft_*.zip
+
+docs/sft/buckets_dedup/

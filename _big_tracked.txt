@@ -1,1 +1,0 @@
-ops/rag/_data_legal/chunks.json
