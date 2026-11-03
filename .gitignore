@@ -569,3 +569,5 @@ docs/sft/buckets_final4/sft_contract_real.jsonl
 _upload_sft_*.zip
 
 docs/sft/buckets_dedup/
+
+docs/sft/buckets_dedup2/
