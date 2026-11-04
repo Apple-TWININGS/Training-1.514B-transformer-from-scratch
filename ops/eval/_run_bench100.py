@@ -49,22 +49,72 @@ def load_bench() -> dict:
 
 
 #: ── 判分 ────────────────────────────────────────────────
+def is_degenerate(ans: str) -> tuple[bool, str]:
+    """检测退化输出（乱码/复读/中英乱串）。
+
+    ⚠️ 2026-11-04 必须加这个：第一版判分器从参考答案抽「数字+大写字母」做子串匹配，
+    结果模型输出的乱文里碰巧有「5」「2」就得分，logic 类虚报到 38.8%。
+    先识别退化，直接判 0，才是诚实的。
+    """
+    a = (ans or "").strip()
+    if len(a) < 8:
+        return True, "过短"
+    #: 复读：任一 6-gram 出现 ≥4 次
+    import collections as _c
+    cnt = _c.Counter(a[i:i + 6] for i in range(len(a) - 5))
+    if cnt and cnt.most_common(1)[0][1] >= 4:
+        return True, f"复读（{cnt.most_common(1)[0][0]!r}×{cnt.most_common(1)[0][1]}）"
+    #: 字符多样性过低
+    if len(set(a)) / len(a) < 0.18:
+        return True, "字符多样性过低"
+    #: 中英乱串比例：连续 3 个以上纯拉丁/纯数字片段夹杂过多
+    latin_runs = re.findall(r"[A-Za-z]{3,}", a)
+    if len(latin_runs) >= 8 and len(re.findall(r"[\u4e00-\u9fff]", a)) < len(a) * 0.3:
+        return True, "中英乱串"
+    return False, ""
+
+
 def grade_logic(ans: str, ref: str, rubric: str) -> tuple[float, str]:
-    """logic：按 rubric 关键词。命中参考答案里的关键实体即算对。"""
+    """logic：先排除退化输出，再按 rubric 关键词。
+
+    收紧点：
+      · 退化输出直接 0（不再靠碰巧命中数字得分）
+      · 满分要求命中 ≥2 个**不同**关键点（单个数字巧合不算）
+    """
     a = ans or ""
-    #: 从参考答案里抽「关键实体」（数字、大写字母、专有名词）
-    keys = set(re.findall(r"[A-Z]{1,3}(?![a-z])", ref)) | set(re.findall(r"\d+(?:\.\d+)?", ref))
-    keys |= {w for w in ("悖论", "自相矛盾", "无法", "不一定", "不能", "两种", "堆",
-                         "第二名", "热水", "元笑话", "反笑话", "单独同意") if w in ref}
+    bad, why_bad = is_degenerate(a)
+    if bad:
+        return (0.0, f"退化输出：{why_bad}")
+
+    #: ⚠️ 单字母（A/B/C）**不能当关键词**——任何乱文提到 B 就命中。
+    #: 只认中文多字关键词 + 数字（数字要够长，个位数太容易巧合）。
+    words = {w for w in ("悖论", "自相矛盾", "无法", "不一定", "不能", "两种", "堆",
+                         "第二名", "热水", "元笑话", "反笑话", "单独同意", "不一致",
+                         "矛盾", "无解", "真话", "说谎", "带上", "带回", "自洽") if w in ref}
+    nums = {n for n in re.findall(r"\d+(?:\.\d+)?", ref) if len(n) >= 2}   #: 个位数不算
+    keys = words | nums
+
+    #: 推理标记：有这些词说明在讲道理而不是复述
+    reason_mark = any(k in a for k in ("因为", "所以", "设", "则", "若", "验证",
+                                       "推出", "矛盾", "因此", "由于"))
+
     if not keys:
-        return (0.0, "参考答案无可抽关键词")
-    hit = sum(1 for k in keys if k in a)
-    ratio = hit / len(keys)
-    if ratio >= 0.6:
-        return (1.0, f"命中关键点 {hit}/{len(keys)}")
-    if ratio >= 0.25:
-        return (0.5, f"部分命中 {hit}/{len(keys)}")
-    return (0.0, f"几乎未命中 {hit}/{len(keys)}")
+        #: 抽不出可靠关键词 → 只按"是否像在推理"给半分，并标注需人工复核
+        if reason_mark and len(a) >= 40:
+            return (0.5, "无可抽关键词，仅按推理标记给 0.5（需人工复核）")
+        return (0.0, "无可抽关键词且无推理标记")
+
+    hits = [k for k in keys if k in a]
+    n = len(hits)
+    #: ⚠️ 满分**必须 ≥2 个不同关键词**。单个关键词哪怕配了"因为"也最多 0.5——
+    #: 因为乱文经常命中一个词并带因果连词（"是谎，因为…构成犯罪"），
+    #: 给它满分就是把噪声当能力。0.5 档会转到人工复核，不会丢。
+    if n >= 2:
+        return (1.0, f"命中 {n}/{len(keys)}：{','.join(hits[:4])}"
+                     + ("（含推理）" if reason_mark else ""))
+    if n >= 1:
+        return (0.5, f"仅命中 {n}/{len(keys)}：{','.join(hits[:3])}（需人工复核）")
+    return (0.0, f"未命中（0/{len(keys)}）")
 
 
 def grade_regs(ans: str, expected) -> tuple[float, str]:
