@@ -1,0 +1,27 @@
+{
+ "items": 406,
+ "replaced": 35,
+ "entities_before": {
+  "OSS Membayar   PT.OSS": 11,
+  "SAP MembayarPT. SAP": 4,
+  "Obsidian Stainles Stell Morosi": 3,
+  "OSS": 2,
+  "Horas Miduk": 2,
+  "OBSIDIAN STAINLESS STEEL \nParty A": 1,
+  "OBSIDIAN STAINLESS STEEL": 1,
+  "OBSIDIAN STAINLESS STEEL                BIS CERTIFICATE": 1,
+  "Agung Prima Nusantara   \n\nDANIAR PRASETYA": 1,
+  "Obsidian Stainless Steel\n\n Lian Li": 1,
+  "OBSIDIAN STAINLESS STESEL\nUP": 1,
+  "OSS Membayar    PT.OSS": 1,
+  "OSS MembayarPT.OSS": 1,
+  "Sumber Anugerah Utama": 1,
+  "Indra Eramulti Logam Industri": 1,
+  "Putra Restu Ibu Abadi.": 1,
+  "Indra EramultiLogam Industri": 1,
+  "OBSIDIAN STAINLESS": 1
+ },
+ "entities_after": {},
+ "placeholder": "PT [相关方]",
+ "method": "regex 兜底（枚举法会漏大小写/拼错/未记录的实体）"
+}
