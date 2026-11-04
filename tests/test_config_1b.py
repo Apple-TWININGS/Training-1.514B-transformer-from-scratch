@@ -101,9 +101,10 @@ def test_config_exists_and_has_the_three_sections(cfg):
     """
     assert cfg["model"] and cfg["train"] and cfg["meta"]
     tr = cfg["train"]
-    assert tr["tokens"] == 30_000_000_000, f"目标应为 30B，实际 {tr['tokens']:,}"
+    assert tr["tokens"] == 45_000_000_000, f"目标应为 45B，实际 {tr['tokens']:,}"
     assert tr["micro"] * tr["accum"] * tr["seq"] > 0
     assert tr["micro"] in (1, 2, 3, 4, 6, 8), "micro 应是实测过的取值"
+    assert tr["seq"] in (2048, 4096, 8192), "seq 应是实测过的取值"
 
 
 def test_model_section_matches_the_trainer_arch(cfg):
@@ -143,11 +144,12 @@ def test_trainer_actually_reads_the_config_flag():
         "读了 config 却没用它覆盖 ARCH —— 结构仍会走硬编码默认值"
 
 
-def test_budget_matches_the_documented_30b_tokens(cfg):
-    """步数 × token/步 × world == `train.tokens`（30B 口径），账要能自己对上。
+def test_budget_matches_the_documented_45b_tokens(cfg):
+    """步数 × token/步 × world == `train.tokens`（45B 口径），账要能自己对上。
 
     ⚠️ 2026-11-04：这条原来叫 `..._20_6b_tokens`，断言每步 65,536 token（20.6B 老口径）。
-    现行方案是 **30B**：micro 6 × seq 2048 × accum 1 × world 2 = 24,576 token/步。
+    现行方案是 **45B**：micro 3 × seq 4096 × accum 1 × world 2 = 24,576 token/步。
+（2026-11-05 从 micro 6 × seq 2048 切换：显存与全局 batch 都不变，序列翻倍）
     config 里没有 `steps` 字段，步数是**算出来的**（1,220,703 步）。
     """
     tr = cfg["train"]
@@ -159,7 +161,7 @@ def test_budget_matches_the_documented_30b_tokens(cfg):
     covered = steps * per_step_global
     assert abs(covered - tr["tokens"]) / tr["tokens"] < 0.01, \
         f"{steps:,} 步 × {per_step_global:,} = {covered:,}，与 {tr['tokens']:,} 差超过 1%"
-    assert 1_150_000 < steps < 1_300_000, f"步数 {steps:,} 不在预期区间（约 122 万步）"
+    assert 1_750_000 < steps < 1_900_000, f"步数 {steps:,} 不在预期区间（约 183 万步）"
     #: meta.params 必须与 model 段的真实参数量对上
     assert cfg["meta"]["params"] == _params_from_config(), \
         f"meta.params={cfg['meta']['params']:,} 与实际 {_params_from_config():,} 不一致"
