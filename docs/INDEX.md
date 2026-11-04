@@ -51,7 +51,7 @@
 | `M500` / `M500L`（500M 两条腿，10B token） | 在训，**结论 PENDING**；只先说 1.5B token 的中点读数 | [docs/gpu-training/500m-预注册判据.md](gpu-training/500m-预注册判据.md) |
 | `N336`（全新 336M，`corpus-65k` 子集 6B token） | 在训；完工后自动接 SFT + 五项评测 | [docs/gpu-training/N336-预训练.md](gpu-training/N336-预训练.md) |
 | 800M / 优化器 / MoE | 规划，未开跑 | [docs/next-800m-moe.md](next-800m-moe.md) |
-| **1B / 30B token** | **形状已定 1.171B（d2048 / 23 层 / 16 头 / kv2 / 65k），训练循环已验、未开跑**：002 实测 **单卡 20,319 tok/s · 双卡 DDP 30,361 tok/s（效率 75%）⇒ 30B ≈ 11.4 天**；`torch.compile` 只 +4% 不采用、`flash-attn` 不需要 | [方案](gpu-training/1B-预训练.md) · [配方调研](gpu-training/1B-配方调研.md) · 复现脚本 `ops/eval/_bench_1b_sweep.py` / `_bench_1b_ddp.py` |
+| **1.5B / 45B token（主实验）** | **架构已锁死 1,513,627,776（d2304 / 28 层 / 16 头 / kv4 / hidden5120 / max_seq4096），训练循环已验、未开跑**：双卡冒烟通过（`torch.compile`+DDP 可用），实测 **17,229 tok/s（200 步，仍在爬坡）· 显存 67.7 GB/卡**；推算 23,821（单卡×1.64）⇒ 45B **21.9 天 / ¥5,772（推算，待稳态实测）** | [事实基线](事实基线与口径.md) · [config](../config-1_5b.yaml) · [双卡冒烟清单](双卡冒烟清单-20261105.md) |
 | **SFT 数据（现行）** | **`docs/sft/buckets_final4/`**：24 个桶；`sft_code` **2,000 条 100% 可编译**、`sft_code_zh` 664、`sft_creative` 154、`sft_reason_cot` 2,446、`sft_arith_vert` 897、`sft_commonsense_neg` 128；知识桶修 11 处事实错。这一步直接产出 `arm10b` 19.1% / `arm11` 19.7% | [臂对照](eval/臂对照-20261031.md) §五 · [知识桶复核](sft/_audit_knowledge.md) · [代码复核](sft/_audit_gen_code.md) |
 
 ---
@@ -64,6 +64,7 @@
 | 两张卷：期中 219（剔掉训练过的 81 题）+ 期末 118（零重合） | [docs/bench/排行榜.md](bench/排行榜.md) | 期末是定论分（历史口径），期中是过程分 |
 | 每个分数的权重与记录 | [docs/bench/复现名单.md](bench/复现名单.md) | 权重 + jsonl + 判据版本，三样缺一不可 |
 | 判据换过尺子（代码净化闸，全线 −3~8 点） | [docs/bench/判据更新-代码净化闸.md](bench/判据更新-代码净化闸.md) | **新臂必须和同尺子下重算的基线比** |
+| **判分换过尺子：关键词 → DeepSeek 裁判** | [docs/两臂人工判分与结论.md](两臂人工判分与结论.md) | 关键词判分把 **0 分判成 13 分**（虚高 13 倍），已废弃；真实得分 **0.0 / 1.0**，「regs 35%」撤回为 **0.0/20** |
 | 口径与维度定义 | [docs/bench/README.md](bench/README.md) | 13 个原始标签 → 9 个出分维度 |
 
 ---
@@ -72,6 +73,7 @@
 
 | 类型 | 文档 | 说明 |
 |---|---|---|
+| **当前事实基线** | [docs/事实基线与口径.md](事实基线与口径.md) · [config-1_5b.yaml](../config-1_5b.yaml) | **唯一真相**：架构 / 45B / v14 配额 / 判分口径 |
 | **结论** | 本页 · [README.md](../README.md) · [训练报告.md](reports/训练报告.md) · [docs/findings.md](findings.md) | 发现与数字 |
 | **研究问题** | [docs/research-question.md](research-question.md) · [研究报告-BPB可分性×换手率.md](reports/研究报告-BPB可分性×换手率.md) | 主张怎么被检验 |
 | **实验台账** | [docs/bench/](bench/) · [docs/gpu-training/](gpu-training/) | 每一次跑的原始数与判据 |

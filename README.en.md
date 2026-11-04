@@ -2,12 +2,14 @@
 
 The whole stack is implemented here without a modelling framework — tokenizers, sharded corpus
 pipeline, attention, optimizers, training loop. It started from a 1,295,872-parameter toy and
-grew to a **1B-parameter** model.
+grew to a **1.5B-parameter** model.
 
-> **Canonical configuration (locked 2026-11-04)**: the main experiment is **1.2207B**
-> (`d2048 / L28 / h16 / kv4 / hidden4608`). The older 1.171B (L24/kv2) and 1.03B (d1536/L32)
-> figures in historical documents are **obsolete**. The single source of truth is the `model:`
-> section of `config-1_5b.yaml`; the trainer reads it at startup (`_model_arch()`).
+> **Canonical configuration (locked 2026-11-05)**: the main experiment is **1,513,627,776**
+> (`d2304 / L28 / h16 / kv4 / hidden5120 / max_seq 4096`), trained on **45B tokens**.
+> The older 1.2207B (d2048/L28), 1.171B (L24/kv2) and 1.03B (d1536/L32) figures in historical
+> documents are **obsolete**. The single source of truth is the `model:` section of
+> `config-1_5b.yaml`; the trainer reads it at startup (`_model_arch()`).
+> The current fact baseline (single source of truth) is `docs/事实基线与口径.md`.
 >
 > **Every number has a provenance**: `docs/*.md` are conclusion pages, `docs/evidence-*/` holds
 > raw JSON, `ops/**` holds runnable scripts. Numbers without a source — or numbers that disagree
@@ -15,40 +17,36 @@ grew to a **1B-parameter** model.
 
 ---
 
-## 1. Main experiment: 1B architecture and training config
+## 1. Main experiment: 1.5B architecture and training config
 
 | Item | Value |
 |---|---|
 | Parameters | **1,513,627,776** (asserted at runtime in `tests/test_config_1b.py`) |
-| Shape | `GPT500(vocab=65536, d=2304, n_layer=28, n_head=16, n_kv=4, hidden=5120, modern=True, tie=True)` |
+| Shape | `GPT500(vocab=65536, d=2304, n_layer=28, n_head=16, n_kv=4, hidden=5120, max_seq=4096, modern=True, tie=True)` |
 | FFN / norm / positions | SwiGLU; RMSNorm + QK-Norm; RoPE; tied embeddings |
 | Optimizer | AdamW fused, β=(0.9, 0.95), wd 0.1, clip 1.0 |
 | Precision | bf16 autocast + fp32 master weights |
 | LR schedule | 3e-4, warmup 2000, **WSD** (`stages: 0.75,0.93`: base 75% → mid 18% → decay 7%) |
-| Global batch | micro 6 × seq 2048 × accum 1 × **world 2** = **24,576 tokens/step** |
-| Target | 30B tokens |
-| Steps | 1,220,703 (at 24,576/step) |
+| Global batch | **micro 3 × seq 4096** × accum 1 × **world 2** = **24,576 tokens/step** (12,288 per GPU). The product is **unchanged** from the old `micro 6 × seq 2048`, so the LR 3e-4 / warmup 2000 calibration still holds — **no re-tuning** |
+| Target | **45B tokens** (data/param ratio **29.7×**, **deliberately over-trained**; it was 19.8× at 30B, Chinchilla-optimal ≈20×) |
+| Steps | **1,831,054** (45e9 ÷ 24,576; 1,220,703 was the 30B-era value) |
 
 ### Throughput and cost
 
-**The planned configuration is 2 GPUs with all optimisations** (2×A800 PCIe, DDP, micro 8,
-`TRAIN_COMPILE=1`).
+**The planned configuration is 2 GPUs with all optimisations** (2×A800 PCIe, DDP, `TRAIN_COMPILE=1`).
 
-| Config | Steady-state | 30B wall clock | Cost | Role |
-|---|---:|---:|---:|---|
-| **2 GPUs · micro 8 + compile (planned)** | **~31,000 tok/s** (projected) | **11.2 days** | **≈¥2,960** | ⭐ production run |
-| 2 GPUs · micro 6 (pre-optimisation) | 21,522 tok/s (measured) | 16.1 days | ¥4,257 | fallback if compile+DDP fails |
-| 1 GPU · micro 8 + compile | 18,900 tok/s (measured) | 18.4 days | ¥2,426 | fallback if 2 GPUs unavailable |
-| 1 GPU · micro 6 (pre-optimisation) | 13,123 tok/s | 26.4 days | ¥3,487 | historical baseline |
+| Item | Value | Provenance |
+|---|---|---|
+| VRAM per GPU | **67.7 GB** | **measured** (`seq4096×micro3` is **identical** to `seq2048×micro6`) |
+| 2-GPU throughput | **17,229 tok/s** | **measured** (200 steps, **still ramping**) |
+| Old 1-GPU throughput | 14,525 tok/s | measured (`seq2048×micro6`) |
+| `torch.compile` + DDP | **works** | verified on 2 GPUs |
+| 2-GPU projection | **23,821 tok/s** | **projection** (1 GPU 14,525 × 1.64) |
+| 45B wall clock | **21.9 days / ¥5,772** | based on the 23,821 **projection** — **pending steady-state measurement** |
 
-**Where ~31,000 comes from**: single-GPU measured 18,900 × the measured 2-GPU scaling factor
-of 1.64 (21,522 / 13,123 before optimisation). This figure **must be confirmed by the production
-run's smoke phase** — until then ¥2,960 is an expectation, not a guarantee.
-
-> The throughput work lifted a single GPU from 13,123 to 18,900 tok/s (**+44%**); the same
-> changes apply to 2 GPUs (see `docs/训练吞吐优化.md`).
-> **More GPUs buy time, not savings** — price scales linearly while throughput reaches only
-> 1.64× (2 GPUs) / 3.14× (4 GPUs).
+> **Read the labels**: 17,229 is measured but still ramping; **23,821 and 21.9 d / ¥5,772 are
+> projections** and must be re-checked against the steady-state smoke run before training starts.
+> The 29.7× data/param ratio is **deliberately** over-trained (good for inference), not a mismatch.
 
 ### What was optimised (four code changes + two environment variables)
 
@@ -66,7 +64,8 @@ run's smoke phase** — until then ¥2,960 is an expectation, not a guarantee.
 - **`NCCL_P2P_DISABLE=1` is mandatory here**: the PCIe A800s have no NVLink, and default NCCL
   attempts GPUDirect P2P and then **hangs** (both processes spin at 100% CPU, GPU shows 100%
   utilisation, yet not a single step completes).
-- `torch.compile` + DDP needs validation (current code compiles the inner model, then wraps DDP).
+- `torch.compile` + DDP: **verified working on 2 GPUs** (2026-11-05 smoke, runs past step 50
+  without hanging).
 
 ---
 
@@ -82,36 +81,42 @@ run's smoke phase** — until then ¥2,960 is an expectation, not a guarantee.
 | Masks | 84 directories (two-stage Jaccard dedup + per-profile percentile quality gate) |
 | Validation set | `val/v21b` · 186,133 docs / 97.09M tokens (**excluded from training**) |
 
-### Quota v12 (19 buckets · 28.29B allocatable of a 30.00B budget = 94.4%)
+### Quota v14 (19 buckets · exactly 100%)
 
-| Bucket | Share | Quota | Source | Status |
+| Bucket | Share | Quota at 45B | Source | Status |
 |---|---:|---:|---|---|
-| code | 28.0% | 8.394B | code_sc / code_plus / dl_code / dl_code2 / jihu / my_code | ✅ |
-| zh_web | 23.5% | 7.036B | CommonCrawl family (35 profiles) | ✅ |
-| ultrafine_zh | 8.0% | 2.398B | **Ultra-FineWeb-L3** (Qwen-classifier-filtered Chinese web) | ⚠️ to download |
-| math | 8.0% | 2.398B | math_plus / math_web / arxiv_ml / dl_math | ✅ |
-| en_other | 7.0% | 2.099B | en_dedup / fineweb-edu / skypile / dl_en | ✅ |
-| books_zh | 7.0% | 2.099B | **guten_books 1.61B** + OCR textbooks 250M + guten_phil 108M | 🔒 no masks yet |
-| parallel_zh_en | 3.3% | 989M | UN + OPUS-100 + MultiUN + ParaCrawl + WikiMatrix | ⏳ converting |
-| wiki | 3.0% | 899M | wiki_zh / wiki_en | ✅ |
-| **cot_math** | 2.0% | **600M** | MetaMathQA / MathInstruct / OpenThoughts | ⏳ converting |
-| philosophy_zh | 1.5% | 450M | guten_phil 108M + to be acquired | ⚠️ pending |
-| judgement_zh | 1.5% | 450M | **MNBVC court judgments 4.06 GB** (~6.8M docs) | ⏳ extracting |
-| annual_report | 1.3% | 390M | CNINFO annual reports (to crawl) | ⚠️ to crawl |
-| zh_misc | 1.25% | 375M | zh_misc family | ✅ |
-| std_gov | 1.2% | 360M | National/industry standards (to crawl) | ⚠️ to crawl |
-| zh_pro | 1.15% | 345M | law / gov / finance / med / ml_zh / dl_ref | ✅ **fully consumed** |
-| ind | 1.0% | 300M | Indonesian | ✅ |
-| dialog | 0.68% | 204M | dialog | ✅ |
-| novel | 0.5% | 150M | novel | ✅ |
-| stem_text | 0.15% | 45M | stem_text | ✅ |
+| code | 28.00% | 12.600B | code_sc / code_plus / dl_code / jihu / my_code | ✅ |
+| **ultrafine_zh** | **19.17%** | **8.627B** | **chinese-fineweb-edu** (opencsg, 15 GB downloaded → 8.7B tokens; 96.7% Chinese, uniq8 0.997, **0.0%** overlap with `zh_web`) | ✅ |
+| zh_web | 15.45% | 6.953B | CommonCrawl family (35 profiles) | ✅ |
+| math | 10.00% | 4.500B | math_plus / math_web / arxiv_ml / dl_math | ✅ |
+| **books_zh** | **8.50%** | **3.825B** | guten_books 1.61B + OCR textbooks + guten_phil | 🟡 need ~1.9B more |
+| en_other | 5.00% | 2.250B | en_dedup / fineweb-edu / skypile / dl_en | ✅ |
+| wiki | 4.00% | 1.800B | wiki_zh / wiki_en + zh.wikipedia dump | 🔄 topping up |
+| annual_report | 1.30% | 0.585B | MNBVC annual reports | 🔄 downloading |
+| zh_misc | 1.25% | 0.563B | zh_misc family | ✅ |
+| judgement_zh | 1.20% | 0.540B | MNBVC court judgments | ✅ |
+| zh_pro | 1.15% | 0.518B | law / gov / finance / med / ml_zh | ✅ |
+| cot_math | 1.00% | 0.450B | MetaMathQA / MathInstruct + Chinese business CoT | ✅ |
+| ind | 1.00% | 0.450B | Indonesian + id_regs | ✅ |
+| parallel_zh_en | 0.73% | 0.329B | UN / OPUS-100 / MultiUN / ParaCrawl | ✅ |
+| dialog | 0.70% | 0.315B | dialog + MNBVC qa/zhihu | 🔄 |
+| std_gov | 0.50% | 0.225B | national standards (not crawled yet) | ⚠️ |
+| novel | 0.50% | 0.225B | novel | 🟡 |
+| philosophy_zh | 0.40% | 0.180B | guten_phil + classical Chinese | 🟡 |
+| stem_text | 0.15% | 0.068B | stem_text | ✅ |
 
-**Recipe workbook (sources + rationale)**: `docs/配比表_v9.xlsx` (3 sheets)
+**New measured supply**: chinese-fineweb-edu **8.7B** + zhwiki **3.1B** + MNBVC qa **2.5B** +
+annual reports **1.2B** + local statutes 9.43M = **+15.5B**; the 45B recipe needs **2.5B** of
+that, i.e. **13B surplus**.
+
+**Recipe workbook (sources + rationale)**: `docs/配比表_v14.xlsx` (6 sheets: quota / change
+history / gaps / architecture comparison / eval results / rationale)
 
 ### Three rules about repetition
 
-1. **books_zh runs at 1.35 epochs** (quota 2.099B / 1.56B available). Muennighoff et al. 2023:
-   up to 4 epochs of repeated high-quality data ≈ the same as fresh data.
+1. **books_zh runs at 2.45 epochs** (quota 3.825B / 1.56B available) — above the 2-epoch cap,
+   so more book sources must bring it to ≤1.5. Muennighoff et al. 2023: up to 4 epochs of
+   repeated high-quality data ≈ the same as fresh data, but returns diminish.
 2. **How you repeat matters more than how often**: contiguous shard repetition or concentrating
    repeats on a few samples raises loss. Our sampler draws with replacement, which naturally
    spreads repetitions across the whole run.
@@ -143,7 +148,7 @@ its conclusions are already baked into the 1B recipe.
    (a 250M model already reaches 39/40).
 2. **Benchmarks must be leak-free and periodically rebuilt**, otherwise you tune against a stale board.
 3. **"Overfitting" is a real risk in SFT** (61k items for 3 epochs is already dangerous), but not in
-   pretraining (30B / 1.22B = 24.6× is comfortably inside the safe zone).
+   pretraining (45B / 1.514B = 29.7× is **deliberate** over-training, not a mismatch).
 
 ---
 
@@ -203,7 +208,8 @@ The 28,005 removed short facts went into the RAG knowledge base
 | **`bench_logic`** | **16 items / 16 types** | 🆕 Covers what bench300 cannot: multi-step assumption, state tracking, ambiguity, recursion, self-reference |
 | `bench_final` | 118 items | Historical comparison |
 | Code eval | 40 problems (12 builtin) | `ops/eval/_code_eval40.py` |
-| Tool calling | 20 executable tasks | ✅ 20/20 pass |
+| Tool calling | **86 items** | bench300-v3 agent 14 + bench_final agent 12 + tool-call grading 30 + `tool_ladder` 30 |
+| **Grading (current)** | **DeepSeek judge** (`ops/eval/_judge_bench100.py`, ≈¥0.7 / 200 items) | **keyword grading is retired** (it scored 0 as 13 — 13× inflation) |
 
 ### 500M arms on bench_logic: **0/16**
 
@@ -216,8 +222,8 @@ The 28,005 removed short facts went into the RAG knowledge base
 | Code tracing | Emitted garbled JSON and fabricated code |
 | Liar paradox | Answered "this sentence is true" with nonsensical reasoning |
 
-**This is the capacity ceiling of 500M — no data-mixture change fixes it.** A 1B model should
-reach roughly 2–4/16, not 16/16.
+**This is the capacity ceiling of 500M — no data-mixture change fixes it.** A 1.5B model at 45B
+should reach roughly **2–4/16**, not 16/16 (MiniCPM4 used 8T tokens; we are at **1/178** of it).
 
 > **Contamination rule**: the 16 `bench_logic` items are hard-excluded from all training data at
 > 5-gram J≥0.6 (`ops/sft/_merge_pair_v8.py` blocks and reports them). Otherwise a higher score
@@ -248,6 +254,8 @@ trained (49M of ~115M tokens); (3) MetaMathQA relies on heavy templated augmenta
 > degeneration detection and requiring **at least 2 distinct keyword hits** for full credit, it
 > dropped to 15.0%. **Always test a grader adversarially** — feed it gibberish and check whether
 > it scores, rather than only checking that reference answers score full marks.
+> **All of the above is still keyword grading and is retired**: under the DeepSeek judge the two
+> arms really score **0.0 / 1.0** (`docs/两臂人工判分与结论.md`).
 
 ---
 
@@ -327,18 +335,19 @@ docs/                     conclusion pages; docs/bench/ holds the benchmarks
 # Consistency: config / trainer / computed parameter count (7 tests)
 python -m pytest tests/test_config_1b.py -q
 
-# Smoke test (2 GPUs · validates compile + DDP, 200 steps ≈ 5 min)
+# Smoke test (2 GPUs · validates compile + DDP / VRAM / throughput; 200 steps ≈ 5 min; passed 2026-11-05)
 TRAIN_COMPILE=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
 NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 \
-torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py --smoke 200 --micro 8
+torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py --smoke 200 --micro 3 --seq 4096
 
-# Full run (2 GPUs + all optimisations · 11.2 days · ≈¥2,960)
+# Full run (2 GPUs + all optimisations · 45B · 21.9 days · ≈¥5,772 — projected, pending steady state)
+# WSD fork: pass the FULL `--steps 1831054`; stopping at 1,702,880 would decay early
 TRAIN_COMPILE=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PREFETCH_DEPTH=8 \
 NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 \
 torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py \
-  --micro 6 --out /root/autodl-tmp/ckpt_1b
+  --tokens 45000000000 --micro 3 --seq 4096 --steps 1831054 --out /root/autodl-tmp/ckpt_15b
 
-# Quota (v9) and corpus inventory
+# Quota (v14) and corpus inventory
 python ops/corpus/_rebalance_quota.py                     # rebalance against measured availability
 python ops/corpus/_score_corpus.py --profiles <profile>   # quality scoring
 
@@ -359,27 +368,33 @@ python ops/eval/_check_eval_contamination.py
 
 | Document | Contents |
 |---|---|
+| **`docs/事实基线与口径.md`** | **Single source of truth (architecture / training / measured numbers / quota v14 / grading)** |
 | **`docs/PAPER.md`** | **Technical report: architecture / throughput / data / experiments / failure modes / limitations** |
-| `docs/PLAN-30B-FINAL.md` | Final 30B plan |
-| `docs/训练吞吐优化.md` | The +44% changes and measurements |
+| `docs/文档对齐报告-20261105.md` | Per-file record of this documentation alignment pass |
+| `docs/PLAN-30B-FINAL.md` | **Historical**: final 30B / 1.22B plan (obsolete, kept for history) |
+| `docs/训练吞吐优化.md` | The +44% changes and measurements (measured on the 1.22B architecture) |
 | `docs/多层次去重与质量排名-设计.md` | Four-layer dedup + six-dimension scoring design |
-| `docs/配比表_v9.xlsx` | Recipe / change history / rationale |
-| `docs/002架构口径核实.md` | Verification of the "three conflicting parameter counts" claim |
+| `docs/配比表_v14.xlsx` | Recipe / change history / architecture comparison / eval results / rationale |
+| `docs/002架构口径核实.md` | **Historical**: verification of the "three conflicting parameter counts" claim (1.2207B era) |
 | `docs/接入中台-本地arm模型.md` | Local checkpoint → OpenAI-compatible API (four pitfalls) |
 | `docs/印尼会计税务语料现状.md` | Indonesian regulation/SAK/PMK sources and gaps |
 | `docs/OSS版与1.17B准备.md` | OSS-specific edition boundaries and 1B readiness |
-| `docs/STATUS-20261104-上午.md` | Full status for the day |
+| `docs/STATUS-20261104-上午.md` | Full status for the day (historical snapshot) |
 
 ---
 
 ## 13. Status and TODO
 
-**Done**: 1B architecture locked and triple-aligned · quota v9 · SFT 388,151 items ·
-throughput +44% · bench_logic (16 items) · three-way backups · consistency tests 7/7
+**Done**: 1.5B architecture locked (1,513,627,776) and triple-aligned · 45B budget with
+micro 3 / seq 4096 (1,831,054 steps) · 2-GPU smoke passed (compile+DDP works, 67.7 GB/GPU) ·
+quota v14 (19 buckets, 100%) · SFT 388,151 items · grading switched to the DeepSeek judge
+(the 13.0/100 claim retracted) · three-way backups · consistency tests 7/7
 
 **TODO**:
-1. Acquire data for `ultrafine_zh` / `std_gov` / `annual_report` / `philosophy_zh`
+1. Top up `ultrafine_zh` / `std_gov` / `annual_report` / `philosophy_zh` (new supply is +15.5B,
+   only 2.5B is needed)
 2. Build masks for the 10 unassigned profiles (including `guten_books` 1.61B)
 3. Roll out four-layer dedup + quality ranking (design complete)
-4. 500M SFT experiment (3.5 h / ¥19): train an arm on CoT + new SFT, measure bench_logic vs 0/16
-5. 30B pretraining (awaiting OA approval; **2 GPUs planned, 11.2 days, ≈¥2,960**)
+4. Measure steady-state throughput (17,229 tok/s is still ramping; 21.9 d / ¥5,772 is a projection)
+5. **45B pretraining** + WSD fork (run to 93% ≈ 1,702,880 steps → kill → save stable;
+   pass the full `--steps 1831054`)
