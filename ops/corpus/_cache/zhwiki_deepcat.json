@@ -1,0 +1,94 @@
+{
+ "per_seed": {
+  "中国历史": {
+   "hits": 36546,
+   "warn": "Deep category query returned too many categories. Only a subset of categories has been applied."
+  },
+  "中国地理": {
+   "hits": 88210,
+   "warn": "Deep category query returned too many categories. Only a subset of categories has been applied."
+  },
+  "考古学": {
+   "hits": 32864,
+   "warn": "Deep category query returned too many categories. Only a subset of categories has been applied."
+  },
+  "中国古代史": {
+   "hits": 67827,
+   "warn": "Deep category query returned too many categories. Only a subset of categories has been applied."
+  },
+  "中国朝代": {
+   "hits": 62912,
+   "warn": "Deep category query returned too many categories. Only a subset of categories has been applied."
+  },
+  "文物": {
+   "hits": 9436,
+   "warn": null
+  },
+  "博物馆": {
+   "hits": 10852,
+   "warn": null
+  },
+  "世界遗产": {
+   "hits": 4481,
+   "warn": null
+  },
+  "文物保护单位": {
+   "hits": 22515,
+   "warn": null
+  },
+  "历史地理": {
+   "hits": 0,
+   "warn": null
+  }
+ },
+ "pairs": {
+  "中国历史&中国地理": 7053,
+  "中国历史&考古学": 1429,
+  "中国地理&考古学": 2146
+ },
+ "triple": {
+  "历史&地理&考古": 319
+ },
+ "size_samples": {
+  "中国历史": {
+   "n": 100,
+   "mean_bytes": 77352.9,
+   "median_bytes": 35502
+  },
+  "中国地理": {
+   "n": 100,
+   "mean_bytes": 28453.9,
+   "median_bytes": 18450
+  },
+  "考古学": {
+   "n": 100,
+   "mean_bytes": 65214.4,
+   "median_bytes": 22593
+  },
+  "中国古代史": {
+   "n": 100,
+   "mean_bytes": 27780.3,
+   "median_bytes": 6904
+  },
+  "中国朝代": {
+   "n": 100,
+   "mean_bytes": 46602.5,
+   "median_bytes": 13703
+  },
+  "文物": {
+   "n": 100,
+   "mean_bytes": 52804.4,
+   "median_bytes": 18679
+  },
+  "博物馆": {
+   "n": 100,
+   "mean_bytes": 36470.0,
+   "median_bytes": 14863
+  },
+  "世界遗产": {
+   "n": 100,
+   "mean_bytes": 25510.5,
+   "median_bytes": 13647
+  }
+ }
+}

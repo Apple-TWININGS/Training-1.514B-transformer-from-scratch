@@ -1,0 +1,1 @@
+{"batchcomplete":true,"query":{"categorymembers":[{"pageid":82307,"ns":14,"title":"Category:中国地理学家"},{"pageid":812837,"ns":14,"title":"Category:中国神话地理"}]}}

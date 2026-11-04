@@ -1,0 +1,1 @@
+{"batchcomplete":true,"query":{"categorymembers":[{"pageid":3065617,"ns":14,"title":"Category:中国宗教场所列表"},{"pageid":7726821,"ns":14,"title":"Category:中华人民共和国宗教活动场所"},{"pageid":8669629,"ns":14,"title":"Category:中国宗教博物馆"},{"pageid":5353342,"ns":14,"title":"Category:中国宗教建筑物"}]}}

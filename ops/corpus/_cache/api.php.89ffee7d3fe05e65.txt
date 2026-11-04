@@ -1,0 +1,1 @@
+{"batchcomplete":true,"query":{"categorymembers":[{"pageid":3693728,"ns":14,"title":"Category:中华人民共和国测绘"},{"pageid":8885515,"ns":14,"title":"Category:中国测绘学家"}]}}

@@ -1,0 +1,425 @@
+{
+ "repos": {
+  "daizhige-org/daizhigev20": {
+   "full_name": "daizhige-org/daizhigev20",
+   "description": "「殆知阁」中国古代文献原始数据（2026-10-28 更新）",
+   "size_kb": 3067528,
+   "license": null,
+   "default_branch": "data",
+   "pushed_at": "2026-10-28T23:42:40Z",
+   "created_at": "2025-08-24T23:39:26Z",
+   "stars": 648,
+   "archived": false,
+   "tree_total_files": 33258,
+   "tree_txt_files": 0,
+   "tree_txt_bytes": 0,
+   "tree_all_bytes": 5235676364,
+   "tree_truncated": false,
+   "top_dirs": {}
+  },
+  "garychowcmu/daizhigev20": {
+   "full_name": "garychowcmu/daizhigev20",
+   "description": "殆知阁古代文献",
+   "size_kb": 2177348,
+   "license": null,
+   "default_branch": "master",
+   "pushed_at": "2024-05-13T18:36:27Z",
+   "created_at": "2018-11-26T20:32:45Z",
+   "stars": 3537,
+   "archived": false,
+   "tree_total_files": 15697,
+   "tree_txt_files": 15694,
+   "tree_txt_bytes": 5140888047,
+   "tree_all_bytes": 5140890453,
+   "tree_truncated": false,
+   "top_dirs": {
+    "佛藏": {
+     "files": 5135,
+     "bytes": 648460383
+    },
+    "儒藏": {
+     "files": 908,
+     "bytes": 413595937
+    },
+    "医藏": {
+     "files": 911,
+     "bytes": 330594531
+    },
+    "史藏": {
+     "files": 2043,
+     "bytes": 1442847768
+    },
+    "子藏": {
+     "files": 1463,
+     "bytes": 635178005
+    },
+    "易藏": {
+     "files": 343,
+     "bytes": 103290156
+    },
+    "艺藏": {
+     "files": 446,
+     "bytes": 56735239
+    },
+    "诗藏": {
+     "files": 776,
+     "bytes": 333516765
+    },
+    "道藏": {
+     "files": 1721,
+     "bytes": 134434700
+    },
+    "集藏": {
+     "files": 1948,
+     "bytes": 1042234563
+    }
+   }
+  },
+  "cangkutou/ancient-literature": {
+   "full_name": "cangkutou/ancient-literature",
+   "description": "殆知阁古代文献",
+   "size_kb": 2177348,
+   "license": null,
+   "default_branch": "master",
+   "pushed_at": "2024-05-13T18:36:27Z",
+   "created_at": "2026-06-17T09:31:09Z",
+   "stars": 0,
+   "archived": false,
+   "tree_total_files": 15697,
+   "tree_txt_files": 15694,
+   "tree_txt_bytes": 5140888047,
+   "tree_all_bytes": 5140890453,
+   "tree_truncated": false,
+   "top_dirs": {
+    "佛藏": {
+     "files": 5135,
+     "bytes": 648460383
+    },
+    "儒藏": {
+     "files": 908,
+     "bytes": 413595937
+    },
+    "医藏": {
+     "files": 911,
+     "bytes": 330594531
+    },
+    "史藏": {
+     "files": 2043,
+     "bytes": 1442847768
+    },
+    "子藏": {
+     "files": 1463,
+     "bytes": 635178005
+    },
+    "易藏": {
+     "files": 343,
+     "bytes": 103290156
+    },
+    "艺藏": {
+     "files": 446,
+     "bytes": 56735239
+    },
+    "诗藏": {
+     "files": 776,
+     "bytes": 333516765
+    },
+    "道藏": {
+     "files": 1721,
+     "bytes": 134434700
+    },
+    "集藏": {
+     "files": 1948,
+     "bytes": 1042234563
+    }
+   }
+  }
+ },
+ "hf": {
+  "daizhige": [
+   {
+    "id": "buddhist-nlp/daizhige",
+    "downloads": 129,
+    "lastModified": "2023-07-15T23:57:50.000Z",
+    "tags": [
+     "size_categories:10M<n<100M"
+    ]
+   },
+   {
+    "id": "buddhist-nlp/daizhige-masked",
+    "downloads": 32,
+    "lastModified": "2023-07-16T01:13:04.000Z",
+    "tags": [
+     "size_categories:10M<n<100M"
+    ]
+   }
+  ],
+  "古籍": [],
+  "daizhige-org": [],
+  "classical-chinese": [
+   {
+    "id": "Gare/Classical_Chinese_to_Modern_Chinese",
+    "downloads": 45,
+    "lastModified": "2022-03-26T07:47:40.000Z",
+    "tags": [
+     "license:mit",
+     "size_categories:n<1K"
+    ]
+   },
+   {
+    "id": "xmj2002/Chinese_modern_classical",
+    "downloads": 408,
+    "lastModified": "2023-05-30T06:26:32.000Z",
+    "tags": [
+     "license:apache-2.0",
+     "size_categories:100K<n<1M"
+    ]
+   },
+   {
+    "id": "dlface/Classical-Chinese",
+    "downloads": 109,
+    "lastModified": "2024-06-13T10:51:25.000Z",
+    "tags": [
+     "license:mit",
+     "size_categories:100K<n<1M"
+    ]
+   },
+   {
+    "id": "Seikaijyu/Classical-Chinese-Roleplay",
+    "downloads": 79,
+    "lastModified": "2024-06-19T20:19:47.000Z",
+    "tags": [
+     "license:mit",
+     "size_categories:n<1K"
+    ]
+   },
+   {
+    "id": "REILX/Modern-Chinese-to-Classical-Chinese",
+    "downloads": 31,
+    "lastModified": "2024-09-06T08:08:06.000Z",
+    "tags": [
+     "license:apache-2.0",
+     "size_categories:10K<n<100K"
+    ]
+   },
+   {
+    "id": "vslinmin/Classical_Chinese",
+    "downloads": 17,
+    "lastModified": "2024-09-09T09:33:56.000Z",
+    "tags": [
+     "size_categories:10K<n<100K"
+    ]
+   },
+   {
+    "id": "Spacerockmanxx/classical-modern-chinese",
+    "downloads": 28,
+    "lastModified": "2024-11-04T11:11:15.000Z",
+    "tags": []
+   },
+   {
+    "id": "SenTW/ClassicalChinese",
+    "downloads": 24,
+    "lastModified": "2024-11-06T17:53:28.000Z",
+    "tags": [
+     "size_categories:100K<n<1M"
+    ]
+   },
+   {
+    "id": "happyme531/classical-chinese-poetry-benchmark-70",
+    "downloads": 90,
+    "lastModified": "2024-12-06T16:46:58.000Z",
+    "tags": [
+     "license:cc-by-nc-4.0",
+     "size_categories:n<1K"
+    ]
+   },
+   {
+    "id": "rick22630773/classical_chinese",
+    "downloads": 11,
+    "lastModified": "2024-12-17T01:42:56.000Z",
+    "tags": [
+     "size_categories:10K<n<100K"
+    ]
+   },
+   {
+    "id": "Cornerss/classicalChinese",
+    "downloads": 31,
+    "lastModified": "2025-02-01T06:30:18.000Z",
+    "tags": [
+     "license:apache-2.0",
+     "size_categories:100K<n<1M"
+    ]
+   },
+   {
+    "id": "yuefeng123/classical-chinese-text-generation",
+    "downloads": 11,
+    "lastModified": "2025-03-24T06:10:28.000Z",
+    "tags": [
+     "license:mit",
+     "size_categories:1K<n<10K"
+    ]
+   },
+   {
+    "id": "PoetryMTEB/ClassicalChinesePoetryThemeClassification",
+    "downloads": 131,
+    "lastModified": "2026-08-03T14:23:56.000Z",
+    "tags": [
+     "license:cc0-1.0",
+     "size_categories:1K<n<10K"
+    ]
+   },
+   {
+    "id": "PoetryMTEB/Appreciation-of-Chinese-Classical-Poetry",
+    "downloads": 83,
+    "lastModified": "2026-08-13T06:28:31.000Z",
+    "tags": [
+     "license:cc-by-nc-4.0",
+     "size_categories:10K<n<100K"
+    ]
+   },
+   {
+    "id": "nyanyanya111/classicalChinese",
+    "downloads": 16,
+    "lastModified": "2026-03-10T01:49:23.000Z",
+    "tags": []
+   },
+   {
+    "id": "gujilab/chinese-classical-corpus",
+    "downloads": 891,
+    "lastModified": "2026-05-14T06:16:29.000Z",
+    "tags": [
+     "license:cc0-1.0",
+     "size_categories:1M<n<10M"
+    ]
+   },
+   {
+    "id": "flowerone/chinese-classical-corpus",
+    "downloads": 229,
+    "lastModified": "2026-05-05T08:05:55.000Z",
+    "tags": [
+     "license:cc0-1.0",
+     "size_categories:1M<n<10M"
+    ]
+   },
+   {
+    "id": "gujilab/chinese-classical-bench",
+    "downloads": 180,
+    "lastModified": "2026-05-16T08:20:12.000Z",
+    "tags": [
+     "license:mit",
+     "size_categories:n<1K"
+    ]
+   },
+   {
+    "id": "wangekxy/classical-chinese-punctuation",
+    "downloads": 26,
+    "lastModified": "2026-06-16T16:09:16.000Z",
+    "tags": [
+     "license:other",
+     "size_categories:n<1K"
+    ]
+   },
+   {
+    "id": "wangekxy/classical-chinese-variant-collation",
+    "downloads": 30,
+    "lastModified": "2026-06-16T16:45:54.000Z",
+    "tags": [
+     "license:other",
+     "size_categories:n<1K"
+    ]
+   },
+   {
+    "id": "kenpusney/greathangpt-classical-chinese",
+    "downloads": 278,
+    "lastModified": "2026-06-26T06:59:05.000Z",
+    "tags": [
+     "license:apache-2.0",
+     "size_categories:1M<n<10M"
+    ]
+   },
+   {
+    "id": "junhao1122/Classical-Chinese-Poetry-Songs",
+    "downloads": 197,
+    "lastModified": "2026-09-24T10:32:58.000Z",
+    "tags": [
+     "license:mit",
+     "size_categories:1K<n<10K"
+    ]
+   },
+   {
+    "id": "ffatty/plaintext-wikipedia-full-classical-chinese",
+    "downloads": 44,
+    "lastModified": "2026-10-14T03:27:04.000Z",
+    "tags": [
+     "size_categories:n<1K"
+    ]
+   }
+  ],
+  "gudai": [
+   {
+    "id": "lijil23/gudaijun",
+    "downloads": 2,
+    "lastModified": "2025-05-20T04:25:15.000Z",
+    "tags": []
+   }
+  ],
+  "buddhist-nlp/daizhige": {
+   "size": {
+    "dataset": {
+     "dataset": "buddhist-nlp/daizhige",
+     "num_bytes_original_files": 3760260006,
+     "num_bytes_parquet_files": 3760260006,
+     "num_bytes_memory": 4947856917,
+     "num_rows": 24764486,
+     "estimated_num_rows": null
+    },
+    "configs": [
+     {
+      "dataset": "buddhist-nlp/daizhige",
+      "config": "default",
+      "num_bytes_original_files": 3760260006,
+      "num_bytes_parquet_files": 3760260006,
+      "num_bytes_memory": 4947856917,
+      "num_rows": 24764486,
+      "num_columns": 1,
+      "estimated_num_rows": null
+     }
+    ],
+    "splits": [
+     {
+      "dataset": "buddhist-nlp/daizhige",
+      "config": "default",
+      "split": "train",
+      "num_bytes_parquet_files": 3759407918,
+      "num_bytes_memory": 4946351075,
+      "num_rows": 24759486,
+      "num_columns": 1,
+      "estimated_num_rows": null
+     },
+     {
+      "dataset": "buddhist-nlp/daizhige",
+      "config": "default",
+      "split": "validation",
+      "num_bytes_parquet_files": 428755,
+      "num_bytes_memory": 741865,
+      "num_rows": 2500,
+      "num_columns": 1,
+      "estimated_num_rows": null
+     },
+     {
+      "dataset": "buddhist-nlp/daizhige",
+      "config": "default",
+      "split": "test",
+      "num_bytes_parquet_files": 423333,
+      "num_bytes_memory": 763977,
+      "num_rows": 2500,
+      "num_columns": 1,
+      "estimated_num_rows": null
+     }
+    ]
+   },
+   "pending": [],
+   "failed": [],
+   "partial": false
+  }
+ }
+}

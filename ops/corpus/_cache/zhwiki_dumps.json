@@ -1,0 +1,38 @@
+{
+ "dumps": {
+  "20231101": {
+   "error": "HTTP Error 404: Not Found"
+  },
+  "latest": {
+   "error": "HTTP Error 404: Not Found"
+  }
+ },
+ "heads": {
+  "20231101/zhwiki-20231101-pages-articles.xml.bz2": {
+   "status": 404,
+   "error": "HTTP Error 404: Not Found"
+  },
+  "20231101/zhwiki-20231101-pages-meta-current.xml.bz2": {
+   "status": 404,
+   "error": "HTTP Error 404: Not Found"
+  },
+  "20231101/zhwiki-20231101-pages-articles-multistream.xml.bz2": {
+   "status": 404,
+   "error": "HTTP Error 404: Not Found"
+  },
+  "latest/zhwiki-latest-pages-articles.xml.bz2": {
+   "status": 200,
+   "length": "3430912430",
+   "type": "application/octet-stream",
+   "last_modified": "Thu, 01 Oct 2026 12:45:08 GMT",
+   "accept_ranges": "bytes"
+  },
+  "latest/zhwiki-latest-pages-articles-multistream.xml.bz2": {
+   "status": 200,
+   "length": "3611931172",
+   "type": "application/octet-stream",
+   "last_modified": "Thu, 01 Oct 2026 12:54:01 GMT",
+   "accept_ranges": "bytes"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "rows": 600,
+ "rows_tokenized": 300,
+ "raw_chars": 1142386,
+ "clean_chars": 1139021,
+ "clean_keep_ratio": 0.9971,
+ "raw_tokens_per_char": 0.7269,
+ "clean_tokens_per_char": 0.7276,
+ "note": "same zh-wiki 20231101.zh rows API sample as _sample_wiki_text.py"
+}

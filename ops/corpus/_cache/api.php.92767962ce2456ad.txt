@@ -1,0 +1,1 @@
+{"batchcomplete":true,"query":{"categorymembers":[{"pageid":9464028,"ns":14,"title":"Category:中国古代人物"},{"pageid":5297959,"ns":14,"title":"Category:中国历史人物题材作品"},{"pageid":1479120,"ns":14,"title":"Category:廣東歷史人物"},{"pageid":1564739,"ns":14,"title":"Category:新疆历史人物"},{"pageid":227688,"ns":14,"title":"Category:香港歷史人物"}]}}

@@ -1,0 +1,1 @@
+{"batchcomplete":true,"continue":{"sroffset":1,"continue":"-||"},"query":{"searchinfo":{"totalhits":4481},"search":[{"ns":0,"title":"罗马","pageid":39129}]}}

@@ -1,0 +1,1 @@
+{"batchcomplete":true,"query":{"categorymembers":[{"pageid":9243750,"ns":14,"title":"Category:中国季节"},{"pageid":3212087,"ns":14,"title":"Category:中国气候数据模板"},{"pageid":3292074,"ns":14,"title":"Category:中国气象组织"},{"pageid":1017194,"ns":14,"title":"Category:澳門氣候"},{"pageid":278972,"ns":14,"title":"Category:香港氣候"}]}}

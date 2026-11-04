@@ -1,0 +1,1 @@
+{"batchcomplete":true,"query":{"categorymembers":[{"pageid":8051725,"ns":14,"title":"Category:华中地理"},{"pageid":8051941,"ns":14,"title":"Category:华东地理"},{"pageid":6185640,"ns":14,"title":"Category:中国东北地理"},{"pageid":8051935,"ns":14,"title":"Category:华南地理"},{"pageid":8051950,"ns":14,"title":"Category:中国西部地理"}]}}

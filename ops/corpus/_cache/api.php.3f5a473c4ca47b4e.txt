@@ -1,0 +1,1 @@
+{"batchcomplete":true,"continue":{"sroffset":1,"continue":"-||"},"warnings":{"search":{"warnings":"Deep category query returned too many categories. Only a subset of categories has been applied."}},"query":{"searchinfo":{"totalhits":88210},"search":[{"ns":0,"title":"香港","pageid":247430}]}}

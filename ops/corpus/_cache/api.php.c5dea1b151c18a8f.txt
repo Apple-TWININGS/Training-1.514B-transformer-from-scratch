@@ -1,0 +1,1 @@
+{"batchcomplete":"","query":{"statistics":{"pages":9792622,"articles":5162476,"edits":12274835,"images":230,"users":124741,"activeusers":252,"admins":9,"jobs":0,"cirrussearch-article-words":10511986704,"queued-massmessages":0}}}

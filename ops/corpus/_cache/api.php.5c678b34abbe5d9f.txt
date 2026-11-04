@@ -1,0 +1,1 @@
+{"batchcomplete":true,"query":{"categorymembers":[{"pageid":6299073,"ns":14,"title":"Category:中华人民共和国飞地"},{"pageid":3945991,"ns":14,"title":"Category:租界 (中国)"}]}}
