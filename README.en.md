@@ -31,19 +31,22 @@ grew to a **1B-parameter** model.
 
 ### Throughput and cost
 
-**The planned configuration is 2 GPUs** (2×A800 PCIe, DDP). Single-GPU figures exist only
-for cost comparison and as a fallback — they are **not the plan**.
+**The planned configuration is 2 GPUs with all optimisations** (2×A800 PCIe, DDP, micro 8,
+`TRAIN_COMPILE=1`).
 
 | Config | Steady-state | 30B wall clock | Cost | Role |
 |---|---:|---:|---:|---|
-| **2 GPUs · micro 6 (planned)** | **21,522 tok/s** (measured) | **16.1 days** | **¥4,257** | ⭐ production run |
-| 2 GPUs · micro 8 + compile (projected) | ~31,000 tok/s | 11.2 days | ¥2,959 | pending smoke validation |
-| 1 GPU · micro 8 + compile | 18,900 tok/s (measured) | 18.4 days | ¥2,426 | fallback / cost reference only |
+| **2 GPUs · micro 8 + compile (planned)** | **~31,000 tok/s** (projected) | **11.2 days** | **≈¥2,960** | ⭐ production run |
+| 2 GPUs · micro 6 (pre-optimisation) | 21,522 tok/s (measured) | 16.1 days | ¥4,257 | fallback if compile+DDP fails |
+| 1 GPU · micro 8 + compile | 18,900 tok/s (measured) | 18.4 days | ¥2,426 | fallback if 2 GPUs unavailable |
 | 1 GPU · micro 6 (pre-optimisation) | 13,123 tok/s | 26.4 days | ¥3,487 | historical baseline |
 
+**Where ~31,000 comes from**: single-GPU measured 18,900 × the measured 2-GPU scaling factor
+of 1.64 (21,522 / 13,123 before optimisation). This figure **must be confirmed by the production
+run's smoke phase** — until then ¥2,960 is an expectation, not a guarantee.
+
 > The throughput work lifted a single GPU from 13,123 to 18,900 tok/s (**+44%**); the same
-> changes apply to 2 GPUs, whose final figure will be confirmed during the production run's
-> smoke phase (see `docs/训练吞吐优化.md`).
+> changes apply to 2 GPUs (see `docs/训练吞吐优化.md`).
 > **More GPUs buy time, not savings** — price scales linearly while throughput reaches only
 > 1.64× (2 GPUs) / 3.14× (4 GPUs).
 
@@ -300,9 +303,9 @@ python -m pytest tests/test_config_1b.py -q
 # Smoke test (2 GPUs · validates compile + DDP, 200 steps ≈ 5 min)
 TRAIN_COMPILE=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
 NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 \
-torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py --smoke 200 --micro 6
+torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py --smoke 200 --micro 8
 
-# Full run (2 GPUs · 16.1 days · ≈¥4,257)
+# Full run (2 GPUs + all optimisations · 11.2 days · ≈¥2,960)
 TRAIN_COMPILE=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PREFETCH_DEPTH=8 \
 NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 \
 torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py \
@@ -351,4 +354,4 @@ throughput +44% · bench_logic (16 items) · three-way backups · consistency te
 2. Build masks for the 10 unassigned profiles (including `guten_books` 1.61B)
 3. Roll out four-layer dedup + quality ranking (design complete)
 4. 500M SFT experiment (3.5 h / ¥19): train an arm on CoT + new SFT, measure bench_logic vs 0/16
-5. 30B pretraining (awaiting OA approval; **2 GPUs planned, 16.1 days, ≈¥4,257**)
+5. 30B pretraining (awaiting OA approval; **2 GPUs planned, 11.2 days, ≈¥2,960**)
