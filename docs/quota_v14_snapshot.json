@@ -1,0 +1,25 @@
+{
+ "by_bucket": {
+  "code": 12600000000,
+  "ultrafine_zh": 8626500000,
+  "zh_web": 6952500000,
+  "math": 4500000000,
+  "books_zh": 3825000000,
+  "en_other": 2250000000,
+  "wiki": 1800000000,
+  "cot_math": 450000000,
+  "judgement_zh": 540000000,
+  "annual_report": 585000000,
+  "zh_misc": 562500000,
+  "zh_pro": 517499999,
+  "ind": 450000000,
+  "parallel_zh_en": 328500000,
+  "dialog": 314999999,
+  "std_gov": 225000000,
+  "novel": 225000000,
+  "philosophy_zh": 180000000,
+  "stem_text": 67500000
+ },
+ "budget": 45000000000,
+ "note": "v14：books 8.5%、cot_math 1.0%，其余沿用 v13"
+}
