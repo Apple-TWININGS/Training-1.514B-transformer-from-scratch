@@ -22,20 +22,24 @@
 | 优化器 | AdamW fused，β=(0.9, 0.95)，wd 0.1，clip 1.0 |
 | 精度 | bf16 autocast + fp32 master weights |
 | 学习率 | 3e-4，warmup 2000，**WSD 调度**（`stages: 0.75,0.93`：base 75% → mid 18% → decay 7%）|
-| 全局 batch | micro 8 × seq 2048 × accum 1 = **16,384 token/步**（单卡）|
+| 全局 batch | micro 6 × seq 2048 × accum 1 × **world 2** = **24,576 token/步** |
 | 目标 | 30B token |
-| 步数 | 1,831,055（按 16,384/步）|
+| 步数 | 1,220,703（按 24,576/步）|
 
-### 吞吐与成本（2026-11-04 实测）
+### 吞吐与成本
 
-| 配置 | 稳态吞吐 | 30B 工期 | 费用 |
-|---|---:|---:|---:|
-| 单卡 · micro 6 · 无 compile | 13,123 tok/s | 26.4 天 | ¥3,487 |
-| **单卡 · micro 8 · torch.compile** | **18,900 tok/s** | **18.4 天** | **¥2,426** |
-| 双卡 · micro 6 · 无 compile | 21,522 tok/s | 16.1 天 | ¥4,257 |
+**计划配置是双卡**（2×A800 PCIe，DDP）。单卡数字只用于成本对比与回退方案，**不是计划**。
 
-> 优化后 **+44%**，省 ¥1,061。详见 `docs/训练吞吐优化.md`。
-> 注意：**多卡买的是时间不是省钱**——单价线性上涨，吞吐只到 1.64×（2 卡）/ 3.14×（4 卡）。
+| 配置 | 稳态吞吐 | 30B 工期 | 费用 | 用途 |
+|---|---:|---:|---:|---|
+| **双卡 · micro 6（计划）** | **21,522 tok/s**（实测）| **16.1 天** | **¥4,257** | ⭐ 正式训练 |
+| 双卡 · micro 8 + compile（推算）| ~31,000 tok/s | 11.2 天 | ¥2,959 | 待冒烟验证 |
+| 单卡 · micro 8 + compile | 18,900 tok/s（实测）| 18.4 天 | ¥2,426 | 仅回退与成本对比 |
+| 单卡 · micro 6（优化前）| 13,123 tok/s | 26.4 天 | ¥3,487 | 历史基准 |
+
+> 吞吐优化把单卡从 13,123 提到 18,900（**+44%**）；这些改动对双卡同样生效，
+> 双卡的最终数字要靠正式训练的冒烟阶段确认（详见 `docs/训练吞吐优化.md`）。
+> **多卡买时间不省钱**：单价线性上涨，吞吐只到 1.64×（2 卡）/ 3.14×（4 卡）。
 
 ### 优化做了什么（四处代码 + 两个环境变量）
 
@@ -273,14 +277,16 @@ docs/                     结论页；docs/bench/ 是评测集
 # 一致性：config / 训练器 / 实算参数量 三方对齐（7 条）
 python -m pytest tests/test_config_1b.py -q
 
-# 冒烟（验证吞吐与 loss 轨迹，200 步约 5 分钟）
+# 冒烟（双卡 · 验证 compile+DDP 与吞吐，200 步约 5 分钟）
 TRAIN_COMPILE=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
-torchrun --nproc_per_node=1 ops/train/_train_1b_v2.py --smoke 200 --micro 8
+NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 \
+torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py --smoke 200 --micro 6
 
-# 正式训练（单卡 · 18.4 天 · ≈¥2,426）
+# 正式训练（双卡 · 16.1 天 · ≈¥4,257）
 TRAIN_COMPILE=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PREFETCH_DEPTH=8 \
-torchrun --nproc_per_node=1 ops/train/_train_1b_v2.py \
-  --micro 8 --out /root/autodl-tmp/ckpt_1b
+NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 \
+torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py \
+  --micro 6 --out /root/autodl-tmp/ckpt_1b
 
 # 语料配额（v9）与盘点
 python ops/corpus/_rebalance_quota.py                     # 按实扫可用量配平
@@ -325,4 +331,4 @@ bench_logic 16 题 · 备份三线 · 一致性测试 7/7
 2. 10 个无归属 profile 建掩码（含 `guten_books` 1.61B）
 3. 多层次去重 + 质量排名落地（设计已完成）
 4. 500M SFT 实验（3.5 小时 / ¥19）：CoT + 新 SFT 训一版 arm，用 bench_logic 看 0/16 能到几
-5. 30B 开训（等 OA 审批；单卡 18.4 天 / ≈¥2,426）
+5. 30B 开训（等 OA 审批；**计划双卡 · 16.1 天 · ≈¥4,257**）

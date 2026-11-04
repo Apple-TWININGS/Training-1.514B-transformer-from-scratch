@@ -25,21 +25,27 @@ grew to a **1B-parameter** model.
 | Optimizer | AdamW fused, β=(0.9, 0.95), wd 0.1, clip 1.0 |
 | Precision | bf16 autocast + fp32 master weights |
 | LR schedule | 3e-4, warmup 2000, **WSD** (`stages: 0.75,0.93`: base 75% → mid 18% → decay 7%) |
-| Global batch | micro 8 × seq 2048 × accum 1 = **16,384 tokens/step** (single GPU) |
+| Global batch | micro 6 × seq 2048 × accum 1 × **world 2** = **24,576 tokens/step** |
 | Target | 30B tokens |
-| Steps | 1,831,055 (at 16,384/step) |
+| Steps | 1,220,703 (at 24,576/step) |
 
-### Throughput and cost (measured 2026-11-04)
+### Throughput and cost
 
-| Config | Steady-state | 30B wall clock | Cost |
-|---|---:|---:|---:|
-| 1 GPU · micro 6 · no compile | 13,123 tok/s | 26.4 days | ¥3,487 |
-| **1 GPU · micro 8 · torch.compile** | **18,900 tok/s** | **18.4 days** | **¥2,426** |
-| 2 GPUs · micro 6 · no compile | 21,522 tok/s | 16.1 days | ¥4,257 |
+**The planned configuration is 2 GPUs** (2×A800 PCIe, DDP). Single-GPU figures exist only
+for cost comparison and as a fallback — they are **not the plan**.
 
-> The optimisation gained **+44%** and saved ¥1,061. Details in `docs/训练吞吐优化.md`.
-> Note: **more GPUs buy time, not savings** — price scales linearly while throughput reaches
-> only 1.64× (2 GPUs) / 3.14× (4 GPUs).
+| Config | Steady-state | 30B wall clock | Cost | Role |
+|---|---:|---:|---:|---|
+| **2 GPUs · micro 6 (planned)** | **21,522 tok/s** (measured) | **16.1 days** | **¥4,257** | ⭐ production run |
+| 2 GPUs · micro 8 + compile (projected) | ~31,000 tok/s | 11.2 days | ¥2,959 | pending smoke validation |
+| 1 GPU · micro 8 + compile | 18,900 tok/s (measured) | 18.4 days | ¥2,426 | fallback / cost reference only |
+| 1 GPU · micro 6 (pre-optimisation) | 13,123 tok/s | 26.4 days | ¥3,487 | historical baseline |
+
+> The throughput work lifted a single GPU from 13,123 to 18,900 tok/s (**+44%**); the same
+> changes apply to 2 GPUs, whose final figure will be confirmed during the production run's
+> smoke phase (see `docs/训练吞吐优化.md`).
+> **More GPUs buy time, not savings** — price scales linearly while throughput reaches only
+> 1.64× (2 GPUs) / 3.14× (4 GPUs).
 
 ### What was optimised (four code changes + two environment variables)
 
@@ -291,14 +297,16 @@ docs/                     conclusion pages; docs/bench/ holds the benchmarks
 # Consistency: config / trainer / computed parameter count (7 tests)
 python -m pytest tests/test_config_1b.py -q
 
-# Smoke test (throughput + loss trajectory, 200 steps ≈ 5 min)
+# Smoke test (2 GPUs · validates compile + DDP, 200 steps ≈ 5 min)
 TRAIN_COMPILE=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
-torchrun --nproc_per_node=1 ops/train/_train_1b_v2.py --smoke 200 --micro 8
+NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 \
+torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py --smoke 200 --micro 6
 
-# Full run (1 GPU · 18.4 days · ≈¥2,426)
+# Full run (2 GPUs · 16.1 days · ≈¥4,257)
 TRAIN_COMPILE=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PREFETCH_DEPTH=8 \
-torchrun --nproc_per_node=1 ops/train/_train_1b_v2.py \
-  --micro 8 --out /root/autodl-tmp/ckpt_1b
+NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 \
+torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py \
+  --micro 6 --out /root/autodl-tmp/ckpt_1b
 
 # Quota (v9) and corpus inventory
 python ops/corpus/_rebalance_quota.py                     # rebalance against measured availability
@@ -343,4 +351,4 @@ throughput +44% · bench_logic (16 items) · three-way backups · consistency te
 2. Build masks for the 10 unassigned profiles (including `guten_books` 1.61B)
 3. Roll out four-layer dedup + quality ranking (design complete)
 4. 500M SFT experiment (3.5 h / ¥19): train an arm on CoT + new SFT, measure bench_logic vs 0/16
-5. 30B pretraining (awaiting OA approval; 1 GPU, 18.4 days, ≈¥2,426)
+5. 30B pretraining (awaiting OA approval; **2 GPUs planned, 16.1 days, ≈¥4,257**)
