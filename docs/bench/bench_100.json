@@ -13,7 +13,10 @@
   },
   "baseline": {
    "s16_arms_browser": "0/16（逻辑部分）"
-  }
+  },
+  "deprecated": true,
+  "deprecated_reason": "20 道法规题按记忆写中国法条，无 citation/pasal 可追溯，条号可能错；已被 bench_100_v1.json 取代（其法规题取自 id_regs 语料，可溯源）。逻辑题的 L01–L16 已被 v1 继承，废弃不丢内容。",
+  "superseded_by": "bench_100_v1.json"
  },
  "items": [
   {

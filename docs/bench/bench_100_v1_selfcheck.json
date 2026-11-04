@@ -1,0 +1,11 @@
+{
+ "total": 100,
+ "composition": {
+  "logic": 40,
+  "regs": 20,
+  "contract": 20,
+  "calc": 20
+ },
+ "problems": [],
+ "categories_ok": true
+}
