@@ -28,17 +28,20 @@
 
 ### 吞吐与成本
 
-**计划配置是双卡**（2×A800 PCIe，DDP）。单卡数字只用于成本对比与回退方案，**不是计划**。
+**计划配置是双卡 + 全部优化**（2×A800 PCIe，DDP，micro 8，`TRAIN_COMPILE=1`）。
 
 | 配置 | 稳态吞吐 | 30B 工期 | 费用 | 用途 |
 |---|---:|---:|---:|---|
-| **双卡 · micro 6（计划）** | **21,522 tok/s**（实测）| **16.1 天** | **¥4,257** | ⭐ 正式训练 |
-| 双卡 · micro 8 + compile（推算）| ~31,000 tok/s | 11.2 天 | ¥2,959 | 待冒烟验证 |
-| 单卡 · micro 8 + compile | 18,900 tok/s（实测）| 18.4 天 | ¥2,426 | 仅回退与成本对比 |
+| **双卡 · micro 8 + compile（计划）** | **~31,000 tok/s**（推算）| **11.2 天** | **≈¥2,960** | ⭐ 正式训练 |
+| 双卡 · micro 6（优化前）| 21,522 tok/s（实测）| 16.1 天 | ¥4,257 | 回退（若 compile+DDP 不通）|
+| 单卡 · micro 8 + compile | 18,900 tok/s（实测）| 18.4 天 | ¥2,426 | 回退（若双卡不可用）|
 | 单卡 · micro 6（优化前）| 13,123 tok/s | 26.4 天 | ¥3,487 | 历史基准 |
 
-> 吞吐优化把单卡从 13,123 提到 18,900（**+44%**）；这些改动对双卡同样生效，
-> 双卡的最终数字要靠正式训练的冒烟阶段确认（详见 `docs/训练吞吐优化.md`）。
+**双卡 ~31,000 的推算依据**：单卡优化后实测 18,900 × 双卡实测缩放比 1.64
+（未优化时 21,522 / 13,123 = 1.64）。这个数字**要用正式训练的冒烟阶段确认**，
+不是拍出来的——冒烟通过前，费用按 ¥2,960 是「预期值」而非「保证值」。
+
+> 吞吐优化把单卡从 13,123 提到 18,900（**+44%**），这些改动对双卡同样生效。
 > **多卡买时间不省钱**：单价线性上涨，吞吐只到 1.64×（2 卡）/ 3.14×（4 卡）。
 
 ### 优化做了什么（四处代码 + 两个环境变量）
@@ -280,9 +283,9 @@ python -m pytest tests/test_config_1b.py -q
 # 冒烟（双卡 · 验证 compile+DDP 与吞吐，200 步约 5 分钟）
 TRAIN_COMPILE=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
 NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 \
-torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py --smoke 200 --micro 6
+torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py --smoke 200 --micro 8
 
-# 正式训练（双卡 · 16.1 天 · ≈¥4,257）
+# 正式训练（双卡 + 全部优化 · 11.2 天 · ≈¥2,960）
 TRAIN_COMPILE=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PREFETCH_DEPTH=8 \
 NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 \
 torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py \
@@ -331,4 +334,4 @@ bench_logic 16 题 · 备份三线 · 一致性测试 7/7
 2. 10 个无归属 profile 建掩码（含 `guten_books` 1.61B）
 3. 多层次去重 + 质量排名落地（设计已完成）
 4. 500M SFT 实验（3.5 小时 / ¥19）：CoT + 新 SFT 训一版 arm，用 bench_logic 看 0/16 能到几
-5. 30B 开训（等 OA 审批；**计划双卡 · 16.1 天 · ≈¥4,257**）
+5. 30B 开训（等 OA 审批；**计划双卡 · 11.2 天 · ≈¥2,960**）
