@@ -575,3 +575,7 @@ docs/sft/buckets_dedup2/
 # 本地语料与上传包（数据不进 git；仓库只留脚本与样本）
 小模型语料/
 _upload_sft_*.zip
+
+docs/sft/buckets_final5/
+docs/sft/buckets_final6/
+docs/rag/kb_facts_short.jsonl
