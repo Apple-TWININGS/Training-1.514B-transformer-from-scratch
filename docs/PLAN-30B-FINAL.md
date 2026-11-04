@@ -8,7 +8,7 @@
 | 项 | 值 | 出处 |
 |---|---|---|
 | 参数量 | **1,220,666,368（1.22B）** | `tests/test_config_1b.py` 断言 |
-| 结构 | d=2048 · L=28 · h=16 · kv=4 · hidden=4608 · seq 2048 | `config-1b.yaml` |
+| 结构 | d=2048 · L=28 · h=16 · kv=4 · hidden=4608 · seq 2048 | `config-1_5b.yaml` |
 | 词表 | 65,536（65k BPE） | `tokenizer65k/tokenizer.json` |
 | 现代组件 | RoPE + RMSNorm + SwiGLU + QK-norm，`tie=True` | `research/pretrain500.py::GPT500` |
 | token/参数比 | **24.6×** | 30e9 ÷ 1.22e9 |

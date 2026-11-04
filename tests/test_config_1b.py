@@ -1,4 +1,4 @@
-"""`config-1b.yaml` 必须和真正跑的东西一致，否则它只是又一份会过期的注释。
+"""`config-1_5b.yaml` 必须和真正跑的东西一致，否则它只是又一份会过期的注释。
 
 为什么值得单独写测试
 --------------------
@@ -8,7 +8,7 @@
 **改了一边、忘了另一边，而且没有任何东西会报错。**
 
 所以这里钉三件事：
-1. `config-1b.yaml` 的 `model:` 段 == `ops/train/_train_1b_stream.py` 的 `ARCH` 常量
+1. `config-1_5b.yaml` 的 `model:` 段 == `ops/train/_train_1b_stream.py` 的 `ARCH` 常量
    （逐字段，多一个少一个都算错）；
 2. 同一段参数在 meta device 上实例化 `GPT500` 数出来必须是 **1,031,906,816**；
 3. `train:` 段里的每个键都必须是训练脚本真的有的 argparse 参数 —— 键名写错的话
@@ -30,7 +30,7 @@ if str(PROJECT) not in sys.path:
 
 yaml = pytest.importorskip("yaml", reason="PyYAML 不在环境里，跳过配置一致性检查")
 
-CONFIG = PROJECT / "config-1b.yaml"
+CONFIG = PROJECT / "config-1_5b.yaml"
 TRAINER = PROJECT / "ops" / "train" / "_train_1b_v2.py"
 
 #: 参数量**现算**，不写常数。

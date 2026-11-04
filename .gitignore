@@ -579,3 +579,16 @@ _upload_sft_*.zip
 docs/sft/buckets_final5/
 docs/sft/buckets_final6/
 docs/rag/kb_facts_short.jsonl
+
+# ---------------------------------------------------------------------------
+# ops/corpus 是**源码目录**，不是数据目录。
+# 上面的 \corpus/\ 规则会匹配任意层级的 corpus/，把 ops/corpus/*.py 全吞掉 ——
+# 2026-11-04 发现：当天写的 _ingest_judgement.py / _ingest_parallel.py /
+# _ingest_cot.py / _score_corpus.py 因为这条规则从没进过 git。
+# 这里显式放行；gitignore 里后写的规则优先，且要先放行目录本身再放行内容。
+# ---------------------------------------------------------------------------
+!ops/corpus/
+!ops/corpus/**
+# __pycache__ / .pyc 永久忽略（上面 !ops/corpus/** 会把它们一起放行，这里收回）
+ops/corpus/__pycache__/
+*.pyc

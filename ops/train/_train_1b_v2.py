@@ -44,7 +44,7 @@ MASKS = pathlib.Path("/root/v21/masks")
 QUOTA = pathlib.Path("/root/v21/v21_quota_30B_v5.json")   #: v5：books_zh 750M（约 2.2 轮），量从 zh_web 富余出
 VOCAB = 65536
 MODEL_KEYS = ("d", "n_layer", "n_head", "n_kv", "hidden", "max_seq")
-#: **结构唯一来源 = config-1b.yaml 的 model: 段**。
+#: **结构唯一来源 = config-1_5b.yaml 的 model: 段**。
 #: 2026-11-03 之前这里是硬编码常量，和 config 靠人手工保持一致——
 #: 评审时发现三处口径并存（1.2207B / 1.38B / 1.1956B），根因就是它。
 #: 现在 ARCH 由 `_model_arch()` 在启动时填充；缺字段直接报错，不静默走默认。
@@ -163,7 +163,7 @@ class Sampler:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default="config-1b.yaml",
+    ap.add_argument("--config", default="config-1_5b.yaml",
                     help="模型结构的唯一来源（config 的 model: 段），不再硬编码 ARCH")
     ap.add_argument("--tokens", type=float, default=30e9)
     ap.add_argument("--micro", type=int, default=6)

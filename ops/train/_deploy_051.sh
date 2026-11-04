@@ -10,7 +10,7 @@ else
   echo '缺 /root/repo_slim.tgz'
 fi
 echo '== 关键文件 =='
-for f in config-1b.yaml researcher/pretrain500.py ops/train/_shard_stream.py; do
+for f in config-1_5b.yaml researcher/pretrain500.py ops/train/_shard_stream.py; do
   if [ -e "/root/repo/$f" ]; then echo "  有 $f"; else echo "  缺 $f"; fi
 done
 echo '== tokenizer =='

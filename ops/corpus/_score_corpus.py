@@ -133,13 +133,16 @@ def main() -> int:
     ap.add_argument("--lang", default="zh", help="zh / en / id")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--limit", type=int, default=0, help="每 profile 最多处理多少篇（0=全部）")
+    #: 用于今天新产的 bins（不在 corpus-v20/v21 里）：直接指定分片目录
+    ap.add_argument("--dir", default="", help="直接指定分片目录")
+    ap.add_argument("--out-dir", default="", help="分数输出目录")
     a = ap.parse_args()
 
     from tokenizers import Tokenizer
     tk = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
 
     for name in a.profiles:
-        d = load_profile(name)
+        d = pathlib.Path(a.dir) if a.dir else load_profile(name)
         if d is None:
             print(f"  {name}: 找不到分片")
             continue
@@ -168,7 +171,7 @@ def main() -> int:
               f"({int(keep.sum()):,} 篇)")
         if a.dry_run:
             continue
-        out = SCORES / name
+        out = (pathlib.Path(a.out_dir) / name) if a.out_dir else (SCORES / name)
         out.mkdir(parents=True, exist_ok=True)
         arr.astype(np.float16).tofile(out / "score.npy")
         keep.tofile(out / "keep.npy")

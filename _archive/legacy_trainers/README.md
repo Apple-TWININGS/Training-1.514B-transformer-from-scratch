@@ -7,6 +7,6 @@
 | `_train_1b.py` | 10-29 的早期入口，被后续版本取代 |
 | `_train_1b_stream.py` | 11-01 版本，**有致命 bug**（`return 0` 写函数外、f-string 引号冲突、`NameError: core`），已由 `_train_1b_v2.py` 重写取代；其 `ARCH` 常量（L24/kv2/hidden6912 = 1.38B）与现行 config（L28/kv4/hidden4608 = 1.2207B）不一致 |
 
-**当前唯一训练入口：`ops/train/_train_1b_v2.py`**（模型结构以 `config-1b.yaml` 为准，参数量 1,220,666,368）。
+**当前唯一训练入口：`ops/train/_train_1b_v2.py`**（模型结构以 `config-1_5b.yaml` 为准，参数量 1,220,666,368）。
 
 > 保留这两个文件只为了让历史文档里的引用还能找到原文；任何 `grep` 到它们得出的参数量/结构结论都是过时的。
