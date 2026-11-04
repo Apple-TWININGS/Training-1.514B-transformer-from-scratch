@@ -8,9 +8,9 @@
 **改了一边、忘了另一边，而且没有任何东西会报错。**
 
 所以这里钉三件事：
-1. `config-1_5b.yaml` 的 `model:` 段 == `ops/train/_train_1b_stream.py` 的 `ARCH` 常量
+1. `config-1_5b.yaml` 的 `model:` 段 == `ops/train/_train_1b_v2.py` 的 `ARCH` 常量
    （逐字段，多一个少一个都算错）；
-2. 同一段参数在 meta device 上实例化 `GPT500` 数出来必须是 **1,031,906,816**；
+2. 同一段参数在 meta device 上实例化 `GPT500` 数出来必须是 **1,513,627,776**（1.5B 档）；
 3. `train:` 段里的每个键都必须是训练脚本真的有的 argparse 参数 —— 键名写错的话
    `--config` 会在启动时退出，这个测试则是提前在本地红。
 """
@@ -96,7 +96,7 @@ def test_config_exists_and_has_the_three_sections(cfg):
     """三段各司其职：model 记录架构、train 真的被读、meta 只是注释。
 
     ⚠️ 2026-11-04：原来断言 `train["steps"]`，但现行 config 用的是
-    **`train.tokens`（目标 token 数 30B）**，步数由训练器按 tokens 算出来
+    **`train.tokens`（目标 token 数 45B）**，步数由训练器按 tokens 算出来
     （`tokens // (micro*accum*seq*world)`）。断言不存在的键 → 永远红。
     """
     assert cfg["model"] and cfg["train"] and cfg["meta"]
@@ -119,7 +119,7 @@ def test_model_section_matches_the_trainer_arch(cfg):
 def test_parameter_count_matches_the_config():
     """参数量**现算**，不写常数（旧的 1_195_600_000 早就过期，测试一直是红的）。"""
     n = _params_from_config()
-    assert PARAM_RANGE[0] < n < PARAM_RANGE[1], f"参数量 {n:,} 超出 1B 档区间"
+    assert PARAM_RANGE[0] < n < PARAM_RANGE[1], f"参数量 {n:,} 超出 1.5B 档区间"
     assert _params_from_config() == n, "同一次算两遍不该不一样"
 
 
@@ -150,7 +150,7 @@ def test_budget_matches_the_documented_45b_tokens(cfg):
     ⚠️ 2026-11-04：这条原来叫 `..._20_6b_tokens`，断言每步 65,536 token（20.6B 老口径）。
     现行方案是 **45B**：micro 3 × seq 4096 × accum 1 × world 2 = 24,576 token/步。
 （2026-11-05 从 micro 6 × seq 2048 切换：显存与全局 batch 都不变，序列翻倍）
-    config 里没有 `steps` 字段，步数是**算出来的**（1,220,703 步）。
+    config 里没有 `steps` 字段，步数是**算出来的**（1,831,054 步）。
     """
     tr = cfg["train"]
     per_step = tr["micro"] * tr["accum"] * tr["seq"]

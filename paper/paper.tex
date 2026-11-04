@@ -72,17 +72,20 @@ an 8-gram audit over 1{,}536{,}000 sampled tokens puts whole-corpus repetition a
 \textbf{9.2\%}, against \textbf{21.5\%} for the 65k corpus on which the small models were
 in fact trained; excluding code the figure is 5.3\%, and excluding code and one
 LaTeX-heavy append it is 2.8\%. What survives is syntax rather than content
-(Section~\ref{sec:v20}). On the compute side, a measured two-A800 configuration
-sustains \textbf{35{,}100 tokens/s} at 66\,GB per device --- \textbf{6.8 days} for the
-20.6B-token epoch --- and gradient checkpointing turns out to be a negative return;
+(Section~\ref{sec:v20}). On the compute side, a two-A800 smoke run measures
+\textbf{17{,}229 tokens/s} at \textbf{67.7\,GB} per device over 200 steps (still
+ramping; the steady-state projection is \textbf{23{,}821 tokens/s}, i.e.\
+\textbf{21.9 days} for the 45B-token run) --- and gradient checkpointing turns out to be a negative return;
 Muon consumes \textbf{19\%} of a step and batching its Newton--Schulz iteration buys only
 \textbf{1.16$\times$}, while cutting that iteration from five steps to three shifts the update
 direction by up to \textbf{20\%} (a different optimiser, not a saving); and a KV cache added to
 the decoder gives token-identical greedy output at
-\textbf{3.04$\times$} the speed on CPU (Section~\ref{sec:throughput}). The 1B
-continuation is specified at $d{=}1536$, 32 layers, 12 heads, 2 KV heads, SwiGLU
-$d_{ff}{=}5120$, QK-normalisation and tied embeddings: \textbf{1{,}031{,}906{,}816}
-parameters, one epoch at the Chinchilla ratio, with a
+\textbf{3.04$\times$} the speed on CPU (Section~\ref{sec:throughput}). The main run is
+specified at $d{=}2304$, 28 layers, 16 heads, 4 KV heads, SwiGLU
+$d_{ff}{=}5120$, QK-normalisation, tied embeddings and a 4{,}096-token context:
+\textbf{1{,}513{,}627{,}776} parameters trained on \textbf{45B tokens}
+($29.7\times$ the parameter count --- a \emph{deliberate} over-training beyond the
+20$\times$ compute-optimal point), with a
 Base$\rightarrow$Mid$\rightarrow$Decay schedule (75/18/7\% of tokens; mid-stage
 mathematics $\times2$, code $\times1.5$, books $\times3$) that costs no extra compute
 --- but whose benefit over a flat schedule we have \emph{not} measured and therefore do
@@ -152,8 +155,9 @@ Our contributions are:
   repetition (9.2\%, against 21.5\% for the corpus the small models actually saw), with
   the residual attributed to code and LaTeX markup rather than duplicated prose
   (Section~\ref{sec:v20}).
-\item A measured operating point for a 1B dense model on two A800s --- 35{,}100 tok/s at
-  66\,GB per device, 6.8 days for a 20.6B-token epoch --- including three ablations whose
+\item A measured operating point for a 1.5B dense model on two A800s: 17{,}229 tok/s over
+  200 steps at 67.7\,GB per device (still ramping; 23{,}821 tok/s projected, i.e.\ 21.9
+  days for the 45B-token run) --- including three ablations whose
   answer is negative (gradient checkpointing costs 9\%; batching the Newton--Schulz iteration
   returns only 1.16$\times$ because the cost is matmul volume rather than launch count; and
   cutting the iteration from five steps to three moves the update direction by up to 20\%),
@@ -501,8 +505,8 @@ profiles already present --- chiefly the same \texttt{math\_web} download fetche
 --- and were dropped before the merge.\footnote{Append ledger:
 \texttt{docs/evidence-20261028/cross\_report.json} and \texttt{meta.json}; merged corpus:
 \texttt{docs/evidence-20261028/audit\_v20.json}.} Table~\ref{tab:v20} reports the
-composition, and the two facts that matter for what follows are the size (1.6 epochs of
-the 20.6B-token 1B budget) and the shape (a third of the tokens are code).
+composition, and the two facts that matter for what follows are the size (0.73 epochs of
+the 45B-token main-run budget) and the shape (a third of the tokens are code).
 
 \begin{table}[t]
 \centering\small
@@ -640,11 +644,14 @@ Table~\ref{tab:throughput}.
 
 \begin{table}[t]
 \centering\small
-\caption{Measured training configuration for the 1B dense model
+\caption{Measured training configuration for the \emph{earlier} 1B dense model
 ($d{=}1536$, 32 layers, 12 heads, 2 KV heads, $d_{ff}{=}5120$, vocabulary 65{,}536) on
-two A800-80GB devices over PCIe/SYS with no NVLink. The absolute rows are the chosen
-configuration; every row below the second rule is an ablation measured against it, and a
-rejected ablation is reported rather than silently dropped.}
+two A800-80GB devices over PCIe/SYS with no NVLink. The adopted configuration is now
+1.5B ($d{=}2304$, 28 layers, 16 heads, 4 KV heads, context 4{,}096): it measures
+14{,}525 tok/s on one A800 and 17{,}229 tok/s on two over 200 steps (still ramping;
+23{,}821 tok/s projected). The absolute rows describe that earlier 1B model; every row
+below the second rule is an ablation measured against it, and a rejected ablation is
+reported rather than silently dropped.}
 \label{tab:throughput}
 \begin{tabular}{ll}
 \toprule
@@ -654,7 +661,7 @@ Batch & micro-batch 8 per device, accumulation 2 (16 global) \\
 \midrule
 Throughput & \textbf{35{,}100 tokens/s} \\
 Peak memory & 66 GB per device \\
-20.6B tokens & \textbf{6.8 days} \\
+20.6B tokens (earlier config) & \textbf{6.8 days} \\
 \midrule
 Ablation: gradient checkpointing & $-9\%$ (rejected) \\
 Ablation: accumulation 1 instead of 2 & $-17\%$ (rejected) \\
@@ -707,7 +714,7 @@ unaffordable while every step recomputed the whole prefix.
 
 \paragraph{A staged schedule, adopted and deliberately uncredited.} {\sloppy Following the
 Base$\rightarrow$Mid$\rightarrow$Decay recipe of recent small-model reports, we split the
-20.6B-token epoch into three stages that differ only in learning rate and mixture
+45B-token run into three stages that differ only in learning rate and mixture
 (Table~\ref{tab:stages}). It costs no extra compute: the schedule reads the same data,
 weighted differently, and the stage boundaries double as checkpoints, so the three
 segments can be compared for free after the fact.\par}
@@ -1155,39 +1162,45 @@ chain-of-thought data produced \emph{no} measurable gain.
 
 \subsection{Why 1.5B and not 1.22B}
 
-Fixing the token budget at 30B, the data-to-parameter ratio is the variable of
+Fixing the token budget at the adopted 45B, the data-to-parameter ratio is the variable of
 interest. Table~\ref{tab:param-tradeoff} lists the three candidates we measured on
 a single A800 (bf16 with fp32 master weights,
 \texttt{expandable\_segments} enabled, \texttt{torch.compile} on).
 
 \begin{table}[h]
 \centering
-\caption{Architecture candidates at a fixed 30B-token budget. Throughput is
-measured on one A800; the two-GPU column applies the measured scaling factor of
-$1.64\times$. Cost assumes \textyen 11/hour for two GPUs.}
+\caption{Architecture candidates. Throughput is measured on one A800 at sequence
+length 2{,}048; the two-GPU column applies the measured scaling factor of
+$1.64\times$. Cost assumes \textyen 11/hour for two GPUs. The 30B wall clock is the
+earlier budget; the adopted candidate B is now run at 45B, and its 45B wall clock is a
+projection pending a steady-state measurement.}
 \label{tab:param-tradeoff}
-\begin{tabular}{lrrrrrr}
+\begin{tabular}{lrrrrrrr}
 \hline
-Candidate & Parameters & micro & VRAM/GPU & 1-GPU tok/s & 30B (2 GPUs) & Cost \\
+Candidate & Parameters & micro & VRAM/GPU & 1-GPU tok/s & 2-GPU (proj.) & 30B (2 GPUs) & 45B (2 GPUs) \\
 \hline
-1.22B & 1{,}220{,}666{,}368 & 8 & 69.5\,GB & 18{,}900 & 11.2\,d & \textyen 2{,}960 \\
-A     & 1{,}363{,}237{,}888 & 8 & 76.3\,GB & 15{,}784 & 13.4\,d & \textyen 3{,}540 \\
-\textbf{B} & \textbf{1{,}513{,}627{,}776} & \textbf{6} & \textbf{67.7\,GB} & \textbf{14{,}525} & \textbf{14.6\,d} & \textbf{\textyen 3{,}857} \\
+1.22B & 1{,}220{,}666{,}368 & 8 & 69.5\,GB & 18{,}900 & 31{,}000 & 11.2\,d & 16.8\,d \\
+A     & 1{,}363{,}237{,}888 & 8 & 76.3\,GB & 15{,}784 & 25{,}885 & 13.4\,d & 20.1\,d \\
+\textbf{B} & \textbf{1{,}513{,}627{,}776} & \textbf{3}$^\dagger$ & \textbf{67.7\,GB} & \textbf{14{,}525} & \textbf{23{,}821} & \textbf{14.6\,d} & \textbf{21.9\,d} \\
 \hline
 \end{tabular}
 \end{table}
 
-Candidate B corresponds to a ratio of $19.8\times$, essentially the compute-optimal
-point of 20 tokens per parameter, whereas 1.22B corresponds to $24.6\times$.
+$^\dagger$ Sequence length 4{,}096; the 30B-era rows used 2{,}048.
+
+Candidate B corresponds to $45/1.514=29.7\times$ at the adopted budget (and
+$19.8\times$ at 30B) --- a \emph{deliberate} over-training beyond the 20$\times$
+compute-optimal point --- whereas 1.22B corresponds to $24.6\times$ at 30B and
+$36.9\times$ at 45B.
 Candidate A sits closer to the memory ceiling (2.9\,GB of headroom) and would leave
 little room for the communication buffers that data-parallel training allocates,
 so we did not adopt it.
 
-A micro-batch of 6 rather than 8 is a deliberate choice rather than a compromise:
-$6 \times 2048 \times 2 = 24{,}576$ tokens per step, which matches the global batch
-at which the learning rate and warm-up schedule were calibrated. Raising micro to 8
-would change the global batch to 32{,}768 and require re-tuning. Micro-batch size has
-no effect on inference speed and affects generalisation only through the global batch.
+A micro-batch of 3 with sequence length 4{,}096 is a deliberate choice rather than a
+compromise: $3 \times 4096 \times 2 = 24{,}576$ tokens per step, the same global batch
+as the earlier $6 \times 2048$, at which the learning rate and warm-up schedule were
+calibrated --- so neither needed re-tuning. Micro-batch size has no effect on inference
+speed and affects generalisation only through the global batch.
 
 \subsection{Throughput: 44\% without new hardware}
 
@@ -1230,17 +1243,20 @@ precisely what compilation addresses.
 \subsection{Corpus composition under a fixed budget}
 
 The corpus comprises 87.1\,GiB of \texttt{uint16} shards, a nominal capacity of about
-46.8B tokens. After quality and deduplication masks, 28.29B tokens are safely
-allocatable, i.e.\ 94.4\% of the 30B budget; the remaining 5.6\% is \emph{held as
-reserve} rather than filled.
+46.8B tokens. The current recipe is quota \textbf{v14}: \textbf{19 buckets summing to
+exactly 100\%} of the \textbf{45B}-token budget (largest shares: code 28.00\%,
+\texttt{ultrafine\_zh} 19.17\%, \texttt{zh\_web} 15.45\%, mathematics 10.00\%,
+\texttt{books\_zh} 8.50\%). Newly measured supply --- \texttt{chinese-fineweb-edu}
+\textbf{8.7B} tokens (96.7\% Chinese, uniq8 0.997, \textbf{0.0\%} overlap with
+\texttt{zh\_web}), zhwiki 3.1B, MNBVC QA 2.5B, annual reports 1.2B and local statutes
+9.43M --- totals \textbf{+15.5B}, so the 45B recipe needs only \textbf{2.5B} more and
+leaves a \textbf{13B} surplus.
 
-Each bucket is capped at two epochs of exposure. Concretely, the parallel-corpus
-bucket would require 1.50B tokens at a 5\% share, but only 0.11B are available, so
-its allocation is capped at 0.218B. Filling the budget would have meant presenting
-the same samples four or more times. Since repeated data yields diminishing returns
-beyond four passes, and since compute is the binding constraint, we prefer to
-train on fewer unique tokens. The reserve is released once the missing sources
-(multi-way parallel corpora, standards, philosophy) are complete.
+Exposure is capped per bucket. With \texttt{books\_zh} at 3.825B allocated against 1.56B
+available, that bucket runs at 2.45 epochs; topping it up is an open data-acquisition
+task rather than something a larger quota can fix. Since repeated data yields diminishing
+returns beyond four passes, and since compute is the binding constraint, we prefer to
+train on fewer unique tokens.
 
 \subsection{A controlled experiment on chain-of-thought data}
 
@@ -1319,11 +1335,12 @@ with a name-leakage criterion so that it does not contaminate knowledge scores.
 \section{Limitations}
 
 \paragraph{Scale of the token budget.}
-A 1.5B model trained on 30B tokens should not be expected to exhibit emergent
+A 1.5B model trained on 45B tokens should not be expected to exhibit emergent
 multi-step reasoning. Published small-model results that report such behaviour use
 two to three orders of magnitude more data: TinyLlama (1.1B) is trained on 3T
 tokens, MobileLLM-R1 ($<$1B) on roughly 2T, and the first SmolLM generation on about
-600B. Our 30B budget corresponds to $19.8$ tokens per parameter, which suffices for
+600B. Our 45B budget corresponds to $29.7$ tokens per parameter (a deliberate
+over-training), which suffices for
 language and domain knowledge but not for the kind of procedural competence that the
 logic suite probes. Extrapolating from our measured throughput, reaching 2T tokens
 would require about 207 days and \textyen 54{,}600 on the same two GPUs, which is
@@ -1395,16 +1412,17 @@ scores accordingly.
 
 \section{Next steps}
 
-\paragraph{1B dense (specified, awaiting launch).} The configuration we settled on is
-$d{=}1536$, 32 layers, 12 heads (head width 128), 2 KV heads, SwiGLU with
+\paragraph{1.5B dense (locked, awaiting launch).} The configuration we settled on is
+$d{=}2304$, 28 layers, 16 heads (head width 144), 4 KV heads, SwiGLU with
 $d_{ff}{=}5120$, RoPE, RMSNorm with QK-normalisation on the query/key projections, tied
-embeddings and a 65k vocabulary: \textbf{1{,}031{,}906{,}816} parameters. This supersedes
-the earlier $d{=}2048$/22-layer sketch (1.126B). The change is a \emph{design choice we
-have not measured}: at a fixed parameter count we trade width for depth and add
-QK-normalisation as a stability insurance policy, so that a single launch at this size
-does not hinge on an unswept learning rate. Budget is one epoch at the Chinchilla ratio,
-$D\approx20N=20.6$B tokens, which the 33.03B-token corpus covers at 1.6 epochs --- the
-binding constraint of the previous generation is gone. The launch is also the first to use
+embeddings, a 65k vocabulary and a 4{,}096-token context:
+\textbf{1{,}513{,}627{,}776} parameters. This supersedes both the $d{=}1536$/32-layer
+1.03B plan and the earlier $d{=}2048$/22-layer sketch (1.126B); a MiniCPM-style deep-narrow
+shape was rejected because at equal nameplate size it becomes 1.531B parameters, needs
+73.5\,GB of activation memory, and the 1--3\% effect it is supposed to buy is below our
+benchmark's resolution. The budget is \textbf{45B tokens} ($29.7\times$ the parameter
+count --- deliberately over-trained); the 33.03B-token corpus covers 0.73 epochs of it,
+with \textbf{+15.5B} of newly measured supply available. The launch is also the first to use
 the staged schedule of Table~\ref{tab:stages}; the boundary checkpoints it produces are
 what will let us price the recipe afterwards.
 
