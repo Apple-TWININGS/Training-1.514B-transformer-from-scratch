@@ -202,6 +202,13 @@ def main() -> int:
     if a.ac:
         model.grad_ckpt = True                 #: 激活检查点：反向重算，省激活显存
         say("激活检查点：开")
+    #: 2026-11-04：`torch.compile` 能把 **LM head + cross_entropy 融合**，而那个
+    #: 65536 词表 × 8 亿 logit 的头是当前的瓶颈（micro 6→7 只涨 1.2%，说明不是
+    #: batch 太小，是这一步的显存带宽/算子开销）。
+    #: ⚠️ 编译要在 DDP 之前包，且首次 forward 会花 1–3 分钟编译 —— 冒烟时别被这吓到。
+    if os.environ.get("TRAIN_COMPILE", "0") == "1":
+        say("torch.compile：开（首次 forward 会编译 1–3 分钟）")
+        model = torch.compile(model)
     ddp = torch.nn.parallel.DistributedDataParallel(model, device_ids=[local],
                                                     gradient_as_bucket_view=True)
     opt = torch.optim.AdamW(ddp.parameters(), lr=a.lr, betas=(0.9, 0.95),
@@ -246,8 +253,12 @@ def main() -> int:
     sampler = BlockSampler(quota, BUCKETS, seed=1234 + int(os.environ.get("RANK", 0)),
                            profile_weights=pw, exclude=excl)
     #: 后台预取：CPU 读下一块时 GPU 在算这一步，把 IO 和计算重叠掉
-    feed = Prefetcher(sampler, need=a.micro * a.seq, depth=4)
-    say(f"I/O：顺序读 {sampler.readahead/1e6:.1f}M token 块 + 后台预取（深度 4）")
+    #: ⚠️ 2026-11-04：深度从 4 提到 8（每个 batch 只有 4096 token ≈ 32 KB，
+    #: 8 个才 256 KB，内存代价可忽略）。**并且循环里必须用 `feed.get()`** ——
+    #: 之前创建了却从没调用，IO 是同步的，还多一个线程抢同一个 sampler。
+    _depth = int(os.environ.get("PREFETCH_DEPTH", 8))
+    feed = Prefetcher(sampler, need=a.micro * a.seq, depth=_depth)
+    say(f"I/O：顺序读 {sampler.readahead/1e6:.1f}M token 块 + 后台预取（深度 {_depth}）")
     bounds = [float(x) for x in a.stages.split(",")] if a.stages else []
     mix = json.loads(a.mix) if a.mix else {}
     cur_stage = ""
@@ -283,18 +294,41 @@ def main() -> int:
             lr_scale = warm                              #: base/mid：恒 1.0
         for g in opt.param_groups:
             g["lr"] = a.lr * lr_scale
-        tot = 0.0
+        #: ⚠️ 用张量累加 loss，**不要每步 `float(loss.detach())`** ——
+        #: 那会强制一次 GPU→CPU 同步，每步白等 1–3%。只在打日志时取一次值。
+        tot_t = None
         for _ in range(a.accum):
-            buf = sampler.next_tokens(a.micro * a.seq).astype(np.int64)
-            x = torch.from_numpy(buf[:-1].reshape(a.micro, a.seq)).cuda(local, non_blocking=True)
-            y = torch.from_numpy(buf[1:].reshape(a.micro, a.seq)).cuda(local, non_blocking=True)
+            #: ⭐ 2026-11-04：原来这里直接调 `sampler.next_tokens()`，而第 249 行
+            #: 创建的 `Prefetcher` **从未被调用** —— 结果是
+            #:   ① IO 全程同步（日志里"后台预取深度 4"是假的）
+            #:   ② 预取线程也在消费同一个 sampler → **两个消费者抢一个数据源**
+            #: 现在改成从预取队列取：IO 和计算真正重叠。
+            buf = feed.get().astype(np.int64, copy=False)
+            #: pin_memory 才能让 `non_blocking=True` 真的异步；否则它退化成同步拷贝
+            x = torch.from_numpy(buf[:-1].reshape(a.micro, a.seq)).pin_memory().cuda(local, non_blocking=True)
+            y = torch.from_numpy(buf[1:].reshape(a.micro, a.seq)).pin_memory().cuda(local, non_blocking=True)
             with torch.amp.autocast("cuda", dtype=torch.bfloat16):
                 logits = ddp(x)
-                loss = F.cross_entropy(logits.view(-1, logits.shape[-1]), y.view(-1))
+                #: ⭐ logits 是 (micro, seq, 65536) = 8 亿个数。整块算 CE 时
+                #: softmax 会生成 ~3.2 GB 的 fp32 中间量 —— 这是 73.5 GB 显存的主因。
+                #: 按位置分块算，数学上完全等价，峰值降到 1/N。
+                lf = logits.view(-1, logits.shape[-1])
+                yf = y.view(-1)
+                n_pos = lf.shape[0]
+                ce_chunk = 4096
+                if n_pos <= ce_chunk:
+                    loss = F.cross_entropy(lf, yf)
+                else:
+                    loss = sum(F.cross_entropy(lf[i:i + ce_chunk], yf[i:i + ce_chunk],
+                                               reduction="sum")
+                               for i in range(0, n_pos, ce_chunk)) / n_pos
             (loss / a.accum).backward()
-            tot += float(loss.detach())
-            del logits, loss, x, y
+            d = loss.detach()
+            tot_t = d if tot_t is None else tot_t + d
+            del logits, loss, x, y, d
+        tot = float(tot_t) if tot_t is not None else 0.0
         torch.nn.utils.clip_grad_norm_(ddp.parameters(), 1.0)
+
         opt.step()
         opt.zero_grad(set_to_none=True)
         seen += per_step
