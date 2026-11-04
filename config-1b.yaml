@@ -25,15 +25,18 @@ model:
   n_head: 16       # 不变（head_dim 128 → 144）
   n_kv: 4          # 不变（GQA 4:1）
   hidden: 5120     # 4608 → 5120（≈2.22×d，SwiGLU）
-  max_seq: 2048
+  #: 2026-11-05：2048 → 4096。配合 micro 6→3，全局 batch 仍是 24,576、
+  #: 显存仍是 67.7 GB，但序列翻倍（约 3,000 汉字，能装下短合同）
+  max_seq: 4096
   modern: true   # RoPE + RMSNorm + SwiGLU + QK-norm
 tie: true
 
 train:
-  tokens: 30000000000
-  micro: 6
+  #: 2026-11-05：30B → 45B（数据比 19.8× → 29.7×）
+  tokens: 45000000000
+  micro: 3
   accum: 1
-  seq: 2048
+  seq: 4096                 #: 与 model.max_seq 保持一致
   lr: 0.0003
   warmup: 2000
   save_every: 500
