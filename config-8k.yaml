@@ -1,0 +1,42 @@
+model:
+  vocab: 65536
+  d: 2304
+  n_layer: 28
+  n_head: 16
+  n_kv: 4
+  hidden: 5120
+  max_seq: 8192
+  modern: true
+  theta: 100000
+tie: true
+train:
+  tokens: 150000000
+  micro: 1
+  accum: 1
+  seq: 2048
+  lr: 0.0003
+  warmup: 2000
+  save_every: 500
+  log_every: 50
+  stages: 0.75,0.93
+  mix:
+    mid:
+      math: 1.3
+      code: 1.2
+      cot_math: 1.5
+      ultrafine_zh: 1.2
+    decay:
+      ultrafine_zh: 2.0
+      cot_math: 2.0
+      books_zh: 1.5
+      wiki: 1.5
+      zh_pro: 1.5
+      ind: 1.2
+      zh_web: 0.5
+      en_other: 0.6
+      code: 0.7
+      instr_seed: 4.0
+meta:
+  params: 1513627776
+  note: 8K 长上下文扩展阶段（在 30B@2K 之后跑）。micro 降 1 因为激活随 seq 线性涨。估算 3 小时 / ¥33
+  throughput: 1.5B micro6 待实测（估算双卡约 24,000 tok/s）
