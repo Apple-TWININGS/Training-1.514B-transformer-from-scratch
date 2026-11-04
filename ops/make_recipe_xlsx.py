@@ -12,7 +12,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
-V9 = pathlib.Path(r"D:\_work\quota_v9_snapshot.json")
+V9 = pathlib.Path(r"D:\_work\quota_v12_snapshot.json")
 
 #: 桶 → (中文名, 数据来源, 可用量token, 状态)
 #: 状态：✅ 已就绪 / ⏳ 正在产出 / ⚠️ 待补 / 🔒 已有数据未接
@@ -50,7 +50,7 @@ BUCKETS = {
     "stem_text": ("STEM 文本", "stem_text", 48_002_940, "✅"),
 }
 
-#: v1→v9 的变更历史（关键节点）
+#: v1→v12 的变更历史（关键节点）
 HISTORY = [
     ("v1", "2026-10-31", "初始 13 桶计划", "30.02B", "覆盖仅 79.7%"),
     ("v3", "2026-11-02", "按实扫可用量重配平", "29.98B", "覆盖 108.5%"),
@@ -62,7 +62,7 @@ HISTORY = [
      "采纳评审建议，用 guten_books 补书籍"),
     ("v8", "2026-11-04", "code→**28%**（中间值），新增 ultrafine_zh 8% + philosophy 1.5%，zh_web→23.47%",
      "29.98B", "用千问筛过的高质量网页替换原始网页"),
-    ("v9", "2026-11-04", "新增 cot_math 2%（从 math 分出，math 10%→8%）", "29.98B",
+    ("v12", "2026-11-04", "新增 cot_math 2%（从 math 分出，math 10%→8%）", "29.98B",
      "补推理类文本，直指 500M 的逻辑失败"),
 ]
 
@@ -137,7 +137,7 @@ def main() -> int:
     for i, w in enumerate([24, 14, 78], 1):
         ws3.column_dimensions[get_column_letter(i)].width = w
 
-    out = pathlib.Path(r"docs\配比表_v9.xlsx")
+    out = pathlib.Path(r"docs\配比表_v12.xlsx")
     out.parent.mkdir(parents=True, exist_ok=True)
     wb.save(out)
     print(f"已生成 {out}（3 个 sheet）")

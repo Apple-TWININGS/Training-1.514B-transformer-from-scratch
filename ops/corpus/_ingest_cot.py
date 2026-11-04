@@ -77,6 +77,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--target-tokens", type=int, default=400_000_000)
     ap.add_argument("--shard-tokens", type=int, default=50_000_000)
+    #: 断点续跑：新分片编号接着已有文件往后排，不覆盖
+    ap.add_argument("--shard-offset", type=int, default=0)
     a = ap.parse_args()
 
     tk = Tokenizer.from_file(str(TOK))
@@ -89,24 +91,33 @@ def main() -> int:
     stat = collections.Counter()
     seen: set[str] = set()
     got = 0
-    buf = np.zeros(0, dtype=np.uint16)
-    shard_i = 0
+    #: ⭐ 2026-11-04：**不要每篇都 np.concatenate**（O(n²) 拷贝）。
+    #: 用 list 攒块，写分片时合并一次。
+    chunks: list[np.ndarray] = []
+    buf_tokens = 0
+    shard_i = a.shard_offset
     shards = []
+    _eos = np.array([EOS], dtype=np.uint16)
 
-    def flush(arr):
-        nonlocal shard_i
+    def flush() -> None:
+        nonlocal shard_i, chunks, buf_tokens
+        if not chunks:
+            return
+        arr = np.concatenate(chunks + [_eos], dtype=np.uint16)
         shard_i += 1
         p = OUT / f"cot_math_{shard_i:04d}.bin"
         arr.tofile(p)
         shards.append((p.name, int(arr.size)))
         print(f"  写出 {p.name}: {arr.size:,} token", flush=True)
+        chunks.clear()
+        buf_tokens = 0
 
     #: 批量分词用的暂存区（见下面 drain）
     pending: list[tuple[str]] = []
 
     def drain() -> None:
-        """把 pending 里的文本一次性批量分词，写进 buf。"""
-        nonlocal buf, got
+        """把 pending 里的文本一次性批量分词，写进 chunks。"""
+        nonlocal got, buf_tokens
         if not pending:
             return
         texts = [t[0] for t in pending]
@@ -115,12 +126,12 @@ def main() -> int:
                 stat["token太少"] += 1
                 continue
             arr = np.asarray(e.ids, dtype=np.uint16)
-            buf = np.concatenate((buf, arr, np.array([EOS], dtype=np.uint16)))
+            chunks.append(arr)
+            buf_tokens += arr.size + 1
             got += arr.size + 1
             stat["收下"] += 1
-            if buf.size >= a.shard_tokens:
-                flush(buf)
-                buf = np.zeros(0, dtype=np.uint16)
+            if buf_tokens >= a.shard_tokens:
+                flush()
         pending.clear()
 
     for fi, f in enumerate(files, 1):
@@ -159,8 +170,8 @@ def main() -> int:
         drain()
         print(f"[{fi}/{len(files)}] {f.name[:36]} · {n:,} 条 · 累计 {got/1e6:.1f}M token", flush=True)
 
-    if buf.size:
-        flush(buf)
+    if chunks:
+        flush()
     meta = {"profile": "cot_math", "tokens": int(got), "items": int(stat["收下"]),
             "shards": shards, "dropped": dict(stat), "eos": EOS}
     (OUT / "_stat.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
