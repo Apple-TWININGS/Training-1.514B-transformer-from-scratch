@@ -7,7 +7,7 @@ grew to a **1B-parameter** model.
 > **Canonical configuration (locked 2026-11-04)**: the main experiment is **1.2207B**
 > (`d2048 / L28 / h16 / kv4 / hidden4608`). The older 1.171B (L24/kv2) and 1.03B (d1536/L32)
 > figures in historical documents are **obsolete**. The single source of truth is the `model:`
-> section of `config-1b.yaml`; the trainer reads it at startup (`_model_arch()`).
+> section of `config-1_5b.yaml`; the trainer reads it at startup (`_model_arch()`).
 >
 > **Every number has a provenance**: `docs/*.md` are conclusion pages, `docs/evidence-*/` holds
 > raw JSON, `ops/**` holds runnable scripts. Numbers without a source — or numbers that disagree
@@ -304,7 +304,7 @@ through the local machine). Large transfers always go instance-to-instance.
 ## 10. Layout
 
 ```
-config-1b.yaml            single source of truth (model: section)
+config-1_5b.yaml            single source of truth (model: section)
 research/pretrain500.py   GPT500 / Muon / wrap_cached
 research/posttrain.py     legacy-stack SFT/CPT/DPO
 research/sft_modern.py    new-stack (GPT500 format) SFT — use this for arms

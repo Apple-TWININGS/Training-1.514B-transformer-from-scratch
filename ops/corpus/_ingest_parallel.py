@@ -105,7 +105,7 @@ def main() -> int:
         nonlocal shard_i, chunks, buf_tokens
         if not chunks:
             return
-        arr = np.concatenate(chunks + [_eos], dtype=np.uint16)
+        arr = np.concatenate(chunks, dtype=np.uint16)
         shard_i += 1
         p = OUT / f"parallel_zh_en_{shard_i:04d}.bin"
         arr.tofile(p)
@@ -130,7 +130,8 @@ def main() -> int:
                     stat["token太少"] += 1
                     continue
                 arr = np.asarray(e.ids, dtype=np.uint16)
-                chunks.append(arr)              #: O(1)，不再拷贝整个 buf
+                chunks.append(arr)       #: O(1)，不再拷贝整个 buf
+                chunks.append(_eos)      #: ⚠️ 每篇都要带 EOS，否则整片连成一篇
                 buf_tokens += arr.size + 1
                 got += arr.size + 1
                 n_pair += 1

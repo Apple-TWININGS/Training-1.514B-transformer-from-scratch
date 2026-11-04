@@ -3,7 +3,7 @@ train.py — 在真实中文语料上训练字符级 GPT（GPU / CPU / 分布式
 
 ⚠️ 这个入口跑的是**字符级玩具基线**（128 维 / 4 层 / 128 上下文 / 256KB 语料 / CPU
 几分钟），用来演示训练循环、日志与曲线。**项目主实验是 1B 预训练**，入口是
-`ops/train/_train_1b_stream.py`，超参在根目录 `config-1b.yaml`。
+`ops/train/_train_1b_stream.py`，超参在根目录 `config-1_5b.yaml`。
 
 相比旧版（CPU 单机），本版本升级：
 - **GPU 支持**：``device = cuda if available else cpu``，数据与模型自动迁移；

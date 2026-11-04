@@ -16,7 +16,7 @@
 
 | 文件 | 内容 |
 |---|---|
-| `config-1b.yaml` | 1B 预训练配置（模型 + 训练 + 阶段配比）|
+| `config-1_5b.yaml` | 1B 预训练配置（模型 + 训练 + 阶段配比）|
 | `ops/train/_train_1b_v2.py` | DDP 训练入口：bf16 autocast + fp32 master、AdamW(fused)、WSD 调度、桶配额采样、断点续训 |
 | `ops/corpus/_masked_sampler.py` | 掩码感知采样器：按桶配额抽、按 profile 权重加权、排除验证集 |
 | `ops/corpus/_block_sampler.py` | 顺序大块读 + 后台预取（把 IO 与 GPU 计算重叠）|
@@ -30,7 +30,7 @@
 | 四卡吞吐 | 37,786 tok/s（仅 1.56×）| 同上；A800 **PCIe 无 NVLink**，通信成瓶颈 |
 | 训练总量 | 30B token | `docs/PLAN-30B-20261102.md` |
 | 预计工期 | 14.4 天（2 卡）| 30e9 ÷ 24,156 tok/s |
-| 学习率 | 3e-4，warmup 2000 | `config-1b.yaml` |
+| 学习率 | 3e-4，warmup 2000 | `config-1_5b.yaml` |
 | 调度 | WSD（0.75 / 0.93 分段）| 同上；不用 cosine |
 
 ## 为什么选现代栈（有对照实验）

@@ -39,7 +39,7 @@ def main() -> int:
             except OSError:
                 continue
             files.append(p)
-    for f in ("config-1b.yaml", "pyproject.toml", "README.md", ".gitignore"):
+    for f in ("config-1_5b.yaml", "pyproject.toml", "README.md", ".gitignore"):
         p = ROOT / f
         if p.is_file():
             files.append(p)

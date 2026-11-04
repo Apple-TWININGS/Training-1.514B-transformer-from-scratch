@@ -6,14 +6,14 @@ from __future__ import annotations
 import pathlib
 import re
 
-# 1) config-1b.yaml
-p = pathlib.Path("config-1b.yaml")
+# 1) config-1_5b.yaml
+p = pathlib.Path("config-1_5b.yaml")
 s = p.read_text(encoding="utf-8")
 s = re.sub(r"^(\s*)n_layer:\s*\d+", r"\1n_layer: 24", s, flags=re.M)
 s = re.sub(r"^(\s*)hidden:\s*\d+", r"\1hidden: 6912", s, flags=re.M)
 s = re.sub(r"^(\s*)d:\s*\d+", r"\1d: 2048", s, flags=re.M)
 p.write_text(s, encoding="utf-8")
-print("config-1b.yaml:", [ln.strip() for ln in s.splitlines() if "n_layer" in ln or "hidden" in ln])
+print("config-1_5b.yaml:", [ln.strip() for ln in s.splitlines() if "n_layer" in ln or "hidden" in ln])
 
 # 2) 训练脚本 ARCH
 p = pathlib.Path("ops/train/_train_1b_stream.py")

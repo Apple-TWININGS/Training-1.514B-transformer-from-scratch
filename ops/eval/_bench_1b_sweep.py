@@ -9,7 +9,7 @@
 分别测 `compile=关/开` × `bs=2/4/6`，给训练排期一个可信的 tok/s。
 
 用法（在 002 上）：
-    python _bench_1b_sweep.py --config config-1b.yaml --steps 8
+    python _bench_1b_sweep.py --config config-1_5b.yaml --steps 8
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ import torch.nn.functional as F
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default="config-1b.yaml")
+    ap.add_argument("--config", default="config-1_5b.yaml")
     ap.add_argument("--steps", type=int, default=8)
     ap.add_argument("--seq", type=int, default=2048)
     ap.add_argument("--vocab", type=int, default=65536)

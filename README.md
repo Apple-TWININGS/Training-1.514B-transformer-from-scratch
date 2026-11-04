@@ -5,7 +5,7 @@
 
 > **口径（2026-11-04 定稿）**：主实验是 **1.2207B**（`d2048 / L28 / h16 / kv4 / hidden4608`）。
 > 历史文档里的 1.171B（L24/kv2）与 1.03B（d1536/L32）都是**旧口径，已作废**。
-> 结构唯一来源是 `config-1b.yaml` 的 `model:` 段，训练器启动时读取（`_model_arch()`）。
+> 结构唯一来源是 `config-1_5b.yaml` 的 `model:` 段，训练器启动时读取（`_model_arch()`）。
 >
 > **每一个数字都有出处**：`docs/*.md` 是结论页，`docs/evidence-*/` 是原始 JSON，
 > `ops/**` 是可重跑的脚本。没有出处或两次口径对不上的数字，不写进本文档。
@@ -294,7 +294,7 @@ final6  388,151   最终去重（0.0%，全部唯一）
 ## 十、目录结构
 
 ```
-config-1b.yaml            唯一结构来源（model: 段）
+config-1_5b.yaml            唯一结构来源（model: 段）
 research/pretrain500.py   GPT500 / Muon / wrap_cached
 research/posttrain.py     旧栈 SFT/CPT/DPO
 research/sft_modern.py    新栈（GPT500 格式）SFT —— 训 arm 用这个

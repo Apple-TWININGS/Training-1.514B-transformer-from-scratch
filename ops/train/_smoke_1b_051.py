@@ -29,7 +29,7 @@ sys.path.insert(0, str(REPO))
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", default=str(REPO / "config-1b.yaml"))
+    ap.add_argument("--config", default=str(REPO / "config-1_5b.yaml"))
     ap.add_argument("--steps", type=int, default=20)
     ap.add_argument("--bs", type=int, default=2)
     ap.add_argument("--seq", type=int, default=2048)

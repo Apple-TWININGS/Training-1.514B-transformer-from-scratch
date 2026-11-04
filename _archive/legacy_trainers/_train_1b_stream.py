@@ -101,7 +101,7 @@ def main():
     ap.add_argument("--decay-lr", type=float, default=0.2, help="decay 起点 LR 系数")
     #: 关掉 no_sync（用于 A/B 对比通信占比；默认开启）
     ap.add_argument("--no-sync-off", action="store_true")
-    #: 主跑的超参记录在仓库根目录 config-1b.yaml；这里只把它的 train: 段当默认值
+    #: 主跑的超参记录在仓库根目录 config-1_5b.yaml；这里只把它的 train: 段当默认值
     ap.add_argument("--config", default="", help="YAML：train: 段作为默认值，命令行仍优先")
     _load_config(ap)
     a = ap.parse_args()
