@@ -1,0 +1,12 @@
+{
+ "tokenizer": "checkpoints/_sft250m/n336/tokenizer65k/tokenizer.json",
+ "tokenizer_md5": "d35c190f4e43d3ce8c15b1fb470ddb77",
+ "vocab": 65536,
+ "rows_encoded": 1400,
+ "chars": 1900405,
+ "tokens": 1434072,
+ "tokens_per_char": 0.7546,
+ "chars_per_token": 1.3252,
+ "per_row_tokens_per_char_median": 0.7458,
+ "note": "raw wikitext (templates/refs/tables included), same text the HF dataset exposes"
+}

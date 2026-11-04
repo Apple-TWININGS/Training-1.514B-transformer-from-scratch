@@ -1,0 +1,26 @@
+{
+   "author" : "Sima Qian",
+   "dynasty" : {
+      "from" : {
+         "id" : 6,
+         "name" : "Western Han"
+      },
+      "to" : {
+         "id" : 6,
+         "name" : "Western Han"
+      }
+   },
+   "edition" : {
+      "collectionid" : 7,
+      "title" : "武英殿二十四史",
+      "url" : "http://ctext.org/library.pl?if=en&res=77688"
+   },
+   "lastmodified" : "2015-12-07 20:40:31",
+   "tags" : [
+      "TEXTDB"
+   ],
+   "title" : "史記",
+   "toptitle" : "史記",
+   "topurn" : "ctp:shiji",
+   "workurn" : "ctp:work:shiji"
+}

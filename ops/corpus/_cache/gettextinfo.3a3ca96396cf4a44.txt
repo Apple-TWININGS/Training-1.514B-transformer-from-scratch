@@ -1,0 +1,26 @@
+{
+   "dynasty" : {
+      "from" : {
+         "id" : 4,
+         "name" : "Warring States"
+      },
+      "to" : {
+         "id" : 9,
+         "name" : "Han"
+      }
+   },
+   "edition" : {
+      "collectionid" : 1,
+      "description" : "景江安傅氏雙鑑樓藏明成化庚寅刊本",
+      "title" : "四部叢刊初編",
+      "url" : "http://ctext.org/library.pl?if=en&res=77442"
+   },
+   "lastmodified" : "2015-12-07 20:40:31",
+   "tags" : [
+      "TEXTDB"
+   ],
+   "title" : "山海經",
+   "toptitle" : "山海經",
+   "topurn" : "ctp:shan-hai-jing",
+   "workurn" : "ctp:work:shan-hai-jing"
+}

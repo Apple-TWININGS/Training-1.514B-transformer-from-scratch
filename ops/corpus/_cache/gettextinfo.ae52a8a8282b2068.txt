@@ -1,0 +1,6 @@
+{
+   "error" : {
+      "code" : "ERR_UNDEFINED_URN",
+      "description" : "Resource does not exist."
+   }
+}

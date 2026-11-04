@@ -1,0 +1,6 @@
+{
+   "error" : {
+      "code" : "ERR_INVALID_PARAM",
+      "description" : "gettexttitles: 'urn' is not a valid parameter for this function."
+   }
+}

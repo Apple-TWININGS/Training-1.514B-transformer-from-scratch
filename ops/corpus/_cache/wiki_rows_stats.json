@@ -1,0 +1,36 @@
+{
+ "source": "datasets-server rows API, wikimedia/wikipedia 20231101.zh train",
+ "num_rows_measured": 1384748,
+ "rows_sampled": 1400,
+ "offsets": [
+  0,
+  50000,
+  100000,
+  200000,
+  300000,
+  400000,
+  500000,
+  650000,
+  800000,
+  950000,
+  1100000,
+  1200000,
+  1300000,
+  1380000
+ ],
+ "chars_total_sampled": 1900405,
+ "chars_mean": 1357.4,
+ "chars_median": 334.0,
+ "chars_p10": 78,
+ "chars_p90": 2797,
+ "chars_max": 51002,
+ "stub_share_lt200": 0.3643,
+ "utf8_bytes_per_char": 2.596,
+ "est_total_chars": 1.88,
+ "est_total_utf8_gb": 5.64,
+ "title_keyword_share": {
+  "hist": 0.0357,
+  "geo": 0.1221,
+  "other": 0.8421
+ }
+}

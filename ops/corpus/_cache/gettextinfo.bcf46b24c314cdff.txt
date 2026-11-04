@@ -1,0 +1,25 @@
+{
+   "dynasty" : {
+      "from" : {
+         "id" : 11,
+         "name" : "Western Jin"
+      },
+      "to" : {
+         "id" : 11,
+         "name" : "Western Jin"
+      }
+   },
+   "edition" : {
+      "collectionid" : 7,
+      "title" : "武英殿二十四史",
+      "url" : "http://ctext.org/library.pl?if=en&res=77691"
+   },
+   "lastmodified" : "2015-12-07 20:40:31",
+   "tags" : [
+      "TEXTDB"
+   ],
+   "title" : "三國志",
+   "toptitle" : "三國志",
+   "topurn" : "ctp:sanguozhi",
+   "workurn" : "ctp:work:sanguozhi"
+}

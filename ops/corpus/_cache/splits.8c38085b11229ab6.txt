@@ -1,0 +1,1 @@
+{"splits":[{"dataset":"buddhist-nlp/daizhige","config":"default","split":"train"},{"dataset":"buddhist-nlp/daizhige","config":"default","split":"validation"},{"dataset":"buddhist-nlp/daizhige","config":"default","split":"test"}],"pending":[],"failed":[]}

@@ -1,0 +1,25 @@
+{
+   "dynasty" : {
+      "from" : {
+         "id" : 7,
+         "name" : "Xin"
+      },
+      "to" : {
+         "id" : 8,
+         "name" : "Eastern Han"
+      }
+   },
+   "edition" : {
+      "collectionid" : 7,
+      "title" : "武英殿二十四史",
+      "url" : "http://ctext.org/library.pl?if=en&res=77689"
+   },
+   "lastmodified" : "2015-12-07 20:40:31",
+   "tags" : [
+      "TEXTDB"
+   ],
+   "title" : "漢書",
+   "toptitle" : "漢書",
+   "topurn" : "ctp:han-shu",
+   "workurn" : "ctp:work:han-shu"
+}

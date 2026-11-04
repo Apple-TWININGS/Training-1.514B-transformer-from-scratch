@@ -1,0 +1,78 @@
+{
+ "repo": "garychowcmu/daizhigev20",
+ "files_sampled": 6,
+ "chars": 430190,
+ "bytes": 1273875,
+ "tokens": 386476,
+ "bytes_per_char": 2.961,
+ "tokens_per_char": 0.8984,
+ "punct_per_char": 0.0828,
+ "samples": [
+  {
+   "path": "佛藏/大藏经/杂藏/史传部/集沙门不应拜俗等事.txt",
+   "size_bytes_on_github": 156208,
+   "chars": 52794,
+   "bytes": 156208,
+   "bytes_per_char": 2.959,
+   "tokens": 48324,
+   "tokens_per_char": 0.9153,
+   "punct_per_char": 0.1122,
+   "table_markers": 0
+  },
+  {
+   "path": "儒藏/孝经/孝经集传.txt",
+   "size_bytes_on_github": 240858,
+   "chars": 80768,
+   "bytes": 240858,
+   "bytes_per_char": 2.982,
+   "tokens": 70650,
+   "tokens_per_char": 0.8747,
+   "punct_per_char": 0.0,
+   "table_markers": 0
+  },
+  {
+   "path": "医藏/本草撮要.txt",
+   "size_bytes_on_github": 189189,
+   "chars": 66021,
+   "bytes": 189189,
+   "bytes_per_char": 2.866,
+   "tokens": 61669,
+   "tokens_per_char": 0.9341,
+   "punct_per_char": 0.1227,
+   "table_markers": 0
+  },
+  {
+   "path": "史藏/志存记录/罪惟录选辑.txt",
+   "size_bytes_on_github": 226108,
+   "chars": 75769,
+   "bytes": 226108,
+   "bytes_per_char": 2.984,
+   "tokens": 69605,
+   "tokens_per_char": 0.9186,
+   "punct_per_char": 0.1631,
+   "table_markers": 0
+  },
+  {
+   "path": "子藏/笔记/东山杂记.txt",
+   "size_bytes_on_github": 174917,
+   "chars": 58661,
+   "bytes": 174917,
+   "bytes_per_char": 2.982,
+   "tokens": 51219,
+   "tokens_per_char": 0.8731,
+   "punct_per_char": 0.1578,
+   "table_markers": 0
+  },
+  {
+   "path": "易藏/易经/易变体义.txt",
+   "size_bytes_on_github": 286595,
+   "chars": 96177,
+   "bytes": 286595,
+   "bytes_per_char": 2.98,
+   "tokens": 85009,
+   "tokens_per_char": 0.8839,
+   "punct_per_char": 0.0,
+   "table_markers": 0
+  }
+ ]
+}

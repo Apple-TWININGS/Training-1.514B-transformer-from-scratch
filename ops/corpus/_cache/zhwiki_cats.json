@@ -1,0 +1,3052 @@
+{
+ "measured_at": "2026-10-29T10:55:03",
+ "api": "https://zh.wikipedia.org/w/api.php",
+ "zhwiki_articles": 1563361,
+ "zhwiki_pages": 8517951,
+ "depth": 2,
+ "cap": 480,
+ "interval_s": 2.1,
+ "categories_visited": 487,
+ "subtree_pages_union": 35612,
+ "subtree_pages_union_share_of_articles": 0.0228,
+ "per_seed": {
+  "Category:中国历史": {
+   "categories": 155,
+   "pages": 1388,
+   "subcats": 1816
+  },
+  "Category:中国地理": {
+   "categories": 206,
+   "pages": 30901,
+   "subcats": 1268
+  },
+  "Category:考古学": {
+   "categories": 33,
+   "pages": 291,
+   "subcats": 167
+  },
+  "Category:中国考古": {
+   "categories": 1,
+   "pages": 0,
+   "subcats": 0
+  },
+  "Category:中国历史地理": {
+   "categories": 1,
+   "pages": 0,
+   "subcats": 0
+  },
+  "Category:中国古代史": {
+   "categories": 18,
+   "pages": 293,
+   "subcats": 139
+  },
+  "Category:中国朝代": {
+   "categories": 9,
+   "pages": 68,
+   "subcats": 98
+  },
+  "Category:文物": {
+   "categories": 17,
+   "pages": 133,
+   "subcats": 64
+  },
+  "Category:古建筑": {
+   "categories": 1,
+   "pages": 0,
+   "subcats": 0
+  },
+  "Category:博物馆": {
+   "categories": 22,
+   "pages": 346,
+   "subcats": 248
+  },
+  "Category:世界遗产": {
+   "categories": 13,
+   "pages": 335,
+   "subcats": 202
+  },
+  "Category:中国世界遗产": {
+   "categories": 1,
+   "pages": 0,
+   "subcats": 0
+  },
+  "Category:考古遗址": {
+   "categories": 1,
+   "pages": 0,
+   "subcats": 0
+  },
+  "Category:文物保护单位": {
+   "categories": 9,
+   "pages": 1857,
+   "subcats": 175
+  }
+ },
+ "article_size_probes": [
+  {
+   "cat": "<random>",
+   "n": 50,
+   "mean_bytes": 8967.8,
+   "median_bytes": 3654
+  },
+  {
+   "cat": "Category:中国历史",
+   "n": 23,
+   "mean_bytes": 42767.1,
+   "median_bytes": 8661
+  },
+  {
+   "cat": "Category:中国地理",
+   "n": 21,
+   "mean_bytes": 13117.4,
+   "median_bytes": 8465
+  },
+  {
+   "cat": "Category:考古学",
+   "n": 50,
+   "mean_bytes": 7581.4,
+   "median_bytes": 3026
+  },
+  {
+   "cat": "Category:世界遗产",
+   "n": 9,
+   "mean_bytes": 52438.2,
+   "median_bytes": 13829
+  },
+  {
+   "cat": "Category:博物馆",
+   "n": 17,
+   "mean_bytes": 7453.5,
+   "median_bytes": 3366
+  },
+  {
+   "cat": "Category:文物",
+   "n": 9,
+   "mean_bytes": 4810.7,
+   "median_bytes": 3000
+  }
+ ],
+ "category_info": {
+  "Category:中国历史": {
+   "size": 35,
+   "pages": 23,
+   "subcats": 12,
+   "files": 0
+  },
+  "Category:中华人民共和国历史": {
+   "size": 17,
+   "pages": 5,
+   "subcats": 12,
+   "files": 0
+  },
+  "Category:世界遗产": {
+   "size": 21,
+   "pages": 9,
+   "subcats": 12,
+   "files": 0
+  },
+  "Category:中国交通": {
+   "size": 27,
+   "pages": 5,
+   "subcats": 22,
+   "files": 0
+  },
+  "Category:中国丘陵": {
+   "size": 10,
+   "pages": 10,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国半岛": {
+   "size": 15,
+   "pages": 10,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:世界遺產小作品": {
+   "size": 56,
+   "pages": 56,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中华民国历史": {
+   "size": 11,
+   "pages": 3,
+   "subcats": 8,
+   "files": 0
+  },
+  "Category:世界遺產列表": {
+   "size": 155,
+   "pages": 155,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中华人民共和国行政区划": {
+   "size": 17,
+   "pages": 7,
+   "subcats": 10,
+   "files": 0
+  },
+  "Category:世界遗产模板": {
+   "size": 16,
+   "pages": 11,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:中国区域地理": {
+   "size": 24,
+   "pages": 11,
+   "subcats": 13,
+   "files": 0
+  },
+  "Category:中华民国历史模板": {
+   "size": 2,
+   "pages": 0,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国优秀旅游城市": {
+   "size": 18,
+   "pages": 18,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国八景": {
+   "size": 22,
+   "pages": 17,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:中华人民共和国地理列表": {
+   "size": 12,
+   "pages": 9,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:中国保护区": {
+   "size": 20,
+   "pages": 11,
+   "subcats": 9,
+   "files": 0
+  },
+  "Category:世界遗产专题": {
+   "size": 4,
+   "pages": 1,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:中国主题公园": {
+   "size": 7,
+   "pages": 1,
+   "subcats": 6,
+   "files": 0
+  },
+  "Category:中国十景": {
+   "size": 10,
+   "pages": 8,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中华人民共和国水利": {
+   "size": 25,
+   "pages": 16,
+   "subcats": 9,
+   "files": 0
+  },
+  "Category:中华民国大陆时期小作品": {
+   "size": 34,
+   "pages": 31,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:中华人民共和国测绘": {
+   "size": 6,
+   "pages": 5,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中国历代中兴": {
+   "size": 10,
+   "pages": 10,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中华人民共和国领土": {
+   "size": 5,
+   "pages": 3,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中华民国疆域": {
+   "size": 7,
+   "pages": 5,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中华人民共和国历史列表": {
+   "size": 4,
+   "pages": 2,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国事件列表": {
+   "size": 5,
+   "pages": 3,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国卫生史": {
+   "size": 4,
+   "pages": 1,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:中国事件": {
+   "size": 28,
+   "pages": 0,
+   "subcats": 28,
+   "files": 0
+  },
+  "Category:中华人民共和国城乡规划": {
+   "size": 14,
+   "pages": 11,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:中国传统服饰": {
+   "size": 29,
+   "pages": 19,
+   "subcats": 10,
+   "files": 0
+  },
+  "Category:上海市的历史博物馆": {
+   "size": 8,
+   "pages": 8,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中华人民共和国地理政治模板": {
+   "size": 14,
+   "pages": 14,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国东北地理": {
+   "size": 9,
+   "pages": 4,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:中华人民共和国飞地": {
+   "size": 18,
+   "pages": 17,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:世界遺產暫定名單": {
+   "size": 24,
+   "pages": 23,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中国历代治世": {
+   "size": 30,
+   "pages": 29,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中华人民共和国历史学": {
+   "size": 23,
+   "pages": 19,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:中国公园模板": {
+   "size": 27,
+   "pages": 27,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:上古八大姓": {
+   "size": 11,
+   "pages": 11,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:21世紀香港廢除": {
+   "size": 3,
+   "pages": 0,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:中华人民共和国宗教活动场所": {
+   "size": 1,
+   "pages": 0,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中华人民共和国地震": {
+   "size": 15,
+   "pages": 4,
+   "subcats": 11,
+   "files": 0
+  },
+  "Category:中华人民共和国题材作品": {
+   "size": 8,
+   "pages": 1,
+   "subcats": 7,
+   "files": 0
+  },
+  "Category:中国军事场所": {
+   "size": 1,
+   "pages": 0,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中华人民共和国道路小作品": {
+   "size": 120,
+   "pages": 117,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:上海各时期历史": {
+   "size": 9,
+   "pages": 0,
+   "subcats": 9,
+   "files": 0
+  },
+  "Category:中国世界遗产": {
+   "size": 0,
+   "pages": 0,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:21世紀北京廢除": {
+   "size": 1,
+   "pages": 0,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中国历史地理": {
+   "size": 0,
+   "pages": 0,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国古代制度": {
+   "size": 50,
+   "pages": 42,
+   "subcats": 8,
+   "files": 0
+  },
+  "Category:中国古代行政区划": {
+   "size": 29,
+   "pages": 4,
+   "subcats": 25,
+   "files": 0
+  },
+  "Category:中国历史模板": {
+   "size": 28,
+   "pages": 15,
+   "subcats": 13,
+   "files": 0
+  },
+  "Category:中国各省地理": {
+   "size": 46,
+   "pages": 1,
+   "subcats": 45,
+   "files": 0
+  },
+  "Category:中国史年表": {
+   "size": 27,
+   "pages": 24,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:中国各朝代分类": {
+   "size": 24,
+   "pages": 0,
+   "subcats": 24,
+   "files": 0
+  },
+  "Category:中国古代行政区划模板": {
+   "size": 5,
+   "pages": 3,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国历史小作品": {
+   "size": 238,
+   "pages": 234,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:中国各朝代模板": {
+   "size": 29,
+   "pages": 3,
+   "subcats": 26,
+   "files": 0
+  },
+  "Category:中国各朝代列表": {
+   "size": 16,
+   "pages": 0,
+   "subcats": 16,
+   "files": 0
+  },
+  "Category:中国各省地理模板": {
+   "size": 15,
+   "pages": 1,
+   "subcats": 14,
+   "files": 0
+  },
+  "Category:中国各省历史模板": {
+   "size": 29,
+   "pages": 0,
+   "subcats": 29,
+   "files": 0
+  },
+  "Category:中国历史导航模板": {
+   "size": 34,
+   "pages": 29,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:中国古代职业": {
+   "size": 17,
+   "pages": 13,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:中国古代官制模板": {
+   "size": 2,
+   "pages": 0,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国历史信息框模板": {
+   "size": 5,
+   "pages": 5,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国历史学": {
+   "size": 48,
+   "pages": 40,
+   "subcats": 8,
+   "files": 0
+  },
+  "Category:中国各省地理列表": {
+   "size": 4,
+   "pages": 0,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:中国古代行政区划小作品": {
+   "size": 148,
+   "pages": 129,
+   "subcats": 19,
+   "files": 0
+  },
+  "Category:中国各朝代小作品": {
+   "size": 20,
+   "pages": 0,
+   "subcats": 20,
+   "files": 0
+  },
+  "Category:中国各省地名": {
+   "size": 24,
+   "pages": 0,
+   "subcats": 24,
+   "files": 0
+  },
+  "Category:中国历史小作品模板": {
+   "size": 4,
+   "pages": 3,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中国各省地理小作品": {
+   "size": 6,
+   "pages": 0,
+   "subcats": 6,
+   "files": 0
+  },
+  "Category:中国历史主题首页": {
+   "size": 12,
+   "pages": 11,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中国各时期历史": {
+   "size": 44,
+   "pages": 0,
+   "subcats": 44,
+   "files": 0
+  },
+  "Category:中国各省地形": {
+   "size": 35,
+   "pages": 0,
+   "subcats": 35,
+   "files": 0
+  },
+  "Category:中国古代军事": {
+   "size": 9,
+   "pages": 3,
+   "subcats": 6,
+   "files": 0
+  },
+  "Category:中国历史人物题材作品": {
+   "size": 34,
+   "pages": 17,
+   "subcats": 17,
+   "files": 0
+  },
+  "Category:中国历史人物": {
+   "size": 6,
+   "pages": 1,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:中国各省历史列表": {
+   "size": 2,
+   "pages": 1,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中国各朝代事件": {
+   "size": 21,
+   "pages": 0,
+   "subcats": 21,
+   "files": 0
+  },
+  "Category:中国各城市旅游景点": {
+   "size": 18,
+   "pages": 0,
+   "subcats": 18,
+   "files": 0
+  },
+  "Category:中国各省旅游景点": {
+   "size": 36,
+   "pages": 0,
+   "subcats": 36,
+   "files": 0
+  },
+  "Category:中国古生物学": {
+   "size": 4,
+   "pages": 2,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国古代历法": {
+   "size": 52,
+   "pages": 51,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中国各省聚居地": {
+   "size": 3,
+   "pages": 0,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:中国各民族聚居地": {
+   "size": 6,
+   "pages": 4,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国历史学组织": {
+   "size": 14,
+   "pages": 12,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国历史二级政区模板": {
+   "size": 22,
+   "pages": 22,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国各地区地理": {
+   "size": 5,
+   "pages": 0,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:中国古代史": {
+   "size": 30,
+   "pages": 13,
+   "subcats": 17,
+   "files": 0
+  },
+  "Category:中国历史侧面模板": {
+   "size": 8,
+   "pages": 8,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国各时期军事史": {
+   "size": 8,
+   "pages": 1,
+   "subcats": 7,
+   "files": 0
+  },
+  "Category:中国各时期政治史": {
+   "size": 7,
+   "pages": 0,
+   "subcats": 7,
+   "files": 0
+  },
+  "Category:中国各省各主题历史": {
+   "size": 37,
+   "pages": 0,
+   "subcats": 37,
+   "files": 0
+  },
+  "Category:中国历史遗迹": {
+   "size": 1,
+   "pages": 0,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中国古代人物": {
+   "size": 8,
+   "pages": 0,
+   "subcats": 8,
+   "files": 0
+  },
+  "Category:中国各省建立": {
+   "size": 32,
+   "pages": 0,
+   "subcats": 32,
+   "files": 0
+  },
+  "Category:中国各省自然保护区": {
+   "size": 8,
+   "pages": 0,
+   "subcats": 8,
+   "files": 0
+  },
+  "Category:中国城市": {
+   "size": 21,
+   "pages": 7,
+   "subcats": 14,
+   "files": 0
+  },
+  "Category:中国君主": {
+   "size": 35,
+   "pages": 9,
+   "subcats": 26,
+   "files": 0
+  },
+  "Category:中国地理": {
+   "size": 51,
+   "pages": 21,
+   "subcats": 30,
+   "files": 0
+  },
+  "Category:中国年号": {
+   "size": 7,
+   "pages": 1,
+   "subcats": 6,
+   "files": 0
+  },
+  "Category:中国地理学家": {
+   "size": 58,
+   "pages": 53,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:中国国家级自然保护区": {
+   "size": 197,
+   "pages": 197,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国平原": {
+   "size": 41,
+   "pages": 36,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:中国岛屿": {
+   "size": 14,
+   "pages": 2,
+   "subcats": 12,
+   "files": 0
+  },
+  "Category:中国山脉": {
+   "size": 41,
+   "pages": 35,
+   "subcats": 6,
+   "files": 0
+  },
+  "Category:中国山峰": {
+   "size": 10,
+   "pages": 4,
+   "subcats": 6,
+   "files": 0
+  },
+  "Category:中国大陆": {
+   "size": 6,
+   "pages": 3,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:中国城市模板": {
+   "size": 32,
+   "pages": 2,
+   "subcats": 30,
+   "files": 0
+  },
+  "Category:中国地理模板": {
+   "size": 39,
+   "pages": 26,
+   "subcats": 13,
+   "files": 0
+  },
+  "Category:中国地理列表": {
+   "size": 23,
+   "pages": 14,
+   "subcats": 9,
+   "files": 0
+  },
+  "Category:中国地图": {
+   "size": 6,
+   "pages": 4,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国宗教场所": {
+   "size": 4,
+   "pages": 0,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:中国各省行政区划": {
+   "size": 41,
+   "pages": 0,
+   "subcats": 41,
+   "files": 0
+  },
+  "Category:中国地理小作品": {
+   "size": 489,
+   "pages": 483,
+   "subcats": 6,
+   "files": 0
+  },
+  "Category:中国地理大区": {
+   "size": 14,
+   "pages": 8,
+   "subcats": 6,
+   "files": 0
+  },
+  "Category:中国地震": {
+   "size": 6,
+   "pages": 0,
+   "subcats": 6,
+   "files": 0
+  },
+  "Category:中国地形": {
+   "size": 21,
+   "pages": 1,
+   "subcats": 20,
+   "files": 0
+  },
+  "Category:中国地质": {
+   "size": 29,
+   "pages": 22,
+   "subcats": 7,
+   "files": 0
+  },
+  "Category:中国城镇": {
+   "size": 9,
+   "pages": 6,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:中国地名消歧义": {
+   "size": 11,
+   "pages": 2,
+   "subcats": 9,
+   "files": 0
+  },
+  "Category:中国君主列表": {
+   "size": 50,
+   "pages": 47,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:中国地名": {
+   "size": 26,
+   "pages": 16,
+   "subcats": 10,
+   "files": 0
+  },
+  "Category:中国广场": {
+   "size": 2,
+   "pages": 0,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国地质灾害": {
+   "size": 1,
+   "pages": 0,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中国地层": {
+   "size": 6,
+   "pages": 5,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中国山峰模板": {
+   "size": 7,
+   "pages": 7,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国地理导航模板": {
+   "size": 23,
+   "pages": 21,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国宗教场所列表": {
+   "size": 15,
+   "pages": 13,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国岛屿模板": {
+   "size": 11,
+   "pages": 11,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国地方史": {
+   "size": 15,
+   "pages": 2,
+   "subcats": 13,
+   "files": 0
+  },
+  "Category:中国地名合称": {
+   "size": 41,
+   "pages": 41,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国城墙列表": {
+   "size": 32,
+   "pages": 32,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国山峰列表": {
+   "size": 35,
+   "pages": 8,
+   "subcats": 27,
+   "files": 0
+  },
+  "Category:中国山口": {
+   "size": 77,
+   "pages": 73,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:中国地理史": {
+   "size": 22,
+   "pages": 11,
+   "subcats": 11,
+   "files": 0
+  },
+  "Category:中国宗教建筑物": {
+   "size": 14,
+   "pages": 0,
+   "subcats": 14,
+   "files": 0
+  },
+  "Category:中国娱乐区": {
+   "size": 3,
+   "pages": 2,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中国岛屿列表": {
+   "size": 11,
+   "pages": 11,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国山崩": {
+   "size": 22,
+   "pages": 21,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中国夜市": {
+   "size": 5,
+   "pages": 4,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中国地理学": {
+   "size": 8,
+   "pages": 6,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国地质公园": {
+   "size": 2,
+   "pages": 0,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国地震模板": {
+   "size": 6,
+   "pages": 6,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国宗教博物馆": {
+   "size": 5,
+   "pages": 4,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中国地图模板": {
+   "size": 13,
+   "pages": 11,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国季节": {
+   "size": 1,
+   "pages": 0,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中国朝代": {
+   "size": 12,
+   "pages": 4,
+   "subcats": 8,
+   "files": 0
+  },
+  "Category:中国沙漠": {
+   "size": 10,
+   "pages": 8,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国盆地": {
+   "size": 22,
+   "pages": 19,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:中国气候": {
+   "size": 20,
+   "pages": 15,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:中国沙地": {
+   "size": 5,
+   "pages": 5,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国村落": {
+   "size": 19,
+   "pages": 12,
+   "subcats": 7,
+   "files": 0
+  },
+  "Category:中国环境": {
+   "size": 16,
+   "pages": 3,
+   "subcats": 13,
+   "files": 0
+  },
+  "Category:中国朝代并称": {
+   "size": 15,
+   "pages": 8,
+   "subcats": 7,
+   "files": 0
+  },
+  "Category:中国神话地理": {
+   "size": 34,
+   "pages": 30,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:中国火山": {
+   "size": 15,
+   "pages": 13,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国水灾": {
+   "size": 12,
+   "pages": 6,
+   "subcats": 6,
+   "files": 0
+  },
+  "Category:中国旱灾": {
+   "size": 10,
+   "pages": 10,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国政治史": {
+   "size": 37,
+   "pages": 11,
+   "subcats": 26,
+   "files": 0
+  },
+  "Category:中国文物模板": {
+   "size": 12,
+   "pages": 8,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:中国文献": {
+   "size": 17,
+   "pages": 0,
+   "subcats": 17,
+   "files": 0
+  },
+  "Category:中国旅游景点": {
+   "size": 44,
+   "pages": 4,
+   "subcats": 40,
+   "files": 0
+  },
+  "Category:中国文化史": {
+   "size": 48,
+   "pages": 20,
+   "subcats": 28,
+   "files": 0
+  },
+  "Category:中国社会史": {
+   "size": 47,
+   "pages": 21,
+   "subcats": 26,
+   "files": 0
+  },
+  "Category:中国水库列表": {
+   "size": 33,
+   "pages": 33,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国水体模板": {
+   "size": 6,
+   "pages": 4,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国文化史模板": {
+   "size": 5,
+   "pages": 1,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:中国湖泊列表": {
+   "size": 9,
+   "pages": 9,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国河流列表": {
+   "size": 33,
+   "pages": 33,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国矿业": {
+   "size": 16,
+   "pages": 3,
+   "subcats": 13,
+   "files": 0
+  },
+  "Category:中国洞穴": {
+   "size": 15,
+   "pages": 13,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国气候数据模板": {
+   "size": 33,
+   "pages": 6,
+   "subcats": 27,
+   "files": 0
+  },
+  "Category:中国气象组织": {
+   "size": 19,
+   "pages": 14,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:中国的园林": {
+   "size": 8,
+   "pages": 0,
+   "subcats": 8,
+   "files": 0
+  },
+  "Category:中国测绘": {
+   "size": 3,
+   "pages": 1,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国海岬": {
+   "size": 1,
+   "pages": 0,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中国朝代主题首页": {
+   "size": 4,
+   "pages": 4,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国疆域": {
+   "size": 4,
+   "pages": 2,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国科举人物列表": {
+   "size": 6,
+   "pages": 5,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中国的历史博物馆": {
+   "size": 76,
+   "pages": 67,
+   "subcats": 9,
+   "files": 0
+  },
+  "Category:中国的考古博物馆": {
+   "size": 34,
+   "pages": 33,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中国皇族题材作品": {
+   "size": 9,
+   "pages": 0,
+   "subcats": 9,
+   "files": 0
+  },
+  "Category:中国水族馆": {
+   "size": 12,
+   "pages": 11,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中国旅游景点列表": {
+   "size": 8,
+   "pages": 7,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中国潜水地点": {
+   "size": 4,
+   "pages": 2,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国特色小镇": {
+   "size": 27,
+   "pages": 25,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国影视城": {
+   "size": 13,
+   "pages": 7,
+   "subcats": 6,
+   "files": 0
+  },
+  "Category:中国森林公园": {
+   "size": 23,
+   "pages": 0,
+   "subcats": 23,
+   "files": 0
+  },
+  "Category:中国滑雪场": {
+   "size": 17,
+   "pages": 17,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国湖畔聚居地": {
+   "size": 1,
+   "pages": 0,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中国灾难列表": {
+   "size": 8,
+   "pages": 6,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国旅游景点模板": {
+   "size": 5,
+   "pages": 5,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国海啸": {
+   "size": 4,
+   "pages": 4,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国河畔聚居地": {
+   "size": 5,
+   "pages": 0,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:中国测绘学家": {
+   "size": 13,
+   "pages": 11,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国热浪": {
+   "size": 5,
+   "pages": 5,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国考古": {
+   "size": 0,
+   "pages": 0,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国行政区划": {
+   "size": 16,
+   "pages": 6,
+   "subcats": 10,
+   "files": 0
+  },
+  "Category:中國地名列表": {
+   "size": 11,
+   "pages": 10,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中国近代史": {
+   "size": 43,
+   "pages": 31,
+   "subcats": 12,
+   "files": 0
+  },
+  "Category:中国高原": {
+   "size": 13,
+   "pages": 8,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:中國古地名": {
+   "size": 54,
+   "pages": 44,
+   "subcats": 10,
+   "files": 0
+  },
+  "Category:中国行政区划模板": {
+   "size": 8,
+   "pages": 2,
+   "subcats": 6,
+   "files": 0
+  },
+  "Category:中国行政区划史": {
+   "size": 8,
+   "pages": 2,
+   "subcats": 6,
+   "files": 0
+  },
+  "Category:中國古代髮型": {
+   "size": 4,
+   "pages": 4,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中国经济史": {
+   "size": 57,
+   "pages": 37,
+   "subcats": 20,
+   "files": 0
+  },
+  "Category:中國傳統遊戲": {
+   "size": 24,
+   "pages": 18,
+   "subcats": 6,
+   "files": 0
+  },
+  "Category:中國地理小作品模板": {
+   "size": 45,
+   "pages": 44,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中國古代政治": {
+   "size": 23,
+   "pages": 13,
+   "subcats": 10,
+   "files": 0
+  },
+  "Category:中国谷地": {
+   "size": 4,
+   "pages": 1,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:中國時間": {
+   "size": 6,
+   "pages": 6,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中國地名並稱": {
+   "size": 17,
+   "pages": 15,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国自然保护区": {
+   "size": 25,
+   "pages": 20,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:中国行政区划列表": {
+   "size": 6,
+   "pages": 2,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:中国行政区划小作品": {
+   "size": 26543,
+   "pages": 26539,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:中國古典文學": {
+   "size": 8,
+   "pages": 3,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:中國朝代背景作品": {
+   "size": 29,
+   "pages": 3,
+   "subcats": 26,
+   "files": 0
+  },
+  "Category:中國古代科學技術": {
+   "size": 11,
+   "pages": 8,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:中国自然灾害": {
+   "size": 13,
+   "pages": 2,
+   "subcats": 11,
+   "files": 0
+  },
+  "Category:中国科技史": {
+   "size": 33,
+   "pages": 16,
+   "subcats": 17,
+   "files": 0
+  },
+  "Category:中國建立": {
+   "size": 7,
+   "pages": 0,
+   "subcats": 7,
+   "files": 0
+  },
+  "Category:中國娛樂事件": {
+   "size": 9,
+   "pages": 1,
+   "subcats": 8,
+   "files": 0
+  },
+  "Category:中國廢除": {
+   "size": 11,
+   "pages": 0,
+   "subcats": 11,
+   "files": 0
+  },
+  "Category:中国飞地": {
+   "size": 2,
+   "pages": 0,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国行政区名消歧义": {
+   "size": 10,
+   "pages": 2,
+   "subcats": 8,
+   "files": 0
+  },
+  "Category:中国观光铁路": {
+   "size": 5,
+   "pages": 5,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中國史學家": {
+   "size": 133,
+   "pages": 124,
+   "subcats": 9,
+   "files": 0
+  },
+  "Category:中国赌场": {
+   "size": 1,
+   "pages": 0,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中國古代民族": {
+   "size": 49,
+   "pages": 33,
+   "subcats": 16,
+   "files": 0
+  },
+  "Category:中國上古氏族": {
+   "size": 14,
+   "pages": 12,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国贵族列表": {
+   "size": 2,
+   "pages": 0,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中國年號列表": {
+   "size": 8,
+   "pages": 8,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中國摩天輪": {
+   "size": 9,
+   "pages": 9,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中國已解散組織": {
+   "size": 8,
+   "pages": 1,
+   "subcats": 7,
+   "files": 0
+  },
+  "Category:中国革命题材作品": {
+   "size": 2,
+   "pages": 0,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中国街区": {
+   "size": 6,
+   "pages": 1,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:中国西部地理": {
+   "size": 16,
+   "pages": 5,
+   "subcats": 11,
+   "files": 0
+  },
+  "Category:中國化石": {
+   "size": 298,
+   "pages": 297,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中国第二次世界大战遗迹": {
+   "size": 7,
+   "pages": 3,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:中国铁路景点": {
+   "size": 1,
+   "pages": 0,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中国第二次世界大战博物馆": {
+   "size": 22,
+   "pages": 22,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中國歷史住宅博物館": {
+   "size": 30,
+   "pages": 30,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中國已不存在的旅遊景點": {
+   "size": 1,
+   "pages": 0,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中國岩層": {
+   "size": 1,
+   "pages": 0,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中國山峰小作品": {
+   "size": 2,
+   "pages": 1,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:中國各省廢除": {
+   "size": 3,
+   "pages": 0,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:中華民國行政區劃": {
+   "size": 8,
+   "pages": 2,
+   "subcats": 6,
+   "files": 0
+  },
+  "Category:全国重点文物保护单位": {
+   "size": 47,
+   "pages": 4,
+   "subcats": 43,
+   "files": 0
+  },
+  "Category:中國軍事史": {
+   "size": 28,
+   "pages": 9,
+   "subcats": 19,
+   "files": 0
+  },
+  "Category:中國歷史著作": {
+   "size": 25,
+   "pages": 16,
+   "subcats": 9,
+   "files": 0
+  },
+  "Category:华东": {
+   "size": 23,
+   "pages": 11,
+   "subcats": 12,
+   "files": 0
+  },
+  "Category:中華人民共和國邊界": {
+   "size": 34,
+   "pages": 16,
+   "subcats": 18,
+   "files": 0
+  },
+  "Category:中華民國島嶼": {
+   "size": 11,
+   "pages": 6,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:中華民國地理": {
+   "size": 10,
+   "pages": 3,
+   "subcats": 7,
+   "files": 0
+  },
+  "Category:中國聚居地": {
+   "size": 9,
+   "pages": 0,
+   "subcats": 9,
+   "files": 0
+  },
+  "Category:中國沙灘": {
+   "size": 7,
+   "pages": 2,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:中國歷史相關列表": {
+   "size": 24,
+   "pages": 13,
+   "subcats": 11,
+   "files": 0
+  },
+  "Category:中國行政區劃單位": {
+   "size": 12,
+   "pages": 0,
+   "subcats": 12,
+   "files": 0
+  },
+  "Category:元朝題材作品": {
+   "size": 6,
+   "pages": 3,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:中國歷史背景作品": {
+   "size": 12,
+   "pages": 1,
+   "subcats": 11,
+   "files": 0
+  },
+  "Category:中國歷史題材作品": {
+   "size": 27,
+   "pages": 7,
+   "subcats": 20,
+   "files": 0
+  },
+  "Category:中華人民共和國海域": {
+   "size": 22,
+   "pages": 10,
+   "subcats": 12,
+   "files": 0
+  },
+  "Category:中華人民共和國地理": {
+   "size": 17,
+   "pages": 9,
+   "subcats": 8,
+   "files": 0
+  },
+  "Category:中華民國城市": {
+   "size": 6,
+   "pages": 2,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:中華民國福建省地理": {
+   "size": 2,
+   "pages": 0,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中國的名稱": {
+   "size": 28,
+   "pages": 26,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中國水體": {
+   "size": 19,
+   "pages": 4,
+   "subcats": 15,
+   "files": 0
+  },
+  "Category:依中国各地而作的分类": {
+   "size": 7,
+   "pages": 0,
+   "subcats": 7,
+   "files": 0
+  },
+  "Category:中國相關偽史": {
+   "size": 11,
+   "pages": 8,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:中國聚居故地": {
+   "size": 22,
+   "pages": 17,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:先秦時代題材作品": {
+   "size": 5,
+   "pages": 1,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:亚洲文物": {
+   "size": 3,
+   "pages": 1,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:云南地质": {
+   "size": 7,
+   "pages": 6,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:五代十国题材作品": {
+   "size": 3,
+   "pages": 1,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中國河流小作品": {
+   "size": 458,
+   "pages": 458,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:以博物馆命名的分类": {
+   "size": 56,
+   "pages": 0,
+   "subcats": 56,
+   "files": 0
+  },
+  "Category:前世界遺產": {
+   "size": 5,
+   "pages": 5,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:华中": {
+   "size": 12,
+   "pages": 8,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:全国红色旅游经典景区": {
+   "size": 189,
+   "pages": 189,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:以人名命名的中国地名": {
+   "size": 71,
+   "pages": 68,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:中國龍捲風災": {
+   "size": 6,
+   "pages": 6,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中國生態區域": {
+   "size": 11,
+   "pages": 11,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:中華人民共和國定居點": {
+   "size": 2,
+   "pages": 0,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:华中地理": {
+   "size": 12,
+   "pages": 8,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:华东地理": {
+   "size": 17,
+   "pages": 8,
+   "subcats": 9,
+   "files": 0
+  },
+  "Category:中華民國地震": {
+   "size": 2,
+   "pages": 0,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:中國歷史爭議": {
+   "size": 22,
+   "pages": 19,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:中華民國大陸時期題材作品": {
+   "size": 3,
+   "pages": 0,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:中華民國歷史學": {
+   "size": 5,
+   "pages": 2,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:北京各时期历史": {
+   "size": 8,
+   "pages": 0,
+   "subcats": 8,
+   "files": 0
+  },
+  "Category:云南各时期历史": {
+   "size": 15,
+   "pages": 0,
+   "subcats": 15,
+   "files": 0
+  },
+  "Category:中國現代化歷史": {
+   "size": 4,
+   "pages": 0,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:内蒙古各时期历史": {
+   "size": 8,
+   "pages": 1,
+   "subcats": 7,
+   "files": 0
+  },
+  "Category:以国家一级行政区划分的博物馆": {
+   "size": 14,
+   "pages": 0,
+   "subcats": 14,
+   "files": 0
+  },
+  "Category:中華人民共和國的文物主題遊徑": {
+   "size": 5,
+   "pages": 0,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:北京廢除": {
+   "size": 3,
+   "pages": 0,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:古建筑": {
+   "size": 0,
+   "pages": 0,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:台灣地理": {
+   "size": 39,
+   "pages": 17,
+   "subcats": 22,
+   "files": 0
+  },
+  "Category:博物馆": {
+   "size": 38,
+   "pages": 17,
+   "subcats": 21,
+   "files": 0
+  },
+  "Category:各國博物館": {
+   "size": 16,
+   "pages": 0,
+   "subcats": 16,
+   "files": 0
+  },
+  "Category:各國考古發現": {
+   "size": 8,
+   "pages": 0,
+   "subcats": 8,
+   "files": 0
+  },
+  "Category:古代中国各时期历史": {
+   "size": 31,
+   "pages": 3,
+   "subcats": 28,
+   "files": 0
+  },
+  "Category:华北": {
+   "size": 11,
+   "pages": 3,
+   "subcats": 8,
+   "files": 0
+  },
+  "Category:博物館小作品": {
+   "size": 260,
+   "pages": 260,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:各年中国": {
+   "size": 21,
+   "pages": 1,
+   "subcats": 20,
+   "files": 0
+  },
+  "Category:各城市博物馆": {
+   "size": 7,
+   "pages": 0,
+   "subcats": 7,
+   "files": 0
+  },
+  "Category:各大洲博物館": {
+   "size": 9,
+   "pages": 0,
+   "subcats": 9,
+   "files": 0
+  },
+  "Category:各地考古學": {
+   "size": 5,
+   "pages": 0,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:各主题中国历史": {
+   "size": 34,
+   "pages": 20,
+   "subcats": 14,
+   "files": 0
+  },
+  "Category:县级文物保护单位": {
+   "size": 27,
+   "pages": 0,
+   "subcats": 27,
+   "files": 0
+  },
+  "Category:各世纪中国": {
+   "size": 42,
+   "pages": 0,
+   "subcats": 42,
+   "files": 0
+  },
+  "Category:博物館藏品": {
+   "size": 7,
+   "pages": 3,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:博物馆类型": {
+   "size": 18,
+   "pages": 17,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:各年代中国": {
+   "size": 222,
+   "pages": 0,
+   "subcats": 222,
+   "files": 0
+  },
+  "Category:博物馆组织": {
+   "size": 11,
+   "pages": 7,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:博物馆奖": {
+   "size": 2,
+   "pages": 1,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:博物馆列表": {
+   "size": 8,
+   "pages": 6,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:博物馆区": {
+   "size": 19,
+   "pages": 17,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:各地区博物馆": {
+   "size": 5,
+   "pages": 0,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:各年中國建立": {
+   "size": 222,
+   "pages": 0,
+   "subcats": 222,
+   "files": 0
+  },
+  "Category:各年代中國建立": {
+   "size": 47,
+   "pages": 0,
+   "subcats": 47,
+   "files": 0
+  },
+  "Category:各年中國廢除": {
+   "size": 129,
+   "pages": 0,
+   "subcats": 129,
+   "files": 0
+  },
+  "Category:各千紀中國建立": {
+   "size": 4,
+   "pages": 0,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:各世紀中國建立": {
+   "size": 24,
+   "pages": 0,
+   "subcats": 24,
+   "files": 0
+  },
+  "Category:各年代中國廢除": {
+   "size": 18,
+   "pages": 0,
+   "subcats": 18,
+   "files": 0
+  },
+  "Category:古代世界七大奇迹": {
+   "size": 9,
+   "pages": 9,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:各世紀中國廢除": {
+   "size": 5,
+   "pages": 0,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:各國世界遺產": {
+   "size": 161,
+   "pages": 1,
+   "subcats": 160,
+   "files": 0
+  },
+  "Category:博物馆人物": {
+   "size": 8,
+   "pages": 3,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:博物馆史": {
+   "size": 4,
+   "pages": 2,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:华南地理": {
+   "size": 11,
+   "pages": 5,
+   "subcats": 6,
+   "files": 0
+  },
+  "Category:各主題中華民國歷史": {
+   "size": 10,
+   "pages": 0,
+   "subcats": 10,
+   "files": 0
+  },
+  "Category:各千紀中國": {
+   "size": 5,
+   "pages": 0,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:各千紀中國廢除": {
+   "size": 2,
+   "pages": 0,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:各族群考古学": {
+   "size": 2,
+   "pages": 0,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:各世纪考古学": {
+   "size": 1,
+   "pages": 0,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:各年代考古学": {
+   "size": 1,
+   "pages": 0,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:历史分期": {
+   "size": 8,
+   "pages": 5,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:各年入选的世界遗产": {
+   "size": 13,
+   "pages": 1,
+   "subcats": 12,
+   "files": 0
+  },
+  "Category:博物馆设计": {
+   "size": 7,
+   "pages": 4,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:各大洲世界遗产": {
+   "size": 4,
+   "pages": 0,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:各主题中华人民共和国历史": {
+   "size": 10,
+   "pages": 1,
+   "subcats": 9,
+   "files": 0
+  },
+  "Category:各國文物": {
+   "size": 2,
+   "pages": 0,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:各日期建立的博物馆": {
+   "size": 3,
+   "pages": 0,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:原住民考古學": {
+   "size": 1,
+   "pages": 0,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:各主題考古學": {
+   "size": 1,
+   "pages": 0,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:文物": {
+   "size": 25,
+   "pages": 9,
+   "subcats": 16,
+   "files": 0
+  },
+  "Category:文物博物馆": {
+   "size": 68,
+   "pages": 55,
+   "subcats": 13,
+   "files": 0
+  },
+  "Category:文物模板": {
+   "size": 3,
+   "pages": 0,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:各类博物馆": {
+   "size": 85,
+   "pages": 0,
+   "subcats": 85,
+   "files": 0
+  },
+  "Category:文化遺產": {
+   "size": 37,
+   "pages": 13,
+   "subcats": 24,
+   "files": 0
+  },
+  "Category:故宮博物院": {
+   "size": 24,
+   "pages": 20,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:国家4A级旅游景区": {
+   "size": 34,
+   "pages": 3,
+   "subcats": 31,
+   "files": 0
+  },
+  "Category:国家水利风景区": {
+   "size": 43,
+   "pages": 43,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:廣東歷史人物": {
+   "size": 10,
+   "pages": 6,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:新疆历史人物": {
+   "size": 28,
+   "pages": 24,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:明朝題材作品": {
+   "size": 6,
+   "pages": 4,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:唐朝題材作品": {
+   "size": 6,
+   "pages": 4,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:国家级海洋特别保护区": {
+   "size": 6,
+   "pages": 6,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:国家5A级旅游景区": {
+   "size": 366,
+   "pages": 357,
+   "subcats": 9,
+   "files": 0
+  },
+  "Category:文物列表": {
+   "size": 2,
+   "pages": 1,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:文物保护单位": {
+   "size": 10,
+   "pages": 2,
+   "subcats": 8,
+   "files": 0
+  },
+  "Category:各省文物保护单位": {
+   "size": 33,
+   "pages": 0,
+   "subcats": 33,
+   "files": 0
+  },
+  "Category:国家旅游度假区": {
+   "size": 18,
+   "pages": 17,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:文物保护单位模板": {
+   "size": 11,
+   "pages": 8,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:文物保护": {
+   "size": 6,
+   "pages": 4,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:国家3A级旅游景区": {
+   "size": 105,
+   "pages": 97,
+   "subcats": 8,
+   "files": 0
+  },
+  "Category:影响中国大陆的热带气旋": {
+   "size": 261,
+   "pages": 260,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:国家级旅游度假区": {
+   "size": 45,
+   "pages": 45,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:文物保護單位小作品": {
+   "size": 1801,
+   "pages": 1800,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:宋朝题材作品": {
+   "size": 4,
+   "pages": 0,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:各時期廣州歷史": {
+   "size": 4,
+   "pages": 1,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:国家2A级旅游景区": {
+   "size": 9,
+   "pages": 9,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:国家级典型地震遗址": {
+   "size": 7,
+   "pages": 7,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:各朝代虛構中國人": {
+   "size": 5,
+   "pages": 0,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:工业文物": {
+   "size": 1,
+   "pages": 1,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:文物节目": {
+   "size": 9,
+   "pages": 6,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:国家全域旅游示范区": {
+   "size": 72,
+   "pages": 72,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:各月中國": {
+   "size": 2,
+   "pages": 0,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:地理位置有争议的中国地名": {
+   "size": 13,
+   "pages": 12,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:国家重点公园": {
+   "size": 52,
+   "pages": 52,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:各时期广西": {
+   "size": 6,
+   "pages": 0,
+   "subcats": 6,
+   "files": 0
+  },
+  "Category:安徽省自然保护区": {
+   "size": 7,
+   "pages": 7,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:新乡市博物馆": {
+   "size": 2,
+   "pages": 1,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:复制品": {
+   "size": 10,
+   "pages": 9,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:天津各时期历史": {
+   "size": 6,
+   "pages": 0,
+   "subcats": 6,
+   "files": 0
+  },
+  "Category:山东各时期历史": {
+   "size": 9,
+   "pages": 0,
+   "subcats": 9,
+   "files": 0
+  },
+  "Category:廣州廢除": {
+   "size": 1,
+   "pages": 0,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:市級風景名勝區": {
+   "size": 1,
+   "pages": 1,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:新疆各时期历史": {
+   "size": 6,
+   "pages": 0,
+   "subcats": 6,
+   "files": 0
+  },
+  "Category:四川各时期历史": {
+   "size": 9,
+   "pages": 0,
+   "subcats": 9,
+   "files": 0
+  },
+  "Category:山西各时期历史": {
+   "size": 6,
+   "pages": 0,
+   "subcats": 6,
+   "files": 0
+  },
+  "Category:广东各时期历史": {
+   "size": 9,
+   "pages": 0,
+   "subcats": 9,
+   "files": 0
+  },
+  "Category:安徽各时期历史": {
+   "size": 6,
+   "pages": 0,
+   "subcats": 6,
+   "files": 0
+  },
+  "Category:吉林各时期历史": {
+   "size": 4,
+   "pages": 0,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:已撤销的文物保护单位": {
+   "size": 42,
+   "pages": 42,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:考古学家": {
+   "size": 12,
+   "pages": 3,
+   "subcats": 9,
+   "files": 0
+  },
+  "Category:考古学": {
+   "size": 91,
+   "pages": 59,
+   "subcats": 32,
+   "files": 0
+  },
+  "Category:洞天福地": {
+   "size": 60,
+   "pages": 59,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:江南": {
+   "size": 15,
+   "pages": 13,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:石器时代": {
+   "size": 18,
+   "pages": 10,
+   "subcats": 8,
+   "files": 0
+  },
+  "Category:考古學小作品": {
+   "size": 61,
+   "pages": 57,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:省级文物保护单位": {
+   "size": 34,
+   "pages": 1,
+   "subcats": 33,
+   "files": 0
+  },
+  "Category:简牍": {
+   "size": 8,
+   "pages": 3,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:澳門氣候": {
+   "size": 16,
+   "pages": 13,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:考古学文化": {
+   "size": 8,
+   "pages": 2,
+   "subcats": 6,
+   "files": 0
+  },
+  "Category:濒危世界遗产": {
+   "size": 64,
+   "pages": 64,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:科举模板": {
+   "size": 12,
+   "pages": 6,
+   "subcats": 6,
+   "files": 0
+  },
+  "Category:考古學分支": {
+   "size": 14,
+   "pages": 4,
+   "subcats": 10,
+   "files": 0
+  },
+  "Category:清朝題材作品": {
+   "size": 6,
+   "pages": 4,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:秦朝題材作品": {
+   "size": 6,
+   "pages": 1,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:漢朝題材作品": {
+   "size": 7,
+   "pages": 3,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:滿洲": {
+   "size": 12,
+   "pages": 3,
+   "subcats": 9,
+   "files": 0
+  },
+  "Category:民族誌": {
+   "size": 15,
+   "pages": 11,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:考古學期刊": {
+   "size": 5,
+   "pages": 5,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:標本": {
+   "size": 7,
+   "pages": 6,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:漢地": {
+   "size": 11,
+   "pages": 7,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:租界 (中国)": {
+   "size": 5,
+   "pages": 1,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:考古学的方法和原则": {
+   "size": 10,
+   "pages": 10,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:纪念馆": {
+   "size": 3,
+   "pages": 0,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:流行文化中的博物馆": {
+   "size": 8,
+   "pages": 4,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:考古学组织": {
+   "size": 12,
+   "pages": 10,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:私人博物馆": {
+   "size": 6,
+   "pages": 5,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:盜墓": {
+   "size": 13,
+   "pages": 10,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:考古學哲學": {
+   "size": 2,
+   "pages": 2,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:武周時期題材作品": {
+   "size": 1,
+   "pages": 0,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:沈阳故宫博物院": {
+   "size": 3,
+   "pages": 2,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:考古发现": {
+   "size": 6,
+   "pages": 2,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:考古学史": {
+   "size": 3,
+   "pages": 2,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:澳门自然灾害": {
+   "size": 3,
+   "pages": 0,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:澳門地形": {
+   "size": 5,
+   "pages": 1,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:汉学家模板": {
+   "size": 2,
+   "pages": 2,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:考古学各时期和阶段": {
+   "size": 6,
+   "pages": 1,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:澳门各时期历史": {
+   "size": 5,
+   "pages": 0,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:湖北各时期历史": {
+   "size": 8,
+   "pages": 0,
+   "subcats": 8,
+   "files": 0
+  },
+  "Category:河南各时期历史": {
+   "size": 6,
+   "pages": 0,
+   "subcats": 6,
+   "files": 0
+  },
+  "Category:浙江各时期历史": {
+   "size": 7,
+   "pages": 0,
+   "subcats": 7,
+   "files": 0
+  },
+  "Category:福建各时期历史": {
+   "size": 8,
+   "pages": 0,
+   "subcats": 8,
+   "files": 0
+  },
+  "Category:湖南各时期历史": {
+   "size": 8,
+   "pages": 0,
+   "subcats": 8,
+   "files": 0
+  },
+  "Category:河北各时期历史": {
+   "size": 8,
+   "pages": 0,
+   "subcats": 8,
+   "files": 0
+  },
+  "Category:江西各时期历史": {
+   "size": 7,
+   "pages": 0,
+   "subcats": 7,
+   "files": 0
+  },
+  "Category:江苏各时期历史": {
+   "size": 7,
+   "pages": 0,
+   "subcats": 7,
+   "files": 0
+  },
+  "Category:澳門建立": {
+   "size": 1,
+   "pages": 0,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:甘肃各时期历史": {
+   "size": 8,
+   "pages": 0,
+   "subcats": 8,
+   "files": 0
+  },
+  "Category:海南各时期历史": {
+   "size": 4,
+   "pages": 0,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:欧洲文物": {
+   "size": 2,
+   "pages": 2,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:考古遗址": {
+   "size": 0,
+   "pages": 0,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:考古工具": {
+   "size": 2,
+   "pages": 2,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:考古遺址": {
+   "size": 20,
+   "pages": 7,
+   "subcats": 13,
+   "files": 0
+  },
+  "Category:雕刻": {
+   "size": 32,
+   "pages": 20,
+   "subcats": 12,
+   "files": 0
+  },
+  "Category:香港歷史人物": {
+   "size": 6,
+   "pages": 1,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:香港氣候": {
+   "size": 18,
+   "pages": 14,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:铁器时代": {
+   "size": 24,
+   "pages": 11,
+   "subcats": 13,
+   "files": 0
+  },
+  "Category:道教名山": {
+   "size": 18,
+   "pages": 15,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:金石學": {
+   "size": 12,
+   "pages": 9,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:自然史博物館": {
+   "size": 16,
+   "pages": 11,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:魏晉南北朝題材作品": {
+   "size": 5,
+   "pages": 0,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:鉴定家": {
+   "size": 14,
+   "pages": 14,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:華南": {
+   "size": 31,
+   "pages": 21,
+   "subcats": 10,
+   "files": 0
+  },
+  "Category:设区的市级文物保护单位": {
+   "size": 27,
+   "pages": 0,
+   "subcats": 27,
+   "files": 0
+  },
+  "Category:香港的歷史博物館": {
+   "size": 23,
+   "pages": 21,
+   "subcats": 2,
+   "files": 0
+  },
+  "Category:香港自然災害": {
+   "size": 5,
+   "pages": 1,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:西藏各時期歷史": {
+   "size": 10,
+   "pages": 2,
+   "subcats": 8,
+   "files": 0
+  },
+  "Category:香港建立": {
+   "size": 3,
+   "pages": 0,
+   "subcats": 3,
+   "files": 0
+  },
+  "Category:香港各時期歷史": {
+   "size": 13,
+   "pages": 5,
+   "subcats": 8,
+   "files": 0
+  },
+  "Category:考古學理論": {
+   "size": 15,
+   "pages": 14,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:陕西历史博物馆": {
+   "size": 3,
+   "pages": 2,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:阿兹特克文物": {
+   "size": 2,
+   "pages": 2,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:隋朝題材作品": {
+   "size": 1,
+   "pages": 0,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:遺跡": {
+   "size": 4,
+   "pages": 3,
+   "subcats": 1,
+   "files": 0
+  },
+  "Category:考古遗物": {
+   "size": 22,
+   "pages": 17,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:香港廢除": {
+   "size": 4,
+   "pages": 0,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:香港地名": {
+   "size": 6,
+   "pages": 2,
+   "subcats": 4,
+   "files": 0
+  },
+  "Category:考古术语": {
+   "size": 9,
+   "pages": 9,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:華西": {
+   "size": 26,
+   "pages": 11,
+   "subcats": 15,
+   "files": 0
+  },
+  "Category:错金银文物": {
+   "size": 3,
+   "pages": 3,
+   "subcats": 0,
+   "files": 0
+  },
+  "Category:联合国教科文组织划分的五大地区的世界遗产": {
+   "size": 5,
+   "pages": 0,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:黑龙江各时期历史": {
+   "size": 7,
+   "pages": 0,
+   "subcats": 7,
+   "files": 0
+  },
+  "Category:贵州各时期历史": {
+   "size": 5,
+   "pages": 0,
+   "subcats": 5,
+   "files": 0
+  },
+  "Category:重庆各时期历史": {
+   "size": 9,
+   "pages": 0,
+   "subcats": 9,
+   "files": 0
+  },
+  "Category:陕西各时期历史": {
+   "size": 9,
+   "pages": 0,
+   "subcats": 9,
+   "files": 0
+  },
+  "Category:辽宁各时期历史": {
+   "size": 7,
+   "pages": 0,
+   "subcats": 7,
+   "files": 0
+  },
+  "Category:考古文集": {
+   "size": 2,
+   "pages": 2,
+   "subcats": 0,
+   "files": 0
+  }
+ }
+}
