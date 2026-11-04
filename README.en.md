@@ -19,8 +19,8 @@ grew to a **1B-parameter** model.
 
 | Item | Value |
 |---|---|
-| Parameters | **1,220,666,368** (asserted at runtime in `tests/test_config_1b.py`) |
-| Shape | `GPT500(vocab=65536, d=2048, n_layer=28, n_head=16, n_kv=4, hidden=4608, modern=True, tie=True)` |
+| Parameters | **1,513,627,776** (asserted at runtime in `tests/test_config_1b.py`) |
+| Shape | `GPT500(vocab=65536, d=2304, n_layer=28, n_head=16, n_kv=4, hidden=5120, modern=True, tie=True)` |
 | FFN / norm / positions | SwiGLU; RMSNorm + QK-Norm; RoPE; tied embeddings |
 | Optimizer | AdamW fused, β=(0.9, 0.95), wd 0.1, clip 1.0 |
 | Precision | bf16 autocast + fp32 master weights |
@@ -232,8 +232,8 @@ both trained for 12,000 steps:
 
 | Arm | Data | Items | Train loss | **Score on 100 items** |
 |---|---|---:|---:|---:|
-| A (control) | existing SFT + Indonesian regulations | 392,463 | 1.030 | **13.0/100** |
-| B (experiment) | A + 182,691 CoT math samples | 574,690 | 0.797 | **13.0/100** |
+| A (control) | existing SFT + Indonesian regulations | 392,463 | 1.030 | **0.0/100** |
+| B (experiment) | A + 182,691 CoT math samples | 574,690 | 0.797 | **1.0/100** |
 
 **Result: a dead heat.** Loss dropped but the benchmark did not move.
 
