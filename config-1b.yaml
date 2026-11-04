@@ -1,13 +1,19 @@
 # ==================== config-1b.yaml ====================
-# 1B 预训练主配置（2026-11-02 重写：去重键，阶段调度改桶名口径）
+# 1.5B 预训练主配置（2026-11-04 从 1.22B 升级）
+#
+# 为什么升到 1.5B
+# ---------------
+# 30B token 下：1.22B = 24.6×（超 Chinchilla），1.514B = 19.8× ≈ **理论最优点 20×**。
+# 同样的数据，参数更大的模型在每个 token 上学到更多 → 数据参数比更优。
+# 代价：激活显存涨 24%，micro 必须从 8 降到 6（8 会 86 GB OOM，6 约 70 GB 安全）。
 
 model:
   vocab: 65536
-  d: 2048
-  n_layer: 28
-  n_head: 16
-  n_kv: 4
-  hidden: 4608
+  d: 2304          # 2048 → 2304（head_dim 144，d/n_head 整除）
+  n_layer: 28      # 不变
+  n_head: 16       # 不变（head_dim 128 → 144）
+  n_kv: 4          # 不变（GQA 4:1）
+  hidden: 5120     # 4608 → 5120（≈2.22×d，SwiGLU）
   max_seq: 2048
   modern: true   # RoPE + RMSNorm + SwiGLU + QK-norm
 tie: true
@@ -22,19 +28,42 @@ train:
   save_every: 500
   log_every: 50
   stages: "0.75,0.93"     # WSD：base 75% → mid 18% → decay 7%
-  # 键 = v21_quota_30B.json 的**桶名**
+  # 键 = v21_quota_30B_v12.json 的**桶名**
+  #
+  # 退火（decay）阶段的设计依据（2026-11-04）
+  # ----------------------------------------
+  # 参考：MobileLLM-R1 的 Phase2 把 OpenWebMath 6.9%→23.3%、StarCoder 10.7%→0.5%；
+  #       SmolLM 用 87% FineWeb-Edu + 0% 原始 CommonCrawl。
+  # 共识：**小模型的数据配方本质是「在有限参数容量里做能力优先级排序」**。
+  # 所以最后 7% 把容量「锁」在高价值分布上：高质量网页↑、CoT↑、说理段↑，
+  # 原始网页与模板化内容↓。
   mix:
     mid:
-      reason_cot: 2.0
       math: 1.3
       code: 1.2
+      cot_math: 1.5
+      ultrafine_zh: 1.2
     decay:
-      instr_seed: 4.0
+      #: 关键赌注：千问分类器筛过的高质量中文网页（对应 SmolLM 的 FineWeb-Edu 87%）
+      ultrafine_zh: 2.0
+      #: 推理语料加倍——但我们只有 138M，乘 2.0 也只能到约 1.4%，
+      #: **不要写成 5%**，否则配额虚高、采样器会重复抽同一批
+      cot_math: 2.0
+      #: 书籍/专业/百科：高信息密度，退火期加权
       books_zh: 1.5
+      wiki: 1.5
       zh_pro: 1.5
+      #: 印尼语是目标用户刚需，退火期保底
       ind: 1.2
+      #: 原始网页在退火期**压低**（对应 SmolLM 几乎不用 CommonCrawl）
+      zh_web: 0.5
+      en_other: 0.6
+      #: 代码在退火期压低（对应 MobileLLM-R1 Phase2 把 StarCoder 压到 0.5%）
+      code: 0.7
+      #: 指令/工具调用只在退火期进；太早掺会让普通问题也吐 JSON
+      instr_seed: 4.0
 
 meta:
-  params: 1220666368
+  params: 1513627776
   note: "instr_seed（含 tool call）只在 decay 阶段进；太早掺会让普通问题也吐 JSON"
-  throughput: "单卡 bs6 20,398 tok/s；双卡待测"
+  throughput: "1.5B micro6 待实测（估算双卡约 24,000 tok/s）"

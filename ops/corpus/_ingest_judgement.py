@@ -38,6 +38,15 @@ MIN_CHARS, MAX_CHARS = 200, 30000
 #: 单篇最多留多少 token；超过就切成多篇（不丢数据），防止 tokenize 出巨型数组把内存打爆
 MAX_TOKENS_PER_DOC = 8192
 
+#: 说理段落关键词 —— 命中这些的段落承载「法律推理结构」（如何认定事实、适用哪条法、
+#: 为什么这样判），价值远高于案件事实细节（金额、身份证号、具体人名）。
+#: 1B 模型容量有限，外部评审指出「具体案件细节对 1B 是噪音」，这个判断成立。
+REASONING = (
+    "本院认为", "本院经审查认为", "本院查明", "经审理查明", "原审认为",
+    "本院不予支持", "本院予以支持", "判决如下", "裁定如下",
+    "理由如下", "综上", "依照", "据此", "本院予以确认",
+)
+
 
 def main() -> int:
     ap = argparse.ArgumentParser()
@@ -107,6 +116,27 @@ def main() -> int:
                     t = (p.get("内容") or "").strip()
                     if t:
                         parts.append(t)
+                #: ⭐ 2026-11-04：**说理段优先**。
+                #: 外部评审指出「裁判文书的具体案件细节对 1B 模型是噪音，
+                #: 优先保留结构清晰、说理充分的段落」。这个判断是对的：
+                #: 1B 的容量有限，该学的是**法律推理结构**（如何认定事实、
+                #: 适用哪条法、为什么这样判），不是某案的金额和身份证号。
+                #: 做法：把说理段提到前面，其余段只在字数预算内补足。
+                if parts and REASONING:
+                    def is_reasoning(s: str) -> bool:
+                        return any(k in s for k in REASONING)
+                    reason = [s for s in parts if is_reasoning(s)]
+                    other = [s for s in parts if not is_reasoning(s)]
+                    #: 说理段全留；其余段补到 MAX_CHARS 的一半为止
+                    budget = MAX_CHARS // 2
+                    filler, used = [], 0
+                    for s in other:
+                        if used + len(s) > budget:
+                            break
+                        filler.append(s)
+                        used += len(s)
+                    parts = reason + filler
+                    stat["说理段优先"] += 1
                 text = "\n".join(parts).strip()
                 if len(text) < MIN_CHARS:
                     stat["太短"] += 1

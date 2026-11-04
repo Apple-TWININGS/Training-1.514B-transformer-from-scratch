@@ -37,7 +37,7 @@ TRAINER = PROJECT / "ops" / "train" / "_train_1b_v2.py"
 #: 2026-11-03 之前这里是 `EXPECTED_PARAMS = 1_195_600_000`，注释里堆了
 #: 1.171B / 1.1956B / L23 / L28 四代值——那个测试一直是红的，而且没人发现。
 #: 现在直接按 config 建一个 meta 设备上的模型数参数，config 改了这个数自动跟着变。
-PARAM_RANGE = (1.10e9, 1.30e9)      #: 1B 档的合理区间，越界说明结构配错了
+PARAM_RANGE = (1.45e9, 1.58e9)      #: 1.5B 档（2026-11-04 从 1.22B 升级），越界说明结构配错了
 
 
 def _params_from_config() -> int:
