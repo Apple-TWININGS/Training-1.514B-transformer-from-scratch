@@ -16,13 +16,13 @@
 
 | 项 | 值 |
 |---|---|
-| 参数量 | **1,220,666,368**（`tests/test_config_1b.py` 现算断言）|
-| 形状 | `GPT500(vocab=65536, d=2048, n_layer=28, n_head=16, n_kv=4, hidden=4608, modern=True, tie=True)` |
+| 参数量 | **1,513,627,776**（`tests/test_config_1b.py` 现算断言）|
+| 形状 | `GPT500(vocab=65536, d=2304, n_layer=28, n_head=16, n_kv=4, hidden=5120, modern=True, tie=True)` |
 | FFN / 归一化 / 位置 | SwiGLU；RMSNorm + QK-Norm；RoPE；绑定词嵌入 |
 | 优化器 | AdamW fused，β=(0.9, 0.95)，wd 0.1，clip 1.0 |
 | 精度 | bf16 autocast + fp32 master weights |
 | 学习率 | 3e-4，warmup 2000，**WSD 调度**（`stages: 0.75,0.93`：base 75% → mid 18% → decay 7%）|
-| 全局 batch | micro 6 × seq 2048 × accum 1 × **world 2** = **24,576 token/步** |
+| 全局 batch | micro 6 × seq 2048 × accum 1 × **world 2** = **24,576 token/步**（micro 6 是**有意选择**：与 LR 3e-4 的标定点一致，改用 micro 8 会变 32,768 反而要重调 LR）|
 | 目标 | 30B token |
 | 步数 | 1,220,703（按 24,576/步）|
 
@@ -32,7 +32,7 @@
 
 | 配置 | 稳态吞吐 | 30B 工期 | 费用 | 用途 |
 |---|---:|---:|---:|---|
-| **双卡 · micro 8 + compile（计划）** | **~31,000 tok/s**（推算）| **11.2 天** | **≈¥2,960** | ⭐ 正式训练 |
+| **双卡 · micro 6（计划 · 1.514B）** | **~23,821 tok/s**（推算）| **14.6 天** | **≈¥3,857** | ⭐ 正式训练 |
 | 双卡 · micro 6（优化前）| 21,522 tok/s（实测）| 16.1 天 | ¥4,257 | 回退（若 compile+DDP 不通）|
 | 单卡 · micro 8 + compile | 18,900 tok/s（实测）| 18.4 天 | ¥2,426 | 回退（若双卡不可用）|
 | 单卡 · micro 6（优化前）| 13,123 tok/s | 26.4 天 | ¥3,487 | 历史基准 |

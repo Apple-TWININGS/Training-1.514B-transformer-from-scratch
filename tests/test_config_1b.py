@@ -166,7 +166,7 @@ def test_budget_matches_the_documented_30b_tokens(cfg):
 
 
 
-def test_parameter_count_is_one_billion_220_million(cfg):
+def test_parameter_count_is_one_and_a_half_billion(cfg):
     """meta device 上实例化数参数（不占内存），且必须与 `_params_from_config()` 一致。
 
     ⚠️ 2026-11-04：原名 `..._one_billion_031_million`，且用 `\\*\\*model` 展开
@@ -184,5 +184,5 @@ def test_parameter_count_is_one_billion_220_million(cfg):
     n = sum(p.numel() for p in net.parameters())
     assert n == _params_from_config(), \
         f"两条路径数出来的参数量不一致：{n:,} vs {_params_from_config():,}"
-    assert n == 1_220_666_368, f"参数量应为 1,220,666,368，实际 {n:,}"
+    assert n == 1_513_627_776, f"参数量应为 1,513,627,776（1.5B 档），实际 {n:,}"
 
