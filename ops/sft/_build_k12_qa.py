@@ -108,7 +108,16 @@ def main() -> int:
                 seen.add(h)
                 subj = json.loads(f.read_text(encoding="utf-8").splitlines()[0]).get("subject", f.stem) \
                     if f.stat().st_size else f.stem
-                q = f"{title.lstrip('0123456789. ').strip()}——具体讲了什么？请完整讲清楚。"
+                #: **prompt 必须带科目 + 书名 + 正文定位**：
+                #: ① 不带书名 → 「第1课」在历史/生物间撞车
+                #: ② 不带正文定位 → 同一单元被按页切成多段后标题全一样
+                #: （这两点曾把 7,080 条砍到 1,974 条）
+                subj_label = json.loads(f.read_text(encoding="utf-8").splitlines()[0]).get("subject", f.stem) \
+                    if f.stat().st_size else f.stem
+                head_hint = "".join(body.split())[:18]
+                q = (f"《{book}》（{subj_label}教材）里，"
+                     f"{title.lstrip('0123456789. ').strip()}——"
+                     f"其中「{head_hint}…」这部分具体讲了什么？请完整讲清楚。")
                 rows.append({"prompt": q, "answer": body[:3000],
                              "source": f"k12:{f.stem}:{book[:30]}",
                              "tag": "k12",
