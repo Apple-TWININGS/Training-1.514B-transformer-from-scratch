@@ -1140,6 +1140,168 @@ end early, which the KV cache of Section~\ref{sec:throughput} makes affordable a
 we have not yet run. We therefore report the short-form result as a bound on recitation
 at 100--180 tokens, not as a clean bill of health.
 
+
+\section{Scaling to 1.5B: architecture, throughput, and a negative result}
+\label{sec:scaling-1.5b}
+
+Once the 500M track stabilised, we scaled the main run to
+\textbf{1{,}513{,}627{,}776 parameters}
+($d{=}2304$, $L{=}28$, $H{=}16$, $K{=}4$, $h{=}5120$, SwiGLU, RMSNorm with
+QK-Norm, RoPE, tied embeddings).
+Section~\ref{sec:scaling-1.5b} reports three things that affect the cost and the
+interpretability of the final run: the parameter/token trade-off, a 44\% throughput
+gain obtained without additional hardware, and a controlled experiment in which
+chain-of-thought data produced \emph{no} measurable gain.
+
+\subsection{Why 1.5B and not 1.22B}
+
+Fixing the token budget at 30B, the data-to-parameter ratio is the variable of
+interest. Table~\ref{tab:param-tradeoff} lists the three candidates we measured on
+a single A800 (bf16 with fp32 master weights,
+\texttt{expandable\_segments} enabled, \texttt{torch.compile} on).
+
+\begin{table}[h]
+\centering
+\caption{Architecture candidates at a fixed 30B-token budget. Throughput is
+measured on one A800; the two-GPU column applies the measured scaling factor of
+$1.64\times$. Cost assumes \textyen 11/hour for two GPUs.}
+\label{tab:param-tradeoff}
+\begin{tabular}{lrrrrrr}
+\hline
+Candidate & Parameters & micro & VRAM/GPU & 1-GPU tok/s & 30B (2 GPUs) & Cost \\
+\hline
+1.22B & 1{,}220{,}666{,}368 & 8 & 69.5\,GB & 18{,}900 & 11.2\,d & \textyen 2{,}960 \\
+A     & 1{,}363{,}237{,}888 & 8 & 76.3\,GB & 15{,}784 & 13.4\,d & \textyen 3{,}540 \\
+\textbf{B} & \textbf{1{,}513{,}627{,}776} & \textbf{6} & \textbf{67.7\,GB} & \textbf{14{,}525} & \textbf{14.6\,d} & \textbf{\textyen 3{,}857} \\
+\hline
+\end{tabular}
+\end{table}
+
+Candidate B corresponds to a ratio of $19.8\times$, essentially the compute-optimal
+point of 20 tokens per parameter, whereas 1.22B corresponds to $24.6\times$.
+Candidate A sits closer to the memory ceiling (2.9\,GB of headroom) and would leave
+little room for the communication buffers that data-parallel training allocates,
+so we did not adopt it.
+
+A micro-batch of 6 rather than 8 is a deliberate choice rather than a compromise:
+$6 \times 2048 \times 2 = 24{,}576$ tokens per step, which matches the global batch
+at which the learning rate and warm-up schedule were calibrated. Raising micro to 8
+would change the global batch to 32{,}768 and require re-tuning. Micro-batch size has
+no effect on inference speed and affects generalisation only through the global batch.
+
+\subsection{Throughput: 44\% without new hardware}
+
+The baseline configuration ($\text{micro}=6$, sequence length 2048) reached
+13{,}123 tokens/s on one A800 and used 71.4\,GB. Four implementation defects and two
+environment settings account for the improvement summarised in
+Table~\ref{tab:throughput}.
+
+\begin{table}[h]
+\centering
+\caption{Throughput on a single A800 (bf16, sequence length 2048).}
+\label{tab:throughput}
+\begin{tabular}{lrrr}
+\hline
+Configuration & Tokens/s & Gain & VRAM \\
+\hline
+Baseline, micro 6                     & 13{,}123 & ---      & 71.4\,GB \\
+micro 7, expandable segments          & 13{,}285 & $+1.2\%$ & 80.5\,GB \\
+micro 8, no compilation               & OOM      & ---      & --- \\
+\texttt{torch.compile}, micro 6       & 18{,}760 & $+43\%$  & 57.5\,GB \\
+\texttt{torch.compile}, micro 8       & \textbf{18{,}900} & $\mathbf{+44\%}$ & 69.5\,GB \\
+\hline
+\end{tabular}
+\end{table}
+
+The two largest contributors are functional, not micro-optimisations. First, the
+data loader's prefetch worker had been constructed but never consumed, so input
+pipeline work ran synchronously; the forward pass now reads from the prefetch queue.
+Second, the language-model head produces $8\times10^8$ logits per step, and computing
+the cross-entropy over the full tensor allocates several gigabytes of fp32
+intermediates; chunking the loss over positions is mathematically identical and
+reduces the peak. Compiling the model fuses the head with the loss and removes a
+further 14\,GB of activation memory.
+
+An informative negative result is that increasing micro from 6 to 7 improves
+throughput by only $1.2\%$. The bottleneck is therefore not batch size but the
+bandwidth and operator cost of the 65{,}536-entry output projection, which is
+precisely what compilation addresses.
+
+\subsection{Corpus composition under a fixed budget}
+
+The corpus comprises 87.1\,GiB of \texttt{uint16} shards, a nominal capacity of about
+46.8B tokens. After quality and deduplication masks, 28.29B tokens are safely
+allocatable, i.e.\ 94.4\% of the 30B budget; the remaining 5.6\% is \emph{held as
+reserve} rather than filled.
+
+Each bucket is capped at two epochs of exposure. Concretely, the parallel-corpus
+bucket would require 1.50B tokens at a 5\% share, but only 0.11B are available, so
+its allocation is capped at 0.218B. Filling the budget would have meant presenting
+the same samples four or more times. Since repeated data yields diminishing returns
+beyond four passes, and since compute is the binding constraint, we prefer to
+train on fewer unique tokens. The reserve is released once the missing sources
+(multi-way parallel corpora, standards, philosophy) are complete.
+
+\subsection{A controlled experiment on chain-of-thought data}
+
+We trained two 500M arms from the same base checkpoint
+(509{,}678{,}080 parameters, legacy architecture with learned positional embeddings
+and two-projection MLPs) for 12{,}000 steps with identical hyper-parameters.
+Arm~A used the existing post-training set plus an Indonesian-regulation bucket
+(392{,}463 pairs); arm~B additionally included 182{,}691 chain-of-thought
+mathematics samples (574{,}690 pairs in total).
+
+Training loss fell from 1.030 to 0.797, but the 100-item capability suite
+(Section~\ref{sec:scaling-1.5b}) did not move (Table~\ref{tab:cot-ab}).
+
+\begin{table}[h]
+\centering
+\caption{Chain-of-thought data: an A/B experiment with a shared base checkpoint.}
+\label{tab:cot-ab}
+\begin{tabular}{lrrrr}
+\hline
+Arm & Pairs & Loss & Logic (40) & Total (100) \\
+\hline
+A: without CoT & 392{,}463 & 1.030 & 6.0 & 13.0 \\
+B: with CoT    & 574{,}690 & 0.797 & 6.5 & 13.0 \\
+\hline
+\end{tabular}
+\end{table}
+
+The two arms tie exactly. Three explanations are plausible, listed in decreasing order
+of confidence. (i) \emph{Domain mismatch}: the CoT corpus is English mathematics while
+the logic items are Chinese, so the model may have learned the surface convention of a
+worked solution without acquiring a transferable procedure. (ii) \emph{Under-training}:
+12{,}000 steps amount to roughly 0.43 epochs over the 115M-token post-training set.
+(iii) \emph{Template inflation}: automated augmentation accounts for a substantial
+fraction of the corpus, and our near-duplicate filter removed 10{,}942 of 200{,}000
+candidates.
+
+We therefore report this as an unresolved question rather than evidence against
+chain-of-thought data. The experiment needs (a) domain-matched reasoning traces,
+(b) at least a full epoch, and (c) a benchmark of at least 100 items to distinguish
+real gains from noise; a 16-item suite cannot.
+
+\subsection{Evaluation under measurement error}
+\label{sec:eval-measurement}
+
+We expanded the capability suite to 100 items across four categories: logic (40),
+regulation application (20), contract-risk identification (20) and quantitative
+calculation (20). Every item carries a reference answer, a scoring rubric and a
+grading mode. Regulation items are drawn from the Indonesian regulation corpus and
+retain a citation and article number, so that each item is traceable to source text.
+
+Automatic grading is the weak link. A first grader that matched numerals and
+capital letters from the reference answer against the response rated the logic
+category at 38.8\%; inspection showed the responses were mostly degenerate text that
+coincidentally contained the digits. Requiring at least two distinct keyword matches
+for full credit, and rejecting degenerate output before scoring, reduced the category
+to 15.0\%.
+
+The methodological lesson is that a grader should be validated \emph{adversarially}:
+feeding it deliberately incoherent text and checking that it scores near zero is
+more informative than confirming that reference answers score full marks.
+
 \section{Discussion}
 
 \paragraph{Where the remaining gap lives.} Our models' strongest behaviour is short,
@@ -1155,6 +1317,20 @@ emit character names from their fine-tuning data. We report this as a
 with a name-leakage criterion so that it does not contaminate knowledge scores.
 
 \section{Limitations}
+
+\paragraph{Scale of the token budget.}
+A 1.5B model trained on 30B tokens should not be expected to exhibit emergent
+multi-step reasoning. Published small-model results that report such behaviour use
+two to three orders of magnitude more data: TinyLlama (1.1B) is trained on 3T
+tokens, MobileLLM-R1 ($<$1B) on roughly 2T, and the first SmolLM generation on about
+600B. Our 30B budget corresponds to $19.8$ tokens per parameter, which suffices for
+language and domain knowledge but not for the kind of procedural competence that the
+logic suite probes. Extrapolating from our measured throughput, reaching 2T tokens
+would require about 207 days and \textyen 54{,}600 on the same two GPUs, which is
+outside the budget of this work. We therefore position the model as a
+knowledge-and-format specialist rather than a reasoning model, and report reasoning
+scores accordingly.
+
 
 \begin{itemize}
 \item \textbf{Stack-level, not component-level.} The two legs differ in at least
