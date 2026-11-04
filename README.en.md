@@ -199,6 +199,7 @@ The 28,005 removed short facts went into the RAG knowledge base
 | Benchmark | Size | Status |
 |---|---:|---|
 | `bench300-v3` | 299 items / 9 dimensions | ✅ Zero leakage (inverted-index 5-gram scan over 29 buckets, 254,255 items: 0 leaks, 0 suspects) |
+| **`bench_100_v1`** | **100 items: logic 40 / regulation 20 / contract 20 / calc 20** | Each item carries `reference` + `rubric` + `grading`; regulation items trace back to the `id_regs` corpus |
 | **`bench_logic`** | **16 items / 16 types** | 🆕 Covers what bench300 cannot: multi-step assumption, state tracking, ambiguity, recursion, self-reference |
 | `bench_final` | 118 items | Historical comparison |
 | Code eval | 40 problems (12 builtin) | `ops/eval/_code_eval40.py` |
@@ -224,7 +225,33 @@ reach roughly 2–4/16, not 16/16.
 
 ---
 
-## 6. External corpora (added 2026-11-04, all from hf-mirror / OPUS)
+## 6. Controlled experiment: does CoT data help?
+
+Two 500M arms, same base `M500L_S16` (509,678,080 params, **legacy** architecture),
+both trained for 12,000 steps:
+
+| Arm | Data | Items | Train loss | **Score on 100 items** |
+|---|---|---:|---:|---:|
+| A (control) | existing SFT + Indonesian regulations | 392,463 | 1.030 | **13.0/100** |
+| B (experiment) | A + 182,691 CoT math samples | 574,690 | 0.797 | **13.0/100** |
+
+**Result: a dead heat.** Loss dropped but the benchmark did not move.
+
+Three candidate explanations, most credible first: (1) the CoT data is **English math**
+while the benchmark is **Chinese logic** — a domain mismatch; (2) only **0.43 epoch** was
+trained (49M of ~115M tokens); (3) MetaMathQA relies on heavy templated augmentation with
+8.5% near-duplicates.
+
+**So this is not "CoT is useless" — the experiment simply cannot settle the question.**
+
+> Warning: the first grader had severe false positives (logic inflated to 38.8%). After adding
+> degeneration detection and requiring **at least 2 distinct keyword hits** for full credit, it
+> dropped to 15.0%. **Always test a grader adversarially** — feed it gibberish and check whether
+> it scores, rather than only checking that reference answers score full marks.
+
+---
+
+## 7. External corpora (added 2026-11-04, all from hf-mirror / OPUS)
 
 | Category | Source | Size | Target bucket |
 |---|---|---|---|
@@ -241,7 +268,7 @@ Every row carries `citation / pasal / year / source_pdf / page`, traceable to th
 
 ---
 
-## 7. Quality and dedup (design complete, rollout in progress)
+## 8. Quality and dedup (design complete, rollout in progress)
 
 Full design: `docs/多层次去重与质量排名-设计.md`.
 
@@ -261,7 +288,7 @@ not worth it.
 
 ---
 
-## 8. Backups (2026-11-04)
+## 9. Backups (2026-11-04)
 
 | Location | Contents | Size |
 |---|---|---:|
@@ -274,7 +301,7 @@ through the local machine). Large transfers always go instance-to-instance.
 
 ---
 
-## 9. Layout
+## 10. Layout
 
 ```
 config-1b.yaml            single source of truth (model: section)
@@ -294,7 +321,7 @@ docs/                     conclusion pages; docs/bench/ holds the benchmarks
 
 ---
 
-## 10. Reproduction
+## 11. Reproduction
 
 ```bash
 # Consistency: config / trainer / computed parameter count (7 tests)
@@ -328,10 +355,11 @@ python ops/eval/_check_eval_contamination.py
 
 ---
 
-## 11. Conclusion pages
+## 12. Conclusion pages
 
 | Document | Contents |
 |---|---|
+| **`docs/PAPER.md`** | **Technical report: architecture / throughput / data / experiments / failure modes / limitations** |
 | `docs/PLAN-30B-FINAL.md` | Final 30B plan |
 | `docs/训练吞吐优化.md` | The +44% changes and measurements |
 | `docs/多层次去重与质量排名-设计.md` | Four-layer dedup + six-dimension scoring design |
@@ -344,7 +372,7 @@ python ops/eval/_check_eval_contamination.py
 
 ---
 
-## 12. Status and TODO
+## 13. Status and TODO
 
 **Done**: 1B architecture locked and triple-aligned · quota v9 · SFT 388,151 items ·
 throughput +44% · bench_logic (16 items) · three-way backups · consistency tests 7/7
