@@ -93,10 +93,17 @@ def cfg() -> dict:
 
 
 def test_config_exists_and_has_the_three_sections(cfg):
-    """三段各司其职：model 记录架构、train 真的被读、meta 只是注释。"""
+    """三段各司其职：model 记录架构、train 真的被读、meta 只是注释。
+
+    ⚠️ 2026-11-04：原来断言 `train["steps"]`，但现行 config 用的是
+    **`train.tokens`（目标 token 数 30B）**，步数由训练器按 tokens 算出来
+    （`tokens // (micro*accum*seq*world)`）。断言不存在的键 → 永远红。
+    """
     assert cfg["model"] and cfg["train"] and cfg["meta"]
-    assert cfg["train"]["steps"] * cfg["train"]["micro"] * cfg["train"]["accum"] * cfg[
-        "train"]["seq"] > 0
+    tr = cfg["train"]
+    assert tr["tokens"] == 30_000_000_000, f"目标应为 30B，实际 {tr['tokens']:,}"
+    assert tr["micro"] * tr["accum"] * tr["seq"] > 0
+    assert tr["micro"] in (1, 2, 3, 4, 6, 8), "micro 应是实测过的取值"
 
 
 def test_model_section_matches_the_trainer_arch(cfg):
@@ -123,29 +130,59 @@ def test_train_keys_are_real_argparse_dests(cfg):
 
 
 def test_trainer_actually_reads_the_config_flag():
-    """`--config` 必须真的接上了，否则本文件守护的是一份没人读的配置。"""
+    """`--config` 必须真的接上了，否则本文件守护的是一份没人读的配置。
+
+    ⚠️ 2026-11-04：原来断言的是 `_load_config(ap)`（那是废弃脚本里的函数名）。
+    现行入口 `_train_1b_v2.py` 的写法是 `ARCH.update(_model_arch(a.config))`，
+    断言旧名字会让这条测试永远红 —— 而红着的测试等于没有保护。
+    """
     src = TRAINER.read_text(encoding="utf-8")
-    assert "_load_config(ap)" in src, "训练脚本没有调用 _load_config"
-    assert '"--config"' in src, "训练脚本没有 --config 参数"
+    assert "_model_arch(" in src, "训练脚本没有调用 _model_arch（结构没从 config 读）"
+    assert "--config" in src, "训练脚本没有 --config 参数"
+    assert "ARCH.update(_model_arch(" in src, \
+        "读了 config 却没用它覆盖 ARCH —— 结构仍会走硬编码默认值"
 
 
-def test_budget_matches_the_documented_20_6b_tokens(cfg):
-    """步数 × token/步 == meta.budget_tokens（20.6B），账要能自己对上。"""
+def test_budget_matches_the_documented_30b_tokens(cfg):
+    """步数 × token/步 × world == `train.tokens`（30B 口径），账要能自己对上。
+
+    ⚠️ 2026-11-04：这条原来叫 `..._20_6b_tokens`，断言每步 65,536 token（20.6B 老口径）。
+    现行方案是 **30B**：micro 6 × seq 2048 × accum 1 × world 2 = 24,576 token/步。
+    config 里没有 `steps` 字段，步数是**算出来的**（1,220,703 步）。
+    """
     tr = cfg["train"]
     per_step = tr["micro"] * tr["accum"] * tr["seq"]
-    #: world = 2（2×A800），训练脚本按全局 batch 打印 token/步
-    assert per_step * 2 == 65_536
-    total = tr["steps"] * per_step * 2
-    assert abs(total - cfg["meta"]["budget_tokens"]) / cfg["meta"]["budget_tokens"] < 0.01
+    world = 2                       #: 2×A800
+    per_step_global = per_step * world
+    assert per_step_global == 24_576, f"每步全局 token 应为 24,576，实际 {per_step_global:,}"
+    steps = tr["tokens"] // per_step_global
+    covered = steps * per_step_global
+    assert abs(covered - tr["tokens"]) / tr["tokens"] < 0.01, \
+        f"{steps:,} 步 × {per_step_global:,} = {covered:,}，与 {tr['tokens']:,} 差超过 1%"
+    assert 1_150_000 < steps < 1_300_000, f"步数 {steps:,} 不在预期区间（约 122 万步）"
+    #: meta.params 必须与 model 段的真实参数量对上
+    assert cfg["meta"]["params"] == _params_from_config(), \
+        f"meta.params={cfg['meta']['params']:,} 与实际 {_params_from_config():,} 不一致"
 
 
-def test_parameter_count_is_one_billion_031_million(cfg):
-    """meta device 上实例化，不占内存，数出来的参数必须和论文写的一致。"""
+
+def test_parameter_count_is_one_billion_220_million(cfg):
+    """meta device 上实例化数参数（不占内存），且必须与 `_params_from_config()` 一致。
+
+    ⚠️ 2026-11-04：原名 `..._one_billion_031_million`，且用 `\\*\\*model` 展开
+    （config 的 `model:` 段里**没有** `tie`，`tie` 在顶层）→ `TypeError: missing 'tie'`。
+    现在两处独立算一遍，互相印证：config 路径 vs 直接构造。
+    """
     torch = pytest.importorskip("torch", reason="这里要是没装 torch，参数数就没法核对")
     from research.pretrain500 import GPT500
 
-    model = cfg["model"]
+    m = cfg["model"]
     with torch.device("meta"):
-        net = GPT500(model["vocab"], **{k: v for k, v in model.items() if k != "vocab"})
+        net = GPT500(m["vocab"], d=m["d"], n_layer=m["n_layer"], n_head=m["n_head"],
+                     n_kv=m["n_kv"], hidden=m["hidden"], max_seq=m["max_seq"],
+                     modern=m.get("modern", True), tie=True)
     n = sum(p.numel() for p in net.parameters())
-    assert n == EXPECTED_PARAMS, f"参数数 {n:,} ≠ {EXPECTED_PARAMS:,}"
+    assert n == _params_from_config(), \
+        f"两条路径数出来的参数量不一致：{n:,} vs {_params_from_config():,}"
+    assert n == 1_220_666_368, f"参数量应为 1,220,666,368，实际 {n:,}"
+
