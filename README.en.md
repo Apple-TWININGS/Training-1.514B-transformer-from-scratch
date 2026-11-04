@@ -82,7 +82,7 @@ run's smoke phase** — until then ¥2,960 is an expectation, not a guarantee.
 | Masks | 84 directories (two-stage Jaccard dedup + per-profile percentile quality gate) |
 | Validation set | `val/v21b` · 186,133 docs / 97.09M tokens (**excluded from training**) |
 
-### Quota v9 (19 buckets · 29.98B)
+### Quota v12 (19 buckets · 28.29B allocatable of a 30.00B budget = 94.4%)
 
 | Bucket | Share | Quota | Source | Status |
 |---|---:|---:|---|---|

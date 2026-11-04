@@ -74,31 +74,43 @@
 | 掩码 | 84 个目录（两阶段 Jaccard 去重 + 分位数质量闸）|
 | 验证集 | `val/v21b` · 186,133 篇 / 97.09M token（**已从训练排除**）|
 
-### 配额 v9（19 桶 · 29.98B）
+### 配额 v12（19 桶 · 可分配 28.29B / 预算 30.00B = 94.4%）
 
-| 桶 | 占比 | 配额 | 数据来源 | 状态 |
-|---|---:|---:|---|---|
-| code | 28.0% | 8.394B | code_sc / code_plus / dl_code / dl_code2 / jihu / my_code | ✅ |
-| zh_web | 23.5% | 7.036B | CommonCrawl 系（35 个 profile）| ✅ |
-| ultrafine_zh | 8.0% | 2.398B | **Ultra-FineWeb-L3**（千问分类器筛过的中文网页）| ⚠️ 待下载 |
-| math | 8.0% | 2.398B | math_plus / math_web / arxiv_ml / dl_math | ✅ |
-| en_other | 7.0% | 2.099B | en_dedup / fineweb-edu / skypile / dl_en | ✅ |
-| books_zh | 7.0% | 2.099B | **guten_books 1.61B** + 教材 OCR 250M + guten_phil 108M | 🔒 未接掩码 |
-| parallel_zh_en | 3.3% | 989M | UN + OPUS-100 + MultiUN + ParaCrawl + WikiMatrix | ⏳ 转换中 |
-| wiki | 3.0% | 899M | wiki_zh / wiki_en | ✅ |
-| **cot_math** | 2.0% | **600M** | MetaMathQA / MathInstruct / OpenThoughts | ⏳ 转换中 |
-| philosophy_zh | 1.5% | 450M | guten_phil 108M + 待抓（古籍/诸子百家/西哲）| ⚠️ 待补 |
-| judgement_zh | 1.5% | 450M | **MNBVC 裁判文书 4.06 GB**（约 680 万份）| ⏳ 抽取中 |
-| annual_report | 1.3% | 390M | 巨潮资讯（待抓）| ⚠️ 待抓 |
-| zh_misc | 1.25% | 375M | zh_misc 系列 | ✅ |
-| std_gov | 1.2% | 360M | 国标/行标全文（待爬）| ⚠️ 待爬 |
-| zh_pro | 1.15% | 345M | law / gov / finance / med / ml_zh / dl_ref | ✅ **已吃满** |
-| ind | 1.0% | 300M | 印尼语 | ✅ |
-| dialog | 0.68% | 204M | dialog | ✅ |
-| novel | 0.5% | 150M | novel | ✅ |
-| stem_text | 0.15% | 45M | stem_text | ✅ |
+> **不填满 30B**：因数据不足而按「最多 2 轮曝光」封顶后，有 **1.69B（5.6%）挂账**，
+> 等 `std_gov` / `parallel` / `philosophy` 数据到位再补。宁可少喂，也不拿重复数据凑数。
 
-**配比表（含来源与决策依据）**：`docs/配比表_v9.xlsx`（3 个 sheet）
+| 桶 | 占比 | 配额 | 可得 | 说明 |
+|---|---:|---:|---:|---|
+| `code` | 28.00% | 8.39B | 11.27B | 代码（保留 28%） |
+| `zh_web` | 15.45% | 4.63B | 12.69B | 中文原始网页（↓ 让位给筛过的） |
+| `ultrafine_zh` | 12.50% | 3.75B | 20B+ | Ultra-FineWeb-L3 高质量中文网页 |
+| `math` | 10.00% | 3.00B | 3.58B | 数学 |
+| `books_zh` | 7.00% | 2.10B | 1.56B | 书籍（guten_books 1.61B） |
+| `wiki` | 5.00% | 1.50B | 1.13B | 维基百科 |
+| `en_other` | 5.00% | 1.50B | 2.45B | 英文网页 |
+| `judgement_zh` | 1.50% | 0.45B | 0.40B | 裁判文书（MNBVC 已抽 400M） |
+| `annual_report` | 1.30% | 0.39B | 0.39B | 上市公司年报（MNBVC，实测重复率 0%） |
+| `zh_misc` | 1.25% | 0.37B | 0.37B | 中文杂项 |
+| `std_gov` | 1.20% | 0.36B | **0** | ⚠️ 国标/行标（**尚无数据**，待爬） |
+| `zh_pro` | 1.15% | 0.34B | 0.35B | 中文专业语料 |
+| `ind` | 1.00% | 0.30B | 0.31B | 印尼语 |
+| `dialog` | 1.00% | 0.30B | 0.20B | 对话（↑ 到 1%） |
+| `cot_math` | 0.92% | 0.28B | 0.14B | CoT 数学（⚠️ 仅 138M，2 轮封顶） |
+| `parallel_zh_en` | 0.73% | 0.22B | 0.11B | 中英平行（⚠️ 仅 109M，2 轮封顶） |
+| `philosophy_zh` | 0.72% | 0.22B | 0.11B | 哲学（⚠️ 仅 108M，2 轮封顶） |
+| `novel` | 0.50% | 0.15B | 0.15B | 小说 |
+| `stem_text` | 0.15% | 0.04B | 0.05B | STEM 文本 |
+
+**挂账明细**：
+
+| 桶 | 目标 | 现可分配 | 差额 | 原因 |
+|---|---:|---:|---:|---|
+| `parallel_zh_en` | 1.50B（5%） | 0.22B | **1.28B** | MultiUN/ParaCrawl 未下完（`pouta.csc.fi` 极慢）|
+| `cot_math` | 0.60B（2%） | 0.28B | **0.32B** | MetaMathQA+MathInstruct 只有 138M |
+| `philosophy_zh` | 0.30B（1%） | 0.22B | **0.08B** | guten_phil 108M + 待下（Gutenberg 58 本 / zhwiki）|
+| **合计** | | | **1.69B** | |
+
+**配比表（含来源与决策依据）**：`docs/配比表_v12.xlsx`
 
 ### 重复处理的三个要点
 

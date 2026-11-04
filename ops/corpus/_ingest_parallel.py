@@ -90,29 +90,39 @@ def main() -> int:
     stat = collections.Counter()
     seen: set[str] = set()
     got = 0
-    buf = np.zeros(0, dtype=np.uint16)
+    #: ⭐ 2026-11-04 第二处提速：**不要每篇都 np.concatenate**。
+    #: `buf = np.concatenate((buf, arr))` 每处理一篇就把整个 buf 重新拷贝，
+    #: 一个 50M token 分片要 append 约 20 万次 → 累计 10^12 级元素拷贝。
+    #: 实测就是它让 2 个文件跑了 100 分钟（分词本身并不慢）。
+    #: 改成 list 攒块，写分片时合并一次：O(n²) → O(n)。
+    chunks: list[np.ndarray] = []
+    buf_tokens = 0
     shard_i = 0
     shards = []
+    _eos = np.array([EOS], dtype=np.uint16)
 
-    def flush(arr):
-        nonlocal shard_i
+    def flush() -> None:
+        nonlocal shard_i, chunks, buf_tokens
+        if not chunks:
+            return
+        arr = np.concatenate(chunks + [_eos], dtype=np.uint16)
         shard_i += 1
         p = OUT / f"parallel_zh_en_{shard_i:04d}.bin"
         arr.tofile(p)
         shards.append((p.name, int(arr.size)))
         print(f"  写出 {p.name}: {arr.size:,} token", flush=True)
+        chunks.clear()
+        buf_tokens = 0
 
     for fi, f in enumerate(files, 1):
         if got >= a.target_tokens:
             break
         n_pair = 0
-        #: ⭐ 2026-11-04：**必须批量分词**。原来逐条 `tk.encode()` 是单线程，
-        #: 实测只有 ~100 句对/秒（应 10k/秒），11 个 parquet 要跑 9 小时。
-        #: `encode_batch` 内部走 rayon 吃满多核，快 8–16 倍。
+        #: 批量分词：逐条 `tk.encode()` 是单线程，`encode_batch` 走 rayon 多核。
         pending_text: list[str] = []
 
         def drain() -> None:
-            nonlocal buf, got, n_pair
+            nonlocal got, n_pair, buf_tokens
             if not pending_text:
                 return
             for e in tk.encode_batch(pending_text):
@@ -120,13 +130,13 @@ def main() -> int:
                     stat["token太少"] += 1
                     continue
                 arr = np.asarray(e.ids, dtype=np.uint16)
-                buf = np.concatenate((buf, arr, np.array([EOS], dtype=np.uint16)))
+                chunks.append(arr)              #: O(1)，不再拷贝整个 buf
+                buf_tokens += arr.size + 1
                 got += arr.size + 1
                 n_pair += 1
                 stat["收下"] += 1
-                if buf.size >= a.shard_tokens:
-                    flush(buf)
-                    buf = np.zeros(0, dtype=np.uint16)
+                if buf_tokens >= a.shard_tokens:
+                    flush()
             pending_text.clear()
 
         for en, zh in pairs_from(f):
@@ -150,8 +160,8 @@ def main() -> int:
         print(f"[{fi}/{len(files)}] {f.name[:38]} · {n_pair:,} 句对 · 累计 {got/1e6:.1f}M token",
               flush=True)
 
-    if buf.size:
-        flush(buf)
+    if chunks:
+        flush()
 
     meta = {"profile": "parallel_zh_en", "tokens": int(got), "pairs": int(stat["收下"]),
             "shards": shards, "dropped": dict(stat), "eos": EOS}
