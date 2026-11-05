@@ -32,17 +32,19 @@ train:
       wiki: 1.5
       zh_pro: 1.5
       ind: 1.2
+      instr_seed: 3.0
       zh_web: 0.5
       en_other: 0.6
       code: 0.7
+      math: 1.5
 meta:
   params: 1513627776
-  note: 'instr_seed（含 tool call）只在 decay 阶段进；但 v14 配额里没有该桶 ⇒ decay 的 instr_seed: 4.0
-    是 no-op（set_stage 只认配额表里的桶）'
+  note: 'instr_seed 已进 v14.16 配额（93.0M / 0.30%），decay 乘数 3.0 生效（见 train 段）。
+    旧说法「v14 配额里没有该桶 ⇒ decay instr_seed: 4.0 是 no-op」源自 v14.6，
+    v14.16 起作废。instr_seed（含 tool call）仍只在 decay 阶段放大。'
   throughput: 45B @ 23,821 tok/s（双卡推算 = 单卡实测 14,525 × 1.64）→ 21.9 天 / ¥5,772；双卡实测
     17,229 tok/s 仍在爬坡 ⇒ 待稳态实测
-  quota: v14.6
+  quota: v14.16
   data_ratio: 20.48
-  quota_note: v14.6（2026-11-05 定稿）：31B token / 20.48× 数据比。相对 v14.5：books_zh 5%→3%（中文书源仅
-    0.37B，2.5 轮在容忍线内）、code 24%→26%（接收让出的 2%）。其余沿用 v14.5。instr_seed 不进预训练（数据仅 417 条可用，走
-    SFT）。
+  quota_note: 'v14.16: math_numina moved math->cot_math (Q&A format consolidation);
+    books_zh 3.00->2.40%% (data only 0.837B), code 24.30->24.90%%.'
