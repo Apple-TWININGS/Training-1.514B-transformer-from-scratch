@@ -27,13 +27,13 @@ cd /root/repo || { echo "❌ 进不去 /root/repo"; exit 1; }
 
 PY=/root/miniconda3/bin/python
 CONFIG=config-1_5b.yaml
-QUOTA=/root/v21/v21_quota_30B_v5.json
+QUOTA=/root/v21/v21_quota_ACTIVE.json     #: 2026-11-05 18:0x 改名后同步；预检会断言它 == 训练器里的 QUOTA
 TRAINER=ops/train/_train_1b_v2.py
-OUT=/root/autodl-tmp/ckpt_31b_v2
-LOG=/root/_train31b_v2.log
+OUT=${OUT:-/root/autodl-tmp/ckpt_31b_v2}
+LOG=${LOG:-/root/_train31b_v2.log}
 PORT=${PORT:-29860}
 SAVE_EVERY=${SAVE_EVERY:-500}
-FULL_STEPS=1261393                 # = 31,000,000,000 // (3*4096*2*1)，由预检复核
+FULL_STEPS=1261393                 # 仅作文档/预检对照；实际步数由训练器从 config 推导
 STABLE_STEP=1173096                # = 93% × 1,261,393
 
 export PYTHONUNBUFFERED=1
@@ -77,6 +77,10 @@ print(f"[preflight] BUCKETS={len(T.BUCKETS)} 个桶 · QUOTA={len(q)} 个桶 · 
       f"配额合计 {sum(q.values()) / 1e9:.3f}B token")
 
 fail = []
+#: 2026-11-05 18:0x：训练器 QUOTA 已改名 ACTIVE，脚本若还指旧文件，预检就会"检 A 跑 B"。
+#: 这里直接把训练器里的常量与脚本的路径对齐，任何一边漂移都拒跑。
+if str(getattr(T, "QUOTA", "")) != quota_path:
+    fail.append(f"脚本 QUOTA={quota_path} ≠ 训练器 QUOTA={getattr(T, 'QUOTA', None)}")
 if t["tokens"] != 31_000_000_000:
     fail.append(f"config.tokens={t['tokens']:,} ≠ 31,000,000,000")
 if steps != 1_261_393:
@@ -163,10 +167,16 @@ trap 'kill "$WATCHER" 2>/dev/null || true' EXIT INT TERM
 echo "  watcher pid=$WATCHER（每 5 分钟查一次，step ≥ $STABLE_STEP 自动存 stable）" | tee -a "$LOG"
 
 # ── 主训练（前台；全量日志进 LOG，不做 grep 过滤，OOM/NameError 才看得到）──
-echo "########## torchrun 开始 $(date '+%F %T') ##########" | tee -a "$LOG"
+#: 2026-11-05 18:1x：**不再传 --tokens/--steps**。预算的唯一来源 = config，
+#: 日志才会打「预算：31.0B token（来源：config）」；预检已断言 config 派生值 =
+#: 31,000,000,000 / 1,261,393，任何一边漂移都会拒跑，所以不需要在脚本里再抄一份数字。
+#: 冒烟时才传 --steps（SMOKE_STEPS=100），此时 token 预算仍来自 config。
+STEPS_ARG=()
+if [ -n "${SMOKE_STEPS:-}" ]; then STEPS_ARG=(--steps "$SMOKE_STEPS"); fi
+echo "########## torchrun 开始 $(date '+%F %T') · steps=${SMOKE_STEPS:-（由 config 推导）} ##########" | tee -a "$LOG"
 /root/miniconda3/bin/torchrun --nproc_per_node=2 --master_port="$PORT" \
   "$TRAINER" \
-  --tokens 31000000000 --steps "$FULL_STEPS" \
+  "${STEPS_ARG[@]}" \
   --micro 3 --seq 4096 --out "$OUT" \
   --stages "$STAGES" --mix "$MIX" \
   --save-every "$SAVE_EVERY" --log-every 50 \
