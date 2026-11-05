@@ -140,6 +140,8 @@ def main() -> int:
             say(f"[dry] {pct}% model-only 可做（free={free/1e9:.0f}G need={need/1e9:.0f}G）")
             continue
         log(f"step={step} >= {mark}（{pct}%）→ model-only")
+        #: 默认保留 module./_orig_mod. 前缀（与 latest.pt 一致，评测脚本照旧能用）。
+        #: 想产出对外发布用的干净键名版本，在下面参数里加 "--strip"。
         r = subprocess.run([PY, "/root/_extract_model.py", str(latest), str(tgt)],
                            capture_output=True, text=True)
         out = ((r.stdout or "") + (r.stderr or "")).strip()
