@@ -1,0 +1,23 @@
+{
+ "by_bucket": {
+  "ultrafine_zh": 7777900000,
+  "code": 7719000000,
+  "zh_web": 4650000000,
+  "math": 2480000000,
+  "wiki": 2306399999,
+  "en_other": 1178000000,
+  "books_zh": 744000000,
+  "cot_math": 775000000,
+  "novel": 452600000,
+  "parallel_zh_en": 474300000,
+  "dialog": 465000000,
+  "annual_report": 465000000,
+  "zh_misc": 403000000,
+  "judgement_zh": 372000000,
+  "ind": 310000000,
+  "zh_pro": 310000000,
+  "instr_seed": 93000000,
+  "stem_text": 24800000
+ },
+ "note": "v14.16: math_numina moved math->cot_math (Q&A format consolidation); books_zh 3.00->2.40%% (data only 0.837B), code 24.30->24.90%%."
+}

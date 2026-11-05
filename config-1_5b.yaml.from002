@@ -1,0 +1,49 @@
+model:
+  vocab: 65536
+  d: 2304
+  n_layer: 28
+  n_head: 16
+  n_kv: 4
+  hidden: 5120
+  max_seq: 4096
+  modern: true
+tie: true
+train:
+  tokens: 31000000000
+  micro: 3
+  accum: 1
+  seq: 4096
+  lr: 0.0003
+  warmup: 2000
+  save_every: 500
+  log_every: 50
+  stages: 0.75,0.93
+  mix:
+    mid:
+      math: 1.3
+      code: 1.2
+      cot_math: 1.5
+      ultrafine_zh: 1.2
+    decay:
+      ultrafine_zh: 2.0
+      cot_math: 2.0
+      books_zh: 1.5
+      novel: 1.5
+      wiki: 1.5
+      zh_pro: 1.5
+      ind: 1.2
+      instr_seed: 3.0
+      zh_web: 0.5
+      en_other: 0.6
+      code: 0.7
+      math: 1.5
+meta:
+  params: 1513627776
+  note: 'instr_seed（含 tool call）只在 decay 阶段进；但 v14 配额里没有该桶 ⇒ decay 的 instr_seed: 4.0
+    是 no-op（set_stage 只认配额表里的桶）'
+  throughput: 45B @ 23,821 tok/s（双卡推算 = 单卡实测 14,525 × 1.64）→ 21.9 天 / ¥5,772；双卡实测
+    17,229 tok/s 仍在爬坡 ⇒ 待稳态实测
+  quota: v14.16
+  data_ratio: 20.48
+  quota_note: 'v14.16: math_numina moved math->cot_math (Q&A format consolidation);
+    books_zh 3.00->2.40%% (data only 0.837B), code 24.30->24.90%%.'
