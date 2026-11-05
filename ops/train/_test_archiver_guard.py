@@ -1,13 +1,5 @@
 # -*- coding: utf-8 -*-
-"""验证磁盘守卫：两条路径都必须在余量不足时拒绝动手，且不留 .tmp。
-
-在 002 上跑（脚本里写死了 /root 下的部署路径）：
-
-    py D:\\_work\\rssh.py 002 --put ops/train/_test_archiver_guard.py /root/_test_guard.py
-    py D:\\_work\\rssh.py 002 "/root/miniconda3/bin/python /root/_test_guard.py"
-
-不落盘、不碰显存：第 3 项用假 free=1MB 走拒绝分支，不会真的写出文件。
-"""
+"""验证磁盘守卫：两条路径都必须在余量不足时拒绝动手，且不留 .tmp。"""
 import importlib.util
 import sys
 import types
@@ -53,6 +45,26 @@ import pathlib
 leftover = pathlib.Path("/root/autodl-tmp/ckpt_31b_v2/archive/_guardtest.tmp").exists()
 print("  残留 .tmp =", leftover, "(期望 False)")
 ok &= (not leftover)
+
+print("\n=== 4. strip 前缀剥离（--strip 用）===")
+strip_cases = [
+    ("module._orig_mod.tok_emb.weight", "tok_emb.weight"),
+    ("module.blocks.0.ln1.weight", "blocks.0.ln1.weight"),
+    ("_orig_mod.blocks.0.attn.wq.weight", "blocks.0.attn.wq.weight"),
+    ("tok_emb.weight", "tok_emb.weight"),
+]
+for src, want in strip_cases:
+    got = em.strip_one(src)
+    ok &= (got == want)
+    print("  %-38s -> %-28s %s" % (src, got, "OK" if got == want else "FAIL " + want))
+
+print("\n=== 5. 键名冲突必须报错 ===")
+try:
+    em.strip_keys({"module.a": 1, "a": 2})
+    print("  未报错 FAIL")
+    ok = False
+except KeyError as exc:
+    print("  抛 KeyError OK：", exc)
 
 print("\n=== 结果 ===")
 print("PASS" if ok else "FAIL")
