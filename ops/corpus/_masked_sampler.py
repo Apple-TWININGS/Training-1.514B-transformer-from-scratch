@@ -18,6 +18,7 @@
 """
 from __future__ import annotations
 
+import json
 import pathlib
 import random
 
@@ -62,6 +63,11 @@ class MaskedSampler:
         self.exclude = exclude or {}
         self._shards: dict[str, list] = {}      #: profile → 分片列表（缓存，不重复 glob）
         self._dead: set[str] = set()            #: 确认没数据的分片名，不再抽
+        #: 2026-11-06：掩码按「全局篇偏移」切片的缓存与告警去重。
+        #: 背景：一个 profile 只有一份掩码，长度 = 全部分片篇数之和；旧代码每片都取
+        #: `mask[:len(starts)]`，等于把第 0 片的去重结论套到其余分片上（等价随机保留）。
+        self._off_cache: dict[tuple, tuple] = {}
+        self._mask_warned: set[str] = set()
 
     def set_stage(self, scale: dict[str, float]) -> None:
         """按阶段乘数**从原始配额重算**（不在当前权重上连乘，避免跨阶段累积）。"""
@@ -85,6 +91,40 @@ class MaskedSampler:
             self.cache.pop(old, None)
         return d
 
+    def _mask_slice(self, profile: str, shard: pathlib.Path, n: int) -> tuple[str, int | None]:
+        """决定这个分片该用掩码的哪一段（结果缓存）。
+
+        返回 (kind, off)：
+          ("ok",    off)  用 mask[off:off+n]；off=None 表示 mask[:n]（单分片掩码的归属片）
+          ("all",   None) 该分片不施加掩码（全量保留）
+          ("prefix",None) 回退旧行为：每片都取 mask[:n]（并告警一次）
+        """
+        key = (profile, shard.name)
+        hit = self._off_cache.get(key)
+        if hit is not None:
+            return hit
+        kind, off = "prefix", None
+        f = MASKS / profile / "offsets.json"
+        if f.is_file():
+            try:
+                d = json.loads(f.read_text(encoding="utf-8"))
+                mode = d.get("mode")
+                info = (d.get("shards") or {}).get(shard.name)
+                docs = int(info.get("docs", -1)) if info else -1
+                if mode == "global" and docs == n:
+                    o = int(info["offset"])
+                    kind, off = ("ok", o) if o >= 0 else ("prefix", None)
+                elif mode == "single_shard":
+                    kind, off = ("ok", None) if docs == n else ("all", None)
+            except Exception:
+                kind, off = "prefix", None
+        if kind == "prefix" and profile not in self._mask_warned:
+            self._mask_warned.add(profile)
+            print(f"  [mask] {profile}: offsets.json 缺失或篇数不符 → 回退『每片取前缀』",
+                  flush=True)
+        self._off_cache[key] = (kind, off)
+        return kind, off
+
     def _index_of(self, shard: pathlib.Path, profile: str) -> tuple[np.ndarray, np.ndarray]:
         key = str(shard)
         if key in self.index:
@@ -96,8 +136,18 @@ class MaskedSampler:
         ok = lengths >= 64
         starts, lengths = starts[ok], lengths[ok]
         mask = _load_mask(profile)
-        if mask is not None and len(mask) >= len(starts):
-            starts, lengths = starts[mask[: len(starts)]], lengths[mask[: len(starts)]]
+        if mask is not None:
+            #: 2026-11-06 修：原来是无条件 `mask[:len(starts)]`，对多分片 profile 等于
+            #: 把第 0 片的去重结论套到每个分片（约等于随机保留 p%）。改为按 offsets.json
+            #: 的全局篇偏移切片；offsets 缺失或篇数不符时回退旧行为并告警。
+            kind, off = self._mask_slice(profile, shard, len(starts))
+            if kind == "ok":
+                sl = mask[: len(starts)] if off is None else mask[off:off + len(starts)]
+                if len(sl) == len(starts):
+                    starts, lengths = starts[sl], lengths[sl]
+            elif kind == "prefix":
+                if len(mask) >= len(starts):
+                    starts, lengths = starts[mask[: len(starts)]], lengths[mask[: len(starts)]]
         #: 排掉验证集的篇（按篇起点比对），保证 val ∩ train = ∅
         exc = self.exclude.get(key)
         if exc:
@@ -154,7 +204,7 @@ class MaskedSampler:
                 bins = self._shards.get(prof)
                 if bins is None:
                     bins = []
-                    for root in (V20, NEW):
+                    for root in (NEW, V20):   #: 2026-11-05 修：原顺序让 v20/qa(0.21B) 遮蔽 v21/qa(2.41B)，仅影响两处都有的 profile
                         d = root / prof
                         if d.is_dir():
                             bins = [b for b in sorted(d.glob("*.bin"))

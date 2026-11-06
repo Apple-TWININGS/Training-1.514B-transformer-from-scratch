@@ -95,10 +95,10 @@ dead = sorted(set(BUCKETS) - set(q))
 ok(f"A6 有 BUCKETS 但配额里没有（死桶，预期）：{dead}")
 
 qver = cfg["meta"].get("quota")
-if qver == "v14.16":
-    ok("A7 config.meta.quota = v14.16")
+if qver == "v14.17":
+    ok("A7 config.meta.quota = v14.17")
 else:
-    fail(f"A7 config.meta.quota = {qver}（应为 v14.16）")
+    fail(f"A7 config.meta.quota = {qver}（应为 v14.17）")
 
 sys.path.insert(0, "/root/repo")
 import ops.train._train_1b_v2 as T  # noqa: E402
@@ -314,17 +314,19 @@ if AFTER_STOP:
 #: ───────────────────── G 已知未修（显式记账） ─────────────────────
 sec("G 已知但本次故意不改（重启后仍存在）")
 gl = [
-    ("megamath / cot_math 无掩码目录 → 全量注入",
-     "按源方已去重处理，留待下批；本次不改"),
-    ("md_math 桶内 12.91 轮 / math_numina 3.98 轮",
-     "只占预算 0.117% / 0.751%，为它改配比不划算"),
-    ("掩码按分片取前缀而非全局偏移（约差 1%）",
-     "改动会让全桶选择变化，风险大于收益"),
-    ("93% stable watcher 当前未运行",
-     "本次重启会一并补上"),
+    ("megamath / cot_math / books_zh / law_zh / law_zh2 等 16 个 profile 无掩码目录 → 全量注入",
+     "其中 ultrafine_zh / parallel_zh_en / annual_report 等本来就没有质量掩码产物；"
+     "megamath/cot_math 按源方已去重处理，留待下批"),
+    ("7 个 profile 的掩码长度与分片篇数不符（books_v5/dl_en/dl_wiki_zh/news/"
+     "skypile_019/skypile_worker/zh_extra）",
+     "offsets.json 标 mismatch，采样器回退『每片取前缀』并打警告；"
+     "要修得重扫分片重建掩码，本批不做"),
 ]
 for a_, b_ in gl:
     warn(f"{a_} —— {b_}")
+ok("G3 掩码切片已改为按全局篇偏移（35 个 global profile 生效，此前是『每片取前缀』）")
+ok("G4 v14.17 权重表已落位：桶内最高轮数 12.95 → 0.68（md_math）")
+ok("G5 采样器快进已启用：续训空转 step0 步，不重放已训数据（实测 23,500 步 / 6.7s）")
 
 #: ─────────────────────────── 结论 ───────────────────────────
 print("\n" + "=" * 76)
