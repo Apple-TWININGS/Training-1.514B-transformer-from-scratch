@@ -5,7 +5,7 @@ pipeline, attention, optimizers, training loop. It started from a 1,295,872-para
 grew to a **1.5B-parameter** model.
 
 > **Canonical configuration (locked 2026-11-05)**: the main experiment is **1,513,627,776**
-> (`d2304 / L28 / h16 / kv4 / hidden5120 / max_seq 4096`), trained on **45B tokens**.
+> (`d2304 / L28 / h16 / kv4 / hidden5120 / max_seq 4096`), trained on **31B tokens** for the v1.0 delivery, plus a self-funded **15B** continuation (46B total).
 > The older 1.2207B (d2048/L28), 1.171B (L24/kv2) and 1.03B (d1536/L32) figures in historical
 > documents are **obsolete**. The single source of truth is the `model:` section of
 > `config-1_5b.yaml`; the trainer reads it at startup (`_model_arch()`).
@@ -28,8 +28,8 @@ grew to a **1.5B-parameter** model.
 | Precision | bf16 autocast + fp32 master weights |
 | LR schedule | 3e-4, warmup 2000, **WSD** (`stages: 0.75,0.93`: base 75% → mid 18% → decay 7%) |
 | Global batch | **micro 3 × seq 4096** × accum 1 × **world 2** = **24,576 tokens/step** (12,288 per GPU). The product is **unchanged** from the old `micro 6 × seq 2048`, so the LR 3e-4 / warmup 2000 calibration still holds — **no re-tuning** |
-| Target | **45B tokens** (data/param ratio **29.7×**, **deliberately over-trained**; it was 19.8× at 30B, Chinchilla-optimal ≈20×) |
-| Steps | **1,831,054** (45e9 ÷ 24,576; 1,220,703 was the 30B-era value) |
+| Target | **31B tokens** (data/param ratio **20.48×**, near Chinchilla-optimal); 46B after the 15B continuation (30.4×)timal ≈20×) |
+| Steps | **1,261,393** (31e9 ÷ 24,576; +610,352 for the continuation) |
 
 ### Throughput and cost
 
@@ -38,11 +38,11 @@ grew to a **1.5B-parameter** model.
 | Item | Value | Provenance |
 |---|---|---|
 | VRAM per GPU | **67.7 GB** | **measured** (`seq4096×micro3` is **identical** to `seq2048×micro6`) |
-| 2-GPU throughput | **17,229 tok/s** | **measured** (200 steps, **still ramping**) |
+| 2-GPU throughput | **20,548 tok/s** | **measured** (800-step steady state) |
 | Old 1-GPU throughput | 14,525 tok/s | measured (`seq2048×micro6`) |
 | `torch.compile` + DDP | **works** | verified on 2 GPUs |
 | 2-GPU projection | **23,821 tok/s** | **projection** (1 GPU 14,525 × 1.64) |
-| 45B wall clock | **21.9 days / ¥5,772** | based on the 23,821 **projection** — **pending steady-state measurement** |
+| 31B wall clock | **17.5 days / ¥4,608** | based on the measured 20,548 tok/s; +15B continuation ≈8.5 days |
 
 > **Read the labels**: 17,229 is measured but still ramping; **23,821 and 21.9 d / ¥5,772 are
 > projections** and must be re-checked against the steady-state smoke run before training starts.
@@ -83,7 +83,7 @@ grew to a **1.5B-parameter** model.
 
 ### Quota v14 (19 buckets · exactly 100%)
 
-| Bucket | Share | Quota at 45B | Source | Status |
+| Bucket | Share | Quota at 31B (v14.16) | Source | Status |
 |---|---:|---:|---|---|
 | code | 28.00% | 12.600B | code_sc / code_plus / dl_code / jihu / my_code | ✅ |
 | **ultrafine_zh** | **19.17%** | **8.627B** | **chinese-fineweb-edu** (opencsg, 15 GB downloaded → 8.7B tokens; 96.7% Chinese, uniq8 0.997, **0.0%** overlap with `zh_web`) | ✅ |
@@ -106,7 +106,7 @@ grew to a **1.5B-parameter** model.
 | stem_text | 0.15% | 0.068B | stem_text | ✅ |
 
 **New measured supply**: chinese-fineweb-edu **8.7B** + zhwiki **3.1B** + MNBVC qa **2.5B** +
-annual reports **1.2B** + local statutes 9.43M = **+15.5B**; the 45B recipe needs **2.5B** of
+annual reports **1.2B** + local statutes 9.43M = **+15.5B** (45B-era figure, void since 2026-11-06); the 31B recipe needs
 that, i.e. **13B surplus**.
 
 **Recipe workbook (sources + rationale)**: `docs/配比表_v14.xlsx` (6 sheets: quota / change
