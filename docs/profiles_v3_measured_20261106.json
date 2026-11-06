@@ -1,0 +1,513 @@
+{
+ "generated": "2026-11-06",
+ "method": "ops/monitor/mask_table.py（已扣亚 64 token 的篇）",
+ "profiles": {
+  "add_1027": {
+   "bucket": "math",
+   "masked_tokens": 1024787371,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "arxiv_ml": {
+   "bucket": "math",
+   "masked_tokens": 306920817,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "camel_astro": {
+   "bucket": "en_other",
+   "masked_tokens": 12561104,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "code_plus": {
+   "bucket": "code",
+   "masked_tokens": 140676869,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "code_sc": {
+   "bucket": "code",
+   "masked_tokens": 6109808207,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "cosmopedia": {
+   "bucket": "en_other",
+   "masked_tokens": 6968141,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "cpp_plus_dd": {
+   "bucket": "code",
+   "masked_tokens": 23800738,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "dialogue": {
+   "bucket": "dialog",
+   "masked_tokens": 2158018,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "en_dedup": {
+   "bucket": "en_other",
+   "masked_tokens": 406526513,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "en_plus3": {
+   "bucket": "en_other",
+   "masked_tokens": 6002437,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "forum": {
+   "bucket": "zh_web",
+   "masked_tokens": 29310747,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "ic2_film": {
+   "bucket": "zh_misc",
+   "masked_tokens": 95955001,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "ic2_lit": {
+   "bucket": "zh_misc",
+   "masked_tokens": 201356625,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "ic2_news": {
+   "bucket": "zh_web",
+   "masked_tokens": 32952219,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "ic2_tech": {
+   "bucket": "zh_misc",
+   "masked_tokens": 76918857,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "jihu_java": {
+   "bucket": "code",
+   "masked_tokens": 557576,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "math2": {
+   "bucket": "math",
+   "masked_tokens": 1794224,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "math_gaokao_en": {
+   "bucket": "math",
+   "masked_tokens": 0,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "math_gaokao_human": {
+   "bucket": "math",
+   "masked_tokens": 0,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "math_gaokao_stem": {
+   "bucket": "math",
+   "masked_tokens": 175455,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "math_numina": {
+   "bucket": "cot_math",
+   "masked_tokens": 58408972,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "math_plus": {
+   "bucket": "math",
+   "masked_tokens": 374891995,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "math_web": {
+   "bucket": "math",
+   "masked_tokens": 402355738,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "math_web2": {
+   "bucket": "math",
+   "masked_tokens": 402176854,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "md_book": {
+   "bucket": "books_zh",
+   "masked_tokens": 67185227,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "md_code": {
+   "bucket": "code",
+   "masked_tokens": 109331435,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "md_finance": {
+   "bucket": "zh_pro",
+   "masked_tokens": 82897559,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "md_gov": {
+   "bucket": "zh_pro",
+   "masked_tokens": 128633574,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "md_law": {
+   "bucket": "zh_pro",
+   "masked_tokens": 59590829,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "md_math": {
+   "bucket": "math",
+   "masked_tokens": 2790252,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "md_news": {
+   "bucket": "zh_web",
+   "masked_tokens": 99047536,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "md_wiki": {
+   "bucket": "wiki",
+   "masked_tokens": 100986129,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "med": {
+   "bucket": "zh_pro",
+   "masked_tokens": 18958059,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "med2": {
+   "bucket": "zh_pro",
+   "masked_tokens": 42064344,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "ml_doc_zh": {
+   "bucket": "zh_pro",
+   "masked_tokens": 2080282,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "ml_en": {
+   "bucket": "en_other",
+   "masked_tokens": 15708071,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "ml_zh": {
+   "bucket": "zh_pro",
+   "masked_tokens": 4037660,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "my_code": {
+   "bucket": "code",
+   "masked_tokens": 5511211,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "my_docs": {
+   "bucket": "zh_pro",
+   "masked_tokens": 4961457,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "news": {
+   "bucket": "zh_web",
+   "masked_tokens": 235004146,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "novel": {
+   "bucket": "novel",
+   "masked_tokens": 502321278,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "public_domain": {
+   "bucket": "books_zh",
+   "masked_tokens": 14377522,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "qa": {
+   "bucket": "dialog",
+   "masked_tokens": 202197021,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "skypile_019": {
+   "bucket": "zh_web",
+   "masked_tokens": 5437140087,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "skypile_worker": {
+   "bucket": "zh_web",
+   "masked_tokens": 5529693835,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "wiki2": {
+   "bucket": "wiki",
+   "masked_tokens": 43292793,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "wiki_zh": {
+   "bucket": "wiki",
+   "masked_tokens": 175678308,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "za__00000": {
+   "bucket": "zh_web",
+   "masked_tokens": 94509725,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "za__00001": {
+   "bucket": "zh_web",
+   "masked_tokens": 95458138,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "za__00002": {
+   "bucket": "zh_web",
+   "masked_tokens": 95445385,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "za__00003": {
+   "bucket": "zh_web",
+   "masked_tokens": 94326257,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "za__00004": {
+   "bucket": "zh_web",
+   "masked_tokens": 93878624,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "za__00005": {
+   "bucket": "zh_web",
+   "masked_tokens": 93017252,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "za__00006": {
+   "bucket": "zh_web",
+   "masked_tokens": 92127224,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "za__00007": {
+   "bucket": "zh_web",
+   "masked_tokens": 91974162,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "za__00008": {
+   "bucket": "zh_web",
+   "masked_tokens": 91569219,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "za__00009": {
+   "bucket": "zh_web",
+   "masked_tokens": 90490500,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "za__00010": {
+   "bucket": "zh_web",
+   "masked_tokens": 90296858,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "za__00011": {
+   "bucket": "zh_web",
+   "masked_tokens": 90172578,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "za__00012": {
+   "bucket": "zh_web",
+   "masked_tokens": 89679959,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "za__00013": {
+   "bucket": "zh_web",
+   "masked_tokens": 89366087,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "za__00014": {
+   "bucket": "zh_web",
+   "masked_tokens": 89175686,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "za__00015": {
+   "bucket": "zh_web",
+   "masked_tokens": 88206982,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "za__00016": {
+   "bucket": "zh_web",
+   "masked_tokens": 88568886,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "za__00017": {
+   "bucket": "zh_web",
+   "masked_tokens": 87674780,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "za__00018": {
+   "bucket": "zh_web",
+   "masked_tokens": 87615192,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "za__00019": {
+   "bucket": "zh_web",
+   "masked_tokens": 86887070,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "zh_extra": {
+   "bucket": "zh_web",
+   "masked_tokens": 358004927,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "zn__00200": {
+   "bucket": "zh_web",
+   "masked_tokens": 86402255,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "zn__00201": {
+   "bucket": "zh_web",
+   "masked_tokens": 86667195,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "zn__00202": {
+   "bucket": "zh_web",
+   "masked_tokens": 86772691,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "zn__00203": {
+   "bucket": "zh_web",
+   "masked_tokens": 85333744,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "zn__00204": {
+   "bucket": "zh_web",
+   "masked_tokens": 85352576,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "zn__00205": {
+   "bucket": "zh_web",
+   "masked_tokens": 84731551,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "zn__00206": {
+   "bucket": "zh_web",
+   "masked_tokens": 84477739,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "zn__00207": {
+   "bucket": "zh_web",
+   "masked_tokens": 85397247,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "ind": {
+   "bucket": "ind",
+   "masked_tokens": 308786814,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "stem_text": {
+   "bucket": "stem_text",
+   "masked_tokens": 47977294,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "dl_code": {
+   "bucket": "code",
+   "masked_tokens": 2939293994,
+   "note": "codeparrot-clean",
+   "masked_tokens_source": "measured_20261106"
+  },
+  "dl_math": {
+   "bucket": "math",
+   "masked_tokens": 1000267185,
+   "note": "proof-pile-2",
+   "masked_tokens_source": "measured_20261106"
+  },
+  "dl_wiki_zh": {
+   "bucket": "wiki",
+   "masked_tokens": 1729255066,
+   "note": "wikimedia/wikipedia zh",
+   "masked_tokens_source": "measured_20261106"
+  },
+  "dl_en": {
+   "bucket": "en_other",
+   "masked_tokens": 1941125783,
+   "note": "fineweb-edu 10BT",
+   "masked_tokens_source": "measured_20261106"
+  },
+  "dl_ref": {
+   "bucket": "zh_pro",
+   "masked_tokens": 2026168,
+   "note": "本地文字层 PDF 60 本",
+   "masked_tokens_source": "measured_20261106"
+  },
+  "books_v5": {
+   "bucket": "books_zh",
+   "masked_tokens": 704166509,
+   "note": "OCR 教材 1,535 本",
+   "masked_tokens_source": "measured_20261106"
+  },
+  "dl_code2": {
+   "bucket": "code",
+   "masked_tokens": 2635556128,
+   "note": "补的代码第二批",
+   "masked_tokens_source": "measured_20261106"
+  },
+  "megamath": {
+   "bucket": "math",
+   "masked_tokens": 3338425637,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "qa_v2": {
+   "bucket": "dialog",
+   "masked_tokens": 1101927047,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "guten_books": {
+   "bucket": "en_other",
+   "masked_tokens": 1612260110,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "guten_phil": {
+   "bucket": "en_other",
+   "masked_tokens": 107369660,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "law_zh": {
+   "bucket": "zh_pro",
+   "masked_tokens": 60984415,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "law_zh2": {
+   "bucket": "zh_pro",
+   "masked_tokens": 657503,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "law_extra": {
+   "bucket": "zh_pro",
+   "masked_tokens": 0,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "books_zh": {
+   "bucket": "books_zh",
+   "masked_tokens": 24868081,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "instr_seed": {
+   "bucket": "instr_seed",
+   "masked_tokens": 98510957,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "ultrafine_zh": {
+   "bucket": "ultrafine_zh",
+   "masked_tokens": 15323018259,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "cot_math": {
+   "bucket": "cot_math",
+   "masked_tokens": 829910765,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "parallel_zh_en": {
+   "bucket": "parallel_zh_en",
+   "masked_tokens": 1324430388,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "judgement_zh": {
+   "bucket": "judgement_zh",
+   "masked_tokens": 398746018,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "annual_report": {
+   "bucket": "annual_report",
+   "masked_tokens": 1081676457,
+   "masked_tokens_source": "measured_20261106"
+  },
+  "philosophy_zh": {
+   "bucket": "philosophy_zh",
+   "masked_tokens": 0,
+   "masked_tokens_source": "measured_20261106"
+  }
+ }
+}
