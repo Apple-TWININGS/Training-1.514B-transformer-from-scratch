@@ -18,6 +18,9 @@ say "监控启动 · 总步数 $TOTAL · 前20%每2%，之后每5%"
 #: 2% 基线已手动跑过（step 26000）
 [ -f "$DIR/pct_02.json" ] && date '+%F %T' > "$DIR/done_pct_02"
 
+prev_step=0
+stall=0
+
 while true; do
   step=0
   if [ -s "$OUT/log.jsonl" ]; then
@@ -26,6 +29,17 @@ while true; do
 try: print(int(json.loads(sys.stdin.read())["step"]))
 except Exception: print(0)' 2>/dev/null || echo 0)
   fi
+  #: 心跳：让「监控还活着」可被外部检查 —— 一个静默死掉的监控比没有更危险
+  echo "$(date '+%F %T') step=$step stall=$stall" > /root/monitor/rep/.heartbeat
+  #: 停滞检测：连续两轮（约 20 分钟）step 没推进 → 记 STALL
+  #: （正常一步约 1.2 秒；存盘最长 17 秒，20 分钟不动必然是异常）
+  if [ "${step:-0}" -gt 0 ] && [ "${step:-0}" -eq "${prev_step:-0}" ]; then
+    stall=$(( stall + 1 ))
+    [ "$stall" -ge 2 ] && say "⚠️ STALL：step 连续 $stall 轮未推进（当前 $step）"
+  else
+    stall=0
+  fi
+  prev_step=$step
   if [ "${step:-0}" -gt 0 ]; then
     for pct in $PCTS; do
       #: 必须写 10#$pct —— 否则 08/09 会被 bash 当八进制而报 "value too great for base"
