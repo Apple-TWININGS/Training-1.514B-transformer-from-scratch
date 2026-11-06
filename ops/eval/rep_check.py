@@ -130,17 +130,32 @@ def load_model(path: str, device: str, cap_gb: float):
 
 
 @torch.no_grad()
-def generate(m, ids, max_new, device, temp=0.0, seed=1):
-    """返回新 token 列表（遇到 EOS 即停）。"""
+def generate(m, ids, max_new, device, temp=0.0, seed=1, ban_ngram=0):
+    """返回新 token 列表（遇到 EOS 即停）。
+
+    ban_ngram>0 时启用 **no_repeat_ngram**：若候选 token 会让某个 n-gram 与之前出现过
+    的重复，就把它的 logit 压到 -inf。这是**第三种解码**，用来区分
+    「模型学成了复读机」和「贪心只是挑了一条循环」—— 如果加上它循环就消失，
+    说明是解码问题而不是模型问题。
+    """
     torch.manual_seed(seed)
     cur = torch.tensor([ids], dtype=torch.long, device=device)
     logits, past = m(cur, None)
     out = []
     for _ in range(max_new):
-        lg = logits[0, -1].float()
+        lg = logits[0, -1].float().clone()
+        if ban_ngram > 1 and len(out) >= ban_ngram - 1:
+            prefix = tuple(out[-(ban_ngram - 1):])
+            banned = set()
+            for i in range(len(out) - ban_ngram + 1):
+                if tuple(out[i:i + ban_ngram - 1]) == prefix:
+                    banned.add(out[i + ban_ngram - 1])
+            if banned:
+                lg[list(banned)] = -float("inf")
         if temp <= 1e-6:
             nxt = int(torch.argmax(lg).item())
         else:
+            #: 被禁的位置要先从概率里剔除，否则 multinomial 可能抽到 -inf 导致 NaN
             p = torch.softmax(lg / temp, dim=-1)
             nxt = int(torch.multinomial(p, 1).item())
         if nxt == EOS:
@@ -199,6 +214,8 @@ def main() -> int:
     ap.add_argument("--max-new", type=int, default=64)
     ap.add_argument("--temp", default="0,0.7", help="逗号分隔的温度")
     ap.add_argument("--samples", type=int, default=5, help="temp>0 时每条采几个样本")
+    ap.add_argument("--ban-ngram", type=int, default=0,
+                    help=">1 时对贪心启用 no_repeat_ngram（第三种解码，用于定性贪心坍缩）")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--cap-gb", type=float, default=10.0)
     ap.add_argument("--out", default="/root/monitor/rep")
@@ -220,7 +237,8 @@ def main() -> int:
         for temp in temps:
             n_rep = a.samples if temp > 0 else 1
             for s_i in range(n_rep):
-                new = generate(m, ids, a.max_new, device, temp, seed=1000 + s_i)
+                new = generate(m, ids, a.max_new, device, temp, seed=1000 + s_i,
+                               ban_ngram=(a.ban_ngram if temp <= 1e-6 else 0))
                 txt = tk.decode(new) if new else ""
                 arr = np.asarray(new, dtype=np.int64)
                 b = txt.encode("utf-8") or b"\x00"
