@@ -293,11 +293,15 @@ def main() -> int:
     with csvp.open("a", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         if new_file:
-            w.writerow(["step", "progress", "distinct3", "rep_span_pct",
-                        "max_repeat_run_median", "max_repeat_run_p90", "zlib_ratio",
-                        "eos_early_pct", "cross_sample_overlap", "mean_tokens"])
+            #: distinct3_all（含 temp>0 采样）必须一起记：只看贪心会把「解码塌缩」
+            #: 误读成「模型塌缩」—— 4% 那一点就是贪心 0.195 而采样 0.528。
+            w.writerow(["step", "progress", "distinct3_greedy", "distinct3_all",
+                        "rep_span_pct", "max_repeat_run_median", "max_repeat_run_p90",
+                        "zlib_ratio", "eos_early_pct", "cross_sample_overlap",
+                        "mean_tokens"])
         w.writerow(["%d" % step, "%.4f" % (step / TOTAL_STEPS),
                     "%.4f" % (summary["distinct3"] or 0),
+                    "%.4f" % summary["distinct3_all"],
                     "%.4f" % summary["rep_span_pct"],
                     "%.1f" % summary["max_repeat_run_median"],
                     "%.1f" % summary["max_repeat_run_p90"],
