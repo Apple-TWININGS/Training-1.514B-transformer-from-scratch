@@ -97,7 +97,7 @@ class BlockSampler(MaskedSampler):
                 bins = self._shards.get(prof)
                 if bins is None:
                     bins = []
-                    for root in (V20, NEW):
+                    for root in (NEW, V20):
                         d = root / prof
                         if d.is_dir():
                             bins = [b for b in sorted(d.glob("*.bin"))
@@ -111,6 +111,11 @@ class BlockSampler(MaskedSampler):
                 shard = bins[self.rng.randrange(len(bins))]
                 self.cursor[prof] = [shard, 0]
             if self._refill(prof, shard):
+                #: 2026-11-07：把「这个 buffer 属于哪个桶/profile」挂在采样器上，
+                #: 由 Prefetcher 与 batch 一起入队。训练器据此把 bucket 写进 log.jsonl，
+                #: 从此不必再用离线重放去反推 profile（那是跨 profile 误判的根源）。
+                self.last_bucket = bucket
+                self.last_prof = prof
                 self._buf_pos = 0
                 continue
         raise RuntimeError("采样失败：配额表里的桶都没有可用数据")
@@ -132,18 +137,23 @@ class Prefetcher:
         while not self.stop.is_set():
             try:
                 batch = self.sampler.next_tokens(self.need)
+                #: 与 batch 一起入队，避免主线程读到「预取线程已经又换了 buffer」的
+                #: 错位（depth=8，采样器领先主线程 8 步）
+                tag = (getattr(self.sampler, "last_prof", "?"),
+                       getattr(self.sampler, "last_bucket", "?"))
             except Exception as exc:          #: 出错要留痕，不能让训练静默卡住
                 self.err = exc
                 self.stop.set()
                 return
             while not self.stop.is_set():
                 try:
-                    self.q.put(batch, timeout=0.5)
+                    self.q.put((batch, tag), timeout=0.5)
                     break
                 except queue.Full:
                     continue
 
-    def get(self) -> np.ndarray:
+    def get(self):
+        """返回 (batch, (profile, bucket))。"""
         if self.err is not None:
             raise self.err
         return self.q.get()

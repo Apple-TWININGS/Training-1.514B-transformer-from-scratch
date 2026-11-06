@@ -386,7 +386,10 @@ def main() -> int:
             #:   ① IO 全程同步（日志里"后台预取深度 4"是假的）
             #:   ② 预取线程也在消费同一个 sampler → **两个消费者抢一个数据源**
             #: 现在改成从预取队列取：IO 和计算真正重叠。
-            buf = feed.get().astype(np.int64, copy=False)
+            #: 2026-11-07：预取队列现在返回 (batch, (profile, bucket))，
+            #: 这样日志里能直接写清「这一步读的是哪个桶」，不必再用离线重放反推。
+            _raw, (_prof, _bk) = feed.get()
+            buf = _raw.astype(np.int64, copy=False)
             #: 2026-11-05 18:3x：分片里存在**长段全零 token**（实测
             #: corpus-v21/judgement_zh/judgement_zh_0002.bin 有 7.09M 连续全零，
             #: 占该分片 12.18%）。顺序读游标走进去后会连续 ~288 步喂全零 batch：
@@ -399,7 +402,8 @@ def main() -> int:
                     raise SystemExit(
                         "❌ 连续 2000 个 batch 全零/近全零：检查分片（已知 "
                         "judgement_zh_0002.bin 有 7.09M 全零块）")
-                buf = feed.get().astype(np.int64, copy=False)
+                _raw, (_prof, _bk) = feed.get()
+                buf = _raw.astype(np.int64, copy=False)
             if _skip and rank0():
                 say(f"  ⚠️ 跳过 {_skip} 个全零/近全零 batch（分片零区）")
             #: pin_memory 才能让 `non_blocking=True` 真的异步；否则它退化成同步拷贝
@@ -425,7 +429,10 @@ def main() -> int:
             tot_t = d if tot_t is None else tot_t + d
             del logits, loss, x, y, d
         tot = float(tot_t) if tot_t is not None else 0.0
-        torch.nn.utils.clip_grad_norm_(ddp.parameters(), 1.0)
+        #: 2026-11-07：把裁剪前的梯度范数记下来。原来返回值被直接丢弃，
+        #: 于是「lr 对这个 batch 合不合适 / 有没有爆 / 换阶段有没有把梯度顶起来」
+        #: 完全没有直接证据。clip 阈值是 1.0，所以 >1.0 即表示裁剪在生效。
+        gn = float(torch.nn.utils.clip_grad_norm_(ddp.parameters(), 1.0))
 
         opt.step()
         opt.zero_grad(set_to_none=True)
@@ -438,10 +445,13 @@ def main() -> int:
             el = time.time() - t0
             say(f"  step {step:6d} · loss {tot / a.accum:.4f} · "
                 f"{(seen - base_seen) / max(el, 1e-9):9,.0f} tok/s · "
-                f"{torch.cuda.max_memory_allocated() / 1e9:4.1f} GB/卡 · 已看 {seen / 1e9:.2f}B")
+                f"{torch.cuda.max_memory_allocated() / 1e9:4.1f} GB/卡 · 已看 {seen / 1e9:.2f}B"
+                f" · {_bk}/{_prof} · gnorm {gn:.2f}")
             if logf:
                 logf.write(json.dumps({"step": step, "loss": round(tot / a.accum, 5),
-                                       "tokens": seen, "lr": a.lr * lr_scale}) + "\n")
+                                       "tokens": seen, "lr": a.lr * lr_scale,
+                                       "bucket": _bk, "profile": _prof,
+                                       "gnorm": round(gn, 4)}) + "\n")
                 logf.flush()
         if step % a.save_every == 0 and rank0():
             #: 2026-11-05 修：原子写（先 .tmp 再 os.replace）。直接写 latest.pt 时，
