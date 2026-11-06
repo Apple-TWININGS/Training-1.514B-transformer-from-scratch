@@ -52,6 +52,8 @@ except Exception: print(0)' 2>/dev/null || echo 0)
         if ( cd /root/repo && "$PY" ops/eval/rep_check.py \
                --out "$DIR" --tag "pct_$pct" >> "$LOG" 2>&1 ); then
           date '+%F %T' > "$marker"
+          #: 从 pct_*.json 重建 trend.csv（带上 profile 列，便于同 profile 比较）
+          "$PY" /root/repo/ops/eval/_rebuild_trend.py >> "$LOG" 2>&1 || true
           say "pct_$pct 完成"
         else
           say "pct_$pct 失败（10 分钟后重试）"
