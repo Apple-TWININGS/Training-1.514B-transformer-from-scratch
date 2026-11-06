@@ -21,6 +21,7 @@
 """
 from __future__ import annotations
 
+import yaml
 import argparse
 import json
 import os
@@ -41,7 +42,7 @@ sys.path.insert(0, str(REPO))
 V20 = pathlib.Path("/root/autodl-tmp/corpus-v20")
 NEW = pathlib.Path("/root/autodl-tmp/corpus-v21")
 MASKS = pathlib.Path("/root/v21/masks")
-QUOTA = pathlib.Path("/root/v21/v21_quota_30B_v5.json")   #: v5：books_zh 750M（约 2.2 轮），量从 zh_web 富余出
+QUOTA = pathlib.Path("/root/v21/v21_quota_ACTIVE.json")   #: 2026-11-05 改名：原 v5 文件名与内容版本严重不符，易被并发改写搞乱   #: v5：books_zh 750M（约 2.2 轮），量从 zh_web 富余出
 VOCAB = 65536
 MODEL_KEYS = ("d", "n_layer", "n_head", "n_kv", "hidden", "max_seq")
 #: **结构唯一来源 = config-1_5b.yaml 的 model: 段**。
@@ -72,17 +73,24 @@ BUCKETS: dict[str, list[str]] = {
                "ic2_news"],
     "code": ["code_sc", "code_plus", "md_code", "cpp_plus_dd", "jihu_java", "my_code",
              "dl_code"],
-    "math": ["math_web", "math_plus", "math_numina", "arxiv_ml", "add_1027",
-             "math_metaqa", "md_math", "math_instruct", "math_gaokao_stem", "dl_math"],
+    "math": ["arxiv_ml", "md_math", "megamath"],   #: 2026-11-05 math_numina moved to cot_math (Q&A format belongs there); math keeps only web/paper/formula prose
     "en_other": ["en_dedup", "ml_en", "en_plus3", "camel_astro", "cosmopedia",
                  "guten_books", "guten_phil", "dl_en"],
     "zh_pro": ["law_zh", "law_zh2", "law_extra", "md_law", "md_gov", "md_finance",
                "med", "med2", "my_docs", "ml_zh", "ml_doc_zh", "dl_ref"],
     "zh_misc": ["ic2_lit", "ic2_film", "ic2_tech"],
     "novel": ["novel"], "wiki": ["wiki_zh", "md_wiki", "wiki2", "dl_wiki_zh"],
-    "dialog": ["qa", "dialogue"],
+    "dialog": ["qa_v2", "dialogue"],   #: 2026-11-05 改名绕开 v20/qa 遮蔽
     "books_zh": ["books_zh", "md_book", "public_domain", "books_v5"],
     "ind": ["ind"], "stem_text": ["stem_text"], "instr_seed": ["instr_seed"],
+    #: 2026-11-05 patch: these 6 buckets were missing from BUCKETS, so 31.5% of the v14.6 mixture could never be sampled
+    "ultrafine_zh": ["ultrafine_zh"],
+    "cot_math": ["cot_math", "math_numina"],
+    "parallel_zh_en": ["parallel_zh_en"],
+    "judgement_zh": ["judgement_zh"],
+    "annual_report": ["annual_report"],
+    "philosophy_zh": ["philosophy_zh"],
+
 }
 
 
@@ -99,7 +107,7 @@ def say(msg: str) -> None:
 
 
 def pick_shard(profile: str, rng: random.Random) -> pathlib.Path | None:
-    for root in (V20, NEW):
+    for root in (NEW, V20):
         d = root / profile
         if d.is_dir():
             bins = sorted(d.glob("*.bin"))
@@ -165,13 +173,14 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="config-1_5b.yaml",
                     help="模型结构的唯一来源（config 的 model: 段），不再硬编码 ARCH")
-    ap.add_argument("--tokens", type=float, default=30e9)
+    ap.add_argument("--tokens", type=float, default=0.0,
+                    help="0 = 用 config 的 train.tokens（默认，避免与配置失配）")
     ap.add_argument("--micro", type=int, default=6)
     ap.add_argument("--accum", type=int, default=1)
     ap.add_argument("--seq", type=int, default=2048)
     ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--warmup", type=int, default=2000)
-    ap.add_argument("--save-every", type=int, default=500)
+    ap.add_argument("--save-every", type=int, default=2000)
     ap.add_argument("--log-every", type=int, default=50)
     ap.add_argument("--out", default="/root/ckpt_1b_30b")
     ap.add_argument("--steps", type=int, default=0, help="0=按 tokens 自动算")
@@ -188,6 +197,39 @@ def main() -> int:
     dist.init_process_group(backend="nccl", timeout=__import__("datetime").timedelta(minutes=30))
 
     quota = json.loads(QUOTA.read_text(encoding="utf-8"))["by_bucket"]
+    #: 2026-11-05 修：配额↔桶 对齐自检。今天的故障是 BUCKETS 缺 6 桶（31.5% 采不到）
+    #: 与配额缺 3 桶（29.32% 的权重空转）。这里把两种失配都变成显式输出/硬失败：
+    #:   配额有、桶没有 → sampler 只会空转重试把权重静默浪费 ⇒ 直接退出
+    #:   桶有、配额没有  → 该桶永不被采样（死桶是预期的），只告警
+    from ops.corpus._masked_sampler import V20 as _V20, NEW as _NEW
+    _qk, _bk = set(quota), set(BUCKETS)
+    _qsum = sum(quota.values())
+    say(f"配额：{len(_qk)} 个桶 · 合计 {_qsum/1e9:.3f}B token")
+    say(f"BUCKETS：{len(_bk)} 个桶")
+    #: 2026-11-05：配额桶必须有可读分片，否则 sampler 只会在该桶上空转重试，
+    #: 权重被静默重归一（今天 BUCKETS 缺 6 桶 / 死桶进配额都是这类故障）。
+    _noData = []
+    for _b in sorted(_qk):
+        _okb = False
+        for _p in BUCKETS.get(_b, []):
+            for _r in (_V20, _NEW):
+                _d = _r / _p
+                if _d.is_dir() and any(x.stat().st_size > (1 << 20) for x in _d.glob("*.bin")):
+                    _okb = True
+                    break
+            if _okb:
+                break
+        if not _okb:
+            _noData.append(_b)
+    if _noData:
+        raise SystemExit(f"❌ 配额桶没有可用分片（权重会空转）：{_noData}")
+    _missing = sorted(_qk - _bk)
+    if _missing:
+        raise SystemExit(f"❌ 配额里的桶在 BUCKETS 里没有映射（权重会被空转浪费）：{_missing}")
+    _noq = [b for b in sorted(_bk - _qk)
+            if any((r / p).is_dir() for p in BUCKETS[b] for r in (_V20, _NEW))]
+    if _noq:
+        say(f"⚠️ 有桶无配额（永不被采样）：{_noq}")
     out = pathlib.Path(a.out)
     if rank0():
         out.mkdir(parents=True, exist_ok=True)
@@ -224,6 +266,22 @@ def main() -> int:
         say(f"续训：step {step0} · 已看 {seen / 1e9:.2f}B token")
 
     per_step = a.micro * a.seq * world * a.accum
+    #: ── tokens 解析：命令行 > config > 报错 ────────────────────────
+    #: 2026-11-05 修：原先 default=30e9 硬编码，config 的 45B 从未生效，
+    #: 导致只训 1,220,703 步（30B）而非 1,831,054 步（45B）。
+    #: 2026-11-05 修：原先用 `a.tokens and a.steps == 0` 推断来源，但 a.tokens 此刻
+    #: 已被 config 覆盖 —— 两种路径都会打错标签（config 入口显示"命令行"，
+    #: 命令行入口显示"config"）。改为先记住命令行是否给了值，标签才可信。
+    _src = "命令行"
+    if not a.tokens:
+        _c = yaml.safe_load(open(a.config, encoding="utf-8")) or {}
+        a.tokens = float((_c.get("train") or {}).get("tokens") or 0)
+        _src = "config"
+    if not a.tokens:
+        raise SystemExit("❌ 未指定 --tokens，且 config 里没有 train.tokens")
+    say(f"预算：{a.tokens/1e9:.1f}B token（来源：{_src}）")
+    if abs(_qsum - a.tokens) > 0.01 * a.tokens:
+        say(f"⚠️ 配额合计 {_qsum/1e9:.2f}B 与预算 {a.tokens/1e9:.2f}B 偏差 >1%（采样按配比重归一）")
     total_steps = a.steps or int(a.tokens // per_step)
     #: 桶内按 profile 的 kept_tokens 加权，避免"排在列表前面的 profile 通吃"
     pw: dict[str, float] = {}
@@ -252,6 +310,31 @@ def main() -> int:
     from ops.corpus._block_sampler import BlockSampler, Prefetcher
     sampler = BlockSampler(quota, BUCKETS, seed=1234 + int(os.environ.get("RANK", 0)),
                            profile_weights=pw, exclude=excl)
+    #: 2026-11-06：**续训时把采样器快进到 step0**，避免整段数据流被重放一遍。
+    #: 背景：checkpoint 只存 model/opt/step/tokens_seen，没有采样器状态；seed 固定，
+    #: 所以每次续训都会从数据流起点重新开始 —— 已训过的 step0 步会被第二次读到
+    #: （31B 的 ~2%）。数据流是确定性的，空转 step0 步即可精确接上，代价约 10 秒。
+    #: 空转用的是与主循环**完全相同**的消费方式（next_tokens + 跳零守卫），
+    #: 因为 accum=1 时每步正好消耗一个 buffer。要关掉就设 SAMPLER_FF=0。
+    if step0 > 0 and os.environ.get("SAMPLER_FF", "1") == "1":
+        _need = a.micro * a.seq
+        _t = time.time()
+        _skips = 0
+        for _ in range(step0 * a.accum):
+            _b = sampler.next_tokens(_need)
+            _k = 0
+            while (not _b.any()) or ((_b != 0).mean() < 0.5):
+                _k += 1
+                _skips += 1
+                if _k > 2000:
+                    raise SystemExit("❌ 快进中连续 2000 个近全零 batch")
+                _b = sampler.next_tokens(_need)
+        say(f"采样器快进：空转 {step0 * a.accum:,} 步到 step {step0:,}"
+            f"（跳过 {_skips} 个零 batch）· 用时 {time.time() - _t:.1f}s")
+        say(f"  ⇒ 数据流从 step {step0 + 1:,} 继续，不重放已训过的 "
+            f"{step0 * a.accum * a.micro * a.seq * world / 1e9:.2f}B token")
+    elif step0 > 0:
+        say("[warn] SAMPLER_FF=0：续训将从数据流起点重放，已训数据会被再读一遍")
     #: 后台预取：CPU 读下一块时 GPU 在算这一步，把 IO 和计算重叠掉
     #: ⚠️ 2026-11-04：深度从 4 提到 8（每个 batch 只有 4096 token ≈ 32 KB，
     #: 8 个才 256 KB，内存代价可忽略）。**并且循环里必须用 `feed.get()`** ——
@@ -304,6 +387,21 @@ def main() -> int:
             #:   ② 预取线程也在消费同一个 sampler → **两个消费者抢一个数据源**
             #: 现在改成从预取队列取：IO 和计算真正重叠。
             buf = feed.get().astype(np.int64, copy=False)
+            #: 2026-11-05 18:3x：分片里存在**长段全零 token**（实测
+            #: corpus-v21/judgement_zh/judgement_zh_0002.bin 有 7.09M 连续全零，
+            #: 占该分片 12.18%）。顺序读游标走进去后会连续 ~288 步喂全零 batch：
+            #: rank0 的 CE 变成 0.0000、DDP 把梯度和真实 batch 平均 → 静默污染模型。
+            #: 这里跳过全零/近全零 batch（只吃 token 不上梯度），并打警告。
+            _skip = 0
+            while (not buf.any()) or ((buf != 0).mean() < 0.5):
+                _skip += 1
+                if _skip > 2000:
+                    raise SystemExit(
+                        "❌ 连续 2000 个 batch 全零/近全零：检查分片（已知 "
+                        "judgement_zh_0002.bin 有 7.09M 全零块）")
+                buf = feed.get().astype(np.int64, copy=False)
+            if _skip and rank0():
+                say(f"  ⚠️ 跳过 {_skip} 个全零/近全零 batch（分片零区）")
             #: pin_memory 才能让 `non_blocking=True` 真的异步；否则它退化成同步拷贝
             x = torch.from_numpy(buf[:-1].reshape(a.micro, a.seq)).pin_memory().cuda(local, non_blocking=True)
             y = torch.from_numpy(buf[1:].reshape(a.micro, a.seq)).pin_memory().cuda(local, non_blocking=True)
@@ -346,9 +444,13 @@ def main() -> int:
                                        "tokens": seen, "lr": a.lr * lr_scale}) + "\n")
                 logf.flush()
         if step % a.save_every == 0 and rank0():
+            #: 2026-11-05 修：原子写（先 .tmp 再 os.replace）。直接写 latest.pt 时，
+            #: 中途崩溃会留下半个 checkpoint；看门狗 cp latest.pt 也可能拷到写了一半的文件。
+            _tmp = ck.parent / (ck.name + ".tmp")
             torch.save({"model": ddp.state_dict(), "opt": opt.state_dict(),
                         "arch": ARCH, "vocab": VOCAB, "step": step,
-                        "tokens_seen": seen}, ck)
+                        "tokens_seen": seen}, _tmp)
+            os.replace(_tmp, ck)
             say(f"  ckpt → {ck}")
     if logf:
         logf.close()
