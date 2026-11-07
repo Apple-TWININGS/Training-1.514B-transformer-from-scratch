@@ -25,24 +25,38 @@ train:
       cot_math: 1.5
       ultrafine_zh: 1.2
     decay:
-      ultrafine_zh: 2.0
-      cot_math: 2.0
-      books_zh: 1.5
-      novel: 1.5
-      wiki: 1.5
-      zh_pro: 1.5
-      ind: 1.2
-      instr_seed: 3.0
-      zh_web: 0.5
-      en_other: 0.6
-      code: 0.7
-      # 2026-11-07：math 1.5 -> 1.0。理由：math 桶里只有 megamath 一个 profile，
-      # 实测块内最长连续逐字重复 p90=260 / 最大 1010 token（块间近重复 0%），
-      # loss 已被压到 0.93 —— 那是"抄刚看过的跨度"的廉价预测，不是数学能力。
-      # 退火把 math 放到 1.5 等于把最后 7% 的预算更多喂给这类"好猜"样本。
-      # cot_math 保持 2.0 不动：其 profile math_numina loss 1.48、块内无异常。
-      # 详见 docs/math-loss偏低核查_20261107.md
-      math: 1.0
+      # 2026-11-07 v3 定稿（硬约束：任何桶全程总轮数 <1.2）。
+      # 思路：退火是最后一次塑造输出风格的机会，把预算从"网页噪声 / 非目标域"
+      # 挪向"高质量中文长文本 + 指令形态 + 现场语言"。
+      # 复算脚本：ops/eval/_decay_optimal.py
+      #   bucket        现状 → v3   退火token   总轮数
+      #   books_zh       1.5 → 3.0    66 → 130M   1.01
+      #   wiki           1.5 → 1.8   205 → 241M   1.16  ← 贴上限，不得再高
+      #   zh_pro         1.5 → 2.5    28 →  45M   0.82
+      #   novel          1.5 → 2.0    40 →  53M   0.93
+      #   instr_seed     3.0 → 5.0    17 →  27M   1.15  ← 贴上限，×6 会破 1.2
+      #   ind            1.2 → 2.0    22 →  36M   1.05
+      #   math           1.0 → 1.5   147 → 216M   0.83  ← 前提已满足：megamath 已过滤
+      #   cot_math       2.0 → 1.6    92 →  72M   0.89
+      #   code           0.7 → 0.6   320 → 269M   0.81
+      #   ultrafine_zh   2.0 → 1.8   922 → 813M   0.53
+      #   zh_web         0.5 → 0.4   138 → 108M   0.38
+      #   en_other       0.6 → 0.5    42 →  34M   0.27
+      ultrafine_zh: 1.8
+      cot_math: 1.6
+      books_zh: 3.0
+      novel: 2.0
+      wiki: 1.8
+      zh_pro: 2.5
+      ind: 2.0
+      instr_seed: 5.0
+      zh_web: 0.4
+      en_other: 0.5
+      code: 0.6
+      # math 恢复 1.5：megamath 已做块内长重复过滤（删 10.35%，
+      # 块内最长重复 p90 260→49 / 最大 1010→382 / >100token 块 2.9%，块间仍 0%），
+      # 可用量 3344.7M→2998.3M，总轮数 0.83。见 docs/math-loss偏低核查_20261107.md
+      math: 1.5
 meta:
   params: 1513627776
   note: 'instr_seed 已进 v14.16 配额（93.0M / 0.30%），decay 乘数 3.0 生效（见 train 段）。
