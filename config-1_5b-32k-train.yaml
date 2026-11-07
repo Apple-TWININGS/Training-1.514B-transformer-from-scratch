@@ -1,0 +1,65 @@
+# ============================================================
+# 1.5B 模型 · 32K 上下文训练配置（方案 A：训练抬 theta，YaRN 留给推理）
+# 基于 config-1_5b.yaml + v14.16 配比表修订
+# ============================================================
+
+model:
+  vocab: 65536
+  d: 2304
+  n_layer: 28
+  n_head: 16
+  n_kv: 4                 # GQA，KV 头 4
+  hidden: 5120
+  max_seq: 32768
+  modern: true
+  rope_theta: 500000.0    # 关键：1e4 -> 5e5，让模型真实见到 32K 位置
+  # 训练侧不开 rope_scaling；YaRN 仅在推理侧启用（见 inference 文件）
+
+tie: true                 # 输入/输出 embedding 共享，总参数 ≈ 1.51B
+
+train:
+  tokens: 31000000000
+  micro: 1                # 32K 下必须降到 1
+  accum: 4                # 等效 token/step ≈ 1*32768*4 = 131072
+  # 阶梯上升：4K -> 8K -> 16K -> 32K（替代原独立 long_context 块）
+  seq_schedule:
+    - { until: 0.70, seq: 4096 }
+    - { until: 0.85, seq: 8192 }
+    - { until: 0.95, seq: 16384 }
+    - { until: 1.00, seq: 32768 }
+  lr: 0.00005             # 长上下文继续预训练低 LR（1e-5 ~ 5e-5）
+  warmup: 500
+  save_every: 1000        # 原 100 会产生 ~2360 个 ckpt，存储扛不住
+  log_every: 20
+  grad_checkpoint: true   # 32K 显存必须开
+  stages: 0.75,0.93       # mid / decay 阶段切分点
+  mix:
+    mid:
+      math: 1.3
+      code: 1.2
+      cot_math: 1.5
+      ultrafine_zh: 1.2
+    decay:
+      # 注意：空桶权重已移除；仅保留有可采量的桶
+      # ultrafine_zh: 表内可采 15.339B，若你们数据侧确认该子集为空，删掉此行
+      ultrafine_zh: 2.0
+      cot_math: 2.0
+      books_zh: 1.5
+      novel: 1.5
+      wiki: 1.5
+      zh_pro: 1.5
+      ind: 1.2
+      instr_seed: 3.0
+      zh_web: 0.5
+      en_other: 0.6
+      code: 0.7
+      math: 1.5
+      # annual_report: 2.0   # 若配额为 0，不要加权
+
+meta:
+  params: 1513627776
+  note: '32K 修订版：训练侧 rope_theta=5e5，训练期不启用 YaRN；推理外推时再开 YaRN。
+    attention_factor 不在训练配置出现，推理侧按 0.1*ln(factor)+1 设置。
+    阶梯 seq 替代独立 long_context 阶段；空桶权重已剔除。'
+  quota: v14.16
+  data_ratio: 20.48
