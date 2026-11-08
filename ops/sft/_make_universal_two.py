@@ -67,7 +67,10 @@ def main():
     gaps = [g for g in load_jsonl(CODEGAP)]
 
     spec = [x for x in it if x.get("tag") in SPEC_TAGS]
-    universal = [x for x in it if x.get("tag") not in SPEC_TAGS]
+    #: 通用桶里**排除代码**：代码由下面的「代码 ×3」块单独负责，
+    #: 否则同一批代码会在「通用桶 60%」和「代码块」里各算一次（3× 变成 3.83×）。
+    universal = [x for x in it if x.get("tag") not in SPEC_TAGS
+                 and x.get("tag") not in CODE_TAGS]
 
     #: ── 通用桶：合并新生成的心理/技术写作，并按 tag 打散 ──
     univ = universal + psych + tech
@@ -75,8 +78,13 @@ def main():
     print("制度/工艺 %d · 办公 %d · 小说 %d · 新代码 %d"
           % (len(spec), len(office), len(novel), len(gaps)), flush=True)
 
+    #: 代码基础块（不放大）：工业版要「也会代码」，所以它拿 ×1；代码版拿 ×3。
+    code_base = [x for x in it if x.get("tag") in CODE_TAGS] + gaps
+
     #: ── 工业版 ──
-    ind = univ + spec + office
+    #: 用 `univ`（= 通用桶 + 新心理 + 技术写作），不能只用 `universal`，
+    #: 否则新生成的 2,000 条心理学不会进工业版。
+    ind = univ + code_base + spec + office
     rng.shuffle(ind)
     (SFT / "pair_industrial_v1.json").write_text(
         json.dumps({"sft": ind}, ensure_ascii=False), encoding="utf-8")
@@ -94,7 +102,8 @@ def main():
     code = []
     for _ in range(CODE_MULT):
         code.extend(code_u)
-    cde = univ_small + code + spec + novel
+    #: 用户 2026-11-08：代码版**不带制度/工艺**（那是工业版的专业增量）
+    cde = univ_small + code + novel
     rng.shuffle(cde)
     (SFT / "pair_code_v3.json").write_text(
         json.dumps({"sft": cde}, ensure_ascii=False), encoding="utf-8")

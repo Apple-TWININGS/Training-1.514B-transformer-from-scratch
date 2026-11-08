@@ -1459,6 +1459,7 @@ SFT 后 <b>27/27 自己收尾、均命中 0.7</b>，19 道有唯一答案的题�
 <option value="256">长 · 256 token</option>
 <option value="384">长文 · 384 token（写报告 / 写信）</option>
 <option value="512">小说 · 512 token（写故事 / 短篇小说）</option>
+<option value="1024">超长 · 1024 token（看完整答案；超出训练长度 512，尾部可能发散）</option>
 </select></label>
 <label style="font-size:13px;opacity:.85;display:flex;gap:6px;align-items:center">别复读
 <select id="ng" style="padding:5px 8px">
@@ -3181,7 +3182,9 @@ class Handler(BaseHTTPRequestHandler):
         if tpl == "native" and len(MODELS[key]) <= 2:
             tpl, tpl_fixed = "qa", True
         try:
-            nt = max(8, min(512, int(req.get("n") or 128)))
+            #: 2026-11-08 用户要 1024（答案被 512 截断看不全）。见 `/ask` 处的说明：
+            #: 超 512 属外推，尾部可能发散，所以它是「看清全貌」的档，不是「写得更好」的档。
+            nt = max(8, min(1024, int(req.get("n") or 128)))
         except (TypeError, ValueError):
             nt = 128
         #: 人设前言（2026-10-21 按**游戏 canon** 重写，不再用旧 brief 的"爱较真"）：
@@ -3346,7 +3349,11 @@ class Handler(BaseHTTPRequestHandler):
 #: 但页面卡在 384，**超过的内容根本显示不出来**（用户 2026-10-11 问
 #: 「能不能写短篇小说，长一点的」时，这个上限就是隐藏的第二道闸）。
 #: 提到 512 与 seq-len 对齐 —— 再高没有意义，训练数据本身不超过那个长度。
-        nt = max(8, min(512, int(req.get("n") or 64)))
+#: ⚠️ 2026-11-08 用户：「加一个 1024 长度的选项，因为他有答案被截断了，我看不懂」。
+#:    上限抬到 **1024**（前端同样加了选项）。代价要说清：M500L 的 SFT seq_len=512，
+#:    超过 512 的部分属于**外推**，KV cache 与 wpe 都撑得住（wpe 4096 行，不会崩），
+#:    但尾部容易复读或跑偏。所以 1024 的用途是「看清它到底想说多少」，不是「让它写得更好」。
+        nt = max(8, min(1024, int(req.get("n") or 64)))
         #: `模板：原生 chat` 的开关。客户端发来的是**裸题面**，套模板在服务端做
         #: （chat 模板是分词器带的东西，客户端拼不出来）。
         native = bool(req.get("native"))

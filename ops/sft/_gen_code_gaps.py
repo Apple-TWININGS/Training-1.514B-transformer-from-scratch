@@ -18,6 +18,7 @@
   python ops/sft/_gen_code_gaps.py --n 2000
 """
 import argparse
+import collections
 import json
 import pathlib
 import random
@@ -89,6 +90,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=2000)
     ap.add_argument("--pilot", action="store_true")
+    ap.add_argument("--resume", action="store_true",
+                    help="从已有输出续跑（不覆盖）；原版进程曾静默死掉丢了 822 条")
     a = ap.parse_args()
     key = get_key()
     rng = random.Random(20261110)
@@ -104,6 +107,23 @@ def main():
     rows, bad = [], 0
     seen = set()            #: 生成期去重：同一答案不再收了（试产时发现会重复生成同一题）
     seen_q = set()
+    #: ── 断点续跑（2026-11-08 加）──
+    #: 原版进程在 07:03 静默死掉，822 条产出没有续跑能力，重启就会覆盖。
+    #: 这里先把已有的读回来，种进去重集合，并且按已有数量把 plan 补齐而不是重跑。
+    if a.resume and OUT.is_file():
+        for line in OUT.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            rows.append(r)
+            seen.add(re.sub(r"\s+", "", r["answer"])[:200])
+            seen_q.add(re.sub(r"\s+", "", r["prompt"])[:80])
+        print("续跑：已有 %d 条，去重集合已载入" % len(rows), flush=True)
+        have = collections.Counter(x["tag"] for x in rows)
+        plan = []
+        for k, s in shares.items():
+            plan += [k] * max(0, int(a.n * s) - have.get(k, 0))
+        print("还需生成：%s" % dict(collections.Counter(plan)), flush=True)
     for i, kind in enumerate(plan):
         ok = False
         for _ in range(4):
