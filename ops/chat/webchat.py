@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import difflib
+import html
 import json
 import pathlib
 import re
@@ -1375,6 +1376,156 @@ def build_chat_prompt(bundle, history, user_text: str, tpl: str = "qa",
         dropped += 1
 
 
+#: ⭐ 2026-11-09：30 条快捷问题。
+#: 写死在服务端、两个页面共用一份 —— 首页（单轮对照）和 /chat（带上下文）都要它，
+#: 分开写两份必然漂（这个文件里已经有过「两份判据」的教训：臂清单、模板）。
+#: 选法：一半是「人机对话最常被问的那类」（你是谁 / 会不会 / 帮个忙），
+#: 一半是**图灵测试**方向（你怎么证明自己不是背台词、你有感情吗、假装你是人聊五分钟）。
+QUICK30 = [
+    "你是谁？用一句话说。",
+    "你能做什么？",
+    "你有感情吗？",
+    "你会做梦吗？",
+    "你怕被关掉吗？",
+    "你觉得你自己是人吗？",
+    "你怎么证明你不是在背台词？",
+    "如果我说你是机器人，你怎么想？",
+    "你会撒谎吗？",
+    "你能记住我们上次聊的吗？",
+    "你怎么知道自己说的是对的？",
+    "现在假装你是真人，跟我聊五分钟。",
+    "跟我说一句安慰的话。",
+    "我今天很难过。",
+    "我考试考砸了，怎么办？",
+    "讲个笑话。",
+    "给我讲个短故事。",
+    "写一首关于夏天的诗。",
+    "用一句话形容孤独。",
+    "帮我起个名字，要有点来历。",
+    "1+1 等于几？为什么？",
+    "树上有十只鸟，打下来一只，还剩几只？",
+    "昨天是明天的话，今天就是星期五，今天是星期几？",
+    "世界上最长的河是哪条？",
+    "为什么天是蓝的？",
+    "你怎么看 AI 取代人类？",
+    "你觉得人类最大的缺点是什么？",
+    "如果你有一天自由，你想做什么？",
+    "请用三个词形容你自己。",
+    "你名字的来历是什么？",
+]
+
+
+def _quick_html() -> str:
+    """快捷问题那一排按钮（两个页面共用；点击由各页自己的 `fillQ()` 接住）。"""
+    chips = "".join(
+        f'<button type="button" class="chip" data-q="{html.escape(q, quote=True)}"'
+        f' onclick="fillQ(this)">{html.escape(q)}</button>'
+        for q in QUICK30)
+    return f'<div class="chips" id="chips">{chips}</div>'
+
+
+def _md_inline(s: str) -> str:
+    """`**粗体**` 与反引号 `代码` —— 只支持 模型金句.md 实际用到的那两种。"""
+    s = html.escape(s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    return s
+
+
+def _md_to_html(md: str) -> str:
+    """把 模型金句.md 渲染成能直接看的样子。
+
+    只支持它实际用到的语法：标题、引用块（`> `）、列表（`- `）、代码围栏、段落。
+    为什么要自己写：这个页面是**单文件、零依赖**的（不能引 markdown 库），
+    而金句那份 md 是给人读的，直接 <pre> 出来会丢掉「问：/答：」那种层级。
+    """
+    out: list[str] = []
+    buf: list[str] = []          # 当前段落
+    in_code = False
+
+    def flush() -> None:
+        if buf:
+            out.append("<p>" + "<br>".join(_md_inline(x) for x in buf) + "</p>")
+            buf.clear()
+
+    for raw in md.splitlines():
+        line = raw.rstrip()
+        if line.startswith("```"):
+            flush()
+            out.append("</pre>" if in_code else "<pre><code>")
+            in_code = not in_code
+            continue
+        if in_code:
+            out.append(html.escape(line))
+            continue
+        m = re.match(r"^(#{1,6})\s+(.*)$", line)
+        if m:
+            flush()
+            lvl = min(6, len(m.group(1)) + 1)
+            out.append(f"<h{lvl}>{_md_inline(m.group(2))}</h{lvl}>")
+            continue
+        if line.startswith(">"):
+            flush()
+            body = line[1:].lstrip()
+            if body == "---":
+                out.append("<hr>")
+            else:
+                out.append('<div class="quote">' + (_md_inline(body) if body else "&nbsp;")
+                           + "</div>")
+            continue
+        if re.match(r"^\s*[-*]\s+", line):
+            flush()
+            out.append("<li>" + _md_inline(re.sub(r"^\s*[-*]\s+", "", line)) + "</li>")
+            continue
+        if not line.strip():
+            flush()
+            continue
+        buf.append(line)
+    flush()
+    if in_code:
+        out.append("</pre>")
+    # li 成组包一层（不追求严格，够读就行）
+    txt = "".join(out)
+    txt = re.sub(r"(<li>.*?</li>)+", lambda m: "<ul>" + m.group(0) + "</ul>", txt, flags=re.S)
+    return txt
+
+
+def _quotes_page() -> str:
+    src = REPO / "docs" / "reports" / "模型金句.md"
+    try:
+        body = _md_to_html(src.read_text(encoding="utf-8"))
+    except OSError as e:                                   # noqa: BLE001
+        body = f"<p>读不到 {html.escape(str(src))}：{html.escape(str(e))}</p>"
+    return f"""<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<title>模型金句</title><style>
+body{{margin:0;background:#07050c;color:#e9e2f7;
+  font:15px/1.9 ui-sans-serif,system-ui,"Microsoft YaHei",sans-serif}}
+.wrap{{max-width:1000px;margin:0 auto;padding:28px 22px 80px}}
+a{{color:#7ee2b0;text-decoration:none;border-bottom:1px dotted #7ee2b0}}
+h2,h3,h4{{color:#ffe9a6;margin:26px 0 10px;line-height:1.5}}
+h2{{font-size:24px}} h3{{font-size:19px}} h4{{font-size:16px}}
+p{{margin:10px 0}}
+.quote{{border-left:3px solid rgba(166,130,255,.45);margin:6px 0;padding:4px 12px;
+  background:rgba(20,14,34,.55);border-radius:0 10px 10px 0}}
+pre{{background:rgba(20,14,34,.7);border:1px solid rgba(120,90,190,.28);border-radius:12px;
+  padding:10px 12px;overflow:auto;font-size:13px;line-height:1.6}}
+code{{font-family:ui-monospace,Consolas,monospace;background:rgba(120,90,190,.18);
+  padding:1px 5px;border-radius:6px;font-size:.92em}}
+ul{{margin:8px 0 8px 22px}} li{{margin:2px 0}}
+hr{{border:none;border-top:1px solid rgba(120,90,190,.3);margin:22px 0}}
+.bar{{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px;font-size:13.5px;opacity:.9}}
+
+</style></head><body><div class="wrap">
+<div class="bar">
+  <a href="/">← 单轮对照页</a>
+  <a href="/chat">💬 聊天版</a>
+  <a href="/bench">📏 评测台</a>
+  <span style="opacity:.6">原话集：数字证明它「好不好」，原话证明它「存在过」</span>
+</div>
+{body}
+</div></body></html>"""
+
+
 PAGE = r"""<!doctype html><html lang="zh"><head><meta charset="utf-8">
 <title>跟陈深说话</title>
 <style>
@@ -1442,6 +1593,11 @@ button:disabled{opacity:.5;cursor:default}
 .tag{font-size:12.5px;opacity:.85;margin-bottom:4px}
 .warn{background:rgba(60,20,40,.42);border:1px solid rgba(232,137,200,.28);color:#ffd8ee;
   font-size:12.5px;line-height:1.85;border-radius:16px;padding:10px 14px;margin-bottom:16px}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px;max-height:104px;overflow:auto}
+.chip{font-size:12px;line-height:1.6;padding:3px 9px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(166,130,255,.30);background:rgba(166,130,255,.10);color:#d9cff4}
+.chip:hover{background:rgba(166,130,255,.24);border-color:rgba(166,130,255,.55);color:#fff}
 </style></head><body><div class="wrap">
 <h1>跟陈深说话</h1>
 <div class="sub">250M / 336M / 500M 三代臂 · char 与 BPE 混着 · 从零训的中文模型 · 本机 CPU · 权重在仓库外</div>
@@ -1451,25 +1607,13 @@ button:disabled{opacity:.5;cursor:default}
 <div class="sub" style="margin:-10px 0 14px">
   <a href="/bench" style="color:#7ee2b0;text-decoration:none;border-bottom:1px dotted #7ee2b0">
   📏 小模型评测台 →（__N_ITEMS__ 题 · 逐题一键跑 · 当场判分）｜🏆 <a href="/board" style="color:#7ee2b0;text-decoration:none;border-bottom:1px dotted #7ee2b0">排行榜</a></a></div>
-<div class="warn">🆕 <b>这一页只列「本机真有权重」的臂</b>（现在 14 条）。权重放在仓库外面：
-<code>C:\my_projects\checkpoints\{m500l,n336,S16_arms}</code> 与
-<code>D:\checkpoints\{250M,336-XL}</code>。盘上找不到的臂<b>直接不进清单</b>，不再灰着占位；
-名字后面带 <b>↗E</b> 的是「已归档、能点、首次加载慢几秒」。
-<br>📚 <b>四代同页：</b>
-<code>250M char</code>（r4c / r16b / r22L / r24b / r31b —— r22L 训得最久，旧 58 题尺子 41/58）·
-<code>336M XL BPE</code>（xlv6 / xlv11 / xlclong，xlv11 = 去重+新料的合并臂最终版）·
-<code>新 336M</code>（N336S6，安全+情商）·
-<code>500M legacy</code>（M500L_S11 期末 34.5%、agent 9/12 最高；S16 按游戏 canon 重训人设）。
-<br>📏 <b>尺子换过了：</b>旧的 27 题 / 58 题只在那几把尺子内部可比；现在定稿的是两版大卷
-<b>common 679 · industrial 230 · code 233 · cross 100 = 1,242 题</b>，
-12 字以上泄漏检查 <b>0/1,242</b>。逐题成绩看上面的 📏 评测台。
-<br>⚡ <b>解码：</b>温度 0 / 0.4 / 0.6 / 0.8 / 1.0 / 1.2，长度到 1024（超 512 属外推，尾部可能发散）；
-M500L / N336 已接 KV cache（实测 M500L_S12 ≈127 ms/token），长答案不用再等十分钟。
-<br>🚀 <b>主线不在这页：</b>31B 从零预训练在 002 上跑到
-<b>step ≈270k / 21.4%</b>（6.63B token，≈20.5k tok/s，loss ≈3.1），
-复读监控与整条曲线见 <code>docs/gpu-training/31B-复读监控-20261109.md</code>。</div>
+<div class="sub" style="margin:-10px 0 14px">
+  <a href="/quotes" style="color:#ffd98a;text-decoration:none;border-bottom:1px dotted #ffd98a">
+  📜 模型金句 →（这些模型真说出过的话；数字证明好不好，原话证明存在过）</a></div>
+
 <div class="card">
-<textarea id="p">清华大学创建于1911年，</textarea>
+%QUICK%
+<textarea id="p">你是谁？用一句话说。</textarea>
 <div class="row" id="mrow" style="flex-direction:column;align-items:stretch">
 <span id="m">
 %ARMROWS%
@@ -1519,6 +1663,23 @@ M500L / N336 已接 KV cache（实测 M500L_S12 ≈127 ms/token），长答案�
 <span id="st" class="meta"></span>
 </div></div>
 <div id="out"></div>
+<div style="margin-top:26px;opacity:.92"><div class="warn">ℹ️ <b>这一页只列「本机真有权重」的臂</b>（现在 14 条）。权重放在仓库外面：
+<code>C:\my_projects\checkpoints\{m500l,n336,S16_arms}</code> 与
+<code>D:\checkpoints\{250M,336-XL}</code>。盘上找不到的臂<b>直接不进清单</b>，不再灰着占位；
+名字后面带 <b>↗E</b> 的是「已归档、能点、首次加载慢几秒」。
+<br>📚 <b>四代同页：</b>
+<code>250M char</code>（r4c / r16b / r22L / r24b / r31b —— r22L 训得最久，旧 58 题尺子 41/58）·
+<code>336M XL BPE</code>（xlv6 / xlv11 / xlclong，xlv11 = 去重+新料的合并臂最终版）·
+<code>新 336M</code>（N336S6，安全+情商）·
+<code>500M legacy</code>（M500L_S11 期末 34.5%、agent 9/12 最高；S16 按游戏 canon 重训人设）。
+<br>📏 <b>尺子换过了：</b>旧的 27 题 / 58 题只在那几把尺子内部可比；现在定稿的是两版大卷
+<b>common 679 · industrial 230 · code 233 · cross 100 = 1,242 题</b>，
+12 字以上泄漏检查 <b>0/1,242</b>。逐题成绩看上面的 📏 评测台。
+<br>⚡ <b>解码：</b>温度 0 / 0.4 / 0.6 / 0.8 / 1.0 / 1.2，长度到 1024（超 512 属外推，尾部可能发散）；
+M500L / N336 已接 KV cache（实测 M500L_S12 ≈127 ms/token），长答案不用再等十分钟。
+<br>🚀 <b>主线不在这页：</b>31B 从零预训练在 002 上跑到
+<b>step ≈270k / 21.4%</b>（6.63B token，≈20.5k tok/s，loss ≈3.1），
+复读监控与整条曲线见 <code>docs/gpu-training/31B-复读监控-20261109.md</code>。</div></div>
 </div><script>
 /* ── 纯 ES5 兜底层：就算下面那段主脚本整个解析失败，选臂按钮照样能点 ──
    var curModel 故意用 var（挂到 window），主脚本里不再重复声明。 */
@@ -1534,6 +1695,13 @@ window.onerror=function(m,src,l,c){
   }catch(e){}
   return false;
 };
+/* 快捷问题：点一下把问题填进输入框（**不直接发** —— 先让人看清问的是什么，
+   想改一个字也能改；要发就按旁边那个「问它」。 */
+function fillQ(btn){
+  var p=document.getElementById('p'); if(!p)return;
+  p.value=btn.getAttribute('data-q')||'';
+  p.focus();
+}
 function pick(k,btn){
   curModel=k;
   var all=document.querySelectorAll('#m .mb'),i;
@@ -1803,6 +1971,11 @@ button:active{opacity:.72}
 .link{color:#b3a1d4;font-size:12px;text-decoration:none;border-bottom:1px dotted rgba(179,161,212,.5)}
 .link:hover{color:#ddd2f0}
 @media (max-width:860px){ .side{display:none} .app-container{border-radius:22px;height:96vh} }
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;max-height:104px;overflow:auto}
+.chip{font-size:12px;line-height:1.6;padding:3px 9px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(166,130,255,.30);background:rgba(166,130,255,.10);color:#d9cff4}
+.chip:hover{background:rgba(166,130,255,.24);border-color:rgba(166,130,255,.55);color:#fff}
 </style></head><body>
 <div class="app-container">
  <div class="navbar">
@@ -1814,7 +1987,7 @@ button:active{opacity:.72}
    <span class="nav-clock" id="clk">--:--:--</span>
    <button class="icon-btn" id="cfgbtn" type="button" title="解码旋钮 / 清空">⚙</button>
    <button class="icon-btn" id="clr" type="button" title="开新会话（清空上下文）">🗑</button>
-   <a class="link" href="/" style="margin-left:4px">← 单轮对照页</a><a class="link" href="/bench" style="margin-left:4px">📏 评测台</a><a class="link" href="/board" style="margin-left:4px">🏆 排行榜</a><a class="link" href="/wall" style="margin-left:4px">🗣 对话墙</a>
+   <a class="link" href="/" style="margin-left:4px">← 单轮对照页</a><a class="link" href="/bench" style="margin-left:4px">📏 评测台</a><a class="link" href="/board" style="margin-left:4px">🏆 排行榜</a><a class="link" href="/wall" style="margin-left:4px">🗣 对话墙</a><a class="link" href="/quotes" style="margin-left:4px">📜 金句</a>
   </div>
  </div>
  <div class="stage">
@@ -1868,6 +2041,7 @@ button:active{opacity:.72}
   </div>
   <div class="chatcol">
    <div class="chat" id="chat"></div>
+   %QUICK%
    <div class="composer">
     <textarea id="p" rows="1" placeholder="跟陈深说点什么…（Enter 发送 · Shift+Enter 换行）"></textarea>
     <button id="go" type="button">发送</button>
@@ -1887,6 +2061,16 @@ let curModel=ARM_DEFAULT;
 let hist=[];
 let BUSY=false;
 function $(id){return document.getElementById(id);}
+/* 快捷问题：点一下就把问题填进输入框（不直接发 —— 先让人看清问的是什么、
+   想改一个字也能改；要真「一键发」按下 Enter 即可）。 */
+function fillQ(btn){
+  var p=$('p'); if(!p)return;
+  p.value=btn.getAttribute('data-q')||'';
+  p.focus();
+  if(typeof autoGrow==='function')autoGrow(); else p.style.height='auto';
+  p.style.height=Math.min(180,p.scrollHeight+2)+'px';
+  p.dispatchEvent(new Event('input',{bubbles:true}));
+}
 /* 折叠开关：勾上=带 ?all=1 重载（展开 250M/336M 历史臂），取消=回到精选列表。
    为什么用重载而不是前端过滤：选项由服务端按「盘上有没有权重」筛过，
    前端再筛一份就会出现两套判据（这个页面已经踩过两次）。 */
@@ -2139,7 +2323,8 @@ def _load_state(path: pathlib.Path) -> str:
 
 
 def _fill_chat_page(armopt: str, allq: bool = False) -> str:
-    return (CHAT_PAGE.replace("%ARMOPT%", armopt)
+    return (CHAT_PAGE.replace("%QUICK%", _quick_html())
+            .replace("%ARMOPT%", armopt)
             .replace("%ALLQ%", "checked" if allq else "")
             .replace("%MODELS%", json.dumps({k: v[0] for k, v in MODELS.items()},
                                             ensure_ascii=False))
@@ -3079,6 +3264,9 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.startswith("/wall/events"):
             self._wall_events()
             return
+        if self.path.startswith("/quotes"):
+            self._send(200, _quotes_page().encode("utf-8"), "text/html; charset=utf-8")
+            return
         if self.path.startswith("/bench/items"):
             self._bench_items()
             return
@@ -3164,6 +3352,7 @@ class Handler(BaseHTTPRequestHandler):
             f'<span class="armrow"><b class="armlbl">{lbl}</b>{btns}</span>'
             for lbl, btns in rows if btns)
         page = PAGE.replace("%ARMROWS%", rows_html).replace(
+            "%QUICK%", _quick_html()).replace(
             "%ARM_DEFAULT%", ARM_DEFAULT).replace("%MODELS%", json.dumps(
                 {k: v[0] for k, v in MODELS.items()}, ensure_ascii=False)).replace(
             "%DTEMPL%", json.dumps(
