@@ -58,8 +58,14 @@ _NCPU = os.cpu_count() or 4
 _NTHREADS = int(os.environ.get("WEBCHAT_THREADS") or max(1, (_NCPU * 3) // 4))
 torch.set_num_threads(_NTHREADS)
 
-REPO = pathlib.Path(r"D:\my_projects\Training-a-transformer-from-scratch")
-EVID = pathlib.Path(r"D:\my_projects\_eos_evidence")
+#: ⭐ 2026-11-09：仓库已经搬到 `C:\my_projects\Training-a-transformer-from-scratch`
+#:    （写死的 `D:\my_projects\...` 是那台拆下来硬盘的布局，本机没有这个目录）。
+#:    表现：`docs/doc-index/_tok65k.json`、`hf/`、`_sft250m/` 全部落空，而
+#:    65k 分词器那条是 `SystemExit` —— 外层 `except Exception` 抓不到，
+#:    请求线程直接死掉，前端只收到一行 `{"t":"open"}` 然后断线，日志里什么都没有。
+#:    所以按**本文件位置**反推仓库根：整份仓库拷到哪个盘都成立。
+REPO = pathlib.Path(__file__).resolve().parents[2]
+EVID = REPO.parent / "_eos_evidence"
 #: 250M 那套（底座 + SFT 出的臂）放在这里；文件名固定成 sft250m-best.pt，
 #: 换臂时只覆盖文件、不动代码 —— 免得每次调参都要改路径常量。
 #:
@@ -145,7 +151,7 @@ ARCHIVE_ROOTS = [
 #: 2026-10-29：路径从 `_dsh_gpu` 搬到仓库（页面已经从归档副本切到仓库版），
 #: 该文件在 .gitignore 里，不进版本库。
 CHAT_LOG = pathlib.Path(os.environ.get(
-    "WEBCHAT_LOG", r"D:\my_projects\Training-a-transformer-from-scratch\_page_chats.jsonl"))
+    "WEBCHAT_LOG", str(REPO / "_page_chats.jsonl")))
 
 
 def _log_chat(rec: dict) -> None:
@@ -230,7 +236,7 @@ REVIVE_FROM_E = {'xlSFv3fmt', 'xlSFv3novel', 'xlSFv3e60', 'xlSFv3ctl', 'r19b'}
 #: 里面有 config.json + model.safetensors + tokenizer*。`_load` 靠 `path.is_dir()`
 #: 分流到 transformers 那条路；MODELS 里这两种值混着放，页面按形状自己认。
 #: 2026-10-28：用户把它从 `_sft250m\hf` 移到了**项目库根目录** `Training-...\hf`。
-HF08 = pathlib.Path(r"D:\my_projects\Training-a-transformer-from-scratch\hf")
+HF08 = REPO / "hf"
 sys.path.insert(0, str(REPO))
 
 from models.gpt import GPT, GPTConfig  # noqa: E402
@@ -3118,9 +3124,11 @@ class Handler(BaseHTTPRequestHandler):
                     #:    「**归档目录里找得到就能点**」。
                     #:    为什么必须这样改：旧判据会让一整排权重明明在盘上的臂
                     #:    显示成「已归档、点不了」，而且**看起来像设计如此**、不报错。
-                    #: 2026-11-09：提示语不能再说「没搬回 D 盘」—— 本机权重就在
-                    #:    `D:\checkpoints\...`，那句话会把「能点」误导成「缺权重」。
-                    where = "D 盘" if str(arc).upper().startswith("D:") else "E 盘/备份"
+                    #: 2026-11-09：提示语不能再说「没搬回 D 盘」—— 本机权重在
+                    #:    `C:\my_projects\checkpoints` 与 `D:\checkpoints` 两处，
+                    #:    按**实际命中的那个盘**报，别再写死「D 盘 / E 盘」。
+                    where = (f"{arc.drive.rstrip(':')} 盘"
+                             if arc.drive else "归档目录")
                     out.append(f'<button type="button" class="{cls} ev" data-k="{k}" '
                                f'onclick="pick(\'{k}\',this)" '
                                f'title="权重在{where}：{arc.parent} —— '
