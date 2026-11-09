@@ -1,4 +1,4 @@
-"""本地网页版 —— 跟那个从零训的 110M char 小模型说话。
+"""本地网页版 —— 跟从零训的小模型说话（250M char / 336M BPE / 500M legacy 三代臂）。
 
 ## 为什么不用 DSH 插件（今天实测的教训）
 动态插件跑在 DSH 进程里，**模型也在 DSH 进程里** ⇒ 一次 OOM 就把 GUI 一起带走，
@@ -1444,27 +1444,35 @@ button:disabled{opacity:.5;cursor:default}
   font-size:12.5px;line-height:1.85;border-radius:16px;padding:10px 14px;margin-bottom:16px}
 </style></head><body><div class="wrap">
 <h1>跟陈深说话</h1>
-<div class="sub">110M / 250M 参数 · char 级 · 从零训的中文模型 · 本机 CPU · 贪心解码（遇 EOS 或第一个句末标点即停）</div>
+<div class="sub">250M / 336M / 500M 三代臂 · char 与 BPE 混着 · 从零训的中文模型 · 本机 CPU · 权重在仓库外</div>
 <div class="sub" style="margin:-10px 0 14px">
   <a href="/chat" style="color:#7ee2b0;text-decoration:none;border-bottom:1px dotted #7ee2b0">
   💬 进聊天版 →（带上下文、逐字流式、游戏皮肤）</a></div>
 <div class="sub" style="margin:-10px 0 14px">
   <a href="/bench" style="color:#7ee2b0;text-decoration:none;border-bottom:1px dotted #7ee2b0">
   📏 小模型评测台 →（__N_ITEMS__ 题 · 逐题一键跑 · 当场判分）｜🏆 <a href="/board" style="color:#7ee2b0;text-decoration:none;border-bottom:1px dotted #7ee2b0">排行榜</a></a></div>
-<div class="warn">🆕 <b>「250M 新臂」是从零训的 250M 底座（val_bpb 1.13）再喂 1.8 万条问答 SFT 出来的。</b>
-同一套 27 题、同一把尺子（贪心 + 硬禁 3-gram）：底座 <b>0/27 自己收尾、均命中 20.0</b>；
-SFT 后 <b>27/27 自己收尾、均命中 0.7</b>，19 道有唯一答案的题答对 <b>9 道</b>（110M 那些臂是 0 道）。
-<br>⚠️ <b>下面三个 110M 臂：它会说话，但还不会说对的话。</b>它唯一的强项是在自己见过的语域里续写；
-问它世界知识，它多半会给你句式模板。回答旁边标了「停因」：<code>eos</code> = 它自己知道说完了，
-<code>enders</code> = 靠那条零成本规则替它停的。
-<br>📏 <b>实测（6 题面 × 3 臂 × 贪心 1 条 + 采样 8 条 = 54 次）：</b>
-「自己收尾」率 <b>eos 臂 33/48</b>，<code>a15</code> 和 <code>cont</code> 各 <b>0/48</b>（永远跑满 64）。</div>
+<div class="warn">🆕 <b>这一页只列「本机真有权重」的臂</b>（现在 14 条）。权重放在仓库外面：
+<code>C:\my_projects\checkpoints\{m500l,n336,S16_arms}</code> 与
+<code>D:\checkpoints\{250M,336-XL}</code>。盘上找不到的臂<b>直接不进清单</b>，不再灰着占位；
+名字后面带 <b>↗E</b> 的是「已归档、能点、首次加载慢几秒」。
+<br>📚 <b>四代同页：</b>
+<code>250M char</code>（r4c / r16b / r22L / r24b / r31b —— r22L 训得最久，旧 58 题尺子 41/58）·
+<code>336M XL BPE</code>（xlv6 / xlv11 / xlclong，xlv11 = 去重+新料的合并臂最终版）·
+<code>新 336M</code>（N336S6，安全+情商）·
+<code>500M legacy</code>（M500L_S11 期末 34.5%、agent 9/12 最高；S16 按游戏 canon 重训人设）。
+<br>📏 <b>尺子换过了：</b>旧的 27 题 / 58 题只在那几把尺子内部可比；现在定稿的是两版大卷
+<b>common 679 · industrial 230 · code 233 · cross 100 = 1,242 题</b>，
+12 字以上泄漏检查 <b>0/1,242</b>。逐题成绩看上面的 📏 评测台。
+<br>⚡ <b>解码：</b>温度 0 / 0.4 / 0.6 / 0.8 / 1.0 / 1.2，长度到 1024（超 512 属外推，尾部可能发散）；
+M500L / N336 已接 KV cache（实测 M500L_S12 ≈127 ms/token），长答案不用再等十分钟。
+<br>🚀 <b>主线不在这页：</b>31B 从零预训练在 002 上跑到
+<b>step ≈270k / 21.4%</b>（6.63B token，≈20.5k tok/s，loss ≈3.1），
+复读监控与整条曲线见 <code>docs/gpu-training/31B-复读监控-20261109.md</code>。</div>
 <div class="card">
 <textarea id="p">清华大学创建于1911年，</textarea>
 <div class="row" id="mrow" style="flex-direction:column;align-items:stretch">
 <span id="m">
-<span class="armrow"><b class="armlbl">250M</b>%ARMROW1%</span>
-<span class="armrow"><b class="armlbl">XL 336M</b>%ARMROW2%</span>
+%ARMROWS%
 </span>
 <span id="cm" class="meta">当前臂：</span>
 </div>
@@ -3143,8 +3151,19 @@ class Handler(BaseHTTPRequestHandler):
         _more = ("" if _all else
                  '<a href="/?all=1" style="margin-left:10px;font-size:12px;opacity:.7;'
                  'text-decoration:none">· 全部实验臂</a>')
-        page = PAGE.replace("%ARMROW1%", _btns(ROW1)).replace(
-            "%ARMROW2%", _btns(ROW2) + _more).replace(
+        #: ⭐ 2026-11-09：两排的标签跟着**实际内容**走。
+        #:    原来标签是写死的「250M」「XL 336M」，而默认折叠态只出精选那 14 条
+        #:    （250M/336M/500M 混在一起）⇒ 页面上会多出一行空的「250M」，
+        #:    而且「XL 336M」底下坐着 500M 的 M500L_S11，标签是错的。
+        if _all:
+            rows = (("250M char", _btns(ROW1)),
+                    ("336M / 500M", _btns(ROW2) + _more))
+        else:
+            rows = (("推荐 · 已归档可点", _btns(ROW2) + _more),)
+        rows_html = "".join(
+            f'<span class="armrow"><b class="armlbl">{lbl}</b>{btns}</span>'
+            for lbl, btns in rows if btns)
+        page = PAGE.replace("%ARMROWS%", rows_html).replace(
             "%ARM_DEFAULT%", ARM_DEFAULT).replace("%MODELS%", json.dumps(
                 {k: v[0] for k, v in MODELS.items()}, ensure_ascii=False)).replace(
             "%DTEMPL%", json.dumps(
@@ -3165,8 +3184,8 @@ class Handler(BaseHTTPRequestHandler):
             #: 默认只列「聪明有灵气的崽儿」；其余实验臂收进 ?all=1
             row1, row2 = [], [k for k in CURATED if k in MODELS]
         out = []
-        for grp, keys in (("250M（char 分词）" if allq else "推荐（聪明/有灵气）", row1),
-                          ("XL 336M（BPE）/ 老 110M" if allq else "推荐", row2)):
+        for grp, keys in (("250M（char 分词）" if allq else "推荐 · 已归档可点", row1),
+                          ("336M（XL BPE）/ 500M（legacy）" if allq else "推荐", row2)):
             opts = []
             for k in keys:
                 st = _load_state(MODELS[k][1])
