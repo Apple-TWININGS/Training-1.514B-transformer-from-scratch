@@ -592,3 +592,28 @@ docs/rag/kb_facts_short.jsonl
 # __pycache__ / .pyc 永久忽略（上面 !ops/corpus/** 会把它们一起放行，这里收回）
 ops/corpus/__pycache__/
 *.pyc
+
+# ==== 2026-11-09: re-snapshot commit - keep fetch caches out ====
+# `!ops/corpus/**` above re-allows everything, including the crawler cache.
+ops/corpus/_cache/
+ops/corpus/**/__pycache__/
+
+# ==== 2026-11-09: >=8 MB data blobs stay on disk only ====
+# Threshold: single file >= 8 MB => not in git (can be rebuilt/kept locally,
+# and it would blow up the pack). Smaller corpora and all code/docs stay.
+docs/sft/cot_zh_business_v1.jsonl
+docs/sft/sft_mix_500m.jsonl
+docs/sft/master_sft.jsonl
+docs/sft/leetcode.jsonl
+docs/sft/_quality_flags.jsonl
+docs/sft/_excluded/
+docs/sft/gen/
+docs/sft/buckets/sft_code.jsonl
+docs/sft/buckets/sft_kb_baike.jsonl
+docs/sft/buckets/sft_kb_facts.jsonl
+docs/sft/buckets_fixed/sft_code.jsonl
+docs/sft/buckets_fixed/sft_kb_baike.jsonl
+docs/sft/buckets_fixed/sft_kb_facts.jsonl
+docs/sft/buckets_final4/sft_code_repo.jsonl
+docs/sft/buckets_final4/sft_kb_baike.jsonl
+docs/sft/buckets_final4/sft_kb_facts.jsonl

@@ -91,6 +91,23 @@ ARCHIVE = pathlib.Path(r"E:\模型权重备份\XL")
 #:    而人会以为「那些臂本来就不能用」。所以判据必须是「**盘上找得到就一定能点**」，
 #:    而不是「在某个写死的目录里找得到」。
 ARCHIVE_ROOTS = [
+    #: ⭐ 2026-11-09 用户：「别编辑 F 盘，编辑本机的」「权重在 C:\my_projects\checkpoints\」。
+    #:    本机权重只有两处：
+    #:      C:\my_projects\checkpoints\{m500l,n336,S16_arms}   ← M500L / N336 / S16 系列
+    #:      D:\checkpoints\{250M,336-XL}                       ← 250M / XL336M 系列
+    #:    F 盘是**老电脑拆下来的硬盘**，不算本机，不参与回落（之前加过，已移除）。
+    pathlib.Path(r"C:\my_projects\checkpoints\m500l"),
+    pathlib.Path(r"C:\my_projects\checkpoints\n336"),
+    pathlib.Path(r"C:\my_projects\checkpoints\S16_arms"),
+    pathlib.Path(r"C:\my_projects\checkpoints"),
+    pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\checkpoints\m500l"),
+    pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\checkpoints\n336"),
+    pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\checkpoints\S16_arms"),
+    pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\checkpoints"),
+    pathlib.Path(r"D:\checkpoints\250M"),
+    pathlib.Path(r"D:\checkpoints\336-XL"),
+    pathlib.Path(r"D:\checkpoints"),
+    pathlib.Path(r"D:\corpus_local\小模型语料\_local_models"),
     #: ⭐ 2026-10-28：**D 盘（项目库内）优先** —— 用户把所有项目材料搬进
     #: `Training-a-transformer-from-scratch\checkpoints`，要求「权重在 D 盘的就连 D 盘」。
     #: 顺序即优先级，`find_archived` 按这个顺序返回第一个命中的。
@@ -1459,6 +1476,7 @@ SFT 后 <b>27/27 自己收尾、均命中 0.7</b>，19 道有唯一答案的题�
 <option value="256">长 · 256 token</option>
 <option value="384">长文 · 384 token（写报告 / 写信）</option>
 <option value="512">小说 · 512 token（写故事 / 短篇小说）</option>
+<option value="1024">超长 · 1024 token（看完整答案；超出训练长度 512，尾部可能发散）</option>
 </select></label>
 <label style="font-size:13px;opacity:.85;display:flex;gap:6px;align-items:center">别复读
 <select id="ng" style="padding:5px 8px">
@@ -1791,6 +1809,7 @@ button:active{opacity:.72}
    <div class="portrait-name" id="pname">陈深</div>
    <div class="portrait-sub" id="psub">250M char</div>
    <h4>换一个陈深</h4>
+   <label class="fold"><input type="checkbox" id="armfold" %ALLQ%> 展开 250M / 336M 历史臂（默认折叠）</label>
    <select id="arm">%ARMOPT%</select>
    <h4>解码旋钮</h4>
    <label>答多长</label>
@@ -1800,6 +1819,7 @@ button:active{opacity:.72}
     <option value="256">长 · 256 token</option>
     <option value="384">长文 · 384 token</option>
     <option value="512">小说 · 512 token</option>
+    <option value="1024">超长 · 1024 token（答案被截断时用）</option>
    </select>
    <label>模板（语域开关）</label>
    <select id="tpl">
@@ -1823,9 +1843,11 @@ button:active{opacity:.72}
    <label>温度</label>
    <select id="tempB">
     <option value="0">0 · 纯贪心</option>
+    <option value="0.4">0.4 · 稳</option>
     <option value="0.6">0.6</option>
     <option value="0.8" selected>0.8（默认）</option>
     <option value="1.0">1.0</option>
+    <option value="1.2">1.2 · 放飞</option>
    </select>
    <div class="tip">上下文按 **token 预算**自动丢最旧的整轮（丢半轮会让格式破碎）。
     丢了会在这条回复下面明说丢了几轮。</div>
@@ -1851,6 +1873,15 @@ let curModel=ARM_DEFAULT;
 let hist=[];
 let BUSY=false;
 function $(id){return document.getElementById(id);}
+/* 折叠开关：勾上=带 ?all=1 重载（展开 250M/336M 历史臂），取消=回到精选列表。
+   为什么用重载而不是前端过滤：选项由服务端按「盘上有没有权重」筛过，
+   前端再筛一份就会出现两套判据（这个页面已经踩过两次）。 */
+(function(){
+  var af=$('armfold');
+  if(af) af.addEventListener('change',function(){
+    location.href='/chat'+(af.checked?'?all=1':'');
+  });
+})();
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
 /* ── 时钟（抄游戏顶栏那个等宽数字钟） ── */
 function tick(){var d=new Date(),z=function(n){return (n<10?'0':'')+n;};
@@ -2093,8 +2124,9 @@ def _load_state(path: pathlib.Path) -> str:
     return "pend"                                #: 权重还没到本机
 
 
-def _fill_chat_page(armopt: str) -> str:
+def _fill_chat_page(armopt: str, allq: bool = False) -> str:
     return (CHAT_PAGE.replace("%ARMOPT%", armopt)
+            .replace("%ALLQ%", "checked" if allq else "")
             .replace("%MODELS%", json.dumps({k: v[0] for k, v in MODELS.items()},
                                             ensure_ascii=False))
             .replace("%DTEMPL%", json.dumps(
@@ -3080,19 +3112,24 @@ class Handler(BaseHTTPRequestHandler):
                     out.append(f'<button type="button" class="{cls}" data-k="{k}" '
                                f'onclick="pick(\'{k}\',this)" title="{label}">{k}</button>')
                 elif (arc := find_archived(p.name)) is not None:
-                    #: 已归档 —— 不是坏了，是**故意搬走的**（D 盘腾地方）。
+                    #: 已归档 —— 不是坏了，是**故意搬走的**。
                     #: ⭐⭐ 2026-10-16 用户：「这些权重都有的 在E盘」「你都接回来 可以」
                     #:    ⇒ 判据从「在 REVIVE_FROM_E 白名单里」改成
                     #:    「**归档目录里找得到就能点**」。
                     #:    为什么必须这样改：旧判据会让一整排权重明明在盘上的臂
                     #:    显示成「已归档、点不了」，而且**看起来像设计如此**、不报错。
+                    #: 2026-11-09：提示语不能再说「没搬回 D 盘」—— 本机权重就在
+                    #:    `D:\checkpoints\...`，那句话会把「能点」误导成「缺权重」。
+                    where = "D 盘" if str(arc).upper().startswith("D:") else "E 盘/备份"
                     out.append(f'<button type="button" class="{cls} ev" data-k="{k}" '
                                f'onclick="pick(\'{k}\',this)" '
-                               f'title="权重在 {arc.parent}（没搬回 D 盘）—— '
+                               f'title="权重在{where}：{arc.parent} —— '
                                f'能对话，首次加载慢一点。｜{label}">{k}</button>')
                 else:
-                    out.append(f'<button type="button" class="{cls} pend" data-k="{k}" '
-                               f'disabled title="权重还没到本机（排队训练中）：{label}">{k}</button>')
+                    #: 2026-11-09 用户：「目前好多是灰色 点不了」⇒ 本机没有权重的**不进清单**，
+                    #: 不再渲染成 disabled 占位（灰一片看着像页面坏了，实际是权重没到）。
+                    #: 判据与 `/chat` 的臂下拉完全一致：pend 就跳过。
+                    continue
             return "".join(out)
 
         _more = ("" if _all else
@@ -3108,32 +3145,44 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, page.encode("utf-8"), "text/html; charset=utf-8")
 
     def _send_chat_page(self) -> None:
-        """`/chat`：聊天版页面。臂下拉里 **不能点的臂照旧列出来但禁用**，
-        并标明是「训练中」还是「已归档到 E:」—— 这两种「点不了」必须长得不一样，
-        否则用户会以为页面坏了（主页上已经踩过一次）。"""
+        """`/chat`：聊天版页面。
+
+        2026-11-09 用户要求：
+          ① 臂清单只列**本机真有权重**的（盘上找不到的直接不进清单，而不是灰着占位）
+          ② 250M / 336M 两个历史臂列表**默认折叠**，勾一下才展开
+        """
         row1, row2 = _arm_rows()
-        if not _want_all(self):
-            #: 默认只列「聪明有灵气的崽儿」；其余实验臂收进 `?all=1`
+        allq = _want_all(self)
+        if not allq:
+            #: 默认只列「聪明有灵气的崽儿」；其余实验臂收进 ?all=1
             row1, row2 = [], [k for k in CURATED if k in MODELS]
         out = []
-        for grp, keys in (("推荐（聪明/有灵气）" if not _want_all(self)
-                           else "250M（char 分词）", row1),
-                          ("推荐" if not _want_all(self) else "XL 336M（BPE）/ 老 110M", row2)):
+        for grp, keys in (("250M（char 分词）" if allq else "推荐（聪明/有灵气）", row1),
+                          ("XL 336M（BPE）/ 老 110M" if allq else "推荐", row2)):
             opts = []
             for k in keys:
                 st = _load_state(MODELS[k][1])
+                if st == "pend":
+                    continue            #: 本机没有权重 ⇒ 不进清单（用户 2026-11-09）
                 label = MODELS[k][0].split("｜")[0][:44]
-                #: ⚠️ 2026-10-16：归档臂**也能选**（与主页按钮同一判据：
-                #:    「盘上找得到就能点」）。原来这里只放行 `ok`，
-                #:    于是同一批臂在主页可点、在聊天页却是灰的 —— 两个页面两套判据。
+                #: ⚠️ 归档臂**也能选**（判据：「盘上找得到就能点」）；只有 bad 禁用
                 dis = "" if st in ("ok", "arch") else " disabled"
                 tail = "" if st == "ok" else (
                     "（已归档，首次加载慢）" if st == "arch"
-                    else "（**文件损坏/半截，先别点**）" if st == "bad"
-                    else "（权重还没到本机）")
+                    else "（**文件损坏/半截，先别点**）")
                 opts.append(f'<option value="{k}"{dis}>{k} · {label}{tail}</option>')
-            out.append(f'<optgroup label="{grp}">' + "".join(opts) + "</optgroup>")
-        self._send(200, _fill_chat_page("".join(out)).encode("utf-8"),
+            if opts:
+                out.append(f'<optgroup label="{grp} · {len(opts)} 条">'
+                           + "".join(opts) + "</optgroup>")
+        if not out:
+            #: 极端兜底：一条都找不到时，别给一个空下拉
+            for k, v in MODELS.items():
+                if _load_state(v[1]) in ("ok", "arch"):
+                    out.append(f'<optgroup label="可用">'
+                               f'<option value="{k}">{k} · {v[0].split("｜")[0][:44]}</option>'
+                               f'</optgroup>')
+                    break
+        self._send(200, _fill_chat_page("".join(out), allq).encode("utf-8"),
                    "text/html; charset=utf-8")
 
 
@@ -3181,7 +3230,9 @@ class Handler(BaseHTTPRequestHandler):
         if tpl == "native" and len(MODELS[key]) <= 2:
             tpl, tpl_fixed = "qa", True
         try:
-            nt = max(8, min(512, int(req.get("n") or 128)))
+            #: 2026-11-08 用户要 1024（答案被 512 截断看不全）。见 `/ask` 处的说明：
+            #: 超 512 属外推，尾部可能发散，所以它是「看清全貌」的档，不是「写得更好」的档。
+            nt = max(8, min(1024, int(req.get("n") or 128)))
         except (TypeError, ValueError):
             nt = 128
         #: 人设前言（2026-10-21 按**游戏 canon** 重写，不再用旧 brief 的"爱较真"）：
@@ -3346,7 +3397,11 @@ class Handler(BaseHTTPRequestHandler):
 #: 但页面卡在 384，**超过的内容根本显示不出来**（用户 2026-10-11 问
 #: 「能不能写短篇小说，长一点的」时，这个上限就是隐藏的第二道闸）。
 #: 提到 512 与 seq-len 对齐 —— 再高没有意义，训练数据本身不超过那个长度。
-        nt = max(8, min(512, int(req.get("n") or 64)))
+#: ⚠️ 2026-11-08 用户：「加一个 1024 长度的选项，因为他有答案被截断了，我看不懂」。
+#:    上限抬到 **1024**（前端同样加了选项）。代价要说清：M500L 的 SFT seq_len=512，
+#:    超过 512 的部分属于**外推**，KV cache 与 wpe 都撑得住（wpe 4096 行，不会崩），
+#:    但尾部容易复读或跑偏。所以 1024 的用途是「看清它到底想说多少」，不是「让它写得更好」。
+        nt = max(8, min(1024, int(req.get("n") or 64)))
         #: `模板：原生 chat` 的开关。客户端发来的是**裸题面**，套模板在服务端做
         #: （chat 模板是分词器带的东西，客户端拼不出来）。
         native = bool(req.get("native"))
