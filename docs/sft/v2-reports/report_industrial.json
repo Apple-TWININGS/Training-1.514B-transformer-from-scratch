@@ -1,0 +1,576 @@
+{
+  "src": "C:\\_sft_backup\\pair_industrial_v1.json",
+  "dst": "C:\\_sft_backup\\v2\\pair_industrial_v2.json",
+  "dry": false,
+  "total_in": 591452,
+  "written": 529930,
+  "drop_short": 14,
+  "drop_dup_pair": 2,
+  "drop_cap": 61507,
+  "by_tag": {
+    "law_qa": {
+      "in": 212738,
+      "out": 212738
+    },
+    "cot_math": {
+      "in": 182691,
+      "drop_cap": 60024,
+      "out": 122667
+    },
+    "medical": {
+      "in": 59999,
+      "out": 59999
+    },
+    "kb_baike": {
+      "in": 13128,
+      "out": 13128
+    },
+    "code_impl": {
+      "in": 11106,
+      "out": 11106
+    },
+    "baike_生物": {
+      "in": 9894,
+      "out": 9894
+    },
+    "baike_计算机": {
+      "in": 7876,
+      "out": 7876
+    },
+    "baike_政治": {
+      "in": 7381,
+      "out": 7381
+    },
+    "k12": {
+      "in": 7048,
+      "out": 7048
+    },
+    "baike_地理": {
+      "in": 6536,
+      "out": 6536
+    },
+    "baike_教育": {
+      "in": 5916,
+      "out": 5916
+    },
+    "baike_生活": {
+      "in": 5894,
+      "out": 5894
+    },
+    "baike_美术": {
+      "in": 5848,
+      "out": 5848
+    },
+    "baike_数学": {
+      "in": 4938,
+      "out": 4938
+    },
+    "id_regs": {
+      "in": 4616,
+      "out": 4616
+    },
+    "longform_book": {
+      "in": 4000,
+      "out": 4000
+    },
+    "baike_语文": {
+      "in": 3090,
+      "out": 3090
+    },
+    "baike_历史": {
+      "in": 2632,
+      "out": 2632
+    },
+    "baike_化学": {
+      "in": 2155,
+      "out": 2155
+    },
+    "code": {
+      "in": 1994,
+      "out": 1994
+    },
+    "baike_物理": {
+      "in": 1937,
+      "out": 1937
+    },
+    "office_doc": {
+      "in": 1835,
+      "out": 1493,
+      "drop_cap": 342
+    },
+    "kb_facts": {
+      "in": 1726,
+      "out": 1726
+    },
+    "kb_psy": {
+      "in": 1498,
+      "out": 1498
+    },
+    "debug": {
+      "in": 1497,
+      "out": 1497
+    },
+    "kb_med": {
+      "in": 1495,
+      "out": 1495
+    },
+    "life_kb_gen": {
+      "in": 1431,
+      "out": 1431
+    },
+    "psych_concept": {
+      "in": 1200,
+      "out": 475,
+      "drop_cap": 725
+    },
+    "notes_html": {
+      "in": 1063,
+      "out": 1063
+    },
+    "refusal_A": {
+      "in": 1000,
+      "out": 1000
+    },
+    "refusal_C": {
+      "in": 900,
+      "out": 900
+    },
+    "refusal_B": {
+      "in": 880,
+      "out": 880
+    },
+    "code_ml": {
+      "in": 820,
+      "out": 774,
+      "drop_cap": 46
+    },
+    "tool_call": {
+      "in": 715,
+      "out": 715
+    },
+    "notes": {
+      "in": 711,
+      "out": 711
+    },
+    "code_zh": {
+      "in": 664,
+      "out": 664
+    },
+    "office_contract": {
+      "in": 602,
+      "out": 602
+    },
+    "office_summary": {
+      "in": 600,
+      "out": 600
+    },
+    "lawfirm_legacy": {
+      "in": 555,
+      "out": 555
+    },
+    "arith": {
+      "in": 506,
+      "out": 506
+    },
+    "psych_org": {
+      "in": 500,
+      "out": 497,
+      "drop_cap": 3
+    },
+    "office_translate": {
+      "in": 500,
+      "out": 494,
+      "drop_cap": 6
+    },
+    "count": {
+      "in": 405,
+      "out": 405
+    },
+    "office_polish": {
+      "in": 399,
+      "out": 397,
+      "drop_cap": 2
+    },
+    "lawfirm": {
+      "in": 394,
+      "out": 394
+    },
+    "office_retrieval": {
+      "in": 373,
+      "drop_cap": 108,
+      "out": 265
+    },
+    "notes_bili": {
+      "in": 348,
+      "out": 348
+    },
+    "refusal_E": {
+      "in": 324,
+      "out": 324
+    },
+    "vert_mul": {
+      "in": 315,
+      "out": 315
+    },
+    "internal_v2": {
+      "in": 305,
+      "out": 305
+    },
+    "office_revise": {
+      "in": 300,
+      "out": 289,
+      "drop_cap": 11
+    },
+    "psych_myth": {
+      "in": 300,
+      "drop_cap": 73,
+      "out": 227
+    },
+    "vert_add": {
+      "in": 300,
+      "out": 300
+    },
+    "persona_story": {
+      "in": 297,
+      "out": 297
+    },
+    "safety": {
+      "in": 285,
+      "out": 285
+    },
+    "vert_sub": {
+      "in": 282,
+      "out": 282
+    },
+    "code_refactor": {
+      "in": 230,
+      "out": 210,
+      "drop_cap": 20
+    },
+    "tender_legacy": {
+      "in": 225,
+      "out": 225
+    },
+    "extractive_oss": {
+      "in": 223,
+      "out": 223
+    },
+    "extractive_dl": {
+      "in": 217,
+      "out": 217
+    },
+    "extractive_math": {
+      "in": 205,
+      "out": 205
+    },
+    "tool_chain": {
+      "in": 191,
+      "out": 191
+    },
+    "longform_write": {
+      "in": 186,
+      "drop_cap": 106,
+      "out": 80
+    },
+    "tool_hard": {
+      "in": 150,
+      "out": 150
+    },
+    "tool_multi": {
+      "in": 150,
+      "out": 150
+    },
+    "internal": {
+      "in": 140,
+      "out": 140
+    },
+    "longform_chenshen": {
+      "in": 133,
+      "out": 133
+    },
+    "tool_fail": {
+      "in": 130,
+      "out": 130
+    },
+    "persona_life": {
+      "in": 129,
+      "out": 129
+    },
+    "recipe": {
+      "in": 127,
+      "out": 127
+    },
+    "tool_clarify": {
+      "in": 120,
+      "drop_dup_pair": 2,
+      "out": 114,
+      "drop_cap": 5
+    },
+    "tool_seed": {
+      "in": 117,
+      "drop_short": 14,
+      "out": 103
+    },
+    "tender": {
+      "in": 112,
+      "out": 112
+    },
+    "cpa": {
+      "in": 102,
+      "out": 102
+    },
+    "tool_none": {
+      "in": 100,
+      "out": 100
+    },
+    "code_explain": {
+      "in": 91,
+      "out": 63,
+      "drop_cap": 28
+    },
+    "tool_parallel": {
+      "in": 81,
+      "out": 81
+    },
+    "refusal_D": {
+      "in": 80,
+      "out": 80
+    },
+    "contract_gas_legacy": {
+      "in": 79,
+      "out": 79
+    },
+    "common": {
+      "in": 72,
+      "out": 72
+    },
+    "case_court_legacy": {
+      "in": 68,
+      "out": 68
+    },
+    "loop_final": {
+      "in": 68,
+      "out": 68
+    },
+    "refusal_F": {
+      "in": 63,
+      "out": 63
+    },
+    "logic": {
+      "in": 60,
+      "out": 60
+    },
+    "loop_call": {
+      "in": 57,
+      "out": 57
+    },
+    "case_gml": {
+      "in": 55,
+      "out": 55
+    },
+    "code_algo": {
+      "in": 43,
+      "out": 35,
+      "drop_cap": 8
+    },
+    "doc": {
+      "in": 43,
+      "out": 43
+    },
+    "case_court": {
+      "in": 43,
+      "out": 43
+    },
+    "life_kb": {
+      "in": 29,
+      "out": 29
+    },
+    "tool_no_list": {
+      "in": 23,
+      "out": 23
+    },
+    "contract_gas": {
+      "in": 22,
+      "out": 22
+    },
+    "tool_get_weather": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_temperature": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_code_run": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_music_play": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_search_web": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_send_email": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_km_to_mile": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_invite": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_unit_convert": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_stock_price": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_doc_search": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_price_watch": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_note_add": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_room_book": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_translate": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_fx_rate": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_contact_find": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_file_read": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_temp_now": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_lookup_ce": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_seat_check": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_timer_start": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_speech_to_text": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_file_write": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_map_route": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_flight_search": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_timer_set": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_kg_to_lb": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_hotel_book": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_stock_quote": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_calendar_add": {
+      "in": 20,
+      "out": 20
+    },
+    "tool_image_gen": {
+      "in": 20,
+      "out": 20
+    },
+    "persona_home": {
+      "in": 17,
+      "out": 17
+    },
+    "false_premise": {
+      "in": 16,
+      "out": 16
+    },
+    "creative": {
+      "in": 16,
+      "out": 16
+    },
+    "persona": {
+      "in": 14,
+      "out": 14
+    },
+    "case_gml_legacy": {
+      "in": 13,
+      "out": 13
+    },
+    "contract_land": {
+      "in": 12,
+      "out": 12
+    },
+    "persona_identity": {
+      "in": 8,
+      "out": 8
+    },
+    "loop_retry": {
+      "in": 5,
+      "out": 5
+    },
+    "tool_unsupported": {
+      "in": 3,
+      "out": 3
+    },
+    "knowledge": {
+      "in": 2,
+      "out": 2
+    }
+  },
+  "seconds": 163.9,
+  "rule": {
+    "keep1_prefix": [
+      "code"
+    ],
+    "keep1_exact": [
+      "debug"
+    ],
+    "default_keep": 2,
+    "min_answer_chars": 10
+  }
+}

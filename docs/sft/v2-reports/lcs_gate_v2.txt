@@ -1,0 +1,8 @@
+题面 1242 条
+唯一中文 12 字窗口 12,827 个
+pair_code_v2.json: 75s，累计命中 0
+pair_industrial_v2.json: 122s，累计命中 0
+
+=== 0 / 1242 题命中 ≥12 个连续汉字 ===
+
+报告 -> D:\bench_work\lcs_report_cjk.json

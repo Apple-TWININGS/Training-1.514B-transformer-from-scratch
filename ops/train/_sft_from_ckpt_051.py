@@ -103,9 +103,47 @@ def build_from_ckpt(path: pathlib.Path):
     return model, cfg
 
 
-def make_batches(rows: list[dict], tok, bs: int, seq: int, steps: int, seed: int = 0):
+def _parse_mix(mix: str) -> dict:
+    """`--mix '{"code*": 3.0, "cot_math": 1.5, "default": 1.0}'` → 归一化成查表用的 dict。
+
+    为什么要有这层：SFT 的「代码份额 ×3」原来靠**复制行**实现（代码版 391,821 行里
+    32,890 行是完全重复的对）。2026-11-10 定的是方案 A：数据只留唯一一份，
+    份额交给采样权重。支持三种键：
+      · 精确 tag 名        `cot_math`
+      · 前缀 + `*`         `code*`（匹配 code / code_impl / code_ml / …）
+      · `default`          没命中的兜底（默认 1.0）
+    """
+    if not mix.strip():
+        return {}
+    raw = json.loads(mix)
+    out = {}
+    for k, v in raw.items():
+        out[str(k)] = float(v)
+    return out
+
+
+def row_weight(tag: str, mix: dict) -> float:
+    """一条样本的采样权重：精确名 > 前缀（按最长前缀）> default > 1.0。"""
+    if not mix:
+        return 1.0
+    tag = str(tag or "")
+    if tag in mix:
+        return max(0.0, mix[tag])
+    best = None
+    for k in mix:
+        if k.endswith("*") and tag.startswith(k[:-1]):
+            if best is None or len(k) > len(best):
+                best = k
+    if best is not None:
+        return max(0.0, mix[best])
+    return max(0.0, mix.get("default", 1.0))
+
+
+def make_batches(rows: list[dict], tok, bs: int, seq: int, steps: int, seed: int = 0,
+                 mix: dict | None = None):
     g = torch.Generator().manual_seed(seed)
     encoded = []
+    tags = []
     for r in rows:
         q = tok.encode(str(r["prompt"])).ids
         a = tok.encode(str(r["answer"])).ids + [EOS]
@@ -116,9 +154,27 @@ def make_batches(rows: list[dict], tok, bs: int, seq: int, steps: int, seed: int
         if len(ids) < 16:
             continue
         encoded.append((torch.tensor(ids), torch.tensor(lab)))
+        tags.append(str(r.get("tag") or ""))
     log(f"可用样本 {len(encoded):,} / {len(rows):,}")
+
+    #: 权重采样：份额不再靠复制行（见 `_parse_mix` 的说明）。
+    #: 没有 --mix 时走原来的均匀 randint，逐位不变 —— 老命令行的结果仍可复现。
+    w = torch.tensor([row_weight(t, mix or {}) for t in tags], dtype=torch.float64)
+    if mix and float(w.sum()) > 0:
+        probs = w / w.sum()
+        counts = {}
+        for t, wi in zip(tags, w.tolist()):
+            counts[t] = counts.get(t, 0) + wi
+        tot = sum(counts.values())
+        top = sorted(counts.items(), key=lambda kv: -kv[1])[:6]
+        log("采样权重生效：" + " · ".join(f"{k} {v/tot:.1%}" for k, v in top))
+    else:
+        probs = None
     for _ in range(steps):
-        idx = torch.randint(0, len(encoded), (bs,), generator=g)
+        if probs is None:
+            idx = torch.randint(0, len(encoded), (bs,), generator=g)
+        else:
+            idx = torch.multinomial(probs, bs, replacement=True, generator=g)
         xs, ls = [], []
         for i in idx.tolist():
             x, l = encoded[i]
@@ -142,6 +198,10 @@ def main() -> int:
     ap.add_argument("--warmup", type=int, default=50)
     ap.add_argument("--log-every", type=int, default=100)
     ap.add_argument("--seed", type=int, default=1337)
+    #: ⭐ 2026-11-10：份额权重。数据只留唯一一份，代码 ×3 这种「量」由这里给，
+    #:    不再靠复制行（见 `_parse_mix`）。不给就是原来的均匀采样，逐位不变。
+    ap.add_argument("--mix", default="",
+                    help='JSON 采样权重，如 \'{"code*": 3.0, "cot_math": 1.5, "default": 1.0}\'')
     args = ap.parse_args()
 
     from tokenizers import Tokenizer  # noqa: PLC0415
@@ -160,7 +220,9 @@ def main() -> int:
     model.train()
     t0 = time.time()
     seen = 0
-    for step, (X, Y) in enumerate(make_batches(rows, tok, args.batch, args.seq, args.steps), 1):
+    for step, (X, Y) in enumerate(make_batches(rows, tok, args.batch, args.seq,
+                                               args.steps, seed=args.seed,
+                                               mix=_parse_mix(args.mix)), 1):
         lr = args.lr * min(1.0, step / max(args.warmup, 1)) * 0.5 * (
             1 + math.cos(math.pi * min(1.0, step / args.steps)))
         for g in opt.param_groups:
