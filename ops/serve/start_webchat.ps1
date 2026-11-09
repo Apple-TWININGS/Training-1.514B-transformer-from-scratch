@@ -1,46 +1,57 @@
-﻿#: 一键启动本机的对话页（8765）。双击桌面快捷方式即可，不需要懂命令。
-#: 行为：① 先杀掉旧的 8765 实例 ② 后台起服务（隐藏窗口）③ 等端口通了自动开浏览器
-#: 2026-10-29：以前这里指 `_dsh_gpu\webchat.py`（归档副本），页面的所有修复（KV cache、
-#: 线程数、缺失的 2 个臂）都没生效过 —— 现在指仓库里的 `ops\chat\webchat.py`。
+# One-click launcher for the local chat UI (port 8765).
+#
+# 2026-11-09 rewrite -- why:
+#   The old version hard-coded
+#     python : C:\Users\wangx37\AppData\Local\Python\bin\python.exe   (old machine)
+#     script : D:\my_projects\...\ops\chat\webchat.py                  (old disk)
+#   On this machine that either fails outright or starts a STALE copy of the
+#   page -- the one with greyed-out "pend" arm buttons and "r22L... / xlSFv2..."
+#   in the list.  Everything here is now derived from this file's own path,
+#   so the repo can live on any drive.
+#
+# Behavior: kill whatever holds 8765 -> start from the repo -> wait for the
+# port -> open the browser.  Safe to double-click any number of times.
+
 $ErrorActionPreference = 'Continue'
-$py = 'C:\Users\wangx37\AppData\Local\Python\bin\python.exe'
-$script = 'D:\my_projects\Training-a-transformer-from-scratch\ops\chat\webchat.py'
-$log = 'D:\my_projects\Training-a-transformer-from-scratch\_webchat_run.log'
 
-Write-Host '=== 启动小模型对话页 ==='
+$repo   = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)   # ...\<repo>
+$log    = Join-Path $repo '_webchat_run.log'
+$errLog = "$log.err"
+$port   = 8765
 
-#: ① 清掉占着 8765 的旧实例
-$old = Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue
+Write-Host '=== chat UI launcher ==='
+Write-Host "repo: $repo"
+
+# 1. free the port
+$old = Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue
 foreach ($c in $old) {
-  try { Stop-Process -Id $c.OwningProcess -Force; Write-Host ("  关闭旧实例 pid=" + $c.OwningProcess) } catch {}
+  try { Stop-Process -Id $c.OwningProcess -Force; Write-Host "  killed old pid=$($c.OwningProcess)" } catch {}
 }
-Start-Sleep -Seconds 1
+Start-Sleep -Seconds 2
 
-#: ② 起服务
-if (-not (Test-Path $script)) {
-  Write-Host ("  找不到 " + $script); Read-Host '按回车退出'; exit 1
-}
-$p = Start-Process -FilePath $py -ArgumentList $script -WorkingDirectory 'D:\my_projects\Training-a-transformer-from-scratch' `
-      -WindowStyle Hidden -RedirectStandardOutput $log -RedirectStandardError "$log.err" -PassThru
-Write-Host ("  已启动 pid=" + $p.Id + '（隐藏窗口）')
+# 2. start detached: pythonw = no console window, survives this script exiting
+$pyw = (Get-Command pythonw.exe -ErrorAction SilentlyContinue).Source
+if (-not $pyw) { $pyw = 'pythonw' }
+$env:PYTHONPATH = $repo
+$env:PYTHONIOENCODING = 'utf-8'
+$p = Start-Process -FilePath $pyw -ArgumentList '-m', 'ops.chat.webchat' `
+      -WorkingDirectory $repo -WindowStyle Hidden -PassThru `
+      -RedirectStandardOutput $log -RedirectStandardError $errLog
+Write-Host "  started pid=$($p.Id) (pythonw, hidden)"
 
-#: ③ 等端口，最多 40 秒
-$ok = $false
-for ($i = 0; $i -lt 40; $i++) {
+# 3. wait for the port (up to 90s)
+$n = 0
+while ($n -lt 90) {
   Start-Sleep -Seconds 1
-  try {
-    $r = & curl.exe -s -o NUL -w "%{http_code}" --max-time 2 http://127.0.0.1:8765/
-    if ($r -eq '200') { $ok = $true; break }
-  } catch {}
-  if ($p.HasExited) { break }
+  $n++
+  if (Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue) {
+    Write-Host "  listening on $port after ${n}s -> opening browser"
+    Start-Process "http://127.0.0.1:$port/chat"
+    exit 0
+  }
 }
-if ($ok) {
-  Write-Host '  端口已通 → 打开浏览器'
-  Start-Process 'http://127.0.0.1:8765/'
-  Start-Sleep -Seconds 2
-} else {
-  Write-Host '  ❌ 没起来，看错误日志：'
-  if (Test-Path "$log.err") { Get-Content "$log.err" -Tail 12 }
-  Write-Host ''
-  Read-Host '按回车退出'
-}
+
+Write-Host "  FAIL: not listening after 90s; tail of $errLog"
+Get-Content $errLog -Tail 15 -ErrorAction SilentlyContinue
+Read-Host 'press Enter to exit'
+exit 1
