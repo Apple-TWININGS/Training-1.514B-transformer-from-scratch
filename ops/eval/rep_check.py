@@ -130,13 +130,19 @@ def load_model(path: str, device: str, cap_gb: float):
 
 
 @torch.no_grad()
-def generate(m, ids, max_new, device, temp=0.0, seed=1, ban_ngram=0):
+def generate(m, ids, max_new, device, temp=0.0, seed=1, ban_ngram=0,
+             top_p=1.0, min_p=0.0):
     """返回新 token 列表（遇到 EOS 即停）。
 
     ban_ngram>0 时启用 **no_repeat_ngram**：若候选 token 会让某个 n-gram 与之前出现过
     的重复，就把它的 logit 压到 -inf。这是**第三种解码**，用来区分
     「模型学成了复读机」和「贪心只是挑了一条循环」—— 如果加上它循环就消失，
     说明是解码问题而不是模型问题。
+
+    top_p / min_p：2026-11-10 补。**为什么要有这两个**：MiniCPM5 的模型卡明确写了
+    「llama.cpp 默认 min_p=0.05 会加剧复读 —— 它把低概率的『跳出循环』候选先滤掉了」。
+    也就是说复读率不只是权重属性，**采样器的截断方式会直接改变它**；
+    不把这两个参数记下来，同一个 checkpoint 就会给出两个不同的复读率。
     """
     torch.manual_seed(seed)
     cur = torch.tensor([ids], dtype=torch.long, device=device)
@@ -157,7 +163,21 @@ def generate(m, ids, max_new, device, temp=0.0, seed=1, ban_ngram=0):
         else:
             #: 被禁的位置要先从概率里剔除，否则 multinomial 可能抽到 -inf 导致 NaN
             p = torch.softmax(lg / temp, dim=-1)
-            nxt = int(torch.multinomial(p, 1).item())
+            if min_p > 0:
+                keep = p >= (min_p * p.max())
+                p = torch.where(keep, p, torch.zeros_like(p))
+            if top_p < 1.0:
+                sp, idx = torch.sort(p, descending=True)
+                cum = torch.cumsum(sp, dim=-1)
+                #: 保留累计到 top_p 为止的核，其余清零（至少留 1 个）
+                cut = int((cum > top_p).nonzero()[0]) + 1 if (cum > top_p).any() else len(sp)
+                keep_idx = idx[:cut]
+                mask = torch.zeros_like(p, dtype=torch.bool)
+                mask[keep_idx] = True
+                p = torch.where(mask, p, torch.zeros_like(p))
+            if float(p.sum()) <= 0:
+                p = torch.softmax(lg / temp, dim=-1)
+            nxt = int(torch.multinomial(p / p.sum(), 1).item())
         if nxt == EOS:
             break
         out.append(nxt)
@@ -216,6 +236,10 @@ def main() -> int:
     ap.add_argument("--samples", type=int, default=5, help="temp>0 时每条采几个样本")
     ap.add_argument("--ban-ngram", type=int, default=0,
                     help=">1 时对贪心启用 no_repeat_ngram（第三种解码，用于定性贪心坍缩）")
+    ap.add_argument("--top-p", type=float, default=1.0,
+                    help="核采样阈值（2026-11-10 补：K2/MiniCPM5 的官方口径是 0.95）")
+    ap.add_argument("--min-p", type=float, default=0.0,
+                    help="min-p 截断（MiniCPM5 明确说 min_p>0 会加剧复读，官方建议 0）")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--cap-gb", type=float, default=10.0)
     ap.add_argument("--out", default="/root/monitor/rep")
@@ -238,13 +262,21 @@ def main() -> int:
             n_rep = a.samples if temp > 0 else 1
             for s_i in range(n_rep):
                 new = generate(m, ids, a.max_new, device, temp, seed=1000 + s_i,
-                               ban_ngram=(a.ban_ngram if temp <= 1e-6 else 0))
+                               ban_ngram=(a.ban_ngram if temp <= 1e-6 else 0),
+                               top_p=a.top_p, min_p=a.min_p)
                 txt = tk.decode(new) if new else ""
                 arr = np.asarray(new, dtype=np.int64)
                 b = txt.encode("utf-8") or b"\x00"
                 rec = {
                     "cat": cat, "temp": temp, "sample": s_i,
                     "n_tokens": len(new),
+                    #: ⭐ 2026-11-10：两个新字段。
+                    #   `hit_limit` —— 撞到 max_new 上限（= 没自己停）。K2 的官方口径是
+                    #   「被截断的推理算失败，不是算短一点」，我们的老指标把它当正常。
+                    #   `blank` —— 只吐空白/换行（= 退化输出）。25% 那次 rep_span 被两条
+                    #   纯空白样本显著抬高，单列出来才看得见。
+                    "hit_limit": len(new) >= a.max_new,
+                    "blank": not any(ch.isalnum() for ch in txt.replace("\n", "").replace("⏎", "")),
                     "text": txt[:400].replace("\n", " ⏎ "),
                     "distinct1": distinct_n(arr, 1), "distinct2": distinct_n(arr, 2),
                     "distinct3": distinct_n(arr, 3), "distinct4": distinct_n(arr, 4),
@@ -278,6 +310,13 @@ def main() -> int:
         "eos_early_pct": float(np.mean([1 if s["eos_early"] else 0 for s in samples])),
         "cross_sample_overlap": float(np.mean(jac)) if jac else None,
         "mean_tokens": float(np.mean([s["n_tokens"] for s in samples])),
+        #: 2026-11-10 新增：撞上限比例 / 纯空白比例 / 解码口径。
+        #: `hit_limit_pct` 与 rep_span 一起看：rep_span 高 + hit_limit 低 = 文本里绕圈；
+        #: 两个都高 = 根本没学会停。
+        "hit_limit_pct": float(np.mean([1 if s.get("hit_limit") else 0 for s in samples])),
+        "blank_pct": float(np.mean([1 if s.get("blank") else 0 for s in samples])),
+        "decode": {"temp": list(temps), "top_p": a.top_p, "min_p": a.min_p,
+                   "ban_ngram": a.ban_ngram, "max_new": a.max_new, "samples": a.samples},
     }
 
     verdict = {}
@@ -298,6 +337,10 @@ def main() -> int:
     verdict["eos_early_pct"] = ("异常" if summary["eos_early_pct"] > TH["eos_early_bad"]
                                 else ("健康" if summary["eos_early_pct"] < TH["eos_early_ok"]
                                       else "中间"))
+    #: 「撞上限」按 K2-Horizon 的口径当失败看：被截断的输出不能算合格回答。
+    hl = summary["hit_limit_pct"]
+    verdict["hit_limit_pct"] = ("预警" if hl > 0.20
+                                else ("健康" if hl < 0.05 else "中间"))
 
     tag = a.tag or ("step_%08d" % step)
     payload = {"step": step, "progress": step / TOTAL_STEPS, "arch": None,
@@ -332,6 +375,7 @@ def main() -> int:
           % (step, 100 * step / TOTAL_STEPS, len(samples), time.time() - t0))
     for k in ("distinct3", "distinct3_all", "rep_span_pct", "max_repeat_run_median",
               "max_repeat_run_p90", "zlib_ratio", "eos_early_pct",
+              "hit_limit_pct", "blank_pct",
               "cross_sample_overlap", "mean_tokens"):
         v = summary[k]
         print("  %-22s %s   %s" % (k, ("%.4f" % v) if isinstance(v, float) else v,
