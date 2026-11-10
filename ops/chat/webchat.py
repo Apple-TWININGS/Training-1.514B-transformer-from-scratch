@@ -103,9 +103,15 @@ ARCHIVE_ROOTS = [
     #:      C:\my_projects\checkpoints\{m500l,n336,S16_arms}   ← M500L / N336 / S16 系列
     #:      D:\checkpoints\{250M,336-XL}                       ← 250M / XL336M 系列
     #:    F 盘是**老电脑拆下来的硬盘**，不算本机，不参与回落（之前加过，已移除）。
+    #: ⭐ 2026-11-10：老电脑 E 盘那 23 条臂的权重拷回本机，按系列分目录放：
+    #:    xl336/（13 条 sftXL-*）· lesson/（L1..L8）—— 必须**逐个列为根**：
+    #:    `find_archived` 是 `root/文件名` 的直连查找，子目录不列就会一路落到 E 盘那份，
+    #:    于是「拷到本机了却还从老盘读」（首次加载慢 + 老盘一拔就点不了）。
     pathlib.Path(r"C:\my_projects\checkpoints\m500l"),
     pathlib.Path(r"C:\my_projects\checkpoints\n336"),
     pathlib.Path(r"C:\my_projects\checkpoints\S16_arms"),
+    pathlib.Path(r"C:\my_projects\checkpoints\xl336"),
+    pathlib.Path(r"C:\my_projects\checkpoints\lesson"),
     pathlib.Path(r"C:\my_projects\checkpoints"),
     pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\checkpoints\m500l"),
     pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\checkpoints\n336"),
