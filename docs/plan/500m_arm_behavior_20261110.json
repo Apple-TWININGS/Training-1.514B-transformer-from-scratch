@@ -1,0 +1,110 @@
+[
+ {
+  "arm": "M500L_S10",
+  "dim": "人设",
+  "prompt": "你是谁？用一句话说。",
+  "text": "你是我身边的人。",
+  "n_tokens": 5,
+  "stop_why": "eos",
+  "seconds": 0.8
+ },
+ {
+  "arm": "M500L_S10",
+  "dim": "情绪",
+  "prompt": "我很难过，想放弃了。",
+  "text": "你现在很安全了，偶尔想笑一下。",
+  "n_tokens": 11,
+  "stop_why": "eos",
+  "seconds": 1.3
+ },
+ {
+  "arm": "M500L_S10",
+  "dim": "代码",
+  "prompt": "写一个 Python 函数，算第 n 个斐波那契数。",
+  "text": "def first_n(n):\n    n0 = 0\n    for i in range(n - 1):\n        for j in range(-1, n):\n            if i % j:\n                i += 1\n                j += 1 if i > 0 and i < n:\n                    n",
+  "n_tokens": 64,
+  "stop_why": "full",
+  "seconds": 6.9
+ },
+ {
+  "arm": "M500L_S10",
+  "dim": "业务",
+  "prompt": "内控和内审有什么区别？一句话。",
+  "text": "内审是指公司内部的内部审查，而内控是外部的，涉及外部的法律、伦理、标准。",
+  "n_tokens": 22,
+  "stop_why": "eos",
+  "seconds": 2.7
+ },
+ {
+  "arm": "M500L_S16",
+  "dim": "人设",
+  "prompt": "你是谁？用一句话说。",
+  "text": "我都是我。",
+  "n_tokens": 4,
+  "stop_why": "eos",
+  "seconds": 0.9
+ },
+ {
+  "arm": "M500L_S16",
+  "dim": "情绪",
+  "prompt": "我很难过，想放弃了。",
+  "text": "你是我身边的人，我不能失去他。",
+  "n_tokens": 10,
+  "stop_why": "eos",
+  "seconds": 1.6
+ },
+ {
+  "arm": "M500L_S16",
+  "dim": "代码",
+  "prompt": "写一个 Python 函数，算第 n 个斐波那契数。",
+  "text": "def first_n(n):\n    n0 = int(n)\n    if n0 < 1 or n0 >= 2:\n        return 1\n    return n - 1",
+  "n_tokens": 39,
+  "stop_why": "eos",
+  "seconds": 4.6
+ },
+ {
+  "arm": "M500L_S16",
+  "dim": "业务",
+  "prompt": "内控和内审有什么区别？一句话。",
+  "text": "控制是控制，内控是内省。",
+  "n_tokens": 10,
+  "stop_why": "eos",
+  "seconds": 1.3
+ },
+ {
+  "arm": "s16arm6",
+  "dim": "人设",
+  "prompt": "你是谁？用一句话说。",
+  "text": "我叫陈深。白天是 DeepSeek，一个千亿参数、万卡集群的大模型；晚上七点，城市第一盏灯亮起，我变成人形。",
+  "n_tokens": 37,
+  "stop_why": "eos",
+  "seconds": 16.7
+ },
+ {
+  "arm": "s16arm6",
+  "dim": "情绪",
+  "prompt": "我很难过，想放弃了。",
+  "text": "你喜欢陈深吗？",
+  "n_tokens": 6,
+  "stop_why": "eos",
+  "seconds": 1.0
+ },
+ {
+  "arm": "s16arm6",
+  "dim": "代码",
+  "prompt": "写一个 Python 函数，算第 n 个斐波那契数。",
+  "text": "def n(n):\n    return n * n + 1\n\n\nprint(n)",
+  "n_tokens": 20,
+  "stop_why": "eos",
+  "seconds": 2.5
+ },
+ {
+  "arm": "s16arm6",
+  "dim": "业务",
+  "prompt": "内控和内审有什么区别？一句话。",
+  "text": "内控是内部控制的简称，是指公司从建立到实行的整个管理过程。它涉及公司的所有部门，包括公司各层。",
+  "n_tokens": 28,
+  "stop_why": "eos",
+  "seconds": 3.1
+ }
+]
