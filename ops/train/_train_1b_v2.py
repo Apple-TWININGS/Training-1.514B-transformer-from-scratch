@@ -133,13 +133,23 @@ class Sampler:
     def __init__(self, quota: dict[str, float], seed: int = 0) -> None:
         self.rng = random.Random(seed)
         self.buckets = [(b, w) for b, w in quota.items() if w > 0]
+        #: ⭐ 2026-11-10：留一份**原始配额**。`set_stage` 以后永远基于它重算。
+        self.base = list(self.buckets)
         self.total = sum(w for _, w in self.buckets)
         self.cache: dict[str, np.ndarray] = {}
 
     def set_stage(self, scale: dict[str, float]) -> None:
-        """按阶段乘数改各桶权重（缺省 1.0）。"""
-        self.buckets = [(b, w * scale.get(b, 1.0)) for b, w in self.buckets
-                        if w * scale.get(b, 1.0) > 0]
+        """按阶段乘数改各桶权重（缺省 1.0）。**乘数是绝对值，不是相对上一次的**。
+
+        ⚠️ 2026-11-10 修的 bug：原来写的是
+            self.buckets = [(b, w * scale.get(b, 1.0)) for b, w in self.buckets ...]
+        也就是拿**已经缩放过**的权重再乘。后果：base 段把 ind 降到 0.2，
+        到 decay 段再乘作者写的 ind 2.0，实际变成 0.4 —— 下调被悄悄抵消一半，
+        而且日志里打印的乘数（2.0）与实际生效值（0.4）不是一回事，最难查的那种。
+        现在从 `self.base` 重算，日志里的乘数就是真实乘数。
+        """
+        self.buckets = [(b, bw * scale.get(b, 1.0)) for b, bw in self.base
+                        if bw * scale.get(b, 1.0) > 0]
         self.total = sum(w for _, w in self.buckets)
 
     def next_tokens(self, need: int) -> np.ndarray:
