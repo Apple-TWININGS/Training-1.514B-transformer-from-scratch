@@ -31,6 +31,10 @@ except Exception: print(0)' 2>/dev/null || echo 0)
       echo "$out"
       ls -lh "$ARC" | tail -3
     } >> "$LOG"
+    #: 2026-11-11：归档点顺带算一次验证 loss（便宜的过拟合信号）。
+    #: 用逐行 bf16 前向，约 5 秒；结果追加到 /root/monitor/val/val_trend.csv
+    "$PY" /root/repo/ops/eval/val_loss.py --tag "archive_${n_now}" \
+      --ckpt /root/autodl-tmp/ckpt_31b_v2/latest.pt >> /root/_val_loss.log 2>&1 || true
     n_prev=$n_now
   fi
   sleep 300
