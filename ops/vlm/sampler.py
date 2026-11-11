@@ -65,17 +65,30 @@ class MixSampler:
         self.weights = {c: self.share[c] / tot for c in self.data}
         self.cats = list(self.weights)
         self.probs = [self.weights[c] for c in self.cats]
+        floors = self.mix.get("batch_floor", {})
+        self.floors = {k: v for k, v in floors.items() if not k.startswith("_")}
         self.rng = random.Random(20261112)
         self.counts = defaultdict(int)
 
     def batch(self, n):
+        """先按 batch_floor 塞保底样本，其余按配比抽。
+
+        为什么需要保底：文档类切块后单条序列 ×4，为了控制算力把占比压到 8%，
+        结果一个 batch 里常常一条文档都没有 —— 投影层见不到文档特征。
+        """
         out = []
-        for _ in range(n):
+        floors = self.floors.get(self.stage, {})
+        for cat, k in floors.items():
+            if cat in self.data:
+                for _ in range(min(int(k), n)):
+                    out.append((cat, self.rng.choice(self.data[cat])))
+                    self.counts[cat] += 1
+        while len(out) < n:
             c = self.rng.choices(self.cats, weights=self.probs, k=1)[0]
-            rows = self.data[c]
-            out.append((c, self.rng.choice(rows)))
+            out.append((c, self.rng.choice(self.data[c])))
             self.counts[c] += 1
-        return out
+        self.rng.shuffle(out)
+        return out[:n]
 
     def report(self):
         tot = sum(self.counts.values()) or 1
