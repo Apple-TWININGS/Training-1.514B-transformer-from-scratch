@@ -25,7 +25,7 @@ Training-a-transformer-from-scratch\session-log-2026-10-26.json   2.3 MB
 
 ## 二、用户自有项目 → 语料（**零版权风险，最该用的一批**）
 
-### 扫描结果（`D:\my_projects\` 下，只算 md/py/tex/ipynb/bib）
+### 扫描结果（`D:\projects\` 下，只算 md/py/tex/ipynb/bib）
 
 ```
 52,322 KB  1,324 文件  camel                            ← 天体物理（CAMELS 数据分析）
@@ -72,7 +72,7 @@ Training-a-transformer-from-scratch\session-log-2026-10-26.json   2.3 MB
 ### 3.1 四台机器的用法
 
 ```powershell
-cd D:\my_projects\_dsh_gpu
+cd D:\projects\_dsh_gpu
 
 # b1b（训练机，只读语料）
 & C:\Users\wangx37\AppData\Local\Python\bin\python.exe -u ssh_run.py --env gpu.env.b1b '<命令>'
@@ -110,8 +110,8 @@ cd D:\my_projects\_dsh_gpu
 
 **查进度：**
 ```powershell
-Get-Content D:\my_projects\_dsh_gpu\_xfer019.out -Encoding UTF8 -Tail 20
-Get-Content D:\my_projects\_dsh_gpu\_autodel.out -Encoding UTF8 -Tail 20
+Get-Content D:\projects\_dsh_gpu\_xfer019.out -Encoding UTF8 -Tail 20
+Get-Content D:\projects\_dsh_gpu\_autodel.out -Encoding UTF8 -Tail 20
 ```
 
 ### 3.3 corpus-v14 的硬链依赖（**删任何东西前必须看**）

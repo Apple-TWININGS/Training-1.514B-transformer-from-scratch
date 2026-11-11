@@ -396,25 +396,25 @@ python _dsh_gpu/mnbvc_task/list_files.py
 python _dsh_gpu/mnbvc_task/fetch_slices.py --domains book,code,co_ann_report,gov,law,math,news,academic_paper,wiki
 python _dsh_gpu/mnbvc_task/survey.py
 python _dsh_gpu/mnbvc_task/law_math_gap.py
-python -m data.mnbvc build --src D:/my_projects/_dsh_gpu/mnbvc_task/corpus-md --out corpus/md-mix-slice `
+python -m data.mnbvc build --src D:/projects/_dsh_gpu/mnbvc_task/corpus-md --out corpus/md-mix-slice `
     --target-tokens 4e8 --per-domain-chars 8e6 --domains book,code,co_ann_report,gov,news,academic_paper,wiki
 python -m research.retokenize --corpus corpus/md-mix-slice `
     --tokenizer-dir corpus/wiki-330m/tokenized-3b93269852cf/char-pad32000/tokenizer `
     --name char-of-wiki330m --force
 
 # 2) K-12 × 三个域
-python -m data.pipeline sample --local-dir D:/my_projects/_dsh_gpu/notes-code --out corpus/notes-code `
+python -m data.pipeline sample --local-dir D:/projects/_dsh_gpu/notes-code --out corpus/notes-code `
     --tier panel --target-tokens 1e9 --min-chars 1 --val-frac 0.005 --seed 42 --shard-chars 2e8
 python _dsh_gpu/mnbvc_task/retok_all.py     # code 全 8 个分词器；k12 只补 subchar
 python _dsh_gpu/measure_fertility.py --repo . --wiki-corpus corpus/wiki-330m `
     --wiki-tokenized corpus/wiki-330m/tokenized-3b93269852cf `
     --corpus code=corpus/notes-code --corpus k12=corpus/k12-mix `
-    --raw-dir "code_raw=D:/my_projects/_dsh_gpu/notes-code" `
+    --raw-dir "code_raw=D:/projects/_dsh_gpu/notes-code" `
     --wiki-direct-sample-chars 2000000 --no-docwise `
     --out research/results/fertility-k12.json
 python _dsh_gpu/render_fertility.py research/results/fertility-k12.json
 python -m research.k12_mixed_domain --out research/results/k12-mixed-domain.json `
-    --extra-source "code_raw=D:/my_projects/_dsh_gpu/notes-code"
+    --extra-source "code_raw=D:/projects/_dsh_gpu/notes-code"
 python _dsh_gpu/mnbvc_task/analyze_fertility.py
 
 # 3) 预算
@@ -424,7 +424,7 @@ python -m research.scale_budget --out research/results/scale-budget.json
 python -m pytest tests/test_comment_policy.py tests/test_gitignore_tracks_results.py `
     tests/test_summary_tables.py tests/test_mnbvc.py tests/test_retokenize.py `
     tests/test_local_dir_corpus.py tests/test_budget.py -q `
-    --basetemp "D:/my_projects/_dsh_gpu/pytest_basetemp"
+    --basetemp "D:/projects/_dsh_gpu/pytest_basetemp"
 ```
 
 ### 4.3 失败与限定（不粉饰）

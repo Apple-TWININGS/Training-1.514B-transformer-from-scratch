@@ -74,13 +74,13 @@
    "train-00009.txt",
    "train-00010.txt"
   ],
-  "raw_dir": "D:\\my_projects\\Training-a-transformer-from-scratch\\corpus\\wiki-330m\\raw"
+  "raw_dir": "D:\\projects\\Training-a-transformer-from-scratch\\corpus\\wiki-330m\\raw"
  },
  "tokenizer": {
   "family": "char",
   "name": "char-pad32000",
   "vocab_size": 23316,
-  "path": "D:\\my_projects\\Training-a-transformer-from-scratch\\corpus\\wiki-330m\\tokenized-3b93269852cf\\char-pad32000\\tokenizer"
+  "path": "D:\\projects\\Training-a-transformer-from-scratch\\corpus\\wiki-330m\\tokenized-3b93269852cf\\char-pad32000\\tokenizer"
  },
  "per_item": [
   {

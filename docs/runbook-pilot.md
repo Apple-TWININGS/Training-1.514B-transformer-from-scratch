@@ -276,7 +276,7 @@ for k,e in sorted((m['tokenized']).items()):
 后果是**代码语料静默变形**，而任何断言都看不出来 —— 字节守恒成立、分词正常、
 BPB 照样算得出来。
 
-**实测影响面**（`python D:\my_projects\_dsh_gpu\measure_normalize_delta.py`，
+**实测影响面**（`python D:\projects\_dsh_gpu\measure_normalize_delta.py`，
 同一批文本分别过旧口径与新口径，逐字节比较）：
 
 | 语料 | 被改动的文档 | 有行首缩进的行 | 字节 老 → 新 | Δ |
@@ -338,12 +338,12 @@ python -m data.pipeline sample --local-dir "$W/notes-code" --out corpus/notes-co
 （B/token），不是分词器的绝对属性。所以同一批分词器必须在几份不同文本上量。
 
 ```bash
-python D:\my_projects\_dsh_gpu\measure_fertility.py --repo . \
+python D:\projects\_dsh_gpu\measure_fertility.py --repo . \
     --wiki-corpus corpus/wiki-330m \
     --wiki-tokenized corpus/wiki-330m/tokenized-3b93269852cf \
     --corpus notes-bili=corpus/notes-bili --corpus notes-code=corpus/notes-code \
     --out /root/autodl-tmp/notes-task/fertility.json
-python D:\my_projects\_dsh_gpu\render_fertility.py /root/autodl-tmp/notes-task/fertility.json
+python D:\projects\_dsh_gpu\render_fertility.py /root/autodl-tmp/notes-task/fertility.json
 ```
 
 产物（B/token，越大 = 粒度越粗；数字**全部来自生成器**，`fertility.json` 是唯一来源）：

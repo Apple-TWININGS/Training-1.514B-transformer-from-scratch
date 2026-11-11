@@ -3,7 +3,7 @@
   "topic": "本机对话页推理提速：KV cache 透传 + LRU 多槽缓存 + 后台预热",
   "root_causes": [
     "页面适配器 _Flat500 把 past 丢掉（return self._m(x), None）⇒ 每步重算整段，O(T²)",
-    "桌面快捷方式指向归档副本 D:\\my_projects\\_dsh_gpu\\webchat.py（3364 行 / 10-28 11:04），仓库内 ops/chat/webchat.py 的所有修复从未生效",
+    "桌面快捷方式指向归档副本 D:\\projects\\_dsh_gpu\\webchat.py（3364 行 / 10-28 11:04），仓库内 ops/chat/webchat.py 的所有修复从未生效",
     "单槽 _CACHE：每换一次臂都要冷载 1.9 GB 权重（12–16 s）",
     "torch 线程数默认一半核心（8），实测 12 线程最快"
   ],

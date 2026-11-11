@@ -205,7 +205,7 @@
    "baseline": "待补",
    "noise_floor": "待补",
    "churn_or_uncertainty": "待补",
-   "provenance": "产物存在：D:\\my_projects\\Training-a-transformer-from-scratch\\research\\results\\persona-probe.json",
+   "provenance": "产物存在：D:\\projects\\Training-a-transformer-from-scratch\\research\\results\\persona-probe.json",
    "source": "research/results/ 下无 persona-*.json",
    "status": "ok"
   },

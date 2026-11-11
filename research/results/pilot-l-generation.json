@@ -10,12 +10,12 @@
   "python": "3.14.4",
   "checkpoints_note": "L 档每变体只存了 seed 0 的 .pt，生成侧 n=1 权重/变体",
   "checkpoints": {
-   "bpe-16000": "D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\runs\\e33258cc74f3f35b.pt",
-   "bpe-32000": "D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\runs\\93c467d35abd0887.pt",
-   "bpe-4000": "D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\runs\\dd6fa136ec2cca25.pt",
-   "bpe-8000": "D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\runs\\08bc20a44e11af86.pt",
-   "byte": "D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\runs\\1bd80d0fcddfc8ba.pt",
-   "char": "D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\runs\\e1e04d0216beee28.pt"
+   "bpe-16000": "D:\\projects\\Training-a-transformer-from-scratch\\checkpoints\\runs\\e33258cc74f3f35b.pt",
+   "bpe-32000": "D:\\projects\\Training-a-transformer-from-scratch\\checkpoints\\runs\\93c467d35abd0887.pt",
+   "bpe-4000": "D:\\projects\\Training-a-transformer-from-scratch\\checkpoints\\runs\\dd6fa136ec2cca25.pt",
+   "bpe-8000": "D:\\projects\\Training-a-transformer-from-scratch\\checkpoints\\runs\\08bc20a44e11af86.pt",
+   "byte": "D:\\projects\\Training-a-transformer-from-scratch\\checkpoints\\runs\\1bd80d0fcddfc8ba.pt",
+   "char": "D:\\projects\\Training-a-transformer-from-scratch\\checkpoints\\runs\\e1e04d0216beee28.pt"
   }
  },
  "protocol": {
@@ -41,7 +41,7 @@
   ],
   "prompt_chars": 96,
   "per_group": 20,
-  "corpus": "D:\\my_projects\\Training-a-transformer-from-scratch\\corpus\\wiki-330m"
+  "corpus": "D:\\projects\\Training-a-transformer-from-scratch\\corpus\\wiki-330m"
  },
  "n_samples": {
   "val": 576,
