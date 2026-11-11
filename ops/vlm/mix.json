@@ -1,0 +1,37 @@
+{
+  "_comment": "视觉数据类型配比（2026-11-12 定稿）。改这里就能改配比，训练脚本只读这个文件。",
+  "stage1_alignment": {
+    "_comment": "阶段①只训投影层；合计 1.0。文档/图表只留少量，避免挤占自然图。",
+    "nature": 0.30,
+    "object": 0.25,
+    "building": 0.15,
+    "people": 0.15,
+    "document": 0.08,
+    "chart": 0.02,
+    "ui": 0.05
+  },
+  "stage2_instruct": {
+    "_comment": "阶段②投影+LoRA；文档/单据设 0.20 下限（业务要用）。",
+    "object_qa": 0.25,
+    "scene_qa": 0.20,
+    "landmark_qa": 0.12,
+    "document_qa": 0.23,
+    "chart_qa": 0.08,
+    "ocr_qa": 0.07,
+    "ui_qa": 0.05
+  },
+  "floors": {
+    "_comment": "训练前会校验：低于下限直接报错，防止手滑把业务能力配没。",
+    "stage1_alignment.document": 0.05,
+    "stage2_instruct.document_qa": 0.20
+  },
+  "sources": {
+    "nature": ["places365:nature", "allava_laion"],
+    "object": ["coco2017", "openimages_subset"],
+    "building": ["landmarks_subset", "places365:building"],
+    "people": ["allava_laion"],
+    "document": ["pdf_pages", "websight"],
+    "chart": ["synthetic_chart"],
+    "ui": ["websight"]
+  }
+}
