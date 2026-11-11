@@ -264,7 +264,7 @@ class GPT500(nn.Module):
         elif isinstance(m, nn.Embedding):
             nn.init.normal_(m.weight, mean=0.0, std=0.02)
 
-    def forward(self, idx, past=None, use_cache: bool = False):
+    def forward(self, idx, past=None, use_cache: bool = False, inputs_embeds=None):
         """前向。默认行为与改动前**完全一致**（只吃 `idx`，返回 logits）。
 
         `past` / `use_cache` 是给**增量解码**用的（2026-10-29 加）：
@@ -277,13 +277,20 @@ class GPT500(nn.Module):
         加上之后每步只算一个新 token（`O(T)`），CPU 上差距随长度线性拉大。
         训练 / 评估路径不受影响：不传参数就走回下面那条老分支。
         """
-        B, T = idx.shape
+        #: 视觉接口（2026-11-11）：`inputs_embeds` 不为 None 时直接用它当输入序列
+        #: （图像 patch 投影后的向量拼在前面），`idx` 只用于占位。默认 None，老路径不变。
+        if inputs_embeds is not None:
+            x_in = inputs_embeds
+            B, T = x_in.shape[0], x_in.shape[1]
+        else:
+            x_in = None
+            B, T = idx.shape
         if T > self.max_seq:
             raise ValueError(f"序列 {T} 超过 max_seq {self.max_seq}")
         start_pos = int(past[0][0].size(-2)) if past is not None else 0
         if start_pos + T > self.max_seq:
             raise ValueError(f"序列 {start_pos + T} 超过 max_seq {self.max_seq}")
-        x = self.tok_emb(idx)
+        x = self.tok_emb(idx) if x_in is None else x_in
         if self.modern:
             cos, sin = self.rope_cos, self.rope_sin
         else:
