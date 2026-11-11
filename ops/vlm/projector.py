@@ -23,7 +23,7 @@ class VisionProjector(nn.Module):
     """2 层 MLP：patch 向量 → 语言模型 embedding 空间。"""
 
     def __init__(self, in_dim: int = 1152, hidden: int = 4096, out_dim: int = 2304,
-                 depth: int = 2, dropout: float = 0.0):
+                 depth: int = 2, dropout: float = 0.0, emb_std: float = 0.046):
         super().__init__()
         assert depth >= 1
         layers = []
@@ -35,6 +35,11 @@ class VisionProjector(nn.Module):
             d = hidden
         layers.append(nn.Linear(d, out_dim))
         self.net = nn.Sequential(*layers)
+        #: ⚠️ 关键：把投影输出归一化到「词嵌入的尺度」。
+        #: 2026-11-12 实测：不做这一步时投影行范数 ~4039，而词嵌入只有 2.2，
+        #: 差 1800 倍 —— 模型把图像当噪声，输出退化成 "::::" 或重复字。
+        self.norm = nn.LayerNorm(out_dim)
+        self.scale = nn.Parameter(torch.tensor(float(emb_std)))
         self._init()
 
     def _init(self):
@@ -44,8 +49,8 @@ class VisionProjector(nn.Module):
                 nn.init.zeros_(m.bias)
 
     def forward(self, patches: torch.Tensor) -> torch.Tensor:
-        """[B, N, in_dim] → [B, N, out_dim]"""
-        return self.net(patches)
+        """[B, N, in_dim] → [B, N, out_dim]（已归一化到词嵌入尺度）"""
+        return self.norm(self.net(patches)) * self.scale
 
 
 class LoRALinear(nn.Module):
