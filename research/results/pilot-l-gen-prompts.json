@@ -1,5 +1,5 @@
 {
- "corpus": "D:\\my_projects\\Training-a-transformer-from-scratch\\corpus\\wiki-330m",
+ "corpus": "D:\\projects\\Training-a-transformer-from-scratch\\corpus\\wiki-330m",
  "groups": [
   "rare_bound",
   "common_bound",

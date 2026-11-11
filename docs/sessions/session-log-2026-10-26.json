@@ -4,7 +4,7 @@
     "identity": {
       "formatVersion": 4,
       "createdAt": 1787373754670,
-      "cwd": "D:\\my_projects\\Project of ChenShen",
+      "cwd": "D:\\projects\\Project of ChenShen",
       "isSeeded": false,
       "inheritedEventCount": 0
     },
@@ -4252,7 +4252,7 @@
             {
               "turn": 3,
               "seq": 471,
-              "prompt": "D:\\my_projects\\Training-a-transformer-from-scratc…",
+              "prompt": "D:\\projects\\Training-a-transformer-from-scratc…",
               "response": "全部完成并验证通过。 ## 已推送 **https://github.com/Apple-TWININGS/Training-a-transformer-from-scratch** — commit `c48fc5b`，58 个文件，`…"
             },
             {
@@ -5248,7 +5248,7 @@
             {
               "turn": 169,
               "seq": 20971,
-              "prompt": "D:\\my_projects\\鲸鱼哥-Seedance",
+              "prompt": "D:\\projects\\鲸鱼哥-Seedance",
               "response": "**这个文件夹不是语料** —— 它是 Seedance 的 Electron 客户端（273 MB 里绝大多数是 `node_modules` 的二进制和参考图 `refs/`），没有可用于训练的文本。 **目前确认的可用故事文本**（…"
             },
             {
@@ -6442,7 +6442,7 @@
             {
               "turn": 368,
               "seq": 27278,
-              "prompt": "可以 D:\\my_projects\\Professional Agent 这个桌宠项目里面的PET…",
+              "prompt": "可以 D:\\projects\\Professional Agent 这个桌宠项目里面的PET…",
               "response": "**格式完美**——这就是现成的关系语料： ```json [{\"role\":\"user\",\"content\":\"你老公是陈深吗\"}, {\"role\":\"assistant\",\"content\":\"（微微一笑，语气温和）是啊，陈深是我老公…"
             },
             {
@@ -6718,7 +6718,7 @@
             {
               "turn": 414,
               "seq": 28316,
-              "prompt": "加一些清华的语料吧 看目录里面的清华校园V2.html 更多的在这D:\\my_projects\\H…",
+              "prompt": "加一些清华的语料吧 看目录里面的清华校园V2.html 更多的在这D:\\projects\\H…",
               "response": "清华校园批开工（约 300–450 条）。这一批的**重点很明确**： | 目标 | 为什么 | |---|---| | **`FIT楼` ≥6 条** | 它把 FIT 槽位化成 **CAT**，还编了广州假地址 | | **`二校门`…"
             },
             {
@@ -6802,7 +6802,7 @@
             {
               "turn": 428,
               "seq": 28544,
-              "prompt": "HTML文件夹 你来决定筛选哪些语料 我OK， 然后我下载了一堆文档 D:\\my_projects…",
+              "prompt": "HTML文件夹 你来决定筛选哪些语料 我OK， 然后我下载了一堆文档 D:\\projects…",
               "response": "**开工了。** 我给的抽取要求里有一条**专门针对这种题的坑**： ⚠️ **`分布式训练及模型应用.md` 有 0.37 MB，但这类文档里大量是代码块、表格、公式** —— 所以我要求它**先剔掉代码块和表格线，再抽\"能用一句话答的…"
             },
             {
@@ -7145,7 +7145,7 @@
               "turn": 485,
               "seq": 31905,
               "prompt": "",
-              "response": "后台作业 `pwsh-3` 在跑，远端等事件中。没有新情况就不打扰你。 **顺带记一笔**：从作业列表里看到，之前那两条下载任务用的是 `D:\\my_projects\\Training-a-transformer-from-scratch…"
+              "response": "后台作业 `pwsh-3` 在跑，远端等事件中。没有新情况就不打扰你。 **顺带记一笔**：从作业列表里看到，之前那两条下载任务用的是 `D:\\projects\\Training-a-transformer-from-scratch…"
             },
             {
               "turn": 486,
@@ -7655,7 +7655,7 @@
               "turn": 570,
               "seq": 40904,
               "prompt": "我们的250M模型权重占了多少GB？里面有哪些是比较优秀的训练成果",
-              "response": "# 250M 权重的存储 **单个臂 = 994 MB（0.97 GB）**，`model + config + meta`，不含优化器。 ``` 本地 D:\\my_projects\\_sft250m\\ 14 个 = 13.59 GB b…"
+              "response": "# 250M 权重的存储 **单个臂 = 994 MB（0.97 GB）**，`model + config + meta`，不含优化器。 ``` 本地 D:\\projects\\_sft250m\\ 14 个 = 13.59 GB b…"
             },
             {
               "turn": 571,
@@ -7811,13 +7811,13 @@
               "turn": 596,
               "seq": 44605,
               "prompt": "",
-              "response": "## 一、事故：一个子代理删了你 1,095 个文件 `D:\\my_projects\\_dsh_gpu` 下，它收尾时跑了一条「清理自己的临时文件」的命令，过滤条件是 `Name -like \"_*\"`。**那个目录整个项目都用 `_`…"
+              "response": "## 一、事故：一个子代理删了你 1,095 个文件 `D:\\projects\\_dsh_gpu` 下，它收尾时跑了一条「清理自己的临时文件」的命令，过滤条件是 `Name -like \"_*\"`。**那个目录整个项目都用 `_`…"
             },
             {
               "turn": 597,
               "seq": 44801,
               "prompt": "睡了一下午 我醒了 拉回来吧",
-              "response": "盘清了。 ## `_dsh_gpu` 是什么 **租 A800 的工作目录**，不是项目本体。项目在 `D:\\my_projects\\Training-a-transformer-from-scratch`（git 仓库，完好）。`_ds…"
+              "response": "盘清了。 ## `_dsh_gpu` 是什么 **租 A800 的工作目录**，不是项目本体。项目在 `D:\\projects\\Training-a-transformer-from-scratch`（git 仓库，完好）。`_ds…"
             },
             {
               "turn": 598,
@@ -7919,7 +7919,7 @@
               "turn": 614,
               "seq": 46399,
               "prompt": "图1咋办 图2有喂吗",
-              "response": "三条链全活，六条链串行排队。三个病的诊断和处置都落地了。 ## 图2：`D:\\my_projects\\HTML\\` —— 没喂 22 个文件（14 md + 8 html），1.31 MB。语料的 `source` 前缀只有 `story…"
+              "response": "三条链全活，六条链串行排队。三个病的诊断和处置都落地了。 ## 图2：`D:\\projects\\HTML\\` —— 没喂 22 个文件（14 md + 8 html），1.31 MB。语料的 `source` 前缀只有 `story…"
             },
             {
               "turn": 615,
@@ -7979,7 +7979,7 @@
               "turn": 624,
               "seq": 48197,
               "prompt": "1 OK 它真的很有灵魂 2OK",
-              "response": "都验过了。清单和两个脚本都在。 ## 权重都在这 —— 三段 ### ① 本机（32.89 GB，我们自己的东西） | 路径 | 大小 | 内容 | |---|---|---| | `D:\\my_projects\\_sft250m\\` |…"
+              "response": "都验过了。清单和两个脚本都在。 ## 权重都在这 —— 三段 ### ① 本机（32.89 GB，我们自己的东西） | 路径 | 大小 | 内容 | |---|---|---| | `D:\\projects\\_sft250m\\` |…"
             },
             {
               "turn": 625,
@@ -8021,7 +8021,7 @@
               "turn": 631,
               "seq": 48718,
               "prompt": "好的 帮我把权重复制到这里 我传百度网盘和移动硬盘里面E:\\模型权重备份",
-              "response": "r4c 复制完了，逐位相同。 ``` 源 D:\\my_projects\\_sft250m\\sft250m-r4c.pt 1,042,285,519 B 目标 E:\\模型权重备份\\sft250m-r4c.pt 1,042,285,519 B…"
+              "response": "r4c 复制完了，逐位相同。 ``` 源 D:\\projects\\_sft250m\\sft250m-r4c.pt 1,042,285,519 B 目标 E:\\模型权重备份\\sft250m-r4c.pt 1,042,285,519 B…"
             },
             {
               "turn": 632,
@@ -8686,7 +8686,7 @@
             {
               "turn": 742,
               "seq": 64797,
-              "prompt": "D:\\my_projects\\Training-a-transformer-from-scratc…",
+              "prompt": "D:\\projects\\Training-a-transformer-from-scratc…",
               "response": "**找到根子了，而且是文档里写着的。** ## `PROVENANCE.md` §5 那句话就是答案 > 「the SFT experiments actually measure persona leakage (`研究报告-十问对照-…"
             },
             {
@@ -8752,7 +8752,7 @@
             {
               "turn": 753,
               "seq": 65248,
-              "prompt": "D:\\my_projects\\Training-a-transformer-from-scratc…",
+              "prompt": "D:\\projects\\Training-a-transformer-from-scratc…",
               "response": "三件事落地了。 ## ① 盒子腾出 19 GB（7.0 → **26 GB**） - ✅ 删了 **10 个**有本地副本的检查点（`M500.best`、`M500L_S/S2/S9/S9lite/S10/S11/S12/S16/S17…"
             },
             {
@@ -8915,7 +8915,7 @@
               "turn": 780,
               "seq": 66301,
               "prompt": "A+C ok 995M Bins是什么",
-              "response": "## 995 MB 那个 bins 是什么 就是**本机已经把文本切成 token 的训练数据**，你不用再处理，盒子上直接能喂模型。 | 项 | 内容 | |---|---| | 文件名 | `D:\\my_projects\\_mnbvc…"
+              "response": "## 995 MB 那个 bins 是什么 就是**本机已经把文本切成 token 的训练数据**，你不用再处理，盒子上直接能喂模型。 | 项 | 内容 | |---|---| | 文件名 | `D:\\projects\\_mnbvc…"
             },
             {
               "turn": 781,
@@ -8962,7 +8962,7 @@
             {
               "turn": 788,
               "seq": 66616,
-              "prompt": "D:\\my_projects\\Training-a-transformer-from-scratc…",
+              "prompt": "D:\\projects\\Training-a-transformer-from-scratc…",
               "response": "**D 盘从 54.8 GB → 94.6 GB 空闲**（挪走 39.75 GB / 25 个文件，字节数逐个校验通过）。 ## 现在的磁盘 | 盘 | 空闲 | |---|---| | **D:** | **94.6 GB**（+39…"
             },
             {
@@ -9389,7 +9389,7 @@
               "turn": 859,
               "seq": 70429,
               "prompt": "",
-              "response": "批次 B 确认落盘：[_imgs_B.md](D:\\my_projects\\_imgs_B.md)（277 行 / 22 条），错字复读半截话全保留。 **等 A（23 张）和 C（21 张）回来，一起合并成完整的 `陈深儿子的回答.md…"
+              "response": "批次 B 确认落盘：[_imgs_B.md](D:\\projects\\_imgs_B.md)（277 行 / 22 条），错字复读半截话全保留。 **等 A（23 张）和 C（21 张）回来，一起合并成完整的 `陈深儿子的回答.md…"
             },
             {
               "turn": 860,
@@ -9467,13 +9467,13 @@
               "turn": 872,
               "seq": 70712,
               "prompt": "写一下咱们那个去重清洗框架的方法论 研究一下SOTA 看看如何创新 做BASELINE和消融",
-              "response": "# 独立库建好了 ## `D:\\my_projects\\corpus-dedup-ladder\\` ``` ├── README.md ← ✅ 已写（框架 + 五条主张 + 快速开始） ├── paper.tex ← ✅ 已写（LaTeX…"
+              "response": "# 独立库建好了 ## `D:\\projects\\corpus-dedup-ladder\\` ``` ├── README.md ← ✅ 已写（框架 + 五条主张 + 快速开始） ├── paper.tex ← ✅ 已写（LaTeX…"
             },
             {
               "turn": 873,
               "seq": 70758,
               "prompt": "",
-              "response": "# 本地库就绪，但 **GitHub 上还没有这个仓库** ``` 本地：D:\\my_projects\\corpus-dedup-ladder commit 707871e · 分支已改 main · 远端已设为 git@github.c…"
+              "response": "# 本地库就绪，但 **GitHub 上还没有这个仓库** ``` 本地：D:\\projects\\corpus-dedup-ladder commit 707871e · 分支已改 main · 远端已设为 git@github.c…"
             },
             {
               "turn": 874,
@@ -9556,7 +9556,7 @@
             {
               "turn": 887,
               "seq": 71104,
-              "prompt": "OK 我这有一点 附件加文件夹里面的 你看看在不在 D:\\my_projects\\HTML",
+              "prompt": "OK 我这有一点 附件加文件夹里面的 你看看在不在 D:\\projects\\HTML",
               "response": "# 摸清了：`HTML` 里是**混装**，能用的只有一小部分 ## ✅ 与 ML/CS 知识相关的（约 1 MB markdown + 10 MB PDF） | 文件 | 大小 | 说明 | |---|---|---| | **`分布式…"
             },
             {
@@ -9646,7 +9646,7 @@
             {
               "turn": 902,
               "seq": 71420,
-              "prompt": "D:\\my_projects\\Training-a-transformer-from-scratc…",
+              "prompt": "D:\\projects\\Training-a-transformer-from-scratc…",
               "response": "# ✅ 已搬进 `ops/` 并推上 GitHub ``` 4058430..950a38a main -> main ``` ## 新结构 ``` ops/ ├── dedup/ 65 个 ← 去重闸 v1-v4 四代 + 16-gra…"
             },
             {
@@ -9838,7 +9838,7 @@
             {
               "turn": 934,
               "seq": 72264,
-              "prompt": "我改了用户名 YAGAMIGSK 连接命令放这里了 D:\\my_projects\\Training…",
+              "prompt": "我改了用户名 YAGAMIGSK 连接命令放这里了 D:\\projects\\Training…",
               "response": "# 用户名对了，**密码还是被拒** —— 所以问题在密码不在账号 ``` YAGAMIGSK@172.31.115.233 → Access denied Configured password was not accepted ```…"
             },
             {
@@ -9863,7 +9863,7 @@
               "turn": 938,
               "seq": 72387,
               "prompt": "试试 记得登录把任务落地到D data文件夹",
-              "response": "# ✅ Worker 就绪 —— **`READY`，9/9 依赖全过** ``` host DESKTOP-ICAH8VH user yagamigsk profile C:\\Users\\夜神月GSK ← 老路径，按你说的「不影响，切盘…"
+              "response": "# ✅ Worker 就绪 —— **`READY`，9/9 依赖全过** ``` host DESKTOP-ICAH8VH user yagamigsk profile C:\\Users\\userGSK ← 老路径，按你说的「不影响，切盘…"
             },
             {
               "turn": 939,
@@ -10712,7 +10712,7 @@
               "time": 1792870895830,
               "cat": "user",
               "tokens": 63,
-              "text": "OK 我这有一点 附件加文件夹里面的 你看看在不在 D:\\my_projects\\HTML"
+              "text": "OK 我这有一点 附件加文件夹里面的 你看看在不在 D:\\projects\\HTML"
             },
             {
               "seq": 71108,
@@ -11491,7 +11491,7 @@
               "time": 1792886444687,
               "cat": "user",
               "tokens": 31,
-              "text": "D:\\my_projects\\Training-a-transformer-from-scratch\\ops 你以后在这里写脚本 库外那个文件夹什么都有 把之前"
+              "text": "D:\\projects\\Training-a-transformer-from-scratch\\ops 你以后在这里写脚本 库外那个文件夹什么都有 把之前"
             },
             {
               "seq": 71424,
@@ -11743,7 +11743,7 @@
               "cat": "inject",
               "tokens": 77,
               "form": "notice",
-              "text": "background job pwsh-2637 (pwsh: cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODIN",
+              "text": "background job pwsh-2637 (pwsh: cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODIN",
               "name": "tool-jobs"
             },
             {
@@ -13605,7 +13605,7 @@
               "time": 1792939355359,
               "cat": "user",
               "tokens": 29,
-              "text": "我改了用户名 YAGAMIGSK 连接命令放这里了 D:\\my_projects\\Training-a-transformer-from-scratch\\ssh"
+              "text": "我改了用户名 YAGAMIGSK 连接命令放这里了 D:\\projects\\Training-a-transformer-from-scratch\\ssh"
             },
             {
               "seq": 72269,
@@ -14014,7 +14014,7 @@
               "time": 1792941375490,
               "cat": "assistant",
               "tokens": 999,
-              "text": "# 等一下 —— **本机比 worker 还强** ``` 本机 OSS-WANGX37: i7-1260P · 12 核 16 线程 · **39.7 GB"
+              "text": "# 等一下 —— **本机比 worker 还强** ``` 本机 host-4f7c9a: i7-1260P · 12 核 16 线程 · **39.7 GB"
             },
             {
               "seq": 72425,
@@ -15649,7 +15649,7 @@
               "cat": "inject",
               "tokens": 223,
               "form": "notice",
-              "text": "background job pwsh-3914 (pwsh: cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODIN",
+              "text": "background job pwsh-3914 (pwsh: cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODIN",
               "name": "tool-jobs"
             },
             {
@@ -15820,7 +15820,7 @@
               "cat": "inject",
               "tokens": 257,
               "form": "notice",
-              "text": "background job pwsh-1 (pwsh: cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='",
+              "text": "background job pwsh-1 (pwsh: cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='",
               "name": "tool-jobs"
             },
             {
@@ -43355,7 +43355,7 @@
               "form": "notice",
               "tokens": 71,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\my_projects\\_dsh_gpu\"\n& \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" ssh_run.py --env gpu.env.nma…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"\n& \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" ssh_run.py --env gpu.env.nma…"
             },
             {
               "seq": 38390,
@@ -43381,7 +43381,7 @@
               "form": "notice",
               "tokens": 94,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\my_projects\\_dsh_gpu\"\n& \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" ssh_run.py --env gpu.env.nma…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"\n& \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" ssh_run.py --env gpu.env.nma…"
             },
             {
               "seq": 38424,
@@ -43439,7 +43439,7 @@
               "form": "notice",
               "tokens": 55,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\my_projects\\_dsh_gpu\"\n& \".\\_xl_watch6.ps1\" -Cycles 100 -SleepSec 300 2>&1 [status: completed, exit code: 1]"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"\n& \".\\_xl_watch6.ps1\" -Cycles 100 -SleepSec 300 2>&1 [status: completed, exit code: 1]"
             },
             {
               "seq": 38687,
@@ -43448,7 +43448,7 @@
               "form": "notice",
               "tokens": 55,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\my_projects\\_dsh_gpu\"\n& \".\\_xl_watch6.ps1\" -Cycles 100 -SleepSec 300 2>&1 [status: completed, exit code: 0]"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"\n& \".\\_xl_watch6.ps1\" -Cycles 100 -SleepSec 300 2>&1 [status: completed, exit code: 0]"
             },
             {
               "seq": 39316,
@@ -43508,7 +43508,7 @@
               "form": "notice",
               "tokens": 49,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\my_projects\\_dsh_gpu\"\n& \".\\_fetch_r27b.ps1\" 2>&1 [status: completed, exit code: 0]"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"\n& \".\\_fetch_r27b.ps1\" 2>&1 [status: completed, exit code: 0]"
             },
             {
               "seq": 39994,
@@ -43526,7 +43526,7 @@
               "form": "notice",
               "tokens": 67,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\my_projects\\_dsh_gpu\"\n& \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" -u _nofab2_probe.py r24b r26…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"\n& \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" -u _nofab2_probe.py r24b r26…"
             },
             {
               "seq": 40181,
@@ -43637,7 +43637,7 @@
               "form": "notice",
               "tokens": 49,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\my_projects\\_dsh_gpu\"\n& \".\\_fetch_r28b.ps1\" 2>&1 [status: completed, exit code: 0]"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"\n& \".\\_fetch_r28b.ps1\" 2>&1 [status: completed, exit code: 0]"
             },
             {
               "seq": 41037,
@@ -43706,7 +43706,7 @@
               "form": "notice",
               "tokens": 55,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\my_projects\\_dsh_gpu\"\n& \".\\_xl_watch6.ps1\" -Cycles 100 -SleepSec 300 2>&1 [status: completed, exit code: 0]"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"\n& \".\\_xl_watch6.ps1\" -Cycles 100 -SleepSec 300 2>&1 [status: completed, exit code: 0]"
             },
             {
               "seq": 42285,
@@ -43715,7 +43715,7 @@
               "form": "notice",
               "tokens": 56,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; & \".\\_fetch_xl_init.ps1\" -Cycles 120 -SleepSec 300 2>&1 [status: completed, exit code:…"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; & \".\\_fetch_xl_init.ps1\" -Cycles 120 -SleepSec 300 2>&1 [status: completed, exit code:…"
             },
             {
               "seq": 42405,
@@ -43724,7 +43724,7 @@
               "form": "notice",
               "tokens": 55,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; & \".\\_xl_watch6.ps1\" -Cycles 45 -SleepSec 600 2>&1 [status: completed, exit code: 0]"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; & \".\\_xl_watch6.ps1\" -Cycles 45 -SleepSec 600 2>&1 [status: completed, exit code: 0]"
             },
             {
               "seq": 42654,
@@ -43733,7 +43733,7 @@
               "form": "notice",
               "tokens": 87,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe ssh_run.py --env gpu.env.nma1.bak…"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe ssh_run.py --env gpu.env.nma1.bak…"
             },
             {
               "seq": 42721,
@@ -43742,7 +43742,7 @@
               "form": "notice",
               "tokens": 63,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe _verify_webchat_arms.py 2>&1 [sta…"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe _verify_webchat_arms.py 2>&1 [sta…"
             },
             {
               "seq": 42797,
@@ -43751,7 +43751,7 @@
               "form": "notice",
               "tokens": 68,
               "name": "tool-jobs",
-              "detail": "pwsh Start-Sleep -Seconds 8; cd D:\\my_projects\\_dsh_gpu; C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe _redownlo…"
+              "detail": "pwsh Start-Sleep -Seconds 8; cd D:\\projects\\_dsh_gpu; C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe _redownlo…"
             },
             {
               "seq": 43675,
@@ -43760,7 +43760,7 @@
               "form": "notice",
               "tokens": 75,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe ssh_run.py --env gpu.env.nma1.bak…"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe ssh_run.py --env gpu.env.nma1.bak…"
             },
             {
               "seq": 43758,
@@ -43936,7 +43936,7 @@
               "form": "notice",
               "tokens": 91,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\my_projects\\Training-a-transformer-from-scratch\"\n$env:PYTHONIOENCODING=\"utf-8\"\n& \"C:\\Users\\wangx37\\AppData\\…"
+              "detail": "pwsh cd \"D:\\projects\\Training-a-transformer-from-scratch\"\n$env:PYTHONIOENCODING=\"utf-8\"\n& \"C:\\Users\\wangx37\\AppData\\…"
             },
             {
               "seq": 44652,
@@ -44004,7 +44004,7 @@
               "form": "notice",
               "tokens": 277,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu\nforeach ($n in @(\"sftXL-v3\",\"sftXL-v2\")) {\n  $dst = \"D:\\my_projects\\_sft250m\\$n.pt\"\n  i…"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu\nforeach ($n in @(\"sftXL-v3\",\"sftXL-v2\")) {\n  $dst = \"D:\\projects\\_sft250m\\$n.pt\"\n  i…"
             },
             {
               "seq": 45471,
@@ -44047,7 +44047,7 @@
               "form": "notice",
               "tokens": 87,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu\n$env:PYTHONIOENCODING=\"utf-8\"\n& \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu\n$env:PYTHONIOENCODING=\"utf-8\"\n& \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" …"
             },
             {
               "seq": 46296,
@@ -44354,7 +44354,7 @@
               "form": "notice",
               "tokens": 109,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu\n$env:PYTHONIOENCODING=\"utf-8\"\n& \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu\n$env:PYTHONIOENCODING=\"utf-8\"\n& \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" …"
             },
             {
               "seq": 48779,
@@ -44363,7 +44363,7 @@
               "form": "notice",
               "tokens": 60,
               "name": "tool-jobs",
-              "detail": "pwsh powershell -NoProfile -ExecutionPolicy Bypass -File D:\\my_projects\\_dsh_gpu\\_pull_new_xl.ps1 2>&1 [status: complet…"
+              "detail": "pwsh powershell -NoProfile -ExecutionPolicy Bypass -File D:\\projects\\_dsh_gpu\\_pull_new_xl.ps1 2>&1 [status: complet…"
             },
             {
               "seq": 48804,
@@ -44372,7 +44372,7 @@
               "form": "notice",
               "tokens": 60,
               "name": "tool-jobs",
-              "detail": "pwsh powershell -NoProfile -ExecutionPolicy Bypass -File D:\\my_projects\\_dsh_gpu\\_pull_new_xl.ps1 2>&1 [status: complet…"
+              "detail": "pwsh powershell -NoProfile -ExecutionPolicy Bypass -File D:\\projects\\_dsh_gpu\\_pull_new_xl.ps1 2>&1 [status: complet…"
             },
             {
               "seq": 48951,
@@ -44381,7 +44381,7 @@
               "form": "notice",
               "tokens": 66,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu\n$env:PYTHONIOENCODING=\"utf-8\"\n& \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu\n$env:PYTHONIOENCODING=\"utf-8\"\n& \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" …"
             },
             {
               "seq": 49020,
@@ -44390,7 +44390,7 @@
               "form": "notice",
               "tokens": 85,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu\n$env:PYTHONIOENCODING=\"utf-8\"\n& \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu\n$env:PYTHONIOENCODING=\"utf-8\"\n& \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" …"
             },
             {
               "seq": 49091,
@@ -44442,7 +44442,7 @@
               "form": "notice",
               "tokens": 296,
               "name": "tool-jobs",
-              "detail": "pwsh $PY='C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe'\n$G='D:\\my_projects\\_dsh_gpu'\n$ENV='D:\\my_projects\\_dsh_…"
+              "detail": "pwsh $PY='C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe'\n$G='D:\\projects\\_dsh_gpu'\n$ENV='D:\\projects\\_dsh_…"
             },
             {
               "seq": 50345,
@@ -44451,7 +44451,7 @@
               "form": "notice",
               "tokens": 115,
               "name": "tool-jobs",
-              "detail": "pwsh $PY='C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe'\n$G='D:\\my_projects\\_dsh_gpu'\n$ENV='D:\\my_projects\\_dsh_…"
+              "detail": "pwsh $PY='C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe'\n$G='D:\\projects\\_dsh_gpu'\n$ENV='D:\\projects\\_dsh_…"
             },
             {
               "seq": 50403,
@@ -44460,7 +44460,7 @@
               "form": "notice",
               "tokens": 388,
               "name": "tool-jobs",
-              "detail": "pwsh $PY='C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe'\n$G='D:\\my_projects\\_dsh_gpu'\n$ENV='D:\\my_projects\\_dsh_…"
+              "detail": "pwsh $PY='C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe'\n$G='D:\\projects\\_dsh_gpu'\n$ENV='D:\\projects\\_dsh_…"
             },
             {
               "seq": 50481,
@@ -44469,7 +44469,7 @@
               "form": "notice",
               "tokens": 416,
               "name": "tool-jobs",
-              "detail": "pwsh $PY='C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe'\n$G='D:\\my_projects\\_dsh_gpu'\n$ENV='D:\\my_projects\\_dsh_…"
+              "detail": "pwsh $PY='C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe'\n$G='D:\\projects\\_dsh_gpu'\n$ENV='D:\\projects\\_dsh_…"
             },
             {
               "seq": 50534,
@@ -44478,7 +44478,7 @@
               "form": "notice",
               "tokens": 86,
               "name": "tool-jobs",
-              "detail": "pwsh Set-Location 'D:\\my_projects\\_dsh_gpu'\n$env:PYTHONIOENCODING='utf-8'; $env:WEBCHAT_THREADS='8'\n& C:\\Users\\wangx37\\…"
+              "detail": "pwsh Set-Location 'D:\\projects\\_dsh_gpu'\n$env:PYTHONIOENCODING='utf-8'; $env:WEBCHAT_THREADS='8'\n& C:\\Users\\wangx37\\…"
             },
             {
               "seq": 50535,
@@ -44487,7 +44487,7 @@
               "form": "notice",
               "tokens": 405,
               "name": "tool-jobs",
-              "detail": "pwsh $PY='C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe'\n$G='D:\\my_projects\\_dsh_gpu'\n$ENV='D:\\my_projects\\_dsh_…"
+              "detail": "pwsh $PY='C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe'\n$G='D:\\projects\\_dsh_gpu'\n$ENV='D:\\projects\\_dsh_…"
             },
             {
               "seq": 50709,
@@ -44496,7 +44496,7 @@
               "form": "notice",
               "tokens": 215,
               "name": "tool-jobs",
-              "detail": "pwsh Set-Location 'D:\\my_projects\\Training-a-transformer-from-scratch'\n$env:PYTHONIOENCODING='utf-8'; $env:WEBCHAT_THRE…"
+              "detail": "pwsh Set-Location 'D:\\projects\\Training-a-transformer-from-scratch'\n$env:PYTHONIOENCODING='utf-8'; $env:WEBCHAT_THRE…"
             },
             {
               "seq": 51598,
@@ -44505,7 +44505,7 @@
               "form": "notice",
               "tokens": 98,
               "name": "tool-jobs",
-              "detail": "pwsh Set-Location 'D:\\my_projects\\Training-a-transformer-from-scratch'\n$env:PYTHONIOENCODING='utf-8'; $env:WEBCHAT_THRE…"
+              "detail": "pwsh Set-Location 'D:\\projects\\Training-a-transformer-from-scratch'\n$env:PYTHONIOENCODING='utf-8'; $env:WEBCHAT_THRE…"
             },
             {
               "seq": 51694,
@@ -44514,7 +44514,7 @@
               "form": "notice",
               "tokens": 116,
               "name": "tool-jobs",
-              "detail": "pwsh Set-Location 'D:\\my_projects\\Training-a-transformer-from-scratch'\n$env:PYTHONIOENCODING='utf-8'; $env:WEBCHAT_THRE…"
+              "detail": "pwsh Set-Location 'D:\\projects\\Training-a-transformer-from-scratch'\n$env:PYTHONIOENCODING='utf-8'; $env:WEBCHAT_THRE…"
             },
             {
               "seq": 51889,
@@ -44601,7 +44601,7 @@
               "form": "notice",
               "tokens": 78,
               "name": "tool-jobs",
-              "detail": "pwsh Set-Location 'D:\\my_projects\\_dsh_gpu'\n$env:PYTHONIOENCODING='utf-8'\n& C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\p…"
+              "detail": "pwsh Set-Location 'D:\\projects\\_dsh_gpu'\n$env:PYTHONIOENCODING='utf-8'\n& C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\p…"
             },
             {
               "seq": 52001,
@@ -44610,7 +44610,7 @@
               "form": "notice",
               "tokens": 89,
               "name": "tool-jobs",
-              "detail": "pwsh Set-Location 'D:\\my_projects\\_dsh_gpu'\n$env:PYTHONIOENCODING='utf-8'\n& C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\p…"
+              "detail": "pwsh Set-Location 'D:\\projects\\_dsh_gpu'\n$env:PYTHONIOENCODING='utf-8'\n& C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\p…"
             },
             {
               "seq": 52113,
@@ -44658,7 +44658,7 @@
               "form": "notice",
               "tokens": 96,
               "name": "tool-jobs",
-              "detail": "pwsh cd 'D:\\my_projects\\_dsh_gpu'; & 'C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe' ssh_run.py --env 'D:\\my_pro…"
+              "detail": "pwsh cd 'D:\\projects\\_dsh_gpu'; & 'C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe' ssh_run.py --env 'D:\\my_pro…"
             },
             {
               "seq": 54007,
@@ -44765,7 +44765,7 @@
               "form": "notice",
               "tokens": 128,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\my_projects\\_dsh_gpu\"; $py=\"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\"; & $py -u _hardcase.py --…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; $py=\"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\"; & $py -u _hardcase.py --…"
             },
             {
               "seq": 55361,
@@ -44846,7 +44846,7 @@
               "form": "notice",
               "tokens": 84,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\my_projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" -u _eval_lc.py --stage sftX…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" -u _eval_lc.py --stage sftX…"
             },
             {
               "seq": 57372,
@@ -44863,7 +44863,7 @@
               "form": "notice",
               "tokens": 84,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\my_projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" -u _eval_lc.py --stage sftX…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" -u _eval_lc.py --stage sftX…"
             },
             {
               "seq": 57505,
@@ -44872,7 +44872,7 @@
               "form": "notice",
               "tokens": 62,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\my_projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" -u _wait_round1.py [status:…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" -u _wait_round1.py [status:…"
             },
             {
               "seq": 57640,
@@ -44881,7 +44881,7 @@
               "form": "notice",
               "tokens": 79,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\my_projects\\_dsh_gpu\"; Stop-Process -Id 24024 -Force; Start-Sleep -Seconds 2; Write-Output \"旧页面已停\"; & \"C:\\U…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; Stop-Process -Id 24024 -Force; Start-Sleep -Seconds 2; Write-Output \"旧页面已停\"; & \"C:\\U…"
             },
             {
               "seq": 57668,
@@ -44922,7 +44922,7 @@
               "form": "notice",
               "tokens": 60,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\my_projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" webchat.py [status: complet…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" webchat.py [status: complet…"
             },
             {
               "seq": 57982,
@@ -44971,7 +44971,7 @@
               "form": "notice",
               "tokens": 63,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\my_projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" -u _hourly_check.py 3600 [s…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" -u _hourly_check.py 3600 [s…"
             },
             {
               "seq": 58200,
@@ -45028,7 +45028,7 @@
               "form": "notice",
               "tokens": 60,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\my_projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" webchat.py [status: complet…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" webchat.py [status: complet…"
             },
             {
               "seq": 58694,
@@ -45138,7 +45138,7 @@
               "form": "notice",
               "tokens": 201,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING=\"utf-8\"; $py=\"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.e…"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING=\"utf-8\"; $py=\"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.e…"
             },
             {
               "seq": 59364,
@@ -45147,7 +45147,7 @@
               "form": "notice",
               "tokens": 63,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\my_projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" -u _hourly_check.py 3600 [s…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" -u _hourly_check.py 3600 [s…"
             },
             {
               "seq": 59991,
@@ -45156,7 +45156,7 @@
               "form": "notice",
               "tokens": 63,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\my_projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" -u _hourly_check.py 1800 [s…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" -u _hourly_check.py 1800 [s…"
             },
             {
               "seq": 60034,
@@ -45165,7 +45165,7 @@
               "form": "notice",
               "tokens": 71,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING=\"utf-8\"; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING=\"utf-8\"; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 60216,
@@ -45174,7 +45174,7 @@
               "form": "notice",
               "tokens": 77,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING=\"utf-8\"; $env:GPU_ENV=\"gpu.env.nma1b\"; & C:\\Users\\wangx37\\AppDat…"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING=\"utf-8\"; $env:GPU_ENV=\"gpu.env.nma1b\"; & C:\\Users\\wangx37\\AppDat…"
             },
             {
               "seq": 60244,
@@ -45183,7 +45183,7 @@
               "form": "notice",
               "tokens": 60,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\my_projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" webchat.py [status: complet…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" webchat.py [status: complet…"
             },
             {
               "seq": 60501,
@@ -45243,7 +45243,7 @@
               "form": "notice",
               "tokens": 63,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\my_projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" -u _hourly_check.py 1800 [s…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" -u _hourly_check.py 1800 [s…"
             },
             {
               "seq": 61456,
@@ -45252,7 +45252,7 @@
               "form": "notice",
               "tokens": 85,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING=\"utf-8\"; $env:GPU_ENV=\"gpu.env.nma1b\"; & C:\\Users\\wangx37\\AppDat…"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING=\"utf-8\"; $env:GPU_ENV=\"gpu.env.nma1b\"; & C:\\Users\\wangx37\\AppDat…"
             },
             {
               "seq": 61782,
@@ -45261,7 +45261,7 @@
               "form": "notice",
               "tokens": 69,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING=\"utf-8\"; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING=\"utf-8\"; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 61834,
@@ -45313,7 +45313,7 @@
               "form": "notice",
               "tokens": 67,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe -u _ref_ask.py 2>&1 | Select-Ob…"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe -u _ref_ask.py 2>&1 | Select-Ob…"
             },
             {
               "seq": 61990,
@@ -45322,7 +45322,7 @@
               "form": "notice",
               "tokens": 75,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 62080,
@@ -45331,7 +45331,7 @@
               "form": "notice",
               "tokens": 76,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 62285,
@@ -45340,7 +45340,7 @@
               "form": "notice",
               "tokens": 96,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 64028,
@@ -45349,7 +45349,7 @@
               "form": "notice",
               "tokens": 80,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 64053,
@@ -45358,7 +45358,7 @@
               "form": "notice",
               "tokens": 95,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; Remove-Item _hard50_out.jsonl -ErrorAction SilentlyCont…"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; Remove-Item _hard50_out.jsonl -ErrorAction SilentlyCont…"
             },
             {
               "seq": 64724,
@@ -45446,7 +45446,7 @@
               "form": "notice",
               "tokens": 212,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 65442,
@@ -45455,7 +45455,7 @@
               "form": "notice",
               "tokens": 76,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 65586,
@@ -45464,7 +45464,7 @@
               "form": "notice",
               "tokens": 168,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 65721,
@@ -45473,7 +45473,7 @@
               "form": "notice",
               "tokens": 70,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 65837,
@@ -45482,7 +45482,7 @@
               "form": "notice",
               "tokens": 70,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 66140,
@@ -45491,7 +45491,7 @@
               "form": "notice",
               "tokens": 234,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; Remove-Item D:\\my_projects\\_upload_parts\\* -Force -Erro…"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; Remove-Item D:\\projects\\_upload_parts\\* -Force -Erro…"
             },
             {
               "seq": 66216,
@@ -45500,7 +45500,7 @@
               "form": "notice",
               "tokens": 71,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 66224,
@@ -45518,7 +45518,7 @@
               "form": "notice",
               "tokens": 234,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; Remove-Item D:\\my_projects\\_upload_parts\\* -Force -Erro…"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; Remove-Item D:\\projects\\_upload_parts\\* -Force -Erro…"
             },
             {
               "seq": 66278,
@@ -45527,7 +45527,7 @@
               "form": "notice",
               "tokens": 70,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 66338,
@@ -45536,7 +45536,7 @@
               "form": "notice",
               "tokens": 102,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; $env:PUT_N='2'; Write-Output '=== 用 2 连接传 bins（避免和 wiki…"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; $env:PUT_N='2'; Write-Output '=== 用 2 连接传 bins（避免和 wiki…"
             },
             {
               "seq": 66372,
@@ -45545,7 +45545,7 @@
               "form": "notice",
               "tokens": 232,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; Remove-Item D:\\my_projects\\_upload_parts\\* -Force -Erro…"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; Remove-Item D:\\projects\\_upload_parts\\* -Force -Erro…"
             },
             {
               "seq": 66435,
@@ -45571,7 +45571,7 @@
               "form": "notice",
               "tokens": 129,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; Remove-Item D:\\my_projects\\_upload_parts\\* -Force -Erro…"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; Remove-Item D:\\projects\\_upload_parts\\* -Force -Erro…"
             },
             {
               "seq": 66438,
@@ -45580,7 +45580,7 @@
               "form": "notice",
               "tokens": 71,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 66515,
@@ -45589,7 +45589,7 @@
               "form": "notice",
               "tokens": 69,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 66544,
@@ -45598,7 +45598,7 @@
               "form": "notice",
               "tokens": 185,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 66771,
@@ -45607,7 +45607,7 @@
               "form": "notice",
               "tokens": 156,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 66799,
@@ -45616,7 +45616,7 @@
               "form": "notice",
               "tokens": 171,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 66827,
@@ -45625,7 +45625,7 @@
               "form": "notice",
               "tokens": 114,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 66925,
@@ -45634,7 +45634,7 @@
               "form": "notice",
               "tokens": 223,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 66968,
@@ -45643,7 +45643,7 @@
               "form": "notice",
               "tokens": 238,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 67021,
@@ -45652,7 +45652,7 @@
               "form": "notice",
               "tokens": 209,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 67059,
@@ -45661,7 +45661,7 @@
               "form": "notice",
               "tokens": 246,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 67064,
@@ -45707,7 +45707,7 @@
               "form": "notice",
               "tokens": 222,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 67150,
@@ -45716,7 +45716,7 @@
               "form": "notice",
               "tokens": 209,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 67191,
@@ -45725,7 +45725,7 @@
               "form": "notice",
               "tokens": 249,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 67214,
@@ -45734,7 +45734,7 @@
               "form": "notice",
               "tokens": 215,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 67227,
@@ -45743,7 +45743,7 @@
               "form": "notice",
               "tokens": 200,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 67728,
@@ -45752,7 +45752,7 @@
               "form": "notice",
               "tokens": 270,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 68034,
@@ -45761,7 +45761,7 @@
               "form": "notice",
               "tokens": 196,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 68162,
@@ -45770,7 +45770,7 @@
               "form": "notice",
               "tokens": 113,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 68190,
@@ -45779,7 +45779,7 @@
               "form": "notice",
               "tokens": 155,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 68410,
@@ -45788,7 +45788,7 @@
               "form": "notice",
               "tokens": 169,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 68553,
@@ -45797,7 +45797,7 @@
               "form": "notice",
               "tokens": 142,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 68576,
@@ -45806,7 +45806,7 @@
               "form": "notice",
               "tokens": 127,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 68717,
@@ -45874,7 +45874,7 @@
               "form": "notice",
               "tokens": 118,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 69367,
@@ -45883,7 +45883,7 @@
               "form": "notice",
               "tokens": 71,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 69466,
@@ -45892,7 +45892,7 @@
               "form": "notice",
               "tokens": 131,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 69499,
@@ -45901,7 +45901,7 @@
               "form": "notice",
               "tokens": 132,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 69693,
@@ -46033,7 +46033,7 @@
               "form": "notice",
               "tokens": 125,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 70345,
@@ -46042,7 +46042,7 @@
               "form": "notice",
               "tokens": 126,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 70424,
@@ -46352,7 +46352,7 @@
               "form": "notice",
               "tokens": 77,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 71629,
@@ -46569,7 +46569,7 @@
               "form": "notice",
               "tokens": 223,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; (Get-Content '_probe_pdf_textlayer.py' -Raw -Encoding U…"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; (Get-Content '_probe_pdf_textlayer.py' -Raw -Encoding U…"
             },
             {
               "seq": 73198,
@@ -46578,7 +46578,7 @@
               "form": "notice",
               "tokens": 257,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; (Get-Content '_probe_pdf_all.py' -Raw -Encoding UTF8).R…"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; (Get-Content '_probe_pdf_all.py' -Raw -Encoding UTF8).R…"
             }
           ],
           "archived": [
@@ -48315,7 +48315,7 @@
               "cat": "inject",
               "tokens": 125,
               "form": "notice",
-              "text": "background job pwsh-482 (pwsh: cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING",
+              "text": "background job pwsh-482 (pwsh: cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING",
               "name": "tool-jobs",
               "gone": 71738
             },
@@ -48475,7 +48475,7 @@
               "cat": "inject",
               "tokens": 126,
               "form": "notice",
-              "text": "background job pwsh-518 (pwsh: cd D:\\my_projects\\_dsh_gpu; $env:PYTHONIOENCODING",
+              "text": "background job pwsh-518 (pwsh: cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING",
               "name": "tool-jobs",
               "gone": 71738
             },
@@ -48732,7 +48732,7 @@
               "time": 1792848445272,
               "cat": "assistant",
               "tokens": 157,
-              "text": "批次 B 确认落盘：[_imgs_B.md](D:\\my_projects\\_imgs_B.md)（277 行 / 22 条），错字复读半截话全保留。 **等 ",
+              "text": "批次 B 确认落盘：[_imgs_B.md](D:\\projects\\_imgs_B.md)（277 行 / 22 条），错字复读半截话全保留。 **等 ",
               "gone": 71738
             },
             {
@@ -48978,7 +48978,7 @@
               "time": 1792848730652,
               "cat": "assistant",
               "tokens": 351,
-              "text": "批次 C 确认落盘：[_imgs_C.md](D:\\my_projects\\_imgs_C.md)（21 条）。 **几个有用的发现：** | 发现 | 意义 ",
+              "text": "批次 C 确认落盘：[_imgs_C.md](D:\\projects\\_imgs_C.md)（21 条）。 **几个有用的发现：** | 发现 | 意义 ",
               "gone": 71738
             },
             {
@@ -49645,7 +49645,7 @@
               "time": 1792857362893,
               "cat": "assistant",
               "tokens": 436,
-              "text": "# 独立库建好了 ## `D:\\my_projects\\corpus-dedup-ladder\\` ``` ├── README.md ← ✅ 已写（框架 + ",
+              "text": "# 独立库建好了 ## `D:\\projects\\corpus-dedup-ladder\\` ``` ├── README.md ← ✅ 已写（框架 + ",
               "gone": 71738
             },
             {
@@ -49735,7 +49735,7 @@
               "time": 1792858033827,
               "cat": "assistant",
               "tokens": 610,
-              "text": "# 本地库就绪，但 **GitHub 上还没有这个仓库** ``` 本地：D:\\my_projects\\corpus-dedup-ladder commit 7",
+              "text": "# 本地库就绪，但 **GitHub 上还没有这个仓库** ``` 本地：D:\\projects\\corpus-dedup-ladder commit 7",
               "gone": 71738
             },
             {
@@ -50055,7 +50055,7 @@
               "err": false,
               "added": 106,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_archive_weak_arms.py",
+              "path": "D:\\projects\\_dsh_gpu\\_archive_weak_arms.py",
               "time": 1792102771989
             },
             {
@@ -50065,7 +50065,7 @@
               "err": false,
               "added": 99,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_scan_repo_and_clean.py",
+              "path": "D:\\projects\\_dsh_gpu\\_scan_repo_and_clean.py",
               "time": 1792103615503
             },
             {
@@ -50075,7 +50075,7 @@
               "err": false,
               "added": 17,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_diag_probe_device.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_diag_probe_device.sh",
               "time": 1792105976130
             },
             {
@@ -50085,7 +50085,7 @@
               "err": true,
               "added": 15,
               "removed": 6,
-              "path": "D:\\my_projects\\_dsh_gpu\\_probe_box.py",
+              "path": "D:\\projects\\_dsh_gpu\\_probe_box.py",
               "time": 1792106011806
             },
             {
@@ -50095,7 +50095,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_probe_box.py",
+              "path": "D:\\projects\\_dsh_gpu\\_probe_box.py",
               "time": 1792106015971,
               "read": {
                 "start": 76,
@@ -50109,7 +50109,7 @@
               "err": false,
               "added": 8,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\_probe_box.py",
+              "path": "D:\\projects\\_dsh_gpu\\_probe_box.py",
               "time": 1792106021955
             },
             {
@@ -50119,7 +50119,7 @@
               "err": false,
               "added": 33,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_verify3_then_full.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_verify3_then_full.sh",
               "time": 1792106057352
             },
             {
@@ -50129,7 +50129,7 @@
               "err": false,
               "added": 46,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_cmp3_arms.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_cmp3_arms.sh",
               "time": 1792106489630
             },
             {
@@ -50139,7 +50139,7 @@
               "err": false,
               "added": 49,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_cmp3_local.py",
+              "path": "D:\\projects\\_dsh_gpu\\_cmp3_local.py",
               "time": 1792106526334
             },
             {
@@ -50149,7 +50149,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\webchat.py",
+              "path": "D:\\projects\\_dsh_gpu\\webchat.py",
               "time": 1792107342977,
               "read": {
                 "start": 467,
@@ -50163,7 +50163,7 @@
               "err": false,
               "added": 152,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_patch_revive_from_e.py",
+              "path": "D:\\projects\\_dsh_gpu\\_patch_revive_from_e.py",
               "time": 1792107357563
             },
             {
@@ -50173,7 +50173,7 @@
               "err": false,
               "added": 63,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_verify_revive_e.py",
+              "path": "D:\\projects\\_dsh_gpu\\_verify_revive_e.py",
               "time": 1792107447445
             },
             {
@@ -50183,7 +50183,7 @@
               "err": true,
               "added": 1,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\webchat.py",
+              "path": "D:\\projects\\_dsh_gpu\\webchat.py",
               "time": 1792107481194
             },
             {
@@ -50193,7 +50193,7 @@
               "err": false,
               "added": 44,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_fix_revive_keys.py",
+              "path": "D:\\projects\\_dsh_gpu\\_fix_revive_keys.py",
               "time": 1792107588687
             },
             {
@@ -50203,7 +50203,7 @@
               "err": false,
               "added": 38,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_fix_revive_keys2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_fix_revive_keys2.py",
               "time": 1792107682078
             },
             {
@@ -50213,7 +50213,7 @@
               "err": false,
               "added": 119,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_交接_20261016.md",
+              "path": "D:\\projects\\_dsh_gpu\\_交接_20261016.md",
               "time": 1792108025810
             },
             {
@@ -50223,7 +50223,7 @@
               "err": false,
               "added": 92,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_diag_persona.py",
+              "path": "D:\\projects\\_dsh_gpu\\_diag_persona.py",
               "time": 1792580747320
             },
             {
@@ -50233,7 +50233,7 @@
               "err": false,
               "added": 52,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_recon_board.py",
+              "path": "D:\\projects\\_dsh_gpu\\_recon_board.py",
               "time": 1792580851142
             },
             {
@@ -50243,7 +50243,7 @@
               "err": false,
               "added": 1,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\_recon_board.py",
+              "path": "D:\\projects\\_dsh_gpu\\_recon_board.py",
               "time": 1792580868917
             },
             {
@@ -50253,7 +50253,7 @@
               "err": false,
               "added": 122,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_make_identity.py",
+              "path": "D:\\projects\\_dsh_gpu\\_make_identity.py",
               "time": 1792580889666
             },
             {
@@ -50263,7 +50263,7 @@
               "err": false,
               "added": 64,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_recon_ckpt.py",
+              "path": "D:\\projects\\_dsh_gpu\\_recon_ckpt.py",
               "time": 1792580987688
             },
             {
@@ -50273,7 +50273,7 @@
               "err": false,
               "added": 43,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_grep_persona_docs.py",
+              "path": "D:\\projects\\_dsh_gpu\\_grep_persona_docs.py",
               "time": 1792581003314
             },
             {
@@ -50283,7 +50283,7 @@
               "err": false,
               "added": 90,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_diag_s11_corpus.py",
+              "path": "D:\\projects\\_dsh_gpu\\_diag_s11_corpus.py",
               "time": 1792581220266
             },
             {
@@ -50293,7 +50293,7 @@
               "err": false,
               "added": 84,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_autopsy_500m.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_autopsy_500m.sh",
               "time": 1792606515700
             },
             {
@@ -50303,7 +50303,7 @@
               "err": false,
               "added": 87,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_find_degeneration.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_find_degeneration.sh",
               "time": 1792606550025
             },
             {
@@ -50313,7 +50313,7 @@
               "err": false,
               "added": 48,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_plan_premises.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_check_plan_premises.sh",
               "time": 1792608328528
             },
             {
@@ -50323,7 +50323,7 @@
               "err": false,
               "added": 26,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_quick_a1a2.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_quick_a1a2.sh",
               "time": 1792608366799
             },
             {
@@ -50333,7 +50333,7 @@
               "err": false,
               "added": 179,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_audit_synthetic.py",
+              "path": "D:\\projects\\_dsh_gpu\\_audit_synthetic.py",
               "time": 1792608529468
             },
             {
@@ -50343,7 +50343,7 @@
               "err": false,
               "added": 181,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_gen_metrics.py",
+              "path": "D:\\projects\\_dsh_gpu\\_gen_metrics.py",
               "time": 1792608585352
             },
             {
@@ -50353,7 +50353,7 @@
               "err": false,
               "added": 77,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_gen_metrics2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_gen_metrics2.py",
               "time": 1792608672754
             },
             {
@@ -50363,7 +50363,7 @@
               "err": false,
               "added": 202,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_gen_metrics2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_gen_metrics2.py",
               "time": 1792608682173
             },
             {
@@ -50373,7 +50373,7 @@
               "err": false,
               "added": 80,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_gen_report.py",
+              "path": "D:\\projects\\_dsh_gpu\\_gen_report.py",
               "time": 1792608964953
             },
             {
@@ -50383,7 +50383,7 @@
               "err": false,
               "added": 373,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train.py",
               "time": 1792609233152
             },
             {
@@ -50393,7 +50393,7 @@
               "err": false,
               "added": 71,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_verify_shards.py",
+              "path": "D:\\projects\\_dsh_gpu\\_verify_shards.py",
               "time": 1792609284294
             },
             {
@@ -50403,7 +50403,7 @@
               "err": false,
               "added": 16,
               "removed": 7,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train.py",
               "time": 1792609333865
             },
             {
@@ -50413,7 +50413,7 @@
               "err": false,
               "added": 7,
               "removed": 4,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train.py",
               "time": 1792609336411
             },
             {
@@ -50423,7 +50423,7 @@
               "err": false,
               "added": 89,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_verify_shards2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_verify_shards2.py",
               "time": 1792609342887
             },
             {
@@ -50433,7 +50433,7 @@
               "err": false,
               "added": 57,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_stop_cont.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_stop_cont.sh",
               "time": 1792609995842
             },
             {
@@ -50443,7 +50443,7 @@
               "err": false,
               "added": 90,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_scan_mnbvc.py",
+              "path": "D:\\projects\\_dsh_gpu\\_scan_mnbvc.py",
               "time": 1792610220950
             },
             {
@@ -50453,7 +50453,7 @@
               "err": false,
               "added": 71,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_scan_mnbvc2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_scan_mnbvc2.py",
               "time": 1792610238735
             },
             {
@@ -50463,7 +50463,7 @@
               "err": false,
               "added": 54,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_scan_box_disk.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_scan_box_disk.sh",
               "time": 1792610363032
             },
             {
@@ -50473,7 +50473,7 @@
               "err": false,
               "added": 107,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_code_profile.py",
+              "path": "D:\\projects\\_dsh_gpu\\_check_code_profile.py",
               "time": 1792610407642
             },
             {
@@ -50483,7 +50483,7 @@
               "err": false,
               "added": 86,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_code_v2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_check_code_v2.py",
               "time": 1792610435436
             },
             {
@@ -50493,7 +50493,7 @@
               "err": false,
               "added": 35,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_scan_old_box.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_scan_old_box.sh",
               "time": 1792610472393
             },
             {
@@ -50503,7 +50503,7 @@
               "err": false,
               "added": 193,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_code_baseline.py",
+              "path": "D:\\projects\\_dsh_gpu\\_code_baseline.py",
               "time": 1792610519855
             },
             {
@@ -50513,7 +50513,7 @@
               "err": false,
               "added": 6,
               "removed": 2,
-              "path": "D:\\my_projects\\_dsh_gpu\\_code_baseline.py",
+              "path": "D:\\projects\\_dsh_gpu\\_code_baseline.py",
               "time": 1792610569192
             },
             {
@@ -50523,7 +50523,7 @@
               "err": false,
               "added": 50,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_local_ckpt.py",
+              "path": "D:\\projects\\_dsh_gpu\\_check_local_ckpt.py",
               "time": 1792610814110
             },
             {
@@ -50533,7 +50533,7 @@
               "err": false,
               "added": 91,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_clean_box.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_clean_box.sh",
               "time": 1792610835558
             },
             {
@@ -50543,7 +50543,7 @@
               "err": false,
               "added": 212,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_mnbvc_clean.py",
+              "path": "D:\\projects\\_dsh_gpu\\_mnbvc_clean.py",
               "time": 1792610900838
             },
             {
@@ -50553,7 +50553,7 @@
               "err": false,
               "added": 151,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_n336_metrics.py",
+              "path": "D:\\projects\\_dsh_gpu\\_n336_metrics.py",
               "time": 1792612113425
             },
             {
@@ -50563,7 +50563,7 @@
               "err": false,
               "added": 157,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_n336_local.py",
+              "path": "D:\\projects\\_dsh_gpu\\_n336_local.py",
               "time": 1792612192034
             },
             {
@@ -50573,7 +50573,7 @@
               "err": false,
               "added": 53,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_dedup_status.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_check_dedup_status.sh",
               "time": 1792612807430
             },
             {
@@ -50583,7 +50583,7 @@
               "err": false,
               "added": 164,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_overnight.py",
+              "path": "D:\\projects\\_dsh_gpu\\_overnight.py",
               "time": 1792612896999
             },
             {
@@ -50593,7 +50593,7 @@
               "err": false,
               "added": 111,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_tok_mnbvc.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_tok_mnbvc.sh",
               "time": 1792612903823
             },
             {
@@ -50603,7 +50603,7 @@
               "err": false,
               "added": 64,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_launch_r1.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_launch_r1.sh",
               "time": 1792612909033
             },
             {
@@ -50613,7 +50613,7 @@
               "err": false,
               "added": 109,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_夜间交接_20261022.md",
+              "path": "D:\\projects\\_dsh_gpu\\_夜间交接_20261022.md",
               "time": 1792612963827
             },
             {
@@ -50623,7 +50623,7 @@
               "err": false,
               "added": 124,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_verify_dedup.py",
+              "path": "D:\\projects\\_dsh_gpu\\_verify_dedup.py",
               "time": 1792613068735
             },
             {
@@ -50633,7 +50633,7 @@
               "err": false,
               "added": 90,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_find_ft.py",
+              "path": "D:\\projects\\_dsh_gpu\\_find_ft.py",
               "time": 1792613150573
             },
             {
@@ -50654,7 +50654,7 @@
               "err": false,
               "added": 90,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_hourly_monitor.py",
+              "path": "D:\\projects\\_dsh_gpu\\_hourly_monitor.py",
               "time": 1792613882350
             },
             {
@@ -50664,7 +50664,7 @@
               "err": false,
               "added": 87,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_r0_curve.py",
+              "path": "D:\\projects\\_dsh_gpu\\_r0_curve.py",
               "time": 1792624838582
             },
             {
@@ -50674,7 +50674,7 @@
               "err": false,
               "added": 5,
               "removed": 2,
-              "path": "D:\\my_projects\\_dsh_gpu\\_r0_curve.py",
+              "path": "D:\\projects\\_dsh_gpu\\_r0_curve.py",
               "time": 1792624879609
             },
             {
@@ -50684,7 +50684,7 @@
               "err": false,
               "added": 34,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_pre_shutdown.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_pre_shutdown.sh",
               "time": 1792625057474
             },
             {
@@ -50694,7 +50694,7 @@
               "err": false,
               "added": 76,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_probe_flags.py",
+              "path": "D:\\projects\\_dsh_gpu\\_probe_flags.py",
               "time": 1792625194689
             },
             {
@@ -50704,7 +50704,7 @@
               "err": false,
               "added": 60,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_probe_schema.py",
+              "path": "D:\\projects\\_dsh_gpu\\_probe_schema.py",
               "time": 1792625349933
             },
             {
@@ -50714,7 +50714,7 @@
               "err": false,
               "added": 48,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_full_inventory.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_full_inventory.sh",
               "time": 1792625481452
             },
             {
@@ -50724,7 +50724,7 @@
               "err": false,
               "added": 79,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_clean_1_2.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_clean_1_2.sh",
               "time": 1792625601157
             },
             {
@@ -50734,7 +50734,7 @@
               "err": false,
               "added": 33,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_ft_archive.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_check_ft_archive.sh",
               "time": 1792625759666
             },
             {
@@ -50744,7 +50744,7 @@
               "err": false,
               "added": 153,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_tok_local.py",
+              "path": "D:\\projects\\_dsh_gpu\\_tok_local.py",
               "time": 1792625797887
             },
             {
@@ -50754,7 +50754,7 @@
               "err": false,
               "added": 16,
               "removed": 23,
-              "path": "D:\\my_projects\\_dsh_gpu\\_tok_local.py",
+              "path": "D:\\projects\\_dsh_gpu\\_tok_local.py",
               "time": 1792625802162
             },
             {
@@ -50764,7 +50764,7 @@
               "err": false,
               "added": 27,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\_tok_local.py",
+              "path": "D:\\projects\\_dsh_gpu\\_tok_local.py",
               "time": 1792625957571
             },
             {
@@ -50774,7 +50774,7 @@
               "err": false,
               "added": 17,
               "removed": 20,
-              "path": "D:\\my_projects\\_dsh_gpu\\_tok_local.py",
+              "path": "D:\\projects\\_dsh_gpu\\_tok_local.py",
               "time": 1792625960601
             },
             {
@@ -50784,7 +50784,7 @@
               "err": false,
               "added": 81,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_verify_dedup_claim.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_verify_dedup_claim.sh",
               "time": 1792626102261
             },
             {
@@ -50794,7 +50794,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train.py",
               "time": 1792627301049,
               "read": {
                 "start": 196,
@@ -50808,7 +50808,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train.py",
               "time": 1792627303092,
               "read": {
                 "start": 150,
@@ -50822,7 +50822,7 @@
               "err": false,
               "added": 32,
               "removed": 16,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train.py",
               "time": 1792627307900
             },
             {
@@ -50832,7 +50832,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train.py",
               "time": 1792627309563,
               "read": {
                 "start": 197,
@@ -50846,7 +50846,7 @@
               "err": false,
               "added": 4,
               "removed": 2,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train.py",
               "time": 1792627312121
             },
             {
@@ -50856,7 +50856,7 @@
               "err": false,
               "added": 3,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train.py",
               "time": 1792627335665
             },
             {
@@ -50866,7 +50866,7 @@
               "err": false,
               "added": 1,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train.py",
               "time": 1792627337854
             },
             {
@@ -50876,7 +50876,7 @@
               "err": false,
               "added": 52,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_cont_script.py",
+              "path": "D:\\projects\\_dsh_gpu\\_check_cont_script.py",
               "time": 1792627342067
             },
             {
@@ -50886,7 +50886,7 @@
               "err": false,
               "added": 1,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train.py",
               "time": 1792627356290
             },
             {
@@ -50896,7 +50896,7 @@
               "err": false,
               "added": 123,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_parallel_put.py",
+              "path": "D:\\projects\\_dsh_gpu\\_parallel_put.py",
               "time": 1792627442000
             },
             {
@@ -50906,7 +50906,7 @@
               "err": false,
               "added": 322,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792627698277
             },
             {
@@ -50916,7 +50916,7 @@
               "err": false,
               "added": 147,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_repetition_check.py",
+              "path": "D:\\projects\\_dsh_gpu\\_repetition_check.py",
               "time": 1792627804402
             },
             {
@@ -50926,7 +50926,7 @@
               "err": false,
               "added": 4,
               "removed": 2,
-              "path": "D:\\my_projects\\_dsh_gpu\\_parallel_put.py",
+              "path": "D:\\projects\\_dsh_gpu\\_parallel_put.py",
               "time": 1792627958171
             },
             {
@@ -50936,7 +50936,7 @@
               "err": false,
               "added": 6,
               "removed": 4,
-              "path": "D:\\my_projects\\_dsh_gpu\\_parallel_put.py",
+              "path": "D:\\projects\\_dsh_gpu\\_parallel_put.py",
               "time": 1792628620317
             },
             {
@@ -50946,7 +50946,7 @@
               "err": false,
               "added": 174,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_tok_box.py",
+              "path": "D:\\projects\\_dsh_gpu\\_tok_box.py",
               "time": 1792628633997
             },
             {
@@ -50956,7 +50956,7 @@
               "err": false,
               "added": 140,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_audit_templates.py",
+              "path": "D:\\projects\\_dsh_gpu\\_audit_templates.py",
               "time": 1792628914098
             },
             {
@@ -50966,7 +50966,7 @@
               "err": false,
               "added": 41,
               "removed": 26,
-              "path": "D:\\my_projects\\_dsh_gpu\\_parallel_put.py",
+              "path": "D:\\projects\\_dsh_gpu\\_parallel_put.py",
               "time": 1792629040295
             },
             {
@@ -50976,7 +50976,7 @@
               "err": false,
               "added": 1,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\_parallel_put.py",
+              "path": "D:\\projects\\_dsh_gpu\\_parallel_put.py",
               "time": 1792633578015
             },
             {
@@ -50986,7 +50986,7 @@
               "err": false,
               "added": 26,
               "removed": 22,
-              "path": "D:\\my_projects\\_dsh_gpu\\_parallel_put.py",
+              "path": "D:\\projects\\_dsh_gpu\\_parallel_put.py",
               "time": 1792633845152
             },
             {
@@ -50996,7 +50996,7 @@
               "err": false,
               "added": 1,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\_parallel_put.py",
+              "path": "D:\\projects\\_dsh_gpu\\_parallel_put.py",
               "time": 1792633863262
             },
             {
@@ -51006,7 +51006,7 @@
               "err": false,
               "added": 2,
               "removed": 2,
-              "path": "D:\\my_projects\\_dsh_gpu\\_parallel_put.py",
+              "path": "D:\\projects\\_dsh_gpu\\_parallel_put.py",
               "time": 1792633866264
             },
             {
@@ -51016,7 +51016,7 @@
               "err": false,
               "added": 1,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\_parallel_put.py",
+              "path": "D:\\projects\\_dsh_gpu\\_parallel_put.py",
               "time": 1792633868755
             },
             {
@@ -51026,7 +51026,7 @@
               "err": false,
               "added": 74,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_probe_law.py",
+              "path": "D:\\projects\\_dsh_gpu\\_probe_law.py",
               "time": 1792637052618
             },
             {
@@ -51036,7 +51036,7 @@
               "err": false,
               "added": 167,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_fix_forum.py",
+              "path": "D:\\projects\\_dsh_gpu\\_fix_forum.py",
               "time": 1792637088870
             },
             {
@@ -51046,7 +51046,7 @@
               "err": false,
               "added": 30,
               "removed": 18,
-              "path": "D:\\my_projects\\_dsh_gpu\\_parallel_put.py",
+              "path": "D:\\projects\\_dsh_gpu\\_parallel_put.py",
               "time": 1792637816516
             },
             {
@@ -51056,7 +51056,7 @@
               "err": false,
               "added": 2,
               "removed": 2,
-              "path": "D:\\my_projects\\_dsh_gpu\\_parallel_put.py",
+              "path": "D:\\projects\\_dsh_gpu\\_parallel_put.py",
               "time": 1792637824792
             },
             {
@@ -51066,7 +51066,7 @@
               "err": false,
               "added": 119,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_dl_zh.py",
+              "path": "D:\\projects\\_dsh_gpu\\_dl_zh.py",
               "time": 1792638215440
             },
             {
@@ -51076,7 +51076,7 @@
               "err": false,
               "added": 115,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_dedup_e.py",
+              "path": "D:\\projects\\_dsh_gpu\\_dedup_e.py",
               "time": 1792638833523
             },
             {
@@ -51086,7 +51086,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\Training-a-transformer-from-scratch",
+              "path": "D:\\projects\\Training-a-transformer-from-scratch",
               "time": 1792638859604,
               "detail": "**/*800m*"
             },
@@ -51097,7 +51097,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\Training-a-transformer-from-scratch\\docs\\next-800m-moe.md",
+              "path": "D:\\projects\\Training-a-transformer-from-scratch\\docs\\next-800m-moe.md",
               "time": 1792638859604,
               "detail": "**/*800m*"
             },
@@ -51108,7 +51108,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\Training-a-transformer-from-scratch\\docs\\next-800m-moe.md",
+              "path": "D:\\projects\\Training-a-transformer-from-scratch\\docs\\next-800m-moe.md",
               "time": 1792638862231,
               "read": {
                 "start": 1,
@@ -51122,7 +51122,7 @@
               "err": false,
               "added": 171,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_dedup_and_trim.py",
+              "path": "D:\\projects\\_dsh_gpu\\_dedup_and_trim.py",
               "time": 1792639105142
             },
             {
@@ -51132,7 +51132,7 @@
               "err": false,
               "added": 6,
               "removed": 2,
-              "path": "D:\\my_projects\\_dsh_gpu\\_dedup_and_trim.py",
+              "path": "D:\\projects\\_dsh_gpu\\_dedup_and_trim.py",
               "time": 1792639120652
             },
             {
@@ -51142,7 +51142,7 @@
               "err": false,
               "added": 25,
               "removed": 22,
-              "path": "D:\\my_projects\\_dsh_gpu\\_dedup_and_trim.py",
+              "path": "D:\\projects\\_dsh_gpu\\_dedup_and_trim.py",
               "time": 1792639124018
             },
             {
@@ -51152,7 +51152,7 @@
               "err": false,
               "added": 118,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_move_ckpt_to_e.py",
+              "path": "D:\\projects\\_dsh_gpu\\_move_ckpt_to_e.py",
               "time": 1792640195718
             },
             {
@@ -51162,7 +51162,7 @@
               "err": false,
               "added": 213,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_zh_clean_tok.py",
+              "path": "D:\\projects\\_dsh_gpu\\_zh_clean_tok.py",
               "time": 1792640319564
             },
             {
@@ -51172,7 +51172,7 @@
               "err": false,
               "added": 68,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_probe_zh_schema.py",
+              "path": "D:\\projects\\_dsh_gpu\\_probe_zh_schema.py",
               "time": 1792640332965
             },
             {
@@ -51182,7 +51182,7 @@
               "err": false,
               "added": 9,
               "removed": 3,
-              "path": "D:\\my_projects\\_dsh_gpu\\_zh_clean_tok.py",
+              "path": "D:\\projects\\_dsh_gpu\\_zh_clean_tok.py",
               "time": 1792640356347
             },
             {
@@ -51192,7 +51192,7 @@
               "err": false,
               "added": 14,
               "removed": 9,
-              "path": "D:\\my_projects\\_dsh_gpu\\_zh_clean_tok.py",
+              "path": "D:\\projects\\_dsh_gpu\\_zh_clean_tok.py",
               "time": 1792640359850
             },
             {
@@ -51202,7 +51202,7 @@
               "err": false,
               "added": 3,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\_zh_clean_tok.py",
+              "path": "D:\\projects\\_dsh_gpu\\_zh_clean_tok.py",
               "time": 1792640373089
             },
             {
@@ -51212,7 +51212,7 @@
               "err": false,
               "added": 1,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\_zh_clean_tok.py",
+              "path": "D:\\projects\\_dsh_gpu\\_zh_clean_tok.py",
               "time": 1792640377009
             },
             {
@@ -51222,7 +51222,7 @@
               "err": false,
               "added": 2,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\_zh_clean_tok.py",
+              "path": "D:\\projects\\_dsh_gpu\\_zh_clean_tok.py",
               "time": 1792640379109
             },
             {
@@ -51232,7 +51232,7 @@
               "err": false,
               "added": 45,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_zh_script.py",
+              "path": "D:\\projects\\_dsh_gpu\\_check_zh_script.py",
               "time": 1792640382815
             },
             {
@@ -51242,7 +51242,7 @@
               "err": false,
               "added": 205,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_orchestrate_500m.py",
+              "path": "D:\\projects\\_dsh_gpu\\_orchestrate_500m.py",
               "time": 1792644175500
             },
             {
@@ -51252,7 +51252,7 @@
               "err": false,
               "added": 23,
               "removed": 4,
-              "path": "D:\\my_projects\\_dsh_gpu\\_orchestrate_500m.py",
+              "path": "D:\\projects\\_dsh_gpu\\_orchestrate_500m.py",
               "time": 1792644204904
             },
             {
@@ -51262,7 +51262,7 @@
               "err": false,
               "added": 124,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_fix_wiki_tails.py",
+              "path": "D:\\projects\\_dsh_gpu\\_fix_wiki_tails.py",
               "time": 1792645221010
             },
             {
@@ -51272,7 +51272,7 @@
               "err": false,
               "added": 136,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_start_d1.py",
+              "path": "D:\\projects\\_dsh_gpu\\_start_d1.py",
               "time": 1792645497615
             },
             {
@@ -51282,7 +51282,7 @@
               "err": false,
               "added": 11,
               "removed": 5,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792645868880
             },
             {
@@ -51292,7 +51292,7 @@
               "err": false,
               "added": 41,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_fix_manifest.py",
+              "path": "D:\\projects\\_dsh_gpu\\_fix_manifest.py",
               "time": 1792646076324
             },
             {
@@ -51302,7 +51302,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\Training-a-transformer-from-scratch\\research\\pretrain500.py",
+              "path": "D:\\projects\\Training-a-transformer-from-scratch\\research\\pretrain500.py",
               "time": 1792646360995,
               "read": {
                 "start": 340,
@@ -51316,7 +51316,7 @@
               "err": false,
               "added": 101,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_rebuild_corpus_all.py",
+              "path": "D:\\projects\\_dsh_gpu\\_rebuild_corpus_all.py",
               "time": 1792646369599
             },
             {
@@ -51326,7 +51326,7 @@
               "err": false,
               "added": 42,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_kill_stray_orch.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_kill_stray_orch.sh",
               "time": 1792647881105
             },
             {
@@ -51336,7 +51336,7 @@
               "err": false,
               "added": 96,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_inspect_corpus.py",
+              "path": "D:\\projects\\_dsh_gpu\\_inspect_corpus.py",
               "time": 1792648357501
             },
             {
@@ -51346,7 +51346,7 @@
               "err": false,
               "added": 38,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_stop_training.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_stop_training.sh",
               "time": 1792648419875
             },
             {
@@ -51356,7 +51356,7 @@
               "err": false,
               "added": 44,
               "removed": 12,
-              "path": "D:\\my_projects\\_dsh_gpu\\_zh_clean_tok.py",
+              "path": "D:\\projects\\_dsh_gpu\\_zh_clean_tok.py",
               "time": 1792648455764
             },
             {
@@ -51366,7 +51366,7 @@
               "err": false,
               "added": 5,
               "removed": 5,
-              "path": "D:\\my_projects\\_dsh_gpu\\_zh_clean_tok.py",
+              "path": "D:\\projects\\_dsh_gpu\\_zh_clean_tok.py",
               "time": 1792648458183
             },
             {
@@ -51376,7 +51376,7 @@
               "err": false,
               "added": 1,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\_zh_clean_tok.py",
+              "path": "D:\\projects\\_dsh_gpu\\_zh_clean_tok.py",
               "time": 1792648460950
             },
             {
@@ -51386,7 +51386,7 @@
               "err": false,
               "added": 4,
               "removed": 2,
-              "path": "D:\\my_projects\\_dsh_gpu\\_zh_clean_tok.py",
+              "path": "D:\\projects\\_dsh_gpu\\_zh_clean_tok.py",
               "time": 1792648464524
             },
             {
@@ -51396,7 +51396,7 @@
               "err": false,
               "added": 1,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\_zh_clean_tok.py",
+              "path": "D:\\projects\\_dsh_gpu\\_zh_clean_tok.py",
               "time": 1792648468222
             },
             {
@@ -51406,7 +51406,7 @@
               "err": false,
               "added": 56,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_zh_rep_gate.py",
+              "path": "D:\\projects\\_dsh_gpu\\_check_zh_rep_gate.py",
               "time": 1792648474405
             },
             {
@@ -51416,7 +51416,7 @@
               "err": false,
               "added": 18,
               "removed": 4,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792650097722
             },
             {
@@ -51426,7 +51426,7 @@
               "err": false,
               "added": 4,
               "removed": 3,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792650100754
             },
             {
@@ -51436,7 +51436,7 @@
               "err": false,
               "added": 17,
               "removed": 9,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792650932074
             },
             {
@@ -51446,7 +51446,7 @@
               "err": false,
               "added": 3,
               "removed": 2,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792650993496
             },
             {
@@ -51456,7 +51456,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\Training-a-transformer-from-scratch\\research\\pretrain500.py",
+              "path": "D:\\projects\\Training-a-transformer-from-scratch\\research\\pretrain500.py",
               "time": 1792653343616,
               "read": {
                 "start": 420,
@@ -51470,7 +51470,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792653684856,
               "read": {
                 "start": 218,
@@ -51484,7 +51484,7 @@
               "err": false,
               "added": 88,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_test_newdata.py",
+              "path": "D:\\projects\\_dsh_gpu\\_test_newdata.py",
               "time": 1792656102781
             },
             {
@@ -51494,7 +51494,7 @@
               "err": false,
               "added": 48,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_cleanup_box.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_cleanup_box.sh",
               "time": 1792656727172
             },
             {
@@ -51504,7 +51504,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792658013932,
               "read": {
                 "start": 193,
@@ -51518,7 +51518,7 @@
               "err": false,
               "added": 35,
               "removed": 17,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792658019304
             },
             {
@@ -51528,7 +51528,7 @@
               "err": true,
               "added": 3,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792658021492
             },
             {
@@ -51538,7 +51538,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792658043763,
               "detail": "add_argument\\(\"--(init|corp|tokens)",
               "hits": 3
@@ -51550,7 +51550,7 @@
               "err": false,
               "added": 3,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792658047594
             },
             {
@@ -51560,7 +51560,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792658050674,
               "read": {
                 "start": 252,
@@ -51574,7 +51574,7 @@
               "err": false,
               "added": 26,
               "removed": 15,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792658056888
             },
             {
@@ -51584,7 +51584,7 @@
               "err": false,
               "added": 51,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_scratch_mode.py",
+              "path": "D:\\projects\\_dsh_gpu\\_check_scratch_mode.py",
               "time": 1792658061219
             },
             {
@@ -51594,7 +51594,7 @@
               "err": false,
               "added": 115,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_scratch_launch.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_scratch_launch.sh",
               "time": 1792658089387
             },
             {
@@ -51604,7 +51604,7 @@
               "err": false,
               "added": 18,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_dryrun_scratch.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_dryrun_scratch.sh",
               "time": 1792658178580
             },
             {
@@ -51614,7 +51614,7 @@
               "err": false,
               "added": 65,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_build_corpus2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_build_corpus2.py",
               "time": 1792658218663
             },
             {
@@ -51624,7 +51624,7 @@
               "err": false,
               "added": 61,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_report_spec.py",
+              "path": "D:\\projects\\_dsh_gpu\\_report_spec.py",
               "time": 1792658227762
             },
             {
@@ -51634,7 +51634,7 @@
               "err": false,
               "added": 12,
               "removed": 2,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792658302335
             },
             {
@@ -51644,7 +51644,7 @@
               "err": false,
               "added": 59,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_arch_math.py",
+              "path": "D:\\projects\\_dsh_gpu\\_check_arch_math.py",
               "time": 1792658319788
             },
             {
@@ -51654,7 +51654,7 @@
               "err": false,
               "added": 100,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_fill_to_10b.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_fill_to_10b.sh",
               "time": 1792659873977
             },
             {
@@ -51664,7 +51664,7 @@
               "err": false,
               "added": 32,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_pause_fill.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_pause_fill.sh",
               "time": 1792660301837
             },
             {
@@ -51674,7 +51674,7 @@
               "err": false,
               "added": 360,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_build_balanced.py",
+              "path": "D:\\projects\\_dsh_gpu\\_build_balanced.py",
               "time": 1792660362868
             },
             {
@@ -51684,7 +51684,7 @@
               "err": false,
               "added": 40,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_inspect_datamachine.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_inspect_datamachine.sh",
               "time": 1792660488354
             },
             {
@@ -51694,7 +51694,7 @@
               "err": false,
               "added": 39,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_auth_datamachine.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_auth_datamachine.sh",
               "time": 1792661286573
             },
             {
@@ -51704,7 +51704,7 @@
               "err": false,
               "added": 29,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_test_m2m.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_test_m2m.sh",
               "time": 1792661315576
             },
             {
@@ -51714,7 +51714,7 @@
               "err": false,
               "added": 28,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_pull_corpus_md.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_pull_corpus_md.sh",
               "time": 1792661344182
             },
             {
@@ -51724,7 +51724,7 @@
               "err": false,
               "added": 44,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_inspect_b1b.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_inspect_b1b.sh",
               "time": 1792661497433
             },
             {
@@ -51734,7 +51734,7 @@
               "err": false,
               "added": 57,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_pull_from_b1b.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_pull_from_b1b.sh",
               "time": 1792661530633
             },
             {
@@ -51744,7 +51744,7 @@
               "err": false,
               "added": 196,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_audit_b1b_corpus.py",
+              "path": "D:\\projects\\_dsh_gpu\\_audit_b1b_corpus.py",
               "time": 1792662018371
             },
             {
@@ -51754,7 +51754,7 @@
               "err": false,
               "added": 414,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_audit_by_genre.py",
+              "path": "D:\\projects\\_dsh_gpu\\_audit_by_genre.py",
               "time": 1792662417451
             },
             {
@@ -51764,7 +51764,7 @@
               "err": false,
               "added": 8,
               "removed": 4,
-              "path": "D:\\my_projects\\_dsh_gpu\\_audit_by_genre.py",
+              "path": "D:\\projects\\_dsh_gpu\\_audit_by_genre.py",
               "time": 1792662622174
             },
             {
@@ -51774,7 +51774,7 @@
               "err": false,
               "added": 56,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\_audit_by_genre.py",
+              "path": "D:\\projects\\_dsh_gpu\\_audit_by_genre.py",
               "time": 1792662743299
             },
             {
@@ -51784,7 +51784,7 @@
               "err": false,
               "added": 15,
               "removed": 62,
-              "path": "D:\\my_projects\\_dsh_gpu\\_audit_by_genre.py",
+              "path": "D:\\projects\\_dsh_gpu\\_audit_by_genre.py",
               "time": 1792662747959
             },
             {
@@ -51794,7 +51794,7 @@
               "err": false,
               "added": 2,
               "removed": 2,
-              "path": "D:\\my_projects\\_dsh_gpu\\_audit_by_genre.py",
+              "path": "D:\\projects\\_dsh_gpu\\_audit_by_genre.py",
               "time": 1792662750509
             },
             {
@@ -51804,7 +51804,7 @@
               "err": false,
               "added": 34,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_stop_filter.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_stop_filter.sh",
               "time": 1792663374008
             },
             {
@@ -51814,7 +51814,7 @@
               "err": false,
               "added": 33,
               "removed": 24,
-              "path": "D:\\my_projects\\_dsh_gpu\\_audit_by_genre.py",
+              "path": "D:\\projects\\_dsh_gpu\\_audit_by_genre.py",
               "time": 1792663400643
             },
             {
@@ -51824,7 +51824,7 @@
               "err": false,
               "added": 54,
               "removed": 30,
-              "path": "D:\\my_projects\\_dsh_gpu\\_audit_by_genre.py",
+              "path": "D:\\projects\\_dsh_gpu\\_audit_by_genre.py",
               "time": 1792663404510
             },
             {
@@ -51834,7 +51834,7 @@
               "err": false,
               "added": 121,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_show_composition.py",
+              "path": "D:\\projects\\_dsh_gpu\\_show_composition.py",
               "time": 1792664741107
             },
             {
@@ -51844,7 +51844,7 @@
               "err": false,
               "added": 56,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_add_tool_cosmopedia.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_add_tool_cosmopedia.sh",
               "time": 1792666972779
             },
             {
@@ -51854,7 +51854,7 @@
               "err": false,
               "added": 43,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_postboot_check.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_postboot_check.sh",
               "time": 1792667161115
             },
             {
@@ -51864,7 +51864,7 @@
               "err": false,
               "added": 85,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_filter_sequential.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_filter_sequential.sh",
               "time": 1792668303072
             },
             {
@@ -51874,7 +51874,7 @@
               "err": false,
               "added": 130,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_parallel_get.py",
+              "path": "D:\\projects\\_dsh_gpu\\_parallel_get.py",
               "time": 1792669594275
             },
             {
@@ -51884,7 +51884,7 @@
               "err": false,
               "added": 39,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_pull_sft_corpus.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_pull_sft_corpus.sh",
               "time": 1792670708331
             },
             {
@@ -51894,7 +51894,7 @@
               "err": false,
               "added": 283,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_gate_corpus.py",
+              "path": "D:\\projects\\_dsh_gpu\\_gate_corpus.py",
               "time": 1792670879718
             },
             {
@@ -51904,7 +51904,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792670883496,
               "read": {
                 "start": 58,
@@ -51918,7 +51918,7 @@
               "err": false,
               "added": 70,
               "removed": 52,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792670890675
             },
             {
@@ -51928,7 +51928,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792670896301,
               "detail": "save_every|evaluate\\(|out_dir / f\"\\{name\\}|ntok ==|step % |先存盘",
               "hits": 12
@@ -51940,7 +51940,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792670905364,
               "read": {
                 "start": 353,
@@ -51954,7 +51954,7 @@
               "err": false,
               "added": 15,
               "removed": 5,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792670908592
             },
             {
@@ -51964,7 +51964,7 @@
               "err": false,
               "added": 7,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792670912231
             },
             {
@@ -51974,7 +51974,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792670914790,
               "read": {
                 "start": 402,
@@ -51988,7 +51988,7 @@
               "err": false,
               "added": 40,
               "removed": 16,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792670922791
             },
             {
@@ -51998,7 +51998,7 @@
               "err": false,
               "added": 58,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_three_gates.py",
+              "path": "D:\\projects\\_dsh_gpu\\_check_three_gates.py",
               "time": 1792670929652
             },
             {
@@ -52008,7 +52008,7 @@
               "err": false,
               "added": 24,
               "removed": 33,
-              "path": "D:\\my_projects\\_dsh_gpu\\_audit_by_genre.py",
+              "path": "D:\\projects\\_dsh_gpu\\_audit_by_genre.py",
               "time": 1792670966008
             },
             {
@@ -52018,7 +52018,7 @@
               "err": false,
               "added": 4,
               "removed": 2,
-              "path": "D:\\my_projects\\_dsh_gpu\\_filter_sequential.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_filter_sequential.sh",
               "time": 1792670968882
             },
             {
@@ -52028,7 +52028,7 @@
               "err": false,
               "added": 85,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_run_smoke_on_b1b.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_run_smoke_on_b1b.sh",
               "time": 1792671095815
             },
             {
@@ -52038,7 +52038,7 @@
               "err": false,
               "added": 61,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_smoke_on_b1b.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_smoke_on_b1b.sh",
               "time": 1792671280273
             },
             {
@@ -52048,7 +52048,7 @@
               "err": false,
               "added": 36,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_relaunch_smoke.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_relaunch_smoke.sh",
               "time": 1792671390985
             },
             {
@@ -52058,7 +52058,7 @@
               "err": false,
               "added": 39,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_force_smoke.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_force_smoke.sh",
               "time": 1792671525797
             },
             {
@@ -52068,7 +52068,7 @@
               "err": false,
               "added": 38,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_preflight.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_preflight.sh",
               "time": 1792671665268
             },
             {
@@ -52078,7 +52078,7 @@
               "err": false,
               "added": 27,
               "removed": 10,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792674688861
             },
             {
@@ -52088,7 +52088,7 @@
               "err": false,
               "added": 37,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_launch_smoke_final.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_launch_smoke_final.sh",
               "time": 1792674692504
             },
             {
@@ -52098,7 +52098,7 @@
               "err": false,
               "added": 13,
               "removed": 5,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792681452507
             },
             {
@@ -52108,7 +52108,7 @@
               "err": false,
               "added": 21,
               "removed": 3,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792681456604
             },
             {
@@ -52118,7 +52118,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792681459094,
               "read": {
                 "start": 424,
@@ -52132,7 +52132,7 @@
               "err": false,
               "added": 29,
               "removed": 29,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792681463791
             },
             {
@@ -52142,7 +52142,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792681467243,
               "read": {
                 "start": 455,
@@ -52156,7 +52156,7 @@
               "err": false,
               "added": 9,
               "removed": 25,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792681470786
             },
             {
@@ -52166,7 +52166,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792681475626,
               "detail": "rec\\[.loss.\\]|final_loss|_first_loss",
               "hits": 6
@@ -52178,7 +52178,7 @@
               "err": false,
               "added": 7,
               "removed": 2,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792681478479
             },
             {
@@ -52188,7 +52188,7 @@
               "err": false,
               "added": 3,
               "removed": 2,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792681480394
             },
             {
@@ -52198,7 +52198,7 @@
               "err": false,
               "added": 163,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_launch_full10b.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_launch_full10b.sh",
               "time": 1792681512134
             },
             {
@@ -52208,7 +52208,7 @@
               "err": false,
               "added": 17,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_push_and_launch.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_push_and_launch.sh",
               "time": 1792681571619
             },
             {
@@ -52218,7 +52218,7 @@
               "err": false,
               "added": 5,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792681708799
             },
             {
@@ -52228,7 +52228,7 @@
               "err": false,
               "added": 1,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792681711243
             },
             {
@@ -52238,7 +52238,7 @@
               "err": false,
               "added": 6,
               "removed": 5,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792681853239
             },
             {
@@ -52248,7 +52248,7 @@
               "err": false,
               "added": 18,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_args.py",
+              "path": "D:\\projects\\_dsh_gpu\\_check_args.py",
               "time": 1792681855973
             },
             {
@@ -52258,7 +52258,7 @@
               "err": false,
               "added": 95,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_plan_b_filter_on_b1b.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_plan_b_filter_on_b1b.sh",
               "time": 1792682563806
             },
             {
@@ -52268,7 +52268,7 @@
               "err": false,
               "added": 37,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_bump_concurrency.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_bump_concurrency.sh",
               "time": 1792682723710
             },
             {
@@ -52278,7 +52278,7 @@
               "err": false,
               "added": 132,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_rebuild_v2_launch.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_rebuild_v2_launch.sh",
               "time": 1792691263976
             },
             {
@@ -52288,7 +52288,7 @@
               "err": false,
               "added": 24,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_stop_and_gate.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_stop_and_gate.sh",
               "time": 1792691390941
             },
             {
@@ -52298,7 +52298,7 @@
               "err": false,
               "added": 75,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_final_launch.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_final_launch.sh",
               "time": 1792692437085
             },
             {
@@ -52308,7 +52308,7 @@
               "err": false,
               "added": 104,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_strip_rep3.py",
+              "path": "D:\\projects\\_dsh_gpu\\_strip_rep3.py",
               "time": 1792701379924
             },
             {
@@ -52318,7 +52318,7 @@
               "err": false,
               "added": 123,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_strip_rep3_v2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_strip_rep3_v2.py",
               "time": 1792701402948
             },
             {
@@ -52328,7 +52328,7 @@
               "err": false,
               "added": 132,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_corpus_launch.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_check_corpus_launch.sh",
               "time": 1792701421732
             },
             {
@@ -52338,7 +52338,7 @@
               "err": false,
               "added": 71,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_fill_to_10b_on_b1b.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_fill_to_10b_on_b1b.sh",
               "time": 1792701604568
             },
             {
@@ -52348,7 +52348,7 @@
               "err": false,
               "added": 138,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_push_cosmopedia.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_push_cosmopedia.sh",
               "time": 1792706182829
             },
             {
@@ -52358,7 +52358,7 @@
               "err": false,
               "added": 35,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_total.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_check_total.sh",
               "time": 1792706797785
             },
             {
@@ -52368,7 +52368,7 @@
               "err": false,
               "added": 118,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_redo_cosmopedia.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_redo_cosmopedia.sh",
               "time": 1792707002779
             },
             {
@@ -52378,7 +52378,7 @@
               "err": false,
               "added": 60,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_top_up_zh.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_top_up_zh.sh",
               "time": 1792708048463
             },
             {
@@ -52388,7 +52388,7 @@
               "err": false,
               "added": 56,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_top_up_zh2.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_top_up_zh2.sh",
               "time": 1792708174498
             },
             {
@@ -52398,7 +52398,7 @@
               "err": false,
               "added": 178,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_add_math.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_add_math.sh",
               "time": 1792708315301
             },
             {
@@ -52408,7 +52408,7 @@
               "err": false,
               "added": 121,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_launch_v3.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_launch_v3.sh",
               "time": 1792708587654
             },
             {
@@ -52418,7 +52418,7 @@
               "err": false,
               "added": 192,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_add_math_fixed.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_add_math_fixed.sh",
               "time": 1792708645254
             },
             {
@@ -52428,7 +52428,7 @@
               "err": false,
               "added": 131,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_tok_math2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_tok_math2.py",
               "time": 1792709636186
             },
             {
@@ -52438,7 +52438,7 @@
               "err": false,
               "added": 229,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_monitor_v3.py",
+              "path": "D:\\projects\\_dsh_gpu\\_monitor_v3.py",
               "time": 1792713897774
             },
             {
@@ -52448,7 +52448,7 @@
               "err": false,
               "added": 11,
               "removed": 8,
-              "path": "D:\\my_projects\\_dsh_gpu\\_monitor_v3.py",
+              "path": "D:\\projects\\_dsh_gpu\\_monitor_v3.py",
               "time": 1792713915483
             },
             {
@@ -52458,7 +52458,7 @@
               "err": false,
               "added": 8,
               "removed": 7,
-              "path": "D:\\my_projects\\_dsh_gpu\\_monitor_v3.py",
+              "path": "D:\\projects\\_dsh_gpu\\_monitor_v3.py",
               "time": 1792713918467
             },
             {
@@ -52468,7 +52468,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\webchat.py",
+              "path": "D:\\projects\\_dsh_gpu\\webchat.py",
               "time": 1792721787291,
               "read": {
                 "start": 74,
@@ -52482,7 +52482,7 @@
               "err": false,
               "added": 21,
               "removed": 11,
-              "path": "D:\\my_projects\\_dsh_gpu\\webchat.py",
+              "path": "D:\\projects\\_dsh_gpu\\webchat.py",
               "time": 1792721793911
             },
             {
@@ -52492,7 +52492,7 @@
               "err": false,
               "added": 16,
               "removed": 5,
-              "path": "D:\\my_projects\\_dsh_gpu\\webchat.py",
+              "path": "D:\\projects\\_dsh_gpu\\webchat.py",
               "time": 1792721967600
             },
             {
@@ -52502,7 +52502,7 @@
               "err": false,
               "added": 94,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_ask_arms.py",
+              "path": "D:\\projects\\_dsh_gpu\\_ask_arms.py",
               "time": 1792722232326
             },
             {
@@ -52512,7 +52512,7 @@
               "err": false,
               "added": 77,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_probe_webchat.py",
+              "path": "D:\\projects\\_dsh_gpu\\_probe_webchat.py",
               "time": 1792722458867
             },
             {
@@ -52522,7 +52522,7 @@
               "err": false,
               "added": 97,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_probe_webchat2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_probe_webchat2.py",
               "time": 1792722517584
             },
             {
@@ -52532,7 +52532,7 @@
               "err": false,
               "added": 115,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_ask_arms2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_ask_arms2.py",
               "time": 1792722669457
             },
             {
@@ -52542,7 +52542,7 @@
               "err": false,
               "added": 43,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_ask_xl.py",
+              "path": "D:\\projects\\_dsh_gpu\\_ask_xl.py",
               "time": 1792723041731
             },
             {
@@ -52552,7 +52552,7 @@
               "err": false,
               "added": 54,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_ask_deep.py",
+              "path": "D:\\projects\\_dsh_gpu\\_ask_deep.py",
               "time": 1792724427451
             },
             {
@@ -52562,7 +52562,7 @@
               "err": false,
               "added": 31,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_ask_n336.py",
+              "path": "D:\\projects\\_dsh_gpu\\_ask_n336.py",
               "time": 1792724874313
             },
             {
@@ -52572,7 +52572,7 @@
               "err": false,
               "added": 243,
               "removed": 0,
-              "path": "D:\\my_projects\\模型金句.md",
+              "path": "D:\\projects\\模型金句.md",
               "time": 1792725355870
             },
             {
@@ -52582,7 +52582,7 @@
               "err": false,
               "added": 108,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_ask_random.py",
+              "path": "D:\\projects\\_dsh_gpu\\_ask_random.py",
               "time": 1792725459004
             },
             {
@@ -52592,7 +52592,7 @@
               "err": false,
               "added": 84,
               "removed": 1,
-              "path": "D:\\my_projects\\模型金句.md",
+              "path": "D:\\projects\\模型金句.md",
               "time": 1792726065156
             },
             {
@@ -52602,7 +52602,7 @@
               "err": false,
               "added": 31,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_verify_n336.py",
+              "path": "D:\\projects\\_dsh_gpu\\_verify_n336.py",
               "time": 1792727272962
             },
             {
@@ -52612,7 +52612,7 @@
               "err": false,
               "added": 46,
               "removed": 3,
-              "path": "D:\\my_projects\\模型金句.md",
+              "path": "D:\\projects\\模型金句.md",
               "time": 1792727322747
             },
             {
@@ -52622,7 +52622,7 @@
               "err": false,
               "added": 35,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_show_ckpt.py",
+              "path": "D:\\projects\\_dsh_gpu\\_show_ckpt.py",
               "time": 1792739205156
             },
             {
@@ -52632,7 +52632,7 @@
               "err": false,
               "added": 27,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_show_ckpt2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_show_ckpt2.py",
               "time": 1792765760486
             },
             {
@@ -52642,7 +52642,7 @@
               "err": false,
               "added": 27,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_show_ckpt3.py",
+              "path": "D:\\projects\\_dsh_gpu\\_show_ckpt3.py",
               "time": 1792765797275
             },
             {
@@ -52652,7 +52652,7 @@
               "err": false,
               "added": 171,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_dupcheck_v3.py",
+              "path": "D:\\projects\\_dsh_gpu\\_dupcheck_v3.py",
               "time": 1792767938754
             },
             {
@@ -52662,7 +52662,7 @@
               "err": false,
               "added": 102,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_dedup_and_retrain.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_dedup_and_retrain.sh",
               "time": 1792769271393
             },
             {
@@ -52672,7 +52672,7 @@
               "err": false,
               "added": 235,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_build_corpus.py",
+              "path": "D:\\projects\\_dsh_gpu\\_build_corpus.py",
               "time": 1792769704816
             },
             {
@@ -52682,7 +52682,7 @@
               "err": true,
               "added": 34,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792795698468
             },
             {
@@ -52692,7 +52692,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792795700634,
               "read": {
                 "start": 210,
@@ -52706,7 +52706,7 @@
               "err": false,
               "added": 33,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792795705030
             },
             {
@@ -52716,7 +52716,7 @@
               "err": false,
               "added": 4,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792795716989
             },
             {
@@ -52726,7 +52726,7 @@
               "err": false,
               "added": 61,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_test_gate.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_test_gate.sh",
               "time": 1792795759397
             },
             {
@@ -52736,7 +52736,7 @@
               "err": false,
               "added": 65,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_dedup_final.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_dedup_final.sh",
               "time": 1792796382949
             },
             {
@@ -52746,7 +52746,7 @@
               "err": false,
               "added": 1,
               "removed": 1,
-              "path": "D:\\my_projects\\_dsh_gpu\\_dedup_final.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_dedup_final.sh",
               "time": 1792796402478
             },
             {
@@ -52756,7 +52756,7 @@
               "err": false,
               "added": 60,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_test_train_gate.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_test_train_gate.sh",
               "time": 1792797941562
             },
             {
@@ -52766,7 +52766,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792797999592,
               "read": {
                 "start": 172,
@@ -52780,7 +52780,7 @@
               "err": false,
               "added": 54,
               "removed": 6,
-              "path": "D:\\my_projects\\_dsh_gpu\\_continue_train_ddp.py",
+              "path": "D:\\projects\\_dsh_gpu\\_continue_train_ddp.py",
               "time": 1792798005224
             },
             {
@@ -52790,7 +52790,7 @@
               "err": false,
               "added": 68,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_test_train_gate2.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_test_train_gate2.sh",
               "time": 1792798026929
             },
             {
@@ -52800,7 +52800,7 @@
               "err": false,
               "added": 24,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_verify_c1.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_verify_c1.sh",
               "time": 1792798076841
             },
             {
@@ -52810,7 +52810,7 @@
               "err": false,
               "added": 38,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_verify_webchat.py",
+              "path": "D:\\projects\\_dsh_gpu\\_verify_webchat.py",
               "time": 1792798310161
             },
             {
@@ -52820,7 +52820,7 @@
               "err": false,
               "added": 187,
               "removed": 0,
-              "path": "D:\\my_projects\\Training-a-transformer-from-scratch\\纪律.md",
+              "path": "D:\\projects\\Training-a-transformer-from-scratch\\纪律.md",
               "time": 1792798373763
             },
             {
@@ -52830,7 +52830,7 @@
               "err": false,
               "added": 36,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_dedup_status.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_dedup_status.sh",
               "time": 1792802044882
             },
             {
@@ -52840,7 +52840,7 @@
               "err": false,
               "added": 214,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_two_gaps.py",
+              "path": "D:\\projects\\_dsh_gpu\\_check_two_gaps.py",
               "time": 1792803511322
             },
             {
@@ -52850,7 +52850,7 @@
               "err": false,
               "added": 119,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_push_and_check_md.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_push_and_check_md.sh",
               "time": 1792807065542
             },
             {
@@ -52860,7 +52860,7 @@
               "err": false,
               "added": 161,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_dedup_paper.py",
+              "path": "D:\\projects\\_dsh_gpu\\_dedup_paper.py",
               "time": 1792813721065
             },
             {
@@ -52870,7 +52870,7 @@
               "err": false,
               "added": 44,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_probe_paper.py",
+              "path": "D:\\projects\\_dsh_gpu\\_probe_paper.py",
               "time": 1792814056277
             },
             {
@@ -52880,7 +52880,7 @@
               "err": false,
               "added": 45,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_paper_ext.py",
+              "path": "D:\\projects\\_dsh_gpu\\_paper_ext.py",
               "time": 1792814079080
             },
             {
@@ -52890,7 +52890,7 @@
               "err": false,
               "added": 167,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_paper_tex.py",
+              "path": "D:\\projects\\_dsh_gpu\\_paper_tex.py",
               "time": 1792814698380
             },
             {
@@ -52900,7 +52900,7 @@
               "err": false,
               "added": 234,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_audit_C_fullhash.py",
+              "path": "D:\\projects\\_dsh_gpu\\_audit_C_fullhash.py",
               "time": 1792814972912
             },
             {
@@ -52910,7 +52910,7 @@
               "err": false,
               "added": 260,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_audit_C_v2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_audit_C_v2.py",
               "time": 1792815434394
             },
             {
@@ -52920,7 +52920,7 @@
               "err": true,
               "added": 35,
               "removed": 22,
-              "path": "D:\\my_projects\\_dsh_gpu\\_audit_C_v2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_audit_C_v2.py",
               "time": 1792815952006
             },
             {
@@ -52930,7 +52930,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_audit_C_v2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_audit_C_v2.py",
               "time": 1792815956376,
               "read": {
                 "start": 40,
@@ -52944,7 +52944,7 @@
               "err": false,
               "added": 36,
               "removed": 21,
-              "path": "D:\\my_projects\\_dsh_gpu\\_audit_C_v2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_audit_C_v2.py",
               "time": 1792815960613
             },
             {
@@ -52954,7 +52954,7 @@
               "err": false,
               "added": 30,
               "removed": 19,
-              "path": "D:\\my_projects\\_dsh_gpu\\_audit_C_v2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_audit_C_v2.py",
               "time": 1792816549331
             },
             {
@@ -52964,7 +52964,7 @@
               "err": false,
               "added": 70,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_diag_mem.py",
+              "path": "D:\\projects\\_dsh_gpu\\_diag_mem.py",
               "time": 1792817151491
             },
             {
@@ -52974,7 +52974,7 @@
               "err": true,
               "added": 42,
               "removed": 30,
-              "path": "D:\\my_projects\\_dsh_gpu\\_audit_C_v2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_audit_C_v2.py",
               "time": 1792817232787
             },
             {
@@ -52984,7 +52984,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_audit_C_v2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_audit_C_v2.py",
               "time": 1792817234631,
               "read": {
                 "start": 42,
@@ -52998,7 +52998,7 @@
               "err": false,
               "added": 43,
               "removed": 28,
-              "path": "D:\\my_projects\\_dsh_gpu\\_audit_C_v2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_audit_C_v2.py",
               "time": 1792817242372
             },
             {
@@ -53008,7 +53008,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_audit_C_v2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_audit_C_v2.py",
               "time": 1792817841940,
               "read": {
                 "start": 93,
@@ -53022,7 +53022,7 @@
               "err": false,
               "added": 2,
               "removed": 4,
-              "path": "D:\\my_projects\\_dsh_gpu\\_audit_C_v2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_audit_C_v2.py",
               "time": 1792817844433
             },
             {
@@ -53032,7 +53032,7 @@
               "err": false,
               "added": 336,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_gate_corpus_v2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_gate_corpus_v2.py",
               "time": 1792820223270
             },
             {
@@ -53042,7 +53042,7 @@
               "err": false,
               "added": 81,
               "removed": 56,
-              "path": "D:\\my_projects\\_dsh_gpu\\_gate_corpus_v2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_gate_corpus_v2.py",
               "time": 1792820679805
             },
             {
@@ -53052,7 +53052,7 @@
               "err": false,
               "added": 89,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_test_containment.py",
+              "path": "D:\\projects\\_dsh_gpu\\_test_containment.py",
               "time": 1792821775500
             },
             {
@@ -53062,7 +53062,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\_auditA\\s1_scan.py",
+              "path": "D:\\projects\\_auditA\\s1_scan.py",
               "time": 1792837109135,
               "read": {
                 "start": 35,
@@ -53076,7 +53076,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\_auditA\\s1_scan.py",
+              "path": "D:\\projects\\_auditA\\s1_scan.py",
               "time": 1792837110761,
               "read": {
                 "start": 114,
@@ -53090,7 +53090,7 @@
               "err": false,
               "added": 315,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_gate_corpus_v3.py",
+              "path": "D:\\projects\\_dsh_gpu\\_gate_corpus_v3.py",
               "time": 1792837127971
             },
             {
@@ -53100,7 +53100,7 @@
               "err": false,
               "added": 265,
               "removed": 0,
-              "path": "D:\\my_projects\\Training-a-transformer-from-scratch\\论文素材-语料去重闸方法论.md",
+              "path": "D:\\projects\\Training-a-transformer-from-scratch\\论文素材-语料去重闸方法论.md",
               "time": 1792837573258
             },
             {
@@ -53110,7 +53110,7 @@
               "err": false,
               "added": 105,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_execute_7_actions.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_execute_7_actions.sh",
               "time": 1792837583218
             },
             {
@@ -53120,7 +53120,7 @@
               "err": false,
               "added": 31,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_fix_and_gate.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_fix_and_gate.sh",
               "time": 1792837694815
             },
             {
@@ -53130,7 +53130,7 @@
               "err": false,
               "added": 56,
               "removed": 23,
-              "path": "D:\\my_projects\\_dsh_gpu\\_gate_corpus_v3.py",
+              "path": "D:\\projects\\_dsh_gpu\\_gate_corpus_v3.py",
               "time": 1792838263936
             },
             {
@@ -53140,7 +53140,7 @@
               "err": false,
               "added": 20,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_clean_list_rerun.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_clean_list_rerun.sh",
               "time": 1792838769960
             },
             {
@@ -53150,7 +53150,7 @@
               "err": false,
               "added": 59,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_verify_v6.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_verify_v6.sh",
               "time": 1792839786995
             },
             {
@@ -53160,7 +53160,7 @@
               "err": false,
               "added": 219,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_audit_v6_C.py",
+              "path": "D:\\projects\\_dsh_gpu\\_audit_v6_C.py",
               "time": 1792839837478
             },
             {
@@ -53170,7 +53170,7 @@
               "err": false,
               "added": 132,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_dedup_en_v2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_dedup_en_v2.py",
               "time": 1792840799212
             },
             {
@@ -53180,7 +53180,7 @@
               "err": false,
               "added": 136,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_dedup_en_v3.py",
+              "path": "D:\\projects\\_dsh_gpu\\_dedup_en_v3.py",
               "time": 1792841203072
             },
             {
@@ -53190,7 +53190,7 @@
               "err": false,
               "added": 451,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_gate_corpus_v4.py",
+              "path": "D:\\projects\\_dsh_gpu\\_gate_corpus_v4.py",
               "time": 1792843152971
             },
             {
@@ -53200,7 +53200,7 @@
               "err": false,
               "added": 34,
               "removed": 39,
-              "path": "D:\\my_projects\\_dsh_gpu\\_gate_corpus_v4.py",
+              "path": "D:\\projects\\_dsh_gpu\\_gate_corpus_v4.py",
               "time": 1792843160194
             },
             {
@@ -53210,7 +53210,7 @@
               "err": false,
               "added": 69,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_patch_v4_intra.py",
+              "path": "D:\\projects\\_dsh_gpu\\_patch_v4_intra.py",
               "time": 1792843173285
             },
             {
@@ -53220,7 +53220,7 @@
               "err": false,
               "added": 109,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_patch_v4_spread.py",
+              "path": "D:\\projects\\_dsh_gpu\\_patch_v4_spread.py",
               "time": 1792843233314
             },
             {
@@ -53230,7 +53230,7 @@
               "err": false,
               "added": 146,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_recover_java.py",
+              "path": "D:\\projects\\_dsh_gpu\\_recover_java.py",
               "time": 1792844283166
             },
             {
@@ -53240,7 +53240,7 @@
               "err": false,
               "added": 174,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_profile_internal_dedup.py",
+              "path": "D:\\projects\\_dsh_gpu\\_profile_internal_dedup.py",
               "time": 1792844736211
             },
             {
@@ -53250,7 +53250,7 @@
               "err": false,
               "added": 13,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_dd_two.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_dd_two.sh",
               "time": 1792844757954
             },
             {
@@ -53260,7 +53260,7 @@
               "err": false,
               "added": 56,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_build_v7.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_build_v7.sh",
               "time": 1792844792708
             },
             {
@@ -53270,7 +53270,7 @@
               "err": false,
               "added": 109,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_patch_v4_resurrect.py",
+              "path": "D:\\projects\\_dsh_gpu\\_patch_v4_resurrect.py",
               "time": 1792845460447
             },
             {
@@ -53280,7 +53280,7 @@
               "err": false,
               "added": 11,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_build_v7b.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_build_v7b.sh",
               "time": 1792845474463
             },
             {
@@ -53290,7 +53290,7 @@
               "err": false,
               "added": 29,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_final_v7.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_final_v7.sh",
               "time": 1792846147464
             },
             {
@@ -53314,7 +53314,7 @@
               "err": false,
               "added": 53,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_img_dedup.py",
+              "path": "D:\\projects\\_dsh_gpu\\_img_dedup.py",
               "time": 1792848335868
             },
             {
@@ -53324,7 +53324,7 @@
               "err": true,
               "added": 65,
               "removed": 3,
-              "path": "D:\\my_projects\\模型金句.md",
+              "path": "D:\\projects\\模型金句.md",
               "time": 1792848498044
             },
             {
@@ -53334,7 +53334,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\模型金句.md",
+              "path": "D:\\projects\\模型金句.md",
               "time": 1792848511942,
               "read": {
                 "start": 338,
@@ -53348,7 +53348,7 @@
               "err": false,
               "added": 66,
               "removed": 5,
-              "path": "D:\\my_projects\\模型金句.md",
+              "path": "D:\\projects\\模型金句.md",
               "time": 1792848520426
             },
             {
@@ -53358,7 +53358,7 @@
               "err": false,
               "added": 65,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_switch_to_v7.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_switch_to_v7.sh",
               "time": 1792848546017
             },
             {
@@ -53368,7 +53368,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\my_projects\\Training-a-transformer-from-scratch\\README.md",
+              "path": "D:\\projects\\Training-a-transformer-from-scratch\\README.md",
               "time": 1792848572802,
               "read": {
                 "start": 1,
@@ -53382,7 +53382,7 @@
               "err": false,
               "added": 24,
               "removed": 5,
-              "path": "D:\\my_projects\\Training-a-transformer-from-scratch\\README.md",
+              "path": "D:\\projects\\Training-a-transformer-from-scratch\\README.md",
               "time": 1792848580250
             },
             {
@@ -53392,7 +53392,7 @@
               "err": false,
               "added": 94,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_merge_imgs.py",
+              "path": "D:\\projects\\_dsh_gpu\\_merge_imgs.py",
               "time": 1792848743146
             },
             {
@@ -53402,7 +53402,7 @@
               "err": false,
               "added": 131,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_merge_imgs2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_merge_imgs2.py",
               "time": 1792848751212
             },
             {
@@ -53412,7 +53412,7 @@
               "err": false,
               "added": 87,
               "removed": 5,
-              "path": "D:\\my_projects\\模型金句.md",
+              "path": "D:\\projects\\模型金句.md",
               "time": 1792848768111
             },
             {
@@ -53422,7 +53422,7 @@
               "err": false,
               "added": 62,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_ask_bigq.py",
+              "path": "D:\\projects\\_dsh_gpu\\_ask_bigq.py",
               "time": 1792850468353
             },
             {
@@ -53432,7 +53432,7 @@
               "err": false,
               "added": 71,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_ask_bigq2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_ask_bigq2.py",
               "time": 1792850977446
             },
             {
@@ -53442,7 +53442,7 @@
               "err": false,
               "added": 74,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_ask_bigq3.py",
+              "path": "D:\\projects\\_dsh_gpu\\_ask_bigq3.py",
               "time": 1792851795604
             },
             {
@@ -53452,7 +53452,7 @@
               "err": false,
               "added": 176,
               "removed": 5,
-              "path": "D:\\my_projects\\模型金句.md",
+              "path": "D:\\projects\\模型金句.md",
               "time": 1792851893806
             },
             {
@@ -53462,7 +53462,7 @@
               "err": false,
               "added": 78,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_ask_bigq4.py",
+              "path": "D:\\projects\\_dsh_gpu\\_ask_bigq4.py",
               "time": 1792852494401
             },
             {
@@ -53472,7 +53472,7 @@
               "err": false,
               "added": 102,
               "removed": 12,
-              "path": "D:\\my_projects\\Training-a-transformer-from-scratch\\论文素材-语料去重闸方法论.md",
+              "path": "D:\\projects\\Training-a-transformer-from-scratch\\论文素材-语料去重闸方法论.md",
               "time": 1792856704991
             },
             {
@@ -53482,7 +53482,7 @@
               "err": false,
               "added": 211,
               "removed": 0,
-              "path": "D:\\my_projects\\corpus-dedup-ladder\\README.md",
+              "path": "D:\\projects\\corpus-dedup-ladder\\README.md",
               "time": 1792857323270
             },
             {
@@ -53492,7 +53492,7 @@
               "err": false,
               "added": 379,
               "removed": 0,
-              "path": "D:\\my_projects\\corpus-dedup-ladder\\paper.tex",
+              "path": "D:\\projects\\corpus-dedup-ladder\\paper.tex",
               "time": 1792857345528
             },
             {
@@ -53502,7 +53502,7 @@
               "err": false,
               "added": 49,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_switch_v8.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_switch_v8.sh",
               "time": 1792860526574
             },
             {
@@ -53512,7 +53512,7 @@
               "err": false,
               "added": 257,
               "removed": 0,
-              "path": "D:\\my_projects\\corpus-dedup-ladder\\docs\\04-benchmark.md",
+              "path": "D:\\projects\\corpus-dedup-ladder\\docs\\04-benchmark.md",
               "time": 1792861380143
             },
             {
@@ -53522,7 +53522,7 @@
               "err": false,
               "added": 87,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_ml_quiz.py",
+              "path": "D:\\projects\\_dsh_gpu\\_ml_quiz.py",
               "time": 1792861396919
             },
             {
@@ -53532,7 +53532,7 @@
               "err": false,
               "added": 74,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_ml_quiz2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_ml_quiz2.py",
               "time": 1792864462373
             },
             {
@@ -53542,7 +53542,7 @@
               "err": false,
               "added": 69,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_work_quiz.py",
+              "path": "D:\\projects\\_dsh_gpu\\_work_quiz.py",
               "time": 1792866629024
             },
             {
@@ -53552,7 +53552,7 @@
               "err": false,
               "added": 68,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_work_quiz2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_work_quiz2.py",
               "time": 1792866732742
             },
             {
@@ -53562,7 +53562,7 @@
               "err": false,
               "added": 126,
               "removed": 3,
-              "path": "D:\\my_projects\\模型金句.md",
+              "path": "D:\\projects\\模型金句.md",
               "time": 1792867183914
             },
             {
@@ -53572,7 +53572,7 @@
               "err": false,
               "added": 34,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_v9v10.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_check_v9v10.sh",
               "time": 1792869475921
             },
             {
@@ -53582,7 +53582,7 @@
               "err": false,
               "added": 7,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_set_current_v9.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_set_current_v9.sh",
               "time": 1792869519865
             },
             {
@@ -53592,7 +53592,7 @@
               "err": false,
               "added": 62,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_clean_and_survey.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_clean_and_survey.sh",
               "time": 1792870439464
             },
             {
@@ -53602,7 +53602,7 @@
               "err": false,
               "added": 30,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_set_v10t050.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_set_v10t050.sh",
               "time": 1792871486453
             },
             {
@@ -53612,7 +53612,7 @@
               "err": false,
               "added": 34,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_v11v12.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_check_v11v12.sh",
               "time": 1792884448268
             },
             {
@@ -53622,7 +53622,7 @@
               "err": false,
               "added": 129,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_merge_v13.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_merge_v13.sh",
               "time": 1792884476602
             },
             {
@@ -53632,7 +53632,7 @@
               "err": false,
               "added": 41,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_clean_disk2.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_clean_disk2.sh",
               "time": 1792885208072
             },
             {
@@ -53642,7 +53642,7 @@
               "err": false,
               "added": 37,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_java_residual.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_check_java_residual.sh",
               "time": 1792885790323
             },
             {
@@ -53652,7 +53652,7 @@
               "err": false,
               "added": 107,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_fix_java_break.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_fix_java_break.sh",
               "time": 1792885817221
             },
             {
@@ -53662,7 +53662,7 @@
               "err": false,
               "added": 62,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_pre_delete_check.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_pre_delete_check.sh",
               "time": 1792886311106
             },
             {
@@ -53672,7 +53672,7 @@
               "err": false,
               "added": 16,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_models_inv.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_models_inv.sh",
               "time": 1792886344466
             },
             {
@@ -53682,7 +53682,7 @@
               "err": false,
               "added": 78,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_clean_disk3.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_clean_disk3.sh",
               "time": 1792886368053
             },
             {
@@ -53692,7 +53692,7 @@
               "err": false,
               "added": 138,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_migrate_to_ops.py",
+              "path": "D:\\projects\\_dsh_gpu\\_migrate_to_ops.py",
               "time": 1792886475224
             },
             {
@@ -53702,7 +53702,7 @@
               "err": false,
               "added": 113,
               "removed": 0,
-              "path": "D:\\my_projects\\Training-a-transformer-from-scratch\\ops\\dedup\\README.md",
+              "path": "D:\\projects\\Training-a-transformer-from-scratch\\ops\\dedup\\README.md",
               "time": 1792886501165
             },
             {
@@ -53712,7 +53712,7 @@
               "err": false,
               "added": 128,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_backup_v3_ckpt.py",
+              "path": "D:\\projects\\_dsh_gpu\\_backup_v3_ckpt.py",
               "time": 1792886612792
             },
             {
@@ -53722,7 +53722,7 @@
               "err": false,
               "added": 102,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_fix_v13_drop_java.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_fix_v13_drop_java.sh",
               "time": 1792887377841
             },
             {
@@ -53732,7 +53732,7 @@
               "err": false,
               "added": 76,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_switch_to_v13_final.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_switch_to_v13_final.sh",
               "time": 1792893221437
             },
             {
@@ -53742,7 +53742,7 @@
               "err": false,
               "added": 198,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_math_md.py",
+              "path": "D:\\projects\\_dsh_gpu\\_check_math_md.py",
               "time": 1792894007433
             },
             {
@@ -53752,7 +53752,7 @@
               "err": false,
               "added": 120,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_math_md2.py",
+              "path": "D:\\projects\\_dsh_gpu\\_check_math_md2.py",
               "time": 1792894053051
             },
             {
@@ -53762,7 +53762,7 @@
               "err": false,
               "added": 46,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_switch_to_v14.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_switch_to_v14.sh",
               "time": 1792900215312
             },
             {
@@ -53772,7 +53772,7 @@
               "err": false,
               "added": 31,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_list_baidu.py",
+              "path": "D:\\projects\\_dsh_gpu\\_list_baidu.py",
               "time": 1792902139723
             },
             {
@@ -53782,7 +53782,7 @@
               "err": false,
               "added": 110,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_pick_books.py",
+              "path": "D:\\projects\\_dsh_gpu\\_pick_books.py",
               "time": 1792902203949
             },
             {
@@ -53792,7 +53792,7 @@
               "err": false,
               "added": 81,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_survey_baidu_left.py",
+              "path": "D:\\projects\\_dsh_gpu\\_survey_baidu_left.py",
               "time": 1792927583306
             },
             {
@@ -53802,7 +53802,7 @@
               "err": false,
               "added": 228,
               "removed": 0,
-              "path": "D:\\my_projects\\Training-a-transformer-from-scratch\\ops\\train\\_design_800m_v2.py",
+              "path": "D:\\projects\\Training-a-transformer-from-scratch\\ops\\train\\_design_800m_v2.py",
               "time": 1792928001172
             },
             {
@@ -53812,7 +53812,7 @@
               "err": false,
               "added": 81,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_pick_finance_mgmt.py",
+              "path": "D:\\projects\\_dsh_gpu\\_pick_finance_mgmt.py",
               "time": 1792928509032
             },
             {
@@ -53822,7 +53822,7 @@
               "err": false,
               "added": 198,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_html_to_md.py",
+              "path": "D:\\projects\\_dsh_gpu\\_html_to_md.py",
               "time": 1792928959717
             },
             {
@@ -53832,7 +53832,7 @@
               "err": false,
               "added": 80,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_before_big_delete.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_check_before_big_delete.sh",
               "time": 1792928988192
             },
             {
@@ -53842,7 +53842,7 @@
               "err": false,
               "added": 85,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_clean_disk4.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_clean_disk4.sh",
               "time": 1792929097494
             },
             {
@@ -53852,7 +53852,7 @@
               "err": false,
               "added": 49,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_prep_backup_65k.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_prep_backup_65k.sh",
               "time": 1792929138055
             },
             {
@@ -53862,7 +53862,7 @@
               "err": false,
               "added": 32,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_survey_box.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_survey_box.sh",
               "time": 1792930924894
             },
             {
@@ -53872,7 +53872,7 @@
               "err": false,
               "added": 72,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_clean_box2.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_clean_box2.sh",
               "time": 1792930959109
             },
             {
@@ -53882,7 +53882,7 @@
               "err": false,
               "added": 89,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_clean_overlay.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_clean_overlay.sh",
               "time": 1792930997408
             },
             {
@@ -53892,7 +53892,7 @@
               "err": false,
               "added": 63,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_diag_broken.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_diag_broken.sh",
               "time": 1792931053601
             },
             {
@@ -53902,7 +53902,7 @@
               "err": false,
               "added": 84,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_inventory_report.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_inventory_report.sh",
               "time": 1792931648777
             },
             {
@@ -53912,7 +53912,7 @@
               "err": false,
               "added": 27,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_probe_019.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_probe_019.sh",
               "time": 1792931739208
             },
             {
@@ -53922,7 +53922,7 @@
               "err": false,
               "added": 32,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_probe_019b.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_probe_019b.sh",
               "time": 1792931771547
             },
             {
@@ -53932,7 +53932,7 @@
               "err": false,
               "added": 29,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_list_019_ckpt.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_list_019_ckpt.sh",
               "time": 1792931869455
             },
             {
@@ -53942,7 +53942,7 @@
               "err": false,
               "added": 64,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_clean_019.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_clean_019.sh",
               "time": 1792932366873
             },
             {
@@ -53952,7 +53952,7 @@
               "err": false,
               "added": 98,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_harden_v14.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_harden_v14.sh",
               "time": 1792932764238
             },
             {
@@ -53962,7 +53962,7 @@
               "err": false,
               "added": 42,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_downloads.sh",
+              "path": "D:\\projects\\_dsh_gpu\\_check_downloads.sh",
               "time": 1792932906315
             },
             {
@@ -53972,7 +53972,7 @@
               "err": false,
               "added": 152,
               "removed": 0,
-              "path": "D:\\my_projects\\Training-a-transformer-from-scratch\\docs\\next-1b-design.md",
+              "path": "D:\\projects\\Training-a-transformer-from-scratch\\docs\\next-1b-design.md",
               "time": 1792932980318
             },
             {
@@ -53982,7 +53982,7 @@
               "err": false,
               "added": 1,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_probe_new_machine.txt",
+              "path": "D:\\projects\\_dsh_gpu\\_probe_new_machine.txt",
               "time": 1792939455146
             },
             {
@@ -53992,7 +53992,7 @@
               "err": false,
               "added": 43,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_verify_worker.py",
+              "path": "D:\\projects\\_dsh_gpu\\_verify_worker.py",
               "time": 1792940162888
             },
             {
@@ -54002,7 +54002,7 @@
               "err": false,
               "added": 97,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_worker_setup.py",
+              "path": "D:\\projects\\_dsh_gpu\\_worker_setup.py",
               "time": 1792941198058
             },
             {
@@ -54012,7 +54012,7 @@
               "err": false,
               "added": 4,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\gpu.env.worker",
+              "path": "D:\\projects\\_dsh_gpu\\gpu.env.worker",
               "time": 1792941400224
             },
             {
@@ -54022,7 +54022,7 @@
               "err": false,
               "added": 4,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\gpu.env.049",
+              "path": "D:\\projects\\_dsh_gpu\\gpu.env.049",
               "time": 1792945120614
             },
             {
@@ -54032,7 +54032,7 @@
               "err": true,
               "added": 4,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\gpu.env.049",
+              "path": "D:\\projects\\_dsh_gpu\\gpu.env.049",
               "time": 1792945414416
             },
             {
@@ -54042,7 +54042,7 @@
               "err": false,
               "added": 52,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_worker_now.py",
+              "path": "D:\\projects\\_dsh_gpu\\_check_worker_now.py",
               "time": 1792949347465
             },
             {
@@ -54052,7 +54052,7 @@
               "err": false,
               "added": 144,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_powerloss_check.py",
+              "path": "D:\\projects\\_dsh_gpu\\_powerloss_check.py",
               "time": 1792968999899
             },
             {
@@ -54062,7 +54062,7 @@
               "err": false,
               "added": 109,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_postboot_check.py",
+              "path": "D:\\projects\\_dsh_gpu\\_postboot_check.py",
               "time": 1792980533839
             },
             {
@@ -54072,7 +54072,7 @@
               "err": false,
               "added": 104,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_real_cpu_check.py",
+              "path": "D:\\projects\\_dsh_gpu\\_real_cpu_check.py",
               "time": 1792987284654
             },
             {
@@ -54082,7 +54082,7 @@
               "err": false,
               "added": 32,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_find_paper_profiles.py",
+              "path": "D:\\projects\\_dsh_gpu\\_find_paper_profiles.py",
               "time": 1792994049134
             },
             {
@@ -54092,7 +54092,7 @@
               "err": false,
               "added": 123,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_remove_paper_tex.py",
+              "path": "D:\\projects\\_dsh_gpu\\_remove_paper_tex.py",
               "time": 1792994075828
             },
             {
@@ -54102,7 +54102,7 @@
               "err": false,
               "added": 161,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_transfer_019_to_b1b.py",
+              "path": "D:\\projects\\_dsh_gpu\\_transfer_019_to_b1b.py",
               "time": 1792999807034
             },
             {
@@ -54112,7 +54112,7 @@
               "err": false,
               "added": 113,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_probe_pdf_textlayer.py",
+              "path": "D:\\projects\\_dsh_gpu\\_probe_pdf_textlayer.py",
               "time": 1792999850980
             },
             {
@@ -54122,7 +54122,7 @@
               "err": false,
               "added": 91,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_ratio_check.py",
+              "path": "D:\\projects\\_dsh_gpu\\_ratio_check.py",
               "time": 1793001003976
             },
             {
@@ -54132,7 +54132,7 @@
               "err": false,
               "added": 47,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_check_exam_and_docs.py",
+              "path": "D:\\projects\\_dsh_gpu\\_check_exam_and_docs.py",
               "time": 1793001605804
             },
             {
@@ -54142,7 +54142,7 @@
               "err": false,
               "added": 105,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_organize_textlayer.py",
+              "path": "D:\\projects\\_dsh_gpu\\_organize_textlayer.py",
               "time": 1793005032888
             },
             {
@@ -54152,7 +54152,7 @@
               "err": false,
               "added": 128,
               "removed": 0,
-              "path": "D:\\my_projects\\_dsh_gpu\\_auto_delete_after_transfer.py",
+              "path": "D:\\projects\\_dsh_gpu\\_auto_delete_after_transfer.py",
               "time": 1793005189419
             },
             {
@@ -54162,7 +54162,7 @@
               "err": false,
               "added": 273,
               "removed": 0,
-              "path": "D:\\my_projects\\交接-2026-10-26.md",
+              "path": "D:\\projects\\交接-2026-10-26.md",
               "time": 1793011988506
             }
           ],

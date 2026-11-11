@@ -15,7 +15,7 @@
   "per_variant": {
     "bpe-16000": {
       "variant": "bpe-16000",
-      "checkpoint": "D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\runs\\e33258cc74f3f35b.pt",
+      "checkpoint": "D:\\projects\\Training-a-transformer-from-scratch\\checkpoints\\runs\\e33258cc74f3f35b.pt",
       "n_tokens_val": 4879198,
       "bpb_per_set": [
         1.4991376499229847,
@@ -32,7 +32,7 @@
     },
     "bpe-32000": {
       "variant": "bpe-32000",
-      "checkpoint": "D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\runs\\93c467d35abd0887.pt",
+      "checkpoint": "D:\\projects\\Training-a-transformer-from-scratch\\checkpoints\\runs\\93c467d35abd0887.pt",
       "n_tokens_val": 4486124,
       "bpb_per_set": [
         1.4117530963219822,
@@ -49,7 +49,7 @@
     },
     "bpe-4000": {
       "variant": "bpe-4000",
-      "checkpoint": "D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\runs\\dd6fa136ec2cca25.pt",
+      "checkpoint": "D:\\projects\\Training-a-transformer-from-scratch\\checkpoints\\runs\\dd6fa136ec2cca25.pt",
       "n_tokens_val": 6075096,
       "bpb_per_set": [
         1.6533496502931169,
@@ -66,7 +66,7 @@
     },
     "bpe-8000": {
       "variant": "bpe-8000",
-      "checkpoint": "D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\runs\\08bc20a44e11af86.pt",
+      "checkpoint": "D:\\projects\\Training-a-transformer-from-scratch\\checkpoints\\runs\\08bc20a44e11af86.pt",
       "n_tokens_val": 5385378,
       "bpb_per_set": [
         1.8504772287480942,
@@ -83,7 +83,7 @@
     },
     "byte": {
       "variant": "byte",
-      "checkpoint": "D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\runs\\1bd80d0fcddfc8ba.pt",
+      "checkpoint": "D:\\projects\\Training-a-transformer-from-scratch\\checkpoints\\runs\\1bd80d0fcddfc8ba.pt",
       "n_tokens_val": 17879642,
       "bpb_per_set": [
         1.5956469877981385,
@@ -100,7 +100,7 @@
     },
     "char": {
       "variant": "char",
-      "checkpoint": "D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\runs\\e1e04d0216beee28.pt",
+      "checkpoint": "D:\\projects\\Training-a-transformer-from-scratch\\checkpoints\\runs\\e1e04d0216beee28.pt",
       "n_tokens_val": 7051289,
       "bpb_per_set": [
         1.4283548420992647,

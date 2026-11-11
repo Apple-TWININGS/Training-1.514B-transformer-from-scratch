@@ -1,6 +1,6 @@
 {
  "generated_at": "2026-10-28",
- "output": "D:\\my_projects\\Training-a-transformer-from-scratch\\小模型语料\\sft-wikidata.json",
+ "output": "D:\\projects\\Training-a-transformer-from-scratch\\小模型语料\\sft-wikidata.json",
  "total": 43403,
  "by_source": {
   "zh_dynasty_table": 24257,

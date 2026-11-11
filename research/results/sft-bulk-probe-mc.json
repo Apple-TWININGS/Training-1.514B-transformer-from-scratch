@@ -65,7 +65,7 @@
   "n": 379
  },
  "probe_meta": {
-  "corpus": "D:\\my_projects\\_dsh_gpu\\notes-corpus",
+  "corpus": "D:\\projects\\_dsh_gpu\\notes-corpus",
   "seed": 0,
   "n_notes": 12,
   "n_distractors": 3,

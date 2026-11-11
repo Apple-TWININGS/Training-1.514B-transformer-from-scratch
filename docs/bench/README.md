@@ -117,7 +117,7 @@ curl -s http://127.0.0.1:8765/bench/items | head -c 300
 curl -s -X POST http://127.0.0.1:8765/bench/run -H 'Content-Type: application/json' \
   -d '{"qid":61,"model":"xlv16","no_repeat":3,"rep_penalty":1.0}'   # NDJSON 流，最后一行为 end + judge
 python ops/_bench_selftable.py --out docs/archive/bench-过程/最终表-六模型.md      # 重出总分表
-python ops/_bench_local_run.py xlv16 --out-dir D:\my_projects\_dsh_gpu  # 本地整把跑（断点续跑）
+python ops/_bench_local_run.py xlv16 --out-dir D:\projects\_dsh_gpu  # 本地整把跑（断点续跑）
 ```
 
 ## 六、判据改过哪些（v2，累计 60 条）

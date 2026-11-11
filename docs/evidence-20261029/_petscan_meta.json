@@ -53,17 +53,17 @@
  },
  "files": {
   "histgeo": {
-   "path": "D:\\my_projects\\Training-a-transformer-from-scratch\\docs\\evidence-20261029\\zhwiki_histgeo_titles.txt",
+   "path": "D:\\projects\\Training-a-transformer-from-scratch\\docs\\evidence-20261029\\zhwiki_histgeo_titles.txt",
    "lines": 305626,
    "bytes": 5004652
   },
   "histgeo_wide": {
-   "path": "D:\\my_projects\\Training-a-transformer-from-scratch\\docs\\evidence-20261029\\zhwiki_histgeo_titles_wide.txt",
+   "path": "D:\\projects\\Training-a-transformer-from-scratch\\docs\\evidence-20261029\\zhwiki_histgeo_titles_wide.txt",
    "lines": 354978,
    "bytes": 5797873
   },
   "wenbo": {
-   "path": "D:\\my_projects\\Training-a-transformer-from-scratch\\docs\\evidence-20261029\\zhwiki_wenbo_titles.txt",
+   "path": "D:\\projects\\Training-a-transformer-from-scratch\\docs\\evidence-20261029\\zhwiki_wenbo_titles.txt",
    "lines": 41491,
    "bytes": 830374
   }

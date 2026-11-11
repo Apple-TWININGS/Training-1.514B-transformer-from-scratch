@@ -77,7 +77,7 @@ RSS 逐分钟：`/root/autodl-tmp/watchdog.log`
 
 ## 本地 Python 注意
 `python` 在 PATH 里指向微软商店桩（静默无输出）。
-正解：`D:\my_projects\Training-a-transformer-from-scratch\.venv\Scripts\python.exe`
+正解：`D:\projects\Training-a-transformer-from-scratch\.venv\Scripts\python.exe`
 
 ---
 
@@ -1961,7 +1961,7 @@ r26  (scratch3,story5)   179,343    4,529,268         3         5   ← 本轮
 
 ## 五、硬件批已交付并核完（`hardware_200.txt`，219 条 / 63 个概念）
 
-来源：`D:\my_projects\HTML\算力中心资产管理：技术体系与实践.md`（1378 行）的**简单版本**。
+来源：`D:\projects\HTML\算力中心资产管理：技术体系与实践.md`（1378 行）的**简单版本**。
 起因是用户实测 `问：算力中心资产管理体系` → `银行卡号。`。
 
 - 格式：219/219 题干唯一、0 个 markdown 符号、0 个陈深宇宙词、答案 8~23 字（均 13.3）；

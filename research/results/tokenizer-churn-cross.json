@@ -1,7 +1,7 @@
 {
- "eval": "D:\\my_projects\\_dsh_gpu\\sft_task\\tok-bf16.json",
+ "eval": "D:\\projects\\_dsh_gpu\\sft_task\\tok-bf16.json",
  "bpb": "research/results/pilot-l.jsonl",
- "fp32": "D:\\my_projects\\_dsh_gpu\\sft_task\\tok-fp32.json",
+ "fp32": "D:\\projects\\_dsh_gpu\\sft_task\\tok-fp32.json",
  "bpb_groups": {
   "char": [
    1.393473,

@@ -12,7 +12,7 @@
    ],
    "finished": "2026-10-04 23:27:19",
    "amp": "off",
-   "source_path": "D:\\my_projects\\Training-a-transformer-from-scratch\\research\\results\\notes-probe-eval.json",
+   "source_path": "D:\\projects\\Training-a-transformer-from-scratch\\research\\results\\notes-probe-eval.json",
    "checkpoints": {
     "base": {
      "path": "/root/autodl-tmp/Training-a-transformer-from-scratch/checkpoints/runs/e1e04d0216beee28.pt",
@@ -3138,7 +3138,7 @@
    ],
    "finished": "2026-10-05 01:16:32",
    "amp": "bf16",
-   "source_path": "D:\\my_projects\\_dsh_gpu\\sft_task\\notes-probe-eval.json",
+   "source_path": "D:\\projects\\_dsh_gpu\\sft_task\\notes-probe-eval.json",
    "checkpoints": {
     "base": {
      "path": "checkpoints/runs/e1e04d0216beee28.pt",

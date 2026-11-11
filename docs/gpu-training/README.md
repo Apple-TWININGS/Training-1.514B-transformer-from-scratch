@@ -117,7 +117,7 @@
 | 类别 | 位置 | 入库 |
 |---|---|---|
 | 语料分片 + manifest | 盒子 `/root/autodl-tmp/corpus-65k/` | ❌ 可重建 |
-| 预训练权重 | 盒子 `pretrain500/`；本机 `D:\my_projects\_sft250m\` | ❌ 体积 |
+| 预训练权重 | 盒子 `pretrain500/`；本机 `D:\projects\_sft250m\` | ❌ 体积 |
 | 起臂 / 巡检 / 补语料脚本 | `ops/` | ✅ |
 | 预训练器 | `research/pretrain500.py` | ✅ |
 | SFT | `research/sft_eos.py`、`research/runner.py` | ✅ |

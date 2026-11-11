@@ -71,24 +71,35 @@ def format_violations(text: str) -> dict:
 def _iter_records(path):
     """兼容两种格式：① 打包好的 `{"sft":[{...}]}` ② 一行一条的 JSONL。
 
-    注意：两种都以 `{` 开头，所以不能靠首字符判断 —— 先尝试整文件当单个 JSON 解析，
-    失败（`Extra data`）再退回逐行解析。
+    两种都以 `{` 开头，所以先看**前两行**能否各自独立解析成 JSON：
+    能 → JSONL（大文件必须走这条，不然要把 700 MB 整个读进内存）。
     """
+    is_jsonl = False
     try:
         with open(path, encoding="utf-8", errors="ignore") as fh:
-            blob = json.load(fh)
-        if isinstance(blob, dict) and isinstance(blob.get("sft"), list):
-            for r in blob["sft"]:
-                yield r
+            l1 = fh.readline()
+            l2 = fh.readline()
+        json.loads(l1)
+        is_jsonl = (not l2.strip()) or bool(json.loads(l2))
+    except Exception:
+        is_jsonl = False
+
+    if not is_jsonl:
+        try:
+            with open(path, encoding="utf-8", errors="ignore") as fh:
+                blob = json.load(fh)
+            if isinstance(blob, dict) and isinstance(blob.get("sft"), list):
+                for r in blob["sft"]:
+                    yield r
+                return
+            if isinstance(blob, list):
+                for r in blob:
+                    yield r
+                return
+            yield blob
             return
-        if isinstance(blob, list):
-            for r in blob:
-                yield r
-            return
-        yield blob
-        return
-    except (json.JSONDecodeError, UnicodeDecodeError):
-        pass
+        except (json.JSONDecodeError, UnicodeDecodeError, MemoryError):
+            pass
 
     with open(path, encoding="utf-8", errors="ignore") as fh:
         for line in fh:
@@ -96,9 +107,18 @@ def _iter_records(path):
             if not line:
                 continue
             try:
-                yield json.loads(line)
+                obj = json.loads(line)
             except Exception:
                 continue
+            #: 单行也可能就是整个打包对象（`{"sft": [...]}` 全在一行里）
+            if isinstance(obj, dict) and isinstance(obj.get("sft"), list):
+                for r in obj["sft"]:
+                    yield r
+            elif isinstance(obj, list):
+                for r in obj:
+                    yield r
+            else:
+                yield obj
 
 
 def _answer_of(rec):
@@ -131,24 +151,67 @@ def cmd_audit(path):
     return 0
 
 
-def cmd_fix(inp, outp):
+def cmd_fix(inp, outp, out_format="auto"):
+    """归一化并另存。
+
+    ⚠️ 输出格式必须和训练器对齐：`ops/train/_sft_from_ckpt_051.py` 第 210 行是
+    `json.loads(read_text())["sft"]`，**只认「一个 JSON 对象」**，不认 JSONL。
+    所以默认写回 packed（`--out-format jsonl` 才写逐行）。
+    """
+    packed = out_format == "packed"
+    if out_format == "auto":
+        packed = _is_packed(inp)
+
     n = fixed = changed = 0
-    with open(outp, "w", encoding="utf-8") as fo:
-        for rec in _iter_records(inp):
-            a = _answer_of(rec)
-            if a:
-                n += 1
-                new, k = normalize_punct(a)
-                if k:
-                    changed += 1
-                    for key in ("answer", "response", "output", "assistant", "completion", "b"):
-                        if isinstance(rec.get(key), str):
-                            rec[key] = new
-                            break
-                    fixed += k
-            fo.write(json.dumps(rec, ensure_ascii=False) + "\n")
-    print(f"样本 {n:,} · 发生替换 {changed:,} 条 / 共 {fixed:,} 处 → {outp}")
+    fh = None
+    if packed:
+        fh = open(outp, "w", encoding="utf-8")
+        fh.write('{"sft": [\n')
+    else:
+        fh = open(outp, "w", encoding="utf-8")
+    for rec in _iter_records(inp):
+        a = _answer_of(rec)
+        if a:
+            n += 1
+            new, k = normalize_punct(a)
+            if k:
+                changed += 1
+                for key in ("answer", "response", "output", "assistant", "completion", "b"):
+                    if isinstance(rec.get(key), str):
+                        rec[key] = new
+                        break
+                fixed += k
+        line = json.dumps(rec, ensure_ascii=False)
+        if packed:
+            fh.write(("" if n == 1 else ",\n") + line)
+        else:
+            fh.write(line + "\n")
+    if packed:
+        fh.write("\n]}\n")
+    fh.close()
+    print(f"样本 {n:,} · 发生替换 {changed:,} 条 / 共 {fixed:,} 处 · "
+          f"格式 {'packed {"sft":[...]}' if packed else 'JSONL'} → {outp}")
     return 0
+
+
+def _is_packed(path):
+    """判断是「整文件一个 JSON」还是「逐行 JSONL」（两者都以 { 开头）。"""
+    try:
+        with open(path, encoding="utf-8", errors="ignore") as fh:
+            l1 = fh.readline()
+            l2 = fh.readline()
+        json.loads(l1)
+        return not l2.strip() or not _parses(l2)
+    except Exception:
+        return False
+
+
+def _parses(s):
+    try:
+        json.loads(s)
+        return True
+    except Exception:
+        return False
 
 
 def cmd_emit_rules(count, outp, src=None):
@@ -179,10 +242,12 @@ def cmd_emit_rules(count, outp, src=None):
             "answer": answers[i % len(answers)],
             "tag": "format_rule",
         })
+    #: 与训练器一致：写 packed（{"sft":[...]}）
     with open(outp, "w", encoding="utf-8") as fh:
-        for r in out:
-            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
-    print(f"写出 {len(out)} 条规则样本 → {outp}（源答案 {len(answers)} 条）")
+        fh.write('{"sft": [\n')
+        fh.write(",\n".join(json.dumps(r, ensure_ascii=False) for r in out))
+        fh.write("\n]}\n")
+    print(f"写出 {len(out)} 条规则样本 → {outp}（源答案 {len(answers)} 条 · packed）")
     return 0
 
 
@@ -192,12 +257,14 @@ def main():
     ap.add_argument("--fix", nargs=2, metavar=("IN", "OUT"))
     ap.add_argument("--emit-rules", nargs=2, metavar=("N", "OUT"))
     ap.add_argument("--src", help="--emit-rules 的答案来源 jsonl")
+    ap.add_argument("--out-format", choices=["auto", "packed", "jsonl"], default="packed",
+                    help="输出格式；训练器只认 packed（{\"sft\":[...]}）")
     a = ap.parse_args()
 
     if a.audit:
         return cmd_audit(a.audit)
     if a.fix:
-        return cmd_fix(a.fix[0], a.fix[1])
+        return cmd_fix(a.fix[0], a.fix[1], a.out_format)
     if a.emit_rules:
         return cmd_emit_rules(int(a.emit_rules[0]), a.emit_rules[1], a.src)
     ap.print_help()

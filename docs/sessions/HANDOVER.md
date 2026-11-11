@@ -93,7 +93,7 @@ corpus-v14    67 profile · **10,359,300,000 token**（10.3593B）
 
 | # | 任务 | 位置 | ETA | 产出 |
 |---|---|---|---|---|
-| 1 | **019 → b1b 传输** | 本机中转 `D:\my_projects\_skypile_transfer` | **~6 小时**（0.5 MB/s） | b1b:`skypile_from_019/` |
+| 1 | **019 → b1b 传输** | 本机中转 `D:\projects\_skypile_transfer` | **~6 小时**（0.5 MB/s） | b1b:`skypile_from_019/` |
 | 2 | **自动删除守护** | 本机 `_auto_delete_after_transfer.py` | 跟随 #1 | 删 019 的 11.5 G |
 | 3 | **数学补量** | 019 | 1–2 小时 | arXiv `math.*` +1.2–1.6B |
 | 4 | **58 个 PDF 抽取** | 本机 | ? | `ml_doc_zh` profile |
@@ -102,10 +102,10 @@ corpus-v14    67 profile · **10,359,300,000 token**（10.3593B）
 ### 每一步怎么验
 ```bash
 # 传输进度
-Get-Content D:\my_projects\_dsh_gpu\_xfer019.out -Encoding UTF8 -Tail 20
+Get-Content D:\projects\_dsh_gpu\_xfer019.out -Encoding UTF8 -Tail 20
 
 # 自动删除
-Get-Content D:\my_projects\_dsh_gpu\_autodel.out -Encoding UTF8 -Tail 20
+Get-Content D:\projects\_dsh_gpu\_autodel.out -Encoding UTF8 -Tail 20
 
 # 019 磁盘 / skypile
 python ssh_run.py --env gpu.env.nma1b 'df -h /root/autodl-tmp | tail -1'
@@ -176,7 +176,7 @@ Disable-ScheduledTask -TaskName DSH_SkyPile
 
 ## 七、关键文件位置
 
-### 仓库 `D:\my_projects\Training-a-transformer-from-scratch\`
+### 仓库 `D:\projects\Training-a-transformer-from-scratch\`
 ```
 README.md                        32 KB · v7 事实基线
 纪律.md                           8 KB
@@ -195,7 +195,7 @@ ops/
   chat/webchat.py                 对话页
 ```
 
-### 报告（都在 `D:\my_projects\`）
+### 报告（都在 `D:\projects\`）
 ```
 _worker_report.md               worker SkyPile 全账（含三次断电恢复验证）
 _019_skypile_report.md          14 核基准 + 截断续写生产验证

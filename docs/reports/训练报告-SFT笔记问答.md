@@ -181,7 +181,7 @@ SFT 侧参与比对的不同 12 字片段共 157,710 个；探针侧 379 条原�
 
 #### 前五天档（base→cpt_old→sft→dpo→cpt_new）
 
-评测文件：`D:\my_projects\Training-a-transformer-from-scratch\research\results\notes-probe-eval.json`（`finished=2026-10-04 23:27:19`，amp=off，232 题；逐条命中与名次向量已存进 `research/results/sft-notes-churn.json`，下表可只靠它复算）。
+评测文件：`D:\projects\Training-a-transformer-from-scratch\research\results\notes-probe-eval.json`（`finished=2026-10-04 23:27:19`，amp=off，232 题；逐条命中与名次向量已存进 `research/results/sft-notes-churn.json`，下表可只靠它复算）。
 
 （评测文件 `finished=2026-10-04 23:27:19`，amp=off，题量 232）
 
@@ -238,7 +238,7 @@ SFT 侧参与比对的不同 12 字片段共 157,710 个；探针侧 379 条原�
 
 #### 本次 SFT 五臂
 
-评测文件：`D:\my_projects\_dsh_gpu\sft_task\notes-probe-eval.json`（`finished=2026-10-05 01:16:32`，amp=bf16，232 题；逐条命中与名次向量已存进 `research/results/sft-notes-churn.json`，下表可只靠它复算）。
+评测文件：`D:\projects\_dsh_gpu\sft_task\notes-probe-eval.json`（`finished=2026-10-05 01:16:32`，amp=bf16，232 题；逐条命中与名次向量已存进 `research/results/sft-notes-churn.json`，下表可只靠它复算）。
 
 （评测文件 `finished=2026-10-05 01:16:32`，amp=bf16，题量 232）
 
