@@ -44,6 +44,13 @@ import torch
 sys.path.insert(0, "/root/repo")     #: 脚本在 ops/eval/ 下，sys.path[0] 不是 /root/repo
 EOS = 1
 TOTAL_STEPS = 1_261_393
+
+#: 标点/格式合规（2026-11-11）：看的是「表层有没有被 OCR 语料带歪」
+#: 只统计**紧跟在汉字后面**的半角标点 —— 代码/英文里的 `,` 是合法的，不该算违规。
+CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+HW_AFTER_CJK = re.compile(r"[\u4e00-\u9fff][,.;:!?()]")
+DIGIT_RUN = re.compile(r"\d{3}，\d{3}")          # 年报/表格里的千分位串
+JUNK_RE = re.compile(r"[〇□■]|\?{4,}")
 TOK = "/root/autodl-tmp/tok65k/tokenizer.json"
 
 #: ── 固定题库：6 类 × 5 条，中 / 英 / 印尼混排 ──
@@ -130,6 +137,24 @@ def load_model(path: str, device: str, cap_gb: float):
 
 
 @torch.no_grad()
+def punct_stats(txt):
+    """标点/格式合规率（2026-11-11 新增）。
+
+    起因：早期 27% 配比是 PDF/OCR 派生的 `ultrafine_zh`（半角标点占字符 5.7%），
+    复读指标看不到「中文里混半角逗号」「数字千分位串」「OCR 残字」这类表层污染。
+    这里对每段生成文本算三项：
+
+      half_width_pct —— 半角标点 / 汉字数（中文正文应接近 0）
+      digit_run      —— 是否出现数字千分位串（`471，501。10` 这种年报/表格残片）
+      junk_hits      —— OCR 残字（〇 □ ■）或 4 个以上连续问号
+    """
+    nc = len(CJK_RE.findall(txt))
+    if nc == 0:
+        return 0.0, False, 0
+    half = len(HW_AFTER_CJK.findall(txt))      # 汉字后面紧跟半角标点才算
+    return (100.0 * half / nc, bool(DIGIT_RUN.search(txt)), len(JUNK_RE.findall(txt)))
+
+
 def generate(m, ids, max_new, device, temp=0.0, seed=1, ban_ngram=0,
              top_p=1.0, min_p=0.0):
     """返回新 token 列表（遇到 EOS 即停）。
@@ -285,6 +310,11 @@ def main() -> int:
                     "zlib_ratio": len(zlib.compress(b, 6)) / len(b),
                     "eos_early": len(new) < 8,
                 }
+                #: ⭐ 2026-11-11：表层合规（半角标点 / 千分位串 / OCR 残字）
+                hw, dr, jk = punct_stats(txt)
+                rec["half_width_pct"] = hw
+                rec["digit_run"] = dr
+                rec["junk_hits"] = jk
                 samples.append(rec)
                 if temp > 0:
                     per_prompt_grams.setdefault((cat, prompt), []).append(grams8(arr))
@@ -315,6 +345,10 @@ def main() -> int:
         #: 两个都高 = 根本没学会停。
         "hit_limit_pct": float(np.mean([1 if s.get("hit_limit") else 0 for s in samples])),
         "blank_pct": float(np.mean([1 if s.get("blank") else 0 for s in samples])),
+        #: 2026-11-11：表层合规三件套
+        "half_width_pct": float(np.mean([s.get("half_width_pct", 0.0) for s in samples])),
+        "digit_run_pct": float(np.mean([1 if s.get("digit_run") else 0 for s in samples])),
+        "junk_pct": float(np.mean([1 if s.get("junk_hits") else 0 for s in samples])),
         "decode": {"temp": list(temps), "top_p": a.top_p, "min_p": a.min_p,
                    "ban_ngram": a.ban_ngram, "max_new": a.max_new, "samples": a.samples},
     }
@@ -341,6 +375,11 @@ def main() -> int:
     hl = summary["hit_limit_pct"]
     verdict["hit_limit_pct"] = ("预警" if hl > 0.20
                                 else ("健康" if hl < 0.05 else "中间"))
+    #: 2026-11-11：表层合规。半角标点按「每百汉字个数」判：>2 个算被 OCR 语料带歪。
+    hw = summary["half_width_pct"]
+    verdict["half_width_pct"] = ("预警" if hw > 2.0 else ("健康" if hw < 0.5 else "中间"))
+    verdict["digit_run_pct"] = "预警" if summary["digit_run_pct"] > 0.05 else "健康"
+    verdict["junk_pct"] = "预警" if summary["junk_pct"] > 0.05 else "健康"
 
     tag = a.tag or ("step_%08d" % step)
     payload = {"step": step, "progress": step / TOTAL_STEPS, "arch": None,
@@ -376,6 +415,7 @@ def main() -> int:
     for k in ("distinct3", "distinct3_all", "rep_span_pct", "max_repeat_run_median",
               "max_repeat_run_p90", "zlib_ratio", "eos_early_pct",
               "hit_limit_pct", "blank_pct",
+              "half_width_pct", "digit_run_pct", "junk_pct",
               "cross_sample_overlap", "mean_tokens"):
         v = summary[k]
         print("  %-22s %s   %s" % (k, ("%.4f" % v) if isinstance(v, float) else v,
