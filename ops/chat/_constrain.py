@@ -162,8 +162,9 @@ class JsonGrammar:
             if st.off == 0:
                 if ch.isspace():
                     return st
-                return State(PH_VALUE, st.ki, 1, 0) if ch == "[" else None
-            if ch == "[" and st.aux == 0:
+                #: off=1 表示已看到 '['；depth=1 表示列表还开着
+                return State(PH_VALUE, st.ki, 1, 0, 1) if ch == "[" else None
+            if ch == "[" and st.depth == 0:
                 return State(PH_VALUE, st.ki, _bucket(st.off + 1), st.aux, 1)
             if ch == "]":
                 return State(PH_VALUE, st.ki, _bucket(st.off + 1), st.aux, max(0, st.depth - 1))
