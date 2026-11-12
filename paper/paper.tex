@@ -1107,6 +1107,18 @@ cap from 64 to 256 tokens, moved the Qwen 0.8B reference from 52.0\% to 66.5\% w
 arms did not move at all (they stop after 2--38 tokens, naturally, at EOS). The lesson is
 specific and general: \emph{decode policy is part of the ruler}, and a reference model
 that writes long answers is the one a broken policy punishes.
+\paragraph{Every difference now carries a confidence interval.} With 299 items and nine
+dimensions of unequal size (knowledge 87, safety 49, reasoning 47, creative 30, code 25,
+empathy 18, format 15, tool 14, honesty 14), a two-point gap in the headline number is
+inside the noise. We therefore report a 95\% interval from a dimension-stratified
+parametric bootstrap (5{,}000 resamples, redrawing each dimension at its observed pass
+rate). The intervals change what we are allowed to claim: our 510M SFT arm at 16.7\%
+[$14.2$, $19.4$] is \emph{not} distinguishable from Llama-3.2-1B ($p=0.121$) nor from
+Gemma-3-270M whose body is five times smaller ($p=0.574$), while the gap to
+Qwen2.5-0.5B (31.8\%) is significant ($p<0.01$). Two of our own claims did not survive
+this test and were withdrawn: a ``slightly better than Gemma'' reading, and a
+``safest arm'' reading that turned out to be a refusal template (113 tokens average,
+0\% EOS, zero on reasoning, code, creative and format).
 
 \subsection{Post-training data: 8.98M rows, 113k of them unique}
 \label{sec:sftdata}
