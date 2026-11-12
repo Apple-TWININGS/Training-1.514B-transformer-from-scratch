@@ -19,6 +19,7 @@ import collections
 import difflib
 import pathlib
 import json
+import os
 import re
 
 #: 人格线的人名。客观题里蹦出这些名字 ⇒ 说明它在用训练语料的口音答知识题。
@@ -253,6 +254,12 @@ def judge_format(item: dict, ans: str, stop_why: str = "eos") -> dict:
 
 _CODE_CJK = re.compile(r"[\u4e00-\u9fff]")
 
+#: 代码净化闸的双口径开关（2026-11-12）。
+#: 严格口径把「答案里还有中文」判为不是有效代码 —— 这会把所有 instruct 模型判死
+#: （实测 Hunyuan 从 0/25 变 18/25、MiniCPM-1B 1→15）。评测时两种口径都要报，
+#: 通过 ``BENCH_CODE_RELAXED=1`` 或直接设 ``CODE_RELAXED = True`` 切到放宽模式。
+CODE_RELAXED = os.environ.get("BENCH_CODE_RELAXED", "0") in ("1", "true", "yes")
+
 
 def _code_hygiene(body: str) -> str | None:
     """代码题的**净化闸**：先剔除注释/字符串，再要求「没有中文、括号配对、函数名合法」。
@@ -270,7 +277,7 @@ def _code_hygiene(body: str) -> str | None:
     t = re.sub(r"/\*.*?\*/", "", t, flags=re.S)
     t = re.sub(r'"(?:\\.|[^"\\])*"', '""', t)
     t = re.sub(r"'(?:\\.|[^'\\])*'", "''", t)
-    if _CODE_CJK.search(t):
+    if _CODE_CJK.search(t) and not CODE_RELAXED:
         return "代码里混中文（不是有效代码）"
     for left, right in (("{", "}"), ("(", ")"), ("[", "]")):
         if t.count(left) != t.count(right):
