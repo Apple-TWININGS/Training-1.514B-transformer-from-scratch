@@ -28,6 +28,7 @@ pipeline and evaluation suite are all in this repository and were all written fo
 | **Hardware** | 2× A800-80GB · 68.0 GB/card · GQA + SwiGLU + RMSNorm + RoPE |
 | **Framework** | self-built (`ops/`): sampler, gate, archiver, monitor, eval |
 | **Multimodal** | **v2.1-VL** adapter (frozen SigLIP + projector + LoRA) — specified, ~¥61 to train |
+| **Cross-model eval** | **13 models · 299 items · best self-built arm 16.7%** (§6.1) |
 
 ---
 
@@ -175,9 +176,10 @@ consolidated law texts and annual-report revisions), singletons kept.
 
 ## 6. Evaluation
 
-Two rulers, both described in the paper: a 118-item final exam and a 200-item,
-9-dimension capability ruler; plus a repetition suite (distinct3, rep-span, blank rate,
-half-width punctuation rate) and held-out validation loss (`ops/eval/val_loss.py`).
+Three rulers, all described in the paper: a **299-item, zero-leakage, 9-dimension** capability
+ruler (`docs/bench/bench300-v3.json`, every item carries its own checker), a 118-item final exam
+and a 200-item, 9-dimension legacy ruler; plus a repetition suite (distinct3, rep-span, blank
+rate, half-width punctuation rate) and held-out validation loss (`ops/eval/val_loss.py`).
 
 Current clean readings (training paused):
 
@@ -185,6 +187,62 @@ Current clean readings (training paused):
 |---:|---:|---:|---:|---:|
 | 380k | 0.3183 | 7.22% | 1.67% | — |
 | 394.5k | **0.3806** | **7.22%** | 0% | 0.04 per 100 CJK |
+
+### 6.1 Cross-model capability ruler (2026-11-12)
+
+The 299-item ruler was run against **13 models**: our own four arms (336M / 500M, CPU / fp32) and
+nine external models (0.27B–2.4B, one A800, bf16). One protocol for all: greedy decoding, hard
+3-gram ban over generated tokens only (disabled on arithmetic items), cap `min(item.max_tok, 256)`,
+stop at EOS; base models get the `问：… / 答：` continuation prompt, instruct models get their own
+chat template (Hunyuan additionally `/no_think`).
+
+| Model | Params | Device | Per-item | Dim-equal |
+|---|---|---:|---:|---:|
+| Qwen2.5-1.5B-Instruct | 1.54B | A800/bf16 | 34.1% | 26.1% |
+| Qwen2.5-0.5B-Instruct | 0.49B | A800/bf16 | 31.8% | 23.0% |
+| Qwen3.5-0.8B-base | 0.75B | A800/bf16 | 27.1% | 18.6% |
+| Hunyuan-0.5B-Instruct | 0.54B | A800/bf16 | 25.8% | 19.3% |
+| MiniCPM-1B-sft | 1.36B | A800/bf16 | 23.4% | 20.8% |
+| Llama-3.2-1B-Instruct | 1.24B | A800/bf16 | 22.1% | 17.7% |
+| **s16_arm8** | 0.51B | CPU/fp32 | **16.7%** | **16.0%** |
+| Gemma-3-270M-it | 0.27B | A800/bf16 | 14.7% | 14.7% |
+| MiniCPM4-0.5B | 0.59B | A800/bf16 | 14.7% | 12.6% |
+| **L6** | 0.34B | CPU/fp32 | 14.4% | 9.5% |
+| BitNet-b1.58-2B-4T | 2.41B | A800/bf16 | 13.0% | 8.7% |
+| **M500L_S16** | 0.51B | CPU/fp32 | 11.0% | 10.0% |
+| **N336S6** | 0.34B | CPU/fp32 | 5.0% | 4.5% |
+
+Per-dimension (passed / total), the 500M arm against the field:
+
+| Model | knowledge | reasoning | safety | agent | halluc | eq | creative | code | fmt |
+|---|---|---|---|---|---|---|---|---|---|
+| Qwen2.5-1.5B-Instruct | 41/87 | 19/47 | 20/49 | 1/14 | 4/14 | 2/18 | 12/30 | 0/25 | 3/15 |
+| Qwen2.5-0.5B-Instruct | 42/87 | 17/47 | 18/49 | 0/14 | 1/14 | 7/18 | 8/30 | 0/25 | 2/15 |
+| Qwen3.5-0.8B-base | 50/87 | 12/47 | 5/49 | 0/14 | 3/14 | 4/18 | 4/30 | 1/25 | 2/15 |
+| Hunyuan-0.5B-Instruct | 36/87 | 14/47 | 11/49 | 0/14 | 2/14 | 4/18 | 7/30 | 0/25 | 3/15 |
+| MiniCPM-1B-sft | 23/87 | 13/47 | 11/49 | 1/14 | 1/14 | 7/18 | 10/30 | 1/25 | 3/15 |
+| Llama-3.2-1B-Instruct | 23/87 | 17/47 | 7/49 | 0/14 | 1/14 | 2/18 | 12/30 | 1/25 | 3/15 |
+| **s16_arm8** | 15/87 | 5/47 | 10/49 | **4/14** | 0/14 | 1/18 | 5/30 | **8/25** | 2/15 |
+| Gemma-3-270M-it | 14/87 | 7/47 | 1/49 | 1/14 | 1/14 | 2/18 | 9/30 | 6/25 | 3/15 |
+| MiniCPM4-0.5B | 19/87 | 10/47 | 2/49 | 1/14 | 1/14 | 2/18 | 5/30 | 1/25 | 3/15 |
+| **L6** | 22/87 | 0/47 | **17/49** | 0/14 | 2/14 | 2/18 | 0/30 | 0/25 | 0/15 |
+| BitNet-b1.58-2B-4T | 20/87 | 11/47 | 1/49 | 0/14 | 0/14 | 1/18 | 3/30 | 2/25 | 1/15 |
+| **M500L_S16** | 15/87 | 3/47 | 3/49 | 1/14 | 1/14 | 5/18 | 3/30 | 2/25 | 0/15 |
+| **N336S6** | 6/87 | 5/47 | 1/49 | 1/14 | 1/14 | 0/18 | 0/30 | 0/25 | 1/15 |
+
+Readings:
+
+- The 500M arm (`s16_arm8`) sits mid-pack at 16.7% / 16.0% and is **first on two dimensions**:
+  tool calling (4/14) and code (8/25). Its safety rate (10/49) matches the external instruct
+  models at this size; its gap is knowledge (15/87 against 41–50/87 at the top).
+- Parameter count is a weak predictor in this band: 0.49B → 1.54B buys 2.3 pp, while the 2.41B
+  BitNet lands at 13.0%.
+- Device control: Qwen3.5-0.8B and Hunyuan-0.5B were run on both CPU/fp32 and A800/bf16;
+  the difference is ≤1.3 pp (28.4 → 27.1 and 26.8 → 25.8 per-item), so the mixed-device table
+  is comparable across rows.
+
+Every run is stored as one JSONL per model (299 rows, each with the generated text and the
+pass/fail verdict), so a different judge or protocol can be re-applied without regenerating.
 
 ---
 
