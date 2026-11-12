@@ -1,0 +1,49 @@
+val.bin 97,272,546 token
+桶 12 个 · 每桶 6 窗 · CPU 线程 64
+模型载入 18.9s · step 348500 · device cpu · cap 0GB
+
+=== latest_pre_mixchange_step348k.pt（载入 19s）===
+  books_zh          3.980
+  code              3.929
+  dialog            3.269
+  en_other          4.261
+  ind               4.067
+  math              4.434
+  novel             4.139
+  stem_text         4.513
+  wiki              3.602
+  zh_misc           3.217
+  zh_pro            4.910
+  zh_web            3.962
+模型载入 17.7s · step 485000 · device cpu · cap 0GB
+
+=== latest.pt（载入 18s）===
+  books_zh          4.572
+  code              5.221
+  dialog            3.554
+  en_other          5.345
+  ind               4.301
+  math              5.593
+  novel             5.183
+  stem_text         5.853
+  wiki              4.039
+  zh_misc           3.458
+  zh_pro            5.752
+  zh_web            4.385
+
+=== 变化（348k → 现在）===
+  books_zh          3.980 → 4.572  +0.591 ↑
+  code              3.929 → 5.221  +1.292 ↑
+  dialog            3.269 → 3.554  +0.285 ↑
+  en_other          4.261 → 5.345  +1.084 ↑
+  ind               4.067 → 4.301  +0.233 ↑
+  math              4.434 → 5.593  +1.159 ↑
+  novel             4.139 → 5.183  +1.044 ↑
+  stem_text         4.513 → 5.853  +1.340 ↑
+  wiki              3.602 → 4.039  +0.437 ↑
+  zh_misc           3.217 → 3.458  +0.241 ↑
+  zh_pro            4.910 → 5.752  +0.842 ↑
+  zh_web            3.962 → 4.385  +0.423 ↑
+
+判定依据：涨 12 个桶 · 跌 0 个桶
+  全部/大多数上涨 → B（真退化）；只部分涨 → A（验证集与训练分布错配）
