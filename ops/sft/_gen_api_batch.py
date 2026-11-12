@@ -50,14 +50,14 @@ SPECS = {
     "creative": dict(batch=12, target=3000, alen=(100, 600), instr=(
         "生成 {n} 条中文创作任务与成品，每行一个 JSON。类型轮换：微小说（反转）、散文、广告文案、"
         "古典白话对话、诗歌、产品说明、致辞、朋友圈文案、剧本片段。成品要完整有细节；100–600 字。")),
-    "cot_zh": dict(batch=12, target=8000, alen=(200, 800), instr=(
+    "cot_zh": dict(batch=12, target=8000, alen=(120, 800), instr=(
         "生成 {n} 条**中文**推理题与完整解答，每行一个 JSON。题型：数学应用、逻辑推理、概率、数列、"
         "几何、单位换算、读表、业务估算。解答用第1步/第2步写清推导并给结论；200–800 字；答案唯一。")),
     "tool": dict(batch=12, target=1500, alen=(60, 300), instr=(
         "生成 {n} 条工具调用样本，每行一个 JSON。prompt 给出工具清单（get_weather/send_email/search_web/"
         "calc/calendar_add 等）再提问；answer 需要调用时只给一行 JSON 调用，信息不足时先澄清，"
         "不需要工具时直接答。60–300 字。")),
-    "math_phys_cs": dict(batch=12, target=15000, alen=(150, 700), instr=(
+    "math_phys_cs": dict(batch=12, target=15000, alen=(120, 700), instr=(
         "生成 {n} 条「数学/物理/计算机/大模型」中文问答，每行一个 JSON。知识点：高数、线代、概率、大学物理、"
         "数据结构算法、操作系统、网络、数据库、编译、深度学习（反向传播/注意力/Transformer/预训练/微调/RLHF）、"
         "分布式训练（DDP/ZeRO/并行）。答案 150–700 字，**要有公式或数字**。")),
@@ -92,7 +92,7 @@ SPECS = {
     "cs408": dict(batch=12, target=5000, alen=(120, 500), instr=(
         "生成 {n} 条 408 考研（数据结构/计算机组成原理/操作系统/计算机网络）中文问答，每行一个 JSON。"
         "题目要像真题或课后题，答案给推导与结论。120–500 字。")),
-    "llm_knowledge": dict(batch=12, target=3000, alen=(150, 600), instr=(
+    "llm_knowledge": dict(batch=12, target=3000, alen=(120, 600), instr=(
         "生成 {n} 条大模型原理与工程中文问答，每行一个 JSON。主题：Transformer 结构、注意力变体、"
         "位置编码、tokenizer、预训练目标、Scaling Law、SFT/RLHF/DPO、LoRA/QLoRA、推理优化"
         "（KV cache/量化/投机解码）、评测方法。150–600 字，含公式或数字。")),

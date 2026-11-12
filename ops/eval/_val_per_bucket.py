@@ -22,8 +22,8 @@ from ops.eval.rep_check import load_model  # noqa: E402
 
 VAL_BIN = "/root/autodl-tmp/val/v21b/val.bin"
 VAL_INDEX = "/root/autodl-tmp/val/v21b/val_index_clean.json"
-SEQ = 512
-PER_BUCKET = 10          #: 每桶抽多少个窗口
+SEQ = 256
+PER_BUCKET = 8          #: 每桶抽多少个窗口
 
 
 def main():
@@ -57,7 +57,7 @@ def main():
         windows[b] = ws
 
     for ck in ckpts:
-        out = load_model(ck, "cuda", 7.5)
+        out = load_model(ck, "cuda", 8.5)
         model = out[0] if isinstance(out, tuple) else out
         model.eval()
         print(f"\n=== {ck.split('/')[-1]} ===")

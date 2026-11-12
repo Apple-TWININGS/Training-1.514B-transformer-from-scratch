@@ -1,51 +1,51 @@
 #!/bin/bash
-# 滚动保存带优化器的检查点（sidecar，不碰训练进程）
+# 滚动保存带优化器的 resume 点（简化版：从 log.jsonl 读 step，不再 torch.load 17GB）
 #
-# 为什么：latest.pt 每 save_every 步就被覆盖，早期状态不可追。若某段数据/配比把模型带坏，
-# 需要能回到"坏之前"的那一步继续训 —— 那必须带 optimizer（Adam 一阶/二阶矩），
-# 否则续训前几百步会明显抖动。
+# 规则：
+#   · 每 10 分钟看一次最新 step
+#   · 跨过 100k 的整数边界 → 复制一份 resume_<step>.pt（含 model+opt）
+#   · 只保留最近 KEEP 份（默认 3），旧的自动删
 #
-# 做法：每 20 分钟看一次 latest.pt 的 mtime/step，变了就复制成 resume_<step>.pt，
-#       只保留最近 N 份（默认 3），旧的自动删。全程只读训练目录 + 写同盘新文件。
-#
-# 用法：bash ops/train/_ckpt_vault.sh [保留份数]
+# 用法：bash ops/train/_ckpt_vault.sh [KEEP]
 set -u
 KEEP="${1:-3}"
 CK=/root/autodl-tmp/ckpt_31b_v2
 LATEST=$CK/latest.pt
 VAULT=$CK/vault
+LOG=$CK/log.jsonl
+STATE=$VAULT/.last_bucket
 mkdir -p "$VAULT"
-STATE=$VAULT/.last_step
 
-get_step() {
-  /root/miniconda3/bin/python - "$1" <<'PY'
-import sys, torch
-ck = torch.load(sys.argv[1], map_location="cpu", weights_only=False, mmap=True)
-print(int(ck.get("step") or 0))
-PY
-}
+log() { echo "[$(date '+%F %T')] $*"; }
+log "启动 · KEEP=$KEEP · VAULT=$VAULT"
 
 while true; do
-  if [ -f "$LATEST" ]; then
-    STEP=$(get_step "$LATEST" 2>/dev/null || echo 0)
-    LAST=$(cat "$STATE" 2>/dev/null || echo 0)
-    if [ "$STEP" -gt 0 ] && [ "$STEP" != "$LAST" ]; then
-      #: 只有跨过 100k 才留一份，避免每个 500 步都存
-      if [ $(( STEP / 100000 )) -gt $(( LAST / 100000 )) ] || [ "$LAST" = "0" ]; then
+  if [ -f "$LATEST" ] && [ -f "$LOG" ]; then
+    STEP=$(tail -n 1 "$LOG" | sed -n 's/.*"step": *\([0-9]*\).*/\1/p')
+    if [ -n "${STEP:-}" ]; then
+      BUCKET=$(( STEP / 100000 ))
+      LAST=$(cat "$STATE" 2>/dev/null || echo -1)
+      if [ "$BUCKET" -gt "$LAST" ]; then
         DST=$VAULT/resume_$(printf "%09d" "$STEP").pt
         if [ ! -f "$DST" ]; then
-          echo "[$(date +%H:%M:%S)] 复制 step $STEP → $DST"
-          cp --reflink=auto "$LATEST" "$DST"
-          echo "$STEP" > "$STATE"
-          ls -1t "$VAULT"/resume_*.pt 2>/dev/null | tail -n +$((KEEP + 1)) | while read -r old; do
-            echo "  删除旧点 $(basename "$old")"
-            rm -f "$old"
-          done
+          log "step $STEP → 复制到 $(basename "$DST")（$(du -h --apparent-size "$LATEST" | cut -f1)）"
+          #: XFS 支持 reflink，秒级且不额外占空间；不支持则自动退化为普通复制
+          if cp --reflink=auto "$LATEST" "$DST" 2>/dev/null; then
+            log "  完成（$(du -h --apparent-size "$DST" | cut -f1)）"
+          else
+            log "  ⚠️ 复制失败，下一轮重试"
+            continue
+          fi
         fi
-      else
-        echo "$STEP" > "$STATE"
+        echo "$BUCKET" > "$STATE"
+        #: 超出 KEEP 的旧点删掉
+        ls -1t "$VAULT"/resume_*.pt 2>/dev/null | tail -n +$((KEEP + 1)) | while read -r old; do
+          log "  删除旧点 $(basename "$old")"
+          rm -f "$old"
+        done
+        df -h /root/autodl-tmp | tail -1 | sed 's/^/  磁盘 /' | while read -r l; do log "$l"; done
       fi
     fi
   fi
-  sleep 1200
+  sleep 600
 done
