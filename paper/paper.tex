@@ -26,7 +26,8 @@
 \title{\bfseries Tokenizers Do Not Compete on Perplexity,\\
 and Data Beats Architecture at 500M Parameters\\[2pt]
 \large A two-track study from a 1.3M-parameter scratch implementation\\
-to a 500M-parameter pre-training run, with a 1B continuation specified and awaiting launch}
+to a 500M-parameter pre-training run and a 1.5B run now 36\% through its 31B-token budget,
+with a frozen-encoder multimodal extension specified and costed}
 
 \author{Training-a-Transformer-from-Scratch}
 \date{\today}
@@ -99,6 +100,19 @@ secondary, historical ruler
 (26.2\% vs.\ 52.9\% on the 219-item midterm), and the identical seven-bucket curriculum
 moves the final paper by +6.5 points on average when moved from the 336M to the 500M
 trunk, which localises the earlier ceiling to capacity rather than data.
+
+\textbf{Status note (2026-11-12).} The 1.5B run is live: step
+\textbf{454{,}350} of 1{,}261{,}393 (\textbf{36.0\%}), \textbf{20{,}160} tokens/s sustained at
+68.0\,GB per device, \textbf{11.17B} tokens consumed, zero alerts. Two operational findings are
+worth recording because both cost us a wasted run in the 500M phase.
+\emph{First}, a single logged loss is one batch from \emph{one} bucket --- the 19-bucket mixture
+draws each step from a single genre, so step-level readings swing between 0.6 (chain-of-thought
+maths) and 4.4 (Chinese web); only per-bucket medians over ${\ge}5$k-step windows are readable,
+and we now maintain a sidecar panel that emits them every five minutes.
+\emph{Second}, concurrent evaluation is invalid: generation while the training kernels saturate
+the GPU inflates the repetition span by roughly $3\times$ (25.56\% concurrent vs.\ 7.22\% paused
+on the same checkpoint). Every capability number in this paper is therefore produced with
+training stopped.
 
 The previous snapshot, \texttt{corpus-v18}, recorded 21{,}651{,}729{,}799 tokens over 76
 profiles, a five-round gate whose ledger reconciled to 100\% and whose \emph{measured} residual
@@ -1317,6 +1331,115 @@ to 15.0\%.
 The methodological lesson is that a grader should be validated \emph{adversarially}:
 feeding it deliberately incoherent text and checking that it scores near zero is
 more informative than confirming that reference answers score full marks.
+
+\section{Data hygiene and a costed multimodal extension (November 2026)}
+\label{sec:bucketclean}
+
+\subsection{Cleaning is bucket-specific, and the metric that flags it is punctuation}
+
+A 19-bucket mixture hides its defects: aggregate loss looks healthy because the noisy buckets are
+small. Scanning each bucket (6M sampled tokens) on six surface statistics --- CJK ratio, repeated-word
+errors, navigation/boilerplate lines, long ASCII runs, repeated punctuation, paragraph duplication ---
+separated three genuinely dirty buckets from four that merely look repetitive by nature.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrrrl}
+\toprule
+Bucket & Quota (B) & Repeated punct. & Para.\ dup.\ (\%) & Verdict \\
+\midrule
+\texttt{ultrafine\_zh} & 1.30 & \textbf{3{,}647} & 0.0 & collapsed to \textbf{0}; $-0.91\%$ tokens \\
+\texttt{books\_zh}     & 1.17 & 45            & \textbf{15.5} & deduped; \textbf{15.5\%$\to$0.1\%}; $-5.07\%$ \\
+\texttt{mnbvc\_clean}  & 4.50 & \textbf{560}  & 2.7  & navigation 9.75/10k chars; cleaning \\
+\texttt{novel}         & 0.45 & \textbf{975}  & 5.8  & cleaning \\
+\texttt{zh\_web}       & 4.65 & 0    & 0.5  & healthy (high entropy, not dirt) \\
+\texttt{code}          & 7.72 & 0    & 19.8 & structural, not redundant \\
+\bottomrule
+\end{tabular}
+\caption{Bucket-level audit. \emph{Repeated punctuation} --- runs such as \texttt{，，，} --- is the
+sharpest discriminator we found: it separates extraction artefacts (3{,}647 sites in
+\texttt{ultrafine\_zh}) from merely diverse text (8 sites in \texttt{zh\_web}) far more reliably
+than perplexity does.}
+\end{table}
+
+Two lessons generalise. (i) \emph{High loss is not evidence of dirt}: \texttt{zh\_web} has the
+highest sustained loss in the mixture (median 4.03--4.26 against 1.36 for code) yet every surface
+statistic is healthy; its entropy is genre diversity, and cleaning it would only remove signal.
+(ii) \emph{Paragraph-level deduplication is the wrong tool for instruction data}: the
+\texttt{instr\_seed} bucket reports 56.5\% paragraph duplication, but the duplicated "paragraphs"
+are identical system prompts (one string appears 12{,}716 times). Deduplicating them deletes the
+system message from every sample and destroys the chat format; the correct granularity is the
+whole sample, not the line.
+
+For the buckets where deduplication is appropriate we use \emph{tiered two-pass} filtering:
+paragraphs occurring more than 20 times keep one copy (pathological page headers), those occurring
+2--20 times keep two (legitimate repeats: consolidated statute texts, revised annual reports),
+singletons are kept. A naive "keep one copy" rule removes 11--19\% of three buckets, almost all of
+it reusable content; the tiered rule removes 4--6\%.
+
+Cleaned shards are written to a shadow directory and switched in through symlinks. Because the
+sampler globs the directory on every draw, the swap takes effect \emph{without a restart} --- but
+only after verifying that no quality mask exists for those buckets, since a mask is indexed by
+token position and would silently misalign.
+
+\subsection{A frozen-encoder multimodal extension, and three failures it produced}
+
+We extend the text model to images with a late-fusion adapter: a frozen SigLIP-so400m encoder
+(Apache-2.0), a two-layer MLP projector, and LoRA on the attention and MLP projections. Stage~1
+trains the projector alone ($\approx$14M parameters) with the backbone frozen; stage~2 adds LoRA
+($r{=}16$, $\alpha{=}32$, $\approx$1.4\% of parameters) and mixes 12--15\% text-only replay.
+The full two-stage schedule costs \textbf{11 GPU-hours on one A800, i.e.\ ${\approx}\yen61$}
+--- the reason this extension is affordable at all is that the backbone never moves.
+
+Building it produced three instructive failures, each invisible in the loss curve.
+
+\paragraph{(a) Scale-mismatched projector.} Raw MLP output had a mean row norm of
+\textbf{4{,}039} against \textbf{2.2} for the token embedding table --- a factor of
+\textbf{1{,}800}. The model treats such a prefix as numeric corruption and decodes into
+\texttt{::::} or a repeated character. Adding a LayerNorm with a learnable scale initialised to
+the embedding standard deviation dropped the loss at step 150 from 8.08 to 5.56 on identical data.
+
+\paragraph{(b) Off-by-one labels.} Aligning labels 1:1 with inputs teaches the model to \emph{copy}
+its input rather than predict it. The symptom is diagnostic: training loss falls to
+\textbf{0.08} (implausibly low) while the prediction at the first answer position is the last
+prompt character, shifted by exactly one token. Marking labels from position $P-1$ restores a
+believable 4.4.
+
+\paragraph{(c) Instruction/prompt mismatch.} Training on answers alone and evaluating with an
+instruction prefix moves the distribution; the model had never seen a prompt. Including the same
+instruction in training and masking its loss fixed the mismatch.
+
+After these fixes the adapter emits text of the right \emph{shape} (table headers, ticket fields,
+the word \texttt{CERTIFICATE}) but not yet the right \emph{content} --- expected, given 3k steps,
+20k samples and a backbone only 34\% through pre-training. We therefore report the adapter as
+\emph{plumbing verified}, not as a capability, and defer real numbers to the post-SFT build.
+
+\subsection{A negative result: truncation-draft speculative decoding}
+
+Because we had no draft model sharing the 65{,}536-token vocabulary, we tried the zero-cost
+alternative: truncate the target to its first $N$ layers and use that as the drafter. Greedy
+verification was implemented exactly (outputs are token-identical to the baseline in every
+configuration), and the acceptance rate was measured for $N\in\{4,8,14,20\}$ and $k\in\{2,4\}$:
+
+\begin{center}\small
+\begin{tabular}{r r r r}
+\toprule
+Draft layers & $k$ & Acceptance & Speed-up \\
+\midrule
+4  & 2 & 7.4\% & 0.46$\times$ \\
+8  & 4 & 5.1\% & 0.33$\times$ \\
+14 & 2 & 9.7\% & 0.36$\times$ \\
+20 & 4 & 4.2\% & 0.22$\times$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Acceptance is nearly flat in depth --- truncating even a few layers changes the argmax often,
+because the model is under-trained and its next-token distribution is still flat --- while draft
+cost grows linearly. At 1.5B the target is simply not expensive enough for the trade to pay.
+Prompt-lookup decoding, which needs no drafter and exploits the fact that answers in retrieval
+workloads largely copy the context, measured 29.4\% and 92.3\% acceptance on two copy-heavy
+prompts, i.e.\ 1.17$\times$ overall.
 
 \section{Discussion}
 
