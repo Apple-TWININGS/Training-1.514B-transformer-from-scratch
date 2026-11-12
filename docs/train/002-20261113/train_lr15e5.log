@@ -1,0 +1,444 @@
+配额：19 个桶 · 合计 29.487B token
+BUCKETS：20 个桶
+结构来自 config-1_5b.yaml：{'d': 2304, 'n_layer': 28, 'n_head': 16, 'n_kv': 4, 'hidden': 5120, 'max_seq': 4096}（modern=True, tie=True）
+torch.compile：开（首次 forward 会编译 1–3 分钟）
+续训：step 486000 · 已看 11.94B token
+预算：31.0B token（来源：config）
+⚠️ 配额合计 29.49B 与预算 31.00B 偏差 >1%（采样按配比重归一）
+桶内权重：100 个 profile
+验证集排除：183,854 篇 / 122 片（val_index_clean.json）
+  [mask] zh_extra: offsets.json 缺失或篇数不符 → 回退『每片取前缀』
+  [mask] dl_wiki_zh: offsets.json 缺失或篇数不符 → 回退『每片取前缀』
+  [mask] skypile_019: offsets.json 缺失或篇数不符 → 回退『每片取前缀』
+  [mask] skypile_019: offsets.json 缺失或篇数不符 → 回退『每片取前缀』
+  [mask] skypile_worker: offsets.json 缺失或篇数不符 → 回退『每片取前缀』
+  [mask] news: offsets.json 缺失或篇数不符 → 回退『每片取前缀』
+  [mask] books_v5: offsets.json 缺失或篇数不符 → 回退『每片取前缀』
+  [mask] books_v5: offsets.json 缺失或篇数不符 → 回退『每片取前缀』
+  [mask] skypile_worker: offsets.json 缺失或篇数不符 → 回退『每片取前缀』
+  [mask] dl_wiki_zh: offsets.json 缺失或篇数不符 → 回退『每片取前缀』
+  [mask] dl_en: offsets.json 缺失或篇数不符 → 回退『每片取前缀』
+  [mask] dl_en: offsets.json 缺失或篇数不符 → 回退『每片取前缀』
+  [mask] zh_extra: offsets.json 缺失或篇数不符 → 回退『每片取前缀』
+  [mask] news: offsets.json 缺失或篇数不符 → 回退『每片取前缀』
+采样器快进：空转 486,000 步到 step 486,000（跳过 0 个零 batch）· 用时 82.0s
+  ⇒ 数据流从 step 486,001 继续，不重放已训过的 11.94B token
+I/O：顺序读 8.0M token 块 + 后台预取（深度 8）
+2 卡 · {'d': 2304, 'n_layer': 28, 'n_head': 16, 'n_kv': 4, 'hidden': 5120, 'max_seq': 4096} · micro 3 × seq 4096 × accum 1 → 24,576 token/步 · 总 1,261,393 步 · 目标 31.0B
+══ 进入 base 阶段（进度 39%）· 配比乘数 {'ind': 0.2, 'zh_web': 0.6}
+  step 486050 · loss 1.9273 ·    14,103 tok/s · 68.0 GB/卡 · 已看 11.95B · math/megamath · gnorm 0.67
+  step 486100 · loss 1.7574 ·    16,878 tok/s · 68.0 GB/卡 · 已看 11.95B · math/megamath · gnorm 0.62
+  step 486150 · loss 1.6793 ·    18,083 tok/s · 68.0 GB/卡 · 已看 11.95B · math/megamath · gnorm 0.59
+  step 486200 · loss 1.9375 ·    18,743 tok/s · 68.0 GB/卡 · 已看 11.95B · math/megamath · gnorm 0.67
+  step 486250 · loss 1.7686 ·    19,161 tok/s · 68.0 GB/卡 · 已看 11.95B · math/megamath · gnorm 1.06
+  step 486300 · loss 1.5874 ·    19,453 tok/s · 68.0 GB/卡 · 已看 11.95B · math/megamath · gnorm 0.57
+  step 486350 · loss 1.9207 ·    19,667 tok/s · 68.0 GB/卡 · 已看 11.95B · math/megamath · gnorm 0.53
+  step 486400 · loss 2.7189 ·    19,826 tok/s · 68.0 GB/卡 · 已看 11.95B · wiki/dl_wiki_zh · gnorm 1.20
+  step 486450 · loss 2.4923 ·    19,898 tok/s · 68.0 GB/卡 · 已看 11.95B · wiki/dl_wiki_zh · gnorm 0.67
+  step 486500 · loss 3.0357 ·    19,968 tok/s · 68.0 GB/卡 · 已看 11.96B · wiki/dl_wiki_zh · gnorm 0.82
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 486550 · loss 1.7848 ·    19,396 tok/s · 68.0 GB/卡 · 已看 11.96B · wiki/dl_wiki_zh · gnorm 0.70
+  step 486600 · loss 2.2384 ·    19,492 tok/s · 68.0 GB/卡 · 已看 11.96B · wiki/dl_wiki_zh · gnorm 0.61
+  step 486650 · loss 2.5196 ·    19,596 tok/s · 68.0 GB/卡 · 已看 11.96B · wiki/dl_wiki_zh · gnorm 0.63
+  step 486700 · loss 3.3190 ·    19,693 tok/s · 68.0 GB/卡 · 已看 11.96B · wiki/dl_wiki_zh · gnorm 0.71
+  step 486750 · loss 1.9854 ·    19,777 tok/s · 68.0 GB/卡 · 已看 11.96B · wiki/dl_wiki_zh · gnorm 0.50
+  step 486800 · loss 3.4011 ·    19,849 tok/s · 68.0 GB/卡 · 已看 11.96B · wiki/dl_wiki_zh · gnorm 0.77
+  step 486850 · loss 3.1768 ·    19,878 tok/s · 68.0 GB/卡 · 已看 11.96B · wiki/dl_wiki_zh · gnorm 0.88
+  step 486900 · loss 3.0812 ·    19,904 tok/s · 68.0 GB/卡 · 已看 11.97B · wiki/dl_wiki_zh · gnorm 0.98
+  step 486950 · loss 0.8109 ·    19,959 tok/s · 68.0 GB/卡 · 已看 11.97B · wiki/dl_wiki_zh · gnorm 0.58
+  step 487000 · loss 2.7759 ·    20,010 tok/s · 68.0 GB/卡 · 已看 11.97B · wiki/dl_wiki_zh · gnorm 0.52
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 487050 · loss 4.1895 ·    19,840 tok/s · 68.0 GB/卡 · 已看 11.97B · en_other/en_dedup · gnorm 1.16
+  step 487100 · loss 3.9655 ·    19,876 tok/s · 68.0 GB/卡 · 已看 11.97B · en_other/en_dedup · gnorm 0.54
+  step 487150 · loss 3.8070 ·    19,922 tok/s · 68.0 GB/卡 · 已看 11.97B · en_other/en_dedup · gnorm 0.56
+  step 487200 · loss 3.8332 ·    19,940 tok/s · 68.0 GB/卡 · 已看 11.97B · en_other/en_dedup · gnorm 0.73
+  step 487250 · loss 3.7097 ·    19,960 tok/s · 68.0 GB/卡 · 已看 11.97B · en_other/en_dedup · gnorm 0.61
+  step 487300 · loss 3.7436 ·    20,000 tok/s · 68.0 GB/卡 · 已看 11.98B · en_other/en_dedup · gnorm 0.55
+  step 487350 · loss 3.8034 ·    20,036 tok/s · 68.0 GB/卡 · 已看 11.98B · en_other/en_dedup · gnorm 0.67
+  step 487400 · loss 3.7350 ·    20,070 tok/s · 68.0 GB/卡 · 已看 11.98B · en_other/en_dedup · gnorm 0.54
+  step 487450 · loss 3.5036 ·    20,099 tok/s · 68.0 GB/卡 · 已看 11.98B · en_other/en_dedup · gnorm 0.59
+  step 487500 · loss 3.6322 ·    20,129 tok/s · 68.0 GB/卡 · 已看 11.98B · en_other/en_dedup · gnorm 0.52
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 487550 · loss 3.7221 ·    20,004 tok/s · 68.0 GB/卡 · 已看 11.98B · en_other/en_dedup · gnorm 0.59
+  step 487600 · loss 3.4700 ·    20,035 tok/s · 68.0 GB/卡 · 已看 11.98B · en_other/en_dedup · gnorm 0.58
+  step 487650 · loss 3.4971 ·    20,065 tok/s · 68.0 GB/卡 · 已看 11.98B · en_other/en_dedup · gnorm 0.71
+  step 487700 · loss 1.1436 ·    20,085 tok/s · 68.0 GB/卡 · 已看 11.99B · code/code_sc · gnorm 0.49
+  step 487750 · loss 1.2399 ·    20,097 tok/s · 68.0 GB/卡 · 已看 11.99B · code/code_sc · gnorm 0.54
+  step 487800 · loss 0.9308 ·    20,096 tok/s · 68.0 GB/卡 · 已看 11.99B · code/code_sc · gnorm 0.50
+  step 487850 · loss 0.6736 ·    20,107 tok/s · 68.0 GB/卡 · 已看 11.99B · code/code_sc · gnorm 0.42
+  step 487900 · loss 1.2510 ·    20,129 tok/s · 68.0 GB/卡 · 已看 11.99B · code/code_sc · gnorm 0.45
+  step 487950 · loss 1.2997 ·    20,154 tok/s · 68.0 GB/卡 · 已看 11.99B · code/code_sc · gnorm 0.42
+  step 488000 · loss 1.1654 ·    20,177 tok/s · 68.0 GB/卡 · 已看 11.99B · code/code_sc · gnorm 0.46
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 488050 · loss 0.9081 ·    20,043 tok/s · 68.0 GB/卡 · 已看 11.99B · code/code_sc · gnorm 0.41
+  step 488100 · loss 0.9359 ·    20,067 tok/s · 68.0 GB/卡 · 已看 12.00B · code/code_sc · gnorm 0.65
+  step 488150 · loss 1.1396 ·    20,089 tok/s · 68.0 GB/卡 · 已看 12.00B · code/code_sc · gnorm 0.90
+  step 488200 · loss 1.1246 ·    20,110 tok/s · 68.0 GB/卡 · 已看 12.00B · code/code_sc · gnorm 1.17
+  step 488250 · loss 0.9071 ·    20,132 tok/s · 68.0 GB/卡 · 已看 12.00B · code/code_sc · gnorm 0.65
+  step 488300 · loss 1.1452 ·    20,151 tok/s · 68.0 GB/卡 · 已看 12.00B · code/code_sc · gnorm 0.56
+  step 488350 · loss 0.9465 ·    20,162 tok/s · 68.0 GB/卡 · 已看 12.00B · code/code_sc · gnorm 0.56
+  step 488400 · loss 1.3212 ·    20,170 tok/s · 68.0 GB/卡 · 已看 12.00B · code/code_sc · gnorm 0.68
+  step 488450 · loss 1.2768 ·    20,177 tok/s · 68.0 GB/卡 · 已看 12.00B · code/code_sc · gnorm 0.76
+  step 488500 · loss 1.1648 ·    20,185 tok/s · 68.0 GB/卡 · 已看 12.01B · code/code_sc · gnorm 0.57
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 488550 · loss 1.2286 ·    20,077 tok/s · 68.0 GB/卡 · 已看 12.01B · code/code_sc · gnorm 0.51
+  step 488600 · loss 1.7824 ·    20,095 tok/s · 68.0 GB/卡 · 已看 12.01B · code/code_sc · gnorm 0.83
+  step 488650 · loss 1.3712 ·    20,113 tok/s · 68.0 GB/卡 · 已看 12.01B · code/code_sc · gnorm 0.51
+  step 488700 · loss 1.0783 ·    20,130 tok/s · 68.0 GB/卡 · 已看 12.01B · code/code_sc · gnorm 0.57
+  step 488750 · loss 1.4850 ·    20,147 tok/s · 68.0 GB/卡 · 已看 12.01B · code/code_sc · gnorm 0.53
+  step 488800 · loss 1.4226 ·    20,152 tok/s · 68.0 GB/卡 · 已看 12.01B · code/code_sc · gnorm 0.43
+  step 488850 · loss 0.9799 ·    20,156 tok/s · 68.0 GB/卡 · 已看 12.01B · code/code_sc · gnorm 0.59
+  step 488900 · loss 1.4652 ·    20,161 tok/s · 68.0 GB/卡 · 已看 12.02B · code/code_sc · gnorm 0.60
+  step 488950 · loss 1.2655 ·    20,173 tok/s · 68.0 GB/卡 · 已看 12.02B · code/code_sc · gnorm 0.49
+  step 489000 · loss 3.3479 ·    20,188 tok/s · 68.0 GB/卡 · 已看 12.02B · wiki/dl_wiki_zh · gnorm 0.71
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 489050 · loss 3.4436 ·    20,127 tok/s · 68.0 GB/卡 · 已看 12.02B · wiki/dl_wiki_zh · gnorm 0.78
+  step 489100 · loss 1.3295 ·    20,142 tok/s · 68.0 GB/卡 · 已看 12.02B · code/code_sc · gnorm 0.46
+  step 489150 · loss 1.2897 ·    20,157 tok/s · 68.0 GB/卡 · 已看 12.02B · code/code_sc · gnorm 0.46
+  step 489200 · loss 1.2067 ·    20,171 tok/s · 68.0 GB/卡 · 已看 12.02B · code/code_sc · gnorm 0.53
+  step 489250 · loss 1.1485 ·    20,184 tok/s · 68.0 GB/卡 · 已看 12.02B · code/code_sc · gnorm 0.44
+  step 489300 · loss 1.2066 ·    20,198 tok/s · 68.0 GB/卡 · 已看 12.03B · code/code_sc · gnorm 0.49
+  step 489350 · loss 1.2266 ·    20,203 tok/s · 68.0 GB/卡 · 已看 12.03B · code/code_sc · gnorm 0.48
+  step 489400 · loss 0.9523 ·    20,207 tok/s · 68.0 GB/卡 · 已看 12.03B · code/code_sc · gnorm 0.41
+  step 489450 · loss 1.2591 ·    20,208 tok/s · 68.0 GB/卡 · 已看 12.03B · code/code_sc · gnorm 1.40
+  step 489500 · loss 1.3858 ·    20,216 tok/s · 68.0 GB/卡 · 已看 12.03B · code/code_sc · gnorm 0.96
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 489550 · loss 1.0943 ·    20,142 tok/s · 68.0 GB/卡 · 已看 12.03B · code/code_sc · gnorm 0.60
+  step 489600 · loss 1.2280 ·    20,153 tok/s · 68.0 GB/卡 · 已看 12.03B · code/code_sc · gnorm 0.68
+  step 489650 · loss 1.5216 ·    20,165 tok/s · 68.0 GB/卡 · 已看 12.03B · code/code_sc · gnorm 0.89
+  step 489700 · loss 1.3633 ·    20,176 tok/s · 68.0 GB/卡 · 已看 12.03B · code/code_sc · gnorm 0.63
+  step 489750 · loss 3.8459 ·    20,188 tok/s · 68.0 GB/卡 · 已看 12.04B · mnbvc_clean/mnbvc_clean · gnorm 1.57
+  step 489800 · loss 3.7994 ·    20,200 tok/s · 68.0 GB/卡 · 已看 12.04B · mnbvc_clean/mnbvc_clean · gnorm 0.72
+  step 489850 · loss 3.5404 ·    20,211 tok/s · 68.0 GB/卡 · 已看 12.04B · mnbvc_clean/mnbvc_clean · gnorm 0.81
+  step 489900 · loss 3.9952 ·    20,222 tok/s · 68.0 GB/卡 · 已看 12.04B · mnbvc_clean/mnbvc_clean · gnorm 0.96
+  step 489950 · loss 3.3033 ·    20,231 tok/s · 68.0 GB/卡 · 已看 12.04B · mnbvc_clean/mnbvc_clean · gnorm 0.66
+  step 490000 · loss 3.5164 ·    20,236 tok/s · 68.0 GB/卡 · 已看 12.04B · mnbvc_clean/mnbvc_clean · gnorm 0.65
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 490050 · loss 3.8967 ·    20,157 tok/s · 68.0 GB/卡 · 已看 12.04B · mnbvc_clean/mnbvc_clean · gnorm 0.74
+  step 490100 · loss 3.2890 ·    20,161 tok/s · 68.0 GB/卡 · 已看 12.04B · mnbvc_clean/mnbvc_clean · gnorm 0.60
+  step 490150 · loss 3.6811 ·    20,170 tok/s · 68.0 GB/卡 · 已看 12.05B · mnbvc_clean/mnbvc_clean · gnorm 0.55
+  step 490200 · loss 3.6418 ·    20,181 tok/s · 68.0 GB/卡 · 已看 12.05B · mnbvc_clean/mnbvc_clean · gnorm 0.58
+  step 490250 · loss 3.9180 ·    20,191 tok/s · 68.0 GB/卡 · 已看 12.05B · mnbvc_clean/mnbvc_clean · gnorm 0.60
+  step 490300 · loss 3.2128 ·    20,201 tok/s · 68.0 GB/卡 · 已看 12.05B · mnbvc_clean/mnbvc_clean · gnorm 0.65
+  step 490350 · loss 3.3781 ·    20,211 tok/s · 68.0 GB/卡 · 已看 12.05B · mnbvc_clean/mnbvc_clean · gnorm 0.61
+  step 490400 · loss 2.4027 ·    20,216 tok/s · 68.0 GB/卡 · 已看 12.05B · books_zh/books_v5 · gnorm 1.03
+  step 490450 · loss 4.0047 ·    20,219 tok/s · 68.0 GB/卡 · 已看 12.05B · books_zh/books_v5 · gnorm 1.36
+  step 490500 · loss 3.3817 ·    20,221 tok/s · 68.0 GB/卡 · 已看 12.05B · books_zh/books_v5 · gnorm 1.22
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 490550 · loss 4.4420 ·    20,158 tok/s · 68.0 GB/卡 · 已看 12.06B · books_zh/books_v5 · gnorm 1.03
+  step 490600 · loss 3.4129 ·    20,168 tok/s · 68.0 GB/卡 · 已看 12.06B · books_zh/books_v5 · gnorm 0.86
+  step 490650 · loss 2.1896 ·    20,178 tok/s · 68.0 GB/卡 · 已看 12.06B · books_zh/books_v5 · gnorm 0.69
+  step 490700 · loss 2.5137 ·    20,187 tok/s · 68.0 GB/卡 · 已看 12.06B · books_zh/books_v5 · gnorm 0.82
+  step 490750 · loss 4.0933 ·    20,195 tok/s · 68.0 GB/卡 · 已看 12.06B · books_zh/books_v5 · gnorm 0.80
+  step 490800 · loss 3.3394 ·    20,205 tok/s · 68.0 GB/卡 · 已看 12.06B · books_zh/books_v5 · gnorm 0.80
+  step 490850 · loss 2.6716 ·    20,209 tok/s · 68.0 GB/卡 · 已看 12.06B · books_zh/books_v5 · gnorm 0.65
+  step 490900 · loss 3.1304 ·    20,212 tok/s · 68.0 GB/卡 · 已看 12.06B · books_zh/books_v5 · gnorm 0.88
+  step 490950 · loss 3.2130 ·    20,219 tok/s · 68.0 GB/卡 · 已看 12.07B · books_zh/books_v5 · gnorm 0.93
+  step 491000 · loss 3.7163 ·    20,228 tok/s · 68.0 GB/卡 · 已看 12.07B · books_zh/books_v5 · gnorm 0.77
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 491050 · loss 1.0704 ·    20,190 tok/s · 68.0 GB/卡 · 已看 12.07B · code/code_sc · gnorm 0.43
+  step 491100 · loss 1.3258 ·    20,194 tok/s · 68.0 GB/卡 · 已看 12.07B · code/code_sc · gnorm 0.48
+  step 491150 · loss 1.0195 ·    20,197 tok/s · 68.0 GB/卡 · 已看 12.07B · code/code_sc · gnorm 1.01
+  step 491200 · loss 0.9363 ·    20,199 tok/s · 68.0 GB/卡 · 已看 12.07B · code/code_sc · gnorm 0.41
+  step 491250 · loss 1.1873 ·    20,202 tok/s · 68.0 GB/卡 · 已看 12.07B · code/code_sc · gnorm 0.45
+  step 491300 · loss 1.1592 ·    20,210 tok/s · 68.0 GB/卡 · 已看 12.07B · code/code_sc · gnorm 0.60
+  step 491350 · loss 1.4604 ·    20,214 tok/s · 68.0 GB/卡 · 已看 12.08B · code/code_sc · gnorm 0.60
+  step 491400 · loss 1.6725 ·    20,216 tok/s · 68.0 GB/卡 · 已看 12.08B · code/code_sc · gnorm 1.33
+  step 491450 · loss 1.1887 ·    20,224 tok/s · 68.0 GB/卡 · 已看 12.08B · code/code_sc · gnorm 0.63
+  step 491500 · loss 1.3986 ·    20,231 tok/s · 68.0 GB/卡 · 已看 12.08B · code/code_sc · gnorm 0.56
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 491550 · loss 1.0785 ·    20,178 tok/s · 68.0 GB/卡 · 已看 12.08B · code/code_sc · gnorm 0.66
+  step 491600 · loss 1.1731 ·    20,180 tok/s · 68.0 GB/卡 · 已看 12.08B · code/code_sc · gnorm 0.45
+  step 491650 · loss 1.2404 ·    20,187 tok/s · 68.0 GB/卡 · 已看 12.08B · code/code_sc · gnorm 1.11
+  step 491700 · loss 4.7549 ·    20,195 tok/s · 68.0 GB/卡 · 已看 12.08B · mnbvc_clean/mnbvc_clean · gnorm 0.75
+  step 491750 · loss 3.2889 ·    20,197 tok/s · 68.0 GB/卡 · 已看 12.09B · mnbvc_clean/mnbvc_clean · gnorm 0.71
+  step 491800 · loss 3.8723 ·    20,200 tok/s · 68.0 GB/卡 · 已看 12.09B · mnbvc_clean/mnbvc_clean · gnorm 0.74
+  step 491850 · loss 3.6156 ·    20,207 tok/s · 68.0 GB/卡 · 已看 12.09B · mnbvc_clean/mnbvc_clean · gnorm 0.71
+  step 491900 · loss 3.5620 ·    20,215 tok/s · 68.0 GB/卡 · 已看 12.09B · mnbvc_clean/mnbvc_clean · gnorm 0.79
+  step 491950 · loss 3.7897 ·    20,216 tok/s · 68.0 GB/卡 · 已看 12.09B · mnbvc_clean/mnbvc_clean · gnorm 0.68
+  step 492000 · loss 2.9394 ·    20,220 tok/s · 68.0 GB/卡 · 已看 12.09B · mnbvc_clean/mnbvc_clean · gnorm 0.62
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 492050 · loss 3.1539 ·    20,178 tok/s · 68.0 GB/卡 · 已看 12.09B · mnbvc_clean/mnbvc_clean · gnorm 1.15
+  step 492100 · loss 3.9498 ·    20,180 tok/s · 68.0 GB/卡 · 已看 12.09B · mnbvc_clean/mnbvc_clean · gnorm 0.78
+  step 492150 · loss 3.5903 ·    20,187 tok/s · 68.0 GB/卡 · 已看 12.10B · mnbvc_clean/mnbvc_clean · gnorm 0.77
+  step 492200 · loss 3.6324 ·    20,194 tok/s · 68.0 GB/卡 · 已看 12.10B · mnbvc_clean/mnbvc_clean · gnorm 0.79
+  step 492250 · loss 3.8852 ·    20,201 tok/s · 68.0 GB/卡 · 已看 12.10B · mnbvc_clean/mnbvc_clean · gnorm 1.14
+  step 492300 · loss 3.7853 ·    20,207 tok/s · 68.0 GB/卡 · 已看 12.10B · mnbvc_clean/mnbvc_clean · gnorm 1.03
+  step 492350 · loss 4.5219 ·    20,214 tok/s · 68.0 GB/卡 · 已看 12.10B · zh_web/skypile_019 · gnorm 0.77
+  step 492400 · loss 4.3588 ·    20,216 tok/s · 68.0 GB/卡 · 已看 12.10B · zh_web/skypile_019 · gnorm 0.92
+  step 492450 · loss 4.3129 ·    20,218 tok/s · 68.0 GB/卡 · 已看 12.10B · zh_web/skypile_019 · gnorm 0.79
+  step 492500 · loss 4.2695 ·    20,225 tok/s · 68.0 GB/卡 · 已看 12.10B · zh_web/skypile_019 · gnorm 1.59
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 492550 · loss 4.1074 ·    20,183 tok/s · 68.0 GB/卡 · 已看 12.10B · zh_web/skypile_019 · gnorm 1.01
+  step 492600 · loss 4.1240 ·    20,190 tok/s · 68.0 GB/卡 · 已看 12.11B · zh_web/skypile_019 · gnorm 0.78
+  step 492650 · loss 4.2842 ·    20,192 tok/s · 68.0 GB/卡 · 已看 12.11B · zh_web/skypile_019 · gnorm 0.95
+  step 492700 · loss 4.4588 ·    20,194 tok/s · 68.0 GB/卡 · 已看 12.11B · zh_web/skypile_019 · gnorm 2.25
+  step 492750 · loss 4.4229 ·    20,196 tok/s · 68.0 GB/卡 · 已看 12.11B · zh_web/skypile_019 · gnorm 1.01
+  step 492800 · loss 4.1891 ·    20,199 tok/s · 68.0 GB/卡 · 已看 12.11B · zh_web/skypile_019 · gnorm 0.95
+  step 492850 · loss 4.2808 ·    20,205 tok/s · 68.0 GB/卡 · 已看 12.11B · zh_web/skypile_019 · gnorm 0.89
+  step 492900 · loss 4.1932 ·    20,211 tok/s · 68.0 GB/卡 · 已看 12.11B · zh_web/skypile_019 · gnorm 1.02
+  step 492950 · loss 4.3905 ·    20,217 tok/s · 68.0 GB/卡 · 已看 12.11B · zh_web/skypile_019 · gnorm 0.83
+  step 493000 · loss 4.7150 ·    20,223 tok/s · 68.0 GB/卡 · 已看 12.12B · zh_misc/ic2_lit · gnorm 1.34
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 493050 · loss 4.8640 ·    20,190 tok/s · 68.0 GB/卡 · 已看 12.12B · zh_misc/ic2_lit · gnorm 1.01
+  step 493100 · loss 4.5847 ·    20,196 tok/s · 68.0 GB/卡 · 已看 12.12B · zh_misc/ic2_lit · gnorm 0.83
+  step 493150 · loss 4.4281 ·    20,202 tok/s · 68.0 GB/卡 · 已看 12.12B · zh_misc/ic2_lit · gnorm 1.07
+  step 493200 · loss 4.4901 ·    20,203 tok/s · 68.0 GB/卡 · 已看 12.12B · zh_misc/ic2_lit · gnorm 0.96
+  step 493250 · loss 4.4972 ·    20,204 tok/s · 68.0 GB/卡 · 已看 12.12B · zh_misc/ic2_lit · gnorm 0.79
+  step 493300 · loss 4.3117 ·    20,206 tok/s · 68.0 GB/卡 · 已看 12.12B · zh_misc/ic2_lit · gnorm 0.81
+  step 493350 · loss 4.4943 ·    20,210 tok/s · 68.0 GB/卡 · 已看 12.12B · zh_misc/ic2_lit · gnorm 3.30
+  step 493400 · loss 4.5211 ·    20,215 tok/s · 68.0 GB/卡 · 已看 12.13B · zh_misc/ic2_lit · gnorm 0.64
+  step 493450 · loss 3.8343 ·    20,221 tok/s · 68.0 GB/卡 · 已看 12.13B · zh_misc/ic2_lit · gnorm 1.01
+  step 493500 · loss 4.2676 ·    20,227 tok/s · 68.0 GB/卡 · 已看 12.13B · zh_misc/ic2_lit · gnorm 0.75
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 493550 · loss 4.2091 ·    20,195 tok/s · 68.0 GB/卡 · 已看 12.13B · zh_misc/ic2_lit · gnorm 0.73
+  step 493600 · loss 4.5259 ·    20,202 tok/s · 68.0 GB/卡 · 已看 12.13B · zh_misc/ic2_lit · gnorm 0.68
+  step 493650 · loss 1.2867 ·    20,204 tok/s · 68.0 GB/卡 · 已看 12.13B · code/dl_code · gnorm 0.60
+  step 493700 · loss 1.5216 ·    20,204 tok/s · 68.0 GB/卡 · 已看 12.13B · code/dl_code · gnorm 0.55
+  step 493750 · loss 1.2037 ·    20,206 tok/s · 68.0 GB/卡 · 已看 12.13B · code/dl_code · gnorm 0.55
+  step 493800 · loss 1.1635 ·    20,209 tok/s · 68.0 GB/卡 · 已看 12.14B · code/dl_code · gnorm 0.82
+  step 493850 · loss 1.3487 ·    20,214 tok/s · 68.0 GB/卡 · 已看 12.14B · code/dl_code · gnorm 0.56
+  step 493900 · loss 0.9872 ·    20,220 tok/s · 68.0 GB/卡 · 已看 12.14B · code/dl_code · gnorm 0.53
+  step 493950 · loss 1.5446 ·    20,225 tok/s · 68.0 GB/卡 · 已看 12.14B · code/dl_code · gnorm 0.51
+  step 494000 · loss 1.3415 ·    20,230 tok/s · 68.0 GB/卡 · 已看 12.14B · code/dl_code · gnorm 0.74
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 494050 · loss 1.2427 ·    20,194 tok/s · 68.0 GB/卡 · 已看 12.14B · code/dl_code · gnorm 0.57
+  step 494100 · loss 1.5208 ·    20,196 tok/s · 68.0 GB/卡 · 已看 12.14B · code/dl_code · gnorm 0.50
+  step 494150 · loss 1.1919 ·    20,198 tok/s · 68.0 GB/卡 · 已看 12.14B · code/dl_code · gnorm 0.84
+  step 494200 · loss 1.0419 ·    20,200 tok/s · 68.0 GB/卡 · 已看 12.15B · code/dl_code · gnorm 0.50
+  step 494250 · loss 1.2013 ·    20,206 tok/s · 68.0 GB/卡 · 已看 12.15B · code/dl_code · gnorm 0.67
+  step 494300 · loss 1.6718 ·    20,211 tok/s · 68.0 GB/卡 · 已看 12.15B · wiki/dl_wiki_zh · gnorm 1.52
+  step 494350 · loss 2.5682 ·    20,216 tok/s · 68.0 GB/卡 · 已看 12.15B · wiki/dl_wiki_zh · gnorm 0.94
+  step 494400 · loss 2.4475 ·    20,218 tok/s · 68.0 GB/卡 · 已看 12.15B · wiki/dl_wiki_zh · gnorm 0.78
+  step 494450 · loss 1.3617 ·    20,221 tok/s · 68.0 GB/卡 · 已看 12.15B · wiki/dl_wiki_zh · gnorm 0.69
+  step 494500 · loss 1.8426 ·    20,226 tok/s · 68.0 GB/卡 · 已看 12.15B · wiki/dl_wiki_zh · gnorm 0.59
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 494550 · loss 1.6247 ·    20,193 tok/s · 68.0 GB/卡 · 已看 12.15B · wiki/dl_wiki_zh · gnorm 0.63
+  step 494600 · loss 2.0624 ·    20,195 tok/s · 68.0 GB/卡 · 已看 12.16B · wiki/dl_wiki_zh · gnorm 0.72
+  step 494650 · loss 2.1097 ·    20,200 tok/s · 68.0 GB/卡 · 已看 12.16B · wiki/dl_wiki_zh · gnorm 0.80
+  step 494700 · loss 0.8258 ·    20,205 tok/s · 68.0 GB/卡 · 已看 12.16B · wiki/dl_wiki_zh · gnorm 0.48
+  step 494750 · loss 1.7402 ·    20,207 tok/s · 68.0 GB/卡 · 已看 12.16B · wiki/dl_wiki_zh · gnorm 0.73
+  step 494800 · loss 1.5209 ·    20,209 tok/s · 68.0 GB/卡 · 已看 12.16B · wiki/dl_wiki_zh · gnorm 0.82
+  step 494850 · loss 0.6082 ·    20,214 tok/s · 68.0 GB/卡 · 已看 12.16B · wiki/dl_wiki_zh · gnorm 0.67
+  step 494900 · loss 2.0017 ·    20,219 tok/s · 68.0 GB/卡 · 已看 12.16B · wiki/dl_wiki_zh · gnorm 1.09
+  step 494950 · loss 1.2930 ·    20,220 tok/s · 68.0 GB/卡 · 已看 12.16B · code/code_sc · gnorm 0.79
+  step 495000 · loss 1.3289 ·    20,222 tok/s · 68.0 GB/卡 · 已看 12.17B · code/code_sc · gnorm 0.63
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 495050 · loss 1.8057 ·    20,193 tok/s · 68.0 GB/卡 · 已看 12.17B · code/code_sc · gnorm 0.70
+  step 495100 · loss 1.2819 ·    20,197 tok/s · 68.0 GB/卡 · 已看 12.17B · code/code_sc · gnorm 0.90
+  step 495150 · loss 0.8453 ·    20,200 tok/s · 68.0 GB/卡 · 已看 12.17B · code/code_sc · gnorm 0.81
+  step 495200 · loss 1.3183 ·    20,203 tok/s · 68.0 GB/卡 · 已看 12.17B · code/code_sc · gnorm 0.64
+  step 495250 · loss 1.4027 ·    20,207 tok/s · 68.0 GB/卡 · 已看 12.17B · code/code_sc · gnorm 0.53
+  step 495300 · loss 1.3352 ·    20,212 tok/s · 68.0 GB/卡 · 已看 12.17B · code/code_sc · gnorm 0.67
+  step 495350 · loss 1.2857 ·    20,217 tok/s · 68.0 GB/卡 · 已看 12.17B · code/code_sc · gnorm 0.93
+  step 495400 · loss 1.2477 ·    20,221 tok/s · 68.0 GB/卡 · 已看 12.17B · code/code_sc · gnorm 0.88
+  step 495450 · loss 1.6433 ·    20,226 tok/s · 68.0 GB/卡 · 已看 12.18B · code/code_sc · gnorm 0.84
+  step 495500 · loss 1.5023 ·    20,230 tok/s · 68.0 GB/卡 · 已看 12.18B · code/code_sc · gnorm 0.91
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 495550 · loss 1.2716 ·    20,202 tok/s · 68.0 GB/卡 · 已看 12.18B · code/code_sc · gnorm 0.56
+  step 495600 · loss 3.2867 ·    20,207 tok/s · 68.0 GB/卡 · 已看 12.18B · novel/novel · gnorm 1.58
+  step 495650 · loss 3.1809 ·    20,212 tok/s · 68.0 GB/卡 · 已看 12.18B · novel/novel · gnorm 0.95
+  step 495700 · loss 3.2904 ·    20,216 tok/s · 68.0 GB/卡 · 已看 12.18B · novel/novel · gnorm 1.10
+  step 495750 · loss 3.1207 ·    20,221 tok/s · 68.0 GB/卡 · 已看 12.18B · novel/novel · gnorm 0.79
+  step 495800 · loss 3.7811 ·    20,225 tok/s · 68.0 GB/卡 · 已看 12.18B · novel/novel · gnorm 1.25
+  step 495850 · loss 3.4192 ·    20,229 tok/s · 68.0 GB/卡 · 已看 12.19B · novel/novel · gnorm 0.93
+  step 495900 · loss 3.9416 ·    20,234 tok/s · 68.0 GB/卡 · 已看 12.19B · novel/novel · gnorm 1.00
+  step 495950 · loss 3.8152 ·    20,238 tok/s · 68.0 GB/卡 · 已看 12.19B · novel/novel · gnorm 0.85
+  step 496000 · loss 3.6185 ·    20,242 tok/s · 68.0 GB/卡 · 已看 12.19B · novel/novel · gnorm 1.90
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 496050 · loss 3.6930 ·    20,219 tok/s · 68.0 GB/卡 · 已看 12.19B · novel/novel · gnorm 1.38
+  step 496100 · loss 3.7331 ·    20,220 tok/s · 68.0 GB/卡 · 已看 12.19B · novel/novel · gnorm 0.68
+  step 496150 · loss 3.4665 ·    20,222 tok/s · 68.0 GB/卡 · 已看 12.19B · novel/novel · gnorm 0.61
+  step 496200 · loss 3.6465 ·    20,223 tok/s · 68.0 GB/卡 · 已看 12.19B · novel/novel · gnorm 1.02
+  step 496250 · loss 4.0741 ·    20,226 tok/s · 68.0 GB/卡 · 已看 12.20B · mnbvc_clean/mnbvc_clean · gnorm 1.42
+  step 496300 · loss 4.2807 ·    20,230 tok/s · 68.0 GB/卡 · 已看 12.20B · mnbvc_clean/mnbvc_clean · gnorm 0.80
+  step 496350 · loss 3.7267 ·    20,234 tok/s · 68.0 GB/卡 · 已看 12.20B · mnbvc_clean/mnbvc_clean · gnorm 1.02
+  step 496400 · loss 3.7925 ·    20,238 tok/s · 68.0 GB/卡 · 已看 12.20B · mnbvc_clean/mnbvc_clean · gnorm 0.95
+  step 496450 · loss 3.3704 ·    20,240 tok/s · 68.0 GB/卡 · 已看 12.20B · mnbvc_clean/mnbvc_clean · gnorm 1.01
+  step 496500 · loss 3.5943 ·    20,242 tok/s · 68.0 GB/卡 · 已看 12.20B · mnbvc_clean/mnbvc_clean · gnorm 0.97
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 496550 · loss 2.8761 ·    20,219 tok/s · 68.0 GB/卡 · 已看 12.20B · mnbvc_clean/mnbvc_clean · gnorm 0.68
+  step 496600 · loss 3.8563 ·    20,221 tok/s · 68.0 GB/卡 · 已看 12.20B · mnbvc_clean/mnbvc_clean · gnorm 0.71
+  step 496650 · loss 3.5528 ·    20,225 tok/s · 68.0 GB/卡 · 已看 12.21B · mnbvc_clean/mnbvc_clean · gnorm 1.07
+  step 496700 · loss 2.5100 ·    20,226 tok/s · 68.0 GB/卡 · 已看 12.21B · mnbvc_clean/mnbvc_clean · gnorm 3.10
+  step 496750 · loss 3.5223 ·    20,227 tok/s · 68.0 GB/卡 · 已看 12.21B · mnbvc_clean/mnbvc_clean · gnorm 0.76
+  step 496800 · loss 3.0206 ·    20,231 tok/s · 68.0 GB/卡 · 已看 12.21B · mnbvc_clean/mnbvc_clean · gnorm 0.84
+  step 496850 · loss 3.4922 ·    20,234 tok/s · 68.0 GB/卡 · 已看 12.21B · mnbvc_clean/mnbvc_clean · gnorm 1.00
+  step 496900 · loss 1.3282 ·    20,239 tok/s · 68.0 GB/卡 · 已看 12.21B · code/code_sc · gnorm 0.73
+  step 496950 · loss 1.1717 ·    20,240 tok/s · 68.0 GB/卡 · 已看 12.21B · code/code_sc · gnorm 0.78
+  step 497000 · loss 0.8188 ·    20,242 tok/s · 68.0 GB/卡 · 已看 12.21B · code/code_sc · gnorm 0.82
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 497050 · loss 1.0840 ·    20,217 tok/s · 68.0 GB/卡 · 已看 12.22B · code/code_sc · gnorm 0.72
+  step 497100 · loss 0.9939 ·    20,221 tok/s · 68.0 GB/卡 · 已看 12.22B · code/code_sc · gnorm 0.82
+  step 497150 · loss 1.2626 ·    20,199 tok/s · 68.0 GB/卡 · 已看 12.22B · code/code_sc · gnorm 0.88
+  step 497200 · loss 1.2819 ·    20,166 tok/s · 68.0 GB/卡 · 已看 12.22B · code/code_sc · gnorm 0.68
+  step 497250 · loss 1.0248 ·    20,168 tok/s · 68.0 GB/卡 · 已看 12.22B · code/code_sc · gnorm 1.06
+  step 497300 · loss 1.1558 ·    20,171 tok/s · 68.0 GB/卡 · 已看 12.22B · code/code_sc · gnorm 0.81
+  step 497350 · loss 1.4119 ·    20,173 tok/s · 68.0 GB/卡 · 已看 12.22B · code/code_sc · gnorm 1.46
+  step 497400 · loss 1.0274 ·    20,178 tok/s · 68.0 GB/卡 · 已看 12.22B · code/code_sc · gnorm 0.88
+  step 497450 · loss 0.9465 ·    20,182 tok/s · 68.0 GB/卡 · 已看 12.23B · code/code_sc · gnorm 0.66
+  step 497500 · loss 1.1806 ·    20,184 tok/s · 68.0 GB/卡 · 已看 12.23B · code/code_sc · gnorm 0.69
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 497550 · loss 4.2275 ·    20,166 tok/s · 68.0 GB/卡 · 已看 12.23B · en_other/dl_en · gnorm 1.13
+  step 497600 · loss 4.0181 ·    20,169 tok/s · 68.0 GB/卡 · 已看 12.23B · en_other/dl_en · gnorm 0.94
+  step 497650 · loss 3.7076 ·    20,172 tok/s · 68.0 GB/卡 · 已看 12.23B · en_other/dl_en · gnorm 0.87
+  step 497700 · loss 3.8241 ·    20,174 tok/s · 68.0 GB/卡 · 已看 12.23B · en_other/dl_en · gnorm 1.13
+  step 497750 · loss 3.2229 ·    20,176 tok/s · 68.0 GB/卡 · 已看 12.23B · en_other/dl_en · gnorm 1.51
+  step 497800 · loss 3.7583 ·    20,180 tok/s · 68.0 GB/卡 · 已看 12.23B · en_other/dl_en · gnorm 1.20
+  step 497850 · loss 3.6672 ·    20,183 tok/s · 68.0 GB/卡 · 已看 12.24B · en_other/dl_en · gnorm 0.89
+  step 497900 · loss 3.5665 ·    20,187 tok/s · 68.0 GB/卡 · 已看 12.24B · en_other/dl_en · gnorm 1.22
+  step 497950 · loss 3.5642 ·    20,191 tok/s · 68.0 GB/卡 · 已看 12.24B · en_other/dl_en · gnorm 1.12
+  step 498000 · loss 3.6498 ·    20,192 tok/s · 68.0 GB/卡 · 已看 12.24B · en_other/dl_en · gnorm 0.95
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 498050 · loss 3.3585 ·    20,175 tok/s · 68.0 GB/卡 · 已看 12.24B · en_other/dl_en · gnorm 0.73
+  step 498100 · loss 3.4070 ·    20,177 tok/s · 68.0 GB/卡 · 已看 12.24B · en_other/dl_en · gnorm 0.67
+  step 498150 · loss 3.4369 ·    20,178 tok/s · 68.0 GB/卡 · 已看 12.24B · en_other/dl_en · gnorm 0.72
+  step 498200 · loss 4.7061 ·    20,180 tok/s · 68.0 GB/卡 · 已看 12.24B · books_zh/md_book · gnorm 0.95
+  step 498250 · loss 4.6777 ·    20,183 tok/s · 68.0 GB/卡 · 已看 12.24B · books_zh/md_book · gnorm 1.02
+  step 498300 · loss 3.8749 ·    20,187 tok/s · 68.0 GB/卡 · 已看 12.25B · books_zh/md_book · gnorm 1.07
+  step 498350 · loss 4.2417 ·    20,188 tok/s · 68.0 GB/卡 · 已看 12.25B · books_zh/md_book · gnorm 0.90
+  step 498400 · loss 3.4774 ·    20,188 tok/s · 68.0 GB/卡 · 已看 12.25B · books_zh/md_book · gnorm 1.06
+  step 498450 · loss 3.7562 ·    20,191 tok/s · 68.0 GB/卡 · 已看 12.25B · books_zh/md_book · gnorm 1.01
+  step 498500 · loss 4.6188 ·    20,192 tok/s · 68.0 GB/卡 · 已看 12.25B · books_zh/md_book · gnorm 1.34
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 498550 · loss 4.7694 ·    20,169 tok/s · 68.0 GB/卡 · 已看 12.25B · books_zh/md_book · gnorm 0.72
+  step 498600 · loss 4.3344 ·    20,172 tok/s · 68.0 GB/卡 · 已看 12.25B · books_zh/md_book · gnorm 1.06
+  step 498650 · loss 3.7379 ·    20,175 tok/s · 68.0 GB/卡 · 已看 12.25B · books_zh/md_book · gnorm 0.72
+  step 498700 · loss 3.9034 ·    20,178 tok/s · 68.0 GB/卡 · 已看 12.26B · books_zh/md_book · gnorm 1.51
+  step 498750 · loss 3.5774 ·    20,180 tok/s · 68.0 GB/卡 · 已看 12.26B · books_zh/md_book · gnorm 0.63
+  step 498800 · loss 3.7281 ·    20,181 tok/s · 68.0 GB/卡 · 已看 12.26B · books_zh/md_book · gnorm 0.76
+  step 498850 · loss 1.2533 ·    20,183 tok/s · 68.0 GB/卡 · 已看 12.26B · code/dl_code · gnorm 5.58
+  step 498900 · loss 1.3721 ·    20,186 tok/s · 68.0 GB/卡 · 已看 12.26B · code/dl_code · gnorm 0.73
+  step 498950 · loss 1.3891 ·    20,189 tok/s · 68.0 GB/卡 · 已看 12.26B · code/dl_code · gnorm 0.62
+  step 499000 · loss 1.3907 ·    20,192 tok/s · 68.0 GB/卡 · 已看 12.26B · code/dl_code · gnorm 0.67
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 499050 · loss 0.9565 ·    20,171 tok/s · 68.0 GB/卡 · 已看 12.26B · code/dl_code · gnorm 0.61
+  step 499100 · loss 1.2495 ·    20,172 tok/s · 68.0 GB/卡 · 已看 12.27B · code/dl_code · gnorm 0.61
+  step 499150 · loss 1.5850 ·    20,173 tok/s · 68.0 GB/卡 · 已看 12.27B · code/dl_code · gnorm 0.77
+  step 499200 · loss 1.2383 ·    20,175 tok/s · 68.0 GB/卡 · 已看 12.27B · code/dl_code · gnorm 0.50
+  step 499250 · loss 1.2576 ·    20,177 tok/s · 68.0 GB/卡 · 已看 12.27B · code/dl_code · gnorm 0.75
+  step 499300 · loss 0.9088 ·    20,178 tok/s · 68.0 GB/卡 · 已看 12.27B · code/dl_code · gnorm 0.46
+  step 499350 · loss 1.0460 ·    20,179 tok/s · 68.0 GB/卡 · 已看 12.27B · code/dl_code · gnorm 0.58
+  step 499400 · loss 1.2453 ·    20,182 tok/s · 68.0 GB/卡 · 已看 12.27B · code/dl_code · gnorm 0.54
+  step 499450 · loss 1.1007 ·    20,185 tok/s · 68.0 GB/卡 · 已看 12.27B · code/dl_code · gnorm 0.86
+  step 499500 · loss 1.3233 ·    20,186 tok/s · 68.0 GB/卡 · 已看 12.28B · code/code_sc · gnorm 0.49
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 499550 · loss 1.1566 ·    20,165 tok/s · 68.0 GB/卡 · 已看 12.28B · code/code_sc · gnorm 0.54
+  step 499600 · loss 1.2640 ·    20,168 tok/s · 68.0 GB/卡 · 已看 12.28B · code/code_sc · gnorm 0.57
+  step 499650 · loss 1.1235 ·    20,168 tok/s · 68.0 GB/卡 · 已看 12.28B · code/code_sc · gnorm 0.51
+  step 499700 · loss 1.2061 ·    20,169 tok/s · 68.0 GB/卡 · 已看 12.28B · code/code_sc · gnorm 0.68
+  step 499750 · loss 1.4853 ·    20,172 tok/s · 68.0 GB/卡 · 已看 12.28B · code/code_sc · gnorm 0.75
+  step 499800 · loss 1.0879 ·    20,173 tok/s · 68.0 GB/卡 · 已看 12.28B · code/code_sc · gnorm 0.49
+  step 499850 · loss 1.4826 ·    20,174 tok/s · 68.0 GB/卡 · 已看 12.28B · code/code_sc · gnorm 0.54
+  step 499900 · loss 0.9384 ·    20,176 tok/s · 68.0 GB/卡 · 已看 12.29B · code/code_sc · gnorm 0.52
+  step 499950 · loss 0.9869 ·    20,178 tok/s · 68.0 GB/卡 · 已看 12.29B · code/code_sc · gnorm 0.54
+  step 500000 · loss 1.2972 ·    20,181 tok/s · 68.0 GB/卡 · 已看 12.29B · code/code_sc · gnorm 1.03
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 500050 · loss 1.1255 ·    20,161 tok/s · 68.0 GB/卡 · 已看 12.29B · code/code_sc · gnorm 0.55
+  step 500100 · loss 1.2433 ·    20,162 tok/s · 68.0 GB/卡 · 已看 12.29B · code/code_sc · gnorm 0.51
+  step 500150 · loss 1.0723 ·    20,164 tok/s · 68.0 GB/卡 · 已看 12.29B · code/code_sc · gnorm 0.61
+  step 500200 · loss 1.1100 ·    20,165 tok/s · 68.0 GB/卡 · 已看 12.29B · code/code_sc · gnorm 2.19
+  step 500250 · loss 1.2141 ·    20,166 tok/s · 68.0 GB/卡 · 已看 12.29B · code/code_sc · gnorm 1.02
+  step 500300 · loss 0.6659 ·    20,167 tok/s · 68.0 GB/卡 · 已看 12.30B · code/code_sc · gnorm 1.23
+  step 500350 · loss 1.1786 ·    20,168 tok/s · 68.0 GB/卡 · 已看 12.30B · code/code_sc · gnorm 0.61
+  step 500400 · loss 1.9155 ·    20,169 tok/s · 68.0 GB/卡 · 已看 12.30B · parallel_zh_en/parallel_zh_en · gnorm 1.30
+  step 500450 · loss 1.8110 ·    20,170 tok/s · 68.0 GB/卡 · 已看 12.30B · parallel_zh_en/parallel_zh_en · gnorm 0.76
+  step 500500 · loss 3.7914 ·    20,173 tok/s · 68.0 GB/卡 · 已看 12.30B · parallel_zh_en/parallel_zh_en · gnorm 1.11
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 500550 · loss 2.7647 ·    20,160 tok/s · 68.0 GB/卡 · 已看 12.30B · parallel_zh_en/parallel_zh_en · gnorm 0.72
+  step 500600 · loss 2.3089 ·    20,160 tok/s · 68.0 GB/卡 · 已看 12.30B · parallel_zh_en/parallel_zh_en · gnorm 0.80
+  step 500650 · loss 2.2411 ·    20,162 tok/s · 68.0 GB/卡 · 已看 12.30B · parallel_zh_en/parallel_zh_en · gnorm 1.60
+  step 500700 · loss 2.1750 ·    20,165 tok/s · 68.0 GB/卡 · 已看 12.31B · parallel_zh_en/parallel_zh_en · gnorm 0.83
+  step 500750 · loss 2.4501 ·    20,166 tok/s · 68.0 GB/卡 · 已看 12.31B · parallel_zh_en/parallel_zh_en · gnorm 1.53
+  step 500800 · loss 2.7229 ·    20,167 tok/s · 68.0 GB/卡 · 已看 12.31B · parallel_zh_en/parallel_zh_en · gnorm 1.35
+  step 500850 · loss 2.1952 ·    20,169 tok/s · 68.0 GB/卡 · 已看 12.31B · parallel_zh_en/parallel_zh_en · gnorm 1.08
+  step 500900 · loss 2.3933 ·    20,172 tok/s · 68.0 GB/卡 · 已看 12.31B · parallel_zh_en/parallel_zh_en · gnorm 1.27
+  step 500950 · loss 2.1598 ·    20,175 tok/s · 68.0 GB/卡 · 已看 12.31B · parallel_zh_en/parallel_zh_en · gnorm 0.90
+  step 501000 · loss 2.8620 ·    20,178 tok/s · 68.0 GB/卡 · 已看 12.31B · parallel_zh_en/parallel_zh_en · gnorm 0.94
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 501050 · loss 4.4637 ·    20,161 tok/s · 68.0 GB/卡 · 已看 12.31B · wiki/wiki2 · gnorm 1.23
+  step 501100 · loss 4.4470 ·    20,162 tok/s · 68.0 GB/卡 · 已看 12.32B · wiki/wiki2 · gnorm 0.86
+  step 501150 · loss 4.2896 ·    20,164 tok/s · 68.0 GB/卡 · 已看 12.32B · wiki/wiki2 · gnorm 0.81
+  step 501200 · loss 4.2715 ·    20,167 tok/s · 68.0 GB/卡 · 已看 12.32B · wiki/wiki2 · gnorm 0.89
+  step 501250 · loss 3.9364 ·    20,169 tok/s · 68.0 GB/卡 · 已看 12.32B · wiki/wiki2 · gnorm 0.87
+  step 501300 · loss 4.1355 ·    20,172 tok/s · 68.0 GB/卡 · 已看 12.32B · wiki/wiki2 · gnorm 0.97
+  step 501350 · loss 4.1256 ·    20,172 tok/s · 68.0 GB/卡 · 已看 12.32B · wiki/wiki2 · gnorm 0.73
+  step 501400 · loss 4.1684 ·    20,174 tok/s · 68.0 GB/卡 · 已看 12.32B · wiki/wiki2 · gnorm 1.35
+  step 501450 · loss 4.2357 ·    20,177 tok/s · 68.0 GB/卡 · 已看 12.32B · wiki/wiki2 · gnorm 0.76
+  step 501500 · loss 4.2829 ·    20,179 tok/s · 68.0 GB/卡 · 已看 12.32B · wiki/wiki2 · gnorm 0.88
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 501550 · loss 3.8797 ·    20,165 tok/s · 68.0 GB/卡 · 已看 12.33B · wiki/wiki2 · gnorm 1.19
+  step 501600 · loss 4.1705 ·    20,168 tok/s · 68.0 GB/卡 · 已看 12.33B · wiki/wiki2 · gnorm 1.59
+  step 501650 · loss 3.7928 ·    20,170 tok/s · 68.0 GB/卡 · 已看 12.33B · wiki/wiki2 · gnorm 1.05
+  step 501700 · loss 1.5090 ·    20,173 tok/s · 68.0 GB/卡 · 已看 12.33B · judgement_zh/judgement_zh · gnorm 1.26
+  step 501750 · loss 0.3853 ·    20,174 tok/s · 68.0 GB/卡 · 已看 12.33B · judgement_zh/judgement_zh · gnorm 0.76
+  step 501800 · loss 0.9578 ·    20,175 tok/s · 68.0 GB/卡 · 已看 12.33B · judgement_zh/judgement_zh · gnorm 1.33
+  step 501850 · loss 1.3127 ·    20,178 tok/s · 68.0 GB/卡 · 已看 12.33B · judgement_zh/judgement_zh · gnorm 0.82
+  step 501900 · loss 1.0130 ·    20,179 tok/s · 68.0 GB/卡 · 已看 12.33B · judgement_zh/judgement_zh · gnorm 2.14
+  step 501950 · loss 1.4039 ·    20,180 tok/s · 68.0 GB/卡 · 已看 12.34B · judgement_zh/judgement_zh · gnorm 1.35
+  step 502000 · loss 2.1468 ·    20,181 tok/s · 68.0 GB/卡 · 已看 12.34B · judgement_zh/judgement_zh · gnorm 1.01
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 502050 · loss 1.3502 ·    20,168 tok/s · 68.0 GB/卡 · 已看 12.34B · judgement_zh/judgement_zh · gnorm 0.80
+  step 502100 · loss 1.5036 ·    20,171 tok/s · 68.0 GB/卡 · 已看 12.34B · judgement_zh/judgement_zh · gnorm 1.07
+  step 502150 · loss 1.6664 ·    20,172 tok/s · 68.0 GB/卡 · 已看 12.34B · judgement_zh/judgement_zh · gnorm 1.31
+  step 502200 · loss 1.5642 ·    20,173 tok/s · 68.0 GB/卡 · 已看 12.34B · judgement_zh/judgement_zh · gnorm 0.79
+  step 502250 · loss 1.4855 ·    20,176 tok/s · 68.0 GB/卡 · 已看 12.34B · judgement_zh/judgement_zh · gnorm 1.42
+  step 502300 · loss 1.5827 ·    20,179 tok/s · 68.0 GB/卡 · 已看 12.34B · judgement_zh/judgement_zh · gnorm 1.00
+  step 502350 · loss 3.8265 ·    20,182 tok/s · 68.0 GB/卡 · 已看 12.35B · novel/novel · gnorm 0.82
+  step 502400 · loss 3.7580 ·    20,183 tok/s · 68.0 GB/卡 · 已看 12.35B · novel/novel · gnorm 1.11
+  step 502450 · loss 3.5879 ·    20,186 tok/s · 68.0 GB/卡 · 已看 12.35B · novel/novel · gnorm 0.83
+  step 502500 · loss 3.4748 ·    20,188 tok/s · 68.0 GB/卡 · 已看 12.35B · novel/novel · gnorm 0.71
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 502550 · loss 4.0336 ·    20,174 tok/s · 68.0 GB/卡 · 已看 12.35B · novel/novel · gnorm 1.44
+  step 502600 · loss 3.5465 ·    20,177 tok/s · 68.0 GB/卡 · 已看 12.35B · novel/novel · gnorm 0.98
+  step 502650 · loss 3.2492 ·    20,178 tok/s · 68.0 GB/卡 · 已看 12.35B · novel/novel · gnorm 0.90
+  step 502700 · loss 3.3781 ·    20,179 tok/s · 68.0 GB/卡 · 已看 12.35B · novel/novel · gnorm 0.83
+  step 502750 · loss 3.2702 ·    20,181 tok/s · 68.0 GB/卡 · 已看 12.36B · novel/novel · gnorm 1.61
+  step 502800 · loss 2.8898 ·    20,184 tok/s · 68.0 GB/卡 · 已看 12.36B · novel/novel · gnorm 0.98
+  step 502850 · loss 3.3020 ·    20,185 tok/s · 68.0 GB/卡 · 已看 12.36B · novel/novel · gnorm 0.99
+  step 502900 · loss 3.7081 ·    20,187 tok/s · 68.0 GB/卡 · 已看 12.36B · novel/novel · gnorm 1.05
+  step 502950 · loss 4.1464 ·    20,190 tok/s · 68.0 GB/卡 · 已看 12.36B · novel/novel · gnorm 1.31
+  step 503000 · loss 1.1851 ·    20,193 tok/s · 68.0 GB/卡 · 已看 12.36B · code/code_sc · gnorm 0.85
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 503050 · loss 1.4047 ·    20,179 tok/s · 68.0 GB/卡 · 已看 12.36B · code/code_sc · gnorm 1.22
+  step 503100 · loss 1.2557 ·    20,182 tok/s · 68.0 GB/卡 · 已看 12.36B · code/code_sc · gnorm 0.83
+  step 503150 · loss 1.6324 ·    20,183 tok/s · 68.0 GB/卡 · 已看 12.37B · code/code_sc · gnorm 2.04
+  step 503200 · loss 0.5923 ·    20,184 tok/s · 68.0 GB/卡 · 已看 12.37B · code/code_sc · gnorm 0.70
+  step 503250 · loss 0.8745 ·    20,187 tok/s · 68.0 GB/卡 · 已看 12.37B · code/code_sc · gnorm 0.63
+  step 503300 · loss 1.2146 ·    20,190 tok/s · 68.0 GB/卡 · 已看 12.37B · code/code_sc · gnorm 0.60
+  step 503350 · loss 1.0666 ·    20,192 tok/s · 68.0 GB/卡 · 已看 12.37B · code/code_sc · gnorm 0.73
+  step 503400 · loss 1.2449 ·    20,195 tok/s · 68.0 GB/卡 · 已看 12.37B · code/code_sc · gnorm 0.61
+  step 503450 · loss 1.3268 ·    20,196 tok/s · 68.0 GB/卡 · 已看 12.37B · code/code_sc · gnorm 1.23
+  step 503500 · loss 1.3842 ·    20,197 tok/s · 68.0 GB/卡 · 已看 12.37B · code/code_sc · gnorm 0.68
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 503550 · loss 1.4207 ·    20,182 tok/s · 68.0 GB/卡 · 已看 12.38B · code/code_sc · gnorm 1.02
+  step 503600 · loss 1.0452 ·    20,183 tok/s · 68.0 GB/卡 · 已看 12.38B · code/code_sc · gnorm 0.70
+  step 503650 · loss 1.3597 ·    20,185 tok/s · 68.0 GB/卡 · 已看 12.38B · judgement_zh/judgement_zh · gnorm 0.78
+  step 503700 · loss 1.2391 ·    20,187 tok/s · 68.0 GB/卡 · 已看 12.38B · judgement_zh/judgement_zh · gnorm 0.80
+  step 503750 · loss 0.6845 ·    20,190 tok/s · 68.0 GB/卡 · 已看 12.38B · judgement_zh/judgement_zh · gnorm 0.38
+  step 503800 · loss 1.3453 ·    20,193 tok/s · 68.0 GB/卡 · 已看 12.38B · judgement_zh/judgement_zh · gnorm 0.99
+  step 503850 · loss 1.5805 ·    20,195 tok/s · 68.0 GB/卡 · 已看 12.38B · judgement_zh/judgement_zh · gnorm 0.59
+  step 503900 · loss 0.9403 ·    20,197 tok/s · 68.0 GB/卡 · 已看 12.38B · judgement_zh/judgement_zh · gnorm 0.64
+  step 503950 · loss 1.4160 ·    20,198 tok/s · 68.0 GB/卡 · 已看 12.39B · judgement_zh/judgement_zh · gnorm 1.52
+  step 504000 · loss 1.9130 ·    20,199 tok/s · 68.0 GB/卡 · 已看 12.39B · judgement_zh/judgement_zh · gnorm 1.00
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 504050 · loss 1.4252 ·    20,183 tok/s · 68.0 GB/卡 · 已看 12.39B · judgement_zh/judgement_zh · gnorm 0.86
+  step 504100 · loss 1.4746 ·    20,186 tok/s · 68.0 GB/卡 · 已看 12.39B · judgement_zh/judgement_zh · gnorm 0.78
+  step 504150 · loss 1.8208 ·    20,188 tok/s · 68.0 GB/卡 · 已看 12.39B · judgement_zh/judgement_zh · gnorm 1.16
+  step 504200 · loss 1.0876 ·    20,191 tok/s · 68.0 GB/卡 · 已看 12.39B · judgement_zh/judgement_zh · gnorm 0.66
+  step 504250 · loss 1.3272 ·    20,193 tok/s · 68.0 GB/卡 · 已看 12.39B · judgement_zh/judgement_zh · gnorm 0.70
+  step 504300 · loss 1.3289 ·    20,196 tok/s · 68.0 GB/卡 · 已看 12.39B · code/dl_code · gnorm 0.97
+  step 504350 · loss 1.0340 ·    20,198 tok/s · 68.0 GB/卡 · 已看 12.39B · code/dl_code · gnorm 0.92
+  step 504400 · loss 1.3375 ·    20,200 tok/s · 68.0 GB/卡 · 已看 12.40B · code/dl_code · gnorm 1.07
+  step 504450 · loss 1.1828 ·    20,203 tok/s · 68.0 GB/卡 · 已看 12.40B · code/dl_code · gnorm 1.12
+  step 504500 · loss 1.2768 ·    20,205 tok/s · 68.0 GB/卡 · 已看 12.40B · code/dl_code · gnorm 1.04
+  ckpt → /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  step 504550 · loss 1.4285 ·    20,194 tok/s · 68.0 GB/卡 · 已看 12.40B · code/dl_code · gnorm 0.91
+  step 504600 · loss 1.0149 ·    20,195 tok/s · 68.0 GB/卡 · 已看 12.40B · code/dl_code · gnorm 0.69
+  step 504650 · loss 1.0313 ·    20,196 tok/s · 68.0 GB/卡 · 已看 12.40B · code/dl_code · gnorm 0.78
+  step 504700 · loss 1.1612 ·    20,198 tok/s · 68.0 GB/卡 · 已看 12.40B · code/dl_code · gnorm 0.83
+  step 504750 · loss 1.3616 ·    20,194 tok/s · 68.0 GB/卡 · 已看 12.40B · code/dl_code · gnorm 0.61
+  step 504800 · loss 1.3290 ·    20,169 tok/s · 68.0 GB/卡 · 已看 12.41B · code/dl_code · gnorm 0.79
+  step 504850 · loss 1.1789 ·    20,144 tok/s · 68.0 GB/卡 · 已看 12.41B · code/dl_code · gnorm 1.12
+  step 504900 · loss 1.0550 ·    20,118 tok/s · 68.0 GB/卡 · 已看 12.41B · code/dl_code · gnorm 0.52
+  step 504950 · loss 1.1712 ·    20,093 tok/s · 68.0 GB/卡 · 已看 12.41B · code/code_sc · gnorm 0.94
