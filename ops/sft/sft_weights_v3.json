@@ -1,20 +1,26 @@
 {
-  "_comment": "SFT 采样权重 v3（2026-11-12）。数据本身两版几乎相同，侧重靠这里表达。",
+  "_comment": "SFT 采样权重 v4（2026-11-12，合并底色数据后）。数据两版几乎相同，侧重靠权重表达。",
   "pro": {
-    "_comment": "专业版：法律合规/医疗/公文权重 1.0，代码压到 0.5，工具按需",
-    "law_qa": 1.0, "medical": 1.0, "contract": 1.0, "office": 1.2,
+    "_comment": "专业版：法律/医疗/公文/合同权重高，代码压低",
+    "law_qa": 1.0, "medical": 1.0, "medical_qa": 0.8, "contract": 1.2, "office": 1.2,
+    "judgement_zh": 1.0, "annual_report": 1.0,
     "cot_math": 0.6, "cot_zh_business": 1.0, "logic_cot_zh": 1.0,
-    "code": 0.5, "tool": 1.0, "refusal": 1.0, "safety": 1.0,
-    "kb_baike": 1.0, "psych": 1.0, "shape_anchor": 1.0, "novel_cont": 0.8,
+    "code": 0.5, "code_impl": 0.5, "tool": 1.0, "refusal": 1.0, "safety": 1.0,
+    "kb_baike": 1.0, "baike_qa": 0.8, "wikidata_qa": 0.8, "k12_text": 0.8,
+    "psych": 1.0, "shape_anchor": 0.8, "novel_cont": 0.5, "novel_persona": 0.3,
+    "tsinghua_qa": 1.0, "tsinghua_doc": 0.8, "city_bj": 0.8, "biz_notes": 1.0,
     "default": 1.0
   },
   "general": {
-    "_comment": "通用版：法律/专业知识降到 0.25-0.5，代码 1.5、工具 2.0（用户口径：代码和 tool call 多一点）",
-    "law_qa": 0.25, "medical": 0.5, "contract": 0.5, "office": 0.8,
+    "_comment": "通用版：法律/医药/公文压低，代码 1.5 / 工具 2.0 / 百科与小说抬高（用户口径）",
+    "law_qa": 0.25, "medical": 0.5, "medical_qa": 0.5, "contract": 0.5, "office": 0.8,
+    "judgement_zh": 0.5, "annual_report": 0.6,
     "cot_math": 1.0, "cot_zh_business": 1.0, "logic_cot_zh": 1.2,
-    "code": 1.5, "tool": 2.0, "refusal": 1.0, "safety": 1.0,
-    "kb_baike": 1.2, "psych": 1.0, "shape_anchor": 1.2, "novel_cont": 1.0,
+    "code": 1.5, "code_impl": 1.5, "tool": 2.0, "refusal": 1.0, "safety": 1.0,
+    "kb_baike": 1.2, "baike_qa": 1.2, "wikidata_qa": 1.2, "k12_text": 1.2,
+    "psych": 1.0, "shape_anchor": 1.2, "novel_cont": 1.2, "novel_persona": 1.0,
+    "tsinghua_qa": 1.5, "tsinghua_doc": 1.2, "city_bj": 1.0, "biz_notes": 0.8,
     "default": 1.0
   },
-  "_effective_note": "权重只是采样概率倍数，不改变文件条数；两版数据 100% 相同（通用版少 4,934 条印尼语）"
+  "_note": "权重只是采样概率倍数；两版数据 100% 相同（通用版少 4,934 条印尼语）"
 }

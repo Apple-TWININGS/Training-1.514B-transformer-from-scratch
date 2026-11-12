@@ -26,7 +26,9 @@ TARGETS = ["/root/autodl-tmp/sft/sft_pro_v3.json",
            "/root/autodl-tmp/sft/sft_general_v3.json"]
 BUNDLES = ["/root/autodl-tmp/sft/_local_sources_bundle.jsonl.gz",
            "/root/autodl-tmp/sft/_bundle_baike_medical_detail.jsonl.gz",
-           "/root/autodl-tmp/sft/_bundle_baike_medical.jsonl.gz"]
+           "/root/autodl-tmp/sft/_bundle_tsinghua.jsonl.gz"]
+#: 注意：_bundle_baike_medical.jsonl.gz 是「答案截断到 100 字」的旧版，
+#: 用户要求百科式长句，所以只合并 detail 版，避免同一问题两条不同长度答案。
 
 
 def key_of(r):
