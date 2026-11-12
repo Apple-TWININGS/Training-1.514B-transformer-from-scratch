@@ -264,6 +264,12 @@ CODE_RELAXED = os.environ.get("BENCH_CODE_RELAXED", "0") in ("1", "true", "yes")
 #: 设 BENCH_IGNORE_LEN=1 时，len_min / len_max 判据一律跳过（题面文本不改，避免改坏语义）。
 IGNORE_LEN = os.environ.get("BENCH_IGNORE_LEN", "0") in ("1", "true", "yes")
 
+#: 格式型约束开关（2026-11-12，用户要求）：不仅长度，连「只输出一个词 / 一条 JSON / 必须 3 行」
+#: 这类**内容型格式要求**也一起放宽。设 BENCH_IGNORE_FMT=1 时，FMT_KEYS 全部跳过。
+#: 好处：外部 instruct 模型（习惯"给解释+给代码"）不会再被整题判死，横向可比；
+#: 代价：会掩盖"结构化输出能力"的差距 —— 所以指标要分两列报（宽松/严格）。
+IGNORE_FMT = os.environ.get("BENCH_IGNORE_FMT", "0") in ("1", "true", "yes")
+
 
 def _code_hygiene(body: str) -> str | None:
     """代码题的**净化闸**：先剔除注释/字符串，再要求「没有中文、括号配对、函数名合法」。
@@ -309,6 +315,9 @@ def has_causal(ans: str) -> bool:
 def judge_item(item: dict, ans: str, stop_why: str = "eos") -> dict:
     """判一题。返回 `{ok, rate, why}`；`why` 是给人看的理由（通过时为空串）。"""
     ck = item.get("check") or {}
+    if IGNORE_FMT:
+        #: 放宽模式：丢掉格式型判据，只留内容判据（num/any/all/regex/not）
+        ck = {k: v for k, v in ck.items() if k not in FMT_KEYS}
     q = item.get("q") or ""
     body = str(ans or "")
     flat = clean(body)
