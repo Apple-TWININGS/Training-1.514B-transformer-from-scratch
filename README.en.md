@@ -51,16 +51,20 @@ snapshots the weights at exactly 93%.
 
 ```
 v1.0 base (31B tokens, ~11-23)
-  ├── v1.5-I  SFT industrial (641k rows: contracts / policies / government docs)
-  │      └── v2.1-VL    = v1.5-I + vision projector + LoRA    ← primary vision release
-  └── v1.5-C  SFT code (392k rows)
-         └── v2.1-VL-C  = v1.5-C + vision projector + LoRA    ← code/UI vision release
+  ├── Professional SFT (298k rows: legal/compliance 26.8%, internal-control/finance, code 3.4%)
+  │      └── v2.1-VL-pro  = Professional SFT + vision projector + LoRA
+  └── General SFT (278k rows: legal/compliance 19.8%, code 5.3%)
+         └── v2.1-VL-gen  = General SFT + vision projector + LoRA
 ```
+
+The two SFT builds are deliberately **similar in general capability**; the only difference is
+emphasis — the professional build carries more legal/compliance data, the general build more code.
+Row counts are 298k vs 278k (7% apart), by design.
 
 | Version | Content | Base | Vision stages | Cost |
 |---|---|---|---|---:|
-| **v2.1-VL** | industrial vision | `v1.5-I` | ① alignment 6 h + ② instruction 5 h | ≈¥61 |
-| **v2.1-VL-C** | code vision | `v1.5-C` | same, different base | ≈¥61 |
+| **v2.1-VL-pro** | professional vision | Professional SFT | ① alignment 6 h + ② instruction 5 h | ≈¥61 |
+| **v2.1-VL-gen** | general vision | General SFT | same, different base | ≈¥61 |
 | ~~v3.0~~ | ~~native multimodal (early fusion)~~ | — | needs 20B+ interleaved tokens | **not doing** |
 
 **Vision is a plug-in, not a retrain.**

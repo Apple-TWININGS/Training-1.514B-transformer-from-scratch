@@ -29,11 +29,11 @@ import re
 IND = "/root/autodl-tmp/sft/pair_industrial_v2_law50k.json"
 COD = "/root/autodl-tmp/sft/pair_code_fmt.json"
 ADDON = ["/root/autodl-tmp/sft/format_5k.json", "/root/autodl-tmp/sft/honest_6k.json"]
-OUT_IND = "/root/autodl-tmp/sft/pair_industrial_v3.json"
-OUT_COD = "/root/autodl-tmp/sft/pair_code_v3_unique.json"
-OUT_MANIFEST = "/root/autodl-tmp/sft/sft_v3_manifest.json"
+OUT_IND = "/root/autodl-tmp/sft/pair_industrial_v3b.json"
+OUT_COD = "/root/autodl-tmp/sft/pair_universal_v3b.json"
+OUT_MANIFEST = "/root/autodl-tmp/sft/sft_v3b_manifest.json"
 
-CAPS = {"law_qa": 50_000, "cot_math": 60_000, "medical": 20_000}
+CAPS = {"cot_math": 60_000, "medical": 20_000}
 MIRROR_KEEP = 1                      #: 同一问答最多保留几份
 
 EMAIL = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
