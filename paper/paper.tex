@@ -26,8 +26,8 @@
 \title{\bfseries Tokenizers Do Not Compete on Perplexity,\\
 and Data Beats Architecture at 500M Parameters\\[2pt]
 \large A two-track study from a 1.3M-parameter scratch implementation\\
-to a 500M-parameter pre-training run and a 1.5B run now 36\% through its 31B-token budget,
-with a frozen-encoder multimodal extension specified and costed}
+to a 500M-parameter pre-training run and a 1.5B run now 40\% through its 31B-token budget,
+with four post-training builds released and a frozen-encoder multimodal extension specified and costed}
 
 \author{Training-a-Transformer-from-Scratch}
 \date{\today}
@@ -101,9 +101,11 @@ secondary, historical ruler
 moves the final paper by +6.5 points on average when moved from the 336M to the 500M
 trunk, which localises the earlier ceiling to capacity rather than data.
 
-\textbf{Status note (2026-11-12).} The 1.5B run is live: step
-\textbf{454{,}350} of 1{,}261{,}393 (\textbf{36.0\%}), \textbf{20{,}160} tokens/s sustained at
-68.0\,GB per device, \textbf{11.17B} tokens consumed, zero alerts. Two operational findings are
+\textbf{Status note (2026-11-13).} The 1.5B run is live: step
+\textbf{506{,}250} of 1{,}261{,}393 (\textbf{40.1\%}), \textbf{20{,}139} tokens/s sustained at
+68.0\,GB per device across eight consecutive hours, \textbf{12.44B} tokens consumed, zero alerts.
+The learning rate was halved to $1.5\times10^{-4}$ at step 486k after a validation regression;
+Section~5.5 documents the diagnosis and the $6.3\%$ recovery that followed. Two operational findings are
 worth recording because both cost us a wasted run in the 500M phase.
 \emph{First}, a single logged loss is one batch from \emph{one} bucket --- the 19-bucket mixture
 draws each step from a single genre, so step-level readings swing between 0.6 (chain-of-thought
@@ -113,6 +115,29 @@ and we now maintain a sidecar panel that emits them every five minutes.
 the GPU inflates the repetition span by roughly $3\times$ (25.56\% concurrent vs.\ 7.22\% paused
 on the same checkpoint). Every capability number in this paper is therefore produced with
 training stopped.
+\textbf{Post-training builds (2026-11-13).} Four SFT builds are frozen from this base, two
+``volume'' and two ``curated'' variants, so that the effect of quantity and of emphasis can be
+separated: A/professional 952{,}695 rows, A/general 982{,}220, B/professional 639{,}406 and
+B/general 666{,}284. Nothing is deleted to set emphasis --- law, medical and narrative data are
+expensive, so they are re-weighted ($\text{law}\times1.0$ vs.\ $0.25$; $\text{code}\times0.5$
+vs.\ $1.5$; $\text{tool}\times1.0$ vs.\ $2.0$) rather than dropped, and the behavioural sets
+(tool, format, honesty) are never trimmed because they own the only two dimensions where a
+510M model beats every external baseline. Medical text is capped at 10{,}000 rows (20{,}000 in
+the volume build) and narrative continuation at 5{,}000 (professional) / 60{,}000 (general),
+the latter because long-form narrative teaches fluency without facts.
+Section~5.5 reports the resulting configuration and Section~5.5.3 the sixteen-model comparison
+that motivates it.
+
+\textbf{Vision plan (2026-11-13).} The multimodal extension stays a late-fusion adapter rather
+than a re-training: stage~1 trains only the projector ($\approx$14M parameters, backbone and
+SigLIP frozen, $\approx$6\,h, $\approx$\$5); stage~2 adds LoRA ($r{=}16$, $\alpha{=}32$, on
+$q,k,v,o$ and $w_1,w_2,w_3$, $\approx$14M $=1.9\%$ of the backbone) with 12--15\% text-only
+replay to prevent forgetting ($\approx$5\,h). Acceptance is checked every 5{,}000 steps on the
+text side (validation loss $\le+3\%$, distinct-3 $\ge-0.01$, repetition span $\le+1.0$\,pp) and
+violations roll back; the adapter costs 56\,MB + 28\,MB, so a rollback is minutes, not hours.
+The encoder is \texttt{google/siglip-so400m-patch14-384} (Apache-2.0) at $27\times27=729$
+patches --- this must be stated explicitly in any downstream documentation, because the
+pipeline is frozen-encoder adaptation, not end-to-end multimodal pre-training.
 
 The previous snapshot, \texttt{corpus-v18}, recorded 21{,}651{,}729{,}799 tokens over 76
 profiles, a five-round gate whose ledger reconciled to 100\% and whose \emph{measured} residual
