@@ -1,0 +1,20 @@
+{
+  "_comment": "SFT 采样权重 v3（2026-11-12）。数据本身两版几乎相同，侧重靠这里表达。",
+  "pro": {
+    "_comment": "专业版：法律合规/医疗/公文权重 1.0，代码压到 0.5，工具按需",
+    "law_qa": 1.0, "medical": 1.0, "contract": 1.0, "office": 1.2,
+    "cot_math": 0.6, "cot_zh_business": 1.0, "logic_cot_zh": 1.0,
+    "code": 0.5, "tool": 1.0, "refusal": 1.0, "safety": 1.0,
+    "kb_baike": 1.0, "psych": 1.0, "shape_anchor": 1.0, "novel_cont": 0.8,
+    "default": 1.0
+  },
+  "general": {
+    "_comment": "通用版：法律/专业知识降到 0.25-0.5，代码 1.5、工具 2.0（用户口径：代码和 tool call 多一点）",
+    "law_qa": 0.25, "medical": 0.5, "contract": 0.5, "office": 0.8,
+    "cot_math": 1.0, "cot_zh_business": 1.0, "logic_cot_zh": 1.2,
+    "code": 1.5, "tool": 2.0, "refusal": 1.0, "safety": 1.0,
+    "kb_baike": 1.2, "psych": 1.0, "shape_anchor": 1.2, "novel_cont": 1.0,
+    "default": 1.0
+  },
+  "_effective_note": "权重只是采样概率倍数，不改变文件条数；两版数据 100% 相同（通用版少 4,934 条印尼语）"
+}
