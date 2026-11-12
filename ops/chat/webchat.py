@@ -260,7 +260,10 @@ except Exception:  # noqa: BLE001
 EOS_ID = 23316          # char-pad32000 下的取值；实际按每个权重推导（见 _load）
 SENTINEL = "\ue000"
 ENDERS = "。！？…"
-HOST, PORT = "127.0.0.1", 8765
+#: 2026-11-12：端口改为可用环境变量覆盖。原来的 8765 被另一个静态页面（游戏）占用了，
+#: 所以本页面默认改用 8766；要改回去只需 WEBCHAT_PORT=8765。
+HOST = "127.0.0.1"
+PORT = int(os.environ.get("WEBCHAT_PORT", "8766"))
 
 MODELS = {
     #: 【已摘】m250 —— 本地权重已在 2026-10-11 清理中删除
