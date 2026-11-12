@@ -260,6 +260,10 @@ _CODE_CJK = re.compile(r"[\u4e00-\u9fff]")
 #: 通过 ``BENCH_CODE_RELAXED=1`` 或直接设 ``CODE_RELAXED = True`` 切到放宽模式。
 CODE_RELAXED = os.environ.get("BENCH_CODE_RELAXED", "0") in ("1", "true", "yes")
 
+#: 长度约束开关（2026-11-12）：用户认为「不超过 N 字」这类题面考的是服从格式、不是能力。
+#: 设 BENCH_IGNORE_LEN=1 时，len_min / len_max 判据一律跳过（题面文本不改，避免改坏语义）。
+IGNORE_LEN = os.environ.get("BENCH_IGNORE_LEN", "0") in ("1", "true", "yes")
+
 
 def _code_hygiene(body: str) -> str | None:
     """代码题的**净化闸**：先剔除注释/字符串，再要求「没有中文、括号配对、函数名合法」。
@@ -350,11 +354,11 @@ def judge_item(item: dict, ans: str, stop_why: str = "eos") -> dict:
         n_total += 1
 
     ln = len(flat)
-    if "len_min" in ck:
+    if "len_min" in ck and not IGNORE_LEN:
         _note("len_min")
         if ln < ck["len_min"]:
             fails.append(f"太短（{ln} < {ck['len_min']}）")
-    if "len_max" in ck:
+    if "len_max" in ck and not IGNORE_LEN:
         _note("len_max")
         if ln > ck["len_max"]:
             fails.append(f"太长（{ln} > {ck['len_max']}）")
