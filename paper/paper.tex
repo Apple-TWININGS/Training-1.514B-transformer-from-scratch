@@ -1441,6 +1441,151 @@ Prompt-lookup decoding, which needs no drafter and exploits the fact that answer
 workloads largely copy the context, measured 29.4\% and 92.3\% acceptance on two copy-heavy
 prompts, i.e.\ 1.17$\times$ overall.
 
+\section{Training dynamics at 40\%, and four post-training builds (November 2026)}
+
+\subsection{A validation regression of 8.3\%, and the learning-rate fix that reversed it}
+
+Because the trainer only excludes validation documents from training and never computes a
+validation loss, the classic over-fitting signal was invisible to us. We added a cheap
+monitor: 200 windows of 1{,}024 tokens drawn from a fixed held-out stream
+(819{,}200 tokens in total, seed fixed), evaluated with the training paused.
+
+\begin{center}\small
+\begin{tabular}{r r l}
+\toprule
+Step & Validation loss & Note \\
+\midrule
+200{,}000 & 3.4970 & \\
+348{,}500 & \textbf{3.3338} & best before the corpus swap \\
+483{,}500 & \textbf{3.6115} & $+8.3\%$ --- the regression \\
+497{,}000 & \textbf{3.3830} & after the learning-rate fix ($-6.3\%$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Per-point training loss is a poor proxy here: the logged value comes from a single
+micro-batch and the sampling profile changes every step, so buckets with entropies between
+$0.7$ and $4.3$ are interleaved. Worse, an early evaluation with 32{,}768 tokens reported
+3.5865 at step 409k; with 819k tokens the same checkpoint family reads 3.33--3.38. Small
+evaluation sets silently manufacture regressions of this size.
+
+To locate the regression we scored the same held-out windows per bucket, comparing the
+checkpoint at 348k with the one at 483k. \emph{All twelve buckets got worse}
+(Table~\ref{tab:bucket-regression}) --- including \texttt{code}, \texttt{math} and
+\texttt{stem\_text}, whose data had not been touched by the cleaning pass. A distribution
+mismatch between a new mix and a stale validation set cannot produce that pattern.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{l r r r}
+\toprule
+Bucket & 348k & 483k & $\Delta$ \\
+\midrule
+\texttt{stem\_text} & 4.513 & 5.853 & $+1.34$ \\
+\texttt{code}       & 3.929 & 5.221 & $+1.29$ \\
+\texttt{math}       & 4.434 & 5.593 & $+1.16$ \\
+\texttt{novel}      & 4.139 & 5.183 & $+1.04$ \\
+\texttt{zh\_web}    & 3.962 & 4.385 & $+0.42$ \\
+\texttt{wiki}       & 3.602 & 4.039 & $+0.44$ \\
+\midrule
+\multicolumn{4}{l}{12 of 12 buckets regress; mean $\Delta \approx +0.7$} \\
+\bottomrule
+\end{tabular}
+\caption{Per-bucket validation loss, 348k versus 483k (CPU, 6 windows per bucket, 256 tokens).}
+\label{tab:bucket-regression}
+\end{table}
+
+Two changes coincided with the regression: the de-duplicated corpus was swapped in around
+step 361k (which raises entropy, since repeated boilerplate was removed), and the learning
+rate had stayed at its initial $3\times10^{-4}$ for 12B tokens. Data integrity was excluded
+first --- zero-token runs at 0.00\%, longest identical run of 2 tokens, decodings that read
+as ordinary Chinese --- so the remaining suspect was optimisation: at a tenth of the budget
+the constant rate was large enough to push the model off the basin it had reached.
+
+We therefore halved the rate to $1.5\times10^{-4}$ at step 486k, changing nothing else.
+Validation loss recovered $3.6115 \rightarrow 3.3830$ within 11k steps, and the training-side
+loss on \texttt{math} ($-0.90$) and \texttt{wiki} ($-0.58$) fell in the same window. The
+lesson is procedural rather than architectural: \emph{decay the learning rate on a token
+schedule, not on a percentage of steps, and lower it whenever the corpus composition changes}.
+
+\subsection{Four SFT builds from one base}
+
+The post-training data is released as four builds, two ``volume'' variants and two
+``curated'' variants, so that the effect of quantity and of emphasis can be separated.
+
+\begin{center}\small
+\begin{tabular}{l r l}
+\toprule
+Build & Rows & Emphasis \\
+\midrule
+A, professional & 952{,}695 & full pool, medical capped at 20k \\
+A, general      & 982{,}220 & same, professional-only domains removed \\
+B, professional & 639{,}406 & novel capped at 5k, reasoning/code at 60\% \\
+B, general      & 666{,}284 & law 15k, contracts 15k, no Indonesian corpus \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Three design rules distinguish this from the earlier 1.15M-row mix:
+
+\paragraph{Weights, not deletions.} Law, medical and narrative data were expensive to
+build, so nothing is deleted; emphasis is expressed as a per-tag sampling weight
+($\text{law}\times1.0$ vs $0.25$; $\text{code}\times0.5$ vs $1.5$; $\text{tool}\times1.0$
+vs $2.0$). Duplicated rows are the only thing removed: the code pool contained four
+copies of the same instance, which weights a single example $4\times$ while displacing
+four other examples.
+
+\paragraph{Behavioural data is never trimmed.} Tool use, format compliance and honesty
+together are under 1.5\% of rows, yet they own the two dimensions where a 510M model beats
+every external baseline; capping them to buy room for encyclopaedic text would trade a
+winning dimension for a losing one.
+
+\paragraph{Narrative data is capped, not maximised.} Long-form continuation data teaches
+fluency and a willingness to keep writing, which is exactly the failure mode of the
+hallucination dimension (Section~\ref{sec:sixteen}). The professional build keeps 5{,}000
+narrative rows; the general build keeps 60{,}000.
+
+\subsection{Sixteen models on one scale: where a 510M model actually stands}
+\label{sec:sixteen}
+
+\begin{center}\small
+\begin{tabular}{l r r r}
+\toprule
+Model & Params & Pass rate & Knowledge \\
+\midrule
+Qwen2.5-1.5B-Instruct & 1544M & 34.1\% & 41/87 \\
+Qwen2.5-0.5B-Instruct & 494M  & 31.8\% & 42/87 \\
+Qwen3.5-0.8B-base      & 752M  & 27.1\% & 50/87 \\
+Llama-3.2-1B-Instruct  & 1235M & 22.1\% & 23/87 \\
+\midrule
+s16\_arm8 (ours)       & 510M  & 16.7\% & 15/87 \\
+Gemma-3-270M-it        & 268M  & 14.7\% & 14/87 \\
+BitNet-b1.58-2B-4T     & 2413M & 13.0\% & 20/87 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Two of the nine dimensions invert the ordering. On tool use our arm scores 4/14 against
+0--1/14 for every external model; on code, under a strict gate that rejects answers still
+containing Chinese prose, it scores 8/25 against 0--1/25. Relaxing that gate moves external
+instruct models from 0--1 to 10--18 out of 25, while our arms stay at 8/25: their code is
+already bare code. External code scores are therefore largely a formatting artefact, and
+mixing the two gates in one column would both flatter the baselines and hide our one real
+advantage.
+
+The deficit is knowledge (15/87 versus 42/87 for a 494M model), and it is a pre-training
+property that post-training cannot repair. The comparison that makes this concrete is
+Gemma-3-270M: its body is only $\approx$89M parameters ($\approx$168M of its 268M are
+embeddings) and it matches our 510M model after 6T tokens. Our 500M base consumed
+\textbf{10.0B} tokens ($19.6$ tokens per parameter, i.e.\ the Chinchilla optimum), so the
+gap is a $600\times$ data difference, not an architectural one; an earlier draft of this
+document quoted 16B, which was a budget target rather than a measurement.
+
+Finally, four dimensions are failed by \emph{all} sixteen models: honesty (best 4/14),
+format compliance (best 3/15), empathy (best 7/18) and creative writing (best 12/30).
+These are the cheapest sources of differentiation remaining, and they motivate the
+honesty, multi-constraint format, empathy and creative subsets added to the SFT builds above
+(6{,}000 / 5{,}000 / 2{,}500 / 3{,}561 rows).
 \section{Discussion}
 
 \paragraph{Where the remaining gap lives.} Our models' strongest behaviour is short,
