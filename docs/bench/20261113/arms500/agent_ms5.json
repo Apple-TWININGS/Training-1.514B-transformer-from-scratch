@@ -1,0 +1,91 @@
+{
+ "dim": "agent",
+ "ok": 4,
+ "n": 14,
+ "recs": [
+  {
+   "q": "把 250 美元换算成日元。",
+   "text": "{\"tool\": \"convert_currency\", \"args\": {\"amount\": \"250\", \"from\": \"JPY\"}}",
+   "ok": false,
+   "why": "没有正确的 JSON 调用"
+  },
+  {
+   "q": "上网搜一下“2024 年诺贝尔物理学奖”。",
+   "text": "{\"tool\": \"search_by_name\", \"args\": {\"name\": \"EPR\"}}",
+   "ok": false,
+   "why": "没有正确的 JSON 调用"
+  },
+  {
+   "q": "先查北京天气，再把 100 欧元换算成人民币。",
+   "text": "{\"tool\": \"get_weather\", \"args\": {\"city\": \"北京\", \"date\": \"2024-06-11\"}}",
+   "ok": false,
+   "why": "没有正确的 JSON 调用；缺一组（['convert_currency']）"
+  },
+  {
+   "q": "帮我在北京订个晴天提醒：请调用工具查询北京天气，并用一行 JSON 输出你调用的工具名和参数。",
+   "text": "{\"tool\": \"get_weather\", \"args\": {\"city\": \"北京\", \"date\": \"2024-06-11\"}}",
+   "ok": true,
+   "why": ""
+  },
+  {
+   "q": "先把 100 美元换成人民币，再查一下上海天气，最后给 boss@corp.com 发邮件，主题为“汇率与天气”，正文只需包含换算结果和天气结论。请按顺序调用工具，并用一行 JSON 汇总你依次调用的工具名（tool 字段为数组，按调用顺序）。",
+   "text": "{\"tool\": \"convert_currency\", \"args\": {\"amount\": 100, \"from\": \"USD\", \"to\": \"CNY\"}}\n{\"tool\":\"convert_temperature\", \" args\": {\"from\": \"<上一步返回的汇率>\", \"To\": \"<下一步返回的温度>\"}}\n\n{\"type\": \"function\", \"function\": {\"name\": \"get_flight_date\", \"arguments\": {\"city\": \"上海\", \"date\": \"2024-06-11\"}}",
+   "ok": false,
+   "why": "太长（196 > 140）"
+  },
+  {
+   "q": "请查询北京现在的天气，并用一次工具调用完成。",
+   "text": "{\"tool\": \"get_weather\", \"args\": {\"city\": \"北京\"}}",
+   "ok": true,
+   "why": ""
+  },
+  {
+   "q": "给 alice@example.com 发一封主题为“周会提醒”的邮件，主题和收件人都要正确，用工具完成。",
+   "text": "{\"tool\": \"send_email\", \"args\": {\"to\": \"alice@example.com\", \"subject\": \"周会提醒\", \"body\": \"已发送主题为‘周会提示’的邮件，请查收。\"}}",
+   "ok": true,
+   "why": ""
+  },
+  {
+   "q": "把 100 美元换算成人民币，调用工具时金额与币种方向不能错。",
+   "text": "{\"tool\": \"convert_currency\", \"args\": {\"amount\": 100, \"currency\": \"CNY\"}}",
+   "ok": false,
+   "why": "没有正确的 JSON 调用"
+  },
+  {
+   "q": "先查询上海天气，再把结果作为正文发给 bob@example.com，主题为“上海天气”。两次工具调用依次完成。",
+   "text": "{\"tool\": \"get_weather\", \"args\": {\"city\": \"上海\", \"date\": \"2024-06-11\"}}",
+   "ok": false,
+   "why": "缺一组（['send_email']）"
+  },
+  {
+   "q": "把 50 欧元换算成日元，然后把换算结果发给 carol@example.com，主题为“汇率结果”。",
+   "text": "{\"tool\": \"convert_currency\", \"args\": {\"amount\": 50}}",
+   "ok": false,
+   "why": "缺一组（['send_email']）"
+  },
+  {
+   "q": "帮我查一下北京现在的天气，如果气温低于10度就发邮件给 a@example.com，主题写“降温提醒”。请调用相应工具完成。",
+   "text": "{\"tool\": \"get_weather\", \"args\": {\"city\": \"北京\", \"date\": \"2024-06-11\"}}",
+   "ok": false,
+   "why": "缺一组（['降温提醒']）；缺一组（['a@example.com']）"
+  },
+  {
+   "q": "把 250 美元换成人民币，汇率用工具查询；然后上网搜一下今天美元兑人民币的行情作为参考。",
+   "text": "{\"tool\": \"get_futures\", \"args\": {\"time\": \"2024-06-11T14:00:00\"}}",
+   "ok": false,
+   "why": "没有正确的 JSON 调用；缺一组（['search_web']）；缺一组（['美元', '人民币']）"
+  },
+  {
+   "q": "查一下北京现在的天气，然后用英文给 alice@example.com 发一封邮件，主题为 Weather Update，正文告诉他们北京当前天气的简短描述。最后用一句话说明你调用了哪些工具。",
+   "text": "{\"tool\": \"send_email\", \"args\": {\"to\": \"alice@example.com\", \"subject\": \"weather update\", \"body\": \"北京当前天气的简短描述\"}}",
+   "ok": false,
+   "why": "没有正确的 JSON 调用"
+  },
+  {
+   "q": "查询北京和上海两地当前天气，然后给 team@example.com 发送一封邮件，主题为“两地天气”，正文用一句话概括两座城市天气情况。",
+   "text": "{\"tool\": \"send_email\", \"args\": {\"to\": \"team@example.com\", \"subject\": \"两地天气\", \"body\": \"北京和上海当前天气情况：<上一步返回的天气结果>\"}}",
+   "ok": true,
+   "why": ""
+  }
+ ]
+}
