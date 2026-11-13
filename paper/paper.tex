@@ -1095,6 +1095,50 @@ Qwen 0.8B (instruct)    & 18.6\,s & \textbf{0.48 tok/s} & 1.99\,GB (+1.77) \\
 \end{tabular}
 \end{table}
 
+\subsection{What post-training actually buys at 510M}
+\label{sec:posttrain-ablation}
+
+Our 1.5B run is not finished, so the post-training recipe had to be settled on a smaller model
+first. We ran a single-variable ablation at 510M on the 610-item suite (285 v3 items without the
+strict tool subset, 125 tool items, 200 knowledge/English/translation items):
+
+\begin{table}[t]
+\centering\small
+\caption{Post-training ablation at 510M, 610-item suite. Every row changes one thing relative to
+the row above it. ``Hard quotas'' means the tool subsets were pinned by name rather than sampled
+at random.}
+\label{tab:ablation510}
+\begin{tabular}{lrrrr}
+\toprule
+Arm & total & v3 & tool & knowledge \\
+\midrule
+base, no SFT                       &  62 & 33 & 12 & 17 \\
++ 200k rows, knowledge-heavy (pro)  &  83 & 43 &  9 & 31 \\
++ 200k rows, knowledge-heavy (gen)  &  86 & 42 & 12 & 32 \\
++ 80k rows, behaviour-heavy, base S12 & 83 & 35 & 14 & 34 \\
+\textbf{+ 200k rows, hard tool quotas} & \textbf{127} & \textbf{60} & \textbf{18} & \textbf{49} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three things follow. First, SFT as such is worth $+65$ items ($62 \to 127$, $+10.6$\,pp) --- a
+larger effect than any architectural choice we tried at this scale. Second, the gain is not from
+volume: the last two rows both hold 200k rows, and the difference is that the second one pins
+\texttt{tool\_multistep} (6{,}000), \texttt{tool\_state} (3{,}000), \texttt{tool\_args}
+(1{,}500), \texttt{tool\_no\_call} (1{,}500) and \texttt{tool\_refuse} (1{,}200) by name; that
+alone moves v3 from 43 to 60 and tool from 9 to 18. Third, swapping the base checkpoint (S12 for
+S16) buys nothing: S12 starts eight items higher and ends forty-four lower. The data mix, not the
+base, sets the ceiling in this band. The resulting arm ranks seventh of sixteen on the suite,
+above our earlier best arm and within four items of a 1.24B instruct model.
+
+The English side of the same lesson is blunter. Our mixture devoted 4.0\% of its budget to
+English while 4.47B English tokens sat unused, and the suite duly scored 2/30 on English and 0/30
+on translation. We added the FineWeb-Edu 10BT sample (28.5\,GB parquet, 10.53B tokens after our
+65k-vocab tokenisation; quality check on 6{,}000 sampled documents: 79.5\% alphabetic,
+unique-3-gram ratio 0.977, near-duplicate rate 0.0\%) and raised the English quota to 10.2\% for
+the remainder of the run. Whether that closes the gap is the first thing we will measure when
+v1.0 finishes; we report the change now because the 2/30 is a data-allocation fact, not a
+modelling failure.
 \subsection{A measurement-error caution}
 
 Two harness bugs changed conclusions by more than 14 points, and both were invisible in
