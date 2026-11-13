@@ -24,10 +24,12 @@ OUT = "/root/autodl-tmp/sft/arms500"
 
 BEHAV = ("tool_", "loop_", "format", "refusal", "honesty", "eq", "creative")
 CODE = ("code", "debug")
-KNOW = ("baike", "kb_baike", "wikidata_qa", "k12", "cot_math", "cot_zh", "logic_cot_zh")
+KNOW = ("baike", "kb_baike", "wikidata_qa", "k12", "cot_math", "cot_zh",
+        "logic_cot_zh", "knowledge", "math_phys_cs", "cs408")
 BIZ = ("law_qa", "contract", "office", "id_regs", "bidding_engineering",
        "audit_compliance", "company_policy", "customs_trade", "nickel_smelting",
-       "gb_catalog", "xiangyu", "ind_lang")
+       "gb_catalog", "xiangyu", "ind_lang", "cpa", "construction_mgmt",
+       "finance_tax", "management", "equipment_mgmt", "tool_state")
 TARGET = {"behav": 18_000, "code": 16_000, "know": 22_000, "biz": 24_000}
 BEHAV_FLOOR = {
     "tool_multistep": 6_000,
@@ -46,7 +48,7 @@ def bucket_of(tag: str):
         return "know"
     if any(tag.startswith(x) for x in BIZ):
         return "biz"
-    return None
+    return "biz"          #: 兜底：新 spec 不至于被静默丢掉
 
 
 def load_api_extra():
