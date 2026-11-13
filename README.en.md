@@ -150,6 +150,29 @@ Two design decisions worth naming:
 
 ---
 
+### 4.1 Seven implementation decisions in the trainer
+
+| Mechanism | Implementation | Why it has to be this way |
+|---|---|---|
+| Optimiser | AdamW (β 0.9/0.95, wd 0.1), grad-clip 1.0 | weight decay only on matrices, not on norms/biases |
+| LR schedule | **WSD**: linear warm-up, constant, linear decay to 0 over the last 7% (`--stages 0.75,0.93`) | the anneal has to finish at low LR or the valley is unstable |
+| Parallelism | 2-GPU DDP + `torch.compile` | +18% throughput; compiled checkpoints carry `_orig_mod.` keys, so **resume requires `TRAIN_COMPILE=1`** |
+| Precision | bf16 fwd/bwd with fp32 master weights | 68 GB per device at micro-batch 3 x seq 4096 |
+| Attention | GQA (16 heads / 4 KV heads) + RoPE + SwiGLU | 4:1 KV ratio quarters the cache, which is what makes 4K context fit |
+| Sampling | 19 buckets draw a profile by **absolute token quota**, then a contiguous span | quotas are absolute tokens (29.487B total), not proportions |
+| Checkpointing | `latest.pt` (weights + optimiser, 17 GB) every 500 steps; `vault/` keeps 3 at 100k boundaries | a 17 GB write is ~40 s, cheaper than losing 500 steps |
+
+### 4.2 Four hard mechanisms on the data side
+
+| Mechanism | Implementation |
+|---|---|
+| Bucket quota | `v21_quota_ACTIVE.json::by_bucket` stores absolute token counts; the trainer asserts the deviation from the 31B budget at start-up |
+| Dedupe mask | sliced by **document offset**, not by shard index (indexing by shard made 35 of 36 shards inherit shard 0's verdict) |
+| Zero-token guard | batches with >50% zero tokens are skipped and counted instead of being averaged into the gradient by DDP |
+| Leak gate | 8-gram overlap ≥ 0.6 against the bench questions, applied in both directions against SFT prompts |
+
+---
+
 ## 5. Data pipeline
 
 19 buckets, 29.487B quota over 52.95B available tokens (average 0.56 passes; highest 1.4).
@@ -220,7 +243,6 @@ All 16 rows below use one protocol: greedy decoding, hard 3-gram ban over genera
 | 13 | armB_S12_B500pro (ours) | 0.51B | A800 | 83 | 13.6% | 35 | 14 | 34 |
 | 14 | MiniCPM4-0.5B | 0.59B | A800 | 78 | 12.8% | 43 | 8 | 27 |
 | 15 | Gemma-3-270M-it | 0.27B | A800 | 76 | 12.5% | 43 | 10 | 23 |
-| 16 | L6 (ours, 336M) | 0.34B | CPU | 73 | 12.0% | 43 | 9 | 21 |
 
 ### 6.2 500M post-training ablation: what actually moved the score
 
@@ -243,6 +265,11 @@ Three findings:
 3. **Swapping the base (S12 for S16) bought nothing**: S12 starts 8 items higher but ends 44 lower.
    In this band the data mix, not the base checkpoint, sets the ceiling.
 
+![New 16-model ranking](docs/bench/20261113/总排名-新16.png)
+
+> The chart drops the four un-fine-tuned base checkpoints (S11 / REPAIR / S12 / S16, 10--12%) and
+> adds the four new SFT arms above, so it still holds sixteen models.
+
 ### 6.3 English corpus: the gap was data, not modelling
 
 `en_other` used to be 4.0% of the mixture while 4.47B English tokens sat available and unused.
@@ -253,16 +280,21 @@ before this change; they are the first thing to re-measure once v1.0 finishes.
 
 ---
 
-## 7. Five pitfalls worth writing down
+## 7. Two pitfalls that change conclusions
 
-1. **Stage multipliers must apply to base quotas**, not to already-scaled weights.
-2. **Concurrent evaluation invalidates generation metrics** (3× rep-span inflation).
-3. **A projector must be scale-matched**: raw MLP output had row norm ≈4,039 against token
-   embeddings ≈2.2 (1,800×), and the model treated images as numeric noise.
-4. **Labels must be shifted one position**: 1:1 alignment teaches the model to copy its input;
-   loss fell to 0.08 while generation collapsed into `::::`.
-5. **Truncation-draft speculative decoding does not pay off at 1.5B**: acceptance stayed at
-   4–10% across 4/8/14/20-layer drafts and every configuration was *slower* than plain greedy.
+Everything else we hit is now enforced in code; these two still decide whether a number means
+what you think it means.
+
+1. **The sampler's state is not in the checkpoint.** A naive restart replays the corpus from the
+   top, which shows up as a fake step in the loss curve. The sampler is now deterministically
+   fast-forwardable (`--data-seed` plus a consumed-token counter), so a restart costs two minutes
+   instead of one replay.
+2. **A step in the loss is not instability.** One 8M-token buffer is one profile ≈ 651
+   steps, and 97% of the point-to-point variance comes from profile switches. Read the curve
+   against a **per-profile baseline**; a global baseline turns a corpus swap into an apparent
+   collapse. Validation needs the same discipline: three seeds of the same checkpoint span 0.23
+   in val loss, which is larger than the improvement of 50k training steps — so we report the
+   3-seed median, never a single draw.
 
 ---
 
