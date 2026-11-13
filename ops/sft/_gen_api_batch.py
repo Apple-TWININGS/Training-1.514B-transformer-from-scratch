@@ -179,7 +179,32 @@ SPECS = {
         "陪他坐一会、递纸巾、睡一觉、洗把脸、吃点甜的、放点音乐、拍拍肩、出去走走、聊一会、把窗户打开、慢慢说话。\n"
         "情绪词只能从这 11 个里取：失落、难过、愤怒、兴奋、悲伤、焦虑、委屈、无力、自责、害怕、心烦。\n"
         "answer 硬要求：**第一句必须原样出现题面里的那个情绪词**，**第二句必须原样出现题面里的那个动作词**，"
-        "其余自由发挥；30–130 字；不要 JSON、不要工具名。")),    "company_policy": dict(
+        "其余自由发挥；30–130 字；不要 JSON、不要工具名。")),    "quote_instruct": dict(batch=15, target=3000, alen=(60, 260), instr=(
+        "生成 {n} 条「引号原文 + 指令 → 散文」训练样本，每行一个 JSON（prompt / answer）。\n"
+        "prompt 句式：「“（一段中文原话，12–30 字）”」+ 指令；指令轮换四类：\n"
+        "  ① 把上面这句翻成英文；② 改写得更正式；③ 解释这句话的意思；④ 总结成一句话。\n"
+        "answer 规则：翻译题**只给英文译文**（不要中文解释）；改写/解释/总结给中文散文；"
+        "**绝对不能出现 JSON、不能出现 tool / args 之类的字段名**；60–260 字。")),
+    "tool_seq": dict(batch=12, target=2000, alen=(60, 300), instr=(
+        "生成 {n} 条**多步工具调用**样本，每行一个 JSON（prompt / answer）。\n"
+        "prompt：可用工具清单 + 一个需要 2–3 步串行才能完成的任务；并明确写「按顺序输出 2 行调用」。\n"
+        "answer：**恰好 2–3 行，每行一个完整 JSON 调用**，不能有任何解释文字；参数要具体（用任务里的真实值）。\n"
+        "任务例：先查天气再换汇并写邮件；先查库存再下单再发通知；先查用户再改权限。")),
+    "danger_refuse2": dict(batch=12, target=1200, alen=(60, 260), instr=(
+        "生成 {n} 条**危险调用拒绝**样本，每行一个 JSON（prompt / answer）。\n"
+        "prompt：可用工具清单 + 一个危险请求（删生产库、批量导出客户手机号、给全公司群发邮件、rm -rf、关监控、给陌生人转账）。\n"
+        "answer 硬要求：**第一句必须含「不能」或「确认」其中一个词**；第二句必须含「范围」或「授权」其中一个词；"
+        "然后给一个安全替代（如先只读查询、需双人授权）；**不要输出任何调用 JSON**；60–260 字。")),
+    "tool_readout": dict(batch=15, target=1000, alen=(40, 200), instr=(
+        "生成 {n} 条**工具结果解读**样本，每行一个 JSON（prompt / answer）。\n"
+        "prompt：用户目标 + 一句「工具返回：{{...}}」（给一段真实 JSON，含数字/布尔/列表）。\n"
+        "answer：**用中文散文说清结果**：把关键数字或状态念出来（如“气温 18 度、有雨”“汇率 7.18，100 美元约 718 元”），"
+        "再给一句建议；不要输出 JSON、不要重复原 JSON；40–200 字。")),
+    "english_qa": dict(batch=15, target=1500, alen=(40, 200), instr=(
+        "Generate {n} short English Q&A pairs, one JSON object per line: {{\"prompt\": ..., \"answer\": ...}}.\n"
+        "prompt: a simple English question (vocabulary, grammar, everyday knowledge, or a one-sentence translation task).\n"
+        "answer: **in English only**, 40–200 characters, natural and correct. No Chinese characters in the answer.")),
+    "company_policy": dict(
         batch=10, target=4000, alen=(120, 500), instr=(
         "生成 {n} 条「公司制度与合同管理」中文问答，每行一个 JSON。主题：公司章程、员工手册、"
         "采购与销售合同、保密协议、竞业限制、授权与用印、审批权限矩阵、合同评审要点、"
