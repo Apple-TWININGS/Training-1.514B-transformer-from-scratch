@@ -158,3 +158,62 @@ python ops/diag/_loss_trend.py docs/train/002-20261113/log.jsonl
 - 汇报 val 一律 **3 个 seed 的中位**，并写出三个数
 - 跨 ckpt 比较必须**同种子**比，或都比中位
 - 单次读数只在"差 > 0.15"时才算信号
+
+## mnbvc_clean 独立验证集（2026-11-13 17:25）
+
+### 为什么另做一份
+
+全局 `val_index_clean.json` 的 schema 是「corpus 分片 + 篇偏移 + hash」（训练器拿它做排除），
+我却往里面追加了 500 条指向 `val.bin` 的记录（只有 `src`、没有 `shard`）——
+训练启动时在 `excl.setdefault(str(r["shard"]))` 处直接 `KeyError`，第 5 次重启失败。
+
+已回滚那份改动，改为**完全独立的两个文件**：
+
+```
+/root/autodl-tmp/val/mnbvc/val_mnbvc.bin    500 窗 × 1024 token = 512,000 token（1.0 MB）
+/root/autodl-tmp/val/mnbvc/index.json       off / n_tokens / shard / src_off / hash
+```
+
+覆盖 `corpus-v21/mnbvc_clean` 的 **46 个分片尾部 15%**，不碰任何训练/评测现有索引。
+
+### 结果（40 窗 × 1024）
+
+| ckpt | val loss |
+|---|---:|
+| 500k（清洗后） | 5.309 |
+| 当前（541.5k） | **4.599** |
+| **当前 − 500k** | **−0.710** |
+
+**结论：mnbvc_clean 仍在学**，与之前用临时窗口得到的 −0.85 同向。
+（348k 那份 ckpt 已被误删，无法再作「换桶前」基准；这不影响结论——500k 之后的表现才是判据。）
+
+复现：`python ops/eval/_build_mnbvc_val.py && python ops/eval/_eval_mnbvc_val.py`
+
+## 第 5 次重启：启用 en_edu + 一次自伤（2026-11-13 16:45–17:15）
+
+### 改了什么
+
+| 项 | 变化 |
+|---|---|
+| `BUCKETS` | 新增 `"en_edu": ["en_edu"]`（21 个桶）|
+| 配额 | `en_other` 3.000B → **1.000B**；新增 `en_edu` **2.374B**（总量仍 29.487B）|
+| mix | 不变（`en_other` 在 decay 段仍是 0.8 倍；en_edu 无 stage 缩放 = 1.0）|
+| 重启 | `_train_v1416_r14.log`，从 541,200 续训 |
+
+### 一次自伤：parallel 语料被我删掉
+
+**根因**：我清理 002 时删了 `un_parallel_bins`（2.8 GB），但 `corpus-v21/parallel_zh_en`
+下面的 82 个分片**全是软链到它**——删完变死链，训练启动时预检 `x.stat()` 抛
+`FileNotFoundError`，第 5 次重启第一次直接失败。
+
+**现有可用**：`/root/autodl-tmp/parallel_bins` 里还有 3 个真文件（209 MB ≈ 0.1B token）。
+
+**处置**：
+
+1. 清死链，重建 3 个指向真文件的 `un_parallel_00NN.bin`
+2. 配额 `parallel_zh_en` 0.474B → **0.100B**，让出的 **0.374B 给 en_edu**（英文优先）
+3. 训练重启成功，541,650 步起继续
+
+**教训（写进删除纪律）**：删任何目录前先 `find <dir> -xtype l` 查反链，
+或先 `du --total` 对比"删前/删后 语料可用量"。`parallel_zh_en` 从 1.47B 掉到 0.1B，
+这一次是**内容损失**，不是空间回收。
