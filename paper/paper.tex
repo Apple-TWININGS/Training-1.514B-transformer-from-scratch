@@ -1602,9 +1602,14 @@ BitNet-b1.58-2B-4T     & 2413M & 13.0\% & 20/87 \\
 \end{tabular}
 \end{center}
 
-Two of the nine dimensions invert the ordering. On tool use our arm scores 4/14 against
-0--1/14 for every external model; on code, under a strict gate that rejects answers still
-containing Chinese prose, it scores 8/25 against 0--1/25. Relaxing that gate moves external
+Two of the nine dimensions invert the ordering on this suite. On tool use our arm scores
+4/14 against 0--1/14 for every external model --- but the tool dimension holds only
+fourteen items, and a 100-item follow-up suite deflates the finding: there our arm scores
+17/100, tied with Llama-3.2-1B and Qwen3.5-0.8B and far behind Qwen2.5-1.5B at 62/100,
+with 0/20 on multi-step orchestration and 4/20 on argument extraction. Fourteen items
+cannot separate ``has memorised tool names'' from ``can drive a tool''; on code, under a
+strict gate that rejects answers still containing Chinese prose, it scores 8/25 against
+0--1/25. Relaxing that gate moves external
 instruct models from 0--1 to 10--18 out of 25, while our arms stay at 8/25: their code is
 already bare code. External code scores are therefore largely a formatting artefact, and
 mixing the two gates in one column would both flatter the baselines and hide our one real
