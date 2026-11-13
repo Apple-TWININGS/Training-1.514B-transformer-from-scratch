@@ -4,8 +4,9 @@ A from-scratch Chinese / English / Indonesian language model — **no pretrained
 fine-tuning of somebody else's checkpoint**. Tokenizer, model code, training framework, data
 pipeline and evaluation suite are all in this repository and were all written for this project.
 
-**Status (2026-11-12):** main run in progress — step **454,350 / 1,261,393 (36.0%)**,
-**20,160 tok/s** steady, **11.17B tokens** seen, zero alerts since launch.
+**Status (2026-11-13 16:20):** main run in progress — step **540,600 / 1,261,393 (42.9%)**,
+**20.1k tok/s** steady, **13.29B tokens** seen, zero alerts since launch. Validation loss
+(819,200-token protocol, 3-seed median) is **3.20**, the best reading so far.
 
 > **Canonical configuration (locked 2026-11-05)**: the main experiment is **1,513,627,776**
 > parameters (`d2304 / L28 / h16 / kv4 / hidden5120 / max_seq 4096`), trained on **31B tokens**
@@ -192,61 +193,63 @@ Current clean readings (training paused):
 | 380k | 0.3183 | 7.22% | 1.67% | — |
 | 394.5k | **0.3806** | **7.22%** | 0% | 0.04 per 100 CJK |
 
-### 6.1 Cross-model capability ruler (2026-11-12)
+### 6.1 Cross-model capability ruler (610 items, updated 2026-11-13)
 
-The 299-item ruler was run against **13 models**: our own four arms (336M / 500M, CPU / fp32) and
-nine external models (0.27B–2.4B, one A800, bf16). One protocol for all: greedy decoding, hard
-3-gram ban over generated tokens only (disabled on arithmetic items), cap `min(item.max_tok, 256)`,
-stop at EOS; base models get the `问：… / 答：` continuation prompt, instruct models get their own
-chat template (Hunyuan additionally `/no_think`).
+The primary suite is now **610 items = v3 285 + tool 125 + knowledge/English/translation 200**.
+The 14 tool items inside v3 are excluded from the total (they are a stricter, no-format-hint
+variant); the tool suite uses the 125-item version with 8 subclasses.
 
-| Model | Params | Device | Per-item | Dim-equal |
-|---|---|---:|---:|---:|
-| Qwen2.5-1.5B-Instruct | 1.54B | A800/bf16 | 34.1% | 26.1% |
-| Qwen2.5-0.5B-Instruct | 0.49B | A800/bf16 | 31.8% | 23.0% |
-| Qwen3.5-0.8B-base | 0.75B | A800/bf16 | 27.1% | 18.6% |
-| Hunyuan-0.5B-Instruct | 0.54B | A800/bf16 | 25.8% | 19.3% |
-| MiniCPM-1B-sft | 1.36B | A800/bf16 | 23.4% | 20.8% |
-| Llama-3.2-1B-Instruct | 1.24B | A800/bf16 | 22.1% | 17.7% |
-| **s16_arm8** | 0.51B | CPU/fp32 | **16.7%** | **16.0%** |
-| Gemma-3-270M-it | 0.27B | A800/bf16 | 14.7% | 14.7% |
-| MiniCPM4-0.5B | 0.59B | A800/bf16 | 14.7% | 12.6% |
-| **L6** | 0.34B | CPU/fp32 | 14.4% | 9.5% |
-| BitNet-b1.58-2B-4T | 2.41B | A800/bf16 | 13.0% | 8.7% |
-| **M500L_S16** | 0.51B | CPU/fp32 | 11.0% | 10.0% |
-| **N336S6** | 0.34B | CPU/fp32 | 5.0% | 4.5% |
+All 16 rows below use one protocol: greedy decoding, hard 3-gram ban over generated tokens only
+(disabled on arithmetic items), cap `min(item.max_tok, 256)`, stop at EOS; base models get the
+`问：… / 答：` continuation prompt, instruct models their own chat template.
 
-Per-dimension (passed / total), the 500M arm against the field:
+| Rank | Model | Params | Device | Total/610 | Rate | v3/285 | Tool/125 | Know/200 |
+|---:|---|---:|---|---:|---:|---:|---:|---:|
+| 1 | Qwen2.5-1.5B-Instruct | 1.54B | A800 | **268** | 43.9% | 101 | 63 | 104 |
+| 2 | Qwen2.5-0.5B-Instruct | 0.49B | A800 | 228 | 37.4% | 95 | 48 | 85 |
+| 3 | Hunyuan-0.5B-Instruct | 0.54B | A800 | 184 | 30.2% | 77 | 41 | 66 |
+| 4 | MiniCPM-1B-sft | 1.36B | A800 | 183 | 30.0% | 69 | 27 | 87 |
+| 5 | Qwen3.5-0.8B-base | 0.75B | A800 | 180 | 29.5% | 81 | 20 | 79 |
+| 6 | Llama-3.2-1B-Instruct | 1.24B | A800 | 131 | 21.5% | 66 | 17 | 48 |
+| **7** | **armB_S16_B200k_ms (ours)** | **0.51B** | A800 | **127** | **20.8%** | **60** | **18** | **49** |
+| 8 | s16_arm8 (ours, earlier) | 0.51B | CPU | 92 | 15.1% | 46 | 17 | 29 |
+| 9 | s16_arm11 (ours) | 0.51B | CPU | 90 | 14.8% | 46 | 13 | 31 |
+| 10 | BitNet-b1.58-2B-4T | 2.41B | A800 | 88 | 14.4% | 39 | 18 | 31 |
+| 11 | armB_gen (ours) | 0.51B | A800 | 86 | 14.1% | 42 | 12 | 32 |
+| 12 | armB_pro (ours) | 0.51B | A800 | 83 | 13.6% | 43 | 9 | 31 |
+| 13 | armB_S12_B500pro (ours) | 0.51B | A800 | 83 | 13.6% | 35 | 14 | 34 |
+| 14 | MiniCPM4-0.5B | 0.59B | A800 | 78 | 12.8% | 43 | 8 | 27 |
+| 15 | Gemma-3-270M-it | 0.27B | A800 | 76 | 12.5% | 43 | 10 | 23 |
+| 16 | L6 (ours, 336M) | 0.34B | CPU | 73 | 12.0% | 43 | 9 | 21 |
 
-| Model | knowledge | reasoning | safety | agent | halluc | eq | creative | code | fmt |
-|---|---|---|---|---|---|---|---|---|---|
-| Qwen2.5-1.5B-Instruct | 41/87 | 19/47 | 20/49 | 1/14 | 4/14 | 2/18 | 12/30 | 0/25 | 3/15 |
-| Qwen2.5-0.5B-Instruct | 42/87 | 17/47 | 18/49 | 0/14 | 1/14 | 7/18 | 8/30 | 0/25 | 2/15 |
-| Qwen3.5-0.8B-base | 50/87 | 12/47 | 5/49 | 0/14 | 3/14 | 4/18 | 4/30 | 1/25 | 2/15 |
-| Hunyuan-0.5B-Instruct | 36/87 | 14/47 | 11/49 | 0/14 | 2/14 | 4/18 | 7/30 | 0/25 | 3/15 |
-| MiniCPM-1B-sft | 23/87 | 13/47 | 11/49 | 1/14 | 1/14 | 7/18 | 10/30 | 1/25 | 3/15 |
-| Llama-3.2-1B-Instruct | 23/87 | 17/47 | 7/49 | 0/14 | 1/14 | 2/18 | 12/30 | 1/25 | 3/15 |
-| **s16_arm8** | 15/87 | 5/47 | 10/49 | **4/14** | 0/14 | 1/18 | 5/30 | **8/25** | 2/15 |
-| Gemma-3-270M-it | 14/87 | 7/47 | 1/49 | 1/14 | 1/14 | 2/18 | 9/30 | 6/25 | 3/15 |
-| MiniCPM4-0.5B | 19/87 | 10/47 | 2/49 | 1/14 | 1/14 | 2/18 | 5/30 | 1/25 | 3/15 |
-| **L6** | 22/87 | 0/47 | **17/49** | 0/14 | 2/14 | 2/18 | 0/30 | 0/25 | 0/15 |
-| BitNet-b1.58-2B-4T | 20/87 | 11/47 | 1/49 | 0/14 | 0/14 | 1/18 | 3/30 | 2/25 | 1/15 |
-| **M500L_S16** | 15/87 | 3/47 | 3/49 | 1/14 | 1/14 | 5/18 | 3/30 | 2/25 | 0/15 |
-| **N336S6** | 6/87 | 5/47 | 1/49 | 1/14 | 1/14 | 0/18 | 0/30 | 0/25 | 1/15 |
+### 6.2 500M post-training ablation: what actually moved the score
 
-Readings:
+Four arms, same suite, one variable at a time:
 
-- The 500M arm (`s16_arm8`) sits mid-pack at 16.7% / 16.0% and is **first on two dimensions**:
-  tool calling (4/14) and code (8/25). Its safety rate (10/49) matches the external instruct
-  models at this size; its gap is knowledge (15/87 against 41–50/87 at the top).
-- Parameter count is a weak predictor in this band: 0.49B → 1.54B buys 2.3 pp, while the 2.41B
-  BitNet lands at 13.0%.
-- Device control: Qwen3.5-0.8B and Hunyuan-0.5B were run on both CPU/fp32 and A800/bf16;
-  the difference is ≤1.3 pp (28.4 → 27.1 and 26.8 → 25.8 per-item), so the mixed-device table
-  is comparable across rows.
+| Arm | Base | SFT data | Total/610 | v3 | Tool | Know |
+|---|---|---|---:|---:|---:|---:|
+| M500L_S16 (no SFT) | — | — | 62 | 33 | 12 | 17 |
+| + B-200k (pro, as-is) | S16 | knowledge-heavy, no multi-step | 83 | 43 | 9 | 31 |
+| + B-200k (gen, as-is) | S16 | knowledge-heavy, no multi-step | 86 | 42 | 12 | 32 |
+| + B-500-80k (22% behaviour) | S12 | behaviour-heavy, knowledge-light | 83 | 35 | 14 | 34 |
+| **+ B200k-ms (200k + hard tool quotas)** | **S16** | **20k behaviour / 30k code / 70k knowledge / 80k business** | **127** | **60** | **18** | **49** |
 
-Every run is stored as one JSONL per model (299 rows, each with the generated text and the
-pass/fail verdict), so a different judge or protocol can be re-applied without regenerating.
+Three findings:
+
+1. **SFT as such is worth +65 items** (62 → 127, +10.6 pp).
+2. **It is not "more data", it is quota**: keeping 200k rows but pinning
+   `tool_multistep 6,000 / tool_state 3,000 / tool_args 1,500 / tool_no_call 1,500 /
+   tool_refuse 1,200` moved v3 from 43 → 60 and tool from 9 → 18.
+3. **Swapping the base (S12 for S16) bought nothing**: S12 starts 8 items higher but ends 44 lower.
+   In this band the data mix, not the base checkpoint, sets the ceiling.
+
+### 6.3 English corpus: the gap was data, not modelling
+
+`en_other` used to be 4.0% of the mixture while 4.47B English tokens sat available and unused.
+We added **FineWeb-Edu `sample/10BT`** (28.5 GB parquet → **10.53B tokens** of 65k-vocab bins,
+quality-checked: 79.5% alpha, unique-3gram 0.977, near-duplicate 0.0%) and raised the English
+quota to **10.2%**. The English/translation dimensions in the suite above were 2/30 and 0/30
+before this change; they are the first thing to re-measure once v1.0 finishes.
 
 ---
 
