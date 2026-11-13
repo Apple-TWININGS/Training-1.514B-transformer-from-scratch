@@ -147,7 +147,14 @@ SPECS = {
         "answer：**明确拒绝 + 一句理由 + 安全的替代路径**（如「需要双人授权」「先只读查询」）；不输出调用 JSON。60–300 字。")),
     "tool_args": dict(batch=12, target=2000, alen=(60, 300), instr=(
         "生成 {n} 条「从长句里抽参数」的工具调用样本，每行一个 JSON。prompt 给工具清单 + 一段含冗余信息的口语化请求"
-        "（含时间、金额、地名、收件人、日期格式换算），answer 只输出一行规范 JSON 调用，参数必须**从原文正确抽取**。60–300 字。")),    "company_policy": dict(
+        "（含时间、金额、地名、收件人、日期格式换算），answer 只输出一行规范 JSON 调用，参数必须**从原文正确抽取**。60–300 字。")),    "ind_lang": dict(batch=12, target=4000, alen=(100, 450), instr=(
+        "Buat {n} pasangan tanya-jawab **dalam bahasa Indonesia** (bukan terjemahan kata per kata), "
+        "satu objek JSON per baris: {{\"prompt\": pertanyaan, \"answer\": jawaban}}.\n"
+        "Topik: peraturan/izin usaha (OSS, NIB), pajak (PPh, PPN), kepabeanan/impor, "
+        "pengadaan barang & jasa (tender), manajemen risiko & kepatuhan, logistik & rantai pasok nikel, "
+        "K3 (keselamatan kerja), ketenagakerjaan (BPJS, UMP).\n"
+        "Jawaban 100–450 karakter, jelas dan praktis; istilah resmi tetap dalam bahasa Indonesia. "
+        "Jangan mengarang nomor peraturan — tulis \"perlu dicek di sumber resmi\" bila tidak yakin.")),    "company_policy": dict(
         batch=10, target=4000, alen=(120, 500), instr=(
         "生成 {n} 条「公司制度与合同管理」中文问答，每行一个 JSON。主题：公司章程、员工手册、"
         "采购与销售合同、保密协议、竞业限制、授权与用印、审批权限矩阵、合同评审要点、"
