@@ -154,7 +154,13 @@ SPECS = {
         "pengadaan barang & jasa (tender), manajemen risiko & kepatuhan, logistik & rantai pasok nikel, "
         "K3 (keselamatan kerja), ketenagakerjaan (BPJS, UMP).\n"
         "Jawaban 100–450 karakter, jelas dan praktis; istilah resmi tetap dalam bahasa Indonesia. "
-        "Jangan mengarang nomor peraturan — tulis \"perlu dicek di sumber resmi\" bila tidak yakin.")),    "company_policy": dict(
+        "Jangan mengarang nomor peraturan — tulis \"perlu dicek di sumber resmi\" bila tidak yakin.")),    "tool_state": dict(batch=10, target=3000, alen=(100, 500), instr=(
+        "生成 {n} 条「工具返回 → 解析 → 下一步」的**状态传递**样本，每行一个 JSON。\n"
+        "prompt 必须包含：可用工具清单 + 用户目标 + **上一步工具的真实返回（JSON 或报错）**；"
+        "answer 要先给一句从返回值里读到的关键信息，再输出下一步调用（或说明无法继续）。\n"
+        "覆盖四类：① 返回值里有下一步要用的 id/金额/日期；② 返回为空/查不到；"
+        "③ 返回报错（超时/权限/参数非法）需要换方案；④ 返回值与目标不符需要放弃并解释。\n"
+        "answer 100–500 字；不要重复第一步的调用。")),    "company_policy": dict(
         batch=10, target=4000, alen=(120, 500), instr=(
         "生成 {n} 条「公司制度与合同管理」中文问答，每行一个 JSON。主题：公司章程、员工手册、"
         "采购与销售合同、保密协议、竞业限制、授权与用印、审批权限矩阵、合同评审要点、"
