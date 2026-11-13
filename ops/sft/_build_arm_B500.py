@@ -1,15 +1,13 @@
 # -*- coding: utf-8 -*-
-"""给 500M 建「重配比 80k」版：行为型拉满、知识/业务限流（2026-11-13）
+"""给 500M 建「重配比 80k」版（v2：多步交互硬配额）（2026-11-13）
 
-为什么不用 B 版 200k 原样：实测 B 版里 **行为型（tool/format/honesty/eq/creative）不足 2%**，
-而知识类（baike/cot/law）占 50%+。500M 吃这个配比 → 容易学成"话多、爱复读、不会用工具"。
+评审意见（第一条）：100 题工具卷我们从第 1 掉到第 6、多步编排 0/20，
+说明是"背工具名"不是"会用工具"。所以行为型里必须**点名叫多步数据占住配额**，
+不能靠随机抽样碰运气。
 
-目标构成（80k）：
-  · 行为型  ≥22%（工具/格式/诚实/共情/创作，不够就重复采样补到 18k）
-  · 代码    20%（16k）
-  · 知识    28%（22k，baike/cot_math/k12/wikidata 混合）
-  · 业务    30%（24k，法律/合同/印尼/招投标/内控/关务/镍铁/制度）
-输出：/root/autodl-tmp/sft/arms500/arm_B500_{pro,gen}.json
+目标 80k：
+  行为 18k（含 tool_multistep ≥6,000 / tool_args ≥1,500 / tool_no_call ≥1,500 / tool_refuse ≥1,200）
+  代码 16k · 知识 22k · 业务 24k
 """
 from __future__ import annotations
 
@@ -31,9 +29,15 @@ BIZ = ("law_qa", "contract", "office", "id_regs", "bidding_engineering",
        "audit_compliance", "company_policy", "customs_trade", "nickel_smelting",
        "gb_catalog", "xiangyu", "ind_lang")
 TARGET = {"behav": 18_000, "code": 16_000, "know": 22_000, "biz": 24_000}
+BEHAV_FLOOR = {
+    "tool_multistep": 6_000,
+    "tool_args": 1_500,
+    "tool_no_call": 1_500,
+    "tool_refuse": 1_200,
+}
 
 
-def bucket_of(tag: str) -> str | None:
+def bucket_of(tag: str):
     if any(tag.startswith(x) for x in BEHAV):
         return "behav"
     if any(tag.startswith(x) for x in CODE):
@@ -46,7 +50,6 @@ def bucket_of(tag: str) -> str | None:
 
 
 def load_api_extra():
-    """把 api_gen 里最新的工具/格式/诚实/业务数据也拉进来（B 版没赶上这批）。"""
     rows = []
     for fn in sorted(os.listdir(API)):
         if not fn.endswith(".jsonl"):
@@ -65,6 +68,22 @@ def load_api_extra():
             if r.get("prompt") and r.get("answer"):
                 rows.append({"prompt": r["prompt"], "answer": r["answer"], "tag": tag})
     return rows
+
+
+def pick_behav(src, need, rnd):
+    """先按硬配额点名，再随机补足。"""
+    chosen, used = [], set()
+    for tag, floor in BEHAV_FLOOR.items():
+        cand = [r for r in src if r.get("tag") == tag and id(r) not in used]
+        rnd.shuffle(cand)
+        take = cand[:floor]
+        used.update(id(x) for x in take)
+        chosen.extend(take)
+        print(f"    floor {tag:<16}{len(take):>5,}/{floor:,}")
+    rest = [r for r in src if id(r) not in used]
+    rnd.shuffle(rest)
+    chosen.extend(rest[: max(0, need - len(chosen))])
+    return chosen[:need]
 
 
 def main():
@@ -87,7 +106,6 @@ def main():
                 continue
             seen.add(k)
             uniq.append(r)
-
         pool = collections.defaultdict(list)
         for r in uniq:
             b = bucket_of(str(r.get("tag", "")))
@@ -103,16 +121,19 @@ def main():
                 print(f"  ⚠️ {b} 池为空")
                 continue
             rnd.shuffle(src)
-            if len(src) >= need:
+            if b == "behav":
+                take = pick_behav(src, need, rnd)
+            elif len(src) >= need:
                 take = src[:need]
-            else:                                  #: 不够就重复采样补齐
+            else:
                 take = src + [src[i % len(src)] for i in range(need - len(src))]
                 rnd.shuffle(take)
             picked.extend(take)
-            print(f"  {b:<6}取 {len(take):,}（池 {len(src):,}，{'重复补齐' if len(src) < need else '足量'}）")
+            print(f"  {b:<6}取 {len(take):,}（池 {len(src):,}）")
         rnd.shuffle(picked)
         tags = collections.Counter(r.get("tag", "?") for r in picked)
         print(f"  合计 {len(picked):,} · top {tags.most_common(6)}")
+        print(f"  多步校验: tool_multistep {tags.get('tool_multistep',0):,}")
         if a.apply:
             out = os.path.join(OUT, f"arm_B500_{base}.json")
             json.dump({"sft": picked}, io.open(out, "w", encoding="utf-8"), ensure_ascii=False)
