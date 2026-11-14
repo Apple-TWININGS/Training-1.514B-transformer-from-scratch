@@ -1,0 +1,28 @@
+\noindent
+We train every component from scratch --- tokenizer, data pipeline, decoder-only Transformer,
+training loop, evaluation harness --- and use it to establish two things that are usually asserted
+rather than measured.
+
+\textbf{(i) A tokenizer decision rule.} Under an equal-token protocol with eight tokenizers (byte,
+character, BPE at 4k/8k/16k/32k, a sub-character variant and an entropy-based variant), the
+ordering induced by bits-per-byte does \emph{not} agree with the ordering induced by compositional
+generalisation, and the sign of the disagreement depends on the accounting convention
+(Table~\ref{tab:trackA-matrix}). At the larger tier, none of the 15 tokenizer pairs is separable at
+$t \ge 3$ once window- and seed-variance are combined. The rule that follows is checkable:
+\emph{choose the tokenizer by downstream behaviour at equal compute, and report BPB only as a
+descriptive statistic.}
+
+\textbf{(ii) A 510M model that matches a 1B model on our ruler, and the reason the gap to a 1.5B
+model is data rather than architecture.} Trained on 10B tokens, our final 510M arm scores
+\textbf{131/610}, identical to Llama-3.2-1B-Instruct on the same harness, against \textbf{37.4\%}
+(228/610) for an external 0.5B instruct model and \textbf{43.9\%} (268/610) for a 1.5B model
+(Table~\ref{tab:ours610}). Getting there took 40\% of the candidate corpus removed --- whole-corpus
+8-gram repetition falls from \textbf{21.5\%} to \textbf{9.2\%} --- while a modern-versus-legacy
+architecture swap moves validation loss by $0.246/0.193/0.204$~nat, i.e.\ the same order as the
+noise floor. The gap to the 1.5B model is not uniform: it is largest in knowledge (96 vs.\ 44 items)
+and smallest in format.
+
+We also report what did not work --- chain-of-thought data as a general lever, keyword judges as
+proxies for code ability, a second GPU whose allreduce costs as much as the compute it adds --- and
+Section~\ref{sec:status} lists what is frozen, what is still running, and which numbers are
+estimates rather than measurements.
