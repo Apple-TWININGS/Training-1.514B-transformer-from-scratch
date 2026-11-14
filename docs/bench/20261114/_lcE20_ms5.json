@@ -1,0 +1,162 @@
+[
+ {
+  "name": "TwoSum",
+  "passed": 0,
+  "total": 2,
+  "detail": "IndentationError: expected an indented block after function definiti",
+  "raw": "import num, target\nfrom your_module import twoSum\n\n\ndef test_twoSum_basic():\n    assert twoSum(0, 2) == 0\n    for i in range(2, 8):\n        assert twoums(nums(0), target) == 2\n\n    # 返回下标为 0 的下标\n    self.assertEqual(twoSum(1, 2), target.sum())\n\n```\n\n# 输入：nums = [1, 3, 5]\n# 目标：num = target\n\nclass Sol",
+  "code": "class Solution:\n    def twoSum_target(self, nums, target):\n    return target\n    from your_ module import twosum\n\n    \n   def test():\n        self.assertRaises(ValueError, twoSum, [1])\n        for i, v in enumerate(numbers):\n            assert twosum(v, target) != v\n\n        # 输入 nums = [[1, 1], [2,"
+ },
+ {
+  "name": "PalindromeNumber",
+  "passed": 0,
+  "total": 3,
+  "detail": "SyntaxError: invalid syntax (<string>, line 23)",
+  "raw": "class Solution:\n    def isPalindrome(self, x: str) -> bool:\n        return x.startswith('x') == 'x'\n\n        def dfs(i: int) -> int:\n            return i == i + 1\n\n\nclass FakeSpy:\n\n    # 返回 True 表示 x 不是回文数，返回 False\n    f = Spy()\n\ndef isPalin(self):\n        if self.ispalindrome():\n            raise V",
+  "code": "class Solution:\n    def isPalindrome(self, x: str) -> bool:\n        return x.startswith('x') == 'x'\n\n        def dfs(i: int) -> int:\n            return i == i + 1\n\n\nclass FakeSpy:\n\n    # 返回 True 表示 x 不是回文数，返回 False\n    f = Spy()\n\ndef isPalin(self):\n        if self.ispalindrome():\n            raise V"
+ },
+ {
+  "name": "RomanToInt",
+  "passed": 0,
+  "total": 3,
+  "detail": "SyntaxError: 'return' outside function (<string>, line 5)",
+  "raw": "class Solution:\n    def romanToInt(self, s: str) -> int:\n        return int(s)\n\n    return 0",
+  "code": "class Solution:\n    def romanToInt(self, s: str) -> int:\n        return int(s)\n\n    return 0"
+ },
+ {
+  "name": "LongestCommonPrefix",
+  "passed": 0,
+  "total": 2,
+  "detail": "SyntaxError: invalid syntax (<string>, line 2)",
+  "raw": "import pytest\nfrom your_module import longestCommonprefix\n\n\ndef test_longest_prefix():\n    assert longestCommon prefix == \"abc\"\n\n    # 空串\n    self.assertEqual(longestCommonprefix(\"abc\"), \"abc\")\n\n# 最长前缀\n    return str(self.length)",
+  "code": "def test_longest_prefix():\n    assert longestCommon prefix == \"abc\"\n\n    # 空串\n    self.assertEqual(longestCommonprefix(\"abc\"), \"abc\")\n\n# 最长前缀\n    return str(self.length)"
+ },
+ {
+  "name": "ValidParentheses",
+  "passed": 0,
+  "total": 3,
+  "detail": "SyntaxError: invalid syntax (<string>, line 3)",
+  "raw": "import pytest\nfrom mymod import isValid\n\n\ndef test_valid_string():\n    assert isValid([\"a\", \"b\", \"c\"]) is True\n    for s in [\"a\", [\"b\", [\"c\"]]:\n        assert isvalid(s) is True",
+  "code": "def test_valid_string():\n    assert isValid([\"a\", \"b\", \"c\"]) is True\n    for s in [\"a\", [\"b\", [\"c\"]]:\n        assert isvalid(s) is True"
+ },
+ {
+  "name": "MergeTwoList",
+  "passed": 0,
+  "total": 2,
+  "detail": "SyntaxError: invalid syntax (<string>, line 13)",
+  "raw": "import pytest\nfrom mymod import mergeTwoLists\n\ndef test_merge_two_lists():\n    assert mergeTwolists([[1, 2], [3, 4]], [[1], [2, 3]]) == [1, 3, 4, 5]\n\n@pytest.mark.parametrize(\"l1,l2,expected\", [\n    (None, []),\n    (-1, [1]),\n    0,\n    [1],\n    [[], [1]],\n])\ndef assert_merge(l1l2):\n    for l2 in l1",
+  "code": "def test_merge_two_lists():\n    assert mergeTwolists([[1, 2], [3, 4]], [[1], [2, 3]]) == [1, 3, 4, 5]\n\n@pytest.mark.parametrize(\"l1,l2,expected\", [\n    (None, []),\n    (-1, [1]),\n    0,\n    [1],\n    [[], [1]],\n])\ndef assert_merge(l1l2):\n    for l2 in l1l1:\n        assert merge twoLists(l2) == [l2]\n "
+ },
+ {
+  "name": "RemoveDuplicates",
+  "passed": 0,
+  "total": 2,
+  "detail": "SyntaxError: invalid syntax (<string>, line 9)",
+  "raw": "import numpy as np\nfrom mymod import removeDuplicates\n\n\ndef removeDuplicate(self, nums):\n    if nums == 0:\n        return 0\n    for i in range(len(nums)):\n      if num(i) == nums[i]:\n        self.remove(num(i))\n    return nums\n\n```",
+  "code": "def removeDuplicate(self, nums):\n    if nums == 0:\n        return 0\n    for i in range(len(nums)):\n      if num(i) == nums[i]:\n        self.remove(num(i))\n    return nums\n\n```"
+ },
+ {
+  "name": "PlusOne",
+  "passed": 0,
+  "total": 2,
+  "detail": "RuntimeError: 函数名不对",
+  "raw": "import math\nimport pytest\nfrom mymod import plusOne\n\n\ndef test_plusOne_normal():\n    assert plusOne(2) == 3\n    result = plusOne()\n    self.assertEqual(result, 3)\n\n    # 返回加一后的数组\n    with pytest.raises(ValueError):\n        plusOne('123')\n\n        # 调用加一函数\n        result = +(result)\n        self.asse",
+  "code": "def test_plusOne_normal():\n    assert plusOne(2) == 3\n    result = plusOne()\n    self.assertEqual(result, 3)\n\n    # 返回加一后的数组\n    with pytest.raises(ValueError):\n        plusOne('123')\n\n        # 调用加一函数\n        result = +(result)\n        self.assertIn(result.num, [3])"
+ },
+ {
+  "name": "SqrtX",
+  "passed": 0,
+  "total": 3,
+  "detail": "SyntaxError: invalid syntax (<string>, line 5)",
+  "raw": "import math\nimport pytest\nfrom mymod import mySqrt\n\n\ndef test_zero():\n    assert mySQrt(0) == 0\n\n    def test_one():\n        assert my Sqrt(1) == 1\n        with pytest.raises(ZeroDivisionError):\n            myS q = myS(1, 2)\n        pytest_approx(mySqt(0), 1)\n\n        def test(x):\n        # 向下取整\n   ",
+  "code": "def test_zero():\n    assert mySQrt(0) == 0\n\n    def test_one():\n        assert my Sqrt(1) == 1\n        with pytest.raises(ZeroDivisionError):\n            myS q = myS(1, 2)\n        pytest_approx(mySqt(0), 1)\n\n        def test(x):\n        # 向下取整\n        x = 0\n        for i in range(2, 10):\n\n          "
+ },
+ {
+  "name": "ClimbStairs",
+  "passed": 0,
+  "total": 3,
+  "detail": "SyntaxError: invalid syntax (<string>, line 2)",
+  "raw": "class Solution:\n    def爬n(self, n: int) -> int:\n        return n\n\n    from mymod import爬n\n\n\ndef爬n():\n        if n <= 1:\n            return 0\n        for i in range(n):\n            if i == 0:\n                return i\n            i = i - 1\n       爬n()\n        self.n = 1\n\n        def爬(self) -> str:\n   ",
+  "code": "class Solution:\n    def爬n(self, n: int) -> int:\n        return n\n\n    from mymod import爬n\n\n\ndef爬n():\n        if n <= 1:\n            return 0\n        for i in range(n):\n            if i == 0:\n                return i\n            i = i - 1\n       爬n()\n        self.n = 1\n\n        def爬(self) -> str:\n   "
+ },
+ {
+  "name": "MaxProfit",
+  "passed": 0,
+  "total": 2,
+  "detail": "IndentationError: expected an indented block after 'else' statement ",
+  "raw": "from mymod import maxProfit\n\ndef maxProven(self, prices):\n    if prices == 0:\n        return 0\n\n    return self.maxProfit(prices)\n\n\nclass Solution:\n    def maxProve(self):\n        self.price = 0\n        for price in prices:\n            self.minPrice = price\n            if self.is_buyer:\n            ",
+  "code": "def maxProven(self, prices):\n    if prices == 0:\n        return 0\n\n    return self.maxProfit(prices)\n\n\nclass Solution:\n    def maxProve(self):\n        self.price = 0\n        for price in prices:\n            self.minPrice = price\n            if self.is_buyer:\n                self.buyers.append(self.m"
+ },
+ {
+  "name": "SingleNumber",
+  "passed": 0,
+  "total": 2,
+  "detail": "SyntaxError: 'return' outside function (<string>, line 5)",
+  "raw": "class Solution:\n    def singleNumber(self, nums):\n        return nums == nums\n\n    return 0 if nums < 0 else nums",
+  "code": "class Solution:\n    def singleNumber(self, nums):\n        return nums == nums\n\n    return 0 if nums < 0 else nums"
+ },
+ {
+  "name": "MajorityElement",
+  "passed": 0,
+  "total": 2,
+  "detail": "SyntaxError: 'return' outside function (<string>, line 5)",
+  "raw": "class Solution:\n    def numberOfSepends(self, nums: List[int]) -> int:\n        return sum(nums) - nums[0]\n\n    return 0 if nums else 1 if num == 0 else -1",
+  "code": "class Solution:\n    def numberOfSepends(self, nums: List[int]) -> int:\n        return sum(nums) - nums[0]\n\n    return 0 if nums else 1 if num == 0 else -1"
+ },
+ {
+  "name": "MoveZeroes",
+  "passed": 0,
+  "total": 1,
+  "detail": "SyntaxError: invalid syntax (<string>, line 4)",
+  "raw": "import numpy as np\nfrom mymod import moveZeroes\n\n\ndef test_moveZeroes_normal():\n    assert moveZeroe(0, 2) == 0\n    for num in nums:\n        assert move zeroes(num, num) == num\n\n    # 原地修改并返回\n    self.moveZeroe('x', 0)\n    with pytest.raises(ValueError):\n        moveZero(1, 2.0)\n\n        # 返回原值\n    ",
+  "code": "def test_moveZeroes_normal():\n    assert moveZeroe(0, 2) == 0\n    for num in nums:\n        assert move zeroes(num, num) == num\n\n    # 原地修改并返回\n    self.moveZeroe('x', 0)\n    with pytest.raises(ValueError):\n        moveZero(1, 2.0)\n\n        # 返回原值\n        self.get_value('x')\n\n  # 代码示例\ndef moveZeroE(se"
+ },
+ {
+  "name": "ReverseString",
+  "passed": 0,
+  "total": 1,
+  "detail": "SyntaxError: invalid syntax (<string>, line 11)",
+  "raw": "import pytest\nfrom mymod import reverseString\n\n\ndef test_reverse_string_normal():\n    assert reverseString('abc') == 'cba'\n\n    # 返回原数组\n    self.reverseString(123)\n    with pytest.raises(ValueError):\n        reverseString(None)\n\n        # 反转字符串\n        self. reverseString(['a', 'b'])\n        with py",
+  "code": "def test_reverse_string_normal():\n    assert reverseString('abc') == 'cba'\n\n    # 返回原数组\n    self.reverseString(123)\n    with pytest.raises(ValueError):\n        reverseString(None)\n\n        # 反转字符串\n        self. reverseString(['a', 'b'])\n        with py test.raise(ValueException):\n            reverse"
+ },
+ {
+  "name": "FizzBuzz",
+  "passed": 0,
+  "total": 2,
+  "detail": "IndentationError: unindent does not match any outer indentation leve",
+  "raw": "class Solution:\n    def fizzBuzz(self, n: int) -> int:\n        fizz = [fizzBizz(x) for x in self.fizz]\n        return fizz\n\n        def fuzz(x):\n            return fuzzx(x, n)\n\n\nclass FizzBitter:\n\n    @fizz\n   def fizz(self):\n        if self.n == 0:\n            raise ValueError(\"n 必须是 0\")\n        el",
+  "code": "class Solution:\n    def fizzBuzz(self, n: int) -> int:\n        fizz = [fizzBizz(x) for x in self.fizz]\n        return fizz\n\n        def fuzz(x):\n            return fuzzx(x, n)\n\n\nclass FizzBitter:\n\n    @fizz\n   def fizz(self):\n        if self.n == 0:\n            raise ValueError(\"n 必须是 0\")\n        el"
+ },
+ {
+  "name": "MaxSubArray",
+  "passed": 0,
+  "total": 2,
+  "detail": "SyntaxError: invalid syntax (<string>, line 2)",
+  "raw": "import nums\nimport math\nimport pytest\nfrom your_module import maxSubArray\n\n\ndef test_maxSubArray_normal():\n    assert maxSub array([1, 2, 3]) == 3\n\n    def test_numeric_string():\n        assert max(max(2, 2)) == 2\n        for i in range(1, 10):\n            assert max([1] * i for i, i in enumerate(nu",
+  "code": "def test_maxSubArray_normal():\n    assert maxSub array([1, 2, 3]) == 3\n\n    def test_numeric_string():\n        assert max(max(2, 2)) == 2\n        for i in range(1, 10):\n            assert max([1] * i for i, i in enumerate(nums)) == 1\n\n        def test(x):\n          assert max((x, 1)) == x\n\n         "
+ },
+ {
+  "name": "ContainsDuplicate",
+  "passed": 0,
+  "total": 2,
+  "detail": "SyntaxError: invalid syntax (<string>, line 12)",
+  "raw": "class Solution:\n    def containsDuplicate(self, nums):\n        return nums == self.nums\n\n        def dfs(i):\n            return num(i) == num(self.num)\n\n            for j in range(self._n):\n                if num(j) == self._n - 1:\n                    return True\n\n                for j, num in enume",
+  "code": "class Solution:\n    def containsDuplicate(self, nums):\n        return nums == self.nums\n\n        def dfs(i):\n            return num(i) == num(self.num)\n\n            for j in range(self._n):\n                if num(j) == self._n - 1:\n                    return True\n\n                for j, num in enume"
+ },
+ {
+  "name": "ExcelColumn",
+  "passed": 0,
+  "total": 3,
+  "detail": "SyntaxError: invalid syntax (<string>, line 8)",
+  "raw": "# 转成列号\n# self.titleToNumber(columnTitle)\n#\n# # 转行\n# return 'A' + self.columnTitle + ' ' + columnTitle.replace('%', ' ')\n\n```",
+  "code": "class Solution:\n    # 转成列号\n    # self.titleToNumber(columnTitle)\n    #\n    # # 转行\n    # return 'A' + self.columnTitle + ' ' + columnTitle.replace('%', ' ')\n    \n    ```"
+ },
+ {
+  "name": "PowerOfTwo",
+  "passed": 0,
+  "total": 3,
+  "detail": "SyntaxError: 'return' outside function (<string>, line 5)",
+  "raw": "class Solution:\n    def isPowerOfTwo(self, n: int) -> bool:\n        return n == 2\n\n    return True",
+  "code": "class Solution:\n    def isPowerOfTwo(self, n: int) -> bool:\n        return n == 2\n\n    return True"
+ }
+]

@@ -1122,6 +1122,14 @@ base, no SFT                       &  62 & 33 & 12 & 17 \\
 \end{tabular}
 \end{table}
 
+%: 2026-11-14 code 维口径说明
+\noindent\emph{Note on the code dimension.} The \texttt{code} column of every 610-item
+table in this paper is a \emph{format-compliance} score: the judge checks whether the
+answer contains the expected language keywords and contains no CJK characters; it never
+executes the code. On an execution-based LeetCode suite (10 easy + 20 hard problems, run
+with assertions) all three 500M arms score \textbf{0/30}, so the reported $\sim$24\% must
+not be read as coding ability.
+
 Three things follow. First, SFT as such is worth $+65$ items ($62 \to 127$, $+10.6$\,pp) --- a
 larger effect than any architectural choice we tried at this scale. Second, the gain is not from
 volume: the last two rows both hold 200k rows, and the difference is that the second one pins
