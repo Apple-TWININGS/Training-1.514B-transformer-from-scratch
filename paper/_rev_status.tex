@@ -1,0 +1,40 @@
+\section{Status and artefacts}
+\label{sec:status}
+
+This section is deliberately \emph{not} part of the argument: it records what exists at the time
+of writing so that a reader can tell a result from a running experiment.
+
+\paragraph{Corpus versions.} \texttt{corpus-v20} holds \textbf{33{,}026{,}524{,}661} tokens over
+78 profiles in 128 shards, with a ledger that reconciles against the disk shard by shard (net
+difference $+0$). The successor used for the 1.5B run, \texttt{corpus-v21}, holds \textbf{44.7B}
+tokens across 31 buckets, of which \textbf{36.0B} is allocated by the active quota.
+Document-level exact comparison over 70{,}500{,}225 documents finds \textbf{zero} cross-profile
+duplicates, and the 8-gram audit puts whole-corpus repetition at \textbf{9.2\%}
+(Figure~\ref{fig:repetition}).
+
+\paragraph{The 1.5B run.} Architecture: $d{=}2304$, 28 layers, 16 heads, 4 KV heads, SwiGLU
+$d_{ff}{=}5120$, QK-norm, tied embeddings, 4{,}096-token context, \textbf{1{,}513{,}627{,}776}
+parameters. Budget: \textbf{36.0B tokens} $=$ 183{,}105 steps of 196{,}608 tokens
+(\texttt{micro 3} $\times$ \texttt{seq 4096} $\times$ \texttt{accum 8} on two A800s); the earlier
+31B plan was extended after the audit summarised in Section~\ref{sec:audit}. At the time of
+writing the run is \textbf{44\%} through this budget (15.82B tokens seen, 21{,}183 token/s
+sustained, validation loss 3.13; Figure~\ref{fig:val}). A snapshot is reserved at 93\% so that a
+further \textbf{+10B to 20B} continuation (46B--56B total) can start from a known state.
+
+\paragraph{Post-training builds.} Four 500M SFT builds and eleven 500M arms are frozen; the final
+arm \texttt{ms5} (200k rows, 131/610) is the number quoted throughout. Later arms test
+data-composition hypotheses; only the execution-judged code results
+(Section~\ref{sec:code-format}) and the emotional-response probe
+(Section~\ref{sec:common-sense}) are used as evidence here.
+
+\paragraph{Long-context and multimodal plans.} A frozen-encoder adapter was specified, built and
+costed; it passes plumbing checks and is \emph{not} a capability result, so it appears only as an
+engineering note. The 32K and 64K context ladders are specified but unrun.
+
+\paragraph{Not reproducible from the repository.} Three numbers are quoted in the text but were
+produced on the training host and never archived: the Muon step share (19\%), the batching
+speed-up (1.16$\times$) and the direction shift from cutting Newton--Schulz iterations to three
+(20\%); they are marked \emph{(host-only)} where they appear. Every other number in the capability
+tables is regenerable by the scripts listed in the reproducibility checklist, subject to the
+checkpoints being restored from the external drive.
+

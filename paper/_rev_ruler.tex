@@ -1,0 +1,25 @@
+\subsection{Which ruler produced which number}
+\label{sec:ruler}
+
+Five rulers exist in this project and they are \emph{not} interchangeable. Every capability
+table names its ruler in the caption; this table is the registry.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{llrrl}
+\toprule
+Ruler & Composition & Items & Leak status & Used by \\
+\midrule
+\texttt{610} & v3 285 + tool 125 + knowledge 200 & 610 & zero-leak & Section~\ref{sec:results} \\
+\texttt{traps20} & common-sense traps & 20 & zero-leak & Table~\ref{tab:traps} \\
+\texttt{final118} & final paper, historical & 118 & partially seen & Table~\ref{tab:leak} \\
+\texttt{midterm219} & core 300 minus trained 81 & 219 & partially seen & Table~\ref{tab:leak} \\
+\texttt{bench299} & zero-leak rebuild of the core & 299 & zero-leak & Section~\ref{sec:leak} \\
+\bottomrule
+\end{tabular}
+\caption{Ruler registry. The 610-item suite is primary; the 118- and 219-item papers are reported
+only to explain the historical ranking reversal. Numbers from different rows are \emph{not}
+comparable and are never subtracted from one another.}
+\label{tab:ruler}
+\end{table}
+
