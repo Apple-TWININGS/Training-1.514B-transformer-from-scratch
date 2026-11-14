@@ -1,0 +1,54 @@
+[14:08:44] SFT 200,000 条 · steps 6250 · batch 32 · seq 512 · lr 2e-05
+[14:08:44] 架构（从权重反推）: {'d': 1280, 'layers': 26, 'heads': 16, 'kv_heads': 4, 'hidden': 3456, 'tie': False, 'vocab': 65536, 'arch': 'legacy'}
+[14:08:49] 装权重：缺失 0 · 多余 0
+[14:08:50] 模型 509,678,080 参数 · arch=legacy d=1280 L=26
+[14:10:28] 可用样本 199,772 / 200,000
+Traceback (most recent call last):
+  File "/root/repo/ops/train/_sft_from_ckpt_051.py", line 193, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/root/repo/ops/train/_sft_from_ckpt_051.py", line 170, in main
+    loss = F.cross_entropy(logits.view(-1, logits.size(-1)).float(),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/nn/functional.py", line 3462, in cross_entropy
+    return torch._C._nn.cross_entropy_loss(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.00 GiB. GPU 0 has a total capacity of 79.25 GiB of which 840.75 MiB is free. Process 41446 has 15.33 GiB memory in use. Including non-PyTorch memory, this process has 25.62 GiB memory in use. Process 42062 has 37.46 GiB memory in use. Of the allocated memory 24.99 GiB is allocated by PyTorch, and 138.83 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[15:09:20] SFT 200,000 条 · steps 6250 · batch 32 · seq 512 · lr 2e-05
+[15:09:20] 架构（从权重反推）: {'d': 1280, 'layers': 26, 'heads': 16, 'kv_heads': 4, 'hidden': 3456, 'tie': False, 'vocab': 65536, 'arch': 'legacy'}
+[15:09:26] 装权重：缺失 0 · 多余 0
+[15:09:26] 模型 509,678,080 参数 · arch=legacy d=1280 L=26
+[15:11:05] 可用样本 199,772 / 200,000
+[15:12:20]   step 200/6250 loss 2.6789 · lr 1.99e-05 · 5,392 答案token/s · 显存 39.5G
+[15:13:40]   step 400/6250 loss 2.9488 · lr 1.98e-05 · 7,438 答案token/s · 显存 39.5G
+[15:15:00]   step 600/6250 loss 2.4165 · lr 1.95e-05 · 8,496 答案token/s · 显存 39.5G
+[15:16:19]   step 800/6250 loss 2.0189 · lr 1.92e-05 · 9,119 答案token/s · 显存 39.5G
+[15:17:39]   step 1000/6250 loss 2.0731 · lr 1.88e-05 · 9,550 答案token/s · 显存 39.5G
+[15:18:59]   step 1200/6250 loss 2.2793 · lr 1.82e-05 · 9,868 答案token/s · 显存 39.5G
+[15:20:19]   step 1400/6250 loss 2.3232 · lr 1.76e-05 · 10,110 答案token/s · 显存 39.5G
+[15:21:39]   step 1600/6250 loss 2.4746 · lr 1.69e-05 · 10,287 答案token/s · 显存 39.5G
+[15:22:58]   step 1800/6250 loss 2.0698 · lr 1.62e-05 · 10,431 答案token/s · 显存 39.5G
+[15:24:18]   step 2000/6250 loss 2.4895 · lr 1.54e-05 · 10,557 答案token/s · 显存 39.5G
+[15:25:38]   step 2200/6250 loss 1.9729 · lr 1.45e-05 · 10,657 答案token/s · 显存 39.5G
+[15:26:58]   step 2400/6250 loss 2.3917 · lr 1.36e-05 · 10,743 答案token/s · 显存 39.5G
+[15:28:18]   step 2600/6250 loss 2.0345 · lr 1.26e-05 · 10,812 答案token/s · 显存 39.5G
+[15:29:38]   step 2800/6250 loss 1.7860 · lr 1.16e-05 · 10,859 答案token/s · 显存 39.5G
+[15:30:57]   step 3000/6250 loss 1.9938 · lr 1.06e-05 · 10,913 答案token/s · 显存 39.5G
+[15:32:05]   step 3200/6250 loss 2.1209 · lr 9.62e-06 · 11,053 答案token/s · 显存 39.5G
+[15:33:12]   step 3400/6250 loss 2.2712 · lr 8.62e-06 · 11,188 答案token/s · 显存 39.5G
+[15:34:20]   step 3600/6250 loss 2.0526 · lr 7.64e-06 · 11,309 答案token/s · 显存 39.5G
+[15:35:28]   step 3800/6250 loss 2.0951 · lr 6.67e-06 · 11,426 答案token/s · 显存 39.5G
+[15:36:36]   step 4000/6250 loss 1.8933 · lr 5.74e-06 · 11,522 答案token/s · 显存 39.5G
+[15:37:43]   step 4200/6250 loss 2.2642 · lr 4.86e-06 · 11,621 答案token/s · 显存 39.5G
+[15:38:51]   step 4400/6250 loss 1.8460 · lr 4.02e-06 · 11,705 答案token/s · 显存 39.5G
+[15:39:59]   step 4600/6250 loss 2.0800 · lr 3.25e-06 · 11,790 答案token/s · 显存 39.5G
+[15:41:06]   step 4800/6250 loss 2.1126 · lr 2.54e-06 · 11,859 答案token/s · 显存 39.5G
+[15:42:14]   step 5000/6250 loss 1.8238 · lr 1.91e-06 · 11,930 答案token/s · 显存 39.5G
+[15:43:22]   step 5200/6250 loss 2.0269 · lr 1.36e-06 · 11,994 答案token/s · 显存 39.5G
+[15:44:30]   step 5400/6250 loss 1.8002 · lr 8.99e-07 · 12,047 答案token/s · 显存 39.5G
+[15:45:37]   step 5600/6250 loss 2.2218 · lr 5.29e-07 · 12,104 答案token/s · 显存 39.5G
+[15:46:45]   step 5800/6250 loss 1.8834 · lr 2.55e-07 · 12,159 答案token/s · 显存 39.5G
+[15:47:53]   step 6000/6250 loss 1.8992 · lr 7.89e-08 · 12,210 答案token/s · 显存 39.5G
+[15:49:01]   step 6200/6250 loss 2.2030 · lr 3.16e-09 · 12,256 答案token/s · 显存 39.5G
+[15:49:17]   step 6250/6250 loss 2.3486 · lr 0.00e+00 · 12,270 答案token/s · 显存 39.5G
+[15:49:20] 已存 /root/autodl-tmp/ckpt_arms500/armB_S16_B200k_ms9.pt（2.04 GB）

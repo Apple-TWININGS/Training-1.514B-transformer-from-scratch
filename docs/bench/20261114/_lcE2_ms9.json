@@ -1,0 +1,142 @@
+[
+ {
+  "name": "TwoSum",
+  "ok": false,
+  "how": "",
+  "raw": "def twoSum(nums, target):\n    return nums[::-1] + target",
+  "code": "def twoSum(nums, target):\n    return nums[::-1] + target"
+ },
+ {
+  "name": "PalindromeNumber",
+  "ok": false,
+  "how": "",
+  "raw": "def ispalindrome(x):\n    return x == 'palindromes'",
+  "code": "def ispalindrome(x):\n    return x == 'palindromes'"
+ },
+ {
+  "name": "RomanToInt",
+  "ok": false,
+  "how": "",
+  "raw": "defromanToInt(s):\n    return s.to_int()",
+  "code": "defromanToInt(s):\n    return s.to_int()"
+ },
+ {
+  "name": "LongestCommonPrefix",
+  "ok": false,
+  "how": "",
+  "raw": "def longestCommonPrefix(strs):\n    return strs[::-1]",
+  "code": "def longestCommonPrefix(strs):\n    return strs[::-1]"
+ },
+ {
+  "name": "ValidParentheses",
+  "ok": false,
+  "how": "",
+  "raw": "def isValid(s):\n    return s == s[::-1]",
+  "code": "def isValid(s):\n    return s == s[::-1]"
+ },
+ {
+  "name": "PlusOne",
+  "ok": false,
+  "how": "",
+  "raw": "def plusOne(digits):\n    return sum(digit_is_zero) + 1",
+  "code": "def plusOne(digits):\n    return sum(digit_is_zero) + 1"
+ },
+ {
+  "name": "SqrtX",
+  "ok": false,
+  "how": "",
+  "raw": "def mySqrt(x):\n    return x * x",
+  "code": "def mySqrt(x):\n    return x * x"
+ },
+ {
+  "name": "ClimbStairs",
+  "ok": false,
+  "how": "",
+  "raw": "def climbStairs(n):\n    return n * n",
+  "code": "def climbStairs(n):\n    return n * n"
+ },
+ {
+  "name": "MaxProfit",
+  "ok": false,
+  "how": "",
+  "raw": "def maxProfit(prices):\n    return max(price(x for x in numbers))",
+  "code": "def maxProfit(prices):\n    return max(price(x for x in numbers))"
+ },
+ {
+  "name": "SingleNumber",
+  "ok": false,
+  "how": "",
+  "raw": "def singleNumber(nums):\n    return nums % 2 == 1",
+  "code": "def singleNumber(nums):\n    return nums % 2 == 1"
+ },
+ {
+  "name": "MajorityElement",
+  "ok": false,
+  "how": "",
+  "raw": "def mostlyElement(nums):\n    return nums % 2 == 1",
+  "code": "def mostlyElement(nums):\n    return nums % 2 == 1"
+ },
+ {
+  "name": "MoveZeroes",
+  "ok": false,
+  "how": "",
+  "raw": "def moveZeroes(nums):\n    return nums[0]",
+  "code": "def moveZeroes(nums):\n    return nums[0]"
+ },
+ {
+  "name": "ReverseString",
+  "ok": true,
+  "how": "asis",
+  "raw": "def reverseString(s):\n    return s[::-1]",
+  "code": "def reverseString(s):\n    return s[::-1]"
+ },
+ {
+  "name": "FizzBuzz",
+  "ok": false,
+  "how": "",
+  "raw": "def fizzBuzz(n):\n    return [fizz(n) for fizz in n]",
+  "code": "def fizzBuzz(n):\n    return [fizz(n) for fizz in n]"
+ },
+ {
+  "name": "MaxSubArray",
+  "ok": false,
+  "how": "",
+  "raw": "def maxSubArray(nums):\n    return max(numbers)",
+  "code": "def maxSubArray(nums):\n    return max(numbers)"
+ },
+ {
+  "name": "ContainsDuplicate",
+  "ok": false,
+  "how": "",
+  "raw": "def containsDuplicate(nums):\n    return nums == []",
+  "code": "def containsDuplicate(nums):\n    return nums == []"
+ },
+ {
+  "name": "ExcelColumn",
+  "ok": false,
+  "how": "",
+  "raw": "def titleToNumber(columnTitle):\n    return columnTitle.title",
+  "code": "def titleToNumber(columnTitle):\n    return columnTitle.title"
+ },
+ {
+  "name": "PowerOfTwo",
+  "ok": false,
+  "how": "",
+  "raw": "def isPowerOfTwo(n):\n    return n % 2 == 1",
+  "code": "def isPowerOfTwo(n):\n    return n % 2 == 1"
+ },
+ {
+  "name": "MergeTwoList",
+  "ok": false,
+  "how": "",
+  "raw": "def mergeTwoLists(l1, l2):\n    return l1.merge(l2)",
+  "code": "def mergeTwoLists(l1, l2):\n    return l1.merge(l2)"
+ },
+ {
+  "name": "RemoveDuplicates",
+  "ok": false,
+  "how": "",
+  "raw": "def removeDuplicates(nums):\n    return nums.remove(0)",
+  "code": "def removeDuplicates(nums):\n    return nums.remove(0)"
+ }
+]
