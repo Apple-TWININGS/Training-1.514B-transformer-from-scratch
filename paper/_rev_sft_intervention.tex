@@ -1,0 +1,47 @@
+\subsection{Does SFT composition move capability? A controlled intervention}
+\label{sec:sft-intervention}
+
+Section~\ref{sec:audit} argues that corpus \emph{composition} is the binding constraint, but that
+argument is descriptive: it compares corpora, not trained models. Reviewers of earlier drafts
+asked for the intervention. We ran it.
+
+Holding the trunk (\texttt{M500L\_S16}), the row count (200{,}000), the optimiser steps (6{,}250),
+the batch shape ($32\times512$) and the learning rate ($2\times10^{-5}$) fixed, we moved
+\textbf{20{,}000 rows} from the business/vertical block to the knowledge block
+($80\text{k}\to60\text{k}$ and $68\text{k}\to88\text{k}$ respectively) and re-ran the 610 ruler.
+Nothing else changed: same floors in the behaviour block, same code block, same order of buckets.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Arm & rows & biz / know & 610 & know/87 & domain/140 & eq/18 & traps/20 \\
+\midrule
+ms5  (control)   & 200k & 80k / 68k & \textbf{131} & 27 & 45 & 9  & 6 \\
+ms14 (intervention) & 200k & \textbf{60k / 88k} & \textbf{131} & 27 & 43 & 12 & 5 \\
+\midrule
+ms11             & 300k & 80k / 68k & 124 & --- & --- & --- & 5 \\
+ms10             & 200k & 60k / 68k & 120 & --- & --- & --- & 3 \\
+ms12             & 30k  & proportional & 104 & 19 & 35 & 8 & --- \\
+ms13b            & 15k  & proportional & 98 & 21 & 34 & 9 & 6 \\
+\bottomrule
+\end{tabular}
+\caption{The intervention and its neighbourhood. Moving 10\% of the SFT rows from business to
+knowledge leaves the total unchanged at 131/610; every dimension-level delta is $\pm3$ items, i.e.\
+inside the noise measured in Section~\ref{sec:leak}. The rows below the mid-rule are not controls:
+they change the row count, the behaviour budget, or both.}
+\label{tab:sft-intervention}
+\end{table}
+
+The result is a clean null. Total accuracy is identical (131 vs.\ 131), the knowledge dimension does
+not move at all (27 vs.\ 27 out of 87), business/vertical loses two items (45$\to$43 of 140), and the
+largest single move is emotional behaviour (+3 of 18, which is why ms14 looks slightly better on the
+qualitative EQ probe). Six common-sense traps against five. \textbf{A 10\% redistribution of SFT data
+does not move capability at this scale.}
+
+We therefore keep the composition claim where the data supports it: it is a claim about
+\emph{pre-training} composition (the audit in Section~\ref{sec:audit} changes whole-corpus 8-gram
+repetition from 21.5\% to 9.2\%), not about SFT mixing. What the SFT line \emph{does} establish is a
+row-count effect: 15k rows scores 98, 30k scores 104, 200k scores 131, 300k scores 124 --- i.e.\ more
+data helps until roughly 200k and then stops. That non-monotonicity is the reason
+Section~\ref{sec:code-format} recommends execution-filtered rows over volume.
