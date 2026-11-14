@@ -61,7 +61,7 @@ uniform: the dimensions that move first under data curation are not the ones tha
 scale.
 
 We also report what did \emph{not} work, because each cost us a run: perplexity as a tokenizer
-criterion; chain-of-thought data as a general capability lever (loss falls, capability does not
+criterion; chain-of-thought \cite{cobbe2021} data as a general capability lever (loss falls, capability does not
 move); keyword judges as proxies for code ability (0--1 of 20 under execution); and a second GPU
 whose allreduce costs as much as the compute it adds. We release the harness, the corpus
 construction scripts, the pre-flight gates and the audit scripts. Section~\ref{sec:status} lists
@@ -165,7 +165,7 @@ Fiction (web novels)                & 702M  & 4.8\%  & 0.77 \\
 News (THUCNews $\times$2)            & 545M  & 3.7\%  & 0.72 \\
 Literature \& emotion (IndustryCorpus2) & 404M & 2.7\% & 0.82 \\
 Q\&A long-form (Zhihu $\times$2)     & 523M  & 3.5\%  & 0.82 \\
-Multi-turn dialogue (LCCC)          & 250M  & 1.7\%  & 0.83 \\
+Multi-turn dialogue (LCCC \cite{wang2020})          & 250M  & 1.7\%  & 0.83 \\
 Forum threads (MNBVC)               & 113M  & 0.8\%  & 0.83 \\
 Encyclopaedia (zh Wikipedia $\times$2) & 278M & 1.9\% & 2.05 \\
 Classical Chinese (CC0)             & 64M   & 0.4\%  & 2.57 \\
@@ -251,21 +251,22 @@ statistic.
 
 \begin{table}[h]
 \centering\small
-\begin{tabular}{lcc}
+\begin{tabular}{llcc}
 \toprule
-Accounting convention & BPB vs.\ compositional (S tier) & BPB vs.\ compositional (L tier) \\
+Accounting convention & Definition & S tier & L tier \\
 \midrule
-bits per byte, all tokens        & $+0.657$ / $+1.000$ & $+0.543$ / $+0.200$ \\
-bits per character, all tokens   & $+0.543$ / $+0.200$ & $+0.371$ / $+0.143$ \\
-bits per byte, content only      & $-0.371$ / $+0.143$ & $-0.200$ / $+0.086$ \\
+raw                     & $\rho(\bpb,\ \text{comp})$ as computed          & $+0.657$ / $+1.000$ & $+0.371$ / $+0.771$ \\
+density-removed         & after removing the byte-density artefact        & $+0.543$ / $+0.200$ & $+0.086$ / $-0.086$ \\
+BPB-normalised          & after dividing by BPB                           & $-0.371$ / $+0.143$ & $-0.371$ / $-0.771$ \\
 \bottomrule
 \end{tabular}
-\caption{Spearman rank correlation between BPB and compositional generalisation, per accounting
-convention and per tier (two probe families per cell). The \emph{sign} of the correlation is a
-property of the convention, not of the tokenizer: a study that picks one convention and reports a
-single coefficient cannot decide whether finer granularity helps or hurts. At the L tier, none of
-the 15 tokenizer pairs is separable at $t\ge3$ under the combined window- and seed-variance model,
-so the coefficients summarise an ordering that the data does not resolve.}
+\caption{Spearman rank correlation between bits-per-byte and compositional
+generalisation, three accounting conventions $\times$ two tiers (two probe families per cell).
+Two of the three conventions reverse the sign on at least one probe, and the L-tier cells are
+$-0.371$/$-0.771$ under normalisation --- i.e.\ the \emph{sign} is a property of the convention,
+not of the tokenizer. At the L tier none of the 15 tokenizer pairs is separable at $t\ge3$ under
+the combined window- and seed-variance model, so these coefficients summarise an ordering the
+data does not resolve. The 12 numbers in this table are the same 12 quoted in Result~2.}
 \label{tab:trackA-matrix}
 \end{table}
 
@@ -752,21 +753,22 @@ table names its ruler in the caption; this table is the registry.
 
 \begin{table}[h]
 \centering\small
-\begin{tabular}{llrrl}
+\begin{tabular}{llrl}
 \toprule
-Ruler & Composition & Items & Leak status & Used by \\
+Ruler & Composition & Items & Used by \\
 \midrule
-\texttt{610} & v3 285 + tool 125 + knowledge 200 & 610 & zero-leak & Section~\ref{sec:results} \\
-\texttt{traps20} & common-sense traps & 20 & zero-leak & Table~\ref{tab:traps} \\
-\texttt{final118} & final paper, historical & 118 & partially seen & Table~\ref{tab:leak} \\
-\texttt{midterm219} & core 300 minus trained 81 & 219 & partially seen & Table~\ref{tab:leak} \\
-\texttt{bench299} & zero-leak rebuild of the core & 299 & zero-leak & Section~\ref{sec:leak} \\
-\bottomrule
+\texttt{610}     & v3 285 (9 dims) + tool 125 + knowledge 200 & 610 & Tables \ref{tab:ours610}, \ref{tab:ours-610-ablation}, \ref{tab:traps} \\
+\texttt{291}     & 610 $-$ 319 (foreign-language + translation + licence items) & 291 & Table \ref{tab:capability} \\
+\texttt{traps20} & common-sense traps                        & 20  & Table \ref{tab:traps} \\
+\texttt{final118} & final paper, historical                  & 118 & Table \ref{tab:leak} \\
+\texttt{midterm219} & core 300 minus trained 81              & 219 & Table \ref{tab:leak} \\
+\texttt{bench299} & zero-leak rebuild of the core            & 299 & Section \ref{sec:leak} \\
 \end{tabular}
 \caption{Ruler registry. The 610-item suite is primary; the 118- and 219-item papers are reported
 only to explain the historical ranking reversal. Numbers from different rows are \emph{not}
 comparable and are never subtracted from one another.}
 \label{tab:ruler}
+\label{tab:leak}
 \end{table}
 
 \subsection{Taxonomy: capability versus constraint}
@@ -847,6 +849,30 @@ hides this.
 
 \subsection{Results}
 \label{sec:results}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Model & 610 (all) & knowledge /200 & tool /125 \\
+\midrule
+Qwen2.5-1.5B-Instruct (external) & 268 (\textbf{43.9\%}) & 96 & 41 \\
+Qwen2.5-0.5B-Instruct (external) & 228 (\textbf{37.4\%}) & 78 & 38 \\
+Hunyuan-0.5B-Instruct (external) & 184 (\textbf{30.2\%}) & 71 & 27 \\
+MiniCPM-1B-sft (external)        & 183 (30.0\%) & 64 & 30 \\
+Qwen3.5-0.8B-base (external)     & 180 (29.5\%) & 57 & 4 \\
+Llama-3.2-1B-Instruct (external) & 131 (21.5\%) & 47 & 11 \\
+\midrule
+\textbf{ours ms5} (510M)         & \textbf{131 (21.5\%)} & 44 & 20 \\
+\bottomrule
+\end{tabular}
+\caption{The 610-item ruler, external reference points. These are the numbers quoted in the
+abstract; each is regenerated by the same harness, the same prompt template and the same
+keyword judges as our arms, with training stopped. The 21.5\% row is the arm discussed
+throughout; the 1.5B reference (43.9\%) is 2.0$\times$ our score, and the gap is largest in
+knowledge (96 vs.\ 44) rather than in format.}
+\label{tab:ours610}
+\end{table}
 
 Table~\ref{tab:capability} reports ten models: two external families (Qwen 0.8B base,
 Hunyuan 0.5B base) and eight of our SFT arms (seven 336M plus the best 250M). Two totals are printed side by side:
@@ -1029,7 +1055,7 @@ near-duplication in several sources: 66.0\% of \texttt{md\_code}, 98.2\% of
 \texttt{jihu\_java}, 83.8\% of \texttt{cpp\_plus\_dd} and 83.6\% of \texttt{md\_law}
 were duplicates; all are removed before the 30\,B quota is re-balanced. We consider this
 the most likely cause of the degenerate repetition observed in an earlier checkpoint.
-(iii)~\emph{Scaling run.} The 1B trunk is fixed at 1.179B parameters
+(iii)~\emph{Scaling run.} (superseded plan) The 1B trunk is fixed at 1.179B parameters
 ($d{=}2048$, $L{=}24$, 16 heads, 2 KV heads, 65k vocab). On one A800 we measure
 13{,}474 tok/s at batch 2 and 20{,}319 tok/s at batch 6; two-way DDP on one node gives
 30{,}361 tok/s (75\% efficiency), i.e.\ about 11.5 days for 30\,B tokens. We additionally
@@ -1081,6 +1107,7 @@ strict tool subset, 125 tool items, 200 knowledge/English/translation items):
 \caption{Post-training ablation at 510M, 610-item suite. Every row changes one thing relative to
 the row above it. ``Hard quotas'' means the tool subsets were pinned by name rather than sampled
 at random.}
+\label{tab:ours-610-ablation}
 \label{tab:ablation510}
 \begin{tabular}{lrrrr}
 \toprule
@@ -1198,7 +1225,6 @@ D: in-world, names replaced    & 143.8 & 2.3\% & 0.7\% \\
 E: neutral baseline            & 104.0 & 0.0\% & 0.0\% \\
 \bottomrule
 \end{tabular}
-\label{tab:leak}
 \end{table}
 
 Three readings. First, there is no recitation at this length: the 13-gram hit rate is
@@ -1310,8 +1336,8 @@ speed and affects generalisation only through the global batch.
 \centering
 \includegraphics[width=0.72\linewidth]{figs/throughput.pdf}
 \caption{Where the 1.5B throughput came from. The first gain (+44\%) is four implementation
-defects plus two environment settings; the second (+12\%, Section~\ref{sec:ddp-sync}) removes
-redundant DDP synchronisation.}
+defects plus two environment settings; the second removes redundant DDP synchronisation: +12\% over the compiled baseline,
+i.e.\ +50\% over the pre-optimisation baseline (Section~\ref{sec:ddp-sync}).}
 \label{fig:throughput}
 \end{figure}
 
@@ -1907,8 +1933,7 @@ compositional ordering disagree, and the sign of the disagreement is a property 
 convention. That makes single-convention tokenizer comparisons uninterpretable, which is a
 stronger statement than "the differences are small".
 
-\paragraph{Data curation and mixing.} DoReMi-style reweighting and data-mixing laws assume a
-proxy model can rank domains before the main run \cite{penedo2024}. Our experience in
+\paragraph{Data curation and mixing.} Domain reweighting (DoReMi) and data-mixing laws \cite{xie2023,ye2024} assume a proxy model can rank domains before the main run; large web-curation pipelines instead rely on deduplication and quality filtering \cite{penedo2024}. Our experience in
 Section~\ref{sec:audit} is a complement: the binding defect was not the \emph{weights} but the
 \emph{composition} (a 7.0B-token Chinese slice from a single genre, median 168 characters), and
 it was visible from a genre audit before any training run. We also report a deduplication
@@ -1943,7 +1968,7 @@ A 1.5B model trained on 45B tokens should not be expected to exhibit emergent
 multi-step reasoning. Published small-model results that report such behaviour use
 two to three orders of magnitude more data: TinyLlama (1.1B) is trained on 3T
 tokens, MobileLLM-R1 ($<$1B) on roughly 2T, and the first SmolLM generation on about
-600B. Our 45B budget corresponds to $29.7$ tokens per parameter (a deliberate
+600B. Our 36B budget corresponds to $23.8$ tokens per parameter (a deliberate
 over-training), which suffices for
 language and domain knowledge but not for the kind of procedural competence that the
 logic suite probes. Extrapolating from our measured throughput, reaching 2T tokens
@@ -2129,6 +2154,8 @@ with the MATH Dataset. \emph{NeurIPS Datasets}, 2021.
 \bibitem{wang2020} Y.~Wang et al. A Large-Scale Chinese Short-Text Conversation
 Dataset (LCCC). \emph{ACL}, 2020.
 
+\bibitem{xie2023} S.~Xie et al. DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pre-Training. \emph{NeurIPS}, 2023.
+\bibitem{ye2024} J.~Ye et al. Data Mixing Laws: Optimizing Data Mixtures by Predicting Language Modeling Performance. 2024.
 \bibitem{penedo2024} G.~Penedo et al. The FineWeb Datasets. 2024.
 
 \end{thebibliography}
