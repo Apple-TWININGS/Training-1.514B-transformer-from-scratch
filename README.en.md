@@ -22,8 +22,8 @@ pipeline and evaluation suite are all in this repository and were all written fo
 | | |
 |---|---|
 | **Parameters** | **1,513,627,776** (1.51B, embedding-tied) |
-| **Main run (v1.0)** | **31B tokens** = **20.48×** params · 1,261,393 steps |
-| **Follow-up (v2.0)** | **+15B from the 93% checkpoint → 46B total (30.4×)** |
+| **Main run** | **36B tokens** = **23.8×** params · **183,105 steps** (196,608 tok/step) |
+| **Continuation plan** | **+10B–20B from the 93% snapshot (step 170,000) → 46B–56B total** |
 | **Context** | 4K shipping · **32K ladder planned** · YaRN to 64K at inference |
 | **Next model** | **3B**, 32K-native — architecture TBD |
 | **Hardware** | 2× A800-80GB · 68.0 GB/card · GQA + SwiGLU + RMSNorm + RoPE |
