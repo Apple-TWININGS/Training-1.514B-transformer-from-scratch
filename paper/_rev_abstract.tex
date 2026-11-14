@@ -1,0 +1,33 @@
+\noindent
+We train every component from scratch --- tokenizer, data pipeline, decoder-only
+Transformer, training loop, evaluation harness --- and use it to settle two questions that are
+usually answered by citation rather than measurement.
+
+\textbf{(i) Tokenizer selection cannot be settled by perplexity-family metrics.} Under an
+equal-token protocol with eight tokenizers (byte, character, BPE at 4k/8k/16k/32k, a
+sub-character variant and an entropy-based variant), the ordering induced by bits-per-byte does
+\emph{not} agree with the ordering induced by compositional generalisation, and the sign of the
+disagreement depends on the accounting convention (Table~\ref{tab:trackA-matrix}). At the larger
+tier \emph{none} of the 15 tokenizer pairs is separable at $t \ge 3$ once window- and seed-variance
+are combined. A tokenizer chosen by BPB is therefore not reliably the tokenizer that generalises.
+
+\textbf{(ii) At 500M, corpus composition --- not architecture --- is the binding constraint.} On a
+14.77B-token corpus assembled from 26 public sources, a modern stack (Muon + RoPE + SwiGLU + GQA)
+beats a legacy stack by $0.246/0.193/0.204$~nat, but that difference is the same order as the
+validation noise floor ($\pm0.2$~nat) at a single seed, so we report it as a trend rather than an
+effect. What we \emph{can} measure is composition: a genre audit shows the raw 7.0B-token Chinese
+slice is effectively a \emph{single} genre (58\% encyclopedia/news, 4.0\% fiction, 0.2\% forum
+dialogue, median document 168 characters), and the capability gap that follows is large and
+reproducible. On our 610-item ruler (Table~\ref{tab:ruler}) the best 510M arm reaches
+\textbf{21.5\%} (131/610) against \textbf{37.4\%} for an external 0.5B instruct model
+(\textbf{30.2\%} for a second one) and \textbf{43.9\%} for an external 1.5B model. The gap is not
+uniform: the dimensions that move first under data curation are not the ones that move most under
+scale.
+
+We also report what did \emph{not} work, because each cost us a run: perplexity as a tokenizer
+criterion; chain-of-thought data as a general capability lever (loss falls, capability does not
+move); keyword judges as proxies for code ability (0--1 of 20 under execution); and a second GPU
+whose allreduce costs as much as the compute it adds. We release the harness, the corpus
+construction scripts, the pre-flight gates and the audit scripts. Section~\ref{sec:status} lists
+what is frozen, what is still running, and which numbers are \emph{not} reproducible from the
+repository.
