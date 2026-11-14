@@ -1,0 +1,30 @@
+[2026-11-14 15:09:17] GPU 空闲检查：0 MiB
+[2026-11-14 15:11:47] 训练前 150 秒：
+[15:09:26] 装权重：缺失 0 · 多余 0
+[15:09:26] 模型 509,678,080 参数 · arch=legacy d=1280 L=26
+[15:11:05] 可用样本 199,772 / 200,000
+[2026-11-14 15:49:47] 训练完成
+[2026-11-14 15:49:47] 评 easy-v2（ms9）
+[ms9] TwoSum              ❌ 
+[ms9] PalindromeNumber    ❌ 
+[ms9] RomanToInt          ❌ 
+[ms9] LongestCommonPrefix ❌ 
+[ms9] ValidParentheses    ❌ 
+[ms9] PlusOne             ❌ 
+[ms9] SqrtX               ❌ 
+[ms9] ClimbStairs         ❌ 
+[ms9] MaxProfit           ❌ 
+[ms9] SingleNumber        ❌ 
+[ms9] MajorityElement     ❌ 
+[ms9] MoveZeroes          ❌ 
+[ms9] ReverseString       ✅ asis
+[ms9] FizzBuzz            ❌ 
+[ms9] MaxSubArray         ❌ 
+[ms9] ContainsDuplicate   ❌ 
+[ms9] ExcelColumn         ❌ 
+[ms9] PowerOfTwo          ❌ 
+[ms9] MergeTwoList        ❌ 
+[ms9] RemoveDuplicates    ❌ 
+
+=== ms9 easy-v2：1/20 通过（三约定取最优）===
+[2026-11-14 15:50:03] 完成

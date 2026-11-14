@@ -143,13 +143,13 @@ OPS = [
      ["aB", "AbC"]),
 ]
 
-#: 每个算子派生的 5 个同族变体（换名字/换描述，模拟真实题库的多样性）
+#: 每个算子派生的 5 个同族变体：(后缀, 描述模板)
 VARIANTS = [
-    ("{n}", "{d}。"),
-    ("{n}_v2", "请实现函数 {n}_v2：{d}。"),
-    ("do_{n}", "写一个函数 do_{n}，要求{d}。"),
-    ("{n}_py", "用 Python 实现 {n}_py，{d}。"),
-    ("{n}_x", "实现 {n}_x：{d}。返回值直接给出结果即可。"),
+    ("", "{d}。"),
+    ("_v2", "请实现 {n}：{d}。"),
+    ("_do", "写一个函数 {n}，要求{d}。"),
+    ("_py", "用 Python 实现 {n}，{d}。"),
+    ("_x", "实现 {n}：{d}。直接返回结果即可。"),
 ]
 
 HEAD = "用 Python 完成下面的题目。只输出代码，不要解释。\n题目：{q}\n签名：{sig}\n答：\n```python\n"
@@ -168,27 +168,32 @@ def run(code: str, fname: str, args):
 def main():
     rows, tasks, dropped = [], 0, 0
     for op, params, body, desc, inputs in OPS:
-        for vi, (tpl, dsc) in enumerate(VARIANTS):
-            name = tpl.format(n=op, d=desc) if "{d}" not in tpl else tpl.format(n=op, d=desc)
-            name = name.split("，")[0].split("。")[0].strip()
+        for suffix, dsc in VARIANTS:
+            name = op + suffix
             if not name.isidentifier():
                 continue
             sig = f"def {name}({', '.join(params)}):"
             code = f"{sig}\n    {body}"
-            #: 用 canonical 实现算期望值（真值）
+            #: 期望值 = 运行 canonical 实现（真值由实现定义，不会错）
             try:
-                exp = [run(code, name, tuple(a) if isinstance(a, (list, tuple)) else (a,))
-                       if not isinstance(a, tuple) else run(code, name, a)
-                       for a in inputs]
+                exp = []
+                for a in inputs:
+                    args = a if isinstance(a, tuple) else (a,)
+                    exp.append(run(code, name, args))
             except Exception:
                 dropped += 1
                 continue
             tasks += 1
             w = 3 if op in EASY else 1
-            for ph in (dsc.format(n=name, d=desc), f"编写 Python 函数 {name}，{desc}。",
-                       f"请实现 {name}：{desc}。", f"用 Python 写 {name}，{desc}。",
-                       f"实现下面这个函数（Python）：{desc}。函数名：{name}",
-                       f"{desc}（函数名 {name}）"):
+            paraphrases = [
+                dsc.format(n=name, d=desc),
+                f"编写 Python 函数 {name}，{desc}。",
+                f"请实现 {name}：{desc}。",
+                f"用 Python 写 {name}，{desc}。",
+                f"实现下面这个函数（Python）：{desc}。函数名：{name}",
+                f"{desc}（函数名 {name}）",
+            ]
+            for ph in paraphrases:
                 prompt = HEAD.format(q=ph, sig=sig)
                 for _ in range(w):
                     rows.append({"prompt": prompt, "answer": code, "tag": "code_bank300"})
