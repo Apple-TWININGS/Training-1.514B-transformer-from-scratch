@@ -1611,14 +1611,13 @@ button:disabled{opacity:.5;cursor:default}
 <h1>跟陈深说话</h1>
 <div class="sub">250M / 336M / 500M 三代臂 · char 与 BPE 混着 · 从零训的中文模型 · 本机 CPU · 权重在仓库外</div>
 <div class="sub" style="margin:-10px 0 14px">
-  <a href="/board" style="color:#7ee2b0;text-decoration:none;border-bottom:1px dotted #7ee2b0">
-  💬 进聊天版 →（带上下文、逐字流式、游戏皮肤）</a></div>
-<div class="sub" style="margin:-10px 0 14px">
-  <a href="/bench" style="color:#7ee2b0;text-decoration:none;border-bottom:1px dotted #7ee2b0">
-  📏 小模型评测台 →（__N_ITEMS__ 题 · 逐题一键跑 · 当场判分）｜🏆 <a href="/board" style="color:#7ee2b0;text-decoration:none;border-bottom:1px dotted #7ee2b0">排行榜</a></a></div>
-<div class="sub" style="margin:-10px 0 14px">
-  <a href="/quotes" style="color:#ffd98a;text-decoration:none;border-bottom:1px dotted #ffd98a">
-  📜 模型金句 →（这些模型真说出过的话；数字证明好不好，原话证明存在过）</a></div>
+  🏆 <a href="/board" style="color:#7ee2b0;text-decoration:none;border-bottom:1px dotted #7ee2b0">
+  小模型排行榜（610 题 · 16 个模型 · 2026-11-14 版）→</a>
+  <span style="color:#8b95a3;margin-left:14px">🖼
+  <label for="wpick" style="cursor:pointer;border-bottom:1px dotted #8b95a3">换壁纸</label>
+  <input id="wpick" type="file" accept="image/*" style="display:none">
+  <span id="wclear" style="cursor:pointer;margin-left:8px;border-bottom:1px dotted #8b95a3">清除</span>
+  </span></div>
 
 <div class="card">
 %QUICK%
@@ -1866,7 +1865,30 @@ async function askK(){
 go5.onclick=askK;
 document.getElementById('p').addEventListener('keydown',function(e){
   if((e.ctrlKey||e.metaKey)&&e.key==='Enter')ask();});
-</script></body></html>"""
+</script><script>
+(function(){
+  var KEY='cs_wallpaper_v1';
+  function apply(v){
+    document.body.style.backgroundImage = v? ('linear-gradient(rgba(8,10,14,.55),rgba(8,10,14,.55)),url('+v+')') : '';
+    document.body.style.backgroundSize = v? 'cover':'';
+    document.body.style.backgroundAttachment = v? 'fixed':'';
+    document.body.style.backgroundPosition = v? 'center':'';
+  }
+  var saved = localStorage.getItem(KEY);
+  if(saved) apply(saved);
+  var inp=document.getElementById('wpick');
+  if(inp) inp.addEventListener('change', function(){
+    var f=this.files&&this.files[0]; if(!f) return;
+    if(f.size>6*1024*1024){ alert('图片太大（>6MB），先压一下'); return; }
+    var r=new FileReader();
+    r.onload=function(e){ try{ localStorage.setItem(KEY,e.target.result); apply(e.target.result);}catch(err){ alert('存不下（图片太大），换个小的'); } };
+    r.readAsDataURL(f);
+  });
+  var cl=document.getElementById('wclear');
+  if(cl) cl.addEventListener('click', function(){ localStorage.removeItem(KEY); apply(''); });
+})();
+</script>
+</body></html>"""
 
 
 #: ── 聊天版页面 ──────────────────────────────────────────────────────────────
@@ -3859,6 +3881,54 @@ def main() -> int:
     srv.serve_forever()
     return 0
 
+
+
+#: ── 2026-11-14：E 盘上有什么臂就挂什么（否则页面上「一个臂按钮都没有」）──
+_E_DIRS = [
+    pathlib.Path(r"E:\checkpoints\armB"),
+    pathlib.Path(r"E:\checkpoints\m500l"),
+    pathlib.Path(r"E:\checkpoints\S16_arms"),
+]
+_ARM_NOTE = {
+    "armB_S16_B200k_ms": "610: 127 · 情商 0/18",
+    "armB_S16_B200k_ms2": "eq 2,552 · 0/18",
+    "armB_S16_B200k_ms3": "+第二人称 · 5/18",
+    "armB_S16_B200k_ms4": "+规范动作 · 6/18",
+    "armB_S16_B200k_ms5": "★定稿 610: 131 · 情商 9/18",
+    "armB_S16_B200k_ms6": "抢救包 610: 126",
+    "armB_S16_B200k_ms7": "+quote_instruct 610: 113",
+    "armB_S16_B200k_ms8": "代码教材 30 题（教材内 4/6）",
+    "armB_S16_B200k_ms9": "代码题库 300 题（Easy 1/20）",
+    "armB_pro": "专业版 610: 83",
+    "armB_gen": "通用版 610: 86",
+    "armB_S12_B500pro": "S12 基座 610: 83",
+    "M500L_S16": "500M 空基座 610: 61",
+    "M500L_S11": "610: 71",
+    "M500L_S12": "610: 70",
+    "M500L_REPAIR": "610: 70",
+}
+_fixed_paths = []
+for _d in _E_DIRS:
+    if not _d.is_dir():
+        continue
+    for _p in sorted(_d.glob("*.pt")):
+        _k = _p.stem
+        _note = _ARM_NOTE.get(_k, "")
+        _label = ("%s · %s" % (_k, _note)) if _note else _k
+        if _k in MODELS:
+            #: 2026-11-15：旧键指向 repo/checkpoints 下已不存在的路径 → 用 E 盘覆盖
+            _old = MODELS[_k][1] if isinstance(MODELS[_k], (tuple, list)) else None
+            try:
+                _ok = _old is not None and pathlib.Path(_old).is_file()
+            except Exception:
+                _ok = False
+            if not _ok:
+                MODELS[_k] = (_label if not _note else _label, _p)
+                _fixed_paths.append(_k)
+            continue
+        MODELS[_k] = (_label, _p)
+if _fixed_paths:
+    print("臂路径已改指 E 盘：", len(_fixed_paths), "个 ·", _fixed_paths[:8])
 
 if __name__ == "__main__":
     raise SystemExit(main())

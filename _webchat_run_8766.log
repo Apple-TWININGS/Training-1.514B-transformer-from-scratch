@@ -4,9 +4,32 @@ CPU 逻辑核 16 个，torch 只用 12 个（想改：设环境变量 WEBCHAT_TH
 ⚠️ 预热失败（网页仍会起，首次提问时再报错）：找不到权重：C:\my_projects\_eos_evidence\sft-eos\sft-cont-eos.pt
   （也找过这些归档根目录：['C:\\my_projects\\checkpoints\\m500l', 'C:\\my_projects\\checkpoints\\n336', 'C:\\my_projects\\checkpoints\\S16_arms', 'C:\\my_projects\\checkpoints\\xl336', 'C:\\my_projects\\checkpoints\\lesson', 'C:\\my_projects\\checkpoints', 'C:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\m500l', 'C:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\n336', 'C:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\S16_arms', 'C:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints', 'D:\\checkpoints\\250M', 'D:\\checkpoints\\336-XL', 'D:\\checkpoints', 'D:\\corpus_local\\小模型语料\\_local_models', 'D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\_sft250m', 'D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\_sft250m\\lesson', 'D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\_sft250m\\n336', 'D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\m500l', 'D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\n336', 'D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\m500', 'D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints', 'E:\\模型权重备份\\_sft250m', 'E:\\模型权重备份\\_sft250m\\lesson', 'E:\\模型权重备份\\XL', 'E:\\模型权重备份', 'E:\\backup\\D-cleanup-2026-10-20\\_sft250m', 'E:\\backup\\D-cleanup-2026-10-20\\_sft250m\\extra', 'E:\\backup\\D-cleanup-2026-10-20\\_sft250m\\extra2', 'E:\\backup\\D-cleanup-2026-10-20\\_sft250m\\extra3', 'E:\\backup\\D-cleanup-2026-10-20\\_sft250m\\lesson', 'E:\\模型权重备份\\checkpoints-moved\\m500l', 'E:\\模型权重备份\\checkpoints-moved\\n336', 'E:\\模型权重备份\\checkpoints-moved\\m500', 'E:\\模型权重备份\\from-box-20261022']，都没有。）
   这一臂的权重还没到本机：排队里的臂要等训练完再拉；正常路径是页面上的按钮在权重到位之前保持**禁用**。
-
-  →  http://127.0.0.1:8766/
-
 ⚠️ 预热 r22L 失败：找不到权重：D:\my_projects\Training-a-transformer-from-scratch\checkpoints\_sft250m\sft250m-r22L.pt
   （也找过这些归档根目录：['C:\\my_projects\\checkpoints\\m500l', 'C:\\my_projects\\checkpoints\\n336', 'C:\\my_projects\\checkpoints\\S16_arms', 'C:\\my_projects\\checkpoints\\xl336', 'C:\\my_projects\\checkpoints\\lesson', 'C:\\my_projects\\checkpoints', 'C:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\m500l', 'C:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\n336', 'C:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\S16_arms', 'C:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints', 'D:\\checkpoints\\250M', 'D:\\checkpoints\\336-XL', 'D:\\checkpoints', 'D:\\corpus_local\\小模型语料\\_local_models', 'D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\_sft250m', 'D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\_sft250m\\lesson', 'D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\_sft250m\\n336', 'D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\m500l', 'D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\n336', 'D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\m500', 'D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints', 'E:\\模型权重备份\\_sft250m', 'E:\\模型权重备份\\_sft250m\\lesson', 'E:\\模型权重备份\\XL', 'E:\\模型权重备份', 'E:\\backup\\D-cleanup-2026-10-20\\_sft250m', 'E:\\backup\\D-cleanup-2026-10-20\\_sft250m\\extra', 'E:\\backup\\D-cleanup-2026-10-20\\_sft250m\\extra2', 'E:\\backup\\D-cleanup-2026-10-20\\_sft250m\\extra3', 'E:\\backup\\D-cleanup-2026-10-20\\_sft250m\\lesson', 'E:\\模型权重备份\\checkpoints-moved\\m500l', 'E:\\模型权重备份\\checkpoints-moved\\n336', 'E:\\模型权重备份\\checkpoints-moved\\m500', 'E:\\模型权重备份\\from-box-20261022']，都没有。）
   这一臂的权重还没到本机：排队里的臂要等训练完再拉；正常路径是页面上的按钮在权重到位之前保持**禁用**。
+
+  →  http://127.0.0.1:8766/
+
+[cache] 卸下 armB_gen（保留 3 份）
+[cache] 卸下 armB_S12_B500pro（保留 3 份）
+[cache] 卸下 armB_S16_B200k_ms（保留 3 份）
+[cache] 卸下 armB_S16_B200k_ms2（保留 3 份）
+[cache] 卸下 armB_S16_B200k_ms3（保留 3 份）
+[cache] 卸下 s16_arm8（保留 3 份）
+[cache] 卸下 armB_S16_B200k_ms7（保留 3 份）
+[cache] 卸下 s16_arm11（保留 3 份）
+[cache] 卸下 armB_pro（保留 3 份）
+[cache] 卸下 armB_S12_B500pro（保留 3 份）
+[cache] 卸下 s16_arm8（保留 3 份）
+[cache] 卸下 armB_S16_B200k_ms7（保留 3 份）
+[cache] 卸下 armB_S16_B200k_ms3（保留 3 份）
+[cache] 卸下 armB_S12_B500pro（保留 3 份）
+[cache] 卸下 armB_S16_B200k_ms5（保留 3 份）
+[cache] 卸下 s16_arm8（保留 3 份）
+[cache] 卸下 armB_S16_B200k_ms6（保留 3 份）
+[cache] 卸下 armB_S16_B200k_ms7（保留 3 份）
+[cache] 卸下 M500L_S17（保留 3 份）
+[cache] 卸下 s16_arm6（保留 3 份）
+[cache] 卸下 armB_S12_B500pro（保留 3 份）
+[cache] 卸下 armB_S16_B200k_ms（保留 3 份）
+[cache] 卸下 armB_S16_B200k_ms3（保留 3 份）
