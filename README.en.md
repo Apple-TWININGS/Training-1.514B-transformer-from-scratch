@@ -4,13 +4,15 @@ A from-scratch Chinese / English / Indonesian language model — **no pretrained
 fine-tuning of somebody else's checkpoint**. Tokenizer, model code, training framework, data
 pipeline and evaluation suite are all in this repository and were all written for this project.
 
-**Status (2026-11-15 07:20):** main run in progress — step **540,600 / 1,261,393 (42.9%)**,
+**Status (2026-11-15 07:20):** main run in progress — budget **36.0B tokens**, step
+**80,600 / 183,105 (44.0%)** under the `accum 8` accounting (196,608 tokens per step),
 **20.1k tok/s** steady, **13.29B tokens** seen, zero alerts since launch. Validation loss
-(819,200-token protocol, 3-seed median) is **3.20**, the best reading so far.
+(819,200-token protocol, 3-seed median) is **3.13** at the 620k checkpoint.
 
 > **Canonical configuration (locked 2026-11-05)**: the main experiment is **1,513,627,776**
-> parameters (`d2304 / L28 / h16 / kv4 / hidden5120 / max_seq 4096`), trained on **31B tokens**
-> for the v1.0 delivery, plus a self-funded **15B** continuation (**46B total**).
+> parameters (`d2304 / L28 / h16 / kv4 / hidden5120 / max_seq 4096`), trained on **36B tokens**
+> (183,105 steps of 196,608), plus a **+10B–20B** continuation planned from the 93% snapshot
+> (**46B–56B total**). The earlier 31B and 45B figures are superseded plans.
 > The 1.2207B / 1.171B / 1.03B figures in older documents are **obsolete**; the single source of
 > truth is the `model:` section of `config-1_5b.yaml`, which the trainer reads at startup.
 > Numbers without a source — or numbers that disagree between two documents — are not written here.
@@ -23,13 +25,13 @@ pipeline and evaluation suite are all in this repository and were all written fo
 |---|---|
 | **Parameters** | **1,513,627,776** (1.51B, embedding-tied) |
 | **Main run** | **36B tokens** = **23.8×** params · **183,105 steps** (196,608 tok/step) |
-| **Continuation plan** | **+10B–20B from the 93% snapshot (step 170,000) → 46B–56B total** |
+| **Continuation plan** | **+10B–20B from the 93% snapshot (step 170,287 of 183,105) → 46B–56B total**; note that 1.17M is the step index of the superseded 31B plan |
 | **Context** | 4K shipping · **32K ladder planned** · YaRN to 64K at inference |
 | **Next model** | **3B**, 32K-native — architecture TBD |
 | **Hardware** | 2× A800-80GB · 68.0 GB/card · GQA + SwiGLU + RMSNorm + RoPE |
 | **Framework** | self-built (`ops/`): sampler, gate, archiver, monitor, eval |
 | **Multimodal** | **v2.1-VL** adapter (frozen SigLIP + projector + LoRA) — specified, ~¥61 to train |
-| **Cross-model eval** | **13 models · 299 items · best self-built arm 16.7%** (§6.1) |
+| **Cross-model eval** | **16 models · 610 items · best self-built arm 131/610 = 21.5%** (§6.4) |
 
 ---
 
@@ -37,8 +39,8 @@ pipeline and evaluation suite are all in this repository and were all written fo
 
 | Version | Tokens | Data ratio | What it is | State |
 |---|---:|---:|---|---|
-| **v1.0** | 31B | 20.48× | Delivery model: weights + scoring report | **in training (36.0%)** |
-| **v2.0** | 31B + 15B = **46B** | 30.4× | Full version, continued from the 93% checkpoint | planned |
+| **v1.0** | 36B (was 31B) | 23.8× | Delivery model: weights + scoring report | **in training (44.0%)** |
+| **v2.0** | 36B + 10–20B = **46B–56B** | 30.4–37.0× | Full version, continued from the 93% snapshot | planned |
 | **32K** | 31B budget | 20.48× | Graduated context 4K → 8K → 16K → 32K | config ready |
 | **3B** | — | — | Next generation, 32K-native | design |
 
@@ -103,7 +105,7 @@ Modern stack: pre-RMSNorm, RoPE, GQA (4 KV heads), QK-normalisation, tied embedd
 
 | | |
 |---|---|
-| Steps | 1,261,393 (24,576 tok/step = 3 micro × 4096 × 2 cards) |
+| Steps | **183,105** (196,608 tok/step = micro 3 × seq 4096 × accum 8 × 2 cards). The superseded 31B plan used 1,261,393 steps of 24,576 |
 | LR | 3e-4 constant, WSD decay at 75% / 93% |
 | Throughput | **20,160 tok/s** sustained (68.0 GB/card) |
 | Checkpoints | every 500 steps, atomic write (`latest.pt` + `.tmp` rename) |
