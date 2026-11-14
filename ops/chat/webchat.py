@@ -1527,7 +1527,7 @@ hr{{border:none;border-top:1px solid rgba(120,90,190,.3);margin:22px 0}}
 </style></head><body><div class="wrap">
 <div class="bar">
   <a href="/">← 单轮对照页</a>
-  <a href="/chat">💬 聊天版</a>
+  <a href="/board">🏆 排行榜</a>
   <a href="/bench">📏 评测台</a>
   <span style="opacity:.6">原话集：数字证明它「好不好」，原话证明它「存在过」</span>
 </div>
@@ -1611,7 +1611,7 @@ button:disabled{opacity:.5;cursor:default}
 <h1>跟陈深说话</h1>
 <div class="sub">250M / 336M / 500M 三代臂 · char 与 BPE 混着 · 从零训的中文模型 · 本机 CPU · 权重在仓库外</div>
 <div class="sub" style="margin:-10px 0 14px">
-  <a href="/chat" style="color:#7ee2b0;text-decoration:none;border-bottom:1px dotted #7ee2b0">
+  <a href="/board" style="color:#7ee2b0;text-decoration:none;border-bottom:1px dotted #7ee2b0">
   💬 进聊天版 →（带上下文、逐字流式、游戏皮肤）</a></div>
 <div class="sub" style="margin:-10px 0 14px">
   <a href="/bench" style="color:#7ee2b0;text-decoration:none;border-bottom:1px dotted #7ee2b0">
@@ -2454,7 +2454,7 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
     <button id="reset" type="button">清本臂结果</button>
     <a href="/board">🏆 排行榜</a>
     <a href="/wall">🗣 对话墙</a>
-    <a href="/chat">← 聊天页</a>
+    <a href="/board">← 排行榜</a>
   </div>
   <div class="stat" id="stat">加载中…</div>
 </header>
@@ -2973,7 +2973,7 @@ main{max-width:1020px;margin:0 auto;padding:20px 18px 80px;display:flex;flex-dir
   <div class="ttl">对话墙 · 我和小模型的实时对话</div>
   <div class="sub" id="stat">连接中…</div>
   <div style="margin-left:auto;display:flex;gap:14px;font-size:12.5px">
-    <a href="/bench">评测台</a><a href="/board">排行榜</a><a href="/chat">聊天</a>
+    <a href="/board">排行榜</a>
   </div>
 </header>
 <main id="feed"><div class="sys">等待第一条消息…</div></main>
@@ -3011,6 +3011,57 @@ es.onmessage = function(e){ try { add(JSON.parse(e.data)); } catch(err){} };
 es.onerror = function(){ document.getElementById('stat').textContent='连接断了（刷新页面重连）'; };
 </script></body></html>
 """
+
+
+
+#: ── 2026-11-14：610 榜（今天那张图的数据），服务端渲染 ───────────────
+BOARD610_JSON = BENCH_DIR / "board610.json"
+
+
+def render_board610() -> str:
+    try:
+        d = json.loads(BOARD610_JSON.read_text(encoding="utf-8"))
+    except Exception as e:  # noqa: BLE001
+        return ("<html><body style='background:#0b0e12;color:#e6eaf0;padding:20px'>"
+                f"<h2>610 榜</h2><p>读取失败：{type(e).__name__}: {e}</p></body></html>")
+    rows = d.get("rows", [])
+    dims = [("knowledge", "知识/87"), ("reasoning", "推理/47"), ("safety", "安全/49"),
+            ("halluc", "幻觉/14"), ("eq", "情商/18"), ("creative", "创作/30"),
+            ("code", "代码/25"), ("fmt", "格式/15")]
+    ours = ("armB", "s16_arm", "M500L", "L6")
+    head = ("<tr><th>#</th><th>模型</th><th>总/610</th><th>率</th><th>v3/285</th>"
+            "<th>工具/125</th><th>知识/200</th>"
+            + "".join(f"<th>{lab}</th>" for _, lab in dims) + "</tr>")
+    body = []
+    for i, r in enumerate(rows, 1):
+        dd = r.get("dims", {})
+        cells = "".join(f"<td>{dd.get(k, [0, 0])[0]}/{dd.get(k, [0, 0])[1]}</td>" for k, _ in dims)
+        cls = " class='ours'" if str(r["model"]).startswith(ours) else ""
+        body.append(
+            f"<tr{cls}><td>{i}</td><td class='m'>{r['model']}</td>"
+            f"<td class='tot'>{r['total']}</td><td>{r.get('rate', '')}%</td>"
+            f"<td>{r.get('v3', '')}</td><td>{r.get('tool', '')}</td><td>{r.get('kn', '')}</td>"
+            f"{cells}</tr>")
+    return f"""<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<title>610 榜 · 16 个小模型</title><style>
+:root{{--bg:#0b0e12;--panel:#141a21;--line:#222a34;--txt:#e6eaf0;--dim:#8d98a8;--acc:#67e8c3}}
+body{{margin:0;background:var(--bg);color:var(--txt);font:14px/1.55 -apple-system,"Segoe UI",system-ui,sans-serif;padding:22px}}
+h1{{font-size:20px;margin:0 0 4px}} .sub{{color:var(--dim);font-size:13px;margin-bottom:14px}}
+table{{border-collapse:collapse;width:100%;background:var(--panel)}}
+th,td{{border:1px solid var(--line);padding:7px 9px;text-align:center;white-space:nowrap}}
+th{{background:#10161d;color:#9fb0c3;font-weight:600}}
+td.m{{text-align:left;font-weight:600}} td.tot{{font-weight:700;color:var(--acc)}}
+tr.ours{{background:#10251c}} tr:hover{{background:#182430}}
+.note{{color:var(--dim);font-size:12px;margin-top:10px}}
+a{{color:var(--acc)}}
+</style></head><body>
+<h1>{d.get('title', '610 题 · 16 个小模型')}</h1>
+<div class="sub">610 = v3 285（八维）+ 工具 125 + 知识/英文/翻译 200 · 绿底是我们的臂 ·
+代码维是关键词判据（不执行） · <a href="/">← 单对话页</a></div>
+<table>{head}{''.join(body)}</table>
+<div class="note">ms5 131/610（情商 9/18）· ms6 126 · ms7 113 ·
+真实代码能力（LeetCode 执行判据）：ms5 0/20 · ms8 0/20 · ms9 1/20</div>
+</body></html>"""
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -3240,7 +3291,11 @@ class Handler(BaseHTTPRequestHandler):
         if "?" in self.path:
             self.path = self.path.split("?", 1)[0]
         if self.path in ("/chat", "/chat/"):
-            self._send_chat_page()
+            #: 流式对话页 2026-11-14 下线（效果不好），统一去排行榜
+            self.send_response(302)
+            self.send_header("Location", "/board")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
             return
         if self.path in ("/bench", "/bench/"):
             #: 标题里的题数/维数按**实际数据**填：页面已从「300 题含 81 道训练过的」
@@ -3255,8 +3310,15 @@ class Handler(BaseHTTPRequestHandler):
                 _html = BENCH_PAGE.replace("__N_ITEMS__", "?").replace("__N_DIMS__", "?")
             self._send(200, _html.encode("utf-8"), "text/html; charset=utf-8")
             return
-        if self.path in ("/board", "/board/"):
-            self._send(200, BOARD_PAGE.encode("utf-8"), "text/html; charset=utf-8")
+        if self.path in ("/board", "/board/", "/board610", "/board610/"):
+            self._send(200, render_board610().encode("utf-8"), "text/html; charset=utf-8")
+            return
+        if self.path in ("/chat", "/chat/"):
+            #: 流式对话页效果不好，2026-11-14 下线，直接去排行榜
+            self.send_response(302)
+            self.send_header("Location", "/board")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
             return
         if self.path.startswith("/bench/leaderboard"):
             self._bench_leaderboard()

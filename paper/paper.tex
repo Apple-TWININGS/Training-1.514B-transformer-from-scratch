@@ -1598,6 +1598,18 @@ loss on \texttt{math} ($-0.90$) and \texttt{wiki} ($-0.58$) fell in the same win
 lesson is procedural rather than architectural: \emph{decay the learning rate on a token
 schedule, not on a percentage of steps, and lower it whenever the corpus composition changes}.
 
+
+
+A second, smaller regression appeared at 46\% of the 31B-token budget. Between
+530k and 590k steps the three-seed median validation loss rose monotonically
+from 3.199 to 3.616 (all three seeds moving up by 0.20--0.23, i.e.\ far outside
+the $\pm$0.15 single-seed spread). Halving the learning rate from $1.5\times10^{-4}$
+to $1.2\times10^{-4}$ at step 590k reversed it within five thousand steps:
+3.616 $\rightarrow$ \textbf{3.084} at 595k, and 3.187 at 600k --- both below the
+previous best (3.199). The mechanism is the same as the first event: with a
+constant schedule, the step size becomes too large for the late mixture, and the
+held-out loss reports it before any capability metric moves.
+
 \subsection{Four SFT builds from one base}
 
 The post-training data is released as four builds, two ``volume'' variants and two
@@ -1681,6 +1693,60 @@ format compliance (best 3/15), empathy (best 7/18) and creative writing (best 12
 These are the cheapest sources of differentiation remaining, and they motivate the
 honesty, multi-constraint format, empathy and creative subsets added to the SFT builds above
 (6{,}000 / 5{,}000 / 2{,}500 / 3{,}561 rows).
+\subsection{The code column is a format score: an execution-based check}
+\label{sec:code-format}
+
+Every 610-item table in this paper reports a \texttt{code} column. We must be
+explicit about what it measures. Each code item carries a keyword specification
+(e.g.\ \texttt{\{"all": [["[::-1]"], ["reversed","join"], ["for","while"]]\}});
+the judge checks that the answer contains one of the keyword groups, respects a
+length bound, and passes a CJK-hygiene filter. \textbf{The code is never
+executed.} A 510M model therefore scores $6/25$ on this column while several of
+the passing answers are not runnable Python: one returns a module-level
+\texttt{return} inside a class body, one embeds \texttt{\#include <algorithm>},
+one emits a tool-call JSON object, and one calls \texttt{nums.get(i)} on a list.
+
+We quantified the gap with an execution judge: 20 LeetCode-Easy problems, run
+with assertions and three accepted calling conventions (module-level, class
+method with \texttt{self}, class method without \texttt{self}).
+The same checkpoint scores \textbf{0/20}.
+
+Can the gap be closed by data? Following the textbook-synthesis recipe of
+Phi-1, we built two execution-filtered curricula: 30 canonical tasks
+($\times$6 phrasings, easiest templates repeated $4\times$; every row verified
+by running it) and later a 300-task bank (60 operators $\times$ 5 variants,
+expected values computed by executing the reference implementation).
+Results:
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+ & in-curriculum & LeetCode-Easy (unseen) & notes \\
+\midrule
+ms5 (baseline SFT) & -- & 0/20 & syntax-level garbage \\
+ms8 (+30-task textbook) & 4/6 & 0/20 & correct one-liners, no transfer \\
+ms9 (+300-task bank) & 3/8 & \textbf{1/20} & template over-application \\
+\bottomrule
+\end{tabular}
+\caption{Execution-judged code ability. In-curriculum rows show that the model
+can reproduce canonical one-liners (\texttt{return s[::-1]},
+\texttt{return s.count(c)}, \texttt{return s == s[::-1]}); the unseen column
+shows it cannot transfer. Expanding the bank $10\times$ bought one point.}
+\label{tab:code-exec}
+\end{table}
+
+Two failure modes are instructive. In-curriculum errors are variable-name
+slips (\texttt{sum(num for x in nums ...)}, \texttt{max(numbers)},
+\texttt{dict.fromkeys(num)}) --- the model is already at capacity holding 300
+templates. Out-of-curriculum errors are \emph{template hijacking}:
+\texttt{TwoSum} becomes \texttt{nums[::-1] + target}, \texttt{ValidParentheses}
+becomes \texttt{s == s[::-1]}. The model has learned the \emph{shape} of an
+answer without its algorithm. We therefore (i) relabel the 610 \texttt{code}
+column as a format-compliance score everywhere it appears, and (ii) move code
+capability work to the 1.5B stage, where the capacity argument no longer binds,
+carrying over the execution-filtered recipe.
+
 \section{Discussion}
 
 \paragraph{Where the remaining gap lives.} Our models' strongest behaviour is short,
