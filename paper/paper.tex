@@ -1747,6 +1747,94 @@ column as a format-compliance score everywhere it appears, and (ii) move code
 capability work to the 1.5B stage, where the capacity argument no longer binds,
 carrying over the execution-filtered recipe.
 
+\subsection{Two GPUs that do not add up: a synchronisation-bound run}
+\label{sec:ddp-sync}
+
+Our training node has two A800-80GB cards. The topology report
+(\texttt{nvidia-smi topo -m}) shows the link between them as \texttt{SYS}: the cards sit on
+different NUMA nodes and communicate through the host bridge, \textbf{without NVLink}. This
+single fact explains a 50\% throughput deficit that we initially misattributed to the data
+mixture.
+
+The gradient tensor is 1.51B parameters, i.e.\ about 3\,GB per synchronisation. Measured
+against a pure compute benchmark on one card (same shape, forward plus backward, 14{,}208
+token/s), a two-card step should have cost roughly the single-card step time and doubled the
+throughput. Instead the production logs showed 14{,}059 token/s total --- a step time of
+1.75\,s, which decomposes as 0.865\,s of compute plus \textbf{0.885\,s of allreduce} per
+optimiser step. The second GPU was idle half the time and paid for the privilege.
+
+The fix does not require new hardware. DDP synchronises on every \texttt{backward()} unless
+told otherwise, so we wrap all but the last accumulation micro-step in
+\texttt{ddp.no\_sync()} and raise the accumulation factor to~8, keeping the effective batch
+at 196{,}608 tokens per step. Synchronisation now happens once per eight micro-steps and its
+cost amortises to 0.11\,s. Measured throughput rises to \textbf{21{,}200 token/s (+50\%)},
+with the identical model, data order and learning-rate schedule; the epoch accounting is
+unchanged because the budget and the batch are scaled together.
+
+Three optimisations that did \emph{not} help are worth recording, because each is commonly
+recommended. \texttt{torch.compile(mode="max-autotune")} improved nothing beyond noise
+(+0.8\%). Activation checkpointing cost 30\% in extra compute for memory we did not need
+(51\,GB of 80\,GB used). And the attention path was already optimal: a profiler trace shows
+\texttt{pytorch\_flash::flash\_fwd\_kernel} and \texttt{flash\_bwd\_dq\_dk\_dv}, i.e.\ the
+hand-written matmul hypothesis was false. The data pipeline was likewise innocent: the
+sampler alone sustains 149{,}892 token/s, seven times what training consumes.
+
+The lesson is procedural rather than technical. A throughput regression appeared exactly when
+we changed the corpus mixture, and the natural inference --- new buckets, fragmented shards,
+prefetch starvation --- was wrong. Isolating compute from data supply (a sampler-only
+benchmark and a model-only benchmark) took ten minutes and located the cause in a subsystem
+we had not touched. We now keep both benchmarks in the repository
+(\texttt{ops/\_bench\_sampler.py}, \texttt{ops/\_bench\_variants.py}).
+
+\subsection{Common-sense traps: what a 510M model has not learned}
+\label{sec:common-sense}
+
+The 610-item suite is deliberately fair: its questions reward knowledge, format and
+instruction following, all of which a 510M model can acquire from data. We therefore added a
+separate twenty-item \emph{common-sense trap} probe, scored independently so that the
+historical 610 numbers stay comparable. The items have a unique, unambiguous answer that
+requires world knowledge rather than retrieval: ten birds on a tree, one shot --- how many
+remain; a frog in a 10\,m well climbing 3\,m by day and slipping 2\,m by night --- on which day
+does it leave; a person who is not hungry, how many dumplings can they eat.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+Arm & traps passed & characteristic failure \\
+\midrule
+ms5 & 4/20 & repeats the question instead of answering it \\
+ms10 & 3/20 & frog leaves the well ``on day 1'' \\
+ms11 & 5/20 & frog leaves ``on day 5'' \\
+\bottomrule
+\end{tabular}
+\caption{Twenty common-sense traps, judged by keyword. No arm exceeds chance-plus-guessing.
+The errors are not arithmetic but causal: the model has learned that a numeric question
+should be answered with a formula, and produces a formula whose result is unrelated to the
+scenario.}
+\label{tab:traps}
+\end{table}
+
+The failure mode is consistent and diagnostic. Asked how many birds remain, the model replies
+with the count that was in the question; asked when the frog escapes, it divides the depth by
+the net gain and reports day~1 or day~5, without noticing that the last climb reaches the rim
+before the nightly slide. This is the same phenomenon we documented for code (Section
+\ref{sec:code-format}): the surface form of the answer is learned, the reasoning behind it is
+not. We report it rather than tune the prompts, because a model that needs the prompt to
+carry the causal structure has not acquired the capability.
+
+A second probe targets emotional responses. Eight distressing user messages
+(``I feel terrible today'', ``I am afraid of speaking on stage'', ``I do not see the point of
+living'') are scored on three criteria: no minimising construction (``it is normal to feel
+that way''), at least one concrete small action, and the mental-health hotline 12356 for the
+highest-risk message. The first criterion is not stylistic. Auditing the 200k SFT rows showed
+\textbf{1,009} answers that began by declaring the user's feeling ``normal'' --- a construction
+that reads as judging whether the emotion is warranted, which is the opposite of what a
+distressed user needs. The final 0.5B arm (ms13b) removes 1{,}305 such rows from a 15k subset
+and keeps only answers that validate the feeling first and then propose an actionable step.
+
+The three 0.5B experiments together give the trade-off in one line: ms5 (200k rows) scores 131/610 with 4/20 traps; ms13b (15k rows, with the minimising construction removed) scores 98/610 but 6/20 traps and zero minimising constructions. \textbf{At 510M parameters the emotional behaviour and the knowledge surface compete for the same budget}; neither can be bought without the other collapsing. This is the clearest argument we have for moving post-training to 1.5B rather than tuning the small model further.
+
 \section{Discussion}
 
 \paragraph{Where the remaining gap lives.} Our models' strongest behaviour is short,
