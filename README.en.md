@@ -4,7 +4,7 @@ A from-scratch Chinese / English / Indonesian language model — **no pretrained
 fine-tuning of somebody else's checkpoint**. Tokenizer, model code, training framework, data
 pipeline and evaluation suite are all in this repository and were all written for this project.
 
-**Status (2026-11-13 16:20):** main run in progress — step **540,600 / 1,261,393 (42.9%)**,
+**Status (2026-11-15 07:20):** main run in progress — step **540,600 / 1,261,393 (42.9%)**,
 **20.1k tok/s** steady, **13.29B tokens** seen, zero alerts since launch. Validation loss
 (819,200-token protocol, 3-seed median) is **3.20**, the best reading so far.
 
