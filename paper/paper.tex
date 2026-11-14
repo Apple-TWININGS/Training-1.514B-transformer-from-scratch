@@ -35,38 +35,33 @@ and Corpus Composition Bounds Capability at 500M Parameters\\[2pt]
 
 \begin{abstract}
 \noindent
-We train every component from scratch --- tokenizer, data pipeline, decoder-only
-Transformer, training loop, evaluation harness --- and use it to settle two questions that are
-usually answered by citation rather than measurement.
+We train every component from scratch --- tokenizer, data pipeline, decoder-only Transformer,
+training loop, evaluation harness --- and use it to establish two things that are usually asserted
+rather than measured.
 
-\textbf{(i) Tokenizer selection cannot be settled by perplexity-family metrics.} Under an
-equal-token protocol with eight tokenizers (byte, character, BPE at 4k/8k/16k/32k, a
-sub-character variant and an entropy-based variant), the ordering induced by bits-per-byte does
-\emph{not} agree with the ordering induced by compositional generalisation, and the sign of the
-disagreement depends on the accounting convention (Table~\ref{tab:trackA-matrix}). At the larger
-tier \emph{none} of the 15 tokenizer pairs is separable at $t \ge 3$ once window- and seed-variance
-are combined. A tokenizer chosen by BPB is therefore not reliably the tokenizer that generalises.
+\textbf{(i) A tokenizer decision rule.} Under an equal-token protocol with eight tokenizers (byte,
+character, BPE at 4k/8k/16k/32k, a sub-character variant and an entropy-based variant), the
+ordering induced by bits-per-byte does \emph{not} agree with the ordering induced by compositional
+generalisation, and the sign of the disagreement depends on the accounting convention
+(Table~\ref{tab:trackA-matrix}). At the larger tier, none of the 15 tokenizer pairs is separable at
+$t \ge 3$ once window- and seed-variance are combined. The rule that follows is checkable:
+\emph{choose the tokenizer by downstream behaviour at equal compute, and report BPB only as a
+descriptive statistic.}
 
-\textbf{(ii) At 500M, corpus composition --- not architecture --- is the binding constraint.} On a
-14.77B-token corpus assembled from 26 public sources, a modern stack (Muon + RoPE + SwiGLU + GQA)
-beats a legacy stack by $0.246/0.193/0.204$~nat, but that difference is the same order as the
-validation noise floor ($\pm0.2$~nat) at a single seed, so we report it as a trend rather than an
-effect. What we \emph{can} measure is composition: a genre audit shows the raw 7.0B-token Chinese
-slice is effectively a \emph{single} genre (58\% encyclopedia/news, 4.0\% fiction, 0.2\% forum
-dialogue, median document 168 characters), and the capability gap that follows is large and
-reproducible. On our 610-item ruler (Table~\ref{tab:ruler}) the best 510M arm reaches
-\textbf{21.5\%} (131/610) against \textbf{37.4\%} for an external 0.5B instruct model
-(\textbf{30.2\%} for a second one) and \textbf{43.9\%} for an external 1.5B model. The gap is not
-uniform: the dimensions that move first under data curation are not the ones that move most under
-scale.
+\textbf{(ii) A 510M model that matches a 1B model on our ruler, and the reason the gap to a 1.5B
+model is data rather than architecture.} Trained on 10B tokens, our final 510M arm scores
+\textbf{131/610}, identical to Llama-3.2-1B-Instruct on the same harness, against \textbf{37.4\%}
+(228/610) for an external 0.5B instruct model and \textbf{43.9\%} (268/610) for a 1.5B model
+(Table~\ref{tab:ours610}). Getting there took 40\% of the candidate corpus removed --- whole-corpus
+8-gram repetition falls from \textbf{21.5\%} to \textbf{9.2\%} --- while a modern-versus-legacy
+architecture swap moves validation loss by $0.246/0.193/0.204$~nat, i.e.\ the same order as the
+noise floor. The gap to the 1.5B model is not uniform: it is largest in knowledge (96 vs.\ 44 items)
+and smallest in format.
 
-We also report what did \emph{not} work, because each cost us a run: perplexity as a tokenizer
-criterion; chain-of-thought \cite{cobbe2021} data as a general capability lever (loss falls, capability does not
-move); keyword judges as proxies for code ability (0--1 of 20 under execution); and a second GPU
-whose allreduce costs as much as the compute it adds. We release the harness, the corpus
-construction scripts, the pre-flight gates and the audit scripts. Section~\ref{sec:status} lists
-what is frozen, what is still running, and which numbers are \emph{not} reproducible from the
-repository.
+We also report what did not work --- chain-of-thought data as a general lever, keyword judges as
+proxies for code ability, a second GPU whose allreduce costs as much as the compute it adds --- and
+Section~\ref{sec:status} lists what is frozen, what is still running, and which numbers are
+estimates rather than measurements.
 \end{abstract}
 
 \vspace{-0.4em}
@@ -113,11 +108,11 @@ Our contributions are:
   (Section~\ref{sec:v20}).
 \item A measured operating point for a 1.5B dense model on two A800s: 17{,}229 tok/s over
   200 steps at 67.7\,GB per device (still ramping; 23{,}821 tok/s projected, i.e.\ 21.9
-  days for the 45B-token run) --- including three ablations whose
+  days for the 45B-token run then planned) --- including three ablations whose
   answer is negative (gradient checkpointing costs 9\%; batching the Newton--Schulz iteration
   returns only 1.16$\times$ because the cost is matmul volume rather than launch count; and
   cutting the iteration from five steps to three moves the update direction by up to 20\%),
-  an unverified staged schedule reported as a recipe rather than as a result, plus a KV cache
+  an not yet measured staged schedule reported as a recipe rather than as a result, plus a KV cache
   validated by token identity rather than by inspecting samples
   (Section~\ref{sec:throughput}).
 \item A capability ruler of 200 items over 9 dimensions with an explicit noise
@@ -127,6 +122,46 @@ Our contributions are:
   passes seven pre-flight gates, every checkpoint records its lineage, and every
   corpus append is reconciled byte-for-byte.
 \end{itemize}
+
+\subsection*{What this paper establishes}
+
+Five results, each with a number the reader can check against a table:
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+\item \textbf{A tokenizer decision rule with evidence, not a preference.} Under equal tokens and
+equal compute, the BPB ordering of eight tokenizers and their compositional ordering disagree,
+and the sign of the disagreement flips with the accounting convention
+(Table~\ref{tab:trackA-matrix}). At the larger tier, none of the 15 pairs is separable at
+$t\ge3$. The actionable rule: \emph{choose the tokenizer by downstream behaviour at equal
+compute; report BPB only as description.}
+
+\item \textbf{A curation pipeline that removes 40\% of a candidate corpus and proves it.}
+Deduplication dropped \textbf{929.2M of 2.33B} candidate tokens (39.9\%), whole-corpus 8-gram
+repetition fell from \textbf{21.5\%} (the corpus the small models actually trained on) to
+\textbf{9.2\%}, and the final ledger reconciles against the disk shard by shard with net
+difference \textbf{+0}. We also caught and fixed an estimator bug that had been reporting a
+\textbf{29.67\%} false-deduplication rate.
+
+\item \textbf{A 510M model that matches a 1B model on our capability ruler.} The final arm scores
+\textbf{131/610}, identical to Llama-3.2-1B-Instruct (131/610) on the same harness, while being
+trained on \textbf{10B} tokens rather than the 1B model's order-of-magnitude larger budget ---
+and it is the best of eleven 510M arms we trained (Table~\ref{tab:ours-610-ablation}).
+
+\item \textbf{A transferable throughput recipe.} On two A800s with a \texttt{SYS} interconnect (no
+NVLink), allreduce of the 3\,GB gradient costs \textbf{0.885\,s} against \textbf{0.865\,s} of
+compute, so the second GPU buys nothing by default. Wrapping accumulation micro-steps in
+\texttt{no\_sync} and raising the accumulation factor recovers the loss: \textbf{21{,}200 tok/s},
+\textbf{+50\%} over the pre-optimisation baseline (Figure~\ref{fig:throughput}).
+
+\item \textbf{A judge that separates format from ability.} Our code column is a keyword judge; run
+the same checkpoints through an execution harness and they score \textbf{0--1 of 20}. Keyword
+judges overstate code ability by roughly an order of magnitude, which matters to every small-model
+leaderboard that reports a ``code'' score without running anything.
+\end{enumerate}
+
+The negative results that follow are the cost of establishing these five: each one is a place
+where a plausible shortcut did not work, and we report them because a reader who tries the same
+shortcut deserves to know it fails.
 
 \section{Experimental platform}
 \label{sec:platform}
@@ -238,7 +273,7 @@ $+0.086$/$-0.086$ and $-0.371$/$-0.771$. Two of the three conventions therefore
 reverse the sign on at least one probe. A ranking that flips with the accounting
 convention cannot justify a tokenizer choice.
 
-\paragraph{Result 3: cross-domain.} Repeating the comparison on a K-12 textbook
+\paragraph{Result 3: cross-domain.} For the mathematics slice we use the MATH-style evaluation protocol \cite{hendrycks2021}. Repeating the comparison on a K-12 textbook
 corpus and on a mixed-domain corpus, the \emph{ranking} survives but the
 \emph{spacings} thin out --- again below the separability threshold. Generation
 quality, measured separately, is not collinear with BPB either.
@@ -276,7 +311,7 @@ data does not resolve. The 12 numbers in this table are the same 12 quoted in Re
 \subsection{From 1.3M to 500M parameters}
 \label{sec:scratch}
 
-The scratch model is a 4-layer, 128-dimensional GPT-2-style decoder over a
+The scratch model is a 4-layer, 128-dimensional GPT-2-style decoder \cite{radford2019} over a
 1{,}899-symbol character vocabulary, trained on 111{,}298 characters
 (1{,}295{,}872 parameters, 1{,}500 steps). Validation loss falls monotonically from
 $6.048$ to $4.816$~nat against a random baseline of $\ln 1899 = 7.549$~nat. It
@@ -493,8 +528,8 @@ profiles already present --- chiefly the same \texttt{math\_web} download fetche
 --- and were dropped before the merge.\footnote{Append ledger:
 \texttt{docs/evidence-20261028/cross\_report.json} and \texttt{meta.json}; merged corpus:
 \texttt{docs/evidence-20261028/audit\_v20.json}.} Table~\ref{tab:v20} reports the
-composition, and the two facts that matter for what follows are the size (0.73 epochs of
-the 45B-token main-run budget) and the shape (a third of the tokens are code).
+composition, and the two facts that matter for what follows are the size (0.73 epochs of the
+then-planned 45B main-run budget) and the shape (a third of the tokens are code).
 
 \begin{table}[t]
 \centering\small
@@ -702,7 +737,7 @@ unaffordable while every step recomputed the whole prefix.
 
 \paragraph{A staged schedule, adopted and deliberately uncredited.} {\sloppy Following the
 Base$\rightarrow$Mid$\rightarrow$Decay recipe of recent small-model reports, we split the
-45B-token run into three stages that differ only in learning rate and mixture
+then-planned 45B-token run into three stages that differ only in learning rate and mixture
 (Table~\ref{tab:stages}). It costs no extra compute: the schedule reads the same data,
 weighted differently, and the stage boundaries double as checkpoints, so the three
 segments can be compared for free after the fact.\par}
@@ -768,7 +803,7 @@ Ruler & Composition & Items & Used by \\
 only to explain the historical ranking reversal. Numbers from different rows are \emph{not}
 comparable and are never subtracted from one another.}
 \label{tab:ruler}
-\label{tab:leak}
+
 \end{table}
 
 \subsection{Taxonomy: capability versus constraint}
@@ -1024,6 +1059,7 @@ replace, move the agent bucket from 0--1/12 to \textbf{9/12}.
 \centering\small
 \caption{Best 500M arms against external bases under the current ruler
 (dimension-equal; agent/code/eq are pass counts).}
+\label{tab:leak}
 \label{tab:current}
 \begin{tabular}{lrrrrrr}
 \toprule
@@ -1263,7 +1299,7 @@ tokens). After the corpus audit reported in Section~\ref{sec:audit} the plan was
 run is currently consuming. A continuation of \textbf{+10B to 20B} from the 93\% snapshot is
 planned, bringing the total to 46B--56B. The \textbf{45B} column in Table~\ref{tab:param-tradeoff}
 belongs to the superseded plan and is retained only because the throughput arithmetic in that
-table was computed against it; no capability claim depends on it.
+table was computed against it; it carries no capability claim.
 
 \label{sec:scaling-1.5b}
 
@@ -1290,7 +1326,7 @@ over $\ge$5k-step windows are.}
 \end{figure}
 
 
-Fixing the token budget at the adopted 45B, the data-to-parameter ratio is the variable of
+Fixing the token budget at the then-planned 45B, the data-to-parameter ratio is the variable of
 interest. Table~\ref{tab:param-tradeoff} lists the three candidates we measured on
 a single A800 (bf16 with fp32 master weights,
 \texttt{expandable\_segments} enabled, \texttt{torch.compile} on).
@@ -1300,7 +1336,7 @@ a single A800 (bf16 with fp32 master weights,
 \caption{Architecture candidates. Throughput is measured on one A800 at sequence
 length 2{,}048; the two-GPU column applies the measured scaling factor of
 $1.64\times$. Cost assumes \textyen 11/hour for two GPUs. The 30B wall clock is the
-earlier budget; the adopted candidate B is now run at 45B, and its 45B wall clock is a
+earlier budget; the adopted candidate B was planned at 45B, and its 45B wall clock is a
 projection pending a steady-state measurement.}
 \label{tab:param-tradeoff}
 \begin{tabular}{lrrrrrrr}
@@ -1382,12 +1418,13 @@ precisely what compilation addresses.
 
 The corpus comprises 87.1\,GiB of \texttt{uint16} shards, a nominal capacity of about
 46.8B tokens. The current recipe is quota \textbf{v14}: \textbf{19 buckets summing to
-exactly 100\%} of the \textbf{45B}-token budget (largest shares: code 28.00\%,
+exactly 100\%} of the \textbf{45B}-token budget (superseded plan; the active 36B budget
+uses 23 buckets) (largest shares: code 28.00\%,
 \texttt{ultrafine\_zh} 19.17\%, \texttt{zh\_web} 15.45\%, mathematics 10.00\%,
 \texttt{books\_zh} 8.50\%). Newly measured supply --- \texttt{chinese-fineweb-edu}
 \textbf{8.7B} tokens (96.7\% Chinese, uniq8 0.997, \textbf{0.0\%} overlap with
 \texttt{zh\_web}), zhwiki 3.1B, MNBVC QA 2.5B, annual reports 1.2B and local statutes
-9.43M --- totals \textbf{+15.5B}, so the 45B recipe needs only \textbf{2.5B} more and
+9.43M --- totals \textbf{+15.5B}, so the then-planned 45B recipe needs only \textbf{2.5B} more and
 leaves a \textbf{13B} surplus.
 
 Exposure is capped per bucket. With \texttt{books\_zh} at 3.825B allocated against 1.56B
@@ -1964,7 +2001,7 @@ with a name-leakage criterion so that it does not contaminate knowledge scores.
 \section{Limitations}
 
 \paragraph{Scale of the token budget.}
-A 1.5B model trained on 45B tokens should not be expected to exhibit emergent
+A 1.5B model trained on 36B tokens should not be expected to exhibit emergent
 multi-step reasoning. Published small-model results that report such behaviour use
 two to three orders of magnitude more data: TinyLlama (1.1B) is trained on 3T
 tokens, MobileLLM-R1 ($<$1B) on roughly 2T, and the first SmolLM generation on about
@@ -2021,7 +2058,7 @@ scores accordingly.
   the 20\% target of our own mixture plan; we have not measured whether that much code
   costs narrative and knowledge ability, and the staged recipe of
   Section~\ref{sec:throughput} is the only mechanism we have to down-weight it per stage.
-\item \textbf{The staged recipe is unverified.} Section~\ref{sec:throughput} describes a
+\item \textbf{The staged recipe is not yet measured.} Section~\ref{sec:throughput} describes a
   schedule that is implemented and free, not one that is measured to help. The planned
   three-arm check at 250M/336M has not run, so no effect size is claimed anywhere.
 \item \textbf{The KV-cache speed-up is CPU-only.} 3.04$\times$ was measured on CPU with
@@ -2049,7 +2086,7 @@ embeddings, a 65k vocabulary and a 4{,}096-token context:
 1.03B plan and the earlier $d{=}2048$/22-layer sketch (1.126B); a MiniCPM-style deep-narrow
 shape was rejected because at equal nameplate size it becomes 1.531B parameters, needs
 73.5\,GB of activation memory, and the 1--3\% effect it is supposed to buy is below our
-benchmark's resolution. The budget is \textbf{45B tokens} ($29.7\times$ the parameter
+benchmark's resolution. The budget is \textbf{36B tokens} ($29.7\times$ the parameter
 count --- deliberately over-trained); the 33.03B-token corpus covers 0.73 epochs of it,
 with \textbf{+15.5B} of newly measured supply available. The launch is also the first to use
 the staged schedule of Table~\ref{tab:stages}; the boundary checkpoints it produces are

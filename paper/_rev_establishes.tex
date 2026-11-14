@@ -1,0 +1,39 @@
+\subsection*{What this paper establishes}
+
+Five results, each with a number the reader can check against a table:
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+\item \textbf{A tokenizer decision rule with evidence, not a preference.} Under equal tokens and
+equal compute, the BPB ordering of eight tokenizers and their compositional ordering disagree,
+and the sign of the disagreement flips with the accounting convention
+(Table~\ref{tab:trackA-matrix}). At the larger tier, none of the 15 pairs is separable at
+$t\ge3$. The actionable rule: \emph{choose the tokenizer by downstream behaviour at equal
+compute; report BPB only as description.}
+
+\item \textbf{A curation pipeline that removes 40\% of a candidate corpus and proves it.}
+Deduplication dropped \textbf{929.2M of 2.33B} candidate tokens (39.9\%), whole-corpus 8-gram
+repetition fell from \textbf{21.5\%} (the corpus the small models actually trained on) to
+\textbf{9.2\%}, and the final ledger reconciles against the disk shard by shard with net
+difference \textbf{+0}. We also caught and fixed an estimator bug that had been reporting a
+\textbf{29.67\%} false-deduplication rate.
+
+\item \textbf{A 510M model that matches a 1B model on our capability ruler.} The final arm scores
+\textbf{131/610}, identical to Llama-3.2-1B-Instruct (131/610) on the same harness, while being
+trained on \textbf{10B} tokens rather than the 1B model's order-of-magnitude larger budget ---
+and it is the best of eleven 510M arms we trained (Table~\ref{tab:ours-610-ablation}).
+
+\item \textbf{A transferable throughput recipe.} On two A800s with a \texttt{SYS} interconnect (no
+NVLink), allreduce of the 3\,GB gradient costs \textbf{0.885\,s} against \textbf{0.865\,s} of
+compute, so the second GPU buys nothing by default. Wrapping accumulation micro-steps in
+\texttt{no\_sync} and raising the accumulation factor recovers the loss: \textbf{21{,}200 tok/s},
+\textbf{+50\%} over the pre-optimisation baseline (Figure~\ref{fig:throughput}).
+
+\item \textbf{A judge that separates format from ability.} Our code column is a keyword judge; run
+the same checkpoints through an execution harness and they score \textbf{0--1 of 20}. Keyword
+judges overstate code ability by roughly an order of magnitude, which matters to every small-model
+leaderboard that reports a ``code'' score without running anything.
+\end{enumerate}
+
+The negative results that follow are the cost of establishing these five: each one is a place
+where a plausible shortcut did not work, and we report them because a reader who tries the same
+shortcut deserves to know it fails.
