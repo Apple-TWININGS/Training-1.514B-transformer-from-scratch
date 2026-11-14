@@ -1,0 +1,162 @@
+[
+ {
+  "name": "TwoSum",
+  "passed": 0,
+  "total": 2,
+  "detail": "TypeError: twoSum() missing 1 required positional argument: '",
+  "raw": "def twoSum(self, nums, target):\n    return sum(nums,target)",
+  "code": "def twoSum(self, nums, target):\n    return sum(nums,target)"
+ },
+ {
+  "name": "PalindromeNumber",
+  "passed": 0,
+  "total": 3,
+  "detail": "TypeError: isPalindrome() missing 1 required positional argum",
+  "raw": "def isPalindrome(self, x):\n    return self.palindrome == x",
+  "code": "def isPalindrome(self, x):\n    return self.palindrome == x"
+ },
+ {
+  "name": "RomanToInt",
+  "passed": 0,
+  "total": 3,
+  "detail": "TypeError: romanToInt() missing 1 required positional argumen",
+  "raw": "def romanToInt(self, s):\n    return s.to_int()",
+  "code": "def romanToInt(self, s):\n    return s.to_int()"
+ },
+ {
+  "name": "LongestCommonPrefix",
+  "passed": 0,
+  "total": 2,
+  "detail": "RuntimeError: 函数名不对",
+  "raw": "def longestCommonprefix(self, strs):\n    return strs[::-1]",
+  "code": "def longestCommonprefix(self, strs):\n    return strs[::-1]"
+ },
+ {
+  "name": "ValidParentheses",
+  "passed": 0,
+  "total": 3,
+  "detail": "TypeError: isValid() missing 1 required positional argument: ",
+  "raw": "def isValid(self, s):\n    return s == s[::-1]",
+  "code": "def isValid(self, s):\n    return s == s[::-1]"
+ },
+ {
+  "name": "MergeTwoList",
+  "passed": 0,
+  "total": 2,
+  "detail": "TypeError: mergeTwoLists() missing 1 required positional argu",
+  "raw": "def mergeTwoLists(self, l1, l2):\n    return self.merge(l1,l2)",
+  "code": "def mergeTwoLists(self, l1, l2):\n    return self.merge(l1,l2)"
+ },
+ {
+  "name": "RemoveDuplicates",
+  "passed": 0,
+  "total": 2,
+  "detail": "TypeError: removeDuplicates() missing 1 required positional a",
+  "raw": "def removeDuplicates(self, nums):\n    return self.remove(nums)",
+  "code": "def removeDuplicates(self, nums):\n    return self.remove(nums)"
+ },
+ {
+  "name": "PlusOne",
+  "passed": 0,
+  "total": 2,
+  "detail": "TypeError: plusOne() missing 1 required positional argument: ",
+  "raw": "def plusOne(self, digits):\n    return self + digits",
+  "code": "def plusOne(self, digits):\n    return self + digits"
+ },
+ {
+  "name": "SqrtX",
+  "passed": 0,
+  "total": 3,
+  "detail": "TypeError: mySqrt() missing 1 required positional argument: '",
+  "raw": "def mySqrt(self, x):\n    return x * x",
+  "code": "def mySqrt(self, x):\n    return x * x"
+ },
+ {
+  "name": "ClimbStairs",
+  "passed": 0,
+  "total": 3,
+  "detail": "SyntaxError: invalid syntax (<string>, line 1)",
+  "raw": "def爬n阶方法数(self, n):\n    return n * self.n_stairs",
+  "code": "def爬n阶方法数(self, n):\n    return n * self.n_stairs"
+ },
+ {
+  "name": "MaxProfit",
+  "passed": 0,
+  "total": 2,
+  "detail": "TypeError: maxProfit() missing 1 required positional argument",
+  "raw": "def maxProfit(self, prices):\n    return self.price_max(sales)",
+  "code": "def maxProfit(self, prices):\n    return self.price_max(sales)"
+ },
+ {
+  "name": "SingleNumber",
+  "passed": 0,
+  "total": 2,
+  "detail": "TypeError: singleNumber() missing 1 required positional argum",
+  "raw": "def singleNumber(self, nums):\n    return nums.singleNumber()",
+  "code": "def singleNumber(self, nums):\n    return nums.singleNumber()"
+ },
+ {
+  "name": "MajorityElement",
+  "passed": 0,
+  "total": 2,
+  "detail": "RuntimeError: 函数名不对",
+  "raw": "def mostElement(self, nums):\n    return nums % self.MASK",
+  "code": "def mostElement(self, nums):\n    return nums % self.MASK"
+ },
+ {
+  "name": "MoveZeroes",
+  "passed": 0,
+  "total": 1,
+  "detail": "TypeError: moveZeroes() missing 1 required positional argumen",
+  "raw": "def moveZeroes(self, nums):\n    return nums[::-1]",
+  "code": "def moveZeroes(self, nums):\n    return nums[::-1]"
+ },
+ {
+  "name": "ReverseString",
+  "passed": 0,
+  "total": 1,
+  "detail": "TypeError: reverseString() missing 1 required positional argu",
+  "raw": "def reverseString(self, s):\n    return s.reverse()",
+  "code": "def reverseString(self, s):\n    return s.reverse()"
+ },
+ {
+  "name": "FizzBuzz",
+  "passed": 0,
+  "total": 2,
+  "detail": "TypeError: fizzBuzz() missing 1 required positional argument:",
+  "raw": "def fizzBuzz(self, n):\n    return fizz(n)",
+  "code": "def fizzBuzz(self, n):\n    return fizz(n)"
+ },
+ {
+  "name": "MaxSubArray",
+  "passed": 0,
+  "total": 2,
+  "detail": "TypeError: maxSubArray() missing 1 required positional argume",
+  "raw": "def maxSubArray(self, nums):\n    return nums.max()",
+  "code": "def maxSubArray(self, nums):\n    return nums.max()"
+ },
+ {
+  "name": "ContainsDuplicate",
+  "passed": 0,
+  "total": 2,
+  "detail": "TypeError: containsDuplicate() missing 1 required positional ",
+  "raw": "def containsDuplicate(self, nums):\n    return nums == self.dup.get(nums)",
+  "code": "def containsDuplicate(self, nums):\n    return nums == self.dup.get(nums)"
+ },
+ {
+  "name": "ExcelColumn",
+  "passed": 0,
+  "total": 3,
+  "detail": "TypeError: titleToNumber() missing 1 required positional argu",
+  "raw": "def titleToNumber(self, columnTitle):\n    return self.title.toNumber(columnTitle)",
+  "code": "def titleToNumber(self, columnTitle):\n    return self.title.toNumber(columnTitle)"
+ },
+ {
+  "name": "PowerOfTwo",
+  "passed": 0,
+  "total": 3,
+  "detail": "TypeError: isPowerOfTwo() missing 1 required positional argum",
+  "raw": "def isPowerOfTwo(self, n):\n    return n > 0",
+  "code": "def isPowerOfTwo(self, n):\n    return n > 0"
+ }
+]

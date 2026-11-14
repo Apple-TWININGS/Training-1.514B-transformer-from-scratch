@@ -1,0 +1,14 @@
+  反转字符串   ❌  got=None TypeError: rev() takes 1 positional argument but 2 were given
+      代码: def rev(s): |     return s[::-1]
+  判偶数     ❌  got=None TypeError: is_even() takes 1 positional argument but 2 were g
+      代码: def is_even(n): |     return n % 2 == 0
+  求和      ❌  got=None TypeError: sum_list() takes 1 positional argument but 2 were 
+      代码: def sum_list(nums): |     return sum(num)
+  三数最大    ❌  got=None TypeError: max3() missing 2 required positional arguments: 'b
+      代码: def max3(a, b, c): |     return max(a + b + c, a, b + b, b)
+  字符计数    ❌  got=None TypeError: count_c() missing 1 required positional argument: 
+      代码: def count_c(s, c): |     return s.count(c)
+  判回文     ❌  got=None TypeError: is_pal() takes 1 positional argument but 2 were gi
+      代码: def is_pal(s): |     return s == s[::-1]
+
+=== ms8 教材内：0/6 通过 ===

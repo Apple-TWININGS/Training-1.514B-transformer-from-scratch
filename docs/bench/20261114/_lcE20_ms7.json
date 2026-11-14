@@ -1,0 +1,162 @@
+[
+ {
+  "name": "TwoSum",
+  "passed": 0,
+  "total": 2,
+  "detail": "SyntaxError: 'return' outside function (<string>, line 6)",
+  "raw": "class Solution:\n    def twoSum(self, nums, target):\n        return nums[target] + nums.sum()\n\n    # 返回下标为 0 的下标\n    return target",
+  "code": "class Solution:\n    def twoSum(self, nums, target):\n        return nums[target] + nums.sum()\n\n    # 返回下标为 0 的下标\n    return target"
+ },
+ {
+  "name": "PalindromeNumber",
+  "passed": 0,
+  "total": 3,
+  "detail": "SyntaxError: 'return' outside function (<string>, line 5)",
+  "raw": "class Solution:\n    def isPalindrome(self, x):\n        return x in self.palindrome_list.get(x)\n\n    return True",
+  "code": "class Solution:\n    def isPalindrome(self, x):\n        return x in self.palindrome_list.get(x)\n\n    return True"
+ },
+ {
+  "name": "RomanToInt",
+  "passed": 0,
+  "total": 3,
+  "detail": "SyntaxError: 'return' outside function (<string>, line 5)",
+  "raw": "class Solution:\n    def romanToInt(self, s: str) -> int:\n        return int(s)\n\n    return 0 if s == '0' else -1",
+  "code": "class Solution:\n    def romanToInt(self, s: str) -> int:\n        return int(s)\n\n    return 0 if s == '0' else -1"
+ },
+ {
+  "name": "LongestCommonPrefix",
+  "passed": 0,
+  "total": 2,
+  "detail": "SyntaxError: invalid syntax. Perhaps you forgot a comma? (<stri",
+  "raw": "class Solution:\n def longestCommonPrefix(self, strs: List[str]) -> str:\n    def dfs(i: int) -> str | None:\n        return strs[i]\n\n    return str(self.longest commonprefix(strs))",
+  "code": "class Solution:\n def longestCommonPrefix(self, strs: List[str]) -> str:\n    def dfs(i: int) -> str | None:\n        return strs[i]\n\n    return str(self.longest commonprefix(strs))"
+ },
+ {
+  "name": "ValidParentheses",
+  "passed": 0,
+  "total": 3,
+  "detail": "SyntaxError: 'return' outside function (<string>, line 5)",
+  "raw": "class Solution:\n    def isValid(self, s):\n        return s.startswith('') == s\n\n    return False",
+  "code": "class Solution:\n    def isValid(self, s):\n        return s.startswith('') == s\n\n    return False"
+ },
+ {
+  "name": "MergeTwoList",
+  "passed": 0,
+  "total": 2,
+  "detail": "SyntaxError: expected '(' (<string>, line 4)",
+  "raw": "import pytest\nfrom your_module import mergeTwoLists\n\n\ndef test_merge_two_lists_normal():\n    assert mergeTwolists([[1, 2], [3, 4]], [[1], [2]]) == [1, 3, 4].items\n\n    def test_ merge_twolists_empty():\n        assert merge twoLists([], []) == []\n\n        def test():\n            assert merge_one_list",
+  "code": "def test_merge_two_lists_normal():\n    assert mergeTwolists([[1, 2], [3, 4]], [[1], [2]]) == [1, 3, 4].items\n\n    def test_ merge_twolists_empty():\n        assert merge twoLists([], []) == []\n\n        def test():\n            assert merge_one_list([[], [[]]], []) == []"
+ },
+ {
+  "name": "RemoveDuplicates",
+  "passed": 0,
+  "total": 2,
+  "detail": "SyntaxError: expected ':' (<string>, line 3)",
+  "raw": "class Solution:\n def removeDuplicates(self, nums: List[int]) -> int:\n    def dfs(i: int, j: int) -> int\n    if i == 0 or j == 0:\n        return 0\n    for i in range(len(nums)):\n      if nums[i] == nums.pop(j):\n        i += 1\n    return nums",
+  "code": "class Solution:\n def removeDuplicates(self, nums: List[int]) -> int:\n    def dfs(i: int, j: int) -> int\n    if i == 0 or j == 0:\n        return 0\n    for i in range(len(nums)):\n      if nums[i] == nums.pop(j):\n        i += 1\n    return nums"
+ },
+ {
+  "name": "PlusOne",
+  "passed": 0,
+  "total": 2,
+  "detail": "SyntaxError: invalid syntax (<string>, line 9)",
+  "raw": "import numpy as np\nfrom your_module import plusOne\n\n\ndef test_plusOne():\n    assert plusOne(2) == 5\n    result = plusOne('5')\n    self.assertEqual(result, 5)\n\n    # 返回加一后的数组\n    return result\n\n```",
+  "code": "def test_plusOne():\n    assert plusOne(2) == 5\n    result = plusOne('5')\n    self.assertEqual(result, 5)\n\n    # 返回加一后的数组\n    return result\n\n```"
+ },
+ {
+  "name": "SqrtX",
+  "passed": 0,
+  "total": 3,
+  "detail": "SyntaxError: 'return' outside function (<string>, line 5)",
+  "raw": "class Solution:\n    def mySqrt(self, x: int) -> int:\n        return x\n\n    return x",
+  "code": "class Solution:\n    def mySqrt(self, x: int) -> int:\n        return x\n\n    return x"
+ },
+ {
+  "name": "ClimbStairs",
+  "passed": 0,
+  "total": 3,
+  "detail": "SyntaxError: invalid character '。' (U+3002) (<string>, line 27)",
+  "raw": "class Solution:\n def getRaft(self, n: int) -> int:\n    return n\n\ndef __init__(self, max_len: int, max: int):\n    self.max_len = max_ len\n    def __call__(self):\n        return self\n\nclass Raft(object):\n  def __init__(self):  \"\"\"\n    构造方法：返回爬 n 阶方法数。\n    \"\"\"\n  \"\"\"\"\"\"\n\n\n# 返回爬 1 阶的 Raft 对象\n\nself.raft =",
+  "code": "class Solution:\n def getRaft(self, n: int) -> int:\n    return n\n\ndef __init__(self, max_len: int, max: int):\n    self.max_len = max_ len\n    def __call__(self):\n        return self\n\nclass Raft(object):\n  def __init__(self):  \"\"\"\n    构造方法：返回爬 n 阶方法数。\n    \"\"\"\n  \"\"\"\"\"\"\n\n\n# 返回爬 1 阶的 Raft 对象\n\nself.raft ="
+ },
+ {
+  "name": "MaxProfit",
+  "passed": 0,
+  "total": 2,
+  "detail": "NameError: name 'price' is not defined",
+  "raw": "class Solution:\n def maxProfit(self, prices: List[float]) -> int:\n    def dfs(t: float, price: float) -> int | None:\n        return dfs((t, price))\n\n    return 0 if price < 0 else -1 * dfs(-price)",
+  "code": "class Solution:\n def maxProfit(self, prices: List[float]) -> int:\n    def dfs(t: float, price: float) -> int | None:\n        return dfs((t, price))\n\n    return 0 if price < 0 else -1 * dfs(-price)"
+ },
+ {
+  "name": "SingleNumber",
+  "passed": 0,
+  "total": 2,
+  "detail": "SyntaxError: expected ':' (<string>, line 4)",
+  "raw": "class Solution:\n def singleNumber(self, nums: List[int]) -> int:\n    def dfs(i: int, j: int) -> int\n    if i == 0 and j == 0:\n        return 0\n    return nums[i]\n\nprint(singleNumber(10, 2))\nprint(\"\")\nprint()\nprint('')\nprint((singleNumber((10, 10)) - 1))\n```\n\n---",
+  "code": "class Solution:\n    class Solution:\n     def singleNumber(self, nums: List[int]) -> int:\n        def dfs(i: int, j: int) -> int\n        if i == 0 and j == 0:\n            return 0\n        return nums[i]\n    \n    print(singleNumber(10, 2))\n    print(\"\")\n    print()\n    print('')\n    print((singleNumbe"
+ },
+ {
+  "name": "MajorityElement",
+  "passed": 0,
+  "total": 2,
+  "detail": "SyntaxError: 'return' outside function (<string>, line 6)",
+  "raw": "class Solution:\n    def numberOfSections(self, nums: List[int]) -> int:\n        return sum(nums) - sum(self.remaining)\n\n    # 返回出现次数超过一半的元素\n    return 0",
+  "code": "class Solution:\n    def numberOfSections(self, nums: List[int]) -> int:\n        return sum(nums) - sum(self.remaining)\n\n    # 返回出现次数超过一半的元素\n    return 0"
+ },
+ {
+  "name": "MoveZeroes",
+  "passed": 0,
+  "total": 1,
+  "detail": "SyntaxError: invalid syntax (<string>, line 4)",
+  "raw": "import numpy as np\nfrom your_module import moveZeroes\n\n\ndef test_moveZeroes_normal():\n    assert moveZeroe(0, 2) == 0\n    for i in range(self.shape[0]):\n        assert move zeroes(i, i) == i\n\n    # 原地修改并返回：原位置\n    self.assertEqual(moveZeroe(-1, 2), 0)\n    return nums",
+  "code": "def test_moveZeroes_normal():\n    assert moveZeroe(0, 2) == 0\n    for i in range(self.shape[0]):\n        assert move zeroes(i, i) == i\n\n    # 原地修改并返回：原位置\n    self.assertEqual(moveZeroe(-1, 2), 0)\n    return nums"
+ },
+ {
+  "name": "ReverseString",
+  "passed": 0,
+  "total": 1,
+  "detail": "NameError: name 'reverseString' is not defined",
+  "raw": "class Solution:\n def reverseString(self, s: str) -> str:\n    def dfs(i: int, j: int) -> int:\n        return dfs((i, j) + 1) * j\n\n    return reverseString('abc')",
+  "code": "class Solution:\n def reverseString(self, s: str) -> str:\n    def dfs(i: int, j: int) -> int:\n        return dfs((i, j) + 1) * j\n\n    return reverseString('abc')"
+ },
+ {
+  "name": "FizzBuzz",
+  "passed": 0,
+  "total": 2,
+  "detail": "TypeError: 'list' object is not callable",
+  "raw": "class Solution:\n    def fizzBuzz(self, n: int) -> int:\n        fizz = [0] * n\n        for i in range(n):\n            fizz[i] = fizz(i)\n        return fizz",
+  "code": "class Solution:\n    def fizzBuzz(self, n: int) -> int:\n        fizz = [0] * n\n        for i in range(n):\n            fizz[i] = fizz(i)\n        return fizz"
+ },
+ {
+  "name": "MaxSubArray",
+  "passed": 0,
+  "total": 2,
+  "detail": "RuntimeError: 函数名不对",
+  "raw": "class Solution:\n def maxSubArray(self, nums: List[int]) -> int:\n    return nums[0] + nums.max()\n\n```\n# 返回连续子数组，最大为 2，其余为 0。\ndef maxSubarray(self):\n    if self.max():\n        return self.min()\n    else:\n        raise ValueError(\"maxSubArray 返回 None\")",
+  "code": "def maxSubarray(self):\n    if self.max():\n        return self.min()\n    else:\n        raise ValueError(\"maxSubArray 返回 None\")"
+ },
+ {
+  "name": "ContainsDuplicate",
+  "passed": 0,
+  "total": 2,
+  "detail": "SyntaxError: 'return' outside function (<string>, line 6)",
+  "raw": "class Solution:\n    def containsDuplicate(self, nums: List[int]) -> bool:\n        return nums == nums[0]\n\n    # 返回 True 表示重复元素返回 True\n    return True",
+  "code": "class Solution:\n    def containsDuplicate(self, nums: List[int]) -> bool:\n        return nums == nums[0]\n\n    # 返回 True 表示重复元素返回 True\n    return True"
+ },
+ {
+  "name": "ExcelColumn",
+  "passed": 0,
+  "total": 3,
+  "detail": "SyntaxError: invalid syntax (<string>, line 2)",
+  "raw": "import pytest\nfrom your_module import titleToNumber\n\n\ndef test_titleToNumber_basic():\n    assert titleTo number(\"A→1\") == \"A\"\n\n    def test_row_count():\n        assert title to number(\"1,1,2,3\") == 1\n        for i in range(1, 10):\n            assert title_to number(i) == \"1,A,1\"\n        return \"A,A\"",
+  "code": "def test_titleToNumber_basic():\n    assert titleTo number(\"A→1\") == \"A\"\n\n    def test_row_count():\n        assert title to number(\"1,1,2,3\") == 1\n        for i in range(1, 10):\n            assert title_to number(i) == \"1,A,1\"\n        return \"A,A\""
+ },
+ {
+  "name": "PowerOfTwo",
+  "passed": 0,
+  "total": 3,
+  "detail": "SyntaxError: invalid syntax (<string>, line 20)",
+  "raw": "class Solution:\n    def isPowerOfTwo(self, n):\n        return n > 2\n\n    # 返回 n 的幂列表，用于判断 n 是否为 2 的幂。\n    n = 2\n    for i in range(n):\n      if i > 0:\n        if i == n:\n            return i\n        else:\n          return i - 1\n\n\nclass FakeList:\n\n        def __init__(self, nums, max_len=None):\n     ",
+  "code": "class Solution:\n    def isPowerOfTwo(self, n):\n        return n > 2\n\n    # 返回 n 的幂列表，用于判断 n 是否为 2 的幂。\n    n = 2\n    for i in range(n):\n      if i > 0:\n        if i == n:\n            return i\n        else:\n          return i - 1\n\n\nclass FakeList:\n\n        def __init__(self, nums, max_len=None):\n     "
+ }
+]

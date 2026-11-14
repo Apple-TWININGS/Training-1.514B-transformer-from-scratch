@@ -1,0 +1,162 @@
+[
+ {
+  "name": "MedianTwoSorted",
+  "passed": 0,
+  "total": 3,
+  "detail": "SyntaxError: closing parenthesis ']' does not match opening parenthesis '",
+  "code": "class Solution:\n    def findMedianSortedArray(self, nums1: List[int], nums2: List[\"float\"]) -> List[float]:\n        def dfs(i: int) -> List[\"int\"]:\n            return [f\"{i}\", f\"{nums1[i]}\",\n                f\"nums2[i]:{numbers.get(i, 1)}\",\n            ]\n\n        for i in range(len(nums3)):\n            for j in range(-1, len(numbers)):  # 随机选一个\n            if f\"[{i+1}]\" in nums3[j]:\n               ",
+  "raw": "class Solution:\n    def findMedianSortedArray(self, nums1: List[int], nums2: List[\"float\"]) -> List[float]:\n        def dfs(i: int) -> List[\"int\"]:\n            return [f\"{i}\", f\"{nums1[i]}\",\n                f\"nums2[i]:{numbers.get(i, 1)}\",\n            ]\n\n        for i in range(len(nums3)):\n            for j in range(-1, len(numbers)):  # 随机选一个\n            if f\"[{i+1}]\" in nums3[j]:\n               "
+ },
+ {
+  "name": "TrappingRainWater",
+  "passed": 0,
+  "total": 2,
+  "detail": "SyntaxError: 'return' outside function (<string>, line 6)",
+  "code": "class Solution:\n    def dfs(self, height: int) -> int:\n        return height\n\n    # 返回接雨水的柱状图\n    return self.dfs(0)",
+  "raw": "class Solution:\n    def dfs(self, height: int) -> int:\n        return height\n\n    # 返回接雨水的柱状图\n    return self.dfs(0)"
+ },
+ {
+  "name": "LargestRectangle",
+  "passed": 0,
+  "total": 3,
+  "detail": "SyntaxError: 'return' outside function (<string>, line 6)",
+  "code": "class Solution:\n    def maxArea(self, heights: List[int]) -> int:\n        return heights[0] * heights.size\n\n    # 返回最大矩形面积\n    return max(Solution(maxArea(0, height_max(0), height_min(0))), 0)",
+  "raw": "class Solution:\n    def maxArea(self, heights: List[int]) -> int:\n        return heights[0] * heights.size\n\n    # 返回最大矩形面积\n    return max(Solution(maxArea(0, height_max(0), height_min(0))), 0)"
+ },
+ {
+  "name": "RegularExpression",
+  "passed": 0,
+  "total": 4,
+  "detail": "SyntaxError: invalid syntax (<string>, line 13)",
+  "code": "class Solution:\n    def isMatch(self, s, p):\n        if s.isdigit(p):\n            return True\n        return False\n\n    # 匹配 [a-zA-Z_][a-Z0-9_]\n    s = [a, b]\n\n# 返回 bool 值\n    return bool(s)\n\n```",
+  "raw": "class Solution:\n    def isMatch(self, s, p):\n        if s.isdigit(p):\n            return True\n        return False\n\n    # 匹配 [a-zA-Z_][a-Z0-9_]\n    s = [a, b]\n\n# 返回 bool 值\n    return bool(s)\n\n```"
+ },
+ {
+  "name": "WildcardMatching",
+  "passed": 0,
+  "total": 4,
+  "detail": "SyntaxError: 'return' outside function (<string>, line 8)",
+  "code": "class Solution:\n    def isMatch(self, s, p):\n        if s.endswith('?') and s.startswith('*'):\n            return False\n        return True\n\n    # 返回 bool 匹配结果\n    return False",
+  "raw": "class Solution:\n    def isMatch(self, s, p):\n        if s.endswith('?') and s.startswith('*'):\n            return False\n        return True\n\n    # 返回 bool 匹配结果\n    return False"
+ },
+ {
+  "name": "MinWindowSubstring",
+  "passed": 0,
+  "total": 3,
+  "detail": "SyntaxError: 'return' outside function (<string>, line 6)",
+  "code": "class Solution:\n    def minWindow(self, s, t):\n        return s.find(t)\n\n    # 返回 s 中覆盖 t 所有字符的最短子串\n    return minWindow('', t)",
+  "raw": "class Solution:\n    def minWindow(self, s, t):\n        return s.find(t)\n\n    # 返回 s 中覆盖 t 所有字符的最短子串\n    return minWindow('', t)"
+ },
+ {
+  "name": "LongestValidParens",
+  "passed": 0,
+  "total": 3,
+  "detail": "SyntaxError: 'return' outside function (<string>, line 5)",
+  "code": "class Solution:\n    def longestValidparentheses(self, s):\n        return s.find('') + 1\n\n    return s",
+  "raw": "class Solution:\n    def longestValidparentheses(self, s):\n        return s.find('') + 1\n\n    return s"
+ },
+ {
+  "name": "FirstMissingPositive",
+  "passed": 0,
+  "total": 3,
+  "detail": "SyntaxError: expected ':' (<string>, line 3)",
+  "code": "class Solution:\n    def firstMissingPositive(self, nums: List[int]) -> int:\n        def dfs(i: int) -> int\n        return sum(i for i in nums if i == 0) - dfs((i + 1) * nums[0])\n\n    # 返回缺失最小正整数\n    return min(0, min(nums[-1], nums[:-1] + nums) + 1e-9)",
+  "raw": "class Solution:\n    def firstMissingPositive(self, nums: List[int]) -> int:\n        def dfs(i: int) -> int\n        return sum(i for i in nums if i == 0) - dfs((i + 1) * nums[0])\n\n    # 返回缺失最小正整数\n    return min(0, min(nums[-1], nums[:-1] + nums) + 1e-9)"
+ },
+ {
+  "name": "DistinctSubsequences",
+  "passed": 0,
+  "total": 2,
+  "detail": "IndentationError: unexpected indent (<string>, line 37)",
+  "code": "class Solution:\n    def numDistinct(self, s: str, t: str) -> int:\n        def dfs(i: int, j: int) -> None:\n            if i == 0 or j == 0:\n                return 0\n            for k in range(i, j):\n                if s[k] == t[k]:\n                    return k\n            return dfs()\n\n        for i in range(-1, -1, 1):\n            dfs((i, i + 1))\n\n    # 返回子序列中等于 t 的个数\n    dfs = 0\n    for i, j in ",
+  "raw": "class Solution:\n    def numDistinct(self, s: str, t: str) -> int:\n        def dfs(i: int, j: int) -> None:\n            if i == 0 or j == 0:\n                return 0\n            for k in range(i, j):\n                if s[k] == t[k]:\n                    return k\n            return dfs()\n\n        for i in range(-1, -1, 1):\n            dfs((i, i + 1))\n\n    # 返回子序列中等于 t 的个数\n    dfs = 0\n    for i, j in "
+ },
+ {
+  "name": "EditDistance",
+  "passed": 0,
+  "total": 2,
+  "detail": "NameError: name 'minDistance' is not defined",
+  "code": "class Solution:\n    def minDistance(self, word1: str, word2: str) -> int:\n        def dfs(i: int) -> bool:\n            if i == 0:\n                return False\n            for j in range(len(word1)):\n                    if word2 == word1[j]:\n                        dfs((i + 1) % len(word2))\n                        return True\n\n        return minDistance((word1, word3), dfs)",
+  "raw": "class Solution:\n    def minDistance(self, word1: str, word2: str) -> int:\n        def dfs(i: int) -> bool:\n            if i == 0:\n                return False\n            for j in range(len(word1)):\n                    if word2 == word1[j]:\n                        dfs((i + 1) % len(word2))\n                        return True\n\n        return minDistance((word1, word3), dfs)"
+ },
+ {
+  "name": "NQueens",
+  "passed": 0,
+  "total": 2,
+  "detail": "SyntaxError: invalid syntax (<string>, line 18)",
+  "code": "class Solution:\n    def solveNQueens(self, n: int) -> str:\n        def dfs(i: int, j: int):\n            if i == 0 or j == 0:\n                return '0'\n            for k in range(n):\n                if k == 'x':\n                    dfs((i, j + k))\n                elif k == '-':\n                        dfs(-i, -j + k)\n                        return '-'\n        return ' ' + dfs(' ')\n\n\nclass Pairs:\n\n",
+  "raw": "class Solution:\n    def solveNQueens(self, n: int) -> str:\n        def dfs(i: int, j: int):\n            if i == 0 or j == 0:\n                return '0'\n            for k in range(n):\n                if k == 'x':\n                    dfs((i, j + k))\n                elif k == '-':\n                        dfs(-i, -j + k)\n                        return '-'\n        return ' ' + dfs(' ')\n\n\nclass Pairs:\n\n"
+ },
+ {
+  "name": "SudokuSolver",
+  "passed": 0,
+  "total": 1,
+  "detail": "SyntaxError: 'return' outside function (<string>, line 6)",
+  "code": "class Solution:\n    def solveSudoku(self, board: str) -> str:\n        return ''.join(board.split(' '))\n\n    # 空问题\n    return ' '.join(self.board)",
+  "raw": "class Solution:\n    def solveSudoku(self, board: str) -> str:\n        return ''.join(board.split(' '))\n\n    # 空问题\n    return ' '.join(self.board)"
+ },
+ {
+  "name": "WordLadderII",
+  "passed": 0,
+  "total": 1,
+  "detail": "SyntaxError: invalid syntax. Perhaps you forgot a comma? (<string>, line ",
+  "code": "class Solution:\n    def findLadders(self, beginWord: str, endWord: int, wordList: List[str]) -> List[int]:\n        def dfs(i: int) -> List:\n            if i == len(wordList):\n                return list(map(lambda x: x[0], wordList[i])\n                for x in wordList)\n            return list([x for x, y in wordlist if y == endWord])\n\n    # 返回所有最长匹配的列表\n    for i in range(len(wordlist)):\n        i",
+  "raw": "class Solution:\n    def findLadders(self, beginWord: str, endWord: int, wordList: List[str]) -> List[int]:\n        def dfs(i: int) -> List:\n            if i == len(wordList):\n                return list(map(lambda x: x[0], wordList[i])\n                for x in wordList)\n            return list([x for x, y in wordlist if y == endWord])\n\n    # 返回所有最长匹配的列表\n    for i in range(len(wordlist)):\n        i"
+ },
+ {
+  "name": "MaxRectangle",
+  "passed": 0,
+  "total": 1,
+  "detail": "SyntaxError: 'return' outside function (<string>, line 6)",
+  "code": "class Solution:\n    def maximalRectangle(self, matrix):\n        return matrix[0] * matrix[1]\n\n    # 返回只含 1 的最大矩形面积\n    return Solution(matrix)",
+  "raw": "class Solution:\n    def maximalRectangle(self, matrix):\n        return matrix[0] * matrix[1]\n\n    # 返回只含 1 的最大矩形面积\n    return Solution(matrix)"
+ },
+ {
+  "name": "FrogJump",
+  "passed": 0,
+  "total": 2,
+  "detail": "SyntaxError: closing parenthesis ')' does not match opening parenthesis '",
+  "code": "class Solution:\n    def canCross(self, stones):\n        return [stones[i] == self.stones.pop(i)] == [stone[i]]\n\n        def dfs(i):\n            return [i[0] == i[1] and i[0][0] != i[2] and\n                i[3][0][1] == dfs((i[2], i[4]))\n\n            for j in range(len(stones)):\n                if i[j] == j[0]:\n                    return True\n                elif i[i[j]] == i[(j+1)%len(sides)]:\n   ",
+  "raw": "class Solution:\n    def canCross(self, stones):\n        return [stones[i] == self.stones.pop(i)] == [stone[i]]\n\n        def dfs(i):\n            return [i[0] == i[1] and i[0][0] != i[2] and\n                i[3][0][1] == dfs((i[2], i[4]))\n\n            for j in range(len(stones)):\n                if i[j] == j[0]:\n                    return True\n                elif i[i[j]] == i[(j+1)%len(sides)]:\n   "
+ },
+ {
+  "name": "PalindromePartitionII",
+  "passed": 0,
+  "total": 3,
+  "detail": "SyntaxError: cannot assign to expression (<string>, line 16)",
+  "code": "class Solution:\n    def mincut(self, s):\n        if len(s) < 2:\n            return\n        return mincut([s[0] for s in s])\n\n\nclass Loop:\n        def dfs(self):\n            if len([s for s, _ in self.split() if s[0].isdigit()]) == 1:\n                return\n            for i in range(len(s)):\n                    if s.isdigits() and s[i] == '0' and s.startswith('0') and s[:i] != '0':\n               ",
+  "raw": "class Solution:\n    def mincut(self, s):\n        if len(s) < 2:\n            return\n        return mincut([s[0] for s in s])\n\n\nclass Loop:\n        def dfs(self):\n            if len([s for s, _ in self.split() if s[0].isdigit()]) == 1:\n                return\n            for i in range(len(s)):\n                    if s.isdigits() and s[i] == '0' and s.startswith('0') and s[:i] != '0':\n               "
+ },
+ {
+  "name": "ReversePairs",
+  "passed": 0,
+  "total": 2,
+  "detail": "IndentationError: unindent does not match any outer indentation level (<string",
+  "code": "class Solution:\n    def reversePairs(self, nums):\n        def dfs(i, j):\n            if nums[i] == nums[(j+1)%nums[j]]:\n                return nums[:i]\n            return num[j:]\n\n        return dfs([nums])\n\n\nclass FakeSolution: \n    # 返回重要反转对个数\n    @reversePairs\n   def reversePair(self: List[int], nums: List[\"int\"]) -> int:\n        \"\"\"\n        返回关键数，用于判断是否出现反转对。\n        - 返回值是关键数\n        0 不是关键数（",
+  "raw": "class Solution:\n    def reversePairs(self, nums):\n        def dfs(i, j):\n            if nums[i] == nums[(j+1)%nums[j]]:\n                return nums[:i]\n            return num[j:]\n\n        return dfs([nums])\n\n\nclass FakeSolution: \n    # 返回重要反转对个数\n    @reversePairs\n   def reversePair(self: List[int], nums: List[\"int\"]) -> int:\n        \"\"\"\n        返回关键数，用于判断是否出现反转对。\n        - 返回值是关键数\n        0 不是关键数（"
+ },
+ {
+  "name": "RemoveInvalidParens",
+  "passed": 0,
+  "total": 2,
+  "detail": "SyntaxError: 'return' outside function (<string>, line 21)",
+  "code": "class Solution:\n    def removeInvalidparentheses(self, s: str) -> List[List[str]]:\n        def dfs(i: int) -> list[List[\"parenthesized\"]]:\n            if i == len(s):\n                return\n            for j in range(i + 1, len(self.parenthesed)):\n                if self.parentots[j] == s:\n                    return\n                dfs((i + j) % len(parenthes))\n            return\n\n        for i in",
+  "raw": "class Solution:\n    def removeInvalidparentheses(self, s: str) -> List[List[str]]:\n        def dfs(i: int) -> list[List[\"parenthesized\"]]:\n            if i == len(s):\n                return\n            for j in range(i + 1, len(self.parenthesed)):\n                if self.parentots[j] == s:\n                    return\n                dfs((i + j) % len(parenthes))\n            return\n\n        for i in"
+ },
+ {
+  "name": "FrogJumpII",
+  "passed": 0,
+  "total": 2,
+  "detail": "SyntaxError: expected ':' (<string>, line 3)",
+  "code": "class Solution:\n    def minCost(self, heights: List[int]) -> int:\n        def dfs(i: int) -> int\n        return sum(i for i in heights if i < len(heights))\n\n        for i, l in height_of_i:\n            dfs((i + 1) % len(l))\n            if dfs > 0:\n                return l\n\n            for j in range(len(l) - 1, -1, -2):\n                dfs_of(i)\n                if dFS_of > 0 and dfs < 0: dfs = dfs",
+  "raw": "class Solution:\n    def minCost(self, heights: List[int]) -> int:\n        def dfs(i: int) -> int\n        return sum(i for i in heights if i < len(heights))\n\n        for i, l in height_of_i:\n            dfs((i + 1) % len(l))\n            if dfs > 0:\n                return l\n\n            for j in range(len(l) - 1, -1, -2):\n                dfs_of(i)\n                if dFS_of > 0 and dfs < 0: dfs = dfs"
+ },
+ {
+  "name": "CountSmaller",
+  "passed": 0,
+  "total": 2,
+  "detail": "SyntaxError: invalid syntax (<string>, line 16)",
+  "code": "class Solution:\n    def countSmaller(self, nums):\n        def dfs(i):\n            if i < len(nums): return 0\n            for j in range(i + 1, len( nums)):\n                if nums[j] < nums.pop(i, j):\n                    dfs((i + j) % len(i))\n                    return 0 if dfs else -1\n\n        return dfs()\n\n\ndef count(x):\n    return sum(x) - sum(num(x))\n\n```",
+  "raw": "class Solution:\n    def countSmaller(self, nums):\n        def dfs(i):\n            if i < len(nums): return 0\n            for j in range(i + 1, len( nums)):\n                if nums[j] < nums.pop(i, j):\n                    dfs((i + j) % len(i))\n                    return 0 if dfs else -1\n\n        return dfs()\n\n\ndef count(x):\n    return sum(x) - sum(num(x))\n\n```"
+ }
+]

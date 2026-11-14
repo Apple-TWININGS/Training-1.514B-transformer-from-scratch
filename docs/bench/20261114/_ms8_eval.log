@@ -1,0 +1,26 @@
+[2026-11-14 12:50:55] 等权重 /root/autodl-tmp/ckpt_arms500/armB_S16_B200k_ms8.pt
+[2026-11-14 13:31:54] 权重已出现
+[2026-11-14 13:31:54] 开始评 LC Easy 10
+[ms8] TwoSum              0/2  TypeError: twoSum() missing 1 required positional argument: '
+[ms8] PalindromeNumber    0/3  TypeError: isPalindrome() missing 1 required positional argum
+[ms8] RomanToInt          0/3  TypeError: romanToInt() missing 1 required positional argumen
+[ms8] LongestCommonPrefix 0/2  RuntimeError: 函数名不对
+[ms8] ValidParentheses    0/3  TypeError: isValid() missing 1 required positional argument: 
+[ms8] MergeTwoList        0/2  TypeError: mergeTwoLists() missing 1 required positional argu
+[ms8] RemoveDuplicates    0/2  TypeError: removeDuplicates() missing 1 required positional a
+[ms8] PlusOne             0/2  TypeError: plusOne() missing 1 required positional argument: 
+[ms8] SqrtX               0/3  TypeError: mySqrt() missing 1 required positional argument: '
+[ms8] ClimbStairs         0/3  SyntaxError: invalid syntax (<string>, line 1)
+[ms8] MaxProfit           0/2  TypeError: maxProfit() missing 1 required positional argument
+[ms8] SingleNumber        0/2  TypeError: singleNumber() missing 1 required positional argum
+[ms8] MajorityElement     0/2  RuntimeError: 函数名不对
+[ms8] MoveZeroes          0/1  TypeError: moveZeroes() missing 1 required positional argumen
+[ms8] ReverseString       0/1  TypeError: reverseString() missing 1 required positional argu
+[ms8] FizzBuzz            0/2  TypeError: fizzBuzz() missing 1 required positional argument:
+[ms8] MaxSubArray         0/2  TypeError: maxSubArray() missing 1 required positional argume
+[ms8] ContainsDuplicate   0/2  TypeError: containsDuplicate() missing 1 required positional 
+[ms8] ExcelColumn         0/3  TypeError: titleToNumber() missing 1 required positional argu
+[ms8] PowerOfTwo          0/3  TypeError: isPowerOfTwo() missing 1 required positional argum
+
+=== ms8 easy: 完全通过 0/20 · 用例 0/45 ===
+[2026-11-14 13:32:08] 完成
