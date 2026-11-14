@@ -1,0 +1,8 @@
+127.0.0.1 - - [14/Nov/2026 17:52:08] code 501, message Unsupported method ('GET')
+127.0.0.1 - - [14/Nov/2026 17:52:08] "GET /chat HTTP/1.1" 501 -
+127.0.0.1 - - [14/Nov/2026 17:52:43] code 501, message Unsupported method ('GET')
+127.0.0.1 - - [14/Nov/2026 17:52:43] "GET /board610 HTTP/1.1" 501 -
+127.0.0.1 - - [14/Nov/2026 17:52:43] code 501, message Unsupported method ('GET')
+127.0.0.1 - - [14/Nov/2026 17:52:43] "GET /board HTTP/1.1" 501 -
+127.0.0.1 - - [14/Nov/2026 17:52:43] code 501, message Unsupported method ('GET')
+127.0.0.1 - - [14/Nov/2026 17:52:43] "GET /chat HTTP/1.1" 501 -
