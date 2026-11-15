@@ -3106,13 +3106,17 @@ class Handler(BaseHTTPRequestHandler):
         self._send(200, body, "application/json; charset=utf-8")
 
     def _bench_leaderboard(self) -> None:
-        """排行榜数据：离线算好的 JSON 直接透传，缺文件时报清楚怎么生成。"""
-        if not BOARD_JSON.is_file():
+        """排行榜数据：2026-11-15 起对外只暴露 610 榜（board610.json）。
+
+        旧榜（200 题 / 9 维维度等权）只作内部诊断，已归档到 docs/bench/archive/；
+        两把尺子的分数不可比较，接口层不再混着返回。
+        """
+        if not BOARD610_JSON.is_file():
             self._send(500, json.dumps(
-                {"ok": False, "error": "排行榜数据还没生成：python ops/_bench_leaderboard.py"},
+                {"ok": False, "error": "610 榜还没生成：docs/bench/board610.json"},
                 ensure_ascii=False).encode("utf-8"), "application/json; charset=utf-8")
             return
-        self._send(200, BOARD_JSON.read_bytes(), "application/json; charset=utf-8")
+        self._send(200, BOARD610_JSON.read_bytes(), "application/json; charset=utf-8")
 
     def _wall_events(self) -> None:
         """SSE：先补最近历史，再实时推；每 15 秒一个心跳注释。"""
