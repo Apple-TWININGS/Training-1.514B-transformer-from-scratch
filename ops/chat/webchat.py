@@ -3051,7 +3051,7 @@ def render_board610() -> str:
             ("halluc", "幻觉/14"), ("eq", "情商/18"), ("creative", "创作/30"),
             ("code", "代码/25"), ("fmt", "格式/15")]
     ours = ("armB", "s16_arm", "M500L", "L6")
-    head = ("<tr><th>#</th><th>模型</th><th>总/610</th><th>率</th><th>v3/285</th>"
+    head = ("<tr><th>#</th><th>模型</th><th>参数</th><th>总/610</th><th>率</th><th>v3/285</th>"
             "<th>工具/125</th><th>知识/200</th>"
             + "".join(f"<th>{lab}</th>" for _, lab in dims) + "</tr>")
     body = []
@@ -3061,6 +3061,7 @@ def render_board610() -> str:
         cls = " class='ours'" if str(r["model"]).startswith(ours) else ""
         body.append(
             f"<tr{cls}><td>{i}</td><td class='m'>{r['model']}</td>"
+            f"<td style='color:#8d98a8'>{r.get('params', '—')}</td>"
             f"<td class='tot'>{r['total']}</td><td>{r.get('rate', '')}%</td>"
             f"<td>{r.get('v3', '')}</td><td>{r.get('tool', '')}</td><td>{r.get('kn', '')}</td>"
             f"{cells}</tr>")

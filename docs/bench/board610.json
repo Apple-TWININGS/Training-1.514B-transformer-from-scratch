@@ -3,7 +3,7 @@
  "rows": [
   {
    "model": "Qwen2.5-1.5B-Instruct",
-   "params_m": null,
+   "params": "1.54B",
    "total": 268,
    "n": 610,
    "rate": 43.9,
@@ -47,7 +47,7 @@
   },
   {
    "model": "Qwen2.5-0.5B-Instruct",
-   "params_m": null,
+   "params": "0.49B",
    "total": 228,
    "n": 610,
    "rate": 37.4,
@@ -91,7 +91,7 @@
   },
   {
    "model": "Hunyuan-0.5B-Instruct",
-   "params_m": null,
+   "params": "0.5B",
    "total": 184,
    "n": 610,
    "rate": 30.2,
@@ -135,7 +135,7 @@
   },
   {
    "model": "MiniCPM-1B-sft",
-   "params_m": null,
+   "params": "1.36B",
    "total": 183,
    "n": 610,
    "rate": 30.0,
@@ -179,7 +179,7 @@
   },
   {
    "model": "Qwen3.5-0.8B-base",
-   "params_m": null,
+   "params": "0.8B",
    "total": 180,
    "n": 610,
    "rate": 29.5,
@@ -223,7 +223,7 @@
   },
   {
    "model": "Llama-3.2-1B-Instruct",
-   "params_m": null,
+   "params": "1.23B",
    "total": 131,
    "n": 610,
    "rate": 21.5,
@@ -267,7 +267,7 @@
   },
   {
    "model": "armB_S16_B200k_ms5",
-   "params_m": null,
+   "params": "0.51B",
    "total": 131,
    "n": 610,
    "rate": 21.5,
@@ -311,7 +311,7 @@
   },
   {
    "model": "s16_arm8",
-   "params_m": null,
+   "params": "0.51B",
    "total": 92,
    "n": 610,
    "rate": 15.1,
@@ -355,7 +355,7 @@
   },
   {
    "model": "s16_arm11",
-   "params_m": null,
+   "params": "0.51B",
    "total": 90,
    "n": 610,
    "rate": 14.8,
@@ -399,7 +399,7 @@
   },
   {
    "model": "BitNet-b1.58-2B-4T",
-   "params_m": null,
+   "params": "2.4B",
    "total": 88,
    "n": 610,
    "rate": 14.4,
@@ -443,7 +443,7 @@
   },
   {
    "model": "armB_gen",
-   "params_m": null,
+   "params": "0.51B",
    "total": 86,
    "n": 610,
    "rate": 14.1,
@@ -487,7 +487,7 @@
   },
   {
    "model": "armB_pro",
-   "params_m": null,
+   "params": "0.51B",
    "total": 83,
    "n": 610,
    "rate": 13.6,
@@ -531,7 +531,7 @@
   },
   {
    "model": "armB_S12_B500pro",
-   "params_m": null,
+   "params": "0.51B",
    "total": 83,
    "n": 610,
    "rate": 13.6,
@@ -575,7 +575,7 @@
   },
   {
    "model": "MiniCPM4-0.5B",
-   "params_m": null,
+   "params": "0.5B",
    "total": 78,
    "n": 610,
    "rate": 12.8,
@@ -619,7 +619,7 @@
   },
   {
    "model": "Gemma-3-270M-it",
-   "params_m": null,
+   "params": "0.27B",
    "total": 76,
    "n": 610,
    "rate": 12.5,
@@ -663,7 +663,7 @@
   },
   {
    "model": "L6",
-   "params_m": null,
+   "params": "0.34B",
    "total": 73,
    "n": 610,
    "rate": 12.0,

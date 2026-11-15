@@ -24,8 +24,8 @@
 
 \title{\bfseries Tokenizers Do Not Compete on Perplexity,\\
 and Corpus Composition Bounds Capability at 500M Parameters\\[2pt]
-\large A two-track study from a 1.3M-parameter scratch implementation to a
-500M-parameter pre-training run, with a 1.5B run in progress}
+\large A two-track study: a 1.3M-parameter character-level toy model for the tokenizer
+experiments, a 500M-parameter pre-training run for the data questions, and a 1.5B run in progress}
 
 \author{Training-a-Transformer-from-Scratch}
 \date{\today}
@@ -50,14 +50,15 @@ descriptive statistic.}
 
 \textbf{(ii) A 510M model that matches a 1B model on our ruler, and the reason the gap to a 1.5B
 model is data rather than architecture.} Pre-trained on \textbf{10B tokens} and then fine-tuned on 200k rows, our final 510M arm scores
-\textbf{131/610} --- the same total as Llama-3.2-1B-Instruct on the same harness, which the
-299-item bootstrap cannot separate from ours ($p=0.121$), even though that model saw three orders of
-magnitude more pre-training tokens. For reference: \textbf{37.4\%}
+\textbf{131/610} --- the same total as Llama-3.2-1B-Instruct on the same harness, on the 610 total the two are tied at 131, and on the
+299-item zero-leak subset the bootstrap gives $p=0.121$ (not separable), even though that model saw
+three orders of magnitude more pre-training tokens. For reference: \textbf{37.4\%}
 (228/610) for an external 0.5B instruct model and \textbf{43.9\%} (268/610) for a 1.5B model
 (Table~\ref{tab:ours610}). Getting there took 40\% of the candidate corpus removed --- whole-corpus
 8-gram repetition falls from \textbf{21.5\%} to \textbf{9.2\%} --- while a modern-versus-legacy
-architecture swap moves validation loss by $0.246/0.193/0.204$~nat, i.e.\ the same order as the
-noise floor. The gap to the 1.5B model is not uniform: it is largest in knowledge (96 vs.\ 44 items)
+architecture swap moves validation loss by $0.246/0.193/0.204$~nat at the 0.5/1.0/1.5B-token
+checkpoints of a \emph{single} seed (the noise floor $\pm0.2$~nat is likewise single-seed),
+i.e.\ the difference is the same order as the noise. The gap to the 1.5B model is not uniform: it is largest in knowledge (96 vs.\ 44 items)
 and smallest in format.
 
 We also report what did not work --- chain-of-thought data as a general lever, keyword judges as
@@ -117,9 +118,10 @@ Our contributions are:
   an not yet measured staged schedule reported as a recipe rather than as a result, plus a KV cache
   validated by token identity rather than by inspecting samples
   (Section~\ref{sec:throughput}).
-\item A capability ruler of 200 items over 9 dimensions with an explicit noise
-  floor, applied to nine models including three external families
-  (Section~\ref{sec:capability}).
+\item A capability ruler of \textbf{610 items} over \textbf{19 dimensions} with an
+  explicit noise floor and a leak-status label per ruler, applied to \textbf{16 models}
+  including six external families plus two 270M--2.4B anchors
+  (Table~\ref{tab:ruler}, Table~\ref{tab:ours610}).
 \item Engineering discipline that we consider part of the method: every launch
   passes seven pre-flight gates, every checkpoint records its lineage, and every
   corpus append is reconciled byte-for-byte.
