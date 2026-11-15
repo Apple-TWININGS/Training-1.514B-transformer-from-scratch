@@ -377,7 +377,51 @@ def main() -> int:
     logf = open(out / "log.jsonl", "a", encoding="utf-8") if rank0() else None
     t0 = time.time()
     base_seen = seen
+
+    #: ── BUCKET-PREFLIGHT-20261115 ──────────────────────────────
+    #: 日志能证明跑了多少步，但证明不了每个桶真的按配额被抽到。2026-11-15 的观察：
+    #: 当前 run 的 255 个采样点里有 11 个桶一次没出现（wiki / books_zh / novel /
+    #: ultrafine_zh / dl_wiki_zh / annual_report / cot_math / judgement_zh /
+    #: instr_seed / ind / stem_text），而分片与 offsets 都在 → 只能靠实测计数判断。
+    _bk_probe: collections.Counter = collections.Counter()
+    _bk_checked = False
+    _BK_WINDOW = 600          # 个 batch（≈75 步，约 2 分钟）
+
+    def _bk_preflight() -> None:
+        """实测桶占比 vs 采样器当前权重；明显被饿死就硬失败。"""
+        nonlocal _bk_checked
+        _bk_checked = True
+        n = sum(_bk_probe.values())
+        weights = dict(sampler.buckets)          # 已含阶段乘数
+        tot_w = sum(weights.values()) or 1.0
+        rows, bad = [], []
+        for b, w in sorted(weights.items(), key=lambda kv: -kv[1]):
+            exp_n = (w / tot_w) * n
+            got = _bk_probe.get(b, 0)
+            ratio = (got / exp_n) if exp_n > 0 else 1.0
+            flag = exp_n >= 5 and ratio < 0.5
+            rows.append((b, got, exp_n, ratio, flag))
+            if flag:
+                bad.append((b, got, exp_n))
+        if rank0():
+            say(f"── 桶占比预检（前 {n} 个 batch）──")
+            say(f"  {'bucket':<18}{'实测':>6}{'期望':>8}{'比值':>7}")
+            for b, got, exp_n, ratio, flag in rows:
+                say(f"  {b:<18}{got:>6}{exp_n:>8.1f}{ratio:>7.2f}{'  ❌' if flag else ''}")
+            pathlib.Path(a.out, "bucket_counts.json").write_text(
+                json.dumps({"n": n, "counts": dict(_bk_probe)},
+                           ensure_ascii=False, indent=1), encoding="utf-8")
+        if bad:
+            detail = ", ".join(f"{b}(实测{got}/期望{exp_n:.0f})" for b, got, exp_n in bad)
+            raise SystemExit(
+                f"❌ 桶占比预检失败：{len(bad)} 个桶严重低于配额 → {detail}\n"
+                f"   分片与 offsets 都在，说明是采样路径问题（_refill/_index_of 的重试）。")
+        if rank0():
+            say("✅ 桶占比预检通过")
+
     for step in range(step0 + 1, total_steps + 1):
+        if (not _bk_checked) and sum(_bk_probe.values()) >= _BK_WINDOW:
+            _bk_preflight()
         apply_stage(step / max(1, total_steps))
         warm = min(1.0, step / max(1, a.warmup))
         if bounds and len(bounds) >= 2 and step / max(1, total_steps) >= bounds[1]:
@@ -399,6 +443,7 @@ def main() -> int:
             #: 2026-11-07：预取队列现在返回 (batch, (profile, bucket))，
             #: 这样日志里能直接写清「这一步读的是哪个桶」，不必再用离线重放反推。
             _raw, (_prof, _bk) = feed.get()
+            _bk_probe[_bk] += 1
             buf = _raw.astype(np.int64, copy=False)
             #: 2026-11-05 18:3x：分片里存在**长段全零 token**（实测
             #: corpus-v21/judgement_zh/judgement_zh_0002.bin 有 7.09M 连续全零，
@@ -413,6 +458,7 @@ def main() -> int:
                         "❌ 连续 2000 个 batch 全零/近全零：检查分片（已知 "
                         "judgement_zh_0002.bin 有 7.09M 全零块）")
                 _raw, (_prof, _bk) = feed.get()
+                _bk_probe[_bk] += 1
                 buf = _raw.astype(np.int64, copy=False)
             if _skip and rank0():
                 say(f"  ⚠️ 跳过 {_skip} 个全零/近全零 batch（分片零区）")
