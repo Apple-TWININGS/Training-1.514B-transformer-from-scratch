@@ -291,6 +291,8 @@ statistic.
 
 \begin{table}[h]
 \centering\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{llcc}
 \toprule
 Accounting convention & Definition & S tier & L tier \\
@@ -792,7 +794,9 @@ Five rulers exist in this project and they are \emph{not} interchangeable. Every
 table names its ruler in the caption; this table is the registry.
 
 \begin{table}[h]
-\centering\small
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{llrl}
 \toprule
 Ruler & Composition & Items & Used by \\
@@ -804,7 +808,7 @@ loses 1--2 foreign-language/licence items, giving 87/46/47/12/12/24 & 291 & Tabl
 \texttt{final118} & final paper, historical                  & 118 & Table \ref{tab:leak} \\
 \texttt{midterm219} & core 300 minus trained 81              & 219 & Table \ref{tab:leak} \\
 \texttt{bench299} & zero-leak rebuild of the core            & 299 & Section \ref{sec:leak} \\
-\end{tabular}
+\end{tabular}}
 \caption{Ruler registry. The 610-item suite is primary; the 118- and 219-item papers are reported
 only to explain the historical ranking reversal. Numbers from different rows are \emph{not}
 comparable and are never subtracted from one another.}
@@ -1333,8 +1337,8 @@ over $\ge$5k-step windows are.}
 \end{figure}
 
 
-Fixing the token budget at the then-planned 45B, the data-to-parameter ratio is the variable of
-interest. Table~\ref{tab:param-tradeoff} lists the three candidates we measured on
+Fixing the token budget at the then-planned 45B (now superseded by 36B), the
+data-to-parameter ratio was the variable of interest. Table~\ref{tab:param-tradeoff} lists the three candidates we measured on
 a single A800 (bf16 with fp32 master weights,
 \texttt{expandable\_segments} enabled, \texttt{torch.compile} on).
 
@@ -1342,17 +1346,18 @@ a single A800 (bf16 with fp32 master weights,
 \centering
 \caption{Architecture candidates. Throughput is measured on one A800 at sequence
 length 2{,}048; the two-GPU column applies the measured scaling factor of
-$1.64\times$. Cost assumes \textyen 11/hour for two GPUs. The 30B wall clock is the
-earlier budget; the adopted candidate B was planned at 45B, and its 45B wall clock is a
-projection pending a steady-state measurement.}
+$1.64\times$. Cost assumes \textyen 11/hour for two GPUs. The 30B wall clock is the earlier budget; the 45B plan it was originally computed for is
+superseded by the 36B budget and is therefore not shown.}
 \label{tab:param-tradeoff}
-\begin{tabular}{lrrrrrrr}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
 \hline
 Candidate & Parameters & micro & VRAM/GPU & 1-GPU tok/s & 2-GPU (proj.) & 30B (2 GPUs) \\
 \hline
 1.22B & 1{,}220{,}666{,}368 & 8 & 69.5\,GB & 18{,}900 & 31{,}000 & 11.2\,d \\
 A     & 1{,}363{,}237{,}888 & 8 & 76.3\,GB & 15{,}784 & 25{,}885 & 13.4\,d \\
-\textbf{B} & \textbf{1{,}513{,}627{,}776} & \textbf{3}$^\dagger$ & \textbf{67.7\,GB} & \textbf{14{,}525} & \textbf{23{,}821} & \textbf{14.6\,d} & \textbf{21.9\,d} \\
+\textbf{B} & \textbf{1{,}513{,}627{,}776} & \textbf{3}$^\dagger$ & \textbf{67.7\,GB} & \textbf{14{,}525} & \textbf{23{,}821} & \textbf{14.6\,d} \\
 \hline
 \end{tabular}
 \end{table}
@@ -1794,24 +1799,32 @@ Nothing else changed: same floors in the behaviour block, same code block, same 
 
 \begin{table}[h]
 \centering\small
-\begin{tabular}{lrrrrrrr}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrrrrr}
 \toprule
-Arm & rows & biz / know & 610 & know/87 & domain/140 & eq/18 & traps/20 \\
+Arm & rows & biz / know & 610 & v3$_{285}$ & tool$_{125}$ & kn$_{200}$
+    & know$_{87}$ & dom$_{140}$ & eq$_{18}$ & traps$_{20}$ \\
 \midrule
-ms5  (control)   & 200k & 80k / 68k & \textbf{131} & 27 & 45 & 9  & 6 \\
-ms14 (intervention) & 200k & \textbf{60k / 88k} & \textbf{131} & 27 & 43 & 12 & 5 \\
+ms5  (control $=$ Table~\ref{tab:ours-610-ablation} final row) & 200k & 80k / 68k
+    & \textbf{131} & 67 & 16 & 48 & 27 & 45 & 9 & 6 \\
+ms14 (intervention) & 200k & \textbf{60k / 88k}
+    & \textbf{131} & 66 & 18 & 47 & 27 & 43 & 12 & 5 \\
 \midrule
-ms11             & 300k & 80k / 68k & 124 & --- & --- & --- & 5 \\
-ms9              & 200k & 80k / 68k + code bank 300 & 119 & 25 & 40 & 9 & 2 \\
-ms10             & 200k & 60k / 68k & 120 & --- & --- & --- & 3 \\
-ms12             & 30k  & proportional & 104 & 19 & 35 & 8 & --- \\
-ms13b            & 15k  & proportional & 98 & 21 & 34 & 9 & 6 \\
+ms11  (300k rows)        & 300k & 80k / 68k        & 124 & --- & --- & --- & --- & --- & --- & 5 \\
+ms9   (+ code bank 300)  & 200k & 80k / 68k        & 119 & --- & --- & --- & 25 & 40 & 9  & 2 \\
+ms10  (behav 30k)        & 200k & 60k / 68k        & 120 & --- & --- & --- & --- & --- & --- & 3 \\
+ms12  (30k subset)       & 30k  & proportional     & 104 & --- & --- & --- & 19 & 35 & 8  & --- \\
+ms13b (15k subset)       & 15k  & proportional     &  98 & --- & --- & --- & 21 & 34 & 9  & 6 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \caption{The intervention and its neighbourhood. Moving 10\% of the SFT rows from business to
 knowledge leaves the total unchanged at 131/610; every dimension-level delta is $\pm3$ items, i.e.\
-inside the noise measured in Section~\ref{sec:leak}. The rows below the mid-rule are not controls:
-they change the row count, the behaviour budget, or both.}
+inside the noise measured in Section~\ref{sec:leak}. Both rows carry the same empathy templates, so the only difference between them is the
+80k/68k vs 60k/88k split. The rows below the mid-rule are not controls: they change the row
+count, the behaviour budget, or both. Columns: v3/tool/kn are the three 610 blocks;
+know$_{87}$, dom$_{140}$, eq$_{18}$ are sub-dimensions of the v3 block (domain$_{140}$ is the subset of the knowledge 200 that carries a vertical-domain tag).}
 \label{tab:sft-intervention}
 \end{table}
 
@@ -1821,11 +1834,14 @@ largest single move is emotional behaviour (+3 of 18, which is why ms14 looks sl
 qualitative EQ probe). Six common-sense traps against five. \textbf{A 10\% redistribution of SFT data
 does not move capability at this scale.}
 
+A direct test of composition on the SFT side (Section~\ref{sec:sft-intervention}) returns a
+null; the composition claim in this paper is therefore about pre-training, not about SFT mixing.
 We therefore keep the composition claim where the data supports it: it is a claim about
 \emph{pre-training} composition (the audit in Section~\ref{sec:audit} changes whole-corpus 8-gram
 repetition from 21.5\% to 9.2\%), not about SFT mixing. What the SFT line \emph{does} establish is a
-row-count effect: 15k rows scores 98, 30k scores 104, 200k scores 131, 300k scores 124 --- i.e.\ more
-data helps until roughly 200k and then stops. That non-monotonicity is the reason
+row-count effect: 15k rows scores 98, 30k scores 104, 200k scores 131, 300k scores 124 --- i.e.\ more data helps until roughly 200k and then stops (all five row-count arms include the
+empathy templates of Table~\ref{tab:ours-610-ablation}'s final row, so the curve is not
+confounded with that change). That non-monotonicity is the reason
 Section~\ref{sec:code-format} recommends execution-filtered rows over volume.
 
 \subsection{The code column is a format score: an execution-based check}
@@ -1833,7 +1849,7 @@ Section~\ref{sec:code-format} recommends execution-filtered rows over volume.
 
 Every 610-item table in this paper reports a \texttt{code} column. We must be
 explicit about what it measures. Each code item carries a keyword specification
-(e.g.\ \verb|{"all": [["[::-1]"], ["reversed","join"], ["for","while"]]}|);
+(e.g.\ the group \verb|{"all"}| must match one of \verb|["[::-1]"]|, \verb|["reversed","join"]| or \verb|["for","while"]|);
 the judge checks that the answer contains one of the keyword groups, respects a
 length bound, and passes a CJK-hygiene filter. \textbf{The code is never
 executed.} A 510M model therefore scores $6/25$ on this column while several of
@@ -1874,8 +1890,8 @@ Two failure modes are instructive. In-curriculum errors are variable-name
 slips (\texttt{sum(num for x in nums ...)}, \texttt{max(numbers)},
 \texttt{dict.fromkeys(num)}) --- the model is already at capacity holding 300
 templates. Out-of-curriculum errors are \emph{template hijacking}:
-\texttt{TwoSum} becomes \texttt{nums[::-1] + target}, \texttt{ValidParentheses}
-becomes \texttt{s == s[::-1]}. The model has learned the \emph{shape} of an
+\texttt{TwoSum} becomes \verb|nums[::-1] + target|, \texttt{ValidParentheses}
+becomes \verb|s == s[::-1]|. The model has learned the \emph{shape} of an
 answer without its algorithm. We therefore (i) relabel the 610 \texttt{code}
 column as a format-compliance score everywhere it appears, and (ii) move code
 capability work to the 1.5B stage, where the capacity argument no longer binds,
@@ -1937,7 +1953,7 @@ does it leave; a person who is not hungry, how many dumplings can they eat.
 \toprule
 Arm & traps passed & characteristic failure \\
 \midrule
-ms5 & 4/20 & repeats the question instead of answering it \\
+ms5 & 6/20 & repeats the question instead of answering it \\
 ms10 & 3/20 & frog leaves the well ``on day 1'' \\
 ms11 & 5/20 & frog leaves ``on day 5'' \\
 \bottomrule
@@ -2052,7 +2068,7 @@ repeated to the point of memorisation.
 
 \paragraph{Persona leakage is a design property.} The small models occasionally
 emit character names from their fine-tuning data. We report this as a
-\emph{persona retention} measure, not as a regression, and we screen factual items
+\emph{persona-retention} measure, not as a regression, and we screen factual items
 with a name-leakage criterion so that it does not contaminate knowledge scores.
 
 \section{Limitations}
@@ -2144,7 +2160,7 @@ embeddings, a 65k vocabulary and a 4{,}096-token context:
 shape was rejected because at equal nameplate size it becomes 1.531B parameters, needs
 73.5\,GB of activation memory, and the 1--3\% effect it is supposed to buy is below our
 benchmark's resolution. The budget is \textbf{36B tokens} ($23.8\times$ the parameter
-count --- deliberately over-trained); the 33.03B-token corpus covers 0.73 epochs of it,
+count --- deliberately over-trained); the 33.03B-token corpus covers 0.92 epochs of it,
 with \textbf{+15.5B} of newly measured supply available. The launch is also the first to use
 the staged schedule of Table~\ref{tab:stages}; the boundary checkpoints it produces are
 what will let us price the recipe afterwards.
