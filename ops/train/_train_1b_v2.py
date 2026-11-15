@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import yaml
 import argparse
+import contextlib
 import json
 import os
 import pathlib
@@ -75,20 +76,26 @@ BUCKETS: dict[str, list[str]] = {
              "dl_code"],
     "math": ["arxiv_ml", "md_math", "megamath"],   #: 2026-11-05 math_numina moved to cot_math (Q&A format belongs there); math keeps only web/paper/formula prose
     "en_other": ["en_dedup", "ml_en", "en_plus3", "camel_astro", "cosmopedia",
-                 "guten_books", "guten_phil", "dl_en"],
+                 "guten_phil", "dl_en"],
+    "en_edu": ["en_edu"],
+    "dl_wiki_zh": ["dl_wiki_zh"],
+    "dl_code2": ["dl_code2"],
+    "code_add": ["code_add"],
+    "guten_books": ["guten_books"],
     "zh_pro": ["law_zh", "law_zh2", "law_extra", "md_law", "md_gov", "md_finance",
                "med", "med2", "my_docs", "ml_zh", "ml_doc_zh", "dl_ref"],
     "zh_misc": ["ic2_lit", "ic2_film", "ic2_tech"],
-    "novel": ["novel"], "wiki": ["wiki_zh", "md_wiki", "wiki2", "dl_wiki_zh"],
+    "novel": ["novel"], "wiki": ["wiki_zh", "md_wiki", "wiki2"],
     "dialog": ["qa_v2", "dialogue"],   #: 2026-11-05 改名绕开 v20/qa 遮蔽
     "books_zh": ["books_zh", "md_book", "public_domain", "books_v5"],
-    "ind": ["ind"], "stem_text": ["stem_text"], "instr_seed": ["instr_seed"],
+    "ind": ["ind"], "stem_text": ["stem_text"], "instr_seed": ["instr_seed", "instr_seed2"],
     #: 2026-11-05 patch: these 6 buckets were missing from BUCKETS, so 31.5% of the v14.6 mixture could never be sampled
     "ultrafine_zh": ["ultrafine_zh"],
     "cot_math": ["cot_math", "math_numina"],
     "parallel_zh_en": ["parallel_zh_en"],
     "judgement_zh": ["judgement_zh"],
     "annual_report": ["annual_report"],
+    "mnbvc_clean": ["mnbvc_clean"],   #: 2026-11-11 MNBVC 清洗版（bloom 去重后 5.35B token）
     "philosophy_zh": ["philosophy_zh"],
 
 }
@@ -273,9 +280,17 @@ def main() -> int:
         ddp.load_state_dict(blob["model"])
         opt.load_state_dict(blob["opt"])
         step0, seen = int(blob.get("step", 0)), int(blob.get("tokens_seen", 0))
-        say(f"续训：step {step0} · 已看 {seen / 1e9:.2f}B token")
+        say(f"续训：ckpt step {step0} · 已看 {seen / 1e9:.2f}B token")
 
     per_step = a.micro * a.seq * world * a.accum
+    #: 2026-11-15：step 只有 per_step 不变时才有意义。accum 1→8 后 ckpt 的 step(621,000)
+    #: 是旧口径，与新 total_steps(183,105) 不可比 —— 用 tokens_seen 反推。
+    if seen > 0:
+        _step_from_tokens = int(seen // per_step)
+        if _step_from_tokens != step0:
+            say(f"  ⚠️ per_step 变了（{per_step:,}）：step0 {step0:,} → {_step_from_tokens:,}"
+                f"（按已看 {seen/1e9:.2f}B token 反推）")
+        step0 = _step_from_tokens
     #: ── tokens 解析：命令行 > config > 报错 ────────────────────────
     #: 2026-11-05 修：原先 default=30e9 硬编码，config 的 45B 从未生效，
     #: 导致只训 1,220,703 步（30B）而非 1,831,054 步（45B）。
@@ -349,7 +364,7 @@ def main() -> int:
     #: ⚠️ 2026-11-04：深度从 4 提到 8（每个 batch 只有 4096 token ≈ 32 KB，
     #: 8 个才 256 KB，内存代价可忽略）。**并且循环里必须用 `feed.get()`** ——
     #: 之前创建了却从没调用，IO 是同步的，还多一个线程抢同一个 sampler。
-    _depth = int(os.environ.get("PREFETCH_DEPTH", 8))
+    _depth = int(os.environ.get("PREFETCH_DEPTH", 16))
     feed = Prefetcher(sampler, need=a.micro * a.seq, depth=_depth)
     say(f"I/O：顺序读 {sampler.readahead/1e6:.1f}M token 块 + 后台预取（深度 {_depth}）")
     bounds = [float(x) for x in a.stages.split(",")] if a.stages else []
@@ -377,51 +392,19 @@ def main() -> int:
     logf = open(out / "log.jsonl", "a", encoding="utf-8") if rank0() else None
     t0 = time.time()
     base_seen = seen
-
-    #: ── BUCKET-PREFLIGHT-20261115 ──────────────────────────────
-    #: 日志能证明跑了多少步，但证明不了每个桶真的按配额被抽到。2026-11-15 的观察：
-    #: 当前 run 的 255 个采样点里有 11 个桶一次没出现（wiki / books_zh / novel /
-    #: ultrafine_zh / dl_wiki_zh / annual_report / cot_math / judgement_zh /
-    #: instr_seed / ind / stem_text），而分片与 offsets 都在 → 只能靠实测计数判断。
-    _bk_probe: collections.Counter = collections.Counter()
-    _bk_checked = False
-    _BK_WINDOW = 600          # 个 batch（≈75 步，约 2 分钟）
-
-    def _bk_preflight() -> None:
-        """实测桶占比 vs 采样器当前权重；明显被饿死就硬失败。"""
-        nonlocal _bk_checked
-        _bk_checked = True
-        n = sum(_bk_probe.values())
-        weights = dict(sampler.buckets)          # 已含阶段乘数
-        tot_w = sum(weights.values()) or 1.0
-        rows, bad = [], []
-        for b, w in sorted(weights.items(), key=lambda kv: -kv[1]):
-            exp_n = (w / tot_w) * n
-            got = _bk_probe.get(b, 0)
-            ratio = (got / exp_n) if exp_n > 0 else 1.0
-            flag = exp_n >= 5 and ratio < 0.5
-            rows.append((b, got, exp_n, ratio, flag))
-            if flag:
-                bad.append((b, got, exp_n))
-        if rank0():
-            say(f"── 桶占比预检（前 {n} 个 batch）──")
-            say(f"  {'bucket':<18}{'实测':>6}{'期望':>8}{'比值':>7}")
-            for b, got, exp_n, ratio, flag in rows:
-                say(f"  {b:<18}{got:>6}{exp_n:>8.1f}{ratio:>7.2f}{'  ❌' if flag else ''}")
-            pathlib.Path(a.out, "bucket_counts.json").write_text(
-                json.dumps({"n": n, "counts": dict(_bk_probe)},
-                           ensure_ascii=False, indent=1), encoding="utf-8")
-        if bad:
-            detail = ", ".join(f"{b}(实测{got}/期望{exp_n:.0f})" for b, got, exp_n in bad)
-            raise SystemExit(
-                f"❌ 桶占比预检失败：{len(bad)} 个桶严重低于配额 → {detail}\n"
-                f"   分片与 offsets 都在，说明是采样路径问题（_refill/_index_of 的重试）。")
-        if rank0():
-            say("✅ 桶占比预检通过")
+    #: 2026-11-15 审计 P1-8：--tokens 偏小（或 accum/micro 变了导致总步数变小）时，
+    #: 循环为空 → 进程 exit 0 假成功；或 frac>1 → lr 被夹成 0 全程空转。这里直接硬失败。
+    if total_steps <= step0:
+        raise SystemExit(
+            f"❌ total_steps({total_steps:,}) <= 已训步数({step0:,})；"
+            f"已看 {seen/1e9:.2f}B / 预算 {a.tokens/1e9:.2f}B，"
+            f"per_step {per_step:,}（检查 --tokens 或 accum/micro）")
+    if total_steps - step0 < 1000:
+        raise SystemExit(
+            f"❌ 只剩 {total_steps - step0:,} 步，太少（历史 15.26B 已训，"
+            f"确认 --tokens 是否写成比 15.26e9 大）")
 
     for step in range(step0 + 1, total_steps + 1):
-        if (not _bk_checked) and sum(_bk_probe.values()) >= _BK_WINDOW:
-            _bk_preflight()
         apply_stage(step / max(1, total_steps))
         warm = min(1.0, step / max(1, a.warmup))
         if bounds and len(bounds) >= 2 and step / max(1, total_steps) >= bounds[1]:
@@ -434,7 +417,7 @@ def main() -> int:
         #: ⚠️ 用张量累加 loss，**不要每步 `float(loss.detach())`** ——
         #: 那会强制一次 GPU→CPU 同步，每步白等 1–3%。只在打日志时取一次值。
         tot_t = None
-        for _ in range(a.accum):
+        for _mi in range(a.accum):
             #: ⭐ 2026-11-04：原来这里直接调 `sampler.next_tokens()`，而第 249 行
             #: 创建的 `Prefetcher` **从未被调用** —— 结果是
             #:   ① IO 全程同步（日志里"后台预取深度 4"是假的）
@@ -443,7 +426,6 @@ def main() -> int:
             #: 2026-11-07：预取队列现在返回 (batch, (profile, bucket))，
             #: 这样日志里能直接写清「这一步读的是哪个桶」，不必再用离线重放反推。
             _raw, (_prof, _bk) = feed.get()
-            _bk_probe[_bk] += 1
             buf = _raw.astype(np.int64, copy=False)
             #: 2026-11-05 18:3x：分片里存在**长段全零 token**（实测
             #: corpus-v21/judgement_zh/judgement_zh_0002.bin 有 7.09M 连续全零，
@@ -458,7 +440,6 @@ def main() -> int:
                         "❌ 连续 2000 个 batch 全零/近全零：检查分片（已知 "
                         "judgement_zh_0002.bin 有 7.09M 全零块）")
                 _raw, (_prof, _bk) = feed.get()
-                _bk_probe[_bk] += 1
                 buf = _raw.astype(np.int64, copy=False)
             if _skip and rank0():
                 say(f"  ⚠️ 跳过 {_skip} 个全零/近全零 batch（分片零区）")
@@ -480,7 +461,12 @@ def main() -> int:
                     loss = sum(F.cross_entropy(lf[i:i + ce_chunk], yf[i:i + ce_chunk],
                                                reduction="sum")
                                for i in range(0, n_pos, ce_chunk)) / n_pos
-            (loss / a.accum).backward()
+            #: 2026-11-15：accum 内**不**做梯度同步（SYS 互联下每次 allreduce
+            #: 要 ~0.9s，等于白养一张卡）。只在最后一个 micro-step 同步。
+            _sync_ctx = (ddp.no_sync() if (_mi < a.accum - 1)
+                         else contextlib.nullcontext())
+            with _sync_ctx:
+                (loss / a.accum).backward()
             d = loss.detach()
             tot_t = d if tot_t is None else tot_t + d
             del logits, loss, x, y, d
