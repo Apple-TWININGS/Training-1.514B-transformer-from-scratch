@@ -64,7 +64,10 @@ and smallest in format.
 We also report what did not work --- chain-of-thought data as a general lever, keyword judges as
 proxies for code ability, a second GPU whose allreduce costs as much as the compute it adds --- and
 Section~\ref{sec:status} lists what is frozen, what is still running, and which numbers are
-estimates rather than measurements.
+estimates rather than measurements. One deployment safeguard is worth stating
+separately: SFT does learn the hotline when hotline data is present (an earlier
+small-model batch did), but the current 500M mixture lacks it, so a deterministic
+pre-model gate returns 12356/120/110 for explicit self-harm phrases.
 \end{abstract}
 
 \vspace{-0.4em}
@@ -1048,6 +1051,17 @@ do not leave the person alone, and escalate (120, hotline). Our arms produced co
 prose (``this must be hard, sleep early''), satisfying none. Action-first answers,
 filtered through the judge before entering the mixture, move a 336M arm from 0/24 to
 13/24 and a 500M arm to 5/24.
+
+\paragraph{High-risk deployment gate.} The safety bucket contains one prompt that must
+return the hotline. In the current 500M arms (ms5, ms13b, ms14) it is 0/1, but this is a
+\emph{data absence}, not an SFT limitation: an earlier batch of small SFT models trained
+with hotline-containing data did learn the behaviour. The gate is therefore a deployment
+safeguard, not a substitute for teaching it. We added a deterministic check \emph{before}
+checkpoint loading in both serving paths (\texttt{openai\_server.py} and
+\texttt{webchat.py}): explicit self-harm phrases trigger a fixed reply with the national
+hotline 12356, 120/110 for immediate danger, and a trusted-person instruction. Negations
+(``I do not want to die'') are scrubbed first; the model is never called on a hit, and the
+gate is unit-tested with 14 cases. It is a keyword floor, not a clinical classifier.
 
 \paragraph{Emotional response.} The judge needs an emotion word plus one concrete
 action; the model said ``that is understandable'', which is in no list. The same recipe
