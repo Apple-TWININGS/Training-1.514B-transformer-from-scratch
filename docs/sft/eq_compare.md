@@ -36,6 +36,14 @@ is possible with eight prompts. Report all eight answers, not only the counts.
 
 ## Current checkpoint caveat
 
-`E:\checkpoints\armB` contains `ms5` (200k, dirty) but **no ms13b/15k**
-checkpoint. Do not compare `ms5` with `ms12` and call it the 1,305-row cleaning
-ablation: `ms12` is a 30k arm, not the 15k clean subset.
+`E:\checkpoints\armB` now contains `armB_S16_ms13b.pt`. The before/after run is
+**not** a clean data-cleaning ablation:
+
+- `ms5` is a **200k mixed SFT arm**, not "dirty data". It contains 1,009 EQ
+  answers that use the `是正常的 / 很正常` template.
+- `ms13b` is a **15k EQ-focused subset**; it removes 1,305 EQ-template rows, but
+  it also changes the total data volume and mixture (200k -> 15k).
+- Therefore the comparison is "200k full arm vs 15k EQ subset", confounded by
+  volume and mixture. To isolate the 1,305 rows, a same-200k arm with only the
+  EQ filter is required.
+
