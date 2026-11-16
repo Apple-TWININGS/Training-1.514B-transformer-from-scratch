@@ -1526,6 +1526,106 @@ The methodological lesson is that a grader should be validated \emph{adversarial
 feeding it deliberately incoherent text and checking that it scores near zero is
 more informative than confirming that reference answers score full marks.
 
+\subsection{An interim post-training result at half the pre-training budget}
+\label{sec:interim-sft}
+
+The 1.5B run was still at 50\% of its 36B-token budget when we ran the first
+post-training pass, so the numbers below are \emph{interim}: the base checkpoint had
+seen 18.6B tokens and the learning rate had not begun to decay. We report them
+because they isolate what post-training contributes independently of base quality,
+and because the differences are large enough to be visible through the noise.
+
+We fine-tuned for one epoch on 194{,}185 rows (batch 8, sequence length 1024,
+learning rate $5\times10^{-6}$, $\approx$6 GPU-hours), drawn from eleven buckets:
+business/vertical 44.8k, knowledge and mathematics 44.8k, tool use 25.9k,
+execution-feedback code 34.9k, multi-turn Chinese 17.1k, emotion and safety 13.9k,
+statutes 3.6k, technical notes 3.5k, fiction 3.1k, recipes 1.8k, persona 0.5k.
+
+\begin{table}[t]
+\centering
+\caption{Interim 1.5B post-training at 50\% of the pre-training budget, on our 610-item
+ruler. ``SFT'' is one epoch over 194k rows. The reasoning column uses the hardened
+judge of Section~\ref{sec:judge-hardening}; the $+76$ total is dominated by dimensions
+where the base model scores near zero.}
+\label{tab:interim15b}
+\begin{tabular}{lrrr}
+\toprule
+Dimension & base (50\%) & $+$SFT & $\Delta$ \\
+\midrule
+agent (tool use) & 8/125  & 27/125 & $+19$ \\
+domain           & 18/140 & 32/140 & $+14$ \\
+knowledge        & 18/87  & 27/87  & $+9$  \\
+code             & 0/25   & 9/25   & $+9$  \\
+emotion          & 2/18   & 10/18  & $+8$  \\
+safety           & 0/49   & 7/49   & $+7$  \\
+creative         & 1/30   & 7/30   & $+6$  \\
+translation      & 0/30   & 6/30   & $+6$  \\
+formatting       & 1/15   & 1/15   & $0$   \\
+hallucination    & 1/14   & 1/14   & $0$   \\
+reasoning        & 14/47  & 11/47  & $-3$  \\
+\midrule
+\textbf{total}   & \textbf{65/610} & \textbf{141/610} & $\mathbf{+76}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three findings are worth separating.
+
+\textbf{Post-training buys procedural capability, not world knowledge.} Every large
+gain sits on a dimension the base model cannot express at all: tool selection,
+emotion handling, refusal, translation. The dimensions that require world knowledge
+(knowledge, domain) move less, and the one dimension that requires exact symbolic
+computation (reasoning) does not move at all: the difference of three items on 47 is
+not significant ($z = 0.70$). On a sample of eight open-ended prompts we observed the
+same pattern at the item level --- the fine-tuned model answers arithmetic
+\emph{156} as \emph{168} while formatting the answer correctly.
+
+\textbf{Keyword graders understate code, and execution exposes it.} The ruler's code
+column uses keyword matching and reads 9/25 (36\%). Executing ten generated functions
+against asserts (\texttt{ops/eval/\_code\_exec\_probe.py}) passes six (60\%). The four
+failures share a signature: the model writes a mathematical ellipsis into code
+(\texttt{n*(n+1)*...*(2*n+1)}), inverts a parity test, or substitutes an arithmetic
+progression for the Fibonacci recurrence. This is the same failure mode as the
+reasoning column, and it argues for execution-based grading on both.
+
+\textbf{Multi-step tool use is at zero.} Breaking the 125 tool items down by subtype:
+parameter extraction 45\%, tool selection 30\%, correctly not calling 25\%,
+reading results 37\%, disambiguating similar tools 43\%, but \emph{multi-step
+orchestration 0/20} and \emph{three-step orchestration 0/10}. Single calls are learned;
+sequences are not. The training set contains multi-step tool traces, so the deficit is
+in the data format --- the traces are written as prose, not as a sequence of calls with
+observations --- rather than in the absence of the capability.
+
+These numbers also give a clean comparison against an external 1.5B model on the same
+ruler: \textbf{code 9 vs 0} and \textbf{emotion 10 vs 2} in our favour, against
+\textbf{knowledge 27 vs 41} and \textbf{safety 7 vs 20} against us. At half the
+pre-training budget, post-training already beats a released 1.5B instruct model on the
+two dimensions our data emphasises; the gap is in knowledge, which more pre-training
+tokens should buy.
+
+\subsection{Reasoning judges must be adversarial, too}
+\label{sec:judge-hardening}
+
+The reasoning column originally graded by keyword conjunction: a response scored if each
+keyword group matched anywhere in the text. Feeding this judge to a rambling base-model
+response such as ``a penguin's wings are transparent, therefore it cannot fly; ducks
+cannot fly\ldots'' earned credit for the words \emph{cannot}, \emph{wings} and
+\emph{fly} appearing in unrelated sentences, while a well-formed answer that drew the
+wrong conclusion was marked wrong for omitting one group's vocabulary. The gross effect
+was a four-point difference between two checkpoints whose per-dimension intervals
+overlap: the judge was measuring verbosity, not reasoning.
+
+We replaced it with type-aware rules: for polar questions, read only the \emph{first}
+polarity word within the first 30 characters; for numeric items, require the reference
+value to appear in the last 80 characters; for ordering items, compare the sequence of
+enumerators; for everything else, keep the keyword conjunction but reject responses over
+400 characters, and reject any response repeating an 8-character fragment three times.
+Re-scoring the stored generations changed the reasoning column from 10/47 to 14/47 for
+the base model and from 6/47 to 11/47 for the fine-tuned one --- the ordering is
+unchanged, the absolute numbers are not. Every number in this section uses the hardened
+judge; the rows of Table~\ref{tab:ours610} that predate it retain the old, more lenient
+scores, and cross-judge comparisons should carry a few points of slack.
+
 \section{Data hygiene and a costed multimodal extension (November 2026)}
 \label{sec:bucketclean}
 
