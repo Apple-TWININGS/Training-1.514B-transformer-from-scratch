@@ -34,6 +34,8 @@ if str(PROJECT) not in sys.path:
 
 TOKENIZER_PATH = PROJECT / "tokenizer65k" / "tokenizer.json"
 
+from ops.chat.safety import screen as screen_crisis  # noqa: E402
+
 #: 问答模板必须与 SFT 数据一致（不一致模型学到的壳子对不上）
 QA_TEMPLATE = "问：{q}\n答："
 
@@ -140,6 +142,14 @@ def get_model(name: str, device: str):
 
 def chat(name: str, messages: list[dict], temperature: float, max_tokens: int,
          device: str) -> dict:
+    user0 = next((m.get("content", "") for m in reversed(messages)
+                  if m.get("role") == "user"), "")
+    gate = screen_crisis(user0)
+    if gate.triggered:
+        return {"text": gate.reply, "latency_ms": 0,
+                "tokens": {"prompt": 0, "completion": 0},
+                "safety": {"gate": "crisis", "rule": gate.rule_version,
+                           "matched": gate.matched}}
     model, bundle, meta = get_model(name, device)
     #: 取最后一条 user 消息作为问题；system 附在前面
     sys_msg = "".join(m.get("content", "") for m in messages if m.get("role") == "system")
@@ -222,6 +232,7 @@ def main() -> int:
                       "completion_tokens": r["tokens"]["completion"],
                       "total_tokens": r["tokens"]["prompt"]},
             "x_latency_ms": r["latency_ms"],
+            "safety": r.get("safety"),
         }
 
     uvicorn.run(app, host=a.host, port=a.port, log_level="info")
