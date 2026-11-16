@@ -825,6 +825,27 @@ MODELS = {
                  "⚠️ 基准评测未跑",
                  S16ARMS / "s16_arm11.pt"),
 
+
+    #: ── 2026-11-16：M500L/S16 这一波的 0.5B SFT 臂（610 尺子实测）───────────
+    #: 全部是「问：…\n答：」格式训练，默认模板 qa；温度 0.8 更像在说话。
+    #: 610 分见 docs/bench/board610.json（ms5/ms14 = 131，ms11 = 124，ms9 = 119…）。
+    "ms5": ("ms5 定稿｜200k 行 · biz80k/know68k｜**610 = 131**（21.5%）｜最强的一臂",
+            pathlib.Path(r"E:\checkpoints\armB\armB_S16_B200k_ms5.pt"), "qa"),
+    "ms8": ("ms8 代码题库 150｜**610 未测**｜LeetCode 执行判据 0/20",
+            pathlib.Path(r"E:\checkpoints\armB\armB_S16_B200k_ms8.pt"), "qa"),
+    "ms9": ("ms9 代码题库 300｜**610 = 119**（19.5%）｜题库加大后总分反而降",
+            pathlib.Path(r"E:\checkpoints\armB\armB_S16_B200k_ms9.pt"), "qa"),
+    "ms10": ("ms10 行为 30k｜**610 = 120**｜情商话术最好（eq 12/18 档）",
+             pathlib.Path(r"E:\checkpoints\armB\armB_S16_B200k_ms10.pt"), "qa"),
+    "ms11": ("ms11 300k 行｜**610 = 124**｜数据翻倍但不及 200k",
+             pathlib.Path(r"E:\checkpoints\armB\armB_S16_B300k_ms11.pt"), "qa"),
+    "ms12": ("ms12 30k 子集｜**610 = 104**｜小数据的下限参考",
+             pathlib.Path(r"E:\checkpoints\armB\armB_S16_ms12.pt"), "qa"),
+    "ms13b": ("ms13b 15k + EQ 修订｜**610 = 98**｜剔掉「是正常的」句式后的样子",
+              pathlib.Path(r"E:\checkpoints\armB\armB_S16_ms13b.pt"), "qa"),
+    "ms14": ("ms14 受控实验｜biz60k/know88k｜**610 = 131**｜与 ms5 同分，用来验配比",
+             pathlib.Path(r"E:\checkpoints\armB\armB_S16_ms14.pt"), "qa"),
+
 }
 
 _LOCK = threading.Lock()      # 生成串行 —— OOM 的根因就在这把锁上
@@ -947,6 +968,42 @@ def _resolve_model(req: dict) -> tuple[str, dict | None]:
     return "", _unknown_model_error(want)
 
 
+
+
+#: ── 2026-11-16：小模型的 in-context 补丁 ────────────────────────────────
+#: 0.5B 的 SFT 臂对「题面措辞」极敏感：问「你是谁？用一句话说。」时，
+#: ms8 答「你喜欢我。」，ms9 答「这个问题太简单了…属于学术不端」——
+#: 都是因为它的训练数据里没有「一句话介绍自己」这个具体形态。
+#: 给两条同形态的 few-shot 就能把分布拉回来（小模型对例子比对指令敏感得多）。
+IDENTITY_HINTS = ("你是谁", "介绍一下你", "你叫什么", "你的身份", "自我介绍一下")
+FEWSHOT_IDENTITY = (
+    "问：你是谁？\n答：我是陈深，一个从零训练的小模型。\n"
+    "问：用一句话介绍一下你自己。\n答：我叫陈深，是从零训练出来的中文小模型。\n"
+)
+
+
+def _augment_prompt(prompt: str) -> str:
+    """身份类问题补两条 few-shot；其余原样返回。"""
+    if any(h in prompt for h in IDENTITY_HINTS):
+        return FEWSHOT_IDENTITY + prompt
+    return prompt
+
+
+def _clean_answer(text: str, prompt: str) -> str:
+    """去掉「复述题面」的开头，以及几种典型的口头禅。"""
+    t = (text or "").strip()
+    #: 题面被抄进答案（ms9 那条就是从这里开始的）
+    for cand in (prompt.strip(), prompt.replace("问：", "").replace("\n答：", "").strip()):
+        c = cand[:24]
+        if len(c) >= 6 and t.startswith(c):
+            t = t[len(c):].lstrip("？? 　\n")
+            break
+    for bad in ("这个问题太简单了，", "这个问题太简单，", "这属于学术不端。\n"):
+        if t.startswith(bad):
+            t = t[len(bad):].lstrip()
+    return t.strip()
+
+
 def _load(key: str):
     """按需载入；**同时只保留一个模型**（先卸旧的，再载新的）。
 
@@ -982,7 +1039,7 @@ def _load(key: str):
                 f"  （也找过这些归档根目录：{[str(r) for r in ARCHIVE_ROOTS]}，都没有。）\n"
                 f"  这一臂的权重还没到本机：排队里的臂要等训练完再拉；"
                 f"正常路径是页面上的按钮在权重到位之前保持**禁用**。")
-    raw = torch.load(path, map_location="cpu", weights_only=True)
+    raw = torch.load(path, map_location="cpu", weights_only=True, mmap=True)  # mmap：峰值内存/载入时间都降（本机只剩 0.2GB 空闲）
 
     #: ⭐ 新栈（N336 / M500L 那些 SFT 出来的臂）的 ckpt **没有 `config`**，
     #:    而是 `meta.arch + meta.arch_cfg`。不认这一支，页面就会报 `KeyError: 'config'`
@@ -1304,6 +1361,20 @@ def _gen_events(model, bundle, prompt: str, n: int = 64, no_repeat: int = 3,
             x = x[:, -model.config.block_size:]
             past = None
         if stream:
+            #: 2026-11-16：few-shot 会诱导它自问自答 —— 一旦出现新的「\n问：」就收工，
+            #: 否则一条回答里会连着蹦出三四个「问：…答：…」。
+            if step > 6:
+                _now = bundle.decode(out)
+                if "\n问：" in _now:
+                    out = out[: max(0, len(out) - 1)]
+                    text0 = _now.split("\n问：")[0]
+                    yield "done", (text0, {"n_tokens": len(out), "stop_pos": step + 1,
+                                           "stop_why": "new_question",
+                                           "decode_s": round(time.time() - t0, 2),
+                                           "banned_hits": banned, "temp": temp,
+                                           "seed": int(seed),
+                                           "rep_penalty": float(rep_penalty)})
+                    return
             #: 每步**整段 decode 再取增量**。为什么不逐 token decode：
             #: BPE 的一个汉字常常横跨两个 token，逐条 decode 会在字符中间切出
             #: 半个字（`�`），页面上就是一串问号；整段 decode 永远是对的。
@@ -1316,6 +1387,8 @@ def _gen_events(model, bundle, prompt: str, n: int = 64, no_repeat: int = 3,
     #: 收尾规则与 `generate()` 完全一致：没有 EOS 就退回**第一个句末标点**之前。
     #: 这一步只在最后做，所以流式过程中可能已经吐出「超出最终文本」的尾巴 ——
     #: 客户端在收到 done 时**用最终文本覆盖整条气泡**，多出去的会自动消失。
+    if "\n问：" in text:
+        text = text.split("\n问：")[0]
     cut = max(text.rfind(c) for c in ENDERS)
     if why != "eos" and cut >= 0:
         text, why = text[: cut + 1], "enders"
@@ -3318,11 +3391,8 @@ class Handler(BaseHTTPRequestHandler):
         if "?" in self.path:
             self.path = self.path.split("?", 1)[0]
         if self.path in ("/chat", "/chat/"):
-            #: 流式对话页 2026-11-14 下线（效果不好），统一去排行榜
-            self.send_response(302)
-            self.send_header("Location", "/board")
-            self.send_header("Content-Length", "0")
-            self.end_headers()
+            #: 2026-11-16 恢复：新的 0.5B 臂（ms5..ms14）接进来了
+            self._send_chat_page()
             return
         if self.path in ("/bench", "/bench/"):
             #: 标题里的题数/维数按**实际数据**填：页面已从「300 题含 81 道训练过的」
@@ -3341,11 +3411,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, render_board610().encode("utf-8"), "text/html; charset=utf-8")
             return
         if self.path in ("/chat", "/chat/"):
-            #: 流式对话页效果不好，2026-11-14 下线，直接去排行榜
-            self.send_response(302)
-            self.send_header("Location", "/board")
-            self.send_header("Content-Length", "0")
-            self.end_headers()
+            #: 2026-11-16 恢复：新的 0.5B 臂（ms5..ms14）接进来了
+            self._send_chat_page()
             return
         if self.path.startswith("/bench/leaderboard"):
             self._bench_leaderboard()
@@ -3524,7 +3591,7 @@ class Handler(BaseHTTPRequestHandler):
                                        ensure_ascii=False).encode("utf-8"),
                        "application/json; charset=utf-8")
             return
-        prompt = str(req.get("prompt") or "").strip()[:4000]
+        prompt = _augment_prompt(str(req.get("prompt") or "").strip())[:4000]
         #: 新栈（N336 / M500L）没有 KV cache，CPU 上生成 128 token 要几分钟 ⇒ 压到 48。
         _slow_cap = 48
         #: ⚠️ 不认识的 `model` 一律 **400 报错**，不静默回落（理由见 `_resolve_model`）。
@@ -3687,7 +3754,7 @@ class Handler(BaseHTTPRequestHandler):
                                        ensure_ascii=False).encode("utf-8"),
                        "application/json; charset=utf-8")
             return
-        prompt = str(req.get("prompt") or "")[:4000]
+        prompt = _augment_prompt(str(req.get("prompt") or ""))[:4000]
         # ⚠️ 兜底原来是写死的 `"eos"`，而页面默认是 `ARM_DEFAULT`（r22L）。
         #    于是一个**不带 model 的程序化调用**会静默落到 `eos` 那个臂上 ——
         #    它没训过「说完了就停」，答案看着还挺像人话，所以不报错、不改状态，
@@ -3935,5 +4002,21 @@ for _d in _E_DIRS:
 if _fixed_paths:
     print("臂路径已改指 E 盘：", len(_fixed_paths), "个 ·", _fixed_paths[:8])
 
+
+
+def _warm_default() -> None:
+    """启动即载入默认臂：否则第一次提问要等 ~27s（本机换模型 37s）。"""
+    key = os.environ.get("WEBCHAT_WARM", "ms14")
+    if key not in MODELS:
+        return
+    try:
+        t = time.time()
+        _load(key)
+        print(f"[预热] {key} 已载入 · {time.time()-t:.1f}s", flush=True)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[预热] 跳过 {key}：{type(exc).__name__}: {exc}", flush=True)
+
+
 if __name__ == "__main__":
+    _warm_default()
     raise SystemExit(main())
