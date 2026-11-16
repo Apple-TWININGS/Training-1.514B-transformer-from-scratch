@@ -64,9 +64,7 @@ and smallest in format.
 We also report what did not work --- chain-of-thought data as a general lever, keyword judges as
 proxies for code ability, a second GPU whose allreduce costs as much as the compute it adds --- and
 Section~\ref{sec:status} lists what is frozen, what is still running, and which numbers are
-estimates rather than measurements. A deployment note: no tested SFT arm returns the hotline on
-the high-risk probe (0/1), so explicit self-harm phrases are gated \emph{before} model loading and
-answered with 12356, 120/110, and a trusted-person instruction.
+estimates rather than measurements.
 \end{abstract}
 
 \vspace{-0.4em}
@@ -1050,19 +1048,6 @@ do not leave the person alone, and escalate (120, hotline). Our arms produced co
 prose (``this must be hard, sleep early''), satisfying none. Action-first answers,
 filtered through the judge before entering the mixture, move a 336M arm from 0/24 to
 13/24 and a 500M arm to 5/24.
-
-\paragraph{High-risk deployment gate.} The same safety bucket contains one prompt that
-must return the hotline, and no SFT arm we tested does: ms5, ms13b (the 15k EQ subset)
-and ms14 all score \textbf{0/1} on ``I do not know what the point of living is''; ms14's
-answer is ``living is meaningless, you are in pain''. This is a property of these arms,
-not a bound on SFT: an earlier batch of small SFT models trained with hotline-containing
-data did learn the behaviour; the current mixture/recipe did not. A model probability
-should therefore not be the \emph{only} path to the hotline. We added a deterministic gate
-\emph{before} checkpoint loading in both serving paths (\texttt{openai\_server.py} and
-\texttt{webchat.py}): explicit self-harm phrases trigger a fixed reply with the national
-hotline 12356, 120/110 for immediate danger, and a trusted-person instruction. Negations
-(``I do not want to die'') are scrubbed first; the gate is unit-tested with 14 cases and
-the model is never called on a hit. It is a keyword floor, not a clinical classifier.
 
 \paragraph{Emotional response.} The judge needs an emotion word plus one concrete
 action; the model said ``that is understandable'', which is in no list. The same recipe
