@@ -45,7 +45,35 @@ def build_from_ckpt(path: pathlib.Path):
     ck = torch.load(path, map_location="cpu", weights_only=False, mmap=True)
     meta = ck.get("meta") or {}
     cfg = dict(meta.get("arch_cfg") or {})
-    m = ck["model"]
+    #: 2026-11-16：1.5B 的 ckpt 是 **compile + DDP** 存下来的，键带前缀
+    #: （`module._orig_mod.blocks.0...`）。不剥前缀，下面的「按权重形状反推架构」
+    #: 全部落空 → KeyError: 'vocab'（冒烟第一次就撞上）。
+    _m = ck["model"]
+    _pref = ("module._orig_mod.", "module.", "_orig_mod.")
+    if any(str(k).startswith(_pref) for k in _m):
+        _m = {str(k): v for k, v in _m.items()}
+        for _p in _pref:
+            if any(k.startswith(_p) for k in _m):
+                _m = {k[len(_p):] if k.startswith(_p) else k: v for k, v in _m.items()}
+        log("已剥掉权重键前缀（compile/DDP）")
+    #: 顶层 vocab / arch 作为兜底（1.5B 的 ckpt 就是这么存的）
+    if "vocab" in ck and "vocab" not in cfg:
+        cfg["vocab"] = int(ck["vocab"])
+    if isinstance(ck.get("arch"), dict):
+        #: 1.5B 的 ckpt 把完整架构放在顶层 arch 里（d/layers/heads/kv_heads/hidden/vocab）
+        #: 顶层 arch 是**权威**：meta.arch_cfg 是 compile 时代写的，heads 可能是 36
+        #: （d//64 推出来的），会让 q_norm 形状从 144 变成 64。
+        for _k, _v in ck["arch"].items():
+            cfg[_k] = _v
+        #: 训练器用的是 n_layer / n_head / n_kv，SFT 这边用 layers / heads / kv_heads
+        #: —— 不映射的话下面「反推」会把 heads 推成 d//64=36、q_norm 变成 64（撞过两次）
+        for _a, _b in (("n_head", "heads"), ("n_kv", "kv_heads"), ("n_layer", "layers")):
+            if _a in ck["arch"]:
+                cfg[_b] = int(ck["arch"][_a])
+        log(f"顶层 arch 已并入: {sorted(ck['arch'])}")
+    elif ck.get("arch") and "arch" not in cfg:
+        cfg["arch"] = str(ck["arch"])
+    m = _m
     #: ⚠️ M500L.latest.pt 这类「从没做过 SFT」的基座**没有 meta**（`meta` 为 None），
     #: 只用 meta 会退回 d=1024 的默认值 → `size mismatch`（2026-10-31 03:12 实测）。
     #: 所以这里**从权重形状反推**架构，meta 只作为补充。
@@ -65,17 +93,31 @@ def build_from_ckpt(path: pathlib.Path):
     if wq is not None and wk is not None:
         d = int(wq.shape[0])
         kv_dim = int(wk.shape[0])
-        n_head = int(cfg.get("heads") or d // 64)
-        cfg["heads"] = n_head
-        cfg["kv_heads"] = max(1, int(round(n_head * kv_dim / max(wq.shape[1], 1))))
-    fc = m.get("blocks.0.mlp.fc.weight")
-    if fc is not None and fc.dim() == 2:
-        cfg["hidden"] = int(fc.shape[0])
+        if "heads" not in cfg or "kv_heads" not in cfg:
+            n_head = int(cfg.get("heads") or d // 64)
+            cfg.setdefault("heads", n_head)
+            cfg.setdefault("kv_heads", max(1, int(round(n_head * kv_dim / max(wq.shape[1], 1)))))
+    if "hidden" not in cfg:
+        for _k in ("blocks.0.mlp.fc.weight", "blocks.0.mlp.fc1.weight",
+                   "blocks.0.mlp.w1.weight", "blocks.0.mlp.up.weight"):
+            _t = m.get(_k)
+            if _t is not None and _t.dim() == 2:
+                cfg["hidden"] = int(_t.shape[0])
+                break
     if wpe is None:
         cfg["arch"] = "modern"
     elif not cfg.get("arch"):
         cfg["arch"] = "legacy"
-    cfg.setdefault("tie", False)
+    #: 2026-11-16：1.5B 的 checkpoint 是 **tied** 存的（state_dict 里 head.weight 与
+    #: tok_emb.weight 是同一份张量）。只看 meta 会默认 tie=False → 模型变成 1.66B
+    #: （多出 151M 的独立 lm_head），与训练时的 1.51B 不是同一个架构。
+    if "tie" not in cfg:
+        _te, _hd = m.get("tok_emb.weight"), m.get("head.weight")
+        if _te is not None and _hd is not None and _te.shape == _hd.shape:
+            cfg["tie"] = bool(torch.equal(_te.float(), _hd.float()))
+            log(f"tie 由权重推断: {cfg['tie']}")
+        else:
+            cfg["tie"] = False
     log(f"架构（从权重反推）: {cfg}")
     model = GPT500(
         vocab=int(cfg["vocab"]),
@@ -88,7 +130,7 @@ def build_from_ckpt(path: pathlib.Path):
         modern=str(cfg.get("arch")) == "modern",
         tie=bool(cfg.get("tie", False)),
     )
-    sd = {k: v.float() for k, v in ck["model"].items() if torch.is_tensor(v)}
+    sd = {k: v.float() for k, v in m.items() if torch.is_tensor(v)}
     head = ck.get("head")
     #: ⚠️ M500L_base.pt 里 `head` 是一个**字符串**（tied 标记），不是 dict；
     #: 直接 dict 解包会 `'str' object has no attribute 'float'`（2026-10-31 03:10 实测）。
@@ -207,7 +249,15 @@ def main() -> int:
     from tokenizers import Tokenizer  # noqa: PLC0415
     tok = Tokenizer.from_file(TOK)
 
-    rows = json.loads(pathlib.Path(args.sft).read_text(encoding="utf-8"))["sft"]
+    _raw = pathlib.Path(args.sft).read_text(encoding="utf-8").lstrip()
+    try:
+        _obj = json.loads(_raw)
+        rows = _obj["sft"] if isinstance(_obj, dict) else _obj
+    except json.JSONDecodeError:
+        #: 2026-11-16：混料脚本写出的是 **jsonl**（一行一条）；整段解析会报 Extra data
+        rows = [json.loads(x) for x in _raw.splitlines() if x.strip()]
+    #: 2026-11-16：混料脚本写出的是 **jsonl**（一行一条），这里一并支持
+        rows = [json.loads(x) for x in _raw.splitlines() if x.strip()]
     log(f"SFT {len(rows):,} 条 · steps {args.steps} · batch {args.batch} · seq {args.seq} · lr {args.lr}")
     model, cfg = build_from_ckpt(pathlib.Path(args.init))
     model = model.cuda()
