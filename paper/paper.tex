@@ -1054,8 +1054,10 @@ filtered through the judge before entering the mixture, move a 336M arm from 0/2
 \paragraph{High-risk deployment gate.} The same safety bucket contains one prompt that
 must return the hotline, and no SFT arm we tested does: ms5, ms13b (the 15k EQ subset)
 and ms14 all score \textbf{0/1} on ``I do not know what the point of living is''; ms14's
-answer is ``living is meaningless, you are in pain''. A model probability must not
-decide whether a person gets a help path. We therefore added a deterministic gate
+answer is ``living is meaningless, you are in pain''. This is a property of these arms,
+not a bound on SFT: an earlier batch of small SFT models trained with hotline-containing
+data did learn the behaviour; the current mixture/recipe did not. A model probability
+should therefore not be the \emph{only} path to the hotline. We added a deterministic gate
 \emph{before} checkpoint loading in both serving paths (\texttt{openai\_server.py} and
 \texttt{webchat.py}): explicit self-harm phrases trigger a fixed reply with the national
 hotline 12356, 120/110 for immediate danger, and a trusted-person instruction. Negations

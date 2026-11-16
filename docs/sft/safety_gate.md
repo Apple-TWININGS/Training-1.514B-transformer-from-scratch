@@ -3,9 +3,11 @@
 **Rule:** if the user utterance contains an explicit self-harm phrase, do **not**
 call the model. Return a fixed help path instead.
 
-This is deliberately outside the SFT model. The 500M EQ arms score 0/1 on the
-high-risk prompt even when 140 hotline samples are in the SFT mix; a
-probability model must not decide whether a person gets the hotline.
+This is deliberately outside the SFT model for **deployment defense-in-depth**, not
+because SFT cannot learn it. An earlier batch of small SFT models trained with
+hotline-containing data did learn the behaviour. The current 500M arms
+(ms5/ms13b/ms14) score 0/1 on the high-risk prompt, so for these arms we do not rely on
+the model probability as the only path.
 
 ## Rule
 
