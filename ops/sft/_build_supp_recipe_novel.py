@@ -96,6 +96,10 @@ def build_recipe() -> list[dict]:
             continue
         for line in fp.read_text(encoding="utf-8", errors="replace").splitlines():
             line = line.strip()
+            #: 2026-11-16：这批 txt 里混着「问：…答：…」格式的行，直接当常识句会造出
+            #: 「问：关于问：你会…」这种畸形题面（第一版就是），这里先剔掉
+            if line.startswith("问：") or "答：" in line or "？" in line[-3:]:
+                continue
             if 12 <= len(line) <= 120 and not line.startswith("#"):
                 facts.append(line)
     print(f"  菜谱：常识句 {len(facts)} 条")

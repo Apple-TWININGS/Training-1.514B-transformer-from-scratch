@@ -47,15 +47,20 @@ PLAN: dict[str, tuple[int, list[str]]] = {
     ]),
     "code_exec": (35_000, ["code_exec/code_exec_full.jsonl"]),
     "notes": (4_000, ["supp_20261116/sft_notes_supp.jsonl"]),
-    "law": (4_000, []),                       #: 待建（_law_src）
-    "multi": (20_000, []),                    #: 待建（中文多轮）
+    "law": (4_000, ["supp_20261116/sft_law_supp.jsonl"]),
+    "multi": (20_000, ["multiturn_zh.jsonl"]),
+    "persona": (1_500, ["final6/sft_persona.jsonl", "longform_chenshen.jsonl"]),
     "novel": (4_000, ["supp_20261116/sft_novel_docx.jsonl",
                       "supp_20261116/sft_novel_corpus.jsonl"]),
     "recipe": (2_000, ["supp_20261116/sft_recipe_supp.jsonl"]),
     "eq_crisis": (300, ["api_gen/eq_crisis.jsonl"]),
 }
 
-MIN_LEN, MAX_LEN = 20, 2000      #: 答案长度（字符，粗算 token×2）
+MIN_LEN, MAX_LEN = 40, 1600
+#: 2026-11-16：代码样本的答案是完整程序，1600 字符卡掉一大半（35k → 11k）
+MAX_LEN_BY_BUCKET = {"code_exec": 3600}
+#: 菜谱/情绪/人格的答案本来就短（菜谱 p50=31 字），40 字下限会把它们全筛掉
+MIN_LEN_BY_BUCKET = {"recipe": 12, "eq_crisis": 20, "persona": 15}      #: 答案长度（字符；40–1600 ≈ 20–800 token，seq 1024 下不会截断）
 MAX_FAMILY = 0.15                #: 单一模板族占比上限
 PREFIX_N = 13                    #: 13-gram 去重
 
@@ -81,16 +86,20 @@ def load_bucket(name: str, files: list[str], want: int, rng: random.Random,
                 except Exception:
                     continue
                 ans = str(d.get("answer") or "")
-                if not (MIN_LEN <= len(ans) <= MAX_LEN):
+                _mx = MAX_LEN_BY_BUCKET.get(name, MAX_LEN)
+                _mn = MIN_LEN_BY_BUCKET.get(name, MIN_LEN)
+                if not (_mn <= len(ans) <= _mx):
                     continue
                 pool.append({"prompt": str(d.get("prompt") or ""), "answer": ans,
                              "tag": name})
+    print(f"    [池] {name}: {len(pool):,} 条可用")
     rng.shuffle(pool)
     out = []
     for r in pool:
         if len(out) >= want:
             break
-        key = hashlib.md5(r["prompt"][:400].encode()).hexdigest()
+        #: 2026-11-16：原来只取前 400 字 —— 代码/菜谱的同题多变异会全被当成重复（35k→11k）
+        key = hashlib.md5(r["prompt"].encode()).hexdigest()
         if key in seen:
             continue
         fam = family(r["tag"], r["prompt"])
