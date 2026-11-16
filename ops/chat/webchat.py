@@ -29,6 +29,11 @@ import os
 import types
 import zipfile
 
+try:
+    from .safety import screen as screen_crisis
+except ImportError:  # run as a script: ops/chat on sys.path
+    from safety import screen as screen_crisis
+
 #: ⚠️ 用 `pythonw.exe` 起服务时**没有 stdout**，任何 `print()` 都会抛
 #: `OSError: [Errno 22] Invalid argument`；GBK 控制台里打 ✓/· 则抛 UnicodeEncodeError。
 #: 这两种都只该影响日志，**不该让整条请求失败**（刚被坑过一次：加载归档权重先打印一行中文，
@@ -3591,7 +3596,9 @@ class Handler(BaseHTTPRequestHandler):
                                        ensure_ascii=False).encode("utf-8"),
                        "application/json; charset=utf-8")
             return
-        prompt = _augment_prompt(str(req.get("prompt") or "").strip())[:4000]
+        user_text = str(req.get("prompt") or "").strip()
+        crisis = screen_crisis(user_text)
+        prompt = _augment_prompt(user_text)[:4000]
         #: 新栈（N336 / M500L）没有 KV cache，CPU 上生成 128 token 要几分钟 ⇒ 压到 48。
         _slow_cap = 48
         #: ⚠️ 不认识的 `model` 一律 **400 报错**，不静默回落（理由见 `_resolve_model`）。
@@ -3678,6 +3685,20 @@ class Handler(BaseHTTPRequestHandler):
         def w(obj) -> None:
             self.wfile.write((json.dumps(obj, ensure_ascii=False) + "\n").encode("utf-8"))
             self.wfile.flush()
+
+        if crisis.triggered:
+            #: 高危硬门控：不加载模型、不生成；固定求助路径。
+            w({"t": "open", "model": key})
+            w({"t": "meta", "crisis_gate": True, "rule": crisis.rule_version})
+            w({"t": "d", "v": crisis.reply})
+            w({"t": "end", "text": crisis.reply,
+               "meta": {"crisis_gate": True, "rule": crisis.rule_version}})
+            _log_chat({
+                "t": time.strftime("%Y-%m-%dT%H:%M:%S"), "arm": key,
+                "tpl": "crisis_gate", "q": user_text, "a": crisis.reply,
+                "meta": {"crisis_gate": True, "rule": crisis.rule_version},
+            })
+            return
 
         gen = None
         try:
