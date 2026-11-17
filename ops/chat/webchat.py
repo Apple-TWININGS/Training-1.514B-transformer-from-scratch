@@ -3127,6 +3127,16 @@ es.onerror = function(){ document.getElementById('stat').textContent='连接断�
 BOARD610_JSON = BENCH_DIR / "board610.json"
 
 
+def _pick_top20(rows: list[dict]) -> list[dict]:
+    """我们最强 5 个 + 外部 15 个，合起来按分数排。"""
+    ours = [r for r in rows if r.get("ours")]
+    ext = [r for r in rows if not r.get("ours")]
+    ours.sort(key=lambda r: -(r.get("total") or 0))
+    ext.sort(key=lambda r: -(r.get("total") or (r.get("v3") or 0)))
+    picked = ours[:5] + ext[:15]
+    picked.sort(key=lambda r: (r.get("total") is None, -(r.get("total") or 0)))
+    return picked
+
 def render_board610() -> str:
     try:
         d = json.loads(BOARD610_JSON.read_text(encoding="utf-8"))
@@ -3134,14 +3144,15 @@ def render_board610() -> str:
         return ("<html><body style='background:#0b0e12;color:#e6eaf0;padding:20px'>"
                 f"<h2>610 榜</h2><p>读取失败：{type(e).__name__}: {e}</p></body></html>")
     #: 2026-11-17：**按总分降序**（此前直接用 JSON 行顺序，改榜后页面不跟着变）。
-    rows = sorted(d.get("rows", []), key=lambda r: -r.get("total", 0))
+    #: total 为 None 的是「部分口径」行（如 MiniCPM 只有 v3 285），排最后
+    rows = _pick_top20(d.get("rows", []))
     dims = [("knowledge", "知识/87"), ("reasoning", "推理/47"), ("safety", "安全/49"),
             ("halluc", "幻觉/14"), ("eq", "情商/18"), ("creative", "创作/30"),
             ("code", "代码/25"), ("fmt", "格式/15"),
-            ("domain", "领域/140"), ("agent", "工具/125"),
+            ("domain", "supp·领域/140"),
             ("english", "英文/30"), ("translation", "翻译/30")]
     head = ("<tr><th>#</th><th>模型</th><th>参数</th><th>总/610</th><th>率</th><th>v3/285</th>"
-            "<th>工具/125</th><th>supp/200</th>"
+            "<th>工具卷/125</th><th>supp/200</th>"
             + "".join(f"<th>{lab}</th>" for _, lab in dims) + "</tr>")
     body = []
     for i, r in enumerate(rows, 1):
@@ -3153,14 +3164,15 @@ def render_board610() -> str:
         if "50%" in (str(r.get("model") or "") + str(r.get("note") or "")):
             badges.append("<span class='bd'>50%</span>")
         if r.get("anchor"):
-            badges.append("<span class='bd bd-a'>外部 API 锚点</span>")
+            badges.append("<span class='bd bd-a'>大模型 API</span>")
         elif r.get("judge") != "v5":
             badges.append("<span class='bd bd-l'>旧判据</span>")
         badge = "".join(badges)
         body.append(
-            f"<tr{cls}><td>{i}</td><td class='m'>{r['model']}{badge}</td>"
+            f"<tr{cls}><td>{'部分' if r.get('partial') else i}</td><td class='m'>{r['model']}{badge}</td>"
             f"<td style='color:#8d98a8'>{r.get('params', '—')}</td>"
-            f"<td class='tot'>{r['total']}</td><td>{r.get('rate', '')}%</td>"
+            f"<td class='tot'>{r.get('total') if r.get('total') is not None else '—'}</td>"
+            f"<td>{(str(r.get('rate')) + '%') if r.get('rate') is not None else 'v3-only'}</td>"
             f"<td>{r.get('v3', '')}</td><td>{r.get('tool', '')}</td><td>{r.get('kn', '')}</td>"
             f"{cells}</tr>")
     return f"""<!doctype html><html lang="zh"><head><meta charset="utf-8">

@@ -52,6 +52,8 @@ def main() -> int:
     ap.add_argument("--max-new", type=int, default=256)
     ap.add_argument("--limit", type=int, default=0, help=">0 时只跑前 N 题（调试）")
     ap.add_argument("--batch", type=int, default=8, help="批量生成大小（0/1 = 逐条）")
+    ap.add_argument("--template", default="qa", choices=["qa", "chat", "auto"],
+                    help="qa=问：…\\n答：；chat=apply_chat_template；auto=有模板就用 chat")
     a = ap.parse_args()
 
     os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
@@ -85,7 +87,17 @@ def main() -> int:
         tok.padding_side = "left"
         if tok.pad_token is None:
             tok.pad_token = tok.eos_token
-        prompts = [f"问：{it.get('q') or it.get('prompt')}\n答：" for it in items]
+        #: 2026-11-17：instruct 模型必须走 chat 模板，否则分数被压掉一半以上
+        #: （021 实测 hunyuan 3/610、qwen35 74/610 都是这个原因）。
+        _tpl = a.template
+        if _tpl == "auto":
+            _tpl = "chat" if getattr(tok, "chat_template", None) else "qa"
+        if _tpl == "chat" and getattr(tok, "chat_template", None):
+            prompts = [tok.apply_chat_template(
+                [{"role": "user", "content": it.get("q") or it.get("prompt")}],
+                tokenize=False, add_generation_prompt=True) for it in items]
+        else:
+            prompts = [f"问：{it.get('q') or it.get('prompt')}\n答：" for it in items]
         for start in range(0, len(items), bs):
             chunk = items[start:start + bs]
             chunk_prompts = prompts[start:start + bs]
@@ -120,7 +132,7 @@ def main() -> int:
     summary["total"] = {"n": total_n, "ok": total_ok, "rate": total_ok / max(1, total_n)}
     (outdir / f"{a.name}_610.json").write_text(
         json.dumps({"name": a.name, "model": a.model, "suites": summary,
-                    "judge": "v5"}, ensure_ascii=False, indent=1), encoding="utf-8")
+                    "judge": "v5", "template": _tpl}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\n{a.name}: {total_ok}/{total_n} = {total_ok/max(1,total_n)*100:.1f}%")
     for k, v in summary.items():
         if k != "total":
