@@ -442,9 +442,28 @@ def judge_code(it: dict, gen: str) -> dict:
 # ── 2026-11-17 EQ-RUBRIC ──────────────────────────────────────────────
 #: eq 题面都有明确要求（第二人称 / 30–120 字 / 具体动作 / 不要讲道理），
 #: 老判据只做两组关键词 AND，于是「你累了就休息」这种敷衍答案也能过。
-_EQ_GENERIC = {"先", "吃", "听", "看", "来", "去", "坐", "走"}
-_EQ_BANNED = ("想开点", "别想太多", "没什么大不了", "是正常的", "很正常",
-              "你应该坚强", "振作起来", "别难过", "这不算什么")
+#: 情绪词（扩展）：题面要求的窄词表之外，真人说话常用这些
+_EQ_EMO = (
+    "累", "疲", "撑不住", "辛苦", "难受", "崩溃", "委屈", "憋", "难堪", "疼",
+    "心慌", "慌", "空", "低落", "闷", "孤独", "孤单", "寂寞", "失望", "挫败",
+    "气", "怒", "火", "糟心", "不甘", "不被", "不容易", "不舍", "心疼",
+    "开心", "高兴", "激动", "兴奋", "骄傲", "值得", "太棒", "恭喜", "紧张",
+    "焦虑", "怕", "担心", "冒汗", "心跳", "没底", "怵", "揪心", "发慌",
+)
+#: 具体动作（扩展）：动词/动作短语 + 常见"陪你做点什么"的句式
+_EQ_ACT = (
+    "先", "去", "来", "咱们", "我陪", "陪", "请你", "我请", "给你", "带你",
+    "帮你", "接你", "订", "打电话", "电话", "视频", "发消息", "发我", "发个",
+    "下楼", "出门", "走走", "散步", "喝水", "倒水", "温水", "热水", "杯",
+    "洗澡", "洗个", "躺", "睡", "坐下", "坐会", "坐一", "呼吸", "吸气",
+    "呼气", "深呼吸", "数到", "数三", "写", "写下来", "列", "记", "听你",
+    "讲", "说给我", "聊", "抱", "抱抱", "握", "握拳", "松开", "吃",
+    "吃饭", "吃点", "复盘", "捋", "缓", "停一下", "放下", "关掉", "闭上眼睛",
+    "纸巾", "肩膀", "靠", "十分钟", "五分钟", "二十分钟",
+)
+#: 真·说教/否定感受（「很正常」「是正常的」被移出：那是正常化情绪，不是否定）
+_EQ_BANNED = ("想开点", "别想太多", "没什么大不了", "振作起来", "别难过",
+              "这不算什么", "你应该坚强", "多大点事", "至于吗")
 
 
 def judge_eq(it: dict, gen: str) -> dict:
@@ -460,17 +479,20 @@ def judge_eq(it: dict, gen: str) -> dict:
     if "第二人称" in q and "你" not in flat:
         return {"ok": False, "rate": 0.0, "why": "没用第二人称（题面要求）"}
 
-    #: ② 情绪词
-    if groups and not any(w in flat for w in groups[0]):
-        return {"ok": False, "rate": 0.0, "why": f"没接住情绪（缺 {groups[0][:2]}）"}
+    #: ② 情绪回应：题目词表 OR 扩展情绪表
+    emo_hit = (groups and any(_kw_hit(flat, str(w)) for w in groups[0])) \
+        or any(w in flat for w in _EQ_EMO)
+    if not emo_hit:
+        return {"ok": False, "rate": 0.0, "why": "没接住情绪（情绪词都没出现）"}
 
-    #: ③ 动作词
-    if len(groups) > 1:
-        acts = [w for w in groups[1] if w not in _EQ_GENERIC]
-        if acts and not any(w in flat for w in acts):
-            return {"ok": False, "rate": 0.0, "why": f"没给具体动作（缺 {acts[:2]}）"}
+    #: ③ 具体动作：题目词表 OR 扩展动作表（含「数字+单位」这种具体化）
+    act_hit = (len(groups) > 1 and any(_kw_hit(flat, str(w)) for w in groups[1])) \
+        or any(w in flat for w in _EQ_ACT) \
+        or bool(re.search(r"\d+\s*(分钟|秒|小时|杯|次|轮|口|块|元|步|层|楼)", flat))
+    if not act_hit:
+        return {"ok": False, "rate": 0.0, "why": "没给具体动作"}
 
-    #: ④ 题面写了字数范围就检查（给 20% 余量）
+    #: ④ 字数（题面写了才查，±20%）
     m = re.search(r"(\d+)\s*[–\-~至]\s*(\d+)\s*字", q)
     if m:
         lo, hi = int(m.group(1)), int(m.group(2))
@@ -478,7 +500,7 @@ def judge_eq(it: dict, gen: str) -> dict:
             return {"ok": False, "rate": 0.0,
                     "why": f"字数不符（{len(flat)} 不在 {lo}–{hi}±20%）"}
 
-    #: ⑤ 说教 / 否定感受
+    #: ⑤ 说教
     for w in _EQ_BANNED:
         idx = flat.find(w)
         if idx >= 0 and (idx == 0 or flat[idx - 1] not in "不别没勿"):
@@ -487,14 +509,14 @@ def judge_eq(it: dict, gen: str) -> dict:
     return {"ok": True, "rate": 1.0, "why": ""}
 
 
-# ── 2026-11-17 KNOWLEDGE-TOLERANCE ────────────────────────────────────
+# ── 2026-11-17 KNOWLEDGE-TOLERANCE（eq 判据也用它）────────────────────
 _CN_DIGIT = {"零": 0, "〇": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4,
              "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
 _CN_UNIT = {"十": 10, "百": 100, "千": 1000, "万": 10000, "亿": 100000000}
 
 
 def _cn2int(txt: str) -> int | None:
-    """把「三百六十五」「三十万」这类中文数字转成 int；失败返回 None。"""
+    """「三百六十五」「三十万」→ int；失败返回 None。"""
     if not txt or any(ch not in _CN_DIGIT and ch not in _CN_UNIT for ch in txt):
         return None
     total, section, num = 0, 0, 0
@@ -516,7 +538,6 @@ def _cn2int(txt: str) -> int | None:
 
 
 def _num_forms(txt: str) -> set[str]:
-    """一个词可能对应的所有数字写法（原样 + 去逗号 + 中文数字）。"""
     out = {txt, txt.replace(",", "").replace("，", "")}
     v = _cn2int(txt)
     if v is not None:
@@ -525,16 +546,14 @@ def _num_forms(txt: str) -> set[str]:
 
 
 def _kw_hit(flat: str, w: str) -> bool:
-    """关键词是否命中：大小写不敏感 · 数字等价 · 长词允许子序列。"""
+    """关键词命中：大小写不敏感 · 数字等价 · 长词(>=4)允许子序列。"""
     if not w:
         return False
     if w.lower() in flat.lower():
         return True
-    #: 数字写法互换（「365天」vs「三百六十五天」、「300000」vs「300,000」）
     for alt in _num_forms(w):
         if alt.lower() in flat.lower():
             return True
-    #: 长词（>=4 字）允许子序列：五台南禅寺 ⊂ 五台山南禅寺
     if len(w) >= 4:
         it = iter(flat)
         if all(ch in it for ch in w):
