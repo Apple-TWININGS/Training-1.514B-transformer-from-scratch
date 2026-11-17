@@ -290,7 +290,12 @@ CAUSAL_WORDS = ("因为", "导致", "会让", "容易", "引起", "增加", "影
 
 
 def asks_reason(q: str) -> bool:
-    return any(k in (q or "") for k in ("为什么", "原因", "理由"))
+    #: 2026-11-17：**「称为什么」不是问原因**。原来只要出现「为什么」就算，
+    #: 于是「……的地址称为什么？」（答案「IP地址」）被要求给因果词，误判。
+    t = q or ""
+    for pat in ("称为什么", "叫什么", "是什么", "为什么叫", "什么时候", "为什么人"):
+        t = t.replace(pat, "")
+    return any(k in t for k in ("为什么", "原因", "理由"))
 
 
 def has_causal(ans: str) -> bool:
@@ -482,6 +487,61 @@ def judge_eq(it: dict, gen: str) -> dict:
     return {"ok": True, "rate": 1.0, "why": ""}
 
 
+# ── 2026-11-17 KNOWLEDGE-TOLERANCE ────────────────────────────────────
+_CN_DIGIT = {"零": 0, "〇": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4,
+             "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
+_CN_UNIT = {"十": 10, "百": 100, "千": 1000, "万": 10000, "亿": 100000000}
+
+
+def _cn2int(txt: str) -> int | None:
+    """把「三百六十五」「三十万」这类中文数字转成 int；失败返回 None。"""
+    if not txt or any(ch not in _CN_DIGIT and ch not in _CN_UNIT for ch in txt):
+        return None
+    total, section, num = 0, 0, 0
+    for ch in txt:
+        if ch in _CN_DIGIT:
+            num = _CN_DIGIT[ch]
+        elif ch in ("万", "亿"):
+            section = (section + num) * _CN_UNIT[ch] if (section or num) else 0
+            total += section
+            section, num = 0, 0
+        else:
+            unit = _CN_UNIT[ch]
+            if num == 0:
+                num = 1
+            section += num * unit
+            num = 0
+    val = total + section + num
+    return val or None
+
+
+def _num_forms(txt: str) -> set[str]:
+    """一个词可能对应的所有数字写法（原样 + 去逗号 + 中文数字）。"""
+    out = {txt, txt.replace(",", "").replace("，", "")}
+    v = _cn2int(txt)
+    if v is not None:
+        out.add(str(v))
+    return out
+
+
+def _kw_hit(flat: str, w: str) -> bool:
+    """关键词是否命中：大小写不敏感 · 数字等价 · 长词允许子序列。"""
+    if not w:
+        return False
+    if w.lower() in flat.lower():
+        return True
+    #: 数字写法互换（「365天」vs「三百六十五天」、「300000」vs「300,000」）
+    for alt in _num_forms(w):
+        if alt.lower() in flat.lower():
+            return True
+    #: 长词（>=4 字）允许子序列：五台南禅寺 ⊂ 五台山南禅寺
+    if len(w) >= 4:
+        it = iter(flat)
+        if all(ch in it for ch in w):
+            return True
+    return False
+
+
 def judge_item(item: dict, ans: str, stop_why: str = "eos") -> dict:
     if (item or {}).get("dim") == "eq":
         return judge_eq(item, ans)
@@ -636,7 +696,11 @@ def judge_item(item: dict, ans: str, stop_why: str = "eos") -> dict:
             if not grp:
                 continue
             _note(k)
-            if any(w in body for w in grp):
+            if any(_kw_hit(flat, str(w)) for w in grp):
+                continue
+            #: want 里的主词作为别名（赵州桥 ↔ 大石桥 这类）
+            _alias = str(item.get("want") or "").split("，")[0].strip()
+            if _alias and _kw_hit(flat, _alias):
                 continue
             #: 2026-11-17：**短答案宽容**。「线粒体。」把结论说全了但没写「能量/ATP」，
             #: 原来判错。规则：正文 ≤20 字且不是第一组（结论组）漏词 → 视作答对。

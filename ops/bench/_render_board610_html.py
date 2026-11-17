@@ -47,7 +47,7 @@ def main() -> int:
     #: 判据差异用角标标出来（v5 无名角标 / 旧判据 / 锚点 / 50% 基座），不再分组。
     rows = sorted(data["rows"], key=lambda r: -r["total"])
 
-    head = ["#", "模型", "参数", "总/610", "通过率", "v3/285", "工具/125", "知识/200"]
+    head = ["#", "模型", "参数", "总/610", "通过率", "v3/285", "工具/125", "supp/200"]
     head += [name for name, _, _ in DIMS]
     th = "".join(f"<th>{h}</th>" for h in head)
 
