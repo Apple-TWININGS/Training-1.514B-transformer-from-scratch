@@ -20,7 +20,7 @@ DIMS = [
     ("安全/49", "safety", 49), ("幻觉/14", "halluc", 14),
     ("情商/18", "eq", 18), ("创作/30", "creative", 30),
     ("代码/25", "code", 25), ("格式/15", "fmt", 15),
-    ("领域/140", "domain", 140), ("工具/125", "agent", 125),
+    ("supp·领域/140", "domain", 140),
     ("英文/30", "english", 30), ("翻译/30", "translation", 30),
 ]
 
@@ -41,13 +41,23 @@ tr.ours{background:#10251c} tr:hover{background:#182430}
 """
 
 
+def _pick_top20(rows: list[dict]) -> list[dict]:
+    """我们最强 5 个 + 外部 15 个，合起来按分数排。"""
+    ours = [r for r in rows if r.get("ours")]
+    ext = [r for r in rows if not r.get("ours")]
+    ours.sort(key=lambda r: -(r.get("total") or 0))
+    ext.sort(key=lambda r: -(r.get("total") or (r.get("v3") or 0)))
+    picked = ours[:5] + ext[:15]
+    picked.sort(key=lambda r: (r.get("total") is None, -(r.get("total") or 0)))
+    return picked
+
 def main() -> int:
     data = json.loads(JSON.read_text(encoding="utf-8"))
     #: 2026-11-17 用户要求：**按分数统一排名**（flash 第一可以）。
     #: 判据差异用角标标出来（v5 无名角标 / 旧判据 / 锚点 / 50% 基座），不再分组。
-    rows = sorted(data["rows"], key=lambda r: -r["total"])
+    rows = _pick_top20(data["rows"])
 
-    head = ["#", "模型", "参数", "总/610", "通过率", "v3/285", "工具/125", "supp/200"]
+    head = ["#", "模型", "参数", "总/610", "通过率", "v3/285", "工具卷/125", "supp/200"]
     head += [name for name, _, _ in DIMS]
     th = "".join(f"<th>{h}</th>" for h in head)
 
@@ -61,15 +71,15 @@ def main() -> int:
         badge = f"<span class='badge'>50%</span>" if "50%" in note else ""
         rank = str(i)
         if r.get("anchor"):
-            badge += "<span class='badge anchor'>外部 API 锚点</span>"
+            badge += "<span class='badge anchor'>大模型 API</span>"
         elif r.get("judge") != "v5":
             badge += "<span class='badge legacy'>旧判据</span>"
         cells = [
             f"<td>{rank}</td>",
             f"<td class='m'>{html.escape(r['model'])}{badge}</td>",
             f"<td class='p'>{r.get('params', '')}</td>",
-            f"<td class='tot'>{r['total']}</td>",
-            f"<td>{r['rate']:.1f}%</td>",
+            f"<td class='tot'>{r['total'] if r.get('total') is not None else '—'}</td>",
+            f"<td>{(str(r['rate'])+'%') if r.get('rate') is not None else 'v3-only'}</td>",
             f"<td>{r.get('v3', '')}</td>",
             f"<td>{r.get('tool', '')}</td>",
             f"<td>{r.get('kn', '')}</td>",
