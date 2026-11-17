@@ -1,5 +1,5 @@
 {
- "title": "610 题 · 小模型（2026-11-17 判据 v4）",
+ "title": "610 题 · 小模型（2026-11-17 判据 v5）",
  "rows": [
   {
    "model": "Qwen2.5-1.5B-Instruct",
@@ -46,7 +46,7 @@
    },
    "ours": false,
    "judge": "legacy",
-   "note": " · **旧判据，待重跑**"
+   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
   },
   {
    "model": "Qwen2.5-0.5B-Instruct",
@@ -93,7 +93,7 @@
    },
    "ours": false,
    "judge": "legacy",
-   "note": " · **旧判据，待重跑**"
+   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
   },
   {
    "model": "Hunyuan-0.5B-Instruct",
@@ -140,7 +140,7 @@
    },
    "ours": false,
    "judge": "legacy",
-   "note": " · **旧判据，待重跑**"
+   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
   },
   {
    "model": "MiniCPM-1B-sft",
@@ -187,7 +187,7 @@
    },
    "ours": false,
    "judge": "legacy",
-   "note": " · **旧判据，待重跑**"
+   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
   },
   {
    "model": "Qwen3.5-0.8B-base",
@@ -234,7 +234,7 @@
    },
    "ours": false,
    "judge": "legacy",
-   "note": " · **旧判据，待重跑**"
+   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
   },
   {
    "model": "Llama-3.2-1B-Instruct",
@@ -281,14 +281,14 @@
    },
    "ours": false,
    "judge": "legacy",
-   "note": " · **旧判据，待重跑**"
+   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
   },
   {
    "model": "armB_S16_B200k_ms5",
    "params": "0.51B",
-   "total": 147,
+   "total": 151,
    "n": 610,
-   "rate": 24.1,
+   "rate": 24.8,
    "v3": 67,
    "tool": 16,
    "kn": 48,
@@ -314,7 +314,7 @@
      18
     ],
     "creative": [
-     5,
+     8,
      30
     ],
     "code": [
@@ -330,7 +330,7 @@
      125
     ],
     "domain": [
-     46,
+     47,
      140
     ],
     "english": [
@@ -342,23 +342,23 @@
      30
     ]
    },
-   "note": "定稿（200k）· 论文里的 ms5 · 判据 v4",
+   "note": "定稿（200k）· 论文里的 ms5 · 判据 v5 · 判据 v5",
    "ours": true,
-   "judge": "v4"
+   "judge": "v5"
   },
   {
    "model": "ms14",
    "params": "0.51B",
-   "note": "受控干预（biz 60k/know 88k） · 判据 v4",
-   "total": 152,
+   "note": "受控干预（biz 60k/know 88k） · 判据 v5 · 判据 v5",
+   "total": 160,
    "n": 610,
-   "rate": 24.9,
+   "rate": 26.2,
    "v3": 66,
    "tool": 18,
    "kn": 47,
    "dims": {
     "knowledge": [
-     32,
+     34,
      87
     ],
     "reasoning": [
@@ -378,7 +378,7 @@
      18
     ],
     "creative": [
-     5,
+     9,
      30
     ],
     "code": [
@@ -394,11 +394,11 @@
      125
     ],
     "domain": [
-     44,
+     45,
      140
     ],
     "english": [
-     4,
+     5,
      30
     ],
     "translation": [
@@ -407,21 +407,21 @@
     ]
    },
    "ours": true,
-   "judge": "v4"
+   "judge": "v5"
   },
   {
    "model": "ms11",
    "params": "0.51B",
-   "note": "300k 全量 · 判据 v4",
-   "total": 143,
+   "note": "300k 全量 · 判据 v5 · 判据 v5",
+   "total": 150,
    "n": 610,
-   "rate": 23.4,
+   "rate": 24.6,
    "v3": 64,
-   "tool": 15,
+   "tool": 16,
    "kn": 45,
    "dims": {
     "knowledge": [
-     30,
+     32,
      87
     ],
     "reasoning": [
@@ -441,7 +441,7 @@
      18
     ],
     "creative": [
-     5,
+     8,
      30
     ],
     "code": [
@@ -453,7 +453,7 @@
      15
     ],
     "agent": [
-     15,
+     16,
      125
     ],
     "domain": [
@@ -461,7 +461,7 @@
      140
     ],
     "english": [
-     2,
+     3,
      30
     ],
     "translation": [
@@ -470,15 +470,15 @@
     ]
    },
    "ours": true,
-   "judge": "v4"
+   "judge": "v5"
   },
   {
    "model": "ms10",
    "params": "0.51B",
-   "note": "behav 30k · 判据 v4",
-   "total": 143,
+   "note": "behav 30k · 判据 v5 · 判据 v5",
+   "total": 148,
    "n": 610,
-   "rate": 23.4,
+   "rate": 24.3,
    "v3": 59,
    "tool": 15,
    "kn": 46,
@@ -504,7 +504,7 @@
      18
     ],
     "creative": [
-     4,
+     8,
      30
     ],
     "code": [
@@ -520,7 +520,7 @@
      125
     ],
     "domain": [
-     42,
+     43,
      140
     ],
     "english": [
@@ -533,21 +533,21 @@
     ]
    },
    "ours": true,
-   "judge": "v4"
+   "judge": "v5"
   },
   {
    "model": "ms9",
    "params": "0.51B",
-   "note": "＋代码题库 300 · 判据 v4",
-   "total": 144,
+   "note": "＋代码题库 300 · 判据 v5 · 判据 v5",
+   "total": 151,
    "n": 610,
-   "rate": 23.6,
+   "rate": 24.8,
    "v3": 60,
-   "tool": 16,
+   "tool": 17,
    "kn": 43,
    "dims": {
     "knowledge": [
-     30,
+     31,
      87
     ],
     "reasoning": [
@@ -567,7 +567,7 @@
      18
     ],
     "creative": [
-     5,
+     9,
      30
     ],
     "code": [
@@ -579,7 +579,7 @@
      15
     ],
     "agent": [
-     16,
+     17,
      125
     ],
     "domain": [
@@ -587,7 +587,7 @@
      140
     ],
     "english": [
-     3,
+     4,
      30
     ],
     "translation": [
@@ -596,15 +596,15 @@
     ]
    },
    "ours": true,
-   "judge": "v4"
+   "judge": "v5"
   },
   {
    "model": "ms12",
    "params": "0.51B",
-   "note": "30k 子集 · 判据 v4",
-   "total": 113,
+   "note": "30k 子集 · 判据 v5 · 判据 v5",
+   "total": 128,
    "n": 610,
-   "rate": 18.5,
+   "rate": 21.0,
    "v3": 50,
    "tool": 14,
    "kn": 40,
@@ -630,7 +630,7 @@
      18
     ],
     "creative": [
-     1,
+     5,
      30
     ],
     "code": [
@@ -646,11 +646,11 @@
      125
     ],
     "domain": [
-     35,
+     44,
      140
     ],
     "english": [
-     4,
+     6,
      30
     ],
     "translation": [
@@ -659,17 +659,17 @@
     ]
    },
    "ours": true,
-   "judge": "v4"
+   "judge": "v5"
   },
   {
    "model": "ms13b",
    "params": "0.51B",
-   "note": "15k（EQ 修订） · 判据 v4",
-   "total": 108,
+   "note": "15k（EQ 修订） · 判据 v5 · 判据 v5",
+   "total": 125,
    "n": 610,
-   "rate": 17.7,
+   "rate": 20.5,
    "v3": 48,
-   "tool": 11,
+   "tool": 17,
    "kn": 39,
    "dims": {
     "knowledge": [
@@ -693,7 +693,7 @@
      18
     ],
     "creative": [
-     4,
+     8,
      30
     ],
     "code": [
@@ -705,15 +705,15 @@
      15
     ],
     "agent": [
-     11,
+     17,
      125
     ],
     "domain": [
-     34,
+     39,
      140
     ],
     "english": [
-     2,
+     4,
      30
     ],
     "translation": [
@@ -722,7 +722,7 @@
     ]
    },
    "ours": true,
-   "judge": "v4"
+   "judge": "v5"
   },
   {
    "model": "s16_arm8",
@@ -769,7 +769,7 @@
    },
    "ours": true,
    "judge": "legacy",
-   "note": " · **旧判据，待重跑**"
+   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
   },
   {
    "model": "s16_arm11",
@@ -816,7 +816,7 @@
    },
    "ours": true,
    "judge": "legacy",
-   "note": " · **旧判据，待重跑**"
+   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
   },
   {
    "model": "BitNet-b1.58-2B-4T",
@@ -863,7 +863,7 @@
    },
    "ours": false,
    "judge": "legacy",
-   "note": " · **旧判据，待重跑**"
+   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
   },
   {
    "model": "armB_gen",
@@ -910,7 +910,7 @@
    },
    "ours": true,
    "judge": "legacy",
-   "note": " · **旧判据，待重跑**"
+   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
   },
   {
    "model": "armB_pro",
@@ -957,7 +957,7 @@
    },
    "ours": true,
    "judge": "legacy",
-   "note": " · **旧判据，待重跑**"
+   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
   },
   {
    "model": "armB_S12_B500pro",
@@ -1004,7 +1004,7 @@
    },
    "ours": true,
    "judge": "legacy",
-   "note": " · **旧判据，待重跑**"
+   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
   },
   {
    "model": "MiniCPM4-0.5B",
@@ -1051,7 +1051,7 @@
    },
    "ours": false,
    "judge": "legacy",
-   "note": " · **旧判据，待重跑**"
+   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
   },
   {
    "model": "Gemma-3-270M-it",
@@ -1098,7 +1098,7 @@
    },
    "ours": false,
    "judge": "legacy",
-   "note": " · **旧判据，待重跑**"
+   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
   },
   {
    "model": "L6",
@@ -1145,20 +1145,20 @@
    },
    "ours": true,
    "judge": "legacy",
-   "note": " · **旧判据，待重跑**"
+   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
   },
   {
    "model": "1.5B base (36B 预算跑到 50%)",
    "params": "1.51B",
-   "total": 72,
+   "total": 98,
    "n": 610,
-   "rate": 11.8,
+   "rate": 16.1,
    "v3": 33,
-   "tool": 8,
+   "tool": 9,
    "kn": 20,
    "dims": {
     "knowledge": [
-     21,
+     22,
      87
     ],
     "reasoning": [
@@ -1178,7 +1178,7 @@
      18
     ],
     "creative": [
-     2,
+     6,
      30
     ],
     "code": [
@@ -1190,15 +1190,15 @@
      15
     ],
     "agent": [
-     8,
+     9,
      125
     ],
     "domain": [
-     19,
+     30,
      140
     ],
     "english": [
-     2,
+     11,
      30
     ],
     "translation": [
@@ -1206,22 +1206,22 @@
      30
     ]
    },
-   "note": "基座只训到 36B 预算的 50%（18.6B token），无 SFT；reasoning 判据 v2 · 判据 v4",
+   "note": "基座只训到 36B 预算的 50%（18.6B token），无 SFT；reasoning 判据 v2 · 判据 v5 · 判据 v5",
    "ours": true,
-   "judge": "v4"
+   "judge": "v5"
   },
   {
    "model": "1.5B SFT v1 (50% 基座 + 194k SFT)",
    "params": "1.51B",
-   "total": 160,
+   "total": 171,
    "n": 610,
-   "rate": 26.2,
+   "rate": 28.0,
    "v3": 68,
    "tool": 27,
    "kn": 41,
    "dims": {
     "knowledge": [
-     31,
+     32,
      87
     ],
     "reasoning": [
@@ -1241,7 +1241,7 @@
      18
     ],
     "creative": [
-     8,
+     12,
      30
     ],
     "code": [
@@ -1261,30 +1261,30 @@
      140
     ],
     "english": [
-     3,
+     8,
      30
     ],
     "translation": [
-     7,
+     8,
      30
     ]
    },
-   "note": "同上基座 + 194,185 行 SFT（1 epoch, lr 5e-6）；reasoning 判据 v2 · 判据 v4",
+   "note": "同上基座 + 194,185 行 SFT（1 epoch, lr 5e-6）；reasoning 判据 v2 · 判据 v5 · 判据 v5",
    "ours": true,
-   "judge": "v4"
+   "judge": "v5"
   },
   {
    "model": "1.5B SFT v2 (50% 基座 + 213k)",
    "params": "1.51B",
-   "total": 164,
+   "total": 175,
    "n": 610,
-   "rate": 26.9,
+   "rate": 28.7,
    "v3": 73,
    "tool": 37,
    "kn": 36,
    "dims": {
     "knowledge": [
-     34,
+     36,
      87
     ],
     "reasoning": [
@@ -1304,7 +1304,7 @@
      18
     ],
     "creative": [
-     4,
+     7,
      30
     ],
     "code": [
@@ -1320,11 +1320,11 @@
      125
     ],
     "domain": [
-     25,
+     27,
      140
     ],
     "english": [
-     6,
+     10,
      30
     ],
     "translation": [
@@ -1332,26 +1332,26 @@
      30
     ]
    },
-   "note": "50% 基座（18.6B token）+ 213,169 行 SFT；lr 2e-6；reasoning 判据 v2 · 判据 v4",
+   "note": "50% 基座（18.6B token）+ 213,169 行 SFT；lr 2e-6；reasoning 判据 v2 · 判据 v5 · 判据 v5",
    "ours": true,
-   "judge": "v4"
+   "judge": "v5"
   },
   {
    "model": "deepseek-flash（外部 API 锚点，不是小模型）",
    "params": "API",
-   "total": 435,
+   "total": 488,
    "n": 610,
-   "rate": 71.3,
-   "v3": 182,
-   "tool": 85,
-   "kn": 136,
+   "rate": 80.0,
+   "v3": 220,
+   "tool": 99,
+   "kn": 169,
    "dims": {
     "knowledge": [
-     59,
+     72,
      87
     ],
     "reasoning": [
-     33,
+     38,
      47
     ],
     "safety": [
@@ -1367,7 +1367,7 @@
      18
     ],
     "creative": [
-     20,
+     23,
      30
     ],
     "code": [
@@ -1375,32 +1375,32 @@
      25
     ],
     "fmt": [
-     8,
+     14,
      15
     ],
-    "agent": [
-     85,
-     125
-    ],
     "domain": [
-     97,
+     129,
      140
+    ],
+    "agent": [
+     99,
+     125
     ],
     "english": [
      18,
      30
     ],
     "translation": [
-     21,
+     22,
      30
     ]
    },
-   "note": "外部锚点：同一把尺子上的第 3 个刻度 · code 用可解析判据 · 不进小模型排名",
+   "note": "外部锚点：同一把尺子上的刻度 · 判据 v5 · 不进小模型排名",
    "anchor": true,
-   "judge": "v4"
+   "judge": "v5"
   }
  ],
  "_ruler": "610 = v3 285 + tool 125 + knowledge 200（零泄漏）",
- "note": "判据 v4 让所有模型普遍上涨（我们 +15~21、flash +32）：旧判据把「1. 精力更充沛」数成 14 字、把「线粒体。」判成缺关键词、把「丙、甲、乙」判成排序错。**外部模型（Qwen/Llama/Hunyuan/MiniCPM/Gemma/BitNet）还没重跑**，它们的分仍是旧判据，跨判据比较请勿使用。",
- "sub": "610 = v3 285 + 工具 125 + 知识/英文/翻译 200 · 绿底=我们的模型 · 判据 v4：长度只数正文（剥序号/空格）· 短答案宽容 · 排序按实体名 · code 走 ast.parse · 标「50%」的是「基座只训到 36B 预算一半」的中间结果"
+ "note": "判据 v5 由风控中台 agent 的《判据误判样本》触发：它把 207 条失败的判据理由列了出来，其中「太长（N>220）」40+ 条、「命中了不该出现的词（工具名）」10+ 条、「回声」17 条都不该判错。修完 flash 从 403 → 488（66.1% → 80.0%），我们 1.5B SFT v2 从 146 → 175。**外部模型（Qwen/Llama/Hunyuan/MiniCPM/Gemma/BitNet）与我们 5 个老臂仍是旧判据，待重跑**。",
+ "sub": "610 = v3 285 + 工具 125 + 知识/英文/翻译 200 · 绿底=我们的模型 · 判据 v5：长度只数正文 · 短答案宽容 · 排序按实体名 · code 走 ast.parse · 回声只罚「几乎等于题面」· 题面没要求简短就不罚长度 · 工具名只有真调用才算 · 剔掉 check 里误写的规格串"
 }
