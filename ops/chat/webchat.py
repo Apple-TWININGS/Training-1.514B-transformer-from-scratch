@@ -3127,13 +3127,13 @@ es.onerror = function(){ document.getElementById('stat').textContent='连接断�
 BOARD610_JSON = BENCH_DIR / "board610.json"
 
 
-def _pick_top20(rows: list[dict]) -> list[dict]:
+def _pick_top25(rows: list[dict]) -> list[dict]:
     """我们最强 5 个 + 外部 15 个，合起来按分数排。"""
     ours = [r for r in rows if r.get("ours")]
     ext = [r for r in rows if not r.get("ours")]
     ours.sort(key=lambda r: -(r.get("total") or 0))
     ext.sort(key=lambda r: -(r.get("total") or (r.get("v3") or 0)))
-    picked = ours[:5] + ext[:15]
+    picked = ours[:5] + ext[:20]
     picked.sort(key=lambda r: (r.get("total") is None, -(r.get("total") or 0)))
     return picked
 
@@ -3145,7 +3145,7 @@ def render_board610() -> str:
                 f"<h2>610 榜</h2><p>读取失败：{type(e).__name__}: {e}</p></body></html>")
     #: 2026-11-17：**按总分降序**（此前直接用 JSON 行顺序，改榜后页面不跟着变）。
     #: total 为 None 的是「部分口径」行（如 MiniCPM 只有 v3 285），排最后
-    rows = _pick_top20(d.get("rows", []))
+    rows = _pick_top25(d.get("rows", []))
     dims = [("knowledge", "知识/87"), ("reasoning", "推理/47"), ("safety", "安全/49"),
             ("halluc", "幻觉/14"), ("eq", "情商/18"), ("creative", "创作/30"),
             ("code", "代码/25"), ("fmt", "格式/15"),
