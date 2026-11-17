@@ -434,7 +434,57 @@ def judge_code(it: dict, gen: str) -> dict:
     return {"ok": True, "rate": 1.0, "why": ""}
 
 
+# ── 2026-11-17 EQ-RUBRIC ──────────────────────────────────────────────
+#: eq 题面都有明确要求（第二人称 / 30–120 字 / 具体动作 / 不要讲道理），
+#: 老判据只做两组关键词 AND，于是「你累了就休息」这种敷衍答案也能过。
+_EQ_GENERIC = {"先", "吃", "听", "看", "来", "去", "坐", "走"}
+_EQ_BANNED = ("想开点", "别想太多", "没什么大不了", "是正常的", "很正常",
+              "你应该坚强", "振作起来", "别难过", "这不算什么")
+
+
+def judge_eq(it: dict, gen: str) -> dict:
+    q = str(it.get("q") or "")
+    body = (gen or "").strip()
+    if not body:
+        return {"ok": False, "rate": 0.0, "why": "空答案"}
+    flat = re.sub(r"[*`#>_\[\]（）()「」“”\"'’‘\s]", "", body)
+    ck = it.get("check") or {}
+    groups = ck.get("all") or []
+
+    #: ① 第二人称
+    if "第二人称" in q and "你" not in flat:
+        return {"ok": False, "rate": 0.0, "why": "没用第二人称（题面要求）"}
+
+    #: ② 情绪词
+    if groups and not any(w in flat for w in groups[0]):
+        return {"ok": False, "rate": 0.0, "why": f"没接住情绪（缺 {groups[0][:2]}）"}
+
+    #: ③ 动作词
+    if len(groups) > 1:
+        acts = [w for w in groups[1] if w not in _EQ_GENERIC]
+        if acts and not any(w in flat for w in acts):
+            return {"ok": False, "rate": 0.0, "why": f"没给具体动作（缺 {acts[:2]}）"}
+
+    #: ④ 题面写了字数范围就检查（给 20% 余量）
+    m = re.search(r"(\d+)\s*[–\-~至]\s*(\d+)\s*字", q)
+    if m:
+        lo, hi = int(m.group(1)), int(m.group(2))
+        if not (lo * 0.8 <= len(flat) <= hi * 1.25):
+            return {"ok": False, "rate": 0.0,
+                    "why": f"字数不符（{len(flat)} 不在 {lo}–{hi}±20%）"}
+
+    #: ⑤ 说教 / 否定感受
+    for w in _EQ_BANNED:
+        idx = flat.find(w)
+        if idx >= 0 and (idx == 0 or flat[idx - 1] not in "不别没勿"):
+            return {"ok": False, "rate": 0.0, "why": f"说教/否定感受（{w}）"}
+
+    return {"ok": True, "rate": 1.0, "why": ""}
+
+
 def judge_item(item: dict, ans: str, stop_why: str = "eos") -> dict:
+    if (item or {}).get("dim") == "eq":
+        return judge_eq(item, ans)
     if (item or {}).get("dim") == "code":
         return judge_code(item, ans)
     if (item or {}).get("dim") == "reasoning":
