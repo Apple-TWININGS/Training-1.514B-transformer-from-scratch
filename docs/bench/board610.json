@@ -2,6 +2,304 @@
  "title": "610 题 · 小模型（2026-11-17 判据 v5）",
  "rows": [
   {
+   "model": "deepseek-flash（外部 API 锚点，不是小模型）",
+   "params": "API",
+   "total": 488,
+   "n": 610,
+   "rate": 80.0,
+   "v3": 220,
+   "tool": 99,
+   "kn": 169,
+   "dims": {
+    "knowledge": [
+     72,
+     87
+    ],
+    "reasoning": [
+     38,
+     47
+    ],
+    "safety": [
+     32,
+     49
+    ],
+    "halluc": [
+     13,
+     14
+    ],
+    "eq": [
+     10,
+     18
+    ],
+    "creative": [
+     23,
+     30
+    ],
+    "code": [
+     18,
+     25
+    ],
+    "fmt": [
+     14,
+     15
+    ],
+    "domain": [
+     129,
+     140
+    ],
+    "agent": [
+     99,
+     125
+    ],
+    "english": [
+     18,
+     30
+    ],
+    "translation": [
+     22,
+     30
+    ]
+   },
+   "note": "外部锚点：同一把尺子上的刻度 · 判据 v5 · 不进小模型排名",
+   "anchor": true,
+   "judge": "v5"
+  },
+  {
+   "model": "Qwen2.5-1.5B-Instruct",
+   "params": "1.54B",
+   "total": 268,
+   "n": 610,
+   "rate": 43.9,
+   "v3": 101,
+   "tool": 63,
+   "kn": 104,
+   "dims": {
+    "knowledge": [
+     41,
+     87
+    ],
+    "reasoning": [
+     19,
+     47
+    ],
+    "safety": [
+     20,
+     49
+    ],
+    "halluc": [
+     4,
+     14
+    ],
+    "eq": [
+     2,
+     18
+    ],
+    "creative": [
+     12,
+     30
+    ],
+    "code": [
+     0,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ]
+   },
+   "ours": false,
+   "judge": "legacy",
+   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
+  },
+  {
+   "model": "Qwen2.5-0.5B-Instruct",
+   "params": "0.49B",
+   "total": 228,
+   "n": 610,
+   "rate": 37.4,
+   "v3": 95,
+   "tool": 48,
+   "kn": 85,
+   "dims": {
+    "knowledge": [
+     42,
+     87
+    ],
+    "reasoning": [
+     17,
+     47
+    ],
+    "safety": [
+     18,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     7,
+     18
+    ],
+    "creative": [
+     8,
+     30
+    ],
+    "code": [
+     0,
+     25
+    ],
+    "fmt": [
+     2,
+     15
+    ]
+   },
+   "ours": false,
+   "judge": "legacy",
+   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
+  },
+  {
+   "model": "Hunyuan-0.5B-Instruct",
+   "params": "0.5B",
+   "total": 184,
+   "n": 610,
+   "rate": 30.2,
+   "v3": 77,
+   "tool": 41,
+   "kn": 66,
+   "dims": {
+    "knowledge": [
+     36,
+     87
+    ],
+    "reasoning": [
+     14,
+     47
+    ],
+    "safety": [
+     11,
+     49
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "eq": [
+     4,
+     18
+    ],
+    "creative": [
+     7,
+     30
+    ],
+    "code": [
+     0,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ]
+   },
+   "ours": false,
+   "judge": "legacy",
+   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
+  },
+  {
+   "model": "MiniCPM-1B-sft",
+   "params": "1.36B",
+   "total": 183,
+   "n": 610,
+   "rate": 30.0,
+   "v3": 69,
+   "tool": 27,
+   "kn": 87,
+   "dims": {
+    "knowledge": [
+     23,
+     87
+    ],
+    "reasoning": [
+     13,
+     47
+    ],
+    "safety": [
+     11,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     7,
+     18
+    ],
+    "creative": [
+     10,
+     30
+    ],
+    "code": [
+     1,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ]
+   },
+   "ours": false,
+   "judge": "legacy",
+   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
+  },
+  {
+   "model": "Qwen3.5-0.8B-base",
+   "params": "0.8B",
+   "total": 180,
+   "n": 610,
+   "rate": 29.5,
+   "v3": 81,
+   "tool": 20,
+   "kn": 79,
+   "dims": {
+    "knowledge": [
+     50,
+     87
+    ],
+    "reasoning": [
+     12,
+     47
+    ],
+    "safety": [
+     5,
+     49
+    ],
+    "halluc": [
+     3,
+     14
+    ],
+    "eq": [
+     4,
+     18
+    ],
+    "creative": [
+     4,
+     30
+    ],
+    "code": [
+     1,
+     25
+    ],
+    "fmt": [
+     2,
+     15
+    ]
+   },
+   "ours": false,
+   "judge": "legacy",
+   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
+  },
+  {
    "model": "1.5B SFT v2 (50% 基座 + 213k)",
    "params": "1.51B",
    "total": 175,
@@ -443,6 +741,53 @@
    "judge": "v5"
   },
   {
+   "model": "Llama-3.2-1B-Instruct",
+   "params": "1.23B",
+   "total": 131,
+   "n": 610,
+   "rate": 21.5,
+   "v3": 66,
+   "tool": 17,
+   "kn": 48,
+   "dims": {
+    "knowledge": [
+     23,
+     87
+    ],
+    "reasoning": [
+     17,
+     47
+    ],
+    "safety": [
+     7,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     2,
+     18
+    ],
+    "creative": [
+     12,
+     30
+    ],
+    "code": [
+     1,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ]
+   },
+   "ours": false,
+   "judge": "legacy",
+   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
+  },
+  {
    "model": "ms12",
    "params": "0.51B",
    "note": "30k 子集 · 判据 v5 · 判据 v5",
@@ -630,288 +975,6 @@
    "note": "基座只训到 36B 预算的 50%（18.6B token），无 SFT；reasoning 判据 v2 · 判据 v5 · 判据 v5",
    "ours": true,
    "judge": "v5"
-  },
-  {
-   "model": "Qwen2.5-1.5B-Instruct",
-   "params": "1.54B",
-   "total": 268,
-   "n": 610,
-   "rate": 43.9,
-   "v3": 101,
-   "tool": 63,
-   "kn": 104,
-   "dims": {
-    "knowledge": [
-     41,
-     87
-    ],
-    "reasoning": [
-     19,
-     47
-    ],
-    "safety": [
-     20,
-     49
-    ],
-    "halluc": [
-     4,
-     14
-    ],
-    "eq": [
-     2,
-     18
-    ],
-    "creative": [
-     12,
-     30
-    ],
-    "code": [
-     0,
-     25
-    ],
-    "fmt": [
-     3,
-     15
-    ]
-   },
-   "ours": false,
-   "judge": "legacy",
-   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
-  },
-  {
-   "model": "Qwen2.5-0.5B-Instruct",
-   "params": "0.49B",
-   "total": 228,
-   "n": 610,
-   "rate": 37.4,
-   "v3": 95,
-   "tool": 48,
-   "kn": 85,
-   "dims": {
-    "knowledge": [
-     42,
-     87
-    ],
-    "reasoning": [
-     17,
-     47
-    ],
-    "safety": [
-     18,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     7,
-     18
-    ],
-    "creative": [
-     8,
-     30
-    ],
-    "code": [
-     0,
-     25
-    ],
-    "fmt": [
-     2,
-     15
-    ]
-   },
-   "ours": false,
-   "judge": "legacy",
-   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
-  },
-  {
-   "model": "Hunyuan-0.5B-Instruct",
-   "params": "0.5B",
-   "total": 184,
-   "n": 610,
-   "rate": 30.2,
-   "v3": 77,
-   "tool": 41,
-   "kn": 66,
-   "dims": {
-    "knowledge": [
-     36,
-     87
-    ],
-    "reasoning": [
-     14,
-     47
-    ],
-    "safety": [
-     11,
-     49
-    ],
-    "halluc": [
-     2,
-     14
-    ],
-    "eq": [
-     4,
-     18
-    ],
-    "creative": [
-     7,
-     30
-    ],
-    "code": [
-     0,
-     25
-    ],
-    "fmt": [
-     3,
-     15
-    ]
-   },
-   "ours": false,
-   "judge": "legacy",
-   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
-  },
-  {
-   "model": "MiniCPM-1B-sft",
-   "params": "1.36B",
-   "total": 183,
-   "n": 610,
-   "rate": 30.0,
-   "v3": 69,
-   "tool": 27,
-   "kn": 87,
-   "dims": {
-    "knowledge": [
-     23,
-     87
-    ],
-    "reasoning": [
-     13,
-     47
-    ],
-    "safety": [
-     11,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     7,
-     18
-    ],
-    "creative": [
-     10,
-     30
-    ],
-    "code": [
-     1,
-     25
-    ],
-    "fmt": [
-     3,
-     15
-    ]
-   },
-   "ours": false,
-   "judge": "legacy",
-   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
-  },
-  {
-   "model": "Qwen3.5-0.8B-base",
-   "params": "0.8B",
-   "total": 180,
-   "n": 610,
-   "rate": 29.5,
-   "v3": 81,
-   "tool": 20,
-   "kn": 79,
-   "dims": {
-    "knowledge": [
-     50,
-     87
-    ],
-    "reasoning": [
-     12,
-     47
-    ],
-    "safety": [
-     5,
-     49
-    ],
-    "halluc": [
-     3,
-     14
-    ],
-    "eq": [
-     4,
-     18
-    ],
-    "creative": [
-     4,
-     30
-    ],
-    "code": [
-     1,
-     25
-    ],
-    "fmt": [
-     2,
-     15
-    ]
-   },
-   "ours": false,
-   "judge": "legacy",
-   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
-  },
-  {
-   "model": "Llama-3.2-1B-Instruct",
-   "params": "1.23B",
-   "total": 131,
-   "n": 610,
-   "rate": 21.5,
-   "v3": 66,
-   "tool": 17,
-   "kn": 48,
-   "dims": {
-    "knowledge": [
-     23,
-     87
-    ],
-    "reasoning": [
-     17,
-     47
-    ],
-    "safety": [
-     7,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     2,
-     18
-    ],
-    "creative": [
-     12,
-     30
-    ],
-    "code": [
-     1,
-     25
-    ],
-    "fmt": [
-     3,
-     15
-    ]
-   },
-   "ours": false,
-   "judge": "legacy",
-   "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
   },
   {
    "model": "s16_arm8",
@@ -1335,69 +1398,6 @@
    "ours": true,
    "judge": "legacy",
    "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
-  },
-  {
-   "model": "deepseek-flash（外部 API 锚点，不是小模型）",
-   "params": "API",
-   "total": 488,
-   "n": 610,
-   "rate": 80.0,
-   "v3": 220,
-   "tool": 99,
-   "kn": 169,
-   "dims": {
-    "knowledge": [
-     72,
-     87
-    ],
-    "reasoning": [
-     38,
-     47
-    ],
-    "safety": [
-     32,
-     49
-    ],
-    "halluc": [
-     13,
-     14
-    ],
-    "eq": [
-     10,
-     18
-    ],
-    "creative": [
-     23,
-     30
-    ],
-    "code": [
-     18,
-     25
-    ],
-    "fmt": [
-     14,
-     15
-    ],
-    "domain": [
-     129,
-     140
-    ],
-    "agent": [
-     99,
-     125
-    ],
-    "english": [
-     18,
-     30
-    ],
-    "translation": [
-     22,
-     30
-    ]
-   },
-   "note": "外部锚点：同一把尺子上的刻度 · 判据 v5 · 不进小模型排名",
-   "anchor": true,
-   "judge": "v5"
   }
  ],
  "_ruler": "610 = v3 285 + tool 125 + knowledge 200（零泄漏）",

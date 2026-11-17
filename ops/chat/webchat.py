@@ -3133,11 +3133,13 @@ def render_board610() -> str:
     except Exception as e:  # noqa: BLE001
         return ("<html><body style='background:#0b0e12;color:#e6eaf0;padding:20px'>"
                 f"<h2>610 榜</h2><p>读取失败：{type(e).__name__}: {e}</p></body></html>")
-    rows = d.get("rows", [])
+    #: 2026-11-17：**按总分降序**（此前直接用 JSON 行顺序，改榜后页面不跟着变）。
+    rows = sorted(d.get("rows", []), key=lambda r: -r.get("total", 0))
     dims = [("knowledge", "知识/87"), ("reasoning", "推理/47"), ("safety", "安全/49"),
             ("halluc", "幻觉/14"), ("eq", "情商/18"), ("creative", "创作/30"),
-            ("code", "代码/25"), ("fmt", "格式/15")]
-    ours = ("armB", "s16_arm", "M500L", "L6")
+            ("code", "代码/25"), ("fmt", "格式/15"),
+            ("domain", "领域/140"), ("agent", "工具/125"),
+            ("english", "英文/30"), ("translation", "翻译/30")]
     head = ("<tr><th>#</th><th>模型</th><th>参数</th><th>总/610</th><th>率</th><th>v3/285</th>"
             "<th>工具/125</th><th>知识/200</th>"
             + "".join(f"<th>{lab}</th>" for _, lab in dims) + "</tr>")
@@ -3145,9 +3147,18 @@ def render_board610() -> str:
     for i, r in enumerate(rows, 1):
         dd = r.get("dims", {})
         cells = "".join(f"<td>{dd.get(k, [0, 0])[0]}/{dd.get(k, [0, 0])[1]}</td>" for k, _ in dims)
-        cls = " class='ours'" if str(r["model"]).startswith(ours) else ""
+        #: 绿底只认 JSON 的 `ours` 字段（2026-11-17 之前靠名字前缀，误伤过 Qwen2.5-1.5B）
+        cls = " class='ours'" if r.get("ours") else ""
+        badges = []
+        if "50%" in (str(r.get("model") or "") + str(r.get("note") or "")):
+            badges.append("<span class='bd'>50%</span>")
+        if r.get("anchor"):
+            badges.append("<span class='bd bd-a'>外部 API 锚点</span>")
+        elif r.get("judge") != "v5":
+            badges.append("<span class='bd bd-l'>旧判据</span>")
+        badge = "".join(badges)
         body.append(
-            f"<tr{cls}><td>{i}</td><td class='m'>{r['model']}</td>"
+            f"<tr{cls}><td>{i}</td><td class='m'>{r['model']}{badge}</td>"
             f"<td style='color:#8d98a8'>{r.get('params', '—')}</td>"
             f"<td class='tot'>{r['total']}</td><td>{r.get('rate', '')}%</td>"
             f"<td>{r.get('v3', '')}</td><td>{r.get('tool', '')}</td><td>{r.get('kn', '')}</td>"
@@ -3162,12 +3173,15 @@ th,td{{border:1px solid var(--line);padding:7px 9px;text-align:center;white-spac
 th{{background:#10161d;color:#9fb0c3;font-weight:600}}
 td.m{{text-align:left;font-weight:600}} td.tot{{font-weight:700;color:var(--acc)}}
 tr.ours{{background:#10251c}} tr:hover{{background:#182430}}
+.bd{{display:inline-block;margin-left:6px;padding:0 5px;border-radius:4px;
+  background:#3a2e10;color:#e8c67f;font-size:11px}}
+.bd-a{{background:#2a1f3a;color:#c9a6ff}} .bd-l{{background:#2b2b2b;color:#9aa4b2}}
 .note{{color:var(--dim);font-size:12px;margin-top:10px}}
 a{{color:var(--acc)}}
 </style></head><body>
 <h1>{d.get('title', '610 题 · 16 个小模型')}</h1>
 <div class="sub">610 = v3 285（八维）+ 工具 125 + 知识/英文/翻译 200 · 绿底是我们的臂 ·
-代码维是关键词判据（不执行） · <a href="/">← 单对话页</a></div>
+判据 v5（code 走 ast.parse） · <a href="/">← 单对话页</a></div>
 <table>{head}{''.join(body)}</table>
 <div class="note">ms5 131/610（情商 9/18）· ms6 126 · ms7 113 ·
 真实代码能力（LeetCode 执行判据）：ms5 0/20 · ms8 0/20 · ms9 1/20</div>
