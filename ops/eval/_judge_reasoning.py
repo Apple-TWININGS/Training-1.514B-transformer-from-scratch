@@ -59,8 +59,24 @@ def judge_reasoning(it: dict, gen: str) -> dict:
     if "排序" in q or "先后" in q or "顺序" in q:
         want_seq = [c for c in want if c in _ORD]
         got_seq = [c for c in t if c in _ORD]
-        ok = bool(want_seq and got_seq and got_seq[:len(want_seq)] == want_seq)
-        return {"ok": ok, "why": "" if ok else "order"}
+        if want_seq and got_seq:
+            ok = got_seq[:len(want_seq)] == want_seq
+            return {"ok": ok, "why": "" if ok else "order"}
+        #: 2026-11-17：答案没写 ①②③④ 时，**按实体顺序比**。「从高到低：丙、甲、乙」
+        #: 原本因为缺圈号被判 order 错，而顺序其实完全正确。
+        #: 2026-11-17：want 里实体通常出现两次（结论 + 解释），必须**按首次出现去重**，
+        #: 否则序列变成 丙甲乙丙甲乙，永远比不过答案的 丙甲乙。
+        ents, _seen_ent = [], set()
+        for _c in want:
+            if _c in "甲乙丙丁戊己庚辛" and _c not in _seen_ent:
+                _seen_ent.add(_c)
+                ents.append(_c)
+        if ents:
+            pos = [(t.find(c), c) for c in ents]
+            if all(p >= 0 for p, _ in pos):
+                got = "".join(c for _, c in sorted(pos))
+                return {"ok": got == "".join(ents), "why": "" if got == "".join(ents) else "order"}
+        return {"ok": False, "why": "order"}
 
     if len(t) > 400:
         return {"ok": False, "why": "too-long"}
