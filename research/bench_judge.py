@@ -318,6 +318,50 @@ def _extract_code(text: str) -> str | None:
     return "\n".join(lines[:15]) or None
 
 
+_TESTS: dict | None = None
+
+
+def _load_code_tests() -> dict:
+    """加载 25 道 code 题的执行测试（docs/bench/code_tests.json）。"""
+    global _TESTS
+    if _TESTS is not None:
+        return _TESTS
+    p = pathlib.Path(__file__).resolve().parents[1] / "docs/bench/code_tests.json"
+    try:
+        import json as _json
+        _TESTS = _json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        _TESTS = {}
+    return _TESTS
+
+
+def _run_py(src: str, timeout: int = 8) -> tuple[bool, str]:
+    """跑一段 Python，返回 (是否成功, stderr 摘要)。"""
+    import subprocess as _sp
+    import sys as _sys
+    import tempfile as _tf
+    path = ""
+    try:
+        with _tf.NamedTemporaryFile("w", suffix=".py", delete=False, encoding="utf-8") as f:
+            f.write(src)
+            path = f.name
+        r = _sp.run([_sys.executable, path], capture_output=True, timeout=timeout)
+        if r.returncode == 0:
+            return True, ""
+        err = r.stderr.decode("utf-8", "replace").strip().splitlines()
+        return False, (err[-1][:80] if err else f"exit {r.returncode}")
+    except _sp.TimeoutExpired:
+        return False, "超时"
+    except Exception as exc:  # noqa: BLE001
+        return False, type(exc).__name__
+    finally:
+        if path:
+            try:
+                pathlib.Path(path).unlink(missing_ok=True)
+            except Exception:
+                pass
+
+
 def judge_code(it: dict, gen: str) -> dict:
     body = (gen or "").strip()
     if not body:
@@ -333,6 +377,60 @@ def judge_code(it: dict, gen: str) -> dict:
     m = _FN.search(str(it.get("q") or ""))
     if m and m.group(1) not in code and m.group(1) not in body:
         return {"ok": False, "rate": 0.0, "why": f"函数名不符（要求 {m.group(1)}）"}
+
+    #: 2026-11-17：**执行测试**。有这个题的测试就跑，对错由 assert 决定，
+    #: 不再只看「能解析」——否则 `def rev(s): return s` 也能满分。
+    spec = _load_code_tests().get(str(it.get("id") or it.get("qid") or ""))
+    if spec:
+        kind = spec.get("kind")
+        if kind == "expr":
+            expr = None
+            for ln in reversed(code.strip().splitlines()):
+                if ln.strip() and not ln.strip().startswith("#"):
+                    expr = ln.strip()
+                    break
+            if not expr:
+                return {"ok": False, "rate": 0.0, "why": "没找到表达式"}
+            src = spec["code"].replace("EXPR", f"({expr})")
+            ok, why = _run_py(src)
+            return {"ok": ok, "rate": 1.0 if ok else 0.0,
+                    "why": "" if ok else f"执行失败：{why}"}
+        if kind == "snippet":
+            ok, why = _run_py(code + "\n" + spec["code"])
+            return {"ok": ok, "rate": 1.0 if ok else 0.0,
+                    "why": "" if ok else f"执行失败：{why}"}
+        if kind == "stdout":
+            import subprocess as _sp
+            import sys as _sys
+            import tempfile as _tf
+            path = ""
+            try:
+                with _tf.NamedTemporaryFile("w", suffix=".py", delete=False,
+                                            encoding="utf-8") as f:
+                    f.write(code + "\n" + spec["code"])
+                    path = f.name
+                r = _sp.run([_sys.executable, path], capture_output=True, timeout=8)
+                out = r.stdout.decode("utf-8", "replace")
+                ok = spec.get("expect", "") in out
+                return {"ok": ok, "rate": 1.0 if ok else 0.0,
+                        "why": "" if ok else f"输出不含 {spec.get('expect')!r}"}
+            except Exception as exc:  # noqa: BLE001
+                return {"ok": False, "rate": 0.0, "why": type(exc).__name__}
+            finally:
+                if path:
+                    try:
+                        pathlib.Path(path).unlink(missing_ok=True)
+                    except Exception:
+                        pass
+        #: func 类型：模型代码里要有对应函数名，再拼测试跑
+        names = spec.get("names") or []
+        if names and not any(nm in code for nm in names):
+            return {"ok": False, "rate": 0.0,
+                    "why": f"没定义要求的函数（{'/'.join(names)}）"}
+        ok, why = _run_py(code + "\n" + spec["code"])
+        return {"ok": ok, "rate": 1.0 if ok else 0.0,
+                "why": "" if ok else f"执行失败：{why}"}
+
     return {"ok": True, "rate": 1.0, "why": ""}
 
 

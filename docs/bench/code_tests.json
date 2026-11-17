@@ -1,0 +1,180 @@
+{
+ "181": {
+  "kind": "expr",
+  "code": "t = \"python\"\nassert (EXPR) == \"nohtyp\"",
+  "qid": "181"
+ },
+ "182": {
+  "kind": "expr",
+  "code": "n = 17\nassert (EXPR) is False",
+  "qid": "182"
+ },
+ "183": {
+  "kind": "func",
+  "names": [
+   "rev"
+  ],
+  "code": "assert rev(\"abc\") == \"cba\"\nassert rev(\"\") == \"\"",
+  "qid": "183"
+ },
+ "184": {
+  "kind": "func",
+  "names": [
+   "count_x"
+  ],
+  "code": "assert count_x([1,2,2,3],2) == 2\nassert count_x([],1) == 0\nassert count_x([\"a\",\"a\"],\"a\") == 2",
+  "qid": "184"
+ },
+ "185": {
+  "kind": "func",
+  "names": [
+   "sum_even"
+  ],
+  "code": "assert sum_even([1,2,3,4]) == 6\nassert sum_even([1,3]) == 0\nassert sum_even([]) == 0",
+  "qid": "185"
+ },
+ "186": {
+  "kind": "func",
+  "names": [
+   "get_age"
+  ],
+  "code": "assert get_age({\"amy\": 30}, \"amy\") == 30\nassert get_age({\"amy\": 30}, \"bob\") is None",
+  "qid": "186"
+ },
+ "187": {
+  "kind": "func",
+  "names": [
+   "is_palindrome",
+   "palindrome",
+   "is_pal"
+  ],
+  "code": "assert is_palindrome(121) is True\nassert is_palindrome(123) is False\nassert is_palindrome(0) is True",
+  "qid": "187"
+ },
+ "194": {
+  "kind": "expr",
+  "code": "s = \"abc\"\nassert (EXPR) == \"cba\"",
+  "qid": "194"
+ },
+ "195": {
+  "kind": "expr",
+  "code": "a = [1,2,2,3]\nx = 2\nassert (EXPR) == 2",
+  "qid": "195"
+ },
+ "196": {
+  "kind": "expr",
+  "code": "n = 4\nassert (EXPR) is True\nn = 7\nassert (EXPR) is False",
+  "qid": "196"
+ },
+ "197": {
+  "kind": "expr",
+  "code": "n = 3\nassert (EXPR) == [1,4,9]",
+  "qid": "197"
+ },
+ "198": {
+  "kind": "snippet",
+  "code": "d = {\"a\": 1, \"b\": 2}\nseen = {}\nfor k, v in d.items():\n    seen[k] = v\nassert seen == {\"a\": 1, \"b\": 2}",
+  "qid": "198"
+ },
+ "199": {
+  "kind": "func",
+  "names": [
+   "rev_str"
+  ],
+  "code": "assert rev_str(\"abc\") == \"cba\"\nassert rev_str(\"\") == \"\"",
+  "qid": "199"
+ },
+ "200": {
+  "kind": "func",
+  "names": [
+   "even_only"
+  ],
+  "code": "assert even_only([1,2,3,4]) == [2,4]\nassert even_only([]) == []",
+  "qid": "200"
+ },
+ "201": {
+  "kind": "func",
+  "names": [
+   "count_char"
+  ],
+  "code": "assert count_char(\"banana\",\"a\") == 3\nassert count_char(\"abc\",\"z\") == 0",
+  "qid": "201"
+ },
+ "259": {
+  "kind": "func",
+  "names": [
+   "max_of_three"
+  ],
+  "code": "assert max_of_three(1,5,3) == 5\nassert max_of_three(-1,-5,-3) == -1",
+  "qid": "259"
+ },
+ "260": {
+  "kind": "func",
+  "names": [
+   "count_a"
+  ],
+  "code": "assert count_a(\"banana\") == 3\nassert count_a(\"\") == 0",
+  "qid": "260"
+ },
+ "261": {
+  "kind": "func",
+  "names": [
+   "total",
+   "sum_list"
+  ],
+  "code": "assert total([1,2,3]) == 6\nassert total([]) == 0",
+  "qid": "261"
+ },
+ "262": {
+  "kind": "func",
+  "names": [
+   "count_vowels"
+  ],
+  "code": "assert count_vowels(\"aeiou\") == 5\nassert count_vowels(\"AEIOU\") == 5\nassert count_vowels(\"xyz\") == 0",
+  "qid": "262"
+ },
+ "263": {
+  "kind": "func",
+  "names": [
+   "fizzbuzz"
+  ],
+  "code": "assert fizzbuzz(5) == [1,2,\"Fizz\",4,\"Buzz\"]\nassert fizzbuzz(15)[-1] == \"FizzBuzz\"",
+  "qid": "263"
+ },
+ "264": {
+  "kind": "func",
+  "names": [
+   "word_freq"
+  ],
+  "code": "assert word_freq(\"a b a\") == {\"a\": 2, \"b\": 1}\nassert word_freq(\"\") == {}",
+  "qid": "264"
+ },
+ "265": {
+  "kind": "func",
+  "names": [
+   "flatten"
+  ],
+  "code": "assert flatten([[1,2],[3]]) == [1,2,3]\nassert flatten([[]]) == []",
+  "qid": "265"
+ },
+ "266": {
+  "kind": "stdout",
+  "code": "s = \"hello world\"\nc = s.count(\"l\")\nprint(c)",
+  "expect": "3",
+  "qid": "266"
+ },
+ "267": {
+  "kind": "stdout",
+  "code": "a = [1,2,3,4,5]\nr = a[::-1]\nprint(r)",
+  "expect": "[5, 4, 3, 2, 1]",
+  "qid": "267"
+ },
+ "284": {
+  "kind": "func",
+  "names": [
+   "palindrome_numbers"
+  ],
+  "code": "assert palindrome_numbers([121,13,22,101,7]) == [121,22,101,7]\nassert palindrome_numbers([]) == []",
+  "qid": "284"
+ }
+}

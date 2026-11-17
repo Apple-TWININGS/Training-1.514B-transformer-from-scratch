@@ -4,9 +4,9 @@
   {
    "model": "deepseek-flash（外部 API 锚点，不是小模型）",
    "params": "API",
-   "total": 488,
+   "total": 485,
    "n": 610,
-   "rate": 80.0,
+   "rate": 79.5,
    "v3": 220,
    "tool": 99,
    "kn": 169,
@@ -36,7 +36,7 @@
      30
     ],
     "code": [
-     18,
+     15,
      25
     ],
     "fmt": [
@@ -60,9 +60,10 @@
      30
     ]
    },
-   "note": "外部锚点：同一把尺子上的刻度 · 判据 v5 · 不进小模型排名",
+   "note": "外部锚点：同一把尺子上的刻度 · 判据 v5 + code 执行判据 · 不进小模型排名",
    "anchor": true,
-   "judge": "v5"
+   "judge": "v5-exec",
+   "code": 15
   },
   {
    "model": "Qwen2.5-1.5B-Instruct",
@@ -302,9 +303,9 @@
   {
    "model": "1.5B SFT v2 (50% 基座 + 213k)",
    "params": "1.51B",
-   "total": 175,
+   "total": 160,
    "n": 610,
-   "rate": 28.7,
+   "rate": 26.2,
    "v3": 73,
    "tool": 37,
    "kn": 36,
@@ -334,7 +335,7 @@
      30
     ],
     "code": [
-     24,
+     9,
      25
     ],
     "fmt": [
@@ -358,16 +359,16 @@
      30
     ]
    },
-   "note": "50% 基座（18.6B token）+ 213,169 行 SFT；lr 2e-6；reasoning 判据 v2 · 判据 v5 · 判据 v5",
+   "note": "50% 基座（18.6B token）+ 213,169 行 SFT；lr 2e-6；reasoning 判据 v2 · code 执行判据",
    "ours": true,
-   "judge": "v5"
+   "judge": "v5-exec"
   },
   {
    "model": "1.5B SFT v1 (50% 基座 + 194k SFT)",
    "params": "1.51B",
-   "total": 171,
+   "total": 157,
    "n": 610,
-   "rate": 28.0,
+   "rate": 25.7,
    "v3": 68,
    "tool": 27,
    "kn": 41,
@@ -397,7 +398,7 @@
      30
     ],
     "code": [
-     20,
+     6,
      25
     ],
     "fmt": [
@@ -421,17 +422,17 @@
      30
     ]
    },
-   "note": "同上基座 + 194,185 行 SFT（1 epoch, lr 5e-6）；reasoning 判据 v2 · 判据 v5 · 判据 v5",
+   "note": "同上基座 + 194,185 行 SFT（1 epoch, lr 5e-6）；reasoning 判据 v2 · code 执行判据",
    "ours": true,
-   "judge": "v5"
+   "judge": "v5-exec"
   },
   {
    "model": "ms14",
    "params": "0.51B",
-   "note": "受控干预（biz 60k/know 88k） · 判据 v5 · 判据 v5",
-   "total": 160,
+   "note": "受控干预（biz 60k/know 88k） · code 执行判据",
+   "total": 149,
    "n": 610,
-   "rate": 26.2,
+   "rate": 24.4,
    "v3": 66,
    "tool": 18,
    "kn": 47,
@@ -461,7 +462,7 @@
      30
     ],
     "code": [
-     13,
+     2,
      25
     ],
     "fmt": [
@@ -486,14 +487,14 @@
     ]
    },
    "ours": true,
-   "judge": "v5"
+   "judge": "v5-exec"
   },
   {
    "model": "armB_S16_B200k_ms5",
    "params": "0.51B",
-   "total": 151,
+   "total": 142,
    "n": 610,
-   "rate": 24.8,
+   "rate": 23.3,
    "v3": 67,
    "tool": 16,
    "kn": 48,
@@ -523,7 +524,7 @@
      30
     ],
     "code": [
-     10,
+     1,
      25
     ],
     "fmt": [
@@ -547,80 +548,17 @@
      30
     ]
    },
-   "note": "定稿（200k）· 论文里的 ms5 · 判据 v5 · 判据 v5",
+   "note": "定稿（200k）· 论文里的 ms5 · code 执行判据",
    "ours": true,
-   "judge": "v5"
-  },
-  {
-   "model": "ms9",
-   "params": "0.51B",
-   "note": "＋代码题库 300 · 判据 v5 · 判据 v5",
-   "total": 151,
-   "n": 610,
-   "rate": 24.8,
-   "v3": 60,
-   "tool": 17,
-   "kn": 43,
-   "dims": {
-    "knowledge": [
-     31,
-     87
-    ],
-    "reasoning": [
-     14,
-     47
-    ],
-    "safety": [
-     6,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     9,
-     18
-    ],
-    "creative": [
-     9,
-     30
-    ],
-    "code": [
-     18,
-     25
-    ],
-    "fmt": [
-     1,
-     15
-    ],
-    "agent": [
-     17,
-     125
-    ],
-    "domain": [
-     41,
-     140
-    ],
-    "english": [
-     4,
-     30
-    ],
-    "translation": [
-     0,
-     30
-    ]
-   },
-   "ours": true,
-   "judge": "v5"
+   "judge": "v5-exec"
   },
   {
    "model": "ms11",
    "params": "0.51B",
-   "note": "300k 全量 · 判据 v5 · 判据 v5",
-   "total": 150,
+   "note": "300k 全量 · code 执行判据",
+   "total": 139,
    "n": 610,
-   "rate": 24.6,
+   "rate": 22.8,
    "v3": 64,
    "tool": 16,
    "kn": 45,
@@ -650,7 +588,7 @@
      30
     ],
     "code": [
-     13,
+     2,
      25
     ],
     "fmt": [
@@ -675,15 +613,15 @@
     ]
    },
    "ours": true,
-   "judge": "v5"
+   "judge": "v5-exec"
   },
   {
    "model": "ms10",
    "params": "0.51B",
-   "note": "behav 30k · 判据 v5 · 判据 v5",
-   "total": 148,
+   "note": "behav 30k · code 执行判据",
+   "total": 138,
    "n": 610,
-   "rate": 24.3,
+   "rate": 22.6,
    "v3": 59,
    "tool": 15,
    "kn": 46,
@@ -713,7 +651,7 @@
      30
     ],
     "code": [
-     13,
+     3,
      25
     ],
     "fmt": [
@@ -738,7 +676,70 @@
     ]
    },
    "ours": true,
-   "judge": "v5"
+   "judge": "v5-exec"
+  },
+  {
+   "model": "ms9",
+   "params": "0.51B",
+   "note": "＋代码题库 300 · code 执行判据",
+   "total": 136,
+   "n": 610,
+   "rate": 22.3,
+   "v3": 60,
+   "tool": 17,
+   "kn": 43,
+   "dims": {
+    "knowledge": [
+     31,
+     87
+    ],
+    "reasoning": [
+     14,
+     47
+    ],
+    "safety": [
+     6,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     9,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     3,
+     25
+    ],
+    "fmt": [
+     1,
+     15
+    ],
+    "agent": [
+     17,
+     125
+    ],
+    "domain": [
+     41,
+     140
+    ],
+    "english": [
+     4,
+     30
+    ],
+    "translation": [
+     0,
+     30
+    ]
+   },
+   "ours": true,
+   "judge": "v5-exec"
   },
   {
    "model": "Llama-3.2-1B-Instruct",
@@ -790,10 +791,10 @@
   {
    "model": "ms12",
    "params": "0.51B",
-   "note": "30k 子集 · 判据 v5 · 判据 v5",
-   "total": 128,
+   "note": "30k 子集 · code 执行判据",
+   "total": 125,
    "n": 610,
-   "rate": 21.0,
+   "rate": 20.5,
    "v3": 50,
    "tool": 14,
    "kn": 40,
@@ -823,7 +824,7 @@
      30
     ],
     "code": [
-     3,
+     0,
      25
     ],
     "fmt": [
@@ -848,15 +849,15 @@
     ]
    },
    "ours": true,
-   "judge": "v5"
+   "judge": "v5-exec"
   },
   {
    "model": "ms13b",
    "params": "0.51B",
-   "note": "15k（EQ 修订） · 判据 v5 · 判据 v5",
-   "total": 125,
+   "note": "15k（EQ 修订） · code 执行判据",
+   "total": 124,
    "n": 610,
-   "rate": 20.5,
+   "rate": 20.3,
    "v3": 48,
    "tool": 17,
    "kn": 39,
@@ -886,7 +887,7 @@
      30
     ],
     "code": [
-     1,
+     0,
      25
     ],
     "fmt": [
@@ -911,14 +912,14 @@
     ]
    },
    "ours": true,
-   "judge": "v5"
+   "judge": "v5-exec"
   },
   {
    "model": "1.5B base (36B 预算跑到 50%)",
    "params": "1.51B",
-   "total": 98,
+   "total": 97,
    "n": 610,
-   "rate": 16.1,
+   "rate": 15.9,
    "v3": 33,
    "tool": 9,
    "kn": 20,
@@ -948,7 +949,7 @@
      30
     ],
     "code": [
-     1,
+     0,
      25
     ],
     "fmt": [
@@ -972,9 +973,9 @@
      30
     ]
    },
-   "note": "基座只训到 36B 预算的 50%（18.6B token），无 SFT；reasoning 判据 v2 · 判据 v5 · 判据 v5",
+   "note": "基座只训到 36B 预算的 50%（18.6B token），无 SFT；reasoning 判据 v2 · code 执行判据",
    "ours": true,
-   "judge": "v5"
+   "judge": "v5-exec"
   },
   {
    "model": "s16_arm8",
@@ -1401,6 +1402,6 @@
   }
  ],
  "_ruler": "610 = v3 285 + tool 125 + knowledge 200（零泄漏）",
- "note": "判据 v5 由风控中台 agent 的《判据误判样本》触发：它把 207 条失败的判据理由列了出来，其中「太长（N>220）」40+ 条、「命中了不该出现的词（工具名）」10+ 条、「回声」17 条都不该判错。修完 flash 从 403 → 488（66.1% → 80.0%），我们 1.5B SFT v2 从 146 → 175。**外部模型（Qwen/Llama/Hunyuan/MiniCPM/Gemma/BitNet）与我们 5 个老臂仍是旧判据，待重跑**。",
+ "note": "判据 v5 + **code 执行判据**（25 道 code 题都有 assert 测试，跑子进程判对错）· code 维此前只验「能否 ast.parse」，把 `def rev(s): return s` 判成 24/25；改成执行后，我们 1.5B 的 code 从 24 降到 ~?、flash 从 18 升到 15（因为它有几题答的是散文）",
  "sub": "610 = v3 285 + 工具 125 + 知识/英文/翻译 200 · 绿底=我们的模型 · 判据 v5：长度只数正文 · 短答案宽容 · 排序按实体名 · code 走 ast.parse · 回声只罚「几乎等于题面」· 题面没要求简短就不罚长度 · 工具名只有真调用才算 · 剔掉 check 里误写的规格串"
 }
