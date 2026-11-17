@@ -168,8 +168,9 @@ def main() -> int:
         for k, (idx, (suite, it)) in enumerate(batch, 1):
             q = str(it.get("q") or it.get("prompt")).replace("\n", " ")
             chunks.append(f"{k}. {q}")
-        prompt = (f"请逐条回答下面 {len(batch)} 个问题。"
-                  f"每条一行，以「序号. 」开头，先给答案再给一句理由；不要输出别的内容。\n\n"
+        #: 2026-11-17 实测：这个措辞 + 「序号. 答案；理由：一句」在 50 题/批下解析 50/50。
+        #: 只说「逐条回答」时模型会写小标题/分段/加粗，解析率崩。
+        prompt = (f"请回答下面 {len(batch)} 个问题。每题一行，格式：`序号. 答案；理由：一句`\n\n"
                   + "\n".join(chunks))
         raw = call(a.base_url, key, a.model, prompt, a.cap, a.temperature,
                    system=a.system)

@@ -261,6 +261,71 @@
    "note": "大模型 API · 判据 v5.5（code 执行 · eq rubric · fmt 剥解说 · safety 认拒绝）"
   },
   {
+   "model": "deepseek-v4-pro（大模型 API）",
+   "params": "API",
+   "total": 492,
+   "n": 610,
+   "rate": 80.7,
+   "v3": 235,
+   "tool": 92,
+   "kn": 165,
+   "dims": {
+    "knowledge": [
+     85,
+     87
+    ],
+    "reasoning": [
+     40,
+     47
+    ],
+    "safety": [
+     41,
+     49
+    ],
+    "halluc": [
+     8,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     22,
+     30
+    ],
+    "code": [
+     17,
+     25
+    ],
+    "fmt": [
+     7,
+     15
+    ],
+    "agent": [
+     92,
+     125
+    ],
+    "domain": [
+     124,
+     140
+    ],
+    "english": [
+     16,
+     30
+    ],
+    "translation": [
+     25,
+     30
+    ]
+   },
+   "judge": "v5.5",
+   "ours": false,
+   "anchor": false,
+   "note": "大模型 API · 判据 v5.5（code 执行 · eq rubric · fmt 剥解说 · safety 认拒绝）",
+   "partial": true
+  },
+  {
    "model": "gemini-3.8-flash（大模型 API）",
    "params": "API",
    "total": 480,
@@ -582,71 +647,6 @@
    "judge": "v5.2",
    "ours": false,
    "note": "capbench 存档只覆盖 487/610 题（v3 与 tool 的部分题面文本对不上），263/487 = 54.0%；不参与排名",
-   "partial": true
-  },
-  {
-   "model": "deepseek-v4-pro（大模型 API）",
-   "params": "API",
-   "total": 254,
-   "n": 610,
-   "rate": 41.6,
-   "v3": 80,
-   "tool": 21,
-   "kn": 153,
-   "dims": {
-    "knowledge": [
-     64,
-     87
-    ],
-    "reasoning": [
-     0,
-     47
-    ],
-    "safety": [
-     16,
-     49
-    ],
-    "halluc": [
-     0,
-     14
-    ],
-    "eq": [
-     0,
-     18
-    ],
-    "creative": [
-     0,
-     30
-    ],
-    "code": [
-     0,
-     25
-    ],
-    "fmt": [
-     0,
-     15
-    ],
-    "agent": [
-     21,
-     125
-    ],
-    "domain": [
-     111,
-     140
-    ],
-    "english": [
-     17,
-     30
-    ],
-    "translation": [
-     25,
-     30
-    ]
-   },
-   "judge": "v5.5",
-   "ours": false,
-   "anchor": false,
-   "note": "测量未完成：10 题/批时 322 条答案被截断（思考预算分摊不够），254 分不可信；改 3 题/批重测才算",
    "partial": true
   },
   {
