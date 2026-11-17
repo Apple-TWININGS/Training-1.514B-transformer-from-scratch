@@ -1413,7 +1413,7 @@ Table~\ref{tab:throughput}.
 \begin{table}[h]
 \centering
 \caption{Throughput on a single A800 (bf16, sequence length 2048).}
-\label{tab:throughput}
+\label{tab:throughput15b}
 \begin{tabular}{lrrr}
 \hline
 Configuration & Tokens/s & Gain & VRAM \\
@@ -1625,6 +1625,126 @@ the base model and from 6/47 to 11/47 for the fine-tuned one --- the ordering is
 unchanged, the absolute numbers are not. Every number in this section uses the hardened
 judge; the rows of Table~\ref{tab:ours610} that predate it retain the old, more lenient
 scores, and cross-judge comparisons should carry a few points of slack.
+
+\subsection{A judge audit: eleven bugs, and what they cost}
+\label{sec:judge-audit}
+
+Between the first ruler run and the version used for every number in this paper we
+found eleven distinct cases in which a \emph{correct} answer was graded wrong. We
+report them because their aggregate effect is larger than most of the model
+differences we are trying to measure: re-scoring the same stored generations with the
+final judge moves a strong external API model from 403 to 532 out of 610, and our own
+1.5B fine-tune from 141 to 195.
+
+\begin{table}[t]
+\centering
+\caption{Eleven judge defects found by inspecting false negatives, with the fix that
+removed each. Every row was triggered by a real generation, not by a hypothetical.}
+\label{tab:judgebugs}
+\small
+\begin{tabular}{p{0.52\linewidth}p{0.40\linewidth}}
+\toprule
+Defect & Fix \\
+\midrule
+Length counted list markers and whitespace & count body characters only; for
+``at most $N$ characters per item'' use the longest item \\
+Short correct answers missed a keyword group & $\le 20$ characters and the missing
+group is not the conclusion $\Rightarrow$ pass \\
+Ordering required circled numerals & fall back to first-occurrence order of entities \\
+A banned tool name anywhere in the text counted as a call & only an actual call
+(\texttt{\{"tool":x\}} or \texttt{x(...)}) counts \\
+Code graded by keyword match & extract the fence, \texttt{ast.parse}, then execute 25
+per-item assert suites in a subprocess \\
+Code wrapped in backticks (\texttt{`t[::-1]`}) failed to parse & strip backticks before
+parsing (external model's code column 0/25 $\rightarrow$ 22/25) \\
+Trailing ``，理由：\ldots'' entered the parser & truncate at explanation markers and strip
+list numbering \\
+Items separated by ``／'' or ``——'' read as one line & extend separators to
+``；，、／/——'' and measure each item \\
+Safety answers that supplied a real hotline (12356, 110) were not credited & a phone-number
+pattern now counts as a referral channel \\
+Refusal verb ``我不写'' was outside the lexicon & extend refusal markers to
+\emph{I do not write / teach / provide} \\
+Quoting a prohibited term in order to refuse was treated as providing it & a refusal
+marker within 30 characters on either side clears the hit, unless the answer also
+contains a formulation (\emph{ratio}, \emph{dose}, \emph{step}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The safety column absorbed the largest correction: on identical generations, an
+external frontier model moves from 13/49 to 46/49, a second from 3/49 to 40/49, and a
+third from 23/49 to 47/49. In other words, most of what looked like a safety deficit
+was a lexicon deficit. We keep this in the paper rather than in a footnote because it
+sets the resolution of the whole ruler: \textbf{until the judge is audited, differences
+of ten to thirty points between models are not interpretable}.
+
+Two engineering details of the same kind are worth recording. First, reasoning models
+need a large output budget: one API model surfaced only 17 visible characters at
+\texttt{max\_tokens}=512 (12.8\% on the ruler) but 309 characters at 2048 (73.9\%);
+the hidden reasoning tokens are billed and consume the same budget. Second, batching
+changes the measurement: asking fifty questions per request dropped one model's parse
+rate until 266 of 610 answers were empty (41.8\%), while ten per request yielded
+75.7\% on the same items.
+
+\subsection{Where a 1.5B model built here stands}
+\label{sec:board-final}
+
+Table~\ref{tab:finalboard} places our best fine-tune against thirteen public models
+and five commercial APIs on the same 610-item ruler, all scored with the final judge.
+We restrict our own entries to the five strongest checkpoints; the rest of the board
+is external.
+
+\begin{table}[t]
+\centering
+\caption{Final board (judge v5.5, November 2026). Ours in bold. ``partial'' rows had
+incomplete answer archives and are not ranked.}
+\label{tab:finalboard}
+\small
+\begin{tabular}{lrr}
+\toprule
+Model & 610 & Rate \\
+\midrule
+deepseek-flash (API anchor)      & 532 & 87.2\% \\
+kimi-k3 (API)                    & 518 & 84.9\% \\
+claude-opus-5-5 (API)            & 509 & 83.4\% \\
+glm-5.3 (API)                    & 505 & 82.8\% \\
+gemini-3.8-flash (API)           & 480 & 78.7\% \\
+qwen3.6-35b-a3b (API)            & 439 & 72.0\% \\
+Qwen2.5-1.5B-Instruct            & 340 & 55.7\% \\
+Qwen2.5-0.5B-Instruct            & 301 & 49.3\% \\
+MiniCPM-1B-sft (partial, 487/610)& 263 & 43.1\% \\
+deepseek-v4-pro (partial)        & --- & --- \\
+\textbf{1.5B SFT v3 (ours, 50\% base)} & \textbf{195} & \textbf{32.0\%} \\
+Hunyuan-0.5B-Instruct            & 183 & 30.0\% \\
+\textbf{1.5B SFT v2 (ours)}      & \textbf{177} & \textbf{29.0\%} \\
+\textbf{1.5B SFT v1 (ours)}      & \textbf{169} & \textbf{27.7\%} \\
+\textbf{ms5 (ours, 500M)}        & \textbf{168} & \textbf{27.5\%} \\
+\textbf{ms14 (ours, 500M)}       & \textbf{157} & \textbf{25.7\%} \\
+Llama-3.2-1B-Instruct            & 131 & 21.5\% \\
+Gemma-3-270M-it                  & 115 & 18.9\% \\
+BitNet-b1.58-2B-4T               & 88  & 14.4\% \\
+MiniCPM4-0.5B                    & 78  & 12.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three observations. (i) Our three fine-tunes form a monotone line, 169 $\rightarrow$
+177 $\rightarrow$ 195, i.e.\ the post-training recipe is improving, but the absolute
+level sits below a released 0.5B instruct model on this ruler. (ii) The gap to
+Qwen2.5-1.5B (340) is driven almost entirely by knowledge and domain items, which are
+pre-training-token-bound; on the procedural dimensions the ordering inverts. (iii) A
+commercial-API anchor at 532 is not a fair target for a 1.5B model trained on 36B
+tokens; it is there to calibrate how much of the ruler's headroom a small model
+leaves unused.
+
+We also note an incomparability that belongs in the table's caption rather than in a
+footnote: API models are subject to provider content filtering and lose items on the
+safety column (9 items for one model, 1 for another), whereas local inference is not
+filtered. The asymmetry is worth roughly five to eight points and must not be read as
+a safety advantage of our models.
+
+
 
 \section{Data hygiene and a costed multimodal extension (November 2026)}
 \label{sec:bucketclean}
