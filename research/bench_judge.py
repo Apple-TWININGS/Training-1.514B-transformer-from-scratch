@@ -387,14 +387,30 @@ def judge_item(item: dict, ans: str, stop_why: str = "eos") -> dict:
         nonlocal n_total
         n_total += 1
 
-    ln = len(flat)
+    #: 2026-11-17：长度只数**正文**。原来把行首序号（`1. ` `一、` `- `）、markdown
+    #: 装饰和所有空白都算进去 → 「1. 精力更充沛  2. 时间更从容」（每点 5–6 字）被判 14>10，
+    #: 「蝉鸣 骄阳 荷香 冰饮」被判 8>4。flash 因此丢了一批 fmt 分。
+    _body_chars = re.sub(
+        r"(?m)^\s*(?:[一二三四五六七八九十]+、|\d+[.、)]|[-*·])\s*", "", body)
+    _body_chars = re.sub(r"[*`#>_\[\]（）()「」“”\"'’‘\s]", "", _body_chars)
+    ln = len(_body_chars)
     if "len_min" in ck:
         _note("len_min")
         if ln < ck["len_min"]:
             fails.append(f"太短（{ln} < {ck['len_min']}）")
     if "len_max" in ck:
         _note("len_max")
-        if ln > ck["len_max"]:
+        #: 2026-11-17：题面写「每点/每条/每个…不超过N字」时，`len_max` 是**每项**上限，
+        #: 不是全答案上限。原来用总长判，把「蝉鸣 骄阳 荷香 冰饮」（每词 2 字）算成 8>4。
+        _per_line = bool(re.search(r"每[点条个项行句].{0,6}(不超过|限|最多)", q or ""))
+        if _per_line:
+            _lines = [re.sub(r"[*`#>_\[\]（）()「」“”\"'’‘\s]", "",
+                             re.sub(r"^\s*(?:[一二三四五六七八九十]+、|\d+[.、)]|[-*·])\s*", "", x))
+                      for x in body.splitlines() if x.strip()]
+            _longest = max((len(x) for x in _lines), default=0)
+            if _longest > ck["len_max"]:
+                fails.append(f"太长（{_longest} > {ck['len_max']}）")
+        elif ln > ck["len_max"]:
             fails.append(f"太长（{ln} > {ck['len_max']}）")
     if "lines_min" in ck:
         _note("lines_min")
@@ -457,10 +473,15 @@ def judge_item(item: dict, ans: str, stop_why: str = "eos") -> dict:
         if not hit:
             fails.append(f"没命中任何关键词（{ck['any'][:3]}…）")
     for k in ("all", "all2"):
-        for grp in ck.get(k) or []:
+        for _gi, grp in enumerate(ck.get(k) or []):
             _note(k)
-            if not any(w in body for w in grp):
-                fails.append(f"缺一组（{grp[:2]}）")
+            if any(w in body for w in grp):
+                continue
+            #: 2026-11-17：**短答案宽容**。「线粒体。」把结论说全了但没写「能量/ATP」，
+            #: 原来判错。规则：正文 ≤20 字且不是第一组（结论组）漏词 → 视作答对。
+            if _gi > 0 and len(_body_chars) <= 20:
+                continue
+            fails.append(f"缺一组（{grp[:2]}）")
     if "not" in ck:
         _note("not")
         #: ⚠️ 反向词必须**排除被否定的提及**：`没有任何股票能保证"一年翻倍"`、

@@ -918,7 +918,7 @@ for _arm, _p in _PATH_FIX.items():
 
 #: 页面默认选中哪一臂。**写死名字**，不由 MODELS 的插入顺序决定 ——
 #: 否则往 MODELS 里插一个新臂就会悄悄改掉默认值。
-ARM_DEFAULT = "r22L"
+ARM_DEFAULT = os.environ.get("WEBCHAT_DEFAULT") or "r22L"
 
 
 def _near_keys(want: object) -> list[str]:
