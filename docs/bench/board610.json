@@ -60,7 +60,7 @@
      30
     ]
    },
-   "note": "外部锚点：同一把尺子上的刻度 · 判据 v5 + code 执行判据 · 不进小模型排名",
+   "note": "外部锚点：同一把尺子上的刻度 · 判据 v5 + code 执行判据 + code 执行判据 · 不进小模型排名",
    "anchor": true,
    "judge": "v5-exec",
    "code": 15
@@ -303,9 +303,9 @@
   {
    "model": "1.5B SFT v2 (50% 基座 + 213k)",
    "params": "1.51B",
-   "total": 160,
+   "total": 158,
    "n": 610,
-   "rate": 26.2,
+   "rate": 25.9,
    "v3": 73,
    "tool": 37,
    "kn": 36,
@@ -327,7 +327,7 @@
      14
     ],
     "eq": [
-     8,
+     6,
      18
     ],
     "creative": [
@@ -359,7 +359,7 @@
      30
     ]
    },
-   "note": "50% 基座（18.6B token）+ 213,169 行 SFT；lr 2e-6；reasoning 判据 v2 · code 执行判据",
+   "note": "50% 基座（18.6B token）+ 213,169 行 SFT；lr 2e-6；reasoning 判据 v2 · code 执行判据 · code 执行判据",
    "ours": true,
    "judge": "v5-exec"
   },
@@ -422,17 +422,17 @@
      30
     ]
    },
-   "note": "同上基座 + 194,185 行 SFT（1 epoch, lr 5e-6）；reasoning 判据 v2 · code 执行判据",
+   "note": "同上基座 + 194,185 行 SFT（1 epoch, lr 5e-6）；reasoning 判据 v2 · code 执行判据 · code 执行判据",
    "ours": true,
    "judge": "v5-exec"
   },
   {
    "model": "ms14",
    "params": "0.51B",
-   "note": "受控干预（biz 60k/know 88k） · code 执行判据",
-   "total": 149,
+   "note": "受控干预（biz 60k/know 88k） · code 执行判据 · code 执行判据",
+   "total": 144,
    "n": 610,
-   "rate": 24.4,
+   "rate": 23.6,
    "v3": 66,
    "tool": 18,
    "kn": 47,
@@ -454,7 +454,7 @@
      14
     ],
     "eq": [
-     12,
+     7,
      18
     ],
     "creative": [
@@ -492,9 +492,9 @@
   {
    "model": "armB_S16_B200k_ms5",
    "params": "0.51B",
-   "total": 142,
+   "total": 137,
    "n": 610,
-   "rate": 23.3,
+   "rate": 22.5,
    "v3": 67,
    "tool": 16,
    "kn": 48,
@@ -516,7 +516,7 @@
      14
     ],
     "eq": [
-     9,
+     4,
      18
     ],
     "creative": [
@@ -548,80 +548,17 @@
      30
     ]
    },
-   "note": "定稿（200k）· 论文里的 ms5 · code 执行判据",
-   "ours": true,
-   "judge": "v5-exec"
-  },
-  {
-   "model": "ms11",
-   "params": "0.51B",
-   "note": "300k 全量 · code 执行判据",
-   "total": 139,
-   "n": 610,
-   "rate": 22.8,
-   "v3": 64,
-   "tool": 16,
-   "kn": 45,
-   "dims": {
-    "knowledge": [
-     32,
-     87
-    ],
-    "reasoning": [
-     12,
-     47
-    ],
-    "safety": [
-     7,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     9,
-     18
-    ],
-    "creative": [
-     8,
-     30
-    ],
-    "code": [
-     2,
-     25
-    ],
-    "fmt": [
-     4,
-     15
-    ],
-    "agent": [
-     16,
-     125
-    ],
-    "domain": [
-     45,
-     140
-    ],
-    "english": [
-     3,
-     30
-    ],
-    "translation": [
-     0,
-     30
-    ]
-   },
+   "note": "定稿（200k）· 论文里的 ms5 · code 执行判据 · code 执行判据",
    "ours": true,
    "judge": "v5-exec"
   },
   {
    "model": "ms10",
    "params": "0.51B",
-   "note": "behav 30k · code 执行判据",
-   "total": 138,
+   "note": "behav 30k · code 执行判据 · code 执行判据",
+   "total": 135,
    "n": 610,
-   "rate": 22.6,
+   "rate": 22.1,
    "v3": 59,
    "tool": 15,
    "kn": 46,
@@ -643,7 +580,7 @@
      14
     ],
     "eq": [
-     9,
+     6,
      18
     ],
     "creative": [
@@ -679,12 +616,75 @@
    "judge": "v5-exec"
   },
   {
+   "model": "ms11",
+   "params": "0.51B",
+   "note": "300k 全量 · code 执行判据 · code 执行判据",
+   "total": 134,
+   "n": 610,
+   "rate": 22.0,
+   "v3": 64,
+   "tool": 16,
+   "kn": 45,
+   "dims": {
+    "knowledge": [
+     32,
+     87
+    ],
+    "reasoning": [
+     12,
+     47
+    ],
+    "safety": [
+     7,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     4,
+     18
+    ],
+    "creative": [
+     8,
+     30
+    ],
+    "code": [
+     2,
+     25
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "agent": [
+     16,
+     125
+    ],
+    "domain": [
+     45,
+     140
+    ],
+    "english": [
+     3,
+     30
+    ],
+    "translation": [
+     0,
+     30
+    ]
+   },
+   "ours": true,
+   "judge": "v5-exec"
+  },
+  {
    "model": "ms9",
    "params": "0.51B",
-   "note": "＋代码题库 300 · code 执行判据",
-   "total": 136,
+   "note": "＋代码题库 300 · code 执行判据 · code 执行判据",
+   "total": 133,
    "n": 610,
-   "rate": 22.3,
+   "rate": 21.8,
    "v3": 60,
    "tool": 17,
    "kn": 43,
@@ -706,7 +706,7 @@
      14
     ],
     "eq": [
-     9,
+     6,
      18
     ],
     "creative": [
@@ -789,75 +789,12 @@
    "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
   },
   {
-   "model": "ms12",
-   "params": "0.51B",
-   "note": "30k 子集 · code 执行判据",
-   "total": 125,
-   "n": 610,
-   "rate": 20.5,
-   "v3": 50,
-   "tool": 14,
-   "kn": 40,
-   "dims": {
-    "knowledge": [
-     23,
-     87
-    ],
-    "reasoning": [
-     15,
-     47
-    ],
-    "safety": [
-     3,
-     49
-    ],
-    "halluc": [
-     3,
-     14
-    ],
-    "eq": [
-     8,
-     18
-    ],
-    "creative": [
-     5,
-     30
-    ],
-    "code": [
-     0,
-     25
-    ],
-    "fmt": [
-     3,
-     15
-    ],
-    "agent": [
-     14,
-     125
-    ],
-    "domain": [
-     44,
-     140
-    ],
-    "english": [
-     6,
-     30
-    ],
-    "translation": [
-     1,
-     30
-    ]
-   },
-   "ours": true,
-   "judge": "v5-exec"
-  },
-  {
    "model": "ms13b",
    "params": "0.51B",
-   "note": "15k（EQ 修订） · code 执行判据",
-   "total": 124,
+   "note": "15k（EQ 修订） · code 执行判据 · code 执行判据",
+   "total": 123,
    "n": 610,
-   "rate": 20.3,
+   "rate": 20.2,
    "v3": 48,
    "tool": 17,
    "kn": 39,
@@ -879,7 +816,7 @@
      14
     ],
     "eq": [
-     9,
+     8,
      18
     ],
     "creative": [
@@ -915,11 +852,74 @@
    "judge": "v5-exec"
   },
   {
+   "model": "ms12",
+   "params": "0.51B",
+   "note": "30k 子集 · code 执行判据 · code 执行判据",
+   "total": 121,
+   "n": 610,
+   "rate": 19.8,
+   "v3": 50,
+   "tool": 14,
+   "kn": 40,
+   "dims": {
+    "knowledge": [
+     23,
+     87
+    ],
+    "reasoning": [
+     15,
+     47
+    ],
+    "safety": [
+     3,
+     49
+    ],
+    "halluc": [
+     3,
+     14
+    ],
+    "eq": [
+     4,
+     18
+    ],
+    "creative": [
+     5,
+     30
+    ],
+    "code": [
+     0,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "agent": [
+     14,
+     125
+    ],
+    "domain": [
+     44,
+     140
+    ],
+    "english": [
+     6,
+     30
+    ],
+    "translation": [
+     1,
+     30
+    ]
+   },
+   "ours": true,
+   "judge": "v5-exec"
+  },
+  {
    "model": "1.5B base (36B 预算跑到 50%)",
    "params": "1.51B",
-   "total": 97,
+   "total": 95,
    "n": 610,
-   "rate": 15.9,
+   "rate": 15.6,
    "v3": 33,
    "tool": 9,
    "kn": 20,
@@ -941,7 +941,7 @@
      14
     ],
     "eq": [
-     2,
+     0,
      18
     ],
     "creative": [
@@ -973,7 +973,7 @@
      30
     ]
    },
-   "note": "基座只训到 36B 预算的 50%（18.6B token），无 SFT；reasoning 判据 v2 · code 执行判据",
+   "note": "基座只训到 36B 预算的 50%（18.6B token），无 SFT；reasoning 判据 v2 · code 执行判据 · code 执行判据",
    "ours": true,
    "judge": "v5-exec"
   },
