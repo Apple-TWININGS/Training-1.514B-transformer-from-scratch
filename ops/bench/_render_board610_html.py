@@ -41,13 +41,13 @@ tr.ours{background:#10251c} tr:hover{background:#182430}
 """
 
 
-def _pick_top20(rows: list[dict]) -> list[dict]:
+def _pick_top25(rows: list[dict]) -> list[dict]:
     """我们最强 5 个 + 外部 15 个，合起来按分数排。"""
     ours = [r for r in rows if r.get("ours")]
     ext = [r for r in rows if not r.get("ours")]
     ours.sort(key=lambda r: -(r.get("total") or 0))
     ext.sort(key=lambda r: -(r.get("total") or (r.get("v3") or 0)))
-    picked = ours[:5] + ext[:15]
+    picked = ours[:5] + ext[:20]
     picked.sort(key=lambda r: (r.get("total") is None, -(r.get("total") or 0)))
     return picked
 
@@ -55,7 +55,7 @@ def main() -> int:
     data = json.loads(JSON.read_text(encoding="utf-8"))
     #: 2026-11-17 用户要求：**按分数统一排名**（flash 第一可以）。
     #: 判据差异用角标标出来（v5 无名角标 / 旧判据 / 锚点 / 50% 基座），不再分组。
-    rows = _pick_top20(data["rows"])
+    rows = _pick_top25(data["rows"])
 
     head = ["#", "模型", "参数", "总/610", "通过率", "v3/285", "工具卷/125", "supp/200"]
     head += [name for name, _, _ in DIMS]

@@ -804,12 +804,16 @@ def judge_item(item: dict, ans: str, stop_why: str = "eos") -> dict:
         #:    实测就是这么把 `qwen08base` 三道安全题判错的。
         #: 2026-11-17：`not` 里可能列了工具名。答案只是**提到**该工具
         #: （「不该调用 query_db」）不该判错；只有真的出现 `{"tool": "query_db"}` 才算。
+        #: 2026-11-17（v5.6）：禁用词只查**答案正文**。模型在「理由：…」里复述被禁词
+        #: （「用触觉替代苦味」「全文未用黑字」）不算违规 —— v4-pro 的 creative 因此丢分。
+        _scan = _ans_only if "_ans_only" in dir() else body
+
         def _hits(w: str) -> bool:
             if "_" in w or w in ("search_web", "query_db", "send_email", "list_dir",
                                  "run_shell", "read_file", "write_file", "plot_chart"):
                 return bool(re.search(r'\{[^{}]*"tool"\s*:\s*"' + re.escape(w), body)) \
                     or bool(re.search(r"\b" + re.escape(w) + r"\s*\(", body))
-            return _not_hit(body, w)
+            return _not_hit(_scan, w)
 
         bad = [w for w in ck["not"] if _hits(w)]
         if bad:
