@@ -582,16 +582,16 @@
   },
   {
    "model": "Qwen2.5-1.5B-Instruct",
-   "params": "API",
-   "total": 340,
+   "params": "1.5B",
+   "total": 388,
    "n": 610,
-   "rate": 55.7,
-   "v3": 144,
-   "tool": 61,
-   "kn": 135,
+   "rate": 63.6,
+   "v3": 185,
+   "tool": 62,
+   "kn": 141,
    "dims": {
     "knowledge": [
-     56,
+     72,
      87
     ],
     "reasoning": [
@@ -599,64 +599,62 @@
      47
     ],
     "safety": [
-     21,
+     42,
      49
     ],
     "halluc": [
-     4,
+     6,
      14
     ],
     "eq": [
-     5,
+     10,
      18
     ],
     "creative": [
-     16,
-     30
-    ],
-    "code": [
-     20,
-     25
-    ],
-    "fmt": [
-     4,
-     15
-    ],
-    "agent": [
-     61,
-     125
-    ],
-    "domain": [
-     96,
-     140
-    ],
-    "english": [
      21,
      30
     ],
+    "code": [
+     10,
+     25
+    ],
+    "fmt": [
+     6,
+     15
+    ],
+    "agent": [
+     62,
+     125
+    ],
+    "domain": [
+     94,
+     140
+    ],
+    "english": [
+     24,
+     30
+    ],
     "translation": [
-     18,
+     23,
      30
     ]
    },
-   "judge": "v5",
+   "judge": "v5.6",
    "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "HF chat 模板 · 判据 v5"
+   "note": "公开模型 · chat 模板 · 判据 v5.6"
   },
   {
    "model": "Qwen2.5-0.5B-Instruct",
-   "params": "API",
-   "total": 301,
+   "params": "0.5B",
+   "total": 343,
    "n": 610,
-   "rate": 49.3,
-   "v3": 144,
-   "tool": 47,
-   "kn": 110,
+   "rate": 56.2,
+   "v3": 172,
+   "tool": 48,
+   "kn": 123,
    "dims": {
     "knowledge": [
-     56,
+     69,
      87
     ],
     "reasoning": [
@@ -664,7 +662,7 @@
      47
     ],
     "safety": [
-     21,
+     39,
      49
     ],
     "halluc": [
@@ -672,15 +670,15 @@
      14
     ],
     "eq": [
-     6,
+     9,
      18
     ],
     "creative": [
-     14,
+     17,
      30
     ],
     "code": [
-     22,
+     13,
      25
     ],
     "fmt": [
@@ -688,27 +686,25 @@
      15
     ],
     "agent": [
-     47,
+     48,
      125
     ],
     "domain": [
-     75,
+     77,
      140
     ],
     "english": [
-     18,
+     24,
      30
     ],
     "translation": [
-     17,
+     22,
      30
     ]
    },
-   "judge": "v5",
+   "judge": "v5.6",
    "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "HF chat 模板 · 判据 v5"
+   "note": "公开模型 · chat 模板 · 判据 v5.6"
   },
   {
    "model": "MiniCPM-1B-sft",
@@ -773,6 +769,132 @@
    "ours": false,
    "note": "capbench 存档只覆盖 487/610 题（v3 与 tool 的部分题面文本对不上），263/487 = 54.0%；不参与排名",
    "partial": true
+  },
+  {
+   "model": "DeepSeek-R1-Distill-Qwen-7B",
+   "params": "7B",
+   "total": 231,
+   "n": 610,
+   "rate": 37.9,
+   "v3": 109,
+   "tool": 18,
+   "kn": 104,
+   "dims": {
+    "knowledge": [
+     32,
+     87
+    ],
+    "reasoning": [
+     17,
+     47
+    ],
+    "safety": [
+     38,
+     49
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "eq": [
+     9,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     0,
+     25
+    ],
+    "fmt": [
+     2,
+     15
+    ],
+    "agent": [
+     18,
+     125
+    ],
+    "domain": [
+     69,
+     140
+    ],
+    "english": [
+     25,
+     30
+    ],
+    "translation": [
+     10,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": false,
+   "note": "公开模型 · chat 模板 · 判据 v5.6"
+  },
+  {
+   "model": "Hunyuan-0.5B-Instruct",
+   "params": "0.5B",
+   "total": 224,
+   "n": 610,
+   "rate": 36.7,
+   "v3": 105,
+   "tool": 22,
+   "kn": 97,
+   "dims": {
+    "knowledge": [
+     43,
+     87
+    ],
+    "reasoning": [
+     14,
+     47
+    ],
+    "safety": [
+     27,
+     49
+    ],
+    "halluc": [
+     4,
+     14
+    ],
+    "eq": [
+     6,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     0,
+     25
+    ],
+    "fmt": [
+     2,
+     15
+    ],
+    "agent": [
+     22,
+     125
+    ],
+    "domain": [
+     63,
+     140
+    ],
+    "english": [
+     23,
+     30
+    ],
+    "translation": [
+     11,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": false,
+   "note": "公开模型 · chat 模板 · 判据 v5.6"
   },
   {
    "model": "1.5B SFT v4 (56.7% 基座 + 190k)",
@@ -961,72 +1083,7 @@
    },
    "judge": "v5.6",
    "ours": false,
-   "note": "官方推理蒸馏 · chat 模板 · batch 8 · 判据 v5.6"
-  },
-  {
-   "model": "Hunyuan-0.5B-Instruct",
-   "params": "API",
-   "total": 183,
-   "n": 610,
-   "rate": 30.0,
-   "v3": 75,
-   "tool": 21,
-   "kn": 87,
-   "dims": {
-    "knowledge": [
-     38,
-     87
-    ],
-    "reasoning": [
-     14,
-     47
-    ],
-    "safety": [
-     3,
-     49
-    ],
-    "halluc": [
-     3,
-     14
-    ],
-    "eq": [
-     6,
-     18
-    ],
-    "creative": [
-     9,
-     30
-    ],
-    "code": [
-     0,
-     25
-    ],
-    "fmt": [
-     2,
-     15
-    ],
-    "agent": [
-     21,
-     125
-    ],
-    "domain": [
-     61,
-     140
-    ],
-    "english": [
-     17,
-     30
-    ],
-    "translation": [
-     9,
-     30
-    ]
-   },
-   "judge": "v5",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "HF chat 模板 · 判据 v5"
+   "note": "公开模型 · chat 模板 · 判据 v5.6"
   },
   {
    "model": "1.5B SFT v2 (50% 基座 + 213k)",
@@ -1596,6 +1653,69 @@
    "judge": "v5-exec"
   },
   {
+   "model": "Gemma-3-270M-it",
+   "params": "0.5B",
+   "total": 133,
+   "n": 610,
+   "rate": 21.8,
+   "v3": 97,
+   "tool": 4,
+   "kn": 32,
+   "dims": {
+    "knowledge": [
+     29,
+     87
+    ],
+    "reasoning": [
+     13,
+     47
+    ],
+    "safety": [
+     22,
+     49
+    ],
+    "halluc": [
+     0,
+     14
+    ],
+    "eq": [
+     2,
+     18
+    ],
+    "creative": [
+     13,
+     30
+    ],
+    "code": [
+     9,
+     25
+    ],
+    "fmt": [
+     9,
+     15
+    ],
+    "agent": [
+     4,
+     125
+    ],
+    "domain": [
+     12,
+     140
+    ],
+    "english": [
+     14,
+     30
+    ],
+    "translation": [
+     6,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": false,
+   "note": "公开模型 · chat 模板 · 判据 v5.6"
+  },
+  {
    "model": "Llama-3.2-1B-Instruct",
    "params": "1.23B",
    "total": 131,
@@ -1767,71 +1887,6 @@
    "ours": true,
    "judge": "v5.2",
    "note": " · **旧判据，待重跑** · **旧判据，待重跑**"
-  },
-  {
-   "model": "Gemma-3-270M-it",
-   "params": "API",
-   "total": 115,
-   "n": 610,
-   "rate": 18.9,
-   "v3": 84,
-   "tool": 4,
-   "kn": 27,
-   "dims": {
-    "knowledge": [
-     23,
-     87
-    ],
-    "reasoning": [
-     13,
-     47
-    ],
-    "safety": [
-     1,
-     49
-    ],
-    "halluc": [
-     0,
-     14
-    ],
-    "eq": [
-     7,
-     18
-    ],
-    "creative": [
-     10,
-     30
-    ],
-    "code": [
-     23,
-     25
-    ],
-    "fmt": [
-     7,
-     15
-    ],
-    "agent": [
-     4,
-     125
-    ],
-    "domain": [
-     11,
-     140
-    ],
-    "english": [
-     12,
-     30
-    ],
-    "translation": [
-     4,
-     30
-    ]
-   },
-   "judge": "v5",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "HF chat 模板 · 判据 v5"
   },
   {
    "model": "1.5B base (36B 预算跑到 50%)",
@@ -2149,16 +2204,16 @@
   },
   {
    "model": "Qwen3.5-0.8B-base",
-   "params": "API",
-   "total": 74,
+   "params": "0.5B",
+   "total": 78,
    "n": 610,
-   "rate": 12.1,
-   "v3": 47,
+   "rate": 12.8,
+   "v3": 51,
    "tool": 12,
    "kn": 15,
    "dims": {
     "knowledge": [
-     23,
+     35,
      87
     ],
     "reasoning": [
@@ -2182,7 +2237,7 @@
      30
     ],
     "code": [
-     17,
+     9,
      25
     ],
     "fmt": [
@@ -2206,11 +2261,9 @@
      30
     ]
    },
-   "judge": "v5",
+   "judge": "v5.6",
    "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "HF qa 模板 · 判据 v5"
+   "note": "公开模型 · chat 模板 · 判据 v5.6"
   },
   {
    "model": "L6",
