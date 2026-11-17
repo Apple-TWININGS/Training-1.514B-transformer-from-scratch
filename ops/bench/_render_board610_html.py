@@ -36,12 +36,19 @@ tr.ours{background:#10251c} tr:hover{background:#182430}
 .note{color:var(--dim);font-size:12px;margin-top:10px}
 .badge{display:inline-block;margin-left:6px;padding:0 5px;border-radius:4px;
   background:#3a2e10;color:#e8c67f;font-size:11px;font-weight:500}
+.badge.anchor{background:#2a1f3a;color:#c9a6ff}
 """
 
 
 def main() -> int:
     data = json.loads(JSON.read_text(encoding="utf-8"))
-    rows = sorted(data["rows"], key=lambda r: -r["total"])
+    #: 2026-11-17：`anchor: true` 的行（外部 API 锚点）**不参与小模型排名**，
+    #: 单独放表格底部并标「锚点」，否则 flash 会顶到第 1 名，读者会误以为它是小模型。
+    small = sorted([r for r in data["rows"] if not r.get("anchor")],
+                   key=lambda r: -r["total"])
+    anchors = sorted([r for r in data["rows"] if r.get("anchor")],
+                     key=lambda r: -r["total"])
+    rows = small + anchors
 
     head = ["#", "模型", "参数", "总/610", "通过率", "v3/285", "工具/125", "知识/200"]
     head += [name for name, _, _ in DIMS]
@@ -55,8 +62,13 @@ def main() -> int:
         cls = " class='ours'" if ours else ""
         note = r.get("note") or ""
         badge = f"<span class='badge'>50%</span>" if "50%" in note else ""
+        if r.get("anchor"):
+            badge += "<span class='badge anchor'>锚点</span>"
+            rank = "—"
+        else:
+            rank = str(i)
         cells = [
-            f"<td>{i}</td>",
+            f"<td>{rank}</td>",
             f"<td class='m'>{html.escape(r['model'])}{badge}</td>",
             f"<td class='p'>{r.get('params', '')}</td>",
             f"<td class='tot'>{r['total']}</td>",

@@ -15,6 +15,8 @@
 """
 from __future__ import annotations
 
+import ast  # 2026-11-17: code 维改用 ast.parse
+
 import collections
 import difflib
 import pathlib
@@ -298,7 +300,45 @@ def has_causal(ans: str) -> bool:
 from ops.eval._judge_reasoning import judge_reasoning  # 2026-11-16
 
 
+# ── 2026-11-17 CODE-EXEC-V2 ────────────────────────────────────────────
+#: code 维原来是关键词判据，把「代码块外带中文解释」误判成「代码里混中文」。
+#: 实测 deepseek-flash 因此被误杀 17 题（旧判据 code 7/25，而它 25 条里 18 条答案
+#: 能被 `ast.parse` 解析）。新判据：抽代码 → ast.parse → 题面点名函数则要求同名；
+#: 解析不出来时**判错**（不让纯文字蒙过），但理由写清楚。
+_FENCE = re.compile(r"```(?:python|py)?\s*(.*?)```", re.S | re.I)
+_FN = re.compile(r"函数\s*`?([A-Za-z_][A-Za-z0-9_]*)")
+
+
+def _extract_code(text: str) -> str | None:
+    m = _FENCE.search(text or "")
+    if m:
+        return m.group(1)
+    lines = [ln for ln in (text or "").splitlines()
+             if re.search(r"(^\s*(def|class|for|while|if|return)|=\s|%|\[|\()", ln)]
+    return "\n".join(lines[:15]) or None
+
+
+def judge_code(it: dict, gen: str) -> dict:
+    body = (gen or "").strip()
+    if not body:
+        return {"ok": False, "rate": 0.0, "why": "空答案"}
+    code = _extract_code(body)
+    if code:
+        try:
+            ast.parse(code)
+        except SyntaxError as exc:
+            return {"ok": False, "rate": 0.0, "why": f"代码不可解析: {exc.msg}"}
+    else:
+        return {"ok": False, "rate": 0.0, "why": "没有代码"}
+    m = _FN.search(str(it.get("q") or ""))
+    if m and m.group(1) not in code and m.group(1) not in body:
+        return {"ok": False, "rate": 0.0, "why": f"函数名不符（要求 {m.group(1)}）"}
+    return {"ok": True, "rate": 1.0, "why": ""}
+
+
 def judge_item(item: dict, ans: str, stop_why: str = "eos") -> dict:
+    if (item or {}).get("dim") == "code":
+        return judge_code(item, ans)
     if (item or {}).get("dim") == "reasoning":
         return judge_reasoning(item, ans)
     """判一题。返回 `{ok, rate, why}`；`why` 是给人看的理由（通过时为空串）。"""
