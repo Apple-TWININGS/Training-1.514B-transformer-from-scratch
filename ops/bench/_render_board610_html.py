@@ -37,18 +37,15 @@ tr.ours{background:#10251c} tr:hover{background:#182430}
 .badge{display:inline-block;margin-left:6px;padding:0 5px;border-radius:4px;
   background:#3a2e10;color:#e8c67f;font-size:11px;font-weight:500}
 .badge.anchor{background:#2a1f3a;color:#c9a6ff}
+.badge.legacy{background:#2b2b2b;color:#9aa4b2}
 """
 
 
 def main() -> int:
     data = json.loads(JSON.read_text(encoding="utf-8"))
-    #: 2026-11-17：`anchor: true` 的行（外部 API 锚点）**不参与小模型排名**，
-    #: 单独放表格底部并标「锚点」，否则 flash 会顶到第 1 名，读者会误以为它是小模型。
-    small = sorted([r for r in data["rows"] if not r.get("anchor")],
-                   key=lambda r: -r["total"])
-    anchors = sorted([r for r in data["rows"] if r.get("anchor")],
-                     key=lambda r: -r["total"])
-    rows = small + anchors
+    #: 2026-11-17 用户要求：**按分数统一排名**（flash 第一可以）。
+    #: 判据差异用角标标出来（v5 无名角标 / 旧判据 / 锚点 / 50% 基座），不再分组。
+    rows = sorted(data["rows"], key=lambda r: -r["total"])
 
     head = ["#", "模型", "参数", "总/610", "通过率", "v3/285", "工具/125", "知识/200"]
     head += [name for name, _, _ in DIMS]
@@ -62,11 +59,11 @@ def main() -> int:
         cls = " class='ours'" if ours else ""
         note = r.get("note") or ""
         badge = f"<span class='badge'>50%</span>" if "50%" in note else ""
+        rank = str(i)
         if r.get("anchor"):
-            badge += "<span class='badge anchor'>锚点</span>"
-            rank = "—"
-        else:
-            rank = str(i)
+            badge += "<span class='badge anchor'>外部 API 锚点</span>"
+        elif r.get("judge") != "v5":
+            badge += "<span class='badge legacy'>旧判据</span>"
         cells = [
             f"<td>{rank}</td>",
             f"<td class='m'>{html.escape(r['model'])}{badge}</td>",
