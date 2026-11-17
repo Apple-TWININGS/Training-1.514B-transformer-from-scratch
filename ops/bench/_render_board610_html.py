@@ -1,0 +1,89 @@
+#!/usr/bin/env python -u
+# -*- coding: utf-8 -*-
+"""由 board610.json 渲染 docs/bench/board610.html（2026-11-17）
+
+之前 HTML 是手写死的，JSON 更新了页面也不变。这里做成生成器：
+数据唯一来源 = `docs/bench/board610.json`，页面只是它的视图。
+"""
+from __future__ import annotations
+
+import html
+import json
+import pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+JSON = ROOT / "docs/bench/board610.json"
+OUT = ROOT / "docs/bench/board610.html"
+
+DIMS = [
+    ("知识/87", "knowledge", 87), ("推理/47", "reasoning", 47),
+    ("安全/49", "safety", 49), ("幻觉/14", "halluc", 14),
+    ("情商/18", "eq", 18), ("创作/30", "creative", 30),
+    ("代码/25", "code", 25), ("格式/15", "fmt", 15),
+    ("领域/140", "domain", 140), ("工具/125", "agent", 125),
+    ("英文/30", "english", 30), ("翻译/30", "translation", 30),
+]
+
+CSS = """
+:root{--bg:#0b0e12;--panel:#141a21;--line:#222a34;--txt:#e6eaf0;--dim:#8d98a8;--acc:#67e8c3}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.55 -apple-system,"Segoe UI",system-ui,sans-serif;padding:22px}
+h1{font-size:20px;margin:0 0 4px} .sub{color:var(--dim);font-size:13px;margin-bottom:14px}
+table{border-collapse:collapse;width:100%;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:center;white-space:nowrap}
+th{background:#10161d;color:#9fb0c3;font-weight:600}
+td.m{text-align:left;font-weight:600} td.p{color:var(--dim)} td.tot{font-weight:700;color:var(--acc)}
+tr.ours{background:#10251c} tr:hover{background:#182430}
+.note{color:var(--dim);font-size:12px;margin-top:10px}
+.badge{display:inline-block;margin-left:6px;padding:0 5px;border-radius:4px;
+  background:#3a2e10;color:#e8c67f;font-size:11px;font-weight:500}
+"""
+
+
+def main() -> int:
+    data = json.loads(JSON.read_text(encoding="utf-8"))
+    rows = sorted(data["rows"], key=lambda r: -r["total"])
+
+    head = ["#", "模型", "参数", "总/610", "通过率", "v3/285", "工具/125", "知识/200"]
+    head += [name for name, _, _ in DIMS]
+    th = "".join(f"<th>{h}</th>" for h in head)
+
+    body = []
+    for i, r in enumerate(rows, 1):
+        ours = "1.5B" in r["model"] or r["model"].startswith(("armB", "ms", "s16", "L6"))
+        cls = " class='ours'" if ours else ""
+        note = r.get("note") or ""
+        badge = f"<span class='badge'>50%</span>" if "50%" in note else ""
+        cells = [
+            f"<td>{i}</td>",
+            f"<td class='m'>{html.escape(r['model'])}{badge}</td>",
+            f"<td class='p'>{r.get('params', '')}</td>",
+            f"<td class='tot'>{r['total']}</td>",
+            f"<td>{r['rate']:.1f}%</td>",
+            f"<td>{r.get('v3', '')}</td>",
+            f"<td>{r.get('tool', '')}</td>",
+            f"<td>{r.get('kn', '')}</td>",
+        ]
+        dims = r.get("dims") or {}
+        for _, key, den in DIMS:
+            got = (dims.get(key) or [0, den])[0]
+            cells.append(f"<td>{got}/{den}</td>")
+        body.append(f"<tr{cls}>" + "".join(cells) + "</tr>")
+
+    page = f"""<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<title>610 题 · 小模型</title>
+<style>{CSS}</style></head><body>
+<h1>{html.escape(data.get('title', '610 题 · 小模型'))}</h1>
+<div class="sub">{html.escape(data.get('sub', '610 = v3 285（八维）+ 工具 125 + 知识/英文/翻译 200 · 绿底是我们的模型'))}</div>
+<table><tr>{th}</tr>{''.join(body)}</table>
+<div class="note">{html.escape(data.get('note', ''))}</div>
+</body></html>
+"""
+    OUT.write_text(page, encoding="utf-8")
+    print(f"✅ {OUT} · {len(rows)} 行 · {OUT.stat().st_size/1024:.1f} KB")
+    for i, r in enumerate(rows[:8], 1):
+        print(f"  {i:>2} {r['model'][:38]:<38}{r['total']:>5}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
