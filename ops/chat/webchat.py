@@ -3183,6 +3183,7 @@ a{{color:var(--acc)}}
 <div class="sub">610 = v3 285（八维）+ 工具 125 + 知识/英文/翻译 200 · 绿底是我们的臂 ·
 判据 v5（code 走 ast.parse） · <a href="/">← 单对话页</a></div>
 <table>{head}{''.join(body)}</table>
+<div class="note" style="margin-top:10px;line-height:1.7">卷别说明：<b>v3</b> 285 = 知识87·推理47·安全49·幻觉14·情商18·创作30·代码25·格式15 ｜ <b>tool</b> 125 = 工具调用（选择/参数/多步编排/不该调用/危险拒绝/结果解读/消歧）｜ <b>supp</b> 200 = supplementary 补充卷 = <b>领域140·英文30·翻译30</b>（supp 里没有 knowledge 题；knowledge 只在 v3 的 87 题里）｜ trick 20 = 常识陷阱，单独报分不计入 610</div>
 <div class="note">ms5 131/610（情商 9/18）· ms6 126 · ms7 113 ·
 真实代码能力（LeetCode 执行判据）：ms5 0/20 · ms8 0/20 · ms9 1/20</div>
 </body></html>"""
