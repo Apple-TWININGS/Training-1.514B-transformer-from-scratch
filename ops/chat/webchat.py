@@ -851,6 +851,15 @@ MODELS = {
     "ms14": ("ms14 受控实验｜biz60k/know88k｜**610 = 131**｜与 ms5 同分，用来验配比",
              pathlib.Path(r"E:\checkpoints\armB\armB_S16_ms14.pt"), "qa"),
 
+    #: ── 2026-11-17：1.5B 的第一个 SFT（基座只训到 36B 预算的 50%）──────────
+    #: 本机这份是从 016 拷回来的（`E:\checkpoints\1p5b\sft_v1.pt`，5.64 GB）。
+    #: 训练配方：194,185 行 / 1 epoch / batch 8 / seq 1024 / lr 5e-6。
+    #: 610 = 141（23.1%）· 代码真执行 6/10 · 多步工具编排 0/30。
+    #: ⚠️ 1.5B 在本机只能同时挂 1 份（`WEBCHAT_KEEP=1`）：15.9 GB 内存，6 GB 权重。
+    "sft_v1_1p5b": ("1.5B SFT v1｜50% 基座 + 194k 行｜**610 = 141**（23.1%）｜"
+                    "代码执行 6/10 · 多步工具 0/30",
+                    pathlib.Path(r"E:\checkpoints\1p5b\sft_v1.pt"), "qa"),
+
 }
 
 _LOCK = threading.Lock()      # 生成串行 —— OOM 的根因就在这把锁上

@@ -49,7 +49,9 @@ def main() -> int:
 
     body = []
     for i, r in enumerate(rows, 1):
-        ours = "1.5B" in r["model"] or r["model"].startswith(("armB", "ms", "s16", "L6"))
+        #: 2026-11-17：绿底（ours）**只认 JSON 里的 `ours` 字段**。
+        #: 之前用「名字里含 1.5B」判断，把外部的 `Qwen2.5-1.5B-Instruct` 也标成了我们的。
+        ours = bool(r.get("ours"))
         cls = " class='ours'" if ours else ""
         note = r.get("note") or ""
         badge = f"<span class='badge'>50%</span>" if "50%" in note else ""
