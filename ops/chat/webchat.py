@@ -3141,7 +3141,7 @@ def render_board610() -> str:
             ("domain", "领域/140"), ("agent", "工具/125"),
             ("english", "英文/30"), ("translation", "翻译/30")]
     head = ("<tr><th>#</th><th>模型</th><th>参数</th><th>总/610</th><th>率</th><th>v3/285</th>"
-            "<th>工具/125</th><th>知识/200</th>"
+            "<th>工具/125</th><th>supp/200</th>"
             + "".join(f"<th>{lab}</th>" for _, lab in dims) + "</tr>")
     body = []
     for i, r in enumerate(rows, 1):
