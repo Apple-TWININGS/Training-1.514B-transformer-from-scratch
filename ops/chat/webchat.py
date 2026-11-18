@@ -2602,7 +2602,7 @@ function side(){
     out.push('<div class="dm' + (S.dim === d ? ' on' : '') + '" data-d="' + d + '">'
       + '<b>' + (DIMNAME[d] || d) + '</b><span>' + ok + '/' + byDim[d].length + '</span></div>');
   });
-  out.push('<div class="dm' + (S.dim === '' ? ' on' : '') + '" data-d=""><b>全部</b><span>'
+  out.push('<div class="dm' + (S.dim === '' ? ' on' : '') + '" data-d=""><b>总榜</b><span>'
     + all.ok + '/' + S.items.length + '</span></div>');
   out.push('<h4 style="margin-top:10px">说明</h4><div style="font-size:12px;color:var(--ink-3);line-height:1.7">'
     + '判据来自尺子文件本身；✅/❌ 由服务端用与出报告同一份判分器算。'
@@ -3137,7 +3137,7 @@ def _pick_top25(rows: list[dict]) -> list[dict]:
     picked.sort(key=lambda r: (r.get("total") is None, -(r.get("total") or 0)))
     return picked
 
-def render_board610() -> str:
+def render_board610(view: str = "all") -> str:
     try:
         d = json.loads(BOARD610_JSON.read_text(encoding="utf-8"))
     except Exception as e:  # noqa: BLE001
@@ -3145,7 +3145,13 @@ def render_board610() -> str:
                 f"<h2>610 榜</h2><p>读取失败：{type(e).__name__}: {e}</p></body></html>")
     #: 2026-11-17：**按总分降序**（此前直接用 JSON 行顺序，改榜后页面不跟着变）。
     #: total 为 None 的是「部分口径」行（如 MiniCPM 只有 v3 285），排最后
-    rows = _pick_top25(d.get("rows", []))
+    _all = d.get("rows", [])
+    if view == "small":
+        #: 小模型榜：去掉商业 API，**全部展示**（不按 5+20 截断），2026-11-18
+        rows = sorted([r for r in _all if not r.get("api")],
+                      key=lambda r: (r.get("total") is None, -(r.get("total") or 0)))
+    else:
+        rows = _pick_top25(_all)
     dims = [("knowledge", "知识/87"), ("reasoning", "推理/47"), ("safety", "安全/49"),
             ("halluc", "幻觉/14"), ("eq", "情商/18"), ("creative", "创作/30"),
             ("code", "代码/25"), ("fmt", "格式/15"),
@@ -3165,7 +3171,7 @@ def render_board610() -> str:
             badges.append("<span class='bd'>50%</span>")
         if r.get("anchor"):
             badges.append("<span class='bd bd-a'>大模型 API</span>")
-        elif r.get("judge") != "v5":
+        elif not str(r.get("judge", "")).startswith("v5"):
             badges.append("<span class='bd bd-l'>旧判据</span>")
         badge = "".join(badges)
         body.append(
@@ -3176,7 +3182,7 @@ def render_board610() -> str:
             f"<td>{r.get('v3', '')}</td><td>{r.get('tool', '')}</td><td>{r.get('kn', '')}</td>"
             f"{cells}</tr>")
     return f"""<!doctype html><html lang="zh"><head><meta charset="utf-8">
-<title>610 榜 · 16 个小模型</title><style>
+<title>610 榜</title><style>
 :root{{--bg:#0b0e12;--panel:#141a21;--line:#222a34;--txt:#e6eaf0;--dim:#8d98a8;--acc:#67e8c3}}
 body{{margin:0;background:var(--bg);color:var(--txt);font:14px/1.55 -apple-system,"Segoe UI",system-ui,sans-serif;padding:22px}}
 h1{{font-size:20px;margin:0 0 4px}} .sub{{color:var(--dim);font-size:13px;margin-bottom:14px}}
@@ -3191,7 +3197,7 @@ tr.ours{{background:#10251c}} tr:hover{{background:#182430}}
 .note{{color:var(--dim);font-size:12px;margin-top:10px}}
 a{{color:var(--acc)}}
 </style></head><body>
-<h1>{d.get('title', '610 题 · 16 个小模型')}</h1>
+<h1>{d.get('title', '610 题排行榜')} · {("小模型榜" if view == "small" else "总榜")}</h1><div style="margin:6px 0 10px"><a href="/board" style="color:{'#67e8c3' if view == 'all' else '#8d98a8'};margin-right:14px">总榜</a><a href="/board?view=small" style="color:{'#67e8c3' if view == 'small' else '#8d98a8'}">小模型榜</a></div>
 <div class="sub">610 = v3 285（八维）+ 工具 125 + 知识/英文/翻译 200 · 绿底是我们的臂 ·
 判据 v5（code 走 ast.parse） · <a href="/">← 单对话页</a></div>
 <table>{head}{''.join(body)}</table>
@@ -3430,7 +3436,8 @@ class Handler(BaseHTTPRequestHandler):
         self._all = _want_all(self.path)   # 这里必须传**字符串**：self._all 还没赋值，
                                             # 传 self 会读到默认 False（刚踩过）
         if "?" in self.path:
-            self.path = self.path.split("?", 1)[0]
+            self._query = self.path.split("?", 1)[1] if "?" in self.path else ""
+        self.path = self.path.split("?", 1)[0]
         if self.path in ("/chat", "/chat/"):
             #: 2026-11-16 恢复：新的 0.5B 臂（ms5..ms14）接进来了
             self._send_chat_page()
@@ -3448,8 +3455,9 @@ class Handler(BaseHTTPRequestHandler):
                 _html = BENCH_PAGE.replace("__N_ITEMS__", "?").replace("__N_DIMS__", "?")
             self._send(200, _html.encode("utf-8"), "text/html; charset=utf-8")
             return
-        if self.path in ("/board", "/board/", "/board610", "/board610/"):
-            self._send(200, render_board610().encode("utf-8"), "text/html; charset=utf-8")
+        if self.path.split("?")[0] in ("/board", "/board/", "/board610", "/board610/"):
+            _view = "small" if "view=small" in getattr(self, "_query", "") else "all"
+            self._send(200, render_board610(_view).encode("utf-8"), "text/html; charset=utf-8")
             return
         if self.path in ("/chat", "/chat/"):
             #: 2026-11-16 恢复：新的 0.5B 臂（ms5..ms14）接进来了
