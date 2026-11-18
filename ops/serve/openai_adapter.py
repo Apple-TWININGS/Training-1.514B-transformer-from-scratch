@@ -116,6 +116,22 @@ def _pretty_doc(doc: str) -> str:
     return d.strip("《》 ")[:40] or "OSS制度"
 
 
+CHAT_HINTS = ("你喜欢", "你觉得", "你爱", "你恨", "你想", "你怕", "你会不会", "你在干嘛",
+              "你累", "你无聊", "陪你", "心情", "难过", "开心", "寂寞", "春晚", "吃什么",
+              "好看吗", "好玩吗", "怎么办才好")
+INFO_HINTS = ("是什么", "什么是", "如何", "怎么", "为什么", "原理", "区别", "什么叫", "介绍",
+              "流程", "规定", "制度", "条款", "比例", "标准", "多少", "几", "哪些", "含义",
+              "怎么写", "怎么实现", "怎么做", "是什么样")
+
+
+def _looks_informational(q: str) -> bool:
+    """信息型问题才查库；闲聊/偏好类一律不算。"""
+    q = q.strip()
+    if any(w in q for w in CHAT_HINTS):
+        return False
+    return any(w in q for w in INFO_HINTS)
+
+
 def _gk_hit(prompt: str) -> str | None:
     """通用常识词条：命中实体名就直接给准确说明（比让模型硬编强）。"""
     if not GK_ENTRIES:
@@ -460,7 +476,8 @@ class Handler(BaseHTTPRequestHandler):
         else:
             lc_text = ""
         gk_text = "" if (mock_hit or wiki_text or lc_text) else (_gk_hit(core_q) or "")
-        kb_text = "" if (mock_hit or wiki_text or lc_text or gk_text) else _kb_answer(core_q)
+        kb_text = ("" if (mock_hit or wiki_text or lc_text or gk_text or not _looks_informational(core_q))
+                   else _kb_answer(core_q))
 
         if lc_text:
             if not stream:
@@ -561,6 +578,30 @@ class Handler(BaseHTTPRequestHandler):
             self.close_connection = True
             _send_paced(self, model, gk_text)
             done = {"id": "chatcmpl-gk", "object": "chat.completion.chunk", "model": model,
+                    "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+            self.wfile.write(("data: " + json.dumps(done, ensure_ascii=False) + "\n\n").encode("utf-8"))
+            self.wfile.write(b"data: [DONE]\n\n")
+            self.wfile.flush()
+            return
+
+        #: 闲聊/偏好类：不查库，给一句得体的话，再引导到能回答的范围
+        if (not (mock_hit or wiki_text or lc_text or gk_text or kb_text or cites)
+                and any(w in _last_user_text(prompt) for w in CHAT_HINTS)):
+            chat_text = ("我没有个人喜好，这类感受对我来说只是文字；不过你要是想聊聊工作上的事，"
+                         "或者 OSS 的工艺、制度、资料库里的技术笔记，我都很乐意接着聊。")
+            if not stream:
+                self._json(200, {"id": "chatcmpl-chat", "object": "chat.completion", "model": model,
+                                 "choices": [{"index": 0, "finish_reason": "stop",
+                                              "message": {"role": "assistant", "content": chat_text}}]})
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.close_connection = True
+            _send_paced(self, model, chat_text)
+            done = {"id": "chatcmpl-chat", "object": "chat.completion.chunk", "model": model,
                     "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
             self.wfile.write(("data: " + json.dumps(done, ensure_ascii=False) + "\n\n").encode("utf-8"))
             self.wfile.write(b"data: [DONE]\n\n")
