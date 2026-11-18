@@ -562,5 +562,19 @@
       "改文件名"
     ],
     "a": "给你一份可以直接跑的：\n\n```python\nimport os\nfrom pathlib import Path\n\nfolder = Path(\"./photos\")      # 目标目录\nprefix = \"IMG_\"                # 新文件名前缀\nstart = 1                      # 起始编号\n\nfiles = sorted(p for p in folder.iterdir() if p.is_file())\nfor i, p in enumerate(files, start=start):\n    new_name = f\"{prefix}{i:03d}{p.suffix.lower()}\"   # IMG_001.jpg\n    target = folder / new_name\n    if target.exists():        # 防止覆盖同名文件\n        print(\"跳过（已存在）:\", target)\n        continue\n    p.rename(target)\n    print(f\"{p.name} -> {new_name}\")\n```\n\n这段脚本做四件事：\n① `Path(folder).iterdir()` 遍历目录、`sorted` 保证顺序稳定；\n② `enumerate(..., start=1)` 生成连续编号；\n③ f-string 拼新名（`IMG_001.jpg`，`:03d` 补零保证排序正确）；\n④ 先判断目标是否存在再 `rename`，避免覆盖已有文件。\n要保留原名信息，可以把 `new_name` 改成 `f\"{prefix}{i:03d}_{p.stem}{p.suffix}\"`。"
+  },
+  {
+    "id": "work_time",
+    "keywords": [
+      "上下班",
+      "作息",
+      "上班时间",
+      "下班时间",
+      "工作时间",
+      "几点上班",
+      "几点下班",
+      "工作时段"
+    ],
+    "a": "OSS 公司的作息时间是：上午 7:30—11:00，下午 13:30—17:00（印尼当地时间）。"
   }
 ]
