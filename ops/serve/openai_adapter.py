@@ -255,6 +255,9 @@ GENERAL_TEXT = ("这类通用常识不在我的训练重点内，我答容易出
 def _asks_definition(q: str) -> bool:
     """是不是「X 是什么 / 什么是 X / 介绍一下 X」这种定义型问法。"""
     q = q.strip()
+    #: 先排除解释型问句：「天为什么是蓝色」里含「什么是」子串，会被误判成定义题
+    if any(w in q for w in ("为什么", "怎么", "如何", "原因", "原理", "为什么是")):
+        return False
     if any(w in q for w in ("什么是", "是什么", "介绍一下", "介绍下", "是啥", "指什么")):
         return True
     #: 「那 Apple 呢」「XX呢」这种短追问也按定义型处理（模型同样会乱编）
