@@ -49,6 +49,9 @@ python run_eval.py --model Qwen/Qwen2.5-1.5B-Instruct \
 
 输出逐题 `qid/dim/q/text/ok/why`；格式见 [`answers/README.md`](answers/README.md)。
 
+> **报我们的分数时请用 clean 子集**：从 846 题里剔除 `exclude_qids.txt` 列出的题
+> （SFT 8-gram 残余白名单 + 尚未换完的题）。全量分数会受 SFT 记忆污染。
+
 ## 3. 判据版本与不可比声明
 
 本包固定 **v5.6**（2026-11-18）：

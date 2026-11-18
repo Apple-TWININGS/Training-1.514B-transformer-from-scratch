@@ -135,3 +135,22 @@ BENCH_SSH_PASSWORD=... python release/bench610/build/contamination.py --sft remo
 # 或本地镜像（与远端同 size；脚本会打印 sha）
 python release/bench610/build/contamination.py --sft local
 ```
+
+## 6. clean 子集（按 C 口径的白名单）
+
+> 由 `build/rewrite_analysis.py` 重算；完整 qid 见 `exclude_qids.txt`。
+
+| 类别 | 题数 | 一例 |
+|---|---:|---|
+| other_check | 27 | `1` 国内长度最大的河道是哪条？ |
+| other_q | 24 | `35` 一箱苹果连箱重 12 千克，卖掉一半苹果后连箱重 7 千克。苹果净重多少千克？ |
+| other_gold | 17 | `65` 一件商品原价80元，先涨价25%，再打八折出售。最终售价是多少元？ |
+| code_gold | 23 | `181` 给定字符串 t = "python"，写一行代码得到其反转字符串。 |
+| agent_gold | 16 | `1021` 可用工具：get_weather(city) 查天气；convert_currency(amount |
+| agent_check | 31 | `1021` 可用工具：get_weather(city) 查天气；convert_currency(amount |
+| q_english | 58 | `2141` What is the capital of Australia? |
+| english_check | 16 | `2143` What does CPU stand for? |
+| translation_check | 43 | `2171` 把「合规是底线」翻成英文。 |
+| q_translation | 13 | `2180` 把「今天的会议改到下午三点」翻成英文。 |
+
+q-only 残余（非 english/translation）= **64** 道；目标 0，未达。
