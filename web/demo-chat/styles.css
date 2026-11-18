@@ -3082,7 +3082,9 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 }
 .md-body p{margin:0 0 12px}
 .md-body li{line-height:1.95;margin:4px 0}
-.md-body strong,.md-body b{font-family: var(--font-hei);font-weight:700}
+.md-body strong,.md-body b{font-family: var(--font-fangsong);font-weight:700}
+.md-body table,.md-body th,.md-body td{font-family: var(--font-fangsong)}
+.md-body th{font-weight:700}
 .md-body h1,.md-body h2,.md-body h3{
   font-family: var(--font-hei);font-weight:700;letter-spacing:.02em;
 }
