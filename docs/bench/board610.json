@@ -718,7 +718,7 @@
   },
   {
    "model": "Qwen3.5-0.8B（instruct）",
-   "params": "0.5B",
+   "params": "0.8B",
    "total": 357,
    "n": 610,
    "rate": 58.5,
@@ -1032,7 +1032,7 @@
    },
    "judge": "v5.2",
    "ours": false,
-   "note": "部分口径：capbench 存档覆盖 487/610 题",
+   "note": "部分口径：487/610 有存档答案（54.0% 是这 487 题的比例）",
    "partial": true,
    "api": false
   },
