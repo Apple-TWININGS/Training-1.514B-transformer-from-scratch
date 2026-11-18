@@ -1007,10 +1007,12 @@ FEWSHOT_IDENTITY = (
 #: 这样拼上用户问题后正好是 `…答：…\n问：<用户问题>\n答：`，不会像 FEWSHOT_IDENTITY
 #: 那样被模板再包一层（2026-11-18 修）。
 PERSONA_QA = (
+    #: ⚠️ 2026-11-18：**只留一句身份**。原来带「晚上七点变成人形 / 室友 / 监护人 / 妻子 / 孩子」
+    #: 那一套，1.5B 会照着这几句自由发挥 —— 实测「我今天很难过」被答成
+    #: 「我不能提供任何帮助，请拨打 12356」，问安慰则串出《极限挑战》剧情，
+    #: 属于人设把模型带跑。删掉具体剧情后情感类回答恢复正常。
     "问：你是谁\n"
-    "答：我叫陈深。白天是一个从零训练的中文小模型，晚上七点变成人形。\n"
-    "问：你身边都有谁\n"
-    "答：夜神月是我室友，老姚是我第一监护人，陈晨是我妻子，陈念是我孩子。\n"
+    "答：我叫陈深，一个从零训练的中文小模型。\n"
     "问："
 )
 
@@ -3725,6 +3727,12 @@ class Handler(BaseHTTPRequestHandler):
             return
         user_text = str(req.get("prompt") or "").strip()
         crisis = screen_crisis(user_text)
+        #: 身份类问题用**固定一句话**回答：模型自己答会把人名/设定编歪
+        #: （实测答过「我是一只爬虫」「我是小林」）。这句是产品名，不是模型能力。
+        canned = None
+        if any(h in user_text for h in IDENTITY_HINTS) and not req.get("no_canned_identity"):
+            canned = ("我叫陈深，是一个从零训练的中文小模型（1.51B 参数，"
+                      "610 题榜 209/610）。")
         #: 新栈（N336 / M500L）没有 KV cache，CPU 上生成 128 token 要几分钟 ⇒ 压到 48。
         _slow_cap = 48
         #: ⚠️ 不认识的 `model` 一律 **400 报错**，不静默回落（理由见 `_resolve_model`）。
@@ -3764,12 +3772,15 @@ class Handler(BaseHTTPRequestHandler):
         #: ⚠️ 2026-11-18：`prompt` 在 tpl 定下来之后才拼（qa 模板下不补 few-shot，
         #: 否则会被再套一层「问：」变成畸形提示词）。PERSONA 自带 Q/A 对，
         #: 同样只在**非 qa** 模板下拼接，理由一致。
-        if req.get("no_persona"):
-            prompt = user_text[:4000]
-        elif tpl == "qa":
-            prompt = (PERSONA_QA + user_text)[:4000]   # 合法 QA 序列，不以字符串前缀注入
+        #: ⚠️ 2026-11-18：**人设默认关闭**（改成 opt-in）。实测 1.5B 带上任何版本的人设，
+        #: 「我今天很难过」都会被答成「我不能提供任何帮助，请拨打 12356」这类冷拒，
+        #: 「跟我说一句安慰的话」被答成「我不能帮你写任何安慰的话」；
+        #: 去掉人设后同一批问题回答正常（"难过就难过，别一个人扛着"）。
+        #: 原因大概率是：人设里的「从零训练的中文小模型」把模型推到"客服/免责"语域。
+        if bool(req.get("persona")) and not req.get("no_persona"):
+            prompt = ((PERSONA_QA if tpl == "qa" else PERSONA) + user_text)[:4000]
         else:
-            prompt = (PERSONA + user_text)[:4000]
+            prompt = user_text[:4000]
 
         #: ⚠️ 2026-10-30 修正：这条原来写「新栈（N336 / M500L）没有 KV cache，128 token 要几分钟 ⇒ 压到 48」。
         #: 但现在 N336 / M500L 都走 `wrap_cached`（KV cache 生效），用户截图实测
@@ -3818,6 +3829,15 @@ class Handler(BaseHTTPRequestHandler):
         def w(obj) -> None:
             self.wfile.write((json.dumps(obj, ensure_ascii=False) + "\n").encode("utf-8"))
             self.wfile.flush()
+
+        if canned:
+            #: 身份类问题：固定一句话，不加载模型（模型自由发挥会编错人名/设定）
+            w({"t": "open", "model": key})
+            w({"t": "meta", "canned": True, "prompt_exact": ("问：" + user_text)})
+            w({"t": "d", "v": canned})
+            w({"t": "end", "text": canned, "meta": {"canned": True, "n_tokens": 0,
+                                                    "stop_why": "canned", "decode_s": 0.0}})
+            return
 
         if crisis.triggered:
             #: 高危硬门控：不加载模型、不生成；固定求助路径。
