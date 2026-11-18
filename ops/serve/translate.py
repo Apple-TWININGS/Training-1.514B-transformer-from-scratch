@@ -100,8 +100,11 @@ def parse(q: str) -> tuple[str, str] | None:
             continue
         src = (m.group(1) or "").strip(" ：:，,。")
         target = "id" if ("印尼" in q) else "en"
-        if len(m.groups()) >= 3 and m.group(3):
-            src = (m.group(3) or "").strip(" ：:，,。")
+        #: 「把这句话翻译成印尼语：注意安全」——冒号后面才是要翻的内容
+        if len(m.groups()) >= 2:
+            tail = (m.group(2) or "").strip(" ：:，,。")
+            if tail and CN_RE.search(tail):
+                src = tail
         src = clean_src(src)
         if src and CN_RE.search(src):
             return src, target
