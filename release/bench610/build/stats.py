@@ -44,7 +44,7 @@ def main() -> int:
     L.append("")
     L.append("读法：n=25 的 code 维，p=0.8 时 95% 半宽约 "
              f"{wilson_half(0.8, 25)[1] * 100:.1f} pp —— 差 4–5 题就是噪声。")
-    L.append("所以 README 不把 610/846 的总分当排行榜，只当冒烟信号。")
+    L.append("所以 README 不把 610/946 的总分当排行榜，只当冒烟信号。")
     out = "\n".join(L) + "\n"
     (PKG / "stats.md").write_text(out, encoding="utf-8", newline="\n")
     print(out)

@@ -155,3 +155,9 @@ python release/bench610/build/contamination.py --sft local
 
 非白名单的 `other_*`：**0**。
 
+
+## 8. 新增维度的污染
+
+新增 `longctx` 30、多轮 `state` 20、`fmt +20`、`grammar` 30，共 100 题。
+逐批用 `sft_scan` 对 v3+v5 扫 `q + gold + check`：**命中 = 0**（每批提交时实测）。
+新题不进白名单。

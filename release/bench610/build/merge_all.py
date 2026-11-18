@@ -23,7 +23,7 @@ sys.path.insert(0, str(HERE))
 import genlib  # noqa: E402
 
 ITEMS = PKG / "items"
-DIMS = ["reasoning", "halluc", "eq", "english", "translation", "fmt", "longctx"]
+DIMS = ["reasoning", "halluc", "eq", "english", "translation", "fmt", "longctx", "grammar"]
 LEGAL = {"all", "not", "len_max", "len_min", "lines_min", "points_min",
          "json", "json_seq", "reqs", "regex"}
 FIELDS = ("id", "dim", "cls", "q", "want", "check", "max_tok")
