@@ -91,12 +91,24 @@ def main() -> None:
     ap.add_argument("--view", default="all", choices=["all", "small"])
     ap.add_argument("--ours-top", type=int, default=0,
                     help=">0 时我们的臂只保留分数最高的 N 个（外部模型全留）")
+    ap.add_argument("--exclude", action="append", default=[],
+                    help="按子串排除模型（可多次）；用于「暂时去掉参数量比我们大的模型」")
     args = ap.parse_args()
 
     d = json.loads(BOARD.read_text(encoding="utf-8"))
     rows = pick(d.get("rows", []), args.view, args.ours_top)
+    dropped = []
+    if args.exclude:
+        kept = []
+        for r in rows:
+            if any(pat and pat in str(r.get("model", "")) for pat in args.exclude):
+                dropped.append(r.get("model"))
+            else:
+                kept.append(r)
+        rows = kept
     n_rows = len(rows)
-    print(f"画 {n_rows} 行（view={args.view} · ours_top={args.ours_top}）")
+    print(f"画 {n_rows} 行（view={args.view} · ours_top={args.ours_top}"
+          + (f" · 排除 {dropped}" if dropped else "") + "）")
 
     fig = plt.figure(figsize=(23.0, 0.52 * n_rows + 3.4))
     gs = fig.add_gridspec(1, 2, width_ratios=[0.92, 2.05], wspace=0.045)
@@ -167,12 +179,15 @@ def main() -> None:
 
     # ---------- 标题与图注 ----------
     if args.view == "small":
+        sub = ""
+        if dropped:
+            sub = "（略去参数量大于我们的 Qwen3-1.7B）"
         if args.ours_top:
             title = (f"610 题 · 小模型榜 {n_rows} 行（判据 v5.6）"
-                     f"—— 去掉商业 API；我们的臂只展示最好 {args.ours_top} 个")
+                     f"—— 去掉商业 API；我们的臂只展示最好 {args.ours_top} 个{sub}")
         else:
             title = (f"610 题 · 小模型榜 {n_rows} 行（判据 v5.6）"
-                     "—— 去掉商业 API，可下载权重 + 我们的臂全展示")
+                     f"—— 去掉商业 API，可下载权重 + 我们的臂全展示{sub}")
     else:
         title = (f"610 题 · 总榜 {n_rows} 行（判据 v5.6）"
                  "—— 9 家大模型 API 锚点 + 11 个可下载权重 + 我们最强 5 个臂")
