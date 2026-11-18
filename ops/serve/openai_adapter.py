@@ -42,7 +42,7 @@ EMOJI_ONLY_TEXT = ("ヽ(•‿•)ノ 收到你的颜文字了～\n\n"
 def _emoji_only(q: str) -> bool:
     """几乎没有文字（汉字/字母/数字），基本是颜文字或表情。"""
     s = (q or "").strip()
-    if not s or len(s) < 2:
+    if not s:
         return False
     text_chars = sum(1 for ch in s if ("\u4e00" <= ch <= "\u9fff") or ch.isalnum())
     return text_chars / len(s) < 0.25
