@@ -48,18 +48,25 @@ $t \ge 3$ once window- and seed-variance are combined. The rule that follows is 
 \emph{choose the tokenizer by downstream behaviour at equal compute, and report BPB only as a
 descriptive statistic.}
 
-\textbf{(ii) A 510M model that matches a 1B model on our ruler, and the reason the gap to a 1.5B
-model is data rather than architecture.} Pre-trained on \textbf{10B tokens} and then fine-tuned on 200k rows, our final 510M arm scores
-\textbf{131/610} --- the same total as Llama-3.2-1B-Instruct on the same harness, on the 610 total the two are tied at 131, and on the
-299-item zero-leak subset the bootstrap gives $p=0.121$ (not separable), even though that model saw
-three orders of magnitude more pre-training tokens. For reference: \textbf{37.4\%}
-(228/610) for an external 0.5B instruct model and \textbf{43.9\%} (268/610) for a 1.5B model
-(Table~\ref{tab:ours610}). Getting there took 40\% of the candidate corpus removed --- whole-corpus
-8-gram repetition falls from \textbf{21.5\%} to \textbf{9.2\%} --- while a modern-versus-legacy
-architecture swap moves validation loss by $0.246/0.193/0.204$~nat at the 0.5/1.0/1.5B-token
-checkpoints of a \emph{single} seed (the noise floor $\pm0.2$~nat is likewise single-seed),
-i.e.\ the difference is the same order as the noise. The gap to the 1.5B model is not uniform: it is largest in knowledge (96 vs.\ 44 items)
-and smallest in format.
+\textbf{(ii) A 610-item capability ruler, the audit the judge needed, and where our models actually
+land on it.} On a 610-item ruler (v3 285 + tools 125 + knowledge/English/translation 200) our
+\textbf{1.5B} SFT arm scores \textbf{209/610 (34.3\%)}, within three items of
+Llama-3.2-1B-Instruct (\textbf{206}) on the same harness --- a tie inside judge noise. Our
+\textbf{510M} arm, pre-trained on \textbf{10B tokens} and fine-tuned on 200k rows, scores
+\textbf{168/610 (27.5\%, judge v5.2)}, 38 items below that model: \emph{we therefore no longer
+claim that a 510M trunk matches a 1B model}, and we report the size that does (1.5B) instead of the
+one that does not. The strongest downloadable 1--1.7B checkpoints on the same ruler score
+\textbf{388} (Qwen2.5-1.5B) and \textbf{392} (Qwen3-1.7B), so the remaining gap is pre-training
+data, not post-training. Building the ruler required eleven checker fixes, each triggered by a real
+generation; together they move the same answers by \textbf{15--30 points} (one API model
+403 $\rightarrow$ 532), which is larger than the gaps between most board entries, so judge versions
+are reported per row (Table~\ref{tab:ours610}). Getting to 209/610 also took 40\% of the candidate
+corpus removed --- whole-corpus 8-gram repetition falls from \textbf{21.5\%} to \textbf{9.2\%} ---
+while a modern-versus-legacy architecture swap moves validation loss by
+$0.246/0.193/0.204$~nat at the 0.5/1.0/1.5B-token checkpoints of a \emph{single} seed (the noise
+floor $\pm0.2$~nat is likewise single-seed), i.e.\ the difference is the same order as the noise.
+The gap to the 1.5B external model is not uniform: it is largest in knowledge (72/87 vs.\ 40/87) and
+tool use (62/125 vs.\ 43/125).
 
 We also report what did not work --- chain-of-thought data as a general lever, keyword judges as
 proxies for code ability, a second GPU whose allreduce costs as much as the compute it adds --- and
@@ -149,11 +156,14 @@ repetition fell from \textbf{21.5\%} (the corpus the small models actually train
 difference \textbf{+0}. We also caught and fixed an estimator bug that had been reporting a
 \textbf{29.67\%} false-deduplication rate.
 
-\item \textbf{A 510M model that matches a 1B model on our capability ruler.} The final arm scores \textbf{131/610}, the same total as Llama-3.2-1B-Instruct (131/610) on the
-same harness; the 299-item bootstrap cannot separate the two ($p=0.121$). The comparison is
-between a 510M trunk \textbf{pre-trained on 10B tokens} and then SFT'd on 200k rows, and a
-1.2B model pre-trained on three orders of magnitude more tokens. It is the best of eleven 510M
-arms we trained (Table~\ref{tab:ours-610-ablation}).
+\item \textbf{A capability ruler, its judge audit, and an honest reading of where we stand.}
+Our 1.5B SFT arm reaches \textbf{209/610 (34.3\%)}, within three items of Llama-3.2-1B-Instruct
+(\textbf{206}) on the same harness --- inside judge noise. Our 510M arm scores \textbf{168/610}
+and sits 38 items below it, so we make no size-matching claim for the small trunk; the 1.5B arm is
+the one that ties a 1B model. Eleven checker bugs, each found on a real generation, move the same
+answers by \textbf{15--30 points} (deepseek-flash 403 $\rightarrow$ 532) --- larger than the gaps
+between most board entries --- which is why judge versions are published per row
+(Table~\ref{tab:ours610}).
 
 \item \textbf{A transferable throughput recipe.} On two A800s with a \texttt{SYS} interconnect (no
 NVLink), allreduce of the 3\,GB gradient costs \textbf{0.885\,s} against \textbf{0.865\,s} of
@@ -900,25 +910,30 @@ hides this.
 
 \begin{table}[h]
 \centering\small
-\begin{tabular}{lrrr}
+\begin{tabular}{llrrrr}
 \toprule
-Model & 610 (all) & knowledge /200 & tool /125 \\
+Model & judge & 610 (all) & v3 /285 & tool /125 & supp /200 \\
 \midrule
-Qwen2.5-1.5B-Instruct (external) & 268 (\textbf{43.9\%}) & 96 & 41 \\
-Qwen2.5-0.5B-Instruct (external) & 228 (\textbf{37.4\%}) & 78 & 38 \\
-Hunyuan-0.5B-Instruct (external) & 184 (\textbf{30.2\%}) & 71 & 27 \\
-MiniCPM-1B-sft (external)        & 183 (30.0\%) & 64 & 30 \\
-Qwen3.5-0.8B-base (external)     & 180 (29.5\%) & 57 & 4 \\
-Llama-3.2-1B-Instruct (external) & 131 (21.5\%) & 47 & 11 \\
+Qwen3-1.7B (external)              & v5.6 & 392 (64.3\%) & 178 & 61 & 136 \\
+Qwen2.5-1.5B-Instruct (external)   & v5.6 & 388 (63.6\%) & 185 & 62 & 141 \\
+Qwen3.5-0.8B-instruct (external)   & v5.6 & 357 (58.5\%) & 173 & 55 & 129 \\
+MiniCPM4-0.5B (external)           & v5.6 & 297 (48.7\%) & 160 & 43 &  94 \\
+Llama-3.2-1B-Instruct (external)   & v5.6 & 206 (33.8\%) & 133 & 16 &  57 \\
+Hunyuan-0.5B-Instruct (external)   & v5.6 & 224 (36.7\%) & 105 & 22 &  97 \\
+Gemma-3-270M-it (external)         & v5.6 & 133 (21.8\%) &  97 &  4 &  32 \\
 \midrule
-\textbf{ours ms5} (510M)         & \textbf{131 (21.5\%)} & 44 & 20 \\
+\textbf{ours 1.5B SFT v4}          & v5.6 & \textbf{209 (34.3\%)} & 104 & 43 & 62 \\
+\textbf{ours 500M ms5}             & v5.2 & \textbf{168 (27.5\%)} &  99 & 16 & 53 \\
 \bottomrule
 \end{tabular}
-\caption{The 610-item ruler, external reference points. These are the numbers quoted in the
-abstract; each is regenerated by the same harness, the same prompt template and the same
-keyword judges as our arms, with training stopped. The 21.5\% row is the arm discussed throughout --- a 510M trunk pre-trained on 10B tokens
-plus 200k SFT rows; the Llama-3.2-1B-Instruct row (131) is the one the abstract's \emph{matches} claim refers to, and the two are not separable under the 299-item bootstrap; the 1.5B reference (43.9\%) is 2.0$\times$ our score, and the gap is largest in
-knowledge (96 vs.\ 44) rather than in format.}
+\caption{The 610-item ruler, current state (2026-11-18). Every row is regenerated by the same
+harness (greedy decoding, 3-gram ban, per-item checker); the \emph{judge} column names the checker
+build, because re-scoring the same generations across builds moves them by 15--30 points. Our 1.5B
+SFT arm (209) and Llama-3.2-1B-Instruct (206) are 3 items apart, i.e.\ tied inside judge noise; the
+510M arm (168) is 38 items below. The 1.5B external references are 2.3$\times$ our 1.5B arm, and the
+gap is largest in knowledge (72/87 vs.\ 40/87) and tool use (62/125 vs.\ 43/125) rather than in
+format (6/15 vs.\ 2/15). Board source and per-item answers: \texttt{docs/bench/board610.json} and
+\texttt{docs/bench/answers/}.}
 \label{tab:ours610}
 \end{table}
 
@@ -1168,7 +1183,9 @@ strict tool subset, 125 tool items, 200 knowledge/English/translation items):
 \centering\small
 \caption{Post-training ablation at 510M, 610-item suite. Every row changes one thing relative to
 the row above it. ``Hard quotas'' means the tool subsets were pinned by name rather than sampled
-at random.}
+at random. \textbf{All numbers in this table use judge v3 (2026-11-13).} They are internally
+consistent --- the deltas are the point --- but they are \emph{not} comparable with
+Table~\ref{tab:ours610}: under the current checker the final row (ms5) is 168/610, not 131.}
 \label{tab:ours-610-ablation}
 \label{tab:ablation510}
 \begin{tabular}{lrrrr}
@@ -1629,53 +1646,62 @@ scores, and cross-judge comparisons should carry a few points of slack.
 \subsection{Where a 1.5B model built here stands}
 \label{sec:board-final}
 
-Table~\ref{tab:finalboard} places our best fine-tune against thirteen public models
-and five commercial APIs on the same 610-item ruler, all scored with the final judge.
-We restrict our own entries to the five strongest checkpoints; the rest of the board
-is external.
+Table~\ref{tab:finalboard} places our five strongest checkpoints against twenty external models
+on the same 610-item ruler. Nine of the externals are commercial APIs, kept as anchors rather than
+as targets: their spread (72--87\%) is already close to judge noise. Every row names its judge build.
+Ours are bold.
 
 \begin{table}[t]
 \centering
-\caption{Final board (judge v5.5, November 2026). Ours in bold. ``partial'' rows had
-incomplete answer archives and are not ranked.}
+\caption{Current board (2026-11-18). The \emph{judge} column matters: builds are not
+interchangeable, and re-scoring the same generations moves them by 15--30 points. Ours in bold.
+Rows with an older judge build (v5 / v5.2 / v5-exec) are kept because the answer archives predate the
+final checker; they are not strictly comparable to the v5.6 rows and are marked accordingly.}
 \label{tab:finalboard}
 \small
-\begin{tabular}{lrr}
+\begin{tabular}{llrr}
 \toprule
-Model & 610 & Rate \\
+Model & judge & 610 & Rate \\
 \midrule
-deepseek-flash (API anchor)      & 532 & 87.2\% \\
-kimi-k3 (API)                    & 518 & 84.9\% \\
-claude-opus-5-5 (API)            & 509 & 83.4\% \\
-glm-5.3 (API)                    & 505 & 82.8\% \\
-gemini-3.8-flash (API)           & 480 & 78.7\% \\
-qwen3.6-35b-a3b (API)            & 439 & 72.0\% \\
-Qwen2.5-1.5B-Instruct            & 340 & 55.7\% \\
-Qwen2.5-0.5B-Instruct            & 301 & 49.3\% \\
-MiniCPM-1B-sft (partial, 487/610)& 263 & 43.1\% \\
-deepseek-v4-pro (partial)        & --- & --- \\
-\textbf{1.5B SFT v3 (ours, 50\% base)} & \textbf{195} & \textbf{32.0\%} \\
-Hunyuan-0.5B-Instruct            & 183 & 30.0\% \\
-\textbf{1.5B SFT v2 (ours)}      & \textbf{177} & \textbf{29.0\%} \\
-\textbf{1.5B SFT v1 (ours)}      & \textbf{169} & \textbf{27.7\%} \\
-\textbf{ms5 (ours, 500M)}        & \textbf{168} & \textbf{27.5\%} \\
-\textbf{ms14 (ours, 500M)}       & \textbf{157} & \textbf{25.7\%} \\
-Llama-3.2-1B-Instruct            & 131 & 21.5\% \\
-Gemma-3-270M-it                  & 115 & 18.9\% \\
-BitNet-b1.58-2B-4T               & 88  & 14.4\% \\
-MiniCPM4-0.5B                    & 78  & 12.8\% \\
+deepseek-flash (API anchor)                                & v5.6    & 532 & 87.2\% \\
+kimi-k3 (API)                                              & v5.6    & 519 & 85.1\% \\
+deepseek-v4-pro (API)                                      & v5.6    & 511 & 83.8\% \\
+claude-opus-5-5 (API)                                      & v5.6    & 509 & 83.4\% \\
+gpt-6-astra (API)                                          & v5.6    & 507 & 83.1\% \\
+glm-5.3 (API)                                              & v5.6    & 505 & 82.8\% \\
+gemini-3.8-flash (API)                                     & v5.6    & 480 & 78.7\% \\
+grok-4.7 (API)                                             & v5.6    & 465 & 76.2\% \\
+qwen3.6-35b-a3b (API)                                      & v5.6    & 439 & 72.0\% \\
+Qwen3-1.7B                                                 & v5.6    & 392 & 64.3\% \\
+Qwen2.5-1.5B-Instruct                                      & v5.6    & 388 & 63.6\% \\
+Qwen3.5-0.8B (instruct)                                    & v5.6    & 357 & 58.5\% \\
+MiniCPM4-0.5B                                              & v5.6    & 297 & 48.7\% \\
+MiniCPM-1B-sft (partial)                                   & v5.2    & 263 & 54.0\% \\
+DeepSeek-R1-Distill-Qwen-7B                                & v5.6    & 231 & 37.9\% \\
+Hunyuan-0.5B-Instruct                                      & v5.6    & 224 & 36.7\% \\
+\textbf{ours 1.5B SFT v4 (56.7\% base, 190k)}              & v5.6    & 209 & 34.3\% \\
+Llama-3.2-1B-Instruct                                      & v5.6    & 206 & 33.8\% \\
+\textbf{ours 1.5B SFT v3 (50\% base, 190k)}                & v5      & 195 & 32.0\% \\
+DeepSeek-R1-Distill-Qwen-1.5B                              & v5.6    & 188 & 30.8\% \\
+\textbf{ours 1.5B SFT v2 (50\% base, 213k)}                & v5-exec & 177 & 29.0\% \\
+\textbf{ours 1.5B SFT v1 (50\% base, 194k)}                & v5-exec & 169 & 27.7\% \\
+\textbf{ours 500M ms5}                                     & v5.2    & 168 & 27.5\% \\
+Gemma-3-270M-it                                            & v5.6    & 133 & 21.8\% \\
+SmolLM2-360M-Instruct                                      & v5.6    &  75 & 12.3\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Three observations. (i) Our three fine-tunes form a monotone line, 169 $\rightarrow$
-177 $\rightarrow$ 195, i.e.\ the post-training recipe is improving, but the absolute
-level sits below a released 0.5B instruct model on this ruler. (ii) The gap to
-Qwen2.5-1.5B (340) is driven almost entirely by knowledge and domain items, which are
-pre-training-token-bound; on the procedural dimensions the ordering inverts. (iii) A
-commercial-API anchor at 532 is not a fair target for a 1.5B model trained on 36B
-tokens; it is there to calibrate how much of the ruler's headroom a small model
-leaves unused.
+Four observations. (i) Our fine-tunes form a monotone line, 169 $\rightarrow$ 177 $\rightarrow$
+195 $\rightarrow$ 209; the post-training recipe is still improving, and 209 ties
+Llama-3.2-1B-Instruct (206) inside judge noise. (ii) The 510M trunk is 41 items below our own 1.5B
+arm (168 vs.\ 209) and 38 below Llama-3.2-1B, so at 10B pre-training tokens the small model does
+\emph{not} reach 1B behaviour --- the earlier tie was an artefact of a lenient checker, not a
+property of the model. (iii) The gap to Qwen2.5-1.5B (388) is driven almost entirely by knowledge
+(72/87 vs.\ 40/87) and tool use (62/125 vs.\ 43/125), both pre-training-token-bound; on emotional
+response we are level (10/18 each) and on code the two are within one item (10/25 vs.\ 9/25).
+(iv) A commercial-API anchor at 532 is not a fair target for a 1.5B model trained on 36B tokens; it
+is there to calibrate how much of the ruler's headroom a small model leaves unused.
 
 We also note an incomparability that belongs in the table's caption rather than in a
 footnote: API models are subject to provider content filtering and lose items on the
@@ -1992,8 +2018,9 @@ ms12  (30k subset)       & 30k  & proportional     & 104 & --- & --- & --- & 19 
 ms13b (15k subset)       & 15k  & proportional     &  98 & --- & --- & --- & 21 & 34 & 9  & 6 \\
 \bottomrule
 \end{tabular}}
-\caption{The intervention and its neighbourhood. Moving 10\% of the SFT rows from business to
-knowledge leaves the total unchanged at 131/610; every dimension-level delta is $\pm3$ items, i.e.\
+\caption{The intervention and its neighbourhood (judge v3, 2026-11-13; ms5 re-scored under v5.2 is
+168/610). Moving 10\% of the SFT rows from business to knowledge leaves the total unchanged at
+131/610 under that checker; every dimension-level delta is $\pm3$ items, i.e.\
 inside the noise measured in Section~\ref{sec:leak}. Both rows carry the same empathy templates, so the only difference between them is the
 80k/68k vs 60k/88k split. The rows below the mid-rule are not controls: they change the row
 count, the behaviour budget, or both. Columns: v3/tool/kn are the three 610 blocks;
@@ -2156,7 +2183,7 @@ that reads as judging whether the emotion is warranted, which is the opposite of
 distressed user needs. The final 0.5B arm (ms13b) removes 1{,}305 such rows from a 15k subset
 and keeps only answers that validate the feeling first and then propose an actionable step.
 
-The three 0.5B experiments together give the trade-off in one line: ms5 (200k rows) scores 131/610 with 4/20 traps; ms13b (15k rows, with the minimising construction removed) scores 98/610 but 6/20 traps and zero minimising constructions. \textbf{At 510M parameters the emotional behaviour and the knowledge surface compete for the same budget}; neither can be bought without the other collapsing. This is the clearest argument we have for moving post-training to 1.5B rather than tuning the small model further.
+The three 0.5B experiments together give the trade-off in one line: ms5 (200k rows) scores 131/610 under judge v3 (168/610 under v5.2) with 4/20 traps; ms13b (15k rows, with the minimising construction removed) scores 98/610 but 6/20 traps and zero minimising constructions. \textbf{At 510M parameters the emotional behaviour and the knowledge surface compete for the same budget}; neither can be bought without the other collapsing. This is the clearest argument we have for moving post-training to 1.5B rather than tuning the small model further.
 
 \section{Status and artefacts}
 \label{sec:status}
@@ -2177,12 +2204,14 @@ $d_{ff}{=}5120$, QK-norm, tied embeddings, 4{,}096-token context, \textbf{1{,}51
 parameters. Budget: \textbf{36.0B tokens} $=$ 183{,}105 steps of 196{,}608 tokens
 (\texttt{micro 3} $\times$ \texttt{seq 4096} $\times$ \texttt{accum 8} on two A800s); the earlier
 31B plan was extended after the audit summarised in Section~\ref{sec:audit}. At the time of
-writing the run is \textbf{44\%} through this budget (15.82B tokens seen, 21{,}183 token/s
-sustained, validation loss 3.13; Figure~\ref{fig:val}). A snapshot is reserved at 93\% so that a
+writing the run is \textbf{60.0\%} through this budget (21.59B tokens seen, step 109{,}820 of
+183{,}105, 21{,}448 token/s sustained; Figure~\ref{fig:val}). A snapshot is reserved at 93\% so that a
 further \textbf{+10B to 20B} continuation (46B--56B total) can start from a known state.
 
 \paragraph{Post-training builds.} Four 500M SFT builds and eleven 500M arms are frozen; the final
-arm \texttt{ms5} (200k rows, 131/610) is the number quoted throughout. Later arms test
+arm \texttt{ms5} (200k rows) scores \textbf{168/610} under the current judge (v5.2) and
+131/610 under the original one (v3, 2026-11-13); the board quotes 168 and the older number is kept
+only where it labels a v3-era table. Later arms test
 data-composition hypotheses; only the execution-judged code results
 (Section~\ref{sec:code-format}) and the emotional-response probe
 (Section~\ref{sec:common-sense}) are used as evidence here.
