@@ -1458,7 +1458,11 @@ def _gen_events(model, bundle, prompt: str, n: int = 64, no_repeat: int = 3,
 
 #: 聊天页最多往回带多少条消息（一问一答算 2 条）。真正的闸是下面的 token 预算，
 #: 这个只是**前端别把整屏都发上来**的上限。
-CHAT_MAX_MSGS = 16
+#: ⚠️ 2026-11-18：16 → 4。1.5B 的对齐很弱，**一次坏回答会被后面几轮历史反复强化**：
+#: 实测连续问四个不相干的问题，它把同一句「我不能帮你解决这些问题…请联系客户并准备付款」
+#: 复制了四遍（历史里那句成了最强的条件）。收短到 4 条消息（2 轮）能显著缓解；
+#: 再往下压会丢必要的指代。要彻底断开用页面上的 🗑 开新会话。
+CHAT_MAX_MSGS = 4
 
 
 def build_chat_prompt(bundle, history, user_text: str, tpl: str = "qa",
@@ -1680,7 +1684,7 @@ hr{{border:none;border-top:1px solid rgba(120,90,190,.3);margin:22px 0}}
 
 
 PAGE = r"""<!doctype html><html lang="zh"><head><meta charset="utf-8">
-<title>跟陈深说话</title>
+<title>自研模型对话页面</title>
 <style>
 :root{color-scheme:dark;--gold-grad:linear-gradient(120deg,#e9d8a0,#f6e7b2 45%,#cdb06a);--glass:rgba(26,20,42,.42);--glass-3:rgba(40,31,60,.5);--line:rgba(166,130,255,.16);--ink-2:#efe8fb;--ink-3:#b8abcf;--btn-bg:rgba(120,90,200,.16);--btn-bg-h:rgba(120,90,200,.28);--mint:#58d6a0;--purple:#b28aff}
 *{box-sizing:border-box}
@@ -1752,7 +1756,7 @@ button:disabled{opacity:.5;cursor:default}
   border:1px solid rgba(166,130,255,.30);background:rgba(166,130,255,.10);color:#d9cff4}
 .chip:hover{background:rgba(166,130,255,.24);border-color:rgba(166,130,255,.55);color:#fff}
 </style></head><body><div class="wrap">
-<h1>跟陈深说话</h1>
+<h1>自研模型对话页面</h1>
 <div class="sub">250M / 336M / 500M 三代臂 · char 与 BPE 混着 · 从零训的中文模型 · 本机 CPU · 权重在仓库外</div>
 <div class="sub" style="margin:-10px 0 14px">
   🏆 <a href="/board" style="color:#7ee2b0;text-decoration:none;border-bottom:1px dotted #7ee2b0">
@@ -3559,17 +3563,18 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.startswith("/bench/items"):
             self._bench_items()
             return
-        #: 2026-11-18 用户要求：`/` 直接是「自研模型对话页面」（演示用），
-        #: 原来的单轮对照页挪到 `/single`。
-        if self.path in ("/", "/index.html"):
-            self._send_chat_page()
-            return
+        #: 2026-11-18（第二次改）：用户不要流式页当入口 —— `/` 回到**单轮页**
+        #: （就是「之前的那个」），流式对话页仍保留在 `/chat`。
         if self.path in ("/single", "/single/"):
             self._send_single_page()
             return
-        if self.path not in ("/", "/index.html"):
-            self._send(404, b"not found", "text/plain; charset=utf-8")
+        #: `/` 和 `/index.html` = 单轮页（原来的入口）；其它未匹配路径才 404。
+        #: ⚠️ 2026-11-18：抽方法时这里漏了 send，导致 `/` 一直挂着不回包（表现为超时）。
+        if self.path in ("/", "/index.html"):
+            self._send_single_page()
             return
+        self._send(404, b"not found", "text/plain; charset=utf-8")
+        return
     def _send_single_page(self) -> None:
         """`/single`：原来的单轮对照页（根路径已改成对话页）。"""
         # ⚠️ 臂按钮**在服务端从 MODELS 生成**，不硬编码、也不用 JS 动态建。
@@ -3817,6 +3822,12 @@ class Handler(BaseHTTPRequestHandler):
         except (TypeError, ValueError):
             top_k = 40
         history = req.get("history") if isinstance(req.get("history"), list) else []
+        #: ⚠️ 2026-11-18：弱对齐臂（1.5B sft_* / 500M ms*）**只保留用户轮**做上下文，
+        #: 丢掉模型自己说过的话。原因：实测它会把上一轮那句「我不能提供任何帮助…」
+        #: 当成最强条件，接着对四个不相干的问题**原样复制**（历史里的自答就是吸引子）。
+        #: 只留用户轮既能记住"刚聊到哪"，又不给它可抄的模板。
+        if (str(key).startswith("sft_") or str(key).startswith("ms")) and history:
+            history = [m for m in history if str(m.get("role")) == "user"]
 
         self.send_response(200)
         self.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
@@ -3928,7 +3939,18 @@ class Handler(BaseHTTPRequestHandler):
                                        ensure_ascii=False).encode("utf-8"),
                        "application/json; charset=utf-8")
             return
-        prompt = _augment_prompt(str(req.get("prompt") or ""))[:4000]
+        #: ⚠️ 2026-11-18：`/ask` 原来**不套模板**，于是 qa 臂拿到的是裸问句 ——
+        #: 实测「中国的首都是哪里？」被答成「美国纽约州纽约市」；手工套上
+        #: `问：…\n答：` 立刻答对「北京」。这里按该臂登记的模板补上，
+        #: 并对 qa 模板不再追加身份 few-shot（会二次包裹，见 `_augment_prompt`）。
+        _tpl = str(req.get("tpl") or "").strip()
+        if _tpl not in ("qa", "cont", "raw", "native"):
+            _k0 = str(req.get("model") or ARM_DEFAULT)
+            _tpl = (MODELS[_k0][2] if _k0 in MODELS and len(MODELS[_k0]) > 2 else "qa")
+        _raw = str(req.get("prompt") or "")
+        prompt = _augment_prompt(_raw, allow_fewshot=(_tpl != "qa"))[:4000]
+        if _tpl == "qa" and not prompt.lstrip().startswith("问："):
+            prompt = "问：" + prompt + "\n答："
         # ⚠️ 兜底原来是写死的 `"eos"`，而页面默认是 `ARM_DEFAULT`（r22L）。
         #    于是一个**不带 model 的程序化调用**会静默落到 `eos` 那个臂上 ——
         #    它没训过「说完了就停」，答案看着还挺像人话，所以不报错、不改状态，
