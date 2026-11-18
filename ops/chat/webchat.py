@@ -856,8 +856,15 @@ MODELS = {
     #: 训练配方：194,185 行 / 1 epoch / batch 8 / seq 1024 / lr 5e-6。
     #: 610 = 141（23.1%）· 代码真执行 6/10 · 多步工具编排 0/30。
     #: ⚠️ 1.5B 在本机只能同时挂 1 份（`WEBCHAT_KEEP=1`）：15.9 GB 内存，6 GB 权重。
-    "sft_v1_1p5b": ("1.5B SFT v1｜50% 基座 + 194k 行｜**610 = 141**（23.1%）｜"
-                    "代码执行 6/10 · 多步工具 0/30",
+    #: ── 2026-11-18：v1/v3/v4 三份本机都有，分数按判据 v5.6 离线重判后的值 ──────
+    #: 目录都是 E:\checkpoints\1p5b\（每份 5.64 GB）；本机内存 15.9 GB，
+    #: 1.5B 一次只挂 1 份（`WEBCHAT_KEEP=1` 由启动脚本设置时更稳）。
+    "sft_v4_1p5b": ("1.5B SFT v4｜56.7% 基座 + 同一份 190k｜**610 = 209**（34.3%，榜上第 7）｜"
+                    "与 Llama-3.2-1B（206）打平 · 判据 v5.6",
+                    pathlib.Path(r"E:\checkpoints\1p5b\sft_v4.pt"), "qa"),
+    "sft_v3_1p5b": ("1.5B SFT v3｜50% 基座 + 190k｜**610 = 200**（32.8%）｜判据 v5.6",
+                    pathlib.Path(r"E:\checkpoints\1p5b\sft_v3.pt"), "qa"),
+    "sft_v1_1p5b": ("1.5B SFT v1｜50% 基座 + 194k｜**610 = 187**（30.7%，v5.6 重判；旧值 141 是 v5 判据）",
                     pathlib.Path(r"E:\checkpoints\1p5b\sft_v1.pt"), "qa"),
 
 }
@@ -918,7 +925,7 @@ for _arm, _p in _PATH_FIX.items():
 
 #: 页面默认选中哪一臂。**写死名字**，不由 MODELS 的插入顺序决定 ——
 #: 否则往 MODELS 里插一个新臂就会悄悄改掉默认值。
-ARM_DEFAULT = os.environ.get("WEBCHAT_DEFAULT") or "r22L"
+ARM_DEFAULT = os.environ.get("WEBCHAT_DEFAULT") or "sft_v4_1p5b"
 
 
 def _near_keys(want: object) -> list[str]:
@@ -1064,6 +1071,18 @@ def _load(key: str):
             _sys.path.insert(0, str(REPO))
         from research.pretrain500 import GPT500          # noqa: PLC0415
         ac = dict(raw["meta"]["arch_cfg"])
+        #: ⚠️ 2026-11-18：1.5B 的 `meta.arch_cfg` 是 **compile 时代**写的（`heads` 记成 36），
+        #: 权威值在**顶层 `arch`**（n_head=16 / n_kv=4 / n_layer=28）。只读 arch_cfg 会造出
+        #: 36 头的模型，q_norm/k_norm 形状对不上，而 `strict=False` 把错位**静默吞掉** ——
+        #: 症状是「能加载、能生成、但输出是英文新闻体」，极难往权重上想（实测踩过）。
+        #: 所以：顶层 arch 覆盖 arch_cfg，并把缺失/多余键**打出来**，不再静默。
+        _top = raw.get("arch") if isinstance(raw, dict) else None
+        if isinstance(_top, dict):
+            for _k, _v in _top.items():
+                ac[_k] = _v
+            for _a, _b in (("n_head", "heads"), ("n_kv", "kv_heads"), ("n_layer", "layers")):
+                if _a in _top:
+                    ac[_b] = int(_top[_a])
         _wpe = (raw.get("model") or {}).get("wpe.weight")
         _max_pos = int(_wpe.shape[0]) if _wpe is not None else 4096
         model = GPT500(vocab=int(ac.get("vocab") or 65536), d=int(ac["d"]),
@@ -1072,7 +1091,13 @@ def _load(key: str):
                        max_seq=_max_pos,
                        modern=(raw["meta"].get("arch") != "legacy"),
                        tie=bool(ac["tie"]))
-        model.load_state_dict(raw["model"], strict=False)
+        _res = model.load_state_dict(raw["model"], strict=False)
+        if _res.missing_keys or _res.unexpected_keys:
+            print(f"⚠️ {key}: 权重键不匹配（缺失 {len(_res.missing_keys)} · 多余 "
+                  f"{len(_res.unexpected_keys)}）—— 第一条："
+                  f"{(_res.missing_keys or _res.unexpected_keys)[0]}", flush=True)
+        else:
+            print(f"[{key}] 权重键完全匹配（{len(raw['model'])} 个）", flush=True)
         model.eval()
         #: 页面里多处读 `model.config.block_size`（切片/预算），GPT500 没有这个属性 ——
         #: 不给它补一个 shim，聊天页会报 `AttributeError: 'GPT500' object has no attribute 'config'`。
@@ -1611,6 +1636,17 @@ ul{{margin:8px 0 8px 22px}} li{{margin:2px 0}}
 hr{{border:none;border-top:1px solid rgba(120,90,190,.3);margin:22px 0}}
 .bar{{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px;font-size:13.5px;opacity:.9}}
 
+
+.demo-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 2px;
+ padding:10px 14px;border-radius:14px;border:1px solid rgba(166,130,255,.22);
+ background:linear-gradient(90deg,rgba(120,90,200,.20),rgba(88,214,160,.08));}
+.demo-bar .tag{font-size:12px;font-weight:800;letter-spacing:.06em;color:#0b0710;
+ background:linear-gradient(120deg,#e9d8a0,#f6e7b2 45%,#cdb06a);padding:3px 9px;border-radius:999px}
+.demo-bar .chip{font-size:12.5px;color:var(--ink-2);background:rgba(255,255,255,.06);
+ border:1px solid rgba(255,255,255,.10);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.demo-bar .chip b{color:#f6e7b2;font-variant-numeric:tabular-nums}
+.demo-bar .spacer{flex:1}
+.demo-bar a.mini{font-size:12px;color:var(--ink-3);text-decoration:none;border-bottom:1px dashed rgba(184,171,207,.5)}
 </style></head><body><div class="wrap">
 <div class="bar">
   <a href="/">← 单轮对照页</a>
@@ -1989,7 +2025,7 @@ document.getElementById('p').addEventListener('keydown',function(e){
 CHAT_PAGE = r"""<!doctype html><html lang="zh"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0710">
-<title>跟陈深聊天</title>
+<title>自研模型对话页面</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--gold-grad:linear-gradient(120deg,#e9d8a0,#f6e7b2 45%,#cdb06a);
@@ -2099,7 +2135,7 @@ button:active{opacity:.72}
  <div class="navbar">
   <div class="logo-area">
    <div class="logo-icon">深</div>
-   <div class="logo-text">跟陈深聊天<small id="clk2">本机 CPU · 从零训的小模型 · 流式输出</small></div>
+   <div class="logo-text">自研模型对话页面<small id="clk2">自研 1.5B · 从零训练 · 610 题榜 209 分 · 流式输出</small></div>
   </div>
   <div class="nav-right">
    <span class="nav-clock" id="clk">--:--:--</span>
@@ -2107,6 +2143,17 @@ button:active{opacity:.72}
    <button class="icon-btn" id="clr" type="button" title="开新会话（清空上下文）">🗑</button>
    <a class="link" href="/" style="margin-left:4px">← 单轮对照页</a><a class="link" href="/bench" style="margin-left:4px">📏 评测台</a><a class="link" href="/board" style="margin-left:4px">🏆 排行榜</a><a class="link" href="/wall" style="margin-left:4px">🗣 对话墙</a><a class="link" href="/quotes" style="margin-left:4px">📜 金句</a>
   </div>
+ </div>
+ <div class="demo-bar">
+  <span class="tag">演示</span>
+  <span class="chip">模型 <b>1.51B</b> 参数 · 从零预训练 + SFT</span>
+  <span class="chip">610 题榜 <b>209 / 610</b></span>
+  <span class="chip">判据 <b>v5.6</b></span>
+  <span class="chip">本机 CPU <b>≈3 tok/s</b>（一句话约 10 秒）</span>
+  <span class="chip">同尺对照 Llama-3.2-1B <b>206</b></span>
+  <span class="spacer"></span>
+  <a class="mini" href="/board">看完整榜单 →</a>
+  <button class="mini" id="demohide" type="button" style="background:none;border:none;cursor:pointer">隐藏说明</button>
  </div>
  <div class="stage">
   <div class="side">
@@ -2119,8 +2166,8 @@ button:active{opacity:.72}
    <h4>解码旋钮</h4>
    <label>答多长</label>
    <select id="len">
-    <option value="64">短 · 64 token</option>
-    <option value="128" selected>中 · 128 token（聊天默认）</option>
+    <option value="64" selected>短 · 64 token（演示默认）</option>
+    <option value="128">中 · 128 token</option>
     <option value="256">长 · 256 token</option>
     <option value="384">长文 · 384 token</option>
     <option value="512">小说 · 512 token</option>
@@ -2209,7 +2256,13 @@ function armLabel(k){return (MODELS[k]||k);}
 function syncArm(){
   $('pname').textContent=curModel;
   $('psub').innerHTML=String(armLabel(curModel)).replace(/｜/g,'<br>');
-  document.title='跟陈深聊天 · '+curModel;
+  document.title='自研模型对话页面 · '+curModel;
+ (function(){var b=document.getElementById('demohide'),bar=document.querySelector('.demo-bar');
+  if(!b||!bar)return;
+  function apply(h){bar.querySelectorAll('.chip,.tag,.spacer,a.mini').forEach(function(e){e.style.display=h?'none':'';});
+    b.textContent=h?'显示说明':'隐藏说明';}
+  var hid=localStorage.getItem('demohide')==='1';apply(hid);
+  b.addEventListener('click',function(){hid=!hid;localStorage.setItem('demohide',hid?'1':'0');apply(hid);});})();
   /* ⭐ 把下拉**同步回 curModel**。不加这一段的后果：默认臂是 r22L、
      而下拉第一项是 r4c —— 页面上写着「当前臂 r22L」、下拉却显示 r4c，
      用户在 r4c 上问了一圈，然后把结论记在 r22L 名下。
@@ -3484,9 +3537,19 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.startswith("/bench/items"):
             self._bench_items()
             return
+        #: 2026-11-18 用户要求：`/` 直接是「自研模型对话页面」（演示用），
+        #: 原来的单轮对照页挪到 `/single`。
+        if self.path in ("/", "/index.html"):
+            self._send_chat_page()
+            return
+        if self.path in ("/single", "/single/"):
+            self._send_single_page()
+            return
         if self.path not in ("/", "/index.html"):
             self._send(404, b"not found", "text/plain; charset=utf-8")
             return
+    def _send_single_page(self) -> None:
+        """`/single`：原来的单轮对照页（根路径已改成对话页）。"""
         # ⚠️ 臂按钮**在服务端从 MODELS 生成**，不硬编码、也不用 JS 动态建。
         # 走过一次弯路的记录：
         #   ① 原来 HTML 里硬编码 4 个按钮（eos/a15/cont/m250）。我往 MODELS 加了

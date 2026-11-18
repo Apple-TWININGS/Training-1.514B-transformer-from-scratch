@@ -32,6 +32,8 @@ if (-not $pyw) { $pyw = 'pythonw' }
 $env:PYTHONPATH = $repo
 $env:PYTHONIOENCODING = 'utf-8'
 $env:WEBCHAT_PORT = "$Port"
+#: 1.5B 一份就 6 GB 权重，本机 15.9 GB 内存 —— 只留 1 份缓存，换臂时重载
+$env:WEBCHAT_KEEP = "1"
 $p = Start-Process -FilePath $pyw -ArgumentList '-m', 'ops.chat.webchat' `
       -WorkingDirectory $repo -WindowStyle Hidden -PassThru `
       -RedirectStandardOutput $log -RedirectStandardError $errLog
