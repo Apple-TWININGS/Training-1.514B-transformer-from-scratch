@@ -117,7 +117,11 @@ def _upstream_chat(prompt: str, model: str, history: list[dict], n: int, temp=No
                       ensure_ascii=False).encode("utf-8")
     if model not in NATIVE_ARMS:
         #: 自家 char/BPE 权重：走 /ask，保证与模型页完全一致
-        return iter([_ask_endpoint(_last_user_text(prompt), model, n)])
+        #: 注意：本函数是生成器（后面有 yield），这里必须 yield 而不是 return iterator，
+        #: 否则 "".join() 拿到的是 StopIteration 的值 → 空字符串（历史 bug：模型答了却显示兜底话术）
+        _r = _ask_endpoint(_last_user_text(prompt), model, n)
+        yield _r
+        return
     conn = http.client.HTTPConnection(host, port, timeout=900)
     conn.request("POST", "/chat/stream", body=body,
                  headers={"Content-Type": "application/json; charset=utf-8"})
@@ -1178,7 +1182,9 @@ class Handler(BaseHTTPRequestHandler):
             except Exception as ex:                              # noqa: BLE001
                 print(f"[model-first] 失败：{type(ex).__name__}: {ex}", flush=True)
                 first = ""
+            print(f"[mf] raw={len(first)} head={first[:24]!r}", flush=True)
             first = dedupe_answer(first)
+            print(f"[mf] dedup={len(first)}", flush=True)
             ok, reasons = _verify_answer(first, prompt, " ".join(cites))
             if ok:
                 globals()["ROUTE"] = "self_model"; _record_route(prompt)
@@ -1342,6 +1348,7 @@ class Handler(BaseHTTPRequestHandler):
                     parts.append(piece)
             except Exception as ex:                      # noqa: BLE001
                 print(f"[nonstream] 失败：{type(ex).__name__}: {ex}", flush=True)
+            print(f"[ns] parts={len(parts)} total={len((chr(0).join(parts)))}", flush=True)
             full = dedupe_answer("".join(parts))
             if len(full.strip()) < 2:
                 full = FALLBACK_TEXT
