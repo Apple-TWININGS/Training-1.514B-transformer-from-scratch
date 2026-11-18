@@ -1679,7 +1679,7 @@
     } else if (state.server.online && state.server.key.configured) {
       chip.classList.add("is-live");
       label = "已连接";
-      title = "模型服务已连接 · " + (state.server.key.source || "");
+      title = "模型服务已连接";
     } else if (state.server.online) {
       chip.classList.add("is-demo");
       label = "演示模式";
@@ -1707,7 +1707,7 @@
         els.demoBannerAction.textContent = "接入模型";
       }
     }
-    els.planLabel.textContent = state.server.online && state.server.key.configured ? "API 已连接 · 本地优先" : "演示模式 · 本地优先";
+    els.planLabel.textContent = state.server.online ? "模型服务已就绪 · 本地运行" : "模型服务未连接 · 本地运行";
     var dot = document.querySelector(".agent-entry-dot");
     if (dot) {
       dot.className = "agent-entry-dot " + (state.server.online && state.server.key.configured ? "is-live" : state.server.online ? "is-demo" : "is-offline");
