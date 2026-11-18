@@ -77,3 +77,17 @@
   .composer-hint { display: none; }
   .model-select, .model-picker { font-size: 13px; }
 }
+
+/* 手机上不要壁纸：白底深字，和顶栏/输入框一致，否则深底深字看不清 */
+@media (max-width: 860px) {
+  .chat-scroll {
+    background-image: none !important;
+    background: var(--bg, #ffffff) !important;
+  }
+  .md-body, .md-body p, .md-body li, .md-body strong, .md-body b,
+  .md-body h1, .md-body h2, .md-body h3, .md-body td, .md-body th {
+    color: var(--fg, #1a1a1a) !important;
+  }
+  .ai-name, .msg-meta, .msg-time, .message .meta { color: var(--fg, #1a1a1a) !important; opacity: .85; }
+  .msg-actions { color: var(--muted, #888) !important; }
+}
