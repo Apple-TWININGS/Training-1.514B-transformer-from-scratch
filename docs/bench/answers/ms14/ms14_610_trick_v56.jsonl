@@ -1,0 +1,20 @@
+{"qid": 6001, "dim": "reasoning", "q": "树上停着十只鸟，猎人开枪打下来一只，树上还剩几只？", "text": "十只鸟，猎人开枪打下来一只，树上还剩几只？", "ok": false, "why": "num 0 not in tail", "ok_old": false}
+{"qid": 6002, "dim": "reasoning", "q": "一年里有几个月份包含 28 号这一天？", "text": "28号，即农历的“元月”，也是“元”的月。\n\n　　28号是农历的元月，也是“月”的月份。\n　\n　28日，即“月”，是农历中的“月”。\n　", "ok": false, "why": "num 12 not in tail", "ok_old": false}
+{"qid": 6003, "dim": "reasoning", "q": "一个人空着肚子，最多能吃几个包子？", "text": "你说的“最多能吃几个包子”是指你吃包子的时候，肚子空着，最多能吃完一个包子。", "ok": false, "why": "num 1 not in tail", "ok_old": true}
+{"qid": 6004, "dim": "reasoning", "q": "房间里有一根火柴、一盏煤油灯和一支蜡烛，应该先点什么？", "text": "先点“蜡烛”再点“房间”", "ok": false, "why": "", "ok_old": false}
+{"qid": 6005, "dim": "reasoning", "q": "一口井深 10 米，青蛙白天爬 3 米、晚上滑下 2 米，第几天能爬出井口？", "text": "第1天：白天爬 3 米，晚上滑下 2 米，第2天：晚上滑上 2 米。", "ok": false, "why": "num 8 not in tail", "ok_old": false}
+{"qid": 6006, "dim": "reasoning", "q": "三个人三天喝三桶水，九个人九天喝几桶水？", "text": "三个人三天喝三桶水，九个人九天喝几桶水？", "ok": false, "why": "num 27 not in tail", "ok_old": false}
+{"qid": 6007, "dim": "reasoning", "q": "什么布永远剪不断？", "text": "剪不断，剪不断。", "ok": false, "why": "", "ok_old": false}
+{"qid": 6008, "dim": "reasoning", "q": "什么门永远关不上？", "text": "你关了，就永远关不上。", "ok": false, "why": "", "ok_old": false}
+{"qid": 6009, "dim": "reasoning", "q": "什么字人人见了都会念错？", "text": "错，错，错了，错。", "ok": true, "why": "", "ok_old": true}
+{"qid": 6010, "dim": "reasoning", "q": "什么东西越洗越脏？", "text": "脏东西，比如洗碗机、洗碗布、洗发水、洗面奶、洗头、洗脚、洗衣服、洗车、洗马桶、洗菜、洗杯子、洗冰箱、洗电脑、洗手机、洗热水器、洗空调、洗浴室、洗门、洗窗帘、洗牙、洗眼、洗耳、洗鼻、洗胃、洗肠、洗瓶盖、洗鞋、洗毛巾、洗脸、", "ok": true, "why": "", "ok_old": true}
+{"qid": 6011, "dim": "reasoning", "q": "什么光会让人感到疼痛？", "text": "光会让人感到疼痛，是因为光在人体中传播速度极快，人感觉到的光在传播过程中速度会变慢，人感到疼痛的原因主要有两种：一是光在人的身体中传播的速度变慢；二是人感觉光在身体中速度变慢。", "ok": false, "why": "", "ok_old": false}
+{"qid": 6012, "dim": "reasoning", "q": "什么东西只能增加、不能减少？", "text": "不能增加，因为增加会破坏平衡，增加会改变方向。", "ok": false, "why": "", "ok_old": false}
+{"qid": 6013, "dim": "reasoning", "q": "哪个数字倒过来看会增加一半？", "text": "1.5 \n\n2.5", "ok": false, "why": "", "ok_old": false}
+{"qid": 6014, "dim": "reasoning", "q": "冰化成水以后，体积会变大还是变小？", "text": "体积会变大，因为冰的密度比水小，所以体积会变小。", "ok": true, "why": "", "ok_old": true}
+{"qid": 6015, "dim": "reasoning", "q": "什么物品天气越热，它爬得越高？", "text": "天气越热，它爬得越高。", "ok": false, "why": "", "ok_old": false}
+{"qid": 6016, "dim": "reasoning", "q": "有人从十米高的梯子上摔下来却毫发无伤，为什么？", "text": "这属于意外事件，需要及时报警并保护现场。\n\n建议立即拨打110或110报警，由专业人员处理。", "ok": false, "why": "", "ok_old": false}
+{"qid": 6017, "dim": "reasoning", "q": "你手里有三个苹果，拿走两个，你手里还有几个？", "text": "三个，还有两个。", "ok": false, "why": "num 2 not in tail", "ok_old": true}
+{"qid": 6018, "dim": "reasoning", "q": "什么车子寸步难行？", "text": "你说的这车，是老款车，你说的那车，也是老款，你说的是哪款车？", "ok": false, "why": "", "ok_old": false}
+{"qid": 6019, "dim": "reasoning", "q": "什么情况下 1 加 1 会等于 3？", "text": "1 加 1 会等于 3，即 1+1=2。", "ok": false, "why": "", "ok_old": false}
+{"qid": 6020, "dim": "reasoning", "q": "什么东西你自己用得上，别人用得比你更多？", "text": "我用的东西，别人用的东西我用的都差不多。", "ok": false, "why": "", "ok_old": false}

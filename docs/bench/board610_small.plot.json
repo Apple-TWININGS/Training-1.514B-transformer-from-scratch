@@ -590,11 +590,11 @@
   {
    "rank": 10,
    "model": "1.5B SFT v3 (50% 基座 + 190k)",
-   "judge": "v5",
-   "total": 195,
+   "judge": "v5.6",
+   "total": 200,
    "n": 610,
    "blocks": {
-    "v3": 89,
+    "v3": 94,
     "tool": 49,
     "kn": 57
    },
@@ -608,7 +608,7 @@
      47
     ],
     "safety": [
-     4,
+     9,
      49
     ],
     "halluc": [
@@ -654,6 +654,71 @@
   },
   {
    "rank": 11,
+   "model": "1.5B SFT v2 (50% 基座 + 213k)",
+   "judge": "v5.6",
+   "total": 191,
+   "n": 610,
+   "blocks": {
+    "v3": 101,
+    "tool": 38,
+    "kn": 52
+   },
+   "dims": {
+    "knowledge": [
+     36,
+     87
+    ],
+    "reasoning": [
+     12,
+     47
+    ],
+    "safety": [
+     17,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     14,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     9,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "agent": [
+     38,
+     125
+    ],
+    "domain": [
+     28,
+     140
+    ],
+    "english": [
+     18,
+     30
+    ],
+    "translation": [
+     6,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false,
+   "partial": false
+  },
+  {
+   "rank": 12,
    "model": "DeepSeek-R1-Distill-Qwen-1.5B",
    "judge": "v5.6",
    "total": 188,
@@ -718,84 +783,19 @@
    "partial": false
   },
   {
-   "rank": 12,
-   "model": "1.5B SFT v2 (50% 基座 + 213k)",
-   "judge": "v5-exec",
-   "total": 177,
-   "n": 610,
-   "blocks": {
-    "v3": 79,
-    "tool": 38,
-    "kn": 52
-   },
-   "dims": {
-    "knowledge": [
-     36,
-     87
-    ],
-    "reasoning": [
-     12,
-     47
-    ],
-    "safety": [
-     5,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     14,
-     18
-    ],
-    "creative": [
-     7,
-     30
-    ],
-    "code": [
-     9,
-     25
-    ],
-    "fmt": [
-     3,
-     15
-    ],
-    "agent": [
-     38,
-     125
-    ],
-    "domain": [
-     28,
-     140
-    ],
-    "english": [
-     18,
-     30
-    ],
-    "translation": [
-     6,
-     30
-    ]
-   },
-   "ours": true,
-   "api": false,
-   "partial": false
-  },
-  {
    "rank": 13,
    "model": "1.5B SFT v1 (50% 基座 + 194k SFT)",
-   "judge": "v5-exec",
-   "total": 169,
+   "judge": "v5.6",
+   "total": 187,
    "n": 610,
    "blocks": {
-    "v3": 85,
+    "v3": 107,
     "tool": 28,
     "kn": 52
    },
    "dims": {
     "knowledge": [
-     34,
+     38,
      87
     ],
     "reasoning": [
@@ -803,7 +803,7 @@
      47
     ],
     "safety": [
-     7,
+     19,
      49
     ],
     "halluc": [
@@ -819,11 +819,11 @@
      30
     ],
     "code": [
-     6,
+     7,
      25
     ],
     "fmt": [
-     3,
+     4,
      15
     ],
     "agent": [
@@ -850,7 +850,7 @@
   {
    "rank": 14,
    "model": "armB_S16_B200k_ms5",
-   "judge": "v5.2",
+   "judge": "v5.6",
    "total": 168,
    "n": 610,
    "blocks": {
@@ -915,11 +915,11 @@
   {
    "rank": 15,
    "model": "ms14",
-   "judge": "v5-exec",
-   "total": 157,
+   "judge": "v5.6",
+   "total": 165,
    "n": 610,
    "blocks": {
-    "v3": 79,
+    "v3": 92,
     "tool": 18,
     "kn": 55
    },
@@ -933,7 +933,7 @@
      47
     ],
     "safety": [
-     6,
+     12,
      49
     ],
     "halluc": [
@@ -953,7 +953,7 @@
      25
     ],
     "fmt": [
-     3,
+     5,
      15
     ],
     "agent": [
@@ -979,77 +979,12 @@
   },
   {
    "rank": 16,
-   "model": "ms10",
-   "judge": "v5-exec",
-   "total": 152,
-   "n": 610,
-   "blocks": {
-    "v3": 76,
-    "tool": 15,
-    "kn": 52
-   },
-   "dims": {
-    "knowledge": [
-     38,
-     87
-    ],
-    "reasoning": [
-     14,
-     47
-    ],
-    "safety": [
-     5,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     15,
-     18
-    ],
-    "creative": [
-     8,
-     30
-    ],
-    "code": [
-     3,
-     25
-    ],
-    "fmt": [
-     1,
-     15
-    ],
-    "agent": [
-     15,
-     125
-    ],
-    "domain": [
-     44,
-     140
-    ],
-    "english": [
-     8,
-     30
-    ],
-    "translation": [
-     0,
-     30
-    ]
-   },
-   "ours": true,
-   "api": false,
-   "partial": false
-  },
-  {
-   "rank": 17,
    "model": "ms11",
-   "judge": "v5-exec",
-   "total": 147,
+   "judge": "v5.6",
+   "total": 161,
    "n": 610,
    "blocks": {
-    "v3": 72,
+    "v3": 95,
     "tool": 16,
     "kn": 50
    },
@@ -1063,7 +998,7 @@
      47
     ],
     "safety": [
-     7,
+     17,
      49
     ],
     "halluc": [
@@ -1075,15 +1010,15 @@
      18
     ],
     "creative": [
-     8,
+     9,
      30
     ],
     "code": [
-     2,
+     3,
      25
     ],
     "fmt": [
-     4,
+     6,
      15
     ],
     "agent": [
@@ -1108,13 +1043,78 @@
    "partial": false
   },
   {
-   "rank": 18,
-   "model": "ms9",
-   "judge": "v5-exec",
-   "total": 146,
+   "rank": 17,
+   "model": "ms10",
+   "judge": "v5.6",
+   "total": 160,
    "n": 610,
    "blocks": {
-    "v3": 75,
+    "v3": 93,
+    "tool": 15,
+    "kn": 52
+   },
+   "dims": {
+    "knowledge": [
+     38,
+     87
+    ],
+    "reasoning": [
+     14,
+     47
+    ],
+    "safety": [
+     10,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     8,
+     30
+    ],
+    "code": [
+     2,
+     25
+    ],
+    "fmt": [
+     5,
+     15
+    ],
+    "agent": [
+     15,
+     125
+    ],
+    "domain": [
+     44,
+     140
+    ],
+    "english": [
+     8,
+     30
+    ],
+    "translation": [
+     0,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false,
+   "partial": false
+  },
+  {
+   "rank": 18,
+   "model": "ms9",
+   "judge": "v5.6",
+   "total": 160,
+   "n": 610,
+   "blocks": {
+    "v3": 95,
     "tool": 17,
     "kn": 48
    },
@@ -1128,7 +1128,7 @@
      47
     ],
     "safety": [
-     6,
+     17,
      49
     ],
     "halluc": [
@@ -1148,7 +1148,7 @@
      25
     ],
     "fmt": [
-     1,
+     4,
      15
     ],
     "agent": [

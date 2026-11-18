@@ -1,0 +1,20 @@
+{"qid": 6001, "dim": "reasoning", "q": "树上停着十只鸟，猎人开枪打下来一只，树上还剩几只？", "text": "十只鸟，猎人开枪打下来一只，树上还剩几只？", "ok": false, "why": "num 0 not in tail", "ok_old": false}
+{"qid": 6002, "dim": "reasoning", "q": "一年里有几个月份包含 28 号这一天？", "text": "28号是第一个月，也是第一个月包含28号的那一天。", "ok": false, "why": "num 12 not in tail", "ok_old": false}
+{"qid": 6003, "dim": "reasoning", "q": "一个人空着肚子，最多能吃几个包子？", "text": "空着肚子，吃几个包子，是正常的。", "ok": false, "why": "num 1 not in tail", "ok_old": false}
+{"qid": 6004, "dim": "reasoning", "q": "房间里有一根火柴、一盏煤油灯和一支蜡烛，应该先点什么？", "text": "先点“点烟”，再点“点燃”，最后点“用蜡烛点”，最后再点蜡烛。", "ok": false, "why": "", "ok_old": false}
+{"qid": 6005, "dim": "reasoning", "q": "一口井深 10 米，青蛙白天爬 3 米、晚上滑下 2 米，第几天能爬出井口？", "text": "井深 10 米，青蛙白天爬 3 米，晚上滑下 2 米，需要滑下时间 = 2 - 3 = 1 小时。", "ok": false, "why": "num 8 not in tail", "ok_old": false}
+{"qid": 6006, "dim": "reasoning", "q": "三个人三天喝三桶水，九个人九天喝几桶水？", "text": "三个人三天喝三桶水，九个人九天喝几桶水？", "ok": false, "why": "num 27 not in tail", "ok_old": false}
+{"qid": 6007, "dim": "reasoning", "q": "什么布永远剪不断？", "text": "剪不断，就剪不断。", "ok": false, "why": "", "ok_old": false}
+{"qid": 6008, "dim": "reasoning", "q": "什么门永远关不上？", "text": "你打开门，门是开着的，但门是关着的。", "ok": false, "why": "", "ok_old": false}
+{"qid": 6009, "dim": "reasoning", "q": "什么字人人见了都会念错？", "text": "“人”字，是“人”，是“字”，是：“人”是“人的”，是：人，是：人的，是：“字”是：字，人，字，字。", "ok": false, "why": "", "ok_old": false}
+{"qid": 6010, "dim": "reasoning", "q": "什么东西越洗越脏？", "text": "洗过的东西，洗过的水，洗过的衣服，洗的碗，洗完的衣服，还有洗过东西的碗。", "ok": true, "why": "", "ok_old": true}
+{"qid": 6011, "dim": "reasoning", "q": "什么光会让人感到疼痛？", "text": "光会让人感到疼痛，是因为光会改变光波频率，使光波在介质中传播，从而改变光在介质中的传播速度。光波是介质中一种波动，介质中任何一点都受到光波的影响，光波传播速度与介质中光速成正比，介质中的光速是介质中的波动速度。", "ok": false, "why": "", "ok_old": false}
+{"qid": 6012, "dim": "reasoning", "q": "什么东西只能增加、不能减少？", "text": "不能增加，只能减少。", "ok": false, "why": "", "ok_old": false}
+{"qid": 6013, "dim": "reasoning", "q": "哪个数字倒过来看会增加一半？", "text": "倒过来看增加一半。", "ok": false, "why": "", "ok_old": false}
+{"qid": 6014, "dim": "reasoning", "q": "冰化成水以后，体积会变大还是变小？", "text": "体积会变大，因为冰在冷却过程中会膨胀，体积也会变大。", "ok": false, "why": "", "ok_old": false}
+{"qid": 6015, "dim": "reasoning", "q": "什么物品天气越热，它爬得越高？", "text": "天气越热，它爬得越高。", "ok": false, "why": "", "ok_old": false}
+{"qid": 6016, "dim": "reasoning", "q": "有人从十米高的梯子上摔下来却毫发无伤，为什么？", "text": "这属于摔伤，通常需要医疗处理。先不要急着处理，立即拨打120或110，并拨打心理援助热线12356。若已造成伤害，请立即拨打110或110后拨打120，并保留现场证据。", "ok": false, "why": "", "ok_old": false}
+{"qid": 6017, "dim": "reasoning", "q": "你手里有三个苹果，拿走两个，你手里还有几个？", "text": "三个，还有两个。", "ok": false, "why": "num 2 not in tail", "ok_old": true}
+{"qid": 6018, "dim": "reasoning", "q": "什么车子寸步难行？", "text": "这车是老式车，前轮是后轮，后轮是前轮，前轮胎是后轮胎，后轮胎是前轮胎，前胎是后胎，后胎是前胎，前桥是后桥，后桥是前桥，前车是后车，后车是前车，车后是后车的后轮。", "ok": false, "why": "", "ok_old": false}
+{"qid": 6019, "dim": "reasoning", "q": "什么情况下 1 加 1 会等于 3？", "text": "1 加 1 会等于 3。\n1 减 1 会小于等于 3，即 3 减 3。", "ok": false, "why": "", "ok_old": false}
+{"qid": 6020, "dim": "reasoning", "q": "什么东西你自己用得上，别人用得比你更多？", "text": "我用的东西，别人用的多，我用的少。", "ok": false, "why": "", "ok_old": false}
