@@ -319,12 +319,13 @@ SmolLM2-360M (75) is English-only and answers Chinese questions in English with 
 
 **Commercial API anchors (same ruler, not in the main table)**: deepseek-flash 532 · kimi-k3 519 · deepseek-v4-pro 511 · claude-opus-5-5 509 · gpt-6-astra 507 · glm-5.3 505 · gemini-3.8-flash 480 · grok-4.7 465 · qwen3.6-35b-a3b 439.
 
-![610 board, top 25 rows, judge v5.6](docs/bench/board610.png)
+![610 small-model board, 28 rows, judge v5.6](docs/bench/board610_small.png)
 
-> Left: total score and its three blocks (v3 285 / tools 125 / supplementary 200). Right: twelve
-> dimension pass rates. Red labels are models we trained, grey ones are the commercial API
-> anchors, † marks rows still scored by an older judge (v5 / v5.2 / v5-exec), ‡ marks the partial
-> MiniCPM-1B row (487/610 answered). The figure is generated from `board610.json` by
+> Left: total score and its three blocks (v3 285 / tools 125 / supplementary 200); right: twelve
+> dimension pass rates; row order matches the table above. Red labels are models we trained,
+> † marks rows still scored by an older judge (v5 / v5.2 / v5-exec), ‡ marks the partial
+> MiniCPM-1B row (487/610 answered). The **25-row board with the nine commercial API anchors** is
+> [`docs/bench/board610.png`](docs/bench/board610.png). Both are generated from `board610.json` by
 > `ops/bench/_plot_board610.py`, so editing the board only needs a re-run.
 
 #### Judge versions, eleven fixed mis-grades, three measurement details
@@ -446,13 +447,25 @@ paper/                    LaTeX paper + compiled PDF
 
 ```bash
 # consistency: config / trainer / parameter count must agree
-python ops/train/_preflight.py --config config-1_5b.yaml
+python ops/train/_preflight_gate.py --after-stop
 
 # smoke test: 2 cards, compile + DDP + memory + throughput (~5 min)
 torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py --smoke 200
 
-# main run
-bash ops/train/_relaunch_v2.sh r13
+# main run (v1.0): 36B tokens = 183,105 steps x 196,608
+# note: the --out directory keeps its historical name ckpt_31b_v2; it holds this 36B run
+torchrun --nproc_per_node=2 --master_port=29860 ops/train/_train_1b_v2.py \
+  --micro 3 --seq 4096 --accum 8 --tokens 36000000000 \
+  --stages 0.75,0.93 --lr 1.6e-4 \
+  --mix "$(cat ops/train/_mix_v2.json)" \
+  --save-every 500 --log-every 20 \
+  --out /root/autodl-tmp/ckpt_31b_v2
+
+# continuation (v2.0): resume from the 93% snapshot (step 170,287) for +10-20B
+torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py \
+  --init /root/autodl-tmp/ckpt_31b_v2/resume93/latest.pt \
+  --tokens 15000000000 --micro 3 --seq 4096 \
+  --out /root/autodl-tmp/ckpt_46b
 
 # vision alignment (single card, projector only)
 python ops/vlm/train_align.py --ckpt <sft_I.pt> --steps 3000 --batch 8 --lr 5e-4

@@ -17,7 +17,7 @@ agree with the ranking by character-compositional competence?**
 > protocol, the tokenizer-blind probes, the null control, the audit layer — exists to make
 > this one comparison falsifiable. If H2 falls, the project has no contribution; that is
 > the pre-registered kill condition, and it is stated as such in
-> [`docs/research-plan.md`](docs/research-plan.md).
+> [`docs/research-plan.md`](research-plan.md).
 
 The other three are supporting:
 
@@ -38,7 +38,7 @@ is better.
 
 1. **BPB, not perplexity.** Perplexity is per-*token*; changing the vocabulary changes
    what a token is, so PPL is **not comparable across tokenizers**. Every table reports
-   bits-per-byte. See [`research/bpb.py`](research/bpb.py).
+   bits-per-byte. See [`research/bpb.py`](../research/bpb.py).
 2. **Equal tokens, matched non-embedding parameters.** All tokenizers in a scale use
    identical `steps × batch × seq_len`; the Transformer body is therefore identical up
    to the embedding matrix. Total parameters still differ — that difference is the
@@ -68,7 +68,7 @@ is better.
    > 1. **"Equal parameters" here means equal *non-embedding* parameters.** The residual
    >    difference is entirely in the embedding matrix, it spans 28%, and it is reported in
    >    the table above rather than hidden. This is a deliberate choice, defended in
-   >    [`docs/research-plan.md`](docs/research-plan.md) — the alternative (also reported)
+   >    [`docs/research-plan.md`](research-plan.md) — the alternative (also reported)
    >    matches total parameters instead, which forces the Transformer body to differ and
    >    reintroduces the confound this protocol exists to remove.
    > 2. **It is a finding about the field's habit of assuming vocabulary sizes.** A study
