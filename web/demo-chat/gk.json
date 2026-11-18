@@ -1,0 +1,636 @@
+{
+  "entries": [
+    {
+      "id": "nvidia",
+      "aliases": [
+        "英伟达",
+        "NVIDIA",
+        "nvidia",
+        "黄仁勋"
+      ],
+      "a": "英伟达（NVIDIA）是一家美国芯片与计算平台公司，以 GPU 起家，现在是 AI 算力的主要供应商。它的护城河不只是芯片，还有 CUDA 软件生态、NVLink/InfiniBand 互联和整机（DGX/HGX）方案；A100/H100/H200/B200 是数据中心主力型号。创始人黄仁勋（Jensen Huang），1993 年成立。"
+    },
+    {
+      "id": "google",
+      "aliases": [
+        "GOOGLE",
+        "Google",
+        "谷歌",
+        "Alphabet"
+      ],
+      "a": "Google（谷歌）是美国科技公司，主业是搜索与广告，母公司为 Alphabet。1998 年由 Larry Page 和 Sergey Brin 在斯坦福读书期间创立。除搜索外还有 Android、Chrome、YouTube、Google Cloud，以及 DeepMind（AlphaGo、Gemini）。"
+    },
+    {
+      "id": "apple",
+      "aliases": [
+        "Apple",
+        "苹果公司",
+        "苹果"
+      ],
+      "a": "Apple（苹果）是美国消费电子公司，产品线包括 iPhone、Mac、iPad、Apple Watch 和软件服务。1976 年由 Steve Jobs、Steve Wozniak 和 Ronald Wayne 创立，以软硬件一体化和自研芯片（M 系列、A 系列）著称。"
+    },
+    {
+      "id": "microsoft",
+      "aliases": [
+        "微软",
+        "Microsoft"
+      ],
+      "a": "微软（Microsoft）是美国软件与云服务公司，产品包括 Windows、Office/Microsoft 365、Azure 云、GitHub 和 Copilot。1975 年由 Bill Gates 和 Paul Allen 创立，目前是 OpenAI 的主要投资方之一。"
+    },
+    {
+      "id": "tesla",
+      "aliases": [
+        "特斯拉",
+        "Tesla"
+      ],
+      "a": "特斯拉（Tesla）是美国电动车与能源公司，产品包括 Model 3/Y/S/X、Cybertruck、储能与光伏，CEO 是 Elon Musk。它的特点是电池管理、自动驾驶（FSD）和超级充电网络。"
+    },
+    {
+      "id": "openai",
+      "aliases": [
+        "OpenAI",
+        "openai",
+        "ChatGPT"
+      ],
+      "a": "OpenAI 是美国 AI 研究公司，开发了 GPT 系列大模型与 ChatGPT。2015 年成立，最初为非营利，后设有限盈利实体；微软是其重要投资方。产品线包括 GPT-4/4o、o 系列推理模型和 DALL·E。"
+    },
+    {
+      "id": "deepseek",
+      "aliases": [
+        "DeepSeek",
+        "深度求索"
+      ],
+      "a": "DeepSeek（深度求索）是一家中国 AI 公司，以开源大模型著称，代表模型有 DeepSeek-V 系列和推理模型 DeepSeek-R1，以较高的训练/推理性价比受到关注。"
+    },
+    {
+      "id": "anthropic",
+      "aliases": [
+        "Anthropic",
+        "Claude"
+      ],
+      "a": "Anthropic 是美国 AI 公司，代表模型是 Claude 系列，主打长上下文与安全性研究（Constitutional AI）。"
+    },
+    {
+      "id": "meta",
+      "aliases": [
+        "Meta",
+        "Facebook",
+        "脸书"
+      ],
+      "a": "Meta（原 Facebook）是美国社交与科技公司，产品有 Facebook、Instagram、WhatsApp，并开源了 Llama 系列大模型。"
+    },
+    {
+      "id": "amazon",
+      "aliases": [
+        "亚马逊",
+        "Amazon",
+        "AWS"
+      ],
+      "a": "亚马逊（Amazon）是美国电商与云计算公司，AWS 是全球最大的公有云服务商之一，创始人 Jeff Bezos。"
+    },
+    {
+      "id": "tsmc",
+      "aliases": [
+        "台积电",
+        "TSMC"
+      ],
+      "a": "台积电（TSMC）是全球最大的半导体晶圆代工厂，先进制程（3nm/5nm）主要供应商，苹果、英伟达等都是其客户。"
+    },
+    {
+      "id": "gpu",
+      "aliases": [
+        "GPU",
+        "显卡",
+        "图形处理器"
+      ],
+      "a": "GPU（图形处理器）最初为图形渲染设计，因大规模并行计算能力强，成为深度学习训练与推理的主力硬件。英伟达的 GPU + CUDA 生态是目前 AI 训练的事实标准。"
+    },
+    {
+      "id": "cuda",
+      "aliases": [
+        "CUDA"
+      ],
+      "a": "CUDA 是英伟达的并行计算平台与编程模型，让开发者用 C/C++/Python 调用 GPU 算力。深度学习框架（PyTorch/TensorFlow）底层大量依赖 CUDA 与 cuDNN。"
+    },
+    {
+      "id": "transformer",
+      "aliases": [
+        "Transformer",
+        "自注意力"
+      ],
+      "a": "Transformer 是 2017 年论文《Attention Is All You Need》提出的神经网络结构，核心是自注意力（self-attention），支持并行训练，是当前大模型的基础架构。"
+    },
+    {
+      "id": "llm",
+      "aliases": [
+        "大模型",
+        "LLM",
+        "大语言模型"
+      ],
+      "a": "大语言模型（LLM）指参数规模很大、在海量文本上预训练的 Transformer 模型，通过“预测下一个 token”学到语言与知识，再用指令数据做对齐。代表有 GPT、Claude、Llama、Qwen、DeepSeek。"
+    },
+    {
+      "id": "pretrain",
+      "aliases": [
+        "预训练",
+        "预训练是什么"
+      ],
+      "a": "预训练是在大规模无标注语料上做自监督学习（如下一个 token 预测），让模型学到语言规律与通用知识；之后再接指令训练/对齐，才有对话能力。"
+    },
+    {
+      "id": "sft",
+      "aliases": [
+        "SFT",
+        "指令训练",
+        "有监督微调"
+      ],
+      "a": "SFT（Supervised Fine-Tuning，指令训练）用“问题—答案”配对数据训练模型，让它学会按指令作答。它是预训练之后、对齐之前的关键一步。"
+    },
+    {
+      "id": "rlhf",
+      "aliases": [
+        "RLHF",
+        "人类反馈",
+        "对齐"
+      ],
+      "a": "RLHF 是用人类偏好数据训练奖励模型，再用强化学习优化语言模型，使输出更符合人类偏好（有用、无害、诚实）。常见替代方案还有 DPO。"
+    },
+    {
+      "id": "rag",
+      "aliases": [
+        "RAG",
+        "检索增强"
+      ],
+      "a": "RAG（检索增强生成）先从知识库检索相关片段，再把片段拼进提示词让模型基于材料回答，好处是可溯源、知识可更新，不必把知识塞进参数。"
+    },
+    {
+      "id": "moe",
+      "aliases": [
+        "MoE",
+        "混合专家"
+      ],
+      "a": "MoE（Mixture of Experts）把前馈层拆成多个“专家”，每个 token 只激活其中少数几个，从而在总参数很大时控制计算量，是很多大模型的稀疏化方案。"
+    },
+    {
+      "id": "quant",
+      "aliases": [
+        "量化",
+        "INT8",
+        "INT4"
+      ],
+      "a": "量化是把模型权重/激活从 FP16/BF16 降到 INT8、INT4 等低位宽，以减少显存占用、提升推理速度，代价是精度略有损失。"
+    },
+    {
+      "id": "distill",
+      "aliases": [
+        "蒸馏",
+        "知识蒸馏"
+      ],
+      "a": "知识蒸馏让小的学生模型学习大模型（教师）的输出分布，从而用更小参数量接近教师效果。"
+    },
+    {
+      "id": "dpo",
+      "aliases": [
+        "DPO"
+      ],
+      "a": "DPO（Direct Preference Optimization）直接用偏好数据优化策略模型，跳过奖励模型和强化学习，训练更简单稳定。"
+    },
+    {
+      "id": "lora",
+      "aliases": [
+        "LoRA",
+        "低秩适配"
+      ],
+      "a": "LoRA 在预训练权重旁插入低秩矩阵做微调，只训练少量参数，适合在单卡上适配领域任务；它不是从零训练，而是在已有模型上做增量。"
+    },
+    {
+      "id": "gqa",
+      "aliases": [
+        "GQA",
+        "分组查询注意力"
+      ],
+      "a": "GQA（Grouped-Query Attention）让多个查询头共享一组 KV 头，在效果接近多头注意力的同时显著减少 KV Cache 显存，是现代大模型常用配置。"
+    },
+    {
+      "id": "rope",
+      "aliases": [
+        "RoPE",
+        "旋转位置编码"
+      ],
+      "a": "RoPE 用旋转矩阵把位置信息编码进注意力，支持外推到更长上下文，是 Llama/Qwen 等模型的标配位置编码。"
+    },
+    {
+      "id": "kv_cache",
+      "aliases": [
+        "KV Cache",
+        "kv cache"
+      ],
+      "a": "KV Cache 缓存在自回归生成中已经算过的 Key/Value，避免每步重算历史，大幅降低推理延迟；它的显存随上下文长度线性增长。"
+    },
+    {
+      "id": "context",
+      "aliases": [
+        "上下文长度",
+        "上下文窗口"
+      ],
+      "a": "上下文长度指模型一次能处理的 token 数上限（如 4K、32K、128K）。超出会被截断；长度受位置编码与 KV Cache 显存限制。"
+    },
+    {
+      "id": "hallucination",
+      "aliases": [
+        "幻觉",
+        "hallucination"
+      ],
+      "a": "幻觉指模型生成看似合理但与事实不符的内容。缓解手段包括 RAG 提供依据、要求引用来源、降低温度、以及训练时加入拒答/不确定表达。"
+    },
+    {
+      "id": "hf",
+      "aliases": [
+        "HuggingFace",
+        "Hugging Face"
+      ],
+      "a": "Hugging Face 是开源 AI 社区与模型托管平台，提供 transformers/datasets 等库，绝大多数开源模型与数据集都在上面发布。"
+    },
+    {
+      "id": "pytorch",
+      "aliases": [
+        "PyTorch",
+        "pytorch"
+      ],
+      "a": "PyTorch 是主流的深度学习框架，动态图、生态完善，训练与推理都常用；底层调用 CUDA、cuDNN、NCCL。"
+    },
+    {
+      "id": "nccl",
+      "aliases": [
+        "NCCL"
+      ],
+      "a": "NCCL 是英伟达的集合通信库，为多卡/多机训练提供 All-Reduce、All-Gather 等高效通信原语。"
+    },
+    {
+      "id": "megatron",
+      "aliases": [
+        "Megatron",
+        "3D并行"
+      ],
+      "a": "Megatron 系列是大模型训练并行方案的代表，结合数据并行、张量并行、流水并行（3D 并行）来训练超大模型。"
+    },
+    {
+      "id": "benchmark",
+      "aliases": [
+        "基准测试",
+        "benchmark"
+      ],
+      "a": "基准测试（benchmark）是用固定题目集评测模型能力的方法，如 MMLU、CMMLU、GSM8K、HumanEval。要注意题目泄漏与判据口径，否则分数不可比。"
+    },
+    {
+      "id": "cmmlu",
+      "aliases": [
+        "CMMLU",
+        "C-Eval"
+      ],
+      "a": "CMMLU 与 C-Eval 都是中文多学科选择题基准，覆盖数十个学科，用于评测中文知识面；四选一准确率随机基线是 25%。"
+    },
+    {
+      "id": "alibaba",
+      "aliases": [
+        "阿里巴巴",
+        "Alibaba",
+        "阿里",
+        "淘宝",
+        "天猫"
+      ],
+      "a": "阿里巴巴集团是中国互联网与电商公司，1999 年由马云等在杭州创立，业务包括淘宝、天猫、阿里云、菜鸟、本地生活与海外电商（Lazada/Trendyol）。"
+    },
+    {
+      "id": "tencent",
+      "aliases": [
+        "腾讯",
+        "Tencent",
+        "微信",
+        "WeChat"
+      ],
+      "a": "腾讯是中国互联网公司，1998 年创立于深圳，核心产品是微信与 QQ，业务覆盖社交、游戏、广告、金融科技与企业服务（腾讯云）。"
+    },
+    {
+      "id": "bytedance",
+      "aliases": [
+        "字节跳动",
+        "ByteDance",
+        "抖音",
+        "TikTok"
+      ],
+      "a": "字节跳动（ByteDance）是中国互联网公司，2012 年由张一鸣创立，代表产品有抖音、TikTok、今日头条、飞书，并以推荐算法见长。"
+    },
+    {
+      "id": "huawei",
+      "aliases": [
+        "华为",
+        "Huawei"
+      ],
+      "a": "华为是中国通信与 ICT 设备公司，1987 年创立于深圳，业务包括运营商网络、企业业务、终端（手机/PC）与云计算，自研麒麟芯片与鸿蒙系统。"
+    },
+    {
+      "id": "baidu",
+      "aliases": [
+        "百度",
+        "Baidu"
+      ],
+      "a": "百度是中国搜索引擎与 AI 公司，2000 年创立，代表产品有百度搜索、Apollo 自动驾驶、文心大模型与百度智能云。"
+    },
+    {
+      "id": "jd",
+      "aliases": [
+        "京东",
+        "JD"
+      ],
+      "a": "京东是中国电商与供应链公司，以自营电商与自建物流体系著称，业务还包括京东健康、京东工业与京东云。"
+    },
+    {
+      "id": "pdd",
+      "aliases": [
+        "拼多多",
+        "PDD",
+        "Temu"
+      ],
+      "a": "拼多多是中国电商平台，以低价拼团模式起家，海外业务为 Temu，母公司为 PDD Holdings。"
+    },
+    {
+      "id": "meituan",
+      "aliases": [
+        "美团",
+        "Meituan"
+      ],
+      "a": "美团是中国本地生活服务平台，业务包括外卖、到店餐饮、酒店旅游、即时零售（美团买菜/闪购）与骑行。"
+    },
+    {
+      "id": "xiaomi",
+      "aliases": [
+        "小米",
+        "Xiaomi"
+      ],
+      "a": "小米是中国消费电子与 IoT 公司，2010 年创立，产品有手机、电视、智能家居与生态链产品，近年进入智能电动车（SU7）。"
+    },
+    {
+      "id": "catl",
+      "aliases": [
+        "宁德时代",
+        "CATL"
+      ],
+      "a": "宁德时代（CATL）是全球领先的动力电池与储能电池制造商，总部在福建宁德，客户覆盖主流车企。"
+    },
+    {
+      "id": "byd",
+      "aliases": [
+        "比亚迪",
+        "BYD"
+      ],
+      "a": "比亚迪是中国新能源汽车与电池公司，业务覆盖整车、刀片电池、半导体与轨道交通，是全球销量领先的新能源车企之一。"
+    },
+    {
+      "id": "dji",
+      "aliases": [
+        "大疆",
+        "DJI"
+      ],
+      "a": "大疆（DJI）是全球领先的民用无人机与影像设备公司，总部在深圳，产品包括消费级无人机、行业无人机与云台相机。"
+    },
+    {
+      "id": "nio",
+      "aliases": [
+        "蔚来",
+        "NIO"
+      ],
+      "a": "蔚来（NIO）是中国新能源汽车公司，主打高端智能电动车型与换电补能体系。"
+    },
+    {
+      "id": "li_auto",
+      "aliases": [
+        "理想汽车",
+        "理想"
+      ],
+      "a": "理想汽车是中国新能源汽车公司，以增程式电动（EREV）家庭 SUV 切入市场，近年也推出纯电车型。"
+    },
+    {
+      "id": "xpeng",
+      "aliases": [
+        "小鹏",
+        "小鹏汽车",
+        "XPeng"
+      ],
+      "a": "小鹏汽车是中国新能源汽车公司，强调智能驾驶（NGP）与电子电气架构自研。"
+    },
+    {
+      "id": "zte",
+      "aliases": [
+        "中兴",
+        "ZTE"
+      ],
+      "a": "中兴通讯是中国通信设备与解决方案供应商，业务覆盖运营商网络、政企与终端。"
+    },
+    {
+      "id": "lenovo",
+      "aliases": [
+        "联想",
+        "Lenovo"
+      ],
+      "a": "联想集团是中国/全球 PC 厂商，核心业务为个人电脑（ThinkPad/Legion）、服务器与方案服务。"
+    },
+    {
+      "id": "sensetime",
+      "aliases": [
+        "商汤",
+        "SenseTime"
+      ],
+      "a": "商汤科技是中国 AI 公司，以计算机视觉起家，提供大模型（日日新）与行业 AI 解决方案。"
+    },
+    {
+      "id": "iflytek",
+      "aliases": [
+        "科大讯飞",
+        "iFlytek"
+      ],
+      "a": "科大讯飞是中国语音与 AI 公司，以语音识别、合成与教育/医疗行业应用著称，推出星火大模型。"
+    },
+    {
+      "id": "zhipu",
+      "aliases": [
+        "智谱",
+        "智谱AI",
+        "ChatGLM"
+      ],
+      "a": "智谱 AI 是中国大模型公司，源自清华技术团队，代表模型为 GLM 系列（含开源 ChatGLM）。"
+    },
+    {
+      "id": "moonshot",
+      "aliases": [
+        "月之暗面",
+        "Moonshot",
+        "Kimi"
+      ],
+      "a": "月之暗面（Moonshot AI）是中国大模型公司，代表产品为 Kimi 智能助手，主打长上下文。"
+    },
+    {
+      "id": "minimax",
+      "aliases": [
+        "MiniMax",
+        "稀宇"
+      ],
+      "a": "MiniMax 是中国大模型公司，产品包括对话助手、视频/语音生成模型（海螺 AI）。"
+    },
+    {
+      "id": "baichuan",
+      "aliases": [
+        "百川智能",
+        "Baichuan"
+      ],
+      "a": "百川智能是中国大模型公司，由王小川创立，发布百川系列开源与闭源模型。"
+    },
+    {
+      "id": "stepfun",
+      "aliases": [
+        "阶跃星辰",
+        "StepFun"
+      ],
+      "a": "阶跃星辰是中国大模型公司，主打多模态（Step 系列）模型。"
+    },
+    {
+      "id": "01ai",
+      "aliases": [
+        "零一万物",
+        "01.AI"
+      ],
+      "a": "零一万物（01.AI）是李开复创立的大模型公司，发布 Yi 系列开源模型与行业方案。"
+    },
+    {
+      "id": "cambricon",
+      "aliases": [
+        "寒武纪",
+        "Cambricon"
+      ],
+      "a": "寒武纪是中国 AI 芯片公司，产品包括云端训练/推理加速卡与边缘智能芯片。"
+    },
+    {
+      "id": "smic",
+      "aliases": [
+        "中芯国际",
+        "SMIC"
+      ],
+      "a": "中芯国际（SMIC）是中国大陆最大的集成电路晶圆代工企业，提供成熟制程与先进制程代工服务。"
+    },
+    {
+      "id": "ymtc",
+      "aliases": [
+        "长江存储",
+        "YMTC"
+      ],
+      "a": "长江存储是中国 3D NAND 闪存制造商，推出 Xtacking 架构的自研存储芯片。"
+    },
+    {
+      "id": "foxconn",
+      "aliases": [
+        "富士康",
+        "鸿海",
+        "Foxconn"
+      ],
+      "a": "富士康（鸿海精密）是全球最大的电子代工制造商，为苹果等品牌组装产品，总部在台湾。"
+    },
+    {
+      "id": "intel",
+      "aliases": [
+        "英特尔",
+        "Intel"
+      ],
+      "a": "英特尔（Intel）是美国半导体公司，主营 CPU（酷睿/至强）、FPGA 与代工业务，是 x86 架构的主要推动者。"
+    },
+    {
+      "id": "amd",
+      "aliases": [
+        "AMD",
+        "超威"
+      ],
+      "a": "AMD 是美国半导体公司，产品包括 CPU（锐龙/EPYC）与 GPU（Radeon/Instinct），与英特尔、英伟达直接竞争。"
+    },
+    {
+      "id": "qualcomm",
+      "aliases": [
+        "高通",
+        "Qualcomm",
+        "骁龙"
+      ],
+      "a": "高通（Qualcomm）是美国无线通信与芯片公司，骁龙（Snapdragon）移动平台与 5G 专利授权是其核心业务。"
+    },
+    {
+      "id": "arm",
+      "aliases": [
+        "ARM",
+        "安谋"
+      ],
+      "a": "ARM 是英国芯片架构设计公司（现属软银），授权 CPU 指令集与 IP 核，手机与嵌入式芯片绝大多数基于 ARM 架构。"
+    },
+    {
+      "id": "samsung",
+      "aliases": [
+        "三星",
+        "Samsung"
+      ],
+      "a": "三星电子是韩国最大的电子公司，业务覆盖存储芯片、面板、手机与家电，是全球最大的存储芯片厂商之一。"
+    },
+    {
+      "id": "sony",
+      "aliases": [
+        "索尼",
+        "Sony"
+      ],
+      "a": "索尼是日本电子娱乐集团，业务包括图像传感器（CMOS）、游戏（PlayStation）、影视音乐与相机。"
+    },
+    {
+      "id": "softbank",
+      "aliases": [
+        "软银",
+        "SoftBank"
+      ],
+      "a": "软银（SoftBank）是日本投资集团，创始人孙正义，投资了阿里巴巴、ARM 等，旗下还有愿景基金。"
+    },
+    {
+      "id": "oracle",
+      "aliases": [
+        "甲骨文",
+        "Oracle"
+      ],
+      "a": "甲骨文（Oracle）是美国企业软件与云服务公司，核心产品是数据库与企业应用（ERP/HCM）。"
+    },
+    {
+      "id": "sap",
+      "aliases": [
+        "SAP"
+      ],
+      "a": "SAP 是德国企业软件公司，主打 ERP、财务、供应链与人力管理套件，是大型企业信息化的主流供应商。"
+    },
+    {
+      "id": "ibm",
+      "aliases": [
+        "IBM"
+      ],
+      "a": "IBM 是美国 IT 公司，业务涵盖企业级硬件、软件、咨询与云（红帽 OpenShift），近年聚焦混合云与 AI（watsonx）。"
+    },
+    {
+      "id": "nvidia_competitor",
+      "aliases": [
+        "燧原",
+        "壁仞",
+        "摩尔线程"
+      ],
+      "a": "燧原科技、壁仞科技、摩尔线程都是中国的 GPU/AI 芯片公司，主攻训练或推理加速卡与国产算力替代。"
+    },
+    {
+      "id": "xiamen_local",
+      "aliases": [
+        "建发",
+        "国贸",
+        "厦门钨业",
+        "紫金矿业"
+      ],
+      "a": "建发集团、厦门国贸、厦门钨业是厦门本地大型国企（供应链/贸易/钨业），紫金矿业是福建的全球化矿业公司。"
+    }
+  ]
+}
