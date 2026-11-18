@@ -1929,7 +1929,7 @@
   function welcomeTemplate(mode) {
     var isAgent = mode === "agent";
     var eyebrow = isAgent ? "AGENT WORKSPACE" : "XMXYG · OSS 自研模型";
-    var title = isAgent ? "把任务，交给 <em>Agent</em>。" : "你好，我是 <em>OSS 自研小模型</em>。";
+    var title = isAgent ? "把任务，交给 <em>Agent</em>。" : "你好，我是<em>OSS自研15亿参数模型</em>。";
     var sub = isAgent
       ? "我会先拆解目标，再调用联网搜索与文件工具推进任务。涉及写文件时，我会把 diff 摆到你面前，你确认之后才会写入。"
       : "1.5B 参数，从零预训练 + 领域微调。能聊 OSS 与象屿的基础知识：不锈钢一体化、红土镍矿与 RKEF 工艺、五大理念、风控文化与制度治企。";
