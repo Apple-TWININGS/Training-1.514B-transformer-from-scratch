@@ -34,6 +34,18 @@ REQ_REP = None           #: 请求级重复惩罚覆盖
 REQ_NR = None            #: 请求级 3-gram 硬禁覆盖
 CONTRACT_API = ""        #: --contract-api http://127.0.0.1:8770/v1（021 上的 Qwen2-7B）
 CONTRACT_HINTS = ("合同", "条款", "违约", "管辖", "甲方", "乙方", "协议", "法务", "审一下")
+EXACT_MOOD = {
+    "累": "累了就歇会儿。印尼这边天气热、节奏快，别硬撑；\n"
+          "连着几天缓不过来就别当“累”看了——跟班长或主管说一声，能调就调。\n"
+          "要不要我帮你把明天的事列个清单？",
+    "好累": "累了就歇会儿，别硬撑。\n真要是连着几天都缓不过来，那可能不是累，是缺觉或压力堆太多了，跟主管说一声不丢人。",
+    "困": "困就先眯十分钟，比硬扛效率高。\n长期困的话，看看是不是睡不够或者作息乱了。",
+    "烦": "烦的时候先别做决定。\n想说就说，我听着；不想说就先把手里最急的一件处理掉，其他的放一放。",
+    "烦死了": "烦就骂两句，不用憋着。\n骂完还想解决的话，说说卡在哪，我陪你捋。",
+    "无聊": "无聊的话，可以问我点没用的——比如“为什么天是蓝的”“印尼有哪些城市”；\n或者让我给你讲个工艺上的冷知识。",
+    "郁闷": "郁闷的时候不用硬装没事。\n要不先说说今天最让你堵的那件事？我听着。",
+}
+
 EMOJI_ONLY_TEXT = ("ヽ(•‿•)ノ 收到你的颜文字了～\n\n"
                    "如果刚才是想跟我打招呼，那我也打个招呼：我在。有事说事，没事也可以聊两句。\n"
                    "（顺便一提：太复杂的颜文字我可能会认成乱码，直接打字我理解得更准。）")
@@ -969,6 +981,28 @@ class Handler(BaseHTTPRequestHandler):
         #: 资料库只在兜底/词条都没命中时才查（cites 此时还没算，制度层优先）
         attach_text = "" if (mock_hit or wiki_text or lc_text) else (
             ATTACH_TEXT if any(k in core_q.lower() for k in ATTACH_HINT) else "")
+        #: ⓪ 极短情绪词（累/困/烦/无聊）：给一句人话
+        _mood = EXACT_MOOD.get(core_q.strip())
+        if _mood:
+            if not stream:
+                self._json(200, {"id": "chatcmpl-mood", "object": "chat.completion", "model": model,
+                                 "choices": [{"index": 0, "finish_reason": "stop",
+                                              "message": {"role": "assistant", "content": _mood}}]})
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.close_connection = True
+            _send_paced(self, model, _mood)
+            done = {"id": "chatcmpl-mood", "object": "chat.completion.chunk", "model": model,
+                    "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+            self.wfile.write(("data: " + json.dumps(done, ensure_ascii=False) + "\n\n").encode("utf-8"))
+            self.wfile.write(b"data: [DONE]\n\n")
+            self.wfile.flush()
+            return
+
         #: ⓪ 纯颜文字/表情：给一句人话，别让模型硬编
         if _emoji_only(core_q):
             _t = EMOJI_ONLY_TEXT
