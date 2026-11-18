@@ -1003,9 +1003,26 @@ FEWSHOT_IDENTITY = (
 )
 
 
-def _augment_prompt(prompt: str) -> str:
-    """身份类问题补两条 few-shot；其余原样返回。"""
-    if any(h in prompt for h in IDENTITY_HINTS):
+#: qa 模板专用人设：**本身就是合法的「问：…\n答：…」序列，且以「问：」结尾**，
+#: 这样拼上用户问题后正好是 `…答：…\n问：<用户问题>\n答：`，不会像 FEWSHOT_IDENTITY
+#: 那样被模板再包一层（2026-11-18 修）。
+PERSONA_QA = (
+    "问：你是谁\n"
+    "答：我叫陈深。白天是一个从零训练的中文小模型，晚上七点变成人形。\n"
+    "问：你身边都有谁\n"
+    "答：夜神月是我室友，老姚是我第一监护人，陈晨是我妻子，陈念是我孩子。\n"
+    "问："
+)
+
+def _augment_prompt(prompt: str, allow_fewshot: bool = True) -> str:
+    """身份类问题补两条 few-shot；其余原样返回。
+
+    ⚠️ 2026-11-18：`FEWSHOT_IDENTITY` 里**自带 `问：…\n答：…`**，而 qa 模板会给整段
+    再加一层 `问：` / `答：`，拼出来是「问：问：你是谁？…」这种畸形提示词 ——
+    实测 1.5B 会答成「我是一只爬虫」之类。所以**qa 模板下不补 few-shot**
+    （1.5B 的 SFT 数据里已经有人格样本；few-shot 是给 250M 老臂的拐杖）。
+    """
+    if allow_fewshot and any(h in prompt for h in IDENTITY_HINTS):
         return FEWSHOT_IDENTITY + prompt
     return prompt
 
@@ -1482,7 +1499,9 @@ def build_chat_prompt(bundle, history, user_text: str, tpl: str = "qa",
         #: qa —— 本地 char/BPE 臂的原生格式（语料里就是 `问：…\n答：…`）
         head = "".join(("问：" if m["role"] == "user" else "答：") + m["content"] + "\n"
                        for m in ms[:-1])
-        return head + "问：" + ms[-1]["content"] + "\n答："
+        last = ms[-1]["content"]
+        #: 内容若已经是合法的 qa 片段（人设 / few-shot 自带「问：」），不再补前缀
+        return head + ("" if last.lstrip().startswith("问：") else "问：") + last + "\n答："
 
     dropped = 0
     while True:
@@ -3393,6 +3412,7 @@ class Handler(BaseHTTPRequestHandler):
         tpl_fixed = False
         if tpl == "native" and len(MODELS[key]) <= 2:
             tpl, tpl_fixed = "qa", True
+        prompt = _augment_prompt(user_text, allow_fewshot=(tpl != "qa"))[:4000]
         #: 上限按题给（`max_tok`），与 `_bench_run.py` 同一条规则 —— 否则分数不可比。
         try:
             nt = int(req.get("n") or 0) or int(item.get("max_tok") or 64)
@@ -3705,7 +3725,6 @@ class Handler(BaseHTTPRequestHandler):
             return
         user_text = str(req.get("prompt") or "").strip()
         crisis = screen_crisis(user_text)
-        prompt = _augment_prompt(user_text)[:4000]
         #: 新栈（N336 / M500L）没有 KV cache，CPU 上生成 128 token 要几分钟 ⇒ 压到 48。
         _slow_cap = 48
         #: ⚠️ 不认识的 `model` 一律 **400 报错**，不静默回落（理由见 `_resolve_model`）。
@@ -3742,8 +3761,15 @@ class Handler(BaseHTTPRequestHandler):
             "答：夜神月是我室友，黑框眼镜、恐龙睡衣，第一个把我当「有点笨的新手玩家」；"
             "老姚是我第一监护人，清华姚班；陈晨后来成了我妻子，陈念是我孩子。\n"
         )
-        if not req.get("no_persona"):
-            prompt = PERSONA + prompt
+        #: ⚠️ 2026-11-18：`prompt` 在 tpl 定下来之后才拼（qa 模板下不补 few-shot，
+        #: 否则会被再套一层「问：」变成畸形提示词）。PERSONA 自带 Q/A 对，
+        #: 同样只在**非 qa** 模板下拼接，理由一致。
+        if req.get("no_persona"):
+            prompt = user_text[:4000]
+        elif tpl == "qa":
+            prompt = (PERSONA_QA + user_text)[:4000]   # 合法 QA 序列，不以字符串前缀注入
+        else:
+            prompt = (PERSONA + user_text)[:4000]
 
         #: ⚠️ 2026-10-30 修正：这条原来写「新栈（N336 / M500L）没有 KV cache，128 token 要几分钟 ⇒ 压到 48」。
         #: 但现在 N336 / M500L 都走 `wrap_cached`（KV cache 生效），用户截图实测
