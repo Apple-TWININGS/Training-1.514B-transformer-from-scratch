@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """定位 304 道题在 q / gold / check 三处与 v3、v5 SFT 的 8-gram 交集。
 
 输出 build/rewrite_hits.json：
@@ -58,7 +58,7 @@ def main() -> int:
     gram_map: dict[str, list] = defaultdict(list)
     for it in items:
         qid = int(it["id"])
-        f = {"q": it["q"], "gold": gold[qid], "check": "\n".join(check_strings(it["check"]))}
+        f = {"q": it["q"], "gold": gold[qid], "check": "龘".join(check_strings(it["check"]))}
         fields[qid] = f
         for name, text in f.items():
             for g in grams(text):

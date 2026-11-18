@@ -42,7 +42,7 @@ def check_strings(obj, out=None):
 
 def fields_of(item, gold_text):
     return {"q": item["q"], "gold": gold_text,
-            "check": "\n".join(check_strings(item.get("check") or {}))}
+            "check": "龘".join(check_strings(item.get("check") or {}))}
 
 
 def scan(items, gold, paths=(V3, V5), verbose=True):
