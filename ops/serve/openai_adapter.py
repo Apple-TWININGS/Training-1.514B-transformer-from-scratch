@@ -292,7 +292,9 @@ class Handler(BaseHTTPRequestHandler):
         n = max(8, min(MAX_TOKENS, n))
         stream = bool(req.get("stream"))
         prompt, hist = _messages_to_prompt(req.get("messages") or [])
-        wiki_text = _wiki_hit(_last_user_text(prompt)) if WIKI_ENTRIES else None
+        #: 兜底关键词更具体，优先于词条（否则"OSS公司上下班时间"会被 OSS 词条抢答）
+        mock_hit = _mock_hit(prompt) if MOCK_ANSWERS else None
+        wiki_text = None if mock_hit else (_wiki_hit(_last_user_text(prompt)) if WIKI_ENTRIES else None)
 
         cites: list[str] = []
         extractive_text = ""
@@ -378,7 +380,7 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         if MOCK_ANSWERS:
-            hit = _mock_hit(prompt)
+            hit = mock_hit
             if hit:
                 if not stream:
                     self._json(200, {"id": "chatcmpl-demo", "object": "chat.completion", "model": model,
