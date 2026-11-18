@@ -32,6 +32,7 @@ SINGLE_TURN = True     #: 只用最后一条用户消息，不带上文（演示
 BUFFER = False         #: 默认真流式；--buffer 才攒完再发
 WIKI_ENTRIES: list[dict] = []   #: --wiki 打开：词条库（介绍一下 X → 结构化词条）
 WIKI_HINTS = ("介绍一下", "介绍下", "什么是", "是什么", "是啥", "讲一讲", "说说")
+GK_ENTRIES: list[dict] = []     #: --gk 打开：通用常识小词条（英伟达/Google/GPU/大模型…）
 MOCK_ANSWERS: list[dict] = []   #: 演示兜底（--mock 打开）：命中关键词直接回标准答案
 RAG_INDEX = ""                  #: --rag 打开：制度库检索，把命中的条款拼进提示词
 RAG_TOP = 3
@@ -113,6 +114,19 @@ def _pretty_doc(doc: str) -> str:
     d = re.sub(r"^[\d\.\s、]+", "", d)
     d = d.replace("关于印发执行", "").replace("的通知", "")
     return d.strip("《》 ")[:40] or "OSS制度"
+
+
+def _gk_hit(prompt: str) -> str | None:
+    """通用常识词条：命中实体名就直接给准确说明（比让模型硬编强）。"""
+    if not GK_ENTRIES:
+        return None
+    low = prompt.lower()
+    best, best_len = None, 0
+    for e in GK_ENTRIES:
+        for a in e.get("aliases") or []:
+            if a and a.lower() in low and len(a) > best_len:
+                best, best_len = e, len(a)
+    return best.get("a") if best else None
 
 
 def _lc_answer(prompt: str) -> str:
@@ -445,7 +459,8 @@ class Handler(BaseHTTPRequestHandler):
             lc_text = _lc_answer(re.sub(r"(怎么写|怎么实现|怎么用|怎么写代码|请|吗|呢|？|\?)", "", core_q).strip())
         else:
             lc_text = ""
-        kb_text = "" if (mock_hit or wiki_text or lc_text) else _kb_answer(core_q)
+        gk_text = "" if (mock_hit or wiki_text or lc_text) else (_gk_hit(core_q) or "")
+        kb_text = "" if (mock_hit or wiki_text or lc_text or gk_text) else _kb_answer(core_q)
 
         if lc_text:
             if not stream:
@@ -531,6 +546,26 @@ class Handler(BaseHTTPRequestHandler):
                 return
         if SINGLE_TURN:
             hist = []      #: 单句问答：上下文一律丢掉
+
+        if gk_text:
+            if not stream:
+                self._json(200, {"id": "chatcmpl-gk", "object": "chat.completion", "model": model,
+                                 "choices": [{"index": 0, "finish_reason": "stop",
+                                              "message": {"role": "assistant", "content": gk_text}}]})
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.close_connection = True
+            _send_paced(self, model, gk_text)
+            done = {"id": "chatcmpl-gk", "object": "chat.completion.chunk", "model": model,
+                    "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+            self.wfile.write(("data: " + json.dumps(done, ensure_ascii=False) + "\n\n").encode("utf-8"))
+            self.wfile.write(b"data: [DONE]\n\n")
+            self.wfile.flush()
+            return
 
         #: 定义型问题 + 知识库都没命中 → 明说不会，不让模型编
         if (not (mock_hit or wiki_text or lc_text or cites or kb_text)
@@ -655,7 +690,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main() -> int:
-    global UPSTREAM, MODELS, DEFAULT_MODEL, MAX_TOKENS, SINGLE_TURN, BUFFER, MOCK_ANSWERS, RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE, WIKI_ENTRIES, KB_INDEX, LC_INDEX
+    global UPSTREAM, MODELS, DEFAULT_MODEL, MAX_TOKENS, SINGLE_TURN, BUFFER, MOCK_ANSWERS, RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE, WIKI_ENTRIES, KB_INDEX, LC_INDEX, GK_ENTRIES
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8768)
     ap.add_argument("--upstream", default=UPSTREAM)
@@ -671,6 +706,7 @@ def main() -> int:
     ap.add_argument("--wiki", default="", help="词条库 JSON（web/demo-chat/wiki.json）；给了就支持\"介绍一下X\"")
     ap.add_argument("--kb", default="", help="个人资料库索引（ops/rag/kb_index.json.gz）")
     ap.add_argument("--lc", default="", help="LeetCode 题解索引（ops/rag/lc_index.json.gz）")
+    ap.add_argument("--gk", default="", help="通用常识词条（web/demo-chat/gk.json）")
     ap.add_argument("--rag-top", type=int, default=3)
     ap.add_argument("--rag-extractive", action="store_true",
                     help="引用式：命中条款直接回原文（推荐给 1.5B，改写容易改错）")
@@ -681,6 +717,9 @@ def main() -> int:
     DEFAULT_MODEL = a.model
     MAX_TOKENS = a.max_tokens
     RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE = a.rag, a.rag_top, a.rag_extractive
+    if a.gk:
+        GK_ENTRIES = json.loads(pathlib.Path(a.gk).read_text(encoding="utf-8")).get("entries", [])
+        print(f"通用常识词条：{len(GK_ENTRIES)} 条", flush=True)
     if a.lc:
         LC_INDEX = a.lc
         print(f"LeetCode 题解索引已加载：{a.lc}", flush=True)
