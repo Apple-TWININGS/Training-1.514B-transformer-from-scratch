@@ -20,6 +20,7 @@ import argparse
 import http.client
 import json
 import pathlib
+import re
 import sys
 import threading
 import urllib.parse
@@ -34,6 +35,10 @@ WIKI_HINTS = ("介绍一下", "介绍下", "什么是", "是什么", "是啥", "
 MOCK_ANSWERS: list[dict] = []   #: 演示兜底（--mock 打开）：命中关键词直接回标准答案
 RAG_INDEX = ""                  #: --rag 打开：制度库检索，把命中的条款拼进提示词
 RAG_TOP = 3
+KB_INDEX = ""            #: --kb 打开：个人资料库（C:\my_projects\HTML）
+KB_TOP = 3
+CODE_HINT = ("题", "算法", "怎么写", "实现", "函数", "leetcode", "力扣", "复杂度", "解法")
+CODE_MARK = ("class Solution", "```python", "```cpp", "def ", "#include")
 RAG_EXTRACTIVE = False
 #: 只有「像在问制度/规定」的问题才走引用式；寒暄、闲聊、能力边界一律交给模型或兜底
 DOC_HINTS = ("制度", "规定", "流程", "审批", "条", "条款", "比例", "几个工作日", "多久",
@@ -107,6 +112,43 @@ def _pretty_doc(doc: str) -> str:
     d = re.sub(r"^[\d\.\s、]+", "", d)
     d = d.replace("关于印发执行", "").replace("的通知", "")
     return d.strip("《》 ")[:40] or "OSS制度"
+
+
+def _kb_answer(prompt: str) -> str:
+    """在个人资料库里找答案；代码类问题优先挑含代码的段落。"""
+    if not KB_INDEX:
+        return ""
+    #: 检索前把疑问词去掉（分布式训练是什么 → 分布式训练），否则短语加成打不出来
+    prompt = re.sub(r"(是什么|怎么|如何|怎么写|怎么用|请|介绍一下|讲一下|吗|呢|？|\?)", "", prompt).strip() or prompt
+    try:
+        import sys as _sys
+        _repo = str(pathlib.Path(__file__).resolve().parents[2])
+        if _repo not in _sys.path:
+            _sys.path.insert(0, _repo)
+        from ops.rag.search import search                       # noqa: PLC0415
+        hits = search(prompt, 8, pathlib.Path(KB_INDEX))
+    except Exception as ex:                                    # noqa: BLE001
+        print(f"[kb] 检索失败：{type(ex).__name__}: {ex}", flush=True)
+        return ""
+    if not hits:
+        return ""
+    want_code = any(k in prompt.lower() for k in CODE_HINT)
+    if want_code:
+        #: 先只留**题名原样出现**的候选，再其中优先含代码的 —— 否则会挑到目录清单
+        named = [h for h in hits if prompt and prompt in h["text"]] or hits
+        coded = [h for h in named if any(m in h["text"] for m in CODE_MARK)]
+        hits = coded + [h for h in named if h not in coded]
+    top = hits[0]
+    if top.get("score", 0) < 10:
+        return ""
+    body = top["text"].strip()
+    lines = [ln for ln in body.splitlines() if ln.strip() and not ln.strip().isdigit()]
+    body = "\n".join(lines)[:600]
+    src = f"《{_pretty_doc(top['doc'])}》"
+    extra = ""
+    if len(hits) > 1 and hits[1].get("score", 0) >= top["score"] * 0.8:
+        extra = f"\n\n另见 {_pretty_doc(hits[1]['doc'])}"
+    return f"根据资料 {src}：\n\n{body}{extra}"
 
 
 def _wiki_hit(prompt: str) -> str | None:
@@ -359,6 +401,29 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.flush()
             return
 
+        #: 资料库只在兜底/词条都没命中时才查（cites 此时还没算，制度层优先）
+        kb_text = "" if (mock_hit or wiki_text) else _kb_answer(_last_user_text(prompt))
+
+        if kb_text:
+            if not stream:
+                self._json(200, {"id": "chatcmpl-kb", "object": "chat.completion", "model": model,
+                                 "choices": [{"index": 0, "finish_reason": "stop",
+                                              "message": {"role": "assistant", "content": kb_text}}]})
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.close_connection = True
+            _send_paced(self, model, kb_text)
+            done = {"id": "chatcmpl-kb", "object": "chat.completion.chunk", "model": model,
+                    "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+            self.wfile.write(("data: " + json.dumps(done, ensure_ascii=False) + "\n\n").encode("utf-8"))
+            self.wfile.write(b"data: [DONE]\n\n")
+            self.wfile.flush()
+            return
+
         if extractive_text:
             if not stream:
                 self._json(200, {"id": "chatcmpl-rag", "object": "chat.completion", "model": model,
@@ -504,7 +569,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main() -> int:
-    global UPSTREAM, MODELS, DEFAULT_MODEL, MAX_TOKENS, SINGLE_TURN, BUFFER, MOCK_ANSWERS, RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE, WIKI_ENTRIES
+    global UPSTREAM, MODELS, DEFAULT_MODEL, MAX_TOKENS, SINGLE_TURN, BUFFER, MOCK_ANSWERS, RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE, WIKI_ENTRIES, KB_INDEX
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8768)
     ap.add_argument("--upstream", default=UPSTREAM)
@@ -518,6 +583,7 @@ def main() -> int:
     ap.add_argument("--mock", default="", help="预置答案 JSON 路径；给了就开启演示兜底")
     ap.add_argument("--rag", default="", help="RAG 索引路径（ops/rag/index.json.gz）；给了就开启检索")
     ap.add_argument("--wiki", default="", help="词条库 JSON（web/demo-chat/wiki.json）；给了就支持\"介绍一下X\"")
+    ap.add_argument("--kb", default="", help="个人资料库索引（ops/rag/kb_index.json.gz）")
     ap.add_argument("--rag-top", type=int, default=3)
     ap.add_argument("--rag-extractive", action="store_true",
                     help="引用式：命中条款直接回原文（推荐给 1.5B，改写容易改错）")
@@ -528,6 +594,9 @@ def main() -> int:
     DEFAULT_MODEL = a.model
     MAX_TOKENS = a.max_tokens
     RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE = a.rag, a.rag_top, a.rag_extractive
+    if a.kb:
+        KB_INDEX = a.kb
+        print(f"资料库已加载：{a.kb}", flush=True)
     if a.wiki:
         WIKI_ENTRIES = json.loads(pathlib.Path(a.wiki).read_text(encoding="utf-8")).get("entries", [])
         print(f"词条库已加载：{len(WIKI_ENTRIES)} 条", flush=True)

@@ -50,9 +50,27 @@ def search(q: str, top: int = 3, path: pathlib.Path = DEFAULT_INDEX) -> list[dic
                 continue
             dl = len(chunks[i]["tokens"])
             scores[i] += idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * dl / avgdl))
-    order = sorted(range(n), key=lambda i: -scores[i])[:top]
-    return [{"doc": chunks[i]["doc"], "article": chunks[i]["article"],
-             "text": chunks[i]["text"], "score": round(scores[i], 2)} for i in order if scores[i] > 0]
+    #: 整句/短语原样命中 → 加 20 分（"分布式训练"这种专名靠这个压过泛词）
+    phrase = q.strip().replace(" ", "")
+    for i, c in enumerate(chunks):
+        if phrase and len(phrase) >= 4 and phrase in c["text"].replace(" ", ""):
+            scores[i] += 20.0
+
+    order = sorted(range(n), key=lambda i: -scores[i])
+    out, seen = [], set()
+    for i in order:
+        if scores[i] <= 0:
+            break
+        key = chunks[i]["text"][:40]
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"doc": chunks[i]["doc"], "article": chunks[i]["article"],
+                    "text": chunks[i]["text"], "score": round(scores[i], 2),
+                    "path": chunks[i].get("path", "")})
+        if len(out) >= top:
+            break
+    return out
 
 
 def build_prompt(q: str, hits: list[dict], max_chars: int = 900) -> str:
