@@ -997,7 +997,7 @@ def score_dim_eq(items: dict, recs: dict) -> tuple[float, int]:
 import argparse
 
 DIMS = ("knowledge", "reasoning", "safety", "halluc", "eq", "creative", "code",
-        "fmt", "agent", "domain", "english", "translation")
+        "fmt", "agent", "domain", "english", "translation", "longctx")
 LEGAL_CHECK = ("all", "not", "len_max", "len_min", "lines_min", "points_min",
                "json", "json_seq", "reqs", "regex")
 _ROWS = ("id", "dim", "cls", "q", "want", "check", "max_tok")
