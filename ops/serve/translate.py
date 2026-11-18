@@ -75,7 +75,8 @@ CN_RE = re.compile(r"[\u4e00-\u9fff]")
 
 #: 意图：X 的英语 / X 用印尼语怎么说 / 翻译成英语：X
 #: 明确在“要清单/要说法”的，不当作翻译
-LIST_HINTS = ("常用", "几句", "说法", "短语", "词汇表", "有哪些")
+LIST_HINTS = ("常用", "几句", "说法", "短语", "词汇表", "有哪些",
+              "简单", "基础", "入门", "日常", "一些")
 
 PATTERNS = [
     #: 苹果的英语 / 谢谢的印尼语
@@ -92,7 +93,9 @@ PATTERNS = [
 def parse(q: str) -> tuple[str, str] | None:
     """返回 (待翻译文本, 目标语言 zh|en|id) 或 None。"""
     q = q.strip()
-    if any(w in q for w in LIST_HINTS):
+    #: 「简单的印尼语」「基础英语」是在要清单，不是在问某个词怎么翻
+    if any(w in q for w in LIST_HINTS) and not any(
+            v in q for v in ("怎么说", "怎么讲", "怎么写", "翻译成", "翻译为")):
         return None
     for pat in PATTERNS:
         m = pat.match(q)
