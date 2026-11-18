@@ -28,6 +28,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 UPSTREAM = "http://127.0.0.1:8766"
 MAX_TOKENS = 360
+FALLBACK_MODEL = ""      #: --fallback-model q2515 打开：知识库没命中时转本地 Qwen
+FALLBACK_TOKENS = 96
 SINGLE_TURN = True     #: 只用最后一条用户消息，不带上文（演示要"单句问话"）
 BUFFER = False         #: 默认真流式；--buffer 才攒完再发
 WIKI_ENTRIES: list[dict] = []   #: --wiki 打开：词条库（介绍一下 X → 结构化词条）
@@ -61,6 +63,12 @@ MODELS: list[str] = [DEFAULT_MODEL]
 def _split(host_url: str) -> tuple[str, int]:
     u = urllib.parse.urlparse(host_url)
     return u.hostname or "127.0.0.1", u.port or 80
+
+
+#: 这些是 HF 原生 chat 格式的对照臂：必须让模型页套它自己的 chat 模板，
+#: 否则裸题面会被当成对话续写（实测 Qwen 会自己往下编当然，我很乐意帮助你…）
+NATIVE_ARMS = {"q2515", "q1518", "q1505", "q2505i", "qwen08-acc", "qwen08-toolb",
+               "qwen08-ali", "olmo1b", "hy05", "r1d15", "minicpm1b", "minicpm2b"}
 
 
 def _upstream_chat(prompt: str, model: str, history: list[dict], n: int):
@@ -169,7 +177,7 @@ def _lc_answer(prompt: str) -> str:
     if not LC_INDEX:
         return ""
     #: 去掉写代码/leetcode/实现这类噪音词，只留题名去检索（否则分数被摊薄打不到阈值）
-    clean = re.sub(r"(用\s*python|用\s*c\+\+|写代码|写个|写一个|代码|实现|解法|怎么写|怎么实现|leetcode|力扣|题目|请|帮我|给我|一下|？|\?|，|,)", " ", prompt, flags=re.I)
+    clean = re.sub(r"(用\s*python|用\s*c\+\+|写代码|写个|写一个|代码|实现|解法|怎么写|怎么实现|leetcode|力扣|题目|请|帮我|给我|一下|的|吧|啊|呢|？|\?|，|,)", " ", prompt, flags=re.I)
     clean = re.sub(r"\s+", " ", clean).strip() or prompt
     try:
         import sys as _sys
@@ -182,6 +190,19 @@ def _lc_answer(prompt: str) -> str:
         print(f"[lc] 检索失败：{type(ex).__name__}: {ex}", flush=True)
         return ""
     if not hits or hits[0].get("score", 0) < 12:
+        #: 题名兜底：把 96 个题解块的标题拿出来，看哪个标题原样出现在问题里
+        try:
+            import gzip as _gz
+            import json as _json
+            with _gz.open(LC_INDEX, "rt", encoding="utf-8") as f:
+                data = _json.load(f)
+            for c in data.get("chunks", []):
+                art = (c.get("article") or "")
+                name = re.sub(r"^#\d+\s*", "", art).strip()
+                if name and len(name) >= 2 and name in prompt:
+                    return f"### {art}\n\n{c['text'].strip()}"
+        except Exception:  # noqa: BLE001
+            pass
         return ""
     art = hits[0].get("article") or ""
     body = hits[0]["text"].strip()
@@ -638,6 +659,36 @@ class Handler(BaseHTTPRequestHandler):
         if SINGLE_TURN:
             hist = []      #: 单句问答：上下文一律丢掉
 
+        #: 前面所有层都没命中 → 交给本地 Qwen 兜底（比自研 1.5B 的通用常识稳）
+        use_fallback = bool(FALLBACK_MODEL) and not (mock_hit or wiki_text or lc_text or attach_text
+                                                     or ingest_reply or gk_text or kb_text or cites)
+        if use_fallback:
+            try:
+                fb = "".join(_upstream_chat(prompt, FALLBACK_MODEL, [], FALLBACK_TOKENS))
+            except Exception as ex:                              # noqa: BLE001
+                print(f"[fallback] 失败：{type(ex).__name__}: {ex}", flush=True)
+                fb = ""
+            if fb.strip():
+                fb = fb.strip() + "\n\n（以上由本地 Qwen2.5-1.5B 兜底回答）"
+                if not stream:
+                    self._json(200, {"id": "chatcmpl-fb", "object": "chat.completion", "model": FALLBACK_MODEL,
+                                     "choices": [{"index": 0, "finish_reason": "stop",
+                                                  "message": {"role": "assistant", "content": fb}}]})
+                    return
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+                self.send_header("Cache-Control", "no-cache")
+                self.send_header("Connection", "close")
+                self.end_headers()
+                self.close_connection = True
+                _send_paced(self, FALLBACK_MODEL, fb)
+                done = {"id": "chatcmpl-fb", "object": "chat.completion.chunk", "model": FALLBACK_MODEL,
+                        "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+                self.wfile.write(("data: " + json.dumps(done, ensure_ascii=False) + "\n\n").encode("utf-8"))
+                self.wfile.write(b"data: [DONE]\n\n")
+                self.wfile.flush()
+                return
+
         if ingest_reply:
             if not stream:
                 self._json(200, {"id": "chatcmpl-ing", "object": "chat.completion", "model": model,
@@ -800,7 +851,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main() -> int:
-    global UPSTREAM, MODELS, DEFAULT_MODEL, MAX_TOKENS, SINGLE_TURN, BUFFER, MOCK_ANSWERS, RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE, WIKI_ENTRIES, KB_INDEX, LC_INDEX, GK_ENTRIES, UPLOAD_INDEX, UPLOAD_INDEX
+    global UPSTREAM, MODELS, DEFAULT_MODEL, MAX_TOKENS, SINGLE_TURN, BUFFER, MOCK_ANSWERS, RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE, WIKI_ENTRIES, KB_INDEX, LC_INDEX, GK_ENTRIES, UPLOAD_INDEX, FALLBACK_MODEL, UPLOAD_INDEX
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8768)
     ap.add_argument("--upstream", default=UPSTREAM)
@@ -817,6 +868,7 @@ def main() -> int:
     ap.add_argument("--kb", default="", help="个人资料库索引（ops/rag/kb_index.json.gz）")
     ap.add_argument("--lc", default="", help="LeetCode 题解索引（ops/rag/lc_index.json.gz）")
     ap.add_argument("--gk", default="", help="通用常识词条（web/demo-chat/gk.json）")
+    ap.add_argument("--fallback-model", default="", help="知识库没命中时兜底的本地模型臂名（如 q2515）")
     ap.add_argument("--rag-top", type=int, default=3)
     ap.add_argument("--rag-extractive", action="store_true",
                     help="引用式：命中条款直接回原文（推荐给 1.5B，改写容易改错）")
@@ -827,6 +879,9 @@ def main() -> int:
     DEFAULT_MODEL = a.model
     MAX_TOKENS = a.max_tokens
     RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE = a.rag, a.rag_top, a.rag_extractive
+    if a.fallback_model:
+        FALLBACK_MODEL = a.fallback_model
+        print(f"兜底模型：{a.fallback_model}", flush=True)
     if a.gk:
         GK_ENTRIES = json.loads(pathlib.Path(a.gk).read_text(encoding="utf-8")).get("entries", [])
         print(f"通用常识词条：{len(GK_ENTRIES)} 条", flush=True)
