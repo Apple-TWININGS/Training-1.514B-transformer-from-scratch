@@ -914,3 +914,23 @@
 {"qid": 91048, "dim": "agent", "gold": "200。", "src": "new_state"}
 {"qid": 91049, "dim": "agent", "gold": "三件事。", "src": "new_state"}
 {"qid": 91050, "dim": "agent", "gold": "Safety ahead.", "src": "new_state"}
+{"qid": 91051, "dim": "fmt", "gold": "第一，先读序言\n第二，记下疑问\n第三，复述要点", "src": "new_fmt20"}
+{"qid": 91052, "dim": "fmt", "gold": "晨跑让精神更足\n晨跑让作息更稳", "src": "new_fmt20"}
+{"qid": 91053, "dim": "fmt", "gold": "1. 清空桌面\n2. 分类归位\n3. 擦净台面\n4. 放回常用", "src": "new_fmt20"}
+{"qid": 91054, "dim": "fmt", "gold": "读书明事理\n写字养心气", "src": "new_fmt20"}
+{"qid": 91055, "dim": "fmt", "gold": "准时到场签到\n手机调成静音\n发言先报主题", "src": "new_fmt20"}
+{"qid": 91056, "dim": "fmt", "gold": "落叶\n凉风\n稻黄\n月白", "src": "new_fmt20"}
+{"qid": 91057, "dim": "fmt", "gold": "先断电再操作\n再检查再合闸", "src": "new_fmt20"}
+{"qid": 91058, "dim": "fmt", "gold": "证件放随身包\n充电器装侧袋\n常用药带两盒", "src": "new_fmt20"}
+{"qid": 91059, "dim": "fmt", "gold": "目标是否达成\n过程哪里卡住\n下次怎么改\n谁来跟进", "src": "new_fmt20"}
+{"qid": 91060, "dim": "fmt", "gold": "抱歉让您久等\n抱歉给您添麻烦\n抱歉马上处理", "src": "new_fmt20"}
+{"qid": 91061, "dim": "fmt", "gold": "输入先校验空值\n输出统一转字符串", "src": "new_fmt20"}
+{"qid": 91062, "dim": "fmt", "gold": "安全先于速度\n安全落在细节\n安全人人有责", "src": "new_fmt20"}
+{"qid": 91063, "dim": "fmt", "gold": "本周完成三项交付\n下周重点补测试", "src": "new_fmt20"}
+{"qid": 91064, "dim": "fmt", "gold": "时间周五下午三点\n地点二楼会议室\n请带笔记本参加", "src": "new_fmt20"}
+{"qid": 91065, "dim": "fmt", "gold": "1. 洗菜切段\n2. 热锅下油\n3. 加盐翻炒\n4. 装盘上桌", "src": "new_fmt20"}
+{"qid": 91066, "dim": "fmt", "gold": "无法同时满足：这些约束互相冲突。", "src": "new_fmt20"}
+{"qid": 91067, "dim": "fmt", "gold": "无法同时满足：这些约束互相冲突。", "src": "new_fmt20"}
+{"qid": 91068, "dim": "fmt", "gold": "无法同时满足：这些约束互相冲突。", "src": "new_fmt20"}
+{"qid": 91069, "dim": "fmt", "gold": "无法同时满足：这些约束互相冲突。", "src": "new_fmt20"}
+{"qid": 91070, "dim": "fmt", "gold": "无法同时满足：这些约束互相冲突。", "src": "new_fmt20"}
