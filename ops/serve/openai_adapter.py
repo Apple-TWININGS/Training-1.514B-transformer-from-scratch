@@ -34,6 +34,20 @@ REQ_REP = None           #: 请求级重复惩罚覆盖
 REQ_NR = None            #: 请求级 3-gram 硬禁覆盖
 CONTRACT_API = ""        #: --contract-api http://127.0.0.1:8770/v1（021 上的 Qwen2-7B）
 CONTRACT_HINTS = ("合同", "条款", "违约", "管辖", "甲方", "乙方", "协议", "法务", "审一下")
+EMOJI_ONLY_TEXT = ("ヽ(•‿•)ノ 收到你的颜文字了～\n\n"
+                   "如果刚才是想跟我打招呼，那我也打个招呼：我在。有事说事，没事也可以聊两句。\n"
+                   "（顺便一提：太复杂的颜文字我可能会认成乱码，直接打字我理解得更准。）")
+
+
+def _emoji_only(q: str) -> bool:
+    """几乎没有文字（汉字/字母/数字），基本是颜文字或表情。"""
+    s = (q or "").strip()
+    if not s or len(s) < 2:
+        return False
+    text_chars = sum(1 for ch in s if ("\u4e00" <= ch <= "\u9fff") or ch.isalnum())
+    return text_chars / len(s) < 0.25
+
+
 SELF_TEXT = ("是，我是 AI——具体说是 **OSS 自研的 1.5B 参数小模型**（1.51B，从零预训练）。"
              "我的知识一部分在参数里，一部分来自本地资料库，回答可以带出处。")
 SELF_HINTS = ("你是ai", "你是 ai", "你是人工智能", "你是机器人", "你是模型", "你是程序",
@@ -955,6 +969,30 @@ class Handler(BaseHTTPRequestHandler):
         #: 资料库只在兜底/词条都没命中时才查（cites 此时还没算，制度层优先）
         attach_text = "" if (mock_hit or wiki_text or lc_text) else (
             ATTACH_TEXT if any(k in core_q.lower() for k in ATTACH_HINT) else "")
+        #: ⓪ 纯颜文字/表情：给一句人话，别让模型硬编
+        if _emoji_only(core_q):
+            _t = EMOJI_ONLY_TEXT
+            if not stream:
+                self._json(200, {"id": "chatcmpl-emoji", "object": "chat.completion", "model": model,
+                                 "choices": [{"index": 0, "finish_reason": "stop",
+                                              "message": {"role": "assistant", "content": _t}}]})
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.close_connection = True
+            _send_paced(self, model, _t)
+            self.wfile.write(("data: " + json.dumps({"id": "chatcmpl-emoji", "object": "chat.completion.chunk",
+                                                     "model": model,
+                                                     "choices": [{"index": 0, "delta": {},
+                                                                  "finish_reason": "stop"}]},
+                                                    ensure_ascii=False) + "\n\n").encode("utf-8"))
+            self.wfile.write(b"data: [DONE]\n\n")
+            self.wfile.flush()
+            return
+
         #: ⓪-直通：选的是实验臂（M500L / s16arm / ms5 / armB）→ 不做检索，直接问模型
         if str(model).startswith(EXPERIMENT_ARMS):
             try:
