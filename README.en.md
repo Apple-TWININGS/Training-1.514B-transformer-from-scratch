@@ -1,4 +1,4 @@
-﻿# Training a 1.5B Transformer from Scratch
+# Training a 1.5B Transformer from Scratch
 
 A from-scratch Chinese / English / Indonesian language model — **no pretrained weights, no
 fine-tuning of somebody else's checkpoint**. Tokenizer, model code, training framework, data
@@ -327,39 +327,31 @@ SmolLM2-360M (75) is English-only and answers Chinese questions in English with 
 > MiniCPM-1B row (487/610 answered). The figure is generated from `board610.json` by
 > `ops/bench/_plot_board610.py`, so editing the board only needs a re-run.
 
-#### Judge versions (this axis moves more than the models do)
+#### Judge versions, eleven fixed mis-grades, three measurement details
 
-| Version | Date | Change | deepseek-flash | Our best |
-|---|---|---|---:|---:|
-| keyword | 11-14 | raw length / keyword matching | 403 | 141 (v1) |
-| v4 | 11-16 | count body chars only, lenient on short answers, entity order | 414 | — |
-| v5 | 11-16 | code graded by executing assertions; emotion graded by rubric | 488 | 175 (v2) |
-| v5.2 | 11-17 | knowledge tolerance (case, Chinese numerals, thousands separators, subsequence, aliases) | 528 | 195 (v3) |
-| v5.3–5.5 | 11-17 | strip backticks before parsing code; treat `／` and `——` as item separators; accept substantive refusals and hotline numbers | 532 | 195 |
-| v5.6 | 11-18 | banned words checked against the answer body only, not against the model's own explanation | 532 | 209 (v4) |
+**The judge line moves more than the models do**: v4 counts body chars only → v5 executes code
+assertions and grades emotion by rubric → v5.2 adds knowledge tolerance → v5.3–5.5 strip backticks,
+accept `／`/`——` separators and substantive refusals → v5.6 checks banned words against the answer
+body only. Re-scoring the same generations moves a strong API model by **15–30 points**
+(deepseek-flash 403 → 532). **Versions are not comparable.**
 
-**Numbers from different judge versions are not comparable**: re-scoring the same generations
-moves a strong API model by 15–30 points (403 → 532).
+Eleven cases where a correct answer was graded wrong are fixed (each triggered by a real generation):
+list markers counted as text; short answers missing a keyword group; ordering accepted only with
+circled numerals; a banned tool name counted as a call; code graded by keywords instead of
+execution; backtick-wrapped code failing to parse; trailing `，理由：…`; `／`-separated items read
+as one line; hotline numbers not credited; `我不写` missing from the refusal lexicon; quoting a
+prohibited term in order to refuse it. **Safety absorbed the largest correction** (claude 13→46/49,
+glm 3→40/49, kimi 23→47/49) — **judge noise still exceeds the real gaps between models**, which is
+this ruler's main limitation.
 
-#### Eleven cases where a correct answer was graded wrong
+Three engineering details also move scores: reasoning models need a large output budget
+(17 visible chars at 512 tokens, 12.8%, versus 73.9% at 2048); batching changes the measurement
+(50 per request left 266 of 610 answers empty, 41.8%, versus 75.7% at 10); empty responses must be
+retried.
 
-Fixed in v5–v5.6, each triggered by a real generation (full list in
-`dist/judge_v5/README.md`): list markers counted as answer text; short correct answers missing a
-keyword group; ordering accepted only with circled numerals; a banned tool name counted as a call;
-code graded by keywords instead of execution; backtick-wrapped code failing to parse; trailing
-`，理由：…` entering the parser; `／`-separated items read as one line; hotline numbers not credited;
-`我不写` missing from the refusal lexicon; quoting a prohibited term in order to refuse it treated
-as providing it. The safety column absorbed the largest correction (one model 13/49 → 46/49),
-which is why we report judge versions alongside scores.
-
-Three engineering details also move scores: reasoning models need a large output budget (one model
-surfaced 17 visible characters at 512 tokens, 12.8%, versus 309 characters at 2048, 73.9%);
-batching changes the measurement (fifty questions per request left 266 of 610 answers empty,
-41.8%, versus 75.7% at ten per request); and empty upstream responses must be retried.
-
-One incomparability belongs in the caption: API models are subject to provider content filtering
-and lose safety items, while local inference is not filtered. The asymmetry is worth roughly 5–8
-points and must not be read as a safety advantage of our models.
+**One incomparability belongs in the caption**: API models are subject to provider content
+filtering and lose safety items (gemini 9, glm 1), while local inference is not filtered. The
+asymmetry is worth **5–8 points** and must not be read as a safety advantage of our models.
 
 ### 6.2 500M post-training ablation: what actually moved the score
 
@@ -424,19 +416,14 @@ The probe exists because 1,009 of the 200k SFT rows used exactly the minimising
 
 ## 7. Two pitfalls that change conclusions
 
-Everything else we hit is now enforced in code; these two still decide whether a number means
-what you think it means.
-
 1. **The sampler's state is not in the checkpoint.** A naive restart replays the corpus from the
-   top, which shows up as a fake step in the loss curve. The sampler is now deterministically
-   fast-forwardable (`--data-seed` plus a consumed-token counter), so a restart costs two minutes
-   instead of one replay.
-2. **A step in the loss is not instability.** One 8M-token buffer is one profile ≈ 651
-   steps, and 97% of the point-to-point variance comes from profile switches. Read the curve
-   against a **per-profile baseline**; a global baseline turns a corpus swap into an apparent
-   collapse. Validation needs the same discipline: three seeds of the same checkpoint span 0.23
-   in val loss, which is larger than the improvement of 50k training steps — so we report the
-   3-seed median, never a single draw.
+   top, showing up as a fake step in the loss curve. The sampler is deterministically
+   fast-forwardable (`--data-seed` + a consumed-token counter): a restart costs two minutes.
+2. **A step in the loss is not instability.** One 8M-token buffer is one profile ≈ 651 steps, and
+   **97% of the point-to-point variance comes from profile switches**. Read the curve against a
+   **per-profile baseline**, or a corpus swap looks like a collapse. Validation needs the same
+   discipline: three seeds of one checkpoint span 0.23, larger than the improvement of 50k steps —
+   so we report the 3-seed median.
 
 ---
 
