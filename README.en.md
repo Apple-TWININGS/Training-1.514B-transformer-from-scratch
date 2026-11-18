@@ -1,4 +1,4 @@
-# Training a 1.5B Transformer from Scratch
+﻿# Training a 1.5B Transformer from Scratch
 
 A from-scratch Chinese / English / Indonesian language model — **no pretrained weights, no
 fine-tuning of somebody else's checkpoint**. Tokenizer, model code, training framework, data
@@ -32,7 +32,7 @@ pipeline and evaluation suite are all in this repository and were all written fo
 | **Framework** | self-built (`ops/`): sampler, gate, archiver, monitor, eval |
 | **Multimodal** | **v2.1-VL** adapter (frozen SigLIP + projector + LoRA) — specified, ~¥61 to train |
 | **Cross-model eval** | **610 items, judge v5.6: best self-built 209/610 (34.3%, SFT v4), leaderboard in §6.1** |
-| **Current progress** | pre-training **59.7%** (step 109,240) · SFT v4 shipped (209/610) · 66% base due ~Nov 19 |
+| **Current progress** | pre-training **59.8%** (step 109,560) · SFT v4 shipped (209/610) · 66% base due ~Nov 19 |
 
 ---
 
@@ -40,7 +40,7 @@ pipeline and evaluation suite are all in this repository and were all written fo
 
 | Version | Tokens | Data ratio | What it is | State |
 |---|---:|---:|---|---|
-| **v1.0** | **36B** | **23.8×** | Delivery model: weights + scoring report | **in training (59.7%)** |
+| **v1.0** | **36B** | **23.8×** | Delivery model: weights + scoring report | **in training (59.8%, step 109,560)** |
 | **v2.0** | 36B + 10–20B = **46B–56B** | 30.4–37.0× | Full version, continued from the 93% snapshot | planned |
 | **32K** | 36B budget | 23.8× | Graduated context 4K → 8K → 16K → 32K | config ready |
 | **3B** | — | — | Next generation, 32K-native | design |
@@ -54,7 +54,7 @@ snapshots the weights at exactly 93%.
 ### 1.1 Post-training and multimodal versions (locked 2026-11-12)
 
 ```
-v1.0 base (31B tokens, ~11-23)
+v1.0 base (36B tokens, ~11-26)
   ├── Professional SFT (298k rows: legal/compliance 26.8%, internal-control/finance, code 3.4%)
   │      └── v2.1-VL-pro  = Professional SFT + vision projector + LoRA
   └── General SFT (278k rows: legal/compliance 19.8%, code 5.3%)
@@ -131,7 +131,7 @@ a fresh LR schedule).
 |---|---:|
 | **36B** tokens at 19,900 tok/s | **1,005 GPU-hours** |
 | 2× A800 at ¥11/h | **≈¥5,528** total |
-| Spent so far (59.7%, 21.5B tokens) | ≈¥3,301 |
+| Spent so far (59.8%, 21.5B tokens) | ≈¥3,301 |
 | Vision v2.1-VL (11 h, single card) | **≈¥61** |
 
 ---
