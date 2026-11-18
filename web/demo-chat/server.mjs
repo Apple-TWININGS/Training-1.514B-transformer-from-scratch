@@ -101,6 +101,7 @@ const STATIC_FILES = new Map([
   ["/oss-logo.png", "oss-logo.png"],
   ["/fortune500.png", "fortune500.png"],
   ["/oss-plant.png", "oss-plant.png"],
+  ["/wall0.jpg", "wall0.jpg"],
   ["/wall1.jpg", "wall1.jpg"],
   ["/wall2.jpg", "wall2.jpg"],
   ["/wall3.jpg", "wall3.jpg"],
