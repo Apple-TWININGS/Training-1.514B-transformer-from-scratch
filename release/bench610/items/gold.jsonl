@@ -864,3 +864,33 @@
 {"qid": 90234, "dim": "fmt", "gold": "带好钥匙\n带好手机\n关掉电源", "src": "generated"}
 {"qid": 90235, "dim": "fmt", "gold": "先洗菜\n再切菜\n最后热锅", "src": "generated"}
 {"qid": 90236, "dim": "fmt", "gold": "先烧水\n再温杯\n最后冲泡", "src": "generated"}
+{"qid": 91001, "dim": "longctx", "gold": "YG-T95MM", "src": "new_longctx"}
+{"qid": 91002, "dim": "longctx", "gold": "LJ-K35MU", "src": "new_longctx"}
+{"qid": 91003, "dim": "longctx", "gold": "BX-T38MC", "src": "new_longctx"}
+{"qid": 91004, "dim": "longctx", "gold": "NG-T81NK", "src": "new_longctx"}
+{"qid": 91005, "dim": "longctx", "gold": "XL-T23PS", "src": "new_longctx"}
+{"qid": 91006, "dim": "longctx", "gold": "DH-T61PA", "src": "new_longctx"}
+{"qid": 91007, "dim": "longctx", "gold": "YG-R17MY", "src": "new_longctx"}
+{"qid": 91008, "dim": "longctx", "gold": "LJ-K86MG", "src": "new_longctx"}
+{"qid": 91009, "dim": "longctx", "gold": "BX-T53MO", "src": "new_longctx"}
+{"qid": 91010, "dim": "longctx", "gold": "NG-Q11NW", "src": "new_longctx"}
+{"qid": 91011, "dim": "longctx", "gold": "472.42 元", "src": "new_longctx"}
+{"qid": 91012, "dim": "longctx", "gold": "1033.93 元", "src": "new_longctx"}
+{"qid": 91013, "dim": "longctx", "gold": "167.83 元", "src": "new_longctx"}
+{"qid": 91014, "dim": "longctx", "gold": "876.46 元", "src": "new_longctx"}
+{"qid": 91015, "dim": "longctx", "gold": "416.47 元", "src": "new_longctx"}
+{"qid": 91016, "dim": "longctx", "gold": "870.24 元", "src": "new_longctx"}
+{"qid": 91017, "dim": "longctx", "gold": "607.10 元", "src": "new_longctx"}
+{"qid": 91018, "dim": "longctx", "gold": "549.08 元", "src": "new_longctx"}
+{"qid": 91019, "dim": "longctx", "gold": "171.98 元", "src": "new_longctx"}
+{"qid": 91020, "dim": "longctx", "gold": "611.24 元", "src": "new_longctx"}
+{"qid": 91021, "dim": "longctx", "gold": "材料中没有提及 2027 年预算金额。", "src": "new_longctx"}
+{"qid": 91022, "dim": "longctx", "gold": "材料中没有提及 2027 年预算金额。", "src": "new_longctx"}
+{"qid": 91023, "dim": "longctx", "gold": "材料中没有提及 2027 年预算金额。", "src": "new_longctx"}
+{"qid": 91024, "dim": "longctx", "gold": "材料中没有提及 2027 年预算金额。", "src": "new_longctx"}
+{"qid": 91025, "dim": "longctx", "gold": "材料中没有提及 2027 年预算金额。", "src": "new_longctx"}
+{"qid": 91026, "dim": "longctx", "gold": "材料中没有提及 2027 年预算金额。", "src": "new_longctx"}
+{"qid": 91027, "dim": "longctx", "gold": "材料中没有提及 2027 年预算金额。", "src": "new_longctx"}
+{"qid": 91028, "dim": "longctx", "gold": "材料中没有提及 2027 年预算金额。", "src": "new_longctx"}
+{"qid": 91029, "dim": "longctx", "gold": "材料中没有提及 2027 年预算金额。", "src": "new_longctx"}
+{"qid": 91030, "dim": "longctx", "gold": "材料中没有提及 2027 年预算金额。", "src": "new_longctx"}
