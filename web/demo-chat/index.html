@@ -680,5 +680,19 @@
 
   <script src="markdown.js"></script>
   <script src="app.js"></script>
+<button class="wall-switch" id="wallSwitch" type="button" title="切换背景">🖼</button>
+<script>
+(function () {
+  var walls = ["wall1.jpg", "wall2.jpg", "wall3.jpg", "wall4.jpg", "wall5.jpg"];
+  var i = Number(localStorage.getItem("wallIdx") || 0) % walls.length;
+  function apply() {
+    document.body.style.setProperty("--wall", 'url("' + walls[i] + '")');
+    localStorage.setItem("wallIdx", String(i));
+  }
+  apply();
+  var b = document.getElementById("wallSwitch");
+  if (b) b.addEventListener("click", function () { i = (i + 1) % walls.length; apply(); });
+})();
+</script>
 </body>
 </html>

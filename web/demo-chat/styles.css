@@ -3030,3 +3030,16 @@ button.artifact-card {
 .sidebar > *{position:relative;z-index:1}
 .hero-mark{display:flex!important;align-items:center!important;justify-content:center!important}
 .hero-logo{width:min(360px,72vw)!important;max-height:120px!important;height:auto!important}
+
+/* 2026-11-18：半透明预设壁纸（默认 wall1，右上角按钮切换）+ 回答头像放大 */
+body{--wall:url("wall1.jpg")}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:var(--wall);background-size:cover;background-position:center;
+  opacity:.18;filter:saturate(.9)}
+.app-container{position:relative;z-index:1}
+.msg-avatar{width:48px!important;height:48px!important;min-width:48px!important}
+.msg-avatar img{width:48px!important;height:48px!important;object-fit:cover}
+.wall-switch{position:fixed;right:18px;top:18px;z-index:20;width:38px;height:38px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.14);background:rgba(20,16,30,.55);color:#e8e2f5;
+  font-size:16px;cursor:pointer;backdrop-filter:blur(6px)}
+.wall-switch:hover{background:rgba(40,32,60,.75)}
