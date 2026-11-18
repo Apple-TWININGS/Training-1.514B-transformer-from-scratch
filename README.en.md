@@ -454,16 +454,19 @@ torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py --smoke 200
 
 # main run (v1.0): 36B tokens = 183,105 steps x 196,608
 # note: the --out directory keeps its historical name ckpt_31b_v2; it holds this 36B run
+# note: --lr 1.6e-4 is the value used since the 11-15 relaunch (plan was 3e-4; the mnbvc bucket
+#       swap raised entropy and the loss drifted, so we lowered it deliberately — see section 3)
 torchrun --nproc_per_node=2 --master_port=29860 ops/train/_train_1b_v2.py \
   --micro 3 --seq 4096 --accum 8 --tokens 36000000000 \
   --stages 0.75,0.93 --lr 1.6e-4 \
-  --mix "$(cat ops/train/_mix_v2.json)" \
+  --mix "$(cat ops/train/_mix_v3.json)" \
   --save-every 500 --log-every 20 \
   --out /root/autodl-tmp/ckpt_31b_v2
 
 # continuation (v2.0): resume from the 93% snapshot (step 170,287) for +10-20B
+# note: the snapshot is written by ops/train/_snapshot93.sh at step 170,000; it does not exist yet
 torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py \
-  --init /root/autodl-tmp/ckpt_31b_v2/resume93/latest.pt \
+  --init /root/autodl-tmp/ckpt_31b_v2/resume93/resume93_latest.pt \
   --tokens 15000000000 --micro 3 --seq 4096 \
   --out /root/autodl-tmp/ckpt_46b
 

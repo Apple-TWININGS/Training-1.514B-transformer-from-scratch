@@ -168,12 +168,20 @@ GPT500(vocab=65536, d=2304, n_layer=28, n_head=16, n_kv=4,
 | token 量 | **36,000,000,000**（183,105 步 × 196,608 token/步 = 35,999,821,440）|
 | 步数 | **183,105**（196,608 token/步 = micro 3 × seq 4096 × accum 8 × 2 卡）；旧的 1,261,393 × 24,576 属 31B 计划 |
 | 全局 batch | micro 3 × seq 4096 × accum 8 × 2 卡 = **196,608 token/步**（每卡 98,304）|
-| 学习率 | **3e-4**，warmup 2,000，**WSD**（`stages: 0.75,0.93`）|
+| 学习率 | **计划 3e-4**，warmup 2,000，**WSD**（`stages: 0.75,0.93`）· **实跑自 11-15 起 1.6e-4**（原因见下）|
 | 存盘 | 每 500 步，**原子写**（`.tmp` → `os.replace`）|
 | 吞吐 | **~19,900 tok/s**（清洗/评测并行时 17–18k）· **68.0 GB/卡** · 60–70 °C |
 
 全局 batch 的**乘积**与早期 `micro 6 × seq 2048` 完全相同，所以 3e-4 / warmup 2000 的标定点不用重调 ——
 序列长度翻倍时没做任何超参重搜。
+
+> **lr 为什么不是一路 3e-4（这是人为调整，不是笔误）**：11-11 `mnbvc_clean` 入库，把 `ultrafine_zh`
+> 的预算让给它（7.78B → 1.95B），而清洗后的语料**熵明显更高**。恒定 3e-4 跑到 486k 步附近，
+> val loss 从 3.3338（348.5k）被顶到 3.6115（483.5k），**是漂移，不是数据损坏**（抽查零段 0%、解码正常）。
+> 处置只降 lr：`3e-4 → 1.5e-4`，配比/数据/batch 一点不动，11k 步后 val loss 回到 **3.3830（−6.3%）**。
+> 1.5B 线沿用这条教训：36B 重启后按 **`lr 1.6e-4`** 跑，不再用 3e-4。
+> 依据：`docs/diag/loss异常诊断-20261112.md` §7.2–7.5（含"长训练里 lr 不能恒定到 40% 才降"的结论）、
+> `docs/diag/重启事故-20261115.md`（`accum 8 · lr 1.6e-4 · _mix_v3.json` 为 11-15 起唯一正确配置）。
 
 **19 个桶**的配比与每桶配额（2026-11-11 定稿，`/root/v21/v21_quota_ACTIVE.json`）：
 
@@ -712,16 +720,19 @@ torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py --smoke 200
 
 # 主训练（v1.0）：36B token = 183,105 步 × 196,608
 # 注：--out 目录名沿用历史 ckpt_31b_v2（改名会断掉续训脚本），里面存的是 36B 这轮
+# 注：--lr 1.6e-4 是 11-15 重启后的实际值（计划 3e-4；mnbvc 换桶后 loss 漂移，见 §三）
+# 注：--mix 用的是 _mix_v3.json（11-15 加入 code_add/dl_code2/guten_books/en_edu/dialog 的新桶版）
 torchrun --nproc_per_node=2 --master_port=29860 ops/train/_train_1b_v2.py \
   --micro 3 --seq 4096 --accum 8 --tokens 36000000000 \
   --stages 0.75,0.93 --lr 1.6e-4 \
-  --mix "$(cat ops/train/_mix_v2.json)" \
+  --mix "$(cat ops/train/_mix_v3.json)" \
   --save-every 500 --log-every 20 \
   --out /root/autodl-tmp/ckpt_31b_v2
 
 # 续训（v2.0）：从 93% 快照（step 170,287）再 +10–20B
+# 注：该快照由 ops/train/_snapshot93.sh 在 170,000 步抓，现在还没到（resume93/ 是空的）
 torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py \
-  --init /root/autodl-tmp/ckpt_31b_v2/resume93/latest.pt \
+  --init /root/autodl-tmp/ckpt_31b_v2/resume93/resume93_latest.pt \
   --tokens 15000000000 --micro 3 --seq 4096 \
   --out /root/autodl-tmp/ckpt_46b
 ```

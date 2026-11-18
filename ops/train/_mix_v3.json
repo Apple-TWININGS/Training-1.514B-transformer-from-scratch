@@ -1,0 +1,36 @@
+{
+ "_comment": "2026-11-15：在 _mix_v2 定稿基础上加入新桶（code_add/dl_code2/guten_books/en_edu/dialog）；code_gold 已下架。段边界 0.75/0.93",
+ "base": {
+  "ind": 0.2,
+  "zh_web": 0.6
+ },
+ "mid": {
+  "math": 1.3,
+  "code": 1.2,
+  "cot_math": 1.5,
+  "ultrafine_zh": 0.6,
+  "zh_web": 0.6,
+  "ind": 0.2
+ },
+ "decay": {
+  "books_zh": 4.0,
+  "wiki": 2.0,
+  "novel": 2.0,
+  "zh_pro": 3.0,
+  "judgement_zh": 2.0,
+  "annual_report": 1.5,
+  "mnbvc_clean": 1.6,
+  "cot_math": 2.0,
+  "math": 1.8,
+  "instr_seed": 5.0,
+  "zh_web": 0.3,
+  "ultrafine_zh": 0.3,
+  "en_other": 0.4,
+  "code": 0.7,
+  "code_add": 1.5,
+  "dl_code2": 1.2,
+  "guten_books": 0.8,
+  "en_edu": 1.2,
+  "dialog": 2.0
+ }
+}
