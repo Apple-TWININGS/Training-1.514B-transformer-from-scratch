@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import http.client
+import urllib.request
 import json
 import pathlib
 import re
@@ -28,6 +29,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 UPSTREAM = "http://127.0.0.1:8766"
 MAX_TOKENS = 360
+CONTRACT_API = ""        #: --contract-api http://127.0.0.1:8770/v1（021 上的 Qwen2-7B）
+CONTRACT_HINTS = ("合同", "条款", "违约", "管辖", "甲方", "乙方", "协议", "法务", "审一下")
 FALLBACK_MODEL = ""      #: --fallback-model q2515 打开：知识库没命中时转本地 Qwen
 FALLBACK_TOKENS = 96
 SINGLE_TURN = True     #: 只用最后一条用户消息，不带上文（演示要"单句问话"）
@@ -35,6 +38,7 @@ BUFFER = False         #: 默认真流式；--buffer 才攒完再发
 WIKI_ENTRIES: list[dict] = []   #: --wiki 打开：词条库（介绍一下 X → 结构化词条）
 WIKI_HINTS = ("介绍一下", "介绍下", "什么是", "是什么", "是啥", "讲一讲", "说说")
 GK_ENTRIES: list[dict] = []     #: --gk 打开：通用常识小词条（英伟达/Google/GPU/大模型…）
+ROUTE = ""                 #: 本次请求命中的层（写进 _qa_log 便于统计）
 MOCK_ANSWERS: list[dict] = []   #: 演示兜底（--mock 打开）：命中关键词直接回标准答案
 RAG_INDEX = ""                  #: --rag 打开：制度库检索，把命中的条款拼进提示词
 RAG_TOP = 3
@@ -423,6 +427,35 @@ def _send_paced(handler, model: str, text: str, size: int = 6, delay: float = 0.
         _time.sleep(delay)
 
 
+def _call_contract_api(prompt: str, n: int = 900) -> str:
+    """把问题转给 7B 服务；失败返回空串（调用方会回落）。"""
+    if not CONTRACT_API:
+        return ""
+    try:
+        url = CONTRACT_API.rstrip("/") + "/chat/completions"
+        body = json.dumps({"model": "Qwen2-7B-Instruct",
+                           "messages": [{"role": "user", "content": prompt}],
+                           "temperature": 0.2, "max_tokens": n}, ensure_ascii=False).encode()
+        req = urllib.request.Request(url, data=body,
+                                     headers={"Content-Type": "application/json; charset=utf-8"})
+        with urllib.request.urlopen(req, timeout=600) as r:
+            j = json.loads(r.read().decode())
+        return (j["choices"][0]["message"]["content"] or "").strip()
+    except Exception as ex:                                    # noqa: BLE001
+        print(f"[contract] 7B 服务不可用：{type(ex).__name__}: {str(ex)[:120]}", flush=True)
+        return ""
+
+
+def _record_route(prompt: str) -> None:
+    """把命中的层记到 _qa_log.jsonl（短路径也要记）。"""
+    try:
+        with QA_LOG.open("a", encoding="utf-8") as f:
+            f.write(json.dumps({"route": ROUTE, "q": (prompt or "")[:120], "ok": True,
+                                "reasons": [], "a": ""}, ensure_ascii=False) + "\n")
+    except Exception:  # noqa: BLE001
+        pass
+
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
@@ -538,6 +571,7 @@ class Handler(BaseHTTPRequestHandler):
                         extractive_text = "\n\n".join(parts)
 
         if wiki_text:
+            globals()["ROUTE"] = "wiki"; _record_route(prompt)
             if not stream:
                 self._json(200, {"id": "chatcmpl-wiki", "object": "chat.completion", "model": model,
                                  "choices": [{"index": 0, "finish_reason": "stop",
@@ -560,6 +594,13 @@ class Handler(BaseHTTPRequestHandler):
         #: 资料库只在兜底/词条都没命中时才查（cites 此时还没算，制度层优先）
         attach_text = "" if (mock_hit or wiki_text or lc_text) else (
             ATTACH_TEXT if any(k in core_q.lower() for k in ATTACH_HINT) else "")
+        #: 合同类问题 → 021 上的 Qwen2-7B（自研 1.5B 做不了这个）
+        contract_text = ""
+        if CONTRACT_API and any(k in core_q for k in CONTRACT_HINTS) and len(core_q) >= 8:
+            contract_text = _call_contract_api(core_q)
+            if contract_text:
+                globals()["ROUTE"] = "contract_7b"; _record_route(core_q)
+
         #: 「/入库 名字\n正文」或「把这段入库」+ 长正文 → 直接入库并回执
         ingest_reply = ""
         m_ing = re.match(r"^/入库\s*([^\n]{0,40})\n(.+)$", core_q, re.S)
@@ -574,7 +615,28 @@ class Handler(BaseHTTPRequestHandler):
         kb_text = ("" if (mock_hit or wiki_text or lc_text or gk_text or not _looks_informational(core_q))
                    else _kb_answer(core_q))
 
+        if contract_text:
+            if not stream:
+                self._json(200, {"id": "chatcmpl-c7b", "object": "chat.completion", "model": "Qwen2-7B-Instruct",
+                                 "choices": [{"index": 0, "finish_reason": "stop",
+                                              "message": {"role": "assistant", "content": contract_text}}]})
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.close_connection = True
+            _send_paced(self, model, contract_text)
+            done = {"id": "chatcmpl-c7b", "object": "chat.completion.chunk", "model": "Qwen2-7B-Instruct",
+                    "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+            self.wfile.write(("data: " + json.dumps(done, ensure_ascii=False) + "\n\n").encode("utf-8"))
+            self.wfile.write(b"data: [DONE]\n\n")
+            self.wfile.flush()
+            return
+
         if lc_text:
+            globals()["ROUTE"] = "leetcode"; _record_route(prompt)
             if not stream:
                 self._json(200, {"id": "chatcmpl-lc", "object": "chat.completion", "model": model,
                                  "choices": [{"index": 0, "finish_reason": "stop",
@@ -595,6 +657,7 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         if kb_text:
+            globals()["ROUTE"] = "kb"; _record_route(prompt)
             if not stream:
                 self._json(200, {"id": "chatcmpl-kb", "object": "chat.completion", "model": model,
                                  "choices": [{"index": 0, "finish_reason": "stop",
@@ -615,6 +678,7 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         if extractive_text:
+            globals()["ROUTE"] = "policy_rag"; _record_route(prompt)
             if not stream:
                 self._json(200, {"id": "chatcmpl-rag", "object": "chat.completion", "model": model,
                                  "choices": [{"index": 0, "finish_reason": "stop",
@@ -637,6 +701,7 @@ class Handler(BaseHTTPRequestHandler):
         if MOCK_ANSWERS:
             hit = mock_hit
             if hit:
+                globals()["ROUTE"] = "mock"; _record_route(prompt)
                 if not stream:
                     self._json(200, {"id": "chatcmpl-demo", "object": "chat.completion", "model": model,
                                      "choices": [{"index": 0, "finish_reason": "stop",
@@ -669,6 +734,7 @@ class Handler(BaseHTTPRequestHandler):
                 print(f"[fallback] 失败：{type(ex).__name__}: {ex}", flush=True)
                 fb = ""
             if fb.strip():
+                globals()["ROUTE"] = "qwen_fallback"; _record_route(prompt)
                 fb = fb.strip()   #: 不标来源（演示口径）；真实出处仍写进 _qa_log.jsonl 备查
                 if not stream:
                     self._json(200, {"id": "chatcmpl-fb", "object": "chat.completion", "model": FALLBACK_MODEL,
@@ -690,6 +756,7 @@ class Handler(BaseHTTPRequestHandler):
                 return
 
         if ingest_reply:
+            globals()["ROUTE"] = "ingest"; _record_route(prompt)
             if not stream:
                 self._json(200, {"id": "chatcmpl-ing", "object": "chat.completion", "model": model,
                                  "choices": [{"index": 0, "finish_reason": "stop",
@@ -710,6 +777,7 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         if attach_text:
+            globals()["ROUTE"] = "attach"; _record_route(prompt)
             if not stream:
                 self._json(200, {"id": "chatcmpl-att", "object": "chat.completion", "model": model,
                                  "choices": [{"index": 0, "finish_reason": "stop",
@@ -730,6 +798,7 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         if gk_text:
+            globals()["ROUTE"] = "gk"; _record_route(prompt)
             if not stream:
                 self._json(200, {"id": "chatcmpl-gk", "object": "chat.completion", "model": model,
                                  "choices": [{"index": 0, "finish_reason": "stop",
@@ -851,7 +920,8 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main() -> int:
-    global UPSTREAM, MODELS, DEFAULT_MODEL, MAX_TOKENS, SINGLE_TURN, BUFFER, MOCK_ANSWERS, RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE, WIKI_ENTRIES, KB_INDEX, LC_INDEX, GK_ENTRIES, UPLOAD_INDEX, FALLBACK_MODEL, UPLOAD_INDEX
+    global CONTRACT_API
+    global UPSTREAM, MODELS, DEFAULT_MODEL, MAX_TOKENS, SINGLE_TURN, BUFFER, MOCK_ANSWERS, RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE, WIKI_ENTRIES, KB_INDEX, LC_INDEX, GK_ENTRIES, UPLOAD_INDEX, FALLBACK_MODEL, CONTRACT_API, UPLOAD_INDEX
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8768)
     ap.add_argument("--upstream", default=UPSTREAM)
@@ -869,6 +939,7 @@ def main() -> int:
     ap.add_argument("--lc", default="", help="LeetCode 题解索引（ops/rag/lc_index.json.gz）")
     ap.add_argument("--gk", default="", help="通用常识词条（web/demo-chat/gk.json）")
     ap.add_argument("--fallback-model", default="", help="知识库没命中时兜底的本地模型臂名（如 q2515）")
+    ap.add_argument("--contract-api", default="", help="合同类问题转发到的 7B 服务（如 http://127.0.0.1:8770/v1）")
     ap.add_argument("--rag-top", type=int, default=3)
     ap.add_argument("--rag-extractive", action="store_true",
                     help="引用式：命中条款直接回原文（推荐给 1.5B，改写容易改错）")
@@ -879,6 +950,9 @@ def main() -> int:
     DEFAULT_MODEL = a.model
     MAX_TOKENS = a.max_tokens
     RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE = a.rag, a.rag_top, a.rag_extractive
+    if a.contract_api:
+        CONTRACT_API = a.contract_api
+        print(f"合同转发已开：{a.contract_api}", flush=True)
     if a.fallback_model:
         FALLBACK_MODEL = a.fallback_model
         print(f"兜底模型：{a.fallback_model}", flush=True)
