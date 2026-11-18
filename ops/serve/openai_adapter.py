@@ -29,6 +29,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 UPSTREAM = "http://127.0.0.1:8766"
 MAX_TOKENS = 360
+REQ_TEMP = None          #: 请求级温度覆盖（None=用 DECODE_TEMP）
+REQ_REP = None           #: 请求级重复惩罚覆盖
+REQ_NR = None            #: 请求级 3-gram 硬禁覆盖
 CONTRACT_API = ""        #: --contract-api http://127.0.0.1:8770/v1（021 上的 Qwen2-7B）
 CONTRACT_HINTS = ("合同", "条款", "违约", "管辖", "甲方", "乙方", "协议", "法务", "审一下")
 SELF_TEXT = ("是，我是 AI——具体说是 **OSS 自研的 1.5B 参数小模型**（1.51B，从零预训练）。"
@@ -855,6 +858,19 @@ class Handler(BaseHTTPRequestHandler):
         #: 必须压到 MAX_TOKENS，否则一句话要等几分钟
         n = max(8, min(MAX_TOKENS, n))
         stream = bool(req.get("stream"))
+        #: 前端「⚙ 参数」面板：温度 / 重复惩罚 / 3-gram 硬禁
+        try:
+            REQ_TEMP = float(req["temp"]) if req.get("temp") is not None else None
+        except Exception:  # noqa: BLE001
+            REQ_TEMP = None
+        try:
+            REQ_REP = float(req.get("rep_penalty") if req.get("rep_penalty") is not None else req.get("rep"))
+        except Exception:  # noqa: BLE001
+            REQ_REP = None
+        try:
+            REQ_NR = int(req["no_repeat"]) if req.get("no_repeat") is not None else None
+        except Exception:  # noqa: BLE001
+            REQ_NR = None
         prompt, hist = _messages_to_prompt(req.get("messages") or [])
         #: ① 先看是不是问题解（题名/leetcode/算法）——命中就不让兜底的"写代码"抢答
         core_q = _last_user_text(prompt)
@@ -938,7 +954,10 @@ class Handler(BaseHTTPRequestHandler):
         if str(model).startswith(EXPERIMENT_ARMS):
             try:
                 #: 实验臂是叙事/人设型，复读很显眼 → 开 3-gram 硬禁 + 高一点重复惩罚
-                out = _ask_endpoint(core_q, model, n, no_repeat=3, rep=1.15)
+                out = _ask_endpoint(
+                    core_q, model, n,
+                    no_repeat=(3 if REQ_NR is None else REQ_NR),
+                    rep=(1.15 if REQ_REP is None else REQ_REP))
             except Exception as ex:                          # noqa: BLE001
                 out = f"（模型调用失败：{type(ex).__name__}）"
             globals()["ROUTE"] = "experiment_arm"; _record_route(prompt)
@@ -1154,7 +1173,7 @@ class Handler(BaseHTTPRequestHandler):
                                 or ingest_reply or gk_text or kb_text or cites):
             _mp = (DETAIL_PREFIX + prompt) if n >= 200 else prompt
             try:
-                first = "".join(_upstream_chat(_mp, model, hist, n))
+                first = "".join(_upstream_chat(_mp, model, hist, n, temp=REQ_TEMP, rep=REQ_REP))
             except Exception as ex:                              # noqa: BLE001
                 print(f"[model-first] 失败：{type(ex).__name__}: {ex}", flush=True)
                 first = ""
@@ -1187,7 +1206,8 @@ class Handler(BaseHTTPRequestHandler):
                                                      or ingest_reply or gk_text or kb_text or cites)
         if use_fallback:
             try:
-                fb = "".join(_upstream_chat(prompt, FALLBACK_MODEL, [], FALLBACK_TOKENS))
+                fb = "".join(_upstream_chat(prompt, FALLBACK_MODEL, [], FALLBACK_TOKENS,
+                                               temp=REQ_TEMP, rep=REQ_REP))
             except Exception as ex:                              # noqa: BLE001
                 print(f"[fallback] 失败：{type(ex).__name__}: {ex}", flush=True)
                 fb = ""
@@ -1366,6 +1386,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main() -> int:
     global CONTRACT_API, MODEL_FIRST, DECODE_TEMP, DECODE_REP, DECODE_NO_REPEAT
+    global REQ_TEMP, REQ_REP, REQ_NR
     global UPSTREAM, MODELS, DEFAULT_MODEL, MAX_TOKENS, SINGLE_TURN, BUFFER, MOCK_ANSWERS, RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE, WIKI_ENTRIES, KB_INDEX, LC_INDEX, GK_ENTRIES, UPLOAD_INDEX, FALLBACK_MODEL, CONTRACT_API, MODEL_FIRST, UPLOAD_INDEX
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8768)
