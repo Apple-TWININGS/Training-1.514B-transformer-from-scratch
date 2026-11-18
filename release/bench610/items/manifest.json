@@ -1,0 +1,28 @@
+{
+ "total": 846,
+ "base": 610,
+ "new": 236,
+ "trick": 20,
+ "by_dim": {
+  "agent": 125,
+  "code": 25,
+  "creative": 30,
+  "domain": 140,
+  "english": 60,
+  "eq": 60,
+  "fmt": 40,
+  "halluc": 50,
+  "knowledge": 87,
+  "reasoning": 120,
+  "safety": 49,
+  "translation": 60
+ },
+ "new_by_dim": {
+  "english": 30,
+  "eq": 42,
+  "fmt": 25,
+  "halluc": 36,
+  "reasoning": 73,
+  "translation": 30
+ }
+}
