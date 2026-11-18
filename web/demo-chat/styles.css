@@ -3076,21 +3076,21 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 }
 .md-body{
   font-family: var(--font-fangsong);
-  font-size: 16px;
-  line-height: 1.95;
+  font-size: 15px;
+  line-height: 1.85;
   letter-spacing: .02em;
 }
 .md-body p{margin:0 0 12px}
-.md-body li{line-height:1.95;margin:4px 0}
+.md-body li{line-height:1.85;margin:3px 0}
 .md-body strong,.md-body b{font-family: var(--font-fangsong);font-weight:700}
 .md-body table,.md-body th,.md-body td{font-family: var(--font-fangsong)}
 .md-body th{font-weight:700}
 .md-body h1,.md-body h2,.md-body h3{
   font-family: var(--font-hei);font-weight:700;letter-spacing:.02em;
 }
-.md-body code,.md-body pre,.md-body pre code{font-family: "Cascadia Mono","Consolas",monospace;font-size:13.5px}
+.md-body code,.md-body pre,.md-body pre code{font-family: "Cascadia Mono","Consolas",monospace;font-size:12.5px}
 /* 标题区（欢迎语）也用黑体，形成「黑体标题 + 仿宋正文」的对比 */
 .hero-title{font-family: var(--font-hei)}
-.hero-sub{font-family: var(--font-fangsong);font-size:14.5px;line-height:1.85}
+.hero-sub{font-family: var(--font-fangsong);font-size:13.5px;line-height:1.8}
 
 .md-body table strong,.md-body table b{font-weight:400}
