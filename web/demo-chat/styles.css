@@ -3018,3 +3018,15 @@ button.artifact-card {
   .hero-mark{flex-direction:column!important;gap:14px!important}
   .hero-mark .hero-logo,.hero-mark .hero-plant{width:min(200px,60vw)!important}
 }
+
+/* 2026-11-18：钢铁厂夜景作为左侧栏的半透明背景，页面中间只留 logo */
+.sidebar{
+  position:relative;
+  background-image:linear-gradient(180deg,rgba(8,6,14,.72),rgba(8,6,14,.92)),url("oss-plant.png");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+.sidebar > *{position:relative;z-index:1}
+.hero-mark{display:flex!important;align-items:center!important;justify-content:center!important}
+.hero-logo{width:min(360px,72vw)!important;max-height:120px!important;height:auto!important}
