@@ -163,7 +163,8 @@ def _mock_hit(prompt: str) -> str | None:
         return None
     best, best_n = None, 0
     for item in MOCK_ANSWERS:
-        n = sum(1 for k in item.get("keywords", []) if k and k in prompt)
+        low = prompt.lower()
+        n = sum(1 for k in item.get("keywords", []) if k and k.lower() in low)
         if n > best_n:
             best, best_n = item, n
     return best.get("a") if best and best_n >= 1 else None
