@@ -68,22 +68,26 @@
 
   function addButton() {
     if (document.getElementById("dshDocBtn")) return;
-    var host = document.querySelector(".composer-actions") || document.querySelector(".composer") || document.body;
+    var host = document.getElementById("chatTools") || document.querySelector(".composer-tools");
+    if (!host) return;
     var btn = document.createElement("button");
     btn.id = "dshDocBtn";
     btn.type = "button";
+    btn.className = "tool-btn tool-toggle";     //: 复用「长答模式」的按钮样式，天然并排
     btn.title = "文档入库（pdf/docx/xlsx/pptx/图片）";
-    btn.textContent = "📄 文档入库";
-    btn.style.cssText = "margin-left:6px;padding:4px 10px;border-radius:8px;cursor:pointer;" +
-      "background:rgba(120,90,220,.18);color:#d9d0ff;border:1px solid rgba(150,120,255,.4);" +
-      "font:12px/1.4 'Microsoft YaHei',sans-serif";
+    btn.innerHTML = "<span>📄 文档入库</span>";
+    var anchor = document.getElementById("thinkToggle");
+    if (anchor && anchor.parentNode === host) {
+      host.insertBefore(btn, anchor.nextSibling);
+    } else {
+      host.appendChild(btn);
+    }
     var input = document.createElement("input");
     input.type = "file";
     input.accept = ".pdf,.docx,.xlsx,.xlsm,.pptx,.txt,.md,.csv,.png,.jpg,.jpeg,.bmp,.webp";
     input.style.display = "none";
     input.onchange = function () { if (input.files && input.files[0]) upload(input.files[0]); };
     btn.onclick = function () { input.click(); };
-    host.appendChild(btn);
     host.appendChild(input);
   }
 
