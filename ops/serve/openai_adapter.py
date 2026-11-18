@@ -35,6 +35,9 @@ SELF_TEXT = ("是，我是 AI——具体说是 **OSS 自研的 1.5B 参数小�
              "我的知识一部分在参数里，一部分来自本地资料库，回答可以带出处。")
 SELF_HINTS = ("你是ai", "你是 ai", "你是人工智能", "你是机器人", "你是模型", "你是程序",
               "你是不是ai", "你是什么模型", "你是哪家的", "谁开发的你", "你是真人")
+DECODE_TEMP = 0.0       #: --temp：0 = 贪心（事实题稳定）；0.3-0.7 更活但易飘
+DECODE_REP = 1.05       #: --rep：重复惩罚，1.0 关闭
+DECODE_NO_REPEAT = 0    #: --no-repeat：3 = 硬禁 3-gram 复读（会截断清单，默认关）
 MODEL_FIRST = True      #: 先让自研模型答，答崩了才用 Qwen 兜底
 FALLBACK_MODEL = ""      #: --fallback-model q2515 打开：知识库没命中时转本地 Qwen
 FALLBACK_TOKENS = 140
@@ -1305,7 +1308,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main() -> int:
-    global CONTRACT_API, MODEL_FIRST
+    global CONTRACT_API, MODEL_FIRST, DECODE_TEMP, DECODE_REP, DECODE_NO_REPEAT
     global UPSTREAM, MODELS, DEFAULT_MODEL, MAX_TOKENS, SINGLE_TURN, BUFFER, MOCK_ANSWERS, RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE, WIKI_ENTRIES, KB_INDEX, LC_INDEX, GK_ENTRIES, UPLOAD_INDEX, FALLBACK_MODEL, CONTRACT_API, MODEL_FIRST, UPLOAD_INDEX
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8768)
@@ -1324,6 +1327,9 @@ def main() -> int:
     ap.add_argument("--lc", default="", help="LeetCode 题解索引（ops/rag/lc_index.json.gz）")
     ap.add_argument("--gk", default="", help="通用常识词条（web/demo-chat/gk.json）")
     ap.add_argument("--fallback-model", default="", help="知识库没命中时兜底的本地模型臂名（如 q2515）")
+    ap.add_argument("--temp", type=float, default=0.0, help="解码温度：0=贪心，0.3-0.7 更活")
+    ap.add_argument("--rep", type=float, default=1.05, help="重复惩罚（1.0 关闭）")
+    ap.add_argument("--no-repeat", type=int, default=0, help="3-gram 硬禁长度：0 关闭，3 开启")
     ap.add_argument("--no-model-first", action="store_true",
                     help="关闭「自研模型优先作答」，恢复为检索没命中就直接走兜底模型")
     ap.add_argument("--contract-api", default="", help="合同类问题转发到的 7B 服务（如 http://127.0.0.1:8770/v1）")
@@ -1337,6 +1343,10 @@ def main() -> int:
     DEFAULT_MODEL = a.model
     MAX_TOKENS = a.max_tokens
     RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE = a.rag, a.rag_top, a.rag_extractive
+    DECODE_TEMP = a.temp
+    DECODE_REP = a.rep
+    DECODE_NO_REPEAT = a.no_repeat
+    print(f"解码：temp={a.temp} rep={a.rep} no_repeat={a.no_repeat}", flush=True)
     if a.no_model_first:
         MODEL_FIRST = False
         print("模型优先：已关闭（检索没命中直接走兜底）", flush=True)
