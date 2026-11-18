@@ -32,7 +32,7 @@ MAX_TOKENS = 360
 CONTRACT_API = ""        #: --contract-api http://127.0.0.1:8770/v1（021 上的 Qwen2-7B）
 CONTRACT_HINTS = ("合同", "条款", "违约", "管辖", "甲方", "乙方", "协议", "法务", "审一下")
 FALLBACK_MODEL = ""      #: --fallback-model q2515 打开：知识库没命中时转本地 Qwen
-FALLBACK_TOKENS = 96
+FALLBACK_TOKENS = 140
 SINGLE_TURN = True     #: 只用最后一条用户消息，不带上文（演示要"单句问话"）
 BUFFER = False         #: 默认真流式；--buffer 才攒完再发
 WIKI_ENTRIES: list[dict] = []   #: --wiki 打开：词条库（介绍一下 X → 结构化词条）
@@ -213,19 +213,103 @@ def _lc_answer(prompt: str) -> str:
     return f"### {art}\n\n{body}"
 
 
-def _ingest(name: str, text: str) -> int:
+SESSION_ARG = True
+
+
+def _parse_upload(name: str, text: str, b64: str) -> str:
+    """按扩展名解析：pdf/docx/xlsx/pptx 走对应库；图片走 OCR（若装了）；其余当纯文本。"""
+    import base64
+    import tempfile
+
+    if not b64:
+        return text
+    raw = base64.b64decode(b64)
+    suf = pathlib.Path(name).suffix.lower()
+    tmp = pathlib.Path(tempfile.gettempdir()) / ("upload" + (suf or ".bin"))
+    tmp.write_bytes(raw)
+    try:
+        if suf == ".pdf":
+            import fitz                                   # noqa: PLC0415
+            with fitz.open(tmp) as d:
+                txt = "".join(pg.get_text() for pg in d)
+            if txt.strip():
+                return txt
+            return _ocr_file(tmp)
+        if suf in (".docx",):
+            import docx                                   # noqa: PLC0415
+            d = docx.Document(str(tmp))
+            parts = [p.text for p in d.paragraphs]
+            for tb in d.tables:
+                for row in tb.rows:
+                    parts.append(" | ".join(c.text for c in row.cells))
+            return "\n".join(parts)
+        if suf in (".xlsx", ".xlsm"):
+            import openpyxl                               # noqa: PLC0415
+            wb = openpyxl.load_workbook(str(tmp), data_only=True)
+            out = []
+            for ws in wb.worksheets:
+                out.append(f"# {ws.title}")
+                for row in ws.iter_rows(values_only=True):
+                    cells = [str(c) for c in row if c is not None]
+                    if cells:
+                        out.append(" | ".join(cells))
+            return "\n".join(out)
+        if suf == ".pptx":
+            from pptx import Presentation                  # noqa: PLC0415
+            prs = Presentation(str(tmp))
+            out = []
+            for i, slide in enumerate(prs.slides, 1):
+                out.append(f"# 第 {i} 页")
+                for sh in slide.shapes:
+                    if getattr(sh, "has_text_frame", False) and sh.text_frame.text.strip():
+                        out.append(sh.text_frame.text.strip())
+            return "\n".join(out)
+        if suf in (".png", ".jpg", ".jpeg", ".bmp", ".webp"):
+            return _ocr_file(tmp)
+        return raw.decode("utf-8", errors="ignore")
+    finally:
+        try:
+            tmp.unlink()
+        except Exception:  # noqa: BLE001
+            pass
+
+
+def _ocr_file(path) -> str:
+    """图片 OCR：优先 rapidocr_onnxruntime（CPU、离线），没装就返回空。"""
+    try:
+        from rapidocr_onnxruntime import RapidOCR   # noqa: PLC0415
+    except Exception:  # noqa: BLE001
+        return ""
+    try:
+        engine = _OCR_ENGINE or RapidOCR()
+        globals()["_OCR_ENGINE"] = engine
+        res, _ = engine(str(path))
+        return "\n".join(x[1] for x in (res or []))
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+_OCR_ENGINE = None
+
+
+def _ingest(name: str, text: str, session: str = "") -> int:
     """把一段文本加进上传资料库，返回块数。"""
     import sys as _sys
     _repo = str(pathlib.Path(__file__).resolve().parents[2])
     if _repo not in _sys.path:
         _sys.path.insert(0, _repo)
     from ops.rag import ingest as _ing                 # noqa: PLC0415
-    n = _ing.add_document(name or "上传文件", text)
+    n = _ing.add_document(name or "上传文件", text, session)
+    try:
+        from ops.rag import search as _srch
+        _srch._CACHE.clear()          #: 重建过索引，缓存必须失效
+    except Exception:  # noqa: BLE001
+        pass
     globals()["UPLOAD_INDEX"] = str(_ing.INDEX)
     return n
 
 
-def _kb_answer(prompt: str) -> str:
+def _kb_answer(prompt: str, session: str = "") -> str:
     """在个人资料库里找答案；代码类问题优先挑含代码的段落。"""
     if not KB_INDEX:
         return ""
@@ -238,10 +322,20 @@ def _kb_answer(prompt: str) -> str:
             _sys.path.insert(0, _repo)
         from ops.rag.search import search                       # noqa: PLC0415
         hits = search(prompt, 8, pathlib.Path(KB_INDEX))
+        up_best = 0.0
         if UPLOAD_INDEX and pathlib.Path(UPLOAD_INDEX).exists():
-            up = search(prompt, 6, pathlib.Path(UPLOAD_INDEX))
+            up = search(prompt, 6, pathlib.Path(UPLOAD_INDEX), session=session)
+            #: 小语料里 BM25 分数天然很低（只有几块），改用「字二元覆盖率」判定命中
+            q2 = {prompt[i:i + 2] for i in range(len(prompt) - 1)}
+            for h in up:
+                t2 = {h["text"][i:i + 2] for i in range(len(h["text"]) - 1)}
+                cov = len(q2 & t2) / max(1, len(q2))
+                if cov >= 0.55:
+                    h["score"] = 100.0 + cov * 10
+            up_best = max([h.get("score", 0) for h in up], default=0.0)
             for h in up:                    #: 上传库是用户刚传的，给一点加权
-                h["score"] = h.get("score", 0) * 1.15
+                h["score"] = h.get("score", 0) * 1.2
+                h["from_upload"] = True
             hits = sorted(hits + up, key=lambda x: -x.get("score", 0))[:8]
     except Exception as ex:                                    # noqa: BLE001
         print(f"[kb] 检索失败：{type(ex).__name__}: {ex}", flush=True)
@@ -255,7 +349,8 @@ def _kb_answer(prompt: str) -> str:
         coded = [h for h in named if any(m in h["text"] for m in CODE_MARK)]
         hits = coded + [h for h in named if h not in coded]
     top = hits[0]
-    if top.get("score", 0) < 20:      #: 定义型问题门槛提高，避免试题类文档抢答
+    thr = 100 if top.get("from_upload") else 20
+    if top.get("score", 0) < thr:      #: 定义型问题门槛提高；上传的小文档单独放宽
         return ""
     body = top["text"].strip()
     lines = [ln for ln in body.splitlines() if ln.strip() and not ln.strip().isdigit()]
@@ -495,6 +590,37 @@ def _translate(q: str) -> str:
     return f"**{src}** \u2192 {LANG_NAME[lang]}\uff1a**{out}**" if out else ""
 
 
+def dedupe_answer(text: str) -> str:
+    """去掉复读行、空编号行与句尾半截。"""
+    s = (text or "").replace("\r", "")
+    lines = [ln.rstrip() for ln in s.split("\n")]
+    out, seen = [], set()
+    for ln in lines:
+        key = ln.strip().strip("。．.，,、 ").lower()
+        if key and all(ch in "0123456789.、()（）①②③④⑤⑥⑦⑧⑨⑩ " for ch in key):
+            continue                      #: 只有编号的行
+        if len(key) >= 6:
+            if key in seen:
+                continue                  #: 整行重复
+            seen.add(key)
+        out.append(ln)
+    res, blank = [], False
+    for ln in out:
+        if not ln.strip():
+            if blank:
+                continue
+            blank = True
+        else:
+            blank = False
+        res.append(ln)
+    txt = "\n".join(res).strip()
+    if txt and txt[-1] not in "。！？!?…）)】」”\"'`":
+        cut = max(txt.rfind("。"), txt.rfind("！"), txt.rfind("？"), txt.rfind("\n"))
+        if cut > len(txt) * 0.5:
+            txt = txt[: cut + 1].rstrip()
+    return txt
+
+
 def _record_route(prompt: str) -> None:
     """把命中的层记到 _qa_log.jsonl（短路径也要记）。"""
     try:
@@ -543,8 +669,29 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 ln = int(self.headers.get("Content-Length") or 0)
                 req = json.loads(self.rfile.read(ln).decode("utf-8"))
-                n = _ingest(str(req.get("name") or ""), str(req.get("text") or ""))
-                self._json(200, {"ok": True, "chunks": n})
+                name = str(req.get("name") or "上传文件")
+                sess = str(req.get("session") or "")
+                text = _parse_upload(name, str(req.get("text") or ""), str(req.get("content_b64") or ""))
+                if not text.strip():
+                    self._json(200, {"ok": False, "chunks": 0,
+                                     "error": "没能从文件里提取到文字（可能是扫描件且未装 OCR）"})
+                    return
+                n = _ingest(name, text, sess)
+                self._json(200, {"ok": True, "chunks": n, "chars": len(text)})
+            except Exception as ex:                            # noqa: BLE001
+                self._json(500, {"ok": False, "error": str(ex)[:300]})
+            return
+        if self.path.startswith("/v1/kb/clear"):
+            try:
+                ln = int(self.headers.get("Content-Length") or 0)
+                req = json.loads(self.rfile.read(ln).decode("utf-8") or "{}")
+                import sys as _sys
+                _repo = str(pathlib.Path(__file__).resolve().parents[2])
+                if _repo not in _sys.path:
+                    _sys.path.insert(0, _repo)
+                from ops.rag import ingest as _ing     # noqa: PLC0415
+                removed = _ing.purge(str(req.get("session") or ""))
+                self._json(200, {"ok": True, "removed": removed})
             except Exception as ex:                            # noqa: BLE001
                 self._json(500, {"ok": False, "error": str(ex)[:300]})
             return
@@ -569,6 +716,8 @@ class Handler(BaseHTTPRequestHandler):
         prompt, hist = _messages_to_prompt(req.get("messages") or [])
         #: ① 先看是不是问题解（题名/leetcode/算法）——命中就不让兜底的"写代码"抢答
         core_q = _last_user_text(prompt)
+        #: 会话 id：body.session 或请求头 X-Upload-Session（前端会带，用于只检索自己上传的附件）
+        req_session = str(req.get("session") or self.headers.get("X-Upload-Session") or "")
         lc_text = ""
         if LC_INDEX and _lc_intent(core_q):
             lc_text = _lc_answer(re.sub(r"(怎么写|怎么实现|怎么用|怎么写代码|请|吗|呢|？|\?)", "", core_q).strip())
@@ -667,7 +816,7 @@ class Handler(BaseHTTPRequestHandler):
 
         gk_text = "" if (mock_hit or wiki_text or lc_text or attach_text or ingest_reply) else (_gk_hit(core_q) or "")
         kb_text = ("" if (mock_hit or wiki_text or lc_text or gk_text or not _looks_informational(core_q))
-                   else _kb_answer(core_q))
+                   else _kb_answer(core_q, req_session))
 
         if translate_text:
             if not stream:
@@ -808,8 +957,17 @@ class Handler(BaseHTTPRequestHandler):
                 print(f"[fallback] 失败：{type(ex).__name__}: {ex}", flush=True)
                 fb = ""
             if fb.strip():
+                fb = dedupe_answer(fb)
+                _lines = [x for x in fb.split("\n") if len(x.strip()) >= 6]
+                _dup = len(_lines) - len({x.strip() for x in _lines})
+                if _lines and _dup / len(_lines) > 0.25:
+                    try:
+                        fb2 = dedupe_answer("".join(_upstream_chat(prompt, FALLBACK_MODEL, [], FALLBACK_TOKENS)))
+                        if len(fb2) >= len(fb) * 0.6:
+                            fb = fb2
+                    except Exception:  # noqa: BLE001
+                        pass
                 globals()["ROUTE"] = "qwen_fallback"; _record_route(prompt)
-                fb = fb.strip()   #: 不标来源（演示口径）；真实出处仍写进 _qa_log.jsonl 备查
                 if not stream:
                     self._json(200, {"id": "chatcmpl-fb", "object": "chat.completion", "model": FALLBACK_MODEL,
                                      "choices": [{"index": 0, "finish_reason": "stop",

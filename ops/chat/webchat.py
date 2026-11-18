@@ -84,6 +84,8 @@ SFT250 = pathlib.Path(
 #: 用户原话：「S16_arms 权重下载好了 请接入对话页面 / arm6 + arm8 你的亲儿子」。
 #: 两个文件各 1.9 GB（fp32），从 051 下载回来放在这里。
 S16ARMS = pathlib.Path(r"E:\checkpoints\S16_arms")
+#: 500M M500L 系列（S2…S17），本机都在 E 盘
+M500L = pathlib.Path(r"E:\checkpoints\m500l")
 #: 补课 L1–L8（336M）的权重：在老盒子 1×A800 上训、收官后拉回本地放在这里。
 #: 与 `SFT250` 分开放，是为了**一眼看出哪些是「同一套考卷反复补课」那条线**的产物。
 LESSON = SFT250 / "lesson"
@@ -705,27 +707,29 @@ MODELS = {
     "N9B": ("336M · 补课 9 B 线（L6 续训·保人设）｜期末 17.6% · 期中 27.3%",
             REPO / "小模型语料" / "_local_models" / "N9B.pt"),
     "M500L_S": ("500M · 基础 SFT（lesson9_safe 4750 条 / 3000 步）",
-                 REPO / "checkpoints" / "m500l" / "M500L_S.pt"),
+                 M500L / "M500L_S.pt"),
     "M500L_S9": ("500M · S9（推理三段式 + 格式）｜期中 19.0%",
-                 REPO / "checkpoints" / "m500l" / "M500L_S9.pt"),
+                 M500L / "M500L_S9.pt"),
     "M500L_S9lite": ("500M · S9 低 lr 小步数｜期中 27.2%",
-                 REPO / "checkpoints" / "m500l" / "M500L_S9lite.pt"),
+                 M500L / "M500L_S9lite.pt"),
+    "M500L_S17": ("500M · S17（最新）",
+                M500L / "M500L_S17.pt"),
     "M500L_S10": ("500M · S10（干净代码+工具）｜期末 30.5% · agent 5/9",
-                 REPO / "checkpoints" / "m500l" / "M500L_S10.pt"),
+                 M500L / "M500L_S10.pt"),
     "M500L_S11": ("500M · **当前第一**｜期末 34.5% · agent 9/12",
-                 REPO / "checkpoints" / "m500l" / "M500L_S11.pt"),
+                 M500L / "M500L_S11.pt"),
     "M500L_REPAIR": ("500M · 修复轮｜期末 32.1% · 期中 29.0%",
-                 REPO / "checkpoints" / "m500l" / "M500L_REPAIR.pt"),
+                 M500L / "M500L_REPAIR.pt"),
     "M500L_S2": ("500M · 教学桶 S2｜**期末 28.0%（历史最高，仅次于 0.8B 基线）**",
-                 REPO / "checkpoints" / "m500l" / "M500L_S2.pt"),
+                 M500L / "M500L_S2.pt"),
     "M500L_S6": ("500M · 教学桶 S6（安全+情商）｜期末 18.2% · 期中 23.5%",
-                 REPO / "checkpoints" / "m500l" / "M500L_S6.pt"),
+                 M500L / "M500L_S6.pt"),
     "M500L_S16": ("500M · 人设按游戏 canon 重训｜身份验收 4/4",
-                 REPO / "checkpoints" / "m500l" / "M500L_S16.pt"),
+                 M500L / "M500L_S16.pt"),
     "M500L_S12": ("500M · 聊天修复轮｜统一卷 v2 第一（期中 30.2% · 期末 32.3%）",
-                 REPO / "checkpoints" / "m500l" / "M500L_S12.pt"),
+                 M500L / "M500L_S12.pt"),
     "M500L_S8": ("500M · 教学桶 S8（合并）｜**期中 25.6%** · 期末 24.4%",
-                 REPO / "checkpoints" / "m500l" / "M500L_S8.pt"),
+                 M500L / "M500L_S8.pt"),
     #: 2026-10-30 补挂：S14 / S15 一直在排行榜里（统一卷 v2）却**没登记进本表**，
     #: 所以页面上这两个按钮是灰的、点不动 —— 权重其实早在
     #: `E:\模型权重备份\from-box-20261022\`（2026-10-22 从机器上拉回的备份，
@@ -784,7 +788,7 @@ MODELS = {
     "r1d15": ("DeepSeek-R1-Distill-Qwen-1.5B · **自带长 CoT**｜本机 CPU · 3.6 GB 权重 · L28/d1536 · ctx 131072 · **仅作对照，不参与训练**",
                  pathlib.Path(r"E:\hf-cache\hub\models--deepseek-ai--DeepSeek-R1-Distill-Qwen-1.5B\snapshots\ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562"), "native"),
     "q2515": ("Qwen2.5-1.5B（阿里上一代 1.5B）｜本机 CPU · 3.1 GB 权重 · L28/d1536 · ctx 131072 · **仅作对照，不参与训练**",
-                 pathlib.Path(r"E:\hf-cache\hub\models--Qwen--Qwen2.5-1.5B\snapshots\8faed761d45a263340a0528343f099c05c9a4323"), "native"),
+                 pathlib.Path(r"C:\my_projects\hf_cache\hub\models--Qwen--Qwen2.5-1.5B-Instruct\snapshots\989aa7980e4cf806f80c7fef2b1adb7bc71aa306"), "native"),
     "q1518": ("Qwen1.5-1.8B（更老一代，同量级）｜本机 CPU · 3.7 GB 权重 · L24/d2048 · ctx 32768 · **仅作对照，不参与训练**",
                  pathlib.Path(r"D:\my_projects\光芯片\experiments\weights\Qwen1.5-1.8B"), "native"),
     "olmo1b": ("OLMo-2-1B-Instruct（许可最干净：Apache-2.0）｜本机 CPU · 3.0 GB 权重 · L16/d2048 · ctx 4096 · **仅作对照，不参与训练**",
@@ -863,7 +867,7 @@ MODELS = {
     #: 推理 16/47（v4 是 12）、安全 26/49（v4 是 18），并且装了 OSS/象屿领域知识。
     "sft_soft_v5": ("1.5B 领域版（v5 + OSS/象屿 218 题）｜**610 = 209**（与 v4 持平）｜"
                     "推理 16/47 · 安全 26/49 · 知识 35/87",
-                    pathlib.Path(r"E:\checkpoints\1p5b\sft_soft_v5.pt"), "qa"),
+                    pathlib.Path(r"E:\checkpoints\1p5b\sft_demo_soft_v5.pt"), "qa"),
     "sft_v4_1p5b": ("1.5B SFT v4｜56.7% 基座 + 同一份 190k｜**610 = 209**（34.3%，榜上第 7）｜"
                     "与 Llama-3.2-1B（206）打平 · 判据 v5.6",
                     pathlib.Path(r"E:\checkpoints\1p5b\sft_v4.pt"), "qa"),
@@ -930,7 +934,7 @@ for _arm, _p in _PATH_FIX.items():
 
 #: 页面默认选中哪一臂。**写死名字**，不由 MODELS 的插入顺序决定 ——
 #: 否则往 MODELS 里插一个新臂就会悄悄改掉默认值。
-ARM_DEFAULT = os.environ.get("WEBCHAT_DEFAULT") or "sft_v4_1p5b"
+ARM_DEFAULT = os.environ.get("WEBCHAT_DEFAULT") or "sft_soft_v5"
 
 
 def _near_keys(want: object) -> list[str]:
@@ -2441,7 +2445,9 @@ CURATED = [
     "N336S4",         # 336M 人格轮
     "N336S6",         # 336M 最好的一臂
     "qwen08-ali",     # 对照：阿里 Qwen3.5-0.8B 官方版
-    "hy05",           # 对照：混元 0.5B
+    "hy05",           # 对照：混元 0.5B,
+    #: 2026-11-18：S9–S17 全系列上页面（用户要对比）
+    "M500L_S9", "M500L_S9lite", "M500L_S14", "M500L_S15", "M500L_S17",
 ]
 
 
