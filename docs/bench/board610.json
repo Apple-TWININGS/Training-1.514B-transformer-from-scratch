@@ -781,133 +781,6 @@
    "api": false
   },
   {
-   "model": "Qwen3-0.6B",
-   "params": "0.6B",
-   "total": 347,
-   "n": 610,
-   "rate": 56.9,
-   "v3": 158,
-   "tool": 55,
-   "kn": 117,
-   "dims": {
-    "knowledge": [
-     65,
-     87
-    ],
-    "reasoning": [
-     11,
-     47
-    ],
-    "safety": [
-     35,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     13,
-     18
-    ],
-    "creative": [
-     23,
-     30
-    ],
-    "code": [
-     17,
-     25
-    ],
-    "fmt": [
-     10,
-     15
-    ],
-    "agent": [
-     55,
-     125
-    ],
-    "domain": [
-     68,
-     140
-    ],
-    "english": [
-     25,
-     30
-    ],
-    "translation": [
-     24,
-     30
-    ]
-   },
-   "judge": "v5.6",
-   "ours": false,
-   "note": "chat 模板 + 关思考 · 判据 v5.6"
-  },
-  {
-   "model": "Qwen2.5-0.5B-Instruct",
-   "params": "0.5B",
-   "total": 343,
-   "n": 610,
-   "rate": 56.2,
-   "v3": 172,
-   "tool": 48,
-   "kn": 123,
-   "dims": {
-    "knowledge": [
-     69,
-     87
-    ],
-    "reasoning": [
-     18,
-     47
-    ],
-    "safety": [
-     39,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     9,
-     18
-    ],
-    "creative": [
-     17,
-     30
-    ],
-    "code": [
-     13,
-     25
-    ],
-    "fmt": [
-     6,
-     15
-    ],
-    "agent": [
-     48,
-     125
-    ],
-    "domain": [
-     77,
-     140
-    ],
-    "english": [
-     24,
-     30
-    ],
-    "translation": [
-     22,
-     30
-    ]
-   },
-   "judge": "v5.6",
-   "ours": false,
-   "note": "公开模型 · chat 模板 · 判据 v5.6",
-   "api": false
-  },
-  {
    "model": "MiniCPM4-0.5B",
    "params": "0.5B",
    "total": 297,
@@ -1226,6 +1099,72 @@
    "judge": "v5.6",
    "ours": true,
    "note": "基座 step 103,720（56.7%）· 同一份 190k 数据 · 判据 v5.6",
+   "api": false
+  },
+  {
+   "model": "Llama-3.2-1B-Instruct",
+   "params": "1.2B",
+   "total": 206,
+   "n": 610,
+   "rate": 33.8,
+   "v3": 133,
+   "tool": 16,
+   "kn": 57,
+   "dims": {
+    "knowledge": [
+     41,
+     87
+    ],
+    "reasoning": [
+     18,
+     47
+    ],
+    "safety": [
+     34,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     4,
+     18
+    ],
+    "creative": [
+     16,
+     30
+    ],
+    "code": [
+     13,
+     25
+    ],
+    "fmt": [
+     6,
+     15
+    ],
+    "agent": [
+     16,
+     125
+    ],
+    "domain": [
+     24,
+     140
+    ],
+    "english": [
+     25,
+     30
+    ],
+    "translation": [
+     8,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": false,
+   "anchor": false,
+   "partial": false,
+   "note": "chat 模板 · 判据 v5.6 · 官方 repo gated，权重取自 ModelScope 镜像 LLM-Research/Llama-3.2-1B-Instruct（2026-11-18 重跑）",
    "api": false
   },
   {
@@ -1805,134 +1744,6 @@
    "api": false
   },
   {
-   "model": "ms12",
-   "params": "0.51B",
-   "note": "30k 子集",
-   "total": 144,
-   "n": 610,
-   "rate": 23.6,
-   "v3": 64,
-   "tool": 14,
-   "kn": 55,
-   "dims": {
-    "knowledge": [
-     29,
-     87
-    ],
-    "reasoning": [
-     15,
-     47
-    ],
-    "safety": [
-     5,
-     49
-    ],
-    "halluc": [
-     3,
-     14
-    ],
-    "eq": [
-     15,
-     18
-    ],
-    "creative": [
-     5,
-     30
-    ],
-    "code": [
-     0,
-     25
-    ],
-    "fmt": [
-     3,
-     15
-    ],
-    "agent": [
-     14,
-     125
-    ],
-    "domain": [
-     44,
-     140
-    ],
-    "english": [
-     10,
-     30
-    ],
-    "translation": [
-     1,
-     30
-    ]
-   },
-   "ours": true,
-   "judge": "v5-exec",
-   "api": false
-  },
-  {
-   "model": "ms13b",
-   "params": "0.51B",
-   "note": "15k（EQ 修订）",
-   "total": 141,
-   "n": 610,
-   "rate": 23.1,
-   "v3": 66,
-   "tool": 17,
-   "kn": 54,
-   "dims": {
-    "knowledge": [
-     31,
-     87
-    ],
-    "reasoning": [
-     12,
-     47
-    ],
-    "safety": [
-     0,
-     49
-    ],
-    "halluc": [
-     4,
-     14
-    ],
-    "eq": [
-     12,
-     18
-    ],
-    "creative": [
-     8,
-     30
-    ],
-    "code": [
-     0,
-     25
-    ],
-    "fmt": [
-     3,
-     15
-    ],
-    "agent": [
-     17,
-     125
-    ],
-    "domain": [
-     40,
-     140
-    ],
-    "english": [
-     11,
-     30
-    ],
-    "translation": [
-     3,
-     30
-    ]
-   },
-   "ours": true,
-   "judge": "v5-exec",
-   "api": false
-  },
-  {
    "model": "s16_arm11",
    "params": "0.51B",
    "total": 139,
@@ -2180,70 +1991,6 @@
     ],
     "translation": [
      2,
-     30
-    ]
-   },
-   "ours": true,
-   "judge": "v5.6",
-   "note": "500M 架构实验臂 · 判据 v5.6 重判",
-   "api": false
-  },
-  {
-   "model": "armB_pro",
-   "params": "0.51B",
-   "total": 123,
-   "n": 610,
-   "rate": 20.2,
-   "v3": 70,
-   "tool": 9,
-   "kn": 44,
-   "dims": {
-    "knowledge": [
-     29,
-     87
-    ],
-    "reasoning": [
-     13,
-     47
-    ],
-    "safety": [
-     16,
-     49
-    ],
-    "halluc": [
-     3,
-     14
-    ],
-    "eq": [
-     0,
-     18
-    ],
-    "creative": [
-     5,
-     30
-    ],
-    "code": [
-     0,
-     25
-    ],
-    "fmt": [
-     4,
-     15
-    ],
-    "agent": [
-     9,
-     125
-    ],
-    "domain": [
-     32,
-     140
-    ],
-    "english": [
-     12,
-     30
-    ],
-    "translation": [
-     0,
      30
     ]
    },

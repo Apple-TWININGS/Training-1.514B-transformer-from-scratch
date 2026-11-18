@@ -117,7 +117,9 @@ def main() -> None:
             tick.set_fontweight("bold")
         elif r.get("api"):
             tick.set_color(C_API)
-    ax1.invert_yaxis()
+    #: 两图共用同一 y 范围并夹死在 ±0.5，行才能**逐行左右对齐**
+    #: （此前 barh 自动留 5% 边距，左边行距比右边的热力图略疏，看着错位）
+    ax1.set_ylim(n_rows - 0.5, -0.5)
     ax1.set_xlim(0, 600)
     ax1.set_xlabel("通过题数", fontsize=10)
     ax1.set_title("总排名（610 题）与构成", fontsize=14, pad=10)
@@ -132,6 +134,7 @@ def main() -> None:
             hit = (dims.get(key) or [0, den])[0]
             mat[i, j] = 100.0 * hit / den
     im = ax2.imshow(mat, cmap="YlGnBu", aspect="auto", vmin=0, vmax=90)
+    ax2.set_ylim(n_rows - 0.5, -0.5)   #: 与左图同一范围 → 行严格对齐
     ax2.set_xticks(range(len(DIMS)))
     ax2.set_xticklabels([hd for _k, hd, _d in DIMS], fontsize=8.5)
     #: 行标签只画在左图（两张子图共享同一 y 轴范围，逐行对齐），
