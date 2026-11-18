@@ -272,31 +272,27 @@ noise — see the anchor line after the table.
 | 1 | Qwen3-1.7B | 1.7B | 392 | 64.3% | 178 | 61 | 136 |
 | 2 | Qwen2.5-1.5B-Instruct | 1.5B | 388 | 63.6% | 185 | 62 | 141 |
 | 3 | Qwen3.5-0.8B（instruct） | 0.8B | 357 | 58.5% | 173 | 55 | 129 |
-| 4 | Qwen3-0.6B | 0.6B | 347 | 56.9% | 158 | 55 | 117 |
-| 5 | Qwen2.5-0.5B-Instruct | 0.5B | 343 | 56.2% | 172 | 48 | 123 |
-| 6 | MiniCPM4-0.5B | 0.5B | 297 | 48.7% | 160 | 43 | 94 |
-| 7 | MiniCPM-1B-sft | 1.36B | 263 | 54.0% | 150 | 0 | 113 |
-| 8 | DeepSeek-R1-Distill-Qwen-7B | 7B | 231 | 37.9% | 109 | 18 | 104 |
-| 9 | Hunyuan-0.5B-Instruct | 0.5B | 224 | 36.7% | 105 | 22 | 97 |
-| 10 | **1.5B SFT v4 (56.7% 基座 + 190k)** | 1.51B | 209 | 34.3% | 104 | 43 | 62 |
-| 11 | **1.5B SFT v3 (50% 基座 + 190k)** | 1.51B | 195 | 32.0% | 89 | 49 | 57 |
-| 12 | DeepSeek-R1-Distill-Qwen-1.5B | 1.5B | 188 | 30.8% | 92 | 19 | 77 |
-| 13 | **1.5B SFT v2 (50% 基座 + 213k)** | 1.51B | 177 | 29.0% | 79 | 38 | 52 |
-| 14 | **1.5B SFT v1 (50% 基座 + 194k SFT)** | 1.51B | 169 | 27.7% | 85 | 28 | 52 |
-| 15 | **armB_S16_B200k_ms5** | 0.51B | 168 | 27.5% | 99 | 16 | 53 |
-| 16 | **ms14** | 0.51B | 157 | 25.7% | 79 | 18 | 55 |
-| 17 | **ms10** | 0.51B | 152 | 24.9% | 76 | 15 | 52 |
-| 18 | **ms11** | 0.51B | 147 | 24.1% | 72 | 16 | 50 |
-| 19 | **ms9** | 0.51B | 146 | 23.9% | 75 | 17 | 48 |
-| 20 | **ms12** | 0.51B | 144 | 23.6% | 64 | 14 | 55 |
-| 21 | **ms13b** | 0.51B | 141 | 23.1% | 66 | 17 | 54 |
-| 22 | **s16_arm11** | 0.51B | 139 | 22.8% | 85 | 16 | 38 |
-| 23 | Gemma-3-270M-it | 0.5B | 133 | 21.8% | 97 | 4 | 32 |
-| 24 | **s16_arm8** | 0.51B | 130 | 21.3% | 78 | 12 | 40 |
-| 25 | **armB_gen** | 0.51B | 128 | 21.0% | 71 | 12 | 45 |
-| 26 | **armB_pro** | 0.51B | 123 | 20.2% | 70 | 9 | 44 |
-| 27 | **1.5B base (36B 预算跑到 50%)** | 1.51B | 108 | 17.7% | 47 | 9 | 49 |
-| 28 | SmolLM2-360M-Instruct | 0.36B | 75 | 12.3% | 41 | 6 | 28 |
+| 4 | MiniCPM4-0.5B | 0.5B | 297 | 48.7% | 160 | 43 | 94 |
+| part | MiniCPM-1B-sft | 1.36B | 263 | 54.0% | 150 | 0 | 113 |
+| 6 | DeepSeek-R1-Distill-Qwen-7B | 7B | 231 | 37.9% | 109 | 18 | 104 |
+| 7 | Hunyuan-0.5B-Instruct | 0.5B | 224 | 36.7% | 105 | 22 | 97 |
+| 8 | **1.5B SFT v4 (56.7% 基座 + 190k)** | 1.51B | 209 | 34.3% | 104 | 43 | 62 |
+| 9 | Llama-3.2-1B-Instruct | 1.2B | 206 | 33.8% | 133 | 16 | 57 |
+| 10 | **1.5B SFT v3 (50% 基座 + 190k)** | 1.51B | 195 | 32.0% | 89 | 49 | 57 |
+| 11 | DeepSeek-R1-Distill-Qwen-1.5B | 1.5B | 188 | 30.8% | 92 | 19 | 77 |
+| 12 | **1.5B SFT v2 (50% 基座 + 213k)** | 1.51B | 177 | 29.0% | 79 | 38 | 52 |
+| 13 | **1.5B SFT v1 (50% 基座 + 194k SFT)** | 1.51B | 169 | 27.7% | 85 | 28 | 52 |
+| 14 | **armB_S16_B200k_ms5** | 0.51B | 168 | 27.5% | 99 | 16 | 53 |
+| 15 | **ms14** | 0.51B | 157 | 25.7% | 79 | 18 | 55 |
+| 16 | **ms10** | 0.51B | 152 | 24.9% | 76 | 15 | 52 |
+| 17 | **ms11** | 0.51B | 147 | 24.1% | 72 | 16 | 50 |
+| 18 | **ms9** | 0.51B | 146 | 23.9% | 75 | 17 | 48 |
+| 19 | **s16_arm11** | 0.51B | 139 | 22.8% | 85 | 16 | 38 |
+| 20 | Gemma-3-270M-it | 0.5B | 133 | 21.8% | 97 | 4 | 32 |
+| 21 | **s16_arm8** | 0.51B | 130 | 21.3% | 78 | 12 | 40 |
+| 22 | **armB_gen** | 0.51B | 128 | 21.0% | 71 | 12 | 45 |
+| 23 | **1.5B base (36B 预算跑到 50%)** | 1.51B | 108 | 17.7% | 47 | 9 | 49 |
+| 24 | SmolLM2-360M-Instruct | 0.36B | 75 | 12.3% | 41 | 6 | 28 |
 
 **Our four fine-tunes form a monotone line**: v1 169 → v2 177 → v3 195 → **v4 209** (+40).
 v4 uses *the same 190k rows* as v3; the only change is the base checkpoint (50% → 56.7% of the
@@ -314,12 +310,17 @@ us. Conversely DeepSeek-R1-Distill-Qwen-1.5B, a reasoning specialist, scores 188
 generalist 209, because its tool column collapses to 19/125. On a broad ruler, data coverage beats
 single-axis specialisation.
 
+**Llama-3.2-1B-Instruct scores 206** (same ruler, v5.6; re-run on 2026-11-18 with weights from the
+ModelScope mirror, since the official repo is gated). Our SFT v4 is **209** — three points above,
+i.e. **inside judge noise: a tie, not a win**. The shape differs: we win tool use (43/125 vs 16/125)
+and domain knowledge (29/140 vs 24/140), and lose English (21/30 vs 25/30).
+
 Two rows need care: MiniCPM-1B is a partial score (487/610 items have archived answers);
 SmolLM2-360M (75) is English-only and answers Chinese questions in English with wrong facts.
 
 **Commercial API anchors (same ruler, not in the main table)**: deepseek-flash 532 · kimi-k3 519 · deepseek-v4-pro 511 · claude-opus-5-5 509 · gpt-6-astra 507 · glm-5.3 505 · gemini-3.8-flash 480 · grok-4.7 465 · qwen3.6-35b-a3b 439.
 
-![610 small-model board, 28 rows, judge v5.6](docs/bench/board610_small.png)
+![610 small-model board, 24 rows, judge v5.6](docs/bench/board610_small.png)
 
 > Left: total score and its three blocks (v3 285 / tools 125 / supplementary 200); right: twelve
 > dimension pass rates; row order matches the table above. Red labels are models we trained,

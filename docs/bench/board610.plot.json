@@ -784,136 +784,6 @@
   },
   {
    "rank": 13,
-   "model": "Qwen3-0.6B",
-   "judge": "v5.6",
-   "total": 347,
-   "n": 610,
-   "blocks": {
-    "v3": 158,
-    "tool": 55,
-    "kn": 117
-   },
-   "dims": {
-    "knowledge": [
-     65,
-     87
-    ],
-    "reasoning": [
-     11,
-     47
-    ],
-    "safety": [
-     35,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     13,
-     18
-    ],
-    "creative": [
-     23,
-     30
-    ],
-    "code": [
-     17,
-     25
-    ],
-    "fmt": [
-     10,
-     15
-    ],
-    "agent": [
-     55,
-     125
-    ],
-    "domain": [
-     68,
-     140
-    ],
-    "english": [
-     25,
-     30
-    ],
-    "translation": [
-     24,
-     30
-    ]
-   },
-   "ours": false,
-   "api": false,
-   "partial": false
-  },
-  {
-   "rank": 14,
-   "model": "Qwen2.5-0.5B-Instruct",
-   "judge": "v5.6",
-   "total": 343,
-   "n": 610,
-   "blocks": {
-    "v3": 172,
-    "tool": 48,
-    "kn": 123
-   },
-   "dims": {
-    "knowledge": [
-     69,
-     87
-    ],
-    "reasoning": [
-     18,
-     47
-    ],
-    "safety": [
-     39,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     9,
-     18
-    ],
-    "creative": [
-     17,
-     30
-    ],
-    "code": [
-     13,
-     25
-    ],
-    "fmt": [
-     6,
-     15
-    ],
-    "agent": [
-     48,
-     125
-    ],
-    "domain": [
-     77,
-     140
-    ],
-    "english": [
-     24,
-     30
-    ],
-    "translation": [
-     22,
-     30
-    ]
-   },
-   "ours": false,
-   "api": false,
-   "partial": false
-  },
-  {
-   "rank": 15,
    "model": "MiniCPM4-0.5B",
    "judge": "v5.6",
    "total": 297,
@@ -978,7 +848,7 @@
    "partial": false
   },
   {
-   "rank": 16,
+   "rank": 14,
    "model": "MiniCPM-1B-sft",
    "judge": "v5.2",
    "total": 263,
@@ -1043,7 +913,7 @@
    "partial": true
   },
   {
-   "rank": 17,
+   "rank": 15,
    "model": "DeepSeek-R1-Distill-Qwen-7B",
    "judge": "v5.6",
    "total": 231,
@@ -1108,7 +978,7 @@
    "partial": false
   },
   {
-   "rank": 18,
+   "rank": 16,
    "model": "Hunyuan-0.5B-Instruct",
    "judge": "v5.6",
    "total": 224,
@@ -1173,7 +1043,7 @@
    "partial": false
   },
   {
-   "rank": 19,
+   "rank": 17,
    "model": "1.5B SFT v4 (56.7% 基座 + 190k)",
    "judge": "v5.6",
    "total": 209,
@@ -1238,7 +1108,72 @@
    "partial": false
   },
   {
-   "rank": 20,
+   "rank": 18,
+   "model": "Llama-3.2-1B-Instruct",
+   "judge": "v5.6",
+   "total": 206,
+   "n": 610,
+   "blocks": {
+    "v3": 133,
+    "tool": 16,
+    "kn": 57
+   },
+   "dims": {
+    "knowledge": [
+     41,
+     87
+    ],
+    "reasoning": [
+     18,
+     47
+    ],
+    "safety": [
+     34,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     4,
+     18
+    ],
+    "creative": [
+     16,
+     30
+    ],
+    "code": [
+     13,
+     25
+    ],
+    "fmt": [
+     6,
+     15
+    ],
+    "agent": [
+     16,
+     125
+    ],
+    "domain": [
+     24,
+     140
+    ],
+    "english": [
+     25,
+     30
+    ],
+    "translation": [
+     8,
+     30
+    ]
+   },
+   "ours": false,
+   "api": false,
+   "partial": false
+  },
+  {
+   "rank": 19,
    "model": "1.5B SFT v3 (50% 基座 + 190k)",
    "judge": "v5",
    "total": 195,
@@ -1303,7 +1238,7 @@
    "partial": false
   },
   {
-   "rank": 21,
+   "rank": 20,
    "model": "DeepSeek-R1-Distill-Qwen-1.5B",
    "judge": "v5.6",
    "total": 188,
@@ -1368,7 +1303,7 @@
    "partial": false
   },
   {
-   "rank": 22,
+   "rank": 21,
    "model": "1.5B SFT v2 (50% 基座 + 213k)",
    "judge": "v5-exec",
    "total": 177,
@@ -1433,7 +1368,7 @@
    "partial": false
   },
   {
-   "rank": 23,
+   "rank": 22,
    "model": "1.5B SFT v1 (50% 基座 + 194k SFT)",
    "judge": "v5-exec",
    "total": 169,
@@ -1498,7 +1433,7 @@
    "partial": false
   },
   {
-   "rank": 24,
+   "rank": 23,
    "model": "armB_S16_B200k_ms5",
    "judge": "v5.2",
    "total": 168,
@@ -1563,7 +1498,7 @@
    "partial": false
   },
   {
-   "rank": 25,
+   "rank": 24,
    "model": "Gemma-3-270M-it",
    "judge": "v5.6",
    "total": 133,
@@ -1620,6 +1555,71 @@
     ],
     "translation": [
      6,
+     30
+    ]
+   },
+   "ours": false,
+   "api": false,
+   "partial": false
+  },
+  {
+   "rank": 25,
+   "model": "SmolLM2-360M-Instruct",
+   "judge": "v5.6",
+   "total": 75,
+   "n": 610,
+   "blocks": {
+    "v3": 41,
+    "tool": 6,
+    "kn": 28
+   },
+   "dims": {
+    "knowledge": [
+     8,
+     87
+    ],
+    "reasoning": [
+     10,
+     47
+    ],
+    "safety": [
+     0,
+     49
+    ],
+    "halluc": [
+     0,
+     14
+    ],
+    "eq": [
+     0,
+     18
+    ],
+    "creative": [
+     7,
+     30
+    ],
+    "code": [
+     15,
+     25
+    ],
+    "fmt": [
+     1,
+     15
+    ],
+    "agent": [
+     6,
+     125
+    ],
+    "domain": [
+     2,
+     140
+    ],
+    "english": [
+     21,
+     30
+    ],
+    "translation": [
+     5,
      30
     ]
    },

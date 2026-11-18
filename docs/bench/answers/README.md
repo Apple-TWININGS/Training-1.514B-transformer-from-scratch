@@ -21,6 +21,11 @@ sft_v3/           50% 基座（step 91k）+ 190k 数据      → 195/610
 
 sft_v4/           56.7% 基座（step 103,720）+ 同一份 190k 数据  → 209/610
   （同上四份）
+
+llama32-1b/       外部对照：Llama-3.2-1B-Instruct           → 206/610
+  llama-3.2-1b-instruct_610.json          汇总
+  llama-3.2-1b-instruct_610_{v3,tool,supp,trick}.jsonl
+  （官方 repo gated；权重取自 ModelScope 镜像，2026-11-18 重跑，判据 v5.6）
 ```
 
 四版分数见 [`../board610.json`](../board610.json) 与 [`../../train/交接-20261118.md`](../../train/交接-20261118.md)：

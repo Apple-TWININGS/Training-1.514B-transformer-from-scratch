@@ -1,4 +1,4 @@
-#!/usr/bin/env python -u
+﻿#!/usr/bin/env python -u
 # -*- coding: utf-8 -*-
 """用同一把 610 尺子测**外部 HF 模型**（判据 v5，2026-11-17）
 
@@ -9,7 +9,7 @@ Hunyuan / MiniCPM / Gemma / BitNet）要走 HF 那条路，否则它们的分数
 口径与 `_eval610.py` 完全一致：
   提示词  `问：{q}\n答：`
   生成    greedy（temperature 0），上限取题目的 `max_tok`（≤256）
-  判据    `research.bench_judge.judge_item`（v5）
+  判据    `research.bench_judge.judge_item`（v5.6）
   分卷    v3 285 + tool 125 + supp 200 = 610（trick 20 单独报，不计入）
 
 用法：
@@ -159,7 +159,7 @@ def main() -> int:
     summary["total"] = {"n": total_n, "ok": total_ok, "rate": total_ok / max(1, total_n)}
     (outdir / f"{a.name}_610.json").write_text(
         json.dumps({"name": a.name, "model": a.model, "suites": summary,
-                    "judge": "v5", "template": _tpl}, ensure_ascii=False, indent=1), encoding="utf-8")
+                    "judge": "v5.6", "template": _tpl}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\n{a.name}: {total_ok}/{total_n} = {total_ok/max(1,total_n)*100:.1f}%")
     for k, v in summary.items():
         if k != "total":
