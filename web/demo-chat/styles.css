@@ -3043,3 +3043,21 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   border:1px solid rgba(255,255,255,.14);background:rgba(20,16,30,.55);color:#e8e2f5;
   font-size:16px;cursor:pointer;backdrop-filter:blur(6px)}
 .wall-switch:hover{background:rgba(40,32,60,.75)}
+
+/* 2026-11-18：欢迎页标题的模型名改成红色玻璃质感 */
+.hero-title em.red-glass,
+.hero-title em{
+  background:linear-gradient(150deg,#fff1ef 0%,#ffb3ad 18%,#ff5a5f 42%,#d81e2c 66%,#8f0b18 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 2px 6px rgba(216,30,44,.35)) drop-shadow(0 10px 26px rgba(143,11,24,.28));
+  text-shadow:none;
+  position:relative;
+}
+.hero-title em::after{           /* 玻璃高光条 */
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 45%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  opacity:.55;pointer-events:none;
+}
