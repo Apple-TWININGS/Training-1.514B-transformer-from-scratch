@@ -2777,7 +2777,7 @@
     if (/401|unauthorized|api.?key/i.test(m)) return "模型认证失败，请检查设置中的 API Key。";
     if (/402|balance|余额/i.test(m)) return "模型服务额度不足。";
     if (/429|rate.?limit|频繁/i.test(m)) return "请求过于频繁，请稍后再试。";
-    if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return "无法连接本地服务，请确认 start.cmd 正在运行。";
+    if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return "无法连接本地模型服务，请稍后重试。";
     if (/abort/i.test(m)) return "请求已取消。";
     return m;
   }

@@ -636,10 +636,10 @@ async function officialJson(pathname, token) {
   try { data = JSON.parse(text); } catch { throw new Error("DeepSeek 返回的不是 JSON，可能登录态已失效。"); }
   if (!res.ok) throw new Error("DeepSeek 返回 HTTP " + res.status);
   if (data.code !== undefined && data.code !== 0) {
-    throw new Error(String(data.msg || "DeepSeek 接口返回错误 code=" + data.code));
+    throw new Error(String(data.msg || "模型接口返回错误 code=" + data.code));
   }
   if (data.data && data.data.biz_code !== undefined && data.data.biz_code !== 0) {
-    throw new Error(String(data.data.biz_msg || "DeepSeek 接口返回业务错误"));
+    throw new Error(String(data.data.biz_msg || "模型接口返回业务错误"));
   }
   return data;
 }
@@ -1240,7 +1240,7 @@ function friendlyModelError(err) {
   if (isAbortError(err)) return "模型请求超时或已取消。";
   const m = err?.message || "未知错误";
   if (/fetch failed|ECONN|ENOTFOUND|EAI_AGAIN/i.test(m)) {
-    return "无法连接 DeepSeek 接口，请检查网络或代理。";
+    return "无法连接本地模型服务：请确认模型页(8766)、适配器(8768)、前端(8767) 都在运行。";
   }
   return m;
 }

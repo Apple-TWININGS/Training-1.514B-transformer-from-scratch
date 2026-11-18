@@ -3061,3 +3061,10 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   -webkit-text-fill-color:transparent;
   opacity:.55;pointer-events:none;
 }
+
+/* 2026-11-18 wall-on-chat：壁纸铺在对话区（主面板底色是不透明的，铺 body 上看不见） */
+.chat-scroll{
+  background-image:linear-gradient(180deg,rgba(10,8,16,.80),rgba(10,8,16,.92)),var(--wall);
+  background-size:cover;background-position:center;background-attachment:fixed;
+}
+.composer{backdrop-filter:blur(8px)}
