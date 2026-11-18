@@ -456,6 +456,45 @@ def _call_contract_api(prompt: str, n: int = 900) -> str:
         return ""
 
 
+TRANSLATE_LAYER = True
+LANG_NAME = {"en": "\u82f1\u8bed", "id": "\u5370\u5c3c\u8bed"}
+
+
+def _load_translate():
+    import importlib.util as _ilu
+    spec = _ilu.spec_from_file_location("_tr", pathlib.Path(__file__).with_name("translate.py"))
+    mod = _ilu.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+_TR = _load_translate()
+
+
+def _translate(q: str) -> str:
+    """先查词典，句子交给兜底模型；返回空串表示不是翻译请求。"""
+    parsed = _TR.parse(q)
+    if not parsed:
+        return ""
+    src, lang = parsed
+    #: 整句（长或带标点）直接交模型，别用词典硬凑
+    sentence = len(src) > 6 or any(ch in src for ch in "，,。.！!？?、；;")
+    hit = "" if sentence else _TR.lookup(src, lang)
+    if hit:
+        return f"**{src}** \u2192 {LANG_NAME[lang]}\uff1a**{hit}**"
+    if not FALLBACK_MODEL:
+        return f"\u300c{src}\u300d\u4e0d\u5728\u5185\u7f6e\u8bcd\u5178\u91cc\uff0c\u4e14\u7ffb\u8bd1\u6a21\u578b\u672a\u542f\u7528\u3002"
+    prompt = (f"\u628a\u4e0b\u9762\u7684\u4e2d\u6587\u7ffb\u8bd1\u6210{LANG_NAME[lang]}\u3002"
+              f"\u53ea\u8f93\u51fa\u8bd1\u6587\u672c\u8eab\uff0c\u4e0d\u8981\u89e3\u91ca\u3001\u4e0d\u8981\u52a0\u5f15\u53f7\u3002\n"
+              f"\u4e2d\u6587\uff1a{src}\n{LANG_NAME[lang]}\uff1a")
+    try:
+        out = "".join(_upstream_chat(prompt, FALLBACK_MODEL, [], 96)).strip()
+    except Exception:  # noqa: BLE001
+        return ""
+    out = out.split("\n")[0].strip() if out else ""
+    return f"**{src}** \u2192 {LANG_NAME[lang]}\uff1a**{out}**" if out else ""
+
+
 def _record_route(prompt: str) -> None:
     """把命中的层记到 _qa_log.jsonl（短路径也要记）。"""
     try:
@@ -604,6 +643,11 @@ class Handler(BaseHTTPRequestHandler):
         #: 资料库只在兜底/词条都没命中时才查（cites 此时还没算，制度层优先）
         attach_text = "" if (mock_hit or wiki_text or lc_text) else (
             ATTACH_TEXT if any(k in core_q.lower() for k in ATTACH_HINT) else "")
+        #: ⓪ 翻译请求（苹果的英语 / 这句话用印尼语怎么说 / 翻译成英语：…）
+        translate_text = _translate(core_q)
+        if translate_text:
+            globals()["ROUTE"] = "translate"; _record_route(core_q)
+
         #: 合同类问题 → 021 上的 Qwen2-7B（自研 1.5B 做不了这个）
         contract_text = ""
         if CONTRACT_API and any(k in core_q for k in CONTRACT_HINTS) and len(core_q) >= 8:
@@ -624,6 +668,26 @@ class Handler(BaseHTTPRequestHandler):
         gk_text = "" if (mock_hit or wiki_text or lc_text or attach_text or ingest_reply) else (_gk_hit(core_q) or "")
         kb_text = ("" if (mock_hit or wiki_text or lc_text or gk_text or not _looks_informational(core_q))
                    else _kb_answer(core_q))
+
+        if translate_text:
+            if not stream:
+                self._json(200, {"id": "chatcmpl-tr", "object": "chat.completion", "model": model,
+                                 "choices": [{"index": 0, "finish_reason": "stop",
+                                              "message": {"role": "assistant", "content": translate_text}}]})
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.close_connection = True
+            _send_paced(self, model, translate_text)
+            done = {"id": "chatcmpl-tr", "object": "chat.completion.chunk", "model": model,
+                    "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+            self.wfile.write(("data: " + json.dumps(done, ensure_ascii=False) + "\n\n").encode("utf-8"))
+            self.wfile.write(b"data: [DONE]\n\n")
+            self.wfile.flush()
+            return
 
         if contract_text:
             if not stream:
