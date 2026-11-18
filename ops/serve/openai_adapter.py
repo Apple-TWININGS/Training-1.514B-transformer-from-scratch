@@ -28,7 +28,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 UPSTREAM = "http://127.0.0.1:8766"
 MAX_TOKENS = 160
 SINGLE_TURN = True     #: 只用最后一条用户消息，不带上文（演示要"单句问话"）
-BUFFER = True          #: 先攒完整答案再一次性推给前端（视觉上不是流式）
+BUFFER = False         #: 默认真流式；--buffer 才攒完再发
 WIKI_ENTRIES: list[dict] = []   #: --wiki 打开：词条库（介绍一下 X → 结构化词条）
 WIKI_HINTS = ("介绍一下", "介绍下", "什么是", "是什么", "是啥", "讲一讲", "说说")
 MOCK_ANSWERS: list[dict] = []   #: 演示兜底（--mock 打开）：命中关键词直接回标准答案
@@ -192,6 +192,23 @@ def _messages_to_prompt(messages: list[dict]) -> tuple[str, list[dict]]:
     return last, hist
 
 
+def _send_sse_chunk(handler, obj) -> None:
+    handler.wfile.write(("data: " + json.dumps(obj, ensure_ascii=False) + "\n\n").encode("utf-8"))
+    handler.wfile.flush()
+
+
+def _send_paced(handler, model: str, text: str, size: int = 6, delay: float = 0.03) -> None:
+    """把整段答案按字切片推送，模拟打字速度（前端本来就是增量渲染）。"""
+    import time as _time
+    for i in range(0, len(text), size):
+        piece = text[i:i + size]
+        _send_sse_chunk(handler, {"id": "chatcmpl-demo", "object": "chat.completion.chunk",
+                                  "model": model,
+                                  "choices": [{"index": 0, "delta": {"content": piece},
+                                               "finish_reason": None}]})
+        _time.sleep(delay)
+
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
@@ -302,9 +319,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Connection", "close")
             self.end_headers()
             self.close_connection = True
-            payload = {"id": "chatcmpl-wiki", "object": "chat.completion.chunk", "model": model,
-                       "choices": [{"index": 0, "delta": {"content": wiki_text}, "finish_reason": None}]}
-            self.wfile.write(("data: " + json.dumps(payload, ensure_ascii=False) + "\n\n").encode("utf-8"))
+            _send_paced(self, model, wiki_text)
             done = {"id": "chatcmpl-wiki", "object": "chat.completion.chunk", "model": model,
                     "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
             self.wfile.write(("data: " + json.dumps(done, ensure_ascii=False) + "\n\n").encode("utf-8"))
@@ -324,9 +339,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Connection", "close")
             self.end_headers()
             self.close_connection = True
-            payload = {"id": "chatcmpl-rag", "object": "chat.completion.chunk", "model": model,
-                       "choices": [{"index": 0, "delta": {"content": extractive_text}, "finish_reason": None}]}
-            self.wfile.write(("data: " + json.dumps(payload, ensure_ascii=False) + "\n\n").encode("utf-8"))
+            _send_paced(self, model, extractive_text)
             done = {"id": "chatcmpl-rag", "object": "chat.completion.chunk", "model": model,
                     "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
             self.wfile.write(("data: " + json.dumps(done, ensure_ascii=False) + "\n\n").encode("utf-8"))
@@ -349,9 +362,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_header("Access-Control-Allow-Origin", "*")
                 self.end_headers()
                 self.close_connection = True
-                payload = {"id": "chatcmpl-demo", "object": "chat.completion.chunk", "model": model,
-                           "choices": [{"index": 0, "delta": {"content": hit}, "finish_reason": None}]}
-                self.wfile.write(("data: " + json.dumps(payload, ensure_ascii=False) + "\n\n").encode("utf-8"))
+                _send_paced(self, model, hit)
                 done = {"id": "chatcmpl-demo", "object": "chat.completion.chunk", "model": model,
                         "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
                 self.wfile.write(("data: " + json.dumps(done, ensure_ascii=False) + "\n\n").encode("utf-8"))
