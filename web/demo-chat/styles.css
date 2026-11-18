@@ -2999,3 +2999,11 @@ button.artifact-card {
 .hero-logo{width:min(240px,54vw)!important;height:auto!important;max-height:88px;object-fit:contain}
 .hero-title{position:relative;z-index:2}
 .hero-sub{position:relative;z-index:2}
+
+/* 2026-11-18 修正：hero 容器原来写死 126x108，内容溢出压到标题上 —— 改成自适应列排 */
+.hero-visual{width:auto!important;height:auto!important;margin:0 auto 22px!important}
+.hero-mark{width:auto!important;height:auto!important;flex-direction:column;align-items:center;gap:14px}
+.hero-logo{width:min(220px,50vw)!important;height:auto!important;max-height:64px}
+.hero-plant{width:min(230px,54vw)!important;height:auto!important}
+.hero-title{position:relative;z-index:3;margin-top:4px}
+.hero-sub{position:relative;z-index:3;max-width:760px;margin:0 auto}
