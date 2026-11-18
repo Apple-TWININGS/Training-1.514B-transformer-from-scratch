@@ -239,6 +239,9 @@ def main() -> int:
     ap.add_argument("--lr", type=float, default=2e-5)
     ap.add_argument("--warmup", type=int, default=50)
     ap.add_argument("--log-every", type=int, default=100)
+    #: 2026-11-18：中途存点（做「评测在训练回路里」的 capability 轨迹用）。
+    #: 0 = 只在结束时存；>0 = 每 N 步额外存 <out>.step{N}.pt（model-only，约 6 GB）
+    ap.add_argument("--save-every", type=int, default=0)
     ap.add_argument("--seed", type=int, default=1337)
     #: ⭐ 2026-11-10：份额权重。数据只留唯一一份，代码 ×3 这种「量」由这里给，
     #:    不再靠复制行（见 `_parse_mix`）。不给就是原来的均匀采样，逐位不变。
@@ -289,6 +292,15 @@ def main() -> int:
             el = time.time() - t0
             log(f"  step {step}/{args.steps} loss {loss.item():.4f} · lr {lr:.2e} · "
                 f"{seen / el:,.0f} 答案token/s · 显存 {torch.cuda.max_memory_allocated() / 1e9:.1f}G")
+        #: 中途存点：只给轨迹用，model-only，文件名带 step
+        if args.save_every and step % args.save_every == 0 and step != args.steps:
+            snap = pathlib.Path(str(args.out) + f".step{step}.pt")
+            torch.save({"model": model.state_dict(), "head": None,
+                        "meta": {"arch": cfg.get("arch", "legacy"), "arch_cfg": cfg,
+                                 "tokenizer": "tok65k", "sft_samples": len(rows),
+                                 "steps": args.steps, "step": step, "lr": args.lr, "seq": args.seq}},
+                       snap)
+            log(f"  [轨迹] 存点 {snap.name}（{snap.stat().st_size / 1e9:.2f} GB）")
 
     out = pathlib.Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

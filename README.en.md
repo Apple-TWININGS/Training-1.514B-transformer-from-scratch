@@ -370,25 +370,26 @@ Four arms, same suite, one variable at a time:
 
 | Arm | Base | SFT data | Total/610 | v3 | Tool | Know |
 |---|---|---|---:|---:|---:|---:|
-| M500L_S16 (no SFT) | — | — | 62 | 33 | 12 | 17 |
-| + B-200k (pro, as-is) | S16 | knowledge-heavy, no multi-step | 83 | 43 | 9 | 31 |
-| + B-200k (gen, as-is) | S16 | knowledge-heavy, no multi-step | 86 | 42 | 12 | 32 |
-| + B-500-80k (22% behaviour) | S12 | behaviour-heavy, knowledge-light | 83 | 35 | 14 | 34 |
-| **+ B200k-ms (200k + hard tool quotas)** | **S16** | **20k behaviour / 30k code / 70k knowledge / 80k business** | **127** | **60** | **18** | **49** |
+| M500L_S16 (no SFT) | — | — | 89 | 52 | 12 | 25 |
+| + B-200k (pro, as-is) | S16 | knowledge-heavy, no multi-step | 123 | 70 | 9 | 44 |
+| + B-200k (gen, as-is) | S16 | knowledge-heavy, no multi-step | 128 | 71 | 12 | 45 |
+| + B-500-80k (22% behaviour) | S12 | behaviour-heavy, knowledge-light | 105 | 53 | 14 | 38 |
+| **+ B200k-ms (200k + hard tool quotas)** | **S16** | **20k behaviour / 30k code / 70k knowledge / 80k business** | **160** | **87** | **18** | **55** |
+| **+ ms5 (final)** | **S16** | **+ action-word templates (2,000)** | **168** | **99** | 16 | 53 |
 
 Three findings:
 
-1. **SFT as such is worth +65 items** (62 → 127, +10.6 pp).
+1. **SFT as such is worth +79 items** (89 → 168, +13.0 pp).
 2. **It is not "more data", it is quota**: keeping 200k rows but pinning
    `tool_multistep 6,000 / tool_state 3,000 / tool_args 1,500 / tool_no_call 1,500 /
-   tool_refuse 1,200` moved v3 from 43 → 60 and tool from 9 → 18.
+   tool_refuse 1,200` moved v3 from 71 → 87 and tool from 12 → 18.
 3. **Swapping the base (S12 for S16) bought nothing**: S12 starts 8 items higher but ends 44 lower.
    In this band the data mix, not the base checkpoint, sets the ceiling.
 
-> **Judge-version caveat.** Every number in the table above was produced by judge v3.x
-> (2026-11-13). The v5.6 rewrite raises the same generations (ms5: 131 → **168**/610), so v3 and
-> v5.6 scores are not comparable. Cite the current board in §6.1; its figure is
-> `docs/bench/board610.png`, regenerated from `board610.json` by `ops/bench/_plot_board610.py`.
+> **Judge version.** Every row in the table above was **re-scored offline under judge v5.6**
+> (2026-11-18) from archived answer files (`ops/eval/_rejudge_610.py`), so all six rows share one
+> ruler. The v3-era numbers (62/83/86/83/127/131) survive only as historical narrative and must not
+> be mixed with this table. The current board and its figure are in §6.1.
 
 ### 6.3 English corpus: the gap was data, not modelling
 
