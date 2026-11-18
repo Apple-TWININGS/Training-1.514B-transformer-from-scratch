@@ -1,0 +1,79 @@
+/* 移动端适配（2026-11-19）
+ * 手机打开时：隐藏侧栏、主区占满、输入框/按钮加大、标题缩小，避免挤成一条
+ */
+@media (max-width: 860px) {
+  html, body { width: 100%; max-width: 100%; overflow-x: hidden; background: var(--bg); }
+  .app-shell {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  .sidebar {
+    position: fixed !important;
+    left: 0; top: 0; bottom: 0;
+    width: 260px !important;
+    flex-basis: 260px !important;
+    transform: translateX(-100%);
+    transition: transform .22s var(--ease, ease);
+    z-index: 60;
+  }
+  .app-shell.is-mobile-open .sidebar { transform: translateX(0); }
+  .sidebar-scrim { position: fixed; inset: 0; z-index: 55; background: rgba(0,0,0,.45); }
+
+  .main {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+  .topbar { padding: 8px 12px !important; }
+  .chat-scroll {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 10px !important;
+  }
+  .chat-inner {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* 欢迎区 */
+  .hero, .hero-inner, .hero-title, .hero-sub { max-width: 100% !important; }
+  .hero-title {
+    font-size: 26px !important;
+    line-height: 1.35 !important;
+    letter-spacing: 0 !important;
+    padding: 0 8px;
+  }
+  .hero-sub { font-size: 13px !important; padding: 0 12px; }
+  .suggestion-grid { grid-template-columns: 1fr !important; gap: 8px !important; }
+
+  /* 消息气泡 */
+  .message { gap: 8px !important; padding: 0 !important; }
+  .message .avatar { width: 34px !important; height: 34px !important; }
+  .md-body { font-size: 15px !important; line-height: 1.75 !important; }
+  .bubble, .msg-body { max-width: 100% !important; }
+  .md-body table { display: block; overflow-x: auto; }
+
+  /* 输入区 */
+  .composer-wrap, .composer {
+    position: sticky;
+    bottom: 0;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom)) !important;
+  }
+  .composer-input { font-size: 16px !important; }   /* 16px 可避免 iOS 自动放大 */
+  .composer-bar { flex-wrap: wrap; gap: 6px; }
+  .composer-tools { flex-wrap: wrap; gap: 6px; width: 100%; }
+  .tool-btn, .tool-toggle { font-size: 13px; padding: 6px 10px; }
+  .send-btn { width: 44px; height: 44px; }
+  .composer-hint { display: none; }
+  .model-select, .model-picker { font-size: 13px; }
+}
