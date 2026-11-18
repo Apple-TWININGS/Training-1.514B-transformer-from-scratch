@@ -2065,7 +2065,7 @@
     var duration = msg.thinkMs ? fmtDuration(msg.thinkMs) : (msg.streaming ? "思考中" : "");
     return '<details class="think-block"' + (msg.streaming ? " open" : "") + ">" +
       '<summary class="think-head">' + icon("brain", "think-icon") +
-      "<strong>" + (running ? "正在深度思考" : "已深度思考") + "</strong>" +
+      "<strong>" + (running ? "正在组织长答" : "已完成长答") + "</strong>" +
       (duration ? '<span class="think-time">' + escapeHtml(duration) + "</span>" : "") +
       '<span class="streaming-dots"' + (running ? "" : ' style="display:none"') + "><i></i><i></i><i></i></span>" +
       icon("chevron-down", "think-chevron") + "</summary>" +
@@ -3608,7 +3608,7 @@
           lines.push("");
         }
         if (m.reasoning) {
-          lines.push("<details><summary>深度思考</summary>");
+          lines.push("<details><summary>作答要点</summary>");
           lines.push("");
           lines.push(m.reasoning);
           lines.push("");
@@ -4411,7 +4411,7 @@
       state.settings.deepThink = !state.settings.deepThink;
       updateModeUI();
       scheduleSave();
-      toast(state.settings.deepThink ? "已开启深度思考" : "已关闭深度思考");
+      toast(state.settings.deepThink ? "已开启长答模式" : "已切换为简答");
     });
     els.searchToggle.addEventListener("click", function () {
       if (state.settings.mode === "agent") return;
