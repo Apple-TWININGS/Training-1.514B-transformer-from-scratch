@@ -69,6 +69,8 @@ def main() -> int:
     ap.add_argument("--max-new", type=int, default=256)
     ap.add_argument("--limit", type=int, default=0, help=">0 时只跑前 N 题（调试）")
     ap.add_argument("--batch", type=int, default=8, help="批量生成大小（0/1 = 逐条）")
+    ap.add_argument("--no-think", action="store_true",
+                    help="Qwen3 等思考模型：apply_chat_template(enable_thinking=False)")
     ap.add_argument("--template", default="qa", choices=["qa", "chat", "auto"],
                     help="qa=问：…\\n答：；chat=apply_chat_template；auto=有模板就用 chat")
     a = ap.parse_args()
@@ -110,9 +112,17 @@ def main() -> int:
         if _tpl == "auto":
             _tpl = "chat" if getattr(tok, "chat_template", None) else "qa"
         if _tpl == "chat" and getattr(tok, "chat_template", None):
-            prompts = [tok.apply_chat_template(
-                [{"role": "user", "content": it.get("q") or it.get("prompt")}],
-                tokenize=False, add_generation_prompt=True) for it in items]
+            def _tpl_one(it):
+                msgs = [{"role": "user", "content": it.get("q") or it.get("prompt")}]
+                try:
+                    return tok.apply_chat_template(
+                        msgs, tokenize=False, add_generation_prompt=True,
+                        enable_thinking=not a.no_think)
+                except TypeError:
+                    return tok.apply_chat_template(
+                        msgs, tokenize=False, add_generation_prompt=True)
+
+            prompts = [_tpl_one(it) for it in items]
         else:
             prompts = [f"问：{it.get('q') or it.get('prompt')}\n答：" for it in items]
         for start in range(0, len(items), bs):

@@ -101,10 +101,10 @@ def main() -> int:
         body.append(f"<tr{cls}>" + "".join(cells) + "</tr>")
 
     page = f"""<!doctype html><html lang="zh"><head><meta charset="utf-8">
-<title>610 题 · 小模型</title>
+<title>610 题 · {("小模型榜" if _small else "总榜")}</title>
 <style>{CSS}</style></head><body>
-<h1>{html.escape(data.get('title', '610 题 · 小模型'))}</h1>
-<div class="sub">{html.escape(data.get('sub', '610 = v3 285（八维）+ 工具 125 + 知识/英文/翻译 200 · 绿底是我们的模型'))}</div>
+<h1>{html.escape(data.get("title_all" if not _small else "title_small", "610 题"))}</h1>
+<div class="sub">{html.escape(data.get("sub_small" if _small else "sub_all", "610 = v3 285 + 工具 125 + supp 200"))}</div>
 <table><tr>{th}</tr>{''.join(body)}</table>
 <div class="note" style="margin-top:10px;line-height:1.7">卷别说明：<b>v3</b> 285 = 知识87·推理47·安全49·幻觉14·情商18·创作30·代码25·格式15 ｜ <b>tool</b> 125 = 工具调用（选择/参数/多步编排/不该调用/危险拒绝/结果解读/消歧）｜ <b>supp</b> 200 = supplementary 补充卷 = <b>领域140·英文30·翻译30</b>（supp 里**没有** knowledge 题；knowledge 只在 v3 的 87 题里）｜ trick 20 = 常识陷阱，单独报分不计入 610</div>
 <div class="note">{html.escape(data.get('note', ''))}</div>
