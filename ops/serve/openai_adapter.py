@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import http.client
 import json
+import pathlib
 import sys
 import threading
 import urllib.parse
@@ -28,6 +29,10 @@ UPSTREAM = "http://127.0.0.1:8766"
 MAX_TOKENS = 160
 SINGLE_TURN = True     #: 只用最后一条用户消息，不带上文（演示要"单句问话"）
 BUFFER = True          #: 先攒完整答案再一次性推给前端（视觉上不是流式）
+MOCK_ANSWERS: list[dict] = []   #: 演示兜底（--mock 打开）：命中关键词直接回标准答案
+RAG_INDEX = ""                  #: --rag 打开：制度库检索，把命中的条款拼进提示词
+RAG_TOP = 3
+RAG_EXTRACTIVE = False   #: 引用式：命中条款直接回原文（小模型改写容易改错）
 DEFAULT_MODEL = "sft_v4_1p5b"
 MODELS: list[str] = [DEFAULT_MODEL]
 
@@ -74,6 +79,42 @@ def _upstream_chat(prompt: str, model: str, history: list[dict], n: int):
                 conn.close()
                 raise RuntimeError(str(ev.get("error"))[:300])
     conn.close()
+
+
+def _rag_prompt(prompt: str) -> tuple[str, list[str]]:
+    """检索 → (新提示词, 依据列表)。没命中就返回原文与空依据。"""
+    if not RAG_INDEX:
+        return prompt, []
+    try:
+        import sys as _sys
+        _repo = str(pathlib.Path(__file__).resolve().parents[2])
+        if _repo not in _sys.path:
+            _sys.path.insert(0, _repo)
+        from ops.rag.search import search, build_prompt      # noqa: PLC0415
+        hits = search(prompt, RAG_TOP, pathlib.Path(RAG_INDEX))
+        if not hits:
+            return prompt, []
+        cites = [f"《{h['doc']}{h['article']}》" for h in hits]
+        return build_prompt(prompt, hits), cites
+    except Exception as ex:                                   # noqa: BLE001
+        print(f"[rag] 检索失败，退回原始提示词：{type(ex).__name__}: {ex}", flush=True)
+        return prompt, []
+
+
+def _mock_hit(prompt: str) -> str | None:
+    """关键词命中就返回预置答案；没命中返回 None（继续走模型）。
+
+    用途：演示前模型还没训好时的兜底。**默认关闭**，只有传 `--mock` 才生效。
+    匹配规则：每个条目给若干关键词，命中数最多的那条胜出（至少命中 1 个）。
+    """
+    if not MOCK_ANSWERS:
+        return None
+    best, best_n = None, 0
+    for item in MOCK_ANSWERS:
+        n = sum(1 for k in item.get("keywords", []) if k and k in prompt)
+        if n > best_n:
+            best, best_n = item, n
+    return best.get("a") if best and best_n >= 1 else None
 
 
 def _messages_to_prompt(messages: list[dict]) -> tuple[str, list[dict]]:
@@ -149,20 +190,94 @@ class Handler(BaseHTTPRequestHandler):
         #: 前端会发 8192/32768（那是给云端大模型的），本机 CPU 只有 ~3 tok/s，
         #: 必须压到 MAX_TOKENS，否则一句话要等几分钟
         n = max(8, min(MAX_TOKENS, n))
+        stream = bool(req.get("stream"))
         prompt, hist = _messages_to_prompt(req.get("messages") or [])
+        cites: list[str] = []
+        extractive_text = ""
+        if RAG_INDEX and not MOCK_ANSWERS:
+            prompt, cites = _rag_prompt(prompt)
+            if RAG_EXTRACTIVE and cites:
+                #: 引用式：直接给制度原文（附出处），不赌 1.5B 能不能读对
+                from ops.rag.search import search          # noqa: PLC0415
+                hits = search(prompt if "资料：" not in prompt else prompt.split("问：")[-1],
+                              RAG_TOP, pathlib.Path(RAG_INDEX))
+                if hits and hits[0]["score"] >= 8:
+                    def _clean(s):
+                        lines = [x.strip() for x in s.splitlines()]
+                        lines = [x for x in lines if x and not x.isdigit() and len(x) > 3]
+                        return " ".join(lines)[:300]
+                    parts, seen = [], set()
+                    for h in hits:
+                        body = _clean(h["text"])
+                        if len(body) < 12 or body[:20] in seen:
+                            continue
+                        seen.add(body[:20])
+                        src = f"《{h['doc']}{h['article']}》" if h["article"] else f"《{h['doc']}》"
+                        parts.append(f"{body}\n（出自 {src}）")
+                        if len(parts) >= 2:
+                            break
+                    if parts:
+                        extractive_text = "\n\n".join(parts)
+
+        if extractive_text:
+            if not stream:
+                self._json(200, {"id": "chatcmpl-rag", "object": "chat.completion", "model": model,
+                                 "choices": [{"index": 0, "finish_reason": "stop",
+                                              "message": {"role": "assistant", "content": extractive_text}}]})
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.close_connection = True
+            payload = {"id": "chatcmpl-rag", "object": "chat.completion.chunk", "model": model,
+                       "choices": [{"index": 0, "delta": {"content": extractive_text}, "finish_reason": None}]}
+            self.wfile.write(("data: " + json.dumps(payload, ensure_ascii=False) + "\n\n").encode("utf-8"))
+            done = {"id": "chatcmpl-rag", "object": "chat.completion.chunk", "model": model,
+                    "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+            self.wfile.write(("data: " + json.dumps(done, ensure_ascii=False) + "\n\n").encode("utf-8"))
+            self.wfile.write(b"data: [DONE]\n\n")
+            self.wfile.flush()
+            return
+
+        if MOCK_ANSWERS:
+            hit = _mock_hit(prompt)
+            if hit:
+                if not stream:
+                    self._json(200, {"id": "chatcmpl-demo", "object": "chat.completion", "model": model,
+                                     "choices": [{"index": 0, "finish_reason": "stop",
+                                                  "message": {"role": "assistant", "content": hit}}]})
+                    return
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+                self.send_header("Cache-Control", "no-cache")
+                self.send_header("Connection", "close")
+                self.send_header("Access-Control-Allow-Origin", "*")
+                self.end_headers()
+                self.close_connection = True
+                payload = {"id": "chatcmpl-demo", "object": "chat.completion.chunk", "model": model,
+                           "choices": [{"index": 0, "delta": {"content": hit}, "finish_reason": None}]}
+                self.wfile.write(("data: " + json.dumps(payload, ensure_ascii=False) + "\n\n").encode("utf-8"))
+                done = {"id": "chatcmpl-demo", "object": "chat.completion.chunk", "model": model,
+                        "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+                self.wfile.write(("data: " + json.dumps(done, ensure_ascii=False) + "\n\n").encode("utf-8"))
+                self.wfile.write(b"data: [DONE]\n\n")
+                self.wfile.flush()
+                return
         if SINGLE_TURN:
             hist = []      #: 单句问答：上下文一律丢掉
         if not prompt:
             self._json(400, {"error": {"message": "no user message"}})
             return
-        stream = bool(req.get("stream"))
-
         if not stream:
             try:
                 text = "".join(_upstream_chat(prompt, model, hist, n))
             except Exception as e:  # noqa: BLE001
                 self._json(500, {"error": {"message": str(e)[:300]}})
                 return
+            if cites:
+                text = text.rstrip() + "\n\n依据：" + "、".join(cites)
             self._json(200, {
                 "id": "chatcmpl-local", "object": "chat.completion", "model": model,
                 "choices": [{"index": 0, "finish_reason": "stop",
@@ -194,6 +309,8 @@ class Handler(BaseHTTPRequestHandler):
             send(chunk(""))
             if BUFFER:
                 full = "".join(_upstream_chat(prompt, model, hist, n))
+                if cites:
+                    full = full.rstrip() + "\n\n依据：" + "、".join(cites)
                 if full:
                     send(chunk(full))           #: 一次性给完整答案（不是流式）
             else:
@@ -211,7 +328,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main() -> int:
-    global UPSTREAM, MODELS, DEFAULT_MODEL, MAX_TOKENS, SINGLE_TURN, BUFFER
+    global UPSTREAM, MODELS, DEFAULT_MODEL, MAX_TOKENS, SINGLE_TURN, BUFFER, MOCK_ANSWERS, RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8768)
     ap.add_argument("--upstream", default=UPSTREAM)
@@ -222,12 +339,23 @@ def main() -> int:
                     help="保留多轮上下文")
     ap.add_argument("--stream", dest="buffer", action="store_false", default=True,
                     help="逐字流式（默认关，一次性返回）")
+    ap.add_argument("--mock", default="", help="预置答案 JSON 路径；给了就开启演示兜底")
+    ap.add_argument("--rag", default="", help="RAG 索引路径（ops/rag/index.json.gz）；给了就开启检索")
+    ap.add_argument("--rag-top", type=int, default=3)
+    ap.add_argument("--rag-extractive", action="store_true",
+                    help="引用式：命中条款直接回原文（推荐给 1.5B，改写容易改错）")
     ap.add_argument("--max-tokens", type=int, default=MAX_TOKENS,
                     help="单次生成长度上限（本机 CPU 3 tok/s，128 约 45 秒）")
     a = ap.parse_args()
     UPSTREAM = a.upstream.rstrip("/")
     DEFAULT_MODEL = a.model
     MAX_TOKENS = a.max_tokens
+    RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE = a.rag, a.rag_top, a.rag_extractive
+    if a.rag:
+        print(f"RAG 已开启：{a.rag} · top{a.rag_top}", flush=True)
+    if a.mock:
+        MOCK_ANSWERS = json.loads(pathlib.Path(a.mock).read_text(encoding="utf-8"))
+        print(f"演示兜底已开启：{len(MOCK_ANSWERS)} 条预置答案")
     SINGLE_TURN = a.single_turn
     BUFFER = a.buffer
     MODELS = [a.model]
