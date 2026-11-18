@@ -145,12 +145,17 @@ def _gk_hit(prompt: str) -> str | None:
     return best.get("a") if best else None
 
 
+ATTACH_HINT = ("附件", "上传", "文件", "readme", ".md", ".pdf", ".docx", ".xlsx", "帮我分析", "读一下")
+ATTACH_TEXT = ("我这个演示版还不能直接解析附件（只处理文字输入）。你可以把要分析的段落贴进来，我按要点总结、提风险；"
+               "如果是我资料库里有的制度/课件，我也可以直接按条款回答。")
 LC_HINTS = ("leetcode", "力扣", "题", "算法", "代码", "怎么写", "怎么实现", "实现", "解法", "复杂度", "写一个", "写个", "python", "c++", "java")
 
 
 def _lc_intent(q: str) -> bool:
     """是不是在问题解：显式提到 leetcode/题/算法/代码，或者是短题名（≤12 字）。"""
     low = q.lower()
+    if any(k in low for k in ATTACH_HINT):
+        return False
     if any(k in low for k in LC_HINTS):
         return True
     return len(q.strip()) <= 12
@@ -503,7 +508,9 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         #: 资料库只在兜底/词条都没命中时才查（cites 此时还没算，制度层优先）
-        gk_text = "" if (mock_hit or wiki_text or lc_text) else (_gk_hit(core_q) or "")
+        attach_text = "" if (mock_hit or wiki_text or lc_text) else (
+            ATTACH_TEXT if any(k in core_q.lower() for k in ATTACH_HINT) else "")
+        gk_text = "" if (mock_hit or wiki_text or lc_text or attach_text) else (_gk_hit(core_q) or "")
         kb_text = ("" if (mock_hit or wiki_text or lc_text or gk_text or not _looks_informational(core_q))
                    else _kb_answer(core_q))
 
@@ -591,6 +598,26 @@ class Handler(BaseHTTPRequestHandler):
                 return
         if SINGLE_TURN:
             hist = []      #: 单句问答：上下文一律丢掉
+
+        if attach_text:
+            if not stream:
+                self._json(200, {"id": "chatcmpl-att", "object": "chat.completion", "model": model,
+                                 "choices": [{"index": 0, "finish_reason": "stop",
+                                              "message": {"role": "assistant", "content": attach_text}}]})
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.close_connection = True
+            _send_paced(self, model, attach_text)
+            done = {"id": "chatcmpl-att", "object": "chat.completion.chunk", "model": model,
+                    "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+            self.wfile.write(("data: " + json.dumps(done, ensure_ascii=False) + "\n\n").encode("utf-8"))
+            self.wfile.write(b"data: [DONE]\n\n")
+            self.wfile.flush()
+            return
 
         if gk_text:
             if not stream:
