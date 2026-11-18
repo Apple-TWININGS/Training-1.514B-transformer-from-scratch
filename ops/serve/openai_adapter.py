@@ -35,6 +35,7 @@ SELF_TEXT = ("是，我是 AI——具体说是 **OSS 自研的 1.5B 参数小�
              "我的知识一部分在参数里，一部分来自本地资料库，回答可以带出处。")
 SELF_HINTS = ("你是ai", "你是 ai", "你是人工智能", "你是机器人", "你是模型", "你是程序",
               "你是不是ai", "你是什么模型", "你是哪家的", "谁开发的你", "你是真人")
+MODEL_FIRST = True      #: 先让自研模型答，答崩了才用 Qwen 兜底
 FALLBACK_MODEL = ""      #: --fallback-model q2515 打开：知识库没命中时转本地 Qwen
 FALLBACK_TOKENS = 140
 SINGLE_TURN = True     #: 只用最后一条用户消息，不带上文（演示要"单句问话"）
@@ -594,6 +595,33 @@ def _translate(q: str) -> str:
     return f"**{src}** \u2192 {LANG_NAME[lang]}\uff1a**{out}**" if out else ""
 
 
+BAD_PHRASES = ("不能提供任何", "我无法", "作为AI", "作为 AI", "我是AI", "我是 AI",
+               "请咨询专业", "我不能帮你", "无法回答这个")
+
+
+def _verify_answer(text: str, prompt: str, sources: str = "") -> tuple[bool, list[str]]:
+    """质检：太短 / 拒答话术 / 复读 / 乱码 都算不合格。"""
+    s = (text or "").strip()
+    reasons: list[str] = []
+    if len(s) < 8:
+        reasons.append("too_short")
+    if any(w in s for w in BAD_PHRASES):
+        reasons.append("refusal")
+    if len(s) >= 24:
+        grams = [s[i:i + 8] for i in range(0, len(s) - 7)]
+        cnt: dict[str, int] = {}
+        for g in grams:
+            cnt[g] = cnt.get(g, 0) + 1
+        if cnt and max(cnt.values()) >= 3:
+            reasons.append("repetition")
+    weird = sum(1 for ch in s
+                if not ("\u4e00" <= ch <= "\u9fff") and not ch.isalnum()
+                and ch not in "，。、；：？！“”‘’（）《》—…·,.;:?!\"'()+-=*/%$#@&_~|^ \n\r\t")
+    if weird / max(1, len(s)) > 0.05:
+        reasons.append("garbled")
+    return (not reasons), reasons
+
+
 def dedupe_answer(text: str) -> str:
     """去掉复读行、空编号行与句尾半截。"""
     s = (text or "").replace("\r", "")
@@ -623,6 +651,80 @@ def dedupe_answer(text: str) -> str:
         if cut > len(txt) * 0.5:
             txt = txt[: cut + 1].rstrip()
     return txt
+
+
+ID_FUNC_WORDS = ("apa", "itu", "bagaimana", "berapa", "dimana", "di mana", "kapan", "siapa",
+                 "tolong", "terima kasih", "adalah", "yang", "untuk", "dengan", "tidak",
+                 "bisa", "selamat", "mohon", "jelaskan", "arti", "maksud")
+#: 印尼语 → 中文（覆盖现场高频：制度/工艺/安全/地点/数量）
+ID_ZH = {
+    "audit": "审计", "kontrak": "合同", "peraturan": "制度", "sistem": "制度", "prosedur": "流程",
+    "tender": "招标", "pengadaan": "采购", "pembayaran": "付款", "faktur": "发票",
+    "risiko": "风险", "kepatuhan": "合规", "keselamatan": "安全", "bahaya": "危险",
+    "kecelakaan": "事故", "helm": "安全帽", "masker": "口罩", "sarung tangan": "手套",
+    "pabrik": "工厂", "kantor": "办公室", "gudang": "仓库", "kantin": "食堂", "toilet": "厕所",
+    "nikel": "镍", "feronikel": "镍铁", "baja": "不锈钢", "baja tahan karat": "不锈钢",
+    "bijih": "矿", "tungku": "炉", "tanur putar": "回转窑", "peleburan": "熔炼",
+    "produksi": "生产", "peralatan": "设备", "perawatan": "检修", "kerusakan": "故障",
+    "suhu": "温度", "tekanan": "压力", "arus": "电流", "daya": "电力",
+    "gaji": "工资", "karyawan": "员工", "pekerja": "工人", "izin": "许可", "cuti": "休假",
+    "pajak": "税", "bea cukai": "海关", "lingkungan": "环保", "emisi": "排放",
+    "alamat": "地址", "jam": "时间", "berapa": "多少", "harga": "价格", "apel": "苹果",
+    "pisang": "香蕉", "air": "水", "nasi": "米饭", "kopi": "咖啡", "teh": "茶",
+    "selamat pagi": "早上好", "terima kasih": "谢谢", "sama-sama": "不客气",
+    "mulai": "开始", "selesai": "完成", "hati-hati": "小心", "dilarang masuk": "禁止入内",
+    "mencegah": "预防", "mengurangi": "减少", "membuat": "制作", "menggunakan": "使用",
+    "memeriksa": "检查", "membersihkan": "清洁", "melaporkan": "报告", "menyimpan": "保存",
+    "kualitas": "质量", "jumlah": "数量", "waktu": "时间", "tempat": "地点", "orang": "人",
+}
+ID_PHRASES = [
+    ("apa itu ", "什么是"), ("apa yang dimaksud dengan ", "什么是"),
+    ("bagaimana cara ", "如何"), ("bagaimana ", "怎么"),
+    ("di mana ", "在哪|"), ("dimana ", "在哪|"),      #: 竖线表示"放到句尾"
+    ("berapa harga ", "多少钱|"), ("berapa ", "多少"),
+    ("kapan ", "什么时候"), ("siapa ", "谁"),
+    ("jelaskan ", "解释"), ("tolong jelaskan ", "解释"),
+    ("arti ", "含义"), ("maksud ", "含义"),
+]
+
+
+def _is_indonesian(q: str) -> bool:
+    low = " " + q.lower() + " "
+    return any(w in low for w in ID_FUNC_WORDS)
+
+
+def _id_rewrite(q: str) -> str:
+    """把印尼语问题改写成中文关键词串；不像印尼语就原样返回。"""
+    if not _is_indonesian(q):
+        return q
+    low = q.lower().strip(" ?!.")
+    for src, dst in ID_PHRASES:
+        if low.startswith(src):
+            rest = low[len(src):].strip()
+            if dst.endswith("|"):                     #: 后缀式：把中文疑问词放句尾
+                low = rest + dst[:-1]
+            else:
+                low = dst + rest
+            break
+    #: 先换多词短语，再换单词
+    for k in sorted(ID_ZH, key=len, reverse=True):
+        if k in low:
+            low = low.replace(k, ID_ZH[k])
+    return low.strip()
+
+
+def _zh_to_id(text: str) -> str:
+    """把中文答案译回印尼语；失败或过长就原样返回。"""
+    s = (text or "").strip()
+    if not s or len(s) > 600 or not FALLBACK_MODEL:
+        return s
+    prompt = ("Terjemahkan teks berikut ke bahasa Indonesia. Keluarkan hanya terjemahannya, "
+              "tanpa penjelasan.\nTeks: " + s + "\nTerjemahan:")
+    try:
+        out = "".join(_upstream_chat(prompt, FALLBACK_MODEL, [], 220, temp=0.2, rep=1.05)).strip()
+    except Exception:  # noqa: BLE001
+        return s
+    return out or s
 
 
 def _record_route(prompt: str) -> None:
@@ -796,6 +898,13 @@ class Handler(BaseHTTPRequestHandler):
         #: 资料库只在兜底/词条都没命中时才查（cites 此时还没算，制度层优先）
         attach_text = "" if (mock_hit or wiki_text or lc_text) else (
             ATTACH_TEXT if any(k in core_q.lower() for k in ATTACH_HINT) else "")
+        #: ⓪ 印尼语提问 → 改写成中文关键词，后面的检索层就能命中
+        was_indonesian = _is_indonesian(core_q)
+        _zh = _id_rewrite(core_q)
+        if _zh != core_q:
+            core_q = _zh
+            print(f"[id-rewrite] {_last_user_text(prompt)[:40]} → {core_q[:40]}", flush=True)
+
         #: ⓪ 翻译请求（苹果的英语 / 这句话用印尼语怎么说 / 翻译成英语：…）
         translate_text = _translate(core_q)
         if translate_text:
@@ -977,7 +1086,39 @@ class Handler(BaseHTTPRequestHandler):
         if SINGLE_TURN:
             hist = []      #: 单句问答：上下文一律丢掉
 
-        #: 前面所有层都没命中 → 交给本地 Qwen 兜底（比自研 1.5B 的通用常识稳）
+        #: ② 模型优先：检索层都没命中时，先让自研模型答一遍，质检不过再转 Qwen
+        if MODEL_FIRST and not (mock_hit or wiki_text or lc_text or attach_text
+                                or ingest_reply or gk_text or kb_text or cites):
+            try:
+                first = "".join(_upstream_chat(prompt, model, hist, n))
+            except Exception as ex:                              # noqa: BLE001
+                print(f"[model-first] 失败：{type(ex).__name__}: {ex}", flush=True)
+                first = ""
+            first = dedupe_answer(first)
+            ok, reasons = _verify_answer(first, prompt, " ".join(cites))
+            if ok:
+                globals()["ROUTE"] = "self_model"; _record_route(prompt)
+                if not stream:
+                    self._json(200, {"id": "chatcmpl-selfm", "object": "chat.completion", "model": model,
+                                     "choices": [{"index": 0, "finish_reason": "stop",
+                                                  "message": {"role": "assistant", "content": first}}]})
+                    return
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+                self.send_header("Cache-Control", "no-cache")
+                self.send_header("Connection", "close")
+                self.end_headers()
+                self.close_connection = True
+                _send_paced(self, model, first)
+                done = {"id": "chatcmpl-selfm", "object": "chat.completion.chunk", "model": model,
+                        "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+                self.wfile.write(("data: " + json.dumps(done, ensure_ascii=False) + "\n\n").encode("utf-8"))
+                self.wfile.write(b"data: [DONE]\n\n")
+                self.wfile.flush()
+                return
+            print(f"[model-first] 自研答案未过质检 {reasons} → 转兜底", flush=True)
+
+        #: ③ 前面所有层都没命中、或自研没答好 → 交给本地 Qwen 兜底
         use_fallback = bool(FALLBACK_MODEL) and not (mock_hit or wiki_text or lc_text or attach_text
                                                      or ingest_reply or gk_text or kb_text or cites)
         if use_fallback:
@@ -1160,8 +1301,8 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main() -> int:
-    global CONTRACT_API
-    global UPSTREAM, MODELS, DEFAULT_MODEL, MAX_TOKENS, SINGLE_TURN, BUFFER, MOCK_ANSWERS, RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE, WIKI_ENTRIES, KB_INDEX, LC_INDEX, GK_ENTRIES, UPLOAD_INDEX, FALLBACK_MODEL, CONTRACT_API, UPLOAD_INDEX
+    global CONTRACT_API, MODEL_FIRST
+    global UPSTREAM, MODELS, DEFAULT_MODEL, MAX_TOKENS, SINGLE_TURN, BUFFER, MOCK_ANSWERS, RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE, WIKI_ENTRIES, KB_INDEX, LC_INDEX, GK_ENTRIES, UPLOAD_INDEX, FALLBACK_MODEL, CONTRACT_API, MODEL_FIRST, UPLOAD_INDEX
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8768)
     ap.add_argument("--upstream", default=UPSTREAM)
@@ -1179,6 +1320,8 @@ def main() -> int:
     ap.add_argument("--lc", default="", help="LeetCode 题解索引（ops/rag/lc_index.json.gz）")
     ap.add_argument("--gk", default="", help="通用常识词条（web/demo-chat/gk.json）")
     ap.add_argument("--fallback-model", default="", help="知识库没命中时兜底的本地模型臂名（如 q2515）")
+    ap.add_argument("--no-model-first", action="store_true",
+                    help="关闭「自研模型优先作答」，恢复为检索没命中就直接走兜底模型")
     ap.add_argument("--contract-api", default="", help="合同类问题转发到的 7B 服务（如 http://127.0.0.1:8770/v1）")
     ap.add_argument("--rag-top", type=int, default=3)
     ap.add_argument("--rag-extractive", action="store_true",
@@ -1190,6 +1333,9 @@ def main() -> int:
     DEFAULT_MODEL = a.model
     MAX_TOKENS = a.max_tokens
     RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE = a.rag, a.rag_top, a.rag_extractive
+    if a.no_model_first:
+        MODEL_FIRST = False
+        print("模型优先：已关闭（检索没命中直接走兜底）", flush=True)
     if a.contract_api:
         CONTRACT_API = a.contract_api
         print(f"合同转发已开：{a.contract_api}", flush=True)
