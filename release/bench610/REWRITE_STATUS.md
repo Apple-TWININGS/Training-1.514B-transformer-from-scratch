@@ -71,6 +71,26 @@ Identify the municipality that serves as…         hit
 **86 道**找到 q+gold+check 全零。剩余需要逐题人工重写（估 200+ 道），
 而且 gold/check 还要单独过一遍——不是这次会话内能保证 100% 的。
 
+## 2.1 两轮 q 搜索的实际结果（q-only）
+
+对 348 道非 english/translation 的 q 命中题做了两轮候选搜索（第一轮 12–28 变体，
+第二轮 20–80 变体 + dim 专用模板）：
+
+- 第一轮零交集：**190 道**
+- 第二轮新增：**1 道**
+- **仍残余：157 道**（q-only）
+  - eq 57、agent 24、reasoning 23、safety 15、code 15、domain 8、
+    knowledge 5、halluc 4、creative 5、fmt 1
+
+残余集中在两类：
+1. **eq / safety**：题面里的场景句本身在 SFT 里（“养了十年的狗走了”这类），
+   换模板不够，必须换场景细节/数字/人物；
+2. **reasoning / code / agent**：题干含数字、函数名、工具参数，改这些就要同步改
+   gold/check；纯同义替换无法打断 `12 千克`、`def rev`、`get_weather` 这类 8-gram。
+
+这 157 道需要逐题人工重写（换实例/数字/场景），不是变体搜索能覆盖的。
+`build/q_rewrites.json` 保存了已找到零交集的 191 道 q。
+
 ## 3. 已经做过的尝试（未写进 items）
 
 - `build/sft_scan.py`：对 v3 + v5 一次扫完 q/gold/check 的 8-gram（ahocorasick）。
