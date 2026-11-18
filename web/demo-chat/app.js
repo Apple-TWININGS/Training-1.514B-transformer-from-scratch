@@ -1945,7 +1945,7 @@
 
     return '<div class="hero-visual"' + (isAgent ? ' data-mode="agent"' : "") + '>' +
       '<div class="hero-glow"></div><div class="hero-ring ring-one"></div><div class="hero-ring ring-two"></div>' +
-      '<div class="hero-mark"><img class="hero-plant" src="oss-plant.png" alt="OSS 冶炼基地"><img class="hero-logo" src="oss-logo.png" alt="XMXYG OSS"></div>' +
+      '<div class="hero-mark"><img class="hero-logo" src="oss-logo.png" alt="XMXYG OSS"><img class="hero-plant" src="oss-plant.png" alt="OSS 冶炼基地"></div>' +
       "</div>" +
       '<p class="hero-eyebrow"><span></span>' + eyebrow + "<span></span></p>" +
       '<h1 class="hero-title" id="welcomeTitle">' + title + "</h1>" +
@@ -2184,7 +2184,7 @@
     }
     var errorHtml = msg.error ? '<div class="error-box">' + icon("warning") + "<span>" + escapeHtml(msg.error) + '</span><button class="retry-link" type="button" data-action="regenerate">重试</button></div>' : "";
     return '<article class="message is-ai' + (isStreaming ? " is-streaming" : "") + '" data-msg-id="' + escapeAttr(msg.id) + '">' +
-      '<span class="msg-avatar ai" aria-hidden="true"><img src="oss-logo.png" alt="OSS"></span>' +
+      '<span class="msg-avatar ai" aria-hidden="true"><img src="oss-avatar.png" alt="OSS"></span>' +
       '<div class="ai-content">' +
       '<div class="ai-head"><span class="ai-name">OSS 自研模型</span><span class="ai-model">' + escapeHtml(msg.modelLabel || (agent ? "Agent" : "OSS-1.5B")) + "</span>" +
       (msg.demo ? '<span class="demo-pill">演示</span>' : "") +

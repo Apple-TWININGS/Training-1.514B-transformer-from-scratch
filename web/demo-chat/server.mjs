@@ -100,6 +100,7 @@ const STATIC_FILES = new Map([
   ["/oss-logo.png", "oss-logo.png"],
   ["/fortune500.png", "fortune500.png"],
   ["/oss-plant.png", "oss-plant.png"],
+  ["/oss-avatar.png", "oss-avatar.png"],
 ]);
 
 const agentRuns = new Map();
