@@ -3007,3 +3007,14 @@ button.artifact-card {
 .hero-plant{width:min(230px,54vw)!important;height:auto!important}
 .hero-title{position:relative;z-index:3;margin-top:4px}
 .hero-sub{position:relative;z-index:3;max-width:760px;margin:0 auto}
+
+/* 2026-11-18：① logo 与夜景图左右并列 ② 去掉轻微晃动（mark-float 动画） */
+.hero-mark{flex-direction:row!important;align-items:center!important;justify-content:center!important;
+  gap:22px!important;animation:none!important}
+.hero-mark .hero-logo{width:min(210px,26vw)!important;max-height:56px!important;animation:none!important}
+.hero-mark .hero-plant{width:min(210px,26vw)!important;animation:none!important}
+.hero-visual .hero-glow,.hero-visual .hero-ring{animation:none!important}   /* 光晕/圆环也别呼吸 */
+@media (max-width:560px){
+  .hero-mark{flex-direction:column!important;gap:14px!important}
+  .hero-mark .hero-logo,.hero-mark .hero-plant{width:min(200px,60vw)!important}
+}

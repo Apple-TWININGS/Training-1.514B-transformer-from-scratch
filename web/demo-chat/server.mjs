@@ -53,7 +53,8 @@ const AUTH_REQUIRED = !!ACCESS_PASSWORD;
 const API_BASE = (process.env.DEEPSEEK_BASE_URL || "https://api.deepseek.com").replace(/\/+$/, "");
 const CHAT_ENDPOINT = API_BASE.endsWith("/chat/completions") ? API_BASE : API_BASE + "/chat/completions";
 const MODELS_ENDPOINT = API_BASE.replace(/\/chat\/completions$/, "") + "/models";
-const MODEL_FLASH = process.env.DEEPSEEK_FLASH_MODEL || "deepseek-flash";
+const DEMO_MODELS = String(process.env.DEMO_MODELS || "sft_v4_1p5b,sft_demo_v5,sft_demo_v4,s16arm8,s16arm6,s16arm7,s16arm11,armB_gen,armB_pro,ms5").split(",").map((x) => x.trim()).filter(Boolean);
+const MODEL_FLASH = process.env.DEEPSEEK_FLASH_MODEL || DEMO_MODELS[0] || "sft_v4_1p5b";
 const MODEL_PRO = process.env.DEEPSEEK_PRO_MODEL || "deepseek-v4-pro";
 const MODEL_CHAT = MODEL_FLASH;
 const MODEL_REASONER = MODEL_PRO;
@@ -1167,7 +1168,8 @@ async function handleChat(req, res, body) {
 
   const legacyReasoner = body.model === "deepseek-reasoner";
   const wantsPro = body.model === "pro" || body.model === "deepseek-v4-pro" || body.model === MODEL_PRO || legacyReasoner;
-  const model = wantsPro ? MODEL_PRO : MODEL_FLASH;
+  const literal = typeof body.model === "string" && body.model && body.model !== "flash" && body.model !== "pro";
+  const model = literal ? body.model : (wantsPro ? MODEL_PRO : MODEL_FLASH);
   const deepThink = body.deepThink === true || body.thinking === true || legacyReasoner;
   if (wantsPro && messages.some((m) => hasImageBlock(m.content))) {
     return sendJson(res, 400, { error: "V4 Pro 不支持图片输入，请切换到 V4.1 Flash。" });
@@ -2387,10 +2389,12 @@ const server = http.createServer(async (req, res) => {
           reasoner: MODEL_PRO,
           agent: MODEL_AGENT,
         },
-        modelOptions: [
-          { id: "flash", label: "OSS-1.5B", description: "自研 1.5B · 从零训练 + 领域微调" },
-          { id: "pro", label: "OSS-1.5B（长答）", description: "同一模型的更长回答" },
-        ],
+        //: 2026-11-18：下拉直接列可切换的臂（S16 / armB / ms 系列也能选）
+        modelOptions: DEMO_MODELS.map((id) => ({
+          id,
+          label: id === "sft_v4_1p5b" ? "OSS-1.5B（v4）" : id,
+          description: id === "sft_v4_1p5b" ? "自研 1.5B · 从零训练 + 领域微调" : "本机可选臂",
+        })),
         agentEfforts: AGENT_EFFORTS,
         agentDefaultEffort: AGENT_DEFAULT_EFFORT,
         agentModels: [
