@@ -31,6 +31,10 @@ UPSTREAM = "http://127.0.0.1:8766"
 MAX_TOKENS = 360
 CONTRACT_API = ""        #: --contract-api http://127.0.0.1:8770/v1（021 上的 Qwen2-7B）
 CONTRACT_HINTS = ("合同", "条款", "违约", "管辖", "甲方", "乙方", "协议", "法务", "审一下")
+SELF_TEXT = ("是，我是 AI——具体说是 **OSS 自研的 1.5B 参数小模型**（从零预训练，装的是 OSS 与象屿的领域知识）。"
+             "我不是阿里云、DeepSeek 或其它外部大模型，也不联网。")
+SELF_HINTS = ("你是ai", "你是 ai", "你是人工智能", "你是机器人", "你是模型", "你是程序",
+              "你是不是ai", "你是什么模型", "你是哪家的", "谁开发的你", "你是真人")
 FALLBACK_MODEL = ""      #: --fallback-model q2515 打开：知识库没命中时转本地 Qwen
 FALLBACK_TOKENS = 140
 SINGLE_TURN = True     #: 只用最后一条用户消息，不带上文（演示要"单句问话"）
@@ -796,6 +800,10 @@ class Handler(BaseHTTPRequestHandler):
         translate_text = _translate(core_q)
         if translate_text:
             globals()["ROUTE"] = "translate"; _record_route(core_q)
+
+        #: 身份类问题：绝不交给外部兜底模型（它会自称阿里云/DeepSeek）
+        self_text = "" if (mock_hit or wiki_text or lc_text or gk_text) else (
+            SELF_TEXT if any(k in core_q.lower() for k in SELF_HINTS) else "")
 
         #: 合同类问题 → 021 上的 Qwen2-7B（自研 1.5B 做不了这个）
         contract_text = ""
