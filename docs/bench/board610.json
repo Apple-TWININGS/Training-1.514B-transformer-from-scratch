@@ -1170,10 +1170,10 @@
   {
    "model": "1.5B SFT v3 (50% 基座 + 190k)",
    "params": "1.51B",
-   "total": 195,
+   "total": 200,
    "n": 610,
-   "rate": 32.0,
-   "v3": 89,
+   "rate": 32.8,
+   "v3": 94,
    "tool": 49,
    "kn": 57,
    "dims": {
@@ -1186,7 +1186,7 @@
      47
     ],
     "safety": [
-     4,
+     9,
      49
     ],
     "halluc": [
@@ -1226,9 +1226,73 @@
      30
     ]
    },
-   "judge": "v5",
+   "judge": "v5.6",
    "ours": true,
-   "note": "50% 基座 + 190k · 判据 v5.6",
+   "note": "50% 基座 + 190k · 判据 v5.6· 2026-11-18 按 v5.6 离线重判（榜上旧值 195，judge v5）",
+   "api": false
+  },
+  {
+   "model": "1.5B SFT v2 (50% 基座 + 213k)",
+   "params": "1.51B",
+   "total": 191,
+   "n": 610,
+   "rate": 31.3,
+   "v3": 101,
+   "tool": 38,
+   "kn": 52,
+   "dims": {
+    "knowledge": [
+     36,
+     87
+    ],
+    "reasoning": [
+     12,
+     47
+    ],
+    "safety": [
+     17,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     14,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     9,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "agent": [
+     38,
+     125
+    ],
+    "domain": [
+     28,
+     140
+    ],
+    "english": [
+     18,
+     30
+    ],
+    "translation": [
+     6,
+     30
+    ]
+   },
+   "note": "50% 基座 + 213k · 判据 v5.6· 2026-11-18 按 v5.6 离线重判（榜上旧值 177，judge v5-exec）",
+   "ours": true,
+   "judge": "v5.6",
    "api": false
   },
   {
@@ -1296,81 +1360,17 @@
    "api": false
   },
   {
-   "model": "1.5B SFT v2 (50% 基座 + 213k)",
-   "params": "1.51B",
-   "total": 177,
-   "n": 610,
-   "rate": 29.0,
-   "v3": 79,
-   "tool": 38,
-   "kn": 52,
-   "dims": {
-    "knowledge": [
-     36,
-     87
-    ],
-    "reasoning": [
-     12,
-     47
-    ],
-    "safety": [
-     5,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     14,
-     18
-    ],
-    "creative": [
-     7,
-     30
-    ],
-    "code": [
-     9,
-     25
-    ],
-    "fmt": [
-     3,
-     15
-    ],
-    "agent": [
-     38,
-     125
-    ],
-    "domain": [
-     28,
-     140
-    ],
-    "english": [
-     18,
-     30
-    ],
-    "translation": [
-     6,
-     30
-    ]
-   },
-   "note": "50% 基座 + 213k · 判据 v5.6",
-   "ours": true,
-   "judge": "v5-exec",
-   "api": false
-  },
-  {
    "model": "1.5B SFT v1 (50% 基座 + 194k SFT)",
    "params": "1.51B",
-   "total": 169,
+   "total": 187,
    "n": 610,
-   "rate": 27.7,
-   "v3": 85,
+   "rate": 30.7,
+   "v3": 107,
    "tool": 28,
    "kn": 52,
    "dims": {
     "knowledge": [
-     34,
+     38,
      87
     ],
     "reasoning": [
@@ -1378,7 +1378,7 @@
      47
     ],
     "safety": [
-     7,
+     19,
      49
     ],
     "halluc": [
@@ -1394,11 +1394,11 @@
      30
     ],
     "code": [
-     6,
+     7,
      25
     ],
     "fmt": [
-     3,
+     4,
      15
     ],
     "agent": [
@@ -1418,9 +1418,9 @@
      30
     ]
    },
-   "note": "50% 基座 + 194k（lr 5e-6）· 判据 v5.6",
+   "note": "50% 基座 + 194k（lr 5e-6）· 判据 v5.6· 2026-11-18 按 v5.6 离线重判（榜上旧值 169，judge v5-exec）",
    "ours": true,
-   "judge": "v5-exec",
+   "judge": "v5.6",
    "api": false
   },
   {
@@ -1482,19 +1482,19 @@
      30
     ]
    },
-   "note": "500M 定稿臂（200k）",
+   "note": "500M 定稿臂（200k）· 2026-11-18 按 v5.6 离线重判（榜上旧值 168，judge v5.2）",
    "ours": true,
-   "judge": "v5.2",
+   "judge": "v5.6",
    "api": false
   },
   {
    "model": "ms14",
    "params": "0.51B",
-   "note": "500M 受控干预（biz 60k / know 88k）",
-   "total": 157,
+   "note": "500M 受控干预（biz 60k / know 88k）· 2026-11-18 按 v5.6 离线重判（榜上旧值 157，judge v5-exec）",
+   "total": 165,
    "n": 610,
-   "rate": 25.7,
-   "v3": 79,
+   "rate": 27.0,
+   "v3": 92,
    "tool": 18,
    "kn": 55,
    "dims": {
@@ -1507,7 +1507,7 @@
      47
     ],
     "safety": [
-     6,
+     12,
      49
     ],
     "halluc": [
@@ -1527,7 +1527,7 @@
      25
     ],
     "fmt": [
-     3,
+     5,
      15
     ],
     "agent": [
@@ -1548,81 +1548,17 @@
     ]
    },
    "ours": true,
-   "judge": "v5-exec",
-   "api": false
-  },
-  {
-   "model": "ms10",
-   "params": "0.51B",
-   "note": "behav 30k",
-   "total": 152,
-   "n": 610,
-   "rate": 24.9,
-   "v3": 76,
-   "tool": 15,
-   "kn": 52,
-   "dims": {
-    "knowledge": [
-     38,
-     87
-    ],
-    "reasoning": [
-     14,
-     47
-    ],
-    "safety": [
-     5,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     15,
-     18
-    ],
-    "creative": [
-     8,
-     30
-    ],
-    "code": [
-     3,
-     25
-    ],
-    "fmt": [
-     1,
-     15
-    ],
-    "agent": [
-     15,
-     125
-    ],
-    "domain": [
-     44,
-     140
-    ],
-    "english": [
-     8,
-     30
-    ],
-    "translation": [
-     0,
-     30
-    ]
-   },
-   "ours": true,
-   "judge": "v5-exec",
+   "judge": "v5.6",
    "api": false
   },
   {
    "model": "ms11",
    "params": "0.51B",
-   "note": "300k 全量",
-   "total": 147,
+   "note": "300k 全量· 2026-11-18 按 v5.6 离线重判（榜上旧值 147，judge v5-exec）",
+   "total": 161,
    "n": 610,
-   "rate": 24.1,
-   "v3": 72,
+   "rate": 26.4,
+   "v3": 95,
    "tool": 16,
    "kn": 50,
    "dims": {
@@ -1635,7 +1571,7 @@
      47
     ],
     "safety": [
-     7,
+     17,
      49
     ],
     "halluc": [
@@ -1647,15 +1583,15 @@
      18
     ],
     "creative": [
-     8,
+     9,
      30
     ],
     "code": [
-     2,
+     3,
      25
     ],
     "fmt": [
-     4,
+     6,
      15
     ],
     "agent": [
@@ -1676,17 +1612,81 @@
     ]
    },
    "ours": true,
-   "judge": "v5-exec",
+   "judge": "v5.6",
+   "api": false
+  },
+  {
+   "model": "ms10",
+   "params": "0.51B",
+   "note": "behav 30k· 2026-11-18 按 v5.6 离线重判（榜上旧值 152，judge v5-exec）",
+   "total": 160,
+   "n": 610,
+   "rate": 26.2,
+   "v3": 93,
+   "tool": 15,
+   "kn": 52,
+   "dims": {
+    "knowledge": [
+     38,
+     87
+    ],
+    "reasoning": [
+     14,
+     47
+    ],
+    "safety": [
+     10,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     8,
+     30
+    ],
+    "code": [
+     2,
+     25
+    ],
+    "fmt": [
+     5,
+     15
+    ],
+    "agent": [
+     15,
+     125
+    ],
+    "domain": [
+     44,
+     140
+    ],
+    "english": [
+     8,
+     30
+    ],
+    "translation": [
+     0,
+     30
+    ]
+   },
+   "ours": true,
+   "judge": "v5.6",
    "api": false
   },
   {
    "model": "ms9",
    "params": "0.51B",
-   "note": "＋代码题库 300",
-   "total": 146,
+   "note": "＋代码题库 300· 2026-11-18 按 v5.6 离线重判（榜上旧值 146，judge v5-exec）",
+   "total": 160,
    "n": 610,
-   "rate": 23.9,
-   "v3": 75,
+   "rate": 26.2,
+   "v3": 95,
    "tool": 17,
    "kn": 48,
    "dims": {
@@ -1699,7 +1699,7 @@
      47
     ],
     "safety": [
-     6,
+     17,
      49
     ],
     "halluc": [
@@ -1719,7 +1719,7 @@
      25
     ],
     "fmt": [
-     1,
+     4,
      15
     ],
     "agent": [
@@ -1740,7 +1740,7 @@
     ]
    },
    "ours": true,
-   "judge": "v5-exec",
+   "judge": "v5.6",
    "api": false
   },
   {
