@@ -3068,3 +3068,26 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   background-size:cover;background-position:center;background-attachment:fixed;
 }
 .composer{backdrop-filter:blur(8px)}
+
+/* 2026-11-18 demo-font-fangsong：答案正文用仿宋，标题黑体，界面控件不动 */
+:root{
+  --font-fangsong: "FangSong", "FangSong_GB2312", "仿宋", "仿宋_GB2312",
+                   "STFangsong", "SimSun", serif;
+  --font-hei: "SimHei", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+}
+.md-body{
+  font-family: var(--font-fangsong);
+  font-size: 16px;
+  line-height: 1.95;
+  letter-spacing: .02em;
+}
+.md-body p{margin:0 0 12px}
+.md-body li{line-height:1.95;margin:4px 0}
+.md-body strong,.md-body b{font-family: var(--font-hei);font-weight:700}
+.md-body h1,.md-body h2,.md-body h3{
+  font-family: var(--font-hei);font-weight:700;letter-spacing:.02em;
+}
+.md-body code,.md-body pre,.md-body pre code{font-family: "Cascadia Mono","Consolas",monospace;font-size:13.5px}
+/* 标题区（欢迎语）也用黑体，形成「黑体标题 + 仿宋正文」的对比 */
+.hero-title{font-family: var(--font-hei)}
+.hero-sub{font-family: var(--font-fangsong);font-size:14.5px;line-height:1.85}
