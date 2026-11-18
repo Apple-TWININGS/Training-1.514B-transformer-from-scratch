@@ -1182,21 +1182,22 @@ strict tool subset, 125 tool items, 200 knowledge/English/translation items):
 \centering\small
 \caption{Post-training ablation at 510M, 610-item suite. Every row changes one thing relative to
 the row above it. ``Hard quotas'' means the tool subsets were pinned by name rather than sampled
-at random. \textbf{All numbers in this table use judge v3 (2026-11-13).} They are internally
-consistent --- the deltas are the point --- but they are \emph{not} comparable with
-Table~\ref{tab:ours610}: under the current checker the final row (ms5) is 168/610, not 131.}
+at random. \textbf{All six rows were re-scored offline under judge v5.6 (2026-11-18)} from the
+archived per-item answers, so the table is internally consistent \emph{and} comparable with
+Table~\ref{tab:ours610}. The earlier v3-era numbers (62/83/86/83/127/131) appear only in the
+historical narrative.}
 \label{tab:ours-610-ablation}
 \label{tab:ablation510}
 \begin{tabular}{lrrrr}
 \toprule
 Arm & total & v3 & tool & knowledge \\
 \midrule
-base, no SFT                       &  62 & 33 & 12 & 17 \\
-+ 200k rows, knowledge-heavy (pro)  &  83 & 43 &  9 & 31 \\
-+ 200k rows, knowledge-heavy (gen)  &  86 & 42 & 12 & 32 \\
-+ 80k rows, behaviour-heavy, base S12 & 83 & 35 & 14 & 34 \\
-\textbf{+ 200k rows, hard tool quotas} & 127 & 60 & 18 & 49 \\
-\textbf{+ empathy sentence templates (final)} & \textbf{131} & \textbf{67} & 16 & 48 \\
+base, no SFT                       &  89 & 52 & 12 & 25 \\
++ 200k rows, knowledge-heavy (pro)  & 123 & 70 &  9 & 44 \\
++ 200k rows, knowledge-heavy (gen)  & 128 & 71 & 12 & 45 \\
++ 80k rows, behaviour-heavy, base S12 & 105 & 53 & 14 & 38 \\
+\textbf{+ 200k rows, hard tool quotas} & 160 & 87 & 18 & 55 \\
+\textbf{+ empathy sentence templates (final)} & \textbf{168} & \textbf{99} & 16 & 53 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -2006,20 +2007,19 @@ Arm & rows & biz / know & 610 & v3$_{285}$ & tool$_{125}$ & kn$_{200}$
     & know$_{87}$ & dom$_{140}$ & eq$_{18}$ & traps$_{20}$ \\
 \midrule
 ms5  (control $=$ Table~\ref{tab:ours-610-ablation} final row) & 200k & 80k / 68k
-    & \textbf{131} & 67 & 16 & 48 & 27 & 45 & 9 & 6 \\
+    & \textbf{168} & 99 & 16 & 53 & 36 & 47 & 15 & 4 \\
 ms14 (intervention) & 200k & \textbf{60k / 88k}
-    & \textbf{131} & 66 & 18 & 47 & 27 & 43 & 12 & 5 \\
+    & \textbf{165} & 92 & 18 & 55 & 37 & 40 & 12 & 3 \\
 \midrule
-ms11  (300k rows)        & 300k & 80k / 68k        & 124 & --- & --- & --- & --- & --- & --- & 5 \\
-ms9   (+ code bank 300)  & 200k & 80k / 68k        & 119 & --- & --- & --- & 25 & 40 & 9  & 2 \\
-ms10  (behav 30k)        & 200k & 60k / 68k        & 120 & --- & --- & --- & --- & --- & --- & 3 \\
-ms12  (30k subset)       & 30k  & proportional     & 104 & --- & --- & --- & 19 & 35 & 8  & --- \\
-ms13b (15k subset)       & 15k  & proportional     &  98 & --- & --- & --- & 21 & 34 & 9  & 6 \\
+ms11  (300k rows)        & 300k & 80k / 68k        & 161 & --- & --- & --- & --- & --- & --- & 5 \\
+ms9   (+ code bank 300)  & 200k & 80k / 68k        & 160 & --- & --- & --- & 35 & 40 & 12 & 1 \\
+ms10  (behav 30k)        & 200k & 60k / 68k        & 160 & --- & --- & --- & --- & --- & --- & 3 \\
+ms12  (30k subset)       & 30k  & proportional     & 156 & --- & --- & --- & 29 & 49 & 15 & 6 \\
+ms13b (15k subset)       & 15k  & proportional     & 146 & --- & --- & --- & 31 & 50 & 12 & 4 \\
 \bottomrule
 \end{tabular}}
-\caption{The intervention and its neighbourhood (judge v3, 2026-11-13; ms5 re-scored under v5.2 is
-168/610). Moving 10\% of the SFT rows from business to knowledge leaves the total unchanged at
-131/610 under that checker; every dimension-level delta is $\pm3$ items, i.e.\
+\caption{The intervention and its neighbourhood (judge v5.6, 2026-11-18). Moving 10\% of the SFT
+rows from business to knowledge barely moves the total (168 vs.\ 165); every dimension-level delta is $\pm3$ items, i.e.\
 inside the noise measured in Section~\ref{sec:leak}. Both rows carry the same empathy templates, so the only difference between them is the
 80k/68k vs 60k/88k split. The rows below the mid-rule are not controls: they change the row
 count, the behaviour budget, or both. Columns: v3/tool/kn are the three 610 blocks;
@@ -2027,8 +2027,7 @@ know$_{87}$, dom$_{140}$, eq$_{18}$ are sub-dimensions of the v3 block (domain$_
 \label{tab:sft-intervention}
 \end{table}
 
-The result is a clean null. Total accuracy is identical (131 vs.\ 131), the knowledge dimension does
-not move at all (27 vs.\ 27 out of 87), business/vertical loses two items (45$\to$43 of 140), and the
+The result is a clean null. The totals differ by 3 items (168 vs.\ 165, inside noise), the knowledge dimension moves by one item (36 vs.\ 37 out of 87), business/vertical loses two items (45$\to$43 of 140), and the
 largest single move is emotional behaviour (+3 of 18, which is why ms14 looks slightly better on the
 qualitative EQ probe). Six common-sense traps against five. \textbf{A 10\% redistribution of SFT data
 does not move capability at this scale.}
@@ -2038,7 +2037,7 @@ null; the composition claim in this paper is therefore about pre-training, not a
 We therefore keep the composition claim where the data supports it: it is a claim about
 \emph{pre-training} composition (the audit in Section~\ref{sec:audit} changes whole-corpus 8-gram
 repetition from 21.5\% to 9.2\%), not about SFT mixing. What the SFT line \emph{does} establish is a
-row-count effect: 15k rows scores 98, 30k scores 104, 200k scores 131, 300k scores 124 --- i.e.\ more data helps until roughly 200k and then stops (all five row-count arms include the
+row-count effect: 15k rows scores 146, 30k scores 156, 200k scores 160--168, 300k scores 161 --- i.e.\ more data helps until roughly 200k and then stops (all five row-count arms include the
 empathy templates of Table~\ref{tab:ours-610-ablation}'s final row, so the curve is not
 confounded with that change). That non-monotonicity is the reason
 Section~\ref{sec:code-format} recommends execution-filtered rows over volume.

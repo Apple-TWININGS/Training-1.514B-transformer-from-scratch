@@ -1,0 +1,15 @@
+{
+ "_note": "1.5B 线的能力轨迹。base 点 = 未 SFT 的基座，sft 点 = 该基座上的 SFT 版本；tokens_b 是基座预训练量（B token）。judge 逐点标注，跨版本不可比。",
+ "points": [
+  {"label": "base@50%", "kind": "base", "tokens_b": 17.89, "step": 91000, "judge": "v5-exec",
+   "total": 108, "v3": 47, "tool": 9, "supp": 49, "ckpt": "(021 上已无此权重)", "minutes": null},
+  {"label": "sft_v1", "kind": "sft", "tokens_b": 17.89, "step": 91000, "sft_step": 24272, "judge": "v5.6",
+   "total": 187, "v3": 107, "tool": 28, "supp": 52, "ckpt": "(本地 E:\\checkpoints\\1p5b\\sft_v1.pt)", "minutes": null},
+  {"label": "sft_v2", "kind": "sft", "tokens_b": 17.89, "step": 91000, "sft_step": 26646, "judge": "v5.6",
+   "total": 191, "v3": 101, "tool": 38, "supp": 52, "ckpt": "(016:/root/autodl-tmp/ckpt1p5/sft_v2.pt)", "minutes": null},
+  {"label": "sft_v3", "kind": "sft", "tokens_b": 17.89, "step": 91000, "sft_step": 23736, "judge": "v5.6",
+   "total": 200, "v3": 94, "tool": 49, "supp": 57, "ckpt": "(016:/root/autodl-tmp/ckpt1p5/sft_v3.pt)", "minutes": null},
+  {"label": "sft_v4", "kind": "sft", "tokens_b": 20.39, "step": 103720, "sft_step": 23736, "judge": "v5.6",
+   "total": 209, "v3": 104, "tool": 43, "supp": 62, "ckpt": "(021:/root/autodl-tmp/ckpt1p5/sft_v4.pt)", "minutes": null}
+ ]
+}

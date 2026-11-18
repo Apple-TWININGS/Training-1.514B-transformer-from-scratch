@@ -1,0 +1,15 @@
+{
+ "_note": "训练结束后在 021 上跑：python ops/bench/_traj_eval.py --jobs docs/bench/traj_jobs.json；tokens_b = 基座预训练到第几步 × 196,608 token/步",
+ "jobs": [
+  {"label": "base@56.7%", "ckpt": "/root/autodl-tmp/base_56p7.pt", "kind": "base",
+   "tokens_b": 20.39, "step": 103720},
+  {"label": "base@60.35%", "ckpt": "/root/autodl-tmp/base_60p.pt", "kind": "base",
+   "tokens_b": 21.72, "step": 110500},
+  {"label": "sft_v5@step9240", "ckpt": "/root/autodl-tmp/ckpt1p5/sft_v5.pt.step9240.pt", "kind": "sft",
+   "tokens_b": 21.72, "step": 110500, "sft_step": 9240},
+  {"label": "sft_v5@step18480", "ckpt": "/root/autodl-tmp/ckpt1p5/sft_v5.pt.step18480.pt", "kind": "sft",
+   "tokens_b": 21.72, "step": 110500, "sft_step": 18480},
+  {"label": "sft_v5", "ckpt": "/root/autodl-tmp/ckpt1p5/sft_v5.pt", "kind": "sft",
+   "tokens_b": 21.72, "step": 110500, "sft_step": 27710}
+ ]
+}
