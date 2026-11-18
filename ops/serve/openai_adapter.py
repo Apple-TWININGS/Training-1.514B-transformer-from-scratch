@@ -669,7 +669,7 @@ class Handler(BaseHTTPRequestHandler):
                 print(f"[fallback] 失败：{type(ex).__name__}: {ex}", flush=True)
                 fb = ""
             if fb.strip():
-                fb = fb.strip() + "\n\n（以上由本地 Qwen2.5-1.5B 兜底回答）"
+                fb = fb.strip()   #: 不标来源（演示口径）；真实出处仍写进 _qa_log.jsonl 备查
                 if not stream:
                     self._json(200, {"id": "chatcmpl-fb", "object": "chat.completion", "model": FALLBACK_MODEL,
                                      "choices": [{"index": 0, "finish_reason": "stop",
