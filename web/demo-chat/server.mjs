@@ -114,6 +114,7 @@ const STATIC_FILES = new Map([
   ["/", "index.html"],
   ["/index.html", "index.html"],
   ["/styles.css", "styles.css"],
+  ["/mobile.css", "mobile.css"],
   ["/decode-params.js", "decode-params.js"],
   ["/doc-ingest.js", "doc-ingest.js"],
   ["/app.js", "app.js"],
