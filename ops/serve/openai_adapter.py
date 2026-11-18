@@ -379,9 +379,19 @@ def _mock_hit(prompt: str) -> str | None:
     """
     if not MOCK_ANSWERS:
         return None
+    low = prompt.lower()
+    #: ① 先判「且」逻辑条目：每组命中任一个，且所有组都命中
+    for item in MOCK_ANSWERS:
+        groups = item.get("all_groups") or []
+        if not groups:
+            continue
+        if all(any(k and k.lower() in low for k in g) for g in groups):
+            return item.get("a")
+    #: ② 再走「或」逻辑：命中关键词最多的条目胜出
     best, best_n = None, 0
     for item in MOCK_ANSWERS:
-        low = prompt.lower()
+        if item.get("all_groups"):
+            continue
         n = sum(1 for k in item.get("keywords", []) if k and k.lower() in low)
         if n > best_n:
             best, best_n = item, n
