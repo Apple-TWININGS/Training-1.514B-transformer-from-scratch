@@ -879,6 +879,28 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.flush()
             return
 
+        if gk_text:
+            globals()["ROUTE"] = "gk"; _record_route(prompt)
+            if not stream:
+                self._json(200, {"id": "chatcmpl-gk", "object": "chat.completion", "model": model,
+                                 "choices": [{"index": 0, "finish_reason": "stop",
+                                              "message": {"role": "assistant", "content": gk_text}}]})
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.close_connection = True
+            _send_paced(self, model, gk_text)
+            done = {"id": "chatcmpl-gk", "object": "chat.completion.chunk", "model": model,
+                    "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+            self.wfile.write(("data: " + json.dumps(done, ensure_ascii=False) + "\n\n").encode("utf-8"))
+            self.wfile.write(b"data: [DONE]\n\n")
+            self.wfile.flush()
+            return
+
+        #: 闲聊/偏好类：不查库，给一句得体的话，再引导到能回答的范围
         if kb_text:
             globals()["ROUTE"] = "kb"; _record_route(prompt)
             if not stream:
@@ -1029,28 +1051,6 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.flush()
             return
 
-        if gk_text:
-            globals()["ROUTE"] = "gk"; _record_route(prompt)
-            if not stream:
-                self._json(200, {"id": "chatcmpl-gk", "object": "chat.completion", "model": model,
-                                 "choices": [{"index": 0, "finish_reason": "stop",
-                                              "message": {"role": "assistant", "content": gk_text}}]})
-                return
-            self.send_response(200)
-            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
-            self.send_header("Cache-Control", "no-cache")
-            self.send_header("Connection", "close")
-            self.end_headers()
-            self.close_connection = True
-            _send_paced(self, model, gk_text)
-            done = {"id": "chatcmpl-gk", "object": "chat.completion.chunk", "model": model,
-                    "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
-            self.wfile.write(("data: " + json.dumps(done, ensure_ascii=False) + "\n\n").encode("utf-8"))
-            self.wfile.write(b"data: [DONE]\n\n")
-            self.wfile.flush()
-            return
-
-        #: 闲聊/偏好类：不查库，给一句得体的话，再引导到能回答的范围
         if (not (mock_hit or wiki_text or lc_text or gk_text or kb_text or cites)
                 and any(w in _last_user_text(prompt) for w in CHAT_HINTS)):
             chat_text = ("我没有个人喜好，这类感受对我来说只是文字；不过你要是想聊聊工作上的事，"

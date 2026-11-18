@@ -1301,14 +1301,14 @@
       "aliases": [
         "Adam"
       ],
-      "a": "**Adam（Adam）**：自适应学习率优化器，用一阶矩和二阶矩估计分别缩放每个参数。"
+      "a": "**Adam**：自适应学习率优化器，用一阶矩和二阶矩估计分别缩放每个参数。"
     },
     {
       "id": "ml_adamw",
       "aliases": [
         "AdamW"
       ],
-      "a": "**AdamW（AdamW）**：把权重衰减从梯度里解耦出来的 Adam 变体，训练大模型常用。"
+      "a": "**AdamW**：把权重衰减从梯度里解耦出来的 Adam 变体，训练大模型常用。"
     },
     {
       "id": "ml_learning_rate",
@@ -1403,7 +1403,7 @@
       "aliases": [
         "AUC"
       ],
-      "a": "**AUC（AUC）**：ROC 曲线下面积，衡量排序能力，0.5 等于随机。"
+      "a": "**AUC**：ROC 曲线下面积，衡量排序能力，0.5 等于随机。"
     },
     {
       "id": "ml_roc_curve",
@@ -1474,7 +1474,7 @@
       "aliases": [
         "t-SNE"
       ],
-      "a": "**t-SNE（t-SNE）**：非线性降维，常用于高维数据的可视化。"
+      "a": "**t-SNE**：非线性降维，常用于高维数据的可视化。"
     },
     {
       "id": "ml_clustering",
@@ -1497,7 +1497,7 @@
       "aliases": [
         "DBSCAN"
       ],
-      "a": "**DBSCAN（DBSCAN）**：基于密度的聚类，能发现任意形状的簇并识别噪声点。"
+      "a": "**DBSCAN**：基于密度的聚类，能发现任意形状的簇并识别噪声点。"
     },
     {
       "id": "ml_decision_tree",
@@ -1528,14 +1528,14 @@
       "aliases": [
         "XGBoost"
       ],
-      "a": "**XGBoost（XGBoost）**：GBDT 的高效实现，带正则项与二阶梯度，表格数据常用。"
+      "a": "**XGBoost**：GBDT 的高效实现，带正则项与二阶梯度，表格数据常用。"
     },
     {
       "id": "ml_lightgbm",
       "aliases": [
         "LightGBM"
       ],
-      "a": "**LightGBM（LightGBM）**：微软的 GBDT 实现，按直方图与叶子生长，速度快。"
+      "a": "**LightGBM**：微软的 GBDT 实现，按直方图与叶子生长，速度快。"
     },
     {
       "id": "ml_svm",
@@ -1582,14 +1582,14 @@
       "aliases": [
         "Bagging"
       ],
-      "a": "**Bagging（Bagging）**：对样本自助采样并行训练多个模型再平均，降方差。"
+      "a": "**Bagging**：对样本自助采样并行训练多个模型再平均，降方差。"
     },
     {
       "id": "ml_boosting",
       "aliases": [
         "Boosting"
       ],
-      "a": "**Boosting（Boosting）**：串行训练，后一个模型专注前一个的错误，降偏差。"
+      "a": "**Boosting**：串行训练，后一个模型专注前一个的错误，降偏差。"
     },
     {
       "id": "ml_linear_regression",
@@ -1636,7 +1636,7 @@
       "aliases": [
         "ARIMA"
       ],
-      "a": "**ARIMA（ARIMA）**：自回归+差分+移动平均的经典时序模型。"
+      "a": "**ARIMA**：自回归+差分+移动平均的经典时序模型。"
     },
     {
       "id": "ml_recommender_system",
@@ -1691,7 +1691,7 @@
       "aliases": [
         "Embedding"
       ],
-      "a": "**Embedding（Embedding）**：把离散对象（词、用户、物品）映射成稠密向量的表示。"
+      "a": "**Embedding**：把离散对象（词、用户、物品）映射成稠密向量的表示。"
     },
     {
       "id": "ml_bag_of_words",
@@ -1706,28 +1706,28 @@
       "aliases": [
         "TF-IDF"
       ],
-      "a": "**TF-IDF（TF-IDF）**：用词频乘逆文档频率衡量词的重要性。"
+      "a": "**TF-IDF**：用词频乘逆文档频率衡量词的重要性。"
     },
     {
       "id": "ml_word2vec",
       "aliases": [
         "Word2Vec"
       ],
-      "a": "**Word2Vec（Word2Vec）**：用上下文预测词（或反之）学词向量。"
+      "a": "**Word2Vec**：用上下文预测词（或反之）学词向量。"
     },
     {
       "id": "ml_glove",
       "aliases": [
         "GloVe"
       ],
-      "a": "**GloVe（GloVe）**：用全局共现矩阵分解学词向量。"
+      "a": "**GloVe**：用全局共现矩阵分解学词向量。"
     },
     {
       "id": "ml_fasttext",
       "aliases": [
         "FastText"
       ],
-      "a": "**FastText（FastText）**：用子词 n-gram 表示词，能处理未登录词。"
+      "a": "**FastText**：用子词 n-gram 表示词，能处理未登录词。"
     },
     {
       "id": "ml_subword",
@@ -1750,7 +1750,7 @@
       "aliases": [
         "SentencePiece"
       ],
-      "a": "**SentencePiece（SentencePiece）**：把文本当连续字符流做子词切分，适合多语言。"
+      "a": "**SentencePiece**：把文本当连续字符流做子词切分，适合多语言。"
     },
     {
       "id": "ml_neural_network",
@@ -1781,35 +1781,35 @@
       "aliases": [
         "ReLU"
       ],
-      "a": "**ReLU（ReLU）**：max(0,x)，简单高效，缓解梯度消失。"
+      "a": "**ReLU**：max(0,x)，简单高效，缓解梯度消失。"
     },
     {
       "id": "ml_gelu",
       "aliases": [
         "GELU"
       ],
-      "a": "**GELU（GELU）**：平滑版 ReLU，Transformer 中常用。"
+      "a": "**GELU**：平滑版 ReLU，Transformer 中常用。"
     },
     {
       "id": "ml_sigmoid",
       "aliases": [
         "Sigmoid"
       ],
-      "a": "**Sigmoid（Sigmoid）**：把实数压到 0-1，常用于二分类输出。"
+      "a": "**Sigmoid**：把实数压到 0-1，常用于二分类输出。"
     },
     {
       "id": "ml_tanh",
       "aliases": [
         "Tanh"
       ],
-      "a": "**Tanh（Tanh）**：把实数压到 -1 到 1。"
+      "a": "**Tanh**：把实数压到 -1 到 1。"
     },
     {
       "id": "ml_softmax",
       "aliases": [
         "Softmax"
       ],
-      "a": "**Softmax（Softmax）**：把一组打分变成概率分布，多分类输出层常用。"
+      "a": "**Softmax**：把一组打分变成概率分布，多分类输出层常用。"
     },
     {
       "id": "ml_backpropagation",
@@ -1888,7 +1888,7 @@
       "aliases": [
         "Dropout"
       ],
-      "a": "**Dropout（Dropout）**：训练时随机丢弃部分神经元，抑制过拟合。"
+      "a": "**Dropout**：训练时随机丢弃部分神经元，抑制过拟合。"
     },
     {
       "id": "ml_weight_decay",
@@ -1975,14 +1975,14 @@
       "aliases": [
         "LSTM"
       ],
-      "a": "**LSTM（LSTM）**：用门控解决 RNN 长期依赖问题的结构。"
+      "a": "**LSTM**：用门控解决 RNN 长期依赖问题的结构。"
     },
     {
       "id": "ml_gru",
       "aliases": [
         "GRU"
       ],
-      "a": "**GRU（GRU）**：LSTM 的简化版，参数更少。"
+      "a": "**GRU**：LSTM 的简化版，参数更少。"
     },
     {
       "id": "ml_attention",
@@ -2013,7 +2013,7 @@
       "aliases": [
         "Transformer"
       ],
-      "a": "**Transformer（Transformer）**：完全基于注意力与前馈网络的架构，大模型的基础。"
+      "a": "**Transformer**：完全基于注意力与前馈网络的架构，大模型的基础。"
     },
     {
       "id": "ml_positional_encoding",
@@ -2028,14 +2028,14 @@
       "aliases": [
         "RoPE"
       ],
-      "a": "**RoPE（RoPE）**：旋转位置编码，通过旋转向量注入相对位置，长上下文友好。"
+      "a": "**RoPE**：旋转位置编码，通过旋转向量注入相对位置，长上下文友好。"
     },
     {
       "id": "ml_alibi",
       "aliases": [
         "ALiBi"
       ],
-      "a": "**ALiBi（ALiBi）**：用与距离成比例的线性偏置表示位置，外推性好。"
+      "a": "**ALiBi**：用与距离成比例的线性偏置表示位置，外推性好。"
     },
     {
       "id": "ml_encoder_decoder",
@@ -2098,7 +2098,7 @@
       "aliases": [
         "SwiGLU"
       ],
-      "a": "**SwiGLU（SwiGLU）**：用 Swish 做门控的 GLU 变体，现代大模型常用。"
+      "a": "**SwiGLU**：用 Swish 做门控的 GLU 变体，现代大模型常用。"
     },
     {
       "id": "ml_kv_cache",
@@ -2129,21 +2129,21 @@
       "aliases": [
         "PagedAttention"
       ],
-      "a": "**PagedAttention（PagedAttention）**：像虚拟内存分页管理 KV 缓存，减少碎片。"
+      "a": "**PagedAttention**：像虚拟内存分页管理 KV 缓存，减少碎片。"
     },
     {
       "id": "ml_vllm",
       "aliases": [
         "vLLM"
       ],
-      "a": "**vLLM（vLLM）**：高吞吐推理框架，核心是 PagedAttention。"
+      "a": "**vLLM**：高吞吐推理框架，核心是 PagedAttention。"
     },
     {
       "id": "ml_flashattention",
       "aliases": [
         "FlashAttention"
       ],
-      "a": "**FlashAttention（FlashAttention）**：把注意力计算分块放入 SRAM，减少显存读写。"
+      "a": "**FlashAttention**：把注意力计算分块放入 SRAM，减少显存读写。"
     },
     {
       "id": "ml_tensor_parallelism",
@@ -2174,21 +2174,21 @@
       "aliases": [
         "ZeRO"
       ],
-      "a": "**ZeRO（ZeRO）**：把优化器状态、梯度、参数分片到各卡，降低显存。"
+      "a": "**ZeRO**：把优化器状态、梯度、参数分片到各卡，降低显存。"
     },
     {
       "id": "ml_fsdp",
       "aliases": [
         "FSDP"
       ],
-      "a": "**FSDP（FSDP）**：PyTorch 的全分片数据并行实现。"
+      "a": "**FSDP**：PyTorch 的全分片数据并行实现。"
     },
     {
       "id": "ml_deepspeed",
       "aliases": [
         "DeepSpeed"
       ],
-      "a": "**DeepSpeed（DeepSpeed）**：微软的大模型训练/推理优化库。"
+      "a": "**DeepSpeed**：微软的大模型训练/推理优化库。"
     },
     {
       "id": "ml_mixed_precision",
@@ -2203,14 +2203,14 @@
       "aliases": [
         "BF16"
       ],
-      "a": "**BF16（BF16）**：16 位浮点，动态范围同 FP32，训练大模型常用。"
+      "a": "**BF16**：16 位浮点，动态范围同 FP32，训练大模型常用。"
     },
     {
       "id": "ml_fp8",
       "aliases": [
         "FP8"
       ],
-      "a": "**FP8（FP8）**：8 位浮点，新一代加速训练的格式。"
+      "a": "**FP8**：8 位浮点，新一代加速训练的格式。"
     },
     {
       "id": "ml_quantization",
@@ -2225,42 +2225,42 @@
       "aliases": [
         "GPTQ"
       ],
-      "a": "**GPTQ（GPTQ）**：训练后权重量化方法，按误差最小化逐层量化。"
+      "a": "**GPTQ**：训练后权重量化方法，按误差最小化逐层量化。"
     },
     {
       "id": "ml_awq",
       "aliases": [
         "AWQ"
       ],
-      "a": "**AWQ（AWQ）**：按激活重要性保护关键权重通道的量化方法。"
+      "a": "**AWQ**：按激活重要性保护关键权重通道的量化方法。"
     },
     {
       "id": "ml_lora",
       "aliases": [
         "LoRA"
       ],
-      "a": "**LoRA（LoRA）**：冻结原权重、只训练低秩旁路矩阵，低成本微调。"
+      "a": "**LoRA**：冻结原权重、只训练低秩旁路矩阵，低成本微调。"
     },
     {
       "id": "ml_qlora",
       "aliases": [
         "QLoRA"
       ],
-      "a": "**QLoRA（QLoRA）**：把基座量化到 4bit 再训 LoRA，单卡可微调大模型。"
+      "a": "**QLoRA**：把基座量化到 4bit 再训 LoRA，单卡可微调大模型。"
     },
     {
       "id": "ml_peft",
       "aliases": [
         "PEFT"
       ],
-      "a": "**PEFT（PEFT）**：参数高效微调的总称，含 LoRA、Adapter、Prefix 等。"
+      "a": "**PEFT**：参数高效微调的总称，含 LoRA、Adapter、Prefix 等。"
     },
     {
       "id": "ml_adapter",
       "aliases": [
         "Adapter"
       ],
-      "a": "**Adapter（Adapter）**：在层间插入小模块，只训练这些模块。"
+      "a": "**Adapter**：在层间插入小模块，只训练这些模块。"
     },
     {
       "id": "ml_prefix_tuning",
@@ -2299,21 +2299,21 @@
       "aliases": [
         "RLHF"
       ],
-      "a": "**RLHF（RLHF）**：用人类偏好训练奖励模型，再用强化学习优化策略。"
+      "a": "**RLHF**：用人类偏好训练奖励模型，再用强化学习优化策略。"
     },
     {
       "id": "ml_ppo",
       "aliases": [
         "PPO"
       ],
-      "a": "**PPO（PPO）**：近端策略优化，RLHF 常用的强化学习算法。"
+      "a": "**PPO**：近端策略优化，RLHF 常用的强化学习算法。"
     },
     {
       "id": "ml_dpo",
       "aliases": [
         "DPO"
       ],
-      "a": "**DPO（DPO）**：直接用偏好对优化策略，省掉奖励模型与强化学习。"
+      "a": "**DPO**：直接用偏好对优化策略，省掉奖励模型与强化学习。"
     },
     {
       "id": "ml_pretraining",
@@ -2520,7 +2520,7 @@
       "aliases": [
         "FLOPs"
       ],
-      "a": "**FLOPs（FLOPs）**：浮点运算次数，衡量计算量。"
+      "a": "**FLOPs**：浮点运算次数，衡量计算量。"
     },
     {
       "id": "ml_throughput",
@@ -2559,7 +2559,7 @@
       "aliases": [
         "Loss Spike"
       ],
-      "a": "**Loss Spike（Loss Spike）**：训练中损失突然飙升，常由坏数据或学习率过大引起。"
+      "a": "**Loss Spike**：训练中损失突然飙升，常由坏数据或学习率过大引起。"
     },
     {
       "id": "ml_catastrophic_forgetting",
@@ -2598,7 +2598,7 @@
       "aliases": [
         "RAG"
       ],
-      "a": "**RAG（RAG）**：检索增强生成：先检索相关资料再让模型基于资料回答。"
+      "a": "**RAG**：检索增强生成：先检索相关资料再让模型基于资料回答。"
     },
     {
       "id": "ml_vector_store",
@@ -2661,28 +2661,28 @@
       "aliases": [
         "MMLU"
       ],
-      "a": "**MMLU（MMLU）**：英文多学科选择题基准。"
+      "a": "**MMLU**：英文多学科选择题基准。"
     },
     {
       "id": "ml_cmmlu",
       "aliases": [
         "CMMLU"
       ],
-      "a": "**CMMLU（CMMLU）**：中文多学科选择题基准。"
+      "a": "**CMMLU**：中文多学科选择题基准。"
     },
     {
       "id": "ml_gsm8k",
       "aliases": [
         "GSM8K"
       ],
-      "a": "**GSM8K（GSM8K）**：小学数学应用题基准，考多步推理。"
+      "a": "**GSM8K**：小学数学应用题基准，考多步推理。"
     },
     {
       "id": "ml_humaneval",
       "aliases": [
         "HumanEval"
       ],
-      "a": "**HumanEval（HumanEval）**：代码生成基准，用单元测试判定通过率。"
+      "a": "**HumanEval**：代码生成基准，用单元测试判定通过率。"
     },
     {
       "id": "ml_self_consistency",
@@ -2705,7 +2705,7 @@
       "aliases": [
         "ReAct"
       ],
-      "a": "**ReAct（ReAct）**：推理与行动交替：思考-调用工具-观察-再思考。"
+      "a": "**ReAct**：推理与行动交替：思考-调用工具-观察-再思考。"
     },
     {
       "id": "ml_function_calling",
