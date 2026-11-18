@@ -537,6 +537,9 @@ def _send_paced(handler, model: str, text: str, size: int = 6, delay: float = 0.
         _time.sleep(delay)
 
 
+DETAIL_PREFIX = ("先给结论，再分 2-4 点说明原因，最后一句总结。用中文，不要空话。\n")
+
+
 def _call_contract_api(prompt: str, n: int = 900) -> str:
     """把问题转给 7B 服务；失败返回空串（调用方会回落）。"""
     if not CONTRACT_API:
@@ -1089,8 +1092,9 @@ class Handler(BaseHTTPRequestHandler):
         #: ② 模型优先：检索层都没命中时，先让自研模型答一遍，质检不过再转 Qwen
         if MODEL_FIRST and not (mock_hit or wiki_text or lc_text or attach_text
                                 or ingest_reply or gk_text or kb_text or cites):
+            _mp = (DETAIL_PREFIX + prompt) if n >= 200 else prompt
             try:
-                first = "".join(_upstream_chat(prompt, model, hist, n))
+                first = "".join(_upstream_chat(_mp, model, hist, n))
             except Exception as ex:                              # noqa: BLE001
                 print(f"[model-first] 失败：{type(ex).__name__}: {ex}", flush=True)
                 first = ""
