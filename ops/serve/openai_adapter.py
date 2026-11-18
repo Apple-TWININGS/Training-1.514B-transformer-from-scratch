@@ -176,9 +176,16 @@ def _looks_informational(q: str) -> bool:
     return any(w in q for w in INFO_HINTS)
 
 
+#: 带这些词的问句多半是在问「你/我」而非查术语，别让词条抢答
+PERSONAL_MARK = ("你喜欢", "你觉得", "你愿意", "你留", "你选", "你想", "你会留",
+                 "我该", "我要不要", "给我选")
+
+
 def _gk_hit(prompt: str) -> str | None:
     """通用常识词条：命中实体名就直接给准确说明（比让模型硬编强）。"""
     if not GK_ENTRIES:
+        return None
+    if any(w in prompt for w in PERSONAL_MARK) and len(prompt) > 10:
         return None
     low = prompt.lower()
     best, best_len = None, 0
