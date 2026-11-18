@@ -191,7 +191,7 @@ def _kb_answer(prompt: str) -> str:
         coded = [h for h in named if any(m in h["text"] for m in CODE_MARK)]
         hits = coded + [h for h in named if h not in coded]
     top = hits[0]
-    if top.get("score", 0) < 10:
+    if top.get("score", 0) < 20:      #: 定义型问题门槛提高，避免试题类文档抢答
         return ""
     body = top["text"].strip()
     lines = [ln for ln in body.splitlines() if ln.strip() and not ln.strip().isdigit()]
@@ -271,6 +271,17 @@ FALLBACK_TEXT = ("这个问题我暂时没有可靠答案。你可以换个问�
 
 
 _QWORDS = ("什么", "如何", "怎么", "为什么", "哪", "多少", "几", "吗", "呢", "？", "?", "介绍", "区别", "对比", "怎样")
+
+
+PROPER_HINTS = ("公司", "集团", "大学", "学院", "股份", "科技", "银行", "协会", "基金", "控股",
+                "研究院", "实验室", "有限", "控股集团")
+
+
+def _looks_proper_noun(q: str) -> bool:
+    """专有名词（公司/机构/英文品牌）才用"掌握有限"兜底；普通名词交给常识层或模型。"""
+    if any(w in q for w in PROPER_HINTS):
+        return True
+    return bool(re.search(r"[A-Za-z]{2,}", q))
 
 
 def _looks_bare_entity(q: str) -> bool:
@@ -613,7 +624,8 @@ class Handler(BaseHTTPRequestHandler):
 
         #: 定义型问题 + 知识库都没命中 → 明说不会，不让模型编
         if (not (mock_hit or wiki_text or lc_text or cites or kb_text)
-                and _asks_definition(_last_user_text(prompt))):
+                and _asks_definition(_last_user_text(prompt))
+                and _looks_proper_noun(_last_user_text(prompt))):
             gen_text = GENERAL_TEXT
             if not stream:
                 self._json(200, {"id": "chatcmpl-gen", "object": "chat.completion", "model": model,
