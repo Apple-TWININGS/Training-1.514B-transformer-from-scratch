@@ -84,12 +84,14 @@ NATIVE_ARMS = {"q2515", "q1518", "q1505", "q2505i", "qwen08-acc", "qwen08-toolb"
                "qwen08-ali", "olmo1b", "hy05", "r1d15", "minicpm1b", "minicpm2b"}
 
 
-def _ask_endpoint(prompt: str, model: str, n: int) -> str:
+def _ask_endpoint(prompt: str, model: str, n: int, no_repeat: int = -1, rep: float = -1.0) -> str:
     """走模型页的 /ask（与「单对话页」同一条推理路径，模板/解码一致）。"""
     host, port = _split(UPSTREAM)
     body = json.dumps({"prompt": prompt, "model": model, "n": n,
-                       "temp": DECODE_TEMP, "rep": DECODE_REP,
-                       "no_repeat": DECODE_NO_REPEAT}, ensure_ascii=False).encode()
+                       "temp": DECODE_TEMP,
+                       "rep": (DECODE_REP if rep < 0 else rep),
+                       "no_repeat": (DECODE_NO_REPEAT if no_repeat < 0 else no_repeat)},
+                      ensure_ascii=False).encode()
     conn = http.client.HTTPConnection(host, port, timeout=900)
     try:
         conn.request("POST", "/ask", body=body,
@@ -935,7 +937,8 @@ class Handler(BaseHTTPRequestHandler):
         #: ⓪-直通：选的是实验臂（M500L / s16arm / ms5 / armB）→ 不做检索，直接问模型
         if str(model).startswith(EXPERIMENT_ARMS):
             try:
-                out = _ask_endpoint(core_q, model, n)   #: /ask 会自己套「问/答」模板，这里给裸问题
+                #: 实验臂是叙事/人设型，复读很显眼 → 开 3-gram 硬禁 + 高一点重复惩罚
+                out = _ask_endpoint(core_q, model, n, no_repeat=3, rep=1.15)
             except Exception as ex:                          # noqa: BLE001
                 out = f"（模型调用失败：{type(ex).__name__}）"
             globals()["ROUTE"] = "experiment_arm"; _record_route(prompt)
