@@ -319,6 +319,14 @@ SmolLM2-360M (75) is English-only and answers Chinese questions in English with 
 
 **Commercial API anchors (same ruler, not in the main table)**: deepseek-flash 532 · kimi-k3 519 · deepseek-v4-pro 511 · claude-opus-5-5 509 · gpt-6-astra 507 · glm-5.3 505 · gemini-3.8-flash 480 · grok-4.7 465 · qwen3.6-35b-a3b 439.
 
+![610 board, top 25 rows, judge v5.6](docs/bench/board610.png)
+
+> Left: total score and its three blocks (v3 285 / tools 125 / supplementary 200). Right: twelve
+> dimension pass rates. Red labels are models we trained, grey ones are the commercial API
+> anchors, † marks rows still scored by an older judge (v5 / v5.2 / v5-exec), ‡ marks the partial
+> MiniCPM-1B row (487/610 answered). The figure is generated from `board610.json` by
+> `ops/bench/_plot_board610.py`, so editing the board only needs a re-run.
+
 #### Judge versions (this axis moves more than the models do)
 
 | Version | Date | Change | deepseek-flash | Our best |
@@ -374,10 +382,10 @@ Three findings:
 3. **Swapping the base (S12 for S16) bought nothing**: S12 starts 8 items higher but ends 44 lower.
    In this band the data mix, not the base checkpoint, sets the ceiling.
 
-![New 16-model ranking](docs/bench/20261113/总排名-新16.png)
-
-> The chart drops the four un-fine-tuned base checkpoints (S11 / REPAIR / S12 / S16, 10--12%) and
-> adds the four new SFT arms above, so it still holds sixteen models.
+> **Judge-version caveat.** Every number in the table above was produced by judge v3.x
+> (2026-11-13). The v5.6 rewrite raises the same generations (ms5: 131 → **168**/610), so v3 and
+> v5.6 scores are not comparable. Cite the current board in §6.1; its figure is
+> `docs/bench/board610.png`, regenerated from `board610.json` by `ops/bench/_plot_board610.py`.
 
 ### 6.3 English corpus: the gap was data, not modelling
 
