@@ -157,6 +157,18 @@ FALLBACK_TEXT = ("这个问题我暂时没有可靠答案。你可以换个问�
                  "RKEF 生产工艺、象屿五大理念、风控与内控制度、招标采购制度。")
 
 
+_QWORDS = ("什么", "如何", "怎么", "为什么", "哪", "多少", "几", "吗", "呢", "？", "?", "介绍", "区别", "对比", "怎样")
+
+
+def _looks_bare_entity(q: str) -> bool:
+    """像「清华大学」这种只给一个名词、没有提问语气的，通用模型也答不稳，
+    交给兜底话术比让它硬编强。"""
+    q = q.strip()
+    if len(q) > 14:
+        return False
+    return not any(w in q for w in _QWORDS)
+
+
 def _route(prompt: str) -> str:
     """粗分类，只用于日志与调试。"""
     q = prompt.strip()
@@ -389,6 +401,33 @@ class Handler(BaseHTTPRequestHandler):
                 return
         if SINGLE_TURN:
             hist = []      #: 单句问答：上下文一律丢掉
+
+        #: 裸实体名 + 非领域词 → 不交给模型
+        if (not MOCK_ANSWERS or not _mock_hit(prompt)) and _looks_bare_entity(prompt) \
+                and not any(w in prompt for w in ("OSS", "象屿", "RKEF", "镍", "不锈钢", "AOD", "制度")):
+            bare_text = ("这个名词我掌握得不够准确，就不乱讲了。"
+                         "我的强项是 OSS 与象屿的领域内容：公司情况、RKEF 工艺、制度条款、风控合规——这些可以尽管问。")
+            if not stream:
+                self._json(200, {"id": "chatcmpl-bare", "object": "chat.completion", "model": model,
+                                 "choices": [{"index": 0, "finish_reason": "stop",
+                                              "message": {"role": "assistant", "content": bare_text}}]})
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.close_connection = True
+            chunk = {"id": "chatcmpl-bare", "object": "chat.completion.chunk", "model": model,
+                     "choices": [{"index": 0, "delta": {}, "finish_reason": None}]}
+            self.wfile.write(("data: " + json.dumps(chunk, ensure_ascii=False) + "\n\n").encode("utf-8"))
+            _send_paced(self, model, bare_text)
+            done = {"id": "chatcmpl-bare", "object": "chat.completion.chunk", "model": model,
+                    "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+            self.wfile.write(("data: " + json.dumps(done, ensure_ascii=False) + "\n\n").encode("utf-8"))
+            self.wfile.write(b"data: [DONE]\n\n")
+            self.wfile.flush()
+            return
         if not prompt:
             self._json(400, {"error": {"message": "no user message"}})
             return
