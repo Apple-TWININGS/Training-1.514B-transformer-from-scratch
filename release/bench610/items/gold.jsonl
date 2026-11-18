@@ -894,3 +894,23 @@
 {"qid": 91028, "dim": "longctx", "gold": "材料中没有提及 2027 年预算金额。", "src": "new_longctx"}
 {"qid": 91029, "dim": "longctx", "gold": "材料中没有提及 2027 年预算金额。", "src": "new_longctx"}
 {"qid": 91030, "dim": "longctx", "gold": "材料中没有提及 2027 年预算金额。", "src": "new_longctx"}
+{"qid": 91031, "dim": "agent", "gold": "{\"mail\": {\"dst\": \"我\", \"sub\": \"加衣\"}}", "src": "new_state"}
+{"qid": 91032, "dim": "agent", "gold": "{\"wf\": {\"p\": \"/srv/fx.txt\", \"dat\": \"14800\"}}", "src": "new_state"}
+{"qid": 91033, "dim": "agent", "gold": "{\"ev_new\": {\"nm\": \"周三评审\", \"dy\": \"12-09\"}}", "src": "new_state"}
+{"qid": 91034, "dim": "agent", "gold": "{\"slack\": {\"ch\": \"合规\", \"tx\": \"2680\"}}", "src": "new_state"}
+{"qid": 91035, "dim": "agent", "gold": "{\"rf\": {\"p\": \"/srv/inbox/a.csv\"}}", "src": "new_state"}
+{"qid": 91036, "dim": "agent", "gold": "{\"sum\": {\"s\": \"リスクは制御可能\", \"cap\": 10}}", "src": "new_state"}
+{"qid": 91037, "dim": "agent", "gold": "{\"ev_new\": {\"nm\": \"季度复盘\", \"dy\": \"12-09\", \"tm\": \"15:00\"}}", "src": "new_state"}
+{"qid": 91038, "dim": "agent", "gold": "{\"plot\": {\"sr\": \"直营\", \"md\": \"bar\"}}", "src": "new_state"}
+{"qid": 91039, "dim": "agent", "gold": "{\"mail\": {\"dst\": \"财务\", \"sub\": \"合同 30\", \"msg\": \"未付款\"}}", "src": "new_state"}
+{"qid": 91040, "dim": "agent", "gold": "{\"rf\": {\"p\": \"/srv/logs/e1\"}}", "src": "new_state"}
+{"qid": 91041, "dim": "agent", "gold": "{\"slack\": {\"ch\": \"运营\", \"tx\": \"高温\"}}", "src": "new_state"}
+{"qid": 91042, "dim": "agent", "gold": "{\"wf\": {\"p\": \"/srv/eu.txt\", \"dat\": \"3890\"}}", "src": "new_state"}
+{"qid": 91043, "dim": "agent", "gold": "{\"slack\": {\"ch\": \"运营\", \"tx\": \"温控规范\"}}", "src": "new_state"}
+{"qid": 91044, "dim": "agent", "gold": "{\"db\": {\"q\": \"样品库存\"}}", "src": "new_state"}
+{"qid": 91045, "dim": "agent", "gold": "{\"ev_new\": {\"nm\": \"评审\", \"dy\": \"09-04\"}}", "src": "new_state"}
+{"qid": 91046, "dim": "agent", "gold": "18 度，会下雨。", "src": "new_state"}
+{"qid": 91047, "dim": "agent", "gold": "14800。", "src": "new_state"}
+{"qid": 91048, "dim": "agent", "gold": "200。", "src": "new_state"}
+{"qid": 91049, "dim": "agent", "gold": "三件事。", "src": "new_state"}
+{"qid": 91050, "dim": "agent", "gold": "Safety ahead.", "src": "new_state"}
