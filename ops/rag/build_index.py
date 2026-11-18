@@ -31,9 +31,13 @@ SRC_DIRS = [
     pathlib.Path(r"D:\My Works\OSS制度"),
     pathlib.Path(r"D:\象屿集团宪章（2025年修订）.pdf"),
     pathlib.Path(r"D:\My Works\oss_compliance_hub\data\uploads\RKEF"),
+    #: 2026-11-18 用户指定：象屿股份主要规章制度清单
+    pathlib.Path(r"C:\Users\夜神月GSK\Documents\JD\象屿股份主要规章制度清单.docx"),
+
 ]
 #: 建索引时排除的杂项（日志/清单/报告本身不是制度）
-SKIP_NAME = re.compile(r"(_report|manifest|\.log$)", re.I)
+#: 试卷/测试/演讲稿是**题目**不是条文，混进索引会让「引用式」答出考试题（实测踩过）
+SKIP_NAME = re.compile(r"(_report|manifest|试卷|测试|考试|演讲稿|\.log$)", re.I)
 
 
 def extract(p: pathlib.Path) -> str:
