@@ -53,6 +53,27 @@ const AUTH_REQUIRED = !!ACCESS_PASSWORD;
 const API_BASE = (process.env.DEEPSEEK_BASE_URL || "https://api.deepseek.com").replace(/\/+$/, "");
 const CHAT_ENDPOINT = API_BASE.endsWith("/chat/completions") ? API_BASE : API_BASE + "/chat/completions";
 const MODELS_ENDPOINT = API_BASE.replace(/\/chat\/completions$/, "") + "/models";
+//: 对外显示名：SFT V4 = OSS1.5B-1，V5 = -2，V6 = -3，V7 = -4 …
+const MODEL_NAMES = {
+  sft_v1_1p5b: ["OSS1.5B-0", "自研 1.5B · 第一版"],
+  sft_v3_1p5b: ["OSS1.5B-0b", "自研 1.5B · 第三版"],
+  sft_v4_1p5b: ["OSS1.5B-1", "自研 1.5B · 从零预训练（第四版数据，610 分 209）"],
+  sft_v5: ["OSS1.5B-2", "自研 1.5B · 第五版数据"],
+  sft_soft_v5: ["OSS1.5B-2S", "自研 1.5B · 第五版数据（领域增强，610 分 209）"],
+  sft_v6: ["OSS1.5B-3", "自研 1.5B · 第六版数据"],
+  sft_v7: ["OSS1.5B-4", "自研 1.5B · 第七版数据"],
+  sft_demo_v5: ["OSS1.5B-2D", "自研 1.5B · 演示增强（历史版本）"],
+  sft_demo_v4: ["OSS1.5B-1D", "自研 1.5B · 演示增强（历史版本）"],
+};
+
+function modelLabel(id) {
+  return (MODEL_NAMES[id] || [id])[0];
+}
+
+function modelDesc(id) {
+  return (MODEL_NAMES[id] || [null, "本机可选臂"])[1];
+}
+
 const DEMO_MODELS = String(process.env.DEMO_MODELS || "sft_v4_1p5b,sft_demo_v5,sft_demo_v4,s16arm8,s16arm6,s16arm7,s16arm11,armB_gen,armB_pro,ms5").split(",").map((x) => x.trim()).filter(Boolean);
 const MODEL_FLASH = process.env.DEEPSEEK_FLASH_MODEL || DEMO_MODELS[0] || "sft_v4_1p5b";
 const MODEL_PRO = process.env.DEEPSEEK_PRO_MODEL || "deepseek-v4-pro";
@@ -93,6 +114,7 @@ const STATIC_FILES = new Map([
   ["/", "index.html"],
   ["/index.html", "index.html"],
   ["/styles.css", "styles.css"],
+  ["/doc-ingest.js", "doc-ingest.js"],
   ["/app.js", "app.js"],
   ["/markdown.js", "markdown.js"],
   ["/markdown-worker.js", "markdown-worker.js"],
@@ -2398,8 +2420,8 @@ const server = http.createServer(async (req, res) => {
         //: 2026-11-18：下拉直接列可切换的臂（S16 / armB / ms 系列也能选）
         modelOptions: DEMO_MODELS.map((id) => ({
           id,
-          label: id === "sft_v4_1p5b" ? "OSS-1.5B（v4）" : id,
-          description: id === "sft_v4_1p5b" ? "自研 1.5B · 从零训练 + 领域微调" : "本机可选臂",
+          label: modelLabel(id),
+          description: modelDesc(id),
         })),
         agentEfforts: AGENT_EFFORTS,
         agentDefaultEffort: AGENT_DEFAULT_EFFORT,

@@ -33,18 +33,28 @@ def tokenize(s: str) -> list[str]:
     return [w for w in jieba.lcut(s) if len(w.strip()) > 1 or "\u4e00" <= w[0] <= "\u9fff"]
 
 
-def search(q: str, top: int = 3, path: pathlib.Path = DEFAULT_INDEX) -> list[dict]:
-    """BM25（k1=1.5, b=0.75）返回 [{doc, article, text, score}]。"""
+def search(q: str, top: int = 3, path: pathlib.Path = DEFAULT_INDEX,
+           session: str = "") -> list[dict]:
+    """BM25（k1=1.5, b=0.75）返回 [{doc, article, text, score}]。
+
+    session 非空时，上传库里**只保留该会话**的块（正式库不受影响）。
+    """
     d = load(path)
     n, avgdl, df, chunks = d["n"], d["avgdl"], d["df"], d["chunks"]
+    #: 上传库按会话过滤：只保留当前会话的块（正式库的块没有 session 字段，全保留）
+    keep = list(range(len(chunks)))
+    if any("session" in c for c in chunks):
+        keep = [i for i, c in enumerate(chunks)
+                if not c.get("session") or (c.get("session") or "") == session]
     k1, b = 1.5, 0.75
     qtoks = tokenize(q)
-    scores = [0.0] * n
+    scores = [0.0] * len(chunks)
     for w in set(qtoks):
         if w not in df:
             continue
         idf = math.log(1 + (n - df[w] + 0.5) / (df[w] + 0.5))
-        for i, tf in enumerate(d["tf"]):
+        for i in keep:
+            tf = d["tf"][i]
             f = tf.get(w)
             if not f:
                 continue
@@ -52,7 +62,8 @@ def search(q: str, top: int = 3, path: pathlib.Path = DEFAULT_INDEX) -> list[dic
             scores[i] += idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * dl / avgdl))
     #: 整句/短语原样命中 → 加 20 分（"分布式训练"这种专名靠这个压过泛词）
     phrase = q.strip().replace(" ", "")
-    for i, c in enumerate(chunks):
+    for i in keep:
+        c = chunks[i]
         if not phrase or len(phrase) < 2:
             continue
         #: 题名命中权重最高（两数之和在标题里 vs 在正文的相关推荐里，差别很大）
@@ -61,7 +72,7 @@ def search(q: str, top: int = 3, path: pathlib.Path = DEFAULT_INDEX) -> list[dic
         elif len(phrase) >= 4 and phrase in c["text"].replace(" ", ""):
             scores[i] += 8.0
 
-    order = sorted(range(n), key=lambda i: -scores[i])
+    order = sorted(keep, key=lambda i: -scores[i])
     out, seen = [], set()
     for i in order:
         if scores[i] <= 0:

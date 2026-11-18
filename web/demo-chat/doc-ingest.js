@@ -1,0 +1,96 @@
+/* 附件入库（2026-11-18）
+ * - 给每个浏览器分配一个 session id（localStorage），聊天请求自动带上
+ * - 新增「文档入库」按钮：选文件 → base64 → POST /v1/kb/ingest → toast
+ * - 上传内容只对当前会话可见（临时库，6 小时后自动过期）
+ */
+(function () {
+  var ADAPTER = (window.DSH_ADAPTER || "http://127.0.0.1:8768");
+  var KEY = "oss_upload_session";
+  var sid = localStorage.getItem(KEY);
+  if (!sid) {
+    sid = "s-" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    localStorage.setItem(KEY, sid);
+  }
+
+  //: 1) 聊天请求带上 session（只补 JSON body，不动流式响应）
+  var origFetch = window.fetch.bind(window);
+  window.fetch = function (input, init) {
+    try {
+      var url = typeof input === "string" ? input : (input && input.url) || "";
+      if (/\/api\/(chat|chat\/stream|agent)/.test(url) && init && typeof init.body === "string") {
+        var obj = JSON.parse(init.body);
+        if (obj && typeof obj === "object" && !("session" in obj)) obj.session = sid;
+        init = Object.assign({}, init, { body: JSON.stringify(obj) });
+      }
+    } catch (e) { /* 保底：解析失败就原样发 */ }
+    return origFetch(input, init);
+  };
+
+  function toast(text) {
+    var el = document.getElementById("dshDocToast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "dshDocToast";
+      el.style.cssText = "position:fixed;left:50%;top:14%;transform:translateX(-50%);z-index:99999;" +
+        "background:rgba(24,22,32,.95);color:#efeaf7;padding:10px 16px;border-radius:10px;" +
+        "font:13px/1.6 'Microsoft YaHei',sans-serif;border:1px solid rgba(150,120,255,.45);" +
+        "box-shadow:0 8px 30px rgba(0,0,0,.45);max-width:70vw";
+      document.body.appendChild(el);
+    }
+    el.textContent = text;
+    el.style.opacity = "1";
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { el.style.opacity = "0"; }, 4200);
+  }
+
+  function readB64(file) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(String(fr.result).split(",")[1] || ""); };
+      fr.onerror = reject;
+      fr.readAsDataURL(file);
+    });
+  }
+
+  function upload(file) {
+    toast("正在解析并入库：" + file.name + " …");
+    readB64(file).then(function (b64) {
+      return origFetch(ADAPTER + "/v1/kb/ingest", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: file.name, session: sid, content_b64: b64 })
+      });
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.ok) toast("已入库 " + j.chunks + " 段（" + file.name + "）——现在可以就它提问了");
+      else toast("入库失败：" + ((j && j.error) || "未知原因"));
+    }).catch(function (e) { toast("入库失败：" + e.message); });
+  }
+
+  function addButton() {
+    if (document.getElementById("dshDocBtn")) return;
+    var host = document.querySelector(".composer-actions") || document.querySelector(".composer") || document.body;
+    var btn = document.createElement("button");
+    btn.id = "dshDocBtn";
+    btn.type = "button";
+    btn.title = "文档入库（pdf/docx/xlsx/pptx/图片）";
+    btn.textContent = "📄 文档入库";
+    btn.style.cssText = "margin-left:6px;padding:4px 10px;border-radius:8px;cursor:pointer;" +
+      "background:rgba(120,90,220,.18);color:#d9d0ff;border:1px solid rgba(150,120,255,.4);" +
+      "font:12px/1.4 'Microsoft YaHei',sans-serif";
+    var input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".pdf,.docx,.xlsx,.xlsm,.pptx,.txt,.md,.csv,.png,.jpg,.jpeg,.bmp,.webp";
+    input.style.display = "none";
+    input.onchange = function () { if (input.files && input.files[0]) upload(input.files[0]); };
+    btn.onclick = function () { input.click(); };
+    host.appendChild(btn);
+    host.appendChild(input);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", addButton);
+  } else {
+    addButton();
+  }
+  setInterval(addButton, 1500);
+})();
