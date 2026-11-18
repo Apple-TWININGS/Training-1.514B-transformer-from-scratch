@@ -40,9 +40,9 @@ pipeline and evaluation suite are all in this repository and were all written fo
 
 | Version | Tokens | Data ratio | What it is | State |
 |---|---:|---:|---|---|
-| **v1.0** | 36B (was 31B) | 23.8× | Delivery model: weights + scoring report | **in training (44.0%)** |
+| **v1.0** | **36B** | **23.8×** | Delivery model: weights + scoring report | **in training (59.7%)** |
 | **v2.0** | 36B + 10–20B = **46B–56B** | 30.4–37.0× | Full version, continued from the 93% snapshot | planned |
-| **32K** | 31B budget | 20.48× | Graduated context 4K → 8K → 16K → 32K | config ready |
+| **32K** | 36B budget | 23.8× | Graduated context 4K → 8K → 16K → 32K | config ready |
 | **3B** | — | — | Next generation, 32K-native | design |
 
 **v1.0 and v2.0 are not "the same model trained longer."** They differ in data mixture and in
