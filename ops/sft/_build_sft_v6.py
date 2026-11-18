@@ -125,6 +125,10 @@ def main() -> None:
     ap.add_argument("--kb", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--n-doc", type=int, default=3000)
+    ap.add_argument("--long-upsample", type=float, default=2.0,
+                    help="长答案桶放大倍数（按答案字符数判定；1.0=不放大）")
+    ap.add_argument("--long-threshold", type=int, default=200,
+                    help="答案超过多少字符算长答案")
     ap.add_argument("--seed", type=int, default=20261119)
     a = ap.parse_args()
 
@@ -150,6 +154,14 @@ def main() -> None:
 
     extra = gk_samples(a.gk) + uncertainty_samples() + kb_grounded(a.kb, a.n_doc, rnd)
     picked += extra
+
+    #: 长答案桶上采样（S16 那套配方里长回复来自创作/长文桶 + 高 rep_penalty；
+    #: 这里直接把「答案够长」的样本复制 n 倍，教模型答长的分布）
+    if a.long_upsample and a.long_upsample > 1.0:
+        long_rows = [r for r in picked if len(r.get("answer") or "") >= a.long_threshold]
+        add_n = int(len(long_rows) * (a.long_upsample - 1.0))
+        picked += rnd.sample(long_rows, min(add_n, len(long_rows) * 2)) if long_rows else []
+        print(f"长答案（>={a.long_threshold} 字）：{len(long_rows)} 条 → 追加 {add_n} 条（{a.long_upsample}×）")
     rnd.shuffle(picked)
 
     with open(a.out, "w", encoding="utf-8") as f:
