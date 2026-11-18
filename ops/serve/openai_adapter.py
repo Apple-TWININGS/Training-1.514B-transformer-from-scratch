@@ -1182,9 +1182,7 @@ class Handler(BaseHTTPRequestHandler):
             except Exception as ex:                              # noqa: BLE001
                 print(f"[model-first] 失败：{type(ex).__name__}: {ex}", flush=True)
                 first = ""
-            print(f"[mf] raw={len(first)} head={first[:24]!r}", flush=True)
             first = dedupe_answer(first)
-            print(f"[mf] dedup={len(first)}", flush=True)
             ok, reasons = _verify_answer(first, prompt, " ".join(cites))
             if ok:
                 globals()["ROUTE"] = "self_model"; _record_route(prompt)
@@ -1348,7 +1346,6 @@ class Handler(BaseHTTPRequestHandler):
                     parts.append(piece)
             except Exception as ex:                      # noqa: BLE001
                 print(f"[nonstream] 失败：{type(ex).__name__}: {ex}", flush=True)
-            print(f"[ns] parts={len(parts)} total={len((chr(0).join(parts)))}", flush=True)
             full = dedupe_answer("".join(parts))
             if len(full.strip()) < 2:
                 full = FALLBACK_TEXT
