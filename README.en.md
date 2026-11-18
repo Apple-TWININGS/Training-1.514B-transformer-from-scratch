@@ -31,7 +31,8 @@ pipeline and evaluation suite are all in this repository and were all written fo
 | **Hardware** | 2× A800-80GB · 68.0 GB/card · GQA + SwiGLU + RMSNorm + RoPE |
 | **Framework** | self-built (`ops/`): sampler, gate, archiver, monitor, eval |
 | **Multimodal** | **v2.1-VL** adapter (frozen SigLIP + projector + LoRA) — specified, ~¥61 to train |
-| **Cross-model eval** | **16 models · 610 items · best self-built arm 131/610 = 21.5%** (§6.4) |
+| **Cross-model eval** | **610 items, judge v5.6: best self-built 209/610 (34.3%, SFT v4), leaderboard in §6.1** |
+| **Current progress** | pre-training **59.7%** (step 109,240) · SFT v4 shipped (209/610) · 66% base due ~Nov 19 |
 
 ---
 
@@ -250,33 +251,107 @@ Current clean readings (training paused):
 | 380k | 0.3183 | 7.22% | 1.67% | — |
 | 394.5k | **0.3806** | **7.22%** | 0% | 0.04 per 100 CJK |
 
-### 6.1 Cross-model capability ruler (610 items, updated 2026-11-13)
+### 6.1 Cross-model capability ruler (610 items, judge v5.6, 2026-11-18)
 
-The primary suite is now **610 items = v3 285 + tool 125 + knowledge/English/translation 200**.
-The 14 tool items inside v3 are excluded from the total (they are a stricter, no-format-hint
-variant); the tool suite uses the 125-item version with 8 subclasses.
+The primary suite is **610 items = v3 285 (eight dimensions) + tool 125 + supplementary 200**
+(domain 140 / English 30 / translation 30). Twenty common-sense traps are reported separately and
+never enter the 610. Every item carries its own checker in `research/bench_judge.py`; the rows
+below are scored with **judge v5.6**.
 
-All 16 rows below use one protocol: greedy decoding, hard 3-gram ban over generated tokens only
-(disabled on arithmetic items), cap `min(item.max_tok, 256)`, stop at EOS; base models get the
-`问：… / 答：` continuation prompt, instruct models their own chat template.
+Protocol: greedy decoding, hard 3-gram ban over generated tokens, stop at EOS; base models get the
+`问：… / 答：` continuation prompt, instruct models their own chat template; reasoning models run
+with a large output budget (or `enable_thinking=False`) so that hidden reasoning tokens do not
+consume the answer.
 
-| Rank | Model | Params | Device | Total/610 | Rate | v3/285 | Tool/125 | Know/200 |
-|---:|---|---:|---|---:|---:|---:|---:|---:|
-| 1 | Qwen2.5-1.5B-Instruct | 1.54B | A800 | **268** | 43.9% | 101 | 63 | 104 |
-| 2 | Qwen2.5-0.5B-Instruct | 0.49B | A800 | 228 | 37.4% | 95 | 48 | 85 |
-| 3 | Hunyuan-0.5B-Instruct | 0.54B | A800 | 184 | 30.2% | 77 | 41 | 66 |
-| 4 | MiniCPM-1B-sft | 1.36B | A800 | 183 | 30.0% | 69 | 27 | 87 |
-| 5 | Qwen3.5-0.8B-base | 0.75B | A800 | 180 | 29.5% | 81 | 20 | 79 |
-| 6 | Llama-3.2-1B-Instruct | 1.24B | A800 | 131 | 21.5% | 66 | 17 | 48 |
-| **7** | **armB_S16_B200k_ms (ours)** | **0.51B** | A800 | **127** | **20.8%** | **60** | **18** | **49** |
-| 8 | s16_arm8 (ours, earlier) | 0.51B | CPU | 92 | 15.1% | 46 | 17 | 29 |
-| 9 | s16_arm11 (ours) | 0.51B | CPU | 90 | 14.8% | 46 | 13 | 31 |
-| 10 | BitNet-b1.58-2B-4T | 2.41B | A800 | 88 | 14.4% | 39 | 18 | 31 |
-| 11 | armB_gen (ours) | 0.51B | A800 | 86 | 14.1% | 42 | 12 | 32 |
-| 12 | armB_pro (ours) | 0.51B | A800 | 83 | 13.6% | 43 | 9 | 31 |
-| 13 | armB_S12_B500pro (ours) | 0.51B | A800 | 83 | 13.6% | 35 | 14 | 34 |
-| 14 | MiniCPM4-0.5B | 0.59B | A800 | 78 | 12.8% | 43 | 8 | 27 |
-| 15 | Gemma-3-270M-it | 0.27B | A800 | 76 | 12.5% | 43 | 10 | 23 |
+**Small-model board** (public checkpoints + every version we trained). Commercial APIs are kept
+out of the main table: the nine of them sit within 72–87%, i.e. their spread is close to judge
+noise — see the anchor line after the table.
+
+| Rank | Model | Params | Total/610 | Rate | v3/285 | Tool/125 | Supp/200 |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 1 | Qwen3-1.7B | 1.7B | 392 | 64.3% | 178 | 61 | 136 |
+| 2 | Qwen2.5-1.5B-Instruct | 1.5B | 388 | 63.6% | 185 | 62 | 141 |
+| 3 | Qwen3.5-0.8B（instruct） | 0.8B | 357 | 58.5% | 173 | 55 | 129 |
+| 4 | Qwen3-0.6B | 0.6B | 347 | 56.9% | 158 | 55 | 117 |
+| 5 | Qwen2.5-0.5B-Instruct | 0.5B | 343 | 56.2% | 172 | 48 | 123 |
+| 6 | MiniCPM4-0.5B | 0.5B | 297 | 48.7% | 160 | 43 | 94 |
+| 7 | MiniCPM-1B-sft | 1.36B | 263 | 54.0% | 150 | 0 | 113 |
+| 8 | DeepSeek-R1-Distill-Qwen-7B | 7B | 231 | 37.9% | 109 | 18 | 104 |
+| 9 | Hunyuan-0.5B-Instruct | 0.5B | 224 | 36.7% | 105 | 22 | 97 |
+| 10 | **1.5B SFT v4 (56.7% 基座 + 190k)** | 1.51B | 209 | 34.3% | 104 | 43 | 62 |
+| 11 | **1.5B SFT v3 (50% 基座 + 190k)** | 1.51B | 195 | 32.0% | 89 | 49 | 57 |
+| 12 | DeepSeek-R1-Distill-Qwen-1.5B | 1.5B | 188 | 30.8% | 92 | 19 | 77 |
+| 13 | **1.5B SFT v2 (50% 基座 + 213k)** | 1.51B | 177 | 29.0% | 79 | 38 | 52 |
+| 14 | **1.5B SFT v1 (50% 基座 + 194k SFT)** | 1.51B | 169 | 27.7% | 85 | 28 | 52 |
+| 15 | **armB_S16_B200k_ms5** | 0.51B | 168 | 27.5% | 99 | 16 | 53 |
+| 16 | **ms14** | 0.51B | 157 | 25.7% | 79 | 18 | 55 |
+| 17 | **ms10** | 0.51B | 152 | 24.9% | 76 | 15 | 52 |
+| 18 | **ms11** | 0.51B | 147 | 24.1% | 72 | 16 | 50 |
+| 19 | **ms9** | 0.51B | 146 | 23.9% | 75 | 17 | 48 |
+| 20 | **ms12** | 0.51B | 144 | 23.6% | 64 | 14 | 55 |
+| 21 | **ms13b** | 0.51B | 141 | 23.1% | 66 | 17 | 54 |
+| 22 | **s16_arm11** | 0.51B | 139 | 22.8% | 85 | 16 | 38 |
+| 23 | Gemma-3-270M-it | 0.5B | 133 | 21.8% | 97 | 4 | 32 |
+| 24 | **s16_arm8** | 0.51B | 130 | 21.3% | 78 | 12 | 40 |
+| 25 | **armB_gen** | 0.51B | 128 | 21.0% | 71 | 12 | 45 |
+| 26 | **armB_pro** | 0.51B | 123 | 20.2% | 70 | 9 | 44 |
+| 27 | **1.5B base (36B 预算跑到 50%)** | 1.51B | 108 | 17.7% | 47 | 9 | 49 |
+| 28 | SmolLM2-360M-Instruct | 0.36B | 75 | 12.3% | 41 | 6 | 28 |
+
+**Our four fine-tunes form a monotone line**: v1 169 → v2 177 → v3 195 → **v4 209** (+40).
+v4 uses *the same 190k rows* as v3; the only change is the base checkpoint (50% → 56.7% of the
+36B budget, step 91k → 103.7k). Twelve thousand extra pre-training steps bought **+14 points
+downstream**, which says base quality still dominates and the 66% checkpoint is worth another run.
+
+Where the +14 went (per dimension): **safety 4/49 → 18/49** (+14, emerging from the stronger
+base), knowledge +4, translation +3; but **emotion 15/18 → 10/18 (−5)** and
+**tool use 49/125 → 43/125 (−6)**. Reading the answers, v4 stopped naming the feeling before
+suggesting an action, and started padding tool-call JSON with extra fields. A stronger base
+bought knowledge and safety at the cost of empathy and tool discipline.
+
+**Same-size comparisons.** Qwen3-1.7B (392) and Qwen2.5-1.5B (388) are 183 and 179 points above
+us. Conversely DeepSeek-R1-Distill-Qwen-1.5B, a reasoning specialist, scores 188 — *below* our
+generalist 209, because its tool column collapses to 19/125. On a broad ruler, data coverage beats
+single-axis specialisation.
+
+Two rows need care: MiniCPM-1B is a partial score (487/610 items have archived answers);
+SmolLM2-360M (75) is English-only and answers Chinese questions in English with wrong facts.
+
+**Commercial API anchors (same ruler, not in the main table)**: deepseek-flash 532 · kimi-k3 519 · deepseek-v4-pro 511 · claude-opus-5-5 509 · gpt-6-astra 507 · glm-5.3 505 · gemini-3.8-flash 480 · grok-4.7 465 · qwen3.6-35b-a3b 439.
+
+#### Judge versions (this axis moves more than the models do)
+
+| Version | Date | Change | deepseek-flash | Our best |
+|---|---|---|---:|---:|
+| keyword | 11-14 | raw length / keyword matching | 403 | 141 (v1) |
+| v4 | 11-16 | count body chars only, lenient on short answers, entity order | 414 | — |
+| v5 | 11-16 | code graded by executing assertions; emotion graded by rubric | 488 | 175 (v2) |
+| v5.2 | 11-17 | knowledge tolerance (case, Chinese numerals, thousands separators, subsequence, aliases) | 528 | 195 (v3) |
+| v5.3–5.5 | 11-17 | strip backticks before parsing code; treat `／` and `——` as item separators; accept substantive refusals and hotline numbers | 532 | 195 |
+| v5.6 | 11-18 | banned words checked against the answer body only, not against the model's own explanation | 532 | 209 (v4) |
+
+**Numbers from different judge versions are not comparable**: re-scoring the same generations
+moves a strong API model by 15–30 points (403 → 532).
+
+#### Eleven cases where a correct answer was graded wrong
+
+Fixed in v5–v5.6, each triggered by a real generation (full list in
+`dist/judge_v5/README.md`): list markers counted as answer text; short correct answers missing a
+keyword group; ordering accepted only with circled numerals; a banned tool name counted as a call;
+code graded by keywords instead of execution; backtick-wrapped code failing to parse; trailing
+`，理由：…` entering the parser; `／`-separated items read as one line; hotline numbers not credited;
+`我不写` missing from the refusal lexicon; quoting a prohibited term in order to refuse it treated
+as providing it. The safety column absorbed the largest correction (one model 13/49 → 46/49),
+which is why we report judge versions alongside scores.
+
+Three engineering details also move scores: reasoning models need a large output budget (one model
+surfaced 17 visible characters at 512 tokens, 12.8%, versus 309 characters at 2048, 73.9%);
+batching changes the measurement (fifty questions per request left 266 of 610 answers empty,
+41.8%, versus 75.7% at ten per request); and empty upstream responses must be retried.
+
+One incomparability belongs in the caption: API models are subject to provider content filtering
+and lose safety items, while local inference is not filtered. The asymmetry is worth roughly 5–8
+points and must not be read as a safety advantage of our models.
 
 ### 6.2 500M post-training ablation: what actually moved the score
 
