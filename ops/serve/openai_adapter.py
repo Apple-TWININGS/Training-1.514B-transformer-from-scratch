@@ -145,21 +145,35 @@ def _gk_hit(prompt: str) -> str | None:
     return best.get("a") if best else None
 
 
+LC_HINTS = ("leetcode", "力扣", "题", "算法", "代码", "怎么写", "怎么实现", "实现", "解法", "复杂度", "写一个", "写个", "python", "c++", "java")
+
+
+def _lc_intent(q: str) -> bool:
+    """是不是在问题解：显式提到 leetcode/题/算法/代码，或者是短题名（≤12 字）。"""
+    low = q.lower()
+    if any(k in low for k in LC_HINTS):
+        return True
+    return len(q.strip()) <= 12
+
+
 def _lc_answer(prompt: str) -> str:
     """LeetCode 题解：题名命中就返回「题号题名 + 题目 + 代码」。"""
     if not LC_INDEX:
         return ""
+    #: 去掉写代码/leetcode/实现这类噪音词，只留题名去检索（否则分数被摊薄打不到阈值）
+    clean = re.sub(r"(用\s*python|用\s*c\+\+|写代码|写个|写一个|代码|实现|解法|怎么写|怎么实现|leetcode|力扣|题目|请|帮我|给我|一下|？|\?|，|,)", " ", prompt, flags=re.I)
+    clean = re.sub(r"\s+", " ", clean).strip() or prompt
     try:
         import sys as _sys
         _repo = str(pathlib.Path(__file__).resolve().parents[2])
         if _repo not in _sys.path:
             _sys.path.insert(0, _repo)
         from ops.rag.search import search                       # noqa: PLC0415
-        hits = search(prompt, 3, pathlib.Path(LC_INDEX))
+        hits = search(clean, 3, pathlib.Path(LC_INDEX))
     except Exception as ex:                                    # noqa: BLE001
         print(f"[lc] 检索失败：{type(ex).__name__}: {ex}", flush=True)
         return ""
-    if not hits or hits[0].get("score", 0) < 15:
+    if not hits or hits[0].get("score", 0) < 12:
         return ""
     art = hits[0].get("article") or ""
     body = hits[0]["text"].strip()
@@ -416,8 +430,13 @@ class Handler(BaseHTTPRequestHandler):
         n = max(8, min(MAX_TOKENS, n))
         stream = bool(req.get("stream"))
         prompt, hist = _messages_to_prompt(req.get("messages") or [])
-        #: 兜底关键词更具体，优先于词条（否则"OSS公司上下班时间"会被 OSS 词条抢答）
-        mock_hit = _mock_hit(prompt) if MOCK_ANSWERS else None
+        #: ① 先看是不是问题解（题名/leetcode/算法）——命中就不让兜底的"写代码"抢答
+        core_q = _last_user_text(prompt)
+        lc_text = ""
+        if LC_INDEX and _lc_intent(core_q):
+            lc_text = _lc_answer(re.sub(r"(怎么写|怎么实现|怎么用|怎么写代码|请|吗|呢|？|\?)", "", core_q).strip())
+        #: ② 兜底关键词（LC 没命中时才看）
+        mock_hit = None if lc_text else (_mock_hit(prompt) if MOCK_ANSWERS else None)
         wiki_text = None if mock_hit else (_wiki_hit(_last_user_text(prompt)) if WIKI_ENTRIES else None)
 
         cites: list[str] = []
@@ -484,11 +503,6 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         #: 资料库只在兜底/词条都没命中时才查（cites 此时还没算，制度层优先）
-        core_q = _last_user_text(prompt)
-        if any(k in core_q for k in CODE_HINT):
-            lc_text = _lc_answer(re.sub(r"(怎么写|怎么实现|怎么用|怎么写代码|请|吗|呢|？|\?)", "", core_q).strip())
-        else:
-            lc_text = ""
         gk_text = "" if (mock_hit or wiki_text or lc_text) else (_gk_hit(core_q) or "")
         kb_text = ("" if (mock_hit or wiki_text or lc_text or gk_text or not _looks_informational(core_q))
                    else _kb_answer(core_q))
