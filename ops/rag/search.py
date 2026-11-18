@@ -53,8 +53,13 @@ def search(q: str, top: int = 3, path: pathlib.Path = DEFAULT_INDEX) -> list[dic
     #: 整句/短语原样命中 → 加 20 分（"分布式训练"这种专名靠这个压过泛词）
     phrase = q.strip().replace(" ", "")
     for i, c in enumerate(chunks):
-        if phrase and len(phrase) >= 4 and phrase in c["text"].replace(" ", ""):
-            scores[i] += 20.0
+        if not phrase or len(phrase) < 2:
+            continue
+        #: 题名命中权重最高（两数之和在标题里 vs 在正文的相关推荐里，差别很大）
+        if phrase in (c.get("article") or "").replace(" ", ""):
+            scores[i] += 30.0
+        elif len(phrase) >= 4 and phrase in c["text"].replace(" ", ""):
+            scores[i] += 8.0
 
     order = sorted(range(n), key=lambda i: -scores[i])
     out, seen = [], set()

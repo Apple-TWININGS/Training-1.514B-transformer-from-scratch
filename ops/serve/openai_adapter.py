@@ -35,6 +35,7 @@ WIKI_HINTS = ("介绍一下", "介绍下", "什么是", "是什么", "是啥", "
 MOCK_ANSWERS: list[dict] = []   #: 演示兜底（--mock 打开）：命中关键词直接回标准答案
 RAG_INDEX = ""                  #: --rag 打开：制度库检索，把命中的条款拼进提示词
 RAG_TOP = 3
+LC_INDEX = ""            #: --lc 打开：LeetCode 题解索引（一个问题一块）
 KB_INDEX = ""            #: --kb 打开：个人资料库（C:\my_projects\HTML）
 KB_TOP = 3
 CODE_HINT = ("题", "算法", "怎么写", "实现", "函数", "leetcode", "力扣", "复杂度", "解法")
@@ -112,6 +113,27 @@ def _pretty_doc(doc: str) -> str:
     d = re.sub(r"^[\d\.\s、]+", "", d)
     d = d.replace("关于印发执行", "").replace("的通知", "")
     return d.strip("《》 ")[:40] or "OSS制度"
+
+
+def _lc_answer(prompt: str) -> str:
+    """LeetCode 题解：题名命中就返回「题号题名 + 题目 + 代码」。"""
+    if not LC_INDEX:
+        return ""
+    try:
+        import sys as _sys
+        _repo = str(pathlib.Path(__file__).resolve().parents[2])
+        if _repo not in _sys.path:
+            _sys.path.insert(0, _repo)
+        from ops.rag.search import search                       # noqa: PLC0415
+        hits = search(prompt, 3, pathlib.Path(LC_INDEX))
+    except Exception as ex:                                    # noqa: BLE001
+        print(f"[lc] 检索失败：{type(ex).__name__}: {ex}", flush=True)
+        return ""
+    if not hits or hits[0].get("score", 0) < 15:
+        return ""
+    art = hits[0].get("article") or ""
+    body = hits[0]["text"].strip()
+    return f"### {art}\n\n{body}"
 
 
 def _kb_answer(prompt: str) -> str:
@@ -193,6 +215,22 @@ def _rag_prompt(prompt: str) -> tuple[str, list[str]]:
     except Exception as ex:                                   # noqa: BLE001
         print(f"[rag] 检索失败，退回原始提示词：{type(ex).__name__}: {ex}", flush=True)
         return prompt, []
+
+
+GENERAL_TEXT = ("这类通用常识不在我的训练重点内，我答容易出错，就不硬讲了。"
+                "我的知识集中在 OSS 与象屿：公司情况、RKEF 工艺、制度条款、风控合规；"
+                "另外可以查我资料库里的 LeetCode 题解、大模型工程、管综 199 等笔记。")
+
+
+def _asks_definition(q: str) -> bool:
+    """是不是「X 是什么 / 什么是 X / 介绍一下 X」这种定义型问法。"""
+    q = q.strip()
+    if any(w in q for w in ("什么是", "是什么", "介绍一下", "介绍下", "是啥", "指什么")):
+        return True
+    #: 「那 Apple 呢」「XX呢」这种短追问也按定义型处理（模型同样会乱编）
+    if len(q) <= 10 and (q.endswith("呢") or q.endswith("呢？")):
+        return True
+    return False
 
 
 FALLBACK_TEXT = ("这个问题我暂时没有可靠答案。你可以换个问法，或者问我：OSS 公司与一体化项目、"
@@ -402,7 +440,32 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         #: 资料库只在兜底/词条都没命中时才查（cites 此时还没算，制度层优先）
-        kb_text = "" if (mock_hit or wiki_text) else _kb_answer(_last_user_text(prompt))
+        core_q = _last_user_text(prompt)
+        if any(k in core_q for k in CODE_HINT):
+            lc_text = _lc_answer(re.sub(r"(怎么写|怎么实现|怎么用|怎么写代码|请|吗|呢|？|\?)", "", core_q).strip())
+        else:
+            lc_text = ""
+        kb_text = "" if (mock_hit or wiki_text or lc_text) else _kb_answer(core_q)
+
+        if lc_text:
+            if not stream:
+                self._json(200, {"id": "chatcmpl-lc", "object": "chat.completion", "model": model,
+                                 "choices": [{"index": 0, "finish_reason": "stop",
+                                              "message": {"role": "assistant", "content": lc_text}}]})
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.close_connection = True
+            _send_paced(self, model, lc_text)
+            done = {"id": "chatcmpl-lc", "object": "chat.completion.chunk", "model": model,
+                    "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+            self.wfile.write(("data: " + json.dumps(done, ensure_ascii=False) + "\n\n").encode("utf-8"))
+            self.wfile.write(b"data: [DONE]\n\n")
+            self.wfile.flush()
+            return
 
         if kb_text:
             if not stream:
@@ -468,6 +531,29 @@ class Handler(BaseHTTPRequestHandler):
                 return
         if SINGLE_TURN:
             hist = []      #: 单句问答：上下文一律丢掉
+
+        #: 定义型问题 + 知识库都没命中 → 明说不会，不让模型编
+        if (not (mock_hit or wiki_text or lc_text or cites or kb_text)
+                and _asks_definition(_last_user_text(prompt))):
+            gen_text = GENERAL_TEXT
+            if not stream:
+                self._json(200, {"id": "chatcmpl-gen", "object": "chat.completion", "model": model,
+                                 "choices": [{"index": 0, "finish_reason": "stop",
+                                              "message": {"role": "assistant", "content": gen_text}}]})
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.close_connection = True
+            _send_paced(self, model, gen_text)
+            done = {"id": "chatcmpl-gen", "object": "chat.completion.chunk", "model": model,
+                    "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+            self.wfile.write(("data: " + json.dumps(done, ensure_ascii=False) + "\n\n").encode("utf-8"))
+            self.wfile.write(b"data: [DONE]\n\n")
+            self.wfile.flush()
+            return
 
         #: 裸实体名 + 非领域词 → 不交给模型
         if (not MOCK_ANSWERS or not _mock_hit(prompt)) and _looks_bare_entity(prompt) \
@@ -569,7 +655,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main() -> int:
-    global UPSTREAM, MODELS, DEFAULT_MODEL, MAX_TOKENS, SINGLE_TURN, BUFFER, MOCK_ANSWERS, RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE, WIKI_ENTRIES, KB_INDEX
+    global UPSTREAM, MODELS, DEFAULT_MODEL, MAX_TOKENS, SINGLE_TURN, BUFFER, MOCK_ANSWERS, RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE, WIKI_ENTRIES, KB_INDEX, LC_INDEX
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8768)
     ap.add_argument("--upstream", default=UPSTREAM)
@@ -584,6 +670,7 @@ def main() -> int:
     ap.add_argument("--rag", default="", help="RAG 索引路径（ops/rag/index.json.gz）；给了就开启检索")
     ap.add_argument("--wiki", default="", help="词条库 JSON（web/demo-chat/wiki.json）；给了就支持\"介绍一下X\"")
     ap.add_argument("--kb", default="", help="个人资料库索引（ops/rag/kb_index.json.gz）")
+    ap.add_argument("--lc", default="", help="LeetCode 题解索引（ops/rag/lc_index.json.gz）")
     ap.add_argument("--rag-top", type=int, default=3)
     ap.add_argument("--rag-extractive", action="store_true",
                     help="引用式：命中条款直接回原文（推荐给 1.5B，改写容易改错）")
@@ -594,6 +681,9 @@ def main() -> int:
     DEFAULT_MODEL = a.model
     MAX_TOKENS = a.max_tokens
     RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE = a.rag, a.rag_top, a.rag_extractive
+    if a.lc:
+        LC_INDEX = a.lc
+        print(f"LeetCode 题解索引已加载：{a.lc}", flush=True)
     if a.kb:
         KB_INDEX = a.kb
         print(f"资料库已加载：{a.kb}", flush=True)
