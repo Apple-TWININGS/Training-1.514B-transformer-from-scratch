@@ -683,8 +683,9 @@
 <button class="wall-switch" id="wallSwitch" type="button" title="切换背景">🖼</button>
 <script>
 (function () {
-  var walls = ["wall1.jpg", "wall2.jpg", "wall3.jpg", "wall4.jpg", "wall5.jpg"];
+  var walls = ["wall0.jpg", "wall1.jpg", "wall2.jpg", "wall3.jpg", "wall4.jpg", "wall5.jpg"];
   var i = Number(localStorage.getItem("wallIdx") || 0) % walls.length;
+  //: 老用户存的是旧索引，长度变了要重算（默认仍从 0=夜景圆图 开始）
   function apply() {
     document.body.style.setProperty("--wall", 'url("' + walls[i] + '")');
     localStorage.setItem("wallIdx", String(i));
