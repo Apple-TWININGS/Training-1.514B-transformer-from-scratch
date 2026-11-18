@@ -106,16 +106,18 @@ def _ask_endpoint(prompt: str, model: str, n: int, no_repeat: int = -1, rep: flo
         conn.close()
 
 
-def _upstream_chat(prompt: str, model: str, history: list[dict], n: int):
+def _upstream_chat(prompt: str, model: str, history: list[dict], n: int, temp=None, rep=None):
     """向 webchat 的 /chat/stream 发请求，逐块返回 (delta 文本) 迭代器。"""
     host, port = _split(UPSTREAM)
     #: 事实/分析类：贪心 + 关掉 3-gram 硬禁（会截断清单和术语）+ 轻微重复惩罚
     body = json.dumps({"prompt": prompt, "model": model, "n": n, "history": history,
-                       "temp": 0.0, "no_repeat": 0, "rep_penalty": 1.05},
+                       "temp": (DECODE_TEMP if temp is None else temp),
+                       "no_repeat": DECODE_NO_REPEAT,
+                       "rep_penalty": (DECODE_REP if rep is None else rep)},
                       ensure_ascii=False).encode("utf-8")
     if model not in NATIVE_ARMS:
         #: 自家 char/BPE 权重：走 /ask，保证与模型页完全一致
-        return iter([_ask_endpoint(prompt, model, n)])
+        return iter([_ask_endpoint(_last_user_text(prompt), model, n)])
     conn = http.client.HTTPConnection(host, port, timeout=900)
     conn.request("POST", "/chat/stream", body=body,
                  headers={"Content-Type": "application/json; charset=utf-8"})
@@ -1331,6 +1333,25 @@ class Handler(BaseHTTPRequestHandler):
             return
 
 
+
+        #: 非流式请求：缓冲完整答案后一次性返回 JSON（此前会误发 SSE）
+        if not stream:
+            parts: list[str] = []
+            try:
+                for piece in _upstream_chat(prompt, model, hist, n, temp=REQ_TEMP, rep=REQ_REP):
+                    parts.append(piece)
+            except Exception as ex:                      # noqa: BLE001
+                print(f"[nonstream] 失败：{type(ex).__name__}: {ex}", flush=True)
+            full = dedupe_answer("".join(parts))
+            if len(full.strip()) < 2:
+                full = FALLBACK_TEXT
+            if cites:
+                full = full.rstrip() + "\n\n依据：" + "、".join(cites)
+            globals()["ROUTE"] = "self_model"; _record_route(prompt)
+            self._json(200, {"id": "chatcmpl-local-ns", "object": "chat.completion", "model": model,
+                             "choices": [{"index": 0, "finish_reason": "stop",
+                                          "message": {"role": "assistant", "content": full}}]})
+            return
 
         #: SSE 流
         self.send_response(200)
