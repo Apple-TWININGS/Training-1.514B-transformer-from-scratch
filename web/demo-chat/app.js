@@ -2411,7 +2411,7 @@
     if (els.modelLabel) {
       els.modelLabel.textContent = mode === "agent" ? "OSS Agent" : (state.settings.deepThink ? "OSS-1.5B · 长答" : "OSS-1.5B");
     }
-    els.composerInput.placeholder = mode === "agent" ? "描述一个任务，Agent 会规划并执行…" : "单句提问，例如：OSS 的五大理念是什么？";
+    els.composerInput.placeholder = mode === "agent" ? "描述一个任务，Agent 会规划并执行…" : "单句提问，例如：象屿集团的五大理念是什么？";
     els.thinkToggle.setAttribute("aria-pressed", state.settings.deepThink ? "true" : "false");
     els.searchToggle.setAttribute("aria-pressed", state.settings.webSearch ? "true" : "false");
     els.modeBadge.hidden = mode !== "agent";
