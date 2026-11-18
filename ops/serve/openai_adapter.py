@@ -153,6 +153,24 @@ def _rag_prompt(prompt: str) -> tuple[str, list[str]]:
         return prompt, []
 
 
+FALLBACK_TEXT = ("这个问题我暂时没有可靠答案。你可以换个问法，或者问我：OSS 公司与一体化项目、"
+                 "RKEF 生产工艺、象屿五大理念、风控与内控制度、招标采购制度。")
+
+
+def _route(prompt: str) -> str:
+    """粗分类，只用于日志与调试。"""
+    q = prompt.strip()
+    if any(w in q for w in ("你好", "在吗", "谢谢", "再见")):
+        return "greeting"
+    if any(w in q for w in ("怎么训练", "多少参数", "什么架构", "谁训练", "什么数据")):
+        return "meta"
+    if any(w in q for w in ("介绍一下", "什么是", "是什么", "介绍下", "是啥")):
+        return "wiki"
+    if any(w in q for w in ("制度", "规定", "流程", "比例", "职责", "权限", "标准", "几个工作日", "多久")):
+        return "rag"
+    return "model"
+
+
 def _mock_hit(prompt: str) -> str | None:
     """关键词命中就返回预置答案；没命中返回 None（继续走模型）。
 
@@ -380,6 +398,8 @@ class Handler(BaseHTTPRequestHandler):
             except Exception as e:  # noqa: BLE001
                 self._json(500, {"error": {"message": str(e)[:300]}})
                 return
+            if not (text or "").strip() or len(text.strip()) < 2:
+                text = FALLBACK_TEXT
             if cites:
                 text = text.rstrip() + "\n\n依据：" + "、".join(cites)
             self._json(200, {
@@ -413,20 +433,31 @@ class Handler(BaseHTTPRequestHandler):
             send(chunk(""))
             if BUFFER:
                 full = "".join(_upstream_chat(prompt, model, hist, n))
+                if not (full or "").strip() or len(full.strip()) < 2:
+                    full = FALLBACK_TEXT
                 if cites:
                     full = full.rstrip() + "\n\n依据：" + "、".join(cites)
                 if full:
                     send(chunk(full))           #: 一次性给完整答案（不是流式）
             else:
+                got = False
                 for piece in _upstream_chat(prompt, model, hist, n):
                     if piece:
+                        got = True
                         send(chunk(piece))
+                if not got:
+                    send(chunk(FALLBACK_TEXT))
             send(chunk("", "stop"))
             self.wfile.write(b"data: [DONE]\n\n")
             self.wfile.flush()
         except Exception as e:  # noqa: BLE001
+            #: 关键：流式阶段出错时**也要给用户一句话**，否则页面只显示"没有返回可显示的答案"
             try:
-                send({"error": {"message": str(e)[:300]}})
+                send(chunk("抱歉，这一问我没能稳定生成。可以换个问法，或者问我 OSS 公司、RKEF 工艺、制度条款等。"))
+                send(chunk("", "stop"))
+                self.wfile.write(b"data: [DONE]\n\n")
+                self.wfile.flush()
+                print(f"[stream] 生成失败已兜底：{type(e).__name__}: {str(e)[:120]}", flush=True)
             except Exception:  # noqa: BLE001
                 pass
 
