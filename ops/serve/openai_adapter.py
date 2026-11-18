@@ -27,7 +27,7 @@ import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 UPSTREAM = "http://127.0.0.1:8766"
-MAX_TOKENS = 160
+MAX_TOKENS = 360
 SINGLE_TURN = True     #: 只用最后一条用户消息，不带上文（演示要"单句问话"）
 BUFFER = False         #: 默认真流式；--buffer 才攒完再发
 WIKI_ENTRIES: list[dict] = []   #: --wiki 打开：词条库（介绍一下 X → 结构化词条）
@@ -37,6 +37,7 @@ MOCK_ANSWERS: list[dict] = []   #: 演示兜底（--mock 打开）：命中关�
 RAG_INDEX = ""                  #: --rag 打开：制度库检索，把命中的条款拼进提示词
 RAG_TOP = 3
 LC_INDEX = ""            #: --lc 打开：LeetCode 题解索引（一个问题一块）
+UPLOAD_INDEX = ""         #: 上传文件库索引（ops/rag/kb_upload_index.json.gz）
 KB_INDEX = ""            #: --kb 打开：个人资料库（C:\my_projects\HTML）
 KB_TOP = 3
 CODE_HINT = ("题", "算法", "怎么写", "实现", "函数", "leetcode", "力扣", "复杂度", "解法")
@@ -65,7 +66,9 @@ def _split(host_url: str) -> tuple[str, int]:
 def _upstream_chat(prompt: str, model: str, history: list[dict], n: int):
     """向 webchat 的 /chat/stream 发请求，逐块返回 (delta 文本) 迭代器。"""
     host, port = _split(UPSTREAM)
-    body = json.dumps({"prompt": prompt, "model": model, "n": n, "history": history},
+    #: 事实/分析类：贪心 + 关掉 3-gram 硬禁（会截断清单和术语）+ 轻微重复惩罚
+    body = json.dumps({"prompt": prompt, "model": model, "n": n, "history": history,
+                       "temp": 0.0, "no_repeat": 0, "rep_penalty": 1.05},
                       ensure_ascii=False).encode("utf-8")
     conn = http.client.HTTPConnection(host, port, timeout=900)
     conn.request("POST", "/chat/stream", body=body,
@@ -185,6 +188,18 @@ def _lc_answer(prompt: str) -> str:
     return f"### {art}\n\n{body}"
 
 
+def _ingest(name: str, text: str) -> int:
+    """把一段文本加进上传资料库，返回块数。"""
+    import sys as _sys
+    _repo = str(pathlib.Path(__file__).resolve().parents[2])
+    if _repo not in _sys.path:
+        _sys.path.insert(0, _repo)
+    from ops.rag import ingest as _ing                 # noqa: PLC0415
+    n = _ing.add_document(name or "上传文件", text)
+    globals()["UPLOAD_INDEX"] = str(_ing.INDEX)
+    return n
+
+
 def _kb_answer(prompt: str) -> str:
     """在个人资料库里找答案；代码类问题优先挑含代码的段落。"""
     if not KB_INDEX:
@@ -198,6 +213,11 @@ def _kb_answer(prompt: str) -> str:
             _sys.path.insert(0, _repo)
         from ops.rag.search import search                       # noqa: PLC0415
         hits = search(prompt, 8, pathlib.Path(KB_INDEX))
+        if UPLOAD_INDEX and pathlib.Path(UPLOAD_INDEX).exists():
+            up = search(prompt, 6, pathlib.Path(UPLOAD_INDEX))
+            for h in up:                    #: 上传库是用户刚传的，给一点加权
+                h["score"] = h.get("score", 0) * 1.15
+            hits = sorted(hits + up, key=lambda x: -x.get("score", 0))[:8]
     except Exception as ex:                                    # noqa: BLE001
         print(f"[kb] 检索失败：{type(ex).__name__}: {ex}", flush=True)
         return ""
@@ -416,6 +436,15 @@ class Handler(BaseHTTPRequestHandler):
         self._json(404, {"error": {"message": "not found"}})
 
     def do_POST(self) -> None:  # noqa: N802
+        if self.path.startswith("/v1/kb/ingest"):
+            try:
+                ln = int(self.headers.get("Content-Length") or 0)
+                req = json.loads(self.rfile.read(ln).decode("utf-8"))
+                n = _ingest(str(req.get("name") or ""), str(req.get("text") or ""))
+                self._json(200, {"ok": True, "chunks": n})
+            except Exception as ex:                            # noqa: BLE001
+                self._json(500, {"ok": False, "error": str(ex)[:300]})
+            return
         if not self.path.startswith("/v1/chat/completions"):
             self._json(404, {"error": {"message": "not found"}})
             return
@@ -510,7 +539,17 @@ class Handler(BaseHTTPRequestHandler):
         #: 资料库只在兜底/词条都没命中时才查（cites 此时还没算，制度层优先）
         attach_text = "" if (mock_hit or wiki_text or lc_text) else (
             ATTACH_TEXT if any(k in core_q.lower() for k in ATTACH_HINT) else "")
-        gk_text = "" if (mock_hit or wiki_text or lc_text or attach_text) else (_gk_hit(core_q) or "")
+        #: 「/入库 名字\n正文」或「把这段入库」+ 长正文 → 直接入库并回执
+        ingest_reply = ""
+        m_ing = re.match(r"^/入库\s*([^\n]{0,40})\n(.+)$", core_q, re.S)
+        if m_ing:
+            cnt = _ingest(m_ing.group(1).strip() or "上传文件", m_ing.group(2))
+            ingest_reply = f"已入库：{m_ing.group(1).strip() or '上传文件'}（{cnt} 块），现在可以就它的内容提问了。"
+        elif "入库" in core_q and len(core_q) > 200:
+            cnt = _ingest("聊天粘贴内容", core_q)
+            ingest_reply = f"已把这段内容入库（{cnt} 块），可以继续问细节。"
+
+        gk_text = "" if (mock_hit or wiki_text or lc_text or attach_text or ingest_reply) else (_gk_hit(core_q) or "")
         kb_text = ("" if (mock_hit or wiki_text or lc_text or gk_text or not _looks_informational(core_q))
                    else _kb_answer(core_q))
 
@@ -598,6 +637,26 @@ class Handler(BaseHTTPRequestHandler):
                 return
         if SINGLE_TURN:
             hist = []      #: 单句问答：上下文一律丢掉
+
+        if ingest_reply:
+            if not stream:
+                self._json(200, {"id": "chatcmpl-ing", "object": "chat.completion", "model": model,
+                                 "choices": [{"index": 0, "finish_reason": "stop",
+                                              "message": {"role": "assistant", "content": ingest_reply}}]})
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.close_connection = True
+            _send_paced(self, model, ingest_reply)
+            done = {"id": "chatcmpl-ing", "object": "chat.completion.chunk", "model": model,
+                    "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+            self.wfile.write(("data: " + json.dumps(done, ensure_ascii=False) + "\n\n").encode("utf-8"))
+            self.wfile.write(b"data: [DONE]\n\n")
+            self.wfile.flush()
+            return
 
         if attach_text:
             if not stream:
@@ -741,7 +800,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main() -> int:
-    global UPSTREAM, MODELS, DEFAULT_MODEL, MAX_TOKENS, SINGLE_TURN, BUFFER, MOCK_ANSWERS, RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE, WIKI_ENTRIES, KB_INDEX, LC_INDEX, GK_ENTRIES
+    global UPSTREAM, MODELS, DEFAULT_MODEL, MAX_TOKENS, SINGLE_TURN, BUFFER, MOCK_ANSWERS, RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE, WIKI_ENTRIES, KB_INDEX, LC_INDEX, GK_ENTRIES, UPLOAD_INDEX, UPLOAD_INDEX
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8768)
     ap.add_argument("--upstream", default=UPSTREAM)
@@ -776,6 +835,10 @@ def main() -> int:
         print(f"LeetCode 题解索引已加载：{a.lc}", flush=True)
     if a.kb:
         KB_INDEX = a.kb
+        _up = pathlib.Path(str(pathlib.Path(a.kb).parent / "kb_upload_index.json.gz"))
+        if _up.exists():
+            UPLOAD_INDEX = str(_up)
+            print(f"上传资料库已加载：{_up}", flush=True)
         print(f"资料库已加载：{a.kb}", flush=True)
     if a.wiki:
         WIKI_ENTRIES = json.loads(pathlib.Path(a.wiki).read_text(encoding="utf-8")).get("entries", [])
