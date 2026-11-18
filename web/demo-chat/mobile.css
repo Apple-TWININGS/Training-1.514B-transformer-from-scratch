@@ -91,3 +91,21 @@
   .ai-name, .msg-meta, .msg-time, .message .meta { color: var(--fg, #1a1a1a) !important; opacity: .85; }
   .msg-actions { color: var(--muted, #888) !important; }
 }
+
+/* mobile-scroll-fix：flex 子项要 min-height:0 才能滚动；显式给滚动条 */
+@media (max-width: 860px) {
+  html, body { height: 100%; overflow: hidden; }
+  .app-shell { height: 100dvh !important; overflow: hidden !important; }
+  .main { height: 100dvh !important; overflow: hidden !important; }
+  .chat-scroll {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  .chat-scroll::-webkit-scrollbar { width: 6px; }
+  .chat-scroll::-webkit-scrollbar-thumb { background: rgba(120,110,150,.45); border-radius: 3px; }
+  .chat-scroll::-webkit-scrollbar-track { background: transparent; }
+}
