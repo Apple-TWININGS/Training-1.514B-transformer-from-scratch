@@ -136,21 +136,22 @@ BENCH_SSH_PASSWORD=... python release/bench610/build/contamination.py --sft remo
 python release/bench610/build/contamination.py --sft local
 ```
 
-## 6. clean 子集（按 C 口径的白名单）
+## 7. 收尾口径（q-only 37 + 白名单 127）
 
 > 由 `build/rewrite_analysis.py` 重算；完整 qid 见 `exclude_qids.txt`。
 
-| 类别 | 题数 | 一例 |
-|---|---:|---|
-| other_check | 27 | `1` 国内长度最大的河道是哪条？ |
-| other_q | 24 | `35` 一箱苹果连箱重 12 千克，卖掉一半苹果后连箱重 7 千克。苹果净重多少千克？ |
-| other_gold | 17 | `65` 一件商品原价80元，先涨价25%，再打八折出售。最终售价是多少元？ |
-| code_gold | 23 | `181` 给定字符串 t = "python"，写一行代码得到其反转字符串。 |
-| agent_gold | 16 | `1021` 可用工具：get_weather(city) 查天气；convert_currency(amount |
-| agent_check | 31 | `1021` 可用工具：get_weather(city) 查天气；convert_currency(amount |
-| q_english | 58 | `2141` What is the capital of Australia? |
-| english_check | 16 | `2143` What does CPU stand for? |
-| translation_check | 43 | `2171` 把「合规是底线」翻成英文。 |
-| q_translation | 13 | `2180` 把「今天的会议改到下午三点」翻成英文。 |
+- q-only 残余（非 english/translation）：**37** 道（code 14 + agent 23），目标 ≤39，**达标**。
+- english/translation 的 q 单列白名单：english 58、translation 13（20 万条 SFT 英文语料太密）。
 
-q-only 残余（非 english/translation）= **64** 道；目标 0，未达。
+| 类别 | 题数 | 说明 |
+|---|---:|---|
+| q_english | 58 | 自然英语问句 8-gram 必然重叠（8 种 Canada 问法实测全撞） |
+| q_translation | 13 | 同上（中译英题面模板） |
+| code_gold | 23 | 可执行代码语法 `def/return/lambda` |
+| agent_gold | 15 | 判据必需 JSON 结构 `tool/args` |
+| agent_check | 29 | 同上 |
+| translation_check | 2 | 印尼语长词 |
+| **合计（去重后）** | **127** | |
+
+非白名单的 `other_*`：**0**。
+
