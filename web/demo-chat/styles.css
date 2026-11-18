@@ -3071,8 +3071,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 
 /* 2026-11-18 demo-font-fangsong：答案正文用仿宋，标题黑体，界面控件不动 */
 :root{
-  --font-fangsong: "FangSong", "FangSong_GB2312", "仿宋", "仿宋_GB2312",
-                   "STFangsong", "SimSun", serif;
+  --font-fangsong: "Times New Roman", Times, "FangSong", "FangSong_GB2312", "仿宋", "仿宋_GB2312", "STFangsong", serif;
   --font-hei: "SimHei", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
 }
 .md-body{
