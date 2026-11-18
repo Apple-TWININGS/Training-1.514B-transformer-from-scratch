@@ -13,7 +13,9 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 JSON = ROOT / "docs/bench/board610.json"
-OUT = ROOT / "docs/bench/board610.html"
+OUT_ALL = ROOT / "docs/bench/board610.html"
+OUT_SMALL = ROOT / "docs/bench/board610_small.html"
+OUT = OUT_ALL
 
 DIMS = [
     ("知识/87", "knowledge", 87), ("推理/47", "reasoning", 47),
@@ -52,10 +54,18 @@ def _pick_top25(rows: list[dict]) -> list[dict]:
     return picked
 
 def main() -> int:
+    import sys as _sys
+    _small = "--small" in _sys.argv
     data = json.loads(JSON.read_text(encoding="utf-8"))
     #: 2026-11-17 用户要求：**按分数统一排名**（flash 第一可以）。
     #: 判据差异用角标标出来（v5 无名角标 / 旧判据 / 锚点 / 50% 基座），不再分组。
-    rows = _pick_top25(data["rows"])
+    global OUT
+    if _small:
+        OUT = OUT_SMALL
+        rows = sorted([r for r in data["rows"] if not r.get("api")],
+                      key=lambda r: (r.get("total") is None, -(r.get("total") or 0)))
+    else:
+        rows = _pick_top25(data["rows"])
 
     head = ["#", "模型", "参数", "总/610", "通过率", "v3/285", "工具卷/125", "supp/200"]
     head += [name for name, _, _ in DIMS]
@@ -72,7 +82,7 @@ def main() -> int:
         rank = str(i)
         if r.get("anchor"):
             badge += "<span class='badge anchor'>大模型 API</span>"
-        elif r.get("judge") != "v5":
+        elif not str(r.get("judge", "")).startswith("v5"):
             badge += "<span class='badge legacy'>旧判据</span>"
         cells = [
             f"<td>{rank}</td>",

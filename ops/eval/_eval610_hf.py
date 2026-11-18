@@ -25,6 +25,23 @@ import pathlib
 import sys
 import time
 
+# ── 兼容垫片（2026-11-18）─────────────────────────────────────────────
+#: transformers 5.x 删除了 `is_torch_fx_available`，但 MiniCPM4 的自定义 modeling
+#: 仍在 import 它。在加载任何模型前补一个同名函数。
+try:
+    import transformers.utils as _tu
+    import transformers.utils.import_utils as _iu
+
+    if not hasattr(_iu, "is_torch_fx_available"):
+        def _is_torch_fx_available() -> bool:
+            return True
+
+        _iu.is_torch_fx_available = _is_torch_fx_available
+        _tu.is_torch_fx_available = _is_torch_fx_available
+except Exception:
+    pass
+
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from research.bench_judge import judge_item  # noqa: E402
