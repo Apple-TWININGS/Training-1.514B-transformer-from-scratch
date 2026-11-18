@@ -385,7 +385,7 @@
         })
         : [];
       if (["light", "dark", "system"].indexOf(state.settings.theme) === -1) state.settings.theme = "system";
-      if (["flash", "pro"].indexOf(state.settings.chatModel) === -1) state.settings.chatModel = "flash";
+      if (!state.settings.chatModel) state.settings.chatModel = "flash";
       if (["flash", "pro"].indexOf(state.settings.agentModel) === -1) state.settings.agentModel = "pro";
       if (["none", "low", "high", "max"].indexOf(state.settings.agentEffort) === -1) state.settings.agentEffort = "high";
       if (state.settings.mode !== "agent") state.settings.mode = "chat";
@@ -1632,6 +1632,26 @@
       if (!res.ok) throw new Error("HTTP " + res.status);
       var data = await res.json();
       state.server.online = true;
+
+  //: 2026-11-18：按服务端 /api/status 的 modelOptions 重建「模型」下拉（原来写死 flash/pro）
+  (function (opts) {
+    if (!Array.isArray(opts) || !opts.length) return;
+    var sel = document.getElementById("chatModelSelect");
+    if (!sel) return;
+    var keep = state.settings.chatModel;
+    sel.innerHTML = "";
+    opts.forEach(function (o) {
+      var op = document.createElement("option");
+      op.value = o.id;
+      op.textContent = o.label || o.id;
+      if (o.description) op.title = o.description;
+      sel.appendChild(op);
+    });
+    var ids = opts.map(function (o) { return o.id; });
+    if (ids.indexOf(keep) === -1) keep = ids[0];
+    state.settings.chatModel = keep;
+    sel.value = keep;
+  })(data.modelOptions);
       state.server.checking = false;
       state.server.error = null;
       state.server.key = data.key || { configured: false, hint: "", source: "未配置" };
@@ -2768,7 +2788,7 @@
   async function runRealChat(conv, msg, signal) {
     var body = {
       messages: buildModelMessages(conv, msg.id),
-      model: state.settings.chatModel === "pro" ? "pro" : "flash",
+      model: state.settings.chatModel || "flash",
       deepThink: !!state.settings.deepThink,
       webSearch: !!state.settings.webSearch
     };
@@ -4367,7 +4387,7 @@
       }
     });
     els.chatModelSelect.addEventListener("change", function () {
-      state.settings.chatModel = this.value === "pro" ? "pro" : "flash";
+      state.settings.chatModel = this.value || "flash";
       updateModeUI();
       scheduleSave();
       toast(state.settings.chatModel === "pro" ? "已选择 OSS-1.5B（长答）" : "已选择 OSS-1.5B");

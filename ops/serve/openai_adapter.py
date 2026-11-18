@@ -29,10 +29,23 @@ UPSTREAM = "http://127.0.0.1:8766"
 MAX_TOKENS = 160
 SINGLE_TURN = True     #: 只用最后一条用户消息，不带上文（演示要"单句问话"）
 BUFFER = True          #: 先攒完整答案再一次性推给前端（视觉上不是流式）
+WIKI_ENTRIES: list[dict] = []   #: --wiki 打开：词条库（介绍一下 X → 结构化词条）
+WIKI_HINTS = ("介绍一下", "介绍下", "什么是", "是什么", "是啥", "讲一讲", "说说")
 MOCK_ANSWERS: list[dict] = []   #: 演示兜底（--mock 打开）：命中关键词直接回标准答案
 RAG_INDEX = ""                  #: --rag 打开：制度库检索，把命中的条款拼进提示词
 RAG_TOP = 3
-RAG_EXTRACTIVE = False   #: 引用式：命中条款直接回原文（小模型改写容易改错）
+RAG_EXTRACTIVE = False
+#: 只有「像在问制度/规定」的问题才走引用式；寒暄、闲聊、能力边界一律交给模型或兜底
+DOC_HINTS = ("制度", "规定", "流程", "审批", "条", "条款", "比例", "几个工作日", "多久",
+             "标准", "要求是什么", "怎么规定", "办法", "职责", "权限")
+NON_FACT = ("你好", "您好", "在吗", "谢谢", "再见", "你是谁", "你会", "能不能", "可以吗",
+            "介绍一下你", "什么天气")
+
+
+def _looks_factual(q: str) -> bool:
+    if any(w in q for w in NON_FACT):
+        return False
+    return any(w in q for w in DOC_HINTS) or any(c.isdigit() for c in q)   #: 引用式：命中条款直接回原文（小模型改写容易改错）
 DEFAULT_MODEL = "sft_v4_1p5b"
 MODELS: list[str] = [DEFAULT_MODEL]
 
@@ -79,6 +92,45 @@ def _upstream_chat(prompt: str, model: str, history: list[dict], n: int):
                 conn.close()
                 raise RuntimeError(str(ev.get("error"))[:300])
     conn.close()
+
+
+def _last_user_text(prompt: str) -> str:
+    """提示词里可能带「资料：…\n问：X\n答：」，取出真正的 X。"""
+    if "问：" in prompt:
+        return prompt.split("问：")[-1].split("\n答：")[0].strip()
+    return prompt.strip()
+
+
+def _pretty_doc(doc: str) -> str:
+    """出处名去掉括号注释与文件前缀，例如「1 RKEF工艺流程介绍(黄博培训用)」→「RKEF工艺流程介绍」。"""
+    d = re.sub(r"[（(][^）)]{0,20}[）)]", "", doc or "")
+    d = re.sub(r"^[\d\.\s、]+", "", d)
+    d = d.replace("关于印发执行", "").replace("的通知", "")
+    return d.strip("《》 ")[:40] or "OSS制度"
+
+
+def _wiki_hit(prompt: str) -> str | None:
+    """「介绍一下 X / X 是什么」→ 结构化词条（Markdown）。名字命中越长越优先。"""
+    if not WIKI_ENTRIES:
+        return None
+    ask = any(h in prompt for h in WIKI_HINTS)
+    best, best_len = None, 0
+    for e in WIKI_ENTRIES:
+        for alias in [e.get("title", "")] + list(e.get("aliases") or []):
+            if alias and alias in prompt and len(alias) > best_len:
+                best, best_len = e, len(alias)
+    if not best:
+        return None
+    #: 只有「介绍/是什么」类问法才走词条，避免把具体问题（如"五大理念第三条是什么"）也整篇倒出来
+    if not ask and len(prompt) > 14:
+        return None
+    parts = [f"### {best['title']}", "", best.get("intro", ""), ""]
+    for sec in best.get("sections") or []:
+        parts.append(f"**{sec['h']}**：{sec['b']}")
+        parts.append("")
+    if best.get("sources"):
+        parts.append("> 来源：" + "、".join(best["sources"]))
+    return "\n".join(parts).strip()
 
 
 def _rag_prompt(prompt: str) -> tuple[str, list[str]]:
@@ -192,20 +244,38 @@ class Handler(BaseHTTPRequestHandler):
         n = max(8, min(MAX_TOKENS, n))
         stream = bool(req.get("stream"))
         prompt, hist = _messages_to_prompt(req.get("messages") or [])
+        wiki_text = _wiki_hit(_last_user_text(prompt)) if WIKI_ENTRIES else None
+
         cites: list[str] = []
         extractive_text = ""
         if RAG_INDEX and not MOCK_ANSWERS:
             prompt, cites = _rag_prompt(prompt)
-            if RAG_EXTRACTIVE and cites:
+            if RAG_EXTRACTIVE and cites and _looks_factual(prompt):
                 #: 引用式：直接给制度原文（附出处），不赌 1.5B 能不能读对
                 from ops.rag.search import search          # noqa: PLC0415
                 hits = search(prompt if "资料：" not in prompt else prompt.split("问：")[-1],
                               RAG_TOP, pathlib.Path(RAG_INDEX))
-                if hits and hits[0]["score"] >= 8:
+                if hits and hits[0]["score"] >= 15:
+                    _top = hits[0]["score"]
+                    hits = [h for h in hits if h["score"] >= max(15, _top * 0.6)]
                     def _clean(s):
+                        #: 1) 按行清洗：去掉纯页码、过短的碎行
                         lines = [x.strip() for x in s.splitlines()]
                         lines = [x for x in lines if x and not x.isdigit() and len(x) > 3]
-                        return " ".join(lines)[:300]
+                        text = " ".join(lines)
+                        #: 2) 去掉开头的页码/标点（如 "0102"）
+                        text = re.sub(r"^[\s\d\u3001\u3002.,;:]+", "", text)
+                        #: 3) 去掉页眉式前缀：开头若是一串「制度名/中心/文化/遵循」等词、
+                        #:    且不含句读，就在第一个句号/冒号之后重新起头
+                        m = re.match(r"^(.{6,60}?)([：:。；;])", text)
+                        if m and any(k in m.group(1) for k in
+                                     ("制度", "办法", "规定", "中心", "文化", "遵循", "管理", "清单", "通知")):
+                            text = text[m.end():].lstrip()
+                        #: 4) 去掉重复出现的标题片段（同一串出现两次以上时只留一次）
+                        for frag in re.findall(r"[\u4e00-\u9fff]{8,20}", text[:120]):
+                            if text.count(frag) >= 2:
+                                text = text.replace(frag + frag, frag)
+                        return text.strip()[:300]
                     parts, seen = [], set()
                     for h in hits:
                         body = _clean(h["text"])
@@ -218,6 +288,28 @@ class Handler(BaseHTTPRequestHandler):
                             break
                     if parts:
                         extractive_text = "\n\n".join(parts)
+
+        if wiki_text:
+            if not stream:
+                self._json(200, {"id": "chatcmpl-wiki", "object": "chat.completion", "model": model,
+                                 "choices": [{"index": 0, "finish_reason": "stop",
+                                              "message": {"role": "assistant", "content": wiki_text}}]})
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.close_connection = True
+            payload = {"id": "chatcmpl-wiki", "object": "chat.completion.chunk", "model": model,
+                       "choices": [{"index": 0, "delta": {"content": wiki_text}, "finish_reason": None}]}
+            self.wfile.write(("data: " + json.dumps(payload, ensure_ascii=False) + "\n\n").encode("utf-8"))
+            done = {"id": "chatcmpl-wiki", "object": "chat.completion.chunk", "model": model,
+                    "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+            self.wfile.write(("data: " + json.dumps(done, ensure_ascii=False) + "\n\n").encode("utf-8"))
+            self.wfile.write(b"data: [DONE]\n\n")
+            self.wfile.flush()
+            return
 
         if extractive_text:
             if not stream:
@@ -328,7 +420,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main() -> int:
-    global UPSTREAM, MODELS, DEFAULT_MODEL, MAX_TOKENS, SINGLE_TURN, BUFFER, MOCK_ANSWERS, RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE
+    global UPSTREAM, MODELS, DEFAULT_MODEL, MAX_TOKENS, SINGLE_TURN, BUFFER, MOCK_ANSWERS, RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE, WIKI_ENTRIES
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8768)
     ap.add_argument("--upstream", default=UPSTREAM)
@@ -341,6 +433,7 @@ def main() -> int:
                     help="逐字流式（默认关，一次性返回）")
     ap.add_argument("--mock", default="", help="预置答案 JSON 路径；给了就开启演示兜底")
     ap.add_argument("--rag", default="", help="RAG 索引路径（ops/rag/index.json.gz）；给了就开启检索")
+    ap.add_argument("--wiki", default="", help="词条库 JSON（web/demo-chat/wiki.json）；给了就支持\"介绍一下X\"")
     ap.add_argument("--rag-top", type=int, default=3)
     ap.add_argument("--rag-extractive", action="store_true",
                     help="引用式：命中条款直接回原文（推荐给 1.5B，改写容易改错）")
@@ -351,6 +444,9 @@ def main() -> int:
     DEFAULT_MODEL = a.model
     MAX_TOKENS = a.max_tokens
     RAG_INDEX, RAG_TOP, RAG_EXTRACTIVE = a.rag, a.rag_top, a.rag_extractive
+    if a.wiki:
+        WIKI_ENTRIES = json.loads(pathlib.Path(a.wiki).read_text(encoding="utf-8")).get("entries", [])
+        print(f"词条库已加载：{len(WIKI_ENTRIES)} 条", flush=True)
     if a.rag:
         print(f"RAG 已开启：{a.rag} · top{a.rag_top}", flush=True)
     if a.mock:
