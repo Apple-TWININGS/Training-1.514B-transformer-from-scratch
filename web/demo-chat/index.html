@@ -5,10 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#4d6bfe">
-  <meta name="description" content="DeepSeek Web - 以对话为主、Agent 为辅的本地 AI 工作台">
+  <meta name="description" content="OSS 自研模型对话页面 · 1.5B 从零训练 + 领域微调">
   <title>自研模型对话页面</title>
   <link rel="icon" type="image/png" href="oss-logo.png">
   <link rel="stylesheet" href="styles.css">
+<style>
+/* demo: hide cloud sections —— 本页是本地模型演示，不需要填 key / 导入云端对话 */
+#deepseekImportSection{display:none!important}
+</style>
 </head>
 <body>
   <div class="wallpaper-layer" id="wallpaperLayer" aria-hidden="true">
@@ -19,7 +23,7 @@
     <div class="login-card">
       <div class="login-brand">
         <span class="brand-mark"><img class="brand-logo" src="oss-logo.png" alt="XMXYG OSS"></span>
-        <span><strong>DeepSeek Web</strong><small>LAN ACCESS</small></span>
+        <span><strong>OSS 自研模型</strong><small>LAN ACCESS</small></span>
       </div>
       <h1>需要访问口令</h1>
       <p class="login-sub">这台设备正在通过局域网访问。请输入电脑控制台显示的访问口令。</p>
@@ -92,7 +96,7 @@
   <div class="app-shell" id="appShell">
     <aside class="sidebar" id="sidebar" aria-label="对话列表">
       <div class="sidebar-head">
-        <a class="brand" href="#" id="brandHome" aria-label="DeepSeek 首页">
+        <a class="brand" href="#" id="brandHome" aria-label="返回首页">
           <span class="brand-mark"><img class="brand-logo" src="oss-logo.png" alt="XMXYG OSS"></span>
           <span class="brand-word">XMXYG · OSS</span>
           <span class="brand-tag">自研模型</span>
@@ -254,7 +258,7 @@
       <div class="composer-wrap">
         <form class="composer" id="composer" autocomplete="off">
           <div class="attachment-tray" id="attachmentTray" hidden></div>
-          <label class="sr-only" for="composerInput">给 DeepSeek 发消息</label>
+          <label class="sr-only" for="composerInput">输入问题</label>
           <textarea id="composerInput" class="composer-input" rows="1" maxlength="24000" placeholder="单句提问，例如：OSS 的五大理念是什么？" spellcheck="false"></textarea>
 
           <div class="composer-bar">
@@ -315,7 +319,7 @@
   <dialog class="dialog settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
     <div class="dialog-head">
       <div>
-        <p class="dialog-kicker">DEEPSEEK WEB</p>
+        <p class="dialog-kicker">OSS 自研模型</p>
         <h2 id="settingsTitle">设置</h2>
       </div>
       <button class="icon-btn dialog-close" type="button" data-close-dialog="settingsDialog" aria-label="关闭设置">
@@ -457,7 +461,7 @@
       <section class="settings-section">
         <div class="settings-section-head">
           <div>
-            <h3>模型服务</h3>
+            <h3>模型服务（本地，已配置）</h3>
             <p>Key 只写入本机 <code>secrets.json</code>，接口只返回掩码，不回显明文。</p>
           </div>
           <span class="status-pill" id="keyStatusPill"><span></span>检测中</span>
@@ -465,7 +469,7 @@
         <div class="key-input-row">
           <div class="key-input-wrap">
             <svg class="key-input-icon"><use href="#i-key"/></svg>
-            <input id="apiKeyInput" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false" aria-label="DeepSeek API Key">
+            <input id="apiKeyInput" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false" aria-label="API Key">
             <button class="icon-btn key-visibility" id="keyVisibilityBtn" type="button" aria-label="显示或隐藏 Key">
               <svg><use href="#i-eye"/></svg>
             </button>
@@ -490,7 +494,7 @@
       <section class="settings-section import-settings" id="deepseekImportSection">
         <div class="settings-section-head">
           <div>
-            <h3>DeepSeek 对话导入</h3>
+            <h3>历史对话导入</h3>
             <p>从 chat.deepseek.com 导入历史对话，可作为普通对话或 Agent 会话继续。</p>
           </div>
           <span class="status-pill" id="importTokenStatus"><span></span>未配置</span>
@@ -523,8 +527,8 @@
 
       <section class="settings-section about-section">
         <div class="about-brand">
-          <span class="brand-mark small"><img class="brand-logo" src="deepseek-icon.png" alt=""></span>
-          <div><strong>DeepSeek Web</strong><small>本地优先的非官方网页端 · v1.3.1</small></div>
+          <span class="brand-mark small"><img class="brand-logo" src="oss-logo.png" alt=""></span>
+          <div><strong>OSS 自研模型对话页面</strong><small>1.5B 从零训练 + 领域微调 · 单句问答</small></div>
         </div>
         <p>界面与 Agent 工程参考 <em>Professional Agent</em> 的工具循环、diff 审批、备份恢复与密钥管理设计。聊天是默认入口，Agent 只在需要时出现。</p>
         <div class="about-badges"><span>Chat first</span><span>Local-first</span><span>Human in the loop</span></div>

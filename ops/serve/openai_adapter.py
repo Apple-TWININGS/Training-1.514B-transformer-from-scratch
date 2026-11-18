@@ -142,9 +142,9 @@ class Handler(BaseHTTPRequestHandler):
             self._json(400, {"error": {"message": f"bad json: {e}"}})
             return
 
+        #: 2026-11-18：不再把不认识的臂静默回退成默认臂
+        #: （选了 s16arm8 却还是 v4 在答，看起来像"这个臂不会说话"）
         model = str(req.get("model") or DEFAULT_MODEL)
-        if model not in MODELS and not model.startswith("sft_"):
-            model = DEFAULT_MODEL
         n = int(req.get("max_tokens") or MAX_TOKENS)
         #: 前端会发 8192/32768（那是给云端大模型的），本机 CPU 只有 ~3 tok/s，
         #: 必须压到 MAX_TOKENS，否则一句话要等几分钟

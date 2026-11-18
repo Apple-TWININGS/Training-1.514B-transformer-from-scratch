@@ -1535,7 +1535,7 @@
         error: "",
         demo: false,
         mode: "chat",
-        modelLabel: "DeepSeek 网页导入",
+        modelLabel: "历史对话导入",
         feedback: "",
         sources: [],
         attachments: [],
@@ -1547,7 +1547,7 @@
 
   function createImportedConversation(title, messages, mode) {
     var conv = makeConversation(mode);
-    conv.title = title || "DeepSeek 导入";
+    conv.title = title || "历史对话导入";
     conv.messages = messages;
     conv.hasAgent = mode === "agent";
     conv.updatedAt = now();
@@ -1580,10 +1580,10 @@
       if (!messages.length) throw new Error("该对话没有可导入的消息");
       closeDialog(els.settingsDialog);
       if (mode === "agent") {
-        state.pendingImport = { title: session.title || "DeepSeek 导入", messages: messages };
+        state.pendingImport = { title: session.title || "历史对话导入", messages: messages };
         await pickWorkspace("import");
       } else {
-        createImportedConversation(session.title || "DeepSeek 导入", messages, "chat");
+        createImportedConversation(session.title || "历史对话导入", messages, "chat");
         toast("已导入为普通对话", "success");
       }
     } catch (e) {
@@ -2391,7 +2391,7 @@
     if (els.modelLabel) {
       els.modelLabel.textContent = mode === "agent" ? "OSS Agent" : (state.settings.deepThink ? "OSS-1.5B · 长答" : "OSS-1.5B");
     }
-    els.composerInput.placeholder = mode === "agent" ? "描述一个任务，Agent 会规划并执行…" : "给 DeepSeek 发送消息";
+    els.composerInput.placeholder = mode === "agent" ? "描述一个任务，Agent 会规划并执行…" : "单句提问，例如：OSS 的五大理念是什么？";
     els.thinkToggle.setAttribute("aria-pressed", state.settings.deepThink ? "true" : "false");
     els.searchToggle.setAttribute("aria-pressed", state.settings.webSearch ? "true" : "false");
     els.modeBadge.hidden = mode !== "agent";
@@ -2612,7 +2612,7 @@
       mode: mode,
       modelLabel: mode === "agent"
         ? ("Agent · " + (state.settings.agentModel === "flash" ? "V4.1 Flash" : "V4 Pro"))
-        : ("DeepSeek " + (state.settings.chatModel === "pro" ? "V4 Pro" : "V4.1 Flash") + (state.settings.deepThink ? " · 思考" : "")),
+        : ("OSS-1.5B" + (state.settings.deepThink ? " · 长答" : "")),
       feedback: "",
       sources: [],
       usage: null,
@@ -2755,7 +2755,7 @@
   function friendlyError(err) {
     var m = (err && err.message) || "未知错误";
     if (/401|unauthorized|api.?key/i.test(m)) return "模型认证失败，请检查设置中的 API Key。";
-    if (/402|balance|余额/i.test(m)) return "DeepSeek 账户余额不足，请充值后再试。";
+    if (/402|balance|余额/i.test(m)) return "模型服务额度不足。";
     if (/429|rate.?limit|频繁/i.test(m)) return "请求过于频繁，请稍后再试。";
     if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return "无法连接本地服务，请确认 start.cmd 正在运行。";
     if (/abort/i.test(m)) return "请求已取消。";
@@ -3278,7 +3278,7 @@
 
     if (/你是谁|介绍.*自己|能做什么|是什么模型/.test(prompt)) {
       return [
-        "我是 **DeepSeek**，这个网页端把两件事放在了一起：",
+        "我是 **OSS 自研小模型**，这个页面能回答 OSS 与象屿的领域问题：",
         "",
         "1. **对话**：默认入口，适合问答、写作、代码和日常讨论。",
         "2. **Agent**：需要多步完成时才切换，会规划、调用联网搜索和文件工具，并把写入前的 diff 展示给你。",
@@ -3492,7 +3492,7 @@
 
   function demoAgentDeliverable(prompt) {
     var title = "任务成果：" + truncate(prompt.replace(/\s+/g, " "), 26);
-    var filename = "DeepSeek-Agent-任务成果.md";
+    var filename = "Agent-任务成果.md";
     if (/产品|方案|拆解|上线/.test(prompt)) filename = "本地优先AI助手-产品方案.md";
     else if (/调研|分析|报告/.test(prompt)) filename = "调研摘要.md";
     else if (/代码|脚本|python|html|网页/.test(prompt.toLowerCase())) filename = "agent-script.md";
@@ -3500,7 +3500,7 @@
     var body = [
       "# " + title,
       "",
-      "> 本文件由 DeepSeek Agent 的演示模式生成。它不会写入磁盘；配置 API Key 后，Agent 会在你确认 diff 后写入 `agent-workspace/`。",
+      "> 本文件由 Agent 的演示模式生成。它不会写入磁盘；配置 API Key 后，Agent 会在你确认 diff 后写入 `agent-workspace/`。",
       "",
       "## 一、任务理解",
       "",
@@ -4370,7 +4370,7 @@
       state.settings.chatModel = this.value === "pro" ? "pro" : "flash";
       updateModeUI();
       scheduleSave();
-      toast(state.settings.chatModel === "pro" ? "已选择 DeepSeek Pro" : "已选择 DeepSeek Flash");
+      toast(state.settings.chatModel === "pro" ? "已选择 OSS-1.5B（长答）" : "已选择 OSS-1.5B");
     });
     els.agentModelSelect.addEventListener("change", function () {
       state.settings.agentModel = this.value === "flash" ? "flash" : "pro";

@@ -83,7 +83,7 @@ SFT250 = pathlib.Path(
 #: 2026-10-31：**S16 线**（500M legacy 栈，从 `M500L_S16` 起跑）训出来的臂。
 #: 用户原话：「S16_arms 权重下载好了 请接入对话页面 / arm6 + arm8 你的亲儿子」。
 #: 两个文件各 1.9 GB（fp32），从 051 下载回来放在这里。
-S16ARMS = REPO / "checkpoints" / "S16_arms"
+S16ARMS = pathlib.Path(r"E:\checkpoints\S16_arms")
 #: 补课 L1–L8（336M）的权重：在老盒子 1×A800 上训、收官后拉回本地放在这里。
 #: 与 `SFT250` 分开放，是为了**一眼看出哪些是「同一套考卷反复补课」那条线**的产物。
 LESSON = SFT250 / "lesson"
