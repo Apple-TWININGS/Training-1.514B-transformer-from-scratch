@@ -609,7 +609,9 @@ Excel：[`docs/bench/board610.xlsx`](docs/bench/board610.xlsx)（两个 sheet）
 > 左：总分与三段构成（v3 285 / 工具 125 / supp 200）；右：12 项能力通过率；行序与下表一致。
 > **红字 = 我们训的模型**，† = 该行仍用旧判据（现在只剩 MiniCPM-1B 的 v5.2 与 1.5B base 的 v5-exec 两行），
 > ‡ = MiniCPM-1B 仅 487/610 有存档答案。
-> 含 9 家商业 API 的**总榜**图见 [`docs/bench/board610.png`](docs/bench/board610.png)。
+> 含 9 家商业 API 的**总榜**图见 [`docs/bench/board610.png`](docs/bench/board610.png)；
+> 另有一版**只展示我们最好 2 个臂**的精简图（外部模型全留、其余臂的分数仍在榜里）：
+> [`docs/bench/board610_small_ours2.png`](docs/bench/board610_small_ours2.png)。
 > 两张图都由 `ops/bench/_plot_board610.py` 从 `board610.json` 生成 —— **改榜后重跑脚本即可**，
 > 不会再出现「图里还留着下榜模型」。
 

@@ -54,8 +54,11 @@ C_V3, C_TOOL, C_KN = "#4C72B0", "#DD8452", "#55A868"
 C_OURS, C_API = "#C0392B", "#7F8C8D"
 
 
-def pick(rows: list[dict], view: str) -> list[dict]:
-    """与 webchat.py 的榜单取法一致（总榜 = 我们最强 5 + 外部 20；小模型榜 = 去掉 API 全展示）。"""
+def pick(rows: list[dict], view: str, ours_top: int = 0) -> list[dict]:
+    """与 webchat.py 的榜单取法一致；`ours_top>0` 时**只保留我们分数最高的 N 个臂**（外部模型全留）。
+
+    用途：做「只展示我们最好两个臂」的精简版小模型榜图（Excel/HTML 不动，仅出图）。
+    """
     if view == "small":
         sel = [r for r in rows if not r.get("api")]
     else:
@@ -63,6 +66,9 @@ def pick(rows: list[dict], view: str) -> list[dict]:
         ext = sorted([r for r in rows if not r.get("ours")],
                      key=lambda r: -(r.get("total") or r.get("v3") or 0))
         sel = ours[:5] + ext[:20]
+    if ours_top > 0:
+        ours = sorted([r for r in sel if r.get("ours")], key=lambda r: -(r.get("total") or 0))[:ours_top]
+        sel = [r for r in sel if not r.get("ours")] + ours
     sel.sort(key=lambda r: (r.get("total") is None, -(r.get("total") or 0)))
     return sel
 
@@ -83,12 +89,14 @@ def label(r: dict, rank: int) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--view", default="all", choices=["all", "small"])
+    ap.add_argument("--ours-top", type=int, default=0,
+                    help=">0 时我们的臂只保留分数最高的 N 个（外部模型全留）")
     args = ap.parse_args()
 
     d = json.loads(BOARD.read_text(encoding="utf-8"))
-    rows = pick(d.get("rows", []), args.view)
+    rows = pick(d.get("rows", []), args.view, args.ours_top)
     n_rows = len(rows)
-    print(f"画 {n_rows} 行（view={args.view}）")
+    print(f"画 {n_rows} 行（view={args.view} · ours_top={args.ours_top}）")
 
     fig = plt.figure(figsize=(23.0, 0.52 * n_rows + 3.4))
     gs = fig.add_gridspec(1, 2, width_ratios=[0.92, 2.05], wspace=0.045)
@@ -159,8 +167,12 @@ def main() -> None:
 
     # ---------- 标题与图注 ----------
     if args.view == "small":
-        title = (f"610 题 · 小模型榜 {n_rows} 行（判据 v5.6）"
-                 "—— 去掉商业 API，可下载权重 + 我们的臂全展示")
+        if args.ours_top:
+            title = (f"610 题 · 小模型榜 {n_rows} 行（判据 v5.6）"
+                     f"—— 去掉商业 API；我们的臂只展示最好 {args.ours_top} 个")
+        else:
+            title = (f"610 题 · 小模型榜 {n_rows} 行（判据 v5.6）"
+                     "—— 去掉商业 API，可下载权重 + 我们的臂全展示")
     else:
         title = (f"610 题 · 总榜 {n_rows} 行（判据 v5.6）"
                  "—— 9 家大模型 API 锚点 + 11 个可下载权重 + 我们最强 5 个臂")
@@ -174,7 +186,9 @@ def main() -> None:
                 "红字 = 我们训的模型，灰字 = 商业 API 锚点。")
     fig.text(0.5, 0.028, note, ha="center", fontsize=8.6, color="#444")
 
-    out = REPO / "docs" / "bench" / ("board610.png" if args.view == "all" else "board610_small.png")
+    suffix = f"_ours{args.ours_top}" if args.ours_top else ""
+    out = REPO / "docs" / "bench" / (f"board610{suffix}.png" if args.view == "all"
+                                     else f"board610_small{suffix}.png")
     fig.savefig(out, dpi=130, bbox_inches="tight")
     print(f"已写 {out}（{out.stat().st_size / 1024:.0f} KB）")
 
