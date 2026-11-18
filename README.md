@@ -468,20 +468,17 @@ v3 的 299 题（9 维）是先做的那把尺子，**现在只作历史对照**
 
 当年它在 16 个模型的榜上是第 6（131 分，与 Llama-3.2-1B 并列）；现在的总榜是 **25 行**、
 把 9 家商业 API 也放进来作锚点（我们最强 5 个臂 + 外部 20 个）。
-**现行图见 §6.9**：`docs/bench/board610.png`，由 `ops/bench/_plot_board610.py` 从 `board610.json` 直接生成。
+**现行图见 §6.9**：`docs/bench/board610_small.png`（小模型榜）· `docs/bench/board610.png`（总榜），
+都由 `ops/bench/_plot_board610.py` 从 `board610.json` 直接生成。
 
----
-
-> **500M 的代码能力上限**（610 的 `code` 维只是格式分；LeetCode 执行 0/20）已单独成文
-> ——原 §6.4，2026-11-18 移出 README：
-> [`docs/bench/20261114/500M代码能力上限.md`](docs/bench/20261114/500M代码能力上限.md)。
-> 结论一句话：**不在 500M 上刷代码**，方法（教材 + 执行过滤）搬到 1.5B 用。
+*编号 6.4 空缺：原「500M 的代码能力上限」已移出为独立文档
+[`docs/bench/20261114/500M代码能力上限.md`](docs/bench/20261114/500M代码能力上限.md)（另见 §十）。*
 
 ### 6.5 分卷与榜单（2026-11-14）
 
 | 榜单 | 口径 | 位置 |
 |---|---|---|
-| **610 题·总榜 25 / 小模型榜 28** | v3 285 + 工具 125 + 知识/英文/翻译 200 | [`board610.json`](docs/bench/board610.json)（源）· `board610.html` / `board610_small.html` · `board610.png` · `/board` 页面 |
+| **610 题·总榜 25 / 小模型榜 28** | v3 285 + 工具 125 + 知识/英文/翻译 200 | [`board610.json`](docs/bench/board610.json)（源）· `board610.html` / `board610_small.html` · `board610.png`（总榜）/ `board610_small.png`（小模型榜）· `/board` 页面 |
 | 337 题·统一卷 | 期中 219 + 期末 118，9 维维度等权 | 旧榜，逐题 jsonl 已丢，仅存档 |
 | 500M 预训练配比 + S16 的 SFT | 509.7M 参数 / 3 阶段课程 / S16 仅 1,512 条 | `docs/train/500M-配比与S16-SFT-20261114.md` |
 
@@ -589,12 +586,13 @@ Excel：[`docs/bench/board610.xlsx`](docs/bench/board610.xlsx)（两个 sheet）
 [`docs/bench/board610.html`](docs/bench/board610.html)（总榜）·
 本地 `python ops/chat/webchat.py --port 8766` → `/board?view=small`。
 
-![610 总榜 25 行（判据 v5.6）](docs/bench/board610.png)
+![610 小模型榜 28 行（判据 v5.6）](docs/bench/board610_small.png)
 
-> 左：总分与三段构成（v3 285 / 工具 125 / supp 200）；右：12 项能力通过率。
-> **红字 = 我们训的模型**，灰字 = 商业 API 锚点，† = 该行由旧判据（v5 / v5.2 / v5-exec）评分、
-> 与 v5.6 不完全可比，‡ = MiniCPM-1B 仅 487/610 有存档答案。
-> 图由 `ops/bench/_plot_board610.py` 从 `board610.json` 生成 —— **改榜后重跑脚本即可**，
+> 左：总分与三段构成（v3 285 / 工具 125 / supp 200）；右：12 项能力通过率；行序与下表一致。
+> **红字 = 我们训的模型**，† = 该行由旧判据（v5 / v5.2 / v5-exec）评分、与 v5.6 不完全可比，
+> ‡ = MiniCPM-1B 仅 487/610 有存档答案。
+> 含 9 家商业 API 的**总榜**图见 [`docs/bench/board610.png`](docs/bench/board610.png)。
+> 两张图都由 `ops/bench/_plot_board610.py` 从 `board610.json` 生成 —— **改榜后重跑脚本即可**，
 > 不会再出现「图里还留着下榜模型」。
 
 | # | 模型 | 参数 | 610 | 通过率 | 备注 |
@@ -709,15 +707,19 @@ python ops/train/_preflight_gate.py --after-stop
 # 冒烟：双卡，验证 compile + DDP + 显存 + 吞吐（约 5 分钟）
 torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py --smoke 200
 
-# 主训练（v1.0）
-torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py \
-  --tokens 31000000000 --steps 1261393 --micro 3 --seq 4096 \
+# 主训练（v1.0）：36B token = 183,105 步 × 196,608
+# 注：--out 目录名沿用历史 ckpt_31b_v2（改名会断掉续训脚本），里面存的是 36B 这轮
+torchrun --nproc_per_node=2 --master_port=29860 ops/train/_train_1b_v2.py \
+  --micro 3 --seq 4096 --accum 8 --tokens 36000000000 \
+  --stages 0.75,0.93 --lr 1.6e-4 \
+  --mix "$(cat ops/train/_mix_v2.json)" \
+  --save-every 500 --log-every 20 \
   --out /root/autodl-tmp/ckpt_31b_v2
 
-# 续训（v2.0）：从 93% 快照起，再 +15B
+# 续训（v2.0）：从 93% 快照（step 170,287）再 +10–20B
 torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py \
-  --init /root/autodl-tmp/ckpt_31b_v2/ckpt_stable_31B_v2.pt \
-  --tokens 15000000000 --steps 610351 --micro 3 --seq 4096 \
+  --init /root/autodl-tmp/ckpt_31b_v2/resume93/latest.pt \
+  --tokens 15000000000 --micro 3 --seq 4096 \
   --out /root/autodl-tmp/ckpt_46b
 ```
 
@@ -733,6 +735,7 @@ torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py \
 | 每次重启前查了什么？ | `docs/重启记录_20261106_v1417.md` |
 | 复读健康怎么盯？ | `docs/复读率监控方案_20261106.md` |
 | 题库有没有被污染？ | `docs/bench审计与工业卷_20261107.md` · `docs/SFT语料与bench重叠检查_20261107.md` |
+| 500M 的代码能力上限（负面结论）？ | `docs/bench/20261114/500M代码能力上限.md`（610 的 code 维只是格式分，LeetCode 执行 0/20）|
 
 ---
 

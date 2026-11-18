@@ -162,11 +162,14 @@ def main() -> None:
         title = (f"610 题 · 总榜 {n_rows} 行（判据 v5.6）"
                  "—— 9 家大模型 API 锚点 + 11 个可下载权重 + 我们最强 5 个臂")
     fig.suptitle(title, fontsize=15, y=0.985)
-    fig.text(0.5, 0.028,
-             "† 该行由旧判据评分（v5 / v5.2 / v5-exec），与 v5.6 不完全可比（同一批答案可差 15–30 分）；"
-             "‡ MiniCPM-1B 仅 487/610 有存档答案，54.0% 是这 487 题的比例。"
-             "红字 = 我们训的模型，灰字 = 商业 API 锚点。",
-             ha="center", fontsize=8.6, color="#444")
+    if args.view == "small":
+        note = ("† 该行由旧判据评分（v5 / v5.2 / v5-exec），与 v5.6 不完全可比（同一批答案可差 15–30 分）；"
+                "‡ MiniCPM-1B 仅 487/610 有存档答案，54.0% 是这 487 题的比例。红字 = 我们训的模型。")
+    else:
+        note = ("† 该行由旧判据评分（v5 / v5.2 / v5-exec），与 v5.6 不完全可比（同一批答案可差 15–30 分）；"
+                "‡ MiniCPM-1B 仅 487/610 有存档答案，54.0% 是这 487 题的比例。"
+                "红字 = 我们训的模型，灰字 = 商业 API 锚点。")
+    fig.text(0.5, 0.028, note, ha="center", fontsize=8.6, color="#444")
 
     out = REPO / "docs" / "bench" / ("board610.png" if args.view == "all" else "board610_small.png")
     fig.savefig(out, dpi=130, bbox_inches="tight")

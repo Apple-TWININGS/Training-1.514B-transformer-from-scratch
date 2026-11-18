@@ -48,7 +48,7 @@ Blackwell. The URL lives in exactly one place in code
 (`CUDA_TORCH_INDEX` in `research/runner.py`); tests compare these docs against it.
 
 For the standalone (non-research) Transformer — training, sampling, and a guided
-walkthrough of every component — see [`docs/teaching-guide.md`](docs/teaching-guide.md);
+walkthrough of every component — see [`docs/teaching-guide.md`](teaching-guide.md);
 `train.py` and `teaching/generate.py` run off `config.yaml` and need no corpus download.
 
 ### Stage 1 — corpus A: single-domain (84 s, no upload needed)
@@ -218,7 +218,7 @@ point, and the pairwise significance.
 > making a measurement.
 
 Full operational detail, expected values and failure modes:
-[`docs/runbook-pilot.md`](docs/runbook-pilot.md).
+[`docs/runbook-pilot.md`](runbook-pilot.md).
 
 **After the runs, four generators produce everything that goes into the paper** — and none
 of them takes a number typed by hand:

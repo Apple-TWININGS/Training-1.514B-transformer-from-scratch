@@ -5,15 +5,26 @@
 ## 结构
 
 ```
-sft_v3/            50% 基座（step 91k）+ 190k 数据
+sft_v1/           50% 基座 + 194k SFT（lr 5e-6）      → 169/610
+  sft_v1_610_v3.jsonl      285 题
+  sft_v1_610_tool.jsonl    125 题
+  sft_v1_610_supp.jsonl    200 题
+
+sft_v2/           50% 基座 + 213k 数据                → 177/610
+  （同上三份）
+
+sft_v3/           50% 基座（step 91k）+ 190k 数据      → 195/610
   sft_v3_610.json          汇总（v3/tool/supp 三卷的 ok/n）
   sft_v3_610_v3.jsonl      285 题
   sft_v3_610_tool.jsonl    125 题
   sft_v3_610_supp.jsonl    200 题
 
-sft_v4/            56.7% 基座（step 103,720）+ 同一份 190k 数据
+sft_v4/           56.7% 基座（step 103,720）+ 同一份 190k 数据  → 209/610
   （同上四份）
 ```
+
+四版分数见 [`../board610.json`](../board610.json) 与 [`../../train/交接-20261118.md`](../../train/交接-20261118.md)：
+**v1 169 → v2 177 → v3 195 → v4 209**（判据 v5.6）。
 
 ## 每行字段
 
