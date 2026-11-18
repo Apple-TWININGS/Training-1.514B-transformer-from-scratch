@@ -802,7 +802,7 @@ class Handler(BaseHTTPRequestHandler):
             globals()["ROUTE"] = "translate"; _record_route(core_q)
 
         #: 身份类问题：绝不交给外部兜底模型（它会自称阿里云/DeepSeek）
-        self_text = "" if (mock_hit or wiki_text or lc_text or gk_text) else (
+        self_text = "" if (mock_hit or wiki_text or lc_text) else (
             SELF_TEXT if any(k in core_q.lower() for k in SELF_HINTS) else "")
 
         #: 合同类问题 → 021 上的 Qwen2-7B（自研 1.5B 做不了这个）
