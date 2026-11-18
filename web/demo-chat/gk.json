@@ -1159,6 +1159,1737 @@
         "網易"
       ],
       "a": "网易（NetEase）是中国互联网公司，1997 年由丁磊在广州创立、总部在杭州；核心业务是游戏（梦幻西游、蛋仔派对）、网易云音乐、网易新闻、有道与严选，并在纳斯达克与港交所上市。"
+    },
+    {
+      "id": "ml_supervised_learning",
+      "aliases": [
+        "监督学习",
+        "Supervised Learning"
+      ],
+      "a": "**监督学习（Supervised Learning）**：用带标签的数据训练模型，学习从输入到标签的映射，如分类和回归。"
+    },
+    {
+      "id": "ml_unsupervised_learning",
+      "aliases": [
+        "无监督学习",
+        "Unsupervised Learning"
+      ],
+      "a": "**无监督学习（Unsupervised Learning）**：不用标签，从数据本身找结构，如聚类、降维和异常检测。"
+    },
+    {
+      "id": "ml_self_supervised_learning",
+      "aliases": [
+        "自监督学习",
+        "Self-supervised Learning"
+      ],
+      "a": "**自监督学习（Self-supervised Learning）**：从数据自身构造监督信号（如预测下一个词、掩码还原），大模型预训练的主要方式。"
+    },
+    {
+      "id": "ml_semi_supervised_learning",
+      "aliases": [
+        "半监督学习",
+        "Semi-supervised Learning"
+      ],
+      "a": "**半监督学习（Semi-supervised Learning）**：少量标注数据加大量未标注数据一起训练。"
+    },
+    {
+      "id": "ml_reinforcement_learning",
+      "aliases": [
+        "强化学习",
+        "Reinforcement Learning"
+      ],
+      "a": "**强化学习（Reinforcement Learning）**：智能体通过与环境交互、依据奖励信号调整策略。"
+    },
+    {
+      "id": "ml_overfitting",
+      "aliases": [
+        "过拟合",
+        "Overfitting"
+      ],
+      "a": "**过拟合（Overfitting）**：模型在训练集上表现很好、在新数据上变差，通常是记住了噪声。"
+    },
+    {
+      "id": "ml_underfitting",
+      "aliases": [
+        "欠拟合",
+        "Underfitting"
+      ],
+      "a": "**欠拟合（Underfitting）**：模型太简单或训练不足，连训练集都没学好。"
+    },
+    {
+      "id": "ml_regularization",
+      "aliases": [
+        "正则化",
+        "Regularization"
+      ],
+      "a": "**正则化（Regularization）**：用 L1/L2、Dropout、早停等手段抑制过拟合。"
+    },
+    {
+      "id": "ml_lasso",
+      "aliases": [
+        "L1 正则",
+        "Lasso"
+      ],
+      "a": "**L1 正则（Lasso）**：在损失里加权重绝对值之和，倾向于把不重要的权重压到 0，可做特征选择。"
+    },
+    {
+      "id": "ml_ridge",
+      "aliases": [
+        "L2 正则",
+        "Ridge"
+      ],
+      "a": "**L2 正则（Ridge）**：在损失里加权重平方和，让权重更平滑，抑制过拟合。"
+    },
+    {
+      "id": "ml_early_stopping",
+      "aliases": [
+        "早停",
+        "Early Stopping"
+      ],
+      "a": "**早停（Early Stopping）**：验证集指标不再提升就停止训练，防止过拟合。"
+    },
+    {
+      "id": "ml_cross_validation",
+      "aliases": [
+        "交叉验证",
+        "Cross Validation"
+      ],
+      "a": "**交叉验证（Cross Validation）**：把数据切 K 份轮流做验证，评估更稳，常用于小数据集。"
+    },
+    {
+      "id": "ml_bias_variance_tradeoff",
+      "aliases": [
+        "偏差方差权衡",
+        "Bias-Variance Tradeoff"
+      ],
+      "a": "**偏差方差权衡（Bias-Variance Tradeoff）**：偏差高是学得太简单，方差高是对数据太敏感，要折中。"
+    },
+    {
+      "id": "ml_gradient_descent",
+      "aliases": [
+        "梯度下降",
+        "Gradient Descent"
+      ],
+      "a": "**梯度下降（Gradient Descent）**：沿损失函数负梯度方向更新参数，是最基础的优化方法。"
+    },
+    {
+      "id": "ml_sgd",
+      "aliases": [
+        "随机梯度下降",
+        "SGD"
+      ],
+      "a": "**随机梯度下降（SGD）**：每次用一小批样本估计梯度，速度快但有噪声。"
+    },
+    {
+      "id": "ml_mini_batch",
+      "aliases": [
+        "小批量",
+        "Mini-batch"
+      ],
+      "a": "**小批量（Mini-batch）**：一次前向反向用的一小批样本，兼顾稳定与效率。"
+    },
+    {
+      "id": "ml_momentum",
+      "aliases": [
+        "动量",
+        "Momentum"
+      ],
+      "a": "**动量（Momentum）**：累积历史梯度方向，减少震荡、加速收敛。"
+    },
+    {
+      "id": "ml_adam",
+      "aliases": [
+        "Adam"
+      ],
+      "a": "**Adam（Adam）**：自适应学习率优化器，用一阶矩和二阶矩估计分别缩放每个参数。"
+    },
+    {
+      "id": "ml_adamw",
+      "aliases": [
+        "AdamW"
+      ],
+      "a": "**AdamW（AdamW）**：把权重衰减从梯度里解耦出来的 Adam 变体，训练大模型常用。"
+    },
+    {
+      "id": "ml_learning_rate",
+      "aliases": [
+        "学习率",
+        "Learning Rate"
+      ],
+      "a": "**学习率（Learning Rate）**：每次参数更新的步长，太大发散、太小学得慢。"
+    },
+    {
+      "id": "ml_lr_schedule",
+      "aliases": [
+        "学习率调度",
+        "LR Schedule"
+      ],
+      "a": "**学习率调度（LR Schedule）**：按训练进度调整学习率，如余弦退火、分段衰减。"
+    },
+    {
+      "id": "ml_warmup",
+      "aliases": [
+        "预热",
+        "Warmup"
+      ],
+      "a": "**预热（Warmup）**：训练初期把学习率从小到大爬升，避免一开始就发散。"
+    },
+    {
+      "id": "ml_cosine_decay",
+      "aliases": [
+        "余弦退火",
+        "Cosine Decay"
+      ],
+      "a": "**余弦退火（Cosine Decay）**：学习率按余弦曲线从峰值降到接近 0。"
+    },
+    {
+      "id": "ml_loss_function",
+      "aliases": [
+        "损失函数",
+        "Loss Function"
+      ],
+      "a": "**损失函数（Loss Function）**：衡量预测与真值差距的函数，训练目标就是最小化它。"
+    },
+    {
+      "id": "ml_cross_entropy",
+      "aliases": [
+        "交叉熵",
+        "Cross Entropy"
+      ],
+      "a": "**交叉熵（Cross Entropy）**：分类任务常用损失，衡量两个概率分布的差异。"
+    },
+    {
+      "id": "ml_mse",
+      "aliases": [
+        "均方误差",
+        "MSE"
+      ],
+      "a": "**均方误差（MSE）**：回归任务常用损失，预测值与真值差的平方平均。"
+    },
+    {
+      "id": "ml_perplexity",
+      "aliases": [
+        "困惑度",
+        "Perplexity"
+      ],
+      "a": "**困惑度（Perplexity）**：语言模型指标，等于交叉熵的指数，越低说明预测下一个词越准。"
+    },
+    {
+      "id": "ml_precision",
+      "aliases": [
+        "精确率",
+        "Precision"
+      ],
+      "a": "**精确率（Precision）**：预测为正的样本里真正为正的比例。"
+    },
+    {
+      "id": "ml_recall",
+      "aliases": [
+        "召回率",
+        "Recall"
+      ],
+      "a": "**召回率（Recall）**：真实为正的样本里被找出来的比例。"
+    },
+    {
+      "id": "ml_f1_score",
+      "aliases": [
+        "F1",
+        "F1 Score"
+      ],
+      "a": "**F1（F1 Score）**：精确率与召回率的调和平均，兼顾两者。"
+    },
+    {
+      "id": "ml_auc",
+      "aliases": [
+        "AUC"
+      ],
+      "a": "**AUC（AUC）**：ROC 曲线下面积，衡量排序能力，0.5 等于随机。"
+    },
+    {
+      "id": "ml_roc_curve",
+      "aliases": [
+        "ROC 曲线",
+        "ROC Curve"
+      ],
+      "a": "**ROC 曲线（ROC Curve）**：横轴假正率、纵轴真正率画出的曲线。"
+    },
+    {
+      "id": "ml_confusion_matrix",
+      "aliases": [
+        "混淆矩阵",
+        "Confusion Matrix"
+      ],
+      "a": "**混淆矩阵（Confusion Matrix）**：按预测与真实交叉统计的四格表，衍生精确率、召回率。"
+    },
+    {
+      "id": "ml_feature_engineering",
+      "aliases": [
+        "特征工程",
+        "Feature Engineering"
+      ],
+      "a": "**特征工程（Feature Engineering）**：人工构造、筛选、变换特征以提升模型效果。"
+    },
+    {
+      "id": "ml_normalization",
+      "aliases": [
+        "归一化",
+        "Normalization"
+      ],
+      "a": "**归一化（Normalization）**：把特征缩放到固定区间（如 0-1）。"
+    },
+    {
+      "id": "ml_standardization",
+      "aliases": [
+        "标准化",
+        "Standardization"
+      ],
+      "a": "**标准化（Standardization）**：把特征变成均值 0、方差 1 的分布。"
+    },
+    {
+      "id": "ml_one_hot_encoding",
+      "aliases": [
+        "独热编码",
+        "One-hot Encoding"
+      ],
+      "a": "**独热编码（One-hot Encoding）**：把类别变量变成只有一个 1 的向量。"
+    },
+    {
+      "id": "ml_dimensionality_reduction",
+      "aliases": [
+        "降维",
+        "Dimensionality Reduction"
+      ],
+      "a": "**降维（Dimensionality Reduction）**：在保留主要信息的前提下减少特征维度。"
+    },
+    {
+      "id": "ml_pca",
+      "aliases": [
+        "主成分分析",
+        "PCA"
+      ],
+      "a": "**主成分分析（PCA）**：用正交变换把数据投影到方差最大的几个方向上。"
+    },
+    {
+      "id": "ml_t_sne",
+      "aliases": [
+        "t-SNE"
+      ],
+      "a": "**t-SNE（t-SNE）**：非线性降维，常用于高维数据的可视化。"
+    },
+    {
+      "id": "ml_clustering",
+      "aliases": [
+        "聚类",
+        "Clustering"
+      ],
+      "a": "**聚类（Clustering）**：无监督地把相似样本分到一组。"
+    },
+    {
+      "id": "ml_k_means",
+      "aliases": [
+        "K 均值",
+        "K-means"
+      ],
+      "a": "**K 均值（K-means）**：迭代地把样本分到最近的 K 个中心，再更新中心。"
+    },
+    {
+      "id": "ml_dbscan",
+      "aliases": [
+        "DBSCAN"
+      ],
+      "a": "**DBSCAN（DBSCAN）**：基于密度的聚类，能发现任意形状的簇并识别噪声点。"
+    },
+    {
+      "id": "ml_decision_tree",
+      "aliases": [
+        "决策树",
+        "Decision Tree"
+      ],
+      "a": "**决策树（Decision Tree）**：按特征阈值不断切分数据，形成树状判断规则。"
+    },
+    {
+      "id": "ml_random_forest",
+      "aliases": [
+        "随机森林",
+        "Random Forest"
+      ],
+      "a": "**随机森林（Random Forest）**：多棵决策树对样本和特征采样后投票，降低方差。"
+    },
+    {
+      "id": "ml_gbdt",
+      "aliases": [
+        "梯度提升树",
+        "GBDT"
+      ],
+      "a": "**梯度提升树（GBDT）**：串行训练一系列弱学习器，每棵拟合前面残差。"
+    },
+    {
+      "id": "ml_xgboost",
+      "aliases": [
+        "XGBoost"
+      ],
+      "a": "**XGBoost（XGBoost）**：GBDT 的高效实现，带正则项与二阶梯度，表格数据常用。"
+    },
+    {
+      "id": "ml_lightgbm",
+      "aliases": [
+        "LightGBM"
+      ],
+      "a": "**LightGBM（LightGBM）**：微软的 GBDT 实现，按直方图与叶子生长，速度快。"
+    },
+    {
+      "id": "ml_svm",
+      "aliases": [
+        "支持向量机",
+        "SVM"
+      ],
+      "a": "**支持向量机（SVM）**：找最大间隔超平面分类，配合核函数处理非线性。"
+    },
+    {
+      "id": "ml_kernel_trick",
+      "aliases": [
+        "核技巧",
+        "Kernel Trick"
+      ],
+      "a": "**核技巧（Kernel Trick）**：用核函数隐式把数据映射到高维空间。"
+    },
+    {
+      "id": "ml_naive_bayes",
+      "aliases": [
+        "朴素贝叶斯",
+        "Naive Bayes"
+      ],
+      "a": "**朴素贝叶斯（Naive Bayes）**：假设特征条件独立，用贝叶斯公式做分类，快且可解释。"
+    },
+    {
+      "id": "ml_knn",
+      "aliases": [
+        "K 近邻",
+        "KNN"
+      ],
+      "a": "**K 近邻（KNN）**：找最近的 K 个样本投票决定类别，无需训练。"
+    },
+    {
+      "id": "ml_ensemble_learning",
+      "aliases": [
+        "集成学习",
+        "Ensemble Learning"
+      ],
+      "a": "**集成学习（Ensemble Learning）**：把多个模型组合起来，通常比单个更稳。"
+    },
+    {
+      "id": "ml_bagging",
+      "aliases": [
+        "Bagging"
+      ],
+      "a": "**Bagging（Bagging）**：对样本自助采样并行训练多个模型再平均，降方差。"
+    },
+    {
+      "id": "ml_boosting",
+      "aliases": [
+        "Boosting"
+      ],
+      "a": "**Boosting（Boosting）**：串行训练，后一个模型专注前一个的错误，降偏差。"
+    },
+    {
+      "id": "ml_linear_regression",
+      "aliases": [
+        "线性回归",
+        "Linear Regression"
+      ],
+      "a": "**线性回归（Linear Regression）**：用线性函数拟合连续目标值。"
+    },
+    {
+      "id": "ml_logistic_regression",
+      "aliases": [
+        "逻辑回归",
+        "Logistic Regression"
+      ],
+      "a": "**逻辑回归（Logistic Regression）**：线性打分后接 sigmoid 输出概率，做二分类。"
+    },
+    {
+      "id": "ml_elastic_net",
+      "aliases": [
+        "弹性网络",
+        "Elastic Net"
+      ],
+      "a": "**弹性网络（Elastic Net）**：L1 与 L2 正则的组合。"
+    },
+    {
+      "id": "ml_anomaly_detection",
+      "aliases": [
+        "异常检测",
+        "Anomaly Detection"
+      ],
+      "a": "**异常检测（Anomaly Detection）**：找出与大多数样本明显不同的数据点。"
+    },
+    {
+      "id": "ml_time_series",
+      "aliases": [
+        "时间序列",
+        "Time Series"
+      ],
+      "a": "**时间序列（Time Series）**：按时间顺序排列的数据，常用 ARIMA、Prophet、时序 Transformer 建模。"
+    },
+    {
+      "id": "ml_arima",
+      "aliases": [
+        "ARIMA"
+      ],
+      "a": "**ARIMA（ARIMA）**：自回归+差分+移动平均的经典时序模型。"
+    },
+    {
+      "id": "ml_recommender_system",
+      "aliases": [
+        "推荐系统",
+        "Recommender System"
+      ],
+      "a": "**推荐系统（Recommender System）**：根据用户行为推荐内容或商品。"
+    },
+    {
+      "id": "ml_collaborative_filtering",
+      "aliases": [
+        "协同过滤",
+        "Collaborative Filtering"
+      ],
+      "a": "**协同过滤（Collaborative Filtering）**：用相似用户或相似物品的历史行为做推荐。"
+    },
+    {
+      "id": "ml_matrix_factorization",
+      "aliases": [
+        "矩阵分解",
+        "Matrix Factorization"
+      ],
+      "a": "**矩阵分解（Matrix Factorization）**：把用户-物品评分矩阵分解成低维隐向量。"
+    },
+    {
+      "id": "ml_ctr_prediction",
+      "aliases": [
+        "CTR 预估",
+        "CTR Prediction"
+      ],
+      "a": "**CTR 预估（CTR Prediction）**：预测用户点击广告或内容的概率。"
+    },
+    {
+      "id": "ml_learning_to_rank",
+      "aliases": [
+        "排序学习",
+        "Learning to Rank"
+      ],
+      "a": "**排序学习（Learning to Rank）**：用机器学习做检索或推荐的排序。"
+    },
+    {
+      "id": "ml_feature_crossing",
+      "aliases": [
+        "特征交叉",
+        "Feature Crossing"
+      ],
+      "a": "**特征交叉（Feature Crossing）**：把不同特征组合成新特征，捕捉交互效应。"
+    },
+    {
+      "id": "ml_embedding",
+      "aliases": [
+        "Embedding"
+      ],
+      "a": "**Embedding（Embedding）**：把离散对象（词、用户、物品）映射成稠密向量的表示。"
+    },
+    {
+      "id": "ml_bag_of_words",
+      "aliases": [
+        "词袋",
+        "Bag of Words"
+      ],
+      "a": "**词袋（Bag of Words）**：把文本表示成词频向量，忽略顺序。"
+    },
+    {
+      "id": "ml_tf_idf",
+      "aliases": [
+        "TF-IDF"
+      ],
+      "a": "**TF-IDF（TF-IDF）**：用词频乘逆文档频率衡量词的重要性。"
+    },
+    {
+      "id": "ml_word2vec",
+      "aliases": [
+        "Word2Vec"
+      ],
+      "a": "**Word2Vec（Word2Vec）**：用上下文预测词（或反之）学词向量。"
+    },
+    {
+      "id": "ml_glove",
+      "aliases": [
+        "GloVe"
+      ],
+      "a": "**GloVe（GloVe）**：用全局共现矩阵分解学词向量。"
+    },
+    {
+      "id": "ml_fasttext",
+      "aliases": [
+        "FastText"
+      ],
+      "a": "**FastText（FastText）**：用子词 n-gram 表示词，能处理未登录词。"
+    },
+    {
+      "id": "ml_subword",
+      "aliases": [
+        "子词",
+        "Subword"
+      ],
+      "a": "**子词（Subword）**：把词切成更小的片段，平衡词表大小与覆盖率。"
+    },
+    {
+      "id": "ml_byte_pair_encoding",
+      "aliases": [
+        "BPE",
+        "Byte Pair Encoding"
+      ],
+      "a": "**BPE（Byte Pair Encoding）**：反复合并最高频的相邻符号对，构建子词词表。"
+    },
+    {
+      "id": "ml_sentencepiece",
+      "aliases": [
+        "SentencePiece"
+      ],
+      "a": "**SentencePiece（SentencePiece）**：把文本当连续字符流做子词切分，适合多语言。"
+    },
+    {
+      "id": "ml_neural_network",
+      "aliases": [
+        "神经网络",
+        "Neural Network"
+      ],
+      "a": "**神经网络（Neural Network）**：由多层可微变换组成的模型，用反向传播训练。"
+    },
+    {
+      "id": "ml_perceptron",
+      "aliases": [
+        "感知机",
+        "Perceptron"
+      ],
+      "a": "**感知机（Perceptron）**：最早的线性分类器，神经网络的基本单元。"
+    },
+    {
+      "id": "ml_activation_function",
+      "aliases": [
+        "激活函数",
+        "Activation Function"
+      ],
+      "a": "**激活函数（Activation Function）**：给网络引入非线性，否则多层等价于一层。"
+    },
+    {
+      "id": "ml_relu",
+      "aliases": [
+        "ReLU"
+      ],
+      "a": "**ReLU（ReLU）**：max(0,x)，简单高效，缓解梯度消失。"
+    },
+    {
+      "id": "ml_gelu",
+      "aliases": [
+        "GELU"
+      ],
+      "a": "**GELU（GELU）**：平滑版 ReLU，Transformer 中常用。"
+    },
+    {
+      "id": "ml_sigmoid",
+      "aliases": [
+        "Sigmoid"
+      ],
+      "a": "**Sigmoid（Sigmoid）**：把实数压到 0-1，常用于二分类输出。"
+    },
+    {
+      "id": "ml_tanh",
+      "aliases": [
+        "Tanh"
+      ],
+      "a": "**Tanh（Tanh）**：把实数压到 -1 到 1。"
+    },
+    {
+      "id": "ml_softmax",
+      "aliases": [
+        "Softmax"
+      ],
+      "a": "**Softmax（Softmax）**：把一组打分变成概率分布，多分类输出层常用。"
+    },
+    {
+      "id": "ml_backpropagation",
+      "aliases": [
+        "反向传播",
+        "Backpropagation"
+      ],
+      "a": "**反向传播（Backpropagation）**：用链式法则从输出层往前算梯度。"
+    },
+    {
+      "id": "ml_computation_graph",
+      "aliases": [
+        "计算图",
+        "Computation Graph"
+      ],
+      "a": "**计算图（Computation Graph）**：把运算表示成图，便于自动求导。"
+    },
+    {
+      "id": "ml_autograd",
+      "aliases": [
+        "自动微分",
+        "Autograd"
+      ],
+      "a": "**自动微分（Autograd）**：框架自动计算梯度，深度学习工程的基础。"
+    },
+    {
+      "id": "ml_batchnorm",
+      "aliases": [
+        "批归一化",
+        "BatchNorm"
+      ],
+      "a": "**批归一化（BatchNorm）**：对一个 batch 内同通道做归一化，稳定训练。"
+    },
+    {
+      "id": "ml_layernorm",
+      "aliases": [
+        "层归一化",
+        "LayerNorm"
+      ],
+      "a": "**层归一化（LayerNorm）**：对单个样本的特征维做归一化，Transformer 常用。"
+    },
+    {
+      "id": "ml_residual_connection",
+      "aliases": [
+        "残差连接",
+        "Residual Connection"
+      ],
+      "a": "**残差连接（Residual Connection）**：把输入直接加到输出上，缓解深层网络的梯度消失。"
+    },
+    {
+      "id": "ml_vanishing_gradient",
+      "aliases": [
+        "梯度消失",
+        "Vanishing Gradient"
+      ],
+      "a": "**梯度消失（Vanishing Gradient）**：深层网络中梯度逐层变小，前面层学不动。"
+    },
+    {
+      "id": "ml_exploding_gradient",
+      "aliases": [
+        "梯度爆炸",
+        "Exploding Gradient"
+      ],
+      "a": "**梯度爆炸（Exploding Gradient）**：梯度逐层放大导致数值溢出。"
+    },
+    {
+      "id": "ml_gradient_clipping",
+      "aliases": [
+        "梯度裁剪",
+        "Gradient Clipping"
+      ],
+      "a": "**梯度裁剪（Gradient Clipping）**：梯度范数超过阈值就等比缩小，防爆炸。"
+    },
+    {
+      "id": "ml_dropout",
+      "aliases": [
+        "Dropout"
+      ],
+      "a": "**Dropout（Dropout）**：训练时随机丢弃部分神经元，抑制过拟合。"
+    },
+    {
+      "id": "ml_weight_decay",
+      "aliases": [
+        "权重衰减",
+        "Weight Decay"
+      ],
+      "a": "**权重衰减（Weight Decay）**：每次更新让权重略微缩小，等价于 L2 正则。"
+    },
+    {
+      "id": "ml_initialization",
+      "aliases": [
+        "参数初始化",
+        "Initialization"
+      ],
+      "a": "**参数初始化（Initialization）**：权重初始值的选取，影响训练能否收敛。"
+    },
+    {
+      "id": "ml_xavier_init",
+      "aliases": [
+        "Xavier 初始化",
+        "Xavier Init"
+      ],
+      "a": "**Xavier 初始化（Xavier Init）**：按输入输出维度缩放初始值，适合 tanh/sigmoid。"
+    },
+    {
+      "id": "ml_he_init",
+      "aliases": [
+        "He 初始化",
+        "He Init"
+      ],
+      "a": "**He 初始化（He Init）**：按输入维度缩放，配合 ReLU 使用。"
+    },
+    {
+      "id": "ml_convolution",
+      "aliases": [
+        "卷积",
+        "Convolution"
+      ],
+      "a": "**卷积（Convolution）**：用滑动窗口的卷积核提取局部特征，权重共享。"
+    },
+    {
+      "id": "ml_pooling",
+      "aliases": [
+        "池化",
+        "Pooling"
+      ],
+      "a": "**池化（Pooling）**：对局部区域取最大或平均，降维并增加平移不变性。"
+    },
+    {
+      "id": "ml_receptive_field",
+      "aliases": [
+        "感受野",
+        "Receptive Field"
+      ],
+      "a": "**感受野（Receptive Field）**：输出一个位置能看到的输入范围。"
+    },
+    {
+      "id": "ml_dilated_convolution",
+      "aliases": [
+        "空洞卷积",
+        "Dilated Convolution"
+      ],
+      "a": "**空洞卷积（Dilated Convolution）**：卷积核中间插空，扩大感受野不增加参数。"
+    },
+    {
+      "id": "ml_transpose_convolution",
+      "aliases": [
+        "转置卷积",
+        "Transpose Convolution"
+      ],
+      "a": "**转置卷积（Transpose Convolution）**：上采样，常用于分割与生成。"
+    },
+    {
+      "id": "ml_rnn",
+      "aliases": [
+        "循环神经网络",
+        "RNN"
+      ],
+      "a": "**循环神经网络（RNN）**：按时间步处理序列，隐藏状态携带历史信息。"
+    },
+    {
+      "id": "ml_lstm",
+      "aliases": [
+        "LSTM"
+      ],
+      "a": "**LSTM（LSTM）**：用门控解决 RNN 长期依赖问题的结构。"
+    },
+    {
+      "id": "ml_gru",
+      "aliases": [
+        "GRU"
+      ],
+      "a": "**GRU（GRU）**：LSTM 的简化版，参数更少。"
+    },
+    {
+      "id": "ml_attention",
+      "aliases": [
+        "注意力机制",
+        "Attention"
+      ],
+      "a": "**注意力机制（Attention）**：按相关性给不同位置分配权重，动态聚合信息。"
+    },
+    {
+      "id": "ml_self_attention",
+      "aliases": [
+        "自注意力",
+        "Self-Attention"
+      ],
+      "a": "**自注意力（Self-Attention）**：序列内部每个位置对其他位置做注意力。"
+    },
+    {
+      "id": "ml_multi_head_attention",
+      "aliases": [
+        "多头注意力",
+        "Multi-head Attention"
+      ],
+      "a": "**多头注意力（Multi-head Attention）**：并行做多组注意力再拼接，捕捉不同子空间的关系。"
+    },
+    {
+      "id": "ml_transformer",
+      "aliases": [
+        "Transformer"
+      ],
+      "a": "**Transformer（Transformer）**：完全基于注意力与前馈网络的架构，大模型的基础。"
+    },
+    {
+      "id": "ml_positional_encoding",
+      "aliases": [
+        "位置编码",
+        "Positional Encoding"
+      ],
+      "a": "**位置编码（Positional Encoding）**：给 token 注入位置信息，弥补注意力无序性。"
+    },
+    {
+      "id": "ml_rope",
+      "aliases": [
+        "RoPE"
+      ],
+      "a": "**RoPE（RoPE）**：旋转位置编码，通过旋转向量注入相对位置，长上下文友好。"
+    },
+    {
+      "id": "ml_alibi",
+      "aliases": [
+        "ALiBi"
+      ],
+      "a": "**ALiBi（ALiBi）**：用与距离成比例的线性偏置表示位置，外推性好。"
+    },
+    {
+      "id": "ml_encoder_decoder",
+      "aliases": [
+        "编码器解码器",
+        "Encoder-Decoder"
+      ],
+      "a": "**编码器解码器（Encoder-Decoder）**：编码器读输入、解码器生成输出，翻译类任务常用。"
+    },
+    {
+      "id": "ml_causal_mask",
+      "aliases": [
+        "因果掩码",
+        "Causal Mask"
+      ],
+      "a": "**因果掩码（Causal Mask）**：让每个位置只能看到自己及之前的 token，保证自回归生成。"
+    },
+    {
+      "id": "ml_ffn",
+      "aliases": [
+        "前馈网络",
+        "FFN"
+      ],
+      "a": "**前馈网络（FFN）**：Transformer 里逐位置的两层全连接，通常先升维再降维。"
+    },
+    {
+      "id": "ml_moe",
+      "aliases": [
+        "混合专家",
+        "MoE"
+      ],
+      "a": "**混合专家（MoE）**：把前馈层换成多个专家，每个 token 只激活少数几个。"
+    },
+    {
+      "id": "ml_sparse_moe",
+      "aliases": [
+        "稀疏专家",
+        "Sparse MoE"
+      ],
+      "a": "**稀疏专家（Sparse MoE）**：每个 token 只路由到 top-k 专家，参数多但计算量可控。"
+    },
+    {
+      "id": "ml_router",
+      "aliases": [
+        "路由",
+        "Router"
+      ],
+      "a": "**路由（Router）**：决定每个 token 分给哪些专家的门控网络。"
+    },
+    {
+      "id": "ml_glu",
+      "aliases": [
+        "门控线性单元",
+        "GLU"
+      ],
+      "a": "**门控线性单元（GLU）**：用一路线性变换做门控乘另一路，提升表达能力。"
+    },
+    {
+      "id": "ml_swiglu",
+      "aliases": [
+        "SwiGLU"
+      ],
+      "a": "**SwiGLU（SwiGLU）**：用 Swish 做门控的 GLU 变体，现代大模型常用。"
+    },
+    {
+      "id": "ml_kv_cache",
+      "aliases": [
+        "KV 缓存",
+        "KV Cache"
+      ],
+      "a": "**KV 缓存（KV Cache）**：生成时缓存历史的 Key/Value，避免重复计算。"
+    },
+    {
+      "id": "ml_speculative_decoding",
+      "aliases": [
+        "推测解码",
+        "Speculative Decoding"
+      ],
+      "a": "**推测解码（Speculative Decoding）**：用小模型草稿、大模型验证，加速生成。"
+    },
+    {
+      "id": "ml_continuous_batching",
+      "aliases": [
+        "连续批处理",
+        "Continuous Batching"
+      ],
+      "a": "**连续批处理（Continuous Batching）**：请求动态进出批次，提高推理吞吐。"
+    },
+    {
+      "id": "ml_pagedattention",
+      "aliases": [
+        "PagedAttention"
+      ],
+      "a": "**PagedAttention（PagedAttention）**：像虚拟内存分页管理 KV 缓存，减少碎片。"
+    },
+    {
+      "id": "ml_vllm",
+      "aliases": [
+        "vLLM"
+      ],
+      "a": "**vLLM（vLLM）**：高吞吐推理框架，核心是 PagedAttention。"
+    },
+    {
+      "id": "ml_flashattention",
+      "aliases": [
+        "FlashAttention"
+      ],
+      "a": "**FlashAttention（FlashAttention）**：把注意力计算分块放入 SRAM，减少显存读写。"
+    },
+    {
+      "id": "ml_tensor_parallelism",
+      "aliases": [
+        "张量并行",
+        "Tensor Parallelism"
+      ],
+      "a": "**张量并行（Tensor Parallelism）**：把单层权重切到多卡上并行计算。"
+    },
+    {
+      "id": "ml_pipeline_parallelism",
+      "aliases": [
+        "流水并行",
+        "Pipeline Parallelism"
+      ],
+      "a": "**流水并行（Pipeline Parallelism）**：把不同层放到不同卡，按微批流水线执行。"
+    },
+    {
+      "id": "ml_data_parallelism",
+      "aliases": [
+        "数据并行",
+        "Data Parallelism"
+      ],
+      "a": "**数据并行（Data Parallelism）**：每卡一份模型、处理不同数据，再同步梯度。"
+    },
+    {
+      "id": "ml_zero",
+      "aliases": [
+        "ZeRO"
+      ],
+      "a": "**ZeRO（ZeRO）**：把优化器状态、梯度、参数分片到各卡，降低显存。"
+    },
+    {
+      "id": "ml_fsdp",
+      "aliases": [
+        "FSDP"
+      ],
+      "a": "**FSDP（FSDP）**：PyTorch 的全分片数据并行实现。"
+    },
+    {
+      "id": "ml_deepspeed",
+      "aliases": [
+        "DeepSpeed"
+      ],
+      "a": "**DeepSpeed（DeepSpeed）**：微软的大模型训练/推理优化库。"
+    },
+    {
+      "id": "ml_mixed_precision",
+      "aliases": [
+        "混合精度",
+        "Mixed Precision"
+      ],
+      "a": "**混合精度（Mixed Precision）**：前向用低精度、关键处用高精度，省显存提速度。"
+    },
+    {
+      "id": "ml_bf16",
+      "aliases": [
+        "BF16"
+      ],
+      "a": "**BF16（BF16）**：16 位浮点，动态范围同 FP32，训练大模型常用。"
+    },
+    {
+      "id": "ml_fp8",
+      "aliases": [
+        "FP8"
+      ],
+      "a": "**FP8（FP8）**：8 位浮点，新一代加速训练的格式。"
+    },
+    {
+      "id": "ml_quantization",
+      "aliases": [
+        "量化",
+        "Quantization"
+      ],
+      "a": "**量化（Quantization）**：把权重/激活从高精度压到低精度，减少显存。"
+    },
+    {
+      "id": "ml_gptq",
+      "aliases": [
+        "GPTQ"
+      ],
+      "a": "**GPTQ（GPTQ）**：训练后权重量化方法，按误差最小化逐层量化。"
+    },
+    {
+      "id": "ml_awq",
+      "aliases": [
+        "AWQ"
+      ],
+      "a": "**AWQ（AWQ）**：按激活重要性保护关键权重通道的量化方法。"
+    },
+    {
+      "id": "ml_lora",
+      "aliases": [
+        "LoRA"
+      ],
+      "a": "**LoRA（LoRA）**：冻结原权重、只训练低秩旁路矩阵，低成本微调。"
+    },
+    {
+      "id": "ml_qlora",
+      "aliases": [
+        "QLoRA"
+      ],
+      "a": "**QLoRA（QLoRA）**：把基座量化到 4bit 再训 LoRA，单卡可微调大模型。"
+    },
+    {
+      "id": "ml_peft",
+      "aliases": [
+        "PEFT"
+      ],
+      "a": "**PEFT（PEFT）**：参数高效微调的总称，含 LoRA、Adapter、Prefix 等。"
+    },
+    {
+      "id": "ml_adapter",
+      "aliases": [
+        "Adapter"
+      ],
+      "a": "**Adapter（Adapter）**：在层间插入小模块，只训练这些模块。"
+    },
+    {
+      "id": "ml_prefix_tuning",
+      "aliases": [
+        "前缀微调",
+        "Prefix Tuning"
+      ],
+      "a": "**前缀微调（Prefix Tuning）**：在输入前加可训练的前缀向量。"
+    },
+    {
+      "id": "ml_instruction_tuning",
+      "aliases": [
+        "指令微调",
+        "Instruction Tuning"
+      ],
+      "a": "**指令微调（Instruction Tuning）**：用「指令-回答」数据训练模型听懂任务。"
+    },
+    {
+      "id": "ml_sft",
+      "aliases": [
+        "监督微调",
+        "SFT"
+      ],
+      "a": "**监督微调（SFT）**：用人工标注的问答对做有监督训练。"
+    },
+    {
+      "id": "ml_alignment",
+      "aliases": [
+        "对齐",
+        "Alignment"
+      ],
+      "a": "**对齐（Alignment）**：让模型输出符合人类偏好与安全要求。"
+    },
+    {
+      "id": "ml_rlhf",
+      "aliases": [
+        "RLHF"
+      ],
+      "a": "**RLHF（RLHF）**：用人类偏好训练奖励模型，再用强化学习优化策略。"
+    },
+    {
+      "id": "ml_ppo",
+      "aliases": [
+        "PPO"
+      ],
+      "a": "**PPO（PPO）**：近端策略优化，RLHF 常用的强化学习算法。"
+    },
+    {
+      "id": "ml_dpo",
+      "aliases": [
+        "DPO"
+      ],
+      "a": "**DPO（DPO）**：直接用偏好对优化策略，省掉奖励模型与强化学习。"
+    },
+    {
+      "id": "ml_pretraining",
+      "aliases": [
+        "预训练",
+        "Pretraining"
+      ],
+      "a": "**预训练（Pretraining）**：在海量无标注语料上训练基础模型。"
+    },
+    {
+      "id": "ml_continued_pretraining",
+      "aliases": [
+        "继续预训练",
+        "Continued Pretraining"
+      ],
+      "a": "**继续预训练（Continued Pretraining）**：在已有基座上继续喂新语料。"
+    },
+    {
+      "id": "ml_annealing",
+      "aliases": [
+        "退火",
+        "Annealing"
+      ],
+      "a": "**退火（Annealing）**：训练末期用低学习率、高质量数据做精调，提升效果。"
+    },
+    {
+      "id": "ml_curriculum_learning",
+      "aliases": [
+        "课程学习",
+        "Curriculum Learning"
+      ],
+      "a": "**课程学习（Curriculum Learning）**：由易到难安排训练样本。"
+    },
+    {
+      "id": "ml_data_mixing",
+      "aliases": [
+        "数据配比",
+        "Data Mixing"
+      ],
+      "a": "**数据配比（Data Mixing）**：不同来源数据的比例，直接影响模型能力分布。"
+    },
+    {
+      "id": "ml_temperature",
+      "aliases": [
+        "温度",
+        "Temperature"
+      ],
+      "a": "**温度（Temperature）**：解码时缩放 logits，越低越确定、越高越随机。"
+    },
+    {
+      "id": "ml_top_k_sampling",
+      "aliases": [
+        "Top-k 采样",
+        "Top-k Sampling"
+      ],
+      "a": "**Top-k 采样（Top-k Sampling）**：只在概率最高的 k 个词里采样。"
+    },
+    {
+      "id": "ml_top_p_sampling",
+      "aliases": [
+        "Top-p 采样",
+        "Top-p Sampling"
+      ],
+      "a": "**Top-p 采样（Top-p Sampling）**：在累计概率达到 p 的最小词集合里采样。"
+    },
+    {
+      "id": "ml_beam_search",
+      "aliases": [
+        "束搜索",
+        "Beam Search"
+      ],
+      "a": "**束搜索（Beam Search）**：保留若干条候选序列一起扩展，追求更优整体概率。"
+    },
+    {
+      "id": "ml_greedy_decoding",
+      "aliases": [
+        "贪心解码",
+        "Greedy Decoding"
+      ],
+      "a": "**贪心解码（Greedy Decoding）**：每步都选概率最大的词。"
+    },
+    {
+      "id": "ml_repetition_penalty",
+      "aliases": [
+        "重复惩罚",
+        "Repetition Penalty"
+      ],
+      "a": "**重复惩罚（Repetition Penalty）**：降低已出现词的分数，抑制复读。"
+    },
+    {
+      "id": "ml_context_window",
+      "aliases": [
+        "上下文窗口",
+        "Context Window"
+      ],
+      "a": "**上下文窗口（Context Window）**：模型一次能看多少个 token。"
+    },
+    {
+      "id": "ml_long_context",
+      "aliases": [
+        "长上下文",
+        "Long Context"
+      ],
+      "a": "**长上下文（Long Context）**：通过位置编码外推、稀疏注意力等把窗口拉长。"
+    },
+    {
+      "id": "ml_position_interpolation",
+      "aliases": [
+        "位置插值",
+        "Position Interpolation"
+      ],
+      "a": "**位置插值（Position Interpolation）**：把长位置压缩回训练过的范围，扩展上下文。"
+    },
+    {
+      "id": "ml_分词器",
+      "aliases": [
+        "tokenizer",
+        "分词器"
+      ],
+      "a": "**tokenizer（分词器）**：把文本切成 token 并映射成 id 的组件。"
+    },
+    {
+      "id": "ml_vocabulary",
+      "aliases": [
+        "词表",
+        "Vocabulary"
+      ],
+      "a": "**词表（Vocabulary）**：所有 token 的集合，大小影响嵌入层参数量。"
+    },
+    {
+      "id": "ml_hidden_size",
+      "aliases": [
+        "嵌入维度",
+        "Hidden Size"
+      ],
+      "a": "**嵌入维度（Hidden Size）**：每个 token 向量的宽度，d_model。"
+    },
+    {
+      "id": "ml_layers",
+      "aliases": [
+        "层数",
+        "Layers"
+      ],
+      "a": "**层数（Layers）**：Transformer 块的堆叠数量。"
+    },
+    {
+      "id": "ml_attention_heads",
+      "aliases": [
+        "注意力头",
+        "Attention Heads"
+      ],
+      "a": "**注意力头（Attention Heads）**：多头注意力的并行数量。"
+    },
+    {
+      "id": "ml_grouped_query_attention",
+      "aliases": [
+        "GQA",
+        "Grouped-Query Attention"
+      ],
+      "a": "**GQA（Grouped-Query Attention）**：多个 Query 头共享一组 KV 头，省显存。"
+    },
+    {
+      "id": "ml_multi_query_attention",
+      "aliases": [
+        "MQA",
+        "Multi-Query Attention"
+      ],
+      "a": "**MQA（Multi-Query Attention）**：所有 Query 头共享一组 KV，显存最省。"
+    },
+    {
+      "id": "ml_multi_head_latent_attention",
+      "aliases": [
+        "MLA",
+        "Multi-head Latent Attention"
+      ],
+      "a": "**MLA（Multi-head Latent Attention）**：用低秩压缩 KV 的注意力变体。"
+    },
+    {
+      "id": "ml_parameters",
+      "aliases": [
+        "参数",
+        "Parameters"
+      ],
+      "a": "**参数（Parameters）**：模型可训练权重的数量，常见 1B、7B、70B 等规模。"
+    },
+    {
+      "id": "ml_vram",
+      "aliases": [
+        "显存",
+        "VRAM"
+      ],
+      "a": "**显存（VRAM）**：GPU 内存，训练/推理的硬约束。"
+    },
+    {
+      "id": "ml_activations",
+      "aliases": [
+        "激活值",
+        "Activations"
+      ],
+      "a": "**激活值（Activations）**：前向计算中间结果，训练时占大量显存。"
+    },
+    {
+      "id": "ml_flops",
+      "aliases": [
+        "FLOPs"
+      ],
+      "a": "**FLOPs（FLOPs）**：浮点运算次数，衡量计算量。"
+    },
+    {
+      "id": "ml_throughput",
+      "aliases": [
+        "吞吐",
+        "Throughput"
+      ],
+      "a": "**吞吐（Throughput）**：单位时间处理的 token 或请求数。"
+    },
+    {
+      "id": "ml_latency",
+      "aliases": [
+        "延迟",
+        "Latency"
+      ],
+      "a": "**延迟（Latency）**：一次请求的响应时间。"
+    },
+    {
+      "id": "ml_time_to_first_token",
+      "aliases": [
+        "首 token 延迟",
+        "Time to First Token"
+      ],
+      "a": "**首 token 延迟（Time to First Token）**：从发请求到收到第一个 token 的时间。"
+    },
+    {
+      "id": "ml_gradient_checkpointing",
+      "aliases": [
+        "梯度检查点",
+        "Gradient Checkpointing"
+      ],
+      "a": "**梯度检查点（Gradient Checkpointing）**：用计算换显存，重算前向而不存全部激活。"
+    },
+    {
+      "id": "ml_loss_spike",
+      "aliases": [
+        "Loss Spike"
+      ],
+      "a": "**Loss Spike（Loss Spike）**：训练中损失突然飙升，常由坏数据或学习率过大引起。"
+    },
+    {
+      "id": "ml_catastrophic_forgetting",
+      "aliases": [
+        "灾难性遗忘",
+        "Catastrophic Forgetting"
+      ],
+      "a": "**灾难性遗忘（Catastrophic Forgetting）**：学新任务后旧能力明显退化。"
+    },
+    {
+      "id": "ml_hallucination",
+      "aliases": [
+        "幻觉",
+        "Hallucination"
+      ],
+      "a": "**幻觉（Hallucination）**：模型生成看似合理但事实错误的内容。"
+    },
+    {
+      "id": "ml_jailbreak",
+      "aliases": [
+        "越狱",
+        "Jailbreak"
+      ],
+      "a": "**越狱（Jailbreak）**：用特殊提示绕过模型的安全限制。"
+    },
+    {
+      "id": "ml_prompt_injection",
+      "aliases": [
+        "提示注入",
+        "Prompt Injection"
+      ],
+      "a": "**提示注入（Prompt Injection）**：把恶意指令混进输入，劫持模型行为。"
+    },
+    {
+      "id": "ml_rag",
+      "aliases": [
+        "RAG"
+      ],
+      "a": "**RAG（RAG）**：检索增强生成：先检索相关资料再让模型基于资料回答。"
+    },
+    {
+      "id": "ml_vector_store",
+      "aliases": [
+        "向量库",
+        "Vector Store"
+      ],
+      "a": "**向量库（Vector Store）**：存向量并做相似度检索的数据库。"
+    },
+    {
+      "id": "ml_retrieval",
+      "aliases": [
+        "检索",
+        "Retrieval"
+      ],
+      "a": "**检索（Retrieval）**：按相关性从语料中找出相关片段。"
+    },
+    {
+      "id": "ml_rerank",
+      "aliases": [
+        "重排",
+        "Rerank"
+      ],
+      "a": "**重排（Rerank）**：对初步检索结果再精排，提高相关性。"
+    },
+    {
+      "id": "ml_chunking",
+      "aliases": [
+        "分块",
+        "Chunking"
+      ],
+      "a": "**分块（Chunking）**：把长文档切成适合检索与提示的小段。"
+    },
+    {
+      "id": "ml_embedding_model",
+      "aliases": [
+        "嵌入模型",
+        "Embedding Model"
+      ],
+      "a": "**嵌入模型（Embedding Model）**：把文本编码成向量的模型。"
+    },
+    {
+      "id": "ml_citation",
+      "aliases": [
+        "引用",
+        "Citation"
+      ],
+      "a": "**引用（Citation）**：回答里标注依据来源，便于核查。"
+    },
+    {
+      "id": "ml_benchmark",
+      "aliases": [
+        "评测",
+        "Benchmark"
+      ],
+      "a": "**评测（Benchmark）**：用标准题目衡量模型能力，如 MMLU、CMMLU。"
+    },
+    {
+      "id": "ml_mmlu",
+      "aliases": [
+        "MMLU"
+      ],
+      "a": "**MMLU（MMLU）**：英文多学科选择题基准。"
+    },
+    {
+      "id": "ml_cmmlu",
+      "aliases": [
+        "CMMLU"
+      ],
+      "a": "**CMMLU（CMMLU）**：中文多学科选择题基准。"
+    },
+    {
+      "id": "ml_gsm8k",
+      "aliases": [
+        "GSM8K"
+      ],
+      "a": "**GSM8K（GSM8K）**：小学数学应用题基准，考多步推理。"
+    },
+    {
+      "id": "ml_humaneval",
+      "aliases": [
+        "HumanEval"
+      ],
+      "a": "**HumanEval（HumanEval）**：代码生成基准，用单元测试判定通过率。"
+    },
+    {
+      "id": "ml_self_consistency",
+      "aliases": [
+        "自洽性",
+        "Self-Consistency"
+      ],
+      "a": "**自洽性（Self-Consistency）**：多次采样取多数答案，提升推理准确率。"
+    },
+    {
+      "id": "ml_chain_of_thought",
+      "aliases": [
+        "思维链",
+        "Chain of Thought"
+      ],
+      "a": "**思维链（Chain of Thought）**：让模型先写推理步骤再给结论。"
+    },
+    {
+      "id": "ml_react",
+      "aliases": [
+        "ReAct"
+      ],
+      "a": "**ReAct（ReAct）**：推理与行动交替：思考-调用工具-观察-再思考。"
+    },
+    {
+      "id": "ml_function_calling",
+      "aliases": [
+        "工具调用",
+        "Function Calling"
+      ],
+      "a": "**工具调用（Function Calling）**：模型输出结构化参数调用外部函数。"
+    },
+    {
+      "id": "ml_agent",
+      "aliases": [
+        "智能体",
+        "Agent"
+      ],
+      "a": "**智能体（Agent）**：能规划、调用工具、记忆并多轮完成任务的系统。"
+    },
+    {
+      "id": "ml_multi_agent",
+      "aliases": [
+        "多智能体",
+        "Multi-Agent"
+      ],
+      "a": "**多智能体（Multi-Agent）**：多个角色分工协作完成任务。"
+    },
+    {
+      "id": "ml_planning",
+      "aliases": [
+        "规划",
+        "Planning"
+      ],
+      "a": "**规划（Planning）**：把目标拆成可执行步骤。"
+    },
+    {
+      "id": "ml_memory",
+      "aliases": [
+        "记忆",
+        "Memory"
+      ],
+      "a": "**记忆（Memory）**：保存历史信息供后续推理使用的机制。"
+    },
+    {
+      "id": "ml_knowledge_distillation",
+      "aliases": [
+        "知识蒸馏",
+        "Knowledge Distillation"
+      ],
+      "a": "**知识蒸馏（Knowledge Distillation）**：用大模型（教师）的输出训练小模型（学生）。"
+    },
+    {
+      "id": "ml_teacher_model",
+      "aliases": [
+        "教师模型",
+        "Teacher Model"
+      ],
+      "a": "**教师模型（Teacher Model）**：蒸馏中提供软标签的强模型。"
+    },
+    {
+      "id": "ml_pruning",
+      "aliases": [
+        "剪枝",
+        "Pruning"
+      ],
+      "a": "**剪枝（Pruning）**：去掉不重要的权重或结构，压缩模型。"
+    },
+    {
+      "id": "ml_sparsification",
+      "aliases": [
+        "稀疏化",
+        "Sparsification"
+      ],
+      "a": "**稀疏化（Sparsification）**：让权重或激活变稀疏，降低计算。"
+    },
+    {
+      "id": "ml_data_cleaning",
+      "aliases": [
+        "数据清洗",
+        "Data Cleaning"
+      ],
+      "a": "**数据清洗（Data Cleaning）**：去噪、去重、去有害内容，提升语料质量。"
+    },
+    {
+      "id": "ml_deduplication",
+      "aliases": [
+        "去重",
+        "Deduplication"
+      ],
+      "a": "**去重（Deduplication）**：删掉重复或近似重复的文本，避免记忆化。"
+    },
+    {
+      "id": "ml_quality_filtering",
+      "aliases": [
+        "质量过滤",
+        "Quality Filtering"
+      ],
+      "a": "**质量过滤（Quality Filtering）**：用分类器或启发式规则筛掉低质文本。"
+    },
+    {
+      "id": "ml_token_coverage",
+      "aliases": [
+        "分词覆盖率",
+        "Token Coverage"
+      ],
+      "a": "**分词覆盖率（Token Coverage）**：词表对目标语言字符的覆盖程度，影响压缩率。"
+    },
+    {
+      "id": "ml_multilingual",
+      "aliases": [
+        "多语言",
+        "Multilingual"
+      ],
+      "a": "**多语言（Multilingual）**：同一模型支持多种语言，需要均衡语料配比。"
+    },
+    {
+      "id": "ml_knowledge_cutoff",
+      "aliases": [
+        "知识截至",
+        "Knowledge Cutoff"
+      ],
+      "a": "**知识截至（Knowledge Cutoff）**：预训练语料的时间边界，之后的事情模型不知道。"
+    },
+    {
+      "id": "ml_in_context_learning",
+      "aliases": [
+        "上下文学习",
+        "In-Context Learning"
+      ],
+      "a": "**上下文学习（In-Context Learning）**：不改参数，靠提示里的示例学会任务。"
+    },
+    {
+      "id": "ml_few_shot",
+      "aliases": [
+        "少样本",
+        "Few-shot"
+      ],
+      "a": "**少样本（Few-shot）**：在提示里给几个示例。"
+    },
+    {
+      "id": "ml_zero_shot",
+      "aliases": [
+        "零样本",
+        "Zero-shot"
+      ],
+      "a": "**零样本（Zero-shot）**：不给示例直接问。"
+    },
+    {
+      "id": "ml_fine_tuning",
+      "aliases": [
+        "微调",
+        "Fine-tuning"
+      ],
+      "a": "**微调（Fine-tuning）**：在预训练模型上用特定数据继续训练。"
+    },
+    {
+      "id": "ml_distillation_temperature",
+      "aliases": [
+        "蒸馏温度",
+        "Distillation Temperature"
+      ],
+      "a": "**蒸馏温度（Distillation Temperature）**：蒸馏时软化概率分布的温度系数。"
+    },
+    {
+      "id": "ml_alignment_tax",
+      "aliases": [
+        "对齐税",
+        "Alignment Tax"
+      ],
+      "a": "**对齐税（Alignment Tax）**：对齐训练后某些能力略微下降的现象。"
+    },
+    {
+      "id": "ml_reward_model",
+      "aliases": [
+        "奖励模型",
+        "Reward Model"
+      ],
+      "a": "**奖励模型（Reward Model）**：学习人类偏好打分的模型。"
+    },
+    {
+      "id": "ml_preference_data",
+      "aliases": [
+        "偏好数据",
+        "Preference Data"
+      ],
+      "a": "**偏好数据（Preference Data）**：成对的「更好的回答/更差的回答」标注。"
     }
   ]
 }
