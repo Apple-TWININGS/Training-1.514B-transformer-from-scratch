@@ -129,9 +129,9 @@ a fresh LR schedule).
 
 | Item | Number |
 |---|---:|
-| 31B tokens at 20,160 tok/s | 427 GPU-hours |
-| 2× A800 at ¥11/h | **≈¥4,700** total |
-| Spent at 36% | ≈¥1,700 |
+| **36B** tokens at 19,900 tok/s | **1,005 GPU-hours** |
+| 2× A800 at ¥11/h | **≈¥5,528** total |
+| Spent so far (59.7%, 21.5B tokens) | ≈¥3,301 |
 | Vision v2.1-VL (11 h, single card) | **≈¥61** |
 
 ---
