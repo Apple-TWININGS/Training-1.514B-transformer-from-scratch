@@ -646,53 +646,7 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.flush()
             return
 
-        #: 裸实体名 + 非领域词 → 不交给模型
-        if (not MOCK_ANSWERS or not _mock_hit(prompt)) and _looks_bare_entity(prompt) \
-                and not any(w in prompt for w in ("OSS", "象屿", "RKEF", "镍", "不锈钢", "AOD", "制度")):
-            bare_text = ("这个名词我掌握得不够准确，就不乱讲了。"
-                         "我的强项是 OSS 与象屿的领域内容：公司情况、RKEF 工艺、制度条款、风控合规——这些可以尽管问。")
-            if not stream:
-                self._json(200, {"id": "chatcmpl-bare", "object": "chat.completion", "model": model,
-                                 "choices": [{"index": 0, "finish_reason": "stop",
-                                              "message": {"role": "assistant", "content": bare_text}}]})
-                return
-            self.send_response(200)
-            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
-            self.send_header("Cache-Control", "no-cache")
-            self.send_header("Connection", "close")
-            self.end_headers()
-            self.close_connection = True
-            chunk = {"id": "chatcmpl-bare", "object": "chat.completion.chunk", "model": model,
-                     "choices": [{"index": 0, "delta": {}, "finish_reason": None}]}
-            self.wfile.write(("data: " + json.dumps(chunk, ensure_ascii=False) + "\n\n").encode("utf-8"))
-            _send_paced(self, model, bare_text)
-            done = {"id": "chatcmpl-bare", "object": "chat.completion.chunk", "model": model,
-                    "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
-            self.wfile.write(("data: " + json.dumps(done, ensure_ascii=False) + "\n\n").encode("utf-8"))
-            self.wfile.write(b"data: [DONE]\n\n")
-            self.wfile.flush()
-            return
-        if not prompt:
-            self._json(400, {"error": {"message": "no user message"}})
-            return
-        if not stream:
-            try:
-                text = "".join(_upstream_chat(prompt, model, hist, n))
-            except Exception as e:  # noqa: BLE001
-                self._json(500, {"error": {"message": str(e)[:300]}})
-                return
-            if not (text or "").strip() or len(text.strip()) < 2:
-                text = FALLBACK_TEXT
-            if cites:
-                text = text.rstrip() + "\n\n依据：" + "、".join(cites)
-            self._json(200, {
-                "id": "chatcmpl-local", "object": "chat.completion", "model": model,
-                "choices": [{"index": 0, "finish_reason": "stop",
-                             "message": {"role": "assistant", "content": text}}],
-                "usage": {"prompt_tokens": len(prompt), "completion_tokens": len(text),
-                          "total_tokens": len(prompt) + len(text)},
-            })
-            return
+
 
         #: SSE 流
         self.send_response(200)
