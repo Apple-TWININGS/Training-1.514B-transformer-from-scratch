@@ -3092,3 +3092,5 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 /* 标题区（欢迎语）也用黑体，形成「黑体标题 + 仿宋正文」的对比 */
 .hero-title{font-family: var(--font-hei)}
 .hero-sub{font-family: var(--font-fangsong);font-size:14.5px;line-height:1.85}
+
+.md-body table strong,.md-body table b{font-weight:400}
