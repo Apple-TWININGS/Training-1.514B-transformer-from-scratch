@@ -38,6 +38,7 @@ SELF_HINTS = ("你是ai", "你是 ai", "你是人工智能", "你是机器人", 
 DECODE_TEMP = 0.0       #: --temp：0 = 贪心（事实题稳定）；0.3-0.7 更活但易飘
 DECODE_REP = 1.05       #: --rep：重复惩罚，1.0 关闭
 DECODE_NO_REPEAT = 0    #: --no-repeat：3 = 硬禁 3-gram 复读（会截断清单，默认关）
+EXPERIMENT_ARMS = ("M500L", "s16arm", "ms5", "armB")   #: 实验臂：直通模型，不套检索层
 MODEL_FIRST = True      #: 先让自研模型答，答崩了才用 Qwen 兜底
 FALLBACK_MODEL = ""      #: --fallback-model q2515 打开：知识库没命中时转本地 Qwen
 FALLBACK_TOKENS = 140
@@ -83,6 +84,23 @@ NATIVE_ARMS = {"q2515", "q1518", "q1505", "q2505i", "qwen08-acc", "qwen08-toolb"
                "qwen08-ali", "olmo1b", "hy05", "r1d15", "minicpm1b", "minicpm2b"}
 
 
+def _ask_endpoint(prompt: str, model: str, n: int) -> str:
+    """走模型页的 /ask（与「单对话页」同一条推理路径，模板/解码一致）。"""
+    host, port = _split(UPSTREAM)
+    body = json.dumps({"prompt": prompt, "model": model, "n": n,
+                       "temp": DECODE_TEMP, "rep": DECODE_REP,
+                       "no_repeat": DECODE_NO_REPEAT}, ensure_ascii=False).encode()
+    conn = http.client.HTTPConnection(host, port, timeout=900)
+    try:
+        conn.request("POST", "/ask", body=body,
+                     headers={"Content-Type": "application/json"})
+        resp = conn.getresponse()
+        data = json.loads(resp.read().decode("utf-8"))
+        return data.get("text") or ""
+    finally:
+        conn.close()
+
+
 def _upstream_chat(prompt: str, model: str, history: list[dict], n: int):
     """向 webchat 的 /chat/stream 发请求，逐块返回 (delta 文本) 迭代器。"""
     host, port = _split(UPSTREAM)
@@ -90,6 +108,9 @@ def _upstream_chat(prompt: str, model: str, history: list[dict], n: int):
     body = json.dumps({"prompt": prompt, "model": model, "n": n, "history": history,
                        "temp": 0.0, "no_repeat": 0, "rep_penalty": 1.05},
                       ensure_ascii=False).encode("utf-8")
+    if model not in NATIVE_ARMS:
+        #: 自家 char/BPE 权重：走 /ask，保证与模型页完全一致
+        return iter([_ask_endpoint(prompt, model, n)])
     conn = http.client.HTTPConnection(host, port, timeout=900)
     conn.request("POST", "/chat/stream", body=body,
                  headers={"Content-Type": "application/json; charset=utf-8"})
@@ -904,6 +925,32 @@ class Handler(BaseHTTPRequestHandler):
         #: 资料库只在兜底/词条都没命中时才查（cites 此时还没算，制度层优先）
         attach_text = "" if (mock_hit or wiki_text or lc_text) else (
             ATTACH_TEXT if any(k in core_q.lower() for k in ATTACH_HINT) else "")
+        #: ⓪-直通：选的是实验臂（M500L / s16arm / ms5 / armB）→ 不做检索，直接问模型
+        if str(model).startswith(EXPERIMENT_ARMS):
+            try:
+                out = _ask_endpoint(core_q, model, n)   #: /ask 会自己套「问/答」模板，这里给裸问题
+            except Exception as ex:                          # noqa: BLE001
+                out = f"（模型调用失败：{type(ex).__name__}）"
+            globals()["ROUTE"] = "experiment_arm"; _record_route(prompt)
+            if not stream:
+                self._json(200, {"id": "chatcmpl-arm", "object": "chat.completion", "model": model,
+                                 "choices": [{"index": 0, "finish_reason": "stop",
+                                              "message": {"role": "assistant", "content": out}}]})
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Connection", "close")
+            self.end_headers()
+            self.close_connection = True
+            _send_paced(self, model, out)
+            done = {"id": "chatcmpl-arm", "object": "chat.completion.chunk", "model": model,
+                    "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}
+            self.wfile.write(("data: " + json.dumps(done, ensure_ascii=False) + "\n\n").encode("utf-8"))
+            self.wfile.write(b"data: [DONE]\n\n")
+            self.wfile.flush()
+            return
+
         #: ⓪ 印尼语提问 → 改写成中文关键词，后面的检索层就能命中
         was_indonesian = _is_indonesian(core_q)
         _zh = _id_rewrite(core_q)
