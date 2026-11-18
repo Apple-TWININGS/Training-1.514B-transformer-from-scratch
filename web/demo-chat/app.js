@@ -1965,7 +1965,7 @@
 
     return '<div class="hero-visual"' + (isAgent ? ' data-mode="agent"' : "") + '>' +
       '<div class="hero-glow"></div><div class="hero-ring ring-one"></div><div class="hero-ring ring-two"></div>' +
-      '<div class="hero-mark"><img class="hero-logo" src="oss-logo.png" alt="XMXYG OSS"><img class="hero-plant" src="oss-plant.png" alt="OSS 冶炼基地"></div>' +
+      '<div class="hero-mark"><img class="hero-logo" src="oss-logo.png" alt="XMXYG OSS"></div>' +
       "</div>" +
       '<p class="hero-eyebrow"><span></span>' + eyebrow + "<span></span></p>" +
       '<h1 class="hero-title" id="welcomeTitle">' + title + "</h1>" +
