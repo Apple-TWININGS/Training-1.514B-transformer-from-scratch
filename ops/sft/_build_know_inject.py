@@ -87,7 +87,7 @@ def build_inject(a) -> None:
         q = (r.get("q") or "").strip()
         if q in want:
             ans, dim = want[q]
-            pairs.append({"prompt": "问：" + q + "\\n答：", "answer": ans,
+            pairs.append({"prompt": "问：" + q + "\n答：", "answer": ans,
                           "tag": "know_inject", "src": "bench_want", "dim": dim})
             src_stat["bench_want"] = src_stat.get("bench_want", 0) + 1
             continue
@@ -99,14 +99,14 @@ def build_inject(a) -> None:
             miss += 1
             continue
         body = (hits[0].get("text") or "").strip()[:400]
-        pairs.append({"prompt": "问：" + q + "\\n答：", "answer": body,
+        pairs.append({"prompt": "问：" + q + "\n答：", "answer": body,
                       "tag": "know_inject", "src": hits[0].get("doc", "")})
         src_stat["kb"] = src_stat.get("kb", 0) + 1
 
     pathlib.Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     with open(a.out, "w", encoding="utf-8") as f:
         for p in pairs:
-            f.write(json.dumps(p, ensure_ascii=False) + "\\n")
+            f.write(json.dumps(p, ensure_ascii=False) + chr(10))
     print(f"p=0 题 {len(zero)} 道 · 注入 {len(pairs)} 条 {src_stat} · 丢弃 {miss}")
 
 
