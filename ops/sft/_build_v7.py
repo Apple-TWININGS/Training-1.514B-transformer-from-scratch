@@ -62,6 +62,8 @@ def main() -> int:
     ap.add_argument("--domain-rep", type=int, default=3)
     ap.add_argument("--gk-rep", type=int, default=2)
     ap.add_argument("--inject-rep", type=int, default=2)
+    ap.add_argument("--tool-rep", type=float, default=1.5,
+                    help="工具类样本上采样倍数（tool / tool_json）")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
@@ -71,6 +73,13 @@ def main() -> int:
     gk = gk_pairs(pathlib.Path(a.gk)) if a.gk else []
 
     rows = []
+    #: 工具类上采样：格式敏感任务需要更高占比
+    tool_tags = ("tool", "tool_json")
+    tool_rows = [r for r in base if r.get("tag") in tool_tags]
+    extra_n = int(len(tool_rows) * max(0.0, a.tool_rep - 1.0))
+    if extra_n:
+        base = base + random.Random(7).sample(tool_rows, min(extra_n, len(tool_rows)))
+    print(f"工具上采样：{len(tool_rows)} → +{extra_n}")
     rows += base
     rows += domain * a.domain_rep
     rows += gk * a.gk_rep
