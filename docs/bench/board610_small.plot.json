@@ -524,7 +524,7 @@
   },
   {
    "rank": 9,
-   "model": "1.5B SFT soft_v5（v5 + OSS/象屿领域 218 题）",
+   "model": "1.5B SFT soft_v5（v5 + 领域增强 约220 题）",
    "judge": "v5.6",
    "total": 209,
    "n": 610,
