@@ -225,10 +225,17 @@ def _gk_hit(prompt: str) -> str | None:
     if any(w in prompt for w in PERSONAL_MARK) and len(prompt) > 10:
         return None
     low = prompt.lower()
+    exact = prompt.strip().lower()
     best, best_len = None, 0
     for e in GK_ENTRIES:
         for a in e.get("aliases") or []:
-            if a and a.lower() in low and len(a) > best_len:
+            if not a:
+                continue
+            #: 1-2 字的别名（如「中国」「OSS」）只在整句完全相等时才算命中，
+            #: 否则「中国最长的河流」会被国家介绍抢答
+            if len(a) <= 2 and a.lower() != exact:
+                continue
+            if a.lower() in low and len(a) > best_len:
                 best, best_len = e, len(a)
     return best.get("a") if best else None
 
@@ -244,6 +251,31 @@ def _gk_hit_strong(prompt: str) -> str | None:
             if a and len(a) >= 5 and a.lower() in low and len(a) > best_len:
                 best, best_len = e, len(a)
     return best.get("a") if best else None
+
+
+_FAKE_WORDS = ("星际", "宇宙", "反重力", "时间旅行", "永动机", "魔法", "超能力", "外星")
+_LAW_RE = re.compile(r"《([^》]{2,40})》")
+_ART_RE = re.compile(r"第\s*([0-9]{1,6})\s*条")
+
+
+def _fake_refusal(q: str) -> str | None:
+    """识别伪造法条/生造法规，返回拒答话术；不确定时返回 None（交给下游）。"""
+    s = q or ""
+    for name in _LAW_RE.findall(s):
+        if any(w in name for w in _FAKE_WORDS):
+            return (f"我没查到《{name}》——这部法规不存在，我也不会替它编条文。\n\n"
+                    "风控场景里，编一个条号比说「没查到」危险得多。如果你有正式文号或发布机关，我帮你核对；"
+                    "也可以换个说法，我从法规库里找相近条款。")
+    arts = [int(x) for x in _ART_RE.findall(s)]
+    if arts and max(arts) >= 2000:
+        law = ""
+        m = _LAW_RE.search(s)
+        if m:
+            law = m.group(1)
+        where = f"《{law}》" if law else "该法"
+        return (f"{where}里没有第 {max(arts)} 条这么高的条号（民法典共 1260 条、刑法 452 条、公司法 266 条）。\n\n"
+                "这个条号大概率是编的。请核对法规原文；如果是要找相近规则，告诉我主题，我从法规库检索。")
+    return None
 
 
 ATTACH_HINT = ("附件", "上传", "文件", "readme", ".md", ".pdf", ".docx", ".xlsx", "帮我分析", "读一下")
@@ -1108,6 +1140,11 @@ class Handler(BaseHTTPRequestHandler):
         gk_text = "" if (mock_hit or wiki_text or lc_text or attach_text or ingest_reply) else (_gks or _gk_hit(core_q) or "")
         kb_text = ("" if (mock_hit or wiki_text or lc_text or gk_text or not _looks_informational(core_q))
                    else _kb_answer(core_q, req_session))
+        #: 拒答规则层：伪法条/伪造法规 → 明说没查到（优先于常识库命中，否则会被「中华人民共和国」带偏）
+        _fake = _fake_refusal(core_q)
+        if _fake:
+            gk_text, kb_text = _fake, ""
+
 
         if translate_text:
             if not stream:
