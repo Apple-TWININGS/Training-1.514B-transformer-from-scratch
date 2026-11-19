@@ -189,8 +189,10 @@ def main() -> None:
             title = (f"610 题 · 小模型榜 {n_rows} 行（判据 v5.6）"
                      f"—— 去掉商业 API，可下载权重 + 我们的臂全展示{sub}")
     else:
+        _ours = sum(1 for r in rows if r.get("ours"))
+        _ext = n_rows - _ours
         title = (f"610 题 · 总榜 {n_rows} 行（判据 v5.6）"
-                 "—— 9 家大模型 API 锚点 + 11 个可下载权重 + 我们最强 5 个臂")
+                 f"—— 大模型 API 锚点 + {_ext} 个可下载权重 + 我们最好的 {_ours} 个臂")
     fig.suptitle(title, fontsize=15, y=0.985)
     if args.view == "small":
         note = ("† 该行由旧判据评分（v5 / v5.2 / v5-exec），与 v5.6 不完全可比（同一批答案可差 15–30 分）；"
