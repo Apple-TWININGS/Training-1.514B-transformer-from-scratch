@@ -1298,6 +1298,22 @@
       "api": false
     },
     {
+      "model": "1.5B SFT v6d（66.8% 基座 + 254k 干净集）",
+      "params": "1.51B",
+      "total": 198,
+      "n": 610,
+      "rate": 32.5,
+      "v3": 102,
+      "tool": 38,
+      "kn": 58,
+      "judge": "v5.6",
+      "ours": true,
+      "anchor": false,
+      "partial": false,
+      "api": false,
+      "note": "66.8% 基座 · 254,810 行（长答 1×、知识桶 45k、lr 1e-6）· 31,000 步 · v3 102 / 工具 38 / supp 58 / trick 4 · 分维度未测"
+    },
+    {
       "model": "1.5B SFT v2 (50% 基座 + 213k)",
       "params": "1.51B",
       "total": 191,

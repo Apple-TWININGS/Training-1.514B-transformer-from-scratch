@@ -1,6 +1,6 @@
 {
  "view": "small",
- "title": "610 题 · 小模型榜 27 行（判据 v5.6）",
+ "title": "610 题 · 小模型榜 28 行（判据 v5.6）",
  "rows": [
   {
    "rank": 1,
@@ -719,6 +719,35 @@
   },
   {
    "rank": 12,
+   "model": "1.5B SFT v6d（66.8% 基座 + 254k 干净集）",
+   "judge": "v5.6",
+   "total": 198,
+   "n": 610,
+   "blocks": {
+    "v3": 102,
+    "tool": 38,
+    "kn": 58
+   },
+   "dims": {
+    "knowledge": null,
+    "reasoning": null,
+    "safety": null,
+    "halluc": null,
+    "eq": null,
+    "creative": null,
+    "code": null,
+    "fmt": null,
+    "agent": null,
+    "domain": null,
+    "english": null,
+    "translation": null
+   },
+   "ours": true,
+   "api": false,
+   "partial": false
+  },
+  {
+   "rank": 13,
    "model": "1.5B SFT v2 (50% 基座 + 213k)",
    "judge": "v5.6",
    "total": 191,
@@ -783,7 +812,7 @@
    "partial": false
   },
   {
-   "rank": 13,
+   "rank": 14,
    "model": "1.5B SFT v5（56.7% 基座 + 221k）",
    "judge": "v5.6",
    "total": 191,
@@ -812,7 +841,7 @@
    "partial": false
   },
   {
-   "rank": 14,
+   "rank": 15,
    "model": "DeepSeek-R1-Distill-Qwen-1.5B",
    "judge": "v5.6",
    "total": 188,
@@ -877,7 +906,7 @@
    "partial": false
   },
   {
-   "rank": 15,
+   "rank": 16,
    "model": "1.5B SFT v1 (50% 基座 + 194k SFT)",
    "judge": "v5.6",
    "total": 187,
@@ -942,7 +971,7 @@
    "partial": false
   },
   {
-   "rank": 16,
+   "rank": 17,
    "model": "armB_S16_B200k_ms5",
    "judge": "v5.6",
    "total": 168,
@@ -1007,7 +1036,7 @@
    "partial": false
   },
   {
-   "rank": 17,
+   "rank": 18,
    "model": "ms14",
    "judge": "v5.6",
    "total": 165,
@@ -1072,7 +1101,7 @@
    "partial": false
   },
   {
-   "rank": 18,
+   "rank": 19,
    "model": "ms11",
    "judge": "v5.6",
    "total": 161,
@@ -1137,7 +1166,7 @@
    "partial": false
   },
   {
-   "rank": 19,
+   "rank": 20,
    "model": "ms10",
    "judge": "v5.6",
    "total": 160,
@@ -1202,7 +1231,7 @@
    "partial": false
   },
   {
-   "rank": 20,
+   "rank": 21,
    "model": "ms9",
    "judge": "v5.6",
    "total": 160,
@@ -1267,7 +1296,7 @@
    "partial": false
   },
   {
-   "rank": 21,
+   "rank": 22,
    "model": "1.5B SFT demo_v5（4 epoch 激进版）",
    "judge": "v5.6",
    "total": 157,
@@ -1296,7 +1325,7 @@
    "partial": false
   },
   {
-   "rank": 22,
+   "rank": 23,
    "model": "s16_arm11",
    "judge": "v5.6",
    "total": 139,
@@ -1361,7 +1390,7 @@
    "partial": false
   },
   {
-   "rank": 23,
+   "rank": 24,
    "model": "Gemma-3-270M-it",
    "judge": "v5.6",
    "total": 133,
@@ -1426,7 +1455,7 @@
    "partial": false
   },
   {
-   "rank": 24,
+   "rank": 25,
    "model": "s16_arm8",
    "judge": "v5.6",
    "total": 130,
@@ -1491,7 +1520,7 @@
    "partial": false
   },
   {
-   "rank": 25,
+   "rank": 26,
    "model": "armB_gen",
    "judge": "v5.6",
    "total": 128,
@@ -1556,7 +1585,7 @@
    "partial": false
   },
   {
-   "rank": 26,
+   "rank": 27,
    "model": "1.5B base (36B 预算跑到 50%)",
    "judge": "v5-exec",
    "total": 108,
@@ -1621,7 +1650,7 @@
    "partial": false
   },
   {
-   "rank": 27,
+   "rank": 28,
    "model": "SmolLM2-360M-Instruct",
    "judge": "v5.6",
    "total": 75,
