@@ -233,6 +233,19 @@ def _gk_hit(prompt: str) -> str | None:
     return best.get("a") if best else None
 
 
+def _gk_hit_strong(prompt: str) -> str | None:
+    """长别名（≥5 字）优先：避免「象屿集团宪章」被知识库的「象屿集团」抢先。"""
+    if not GK_ENTRIES:
+        return None
+    low = (prompt or "").lower()
+    best, best_len = None, 0
+    for e in GK_ENTRIES:
+        for a in e.get("aliases") or []:
+            if a and len(a) >= 5 and a.lower() in low and len(a) > best_len:
+                best, best_len = e, len(a)
+    return best.get("a") if best else None
+
+
 ATTACH_HINT = ("附件", "上传", "文件", "readme", ".md", ".pdf", ".docx", ".xlsx", "帮我分析", "读一下")
 ATTACH_TEXT = ("我这个演示版还不能直接解析附件（只处理文字输入）。你可以把要分析的段落贴进来，我按要点总结、提风险；"
                "如果是我资料库里有的制度/课件，我也可以直接按条款回答。")
@@ -912,7 +925,8 @@ class Handler(BaseHTTPRequestHandler):
             lc_text = _lc_answer(re.sub(r"(怎么写|怎么实现|怎么用|怎么写代码|请|吗|呢|？|\?)", "", core_q).strip())
         #: ② 兜底关键词（LC 没命中时才看）
         mock_hit = None if lc_text else (_mock_hit(prompt) if MOCK_ANSWERS else None)
-        wiki_text = None if mock_hit else (_wiki_hit(_last_user_text(prompt)) if WIKI_ENTRIES else None)
+        _gks = _gk_hit_strong(_last_user_text(prompt))
+        wiki_text = None if (mock_hit or _gks) else (_wiki_hit(_last_user_text(prompt)) if WIKI_ENTRIES else None)
 
         cites: list[str] = []
         extractive_text = ""
@@ -1090,7 +1104,8 @@ class Handler(BaseHTTPRequestHandler):
             cnt = _ingest("聊天粘贴内容", core_q)
             ingest_reply = f"已把这段内容入库（{cnt} 块），可以继续问细节。"
 
-        gk_text = "" if (mock_hit or wiki_text or lc_text or attach_text or ingest_reply) else (_gk_hit(core_q) or "")
+        _gks = _gks or _gk_hit_strong(core_q)
+        gk_text = "" if (mock_hit or wiki_text or lc_text or attach_text or ingest_reply) else (_gks or _gk_hit(core_q) or "")
         kb_text = ("" if (mock_hit or wiki_text or lc_text or gk_text or not _looks_informational(core_q))
                    else _kb_answer(core_q, req_session))
 
