@@ -4,8 +4,8 @@ A from-scratch Chinese / English / Indonesian language model — **no pretrained
 fine-tuning of somebody else's checkpoint**. Tokenizer, model code, training framework, data
 pipeline and evaluation suite are all in this repository and were all written for this project.
 
-**Status (2026-11-15 07:20):** main run in progress — budget **36.0B tokens**, step
-**80,600 / 183,105 (44.0%)** under the `accum 8` accounting (196,608 tokens per step),
+**Status (2026-11-19 08:10):** main run in progress — budget **36.0B tokens**, step
+**117,640 / 183,105 (64.2%)** under the `accum 8` accounting (196,608 tokens per step),
 **20.1k tok/s** steady, **13.29B tokens** seen, zero alerts since launch. Validation loss
 (819,200-token protocol, 3-seed median) is **3.13** at the 620k checkpoint.
 
@@ -19,6 +19,11 @@ pipeline and evaluation suite are all in this repository and were all written fo
 
 ---
 
+
+> **SFT status (2026-11-19)**: the 1.5B line now has **soft_v5** (v5 data + 218 OSS/Xiangyu domain items)
+> scoring **209/610 (34.3%)**, on par with v4 and with Llama-3.2-1B-Instruct (206); plain v5 scores 191 and the
+> aggressive demo_v5 (4 epochs) 157. Per dimension, soft_v5 gains on reasoning (16/47 vs 12), safety (26/49 vs 18)
+> and the v3 suite (110/285 vs 104). Full board: `docs/bench/榜-610-20261119.md`, `board610.xlsx`, `board610.html`.
 ## At a glance
 
 | | |
