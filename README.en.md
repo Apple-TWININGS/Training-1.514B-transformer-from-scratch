@@ -4,8 +4,8 @@ A from-scratch Chinese / English / Indonesian language model — **no pretrained
 fine-tuning of somebody else's checkpoint**. Tokenizer, model code, training framework, data
 pipeline and evaluation suite are all in this repository and were all written for this project.
 
-**Status (2026-11-19 08:10):** main run in progress — budget **36.0B tokens**, step
-**117,640 / 183,105 (64.2%)** under the `accum 8` accounting (196,608 tokens per step),
+**Status (2026-11-20 07:30):** main run in progress — budget **36.0B tokens**, step
+**127,040 / 183,105 (69.4%)** under the `accum 8` accounting (196,608 tokens per step),
 **20.1k tok/s** steady, **13.29B tokens** seen, zero alerts since launch. Validation loss
 (819,200-token protocol, 3-seed median) is **3.13** at the 620k checkpoint.
 
@@ -28,6 +28,12 @@ pipeline and evaluation suite are all in this repository and were all written fo
 ![610 leaderboard (small models, no commercial APIs)](docs/bench/board610_small_ours2.png)
 
 > Trimmed view: **no commercial APIs, downloadable weights only**; just our two best arms (v4 / soft_v5), with Qwen3-1.7B and DeepSeek-R1-Distill-Qwen-7B excluded as not parameter-comparable. Full boards: `docs/bench/board610.png`, `board610.html`, `board610.xlsx`.
+
+
+> **SFT status (2026-11-20)**: **soft_v5** (v5 + domain augmentation, ~220 items) remains the best at
+> **209/610 (34.3%)**. The new-base line **v6d** (66.8% base + 254k clean set) reaches **198/610 (32.5%)**,
+> already 194 at the halfway checkpoint. Earlier V6 (171) / V6b (176) failures were traced to the data mix
+> (2x long-answer upsampling) and lr 2e-6 — see `docs/sft/results-20261120/README.md`.
 
 ## At a glance
 

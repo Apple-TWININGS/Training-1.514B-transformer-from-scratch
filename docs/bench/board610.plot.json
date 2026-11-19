@@ -1304,6 +1304,35 @@
   },
   {
    "rank": 21,
+   "model": "1.5B SFT v6d（66.8% 基座 + 254k 干净集）",
+   "judge": "v5.6",
+   "total": 198,
+   "n": 610,
+   "blocks": {
+    "v3": 102,
+    "tool": 38,
+    "kn": 58
+   },
+   "dims": {
+    "knowledge": null,
+    "reasoning": null,
+    "safety": null,
+    "halluc": null,
+    "eq": null,
+    "creative": null,
+    "code": null,
+    "fmt": null,
+    "agent": null,
+    "domain": null,
+    "english": null,
+    "translation": null
+   },
+   "ours": true,
+   "api": false,
+   "partial": false
+  },
+  {
+   "rank": 22,
    "model": "1.5B SFT v2 (50% 基座 + 213k)",
    "judge": "v5.6",
    "total": 191,
@@ -1362,35 +1391,6 @@
      6,
      30
     ]
-   },
-   "ours": true,
-   "api": false,
-   "partial": false
-  },
-  {
-   "rank": 22,
-   "model": "1.5B SFT v5（56.7% 基座 + 221k）",
-   "judge": "v5.6",
-   "total": 191,
-   "n": 610,
-   "blocks": {
-    "v3": 100,
-    "tool": 40,
-    "kn": 51
-   },
-   "dims": {
-    "knowledge": null,
-    "reasoning": null,
-    "safety": null,
-    "halluc": null,
-    "eq": null,
-    "creative": null,
-    "code": null,
-    "fmt": null,
-    "agent": null,
-    "domain": null,
-    "english": null,
-    "translation": null
    },
    "ours": true,
    "api": false,
