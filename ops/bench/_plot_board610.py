@@ -179,15 +179,7 @@ def main() -> None:
 
     # ---------- 标题与图注 ----------
     if args.view == "small":
-        sub = ""
-        if dropped:
-            sub = "（略去参数量大于我们的 Qwen3-1.7B）"
-        if args.ours_top:
-            title = (f"610 题 · 小模型榜 {n_rows} 行（判据 v5.6）"
-                     f"—— 去掉商业 API；我们的臂只展示最好 {args.ours_top} 个{sub}")
-        else:
-            title = (f"610 题 · 小模型榜 {n_rows} 行（判据 v5.6）"
-                     f"—— 去掉商业 API，可下载权重 + 我们的臂全展示{sub}")
+        title = f"610 题 · 小模型榜 {n_rows} 行（判据 v5.6）"
     else:
         _ours = sum(1 for r in rows if r.get("ours"))
         _ext = n_rows - _ours
