@@ -25,9 +25,9 @@ pipeline and evaluation suite are all in this repository and were all written fo
 > aggressive demo_v5 (4 epochs) 157. Per dimension, soft_v5 gains on reasoning (16/47 vs 12), safety (26/49 vs 18)
 > and the v3 suite (110/285 vs 104). Full board: `docs/bench/榜-610-20261119.md`, `board610.xlsx`, `board610.html`.
 
-![610 leaderboard (trimmed)](docs/bench/board610_ours2.png)
+![610 leaderboard (small models, no commercial APIs)](docs/bench/board610_small_ours2.png)
 
-> Trimmed view: only our two best arms (v4 / soft_v5); Qwen3-1.7B and DeepSeek-R1-Distill-Qwen-7B are excluded as not parameter-comparable. Full boards: `docs/bench/board610.png`, `board610.html`, `board610.xlsx`.
+> Trimmed view: **no commercial APIs, downloadable weights only**; just our two best arms (v4 / soft_v5), with Qwen3-1.7B and DeepSeek-R1-Distill-Qwen-7B excluded as not parameter-comparable. Full boards: `docs/bench/board610.png`, `board610.html`, `board610.xlsx`.
 
 ## At a glance
 

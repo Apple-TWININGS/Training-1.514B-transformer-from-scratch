@@ -35,9 +35,9 @@
 ---
 
 
-![610 精简榜](docs/bench/board610_ours2.png)
+![610 精简榜（小模型，无商业 API）](docs/bench/board610_small_ours2.png)
 
-> 精简版：我们只保留最好的 2 个臂（v4 / soft_v5），去掉参数量不可比的 Qwen3-1.7B 与 DeepSeek-R1-Distill-Qwen-7B。
+> 精简版：**去掉商业 API，只留可下载权重**；我们只保留最好的 2 个臂（v4 / soft_v5），并略去参数量不可比的 Qwen3-1.7B 与 DeepSeek-R1-Distill-Qwen-7B。
 > 完整榜单见 `docs/bench/board610.png`、`board610.html`、`board610.xlsx`。
 
 ## 一眼看全

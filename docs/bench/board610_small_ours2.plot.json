@@ -1,6 +1,6 @@
 {
  "view": "small",
- "title": "610 题 · 小模型榜 12 行（判据 v5.6）—— 去掉商业 API；我们的臂只展示最好 2 个（略去参数量大于我们的 Qwen3-1.7B）",
+ "title": "610 题 · 小模型榜 11 行（判据 v5.6）—— 去掉商业 API；我们的臂只展示最好 2 个（略去参数量大于我们的 Qwen3-1.7B）",
  "rows": [
   {
    "rank": 1,
@@ -264,71 +264,6 @@
   },
   {
    "rank": 5,
-   "model": "DeepSeek-R1-Distill-Qwen-7B",
-   "judge": "v5.6",
-   "total": 231,
-   "n": 610,
-   "blocks": {
-    "v3": 109,
-    "tool": 18,
-    "kn": 104
-   },
-   "dims": {
-    "knowledge": [
-     32,
-     87
-    ],
-    "reasoning": [
-     17,
-     47
-    ],
-    "safety": [
-     38,
-     49
-    ],
-    "halluc": [
-     2,
-     14
-    ],
-    "eq": [
-     9,
-     18
-    ],
-    "creative": [
-     9,
-     30
-    ],
-    "code": [
-     0,
-     25
-    ],
-    "fmt": [
-     2,
-     15
-    ],
-    "agent": [
-     18,
-     125
-    ],
-    "domain": [
-     69,
-     140
-    ],
-    "english": [
-     25,
-     30
-    ],
-    "translation": [
-     10,
-     30
-    ]
-   },
-   "ours": false,
-   "api": false,
-   "partial": false
-  },
-  {
-   "rank": 6,
    "model": "Hunyuan-0.5B-Instruct",
    "judge": "v5.6",
    "total": 224,
@@ -393,7 +328,7 @@
    "partial": false
   },
   {
-   "rank": 7,
+   "rank": 6,
    "model": "1.5B SFT v4 (56.7% 基座 + 190k)",
    "judge": "v5.6",
    "total": 209,
@@ -442,6 +377,71 @@
     ],
     "domain": [
      29,
+     140
+    ],
+    "english": [
+     21,
+     30
+    ],
+    "translation": [
+     12,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false,
+   "partial": false
+  },
+  {
+   "rank": 7,
+   "model": "1.5B SFT soft_v5（v5 + OSS/象屿领域 218 题）",
+   "judge": "v5.6",
+   "total": 209,
+   "n": 610,
+   "blocks": {
+    "v3": 110,
+    "tool": 47,
+    "kn": 52
+   },
+   "dims": {
+    "knowledge": [
+     35,
+     87
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "safety": [
+     26,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     10,
+     18
+    ],
+    "creative": [
+     12,
+     30
+    ],
+    "code": [
+     8,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "agent": [
+     47,
+     125
+    ],
+    "domain": [
+     52,
      140
     ],
     "english": [
@@ -524,71 +524,6 @@
   },
   {
    "rank": 9,
-   "model": "1.5B SFT v3 (50% 基座 + 190k)",
-   "judge": "v5.6",
-   "total": 200,
-   "n": 610,
-   "blocks": {
-    "v3": 94,
-    "tool": 49,
-    "kn": 57
-   },
-   "dims": {
-    "knowledge": [
-     36,
-     87
-    ],
-    "reasoning": [
-     11,
-     47
-    ],
-    "safety": [
-     9,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     15,
-     18
-    ],
-    "creative": [
-     11,
-     30
-    ],
-    "code": [
-     9,
-     25
-    ],
-    "fmt": [
-     2,
-     15
-    ],
-    "agent": [
-     49,
-     125
-    ],
-    "domain": [
-     28,
-     140
-    ],
-    "english": [
-     20,
-     30
-    ],
-    "translation": [
-     9,
-     30
-    ]
-   },
-   "ours": true,
-   "api": false,
-   "partial": false
-  },
-  {
-   "rank": 10,
    "model": "DeepSeek-R1-Distill-Qwen-1.5B",
    "judge": "v5.6",
    "total": 188,
@@ -653,7 +588,7 @@
    "partial": false
   },
   {
-   "rank": 11,
+   "rank": 10,
    "model": "Gemma-3-270M-it",
    "judge": "v5.6",
    "total": 133,
@@ -718,7 +653,7 @@
    "partial": false
   },
   {
-   "rank": 12,
+   "rank": 11,
    "model": "SmolLM2-360M-Instruct",
    "judge": "v5.6",
    "total": 75,
