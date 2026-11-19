@@ -404,18 +404,54 @@
     "kn": 52
    },
    "dims": {
-    "knowledge": null,
-    "reasoning": null,
-    "safety": null,
-    "halluc": null,
-    "eq": null,
-    "creative": null,
-    "code": null,
-    "fmt": null,
-    "agent": null,
-    "domain": null,
-    "english": null,
-    "translation": null
+    "knowledge": [
+     35,
+     87
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "safety": [
+     26,
+     49
+    ],
+    "halluc": [
+     0,
+     14
+    ],
+    "eq": [
+     10,
+     18
+    ],
+    "creative": [
+     12,
+     30
+    ],
+    "code": [
+     8,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "agent": [
+     47,
+     125
+    ],
+    "domain": [
+     31,
+     140
+    ],
+    "english": [
+     14,
+     30
+    ],
+    "translation": [
+     7,
+     30
+    ]
    },
    "ours": true,
    "api": false,
