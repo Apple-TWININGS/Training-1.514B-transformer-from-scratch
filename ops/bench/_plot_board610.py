@@ -147,13 +147,22 @@ def main() -> None:
     ax1.legend(fontsize=8.5, loc="lower right")
 
     # ---------- 右：12 项能力热力图 ----------
-    mat = np.zeros((n_rows, len(DIMS)))
+    #: 没有分维度数据的行用 NaN（画面留灰），不能填 0——否则看起来像“全 0”
+    mat = np.full((n_rows, len(DIMS)), np.nan)
+    n_missing = 0
     for i, r in enumerate(rows):
         dims = r.get("dims") or {}
+        if not dims:
+            n_missing += 1
+            continue
         for j, (key, _hd, den) in enumerate(DIMS):
-            hit = (dims.get(key) or [0, den])[0]
-            mat[i, j] = 100.0 * hit / den
-    im = ax2.imshow(mat, cmap="YlGnBu", aspect="auto", vmin=0, vmax=90)
+            v = dims.get(key)
+            if v:
+                mat[i, j] = 100.0 * v[0] / den
+    from matplotlib.colors import ListedColormap
+    cmap_obj = plt.get_cmap("YlGnBu").copy()
+    cmap_obj.set_bad("#e8e8e8")
+    im = ax2.imshow(np.ma.masked_invalid(mat), cmap=cmap_obj, aspect="auto", vmin=0, vmax=90)
     ax2.set_ylim(n_rows - 0.5, -0.5)   #: 与左图同一范围 → 行严格对齐
     ax2.set_xticks(range(len(DIMS)))
     ax2.set_xticklabels([hd for _k, hd, _d in DIMS], fontsize=8.5)
@@ -170,8 +179,11 @@ def main() -> None:
     for i in range(n_rows):
         for j in range(len(DIMS)):
             v = mat[i, j]
-            ax2.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=7.6,
-                     color="white" if v > 52 else "#333")
+            if np.isnan(v):
+                ax2.text(j, i, "—", ha="center", va="center", fontsize=7.6, color="#999")
+            else:
+                ax2.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=7.6,
+                         color="white" if v > 52 else "#333")
     for x in SEPS:
         ax2.axvline(x, color="#c0392b", ls="--", lw=1.0, alpha=0.65)
     cb = fig.colorbar(im, ax=ax2, fraction=0.017, pad=0.012)
