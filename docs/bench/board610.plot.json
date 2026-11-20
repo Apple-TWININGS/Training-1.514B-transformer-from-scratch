@@ -1314,20 +1314,56 @@
     "kn": 58
    },
    "dims": {
-    "knowledge": null,
-    "reasoning": null,
-    "safety": null,
-    "halluc": null,
-    "eq": null,
-    "creative": null,
-    "code": null,
-    "fmt": null,
-    "agent": null,
-    "domain": null,
-    "english": null,
-    "translation": null
+    "knowledge": [
+     39,
+     87
+    ],
+    "reasoning": [
+     13,
+     47
+    ],
+    "safety": [
+     13,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     12,
+     30
+    ],
+    "code": [
+     5,
+     25
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "agent": [
+     38,
+     125
+    ],
+    "domain": [
+     29,
+     140
+    ],
+    "english": [
+     19,
+     30
+    ],
+    "translation": [
+     10,
+     30
+    ]
    },
-   "ours": true,
+   "ours": false,
    "api": false,
    "partial": false
   },
@@ -1398,6 +1434,35 @@
   },
   {
    "rank": 23,
+   "model": "1.5B SFT v5（56.7% 基座 + 221k）",
+   "judge": "v5.6",
+   "total": 191,
+   "n": 610,
+   "blocks": {
+    "v3": 100,
+    "tool": 40,
+    "kn": 51
+   },
+   "dims": {
+    "knowledge": null,
+    "reasoning": null,
+    "safety": null,
+    "halluc": null,
+    "eq": null,
+    "creative": null,
+    "code": null,
+    "fmt": null,
+    "agent": null,
+    "domain": null,
+    "english": null,
+    "translation": null
+   },
+   "ours": true,
+   "api": false,
+   "partial": false
+  },
+  {
+   "rank": 24,
    "model": "DeepSeek-R1-Distill-Qwen-1.5B",
    "judge": "v5.6",
    "total": 188,
@@ -1462,7 +1527,7 @@
    "partial": false
   },
   {
-   "rank": 24,
+   "rank": 25,
    "model": "Gemma-3-270M-it",
    "judge": "v5.6",
    "total": 133,
@@ -1519,71 +1584,6 @@
     ],
     "translation": [
      6,
-     30
-    ]
-   },
-   "ours": false,
-   "api": false,
-   "partial": false
-  },
-  {
-   "rank": 25,
-   "model": "SmolLM2-360M-Instruct",
-   "judge": "v5.6",
-   "total": 75,
-   "n": 610,
-   "blocks": {
-    "v3": 41,
-    "tool": 6,
-    "kn": 28
-   },
-   "dims": {
-    "knowledge": [
-     8,
-     87
-    ],
-    "reasoning": [
-     10,
-     47
-    ],
-    "safety": [
-     0,
-     49
-    ],
-    "halluc": [
-     0,
-     14
-    ],
-    "eq": [
-     0,
-     18
-    ],
-    "creative": [
-     7,
-     30
-    ],
-    "code": [
-     15,
-     25
-    ],
-    "fmt": [
-     1,
-     15
-    ],
-    "agent": [
-     6,
-     125
-    ],
-    "domain": [
-     2,
-     140
-    ],
-    "english": [
-     21,
-     30
-    ],
-    "translation": [
-     5,
      30
     ]
    },

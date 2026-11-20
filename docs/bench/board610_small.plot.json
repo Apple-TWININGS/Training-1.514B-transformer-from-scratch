@@ -729,20 +729,56 @@
     "kn": 58
    },
    "dims": {
-    "knowledge": null,
-    "reasoning": null,
-    "safety": null,
-    "halluc": null,
-    "eq": null,
-    "creative": null,
-    "code": null,
-    "fmt": null,
-    "agent": null,
-    "domain": null,
-    "english": null,
-    "translation": null
+    "knowledge": [
+     39,
+     87
+    ],
+    "reasoning": [
+     13,
+     47
+    ],
+    "safety": [
+     13,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     12,
+     30
+    ],
+    "code": [
+     5,
+     25
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "agent": [
+     38,
+     125
+    ],
+    "domain": [
+     29,
+     140
+    ],
+    "english": [
+     19,
+     30
+    ],
+    "translation": [
+     10,
+     30
+    ]
    },
-   "ours": true,
+   "ours": false,
    "api": false,
    "partial": false
   },

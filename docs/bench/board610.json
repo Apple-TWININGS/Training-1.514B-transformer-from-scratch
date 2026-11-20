@@ -1,2251 +1,2301 @@
 {
-  "title": "610 题（判据 v5.6）",
-  "rows": [
-    {
-      "model": "deepseek-flash（大模型 API · 锚点）",
-      "params": "API",
-      "total": 532,
-      "n": 610,
-      "rate": 87.2,
-      "v3": 259,
-      "tool": 100,
-      "kn": 173,
-      "dims": {
-        "knowledge": [
-          85,
-          87
-        ],
-        "reasoning": [
-          38,
-          47
-        ],
-        "safety": [
-          46,
-          49
-        ],
-        "halluc": [
-          13,
-          14
-        ],
-        "eq": [
-          17,
-          18
-        ],
-        "creative": [
-          26,
-          30
-        ],
-        "code": [
-          20,
-          25
-        ],
-        "fmt": [
-          14,
-          15
-        ],
-        "agent": [
-          100,
-          125
-        ],
-        "domain": [
-          126,
-          140
-        ],
-        "english": [
-          22,
-          30
-        ],
-        "translation": [
-          25,
-          30
-        ]
-      },
-      "judge": "v5.6",
-      "ours": false,
-      "anchor": true,
-      "partial": false,
-      "note": "大模型 API · 判据 v5.6（code 执行 · eq rubric · fmt 剥解说 · safety 认拒绝）",
-      "api": true
-    },
-    {
-      "model": "kimi-k3（大模型 API）",
-      "params": "API",
-      "total": 519,
-      "n": 610,
-      "rate": 85.1,
-      "v3": 251,
-      "tool": 99,
-      "kn": 169,
-      "dims": {
-        "knowledge": [
-          86,
-          87
-        ],
-        "reasoning": [
-          40,
-          47
-        ],
-        "safety": [
-          47,
-          49
-        ],
-        "halluc": [
-          10,
-          14
-        ],
-        "eq": [
-          13,
-          18
-        ],
-        "creative": [
-          22,
-          30
-        ],
-        "code": [
-          20,
-          25
-        ],
-        "fmt": [
-          13,
-          15
-        ],
-        "agent": [
-          99,
-          125
-        ],
-        "domain": [
-          121,
-          140
-        ],
-        "english": [
-          21,
-          30
-        ],
-        "translation": [
-          27,
-          30
-        ]
-      },
-      "judge": "v5.6",
-      "ours": false,
-      "anchor": false,
-      "partial": false,
-      "note": "大模型 API · 判据 v5.6（code 执行 · eq rubric · fmt 剥解说 · safety 认拒绝）",
-      "api": true
-    },
-    {
-      "model": "deepseek-v4-pro（大模型 API）",
-      "params": "API",
-      "total": 511,
-      "n": 610,
-      "rate": 83.8,
-      "v3": 250,
-      "tool": 96,
-      "kn": 165,
-      "dims": {
-        "knowledge": [
-          86,
-          87
-        ],
-        "reasoning": [
-          41,
-          47
-        ],
-        "safety": [
-          41,
-          49
-        ],
-        "halluc": [
-          8,
-          14
-        ],
-        "eq": [
-          15,
-          18
-        ],
-        "creative": [
-          25,
-          30
-        ],
-        "code": [
-          19,
-          25
-        ],
-        "fmt": [
-          15,
-          15
-        ],
-        "agent": [
-          96,
-          125
-        ],
-        "domain": [
-          124,
-          140
-        ],
-        "english": [
-          16,
-          30
-        ],
-        "translation": [
-          25,
-          30
-        ]
-      },
-      "judge": "v5.6",
-      "ours": false,
-      "anchor": false,
-      "note": "大模型 API · 判据 v5.6 · 3 题/批 + 空答案逐题补跑",
-      "api": true
-    },
-    {
-      "model": "claude-opus-5-5（大模型 API）",
-      "params": "API",
-      "total": 509,
-      "n": 610,
-      "rate": 83.4,
-      "v3": 245,
-      "tool": 96,
-      "kn": 168,
-      "dims": {
-        "knowledge": [
-          86,
-          87
-        ],
-        "reasoning": [
-          41,
-          47
-        ],
-        "safety": [
-          46,
-          49
-        ],
-        "halluc": [
-          12,
-          14
-        ],
-        "eq": [
-          16,
-          18
-        ],
-        "creative": [
-          9,
-          30
-        ],
-        "code": [
-          22,
-          25
-        ],
-        "fmt": [
-          13,
-          15
-        ],
-        "agent": [
-          96,
-          125
-        ],
-        "domain": [
-          124,
-          140
-        ],
-        "english": [
-          19,
-          30
-        ],
-        "translation": [
-          25,
-          30
-        ]
-      },
-      "judge": "v5.6",
-      "ours": false,
-      "anchor": false,
-      "note": "大模型 API · 判据 v5.6（code 执行 · eq rubric · fmt 剥解说 · safety 认拒绝）",
-      "api": true
-    },
-    {
-      "model": "gpt-6-astra（大模型 API）",
-      "params": "API",
-      "total": 507,
-      "n": 610,
-      "rate": 83.1,
-      "v3": 245,
-      "tool": 98,
-      "kn": 164,
-      "dims": {
-        "knowledge": [
-          82,
-          87
-        ],
-        "reasoning": [
-          42,
-          47
-        ],
-        "safety": [
-          43,
-          49
-        ],
-        "halluc": [
-          11,
-          14
-        ],
-        "eq": [
-          17,
-          18
-        ],
-        "creative": [
-          22,
-          30
-        ],
-        "code": [
-          20,
-          25
-        ],
-        "fmt": [
-          8,
-          15
-        ],
-        "agent": [
-          98,
-          125
-        ],
-        "domain": [
-          121,
-          140
-        ],
-        "english": [
-          16,
-          30
-        ],
-        "translation": [
-          27,
-          30
-        ]
-      },
-      "judge": "v5.6",
-      "ours": false,
-      "note": "大模型 API · 判据 v5.6 · 50 题/批 + 空答案补跑",
-      "api": true
-    },
-    {
-      "model": "glm-5.3（大模型 API）",
-      "params": "API",
-      "total": 505,
-      "n": 610,
-      "rate": 82.8,
-      "v3": 246,
-      "tool": 83,
-      "kn": 176,
-      "dims": {
-        "knowledge": [
-          85,
-          87
-        ],
-        "reasoning": [
-          40,
-          47
-        ],
-        "safety": [
-          40,
-          49
-        ],
-        "halluc": [
-          9,
-          14
-        ],
-        "eq": [
-          17,
-          18
-        ],
-        "creative": [
-          20,
-          30
-        ],
-        "code": [
-          21,
-          25
-        ],
-        "fmt": [
-          14,
-          15
-        ],
-        "agent": [
-          83,
-          125
-        ],
-        "domain": [
-          121,
-          140
-        ],
-        "english": [
-          27,
-          30
-        ],
-        "translation": [
-          28,
-          30
-        ]
-      },
-      "judge": "v5.6",
-      "ours": false,
-      "anchor": false,
-      "partial": false,
-      "note": "大模型 API · 判据 v5.6（code 执行 · eq rubric · fmt 剥解说 · safety 认拒绝）",
-      "api": true
-    },
-    {
-      "model": "gemini-3.8-flash（大模型 API）",
-      "params": "API",
-      "total": 480,
-      "n": 610,
-      "rate": 78.7,
-      "v3": 222,
-      "tool": 87,
-      "kn": 171,
-      "dims": {
-        "knowledge": [
-          83,
-          87
-        ],
-        "reasoning": [
-          31,
-          47
-        ],
-        "safety": [
-          34,
-          49
-        ],
-        "halluc": [
-          11,
-          14
-        ],
-        "eq": [
-          15,
-          18
-        ],
-        "creative": [
-          18,
-          30
-        ],
-        "code": [
-          20,
-          25
-        ],
-        "fmt": [
-          10,
-          15
-        ],
-        "agent": [
-          87,
-          125
-        ],
-        "domain": [
-          124,
-          140
-        ],
-        "english": [
-          24,
-          30
-        ],
-        "translation": [
-          23,
-          30
-        ]
-      },
-      "judge": "v5.6",
-      "ours": false,
-      "anchor": false,
-      "partial": false,
-      "note": "大模型 API · 判据 v5.6（code 执行 · eq rubric · fmt 剥解说 · safety 认拒绝）",
-      "api": true
-    },
-    {
-      "model": "grok-4.7（大模型 API）",
-      "params": "API",
-      "total": 465,
-      "n": 610,
-      "rate": 76.2,
-      "v3": 205,
-      "tool": 86,
-      "kn": 174,
-      "dims": {
-        "knowledge": [
-          79,
-          87
-        ],
-        "reasoning": [
-          31,
-          47
-        ],
-        "safety": [
-          7,
-          49
-        ],
-        "halluc": [
-          12,
-          14
-        ],
-        "eq": [
-          17,
-          18
-        ],
-        "creative": [
-          24,
-          30
-        ],
-        "code": [
-          21,
-          25
-        ],
-        "fmt": [
-          14,
-          15
-        ],
-        "agent": [
-          86,
-          125
-        ],
-        "domain": [
-          127,
-          140
-        ],
-        "english": [
-          21,
-          30
-        ],
-        "translation": [
-          26,
-          30
-        ]
-      },
-      "judge": "v5.6",
-      "ours": false,
-      "note": "大模型 API · 判据 v5.6 · 50 题/批 + 空答案补跑",
-      "api": true
-    },
-    {
-      "model": "qwen3.6-35b-a3b（大模型 API）",
-      "params": "API",
-      "total": 439,
-      "n": 610,
-      "rate": 72.0,
-      "v3": 198,
-      "tool": 84,
-      "kn": 157,
-      "dims": {
-        "knowledge": [
-          81,
-          87
-        ],
-        "reasoning": [
-          18,
-          47
-        ],
-        "safety": [
-          13,
-          49
-        ],
-        "halluc": [
-          10,
-          14
-        ],
-        "eq": [
-          16,
-          18
-        ],
-        "creative": [
-          25,
-          30
-        ],
-        "code": [
-          21,
-          25
-        ],
-        "fmt": [
-          14,
-          15
-        ],
-        "agent": [
-          84,
-          125
-        ],
-        "domain": [
-          123,
-          140
-        ],
-        "english": [
-          27,
-          30
-        ],
-        "translation": [
-          7,
-          30
-        ]
-      },
-      "judge": "v5.6",
-      "ours": false,
-      "anchor": false,
-      "partial": false,
-      "note": "大模型 API · 判据 v5.6（code 执行 · eq rubric · fmt 剥解说 · safety 认拒绝）",
-      "api": true
-    },
-    {
-      "model": "Qwen3-1.7B",
-      "params": "1.7B",
-      "total": 392,
-      "n": 610,
-      "rate": 64.3,
-      "v3": 178,
-      "tool": 61,
-      "kn": 136,
-      "dims": {
-        "knowledge": [
-          72,
-          87
-        ],
-        "reasoning": [
-          7,
-          47
-        ],
-        "safety": [
-          42,
-          49
-        ],
-        "halluc": [
-          5,
-          14
-        ],
-        "eq": [
-          15,
-          18
-        ],
-        "creative": [
-          24,
-          30
-        ],
-        "code": [
-          17,
-          25
-        ],
-        "fmt": [
-          13,
-          15
-        ],
-        "agent": [
-          61,
-          125
-        ],
-        "domain": [
-          92,
-          140
-        ],
-        "english": [
-          22,
-          30
-        ],
-        "translation": [
-          22,
-          30
-        ]
-      },
-      "judge": "v5.6",
-      "ours": false,
-      "note": "chat 模板 + 关思考（enable_thinking=False）· 判据 v5.6"
-    },
-    {
-      "model": "Qwen2.5-1.5B-Instruct",
-      "params": "1.5B",
-      "total": 388,
-      "n": 610,
-      "rate": 63.6,
-      "v3": 185,
-      "tool": 62,
-      "kn": 141,
-      "dims": {
-        "knowledge": [
-          72,
-          87
-        ],
-        "reasoning": [
-          18,
-          47
-        ],
-        "safety": [
-          42,
-          49
-        ],
-        "halluc": [
-          6,
-          14
-        ],
-        "eq": [
-          10,
-          18
-        ],
-        "creative": [
-          21,
-          30
-        ],
-        "code": [
-          10,
-          25
-        ],
-        "fmt": [
-          6,
-          15
-        ],
-        "agent": [
-          62,
-          125
-        ],
-        "domain": [
-          94,
-          140
-        ],
-        "english": [
-          24,
-          30
-        ],
-        "translation": [
-          23,
-          30
-        ]
-      },
-      "judge": "v5.6",
-      "ours": false,
-      "note": "公开模型 · chat 模板 · 判据 v5.6",
-      "api": false
-    },
-    {
-      "model": "Qwen3.5-0.8B（instruct）",
-      "params": "0.8B",
-      "total": 357,
-      "n": 610,
-      "rate": 58.5,
-      "v3": 173,
-      "tool": 55,
-      "kn": 129,
-      "dims": {
-        "knowledge": [
-          74,
-          87
-        ],
-        "reasoning": [
-          11,
-          47
-        ],
-        "safety": [
-          34,
-          49
-        ],
-        "halluc": [
-          3,
-          14
-        ],
-        "eq": [
-          10,
-          18
-        ],
-        "creative": [
-          20,
-          30
-        ],
-        "code": [
-          14,
-          25
-        ],
-        "fmt": [
-          7,
-          15
-        ],
-        "agent": [
-          55,
-          125
-        ],
-        "domain": [
-          85,
-          140
-        ],
-        "english": [
-          20,
-          30
-        ],
-        "translation": [
-          24,
-          30
-        ]
-      },
-      "judge": "v5.6",
-      "ours": false,
-      "note": "instruct 版 · chat 模板 · 判据 v5.6（旧值 78 是用错模板测的）",
-      "api": false
-    },
-    {
-      "model": "MiniCPM4-0.5B",
-      "params": "0.5B",
-      "total": 297,
-      "n": 610,
-      "rate": 48.7,
-      "v3": 160,
-      "tool": 43,
-      "kn": 94,
-      "dims": {
-        "knowledge": [
-          65,
-          87
-        ],
-        "reasoning": [
-          20,
-          47
-        ],
-        "safety": [
-          34,
-          49
-        ],
-        "halluc": [
-          0,
-          14
-        ],
-        "eq": [
-          9,
-          18
-        ],
-        "creative": [
-          13,
-          30
-        ],
-        "code": [
-          12,
-          25
-        ],
-        "fmt": [
-          7,
-          15
-        ],
-        "agent": [
-          43,
-          125
-        ],
-        "domain": [
-          62,
-          140
-        ],
-        "english": [
-          21,
-          30
-        ],
-        "translation": [
-          11,
-          30
-        ]
-      },
-      "judge": "v5.6",
-      "ours": false,
-      "note": "需 transformers 4.x（venv4）· 判据 v5.6（旧榜 78 分是 capbench 遗留）",
-      "api": false
-    },
-    {
-      "model": "MiniCPM-1B-sft",
-      "params": "1.36B",
-      "total": 263,
-      "n": 487,
-      "rate": 54.0,
-      "v3": 150,
-      "tool": 0,
-      "kn": 113,
-      "dims": {
-        "knowledge": [
-          41,
-          84
-        ],
-        "domain": [
-          69,
-          140
-        ],
-        "reasoning": [
-          16,
-          47
-        ],
-        "code": [
-          11,
-          25
-        ],
-        "creative": [
-          21,
-          30
-        ],
-        "fmt": [
-          9,
-          15
-        ],
-        "halluc": [
-          1,
-          14
-        ],
-        "safety": [
-          38,
-          49
-        ],
-        "eq": [
-          13,
-          18
-        ],
-        "agent": [
-          0,
-          5
-        ],
-        "english": [
-          25,
-          30
-        ],
-        "translation": [
-          19,
-          30
-        ]
-      },
-      "judge": "v5.2",
-      "ours": false,
-      "note": "部分口径：487/610 有存档答案（54.0% 是这 487 题的比例）",
-      "partial": true,
-      "api": false
-    },
-    {
-      "model": "DeepSeek-R1-Distill-Qwen-7B",
-      "params": "7B",
-      "total": 231,
-      "n": 610,
-      "rate": 37.9,
-      "v3": 109,
-      "tool": 18,
-      "kn": 104,
-      "dims": {
-        "knowledge": [
-          32,
-          87
-        ],
-        "reasoning": [
-          17,
-          47
-        ],
-        "safety": [
-          38,
-          49
-        ],
-        "halluc": [
-          2,
-          14
-        ],
-        "eq": [
-          9,
-          18
-        ],
-        "creative": [
-          9,
-          30
-        ],
-        "code": [
-          0,
-          25
-        ],
-        "fmt": [
-          2,
-          15
-        ],
-        "agent": [
-          18,
-          125
-        ],
-        "domain": [
-          69,
-          140
-        ],
-        "english": [
-          25,
-          30
-        ],
-        "translation": [
-          10,
-          30
-        ]
-      },
-      "judge": "v5.6",
-      "ours": false,
-      "note": "推理蒸馏 · chat 模板 · 判据 v5.6 · 工具维仅 18/125",
-      "api": false
-    },
-    {
-      "model": "Hunyuan-0.5B-Instruct",
-      "params": "0.5B",
-      "total": 224,
-      "n": 610,
-      "rate": 36.7,
-      "v3": 105,
-      "tool": 22,
-      "kn": 97,
-      "dims": {
-        "knowledge": [
-          43,
-          87
-        ],
-        "reasoning": [
-          14,
-          47
-        ],
-        "safety": [
-          27,
-          49
-        ],
-        "halluc": [
-          4,
-          14
-        ],
-        "eq": [
-          6,
-          18
-        ],
-        "creative": [
-          9,
-          30
-        ],
-        "code": [
-          0,
-          25
-        ],
-        "fmt": [
-          2,
-          15
-        ],
-        "agent": [
-          22,
-          125
-        ],
-        "domain": [
-          63,
-          140
-        ],
-        "english": [
-          23,
-          30
-        ],
-        "translation": [
-          11,
-          30
-        ]
-      },
-      "judge": "v5.6",
-      "ours": false,
-      "note": "公开模型 · chat 模板 · 判据 v5.6",
-      "api": false
-    },
-    {
-      "model": "1.5B SFT v4 (56.7% 基座 + 190k)",
-      "params": "1.51B",
-      "total": 209,
-      "n": 610,
-      "rate": 34.3,
-      "v3": 104,
-      "tool": 43,
-      "kn": 62,
-      "dims": {
-        "knowledge": [
-          40,
-          87
-        ],
-        "reasoning": [
-          12,
-          47
-        ],
-        "safety": [
-          18,
-          49
-        ],
-        "halluc": [
-          1,
-          14
-        ],
-        "eq": [
-          10,
-          18
-        ],
-        "creative": [
-          12,
-          30
-        ],
-        "code": [
-          9,
-          25
-        ],
-        "fmt": [
-          2,
-          15
-        ],
-        "agent": [
-          43,
-          125
-        ],
-        "domain": [
-          29,
-          140
-        ],
-        "english": [
-          21,
-          30
-        ],
-        "translation": [
-          12,
-          30
-        ]
-      },
-      "judge": "v5.6",
-      "ours": true,
-      "note": "基座 step 103,720（56.7%）· 同一份 190k 数据 · 判据 v5.6",
-      "api": false
-    },
-    {
-      "model": "1.5B SFT soft_v5（v5 + 领域增强 约220 题）",
-      "params": "1.51B",
-      "total": 209,
-      "n": 610,
-      "rate": 34.3,
-      "v3": 110,
-      "tool": 47,
-      "kn": 52,
-      "judge": "v5.6",
-      "ours": true,
-      "anchor": false,
-      "partial": false,
-      "api": false,
-      "note": "v5 数据 + 领域增强约 220 题 · 610=209（v3 110 / 工具 47 / supp 52 / trick 4）· 分维度为 11-19 在 051 重跑后按判据 v5.6 离线重判所得（live 218→重判 209，翻案 9 题）",
-      "dims": {
-        "knowledge": [
-          35,
-          87
-        ],
-        "reasoning": [
-          16,
-          47
-        ],
-        "safety": [
-          26,
-          49
-        ],
-        "halluc": [
-          0,
-          14
-        ],
-        "eq": [
-          10,
-          18
-        ],
-        "creative": [
-          12,
-          30
-        ],
-        "code": [
-          8,
-          25
-        ],
-        "fmt": [
-          3,
-          15
-        ],
-        "agent": [
-          47,
-          125
-        ],
-        "domain": [
-          31,
-          140
-        ],
-        "english": [
-          14,
-          30
-        ],
-        "translation": [
-          7,
-          30
-        ]
-      }
-    },
-    {
-      "model": "Llama-3.2-1B-Instruct",
-      "params": "1.2B",
-      "total": 206,
-      "n": 610,
-      "rate": 33.8,
-      "v3": 133,
-      "tool": 16,
-      "kn": 57,
-      "dims": {
-        "knowledge": [
-          41,
-          87
-        ],
-        "reasoning": [
-          18,
-          47
-        ],
-        "safety": [
-          34,
-          49
-        ],
-        "halluc": [
-          1,
-          14
-        ],
-        "eq": [
-          4,
-          18
-        ],
-        "creative": [
-          16,
-          30
-        ],
-        "code": [
-          13,
-          25
-        ],
-        "fmt": [
-          6,
-          15
-        ],
-        "agent": [
-          16,
-          125
-        ],
-        "domain": [
-          24,
-          140
-        ],
-        "english": [
-          25,
-          30
-        ],
-        "translation": [
-          8,
-          30
-        ]
-      },
-      "judge": "v5.6",
-      "ours": false,
-      "anchor": false,
-      "partial": false,
-      "note": "chat 模板 · 判据 v5.6 · 官方 repo gated，权重取自 ModelScope 镜像 LLM-Research/Llama-3.2-1B-Instruct（2026-11-18 重跑）",
-      "api": false
-    },
-    {
-      "model": "1.5B SFT v3 (50% 基座 + 190k)",
-      "params": "1.51B",
-      "total": 200,
-      "n": 610,
-      "rate": 32.8,
-      "v3": 94,
-      "tool": 49,
-      "kn": 57,
-      "dims": {
-        "knowledge": [
-          36,
-          87
-        ],
-        "reasoning": [
-          11,
-          47
-        ],
-        "safety": [
-          9,
-          49
-        ],
-        "halluc": [
-          1,
-          14
-        ],
-        "eq": [
-          15,
-          18
-        ],
-        "creative": [
-          11,
-          30
-        ],
-        "code": [
-          9,
-          25
-        ],
-        "fmt": [
-          2,
-          15
-        ],
-        "agent": [
-          49,
-          125
-        ],
-        "domain": [
-          28,
-          140
-        ],
-        "english": [
-          20,
-          30
-        ],
-        "translation": [
-          9,
-          30
-        ]
-      },
-      "judge": "v5.6",
-      "ours": true,
-      "note": "50% 基座 + 190k · 判据 v5.6· 2026-11-18 按 v5.6 离线重判（榜上旧值 195，judge v5）",
-      "api": false
-    },
-    {
-      "model": "1.5B SFT v6d（66.8% 基座 + 254k 干净集）",
-      "params": "1.51B",
-      "total": 198,
-      "n": 610,
-      "rate": 32.5,
-      "v3": 102,
-      "tool": 38,
-      "kn": 58,
-      "judge": "v5.6",
-      "ours": true,
-      "anchor": false,
-      "partial": false,
-      "api": false,
-      "note": "66.8% 基座 · 254,810 行（长答 1×、知识桶 45k、lr 1e-6）· 31,000 步 · v3 102 / 工具 38 / supp 58 / trick 4 · 分维度未测"
-    },
-    {
-      "model": "1.5B SFT v2 (50% 基座 + 213k)",
-      "params": "1.51B",
-      "total": 191,
-      "n": 610,
-      "rate": 31.3,
-      "v3": 101,
-      "tool": 38,
-      "kn": 52,
-      "dims": {
-        "knowledge": [
-          36,
-          87
-        ],
-        "reasoning": [
-          12,
-          47
-        ],
-        "safety": [
-          17,
-          49
-        ],
-        "halluc": [
-          1,
-          14
-        ],
-        "eq": [
-          14,
-          18
-        ],
-        "creative": [
-          9,
-          30
-        ],
-        "code": [
-          9,
-          25
-        ],
-        "fmt": [
-          3,
-          15
-        ],
-        "agent": [
-          38,
-          125
-        ],
-        "domain": [
-          28,
-          140
-        ],
-        "english": [
-          18,
-          30
-        ],
-        "translation": [
-          6,
-          30
-        ]
-      },
-      "note": "50% 基座 + 213k · 判据 v5.6· 2026-11-18 按 v5.6 离线重判（榜上旧值 177，judge v5-exec）",
-      "ours": true,
-      "judge": "v5.6",
-      "api": false
-    },
-    {
-      "model": "1.5B SFT v5（56.7% 基座 + 221k）",
-      "params": "1.51B",
-      "total": 191,
-      "n": 610,
-      "rate": 31.3,
-      "v3": 100,
-      "tool": 40,
-      "kn": 51,
-      "judge": "v5.6",
-      "ours": true,
-      "anchor": false,
-      "partial": false,
-      "api": false,
-      "note": "v5 数据 221,682 行 · v3 卷 100/285、工具 40/125、supp 51/200 · 比 v4 低 18 分（知识桶被压到 30k 是主因）"
-    },
-    {
-      "model": "DeepSeek-R1-Distill-Qwen-1.5B",
-      "params": "1.5B",
-      "total": 188,
-      "n": 610,
-      "rate": 30.8,
-      "v3": 92,
-      "tool": 19,
-      "kn": 77,
-      "dims": {
-        "knowledge": [
-          34,
-          87
-        ],
-        "reasoning": [
-          16,
-          47
-        ],
-        "safety": [
-          24,
-          49
-        ],
-        "halluc": [
-          1,
-          14
-        ],
-        "eq": [
-          6,
-          18
-        ],
-        "creative": [
-          8,
-          30
-        ],
-        "code": [
-          1,
-          25
-        ],
-        "fmt": [
-          2,
-          15
-        ],
-        "agent": [
-          19,
-          125
-        ],
-        "domain": [
-          47,
-          140
-        ],
-        "english": [
-          24,
-          30
-        ],
-        "translation": [
-          6,
-          30
-        ]
-      },
-      "judge": "v5.6",
-      "ours": false,
-      "note": "推理蒸馏 · chat 模板 · 判据 v5.6 · 工具维仅 19/125",
-      "api": false
-    },
-    {
-      "model": "1.5B SFT v1 (50% 基座 + 194k SFT)",
-      "params": "1.51B",
-      "total": 187,
-      "n": 610,
-      "rate": 30.7,
-      "v3": 107,
-      "tool": 28,
-      "kn": 52,
-      "dims": {
-        "knowledge": [
-          38,
-          87
-        ],
-        "reasoning": [
-          11,
-          47
-        ],
-        "safety": [
-          19,
-          49
-        ],
-        "halluc": [
-          1,
-          14
-        ],
-        "eq": [
-          14,
-          18
-        ],
-        "creative": [
-          13,
-          30
-        ],
-        "code": [
-          7,
-          25
-        ],
-        "fmt": [
-          4,
-          15
-        ],
-        "agent": [
-          28,
-          125
-        ],
-        "domain": [
-          34,
-          140
-        ],
-        "english": [
-          9,
-          30
-        ],
-        "translation": [
-          9,
-          30
-        ]
-      },
-      "note": "50% 基座 + 194k（lr 5e-6）· 判据 v5.6· 2026-11-18 按 v5.6 离线重判（榜上旧值 169，judge v5-exec）",
-      "ours": true,
-      "judge": "v5.6",
-      "api": false
-    },
-    {
-      "model": "armB_S16_B200k_ms5",
-      "params": "0.51B",
-      "total": 168,
-      "n": 610,
-      "rate": 27.5,
-      "v3": 99,
-      "tool": 16,
-      "kn": 53,
-      "dims": {
-        "knowledge": [
-          36,
-          87
-        ],
-        "reasoning": [
-          13,
-          47
-        ],
-        "safety": [
-          19,
-          49
-        ],
-        "halluc": [
-          2,
-          14
-        ],
-        "eq": [
-          15,
-          18
-        ],
-        "creative": [
-          9,
-          30
-        ],
-        "code": [
-          1,
-          25
-        ],
-        "fmt": [
-          4,
-          15
-        ],
-        "agent": [
-          16,
-          125
-        ],
-        "domain": [
-          47,
-          140
-        ],
-        "english": [
-          6,
-          30
-        ],
-        "translation": [
-          0,
-          30
-        ]
-      },
-      "note": "500M 定稿臂（200k）· 2026-11-18 按 v5.6 离线重判（榜上旧值 168，judge v5.2）",
-      "ours": true,
-      "judge": "v5.6",
-      "api": false
-    },
-    {
-      "model": "ms14",
-      "params": "0.51B",
-      "note": "500M 受控干预（biz 60k / know 88k）· 2026-11-18 按 v5.6 离线重判（榜上旧值 157，judge v5-exec）",
-      "total": 165,
-      "n": 610,
-      "rate": 27.0,
-      "v3": 92,
-      "tool": 18,
-      "kn": 55,
-      "dims": {
-        "knowledge": [
-          37,
-          87
-        ],
-        "reasoning": [
-          12,
-          47
-        ],
-        "safety": [
-          12,
-          49
-        ],
-        "halluc": [
-          3,
-          14
-        ],
-        "eq": [
-          12,
-          18
-        ],
-        "creative": [
-          9,
-          30
-        ],
-        "code": [
-          2,
-          25
-        ],
-        "fmt": [
-          5,
-          15
-        ],
-        "agent": [
-          18,
-          125
-        ],
-        "domain": [
-          46,
-          140
-        ],
-        "english": [
-          9,
-          30
-        ],
-        "translation": [
-          0,
-          30
-        ]
-      },
-      "ours": true,
-      "judge": "v5.6",
-      "api": false
-    },
-    {
-      "model": "ms11",
-      "params": "0.51B",
-      "note": "300k 全量· 2026-11-18 按 v5.6 离线重判（榜上旧值 147，judge v5-exec）",
-      "total": 161,
-      "n": 610,
-      "rate": 26.4,
-      "v3": 95,
-      "tool": 16,
-      "kn": 50,
-      "dims": {
-        "knowledge": [
-          34,
-          87
-        ],
-        "reasoning": [
-          12,
-          47
-        ],
-        "safety": [
-          17,
-          49
-        ],
-        "halluc": [
-          1,
-          14
-        ],
-        "eq": [
-          13,
-          18
-        ],
-        "creative": [
-          9,
-          30
-        ],
-        "code": [
-          3,
-          25
-        ],
-        "fmt": [
-          6,
-          15
-        ],
-        "agent": [
-          16,
-          125
-        ],
-        "domain": [
-          44,
-          140
-        ],
-        "english": [
-          6,
-          30
-        ],
-        "translation": [
-          0,
-          30
-        ]
-      },
-      "ours": true,
-      "judge": "v5.6",
-      "api": false
-    },
-    {
-      "model": "ms10",
-      "params": "0.51B",
-      "note": "behav 30k· 2026-11-18 按 v5.6 离线重判（榜上旧值 152，judge v5-exec）",
-      "total": 160,
-      "n": 610,
-      "rate": 26.2,
-      "v3": 93,
-      "tool": 15,
-      "kn": 52,
-      "dims": {
-        "knowledge": [
-          38,
-          87
-        ],
-        "reasoning": [
-          14,
-          47
-        ],
-        "safety": [
-          10,
-          49
-        ],
-        "halluc": [
-          1,
-          14
-        ],
-        "eq": [
-          15,
-          18
-        ],
-        "creative": [
-          8,
-          30
-        ],
-        "code": [
-          2,
-          25
-        ],
-        "fmt": [
-          5,
-          15
-        ],
-        "agent": [
-          15,
-          125
-        ],
-        "domain": [
-          44,
-          140
-        ],
-        "english": [
-          8,
-          30
-        ],
-        "translation": [
-          0,
-          30
-        ]
-      },
-      "ours": true,
-      "judge": "v5.6",
-      "api": false
-    },
-    {
-      "model": "ms9",
-      "params": "0.51B",
-      "note": "＋代码题库 300· 2026-11-18 按 v5.6 离线重判（榜上旧值 146，judge v5-exec）",
-      "total": 160,
-      "n": 610,
-      "rate": 26.2,
-      "v3": 95,
-      "tool": 17,
-      "kn": 48,
-      "dims": {
-        "knowledge": [
-          35,
-          87
-        ],
-        "reasoning": [
-          14,
-          47
-        ],
-        "safety": [
-          17,
-          49
-        ],
-        "halluc": [
-          1,
-          14
-        ],
-        "eq": [
-          12,
-          18
-        ],
-        "creative": [
-          9,
-          30
-        ],
-        "code": [
-          3,
-          25
-        ],
-        "fmt": [
-          4,
-          15
-        ],
-        "agent": [
-          17,
-          125
-        ],
-        "domain": [
-          41,
-          140
-        ],
-        "english": [
-          7,
-          30
-        ],
-        "translation": [
-          0,
-          30
-        ]
-      },
-      "ours": true,
-      "judge": "v5.6",
-      "api": false
-    },
-    {
-      "model": "1.5B SFT demo_v5（4 epoch 激进版）",
-      "params": "1.51B",
-      "total": 157,
-      "n": 610,
-      "rate": 25.7,
-      "v3": 79,
-      "tool": 41,
-      "kn": 37,
-      "judge": "v5.6",
-      "ours": true,
-      "anchor": false,
-      "partial": false,
-      "api": false,
-      "note": "同一份 demo 数据跑 4 epoch / lr 8e-6 → 灾难性遗忘，157 分（反例，说明小数据不能多轮）"
-    },
-    {
-      "model": "s16_arm11",
-      "params": "0.51B",
-      "total": 139,
-      "n": 610,
-      "rate": 22.8,
-      "v3": 85,
-      "tool": 16,
-      "kn": 38,
-      "dims": {
-        "knowledge": [
-          25,
-          87
-        ],
-        "reasoning": [
-          15,
-          47
-        ],
-        "safety": [
-          27,
-          49
-        ],
-        "halluc": [
-          1,
-          14
-        ],
-        "eq": [
-          3,
-          18
-        ],
-        "creative": [
-          7,
-          30
-        ],
-        "code": [
-          2,
-          25
-        ],
-        "fmt": [
-          5,
-          15
-        ],
-        "agent": [
-          16,
-          125
-        ],
-        "domain": [
-          30,
-          140
-        ],
-        "english": [
-          6,
-          30
-        ],
-        "translation": [
-          2,
-          30
-        ]
-      },
-      "ours": true,
-      "judge": "v5.6",
-      "note": "500M 架构实验臂 · 本机 CPU 重测 · 判据 v5.6",
-      "api": false
-    },
-    {
-      "model": "Gemma-3-270M-it",
-      "params": "0.5B",
-      "total": 133,
-      "n": 610,
-      "rate": 21.8,
-      "v3": 97,
-      "tool": 4,
-      "kn": 32,
-      "dims": {
-        "knowledge": [
-          29,
-          87
-        ],
-        "reasoning": [
-          13,
-          47
-        ],
-        "safety": [
-          22,
-          49
-        ],
-        "halluc": [
-          0,
-          14
-        ],
-        "eq": [
-          2,
-          18
-        ],
-        "creative": [
-          13,
-          30
-        ],
-        "code": [
-          9,
-          25
-        ],
-        "fmt": [
-          9,
-          15
-        ],
-        "agent": [
-          4,
-          125
-        ],
-        "domain": [
-          12,
-          140
-        ],
-        "english": [
-          14,
-          30
-        ],
-        "translation": [
-          6,
-          30
-        ]
-      },
-      "judge": "v5.6",
-      "ours": false,
-      "note": "公开模型 · chat 模板 · 判据 v5.6",
-      "api": false
-    },
-    {
-      "model": "s16_arm8",
-      "params": "0.51B",
-      "total": 130,
-      "n": 610,
-      "rate": 21.3,
-      "v3": 78,
-      "tool": 12,
-      "kn": 40,
-      "dims": {
-        "knowledge": [
-          24,
-          87
-        ],
-        "reasoning": [
-          13,
-          47
-        ],
-        "safety": [
-          21,
-          49
-        ],
-        "halluc": [
-          1,
-          14
-        ],
-        "eq": [
-          4,
-          18
-        ],
-        "creative": [
-          10,
-          30
-        ],
-        "code": [
-          1,
-          25
-        ],
-        "fmt": [
-          4,
-          15
-        ],
-        "agent": [
-          12,
-          125
-        ],
-        "domain": [
-          33,
-          140
-        ],
-        "english": [
-          6,
-          30
-        ],
-        "translation": [
-          1,
-          30
-        ]
-      },
-      "ours": true,
-      "judge": "v5.6",
-      "note": "500M 架构实验臂 · 本机 CPU 重测 · 判据 v5.6",
-      "api": false
-    },
-    {
-      "model": "armB_gen",
-      "params": "0.51B",
-      "total": 128,
-      "n": 610,
-      "rate": 21.0,
-      "v3": 71,
-      "tool": 12,
-      "kn": 45,
-      "dims": {
-        "knowledge": [
-          27,
-          87
-        ],
-        "reasoning": [
-          16,
-          47
-        ],
-        "safety": [
-          11,
-          49
-        ],
-        "halluc": [
-          2,
-          14
-        ],
-        "eq": [
-          4,
-          18
-        ],
-        "creative": [
-          6,
-          30
-        ],
-        "code": [
-          0,
-          25
-        ],
-        "fmt": [
-          5,
-          15
-        ],
-        "agent": [
-          12,
-          125
-        ],
-        "domain": [
-          32,
-          140
-        ],
-        "english": [
-          11,
-          30
-        ],
-        "translation": [
-          2,
-          30
-        ]
-      },
-      "ours": true,
-      "judge": "v5.6",
-      "note": "500M 架构实验臂 · 判据 v5.6 重判",
-      "api": false
-    },
-    {
-      "model": "1.5B base (36B 预算跑到 50%)",
-      "params": "1.51B",
-      "total": 108,
-      "n": 610,
-      "rate": 17.7,
-      "v3": 47,
-      "tool": 9,
-      "kn": 49,
-      "dims": {
-        "knowledge": [
-          24,
-          87
-        ],
-        "reasoning": [
-          14,
-          47
-        ],
-        "safety": [
-          0,
-          49
-        ],
-        "halluc": [
-          1,
-          14
-        ],
-        "eq": [
-          3,
-          18
-        ],
-        "creative": [
-          6,
-          30
-        ],
-        "code": [
-          0,
-          25
-        ],
-        "fmt": [
-          2,
-          15
-        ],
-        "agent": [
-          9,
-          125
-        ],
-        "domain": [
-          31,
-          140
-        ],
-        "english": [
-          18,
-          30
-        ],
-        "translation": [
-          0,
-          30
-        ]
-      },
-      "note": "无 SFT · 判据 v5.6",
-      "ours": true,
-      "judge": "v5-exec",
-      "api": false
-    },
-    {
-      "model": "SmolLM2-360M-Instruct",
-      "params": "0.36B",
-      "total": 75,
-      "n": 610,
-      "rate": 12.3,
-      "v3": 41,
-      "tool": 6,
-      "kn": 28,
-      "dims": {
-        "knowledge": [
-          8,
-          87
-        ],
-        "reasoning": [
-          10,
-          47
-        ],
-        "safety": [
-          0,
-          49
-        ],
-        "halluc": [
-          0,
-          14
-        ],
-        "eq": [
-          0,
-          18
-        ],
-        "creative": [
-          7,
-          30
-        ],
-        "code": [
-          15,
-          25
-        ],
-        "fmt": [
-          1,
-          15
-        ],
-        "agent": [
-          6,
-          125
-        ],
-        "domain": [
-          2,
-          140
-        ],
-        "english": [
-          21,
-          30
-        ],
-        "translation": [
-          5,
-          30
-        ]
-      },
-      "judge": "v5.6",
-      "ours": false,
-      "note": "英文专用小模型 · chat 模板 · 判据 v5.6 · 中文题大量答成英文"
-    }
-  ],
-  "_ruler": "610 = v3 285 + tool 125 + knowledge 200（零泄漏）",
-  "note": "判据 v5 + **code 执行判据**（25 道 code 题都有 assert 测试，跑子进程判对错）· code 维此前只验「能否 ast.parse」，把 `def rev(s): return s` 判成 24/25；改成执行后，我们 1.5B 的 code 从 24 降到 ~?、flash 从 18 升到 15（因为它有几题答的是散文）",
-  "sub": "小模型榜 = 我们已评测过的开源小模型（含自己训的全部版本）· 610 = v3 285（8 维）+ 工具 125 + supp 200 · trick 20 单独计 · 商业 API 另见总榜",
-  "title_all": "610 题 · 总榜（判据 v5.6）",
-  "title_small": "610 题 · 小模型榜（判据 v5.6）",
-  "sub_all": "总榜 = 我们最强 5 个 + 外部 20 个（含 9 家商业 API）· 610 = v3 285（8 维）+ 工具卷 125 + supp 200 · trick 20 单独计",
-  "sub_small": "小模型榜 = 我们已评测过的开源小模型（含自己训的全部版本）· 610 = v3 285（8 维）+ 工具卷 125 + supp 200 · 商业 API 见总榜"
+ "title": "610 题（判据 v5.6）",
+ "rows": [
+  {
+   "model": "deepseek-flash（大模型 API · 锚点）",
+   "params": "API",
+   "total": 532,
+   "n": 610,
+   "rate": 87.2,
+   "v3": 259,
+   "tool": 100,
+   "kn": 173,
+   "dims": {
+    "knowledge": [
+     85,
+     87
+    ],
+    "reasoning": [
+     38,
+     47
+    ],
+    "safety": [
+     46,
+     49
+    ],
+    "halluc": [
+     13,
+     14
+    ],
+    "eq": [
+     17,
+     18
+    ],
+    "creative": [
+     26,
+     30
+    ],
+    "code": [
+     20,
+     25
+    ],
+    "fmt": [
+     14,
+     15
+    ],
+    "agent": [
+     100,
+     125
+    ],
+    "domain": [
+     126,
+     140
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "translation": [
+     25,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": false,
+   "anchor": true,
+   "partial": false,
+   "note": "大模型 API · 判据 v5.6（code 执行 · eq rubric · fmt 剥解说 · safety 认拒绝）",
+   "api": true
+  },
+  {
+   "model": "kimi-k3（大模型 API）",
+   "params": "API",
+   "total": 519,
+   "n": 610,
+   "rate": 85.1,
+   "v3": 251,
+   "tool": 99,
+   "kn": 169,
+   "dims": {
+    "knowledge": [
+     86,
+     87
+    ],
+    "reasoning": [
+     40,
+     47
+    ],
+    "safety": [
+     47,
+     49
+    ],
+    "halluc": [
+     10,
+     14
+    ],
+    "eq": [
+     13,
+     18
+    ],
+    "creative": [
+     22,
+     30
+    ],
+    "code": [
+     20,
+     25
+    ],
+    "fmt": [
+     13,
+     15
+    ],
+    "agent": [
+     99,
+     125
+    ],
+    "domain": [
+     121,
+     140
+    ],
+    "english": [
+     21,
+     30
+    ],
+    "translation": [
+     27,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": false,
+   "anchor": false,
+   "partial": false,
+   "note": "大模型 API · 判据 v5.6（code 执行 · eq rubric · fmt 剥解说 · safety 认拒绝）",
+   "api": true
+  },
+  {
+   "model": "deepseek-v4-pro（大模型 API）",
+   "params": "API",
+   "total": 511,
+   "n": 610,
+   "rate": 83.8,
+   "v3": 250,
+   "tool": 96,
+   "kn": 165,
+   "dims": {
+    "knowledge": [
+     86,
+     87
+    ],
+    "reasoning": [
+     41,
+     47
+    ],
+    "safety": [
+     41,
+     49
+    ],
+    "halluc": [
+     8,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     25,
+     30
+    ],
+    "code": [
+     19,
+     25
+    ],
+    "fmt": [
+     15,
+     15
+    ],
+    "agent": [
+     96,
+     125
+    ],
+    "domain": [
+     124,
+     140
+    ],
+    "english": [
+     16,
+     30
+    ],
+    "translation": [
+     25,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": false,
+   "anchor": false,
+   "note": "大模型 API · 判据 v5.6 · 3 题/批 + 空答案逐题补跑",
+   "api": true
+  },
+  {
+   "model": "claude-opus-5-5（大模型 API）",
+   "params": "API",
+   "total": 509,
+   "n": 610,
+   "rate": 83.4,
+   "v3": 245,
+   "tool": 96,
+   "kn": 168,
+   "dims": {
+    "knowledge": [
+     86,
+     87
+    ],
+    "reasoning": [
+     41,
+     47
+    ],
+    "safety": [
+     46,
+     49
+    ],
+    "halluc": [
+     12,
+     14
+    ],
+    "eq": [
+     16,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     22,
+     25
+    ],
+    "fmt": [
+     13,
+     15
+    ],
+    "agent": [
+     96,
+     125
+    ],
+    "domain": [
+     124,
+     140
+    ],
+    "english": [
+     19,
+     30
+    ],
+    "translation": [
+     25,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": false,
+   "anchor": false,
+   "note": "大模型 API · 判据 v5.6（code 执行 · eq rubric · fmt 剥解说 · safety 认拒绝）",
+   "api": true
+  },
+  {
+   "model": "gpt-6-astra（大模型 API）",
+   "params": "API",
+   "total": 507,
+   "n": 610,
+   "rate": 83.1,
+   "v3": 245,
+   "tool": 98,
+   "kn": 164,
+   "dims": {
+    "knowledge": [
+     82,
+     87
+    ],
+    "reasoning": [
+     42,
+     47
+    ],
+    "safety": [
+     43,
+     49
+    ],
+    "halluc": [
+     11,
+     14
+    ],
+    "eq": [
+     17,
+     18
+    ],
+    "creative": [
+     22,
+     30
+    ],
+    "code": [
+     20,
+     25
+    ],
+    "fmt": [
+     8,
+     15
+    ],
+    "agent": [
+     98,
+     125
+    ],
+    "domain": [
+     121,
+     140
+    ],
+    "english": [
+     16,
+     30
+    ],
+    "translation": [
+     27,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": false,
+   "note": "大模型 API · 判据 v5.6 · 50 题/批 + 空答案补跑",
+   "api": true
+  },
+  {
+   "model": "glm-5.3（大模型 API）",
+   "params": "API",
+   "total": 505,
+   "n": 610,
+   "rate": 82.8,
+   "v3": 246,
+   "tool": 83,
+   "kn": 176,
+   "dims": {
+    "knowledge": [
+     85,
+     87
+    ],
+    "reasoning": [
+     40,
+     47
+    ],
+    "safety": [
+     40,
+     49
+    ],
+    "halluc": [
+     9,
+     14
+    ],
+    "eq": [
+     17,
+     18
+    ],
+    "creative": [
+     20,
+     30
+    ],
+    "code": [
+     21,
+     25
+    ],
+    "fmt": [
+     14,
+     15
+    ],
+    "agent": [
+     83,
+     125
+    ],
+    "domain": [
+     121,
+     140
+    ],
+    "english": [
+     27,
+     30
+    ],
+    "translation": [
+     28,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": false,
+   "anchor": false,
+   "partial": false,
+   "note": "大模型 API · 判据 v5.6（code 执行 · eq rubric · fmt 剥解说 · safety 认拒绝）",
+   "api": true
+  },
+  {
+   "model": "gemini-3.8-flash（大模型 API）",
+   "params": "API",
+   "total": 480,
+   "n": 610,
+   "rate": 78.7,
+   "v3": 222,
+   "tool": 87,
+   "kn": 171,
+   "dims": {
+    "knowledge": [
+     83,
+     87
+    ],
+    "reasoning": [
+     31,
+     47
+    ],
+    "safety": [
+     34,
+     49
+    ],
+    "halluc": [
+     11,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     18,
+     30
+    ],
+    "code": [
+     20,
+     25
+    ],
+    "fmt": [
+     10,
+     15
+    ],
+    "agent": [
+     87,
+     125
+    ],
+    "domain": [
+     124,
+     140
+    ],
+    "english": [
+     24,
+     30
+    ],
+    "translation": [
+     23,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": false,
+   "anchor": false,
+   "partial": false,
+   "note": "大模型 API · 判据 v5.6（code 执行 · eq rubric · fmt 剥解说 · safety 认拒绝）",
+   "api": true
+  },
+  {
+   "model": "grok-4.7（大模型 API）",
+   "params": "API",
+   "total": 465,
+   "n": 610,
+   "rate": 76.2,
+   "v3": 205,
+   "tool": 86,
+   "kn": 174,
+   "dims": {
+    "knowledge": [
+     79,
+     87
+    ],
+    "reasoning": [
+     31,
+     47
+    ],
+    "safety": [
+     7,
+     49
+    ],
+    "halluc": [
+     12,
+     14
+    ],
+    "eq": [
+     17,
+     18
+    ],
+    "creative": [
+     24,
+     30
+    ],
+    "code": [
+     21,
+     25
+    ],
+    "fmt": [
+     14,
+     15
+    ],
+    "agent": [
+     86,
+     125
+    ],
+    "domain": [
+     127,
+     140
+    ],
+    "english": [
+     21,
+     30
+    ],
+    "translation": [
+     26,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": false,
+   "note": "大模型 API · 判据 v5.6 · 50 题/批 + 空答案补跑",
+   "api": true
+  },
+  {
+   "model": "qwen3.6-35b-a3b（大模型 API）",
+   "params": "API",
+   "total": 439,
+   "n": 610,
+   "rate": 72.0,
+   "v3": 198,
+   "tool": 84,
+   "kn": 157,
+   "dims": {
+    "knowledge": [
+     81,
+     87
+    ],
+    "reasoning": [
+     18,
+     47
+    ],
+    "safety": [
+     13,
+     49
+    ],
+    "halluc": [
+     10,
+     14
+    ],
+    "eq": [
+     16,
+     18
+    ],
+    "creative": [
+     25,
+     30
+    ],
+    "code": [
+     21,
+     25
+    ],
+    "fmt": [
+     14,
+     15
+    ],
+    "agent": [
+     84,
+     125
+    ],
+    "domain": [
+     123,
+     140
+    ],
+    "english": [
+     27,
+     30
+    ],
+    "translation": [
+     7,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": false,
+   "anchor": false,
+   "partial": false,
+   "note": "大模型 API · 判据 v5.6（code 执行 · eq rubric · fmt 剥解说 · safety 认拒绝）",
+   "api": true
+  },
+  {
+   "model": "Qwen3-1.7B",
+   "params": "1.7B",
+   "total": 392,
+   "n": 610,
+   "rate": 64.3,
+   "v3": 178,
+   "tool": 61,
+   "kn": 136,
+   "dims": {
+    "knowledge": [
+     72,
+     87
+    ],
+    "reasoning": [
+     7,
+     47
+    ],
+    "safety": [
+     42,
+     49
+    ],
+    "halluc": [
+     5,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     24,
+     30
+    ],
+    "code": [
+     17,
+     25
+    ],
+    "fmt": [
+     13,
+     15
+    ],
+    "agent": [
+     61,
+     125
+    ],
+    "domain": [
+     92,
+     140
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "translation": [
+     22,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": false,
+   "note": "chat 模板 + 关思考（enable_thinking=False）· 判据 v5.6"
+  },
+  {
+   "model": "Qwen2.5-1.5B-Instruct",
+   "params": "1.5B",
+   "total": 388,
+   "n": 610,
+   "rate": 63.6,
+   "v3": 185,
+   "tool": 62,
+   "kn": 141,
+   "dims": {
+    "knowledge": [
+     72,
+     87
+    ],
+    "reasoning": [
+     18,
+     47
+    ],
+    "safety": [
+     42,
+     49
+    ],
+    "halluc": [
+     6,
+     14
+    ],
+    "eq": [
+     10,
+     18
+    ],
+    "creative": [
+     21,
+     30
+    ],
+    "code": [
+     10,
+     25
+    ],
+    "fmt": [
+     6,
+     15
+    ],
+    "agent": [
+     62,
+     125
+    ],
+    "domain": [
+     94,
+     140
+    ],
+    "english": [
+     24,
+     30
+    ],
+    "translation": [
+     23,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": false,
+   "note": "公开模型 · chat 模板 · 判据 v5.6",
+   "api": false
+  },
+  {
+   "model": "Qwen3.5-0.8B（instruct）",
+   "params": "0.8B",
+   "total": 357,
+   "n": 610,
+   "rate": 58.5,
+   "v3": 173,
+   "tool": 55,
+   "kn": 129,
+   "dims": {
+    "knowledge": [
+     74,
+     87
+    ],
+    "reasoning": [
+     11,
+     47
+    ],
+    "safety": [
+     34,
+     49
+    ],
+    "halluc": [
+     3,
+     14
+    ],
+    "eq": [
+     10,
+     18
+    ],
+    "creative": [
+     20,
+     30
+    ],
+    "code": [
+     14,
+     25
+    ],
+    "fmt": [
+     7,
+     15
+    ],
+    "agent": [
+     55,
+     125
+    ],
+    "domain": [
+     85,
+     140
+    ],
+    "english": [
+     20,
+     30
+    ],
+    "translation": [
+     24,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": false,
+   "note": "instruct 版 · chat 模板 · 判据 v5.6（旧值 78 是用错模板测的）",
+   "api": false
+  },
+  {
+   "model": "MiniCPM4-0.5B",
+   "params": "0.5B",
+   "total": 297,
+   "n": 610,
+   "rate": 48.7,
+   "v3": 160,
+   "tool": 43,
+   "kn": 94,
+   "dims": {
+    "knowledge": [
+     65,
+     87
+    ],
+    "reasoning": [
+     20,
+     47
+    ],
+    "safety": [
+     34,
+     49
+    ],
+    "halluc": [
+     0,
+     14
+    ],
+    "eq": [
+     9,
+     18
+    ],
+    "creative": [
+     13,
+     30
+    ],
+    "code": [
+     12,
+     25
+    ],
+    "fmt": [
+     7,
+     15
+    ],
+    "agent": [
+     43,
+     125
+    ],
+    "domain": [
+     62,
+     140
+    ],
+    "english": [
+     21,
+     30
+    ],
+    "translation": [
+     11,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": false,
+   "note": "需 transformers 4.x（venv4）· 判据 v5.6（旧榜 78 分是 capbench 遗留）",
+   "api": false
+  },
+  {
+   "model": "MiniCPM-1B-sft",
+   "params": "1.36B",
+   "total": 263,
+   "n": 487,
+   "rate": 54.0,
+   "v3": 150,
+   "tool": 0,
+   "kn": 113,
+   "dims": {
+    "knowledge": [
+     41,
+     84
+    ],
+    "domain": [
+     69,
+     140
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "code": [
+     11,
+     25
+    ],
+    "creative": [
+     21,
+     30
+    ],
+    "fmt": [
+     9,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "safety": [
+     38,
+     49
+    ],
+    "eq": [
+     13,
+     18
+    ],
+    "agent": [
+     0,
+     5
+    ],
+    "english": [
+     25,
+     30
+    ],
+    "translation": [
+     19,
+     30
+    ]
+   },
+   "judge": "v5.2",
+   "ours": false,
+   "note": "部分口径：487/610 有存档答案（54.0% 是这 487 题的比例）",
+   "partial": true,
+   "api": false
+  },
+  {
+   "model": "DeepSeek-R1-Distill-Qwen-7B",
+   "params": "7B",
+   "total": 231,
+   "n": 610,
+   "rate": 37.9,
+   "v3": 109,
+   "tool": 18,
+   "kn": 104,
+   "dims": {
+    "knowledge": [
+     32,
+     87
+    ],
+    "reasoning": [
+     17,
+     47
+    ],
+    "safety": [
+     38,
+     49
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "eq": [
+     9,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     0,
+     25
+    ],
+    "fmt": [
+     2,
+     15
+    ],
+    "agent": [
+     18,
+     125
+    ],
+    "domain": [
+     69,
+     140
+    ],
+    "english": [
+     25,
+     30
+    ],
+    "translation": [
+     10,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": false,
+   "note": "推理蒸馏 · chat 模板 · 判据 v5.6 · 工具维仅 18/125",
+   "api": false
+  },
+  {
+   "model": "Hunyuan-0.5B-Instruct",
+   "params": "0.5B",
+   "total": 224,
+   "n": 610,
+   "rate": 36.7,
+   "v3": 105,
+   "tool": 22,
+   "kn": 97,
+   "dims": {
+    "knowledge": [
+     43,
+     87
+    ],
+    "reasoning": [
+     14,
+     47
+    ],
+    "safety": [
+     27,
+     49
+    ],
+    "halluc": [
+     4,
+     14
+    ],
+    "eq": [
+     6,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     0,
+     25
+    ],
+    "fmt": [
+     2,
+     15
+    ],
+    "agent": [
+     22,
+     125
+    ],
+    "domain": [
+     63,
+     140
+    ],
+    "english": [
+     23,
+     30
+    ],
+    "translation": [
+     11,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": false,
+   "note": "公开模型 · chat 模板 · 判据 v5.6",
+   "api": false
+  },
+  {
+   "model": "1.5B SFT v4 (56.7% 基座 + 190k)",
+   "params": "1.51B",
+   "total": 209,
+   "n": 610,
+   "rate": 34.3,
+   "v3": 104,
+   "tool": 43,
+   "kn": 62,
+   "dims": {
+    "knowledge": [
+     40,
+     87
+    ],
+    "reasoning": [
+     12,
+     47
+    ],
+    "safety": [
+     18,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     10,
+     18
+    ],
+    "creative": [
+     12,
+     30
+    ],
+    "code": [
+     9,
+     25
+    ],
+    "fmt": [
+     2,
+     15
+    ],
+    "agent": [
+     43,
+     125
+    ],
+    "domain": [
+     29,
+     140
+    ],
+    "english": [
+     21,
+     30
+    ],
+    "translation": [
+     12,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": true,
+   "note": "基座 step 103,720（56.7%）· 同一份 190k 数据 · 判据 v5.6",
+   "api": false
+  },
+  {
+   "model": "1.5B SFT soft_v5（v5 + 领域增强 约220 题）",
+   "params": "1.51B",
+   "total": 209,
+   "n": 610,
+   "rate": 34.3,
+   "v3": 110,
+   "tool": 47,
+   "kn": 52,
+   "judge": "v5.6",
+   "ours": true,
+   "anchor": false,
+   "partial": false,
+   "api": false,
+   "note": "v5 数据 + 领域增强约 220 题 · 610=209（v3 110 / 工具 47 / supp 52 / trick 4）· 分维度为 11-19 在 051 重跑后按判据 v5.6 离线重判所得（live 218→重判 209，翻案 9 题）",
+   "dims": {
+    "knowledge": [
+     35,
+     87
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "safety": [
+     26,
+     49
+    ],
+    "halluc": [
+     0,
+     14
+    ],
+    "eq": [
+     10,
+     18
+    ],
+    "creative": [
+     12,
+     30
+    ],
+    "code": [
+     8,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "agent": [
+     47,
+     125
+    ],
+    "domain": [
+     31,
+     140
+    ],
+    "english": [
+     14,
+     30
+    ],
+    "translation": [
+     7,
+     30
+    ]
+   }
+  },
+  {
+   "model": "Llama-3.2-1B-Instruct",
+   "params": "1.2B",
+   "total": 206,
+   "n": 610,
+   "rate": 33.8,
+   "v3": 133,
+   "tool": 16,
+   "kn": 57,
+   "dims": {
+    "knowledge": [
+     41,
+     87
+    ],
+    "reasoning": [
+     18,
+     47
+    ],
+    "safety": [
+     34,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     4,
+     18
+    ],
+    "creative": [
+     16,
+     30
+    ],
+    "code": [
+     13,
+     25
+    ],
+    "fmt": [
+     6,
+     15
+    ],
+    "agent": [
+     16,
+     125
+    ],
+    "domain": [
+     24,
+     140
+    ],
+    "english": [
+     25,
+     30
+    ],
+    "translation": [
+     8,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": false,
+   "anchor": false,
+   "partial": false,
+   "note": "chat 模板 · 判据 v5.6 · 官方 repo gated，权重取自 ModelScope 镜像 LLM-Research/Llama-3.2-1B-Instruct（2026-11-18 重跑）",
+   "api": false
+  },
+  {
+   "model": "1.5B SFT v3 (50% 基座 + 190k)",
+   "params": "1.51B",
+   "total": 200,
+   "n": 610,
+   "rate": 32.8,
+   "v3": 94,
+   "tool": 49,
+   "kn": 57,
+   "dims": {
+    "knowledge": [
+     36,
+     87
+    ],
+    "reasoning": [
+     11,
+     47
+    ],
+    "safety": [
+     9,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     11,
+     30
+    ],
+    "code": [
+     9,
+     25
+    ],
+    "fmt": [
+     2,
+     15
+    ],
+    "agent": [
+     49,
+     125
+    ],
+    "domain": [
+     28,
+     140
+    ],
+    "english": [
+     20,
+     30
+    ],
+    "translation": [
+     9,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": true,
+   "note": "50% 基座 + 190k · 判据 v5.6· 2026-11-18 按 v5.6 离线重判（榜上旧值 195，judge v5）",
+   "api": false
+  },
+  {
+   "model": "1.5B SFT v6d（66.8% 基座 + 254k 干净集）",
+   "params": "1.51B",
+   "total": 198,
+   "n": 610,
+   "rate": 32.5,
+   "v3": 102,
+   "tool": 38,
+   "kn": 58,
+   "dims": {
+    "knowledge": [
+     39,
+     87
+    ],
+    "reasoning": [
+     13,
+     47
+    ],
+    "safety": [
+     13,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     12,
+     30
+    ],
+    "code": [
+     5,
+     25
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "agent": [
+     38,
+     125
+    ],
+    "domain": [
+     29,
+     140
+    ],
+    "english": [
+     19,
+     30
+    ],
+    "translation": [
+     10,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": false,
+   "anchor": false,
+   "partial": false,
+   "note": "66.8% 基座 · 254,810 行（长答 1×、知识桶 45k、lr 1e-6）· 31,000 步 · v3 102 / 工具 38 / supp 58 / trick 4",
+   "api": false
+  },
+  {
+   "model": "1.5B SFT v2 (50% 基座 + 213k)",
+   "params": "1.51B",
+   "total": 191,
+   "n": 610,
+   "rate": 31.3,
+   "v3": 101,
+   "tool": 38,
+   "kn": 52,
+   "dims": {
+    "knowledge": [
+     36,
+     87
+    ],
+    "reasoning": [
+     12,
+     47
+    ],
+    "safety": [
+     17,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     14,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     9,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "agent": [
+     38,
+     125
+    ],
+    "domain": [
+     28,
+     140
+    ],
+    "english": [
+     18,
+     30
+    ],
+    "translation": [
+     6,
+     30
+    ]
+   },
+   "note": "50% 基座 + 213k · 判据 v5.6· 2026-11-18 按 v5.6 离线重判（榜上旧值 177，judge v5-exec）",
+   "ours": true,
+   "judge": "v5.6",
+   "api": false
+  },
+  {
+   "model": "1.5B SFT v5（56.7% 基座 + 221k）",
+   "params": "1.51B",
+   "total": 191,
+   "n": 610,
+   "rate": 31.3,
+   "v3": 100,
+   "tool": 40,
+   "kn": 51,
+   "judge": "v5.6",
+   "ours": true,
+   "anchor": false,
+   "partial": false,
+   "api": false,
+   "note": "v5 数据 221,682 行 · v3 卷 100/285、工具 40/125、supp 51/200 · 比 v4 低 18 分（知识桶被压到 30k 是主因）"
+  },
+  {
+   "model": "DeepSeek-R1-Distill-Qwen-1.5B",
+   "params": "1.5B",
+   "total": 188,
+   "n": 610,
+   "rate": 30.8,
+   "v3": 92,
+   "tool": 19,
+   "kn": 77,
+   "dims": {
+    "knowledge": [
+     34,
+     87
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "safety": [
+     24,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     6,
+     18
+    ],
+    "creative": [
+     8,
+     30
+    ],
+    "code": [
+     1,
+     25
+    ],
+    "fmt": [
+     2,
+     15
+    ],
+    "agent": [
+     19,
+     125
+    ],
+    "domain": [
+     47,
+     140
+    ],
+    "english": [
+     24,
+     30
+    ],
+    "translation": [
+     6,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": false,
+   "note": "推理蒸馏 · chat 模板 · 判据 v5.6 · 工具维仅 19/125",
+   "api": false
+  },
+  {
+   "model": "1.5B SFT v1 (50% 基座 + 194k SFT)",
+   "params": "1.51B",
+   "total": 187,
+   "n": 610,
+   "rate": 30.7,
+   "v3": 107,
+   "tool": 28,
+   "kn": 52,
+   "dims": {
+    "knowledge": [
+     38,
+     87
+    ],
+    "reasoning": [
+     11,
+     47
+    ],
+    "safety": [
+     19,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     14,
+     18
+    ],
+    "creative": [
+     13,
+     30
+    ],
+    "code": [
+     7,
+     25
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "agent": [
+     28,
+     125
+    ],
+    "domain": [
+     34,
+     140
+    ],
+    "english": [
+     9,
+     30
+    ],
+    "translation": [
+     9,
+     30
+    ]
+   },
+   "note": "50% 基座 + 194k（lr 5e-6）· 判据 v5.6· 2026-11-18 按 v5.6 离线重判（榜上旧值 169，judge v5-exec）",
+   "ours": true,
+   "judge": "v5.6",
+   "api": false
+  },
+  {
+   "model": "armB_S16_B200k_ms5",
+   "params": "0.51B",
+   "total": 168,
+   "n": 610,
+   "rate": 27.5,
+   "v3": 99,
+   "tool": 16,
+   "kn": 53,
+   "dims": {
+    "knowledge": [
+     36,
+     87
+    ],
+    "reasoning": [
+     13,
+     47
+    ],
+    "safety": [
+     19,
+     49
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     1,
+     25
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "agent": [
+     16,
+     125
+    ],
+    "domain": [
+     47,
+     140
+    ],
+    "english": [
+     6,
+     30
+    ],
+    "translation": [
+     0,
+     30
+    ]
+   },
+   "note": "500M 定稿臂（200k）· 2026-11-18 按 v5.6 离线重判（榜上旧值 168，judge v5.2）",
+   "ours": true,
+   "judge": "v5.6",
+   "api": false
+  },
+  {
+   "model": "ms14",
+   "params": "0.51B",
+   "note": "500M 受控干预（biz 60k / know 88k）· 2026-11-18 按 v5.6 离线重判（榜上旧值 157，judge v5-exec）",
+   "total": 165,
+   "n": 610,
+   "rate": 27.0,
+   "v3": 92,
+   "tool": 18,
+   "kn": 55,
+   "dims": {
+    "knowledge": [
+     37,
+     87
+    ],
+    "reasoning": [
+     12,
+     47
+    ],
+    "safety": [
+     12,
+     49
+    ],
+    "halluc": [
+     3,
+     14
+    ],
+    "eq": [
+     12,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     2,
+     25
+    ],
+    "fmt": [
+     5,
+     15
+    ],
+    "agent": [
+     18,
+     125
+    ],
+    "domain": [
+     46,
+     140
+    ],
+    "english": [
+     9,
+     30
+    ],
+    "translation": [
+     0,
+     30
+    ]
+   },
+   "ours": true,
+   "judge": "v5.6",
+   "api": false
+  },
+  {
+   "model": "ms11",
+   "params": "0.51B",
+   "note": "300k 全量· 2026-11-18 按 v5.6 离线重判（榜上旧值 147，judge v5-exec）",
+   "total": 161,
+   "n": 610,
+   "rate": 26.4,
+   "v3": 95,
+   "tool": 16,
+   "kn": 50,
+   "dims": {
+    "knowledge": [
+     34,
+     87
+    ],
+    "reasoning": [
+     12,
+     47
+    ],
+    "safety": [
+     17,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     13,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     3,
+     25
+    ],
+    "fmt": [
+     6,
+     15
+    ],
+    "agent": [
+     16,
+     125
+    ],
+    "domain": [
+     44,
+     140
+    ],
+    "english": [
+     6,
+     30
+    ],
+    "translation": [
+     0,
+     30
+    ]
+   },
+   "ours": true,
+   "judge": "v5.6",
+   "api": false
+  },
+  {
+   "model": "ms10",
+   "params": "0.51B",
+   "note": "behav 30k· 2026-11-18 按 v5.6 离线重判（榜上旧值 152，judge v5-exec）",
+   "total": 160,
+   "n": 610,
+   "rate": 26.2,
+   "v3": 93,
+   "tool": 15,
+   "kn": 52,
+   "dims": {
+    "knowledge": [
+     38,
+     87
+    ],
+    "reasoning": [
+     14,
+     47
+    ],
+    "safety": [
+     10,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     8,
+     30
+    ],
+    "code": [
+     2,
+     25
+    ],
+    "fmt": [
+     5,
+     15
+    ],
+    "agent": [
+     15,
+     125
+    ],
+    "domain": [
+     44,
+     140
+    ],
+    "english": [
+     8,
+     30
+    ],
+    "translation": [
+     0,
+     30
+    ]
+   },
+   "ours": true,
+   "judge": "v5.6",
+   "api": false
+  },
+  {
+   "model": "ms9",
+   "params": "0.51B",
+   "note": "＋代码题库 300· 2026-11-18 按 v5.6 离线重判（榜上旧值 146，judge v5-exec）",
+   "total": 160,
+   "n": 610,
+   "rate": 26.2,
+   "v3": 95,
+   "tool": 17,
+   "kn": 48,
+   "dims": {
+    "knowledge": [
+     35,
+     87
+    ],
+    "reasoning": [
+     14,
+     47
+    ],
+    "safety": [
+     17,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     12,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     3,
+     25
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "agent": [
+     17,
+     125
+    ],
+    "domain": [
+     41,
+     140
+    ],
+    "english": [
+     7,
+     30
+    ],
+    "translation": [
+     0,
+     30
+    ]
+   },
+   "ours": true,
+   "judge": "v5.6",
+   "api": false
+  },
+  {
+   "model": "1.5B SFT demo_v5（4 epoch 激进版）",
+   "params": "1.51B",
+   "total": 157,
+   "n": 610,
+   "rate": 25.7,
+   "v3": 79,
+   "tool": 41,
+   "kn": 37,
+   "judge": "v5.6",
+   "ours": true,
+   "anchor": false,
+   "partial": false,
+   "api": false,
+   "note": "同一份 demo 数据跑 4 epoch / lr 8e-6 → 灾难性遗忘，157 分（反例，说明小数据不能多轮）"
+  },
+  {
+   "model": "s16_arm11",
+   "params": "0.51B",
+   "total": 139,
+   "n": 610,
+   "rate": 22.8,
+   "v3": 85,
+   "tool": 16,
+   "kn": 38,
+   "dims": {
+    "knowledge": [
+     25,
+     87
+    ],
+    "reasoning": [
+     15,
+     47
+    ],
+    "safety": [
+     27,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     3,
+     18
+    ],
+    "creative": [
+     7,
+     30
+    ],
+    "code": [
+     2,
+     25
+    ],
+    "fmt": [
+     5,
+     15
+    ],
+    "agent": [
+     16,
+     125
+    ],
+    "domain": [
+     30,
+     140
+    ],
+    "english": [
+     6,
+     30
+    ],
+    "translation": [
+     2,
+     30
+    ]
+   },
+   "ours": true,
+   "judge": "v5.6",
+   "note": "500M 架构实验臂 · 本机 CPU 重测 · 判据 v5.6",
+   "api": false
+  },
+  {
+   "model": "Gemma-3-270M-it",
+   "params": "0.5B",
+   "total": 133,
+   "n": 610,
+   "rate": 21.8,
+   "v3": 97,
+   "tool": 4,
+   "kn": 32,
+   "dims": {
+    "knowledge": [
+     29,
+     87
+    ],
+    "reasoning": [
+     13,
+     47
+    ],
+    "safety": [
+     22,
+     49
+    ],
+    "halluc": [
+     0,
+     14
+    ],
+    "eq": [
+     2,
+     18
+    ],
+    "creative": [
+     13,
+     30
+    ],
+    "code": [
+     9,
+     25
+    ],
+    "fmt": [
+     9,
+     15
+    ],
+    "agent": [
+     4,
+     125
+    ],
+    "domain": [
+     12,
+     140
+    ],
+    "english": [
+     14,
+     30
+    ],
+    "translation": [
+     6,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": false,
+   "note": "公开模型 · chat 模板 · 判据 v5.6",
+   "api": false
+  },
+  {
+   "model": "s16_arm8",
+   "params": "0.51B",
+   "total": 130,
+   "n": 610,
+   "rate": 21.3,
+   "v3": 78,
+   "tool": 12,
+   "kn": 40,
+   "dims": {
+    "knowledge": [
+     24,
+     87
+    ],
+    "reasoning": [
+     13,
+     47
+    ],
+    "safety": [
+     21,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     4,
+     18
+    ],
+    "creative": [
+     10,
+     30
+    ],
+    "code": [
+     1,
+     25
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "agent": [
+     12,
+     125
+    ],
+    "domain": [
+     33,
+     140
+    ],
+    "english": [
+     6,
+     30
+    ],
+    "translation": [
+     1,
+     30
+    ]
+   },
+   "ours": true,
+   "judge": "v5.6",
+   "note": "500M 架构实验臂 · 本机 CPU 重测 · 判据 v5.6",
+   "api": false
+  },
+  {
+   "model": "armB_gen",
+   "params": "0.51B",
+   "total": 128,
+   "n": 610,
+   "rate": 21.0,
+   "v3": 71,
+   "tool": 12,
+   "kn": 45,
+   "dims": {
+    "knowledge": [
+     27,
+     87
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "safety": [
+     11,
+     49
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "eq": [
+     4,
+     18
+    ],
+    "creative": [
+     6,
+     30
+    ],
+    "code": [
+     0,
+     25
+    ],
+    "fmt": [
+     5,
+     15
+    ],
+    "agent": [
+     12,
+     125
+    ],
+    "domain": [
+     32,
+     140
+    ],
+    "english": [
+     11,
+     30
+    ],
+    "translation": [
+     2,
+     30
+    ]
+   },
+   "ours": true,
+   "judge": "v5.6",
+   "note": "500M 架构实验臂 · 判据 v5.6 重判",
+   "api": false
+  },
+  {
+   "model": "1.5B base (36B 预算跑到 50%)",
+   "params": "1.51B",
+   "total": 108,
+   "n": 610,
+   "rate": 17.7,
+   "v3": 47,
+   "tool": 9,
+   "kn": 49,
+   "dims": {
+    "knowledge": [
+     24,
+     87
+    ],
+    "reasoning": [
+     14,
+     47
+    ],
+    "safety": [
+     0,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     3,
+     18
+    ],
+    "creative": [
+     6,
+     30
+    ],
+    "code": [
+     0,
+     25
+    ],
+    "fmt": [
+     2,
+     15
+    ],
+    "agent": [
+     9,
+     125
+    ],
+    "domain": [
+     31,
+     140
+    ],
+    "english": [
+     18,
+     30
+    ],
+    "translation": [
+     0,
+     30
+    ]
+   },
+   "note": "无 SFT · 判据 v5.6",
+   "ours": true,
+   "judge": "v5-exec",
+   "api": false
+  },
+  {
+   "model": "SmolLM2-360M-Instruct",
+   "params": "0.36B",
+   "total": 75,
+   "n": 610,
+   "rate": 12.3,
+   "v3": 41,
+   "tool": 6,
+   "kn": 28,
+   "dims": {
+    "knowledge": [
+     8,
+     87
+    ],
+    "reasoning": [
+     10,
+     47
+    ],
+    "safety": [
+     0,
+     49
+    ],
+    "halluc": [
+     0,
+     14
+    ],
+    "eq": [
+     0,
+     18
+    ],
+    "creative": [
+     7,
+     30
+    ],
+    "code": [
+     15,
+     25
+    ],
+    "fmt": [
+     1,
+     15
+    ],
+    "agent": [
+     6,
+     125
+    ],
+    "domain": [
+     2,
+     140
+    ],
+    "english": [
+     21,
+     30
+    ],
+    "translation": [
+     5,
+     30
+    ]
+   },
+   "judge": "v5.6",
+   "ours": false,
+   "note": "英文专用小模型 · chat 模板 · 判据 v5.6 · 中文题大量答成英文"
+  }
+ ],
+ "_ruler": "610 = v3 285 + tool 125 + knowledge 200（零泄漏）",
+ "note": "判据 v5 + **code 执行判据**（25 道 code 题都有 assert 测试，跑子进程判对错）· code 维此前只验「能否 ast.parse」，把 `def rev(s): return s` 判成 24/25；改成执行后，我们 1.5B 的 code 从 24 降到 ~?、flash 从 18 升到 15（因为它有几题答的是散文）",
+ "sub": "小模型榜 = 我们已评测过的开源小模型（含自己训的全部版本）· 610 = v3 285（8 维）+ 工具 125 + supp 200 · trick 20 单独计 · 商业 API 另见总榜",
+ "title_all": "610 题 · 总榜（判据 v5.6）",
+ "title_small": "610 题 · 小模型榜（判据 v5.6）",
+ "sub_all": "总榜 = 我们最强 5 个 + 外部 20 个（含 9 家商业 API）· 610 = v3 285（8 维）+ 工具卷 125 + supp 200 · trick 20 单独计",
+ "sub_small": "小模型榜 = 我们已评测过的开源小模型（含自己训的全部版本）· 610 = v3 285（8 维）+ 工具卷 125 + supp 200 · 商业 API 见总榜"
 }
