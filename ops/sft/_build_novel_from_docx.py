@@ -27,6 +27,8 @@ FILES = [
     "陈远之：我是大模型转世.docx", "穿越.docx", "第四维风险对冲.docx",
     "拉尼亚凯亚.docx", "牛马.docx", "平行宇宙V2（用这版）.docx",
     "兄弟.docx", "异步收敛.docx", "新语料 结婚与失去.docx",
+    #: 2026-11-21 补充：正传 + 第二部 + 番外（html）
+    "陈深的故事.docx", "陈深的故事V6.html", "陈深的故事第二部.html", "陈深的家.html",
 ]
 
 SCRUB = {
@@ -39,6 +41,21 @@ SCRUB = {
 
 
 def load_paras(p: pathlib.Path) -> list[str]:
+    """docx 直接读段落；交互式 HTML 从 JS 字符串里抢救正文。"""
+    if p.suffix.lower() in (".html", ".htm"):
+        import re as _re
+        raw = p.read_text(encoding="utf-8", errors="replace")
+        #: 先把 \uXXXX 解码成真字符（部分页面把正文存成转义形式）
+        raw = _re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), raw)
+        pat = _re.compile(r"""['"`]([^'"\n`]{6,400})['"`]""")
+        cjk = _re.compile(r"[\u4e00-\u9fff]")
+        out, seen = [], set()
+        for m in pat.finditer(raw):
+            s = m.group(1).strip()
+            if len(cjk.findall(s)) >= max(4, len(s) // 3) and s not in seen:
+                seen.add(s)
+                out.append(s)
+        return out
     d = Document(str(p))
     return [x.text.strip() for x in d.paragraphs if x.text.strip()]
 
