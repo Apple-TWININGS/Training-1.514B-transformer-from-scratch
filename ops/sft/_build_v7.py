@@ -62,8 +62,12 @@ def main() -> int:
     ap.add_argument("--domain-rep", type=int, default=3)
     ap.add_argument("--gk-rep", type=int, default=2)
     ap.add_argument("--inject-rep", type=int, default=2)
-    ap.add_argument("--tool-rep", type=float, default=1.5,
+    ap.add_argument("--tool-rep", type=float, default=2.0,
                     help="工具类样本上采样倍数（tool / tool_json）")
+    ap.add_argument("--safety-rep", type=float, default=2.0,
+                    help="安全拒答样本上采样倍数（danger_refuse2 / eq_safety / refusal）")
+    ap.add_argument("--code-rep", type=float, default=1.5,
+                    help="代码样本上采样倍数（code_exec / code_bank300 / code_textbook）")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
@@ -74,12 +78,17 @@ def main() -> int:
 
     rows = []
     #: 工具类上采样：格式敏感任务需要更高占比
-    tool_tags = ("tool", "tool_json")
-    tool_rows = [r for r in base if r.get("tag") in tool_tags]
-    extra_n = int(len(tool_rows) * max(0.0, a.tool_rep - 1.0))
-    if extra_n:
-        base = base + random.Random(7).sample(tool_rows, min(extra_n, len(tool_rows)))
-    print(f"工具上采样：{len(tool_rows)} → +{extra_n}")
+    def _upsample(rows, tags, rep, seed):
+        pool = [r for r in rows if r.get("tag") in tags]
+        extra = int(len(pool) * max(0.0, rep - 1.0))
+        if extra and pool:
+            return rows + random.Random(seed).sample(pool, min(extra, len(pool))), len(pool), extra
+        return rows, len(pool), 0
+
+    base, n_tool, add_tool = _upsample(base, ("tool", "tool_json"), a.tool_rep, 7)
+    base, n_safe, add_safe = _upsample(base, ("danger_refuse2", "eq_safety", "refusal"), a.safety_rep, 11)
+    base, n_code, add_code = _upsample(base, ("code_exec", "code_bank300", "code_textbook", "code_repo"), a.code_rep, 13)
+    print(f"工具 {n_tool} → +{add_tool} · 安全 {n_safe} → +{add_safe} · 代码 {n_code} → +{add_code}")
     rows += base
     rows += domain * a.domain_rep
     rows += gk * a.gk_rep
