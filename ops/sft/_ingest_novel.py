@@ -32,6 +32,16 @@ WORK_WORDS = ("镍", "冶炼", "RKEF", "AOD", "招标", "供应商准入", "审�
               "风控合规部", "象屿", "OSS")
 #: 品牌/竞品名：风格数据里出现会把名字带进小模型，统一过滤
 BRAND_WORDS = ("DeepSeek", "DS", "ChatGPT", "GPT", "Claude", "Qwen", "通义", "文心", "Kimi")
+#: 品牌脱敏：不删样本，把名字换成中性词（内部种子常带品牌）
+SCRUB = {
+    "DeepSeek": "某大模型公司", "deepseek": "某大模型公司", "DS": "某大模型公司",
+    "ChatGPT": "某聊天助手", "GPT-4": "某模型", "Qwen": "某开源模型", "通义": "某开源模型",
+    "Kimi": "某助手", "文心": "某助手",
+    "英伟达": "某显卡公司", "NVIDIA": "某显卡公司", "nvidia": "某显卡公司",
+    "老黄": "那位穿皮衣的老板", "黄仁勋": "那位穿皮衣的老板",
+    "H100": "某型号加速卡", "A100": "某型号加速卡", "B200": "某型号加速卡",
+}
+
 CJK = re.compile(r"[\u4e00-\u9fff]")
 
 
@@ -72,6 +82,8 @@ def main() -> int:
 
     for it in items:
         ans = (it.get("answer") or it.get("raw") or "").strip()
+        for _k, _v in SCRUB.items():
+            ans = ans.replace(_k, _v)
         if not ans:
             continue
         n = len(ans)
@@ -85,7 +97,7 @@ def main() -> int:
         elif not ("我" in ans or "：“" in ans or "：" in ans):
             reason = "缺第一人称/对话"
         else:
-            hit = [w for w in WORK_WORDS + BRAND_WORDS if w in ans]
+            hit = [w for w in WORK_WORDS if w in ans]
             if hit:
                 reason = "工作类词汇:" + ",".join(hit[:3])
         if reason:
