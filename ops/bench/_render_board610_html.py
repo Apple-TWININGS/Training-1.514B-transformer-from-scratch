@@ -1,4 +1,4 @@
-#!/usr/bin/env python -u
+﻿#!/usr/bin/env python -u
 # -*- coding: utf-8 -*-
 """由 board610.json 渲染 docs/bench/board610.html（2026-11-17）
 
@@ -109,8 +109,8 @@ def main() -> int:
 <div class="note" style="margin-top:10px;line-height:1.7">卷别说明：<b>v3</b> 285 = 知识87·推理47·安全49·幻觉14·情商18·创作30·代码25·格式15 ｜ <b>tool</b> 125 = 工具调用（选择/参数/多步编排/不该调用/危险拒绝/结果解读/消歧）｜ <b>supp</b> 200 = supplementary 补充卷 = <b>领域140·英文30·翻译30</b>（supp 里**没有** knowledge 题；knowledge 只在 v3 的 87 题里）｜ trick 20 = 常识陷阱，单独报分不计入 610</div>
 <div class="note">{html.escape(data.get('note', ''))}</div>
 <h2 style="margin-top:22px">图上读数</h2>
-<img src="board610_small_ours2.png" alt="610 精简榜" style="max-width:100%;border-radius:8px">
-<div class="note" style="margin-top:8px">精简版：去掉商业 API，只留可下载权重；我们只保留最好的 2 个臂（v4 / soft_v5），并略去参数量不可比的 Qwen3-1.7B 与 DeepSeek-R1-Distill-Qwen-7B。</div>
+<img src="board610_small_ours2-qwen3.png" alt="610 精简榜" style="max-width:100%;border-radius:8px">
+<div class="note" style="margin-top:8px">固定格式：去掉商业 API；我们保留最好的 2 个臂、阿里（Qwen）保留 3 个，其余外部可下载模型全留。</div>
 </body></html>
 """
     OUT.write_text(page, encoding="utf-8")

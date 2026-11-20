@@ -35,9 +35,9 @@
 ---
 
 
-![610 精简榜（小模型，无商业 API）](docs/bench/board610_small_ours2.png)
+![610 精简榜（固定格式）](docs/bench/board610_small_ours2-qwen3.png)
 
-> 精简版：**去掉商业 API，只留可下载权重**；我们只保留最好的 2 个臂（v4 / soft_v5），并略去参数量不可比的 Qwen3-1.7B 与 DeepSeek-R1-Distill-Qwen-7B。
+> 固定格式：**去掉商业 API**；我们保留最好的 **2 个臂**（v4 / soft_v5），**阿里（Qwen）保留 3 个**，其余外部可下载模型全留。重绘命令：python ops/bench/_plot_board610.py --view small --preset ours2-qwen3
 > 完整榜单见 `docs/bench/board610.png`、`board610.html`、`board610.xlsx`。
 
 ## 一眼看全

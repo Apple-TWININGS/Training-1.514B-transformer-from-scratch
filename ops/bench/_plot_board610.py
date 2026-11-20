@@ -54,7 +54,22 @@ C_V3, C_TOOL, C_KN = "#4C72B0", "#DD8452", "#55A868"
 C_OURS, C_API = "#C0392B", "#7F8C8D"
 
 
-def pick(rows: list[dict], view: str, ours_top: int = 0) -> list[dict]:
+def pick(rows: list[dict], view: str, ours_top: int = 0, preset: str = "") -> list[dict]:
+    """preset="ours2-qwen3"：我们只留 2 个、阿里（Qwen）只留 3 个、其余外部模型全留。"""
+    if preset == "ours2-qwen3":
+        sel = [r for r in rows if not r.get("api")]
+        ours = sorted([r for r in sel if r.get("ours")], key=lambda r: -(r.get("total") or 0))[:2]
+        qwen = sorted([r for r in sel if not r.get("ours") and "qwen" in r.get("model", "").lower()],
+                      key=lambda r: -(r.get("total") or 0))[:3]
+        keep_ids = {id(r) for r in ours + qwen}
+        rest = [r for r in sel if not r.get("ours") and "qwen" not in r.get("model", "").lower()]
+        sel = rest + ours + qwen
+        sel.sort(key=lambda r: (r.get("total") is None, -(r.get("total") or 0)))
+        return sel
+    return _pick_impl(rows, view, ours_top)
+
+
+def _pick_impl(rows: list[dict], view: str, ours_top: int = 0) -> list[dict]:
     """与 webchat.py 的榜单取法一致；`ours_top>0` 时**只保留我们分数最高的 N 个臂**（外部模型全留）。
 
     用途：做「只展示我们最好两个臂」的精简版小模型榜图（Excel/HTML 不动，仅出图）。
@@ -91,13 +106,27 @@ def main() -> None:
     ap.add_argument("--view", default="all", choices=["all", "small"])
     ap.add_argument("--ours-top", type=int, default=0,
                     help=">0 时我们的臂只保留分数最高的 N 个（外部模型全留）")
+    ap.add_argument("--preset", default="", choices=["", "ours2-qwen3"],
+                    help="固定预设：ours2-qwen3 = 我们 2 个 + 阿里 3 个 + 其他外部全留")
+    ap.add_argument("--out", default="", help="输出 png 路径（默认按 view/ours_top 自动命名）")
     ap.add_argument("--exclude", action="append", default=[],
                     help="按子串排除模型（可多次）；用于「暂时去掉参数量比我们大的模型」")
     args = ap.parse_args()
 
     d = json.loads(BOARD.read_text(encoding="utf-8"))
-    rows = pick(d.get("rows", []), args.view, args.ours_top)
+    rows = pick(d.get("rows", []), args.view, args.ours_top, args.preset)
     dropped = []
+    _auto_excl = []
+    if args.preset == "ours2-qwen3":
+        _auto_excl = ["Distill-Qwen-7B"]
+    if _auto_excl:
+        kept = []
+        for r in rows:
+            if any(p in str(r.get("model", "")) for p in _auto_excl):
+                dropped.append(r.get("model"))
+            else:
+                kept.append(r)
+        rows = kept
     if args.exclude:
         kept = []
         for r in rows:
@@ -207,9 +236,12 @@ def main() -> None:
                 "红字 = 我们训的模型，灰字 = 商业 API 锚点。")
     fig.text(0.5, 0.028, note, ha="center", fontsize=8.6, color="#444")
 
-    suffix = f"_ours{args.ours_top}" if args.ours_top else ""
-    out = REPO / "docs" / "bench" / (f"board610{suffix}.png" if args.view == "all"
-                                     else f"board610_small{suffix}.png")
+    if args.out:
+        out = pathlib.Path(args.out)
+    else:
+        suffix = ("_" + args.preset) if args.preset else (f"_ours{args.ours_top}" if args.ours_top else "")
+        out = REPO / "docs" / "bench" / (f"board610{suffix}.png" if args.view == "all"
+                                         else f"board610_small{suffix}.png")
     fig.savefig(out, dpi=130, bbox_inches="tight")
     print(f"已写 {out}（{out.stat().st_size / 1024:.0f} KB）")
 

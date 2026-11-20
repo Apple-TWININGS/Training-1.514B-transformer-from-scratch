@@ -25,6 +25,7 @@ REPO = pathlib.Path(__file__).resolve().parents[2]
 BOARD = REPO / "docs" / "bench" / "board610.json"
 EVAL = REPO / "dist" / "api_runs" / "eval_hf"
 
+OURS_PREFIX = ("1.5B SFT", "armB", "ms", "s16_", "armB_gen", "1.5B base")
 DIMS = ["knowledge", "reasoning", "safety", "halluc", "eq", "creative", "code", "fmt"]
 
 
@@ -77,7 +78,7 @@ def build_row(tag: str, model: str, params: str, note: str, judge: str) -> dict:
         "kn": supp_ok,
         "dims": dims,
         "judge": judge,
-        "ours": False,
+        "ours": any(model.startswith(x) for x in OURS_PREFIX),
         "anchor": False,
         "partial": False,
         "note": note,
