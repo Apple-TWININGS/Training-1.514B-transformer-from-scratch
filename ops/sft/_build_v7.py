@@ -62,11 +62,16 @@ def main() -> int:
     ap.add_argument("--domain-rep", type=int, default=3)
     ap.add_argument("--gk-rep", type=int, default=2)
     ap.add_argument("--inject-rep", type=int, default=2)
+    ap.add_argument("--know-extra", type=int, default=10000,
+                    help="额外上采样知识样本条数（防知识占比被挤压）")
+    ap.add_argument("--val-rows", type=int, default=2000,
+                    help="留出的验证集行数（从训练集剔除）")
+    ap.add_argument("--val-out", default="", help="验证集输出路径（给了才切）")
     ap.add_argument("--tool-rep", type=float, default=2.0,
                     help="工具类样本上采样倍数（tool / tool_json）")
     ap.add_argument("--safety-rep", type=float, default=2.0,
                     help="安全拒答样本上采样倍数（danger_refuse2 / eq_safety / refusal）")
-    ap.add_argument("--code-rep", type=float, default=1.5,
+    ap.add_argument("--code-rep", type=float, default=1.2,
                     help="代码样本上采样倍数（code_exec / code_bank300 / code_textbook）")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -77,6 +82,12 @@ def main() -> int:
     gk = gk_pairs(pathlib.Path(a.gk)) if a.gk else []
 
     rows = []
+    #: 知识补充：把知识桶抬回 16% 以上，避免被代码/工具挤压
+    know_pool = [r for r in base if r.get("tag") in ("know", "know_inject")]
+    if a.know_extra and know_pool:
+        rows_know_extra = random.Random(5).sample(know_pool, min(a.know_extra, len(know_pool)))
+        base = base + rows_know_extra
+        print(f"知识补充：+{len(rows_know_extra)}")
     #: 工具类上采样：格式敏感任务需要更高占比
     def _upsample(rows, tags, rep, seed):
         pool = [r for r in rows if r.get("tag") in tags]
@@ -94,6 +105,19 @@ def main() -> int:
     rows += gk * a.gk_rep
     rows += inject * a.inject_rep
     random.Random(20261120).shuffle(rows)
+
+    #: 留出验证集（1 epoch 时要能看 train/val 是否分叉）
+    val_rows = []
+    if a.val_out and a.val_rows > 0 and len(rows) > a.val_rows * 2:
+        rnd = random.Random(99)
+        idx = set(rnd.sample(range(len(rows)), a.val_rows))
+        val_rows = [rows[i] for i in idx]
+        rows = [r for i, r in enumerate(rows) if i not in idx]
+        pathlib.Path(a.val_out).parent.mkdir(parents=True, exist_ok=True)
+        with open(a.val_out, "w", encoding="utf-8") as f:
+            for r in val_rows:
+                f.write(json.dumps(r, ensure_ascii=False) + chr(10))
+        print(f"验证集 {len(val_rows)} 行 → {a.val_out}")
 
     cnt = collections.Counter(r.get("tag", "?") for r in rows)
     pathlib.Path(a.out).parent.mkdir(parents=True, exist_ok=True)
