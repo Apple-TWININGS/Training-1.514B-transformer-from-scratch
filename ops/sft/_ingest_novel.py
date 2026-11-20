@@ -30,6 +30,8 @@ import re
 #: 只排除「我们工作场景」的实词；公司/税/合同 这类通用词在段子里恰恰是笑点，不能排
 WORK_WORDS = ("镍", "冶炼", "RKEF", "AOD", "招标", "供应商准入", "审计底稿",
               "风控合规部", "象屿", "OSS")
+#: 品牌/竞品名：风格数据里出现会把名字带进小模型，统一过滤
+BRAND_WORDS = ("DeepSeek", "DS", "ChatGPT", "GPT", "Claude", "Qwen", "通义", "文心", "Kimi")
 CJK = re.compile(r"[\u4e00-\u9fff]")
 
 
@@ -83,7 +85,7 @@ def main() -> int:
         elif not ("我" in ans or "：“" in ans or "：" in ans):
             reason = "缺第一人称/对话"
         else:
-            hit = [w for w in WORK_WORDS if w in ans]
+            hit = [w for w in WORK_WORDS + BRAND_WORDS if w in ans]
             if hit:
                 reason = "工作类词汇:" + ",".join(hit[:3])
         if reason:
