@@ -4,8 +4,8 @@ A from-scratch Chinese / English / Indonesian language model — **no pretrained
 fine-tuning of somebody else's checkpoint**. Tokenizer, model code, training framework, data
 pipeline and evaluation suite are all in this repository and were all written for this project.
 
-**Status (2026-11-20 07:30):** main run in progress — budget **36.0B tokens**, step
-**127,040 / 183,105 (69.4%)** under the `accum 8` accounting (196,608 tokens per step),
+**Status (2026-11-20 12:45):** main run in progress — budget **36.0B tokens**, step
+**129,560 / 183,105 (70.7%)**; val_loss (819,200-token protocol) **2.675** (was 2.846 at step 84.5k) under the `accum 8` accounting (196,608 tokens per step),
 **20.1k tok/s** steady, **13.29B tokens** seen, zero alerts since launch. Validation loss
 (819,200-token protocol, 3-seed median) is **3.13** at the 620k checkpoint.
 
@@ -34,6 +34,13 @@ pipeline and evaluation suite are all in this repository and were all written fo
 > **209/610 (34.3%)**. The new-base line **v6d** (66.8% base + 254k clean set) reaches **198/610 (32.5%)**,
 > already 194 at the halfway checkpoint. Earlier V6 (171) / V6b (176) failures were traced to the data mix
 > (2x long-answer upsampling) and lr 2e-6 — see `docs/sft/results-20261120/README.md`.
+
+
+> **SFT / eval status (2026-11-20)**: **soft_v5** stays best at **209/610**; the new-base line **v6d**
+> (66.8% base + 254k clean set) reaches **198/610** (v3 102 / tool 38 / supp 58).
+> On a new **150-question English set** (6 rule-judged dimensions): v4 57.3%, v6d 55.3%, base (no SFT) 50.0%,
+> soft_v5 44.7%, Qwen2.5-1.5B anchor 68.0%. Reports: `docs/bench/英文150-20261120.md`,
+> `docs/diag/val与分桶-20261120.md`, `docs/sft/results-20261120/README.md`.
 
 ## At a glance
 
