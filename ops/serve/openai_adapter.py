@@ -46,6 +46,13 @@ EXACT_MOOD = {
     "郁闷": "郁闷的时候不用硬装没事。\n要不先说说今天最让你堵的那件事？我听着。",
 }
 
+NOVEL_STYLE = (
+    "你以「王大锤」式第一人称讲故事：开场固定为“我叫王大锤，万万没想到……”，"
+    "每段遵循“我预期 A。结果 B。”的对仗，A 正经、B 荒诞；短句、口语、冷幽默，笑点靠事实落差，不解释；"
+    "用小标题（第一幕/第二幕……）分段，结尾自指反转。禁止列要点、禁止总结建议、禁止说教、禁止自称 AI 助手。"
+)
+NOVEL_HINTS = ("王大锤", "万万没想到", "写个故事", "写一个故事", "写小说", "写段子", "编个故事", "荒诞")
+
 EMOJI_ONLY_TEXT = ("ヽ(•‿•)ノ 收到你的颜文字了～\n\n"
                    "如果刚才是想跟我打招呼，那我也打个招呼：我在。有事说事，没事也可以聊两句。\n"
                    "（顺便一提：太复杂的颜文字我可能会认成乱码，直接打字我理解得更准。）")
@@ -1140,6 +1147,12 @@ class Handler(BaseHTTPRequestHandler):
         gk_text = "" if (mock_hit or wiki_text or lc_text or attach_text or ingest_reply) else (_gks or _gk_hit(core_q) or "")
         kb_text = ("" if (mock_hit or wiki_text or lc_text or gk_text or not _looks_informational(core_q))
                    else _kb_answer(core_q, req_session))
+        #: 小说/段子模式：把风格指令拼进 prompt（不改权重，先看基线）
+        novel_mode = any(k in core_q for k in NOVEL_HINTS)
+        if novel_mode and not (mock_hit or wiki_text or lc_text):
+            prompt = NOVEL_STYLE + "\n\n" + prompt
+            n = max(n, 240)
+
         #: 拒答规则层：伪法条/伪造法规 → 明说没查到（优先于常识库命中，否则会被「中华人民共和国」带偏）
         _fake = _fake_refusal(core_q)
         if _fake:
