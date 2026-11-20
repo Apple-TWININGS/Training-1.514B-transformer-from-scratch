@@ -196,6 +196,10 @@ def main() -> int:
     ap.add_argument("--accum", type=int, default=1)
     ap.add_argument("--seq", type=int, default=2048)
     ap.add_argument("--lr", type=float, default=3e-4)
+    ap.add_argument("--rope-theta", type=float, default=10000.0,
+                    help="RoPE base；8K 用 40000，32K 用 500000")
+    ap.add_argument("--max-seq", type=int, default=0,
+                    help="模型窗口（>0 时覆盖 ARCH 的 max_seq，用于长上下文续训）")
     ap.add_argument("--warmup", type=int, default=2000)
     ap.add_argument("--save-every", type=int, default=2000)
     ap.add_argument("--log-every", type=int, default=50)
@@ -257,7 +261,10 @@ def main() -> int:
     assert torch.cuda.is_available(), \
         "无卡开机：训练需要 GPU。数据准备阶段请勿启动训练脚本。"
     say(f"结构来自 {a.config}：{ARCH}（modern=True, tie=True）")
-    model = GPT500(vocab=VOCAB, modern=True, tie=True, **ARCH).cuda(local)
+    if getattr(a, "max_seq", 0):
+        ARCH["max_seq"] = a.max_seq
+    model = GPT500(vocab=VOCAB, modern=True, tie=True,
+                   rope_theta=getattr(a, "rope_theta", 10000.0), **ARCH).cuda(local)
     if a.ac:
         model.grad_ckpt = True                 #: 激活检查点：反向重算，省激活显存
         say("激活检查点：开")

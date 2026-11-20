@@ -227,7 +227,8 @@ class Block(nn.Module):
 
 class GPT500(nn.Module):
     def __init__(self, vocab: int, d: int, n_layer: int, n_head: int, n_kv: int,
-                 hidden: int, max_seq: int, modern: bool, tie: bool):
+                 hidden: int, max_seq: int, modern: bool, tie: bool,
+                 rope_theta: float = 10000.0):
         super().__init__()
         assert d % n_head == 0
         self.modern, self.tie = modern, tie
@@ -235,7 +236,7 @@ class GPT500(nn.Module):
         self.tok_emb = nn.Embedding(vocab, d)
         if modern:
             #: RoPE 不是参数，注册成 buffer（`.pt` 里会存，但 load 时按形状对齐）
-            cos, sin = build_rope(d // n_head, max_seq)
+            cos, sin = build_rope(d // n_head, max_seq, rope_theta)
             self.register_buffer("rope_cos", cos, persistent=False)
             self.register_buffer("rope_sin", sin, persistent=False)
         else:
