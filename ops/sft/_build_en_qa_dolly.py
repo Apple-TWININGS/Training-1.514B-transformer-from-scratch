@@ -33,9 +33,9 @@ print(f"\ndolly 可用 {len(rows)} 条（坏行 {bad}）")
 print("类别:", collections.Counter(r.get("category") for r in rows).most_common())
 
 # ③ 按类别抽样，控制答案长度
-CAP = {"open_qa": 380, "general_qa": 380, "closed_qa": 240, "brainstorming": 200,
-       "classification": 150, "information_extraction": 120, "summarization": 100,
-       "creative_writing": 80}
+CAP = {"open_qa": 900, "general_qa": 850, "closed_qa": 550, "brainstorming": 450,
+       "classification": 350, "information_extraction": 280, "summarization": 220,
+       "creative_writing": 150}
 picked = collections.defaultdict(list)
 for r in rows:
     c = r.get("category")
