@@ -296,7 +296,7 @@
               kind: a.kind === "image" ? "image" : "file",
               name: String(a.name || "附件").slice(0, 160),
               size: Number(a.size) || 0,
-              content: String(a.content || "").slice(0, 140000),
+              content: String(a.content || "").slice(0, 500000),
               dataUrl: dataUrl.length < 4 * 1024 * 1024 ? dataUrl : "",
               mime: String(a.mime || ""),
               width: Number(a.width) || 0,
@@ -2541,13 +2541,38 @@
         if (/^image\//.test(f.type || "")) {
           var image = await readImageFile(f);
           state.attachments.push(image);
+        } else if (/\.pptx$/i.test(f.name || "")) {
+          if (f.size > 28 * 1024 * 1024) {
+            toast("「" + f.name + "」超过 28 MB，未添加", "error");
+            continue;
+          }
+          var pres = await fetch("/api/extract/pptx", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/octet-stream",
+              "X-File-Name": encodeURIComponent(f.name)
+            },
+            body: f
+          });
+          if (pres.status === 401) { showLoginScreen(); continue; }
+          var pdata = await pres.json().catch(function () { return {}; });
+          if (!pres.ok) throw new Error(pdata.error || "PPT 解析失败");
+          state.attachments.push({
+            id: uid("att"), kind: "file", name: f.name, size: f.size,
+            content: String(pdata.text || "").slice(0, 140000)
+          });
+          toast("已提取 " + (pdata.slides || "?") + " 页 PPT 文字", "success");
+        } else if (/\.ppt$/i.test(f.name || "")) {
+          toast("旧版 .ppt 不支持，请先另存为 .pptx", "error", 5000);
+          continue;
         } else {
-          if (f.size > 140000) {
-            toast("「" + f.name + "」超过 140 KB，未添加", "error");
+          if (f.size > 2 * 1024 * 1024) {
+            toast("「" + f.name + "」超过 2 MB，未添加；大文件请用“文档入库”", "error", 5000);
             continue;
           }
           var text = await f.text();
-          state.attachments.push({ id: uid("att"), kind: "file", name: f.name, size: f.size, content: text.slice(0, 140000) });
+          state.attachments.push({ id: uid("att"), kind: "file", name: f.name, size: f.size, content: text.slice(0, 500000) });
+          if (text.length > 500000) toast("文件较大，已截取前 50 万字符；完整内容建议用“文档入库”", "error", 6000);
         }
       } catch (e) {
         toast("读取「" + f.name + "」失败：" + e.message, "error");
@@ -2574,8 +2599,8 @@
         if (a.kind === "image" && a.dataUrl) images.push(a);
         else content += "\n\n<file name=\"" + a.name + "\">\n" + a.content + "\n</file>";
       });
-      if (content.length > 32000) content = content.slice(0, 32000) + "\n…（已截断）";
-      if (total + content.length > 110000) content = content.slice(0, 16000);
+      if (content.length > 120000) content = content.slice(0, 120000) + "\n…（已截断）";
+      if (total + content.length > 500000) content = content.slice(0, 60000);
       total += content.length;
       if (images.length) {
         var blocks = [];
