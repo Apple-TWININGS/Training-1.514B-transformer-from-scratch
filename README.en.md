@@ -4,8 +4,7 @@ A from-scratch Chinese / English / Indonesian language model — **no pretrained
 fine-tuning of somebody else's checkpoint**. Tokenizer, model code, training framework, data
 pipeline and evaluation suite are all in this repository and were all written for this project.
 
-**Status (2026-11-20 12:45):** main run in progress — budget **36.0B tokens**, step
-**129,560 / 183,105 (70.7%)**; val_loss (819,200-token protocol) **2.675** (was 2.846 at step 84.5k) under the `accum 8` accounting (196,608 tokens per step),
+**Status (2026-11-21 20:00):** main run in progress — budget **36.0B tokens**, step **141,200 / 183,105（77.1%）**; val_loss (819,200-token protocol) **2.675** (was 2.846 at step 84.5k) under the `accum 8` accounting (196,608 tokens per step),
 **20.1k tok/s** steady, **13.29B tokens** seen, zero alerts since launch. Validation loss
 (819,200-token protocol, 3-seed median) is **3.13** at the 620k checkpoint.
 
@@ -515,3 +514,5 @@ python ops/vlm/train_align.py --ckpt <sft_I.pt> --steps 3000 --batch 8 --lr 5e-4
 Code: MIT. Model weights: released with the run report. The **vision encoder is SigLIP
 (Apache-2.0), used frozen** — this project does not claim an end-to-end from-scratch multimodal
 model. Data licences are recorded per bucket in `docs/data/`.
+
+> **v7b（2026-11-21）**：75% 基座 + 307,780 条数据、后半程 lr 3e-6；**610 = None**；英文 150 = {'n': 150, 'ok': 65}。
