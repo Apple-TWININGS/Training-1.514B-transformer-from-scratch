@@ -53,5 +53,11 @@
   "file": "armB/armB_S16_ms13b.pt",
   "bytes": 2038809558,
   "mtime": 1794792164.9541173
+ },
+ {
+  "file": "armB/armB_pro.pt",
+  "bytes": 2040000000,
+  "mtime": 0,
+  "note": "用户确认删除（2026-11-21）"
  }
 ]
