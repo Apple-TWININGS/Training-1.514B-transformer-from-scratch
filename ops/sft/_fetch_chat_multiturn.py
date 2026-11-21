@@ -107,7 +107,8 @@ def expand(msgs: list[dict], src: str, tag: str, rnd: random.Random,
     return rows
 
 
-def from_naturalconv(rnd: random.Random, limit: int = 0) -> list[list[str]]:
+def from_naturalconv(rnd: random.Random, limit: int = 0, window: int = 6) -> list[list[str]]:
+    """NaturalConv 每段有 20+ 轮，直接按 2–8 轮过滤会全军覆没；改成滑窗切 6 轮。"""
     from datasets import load_dataset
 
     ds = load_dataset("xywang1/NaturalConv", split="train", streaming=True)
@@ -115,49 +116,57 @@ def from_naturalconv(rnd: random.Random, limit: int = 0) -> list[list[str]]:
     for i, rec in enumerate(ds):
         if limit and i >= limit:
             break
-        turns = clean_dialog(rec.get("content") or [])
-        if turns:
-            out.append(turns)
+        raw = rec.get("content") or []
+        if not isinstance(raw, list):
+            continue
+        for s in range(0, max(1, len(raw) - window + 1), window // 2 or 1):
+            turns = clean_dialog(raw[s:s + window])
+            if turns:
+                out.append(turns)
+                break
     return out
 
 
 def from_oasst1(rnd: random.Random, max_dialogs: int = 6000) -> list[list[dict]]:
+    """中文对话树 → 对话链。放宽口径：不要求 review_result，任何 zh 节点都向上回溯成链。"""
     from datasets import load_dataset
 
     ds = load_dataset("OpenAssistant/oasst1", split="train")
-    zh = [r for r in ds if r.get("lang") == "zh" and not r.get("deleted")
-          and (r.get("review_result") in (True, None))]
+    zh = [r for r in ds if r.get("lang") == "zh" and not r.get("deleted") and (r.get("text") or "").strip()]
+    print(f"  OASST1 中文节点 {len(zh):,}", flush=True)
     by_id = {r["message_id"]: r for r in zh}
-    children: dict[str, list[str]] = {}
-    for r in zh:
-        p = r.get("parent_id")
-        if p:
-            children.setdefault(p, []).append(r["message_id"])
 
-    def build(mid: str) -> list[dict]:
-        r = by_id[mid]
-        chain = [{"role": "user" if r["role"] == "prompter" else "assistant",
-                  "content": clean_turn(r["text"])}]
+    def chain_of(mid: str) -> list[dict]:
+        chain = []
         cur = mid
         guard = 0
-        while children.get(cur) and guard < 8:
-            nxt = children[cur][0]
-            if nxt not in by_id:
+        while cur and guard < 12:
+            r = by_id.get(cur)
+            if r is None:
                 break
-            rr = by_id[nxt]
-            chain.append({"role": "user" if rr["role"] == "prompter" else "assistant",
-                          "content": clean_turn(rr["text"])})
-            cur = nxt
+            chain.append(r)
+            cur = r.get("parent_id")
             guard += 1
-        return chain
+        chain.reverse()
+        return [{"role": "user" if r["role"] == "prompter" else "assistant",
+                 "content": clean_turn(r["text"])} for r in chain]
 
-    roots = [r["message_id"] for r in zh if not r.get("parent_id")]
-    rnd.shuffle(roots)
+    ids = list(by_id)
+    rnd.shuffle(ids)
+    seen_roots: set[str] = set()
     dialogs = []
-    for mid in roots:
-        chain = build(mid)
-        if len(chain) < 2 or not all(ok_turn(m["content"]) for m in chain):
+    for mid in ids:
+        chain = chain_of(mid)
+        if len(chain) < 2:
             continue
+        key = chain[0]["content"] + chain[1]["content"]
+        if key in seen_roots:
+            continue
+        if not all(ok_turn(m["content"]) for m in chain):
+            continue
+        if not any(m["role"] == "assistant" for m in chain):
+            continue
+        seen_roots.add(key)
         dialogs.append(chain)
         if len(dialogs) >= max_dialogs:
             break
