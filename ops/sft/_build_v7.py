@@ -72,7 +72,17 @@ def main() -> int:
     ap.add_argument("--safety-rep", type=float, default=2.0,
                     help="安全拒答样本上采样倍数（danger_refuse2 / eq_safety / refusal）")
     ap.add_argument("--en-rep", type=float, default=1.0,
-                    help="英文样本上采样倍数（english_vocab / english_grammar / english_qa）")
+                    help="英文样本上采样倍数（english_vocab / english_grammar / english_qa 统一）")
+    ap.add_argument("--en-vocab-rep", type=float, default=0.0,
+                    help=">0 时单独指定 english_vocab 倍数")
+    ap.add_argument("--en-grammar-rep", type=float, default=0.0,
+                    help=">0 时单独指定 english_grammar 倍数")
+    ap.add_argument("--en-qa-rep", type=float, default=0.0,
+                    help=">0 时单独指定 english_qa 倍数")
+    ap.add_argument("--en-file", default="",
+                    help="额外英文 QA 文件（jsonl，字段 prompt/answer），如 Dolly 生成的 english_qa_dolly.jsonl")
+    ap.add_argument("--en-file-rep", type=float, default=1.0,
+                    help="额外英文 QA 文件的上采样倍数")
     ap.add_argument("--code-rep", type=float, default=1.2,
                     help="代码样本上采样倍数（code_exec / code_bank300 / code_textbook）")
     ap.add_argument("--out", required=True)
@@ -100,7 +110,23 @@ def main() -> int:
 
     base, n_tool, add_tool = _upsample(base, ("tool", "tool_json"), a.tool_rep, 7)
     base, n_safe, add_safe = _upsample(base, ("danger_refuse2", "eq_safety", "refusal"), a.safety_rep, 11)
-    base, n_en, add_en = _upsample(base, ("english_vocab", "english_grammar", "english_qa"), a.en_rep, 13)
+    #: 英文：可统一（--en-rep）或按 tag 单独指定（v8 用 qa 更高）
+    if a.en_vocab_rep or a.en_grammar_rep or a.en_qa_rep:
+        for tag, rep, seed in (("english_vocab", a.en_vocab_rep or a.en_rep, 13),
+                               ("english_grammar", a.en_grammar_rep or a.en_rep, 17),
+                               ("english_qa", a.en_qa_rep or a.en_rep, 19)):
+            base, n_e, add_e = _upsample(base, (tag,), rep, seed)
+            print(f"英文 {tag}: {n_e} → +{add_e}")
+        n_en, add_en = 0, 0
+    else:
+        base, n_en, add_en = _upsample(base, ("english_vocab", "english_grammar", "english_qa"), a.en_rep, 13)
+    #: 额外英文 QA 文件（Dolly 生成）
+    if a.en_file:
+        extra_en = [json.loads(l) for l in pathlib.Path(a.en_file).read_text(encoding="utf-8").splitlines() if l.strip()]
+        rep = max(1.0, a.en_file_rep)
+        rows_extra = extra_en * int(round(rep))
+        base = base + rows_extra
+        print(f"额外英文 QA {len(extra_en)} 条 ×{rep} = {len(rows_extra)}")
     base, n_code, add_code = _upsample(base, ("code_exec", "code_bank300", "code_textbook", "code_repo"), a.code_rep, 13)
     print(f"工具 {n_tool} → +{add_tool} · 安全 {n_safe} → +{add_safe} · 代码 {n_code} → +{add_code}")
     rows += base
