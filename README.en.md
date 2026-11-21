@@ -54,7 +54,7 @@ pipeline and evaluation suite are all in this repository and were all written fo
 | **Framework** | self-built (`ops/`): sampler, gate, archiver, monitor, eval |
 | **Multimodal** | **v2.1-VL** adapter (frozen SigLIP + projector + LoRA) — specified, ~¥61 to train |
 | **Cross-model eval** | **610 items, judge v5.6: best self-built 209/610 (34.3%, SFT v4), leaderboard in §6.1** |
-| **Current progress** | pre-training **59.8%** (step 109,560) · SFT v4 shipped (209/610) · 66% base due ~Nov 19 |
+| **Current progress** | pre-training **79.2%** (step 145,000 / 28.5B tokens, 2026-11-22) · v8.3 SFT training · v4 still best on 610 (**209/610**) · **v4plus scores 14.3% on the 1,009 set** (below v4's 15.3%) |
 
 ---
 
@@ -62,7 +62,7 @@ pipeline and evaluation suite are all in this repository and were all written fo
 
 | Version | Tokens | Data ratio | What it is | State |
 |---|---:|---:|---|---|
-| **v1.0** | **36B** | **23.8×** | Delivery model: weights + scoring report | **in training (59.8%, step 109,560)** |
+| **v1.0** | **36B** | **23.8×** | Delivery model: weights + scoring report | **in training (79.2%, step 145,000 / 28.5B tokens)**; 93% anneal point = step 170,288 (~2.6 days out) |
 | **v2.0** | 36B + 10–20B = **46B–56B** | 30.4–37.0× | Full version, continued from the 93% snapshot | planned |
 | **32K** | 36B budget | 23.8× | Graduated context 4K → 8K → 16K → 32K | config ready |
 | **3B** | — | — | Next generation, 32K-native | design |
@@ -447,6 +447,38 @@ The probe exists because 1,009 of the 200k SFT rows used exactly the minimising
 “it is normal” construction. ms13b (the final 0.5B arm) removes 1,305 such rows from a
 15k subset and keeps only answers that validate first and then give an actionable step.
 
+
+### 6.5 2026-11-22: v4plus, v8.3, and why the model "can't talk"
+
+| Item | Value |
+|---|---|
+| Pre-training | step **145,000 / 183,105** (79.2%) · 28.5B tokens · 21.5k tok/s · no alerts |
+| 93% anneal point | step **170,288** (~2.6 days out; the decay mixture kicks in there) |
+| v4plus, 1,009-item set (78% base + v4 recipe) | **144/1009 = 14.3%** (common 13.5 / industrial 17.8 / cross 11.0) — below v4's 15.3%, so the new base did not rescue the recipe |
+| v8.3 SFT | 320,000 rows (dedup + quotas + 9.9k arithmetic + 6k chit-chat + knowledge boost) · 40,000 steps · evals queued automatically |
+
+**Why it turned into an exam machine** (details: `docs/sft/口语诊断-20261122.md`)
+
+| v8.3 measurement | Value |
+|---|---|
+| Unique content | **231,022 / 320,000** (27.8% duplicated; tool bucket 77%, english 53%) |
+| Casual / chit-chat prompts | **0.81%** |
+| Tool / JSON prompts | 12.6% (9.4% of answers start with `{"to`) |
+| Answers starting with code | 9.9%; with "step 1 / formula / conclusion" style 4.7% |
+| Answer length | median **222 chars** (the 500M "S" rounds used 48–94) |
+| Training intensity | 40,000 steps × 8 × 1024 = **328M tokens** over ~60M tokens of data ≈ **5.5 epochs** |
+
+Conclusion: **"can it talk" is set by the share of short, conversational answers; "can it answer exams"
+by knowledge/tool coverage.** Training the exam data 5.5 times does not create the former — it just
+hardens the "question in, 250-word answer sheet out" prior.
+
+Same-repo control: `M500L_S16` (1,512 persona/short-answer rows, 1,000 steps) talks fine but scores 61/610;
+`armB_S16_B200k_ms5` (200k exam rows) scores 168/610 yet 0/18 on EQ until 2,000 `eq_action2` rows were added.
+
+**Fix in progress**: (1) a 1,000-step chat patch (7,261 short/persona/emotional rows, lr 3e-6) on top of v8.3;
+(2) v8.4 raises the conversational share to 12–15% (LCCC 20–30k + Chinese OASST1 3–5k + NaturalConv 19.9k);
+(3) step count is now computed as *unique rows × 1–1.5 epochs*, not a fixed 40k; (4) multi-turn data is rendered as
+`设定：/问：/答：` with one sample per assistant turn, so single-turn `问：/答：` is no longer the only shape.
 
 ## 7. Two pitfalls that change conclusions
 
