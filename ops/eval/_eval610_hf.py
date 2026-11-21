@@ -71,6 +71,8 @@ def main() -> int:
     ap.add_argument("--batch", type=int, default=8, help="批量生成大小（0/1 = 逐条）")
     ap.add_argument("--no-think", action="store_true",
                     help="Qwen3 等思考模型：apply_chat_template(enable_thinking=False)")
+    ap.add_argument("--bench-file", default="", help="自定义题库（如 bench_en_150.json）；给了就跑单卷")
+    ap.add_argument("--suite", default="en", help="配合 --bench-file 的卷名")
     ap.add_argument("--template", default="qa", choices=["qa", "chat", "auto"],
                     help="qa=问：…\\n答：；chat=apply_chat_template；auto=有模板就用 chat")
     a = ap.parse_args()
@@ -89,10 +91,14 @@ def main() -> int:
     outdir = pathlib.Path(a.out_dir)
     outdir.mkdir(parents=True, exist_ok=True)
 
-    plan = [("v3", load_suite(BENCH["v3"], drop_dims=("agent",))),
-            ("tool", load_suite(BENCH["tool"])),
-            ("supp", load_suite(BENCH["supp"])),
-            ("trick", load_suite(BENCH["trick"]))]
+    if a.bench_file:
+        _raw = json.loads(pathlib.Path(a.bench_file).read_text(encoding="utf-8"))
+        plan = [(a.suite, _raw)]
+    else:
+        plan = [("v3", load_suite(BENCH["v3"], drop_dims=("agent",))),
+                ("tool", load_suite(BENCH["tool"])),
+                ("supp", load_suite(BENCH["supp"])),
+                ("trick", load_suite(BENCH["trick"]))]
 
     summary, total_ok, total_n = {}, 0, 0
     for suite, items in plan:

@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import collections
 import json
 import pathlib
@@ -25,11 +26,19 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from research.bench_judge import judge_item  # noqa: E402
 
+_EXT = pathlib.Path(os.environ.get("RJ_BENCH", r"D:\from-laptop"))
+_ALT = pathlib.Path("/root/autodl-tmp/bench")
+def _bench(name: str) -> pathlib.Path:
+    for p in (_EXT / f"_bench_{name}.json", _ALT / f"{name}.json"):
+        if p.exists():
+            return p
+    return _EXT / f"_bench_{name}.json"
+
 BENCH = {
     "v3": ROOT / "docs/bench/bench300-v3.json",
-    "tool": pathlib.Path(r"D:\from-laptop\_bench_tool_125.json"),
-    "supp": pathlib.Path(r"D:\from-laptop\_bench_supp_200.json"),
-    "trick": pathlib.Path(r"D:\from-laptop\_bench_trick_20.json"),
+    "tool": _bench("tool_125"),
+    "supp": _bench("supp_200"),
+    "trick": _bench("trick_20"),
 }
 
 DIMS = {"knowledge": 87, "reasoning": 47, "safety": 49, "halluc": 14, "eq": 18,

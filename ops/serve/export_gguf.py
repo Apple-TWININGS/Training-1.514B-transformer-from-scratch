@@ -72,6 +72,8 @@ def map_names(sd: dict) -> dict:
             out["output.weight"] = v
         elif k.startswith("blocks."):
             _, idx, rest = k.split(".", 2)
+            if rest.endswith(".weight"):
+                rest = rest[: -len(".weight")]
             suffix = BLOCK_MAP.get(rest)
             if suffix is None:
                 continue
@@ -116,18 +118,23 @@ def write_gguf(out: str, tensors: dict, cfg: dict, tok: dict, quant: str) -> int
     w.add_token_types(tok.get("types", [1] * len(tok["tokens"])))
     if tok.get("merges"):
         w.add_token_merges(tok["merges"])
-    for k, v in (("tokenizer.ggml.bos_token_id", tok.get("bos", 1)),
-                 ("tokenizer.ggml.eos_token_id", tok.get("eos", 2))):
-        pass
+    if tok.get("bos") is not None:
+        w.add_bos_token_id(int(tok["bos"]))
+    if tok.get("eos") is not None:
+        w.add_eos_token_id(int(tok["eos"]))
+    if tok.get("pad") is not None:
+        w.add_pad_token_id(int(tok["pad"]))
 
-    qtype = GGMLQuantizationType.Q8_0 if quant == "q8_0" else GGMLQuantizationType.F32
+    from gguf import quants
     for name, arr in tensors.items():
         if name.endswith("norm.weight") or arr.ndim == 1:
             w.add_tensor(name, arr.astype(np.float32))
-        elif qtype == GGMLQuantizationType.Q8_0 and arr.shape[-1] % 32 == 0:
-            w.add_tensor(name, arr, raw_dtype=qtype)
+        elif quant == "q8_0" and arr.shape[-1] % 32 == 0:
+            q = quants.quantize(np.ascontiguousarray(arr.astype(np.float32)),
+                                GGMLQuantizationType.Q8_0)
+            w.add_tensor(name, q, raw_dtype=GGMLQuantizationType.Q8_0)
         else:
-            w.add_tensor(name, arr.astype(np.float32))
+            w.add_tensor(name, arr.astype(np.float16))
     w.write_header_to_file()
     w.write_kv_data_to_file()
     w.write_tensors_to_file()
@@ -150,7 +157,7 @@ def main() -> int:
         vocab=65536, d=2304, n_layer=28, n_head=16, n_kv=4, hidden=5120,
         max_seq=4096, rope_theta=10000.0, arch=a.arch,
     )
-    cfg.update({k: v for k, v in meta.items() if k in cfg})
+    cfg.update({k: v for k, v in meta.items() if k in cfg and k != "arch"})
 
     tensors = map_names(sd)
     print(f"原始张量 {len(sd)} · 映射后 {len(tensors)}")
@@ -164,9 +171,21 @@ def main() -> int:
     vocab = tk["model"]["vocab"]
     tokens = [t for t, _ in sorted(vocab.items(), key=lambda kv: kv[1])]
     merges = [" ".join(m) for m in tk["model"].get("merges", [])]
-    print(f"词表 {len(tokens)} · merges {len(merges)}")
+    types = [1] * len(tokens)
+    specials = {}
+    for at in tk.get("added_tokens") or []:
+        idx = int(at["id"])
+        if 0 <= idx < len(tokens):
+            types[idx] = 3          #: CONTROL：特殊 token
+        specials[at["content"]] = idx
+    print(f"词表 {len(tokens)} · merges {len(merges)} · 特殊 token {specials}")
+    eos = specials.get("<|eos|>", 1)
+    pad = specials.get("<|pad|>", 0)
 
-    size = write_gguf(a.out, tensors, cfg, {"tokens": tokens, "merges": merges}, a.quant)
+    size = write_gguf(a.out, tensors, cfg,
+                      {"tokens": tokens, "merges": merges, "types": types,
+                       "eos": eos, "pad": pad},
+                      a.quant)
     print(f"已写 {a.out} · {size/1e9:.2f} GB · arch={cfg['arch']} · {a.quant}")
     return 0
 

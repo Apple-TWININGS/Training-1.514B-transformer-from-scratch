@@ -83,6 +83,16 @@ pre-model gate returns 12356/120/110 for explicit self-harm phrases.
 {\texttt{github.com/Apple-TWININGS/Training-a-transformer-from-scratch}}
 \vspace{0.4em}
 
+
+\section{The 1.5B main run (2026-11)}\label{sec:main15}
+A 1.51B-parameter decoder (d=2304, L=28, H=16, KV=4, SwiGLU 5120, RoPE, QK-norm, tied
+embeddings) was trained from scratch on a 36B-token budget with a 30\% English,
+Chinese-mix curriculum; throughput 21.5k tokens/s on two 80GB GPUs (2-way DDP).
+Validation loss (819,200 held-out tokens) fell from 2.846 at 84.5k steps to 2.675 at 129k.
+After supervised fine-tuning (307,780 samples, ~0.5 epoch at lr 3e-6), the resulting model scores
+\textbf{197/610} (32.3\%) on our in-house 610-item suite and
+65/150 (43.3\%) on a rule-judged English suite.
+
 \section{Introduction}
 
 Two decisions dominate the cost of training a language model: how text is
