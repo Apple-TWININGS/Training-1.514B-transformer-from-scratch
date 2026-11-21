@@ -52,18 +52,52 @@
     });
   }
 
-  function upload(file) {
-    toast("正在解析并入库：" + file.name + " …");
-    readB64(file).then(function (b64) {
-      return origFetch(ADAPTER + "/v1/kb/ingest", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: file.name, session: sid, content_b64: b64 })
-      });
+  function ingest(name, b64, displayName) {
+    return origFetch(ADAPTER + "/v1/kb/ingest", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: name, session: sid, content_b64: b64 })
     }).then(function (r) { return r.json(); }).then(function (j) {
-      if (j && j.ok) toast("已入库 " + j.chunks + " 段（" + file.name + "）——现在可以就它提问了");
+      if (j && j.ok) toast("已入库 " + j.chunks + " 段（" + (displayName || name) + "）——现在可以就它提问了");
       else toast("入库失败：" + ((j && j.error) || "未知原因"));
-    }).catch(function (e) { toast("入库失败：" + e.message); });
+    });
+  }
+
+  function extractPptx(file) {
+    toast("正在解析 PPT：" + file.name + " …");
+    return origFetch("/api/extract/pptx", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/octet-stream",
+        "X-File-Name": encodeURIComponent(file.name)
+      },
+      body: file
+    }).then(function (r) {
+      return r.json().then(function (j) {
+        if (!r.ok) throw new Error((j && j.error) || ("HTTP " + r.status));
+        return j;
+      });
+    }).then(function (j) {
+      var text = String(j.text || "");
+      if (!text) throw new Error("PPT 里没有可提取文字");
+      toast("已提取 " + (j.slides || "?") + " 页，正在入库…");
+      return readB64(new Blob([text], { type: "text/plain" })).then(function (b64) {
+        return ingest(file.name.replace(/\.pptx$/i, ".txt"), b64, file.name);
+      });
+    });
+  }
+
+  function upload(file) {
+    if (/\.ppt$/i.test(file.name)) {
+      toast("旧版 .ppt 不支持，请先另存为 .pptx");
+      return;
+    }
+    var run = /\.pptx$/i.test(file.name)
+      ? extractPptx(file)
+      : (toast("正在解析并入库：" + file.name + " …"), readB64(file).then(function (b64) {
+          return ingest(file.name, b64, file.name);
+        }));
+    run.catch(function (e) { toast("入库失败：" + e.message); });
   }
 
   function addButton() {
