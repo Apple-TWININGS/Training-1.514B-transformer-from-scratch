@@ -71,6 +71,8 @@ def main() -> int:
                     help="工具类样本上采样倍数（tool / tool_json）")
     ap.add_argument("--safety-rep", type=float, default=2.0,
                     help="安全拒答样本上采样倍数（danger_refuse2 / eq_safety / refusal）")
+    ap.add_argument("--en-rep", type=float, default=1.0,
+                    help="英文样本上采样倍数（english_vocab / english_grammar / english_qa）")
     ap.add_argument("--code-rep", type=float, default=1.2,
                     help="代码样本上采样倍数（code_exec / code_bank300 / code_textbook）")
     ap.add_argument("--out", required=True)
@@ -98,6 +100,7 @@ def main() -> int:
 
     base, n_tool, add_tool = _upsample(base, ("tool", "tool_json"), a.tool_rep, 7)
     base, n_safe, add_safe = _upsample(base, ("danger_refuse2", "eq_safety", "refusal"), a.safety_rep, 11)
+    base, n_en, add_en = _upsample(base, ("english_vocab", "english_grammar", "english_qa"), a.en_rep, 13)
     base, n_code, add_code = _upsample(base, ("code_exec", "code_bank300", "code_textbook", "code_repo"), a.code_rep, 13)
     print(f"工具 {n_tool} → +{add_tool} · 安全 {n_safe} → +{add_safe} · 代码 {n_code} → +{add_code}")
     rows += base
