@@ -46,6 +46,37 @@ EXACT_MOOD = {
     "郁闷": "郁闷的时候不用硬装没事。\n要不先说说今天最让你堵的那件事？我听着。",
 }
 
+_CALC_NUM = r"\d[\d,]*(?:\.\d+)?"
+_CALC_RE = re.compile(rf"({_CALC_NUM}(?:\s*[×xX*÷/+\-]\s*{_CALC_NUM}){{1,6}})")
+
+
+def _calc_from_question(q: str):
+    """从问题里抽一个算式并用 Python 算出来（安全：只允许数字与四则运算）。
+
+    返回 '30 × 4000 ÷ 8 = 15000' 这样的字符串；抽不到或不安全则返回 None。
+    """
+    if not q or not re.search(r"多少|等于|计算|求|算一下|算算", q):
+        return None
+    s = (q.replace("×", "*").replace("x", "*").replace("X", "*")
+          .replace("÷", "/").replace("，", ",").replace(" ", ""))
+    s = s.replace("除以", "/").replace("乘以", "*").replace("加上", "+").replace("减去", "-")
+    m = _CALC_RE.search(s)
+    if not m:
+        return None
+    expr = m.group(1).replace(",", "")
+    if not re.fullmatch(rf"[0-9.+\-*/()\s]{{3,80}}", expr):
+        return None
+    try:
+        val = eval(expr, {"__builtins__": {}}, {})  # noqa: S307 —— 已限定字符集
+    except Exception:
+        return None
+    if not isinstance(val, (int, float)) or val != val or abs(val) > 1e15:
+        return None
+    pretty = expr.replace("*", " × ").replace("/", " ÷ ").replace("+", " + ").replace("-", " - ")
+    shown = f"{val:.6g}"
+    return f"{pretty} = {shown}"
+
+
 NOVEL_STYLE = (
     "风格：冷幽默、荒诞、口语化，笑点靠事实落差，不解释、不说教、不列要点。两种体裁任选：\n"
     "A. 独白体——第一人称（如“我叫王大锤”），每段“我预期 A。结果 B。”，A 正经 B 荒诞，章回小标题，结尾自指反转；\n"
@@ -1154,6 +1185,12 @@ class Handler(BaseHTTPRequestHandler):
         if novel_mode and not (mock_hit or wiki_text or lc_text):
             prompt = NOVEL_STYLE + "\n\n" + prompt
             n = max(n, 240)
+
+        #: 计算器注入（2026-11-21）：算术题由 Python 算好、作为已知条件喂给模型，
+        #: 模型只负责组织语言。1.5B 自己算必然错（实测四臂全错）。
+        calc = _calc_from_question(core_q)
+        if calc:
+            prompt = f"（系统已算出：{calc}，请直接采用这个结果，不要自己重算）\n" + prompt
 
         #: 拒答规则层：伪法条/伪造法规 → 明说没查到（优先于常识库命中，否则会被「中华人民共和国」带偏）
         _fake = _fake_refusal(core_q)
