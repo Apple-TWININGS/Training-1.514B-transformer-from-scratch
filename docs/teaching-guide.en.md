@@ -85,7 +85,7 @@ Transformer与训练（从零实现）/
 | **Modular** | `models/`, `data/`, and `rag.py` / `quantize.py` / `dashboard.py` under `teaching/` |
 | **Unit tests** | model shapes / causal mask / dataset / config / paged KV |
 | **Docker** | `Dockerfile` + `docker-compose.yml` one-click deploy |
-| **English docs** | `README.en.md` for international users |
+| **English docs** | `README.md` for international users |
 
 ---
 
