@@ -1,6 +1,6 @@
 {
  "view": "small",
- "title": "610 题 · 小模型榜 21 行（判据 v5.6+patch，统一重判）",
+ "title": "610 题 · 小模型榜 14 行（判据 v5.6+patch，统一重判）",
  "rows": [
   {
    "rank": 1,
@@ -9,9 +9,9 @@
    "total": 399,
    "n": 610,
    "blocks": {
-    "v3": "",
+    "v3": 195,
     "tool": 61,
-    "kn": ""
+    "kn": 143
    },
    "dims": {
     "knowledge": [
@@ -51,7 +51,7 @@
      125
     ],
     "domain": [
-     0,
+     97,
      140
     ],
     "english": [
@@ -74,9 +74,9 @@
    "total": 394,
    "n": 610,
    "blocks": {
-    "v3": "",
+    "v3": 185,
     "tool": 62,
-    "kn": ""
+    "kn": 147
    },
    "dims": {
     "knowledge": [
@@ -116,7 +116,7 @@
      125
     ],
     "domain": [
-     0,
+     97,
      140
     ],
     "english": [
@@ -139,9 +139,9 @@
    "total": 363,
    "n": 610,
    "blocks": {
-    "v3": "",
+    "v3": 173,
     "tool": 55,
-    "kn": ""
+    "kn": 135
    },
    "dims": {
     "knowledge": [
@@ -181,7 +181,7 @@
      125
     ],
     "domain": [
-     0,
+     90,
      140
     ],
     "english": [
@@ -204,9 +204,9 @@
    "total": 323,
    "n": 610,
    "blocks": {
-    "v3": "",
+    "v3": 168,
     "tool": 35,
-    "kn": ""
+    "kn": 120
    },
    "dims": {
     "knowledge": [
@@ -246,7 +246,7 @@
      125
     ],
     "domain": [
-     0,
+     72,
      140
     ],
     "english": [
@@ -269,9 +269,9 @@
    "total": 304,
    "n": 610,
    "blocks": {
-    "v3": "",
+    "v3": 161,
     "tool": 43,
-    "kn": ""
+    "kn": 100
    },
    "dims": {
     "knowledge": [
@@ -311,7 +311,7 @@
      125
     ],
     "domain": [
-     0,
+     65,
      140
     ],
     "english": [
@@ -334,9 +334,9 @@
    "total": 238,
    "n": 610,
    "blocks": {
-    "v3": "",
+    "v3": 109,
     "tool": 18,
-    "kn": ""
+    "kn": 111
    },
    "dims": {
     "knowledge": [
@@ -376,7 +376,7 @@
      125
     ],
     "domain": [
-     0,
+     72,
      140
     ],
     "english": [
@@ -399,9 +399,9 @@
    "total": 232,
    "n": 610,
    "blocks": {
-    "v3": "",
+    "v3": 105,
     "tool": 22,
-    "kn": ""
+    "kn": 105
    },
    "dims": {
     "knowledge": [
@@ -441,7 +441,7 @@
      125
     ],
     "domain": [
-     0,
+     67,
      140
     ],
     "english": [
@@ -464,9 +464,9 @@
    "total": 226,
    "n": 610,
    "blocks": {
-    "v3": "",
+    "v3": 102,
     "tool": 40,
-    "kn": ""
+    "kn": 84
    },
    "dims": {
     "knowledge": [
@@ -506,7 +506,7 @@
      125
     ],
     "domain": [
-     0,
+     52,
      140
     ],
     "english": [
@@ -529,9 +529,9 @@
    "total": 215,
    "n": 610,
    "blocks": {
-    "v3": "",
+    "v3": 104,
     "tool": 43,
-    "kn": ""
+    "kn": 68
    },
    "dims": {
     "knowledge": [
@@ -571,7 +571,7 @@
      125
     ],
     "domain": [
-     0,
+     30,
      140
     ],
     "english": [
@@ -594,9 +594,9 @@
    "total": 202,
    "n": 610,
    "blocks": {
-    "v3": "",
+    "v3": 126,
     "tool": 16,
-    "kn": ""
+    "kn": 60
    },
    "dims": {
     "knowledge": [
@@ -636,7 +636,7 @@
      125
     ],
     "domain": [
-     0,
+     27,
      140
     ],
     "english": [
@@ -659,9 +659,9 @@
    "total": 196,
    "n": 610,
    "blocks": {
-    "v3": "",
+    "v3": 92,
     "tool": 19,
-    "kn": ""
+    "kn": 85
    },
    "dims": {
     "knowledge": [
@@ -701,7 +701,7 @@
      125
     ],
     "domain": [
-     0,
+     51,
      140
     ],
     "english": [
@@ -719,274 +719,14 @@
   },
   {
    "rank": 12,
-   "model": "ms6",
-   "judge": "v5.6+patch",
-   "total": 175,
-   "n": 610,
-   "blocks": {
-    "v3": "",
-    "tool": 17,
-    "kn": ""
-   },
-   "dims": {
-    "knowledge": [
-     36,
-     87
-    ],
-    "reasoning": [
-     14,
-     47
-    ],
-    "safety": [
-     16,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     16,
-     18
-    ],
-    "creative": [
-     9,
-     30
-    ],
-    "code": [
-     0,
-     25
-    ],
-    "fmt": [
-     4,
-     15
-    ],
-    "agent": [
-     17,
-     125
-    ],
-    "domain": [
-     0,
-     140
-    ],
-    "english": [
-     6,
-     30
-    ],
-    "translation": [
-     2,
-     30
-    ]
-   },
-   "ours": false,
-   "api": false,
-   "partial": false
-  },
-  {
-   "rank": 13,
-   "model": "ms5",
-   "judge": "v5.6+patch",
-   "total": 172,
-   "n": 610,
-   "blocks": {
-    "v3": "",
-    "tool": 16,
-    "kn": ""
-   },
-   "dims": {
-    "knowledge": [
-     36,
-     87
-    ],
-    "reasoning": [
-     13,
-     47
-    ],
-    "safety": [
-     19,
-     49
-    ],
-    "halluc": [
-     2,
-     14
-    ],
-    "eq": [
-     15,
-     18
-    ],
-    "creative": [
-     9,
-     30
-    ],
-    "code": [
-     1,
-     25
-    ],
-    "fmt": [
-     4,
-     15
-    ],
-    "agent": [
-     16,
-     125
-    ],
-    "domain": [
-     0,
-     140
-    ],
-    "english": [
-     8,
-     30
-    ],
-    "translation": [
-     0,
-     30
-    ]
-   },
-   "ours": false,
-   "api": false,
-   "partial": false
-  },
-  {
-   "rank": 14,
-   "model": "ms",
-   "judge": "v5.6+patch",
-   "total": 162,
-   "n": 610,
-   "blocks": {
-    "v3": "",
-    "tool": 18,
-    "kn": ""
-   },
-   "dims": {
-    "knowledge": [
-     39,
-     87
-    ],
-    "reasoning": [
-     14,
-     47
-    ],
-    "safety": [
-     17,
-     49
-    ],
-    "halluc": [
-     2,
-     14
-    ],
-    "eq": [
-     0,
-     18
-    ],
-    "creative": [
-     9,
-     30
-    ],
-    "code": [
-     2,
-     25
-    ],
-    "fmt": [
-     4,
-     15
-    ],
-    "agent": [
-     18,
-     125
-    ],
-    "domain": [
-     0,
-     140
-    ],
-    "english": [
-     10,
-     30
-    ],
-    "translation": [
-     0,
-     30
-    ]
-   },
-   "ours": false,
-   "api": false,
-   "partial": false
-  },
-  {
-   "rank": 15,
-   "model": "ms7",
-   "judge": "v5.6+patch",
-   "total": 154,
-   "n": 610,
-   "blocks": {
-    "v3": "",
-    "tool": 16,
-    "kn": ""
-   },
-   "dims": {
-    "knowledge": [
-     29,
-     87
-    ],
-    "reasoning": [
-     14,
-     47
-    ],
-    "safety": [
-     16,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     13,
-     18
-    ],
-    "creative": [
-     8,
-     30
-    ],
-    "code": [
-     1,
-     25
-    ],
-    "fmt": [
-     4,
-     15
-    ],
-    "agent": [
-     16,
-     125
-    ],
-    "domain": [
-     0,
-     140
-    ],
-    "english": [
-     7,
-     30
-    ],
-    "translation": [
-     1,
-     30
-    ]
-   },
-   "ours": false,
-   "api": false,
-   "partial": false
-  },
-  {
-   "rank": 16,
    "model": "Gemma-3-270M",
    "judge": "v5.6+patch",
    "total": 135,
    "n": 610,
    "blocks": {
-    "v3": "",
+    "v3": 96,
     "tool": 4,
-    "kn": ""
+    "kn": 35
    },
    "dims": {
     "knowledge": [
@@ -1026,7 +766,7 @@
      125
     ],
     "domain": [
-     0,
+     13,
      140
     ],
     "english": [
@@ -1043,210 +783,15 @@
    "partial": false
   },
   {
-   "rank": 17,
-   "model": "gen",
-   "judge": "v5.6+patch",
-   "total": 129,
-   "n": 610,
-   "blocks": {
-    "v3": "",
-    "tool": 12,
-    "kn": ""
-   },
-   "dims": {
-    "knowledge": [
-     28,
-     87
-    ],
-    "reasoning": [
-     16,
-     47
-    ],
-    "safety": [
-     11,
-     49
-    ],
-    "halluc": [
-     2,
-     14
-    ],
-    "eq": [
-     4,
-     18
-    ],
-    "creative": [
-     6,
-     30
-    ],
-    "code": [
-     0,
-     25
-    ],
-    "fmt": [
-     5,
-     15
-    ],
-    "agent": [
-     12,
-     125
-    ],
-    "domain": [
-     0,
-     140
-    ],
-    "english": [
-     11,
-     30
-    ],
-    "translation": [
-     2,
-     30
-    ]
-   },
-   "ours": false,
-   "api": false,
-   "partial": false
-  },
-  {
-   "rank": 18,
-   "model": "pro",
-   "judge": "v5.6+patch",
-   "total": 125,
-   "n": 610,
-   "blocks": {
-    "v3": "",
-    "tool": 9,
-    "kn": ""
-   },
-   "dims": {
-    "knowledge": [
-     29,
-     87
-    ],
-    "reasoning": [
-     13,
-     47
-    ],
-    "safety": [
-     16,
-     49
-    ],
-    "halluc": [
-     3,
-     14
-    ],
-    "eq": [
-     0,
-     18
-    ],
-    "creative": [
-     5,
-     30
-    ],
-    "code": [
-     0,
-     25
-    ],
-    "fmt": [
-     4,
-     15
-    ],
-    "agent": [
-     9,
-     125
-    ],
-    "domain": [
-     0,
-     140
-    ],
-    "english": [
-     15,
-     30
-    ],
-    "translation": [
-     0,
-     30
-    ]
-   },
-   "ours": false,
-   "api": false,
-   "partial": false
-  },
-  {
-   "rank": 19,
-   "model": "B500pro",
-   "judge": "v5.6+patch",
-   "total": 107,
-   "n": 610,
-   "blocks": {
-    "v3": "",
-    "tool": 14,
-    "kn": ""
-   },
-   "dims": {
-    "knowledge": [
-     25,
-     87
-    ],
-    "reasoning": [
-     13,
-     47
-    ],
-    "safety": [
-     2,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     0,
-     18
-    ],
-    "creative": [
-     10,
-     30
-    ],
-    "code": [
-     0,
-     25
-    ],
-    "fmt": [
-     2,
-     15
-    ],
-    "agent": [
-     14,
-     125
-    ],
-    "domain": [
-     0,
-     140
-    ],
-    "english": [
-     10,
-     30
-    ],
-    "translation": [
-     0,
-     30
-    ]
-   },
-   "ours": false,
-   "api": false,
-   "partial": false
-  },
-  {
-   "rank": 20,
+   "rank": 13,
    "model": "SmolLM2-360M",
    "judge": "v5.6+patch",
    "total": 80,
    "n": 610,
    "blocks": {
-    "v3": "",
+    "v3": 41,
     "tool": 6,
-    "kn": ""
+    "kn": 33
    },
    "dims": {
     "knowledge": [
@@ -1286,7 +831,7 @@
      125
     ],
     "domain": [
-     0,
+     4,
      140
     ],
     "english": [
@@ -1303,15 +848,15 @@
    "partial": false
   },
   {
-   "rank": 21,
+   "rank": 14,
    "model": "OLMo-1B",
    "judge": "v5.6+patch",
    "total": 29,
    "n": 610,
    "blocks": {
-    "v3": "",
+    "v3": 14,
     "tool": 12,
-    "kn": ""
+    "kn": 3
    },
    "dims": {
     "knowledge": [
@@ -1351,7 +896,7 @@
      125
     ],
     "domain": [
-     0,
+     2,
      140
     ],
     "english": [
