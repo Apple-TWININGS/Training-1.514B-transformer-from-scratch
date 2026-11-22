@@ -72,22 +72,25 @@ Spreadsheet with per-dimension columns, dual 610 / 470 ranks and the strict-re-j
 | 10 | Qwen3-1.7B | 392 | 300 | 92 |
 | 11 | Qwen2.5-1.5B-Instruct | 388 | 294 | 94 |
 | 12 | Qwen3.5-0.8B-Instruct | 357 | 272 | 85 |
-| 13 | MiniCPM4-0.5B | 297 | 235 | 62 |
-| 14 | DeepSeek-R1-Distill-7B | 231 | 162 | 69 |
-| 15 | Hunyuan-0.5B | 224 | 161 | 63 |
-| **16** | **ours — v8.14 (latest)** | **226** | 174 | 52 |
-| 17 | ours — v4 (56.7% base) | 209 | 185 | 30 |
-| 18 | Llama-3.2-1B-Instruct | 206 | 182 | 27 |
-| 19 | ours — v8.10 | 204 | 163 | 39 |
-| 20 | ours — v8.3+patch | 202 | 173 | 27 |
-| 21 | ours — v6d | 198 | 173 | 31 |
-| 22 | ours — v7b | 197 | 165 | 36 |
-| 23 | ours — v8.13 | 196 | 151 | 39 |
-| 24 | DeepSeek-R1-Distill-1.5B | 188 | 145 | 51 |
-| 25 | 500M arm — ms6 | 170 | 120 | 50 |
-| 26 | 500M arm — ms5 | 168 | 121 | 47 |
+| 13 | MiniCPM-1B-sft | 323 | 256 | 67 |
+| 14 | MiniCPM4-0.5B | 297 | 235 | 62 |
+| 15 | DeepSeek-R1-Distill-7B | 231 | 162 | 69 |
+| 16 | Hunyuan-0.5B | 224 | 161 | 63 |
+| **17** | **ours — v8.14 (latest)** | **226** | 174 | 52 |
+| 18 | ours — v4 (56.7% base) | 209 | 185 | 30 |
+| 19 | Llama-3.2-1B-Instruct | 206 | 182 | 27 |
+| 20 | ours — v8.10 | 204 | 163 | 39 |
+| 21 | ours — v8.3+patch | 202 | 173 | 27 |
+| 22 | ours — v6d | 198 | 173 | 31 |
+| 23 | ours — v7b | 197 | 165 | 36 |
+| 24 | ours — v8.13 | 196 | 151 | 39 |
+| 25 | DeepSeek-R1-Distill-1.5B | 188 | 145 | 51 |
+| 26 | 500M arm — ms6 | 170 | 120 | 50 |
+| 27 | 500M arm — ms5 | 168 | 121 | 47 |
 
 Reading notes:
+- **MiniCPM-1B-sft scored 323/610** once we re-ran it end-to-end in a legacy
+  transformers 4.36 environment (its old `modeling_minicpm.py` breaks on transformers 5.x).
 - **v8.14 (2026-11-23) is our new best: 226/610 (37.0%)** — tool 40/125 (was 28), knowledge 39/87, eq 16/18.
   It ran 3 epochs, which supports the epoch-count hypothesis below.
 - Before v8.14, **v4 (a 56.7%-base SFT) beat every later version** — because it ran 5 epochs (23,736 steps) while
