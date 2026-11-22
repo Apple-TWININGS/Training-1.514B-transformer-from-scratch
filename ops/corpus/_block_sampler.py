@@ -22,13 +22,13 @@ import threading
 
 import numpy as np
 
-from ops.corpus._masked_sampler import NEW, V20, MaskedSampler
+from ops.corpus._masked_sampler import NEW, V20, MaskedSampler, _shard_ok, _SKIP_PROFILES
 
 
 class BlockSampler(MaskedSampler):
     """在 MaskedSampler 上加顺序读 buffer。对外接口不变（next_tokens）。"""
 
-    def __init__(self, *a, readahead_tokens: int = 8_000_000, **kw) -> None:
+    def __init__(self, *a, readahead_tokens: int = 16_000_000, **kw) -> None:
         super().__init__(*a, **kw)
         self.readahead = int(readahead_tokens)
         self._buf: np.ndarray = np.zeros(0, dtype=np.uint16)
@@ -62,7 +62,9 @@ class BlockSampler(MaskedSampler):
             if self._buf_pos + need + 1 <= self._buf.size:
                 win = self._buf[self._buf_pos: self._buf_pos + need + 1]
                 self._buf_pos += need
-                return win
+                #: 2026-11-22 修：注入必须写在**这个** return 上。
+                #: 之前写在 MaskedSampler.next_tokens 里，而它被本方法覆写 → 永不执行。
+                return self._eos_fix(win)
 
             r = self.rng.random() * self.total
             acc, bucket = 0.0, self.buckets[-1][0]
@@ -100,8 +102,13 @@ class BlockSampler(MaskedSampler):
                     for root in (NEW, V20):
                         d = root / prof
                         if d.is_dir():
+                            #: 2026-11-22 修：分片级样板词筛查也要写在这里。
+                            #: 之前只加在 MaskedSampler 的分片列表里，而本类自己
+                            #: 建 `_shards` 缓存 → 筛查同样从未生效（skypile 42%、
+                            #: md_gov 33% 样板词的语料一直在进）。
                             bins = [b for b in sorted(d.glob("*.bin"))
-                                    if b.stat().st_size > 1 << 20]
+                                    if b.stat().st_size > 1 << 20
+                                    and (prof not in _SKIP_PROFILES or _shard_ok(b))]
                             if bins:
                                 break
                     self._shards[prof] = bins

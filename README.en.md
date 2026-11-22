@@ -1,5 +1,29 @@
 # Training a 1.5B Transformer from Scratch
 
+## Status — evening of 2026-11-22 (**current; supersedes the block below**)
+
+> Everything from "Status (2026-11-21 20:00)" down is yesterday's snapshot, kept for history.
+
+**Pretraining (box 002, 2×A800):** step **149,7xx / 183,105 ≈ 81.8%**, **29.4B tokens** seen,
+**21.3k tok/s**, val **2.675** (129k-step protocol), zero alerts, no NaN/Inf, **98GB** disk free.
+About 20,600 steps (~**52 h**) to the 93% annealing point (step 170,288). **At that point we only
+report the snapshot — we do not restart automatically** (see `docs/交接-20261122-晚班.md` §9.1).
+
+**SFT (box 021):** best full-610 score is still **v4 209/610**, then v8.10 204, v8.3+patch 202,
+v6d 198, v7b 197, v8.13 196. **v8.13 regressed** (0/30 on the letter suite; it invents a name when
+greeted) — root causes: no zero-information small-talk samples, no entity/encyclopedia block, and a
+refusal-template over-representation. **Running:** `v8.14` (domain + tech + code + CoT + tool, 3 epochs).
+**Queued:** `v8.15` (conversational + everyday-entity blocks, 2 epochs).
+
+**Judge and leaderboard (revised 2026-11-22)**
+- Judge v5.6 + patch: removed the "answers ≤20 chars are exempt from keyword checks" privilege; added
+  "≥55% character-bigram coverage of the reference answer counts as correct", so paraphrases are accepted.
+- Leaderboard is now **`docs/bench/board610-v2.xlsx`**: primary sort by **original 610**, plus a 470
+  (domain-excluded) rank, with the 140 domain items reported separately.
+- **Held-out set `docs/bench/heldout100.json` (100 items)**: no training data may contain those exact
+  questions; reports give both the **full 610** and the **held-out 100** numbers.
+
+
 A from-scratch Chinese / English / Indonesian language model — **no pretrained weights, no
 fine-tuning of somebody else's checkpoint**. Tokenizer, model code, training framework, data
 pipeline and evaluation suite are all in this repository and were all written for this project.

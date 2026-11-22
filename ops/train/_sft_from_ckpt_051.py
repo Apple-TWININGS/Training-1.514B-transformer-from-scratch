@@ -182,7 +182,7 @@ def row_weight(tag: str, mix: dict) -> float:
 
 
 def make_batches(rows: list[dict], tok, bs: int, seq: int, steps: int, seed: int = 0,
-                 mix: dict | None = None):
+                 mix: dict | None = None, pack: bool = False):
     g = torch.Generator().manual_seed(seed)
     encoded = []
     tags = []
@@ -212,6 +212,42 @@ def make_batches(rows: list[dict], tok, bs: int, seq: int, steps: int, seed: int
         log("采样权重生效：" + " · ".join(f"{k} {v/tot:.1%}" for k, v in top))
     else:
         probs = None
+
+    #: ── 2026-11-22 新增：打包（packing）──────────────────────────────
+    #: 为什么必须加：v8.9/v8.10 的数据答案中位只有 149 字（≈140 token），
+    #: 而 seq=1024、batch=8 —— 不打包时每个 step 里**只有 1,100 多个真 token**，
+    #: 剩下 86% 全是 pad（loss 被 -100 屏蔽，纯烧算力）。
+    #: 后果：v8.9 的 4,831 步只覆盖了 293,522 条里的 38,648 条 = **13% 一遍**，
+    #: 模型根本没看全数据 —— 这是「数据改好了分数却不涨」的直接原因之一。
+    #: 打包后每个 step 塞满 bs×seq 个真 token，1 遍数据的步数从 ~29,000 降到 ~4,000。
+    per = bs * (seq + 1)
+    if pack:
+        log(f"打包模式：每步 {bs}×{seq} = {per:,} 个位置，全部是真 token（不再 pad）")
+        bx, bl = [], []
+        have = 0
+        for _ in range(steps):
+            while have < per:
+                if probs is None:
+                    i = int(torch.randint(0, len(encoded), (1,), generator=g))
+                else:
+                    i = int(torch.multinomial(probs, 1, replacement=True, generator=g))
+                x, l = encoded[i]
+                bx.append(x)
+                bl.append(l)
+                have += int(x.numel())
+            fx, fl = torch.cat(bx), torch.cat(bl)
+            cx, cl = fx[:per].view(bs, seq + 1), fl[:per].view(bs, seq + 1)
+            rx, rl = fx[per:], fl[per:]
+            if rx.numel():
+                bx, bl = [rx], [rl]
+            else:
+                bx, bl = [], []
+            have = int(rx.numel())
+            #: 打包后一个窗口里横跨多条样本，边界只靠样本自带的 EOS ——
+            #: 所以 prompt 段的 label 仍是 -100，答案段照常学。
+            yield cx[:, :seq].cuda(), cl[:, 1:seq + 1].cuda()
+        return
+
     for _ in range(steps):
         if probs is None:
             idx = torch.randint(0, len(encoded), (bs,), generator=g)
@@ -234,6 +270,9 @@ def main() -> int:
     ap.add_argument("--sft", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--steps", type=int, default=800)
+    ap.add_argument("--pack", type=int, default=0,
+                    help="1=打包（把多条样本首尾相接塞满 seq，消除 pad 浪费）。"
+                         "步数口径随之改变：1 遍 ≈ 总token/(batch×seq)")
     ap.add_argument("--batch", type=int, default=8)
     ap.add_argument("--seq", type=int, default=512)
     ap.add_argument("--lr", type=float, default=2e-5)
@@ -275,7 +314,8 @@ def main() -> int:
     seen = 0
     for step, (X, Y) in enumerate(make_batches(rows, tok, args.batch, args.seq,
                                                args.steps, seed=args.seed,
-                                               mix=_parse_mix(args.mix)), 1):
+                                               mix=_parse_mix(args.mix),
+                                               pack=bool(args.pack)), 1):
         lr = args.lr * min(1.0, step / max(args.warmup, 1)) * 0.5 * (
             1 + math.cos(math.pi * min(1.0, step / args.steps)))
         for g in opt.param_groups:

@@ -1928,7 +1928,7 @@
      ============================================================ */
   function welcomeTemplate(mode) {
     var isAgent = mode === "agent";
-    var eyebrow = isAgent ? "AGENT WORKSPACE" : "XMXYG · Laniakea-1.5B";
+    var eyebrow = isAgent ? "AGENT WORKSPACE" : "XMXYG · OSS 自研模型";
     var title = isAgent ? "把任务，交给 <em>Agent</em>。" : "你好，我是<em>OSS自研15亿参数模型</em>。";
     var sub = isAgent
       ? "我会先拆解目标，再调用联网搜索与文件工具推进任务。涉及写文件时，我会把 diff 摆到你面前，你确认之后才会写入。"
@@ -2206,7 +2206,7 @@
     return '<article class="message is-ai' + (isStreaming ? " is-streaming" : "") + '" data-msg-id="' + escapeAttr(msg.id) + '">' +
       '<span class="msg-avatar ai" aria-hidden="true"><img src="oss-avatar.png" alt="OSS"></span>' +
       '<div class="ai-content">' +
-      '<div class="ai-head"><span class="ai-name">Laniakea-1.5B</span><span class="ai-model">' + escapeHtml(msg.modelLabel || (agent ? "Agent" : "OSS-1.5B")) + "</span>" +
+      '<div class="ai-head"><span class="ai-name">OSS 自研模型</span><span class="ai-model">' + escapeHtml(msg.modelLabel || (agent ? "Agent" : "OSS-1.5B")) + "</span>" +
       (msg.demo ? '<span class="demo-pill">演示</span>' : "") +
       '<span class="ai-time">' + fmtClock(msg.createdAt) + "</span></div>" +
       agentTraceHtml(msg) +
@@ -3307,7 +3307,7 @@
 
     if (/^(你好|hi|hello|嗨|在吗)/i.test(prompt.trim())) {
       return [
-        "你好，我是 **Laniakea-1.5B**（1.51B，从零训练 + 领域微调）。",
+        "你好，我是 **OSS 自研的 1.5B 参数小模型**（1.51B，从零训练 + 领域微调）。",
         "",
         "你可以直接问我问题、让我写代码，或者把一段文字交给我改写。需要多步任务时，点输入框左侧的 **Agent**，我会拆解目标、调用工具，并在写文件前把 diff 交给你确认。",
         "",
@@ -3323,7 +3323,7 @@
 
     if (/你是谁|介绍.*自己|能做什么|是什么模型/.test(prompt)) {
       return [
-        "我是 **Laniakea-1.5B**，这个页面能回答 OSS 与象屿的领域问题：",
+        "我是 **OSS 自研的 1.5B 参数小模型**，这个页面能回答 OSS 与象屿的领域问题：",
         "",
         "1. **对话**：默认入口，适合问答、写作、代码和日常讨论。",
         "2. **Agent**：需要多步完成时才切换，会规划、调用联网搜索和文件工具，并把写入前的 diff 展示给你。",
@@ -3622,7 +3622,7 @@
           lines.push("**附件：** `" + a.name + "`");
         });
       } else {
-        lines.push("## Laniakea-1.5B");
+        lines.push("## OSS 自研模型");
         lines.push("");
         if (m.agent && m.agent.steps && m.agent.steps.length) {
           lines.push("### Agent 执行过程");
