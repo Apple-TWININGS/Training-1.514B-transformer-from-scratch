@@ -75,19 +75,22 @@ Spreadsheet with per-dimension columns, dual 610 / 470 ranks and the strict-re-j
 | 13 | MiniCPM4-0.5B | 297 | 235 | 62 |
 | 14 | DeepSeek-R1-Distill-7B | 231 | 162 | 69 |
 | 15 | Hunyuan-0.5B | 224 | 161 | 63 |
-| **16** | **ours — v4 (56.7% base)** | **209** | 185 | 30 |
-| 17 | Llama-3.2-1B-Instruct | 206 | 182 | 27 |
-| **18** | **ours — v8.10** | **204** | 163 | 39 |
-| **19** | **ours — v8.3+patch** | **202** | 173 | 27 |
-| **20** | **ours — v6d** | **198** | 173 | 31 |
-| **21** | **ours — v7b** | **197** | 165 | 36 |
-| **22** | **ours — v8.13** | **196** | 151 | 39 |
-| 23 | DeepSeek-R1-Distill-1.5B | 188 | 145 | 51 |
-| 24 | 500M arm — ms6 | 170 | 120 | 50 |
-| 25 | 500M arm — ms5 | 168 | 121 | 47 |
+| **16** | **ours — v8.14 (latest)** | **226** | 174 | 52 |
+| 17 | ours — v4 (56.7% base) | 209 | 185 | 30 |
+| 18 | Llama-3.2-1B-Instruct | 206 | 182 | 27 |
+| 19 | ours — v8.10 | 204 | 163 | 39 |
+| 20 | ours — v8.3+patch | 202 | 173 | 27 |
+| 21 | ours — v6d | 198 | 173 | 31 |
+| 22 | ours — v7b | 197 | 165 | 36 |
+| 23 | ours — v8.13 | 196 | 151 | 39 |
+| 24 | DeepSeek-R1-Distill-1.5B | 188 | 145 | 51 |
+| 25 | 500M arm — ms6 | 170 | 120 | 50 |
+| 26 | 500M arm — ms5 | 168 | 121 | 47 |
 
 Reading notes:
-- **v4 (a 56.7%-base SFT) still beats every later version** — because it ran 5 epochs (23,736 steps) while
+- **v8.14 (2026-11-23) is our new best: 226/610 (37.0%)** — tool 40/125 (was 28), knowledge 39/87, eq 16/18.
+  It ran 3 epochs, which supports the epoch-count hypothesis below.
+- Before v8.14, **v4 (a 56.7%-base SFT) beat every later version** — because it ran 5 epochs (23,736 steps) while
   v8.x runs one (≈8,000). v8.14 (running) and v8.15 (queued) run 3 and 2 epochs to test that hypothesis.
 - **v8.13 regressed** (196; 0/30 on the letter suite): it invents a name when greeted and cannot run a
   zero-information greeting. Root causes and the fix are in `docs/交接-20261122-晚班.md`.
@@ -357,30 +360,30 @@ noise — see the anchor line after the table.
 
 | Rank | Model | Params | Total/610 | Rate | v3/285 | Tool/125 | Supp/200 |
 |---:|---|---:|---:|---:|---:|---:|---:|
-| 1 | Qwen3-1.7B | 1.7B | 392 | 64.3% | 178 | 61 | 136 |
-| 2 | Qwen2.5-1.5B-Instruct | 1.5B | 388 | 63.6% | 185 | 62 | 141 |
-| 3 | Qwen3.5-0.8B（instruct） | 0.8B | 357 | 58.5% | 173 | 55 | 129 |
-| 4 | MiniCPM4-0.5B | 0.5B | 297 | 48.7% | 160 | 43 | 94 |
+| 2 | Qwen3-1.7B | 1.7B | 392 | 64.3% | 178 | 61 | 136 |
+| 3 | Qwen2.5-1.5B-Instruct | 1.5B | 388 | 63.6% | 185 | 62 | 141 |
+| 4 | Qwen3.5-0.8B（instruct） | 0.8B | 357 | 58.5% | 173 | 55 | 129 |
+| 5 | MiniCPM4-0.5B | 0.5B | 297 | 48.7% | 160 | 43 | 94 |
 | part | MiniCPM-1B-sft | 1.36B | 263 | 54.0% | 150 | 0 | 113 |
-| 6 | DeepSeek-R1-Distill-Qwen-7B | 7B | 231 | 37.9% | 109 | 18 | 104 |
-| 7 | Hunyuan-0.5B-Instruct | 0.5B | 224 | 36.7% | 105 | 22 | 97 |
-| 8 | **1.5B SFT v4 (56.7% 基座 + 190k)** | 1.51B | 209 | 34.3% | 104 | 43 | 62 |
-| 9 | Llama-3.2-1B-Instruct | 1.2B | 206 | 33.8% | 133 | 16 | 57 |
-| 10 | **1.5B SFT v3 (50% 基座 + 190k)** | 1.51B | 200 | 32.8% | 94 | 49 | 57 |
-| 11 | **1.5B SFT v2 (50% 基座 + 213k)** | 1.51B | 191 | 31.3% | 101 | 38 | 52 |
-| 12 | DeepSeek-R1-Distill-Qwen-1.5B | 1.5B | 188 | 30.8% | 92 | 19 | 77 |
-| 13 | **1.5B SFT v1 (50% 基座 + 194k SFT)** | 1.51B | 187 | 30.7% | 107 | 28 | 52 |
-| 14 | **armB_S16_B200k_ms5** | 0.51B | 168 | 27.5% | 99 | 16 | 53 |
-| 15 | **ms14** | 0.51B | 165 | 27.0% | 92 | 18 | 55 |
-| 16 | **ms11** | 0.51B | 161 | 26.4% | 95 | 16 | 50 |
-| 17 | **ms10** | 0.51B | 160 | 26.2% | 93 | 15 | 52 |
-| 18 | **ms9** | 0.51B | 160 | 26.2% | 95 | 17 | 48 |
-| 19 | **s16_arm11** | 0.51B | 139 | 22.8% | 85 | 16 | 38 |
-| 20 | Gemma-3-270M-it | 0.5B | 133 | 21.8% | 97 | 4 | 32 |
-| 21 | **s16_arm8** | 0.51B | 130 | 21.3% | 78 | 12 | 40 |
-| 22 | **armB_gen** | 0.51B | 128 | 21.0% | 71 | 12 | 45 |
-| 23 | **1.5B base (36B 预算跑到 50%)** | 1.51B | 108 | 17.7% | 47 | 9 | 49 |
-| 24 | SmolLM2-360M-Instruct | 0.36B | 75 | 12.3% | 41 | 6 | 28 |
+| 7 | DeepSeek-R1-Distill-Qwen-7B | 7B | 231 | 37.9% | 109 | 18 | 104 |
+| 8 | Hunyuan-0.5B-Instruct | 0.5B | 224 | 36.7% | 105 | 22 | 97 |
+| 9 | **1.5B SFT v4 (56.7% 基座 + 190k)** | 1.51B | 209 | 34.3% | 104 | 43 | 62 |
+| 10 | Llama-3.2-1B-Instruct | 1.2B | 206 | 33.8% | 133 | 16 | 57 |
+| 11 | **1.5B SFT v3 (50% 基座 + 190k)** | 1.51B | 200 | 32.8% | 94 | 49 | 57 |
+| 12 | **1.5B SFT v2 (50% 基座 + 213k)** | 1.51B | 191 | 31.3% | 101 | 38 | 52 |
+| 13 | DeepSeek-R1-Distill-Qwen-1.5B | 1.5B | 188 | 30.8% | 92 | 19 | 77 |
+| 14 | **1.5B SFT v1 (50% 基座 + 194k SFT)** | 1.51B | 187 | 30.7% | 107 | 28 | 52 |
+| 15 | **armB_S16_B200k_ms5** | 0.51B | 168 | 27.5% | 99 | 16 | 53 |
+| 16 | **ms14** | 0.51B | 165 | 27.0% | 92 | 18 | 55 |
+| 17 | **ms11** | 0.51B | 161 | 26.4% | 95 | 16 | 50 |
+| 18 | **ms10** | 0.51B | 160 | 26.2% | 93 | 15 | 52 |
+| 19 | **ms9** | 0.51B | 160 | 26.2% | 95 | 17 | 48 |
+| 20 | **s16_arm11** | 0.51B | 139 | 22.8% | 85 | 16 | 38 |
+| 21 | Gemma-3-270M-it | 0.5B | 133 | 21.8% | 97 | 4 | 32 |
+| 22 | **s16_arm8** | 0.51B | 130 | 21.3% | 78 | 12 | 40 |
+| 23 | **armB_gen** | 0.51B | 128 | 21.0% | 71 | 12 | 45 |
+| 24 | **1.5B base (36B 预算跑到 50%)** | 1.51B | 108 | 17.7% | 47 | 9 | 49 |
+| 25 | SmolLM2-360M-Instruct | 0.36B | 75 | 12.3% | 41 | 6 | 28 |
 
 **Our four fine-tunes form a monotone line**: v1 187 → v2 191 → v3 200 → **v4 209** (+22).
 v4 uses *the same 190k rows* as v3; the only change is the base checkpoint (50% → 56.7% of the
