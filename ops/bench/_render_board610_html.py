@@ -67,7 +67,7 @@ def main() -> int:
     else:
         rows = _pick_top25(data["rows"])
 
-    head = ["#", "模型", "参数", "总/610", "通过率", "v3/285", "工具卷/125", "supp/200"]
+    head = ["#", "模型", "参数", "总/610", "通过率", "工具卷/125", "领域/140"]
     head += [name for name, _, _ in DIMS]
     th = "".join(f"<th>{h}</th>" for h in head)
 
@@ -90,9 +90,8 @@ def main() -> int:
             f"<td class='p'>{r.get('params', '')}</td>",
             f"<td class='tot'>{r['total'] if r.get('total') is not None else '—'}</td>",
             f"<td>{(str(r['rate'])+'%') if r.get('rate') is not None else 'v3-only'}</td>",
-            f"<td>{r.get('v3', '')}</td>",
             f"<td>{r.get('tool', '')}</td>",
-            f"<td>{r.get('kn', '')}</td>",
+            f"<td>{(r.get('dims') or {}).get('domain', ['',''])[0]}/{((r.get('dims') or {}).get('domain') or ['',''])[1]}</td>",
         ]
         dims = r.get("dims") or {}
         for _, key, den in DIMS:
