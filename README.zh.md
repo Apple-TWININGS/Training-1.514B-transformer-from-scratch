@@ -56,10 +56,10 @@ val **2.675**（129k 点协议），`alerts=0`、零 nan/inf，磁盘 **98GB**�
 ---
 
 
-![610 精简榜（固定格式）](docs/bench/board610_small_ours2-qwen3.png)
+![610 小模型榜（42 行，判据 v5.6+patch 统一重判）](docs/bench/board610_small.png)
 
-> 固定格式：**去掉商业 API**；我们保留最好的 **2 个臂**（v4 / soft_v5），**阿里（Qwen）保留 3 个**，其余外部可下载模型全留。重绘命令：python ops/bench/_plot_board610.py --view small --preset ours2-qwen3
-> 完整榜单见 `docs/bench/board610.png`、`board610.html`、`board610.xlsx`。
+> 图为**小模型榜（去掉商业 API）**，42 行；全部行都用 **2026-11-22 改版判据**统一重判（删短答特权、认换说法），只有 `deepseek-flash` 因无逐题明细沿用旧分。重绘：`python ops/bench/_plot_board610.py --view small`
+> 完整榜单见 `docs/bench/board610.png`、`board610.html`、`board610-v2.xlsx`。
 
 ## 一眼看全
 
@@ -506,7 +506,7 @@ v3 的 299 题（9 维）是先做的那把尺子，**现在只作历史对照**
 
 当年它在 16 个模型的榜上是第 6（131 分，与 Llama-3.2-1B 并列）；现在的总榜是 **25 行**、
 把 9 家商业 API 也放进来作锚点（我们最强 5 个臂 + 外部 20 个）。
-**现行图见 §6.9**：`docs/bench/board610_small.png`（小模型榜）· `docs/bench/board610.png`（总榜），
+**现行图见 §6.9**：`docs/bench/board610_small.png`（小模型榜）· `docs/bench/board610.png`（总榜）· `docs/bench/board610.html`（可交互表），
 都由 `ops/bench/_plot_board610.py` 从 `board610.json` 直接生成。
 
 > **"并列"这个结论随判据一起没了**：2026-11-18 用 ModelScope 镜像把 Llama-3.2-1B-Instruct 重跑，
