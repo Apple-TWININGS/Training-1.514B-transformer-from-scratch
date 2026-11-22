@@ -12,16 +12,17 @@
     "zh_web": 1.6,
     "books_zh": 0.8,
     "zh_pro": 0.6,
+    "dialog": 0.5,
     "ind": 0.2,
     "en_edu": 1.2
   },
   "decay": {
-    "books_zh": 4.0,
-    "wiki": 2.0,
-    "novel": 2.0,
+    "books_zh": 6.0,
+    "wiki": 3.0,
+    "novel": 3.0,
     "zh_pro": 3.0,
     "judgement_zh": 2.0,
-    "annual_report": 1.5,
+    "annual_report": 2.0,
     "mnbvc_clean": 1.6,
     "cot_math": 2.0,
     "math": 1.8,
@@ -34,6 +35,6 @@
     "dl_code2": 1.2,
     "guten_books": 0.8,
     "en_edu": 1.2,
-    "dialog": 2.0
+    "dialog": 3.0
   }
 }
