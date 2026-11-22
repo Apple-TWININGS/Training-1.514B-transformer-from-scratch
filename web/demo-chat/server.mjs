@@ -58,8 +58,8 @@ const MODELS_ENDPOINT = API_BASE.replace(/\/chat\/completions$/, "") + "/models"
 const MODEL_NAMES = {
   sft_v1_1p5b: ["OSS1.5B-0", "自研 1.5B · 第一版"],
   sft_v3_1p5b: ["OSS1.5B-0b", "自研 1.5B · 第三版"],
-  sft_v4_1p5b: ["Laniakea-v0", "Laniakea-1.5B · v4 数据（610 分 209）"],
-  sft_v5: ["Laniakea-v1", "Laniakea-1.5B · v5 数据"],
+  sft_v4_1p5b: ["OSS1.5B-1", "自研 1.5B · 从零预训练（第四版数据，610 分 209）"],
+  sft_v5: ["OSS1.5B-2", "自研 1.5B · 第五版数据"],
   sft_soft_v5: ["OSS1.5B-2S", "自研 1.5B · 第五版数据（领域增强，610 分 209）"],
   sft_v6: ["OSS1.5B-3", "自研 1.5B · 第六版数据"],
   sft_v7: ["OSS1.5B-4", "自研 1.5B · 第七版数据"],

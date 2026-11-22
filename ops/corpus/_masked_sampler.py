@@ -43,8 +43,71 @@ def _load_mask(profile: str) -> np.ndarray | None:
     return m
 
 
+
+
+#: 2026-11-22 分片级样板词筛查：抽 12 万 token 解码，命中 ≥2 个样板词就整片跳过
+_BOILER = ("版权所有", "版权声明", "登录", "注册", "下载App", "扫描二维码", "免责声明",
+           "责任编辑", "点击查看", "微信公众号", "京ICP备", "违法和不良信息", "网站地图",
+           "联系我们", "转载")
+_SKIP_PROFILES = {"skypile_worker", "skypile_019", "zh_extra", "news", "md_news",
+                  "ultrafine_zh", "md_gov", "forum", "ic2_news"}
+_shard_cache: dict = {}
+_tok = None
+
+
+def _shard_ok(shard) -> bool:
+    key = str(shard)
+    if key in _shard_cache:
+        return _shard_cache[key]
+    global _tok
+    try:
+        import numpy as _np
+        from tokenizers import Tokenizer as _Tk
+        if _tok is None:
+            _tok = _Tk.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+        a = _np.memmap(shard, dtype=_np.uint16, mode="r")
+        n = min(len(a), 120_000)
+        seg = [int(x) for x in a[:n] if int(x) != 1]
+        txt = _tok.decode(seg)
+        ok = sum(1 for b in _BOILER if b in txt) < 2
+    except Exception:
+        ok = True
+    _shard_cache[key] = ok
+    return ok
+
+
 class MaskedSampler:
     """按配额 + 掩码抽 token。索引惰性建，缓存在内存（每个分片一份）。"""
+
+    #: ── EOS 注入（2026-11-22 第二轮修正）─────────────────────────────
+    #: 为什么做成**父类方法**：真正被调用的是 `BlockSampler.next_tokens`（子类覆写），
+    #: 前两版注入分别写在 `Sampler` 和 `MaskedSampler.next_tokens` 里 →
+    #: 一个根本没被实例化、一个被子类覆写，**一次都没执行过**（白重启 4 次）。
+    #: 现在注入只有这一处实现，父类自己的 next_tokens 与 BlockSampler 的两个返回点
+    #: 都调它；想停掉只改 `EOS_STRIDE = 0`。
+    EOS_STRIDE = 2400
+    EOS_PROFILES = frozenset({"books_zh", "md_book", "public_domain", "ultrafine_zh",
+                              "annual_report", "zh_web", "wiki", "zh_pro"})
+
+    def _eos_fix(self, win: np.ndarray, prof: str | None = None) -> np.ndarray:
+        """长文体裁才补 EOS：窗口里自然 EOS 少于「每 2400 token 一个」时补齐。
+
+        实测 books_zh / ultrafine_zh / annual_report 的 EOS 密度是 **0.000**——
+        模型从没见过「文档结束」，生成自然学不会收尾。对话/问答桶本身 EOS 充足，
+        用 `EOS_PROFILES` 白名单挡掉，避免把 EOS 塞进对话中间。
+        """
+        if self.EOS_STRIDE <= 0:
+            return win
+        prof = prof if prof is not None else getattr(self, "last_prof", None)
+        if prof is not None and prof not in self.EOS_PROFILES:
+            return win
+        need = max(1, win.size // self.EOS_STRIDE)
+        if int((win == 1).sum()) >= need:
+            return win
+        out = np.array(win, dtype=np.uint16, copy=True)
+        out[self.EOS_STRIDE - 1:: self.EOS_STRIDE] = 1
+        self.eos_injected_blocks = int(getattr(self, "eos_injected_blocks", 0)) + 1
+        return out
 
     def __init__(self, quota: dict[str, float], buckets: dict[str, list[str]],
                  seed: int = 0, profile_weights: dict[str, float] | None = None,
@@ -132,7 +195,13 @@ class MaskedSampler:
         data = self._data(shard)
         ends = np.flatnonzero(data == 1)
         starts = np.concatenate(([0], ends[:-1] + 1))
-        lengths = ends - starts
+        #: ⭐ 2026-11-22 根因修复：**把每篇结尾的 EOS 留在片内**。
+        #: 原来是 `lengths = ends - starts`，而片是按 `data[start:start+length]` 取的，
+        #: 于是每篇结尾那个 EOS 恰好被切掉；`BlockSampler._refill` 再把几十篇首尾相接，
+        #: 结果整个训练流里**一个文档边界都没有**。
+        #: 这解释了为什么「EOS 密度体检」里 books/ultrafine/annual_report 都是 0.000——
+        #: 不是语料没有 EOS，是采样器把它删了。模型从没见过「说完了」，自然学不会收尾。
+        lengths = ends - starts + 1
         ok = lengths >= 64
         starts, lengths = starts[ok], lengths[ok]
         mask = _load_mask(profile)
@@ -208,7 +277,8 @@ class MaskedSampler:
                         d = root / prof
                         if d.is_dir():
                             bins = [b for b in sorted(d.glob("*.bin"))
-                                    if b.stat().st_size > 1 << 20]
+                                    if b.stat().st_size > 1 << 20
+                                    and (prof not in _SKIP_PROFILES or _shard_ok(b))]
                             if bins:
                                 break
                     self._shards[prof] = bins
@@ -234,7 +304,8 @@ class MaskedSampler:
                 self.cursor.pop(prof, None)
                 continue
             off = self.rng.randrange(0, cat.size - need - 1)
-            return cat[off:off + need + 1]
+            seg = cat[off:off + need + 1]
+            return self._eos_fix(seg, prof)
         raise RuntimeError("采样失败：配额表里的桶都没有可用数据（检查掩码是否把整桶删空）")
 
 

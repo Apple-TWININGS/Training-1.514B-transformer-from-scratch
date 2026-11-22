@@ -86,9 +86,13 @@ BUCKETS: dict[str, list[str]] = {
                "med", "med2", "my_docs", "ml_zh", "ml_doc_zh", "dl_ref"],
     "zh_misc": ["ic2_lit", "ic2_film", "ic2_tech"],
     "novel": ["novel"], "wiki": ["wiki_zh", "md_wiki", "wiki2"],
-    "dialog": ["qa_v2", "dialogue"],   #: 2026-11-05 改名绕开 v20/qa 遮蔽
-    "books_zh": ["books_zh", "md_book", "public_domain", "books_v5"],
-    "ind": ["ind"], "stem_text": ["stem_text"], "instr_seed": ["instr_seed", "instr_seed2"],
+    #: ⭐ 2026-11-22 15:2x：换成重建的 dialog_zh3（LCCC 完整版 + Belle 多轮 + dialog_zh + dialog_zh2）。
+    #: 旧映射 ["dialogue","dialog_zh2"] 实际只有 13.66M + 4.43M = 18.1M token（dialog_zh2 的
+    #: state.json 声称 120M 是**计划值**，构建被打断只落了 3.7%），导致对话被反复过 34 遍。
+    #: 收成单 profile 还有个好处：桶内是均匀抽 profile 的，多 profile 会让小池子被隐性放大。
+    "dialog": ["dialog_zh3"],
+    "books_zh": ["books_zh", "md_book", "public_domain"],
+    "ind": ["ind"], "stem_text": ["stem_text"], "instr_seed": ["instr_seed", "instr_seed2", "instr_seed3"],
     #: 2026-11-05 patch: these 6 buckets were missing from BUCKETS, so 31.5% of the v14.6 mixture could never be sampled
     "ultrafine_zh": ["ultrafine_zh"],
     "cot_math": ["cot_math", "math_numina"],
@@ -134,56 +138,12 @@ def load_mask(profile: str) -> np.ndarray | None:
     return m
 
 
-class Sampler:
-    """按配额比例抽 profile，再抽分片里的一段连续 token。"""
-
-    def __init__(self, quota: dict[str, float], seed: int = 0) -> None:
-        self.rng = random.Random(seed)
-        self.buckets = [(b, w) for b, w in quota.items() if w > 0]
-        #: ⭐ 2026-11-10：留一份**原始配额**。`set_stage` 以后永远基于它重算。
-        self.base = list(self.buckets)
-        self.total = sum(w for _, w in self.buckets)
-        self.cache: dict[str, np.ndarray] = {}
-
-    def set_stage(self, scale: dict[str, float]) -> None:
-        """按阶段乘数改各桶权重（缺省 1.0）。**乘数是绝对值，不是相对上一次的**。
-
-        ⚠️ 2026-11-10 修的 bug：原来写的是
-            self.buckets = [(b, w * scale.get(b, 1.0)) for b, w in self.buckets ...]
-        也就是拿**已经缩放过**的权重再乘。后果：base 段把 ind 降到 0.2，
-        到 decay 段再乘作者写的 ind 2.0，实际变成 0.4 —— 下调被悄悄抵消一半，
-        而且日志里打印的乘数（2.0）与实际生效值（0.4）不是一回事，最难查的那种。
-        现在从 `self.base` 重算，日志里的乘数就是真实乘数。
-        """
-        self.buckets = [(b, bw * scale.get(b, 1.0)) for b, bw in self.base
-                        if bw * scale.get(b, 1.0) > 0]
-        self.total = sum(w for _, w in self.buckets)
-
-    def next_tokens(self, need: int) -> np.ndarray:
-        while True:
-            r = self.rng.random() * self.total
-            acc = 0.0
-            bucket = self.buckets[-1][0]
-            for b, w in self.buckets:
-                acc += w
-                if r <= acc:
-                    bucket = b
-                    break
-            profs = BUCKETS.get(bucket, [])
-            if not profs:
-                continue
-            prof = profs[self.rng.randrange(len(profs))]
-            p = pick_shard(prof, self.rng)
-            if p is None:
-                continue
-            arr = self.cache.get(str(p))
-            if arr is None:
-                arr = np.fromfile(p, dtype=np.uint16)
-                if arr.size < need + 1:
-                    continue
-                self.cache = {str(p): arr}          #: 只缓存当前分片，省内存
-            start = self.rng.randrange(0, arr.size - need - 1)
-            return arr[start:start + need + 1]
+#: ── 2026-11-22 死代码清理 ─────────────────────────────────────────
+#: 这里曾有 EOS_INJECT / _probe_eos / build_eos_inject() / class Sampler，
+#: 共 78 行。它们从未被执行：真正的采样器是 BlockSampler（子类覆写了
+#: next_tokens），EOS 注入与样板词筛查现已统一到
+#: ops/corpus/_masked_sampler.MaskedSampler._eos_fix 与 _shard_ok。
+#: 留着只会让下一个人再改错地方（今天已经因此白重启 4 次）。
 
 
 def main() -> int:
@@ -196,10 +156,6 @@ def main() -> int:
     ap.add_argument("--accum", type=int, default=1)
     ap.add_argument("--seq", type=int, default=2048)
     ap.add_argument("--lr", type=float, default=3e-4)
-    ap.add_argument("--rope-theta", type=float, default=10000.0,
-                    help="RoPE base；8K 用 40000，32K 用 500000")
-    ap.add_argument("--max-seq", type=int, default=0,
-                    help="模型窗口（>0 时覆盖 ARCH 的 max_seq，用于长上下文续训）")
     ap.add_argument("--warmup", type=int, default=2000)
     ap.add_argument("--save-every", type=int, default=2000)
     ap.add_argument("--log-every", type=int, default=50)
@@ -261,10 +217,7 @@ def main() -> int:
     assert torch.cuda.is_available(), \
         "无卡开机：训练需要 GPU。数据准备阶段请勿启动训练脚本。"
     say(f"结构来自 {a.config}：{ARCH}（modern=True, tie=True）")
-    if getattr(a, "max_seq", 0):
-        ARCH["max_seq"] = a.max_seq
-    model = GPT500(vocab=VOCAB, modern=True, tie=True,
-                   rope_theta=getattr(a, "rope_theta", 10000.0), **ARCH).cuda(local)
+    model = GPT500(vocab=VOCAB, modern=True, tie=True, **ARCH).cuda(local)
     if a.ac:
         model.grad_ckpt = True                 #: 激活检查点：反向重算，省激活显存
         say("激活检查点：开")
@@ -416,7 +369,7 @@ def main() -> int:
         warm = min(1.0, step / max(1, a.warmup))
         if bounds and len(bounds) >= 2 and step / max(1, total_steps) >= bounds[1]:
             tail = (step / max(1, total_steps) - bounds[1]) / max(1e-9, 1 - bounds[1])
-            lr_scale = warm * max(0.0, 1.0 - tail)      #: decay：线性到 0
+            lr_scale = warm * max(0.05, 1.0 - tail)   # 2026-11-21: 末尾不空转      #: decay：线性到 0
         else:
             lr_scale = warm                              #: base/mid：恒 1.0
         for g in opt.param_groups:

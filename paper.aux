@@ -1,0 +1,126 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{2}{section.1}\protected@file@percent }
+\citation{wang2020}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Experimental platform}{3}{section.2}\protected@file@percent }
+\newlabel{sec:platform}{{2}{3}{Experimental platform}{section.2}{}}
+\@writefile{toc}{\contentsline {paragraph}{No modelling framework.}{3}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Corpora.}{3}{section*.3}\protected@file@percent }
+\newlabel{sec:metrics}{{2}{3}{Metrics and why we never mix them}{section*.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{Metrics and why we never mix them.}{3}{section*.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Pre-training corpus (\texttt  {corpus-65k}), 14.7669B training tokens from 26 sources (plus 6M held-out validation tokens), stored as \texttt  {uint16} shards. Percentages are share of training tokens. ``Epochs'' is the integrated projection over the three-stage curriculum of Section~\ref {sec:m500}.}}{4}{table.caption.4}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:corpora}{{1}{4}{Pre-training corpus (\texttt {corpus-65k}), 14.7669B training tokens from 26 sources (plus 6M held-out validation tokens), stored as \texttt {uint16} shards. Percentages are share of training tokens. ``Epochs'' is the integrated projection over the three-stage curriculum of Section~\ref {sec:m500}}{table.caption.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Granularity, compression and repetition (Table~2 of the repository's paper/tables.md). The finer the tokenizer, the \emph  {fewer} epochs it sees at a fixed token budget --- a confound created by the equal-token protocol, pointing opposite to the granularity axis.}}{4}{table.caption.7}\protected@file@percent }
+\newlabel{tab:tokenizers}{{2}{4}{Granularity, compression and repetition (Table~2 of the repository's paper/tables.md). The finer the tokenizer, the \emph {fewer} epochs it sees at a fixed token budget --- a confound created by the equal-token protocol, pointing opposite to the granularity axis}{table.caption.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Track A: tokenizer granularity}{4}{section.3}\protected@file@percent }
+\newlabel{sec:trackA}{{3}{4}{Track A: tokenizer granularity}{section.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Protocol.}{4}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Result 1: BPB differences are mostly below the noise.}{4}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Result 2: BPB and compositional generalisation disagree, and the sign depends on the convention.}{4}{section*.9}\protected@file@percent }
+\citation{hendrycks2021}
+\citation{radford2019}
+\@writefile{toc}{\contentsline {paragraph}{Result 3: cross-domain.}{5}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Takeaway.}{5}{section*.11}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Spearman rank correlation between bits-per-byte and compositional generalisation, three accounting conventions $\times $ two tiers (two probe families per cell). Two of the three conventions reverse the sign on at least one probe, and the L-tier cells are $-0.371$/$-0.771$ under normalisation --- i.e.\ the \emph  {sign} is a property of the convention, not of the tokenizer. At the L tier none of the 15 tokenizer pairs is separable at $t\ge 3$ under the combined window- and seed-variance model, so these coefficients summarise an ordering the data does not resolve. The 12 numbers in this table are the same 12 quoted in Result~2.}}{5}{table.caption.12}\protected@file@percent }
+\newlabel{tab:trackA-matrix}{{3}{5}{Spearman rank correlation between bits-per-byte and compositional generalisation, three accounting conventions $\times $ two tiers (two probe families per cell). Two of the three conventions reverse the sign on at least one probe, and the L-tier cells are $-0.371$/$-0.771$ under normalisation --- i.e.\ the \emph {sign} is a property of the convention, not of the tokenizer. At the L tier none of the 15 tokenizer pairs is separable at $t\ge 3$ under the combined window- and seed-variance model, so these coefficients summarise an ordering the data does not resolve. The 12 numbers in this table are the same 12 quoted in Result~2}{table.caption.12}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Track B: what actually moves the needle at 500M}{5}{section.4}\protected@file@percent }
+\newlabel{sec:trackB}{{4}{5}{Track B: what actually moves the needle at 500M}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}From 1.3M to 500M parameters}{5}{subsection.4.1}\protected@file@percent }
+\newlabel{sec:scratch}{{4.1}{5}{From 1.3M to 500M parameters}{subsection.4.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Architecture and optimiser at 500M}{5}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:arch}{{4.2}{5}{Architecture and optimiser at 500M}{subsection.4.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}The corpus is the binding constraint}{5}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:audit}{{4.3}{5}{The corpus is the binding constraint}{subsection.4.3}{}}
+\newlabel{sec:corpus}{{4.3}{5}{The corpus is the binding constraint}{subsection.4.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Genre audit.}{5}{section*.14}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Equal-token architecture comparison at 500M parameters. Negative $\Delta $~nat means the modern stack is better. All three language profiles win at all three checkpoints (single seed; the validation-set noise floor is $\pm 0.2$~nat, so the result is a statement about the \emph  {stack}, not about any single component).}}{6}{table.caption.13}\protected@file@percent }
+\newlabel{tab:arch}{{4}{6}{Equal-token architecture comparison at 500M parameters. Negative $\Delta $~nat means the modern stack is better. All three language profiles win at all three checkpoints (single seed; the validation-set noise floor is $\pm 0.2$~nat, so the result is a statement about the \emph {stack}, not about any single component)}{table.caption.13}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Domain-term density, hits per million characters (5M-token sample per source). The lowest row of each column is the relative deficit; law and medicine are already saturated in the Chinese web base.}}{6}{table.caption.16}\protected@file@percent }
+\newlabel{tab:density}{{5}{6}{Domain-term density, hits per million characters (5M-token sample per source). The lowest row of each column is the relative deficit; law and medicine are already saturated in the Chinese web base}{table.caption.16}{}}
+\@writefile{toc}{\contentsline {paragraph}{Knowledge density.}{6}{section*.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Curation rule.}{6}{section*.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}The deduplication gate, and the estimator bug that hid half of it}{6}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:dedup}{{4.4}{6}{The deduplication gate, and the estimator bug that hid half of it}{subsection.4.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{The bug.}{6}{section*.19}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces The five-round deduplication gate applied to the 21.65B-token corpus. ``Unit'' is the quantity the pass compares; ``criterion'' is the decision rule.}}{7}{table.caption.18}\protected@file@percent }
+\newlabel{tab:dedup}{{6}{7}{The five-round deduplication gate applied to the 21.65B-token corpus. ``Unit'' is the quantity the pass compares; ``criterion'' is the decision rule}{table.caption.18}{}}
+\@writefile{toc}{\contentsline {paragraph}{Coverage defects we found while auditing the gate.}{7}{section*.20}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Measured residual.}{7}{section*.21}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Content hygiene.}{7}{section*.22}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Domain composition of corpus-v18 (21{,}651{,}729{,}799 tokens, 76 profiles), audited on a fresh per-profile sample after the gate. Shares are rounded to 0.1\% and therefore sum to 99.9\%.}}{8}{table.caption.24}\protected@file@percent }
+\newlabel{tab:v18}{{7}{8}{Domain composition of corpus-v18 (21{,}651{,}729{,}799 tokens, 76 profiles), audited on a fresh per-profile sample after the gate. Shares are rounded to 0.1\% and therefore sum to 99.9\%}{table.caption.24}{}}
+\@writefile{toc}{\contentsline {paragraph}{Composition after the gate.}{8}{section*.23}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Corpus v20: 33.0B tokens, and what the leftover repetition is}{8}{subsection.4.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces 8-gram repetition measured by the same sampler over four scopes. The instrument is relative: it says how self-similar a corpus is, not how good it is. Its relation to downstream capability is \emph  {not} measured in this paper.}}{8}{figure.caption.25}\protected@file@percent }
+\newlabel{fig:repetition}{{1}{8}{8-gram repetition measured by the same sampler over four scopes. The instrument is relative: it says how self-similar a corpus is, not how good it is. Its relation to downstream capability is \emph {not} measured in this paper}{figure.caption.25}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Composition of \texttt  {corpus-v20} (33{,}026{,}524{,}661 tokens, 78 profiles, 128 shards). Percentages are share of tokens and sum to 100\% after rounding; the token column is the same ledger, in billions. Books are the binding deficit at 0.2\%.}}{9}{table.caption.26}\protected@file@percent }
+\newlabel{tab:v20}{{8}{9}{Composition of \texttt {corpus-v20} (33{,}026{,}524{,}661 tokens, 78 profiles, 128 shards). Percentages are share of tokens and sum to 100\% after rounding; the token column is the same ledger, in billions. Books are the binding deficit at 0.2\%}{table.caption.26}{}}
+\newlabel{sec:v20}{{4.5}{9}{Corpus v20: 33.0B tokens, and what the leftover repetition is}{figure.caption.25}{}}
+\@writefile{toc}{\contentsline {paragraph}{Document-level duplicates: none.}{9}{section*.27}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Code is clean at the source, and we can say by how much.}{9}{section*.28}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{An 8-gram audit, and why the number does not go to zero.}{9}{section*.29}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Same-metric 8-gram audit over corpora and scopes. Sampling is identical in all rows: six 2000-token windows per shard, 1{,}536{,}000 tokens in total. Repetition is $1-\text  {unique}$.}}{10}{table.caption.30}\protected@file@percent }
+\newlabel{tab:repeat}{{9}{10}{Same-metric 8-gram audit over corpora and scopes. Sampling is identical in all rows: six 2000-token windows per shard, 1{,}536{,}000 tokens in total. Repetition is $1-\text {unique}$}{table.caption.30}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces M500 configuration, as recorded in the run's own header.}}{10}{table.caption.33}\protected@file@percent }
+\newlabel{tab:m500}{{10}{10}{M500 configuration, as recorded in the run's own header}{table.caption.33}{}}
+\@writefile{toc}{\contentsline {paragraph}{The residual is markup, and deleting it would be the mistake.}{10}{section*.31}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What the metric is and is not.}{10}{section*.32}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}The main run: M500}{10}{subsection.4.6}\protected@file@percent }
+\newlabel{sec:m500}{{4.6}{10}{The main run: M500}{subsection.4.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}Throughput on two A800s, a KV cache, and a staged schedule}{10}{subsection.4.7}\protected@file@percent }
+\newlabel{sec:throughput}{{4.7}{10}{Throughput on two A800s, a KV cache, and a staged schedule}{subsection.4.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Measured training configuration for the \emph  {earlier} 1B dense model ($d{=}1536$, 32 layers, 12 heads, 2 KV heads, $d_{ff}{=}5120$, vocabulary 65{,}536) on two A800-80GB devices over PCIe/SYS with no NVLink. The adopted configuration is now 1.5B ($d{=}2304$, 28 layers, 16 heads, 4 KV heads, context 4{,}096): it measures 14{,}525 tok/s on one A800 and 17{,}229 tok/s on two over 200 steps (still ramping; 23{,}821 tok/s projected). The absolute rows describe that earlier 1B model; every row below the second rule is an ablation measured against it, and a rejected ablation is reported rather than silently dropped.}}{11}{table.caption.34}\protected@file@percent }
+\newlabel{tab:throughput}{{11}{11}{Measured training configuration for the \emph {earlier} 1B dense model ($d{=}1536$, 32 layers, 12 heads, 2 KV heads, $d_{ff}{=}5120$, vocabulary 65{,}536) on two A800-80GB devices over PCIe/SYS with no NVLink. The adopted configuration is now 1.5B ($d{=}2304$, 28 layers, 16 heads, 4 KV heads, context 4{,}096): it measures 14{,}525 tok/s on one A800 and 17{,}229 tok/s on two over 200 steps (still ramping; 23{,}821 tok/s projected). The absolute rows describe that earlier 1B model; every row below the second rule is an ablation measured against it, and a rejected ablation is reported rather than silently dropped}{table.caption.34}{}}
+\@writefile{toc}{\contentsline {paragraph}{Two choices that were not obvious.}{11}{section*.35}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{A third negative result: the optimiser's own cost.}{11}{section*.36}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{A KV cache, verified by identity rather than by inspection.}{11}{section*.37}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces The staged recipe as implemented (\texttt  {ops/train/\_stage\_schedule.py}, driven by \texttt  {ops/train/\_train\_1b\_stream.py}). Weights are multipliers on a profile's token mass, applied to the 78 profiles of \texttt  {corpus-v20}.}}{12}{table.caption.39}\protected@file@percent }
+\newlabel{tab:stages}{{12}{12}{The staged recipe as implemented (\texttt {ops/train/\_stage\_schedule.py}, driven by \texttt {ops/train/\_train\_1b\_stream.py}). Weights are multipliers on a profile's token mass, applied to the 78 profiles of \texttt {corpus-v20}}{table.caption.39}{}}
+\@writefile{toc}{\contentsline {paragraph}{A staged schedule, adopted and deliberately uncredited.}{12}{section*.38}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Capability evaluation: a small-model-native suite}{12}{section.5}\protected@file@percent }
+\newlabel{sec:capability}{{5}{12}{Capability evaluation: a small-model-native suite}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Which ruler produced which number}{12}{subsection.5.1}\protected@file@percent }
+\newlabel{sec:ruler}{{5.1}{12}{Which ruler produced which number}{subsection.5.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Ruler registry. The 610-item suite is primary; the 118- and 219-item papers are reported only to explain the historical ranking reversal. Numbers from different rows are \emph  {not} comparable and are never subtracted from one another.}}{12}{table.caption.40}\protected@file@percent }
+\newlabel{tab:ruler}{{13}{12}{Ruler registry. The 610-item suite is primary; the 118- and 219-item papers are reported only to explain the historical ranking reversal. Numbers from different rows are \emph {not} comparable and are never subtracted from one another}{table.caption.40}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Taxonomy: capability versus constraint}{13}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Relation to public small-model benchmarks}{13}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}An external 1.5B anchor, and what it says about long-document reading}{13}{subsection.5.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces Dimension-equal accuracy on our suite (per cent) and raw counts on the 36-item document probe. The external baseline is 4.5$\times $ larger and was not trained on our corpus.}}{13}{table.caption.41}\protected@file@percent }
+\newlabel{tab:external}{{14}{13}{Dimension-equal accuracy on our suite (per cent) and raw counts on the 36-item document probe. The external baseline is 4.5$\times $ larger and was not trained on our corpus}{table.caption.41}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Results}{14}{subsection.5.5}\protected@file@percent }
+\newlabel{sec:results}{{5.5}{14}{Results}{subsection.5.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces The 610-item ruler, current state (2026-11-18). Every row is regenerated by the same harness (greedy decoding, 3-gram ban, per-item checker); the \emph  {judge} column names the checker build, because re-scoring the same generations across builds moves them by 15--30 points. Our 1.5B SFT arm (209) and Llama-3.2-1B-Instruct (206) are 3 items apart, i.e.\ tied inside judge noise; the 510M arm (168) is 38 items below. The 1.5B external references are 2.3$\times $ our 1.5B arm, and the gap is largest in knowledge (72/87 vs.\ 40/87) and tool use (62/125 vs.\ 43/125) rather than in format (6/15 vs.\ 2/15). Board source and per-item answers: \texttt  {docs/bench/board610.json} and \texttt  {docs/bench/answers/}.}}{14}{table.caption.42}\protected@file@percent }
+\newlabel{tab:ours610}{{15}{14}{The 610-item ruler, current state (2026-11-18). Every row is regenerated by the same harness (greedy decoding, 3-gram ban, per-item checker); the \emph {judge} column names the checker build, because re-scoring the same generations across builds moves them by 15--30 points. Our 1.5B SFT arm (209) and Llama-3.2-1B-Instruct (206) are 3 items apart, i.e.\ tied inside judge noise; the 510M arm (168) is 38 items below. The 1.5B external references are 2.3$\times $ our 1.5B arm, and the gap is largest in knowledge (72/87 vs.\ 40/87) and tool use (62/125 vs.\ 43/125) rather than in format (6/15 vs.\ 2/15). Board source and per-item answers: \texttt {docs/bench/board610.json} and \texttt {docs/bench/answers/}}{table.caption.42}{}}
+\@writefile{toc}{\contentsline {paragraph}{A note on the ruler.}{14}{section*.44}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {16}{\ignorespaces 291-item suite, strict accuracy. Capability columns are pass/total; ``format'' is scored only over items with a structural requirement (content ignored).}}{15}{table.caption.43}\protected@file@percent }
+\newlabel{tab:capability}{{16}{15}{291-item suite, strict accuracy. Capability columns are pass/total; ``format'' is scored only over items with a structural requirement (content ignored)}{table.caption.43}{}}
+\@writefile{toc}{\contentsline {paragraph}{What a data-only curriculum buys, and what it costs.}{15}{section*.45}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}The same curriculum across three generations}{15}{subsection.5.6}\protected@file@percent }
+\newlabel{sec:generations}{{5.6}{15}{The same curriculum across three generations}{subsection.5.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {17}{\ignorespaces Identical SFT buckets, two trunks, 118-item final paper (dimension-equal).}}{16}{table.caption.46}\protected@file@percent }
+\newlabel{tab:generations}{{17}{16}{Identical SFT buckets, two trunks, 118-item final paper (dimension-equal)}{table.caption.46}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.7}From zeros to partial credit: four data-side fixes}{16}{subsection.5.7}\protected@file@percent }
+\newlabel{sec:zeros}{{5.7}{16}{From zeros to partial credit: four data-side fixes}{subsection.5.7}{}}
+\@writefile{toc}{\contentsline {paragraph}{Safety.}{16}{section*.47}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{High-risk deployment gate.}{16}{section*.48}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Emotional response.}{16}{section*.49}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Code.}{16}{section*.50}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Tool calling.}{16}{section*.51}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.8}Post-training update (November 2026)}{16}{subsection.5.8}\protected@file@percent }
+\newlabel{sec:update-nov}{{5.8}{16}{Post-training update (November 2026)}{subsection.5.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {18}{\ignorespaces Best 500M arms against external bases under the current ruler (dimension-equal; agent/code/eq are pass counts).}}{17}{table.caption.52}\protected@file@percent }
+\newlabel{tab:leak}{{18}{17}{Best 500M arms against external bases under the current ruler (dimension-equal; agent/code/eq are pass counts)}{table.caption.52}{}}
+\newlabel{tab:current}{{18}{17}{Best 500M arms against external bases under the current ruler (dimension-equal; agent/code/eq are pass counts)}{table.caption.52}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {19}{\ignorespaces Efficiency on a 16-core CPU, greedy decoding, 64 output tokens. ``Delta'' is process RSS growth over the pre-load baseline.}}{17}{table.caption.53}\protected@file@percent }
+\newlabel{tab:efficiency}{{19}{17}{Efficiency on a 16-core CPU, greedy decoding, 64 output tokens. ``Delta'' is process RSS growth over the pre-load baseline}{table.caption.53}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.9}Efficiency axis}{17}{subsection.5.9}\protected@file@percent }
+\newlabel{sec:efficiency}{{5.9}{17}{Efficiency axis}{subsection.5.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.10}What post-training actually buys at 510M}{17}{subsection.5.10}\protected@file@percent }
+\newlabel{sec:posttrain-ablation}{{5.10}{17}{What post-training actually buys at 510M}{subsection.5.10}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {20}{\ignorespaces Post-training ablation at 510M, 610-item suite. Every row changes one thing relative to the row above it. ``Hard quotas'' means the tool subsets were pinned by name rather than sampled at random. \textbf  {All numbers in this table use judge v3 (2026-11-13).} They are internally consistent --- the deltas are the point --- but they are \emph  {not} comparable with Table~\ref {tab:ours610}: under the current checker the final row (ms5) is 168/610, not 131.}}{18}{table.caption.54}\protected@file@percent }
+\newlabel{tab:ours-610-ablation}{{20}{18}{Post-training ablation at 510M, 610-item suite. Every row changes one thing relative to the row above it. ``Hard quotas'' means the tool subsets were pinned by name rather than sampled at random. \textbf {All numbers in this table use judge v3 (2026-11-13).} They are internally consistent --- the deltas are the point --- but they are \emph {not} comparable with Table~\ref {tab:ours610}: under the current checker the final row (ms5) is 168/610, not 131}{table.caption.54}{}}
+\newlabel{tab:ablation510}{{20}{18}{Post-training ablation at 510M, 610-item suite. Every row changes one thing relative to the row above it. ``Hard quotas'' means the tool subsets were pinned by name rather than sampled at random. \textbf {All numbers in this table use judge v3 (2026-11-13).} They are internally consistent --- the deltas are the point --- but they are \emph {not} comparable with Table~\ref {tab:ours610}: under the current checker the final row (ms5) is 168/610, not 131}{table.caption.54

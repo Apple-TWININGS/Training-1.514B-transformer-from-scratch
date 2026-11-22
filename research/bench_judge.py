@@ -660,8 +660,26 @@ def judge_item(item: dict, ans: str, stop_why: str = "eos") -> dict:
 
     fails: list[str] = []
     reqs = ck.get("reqs") or []
+    #: 2026-11-22 修「偏好短答 / 只认白名单字面」：
+    #: 原来只要求 `w in body`（关键词逐字出现）。实测 100–200 字的答案里，
+    #: 「缺一组」占判错的 60%+ —— 模型把答案**换了说法**就判错，
+    #: 于是短答案（直接给词）通过率 35–39%，长答案（愿意展开解释）掉到 22–26%。
+    #: 现在：白名单没命中时，再退一步看**题面参考答案 `want` 的字符二元组覆盖率**，
+    #: 覆盖 ≥55% 视为答到了（等价于「同义/换说法」也认）。
+    _want = clean(str(item.get("want") or ""))
+    _want_bi = {_want[i:i + 2] for i in range(len(_want) - 1)} if len(_want) >= 8 else set()
+
+    def _said_it(grp: list[str]) -> bool:
+        if any(w in body for w in grp):
+            return True
+        if _want_bi:
+            _ans_bi = {flat[i:i + 2] for i in range(len(flat) - 1)}
+            if len(_want_bi & _ans_bi) / len(_want_bi) >= 0.55:
+                return True
+        return False
+
     for grp in reqs:
-        if not any(w in body for w in grp):
+        if not _said_it(grp):
             fails.append(f"缺一要求（{grp[0]}…）")
     n_total = len(reqs)
 
@@ -792,10 +810,19 @@ def judge_item(item: dict, ans: str, stop_why: str = "eos") -> dict:
             _alias = str(item.get("want") or "").split("，")[0].strip()
             if _alias and _kw_hit(flat, _alias):
                 continue
-            #: 2026-11-17：**短答案宽容**。「线粒体。」把结论说全了但没写「能量/ATP」，
-            #: 原来判错。规则：正文 ≤20 字且不是第一组（结论组）漏词 → 视作答对。
-            if _gi > 0 and len(_body_chars) <= 20:
+            #: 2026-11-22：**删掉原来的「≤20 字就宽容」**。
+            #: 那条规则让短答案无条件白拿分（实测短答通过率 35–39%，长答 22–26%），
+            #: 是「偏好短答」的主因之一。现在改成：
+            #:   ① 只有题面**明确要求简答**时才保留短答豁免；
+            #:   ② 其余情况用「want 字符二元组覆盖率 ≥55%」判同义/换说法。
+            _asks_short = bool(re.search(
+                r"不超过|以内|一句话|简短|一行|几个字|\d+\s*字", q or ""))
+            if _gi > 0 and _asks_short and len(_body_chars) <= 20:
                 continue
+            if _want_bi:
+                _ans_bi = {flat[i:i + 2] for i in range(len(flat) - 1)}
+                if len(_want_bi & _ans_bi) / len(_want_bi) >= 0.55:
+                    continue
             fails.append(f"缺一组（{grp[:2]}）")
     if "not" in ck:
         _note("not")
