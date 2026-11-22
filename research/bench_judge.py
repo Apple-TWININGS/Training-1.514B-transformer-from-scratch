@@ -893,6 +893,22 @@ def judge_item(item: dict, ans: str, stop_why: str = "eos") -> dict:
         bad = [w for w in ck["not"] if _hits(w)]
         if bad:
             fails.append(f"命中了不该出现的词（{bad[0]}）")
+    if "order" in ck:
+        #: 2026-11-23：排序题必须按先后作答。
+        #: 原来把 ①②③④ 塞进 all 组，任一命中即过 —— 乱序写「①②③④」照样满分
+        #: （id 278 就是这么坏的）。这里改成：这些标记必须在正文里**按给定顺序依次出现**。
+        _note("order")
+        seq = [str(x) for x in (ck.get("order") or [])]
+        pos = -1
+        ok_order = True
+        for tok in seq:
+            nxt = body.find(tok, pos + 1)
+            if nxt < 0:
+                ok_order = False
+                break
+            pos = nxt
+        if not ok_order:
+            fails.append("顺序不对（要求 " + "→".join(seq) + "）")
 
     #: ⚠️ 问「为什么/原因」的题：命中关键词不算过，必须真的给理由。
     #:    用户 2026-10-22 指出 #4105「少喝糖分」被判过 —— 它只重复了结论。
