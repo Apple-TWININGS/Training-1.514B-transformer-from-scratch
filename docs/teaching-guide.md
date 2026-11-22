@@ -94,7 +94,7 @@ Transformer与训练（从零实现）/
 ├── checkpoints/         # 训练产物（*.pth 已 gitignore）
 ├── Dockerfile           # 训练 / 推理镜像
 ├── docker-compose.yml   # 一键 train / generate / dashboard
-├── README.en.md         # 英文版文档
+├── README.md         # 英文版文档
 ├── docs/reports/        # 报告与素材（训练报告.md / 研究报告-*.md / 模型金句.md）
 │   └── training_data.txt  # 中文训练语料（原在根目录）
 ├── training_curve.png   # 损失曲线
@@ -116,7 +116,7 @@ Transformer与训练（从零实现）/
 | **模块化** | 原 `complete_ai_toolkit.py` 拆分为 `models/` `data/` 与 `teaching/` 下的 `rag.py` / `quantize.py` / `dashboard.py` |
 | **单元测试** | `tests/` 覆盖模型、数据集、配置、分页 KV 正确性 |
 | **Docker** | `Dockerfile` + `docker-compose.yml` 一键部署 |
-| **英文文档** | `README.en.md` 面向国际用户 |
+| **英文文档** | `README.md` 面向国际用户 |
 
 ---
 
