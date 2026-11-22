@@ -352,21 +352,69 @@ def _strip_commentary(text: str) -> str:
 
 
 def _extract_code(text: str) -> str | None:
+    """从答案里抠出可解析的 Python。
+
+    2026-11-23：**答案可能是散文思维链**（R1-Distill / Hunyuan 就是"嗯，我现在有一个问题…"），
+    原来会把带中文标点的整段丢给 ast.parse → 必然 `invalid character` → 代码题 0 分，
+    实测这两个模型各 25 题全灭，是判据的锅不是模型的锅。
+    现在的顺序：
+      ① 有 ``` 围栏就用围栏里第一段；
+      ② 否则只留「像代码」的行（剔掉含中文的行、剔掉陈述句），拼起来试解析；
+      ③ 再不行就逐块（连续代码行组成的片段）尝试，取第一块能解析的。
+    """
     m = _FENCE.search(text or "")
     if m:
         return m.group(1)
     body = _strip_commentary(text or "")
-    #: 先整段试（清洗后），再退化成按行筛
+    #: 整段先试一次（纯代码答案走这条最快）
     cand = body.strip()
-    if cand:
+    if cand and not re.search(r"[\u4e00-\u9fff]", cand):
         try:
             ast.parse(cand)
             return cand
         except SyntaxError:
             pass
-    lines = [ln for ln in body.splitlines()
-             if re.search(r"(^\s*(def|class|for|while|if|return)|=\s|%|\[|\()", ln)]
-    return "\n".join(lines[:15]) or None
+    #: 只保留像代码的行：不含中文，且带代码特征
+    codeish: list[str] = []
+    for ln in body.splitlines():
+        s = ln.rstrip()
+        if not s.strip() or re.search(r"[\u4e00-\u9fff]", s):
+            continue
+        if re.search(r"^\s*(def|class|import|from|for|while|if|elif|else|return|print|yield|try|except|with|#)"
+                     r"|=\s|\[|\]|\(|\)|\+|\-|\*|/|%|:", s):
+            codeish.append(s)
+        if len(codeish) >= 15:
+            break
+    if not codeish:
+        return None
+    joined = "\n".join(codeish)
+    try:
+        ast.parse(joined)
+        return joined
+    except SyntaxError:
+        pass
+    #: 逐块尝试：遇到空行/非代码行就断开
+    blocks: list[list[str]] = []
+    cur: list[str] = []
+    for ln in body.splitlines():
+        if not ln.strip() or re.search(r"[\u4e00-\u9fff]", ln):
+            if cur:
+                blocks.append(cur)
+                cur = []
+            continue
+        cur.append(ln.rstrip())
+    if cur:
+        blocks.append(cur)
+    for blk in blocks:
+        code = "\n".join(blk).strip()
+        if not code:
+            continue
+        try:
+            ast.parse(code)
+            return code
+        except SyntaxError:
+            continue
+    return joined
 
 
 _TESTS: dict | None = None
