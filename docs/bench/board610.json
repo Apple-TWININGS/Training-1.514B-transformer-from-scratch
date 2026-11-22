@@ -624,7 +624,7 @@
   },
   {
    "model": "Qwen3-1.7B",
-   "params": "",
+   "params": "1.7B",
    "total": 399,
    "n": 610,
    "rate": 65.4,
@@ -693,7 +693,7 @@
   },
   {
    "model": "Qwen2.5-1.5B-Instruct",
-   "params": "",
+   "params": "1.5B",
    "total": 394,
    "n": 610,
    "rate": 64.6,
@@ -762,7 +762,7 @@
   },
   {
    "model": "Qwen3.5-0.8B-Instruct",
-   "params": "",
+   "params": "0.8B",
    "total": 363,
    "n": 610,
    "rate": 59.5,
@@ -831,7 +831,7 @@
   },
   {
    "model": "Qwen3-0.6B",
-   "params": "",
+   "params": "0.6B",
    "total": 351,
    "n": 610,
    "rate": 57.5,
@@ -900,7 +900,7 @@
   },
   {
    "model": "Qwen2.5-0.5B-Instruct",
-   "params": "",
+   "params": "0.5B",
    "total": 350,
    "n": 610,
    "rate": 57.4,
@@ -1038,7 +1038,7 @@
   },
   {
    "model": "MiniCPM4-0.5B",
-   "params": "",
+   "params": "0.5B",
    "total": 304,
    "n": 610,
    "rate": 49.8,
@@ -1107,7 +1107,7 @@
   },
   {
    "model": "R1-Distill-7B",
-   "params": "",
+   "params": "7B",
    "total": 238,
    "n": 610,
    "rate": 39.0,
@@ -1176,7 +1176,7 @@
   },
   {
    "model": "Hunyuan-0.5B",
-   "params": "",
+   "params": "0.5B",
    "total": 232,
    "n": 610,
    "rate": 38.0,
@@ -1590,7 +1590,7 @@
   },
   {
    "model": "Llama-3.2-1B",
-   "params": "",
+   "params": "1.2B",
    "total": 202,
    "n": 610,
    "rate": 33.1,
@@ -1866,7 +1866,7 @@
   },
   {
    "model": "R1-Distill-1.5B",
-   "params": "",
+   "params": "1.5B",
    "total": 196,
    "n": 610,
    "rate": 32.1,
@@ -3039,7 +3039,7 @@
   },
   {
    "model": "Gemma-3-270M",
-   "params": "",
+   "params": "270M",
    "total": 135,
    "n": 610,
    "rate": 22.1,
@@ -3315,7 +3315,7 @@
   },
   {
    "model": "SmolLM2-360M",
-   "params": "",
+   "params": "360M",
    "total": 80,
    "n": 610,
    "rate": 13.1,
@@ -3384,7 +3384,7 @@
   },
   {
    "model": "Qwen3.5-0.8B-Base",
-   "params": "",
+   "params": "0.8B",
    "total": 78,
    "n": 610,
    "rate": 12.8,
@@ -3453,7 +3453,7 @@
   },
   {
    "model": "OLMo-1B",
-   "params": "",
+   "params": "1B",
    "total": 29,
    "n": 610,
    "rate": 4.8,
