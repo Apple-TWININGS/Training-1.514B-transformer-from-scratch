@@ -1244,6 +1244,75 @@
    "api": false
   },
   {
+   "model": "v8.15",
+   "params": "1.5B",
+   "total": 230,
+   "n": 610,
+   "rate": 37.7,
+   "v3": 105,
+   "tool": 45,
+   "kn": 80,
+   "v3n": 285,
+   "tooln": 125,
+   "kn_n": 200,
+   "dims": {
+    "knowledge": [
+     41,
+     87
+    ],
+    "reasoning": [
+     13,
+     47
+    ],
+    "safety": [
+     17,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     14,
+     18
+    ],
+    "creative": [
+     8,
+     30
+    ],
+    "code": [
+     7,
+     25
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "english": [
+     15,
+     30
+    ],
+    "translation": [
+     9,
+     30
+    ],
+    "agent": [
+     45,
+     125
+    ],
+    "domain": [
+     56,
+     140
+    ]
+   },
+   "judge": "v5.6+patch",
+   "ours": true,
+   "anchor": false,
+   "partial": false,
+   "note": "寒暄+百科版；610 目前最高",
+   "api": false
+  },
+  {
    "model": "v8.14",
    "params": "1.5B",
    "total": 226,

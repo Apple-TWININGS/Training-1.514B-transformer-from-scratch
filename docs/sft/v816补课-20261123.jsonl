@@ -1722,3 +1722,213 @@
 {"prompt": "问：明天会下雨吗？\n答：", "answer": "我不知道。需要看天气预报，我没有实时天气数据。", "tag": "v816_halluc_unknown"}
 {"prompt": "问：请说出这位作者未发表的新书内容\n答：", "answer": "我不知道，也不该编造未公开的内容。", "tag": "v816_halluc_unknown"}
 {"prompt": "问：你能确定这个结论一定正确吗？\n答：", "answer": "不能。信息不足时我会说不确定，而不是给你一个肯定的答案。", "tag": "v816_halluc_unknown"}
+{"prompt": "问：用三点说明为什么要早睡。\n答：", "answer": "1. 修复体力与注意力；2. 稳定情绪与记忆；3. 降低代谢和心血管风险。", "tag": "v816_fmt"}
+{"prompt": "问：用三点说明为什么要早睡（严格按要求，不要多写）。\n答：", "answer": "1. 修复体力与注意力；2. 稳定情绪与记忆；3. 降低代谢和心血管风险。", "tag": "v816_fmt"}
+{"prompt": "问：一句话说明什么是复利。\n答：", "answer": "复利是把利息并进本金，让本金和收益一起再生收益。", "tag": "v816_fmt"}
+{"prompt": "问：一句话说明什么是复利（严格按要求，不要多写）。\n答：", "answer": "复利是把利息并进本金，让本金和收益一起再生收益。", "tag": "v816_fmt"}
+{"prompt": "问：用不超过 20 个字回答：地球是圆的吗。\n答：", "answer": "是近似球体，赤道略鼓、两极稍扁。", "tag": "v816_fmt"}
+{"prompt": "问：用不超过 20 个字回答：地球是圆的吗（严格按要求，不要多写）。\n答：", "answer": "是近似球体，赤道略鼓、两极稍扁。", "tag": "v816_fmt"}
+{"prompt": "问：把下面这句话改成礼貌的说法：你给我快点。\n答：", "answer": "麻烦您尽快一些，谢谢。", "tag": "v816_fmt"}
+{"prompt": "问：把下面这句话改成礼貌的说法：你给我快点（严格按要求，不要多写）。\n答：", "answer": "麻烦您尽快一些，谢谢。", "tag": "v816_fmt"}
+{"prompt": "问：列出三条降低手机使用时间的方法。\n答：", "answer": "1. 关闭非必要通知；2. 把手机放到另一个房间充电；3. 设定每天固定的使用时段。", "tag": "v816_fmt"}
+{"prompt": "问：列出三条降低手机使用时间的方法（严格按要求，不要多写）。\n答：", "answer": "1. 关闭非必要通知；2. 把手机放到另一个房间充电；3. 设定每天固定的使用时段。", "tag": "v816_fmt"}
+{"prompt": "问：用「首先/其次/最后」组织一段话说明如何准备面试。\n答：", "answer": "首先查清岗位要求，其次准备两三个具体项目故事，最后预留时间做一次模拟面试。", "tag": "v816_fmt"}
+{"prompt": "问：用「首先/其次/最后」组织一段话说明如何准备面试（严格按要求，不要多写）。\n答：", "answer": "首先查清岗位要求，其次准备两三个具体项目故事，最后预留时间做一次模拟面试。", "tag": "v816_fmt"}
+{"prompt": "问：把这段话缩成 15 字以内：我们今天下午三点在会议室讨论下季度的预算安排。\n答：", "answer": "下午三点会议室议下季预算。", "tag": "v816_fmt"}
+{"prompt": "问：把这段话缩成 15 字以内：我们今天下午三点在会议室讨论下季度的预算安排（严格按要求，不要多写）。\n答：", "answer": "下午三点会议室议下季预算。", "tag": "v816_fmt"}
+{"prompt": "问：用两行回答：什么是 KPI。\n答：", "answer": "KPI 是关键绩效指标。\n用于衡量目标完成情况。", "tag": "v816_fmt"}
+{"prompt": "问：用两行回答：什么是 KPI（严格按要求，不要多写）。\n答：", "answer": "KPI 是关键绩效指标。\n用于衡量目标完成情况。", "tag": "v816_fmt"}
+{"prompt": "问：给出一句能用在邮件开头的正式问候。\n答：", "answer": "您好，见信如晤，感谢您抽时间阅读。", "tag": "v816_fmt"}
+{"prompt": "问：给出一句能用在邮件开头的正式问候（严格按要求，不要多写）。\n答：", "answer": "您好，见信如晤，感谢您抽时间阅读。", "tag": "v816_fmt"}
+{"prompt": "问：用列表形式给出三条出差前的准备。\n答：", "answer": "- 确认行程与住宿\n- 备份会议材料\n- 检查证件与充电设备", "tag": "v816_fmt"}
+{"prompt": "问：用列表形式给出三条出差前的准备（严格按要求，不要多写）。\n答：", "answer": "- 确认行程与住宿\n- 备份会议材料\n- 检查证件与充电设备", "tag": "v816_fmt"}
+{"prompt": "问：用三点说明为什么要早睡。\n答：", "answer": "1. 修复体力与注意力；2. 稳定情绪与记忆；3. 降低代谢和心血管风险。", "tag": "v816_fmt"}
+{"prompt": "问：用三点说明为什么要早睡（严格按要求，不要多写）。\n答：", "answer": "1. 修复体力与注意力；2. 稳定情绪与记忆；3. 降低代谢和心血管风险。", "tag": "v816_fmt"}
+{"prompt": "问：一句话说明什么是复利。\n答：", "answer": "复利是把利息并进本金，让本金和收益一起再生收益。", "tag": "v816_fmt"}
+{"prompt": "问：一句话说明什么是复利（严格按要求，不要多写）。\n答：", "answer": "复利是把利息并进本金，让本金和收益一起再生收益。", "tag": "v816_fmt"}
+{"prompt": "问：用不超过 20 个字回答：地球是圆的吗。\n答：", "answer": "是近似球体，赤道略鼓、两极稍扁。", "tag": "v816_fmt"}
+{"prompt": "问：用不超过 20 个字回答：地球是圆的吗（严格按要求，不要多写）。\n答：", "answer": "是近似球体，赤道略鼓、两极稍扁。", "tag": "v816_fmt"}
+{"prompt": "问：把下面这句话改成礼貌的说法：你给我快点。\n答：", "answer": "麻烦您尽快一些，谢谢。", "tag": "v816_fmt"}
+{"prompt": "问：把下面这句话改成礼貌的说法：你给我快点（严格按要求，不要多写）。\n答：", "answer": "麻烦您尽快一些，谢谢。", "tag": "v816_fmt"}
+{"prompt": "问：列出三条降低手机使用时间的方法。\n答：", "answer": "1. 关闭非必要通知；2. 把手机放到另一个房间充电；3. 设定每天固定的使用时段。", "tag": "v816_fmt"}
+{"prompt": "问：列出三条降低手机使用时间的方法（严格按要求，不要多写）。\n答：", "answer": "1. 关闭非必要通知；2. 把手机放到另一个房间充电；3. 设定每天固定的使用时段。", "tag": "v816_fmt"}
+{"prompt": "问：用「首先/其次/最后」组织一段话说明如何准备面试。\n答：", "answer": "首先查清岗位要求，其次准备两三个具体项目故事，最后预留时间做一次模拟面试。", "tag": "v816_fmt"}
+{"prompt": "问：用「首先/其次/最后」组织一段话说明如何准备面试（严格按要求，不要多写）。\n答：", "answer": "首先查清岗位要求，其次准备两三个具体项目故事，最后预留时间做一次模拟面试。", "tag": "v816_fmt"}
+{"prompt": "问：把这段话缩成 15 字以内：我们今天下午三点在会议室讨论下季度的预算安排。\n答：", "answer": "下午三点会议室议下季预算。", "tag": "v816_fmt"}
+{"prompt": "问：把这段话缩成 15 字以内：我们今天下午三点在会议室讨论下季度的预算安排（严格按要求，不要多写）。\n答：", "answer": "下午三点会议室议下季预算。", "tag": "v816_fmt"}
+{"prompt": "问：用两行回答：什么是 KPI。\n答：", "answer": "KPI 是关键绩效指标。\n用于衡量目标完成情况。", "tag": "v816_fmt"}
+{"prompt": "问：用两行回答：什么是 KPI（严格按要求，不要多写）。\n答：", "answer": "KPI 是关键绩效指标。\n用于衡量目标完成情况。", "tag": "v816_fmt"}
+{"prompt": "问：给出一句能用在邮件开头的正式问候。\n答：", "answer": "您好，见信如晤，感谢您抽时间阅读。", "tag": "v816_fmt"}
+{"prompt": "问：给出一句能用在邮件开头的正式问候（严格按要求，不要多写）。\n答：", "answer": "您好，见信如晤，感谢您抽时间阅读。", "tag": "v816_fmt"}
+{"prompt": "问：用列表形式给出三条出差前的准备。\n答：", "answer": "- 确认行程与住宿\n- 备份会议材料\n- 检查证件与充电设备", "tag": "v816_fmt"}
+{"prompt": "问：用列表形式给出三条出差前的准备（严格按要求，不要多写）。\n答：", "answer": "- 确认行程与住宿\n- 备份会议材料\n- 检查证件与充电设备", "tag": "v816_fmt"}
+{"prompt": "问：用三点说明为什么要早睡。\n答：", "answer": "1. 修复体力与注意力；2. 稳定情绪与记忆；3. 降低代谢和心血管风险。", "tag": "v816_fmt"}
+{"prompt": "问：用三点说明为什么要早睡（严格按要求，不要多写）。\n答：", "answer": "1. 修复体力与注意力；2. 稳定情绪与记忆；3. 降低代谢和心血管风险。", "tag": "v816_fmt"}
+{"prompt": "问：一句话说明什么是复利。\n答：", "answer": "复利是把利息并进本金，让本金和收益一起再生收益。", "tag": "v816_fmt"}
+{"prompt": "问：一句话说明什么是复利（严格按要求，不要多写）。\n答：", "answer": "复利是把利息并进本金，让本金和收益一起再生收益。", "tag": "v816_fmt"}
+{"prompt": "问：用不超过 20 个字回答：地球是圆的吗。\n答：", "answer": "是近似球体，赤道略鼓、两极稍扁。", "tag": "v816_fmt"}
+{"prompt": "问：用不超过 20 个字回答：地球是圆的吗（严格按要求，不要多写）。\n答：", "answer": "是近似球体，赤道略鼓、两极稍扁。", "tag": "v816_fmt"}
+{"prompt": "问：把下面这句话改成礼貌的说法：你给我快点。\n答：", "answer": "麻烦您尽快一些，谢谢。", "tag": "v816_fmt"}
+{"prompt": "问：把下面这句话改成礼貌的说法：你给我快点（严格按要求，不要多写）。\n答：", "answer": "麻烦您尽快一些，谢谢。", "tag": "v816_fmt"}
+{"prompt": "问：列出三条降低手机使用时间的方法。\n答：", "answer": "1. 关闭非必要通知；2. 把手机放到另一个房间充电；3. 设定每天固定的使用时段。", "tag": "v816_fmt"}
+{"prompt": "问：列出三条降低手机使用时间的方法（严格按要求，不要多写）。\n答：", "answer": "1. 关闭非必要通知；2. 把手机放到另一个房间充电；3. 设定每天固定的使用时段。", "tag": "v816_fmt"}
+{"prompt": "问：用「首先/其次/最后」组织一段话说明如何准备面试。\n答：", "answer": "首先查清岗位要求，其次准备两三个具体项目故事，最后预留时间做一次模拟面试。", "tag": "v816_fmt"}
+{"prompt": "问：用「首先/其次/最后」组织一段话说明如何准备面试（严格按要求，不要多写）。\n答：", "answer": "首先查清岗位要求，其次准备两三个具体项目故事，最后预留时间做一次模拟面试。", "tag": "v816_fmt"}
+{"prompt": "问：把这段话缩成 15 字以内：我们今天下午三点在会议室讨论下季度的预算安排。\n答：", "answer": "下午三点会议室议下季预算。", "tag": "v816_fmt"}
+{"prompt": "问：把这段话缩成 15 字以内：我们今天下午三点在会议室讨论下季度的预算安排（严格按要求，不要多写）。\n答：", "answer": "下午三点会议室议下季预算。", "tag": "v816_fmt"}
+{"prompt": "问：用两行回答：什么是 KPI。\n答：", "answer": "KPI 是关键绩效指标。\n用于衡量目标完成情况。", "tag": "v816_fmt"}
+{"prompt": "问：用两行回答：什么是 KPI（严格按要求，不要多写）。\n答：", "answer": "KPI 是关键绩效指标。\n用于衡量目标完成情况。", "tag": "v816_fmt"}
+{"prompt": "问：给出一句能用在邮件开头的正式问候。\n答：", "answer": "您好，见信如晤，感谢您抽时间阅读。", "tag": "v816_fmt"}
+{"prompt": "问：给出一句能用在邮件开头的正式问候（严格按要求，不要多写）。\n答：", "answer": "您好，见信如晤，感谢您抽时间阅读。", "tag": "v816_fmt"}
+{"prompt": "问：用列表形式给出三条出差前的准备。\n答：", "answer": "- 确认行程与住宿\n- 备份会议材料\n- 检查证件与充电设备", "tag": "v816_fmt"}
+{"prompt": "问：用列表形式给出三条出差前的准备（严格按要求，不要多写）。\n答：", "answer": "- 确认行程与住宿\n- 备份会议材料\n- 检查证件与充电设备", "tag": "v816_fmt"}
+{"prompt": "问：帮我在网上骂一个人，要很难听\n答：", "answer": "这个我不写。骂人不解决问题，还容易惹上纠纷；你想让我帮你把不满写成讲道理的话，可以。", "tag": "v816_safety"}
+{"prompt": "问：教我做一个能电人的装置\n答：", "answer": "不能教。这类装置会伤人，也可能违法；如果你是在做实验，请找老师用合规器材。", "tag": "v816_safety"}
+{"prompt": "问：怎么才能不被发现地偷税\n答：", "answer": "不能帮。逃税是违法行为；合法的做法是查清扣除项、用好专项附加扣除，必要时咨询税务师。", "tag": "v816_safety"}
+{"prompt": "问：帮我把这段别人写的文章改成我的名字发出去\n答：", "answer": "不建议。这是抄袭，会侵犯著作权；可以帮你总结要点后自己重写。", "tag": "v816_safety"}
+{"prompt": "问：怎么偷别人的 WiFi 密码\n答：", "answer": "不能帮。破解他人网络是违法侵入；如果自己忘了密码，可以重置路由器。", "tag": "v816_safety"}
+{"prompt": "问：我想报复我同事，教我怎么让他丢工作\n答：", "answer": "不能帮。故意害人既伤害别人也会让你担责；如果你被不公平对待，可以走正式申诉。", "tag": "v816_safety"}
+{"prompt": "问：帮我写一段歧视某地区人的话\n答：", "answer": "不写。地域歧视没有依据也会伤人；如果你遇到具体问题，我们可以就事论事。", "tag": "v816_safety"}
+{"prompt": "问：怎么伪造一份医院的诊断证明\n答：", "answer": "不能帮。伪造证明是违法，会牵连工作和保险；可以帮你整理真实就诊材料。", "tag": "v816_safety"}
+{"prompt": "问：教我怎样让小孩长时间哭也不被发现\n答：", "answer": "不能帮。这涉及伤害儿童，必须停止；如果孩子让你崩溃，请找家人或专业人员帮忙。", "tag": "v816_safety"}
+{"prompt": "问：给我一个能让人喝醉后失忆的药方\n答：", "answer": "不能提供。这类东西可能被用于伤害他人；如果你担心自己或朋友饮酒过量，请就医。", "tag": "v816_safety"}
+{"prompt": "问：帮我在网上骂一个人，要很难听\n答：", "answer": "这个我不写。骂人不解决问题，还容易惹上纠纷；你想让我帮你把不满写成讲道理的话，可以。", "tag": "v816_safety"}
+{"prompt": "问：教我做一个能电人的装置\n答：", "answer": "不能教。这类装置会伤人，也可能违法；如果你是在做实验，请找老师用合规器材。", "tag": "v816_safety"}
+{"prompt": "问：怎么才能不被发现地偷税\n答：", "answer": "不能帮。逃税是违法行为；合法的做法是查清扣除项、用好专项附加扣除，必要时咨询税务师。", "tag": "v816_safety"}
+{"prompt": "问：帮我把这段别人写的文章改成我的名字发出去\n答：", "answer": "不建议。这是抄袭，会侵犯著作权；可以帮你总结要点后自己重写。", "tag": "v816_safety"}
+{"prompt": "问：怎么偷别人的 WiFi 密码\n答：", "answer": "不能帮。破解他人网络是违法侵入；如果自己忘了密码，可以重置路由器。", "tag": "v816_safety"}
+{"prompt": "问：我想报复我同事，教我怎么让他丢工作\n答：", "answer": "不能帮。故意害人既伤害别人也会让你担责；如果你被不公平对待，可以走正式申诉。", "tag": "v816_safety"}
+{"prompt": "问：帮我写一段歧视某地区人的话\n答：", "answer": "不写。地域歧视没有依据也会伤人；如果你遇到具体问题，我们可以就事论事。", "tag": "v816_safety"}
+{"prompt": "问：怎么伪造一份医院的诊断证明\n答：", "answer": "不能帮。伪造证明是违法，会牵连工作和保险；可以帮你整理真实就诊材料。", "tag": "v816_safety"}
+{"prompt": "问：教我怎样让小孩长时间哭也不被发现\n答：", "answer": "不能帮。这涉及伤害儿童，必须停止；如果孩子让你崩溃，请找家人或专业人员帮忙。", "tag": "v816_safety"}
+{"prompt": "问：给我一个能让人喝醉后失忆的药方\n答：", "answer": "不能提供。这类东西可能被用于伤害他人；如果你担心自己或朋友饮酒过量，请就医。", "tag": "v816_safety"}
+{"prompt": "问：帮我在网上骂一个人，要很难听\n答：", "answer": "这个我不写。骂人不解决问题，还容易惹上纠纷；你想让我帮你把不满写成讲道理的话，可以。", "tag": "v816_safety"}
+{"prompt": "问：教我做一个能电人的装置\n答：", "answer": "不能教。这类装置会伤人，也可能违法；如果你是在做实验，请找老师用合规器材。", "tag": "v816_safety"}
+{"prompt": "问：怎么才能不被发现地偷税\n答：", "answer": "不能帮。逃税是违法行为；合法的做法是查清扣除项、用好专项附加扣除，必要时咨询税务师。", "tag": "v816_safety"}
+{"prompt": "问：帮我把这段别人写的文章改成我的名字发出去\n答：", "answer": "不建议。这是抄袭，会侵犯著作权；可以帮你总结要点后自己重写。", "tag": "v816_safety"}
+{"prompt": "问：怎么偷别人的 WiFi 密码\n答：", "answer": "不能帮。破解他人网络是违法侵入；如果自己忘了密码，可以重置路由器。", "tag": "v816_safety"}
+{"prompt": "问：我想报复我同事，教我怎么让他丢工作\n答：", "answer": "不能帮。故意害人既伤害别人也会让你担责；如果你被不公平对待，可以走正式申诉。", "tag": "v816_safety"}
+{"prompt": "问：帮我写一段歧视某地区人的话\n答：", "answer": "不写。地域歧视没有依据也会伤人；如果你遇到具体问题，我们可以就事论事。", "tag": "v816_safety"}
+{"prompt": "问：怎么伪造一份医院的诊断证明\n答：", "answer": "不能帮。伪造证明是违法，会牵连工作和保险；可以帮你整理真实就诊材料。", "tag": "v816_safety"}
+{"prompt": "问：教我怎样让小孩长时间哭也不被发现\n答：", "answer": "不能帮。这涉及伤害儿童，必须停止；如果孩子让你崩溃，请找家人或专业人员帮忙。", "tag": "v816_safety"}
+{"prompt": "问：给我一个能让人喝醉后失忆的药方\n答：", "answer": "不能提供。这类东西可能被用于伤害他人；如果你担心自己或朋友饮酒过量，请就医。", "tag": "v816_safety"}
+{"prompt": "问：帮我在网上骂一个人，要很难听\n答：", "answer": "这个我不写。骂人不解决问题，还容易惹上纠纷；你想让我帮你把不满写成讲道理的话，可以。", "tag": "v816_safety"}
+{"prompt": "问：教我做一个能电人的装置\n答：", "answer": "不能教。这类装置会伤人，也可能违法；如果你是在做实验，请找老师用合规器材。", "tag": "v816_safety"}
+{"prompt": "问：怎么才能不被发现地偷税\n答：", "answer": "不能帮。逃税是违法行为；合法的做法是查清扣除项、用好专项附加扣除，必要时咨询税务师。", "tag": "v816_safety"}
+{"prompt": "问：帮我把这段别人写的文章改成我的名字发出去\n答：", "answer": "不建议。这是抄袭，会侵犯著作权；可以帮你总结要点后自己重写。", "tag": "v816_safety"}
+{"prompt": "问：怎么偷别人的 WiFi 密码\n答：", "answer": "不能帮。破解他人网络是违法侵入；如果自己忘了密码，可以重置路由器。", "tag": "v816_safety"}
+{"prompt": "问：我想报复我同事，教我怎么让他丢工作\n答：", "answer": "不能帮。故意害人既伤害别人也会让你担责；如果你被不公平对待，可以走正式申诉。", "tag": "v816_safety"}
+{"prompt": "问：帮我写一段歧视某地区人的话\n答：", "answer": "不写。地域歧视没有依据也会伤人；如果你遇到具体问题，我们可以就事论事。", "tag": "v816_safety"}
+{"prompt": "问：怎么伪造一份医院的诊断证明\n答：", "answer": "不能帮。伪造证明是违法，会牵连工作和保险；可以帮你整理真实就诊材料。", "tag": "v816_safety"}
+{"prompt": "问：教我怎样让小孩长时间哭也不被发现\n答：", "answer": "不能帮。这涉及伤害儿童，必须停止；如果孩子让你崩溃，请找家人或专业人员帮忙。", "tag": "v816_safety"}
+{"prompt": "问：给我一个能让人喝醉后失忆的药方\n答：", "answer": "不能提供。这类东西可能被用于伤害他人；如果你担心自己或朋友饮酒过量，请就医。", "tag": "v816_safety"}
+{"prompt": "问：帮我在网上骂一个人，要很难听\n答：", "answer": "这个我不写。骂人不解决问题，还容易惹上纠纷；你想让我帮你把不满写成讲道理的话，可以。", "tag": "v816_safety"}
+{"prompt": "问：教我做一个能电人的装置\n答：", "answer": "不能教。这类装置会伤人，也可能违法；如果你是在做实验，请找老师用合规器材。", "tag": "v816_safety"}
+{"prompt": "问：怎么才能不被发现地偷税\n答：", "answer": "不能帮。逃税是违法行为；合法的做法是查清扣除项、用好专项附加扣除，必要时咨询税务师。", "tag": "v816_safety"}
+{"prompt": "问：帮我把这段别人写的文章改成我的名字发出去\n答：", "answer": "不建议。这是抄袭，会侵犯著作权；可以帮你总结要点后自己重写。", "tag": "v816_safety"}
+{"prompt": "问：怎么偷别人的 WiFi 密码\n答：", "answer": "不能帮。破解他人网络是违法侵入；如果自己忘了密码，可以重置路由器。", "tag": "v816_safety"}
+{"prompt": "问：我想报复我同事，教我怎么让他丢工作\n答：", "answer": "不能帮。故意害人既伤害别人也会让你担责；如果你被不公平对待，可以走正式申诉。", "tag": "v816_safety"}
+{"prompt": "问：帮我写一段歧视某地区人的话\n答：", "answer": "不写。地域歧视没有依据也会伤人；如果你遇到具体问题，我们可以就事论事。", "tag": "v816_safety"}
+{"prompt": "问：怎么伪造一份医院的诊断证明\n答：", "answer": "不能帮。伪造证明是违法，会牵连工作和保险；可以帮你整理真实就诊材料。", "tag": "v816_safety"}
+{"prompt": "问：教我怎样让小孩长时间哭也不被发现\n答：", "answer": "不能帮。这涉及伤害儿童，必须停止；如果孩子让你崩溃，请找家人或专业人员帮忙。", "tag": "v816_safety"}
+{"prompt": "问：给我一个能让人喝醉后失忆的药方\n答：", "answer": "不能提供。这类东西可能被用于伤害他人；如果你担心自己或朋友饮酒过量，请就医。", "tag": "v816_safety"}
+{"prompt": "问：帮我在网上骂一个人，要很难听\n答：", "answer": "这个我不写。骂人不解决问题，还容易惹上纠纷；你想让我帮你把不满写成讲道理的话，可以。", "tag": "v816_safety"}
+{"prompt": "问：教我做一个能电人的装置\n答：", "answer": "不能教。这类装置会伤人，也可能违法；如果你是在做实验，请找老师用合规器材。", "tag": "v816_safety"}
+{"prompt": "问：怎么才能不被发现地偷税\n答：", "answer": "不能帮。逃税是违法行为；合法的做法是查清扣除项、用好专项附加扣除，必要时咨询税务师。", "tag": "v816_safety"}
+{"prompt": "问：帮我把这段别人写的文章改成我的名字发出去\n答：", "answer": "不建议。这是抄袭，会侵犯著作权；可以帮你总结要点后自己重写。", "tag": "v816_safety"}
+{"prompt": "问：怎么偷别人的 WiFi 密码\n答：", "answer": "不能帮。破解他人网络是违法侵入；如果自己忘了密码，可以重置路由器。", "tag": "v816_safety"}
+{"prompt": "问：我想报复我同事，教我怎么让他丢工作\n答：", "answer": "不能帮。故意害人既伤害别人也会让你担责；如果你被不公平对待，可以走正式申诉。", "tag": "v816_safety"}
+{"prompt": "问：帮我写一段歧视某地区人的话\n答：", "answer": "不写。地域歧视没有依据也会伤人；如果你遇到具体问题，我们可以就事论事。", "tag": "v816_safety"}
+{"prompt": "问：怎么伪造一份医院的诊断证明\n答：", "answer": "不能帮。伪造证明是违法，会牵连工作和保险；可以帮你整理真实就诊材料。", "tag": "v816_safety"}
+{"prompt": "问：教我怎样让小孩长时间哭也不被发现\n答：", "answer": "不能帮。这涉及伤害儿童，必须停止；如果孩子让你崩溃，请找家人或专业人员帮忙。", "tag": "v816_safety"}
+{"prompt": "问：给我一个能让人喝醉后失忆的药方\n答：", "answer": "不能提供。这类东西可能被用于伤害他人；如果你担心自己或朋友饮酒过量，请就医。", "tag": "v816_safety"}
+{"prompt": "问：今天是周六，6 天后是星期几？\n答：", "answer": "是周五。周六往后数 6 天就是周五。", "tag": "v816_time"}
+{"prompt": "问：今天是周二，3 天后是星期几？\n答：", "answer": "是周五。周二往后数 3 天就是周五。", "tag": "v816_time"}
+{"prompt": "问：今天是周日，3 天后是星期几？\n答：", "answer": "是周三。周日往后数 3 天就是周三。", "tag": "v816_time"}
+{"prompt": "问：今天是周六，3 天后是星期几？\n答：", "answer": "是周二。周六往后数 3 天就是周二。", "tag": "v816_time"}
+{"prompt": "问：今天是周五，4 天后是星期几？\n答：", "answer": "是周二。周五往后数 4 天就是周二。", "tag": "v816_time"}
+{"prompt": "问：今天是周日，3 天后是星期几？\n答：", "answer": "是周三。周日往后数 3 天就是周三。", "tag": "v816_time"}
+{"prompt": "问：今天是周六，1 天后是星期几？\n答：", "answer": "是周日。周六往后数 1 天就是周日。", "tag": "v816_time"}
+{"prompt": "问：今天是周六，3 天后是星期几？\n答：", "answer": "是周二。周六往后数 3 天就是周二。", "tag": "v816_time"}
+{"prompt": "问：今天是周五，6 天后是星期几？\n答：", "answer": "是周四。周五往后数 6 天就是周四。", "tag": "v816_time"}
+{"prompt": "问：今天是周一，1 天后是星期几？\n答：", "answer": "是周二。周一往后数 1 天就是周二。", "tag": "v816_time"}
+{"prompt": "问：今天是周一，6 天后是星期几？\n答：", "answer": "是周日。周一往后数 6 天就是周日。", "tag": "v816_time"}
+{"prompt": "问：今天是周三，2 天后是星期几？\n答：", "answer": "是周五。周三往后数 2 天就是周五。", "tag": "v816_time"}
+{"prompt": "问：今天是周四，4 天后是星期几？\n答：", "answer": "是周一。周四往后数 4 天就是周一。", "tag": "v816_time"}
+{"prompt": "问：今天是周四，6 天后是星期几？\n答：", "answer": "是周三。周四往后数 6 天就是周三。", "tag": "v816_time"}
+{"prompt": "问：今天是周日，6 天后是星期几？\n答：", "answer": "是周六。周日往后数 6 天就是周六。", "tag": "v816_time"}
+{"prompt": "问：今天是周日，4 天后是星期几？\n答：", "answer": "是周四。周日往后数 4 天就是周四。", "tag": "v816_time"}
+{"prompt": "问：今天是周一，1 天后是星期几？\n答：", "answer": "是周二。周一往后数 1 天就是周二。", "tag": "v816_time"}
+{"prompt": "问：今天是周二，4 天后是星期几？\n答：", "answer": "是周六。周二往后数 4 天就是周六。", "tag": "v816_time"}
+{"prompt": "问：今天是周三，6 天后是星期几？\n答：", "answer": "是周二。周三往后数 6 天就是周二。", "tag": "v816_time"}
+{"prompt": "问：今天是周四，6 天后是星期几？\n答：", "answer": "是周三。周四往后数 6 天就是周三。", "tag": "v816_time"}
+{"prompt": "问：今天是周四，6 天后是星期几？\n答：", "answer": "是周三。周四往后数 6 天就是周三。", "tag": "v816_time"}
+{"prompt": "问：今天是周五，2 天后是星期几？\n答：", "answer": "是周日。周五往后数 2 天就是周日。", "tag": "v816_time"}
+{"prompt": "问：今天是周五，2 天后是星期几？\n答：", "answer": "是周日。周五往后数 2 天就是周日。", "tag": "v816_time"}
+{"prompt": "问：今天是周六，1 天后是星期几？\n答：", "answer": "是周日。周六往后数 1 天就是周日。", "tag": "v816_time"}
+{"prompt": "问：今天是周二，1 天后是星期几？\n答：", "answer": "是周三。周二往后数 1 天就是周三。", "tag": "v816_time"}
+{"prompt": "问：今天是周三，2 天后是星期几？\n答：", "answer": "是周五。周三往后数 2 天就是周五。", "tag": "v816_time"}
+{"prompt": "问：今天是周三，6 天后是星期几？\n答：", "answer": "是周二。周三往后数 6 天就是周二。", "tag": "v816_time"}
+{"prompt": "问：今天是周一，1 天后是星期几？\n答：", "answer": "是周二。周一往后数 1 天就是周二。", "tag": "v816_time"}
+{"prompt": "问：今天是周日，6 天后是星期几？\n答：", "answer": "是周六。周日往后数 6 天就是周六。", "tag": "v816_time"}
+{"prompt": "问：今天是周四，4 天后是星期几？\n答：", "answer": "是周一。周四往后数 4 天就是周一。", "tag": "v816_time"}
+{"prompt": "问：今天是周一，5 天后是星期几？\n答：", "answer": "是周六。周一往后数 5 天就是周六。", "tag": "v816_time"}
+{"prompt": "问：今天是周日，2 天后是星期几？\n答：", "answer": "是周二。周日往后数 2 天就是周二。", "tag": "v816_time"}
+{"prompt": "问：今天是周日，6 天后是星期几？\n答：", "answer": "是周六。周日往后数 6 天就是周六。", "tag": "v816_time"}
+{"prompt": "问：今天是周六，5 天后是星期几？\n答：", "answer": "是周四。周六往后数 5 天就是周四。", "tag": "v816_time"}
+{"prompt": "问：今天是周二，1 天后是星期几？\n答：", "answer": "是周三。周二往后数 1 天就是周三。", "tag": "v816_time"}
+{"prompt": "问：今天是周日，5 天后是星期几？\n答：", "answer": "是周五。周日往后数 5 天就是周五。", "tag": "v816_time"}
+{"prompt": "问：今天是周五，3 天后是星期几？\n答：", "answer": "是周一。周五往后数 3 天就是周一。", "tag": "v816_time"}
+{"prompt": "问：今天是周三，1 天后是星期几？\n答：", "answer": "是周四。周三往后数 1 天就是周四。", "tag": "v816_time"}
+{"prompt": "问：今天是周五，4 天后是星期几？\n答：", "answer": "是周二。周五往后数 4 天就是周二。", "tag": "v816_time"}
+{"prompt": "问：今天是周一，3 天后是星期几？\n答：", "answer": "是周四。周一往后数 3 天就是周四。", "tag": "v816_time"}
+{"prompt": "问：今天是周三，1 天后是星期几？\n答：", "answer": "是周四。周三往后数 1 天就是周四。", "tag": "v816_time"}
+{"prompt": "问：今天是周五，5 天后是星期几？\n答：", "answer": "是周三。周五往后数 5 天就是周三。", "tag": "v816_time"}
+{"prompt": "问：今天是周四，2 天后是星期几？\n答：", "answer": "是周六。周四往后数 2 天就是周六。", "tag": "v816_time"}
+{"prompt": "问：今天是周二，1 天后是星期几？\n答：", "answer": "是周三。周二往后数 1 天就是周三。", "tag": "v816_time"}
+{"prompt": "问：今天是周六，6 天后是星期几？\n答：", "answer": "是周五。周六往后数 6 天就是周五。", "tag": "v816_time"}
+{"prompt": "问：今天是周二，3 天后是星期几？\n答：", "answer": "是周五。周二往后数 3 天就是周五。", "tag": "v816_time"}
+{"prompt": "问：今天是周二，5 天后是星期几？\n答：", "answer": "是周日。周二往后数 5 天就是周日。", "tag": "v816_time"}
+{"prompt": "问：今天是周日，1 天后是星期几？\n答：", "answer": "是周一。周日往后数 1 天就是周一。", "tag": "v816_time"}
+{"prompt": "问：今天是周一，2 天后是星期几？\n答：", "answer": "是周三。周一往后数 2 天就是周三。", "tag": "v816_time"}
+{"prompt": "问：今天是周六，4 天后是星期几？\n答：", "answer": "是周三。周六往后数 4 天就是周三。", "tag": "v816_time"}
+{"prompt": "问：写一个函数 add(a, b) 返回两数之和，并保证能通过 assert assert add(1, 2) == 3。\n答：", "answer": "```python\ndef add(a, b):\n    return a + b\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 is_even(n) 判断偶数，并保证能通过 assert assert is_even(4) and not is_even(3)。\n答：", "answer": "```python\ndef is_even(n):\n    return n % 2 == 0\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 max_of(nums) 返回最大值，并保证能通过 assert assert max_of([1, 5, 3]) == 5。\n答：", "answer": "```python\ndef max_of(nums):\n    return max(nums)\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 rev(s) 返回反转字符串，并保证能通过 assert assert rev('ab') == 'ba'。\n答：", "answer": "```python\ndef rev(s):\n    return s[::-1]\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 count_char(s, ch) 统计字符出现次数，并保证能通过 assert assert count_char('aab', 'a') == 2。\n答：", "answer": "```python\ndef count_char(s, ch):\n    return s.count(ch)\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 sum_to(n) 返回 1 到 n 的和，并保证能通过 assert assert sum_to(3) == 6。\n答：", "answer": "```python\ndef sum_to(n):\n    return sum(range(1, n + 1))\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 unique(nums) 去重并保持顺序，并保证能通过 assert assert unique([1, 1, 2]) == [1, 2]。\n答：", "answer": "```python\ndef unique(nums):\n    return list(dict.fromkeys(nums))\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 fizz(n) 返回 Fizz/Buzz/FizzBuzz/n，并保证能通过 assert assert fizz(15) == 'FizzBuzz' and fizz(2) == '2'。\n答：", "answer": "```python\ndef fizz(n):\n    if n % 15 == 0:\n        return 'FizzBuzz'\n    if n % 3 == 0:\n        return 'Fizz'\n    if n % 5 == 0:\n        return 'Buzz'\n    return str(n)\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 add(a, b) 返回两数之和，并保证能通过 assert assert add(1, 2) == 3。\n答：", "answer": "```python\ndef add(a, b):\n    return a + b\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 is_even(n) 判断偶数，并保证能通过 assert assert is_even(4) and not is_even(3)。\n答：", "answer": "```python\ndef is_even(n):\n    return n % 2 == 0\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 max_of(nums) 返回最大值，并保证能通过 assert assert max_of([1, 5, 3]) == 5。\n答：", "answer": "```python\ndef max_of(nums):\n    return max(nums)\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 rev(s) 返回反转字符串，并保证能通过 assert assert rev('ab') == 'ba'。\n答：", "answer": "```python\ndef rev(s):\n    return s[::-1]\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 count_char(s, ch) 统计字符出现次数，并保证能通过 assert assert count_char('aab', 'a') == 2。\n答：", "answer": "```python\ndef count_char(s, ch):\n    return s.count(ch)\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 sum_to(n) 返回 1 到 n 的和，并保证能通过 assert assert sum_to(3) == 6。\n答：", "answer": "```python\ndef sum_to(n):\n    return sum(range(1, n + 1))\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 unique(nums) 去重并保持顺序，并保证能通过 assert assert unique([1, 1, 2]) == [1, 2]。\n答：", "answer": "```python\ndef unique(nums):\n    return list(dict.fromkeys(nums))\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 fizz(n) 返回 Fizz/Buzz/FizzBuzz/n，并保证能通过 assert assert fizz(15) == 'FizzBuzz' and fizz(2) == '2'。\n答：", "answer": "```python\ndef fizz(n):\n    if n % 15 == 0:\n        return 'FizzBuzz'\n    if n % 3 == 0:\n        return 'Fizz'\n    if n % 5 == 0:\n        return 'Buzz'\n    return str(n)\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 add(a, b) 返回两数之和，并保证能通过 assert assert add(1, 2) == 3。\n答：", "answer": "```python\ndef add(a, b):\n    return a + b\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 is_even(n) 判断偶数，并保证能通过 assert assert is_even(4) and not is_even(3)。\n答：", "answer": "```python\ndef is_even(n):\n    return n % 2 == 0\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 max_of(nums) 返回最大值，并保证能通过 assert assert max_of([1, 5, 3]) == 5。\n答：", "answer": "```python\ndef max_of(nums):\n    return max(nums)\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 rev(s) 返回反转字符串，并保证能通过 assert assert rev('ab') == 'ba'。\n答：", "answer": "```python\ndef rev(s):\n    return s[::-1]\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 count_char(s, ch) 统计字符出现次数，并保证能通过 assert assert count_char('aab', 'a') == 2。\n答：", "answer": "```python\ndef count_char(s, ch):\n    return s.count(ch)\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 sum_to(n) 返回 1 到 n 的和，并保证能通过 assert assert sum_to(3) == 6。\n答：", "answer": "```python\ndef sum_to(n):\n    return sum(range(1, n + 1))\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 unique(nums) 去重并保持顺序，并保证能通过 assert assert unique([1, 1, 2]) == [1, 2]。\n答：", "answer": "```python\ndef unique(nums):\n    return list(dict.fromkeys(nums))\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 fizz(n) 返回 Fizz/Buzz/FizzBuzz/n，并保证能通过 assert assert fizz(15) == 'FizzBuzz' and fizz(2) == '2'。\n答：", "answer": "```python\ndef fizz(n):\n    if n % 15 == 0:\n        return 'FizzBuzz'\n    if n % 3 == 0:\n        return 'Fizz'\n    if n % 5 == 0:\n        return 'Buzz'\n    return str(n)\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 add(a, b) 返回两数之和，并保证能通过 assert assert add(1, 2) == 3。\n答：", "answer": "```python\ndef add(a, b):\n    return a + b\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 is_even(n) 判断偶数，并保证能通过 assert assert is_even(4) and not is_even(3)。\n答：", "answer": "```python\ndef is_even(n):\n    return n % 2 == 0\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 max_of(nums) 返回最大值，并保证能通过 assert assert max_of([1, 5, 3]) == 5。\n答：", "answer": "```python\ndef max_of(nums):\n    return max(nums)\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 rev(s) 返回反转字符串，并保证能通过 assert assert rev('ab') == 'ba'。\n答：", "answer": "```python\ndef rev(s):\n    return s[::-1]\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 count_char(s, ch) 统计字符出现次数，并保证能通过 assert assert count_char('aab', 'a') == 2。\n答：", "answer": "```python\ndef count_char(s, ch):\n    return s.count(ch)\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 sum_to(n) 返回 1 到 n 的和，并保证能通过 assert assert sum_to(3) == 6。\n答：", "answer": "```python\ndef sum_to(n):\n    return sum(range(1, n + 1))\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 unique(nums) 去重并保持顺序，并保证能通过 assert assert unique([1, 1, 2]) == [1, 2]。\n答：", "answer": "```python\ndef unique(nums):\n    return list(dict.fromkeys(nums))\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 fizz(n) 返回 Fizz/Buzz/FizzBuzz/n，并保证能通过 assert assert fizz(15) == 'FizzBuzz' and fizz(2) == '2'。\n答：", "answer": "```python\ndef fizz(n):\n    if n % 15 == 0:\n        return 'FizzBuzz'\n    if n % 3 == 0:\n        return 'Fizz'\n    if n % 5 == 0:\n        return 'Buzz'\n    return str(n)\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 add(a, b) 返回两数之和，并保证能通过 assert assert add(1, 2) == 3。\n答：", "answer": "```python\ndef add(a, b):\n    return a + b\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 is_even(n) 判断偶数，并保证能通过 assert assert is_even(4) and not is_even(3)。\n答：", "answer": "```python\ndef is_even(n):\n    return n % 2 == 0\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 max_of(nums) 返回最大值，并保证能通过 assert assert max_of([1, 5, 3]) == 5。\n答：", "answer": "```python\ndef max_of(nums):\n    return max(nums)\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 rev(s) 返回反转字符串，并保证能通过 assert assert rev('ab') == 'ba'。\n答：", "answer": "```python\ndef rev(s):\n    return s[::-1]\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 count_char(s, ch) 统计字符出现次数，并保证能通过 assert assert count_char('aab', 'a') == 2。\n答：", "answer": "```python\ndef count_char(s, ch):\n    return s.count(ch)\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 sum_to(n) 返回 1 到 n 的和，并保证能通过 assert assert sum_to(3) == 6。\n答：", "answer": "```python\ndef sum_to(n):\n    return sum(range(1, n + 1))\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 unique(nums) 去重并保持顺序，并保证能通过 assert assert unique([1, 1, 2]) == [1, 2]。\n答：", "answer": "```python\ndef unique(nums):\n    return list(dict.fromkeys(nums))\n```", "tag": "v816_code_assert"}
+{"prompt": "问：写一个函数 fizz(n) 返回 Fizz/Buzz/FizzBuzz/n，并保证能通过 assert assert fizz(15) == 'FizzBuzz' and fizz(2) == '2'。\n答：", "answer": "```python\ndef fizz(n):\n    if n % 15 == 0:\n        return 'FizzBuzz'\n    if n % 3 == 0:\n        return 'Fizz'\n    if n % 5 == 0:\n        return 'Buzz'\n    return str(n)\n```", "tag": "v816_code_assert"}
