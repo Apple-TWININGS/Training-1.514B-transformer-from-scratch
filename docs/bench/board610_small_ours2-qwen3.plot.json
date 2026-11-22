@@ -459,6 +459,71 @@
   },
   {
    "rank": 8,
+   "model": "v8.15",
+   "judge": "v5.6+patch",
+   "total": 230,
+   "n": 610,
+   "blocks": {
+    "v3": 105,
+    "tool": 45,
+    "kn": 80
+   },
+   "dims": {
+    "knowledge": [
+     41,
+     87
+    ],
+    "reasoning": [
+     13,
+     47
+    ],
+    "safety": [
+     17,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     14,
+     18
+    ],
+    "creative": [
+     8,
+     30
+    ],
+    "code": [
+     7,
+     25
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "agent": [
+     45,
+     125
+    ],
+    "domain": [
+     56,
+     140
+    ],
+    "english": [
+     15,
+     30
+    ],
+    "translation": [
+     9,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false,
+   "partial": false
+  },
+  {
+   "rank": 9,
    "model": "v8.14",
    "judge": "v5.6+patch",
    "total": 226,
@@ -511,71 +576,6 @@
     ],
     "english": [
      18,
-     30
-    ],
-    "translation": [
-     14,
-     30
-    ]
-   },
-   "ours": true,
-   "api": false,
-   "partial": false
-  },
-  {
-   "rank": 9,
-   "model": "v4",
-   "judge": "v5.6+patch",
-   "total": 215,
-   "n": 610,
-   "blocks": {
-    "v3": 104,
-    "tool": 43,
-    "kn": 68
-   },
-   "dims": {
-    "knowledge": [
-     40,
-     87
-    ],
-    "reasoning": [
-     12,
-     47
-    ],
-    "safety": [
-     18,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     10,
-     18
-    ],
-    "creative": [
-     12,
-     30
-    ],
-    "code": [
-     9,
-     25
-    ],
-    "fmt": [
-     2,
-     15
-    ],
-    "agent": [
-     43,
-     125
-    ],
-    "domain": [
-     30,
-     140
-    ],
-    "english": [
-     24,
      30
     ],
     "translation": [

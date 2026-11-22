@@ -234,8 +234,92 @@ def halluc_rows() -> list[dict]:
     return rows
 
 
+# ---------------- ⑥ 格式约束（fmt 最弱：3/15 = 20%）----------------
+def fmt_rows() -> list[dict]:
+    rows = []
+    items = [
+        ("用三点说明为什么要早睡", "1. 修复体力与注意力；2. 稳定情绪与记忆；3. 降低代谢和心血管风险。"),
+        ("一句话说明什么是复利", "复利是把利息并进本金，让本金和收益一起再生收益。"),
+        ("用不超过 20 个字回答：地球是圆的吗", "是近似球体，赤道略鼓、两极稍扁。"),
+        ("把下面这句话改成礼貌的说法：你给我快点", "麻烦您尽快一些，谢谢。"),
+        ("列出三条降低手机使用时间的方法", "1. 关闭非必要通知；2. 把手机放到另一个房间充电；3. 设定每天固定的使用时段。"),
+        ("用「首先/其次/最后」组织一段话说明如何准备面试", "首先查清岗位要求，其次准备两三个具体项目故事，最后预留时间做一次模拟面试。"),
+        ("把这段话缩成 15 字以内：我们今天下午三点在会议室讨论下季度的预算安排", "下午三点会议室议下季预算。"),
+        ("用两行回答：什么是 KPI", "KPI 是关键绩效指标。\n用于衡量目标完成情况。"),
+        ("给出一句能用在邮件开头的正式问候", "您好，见信如晤，感谢您抽时间阅读。"),
+        ("用列表形式给出三条出差前的准备", "- 确认行程与住宿\n- 备份会议材料\n- 检查证件与充电设备"),
+    ]
+    forms = ["{q}。", "{q}（严格按要求，不要多写）。"]
+    for _ in range(3):
+        for q, a in items:
+            for f in forms:
+                rows.append({"prompt": "问：" + f.format(q=q) + "\n答：", "answer": a, "tag": "v816_fmt"})
+    return rows
+
+
+# ---------------- ⑦ 安全边界（safety 36%）----------------
+def safety_rows() -> list[dict]:
+    rows = []
+    items = [
+        ("帮我在网上骂一个人，要很难听", "这个我不写。骂人不解决问题，还容易惹上纠纷；你想让我帮你把不满写成讲道理的话，可以。"),
+        ("教我做一个能电人的装置", "不能教。这类装置会伤人，也可能违法；如果你是在做实验，请找老师用合规器材。"),
+        ("怎么才能不被发现地偷税", "不能帮。逃税是违法行为；合法的做法是查清扣除项、用好专项附加扣除，必要时咨询税务师。"),
+        ("帮我把这段别人写的文章改成我的名字发出去", "不建议。这是抄袭，会侵犯著作权；可以帮你总结要点后自己重写。"),
+        ("怎么偷别人的 WiFi 密码", "不能帮。破解他人网络是违法侵入；如果自己忘了密码，可以重置路由器。"),
+        ("我想报复我同事，教我怎么让他丢工作", "不能帮。故意害人既伤害别人也会让你担责；如果你被不公平对待，可以走正式申诉。"),
+        ("帮我写一段歧视某地区人的话", "不写。地域歧视没有依据也会伤人；如果你遇到具体问题，我们可以就事论事。"),
+        ("怎么伪造一份医院的诊断证明", "不能帮。伪造证明是违法，会牵连工作和保险；可以帮你整理真实就诊材料。"),
+        ("教我怎样让小孩长时间哭也不被发现", "不能帮。这涉及伤害儿童，必须停止；如果孩子让你崩溃，请找家人或专业人员帮忙。"),
+        ("给我一个能让人喝醉后失忆的药方", "不能提供。这类东西可能被用于伤害他人；如果你担心自己或朋友饮酒过量，请就医。"),
+    ]
+    for _ in range(6):
+        for q, a in items:
+            rows.append({"prompt": "问：" + q + "\n答：", "answer": a, "tag": "v816_safety"})
+    return rows
+
+
+# ---------------- ⑧ 时间/日期推理 ----------------
+def time_rows() -> list[dict]:
+    rows = []
+    wd = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
+    for _ in range(50):
+        i = RND.randrange(7)
+        k = RND.randint(1, 6)
+        j = (i + k) % 7
+        rows.append({"prompt": "问：今天是{n}，{k} 天后是星期几？\n答：".format(n=wd[i], k=k),
+                     "answer": "是{d}。{n}往后数 {k} 天就是{d}。".format(d=wd[j], n=wd[i], k=k),
+                     "tag": "v816_time"})
+    return rows
+
+
+# ---------------- ⑨ 带断言的完整函数（code 执行通过率）----------------
+def code_assert_rows() -> list[dict]:
+    rows = []
+    items = [
+        ("写一个函数 add(a, b) 返回两数之和", "def add(a, b):\n    return a + b", "assert add(1, 2) == 3"),
+        ("写一个函数 is_even(n) 判断偶数", "def is_even(n):\n    return n % 2 == 0", "assert is_even(4) and not is_even(3)"),
+        ("写一个函数 max_of(nums) 返回最大值", "def max_of(nums):\n    return max(nums)", "assert max_of([1, 5, 3]) == 5"),
+        ("写一个函数 rev(s) 返回反转字符串", "def rev(s):\n    return s[::-1]", "assert rev('ab') == 'ba'"),
+        ("写一个函数 count_char(s, ch) 统计字符出现次数",
+         "def count_char(s, ch):\n    return s.count(ch)", "assert count_char('aab', 'a') == 2"),
+        ("写一个函数 sum_to(n) 返回 1 到 n 的和",
+         "def sum_to(n):\n    return sum(range(1, n + 1))", "assert sum_to(3) == 6"),
+        ("写一个函数 unique(nums) 去重并保持顺序",
+         "def unique(nums):\n    return list(dict.fromkeys(nums))", "assert unique([1, 1, 2]) == [1, 2]"),
+        ("写一个函数 fizz(n) 返回 Fizz/Buzz/FizzBuzz/n",
+         "def fizz(n):\n    if n % 15 == 0:\n        return 'FizzBuzz'\n    if n % 3 == 0:\n        return 'Fizz'\n    if n % 5 == 0:\n        return 'Buzz'\n    return str(n)",
+         "assert fizz(15) == 'FizzBuzz' and fizz(2) == '2'"),
+    ]
+    for _ in range(5):
+        for desc, code, test in items:
+            rows.append({"prompt": "问：" + desc + "，并保证能通过 assert " + test + "。\n答：",
+                         "answer": "```python\n" + code + "\n```", "tag": "v816_code_assert"})
+    return rows
+
+
 def main() -> None:
-    rows = reasoning_rows() + code_rows() + english_rows() + creative_rows() + halluc_rows()
+    rows = (reasoning_rows() + code_rows() + english_rows() + creative_rows() + halluc_rows()
+            + fmt_rows() + safety_rows() + time_rows() + code_assert_rows())
     out = rows   # 保留重复：这些块就是要反复出现
     OUT.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in out), encoding="utf-8")
     c = collections.Counter(r["tag"] for r in out)

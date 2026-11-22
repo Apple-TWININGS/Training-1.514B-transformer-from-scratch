@@ -2,53 +2,26 @@
 
 > **English is the primary README.** 中文版：[`README.zh.md`](README.zh.md)
 
-## Status — evening of 2026-11-22 (**current; supersedes the block below**)
+## Status — morning of 2026-11-23 (**current**)
 
-> Everything from "Status (2026-11-21 20:00)" down is yesterday's snapshot, kept for history.
+> Everything below the "Status (2026-11-21 20:00)" line is kept for history; the numbers here replace it.
 
-**Pretraining (box 002, 2×A800):** step **149,7xx / 183,105 ≈ 81.8%**, **29.4B tokens** seen,
-**21.3k tok/s**, val **2.675** (129k-step protocol), zero alerts, no NaN/Inf, **98GB** disk free.
-About 20,600 steps (~**52 h**) to the 93% annealing point (step 170,288). **At that point we only
-report the snapshot — we do not restart automatically** (see `docs/交接-20261122-晚班.md` §9.1).
+**Pretraining (box 002, 2×A800):** step **~152,900 / 183,105 ≈ 83.5%**, **30.1B tokens**,
+**21.4k tok/s**, val **2.675** (129k protocol), zero alerts, **98GB** disk free.
+About 17,400 steps (~43 h) to the 93% annealing point (step 170,288). When it lands we take the
+snapshot and report it — the next step is up to you.
 
-**SFT (box 021):** best full-610 score is still **v4 209/610**, then v8.10 204, v8.3+patch 202,
-v6d 198, v7b 197, v8.13 196. **v8.13 regressed** (0/30 on the letter suite; it invents a name when
-greeted) — root causes: no zero-information small-talk samples, no entity/encyclopedia block, and a
-refusal-template over-representation. **Running:** `v8.14` (domain + tech + code + CoT + tool, 3 epochs).
-**Queued:** `v8.15` (conversational + everyday-entity blocks, 2 epochs).
+**SFT (box 021):** **v8.15 = 230/610 (37.7%)** is the current best, followed by v8.14 226, v4 215,
+soft_v5 211 and v6d 204 (all rows re-judged with the 2026-11-22 patch, so they are comparable).
+**v8.16 is training now** on the newest base **`base83.3p.pt`** (step 152,500 = 83.3%): the recipe
+doubles english and code_exec, halves html/css/js, adds 5k tool rows and 1,700 remediation rows
+(reasoning / creative / anti-hallucination / format / safety / time / assert-style code).
+365k rows · 111M tokens · 2 epochs = 27,124 steps · ETA ≈ 13:00.
 
-**Judge and leaderboard (revised 2026-11-22)**
-- Judge v5.6 + patch: removed the "answers ≤20 chars are exempt from keyword checks" privilege; added
-  "≥55% character-bigram coverage of the reference answer counts as correct", so paraphrases are accepted.
-- Leaderboard is now **`docs/bench/board610-v2.xlsx`**: primary sort by **original 610**, plus a 470
-  (domain-excluded) rank, with the 140 domain items reported separately.
-- **Held-out set `docs/bench/heldout100.json` (100 items)**: no training data may contain those exact
-  questions; reports give both the **full 610** and the **held-out 100** numbers.
-
-
-A from-scratch Chinese / English / Indonesian language model — **no pretrained weights, no
-fine-tuning of somebody else's checkpoint**. Tokenizer, model code, training framework, data
-pipeline and evaluation suite are all in this repository and were all written for this project.
-
-**Status (2026-11-21 20:00):** main run in progress — budget **36.0B tokens**, step **141,200 / 183,105（77.1%）**; val_loss (819,200-token protocol) **2.675** (was 2.846 at step 84.5k) under the `accum 8` accounting (196,608 tokens per step),
-**20.1k tok/s** steady, **13.29B tokens** seen, zero alerts since launch. Validation loss
-(819,200-token protocol, 3-seed median) is **3.13** at the 620k checkpoint.
-
-> **Canonical configuration (locked 2026-11-05)**: the main experiment is **1,513,627,776**
-> parameters (`d2304 / L28 / h16 / kv4 / hidden5120 / max_seq 4096`), trained on **36B tokens**
-> (183,105 steps of 196,608), plus a **+10B–20B** continuation planned from the 93% snapshot
-> (**46B–56B total**). The earlier 31B and 45B figures are superseded plans.
-> The 1.2207B / 1.171B / 1.03B figures in older documents are **obsolete**; the single source of
-> truth is the `model:` section of `config-1_5b.yaml`, which the trainer reads at startup.
-> Numbers without a source — or numbers that disagree between two documents — are not written here.
-
----
-
-
-> **SFT status (2026-11-19)**: the 1.5B line now has **soft_v5** (v5 data + 218 OSS/Xiangyu domain items)
-> scoring **209/610 (34.3%)**, on par with v4 and with Llama-3.2-1B-Instruct (206); plain v5 scores 191 and the
-> aggressive demo_v5 (4 epochs) 157. Per dimension, soft_v5 gains on reasoning (16/47 vs 12), safety (26/49 vs 18)
-> and the v3 suite (110/285 vs 104). Full board: `docs/bench/board610-v2.xlsx`, `board610.html`.
+**Judge & leaderboard:** every row re-judged with the patched ruler (short-answer privilege removed,
+paraphrase accepted). Board: **`docs/bench/board610-v2.xlsx`** (610-only, plus a domain column and
+O1–O21 ids); charts `board610.png` / `board610_small.png`; interactive `board610.html`.
+Held-out 100 items (`docs/bench/heldout100.json`) stay out of all training data.
 
 ## Leaderboard — 610-item suite (updated 2026-11-22)
 
@@ -58,47 +31,55 @@ excludes that business line. Numbers below are v5.6; the 2026-11-22 judge patch 
 Spreadsheet with per-dimension columns, dual 610 / 470 ranks and the strict-re-judge column:
 **`docs/bench/board610-v2.xlsx`**. Held-out 100 items (never in training): `docs/bench/heldout100.json`.
 
-| # | Model | 610 | 470 (no domain) | Domain 140 |
-|---|---|---|---|---|
-| 1 | deepseek-flash (API, anchor) | **532** | 406 | 126 |
-| 2 | kimi-k3 (API) | 519 | 398 | 121 |
-| 3 | deepseek-v4-pro (API) | 511 | 387 | 124 |
-| 4 | claude-opus-5-5 (API) | 509 | 385 | 124 |
-| 5 | gpt-6-astra (API) | 507 | 386 | 121 |
-| 6 | glm-5.3 (API) | 505 | 384 | 121 |
-| 7 | gemini-3.8-flash (API) | 480 | 356 | 124 |
-| 8 | grok-4.7 (API) | 465 | 338 | 127 |
-| 9 | qwen3.6-35b-a3b (API) | 439 | 316 | 123 |
-| 10 | Qwen3-1.7B | 392 | 300 | 92 |
-| 11 | Qwen2.5-1.5B-Instruct | 388 | 294 | 94 |
-| 12 | Qwen3.5-0.8B-Instruct | 357 | 272 | 85 |
-| 13 | MiniCPM-1B-sft | 323 | 256 | 67 |
-| 14 | MiniCPM4-0.5B | 297 | 235 | 62 |
-| 15 | DeepSeek-R1-Distill-7B | 231 | 162 | 69 |
-| 16 | Hunyuan-0.5B | 224 | 161 | 63 |
-| **17** | **ours — v8.14 (latest)** | **226** | 174 | 52 |
-| 18 | ours — v4 (56.7% base) | 209 | 185 | 30 |
-| 19 | Llama-3.2-1B-Instruct | 206 | 182 | 27 |
-| 20 | ours — v8.10 | 204 | 163 | 39 |
-| 21 | ours — v8.3+patch | 202 | 173 | 27 |
-| 22 | ours — v6d | 198 | 173 | 31 |
-| 23 | ours — v7b | 197 | 165 | 36 |
-| 24 | ours — v8.13 | 196 | 151 | 39 |
-| 25 | DeepSeek-R1-Distill-1.5B | 188 | 145 | 51 |
-| 26 | 500M arm — ms6 | 170 | 120 | 50 |
-| 27 | 500M arm — ms5 | 168 | 121 | 47 |
+| # | Model | 610 | Domain/140 |
+|---|---|---|---|
+| 1 | deepseek-flash | 532 | 126 |
+| 2 | Kimi-K3 | 529 | 131 |
+| 3 | DeepSeek-v4-pro | 517 | 128 |
+| 4 | Claude-Opus-5.5 | 516 | 130 |
+| 5 | GLM-5.3 | 513 | 126 |
+| 6 | GPT-6-Astra | 509 | 123 |
+| 7 | Gemini-3.8-Flash | 487 | 128 |
+| 8 | Grok-4.7 | 461 | 124 |
+| 9 | Qwen3.6-35B-A3B | 444 | 127 |
+| 10 | Qwen3-1.7B | 399 | 97 |
+| 11 | Qwen2.5-1.5B-Instruct | 394 | 97 |
+| 12 | Qwen3.5-0.8B-Instruct | 363 | 90 |
+| 13 | Qwen3-0.6B | 351 | 70 |
+| 14 | Qwen2.5-0.5B-Instruct | 350 | 82 |
+| 15 | MiniCPM-1B-sft | 323 | 72 |
+| 16 | MiniCPM4-0.5B | 304 | 65 |
+| 17 | R1-Distill-7B | 238 | 72 |
+| 18 | Hunyuan-0.5B | 232 | 67 |
+| 19 | **v8.15** | 230 | 56 |
+| 20 | **v8.14** | 226 | 52 |
+| 21 | v4 | 215 | 30 |
+| 22 | soft_v5 | 211 | 33 |
+| 23 | v6d | 204 | 31 |
+| 24 | v8.10 | 202 | 39 |
+| 26 | v7b | 201 | 36 |
+| 27 | v6d_50 | 200 | 30 |
+| 28 | v8.3+补课 | 200 | 27 |
+| 30 | v5 | 196 | 29 |
+| 31 | v4plus | 195 | 32 |
+| 32 | v8.3 | 193 | 40 |
+| 33 | v8.12 | 191 | 48 |
+| 34 | v8.13 | 190 | 39 |
+| 35 | v8.4(60%) | 182 | 38 |
+| 36 | v6b | 181 | 32 |
+| 37 | soft_v4 | 180 | 31 |
+| 38 | v6 | 177 | 33 |
+| 39 | ms6 | 175 | 54 |
+| 40 | v8.8(60%) | 175 | 30 |
+| 41 | ms5 | 172 | 49 |
+| 42 | v8.9 | 172 | 25 |
+| 43 | demo_v5 | 162 | 23 |
+| 44 | ms | 162 | 47 |
+| 45 | ms7 | 154 | 44 |
+| 47 | gen | 129 | 32 |
+| 48 | pro | 125 | 31 |
+| 49 | B500pro | 107 | 30 |
 
-Reading notes:
-- **MiniCPM-1B-sft scored 323/610** once we re-ran it end-to-end in a legacy
-  transformers 4.36 environment (its old `modeling_minicpm.py` breaks on transformers 5.x).
-- **v8.14 (2026-11-23) is our new best: 226/610 (37.0%)** — tool 40/125 (was 28), knowledge 39/87, eq 16/18.
-  It ran 3 epochs, which supports the epoch-count hypothesis below.
-- Before v8.14, **v4 (a 56.7%-base SFT) beat every later version** — because it ran 5 epochs (23,736 steps) while
-  v8.x runs one (≈8,000). v8.14 (running) and v8.15 (queued) run 3 and 2 epochs to test that hypothesis.
-- **v8.13 regressed** (196; 0/30 on the letter suite): it invents a name when greeted and cannot run a
-  zero-information greeting. Root causes and the fix are in `docs/交接-20261122-晚班.md`.
-- Strict re-judging (LLM reads every answer) puts v8.10 at **118/610 = 19.3%** — the regex judge is
-  about 14 points optimistic for everyone, not just for us.
 
 
 > **SFT status (2026-11-20)**: **soft_v5** (v5 + domain augmentation, ~220 items) remains the best at
