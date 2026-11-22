@@ -48,7 +48,7 @@ pipeline and evaluation suite are all in this repository and were all written fo
 > **SFT status (2026-11-19)**: the 1.5B line now has **soft_v5** (v5 data + 218 OSS/Xiangyu domain items)
 > scoring **209/610 (34.3%)**, on par with v4 and with Llama-3.2-1B-Instruct (206); plain v5 scores 191 and the
 > aggressive demo_v5 (4 epochs) 157. Per dimension, soft_v5 gains on reasoning (16/47 vs 12), safety (26/49 vs 18)
-> and the v3 suite (110/285 vs 104). Full board: `docs/bench/榜-610-20261119.md`, `board610.xlsx`, `board610.html`.
+> and the v3 suite (110/285 vs 104). Full board: `docs/bench/board610-v2.xlsx`, `board610.html`.
 
 ## Leaderboard — 610-item suite (updated 2026-11-22)
 
@@ -423,13 +423,13 @@ SmolLM2-360M (75) is English-only and answers Chinese questions in English with 
 
 **Commercial API anchors (same ruler, not in the main table)**: deepseek-flash 532 · kimi-k3 519 · deepseek-v4-pro 511 · claude-opus-5-5 509 · gpt-6-astra 507 · glm-5.3 505 · gemini-3.8-flash 480 · grok-4.7 465 · qwen3.6-35b-a3b 439.
 
-![610 small-model board, 24 rows, judge v5.6](docs/bench/board610_small.png)
+![610 small-model board, 42 rows, judge v5.6+patch (unified)](docs/bench/board610_small.png)
 
 > Left: total score and its three blocks (v3 285 / tools 125 / supplementary 200); right: twelve
 > dimension pass rates; row order matches the table above. Red labels are models we trained,
 > † marks the two rows still on an older build (MiniCPM-1B v5.2, 1.5B base v5-exec), ‡ marks the partial
 > MiniCPM-1B row (487/610 answered). The **25-row board with the nine commercial API anchors** is
-> [`docs/bench/board610.png`](docs/bench/board610.png). Both are generated from `board610.json` by
+> [`docs/bench/board610.png`](docs/bench/board610.png) and [`board610.html`](docs/bench/board610.html). All rows are re-judged with the **2026-11-22 judge patch** (short-answer privilege removed, paraphrase accepted); only `deepseek-flash` keeps its old score because no per-item answers were stored. Both are generated from `board610.json` by
 > `ops/bench/_plot_board610.py`, so editing the board only needs a re-run.
 
 #### Judge versions, eleven fixed mis-grades, three measurement details

@@ -220,19 +220,19 @@ def main() -> None:
 
     # ---------- 标题与图注 ----------
     if args.view == "small":
-        title = f"610 题 · 小模型榜 {n_rows} 行（判据 v5.6）"
+        title = f"610 题 · 小模型榜 {n_rows} 行（判据 v5.6+patch，统一重判）"
     else:
         _ours = sum(1 for r in rows if r.get("ours"))
         _ext = n_rows - _ours
-        title = (f"610 题 · 总榜 {n_rows} 行（判据 v5.6）"
+        title = (f"610 题 · 总榜 {n_rows} 行（判据 v5.6+patch，统一重判）"
                  f"—— 大模型 API 锚点 + {_ext} 个可下载权重 + 我们最好的 {_ours} 个臂")
     fig.suptitle(title, fontsize=15, y=0.985)
     if args.view == "small":
-        note = ("† 该行由旧判据评分（v5 / v5.2 / v5-exec），与 v5.6 不完全可比（同一批答案可差 15–30 分）；"
-                "‡ MiniCPM-1B 仅 487/610 有存档答案，54.0% 是这 487 题的比例。红字 = 我们训的模型。")
+        note = ("† 该行判据不同（v5.6 旧版或未重判），与其它行不可直接比；"
+                "‡ MiniCPM-1B 已跑满 610（旧版 transformers 环境）。红字 = 我们训的模型（O 编号见 xlsx）。")
     else:
-        note = ("† 该行由旧判据评分（v5 / v5.2 / v5-exec），与 v5.6 不完全可比（同一批答案可差 15–30 分）；"
-                "‡ MiniCPM-1B 仅 487/610 有存档答案，54.0% 是这 487 题的比例。"
+        note = ("† 该行判据不同（v5.6 旧版或未重判），与其它行不可直接比；"
+                "‡ MiniCPM-1B 已跑满 610（旧版 transformers 环境）。"
                 "红字 = 我们训的模型，灰字 = 商业 API 锚点。")
     fig.text(0.5, 0.028, note, ha="center", fontsize=8.6, color="#444")
 
