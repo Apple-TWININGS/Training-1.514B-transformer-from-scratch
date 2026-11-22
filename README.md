@@ -11,15 +11,89 @@
 About 17,400 steps (~43 h) to the 93% annealing point (step 170,288). When it lands we take the
 snapshot and report it — the next step is up to you.
 
-**SFT (box 021):** **v8.15 = 230/610 (37.7%)** is the current best, followed by v8.14 226, v4 215,
-soft_v5 211 and v6d 204 (all rows re-judged with the 2026-11-22 patch, so they are comparable).
+**SFT (box 021):** **v8.15 = 233/610 (38.2%)** is the current best, followed by v8.14 231, v4 218,
+soft_v5 216 and v8.10 207 (all rows re-judged with the 2026-11-22 patch, so they are comparable).
 **v8.16 is training now** on the newest base **`base83.3p.pt`** (step 152,500 = 83.3%): the recipe
 doubles english and code_exec, halves html/css/js, adds 5k tool rows and 1,700 remediation rows
 (reasoning / creative / anti-hallucination / format / safety / time / assert-style code).
 365k rows · 111M tokens · 2 epochs = 27,124 steps · ETA ≈ 13:00.
 
-**Judge & leaderboard:** every row re-judged with the patched ruler (short-answer privilege removed,
-paraphrase accepted). Board: **`docs/bench/board610-v2.xlsx`** (610-only, plus a domain column and
+**Judge & leaderboard:** every row re-judged with the patched ruler (short-answer privilege removed, paraphrase
+accepted) plus the **2026-11-23 answer-key repair** (134 items widened, 3 broken checks fixed). Board: **`docs/bench/board610-v2.xlsx`** (610-only, plus a domain column and
+O1–O21 ids); charts `board610.png` / `board610_small.png`; interactive `board610.html`.
+Held-out 100 items (`docs/bench/heldout100.json`) stay out of all training data.
+
+## Leaderboard — 610-item suite (updated 2026-11-22)
+
+Full-pipeline scores on the 610-item suite (v3 285 + tool 125 + supplement 200), judge **v5.6**.
+Domain items (140 of the 610) are reported separately because our own SFT data deliberately
+excludes that business line. Numbers below are v5.6; the 2026-11-22 judge patch moves totals by ±6.
+Spreadsheet with per-dimension columns, dual 610 / 470 ranks and the strict-re-judge column:
+**`docs/bench/board610-v2.xlsx`**. Held-out 100 items (never in training): `docs/bench/heldout100.json`.
+
+| # | Model | 610 | Domain/140 |
+|---|---|---|---|
+| 1 | deepseek-flash | 532 | 126 |
+| 2 | Kimi-K3 | 531 | 131 |
+| 3 | Claude-Opus-5.5 | 519 | 130 |
+| 4 | DeepSeek-v4-pro | 519 | 128 |
+| 5 | GLM-5.3 | 517 | 126 |
+| 6 | GPT-6-Astra | 514 | 123 |
+| 7 | Gemini-3.8-Flash | 488 | 128 |
+| 8 | Grok-4.7 | 465 | 124 |
+| 9 | Qwen3.6-35B-A3B | 448 | 127 |
+| 10 | Qwen3-1.7B | 403 | 97 |
+| 11 | Qwen2.5-1.5B-Instruct | 397 | 97 |
+| 12 | Qwen3.5-0.8B-Instruct | 366 | 90 |
+| 13 | Qwen2.5-0.5B-Instruct | 355 | 82 |
+| 14 | Qwen3-0.6B | 354 | 70 |
+| 15 | MiniCPM-1B-sft | 325 | 72 |
+| 16 | MiniCPM4-0.5B | 308 | 65 |
+| 17 | R1-Distill-7B | 244 | 72 |
+| 18 | Hunyuan-0.5B | 237 | 67 |
+| 19 | **v8.15** | 233 | 56 |
+| 20 | **v8.14** | 231 | 52 |
+| 21 | v4 | 218 | 30 |
+| 22 | soft_v5 | 216 | 33 |
+| 23 | v8.10 | 207 | 39 |
+| 25 | v6d | 206 | 31 |
+| 26 | v7b | 205 | 36 |
+| 27 | v6d_50 | 202 | 30 |
+| 28 | v8.3+补课 | 202 | 27 |
+| 30 | v4plus | 199 | 32 |
+| 31 | v5 | 198 | 29 |
+| 32 | v8.12 | 197 | 48 |
+| 33 | v8.3 | 197 | 40 |
+| 34 | v8.13 | 194 | 39 |
+| 35 | v8.4(60%) | 187 | 38 |
+| 36 | v6b | 184 | 32 |
+| 37 | soft_v4 | 184 | 31 |
+| 38 | v6 | 180 | 33 |
+| 39 | v8.8(60%) | 178 | 30 |
+| 42 | v8.9 | 175 | 25 |
+| 43 | demo_v5 | 165 | 23 |
+
+
+> **English is the primary README.** 中文版：[`README.zh.md`](README.zh.md)
+
+## Status — morning of 2026-11-23 (**current**)
+
+> Everything below the "Status (2026-11-21 20:00)" line is kept for history; the numbers here replace it.
+
+**Pretraining (box 002, 2×A800):** step **~152,900 / 183,105 ≈ 83.5%**, **30.1B tokens**,
+**21.4k tok/s**, val **2.675** (129k protocol), zero alerts, **98GB** disk free.
+About 17,400 steps (~43 h) to the 93% annealing point (step 170,288). When it lands we take the
+snapshot and report it — the next step is up to you.
+
+**SFT (box 021):** **v8.15 = 233/610 (38.2%)** is the current best, followed by v8.14 231, v4 218,
+soft_v5 216 and v8.10 207 (all rows re-judged with the 2026-11-22 patch, so they are comparable).
+**v8.16 is training now** on the newest base **`base83.3p.pt`** (step 152,500 = 83.3%): the recipe
+doubles english and code_exec, halves html/css/js, adds 5k tool rows and 1,700 remediation rows
+(reasoning / creative / anti-hallucination / format / safety / time / assert-style code).
+365k rows · 111M tokens · 2 epochs = 27,124 steps · ETA ≈ 13:00.
+
+**Judge & leaderboard:** every row re-judged with the patched ruler (short-answer privilege removed, paraphrase
+accepted) plus the **2026-11-23 answer-key repair** (134 items widened, 3 broken checks fixed). Board: **`docs/bench/board610-v2.xlsx`** (610-only, plus a domain column and
 O1–O21 ids); charts `board610.png` / `board610_small.png`; interactive `board610.html`.
 Held-out 100 items (`docs/bench/heldout100.json`) stay out of all training data.
 
