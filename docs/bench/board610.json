@@ -1454,6 +1454,72 @@
    "api": false
   },
   {
+   "model": "V9",
+   "params": "1.5B",
+   "total": 211,
+   "n": 610,
+   "rate": 34.6,
+   "v3": 96,
+   "tool": 51,
+   "kn": 64,
+   "dims": {
+    "knowledge": [
+     31,
+     87
+    ],
+    "reasoning": [
+     13,
+     47
+    ],
+    "safety": [
+     20,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     11,
+     18
+    ],
+    "creative": [
+     10,
+     30
+    ],
+    "code": [
+     4,
+     25
+    ],
+    "fmt": [
+     5,
+     15
+    ],
+    "english": [
+     13,
+     30
+    ],
+    "translation": [
+     7,
+     30
+    ],
+    "agent": [
+     51,
+     125
+    ],
+    "domain": [
+     45,
+     140
+    ]
+   },
+   "judge": "v5.6+patch+key1123",
+   "ours": true,
+   "anchor": false,
+   "partial": false,
+   "note": "83.3% 基座 + 清洗数据 2 遍；工具/安全↑、知识/领域↓（配比稀释）",
+   "api": false
+  },
+  {
    "model": "v8.10",
    "params": "",
    "total": 207,
