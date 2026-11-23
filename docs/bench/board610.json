@@ -3588,10 +3588,11 @@
  "sub_all": "总榜 = 我们最强 5 个 + 外部 20 个（含 9 家商业 API）· 610 = v3 285（8 维）+ 工具卷 125 + supp 200 · trick 20 单独计",
  "sub_small": "小模型榜 = 我们已评测过的开源小模型（含自己训的全部版本）· 610 = v3 285（8 维）+ 工具卷 125 + supp 200 · 商业 API 见总榜",
  "_strict": {
-  "judge": "deepseek-chat (DeepSeek Flash API), temperature 0, batch 10",
+  "judge": "deepseek-chat alias -> deepseek-flash = DeepSeek-V4.1-Flash (system_fingerprint bc19ba97cbe0), temperature 0, batch 10",
   "rubric": "v=1 完全正确 / 0.5 部分正确 / 0 错、答非所问、含编造事实",
   "keys": "bench300-v3-1123.json",
   "source": "docs/bench/strict1123.json",
-  "note": "本题面/答案键/裁判下，商业 API 模型 82–96%，我方自训臂 22–32%；主力榜（regex v5.6）与这张表**不可互比**：regex 对头部 API 几乎与严判同分，对我方高估约 6–13 分（依赖裁判族）。"
+  "note": "本题面/答案键/裁判下，商业 API 模型 82–96%，我方自训臂 22–32%；主力榜（regex v5.6）与这张表**不可互比**：regex 对头部 API 几乎与严判同分，对我方高估约 6–13 分（依赖裁判族）。",
+  "family_caveat": "裁判与榜上 deepseek-flash / deepseek-v4-pro 同lab；裁判不自评（该行严判留空），同门 v4-pro 570.5 仍低于 Kimi 583。"
  }
 }
