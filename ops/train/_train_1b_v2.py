@@ -200,6 +200,34 @@ def main() -> int:
             _noData.append(_b)
     if _noData:
         raise SystemExit(f"❌ 配额桶没有可用分片（权重会空转）：{_noData}")
+    #: 2026-11-24：配额 vs 实际数据池。只查「有没有文件」不够 —— books/wiki/dialog
+    #: 的池子只有配额的 1/5~1/2，采样器会静默循环重读（实测 books 9.2 遍、dialog 6.2 遍、
+    #: wiki 4.6 遍）。这里把「配额超过池子 2 倍」的桶显式打出来。
+    def _pool_tokens(bucket: str) -> int:
+        seen: set[str] = set()
+        tot = 0
+        for prof in BUCKETS.get(bucket, []):
+            for root in (NEW, V20):
+                d = root / prof
+                if not d.is_dir():
+                    continue
+                rp = str(d.resolve())
+                if rp in seen:
+                    continue
+                seen.add(rp)
+                for f in d.glob("*.bin"):
+                    if f.is_file():
+                        tot += f.stat().st_size // 2
+        return tot
+
+    _over = []
+    for _b in sorted(_qk):
+        _p = _pool_tokens(_b)
+        if _p and quota[_b] / _p > 2.0:
+            _over.append((_b, quota[_b] / _p, _p / 1e9))
+    if _over:
+        say("⚠️ 配额超过数据池 2 倍（采样器会反复重读）：" + " · ".join(
+            f"{b} {r:.1f}×（池 {p:.2f}B）" for b, r, p in _over))
     _missing = sorted(_qk - _bk)
     if _missing:
         raise SystemExit(f"❌ 配额里的桶在 BUCKETS 里没有映射（权重会被空转浪费）：{_missing}")
@@ -295,38 +323,9 @@ def main() -> int:
     from ops.corpus._block_sampler import BlockSampler, Prefetcher
     sampler = BlockSampler(quota, BUCKETS, seed=1234 + int(os.environ.get("RANK", 0)),
                            profile_weights=pw, exclude=excl)
-    #: 2026-11-06：**续训时把采样器快进到 step0**，避免整段数据流被重放一遍。
-    #: 背景：checkpoint 只存 model/opt/step/tokens_seen，没有采样器状态；seed 固定，
-    #: 所以每次续训都会从数据流起点重新开始 —— 已训过的 step0 步会被第二次读到
-    #: （31B 的 ~2%）。数据流是确定性的，空转 step0 步即可精确接上，代价约 10 秒。
-    #: 空转用的是与主循环**完全相同**的消费方式（next_tokens + 跳零守卫），
-    #: 因为 accum=1 时每步正好消耗一个 buffer。要关掉就设 SAMPLER_FF=0。
-    if step0 > 0 and os.environ.get("SAMPLER_FF", "1") == "1":
-        _need = a.micro * a.seq
-        _t = time.time()
-        _skips = 0
-        for _ in range(step0 * a.accum):
-            _b = sampler.next_tokens(_need)
-            _k = 0
-            while (not _b.any()) or ((_b != 0).mean() < 0.5):
-                _k += 1
-                _skips += 1
-                if _k > 2000:
-                    raise SystemExit("❌ 快进中连续 2000 个近全零 batch")
-                _b = sampler.next_tokens(_need)
-        say(f"采样器快进：空转 {step0 * a.accum:,} 步到 step {step0:,}"
-            f"（跳过 {_skips} 个零 batch）· 用时 {time.time() - _t:.1f}s")
-        say(f"  ⇒ 数据流从 step {step0 + 1:,} 继续，不重放已训过的 "
-            f"{step0 * a.accum * a.micro * a.seq * world / 1e9:.2f}B token")
-    elif step0 > 0:
-        say("[warn] SAMPLER_FF=0：续训将从数据流起点重放，已训数据会被再读一遍")
-    #: 后台预取：CPU 读下一块时 GPU 在算这一步，把 IO 和计算重叠掉
-    #: ⚠️ 2026-11-04：深度从 4 提到 8（每个 batch 只有 4096 token ≈ 32 KB，
-    #: 8 个才 256 KB，内存代价可忽略）。**并且循环里必须用 `feed.get()`** ——
-    #: 之前创建了却从没调用，IO 是同步的，还多一个线程抢同一个 sampler。
-    _depth = int(os.environ.get("PREFETCH_DEPTH", 16))
-    feed = Prefetcher(sampler, need=a.micro * a.seq, depth=_depth)
-    say(f"I/O：顺序读 {sampler.readahead/1e6:.1f}M token 块 + 后台预取（深度 {_depth}）")
+    #: 2026-11-24：阶段机能在**快进之前**定义。快进必须按原训练的步进重放 stage，
+    #: 否则续训是拿 base 配比空转 step0 步，数据流与「不间断运行」不同（注释里的
+    #: "精确接上"原来不成立）。
     bounds = [float(x) for x in a.stages.split(",")] if a.stages else []
     mix = json.loads(a.mix) if a.mix else {}
     cur_stage = ""
@@ -346,6 +345,41 @@ def main() -> int:
         cur_stage = st
         sampler.set_stage(mix.get(st, {}))
         say(f"══ 进入 {st} 阶段（进度 {frac:.0%}）· 配比乘数 {mix.get(st, {})}")
+    #: 2026-11-06：**续训时把采样器快进到 step0**，避免整段数据流被重放一遍。
+    #: 背景：checkpoint 只存 model/opt/step/tokens_seen，没有采样器状态；seed 固定，
+    #: 所以每次续训都会从数据流起点重新开始 —— 已训过的 step0 步会被第二次读到
+    #: （31B 的 ~2%）。数据流是确定性的，空转 step0 步即可精确接上，代价约 10 秒。
+    #: 空转用的是与主循环**完全相同**的消费方式（next_tokens + 跳零守卫），
+    #: 因为 accum=1 时每步正好消耗一个 buffer。要关掉就设 SAMPLER_FF=0。
+    if step0 > 0 and os.environ.get("SAMPLER_FF", "1") == "1":
+        _need = a.micro * a.seq
+        _t = time.time()
+        _skips = 0
+        for _s in range(1, step0 + 1):
+            #: 按步重放阶段切换：75% 之后原训练吃的是 mid 配比，快进也必须用同一配比
+            apply_stage(_s / max(1, total_steps))
+            for _ in range(a.accum):
+                _b = sampler.next_tokens(_need)
+                _k = 0
+                while (not _b.any()) or ((_b != 0).mean() < 0.5):
+                    _k += 1
+                    _skips += 1
+                    if _k > 2000:
+                        raise SystemExit("❌ 快进中连续 2000 个近全零 batch")
+                    _b = sampler.next_tokens(_need)
+        say(f"采样器快进：空转 {step0 * a.accum:,} 步到 step {step0:,}"
+            f"（按阶段重放，跳过 {_skips} 个零 batch）· 用时 {time.time() - _t:.1f}s")
+        say(f"  ⇒ 数据流从 step {step0 + 1:,} 继续，不重放已训过的 "
+            f"{step0 * a.accum * a.micro * a.seq * world / 1e9:.2f}B token")
+    elif step0 > 0:
+        say("[warn] SAMPLER_FF=0：续训将从数据流起点重放，已训数据会被再读一遍")
+    #: 后台预取：CPU 读下一块时 GPU 在算这一步，把 IO 和计算重叠掉
+    #: ⚠️ 2026-11-04：深度从 4 提到 8（每个 batch 只有 4096 token ≈ 32 KB，
+    #: 8 个才 256 KB，内存代价可忽略）。**并且循环里必须用 `feed.get()`** ——
+    #: 之前创建了却从没调用，IO 是同步的，还多一个线程抢同一个 sampler。
+    _depth = int(os.environ.get("PREFETCH_DEPTH", 16))
+    feed = Prefetcher(sampler, need=a.micro * a.seq, depth=_depth)
+    say(f"I/O：顺序读 {sampler.readahead/1e6:.1f}M token 块 + 后台预取（深度 {_depth}）")
     say(f"{world} 卡 · {ARCH} · micro {a.micro} × seq {a.seq} × accum {a.accum}"
         f" → {per_step:,} token/步 · 总 {total_steps:,} 步 · 目标 {a.tokens / 1e9:.1f}B")
 
