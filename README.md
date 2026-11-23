@@ -15,24 +15,27 @@
 
 Regenerate: `python ops/bench/_plot_training_curves.py`.
 
-## Status — 2026-11-23 21:00 (**current**)
+## Status — 2026-11-23 21:07 (**the single current snapshot**)
 
-**Pretraining (box 002):** step **157,980 / 183,105 = 86.3%**, **31.1B tokens**, **21.5k tok/s**,
-loss 2.73 (en_other bucket), zero alerts, **81GB** disk free. The 93% annealing point is step
-**170,288** — about 12,300 steps (~31 h).
+Every number in this section is one moment. Elsewhere the README only repeats this snapshot or
+carries a date of its own (e.g. §6.5).
 
-**SFT (box 021):** **V10 is training** (started 19:10) on the 86% snapshot: the v8_15 recipe
+**Pretraining (box 002):** step **158,480 / 183,105 = 86.6%**, **31.16B tokens**, **21.5k tok/s**,
+loss 2.77 (wiki_zh bucket), zero alerts, **81GB** disk free. The 93% annealing point is step
+**170,288** — 11,808 steps, ~30 h (≈ 11-25 03:10).
+
+**SFT (box 021):** **V10 is training** (process started 19:07) on the 86% snapshot: the v8_15 recipe
 (no code_exec duplication) + 2,180 remediation rows (letters 300, creative 480, anti-hallucination
 600, format 300, safety 200, empathy 300) + english ×2 + tool 5k → 344,413 rows, 29,893 packed steps,
-ETA ≈ 23:20, then chat-37 / letter-30 / suite evals run automatically.
+82 steps/min → **ETA ≈ 01:20**; chat-37 / letter-30 / 610 then run automatically.
 
 **Two small behavioural rulers (not benchmark scores).** See the next section — they are the ones
 that actually track "does it talk like a person".
 
 **The 610-item suite is reference-only.** Only the two boards and the machinery to regenerate
-them are kept: docs/bench/board610.json (+ oard610.png, oard610.html, oard610-v2.xlsx)
-for the full board and oard610_small.* for the small-model board. The answer keys
-(ench300-v3-1123.json) and the strict 0/1 judge column (strict_bin1123.json) stay with them.
+them are kept: `docs/bench/board610.json` (+ `board610.png`, `board610.html`, `board610-v2.xlsx`)
+for the full board and board610_small.* for the small-model board. The answer keys
+(bench300-v3-1123.json) and the strict 0/1 judge column (strict_bin1123.json) stay with them.
 Every answer sheet and every judging artefact moved to docs/_archive-610-20261123/ — the benchmark
 measures knowledge/tool-calling, not conversational quality, so it no longer drives any decision.
 
@@ -74,6 +77,15 @@ at all: 0–2 out of 30 everywhere.** The model either refuses ("请假属于违
 with no salutation and no sign-off. That is why V10 adds 300 hard-structured letters — before, no
 amount of "be more human" data could teach a fixed layout.
 
+**Read the empathy column in units of one item.** Only **6 of the 37** chat prompts contain a
+distress word, so each item is 16.7 pp: the 66.7% → 50.0% step between the v4/v7b line and v814 is
+**one item flipping**, not a regime change — we have not attributed which item or why. The 16.7%
+floor at v8.15 is the "laughs at bad news" failure (comfort words with no laughter words), which
+V9 fixed by deleting 167 such pairs and 2,819 filler "哈哈" lines.
+
+**Letters are checked structurally, so the 300 new rows in V10 are a layout prior, not a score.**
+300 / 344,413 = 0.09% of the mix; V10 is the test, and there is no separate letters ablation arm.
+
 Neither column converts into 610 points, and neither is judged by an LLM: the chat numbers are
 regex heuristics (they reward colloquial filler), the letter numbers are structural checks.
 Regenerate with `python ops/bench/_build_speech.py`.
@@ -84,14 +96,14 @@ Regenerate with `python ops/bench/_build_speech.py`.
 |---|---|
 | **Parameters** | **1,513,627,776** (1.51B, embedding-tied) |
 | **Main run** | **36B tokens** = **23.8×** params · **183,105 steps** (196,608 tok/step) |
-| **Continuation plan** | **+10B–20B from the 93% snapshot (step 170,287 of 183,105) → 46B–56B total**; note that 1.17M is the step index of the superseded 31B plan |
+| **Continuation plan** | **+10B–20B from the 93% snapshot (≈step 170,000; the 93% point is 170,288 of 183,105) → 46B–56B total**; the 1.17M step index belongs to the superseded 31B plan |
 | **Context** | 4K shipping · **32K ladder planned** · YaRN to 64K at inference |
 | **Next model** | **3B**, 32K-native — architecture TBD |
-| **Hardware** | 2× A800-80GB · 68.0 GB/card · GQA + SwiGLU + RMSNorm + RoPE |
+| **Hardware** | 2× A800-80GB · **74 GB/card** · GQA + SwiGLU + RMSNorm + RoPE |
 | **Framework** | self-built (`ops/`): sampler, gate, archiver, monitor, eval |
 | **Multimodal** | **v2.1-VL** adapter (frozen SigLIP + projector + LoRA) — specified, ~¥61 to train |
 | **Behavioural eval** | **Chat 37 (empathy / off-topic / robotic phrasing / orality) + Letters 30 (structural)**; the 610-item benchmark is retired (see `docs/_archive-610-20261123/`) |
-| **Current progress** | pre-training **85.6%** (step 156,820 / 30.8B tokens, 2026-11-23 17:00) · V10 SFT queued behind the 86% snapshot · strict re-judge of the whole board finished (35 models) · **V9 chat behaviour: empathy 17% → 50%, robotic phrasing 5% → 3%** |
+| **Current progress** | pre-training **86.6%** (step 158,480 / 31.16B tokens, 2026-11-23 21:07) · V10 SFT on the 86% snapshot, ETA ≈ 01:20 · **V9 chat behaviour: empathy 17% → 50%, robotic phrasing 5% → 3%** |
 
 
 ---
@@ -100,16 +112,17 @@ Regenerate with `python ops/bench/_build_speech.py`.
 
 | Version | Tokens | Data ratio | What it is | State |
 |---|---:|---:|---|---|
-| **v1.0** | **36B** | **23.8×** | Delivery model: weights + scoring report | **in training (79.2%, step 145,000 / 28.5B tokens)**; 93% anneal point = step 170,288 (~2.6 days out) |
+| **v1.0** | **36B** | **23.8×** | Delivery model: weights + scoring report | **in training (86.6%, step 158,480 / 31.16B tokens)**; 93% anneal point = step 170,288 (≈ 11-25 03:10) |
 | **v2.0** | 36B + 10–20B = **46B–56B** | 30.4–37.0× | Full version, continued from the 93% snapshot | planned |
 | **32K** | 36B budget | 23.8× | Graduated context 4K → 8K → 16K → 32K | config ready |
 | **3B** | — | — | Next generation, 32K-native | design |
 
 **v1.0 and v2.0 are not "the same model trained longer."** They differ in data mixture and in
-where the learning-rate decay lands. v2.0 continues from the **93% checkpoint** (LR still at
-3e-4, not yet decayed) instead of the final one — resuming from a fully decayed model means
-re-heating a converged one and wasting 2–3B tokens. That is why the watcher in §4 exists: it
-snapshots the weights at exactly 93%.
+where the learning-rate decay lands. v2.0 continues from the **93% snapshot** (LR still at
+**1.6e-4**: the code default is 3e-4, but this run has used 1.6e-4 since the 11-15 relaunch, and
+the decay does not start before 93%) instead of the final one — resuming from a fully decayed
+model means re-heating a converged one and wasting 2–3B tokens. That is why the 93% watcher
+(§3.4) exists: it snapshots the weights just before the decay begins.
 
 ### 1.1 Post-training and multimodal versions (locked 2026-11-12)
 
@@ -138,7 +151,9 @@ Row counts are 298k vs 278k (7% apart), by design.
 - Stage ② adds **LoRA** (r=16, alpha=32, on q/k/v/o + w1/w2/w3, ≈14M params = 1.9% of the
   backbone) and mixes **12–15% text-only replay** against forgetting. An acceptance gate runs
   every 5k steps (`ops/vlm/accept_check.py`): text val loss ≤ +3%, distinct3 ≥ −0.01,
-  rep-span ≤ +1.0 pp; any violation means roll back the adapter (~28 MB).
+  rep-span ≤ +1.0 pp; any violation means roll back the adapter (~28 MB). The +3% is a
+  **rollback ceiling, not a target**: stage ① cannot move the text model at all (backbone and
+  SigLIP frozen, projector only), so the ceiling only binds in stage ②, where the replay is mixed in.
 - We deliberately do **not** claim "native multimodal": the encoder is
   [SigLIP-so400m](https://huggingface.co/google/siglip-so400m-patch14-384) (Apache-2.0),
   used frozen, and must be attributed in any write-up.
@@ -158,7 +173,9 @@ vocab 65536 · d 2304 · L 28 · h 16 · kv 4 · SwiGLU hidden 5120 · max_seq 4
 ```
 
 Modern stack: pre-RMSNorm, RoPE, GQA (4 KV heads), QK-normalisation, tied embeddings,
-`torch.compile`. Optimiser: **Muon** for 2-D matrices, AdamW for embeddings/norms/scalars.
+`torch.compile`. Optimiser: **AdamW** (β 0.9/0.95, wd 0.1, grad-clip 1.0). **Muon is not used in
+this 1.5B run** — it was used for the 500M research arms (`research/pretrain500.py`); the
+1B-config Muon step bench (`ops/train/_bench_muon_*.py`) exists for the next model's decision.
 
 ---
 
@@ -167,8 +184,8 @@ Modern stack: pre-RMSNorm, RoPE, GQA (4 KV heads), QK-normalisation, tied embedd
 | | |
 |---|---|
 | Steps | **183,105** (196,608 tok/step = micro 3 × seq 4096 × accum 8 × 2 cards). The superseded 31B plan used 1,261,393 steps of 24,576 |
-| LR | 3e-4 constant, WSD decay at 75% / 93% |
-| Throughput | **20,160 tok/s** sustained (68.0 GB/card) |
+| LR | **1.6e-4** since the 11-15 relaunch (code default 3e-4; lowered deliberately when the mnbvc swap raised entropy) · WSD: warm-up → constant → linear decay to a 5% floor over 93–100% |
+| Throughput | **≈21.5k tok/s** sustained (**74 GB/card**) |
 | Checkpoints | every 500 steps, atomic write (`latest.pt` + `.tmp` rename) |
 | Milestone archive | 25 / 50 / 62 / 75 / 87% (+93% by the watcher) |
 
@@ -189,10 +206,14 @@ a fresh LR schedule).
 
 | Item | Number |
 |---|---:|
-| **36B** tokens at 19,900 tok/s | **1,005 GPU-hours** |
-| 2× A800 at ¥11/h | **≈¥5,528** total |
-| Spent so far (59.8%, 21.5B tokens) | ≈¥3,301 |
+| **36B** tokens at 19,900 tok/s | **502.5 h wall × 2 cards = 1,005 card-hours** |
+| 2× A800-80GB at **¥5.5/card-hour** (AutoDL; ¥11/h for the pair) | **≈¥5,528** total |
+| Spent so far (86.6%, 31.16B tokens, same blended rate) | ≈¥4,790 |
 | Vision v2.1-VL (11 h, single card) | **≈¥61** |
+
+Rates: AutoDL's A800-80GB is **¥5.5 per card-hour**, i.e. ¥11/h for this 2-card box. A reader
+substituting a higher market rate (¥15–30 per card-hour) would get ¥15k–30k for the same run;
+the number above is what this run actually costs on the box it ran on.
 
 ---
 
@@ -223,9 +244,10 @@ sampler sustains **149,892 tok/s**, seven times what training consumes).
 The full recipe, the eight audit findings and the duplicate-rate matrix are in
 docs/train/36B-配方与审计-20261115.md.
 
-**93% snapshot.** /root/_snapshot93.sh copies latest.pt plus the quota and mixture into
-ckpt_31b_v2/resume93/ at step 170,000, so the run can later be continued for a further
-**+10B to 20B tokens** without reconstructing the data stream.
+**93% snapshot.** `/root/_snapshot93.sh` copies `latest.pt` — plus the quota and mixture it was
+trained on — into `ckpt_31b_v2/resume93/` at the first checkpoint at or after step 170,000
+(92.8%; the 93% point is 170,288, so the copy is taken before any decay). It lets the run be
+continued for a further **+10B to 20B tokens** without reconstructing the data stream.
 
 
 ## 4. Framework we wrote
@@ -250,11 +272,11 @@ Two design decisions worth naming:
 | Mechanism | Implementation | Why it has to be this way |
 |---|---|---|
 | Optimiser | AdamW (β 0.9/0.95, wd 0.1), grad-clip 1.0 | weight decay only on matrices, not on norms/biases |
-| LR schedule | **WSD**: linear warm-up, constant, linear decay to 0 over the last 7% (`--stages 0.75,0.93`) | the anneal has to finish at low LR or the valley is unstable |
+| LR schedule | **WSD**: linear warm-up, constant, then linear decay to a **5% floor** over the last 7% (93→100%, `--stages 0.75,0.93`) | the anneal has to reach a low LR or the valley is unstable; the 5% floor keeps the tail from idling |
 | Parallelism | 2-GPU DDP + `torch.compile` | +18% throughput; compiled checkpoints carry `_orig_mod.` keys, so **resume requires `TRAIN_COMPILE=1`** |
-| Precision | bf16 fwd/bwd with fp32 master weights | 68 GB per device at micro-batch 3 x seq 4096 |
+| Precision | bf16 fwd/bwd with fp32 master weights | 74 GB per device at micro-batch 3 × seq 4096 |
 | Attention | GQA (16 heads / 4 KV heads) + RoPE + SwiGLU | 4:1 KV ratio quarters the cache, which is what makes 4K context fit |
-| Sampling | 19 buckets draw a profile by **absolute token quota**, then a contiguous span | quotas are absolute tokens (29.487B total), not proportions |
+| Sampling | 23 buckets draw a profile by **absolute token quota**, then a contiguous span | quotas are absolute tokens (36.000B total), not proportions |
 | Checkpointing | `latest.pt` (weights + optimiser, 17 GB) every 500 steps; `vault/` keeps 3 at 100k boundaries | a 17 GB write is ~40 s, cheaper than losing 500 steps |
 
 ### 4.2 Four hard mechanisms on the data side
@@ -270,7 +292,8 @@ Two design decisions worth naming:
 
 ## 5. Data pipeline
 
-19 buckets, 29.487B quota over 52.95B available tokens (average 0.56 passes; highest 1.4).
+23 buckets, 36.000B token quota (`v21_quota_ACTIVE.json::by_bucket`); each bucket's quota is
+absolute tokens, drawn as a contiguous span rather than as a proportion.
 
 ### 5.1 Bucket audit and cleaning (2026-11-12)
 
@@ -326,8 +349,11 @@ What replaced them: the behavioural pair in the "Speech & letters" section above
 `en_other` used to be 4.0% of the mixture while 4.47B English tokens sat available and unused.
 We added **FineWeb-Edu `sample/10BT`** (28.5 GB parquet → **10.53B tokens** of 65k-vocab bins,
 quality-checked: 79.5% alpha, unique-3gram 0.977, near-duplicate 0.0%) and raised the English
-quota to **10.2%**. The English/translation dimensions in the suite above were 2/30 and 0/30
-before this change; they are the first thing to re-measure once v1.0 finishes.
+quota to **≈25% of the 36B budget** (en_edu 5.36B + en_other 2.0B + guten_books 1.61B = 8.97B; the
+older 10.2% figure belongs to the superseded 31B plan). The English/translation dimensions in the
+suite above were 2/30 and 0/30 before this change; they are the first thing to re-measure once
+v1.0 finishes. There is **no clean interim reading**: mid-run generation with training live is
+invalid per §3.0.1, so the first measurement is taken at the v1.0 stop.
 
 ---
 
@@ -436,11 +462,13 @@ torchrun --nproc_per_node=2 --master_port=29860 ops/train/_train_1b_v2.py \
   --save-every 500 --log-every 20 \
   --out /root/autodl-tmp/ckpt_31b_v2
 
-# continuation (v2.0): resume from the 93% snapshot (step 170,287) for +10-20B
-# note: the snapshot is written by ops/train/_snapshot93.sh at step 170,000; it does not exist yet
+# continuation (v2.0): resume from the 93% snapshot (≈step 170,000) for +10-20B
+# note: --lr must be passed explicitly — the code default is 3e-4, but this run has used 1.6e-4 and
+#       the snapshot is taken before any decay, so resuming at 3e-4 would re-heat the model
+# note: the snapshot is written by ops/train/_snapshot93.sh at the first checkpoint ≥ step 170,000
 torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py \
   --init /root/autodl-tmp/ckpt_31b_v2/resume93/resume93_latest.pt \
-  --tokens 15000000000 --micro 3 --seq 4096 \
+  --tokens 15000000000 --micro 3 --seq 4096 --lr 1.6e-4 \
   --out /root/autodl-tmp/ckpt_46b
 
 # vision alignment (single card, projector only)
