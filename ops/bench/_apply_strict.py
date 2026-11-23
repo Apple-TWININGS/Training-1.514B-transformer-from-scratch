@@ -18,7 +18,11 @@ for _s in (sys.stdout, sys.stderr):
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 BOARD = ROOT / "docs/bench/board610.json"
-STRICT = ROOT / "docs/bench/strict1123.json"
+#: 优先用 0/1 口径（`strict_bin1123.json`，来自已有的逐题判定记录）；
+#: 老文件 `strict1123.json` 是「含 0.5」的连续分，仅作档案，不上榜。
+STRICT = ROOT / "docs/bench/strict_bin1123.json"
+if not STRICT.is_file():
+    STRICT = ROOT / "docs/bench/strict1123.json"
 
 
 def main() -> int:
@@ -33,15 +37,17 @@ def main() -> int:
             r.pop("strict_rate", None)
             miss.append(r["model"])
             continue
-        r["strict"] = round(float(s["score"]), 1)
+        #: 两个 schema：0/1 口径用 `ok`，连续分口径用 `score`
+        raw = s.get("score", s.get("ok"))
+        r["strict"] = round(float(raw), 1)
         r["strict_rate"] = float(s["rate"])
         hit += 1
     board["_strict"] = {
-        "judge": st["meta"]["judge"],
-        "rubric": st["meta"]["rubric"],
-        "keys": st["meta"]["keys"],
-        "source": "docs/bench/strict1123.json",
-        "note": st["meta"]["note"],
+        "judge": st["meta"].get("judge") or st["meta"].get("protocol", ""),
+        "rubric": st["meta"].get("rubric") or st["meta"].get("sources", ""),
+        "keys": st["meta"].get("keys") or st["meta"].get("title", ""),
+        "source": STRICT.name,
+        "note": st["meta"].get("note") or st["meta"].get("why", ""),
     }
     BOARD.write_text(json.dumps(board, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"✅ 写入 {hit} 行严判分；未判 {len(miss)} 行")
