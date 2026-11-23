@@ -24,10 +24,11 @@ carries a date of its own (e.g. §6.5).
 loss 2.77 (wiki_zh bucket), zero alerts, **81GB** disk free. The 93% annealing point is step
 **170,288** — 11,808 steps, ~30 h (≈ 11-25 03:10).
 
-**SFT (box 021):** **V10 is training** (process started 19:07) on the 86% snapshot: the v8_15 recipe
-(no code_exec duplication) + 2,180 remediation rows (letters 300, creative 480, anti-hallucination
-600, format 300, safety 200, empathy 300) + english ×2 + tool 5k → 344,413 rows, 29,893 packed steps,
-82 steps/min → **ETA ≈ 01:20**; chat-37 / letter-30 / 610 then run automatically.
+**SFT (box 021):** **V10 finished 2026-11-24 01:19** (29,893 steps ≈ 3 passes, 6 h 11 min) on
+the 86% snapshot, v8_15 recipe + 2,180 remediation rows (letters 300, creative 480,
+anti-hallucination 600, format 300, safety 200, empathy 300) + english ×2 + tool 5k:
+610 **210/610 = 34.4%** on the script checker (v8.15 233), letters **2/30** (V9 1/30),
+chat-37 empathy **3/5** (V9 4/5). **V10 does not beat V9.**
 
 **Two small behavioural rulers (not benchmark scores).** See the next section — they are the ones
 that actually track "does it talk like a person".
@@ -105,7 +106,7 @@ Regenerate with `python ops/bench/_build_speech.py`.
 | **Framework** | self-built (`ops/`): sampler, gate, archiver, monitor, eval |
 | **Multimodal** | **v2.1-VL** adapter (frozen SigLIP + projector + LoRA) — specified, ~¥61 to train |
 | **Behavioural eval** | **Chat 37 (empathy / off-topic / robotic phrasing / orality) + Letters 30 (structural)**; the 610-item benchmark is retired (see `docs/_archive-610-20261123/`) |
-| **Current progress** | pre-training **86.6%** (step 158,480 / 31.16B tokens, 2026-11-23 21:07) · V10 SFT on the 86% snapshot, ETA ≈ 01:20 · **V9 chat behaviour: empathy 17% → 50%, robotic phrasing 5% → 3%** |
+| **Current progress** | pre-training **86.6%** (step 158,480 / 31.16B tokens, 2026-11-23 21:07) · **V10 SFT done** 11-24 01:19 (610 210/610, letters 2/30, empathy 3/5) · **V9 chat behaviour: empathy 17% → 50%, robotic phrasing 5% → 3%** |
 
 
 ---
@@ -230,7 +231,7 @@ same time.
 | Gradient sync | allreduce (3 GB) on every micro-step | **ddp.no_sync() + accum 8**, once per 8 micro-steps |
 | Throughput | 14,059 tok/s | **21,200 tok/s (+50%)** |
 | Quota | 21 buckets / 29.487B | **23 buckets / 36.000B** |
-| Mixture | hand-copied on the command line | **ops/train/_mix_v3.json** (final _mix_v2 + new buckets) |
+| Mixture | hand-copied on the command line | **ops/train/_mix_v3_actual.json** (the mix the run actually used; `_mix_v3.json` is a later proposal) |
 
 **Why synchronisation dominated.** The two A800s are connected over SYS (cross-NUMA, **no
 NVLink**). One allreduce of the 3 GB gradient costs about **0.885 s**, while a compute step
@@ -296,6 +297,15 @@ Two design decisions worth naming:
 
 23 buckets, 36.000B token quota (`v21_quota_ACTIVE.json::by_bucket`); each bucket's quota is
 absolute tokens, drawn as a contiguous span rather than as a proportion.
+
+**2026-11-24 — quotas vs actual pools.** The audit found three buckets whose quota is several
+times their real pool: `books_zh` 0.80B quota vs 0.11B of data (9.2 passes), `dialog` 0.81B vs
+0.14B (6.2×), `wiki` 1.65B vs 0.40B (4.6×). The sampler re-reads shards silently, so the anneal
+was re-reading the same small books. Fix in place: copied `new4/zhwiki` (36 shards, 1.8B tokens)
+into `corpus-v20/wiki2/` and `new4/books_more` + `new4/guten_books_zh` + `corpus-v22/books_zh`
+into `corpus-v20/md_book/` — wiki is now 0.77× and books 2.7×; the block sampler re-globs shards,
+so the running job picks them up without a restart. `dialog` still has no local LCCC source
+(5.6×).
 
 ### 5.1 Bucket audit and cleaning (2026-11-12)
 
@@ -457,10 +467,13 @@ torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py --smoke 200
 # note: the --out directory keeps its historical name ckpt_31b_v2; it holds this 36B run
 # note: --lr 1.6e-4 is the value used since the 11-15 relaunch (plan was 3e-4; the mnbvc bucket
 #       swap raised entropy and the loss drifted, so we lowered it deliberately — see section 3)
+# note: `_mix_v3_actual.json` is the mix that is ACTUALLY in force (copied from the live process on
+#       2026-11-24). `_mix_v3.json` is a later proposal (books 4 / wiki 2 / dialog 2) that the
+#       running process does not use — do not reproduce from it.
 torchrun --nproc_per_node=2 --master_port=29860 ops/train/_train_1b_v2.py \
   --micro 3 --seq 4096 --accum 8 --tokens 36000000000 \
   --stages 0.75,0.93 --lr 1.6e-4 \
-  --mix "$(cat ops/train/_mix_v3.json)" \
+  --mix "$(cat ops/train/_mix_v3_actual.json)" \
   --save-every 500 --log-every 20 \
   --out /root/autodl-tmp/ckpt_31b_v2
 

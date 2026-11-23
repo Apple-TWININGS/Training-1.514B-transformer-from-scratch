@@ -1,0 +1,43 @@
+{
+  "_comment": "2026-11-24：从运行中的 002 进程 /proc/<pid>/cmdline 抄下来的**实际生效**配比。README §9 的 11-15 复现命令用的是这一份，不是仓库里原来的 _mix_v3.json（那份是 11-21 提案，books 4.0 / wiki 2.0 / dialog 2.0，与实际不一致）。",
+  "_note_stages": "启动参数 --stages 0.75,0.93；日志里出现的「进入 mid（进度 80%）」是 11-22 从 step 145,500 续训时的第一个 apply_stage，不是阶段边界。",
+  "base": {
+    "ind": 0.2,
+    "zh_web": 0.6
+  },
+  "mid": {
+    "math": 1.2,
+    "code": 1.2,
+    "cot_math": 1.0,
+    "ultrafine_zh": 0.8,
+    "zh_web": 1.4,
+    "books_zh": 1.4,
+    "novel": 0.6,
+    "dialog": 1.0,
+    "wiki": 0.75,
+    "zh_pro": 0.6,
+    "ind": 0.2,
+    "en_edu": 1.0
+  },
+  "decay": {
+    "books_zh": 6.0,
+    "novel": 1.5,
+    "dialog": 3.0,
+    "wiki": 4.0,
+    "zh_pro": 3.0,
+    "judgement_zh": 1.0,
+    "annual_report": 2.0,
+    "instr_seed": 5.0,
+    "mnbvc_clean": 1.6,
+    "cot_math": 2.0,
+    "math": 1.8,
+    "code": 1.0,
+    "code_add": 1.5,
+    "dl_code2": 1.2,
+    "en_edu": 1.2,
+    "en_other": 0.4,
+    "guten_books": 0.8,
+    "ultrafine_zh": 0.3,
+    "zh_web": 0.3
+  }
+}
