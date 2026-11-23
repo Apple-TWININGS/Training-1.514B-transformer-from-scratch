@@ -304,8 +304,13 @@ times their real pool: `books_zh` 0.80B quota vs 0.11B of data (9.2 passes), `di
 was re-reading the same small books. Fix in place: copied `new4/zhwiki` (36 shards, 1.8B tokens)
 into `corpus-v20/wiki2/` and `new4/books_more` + `new4/guten_books_zh` + `corpus-v22/books_zh`
 into `corpus-v20/md_book/` — wiki is now 0.77× and books 2.7×; the block sampler re-globs shards,
-so the running job picks them up without a restart. `dialog` still has no local LCCC source
-(5.6×).
+so the running job picks them up without a restart. `dialog` was expanded the same day: Belle
+multiturn (71.7M tokens) + the unused LCCC remainder (100M tokens, skipping the 2.69M rows the
+first build consumed) → 0.14B→0.315B (2.6×). The new dialog shards drop assistant turns that are
+pure laughter, conversations with >8% 哈哈 density, and any turn containing a phone / 18-digit ID /
+email / card number; they are also sha1-deduped. Two findings from the audit stay open: the moved
+`dialog_zh3-001.bin` is **60% exact-duplicate turns** (it is the old dialog_zh2) and the pre-existing
+`dialog_zh3-000.bin` carries ~65 phone numbers per 20M tokens — both were already trained on.
 
 ### 5.1 Bucket audit and cleaning (2026-11-12)
 
