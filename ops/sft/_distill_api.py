@@ -189,12 +189,12 @@ def build_tasks() -> list[dict]:
                           "prompt": "有人说「" + r + "」，这个说法对吗？请说明。",
                           "max": 300, "tag": "v11_halluc"})
     for u in UNKNOWN:
-        for _ in range(6):
+        for _ in range(15):
             tasks.append({"cat": "halluc", "prompt": u + "？", "max": 200,
                           "tag": "v11_halluc_unknown"})
     # 创作 500
     for tpl, items in CREATIVE:
-        for _ in range(25):
+        for _ in range(125):
             if isinstance(items, list):
                 t = RND.choice(items)
             else:
@@ -206,14 +206,14 @@ def build_tasks() -> list[dict]:
         for q in EMPATHY:
             tasks.append({"cat": "empathy", "prompt": q, "max": 200, "tag": "v11_empathy"})
     # 格式 300
-    for _ in range(20):
+    for _ in range(60):
         for tpl, items in FORMAT:
             t = RND.choice(items)
             tasks.append({"cat": "format", "prompt": tpl.format(主题=t, 问=t), "max": 300,
                           "tag": "v11_format"})
     # 代码 300
     for desc, items in CODE:
-        for _ in range(20):
+        for _ in range(30):
             fn, dd = RND.choice(items)
             tasks.append({"cat": "code", "prompt": desc.format(fn=fn, desc=dd), "max": 400,
                           "tag": "v11_code"})
@@ -221,7 +221,7 @@ def build_tasks() -> list[dict]:
     units = [("Celsius", "Fahrenheit"), ("kilometres", "miles"), ("kilograms", "pounds")]
     codes = [200, 201, 204, 301, 302, 304, 400, 401, 403, 404, 405, 409, 422, 429, 500, 502, 503, 504]
     things = ["TCP", "DNS", "HTTP", "TLS", "RAM", "cache", "load balancer"]
-    for _ in range(20):
+    for _ in range(40):
         code = RND.choice(codes)
         a, b = RND.choice(units)
         thing = RND.choice(things)
