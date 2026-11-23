@@ -99,7 +99,7 @@ Regenerate with `python ops/bench/_build_speech.py`.
 | **Continuation plan** | **+10B–20B from the 93% snapshot (≈step 170,000; the 93% point is 170,288 of 183,105) → 46B–56B total**; the 1.17M step index belongs to the superseded 31B plan |
 | **Context** | 4K shipping · **32K ladder planned** · YaRN to 64K at inference |
 | **Next model** | **3B**, 32K-native — architecture TBD |
-| **Hardware** | 2× A800-80GB · **74 GB/card** · GQA + SwiGLU + RMSNorm + RoPE |
+| **Hardware** | 2× A800-80GB · **68 GB/card** for most of the run, **74 GB/card** since the 11-23 restart (same config; cause not pinned) · GQA + SwiGLU + RMSNorm + RoPE |
 | **Framework** | self-built (`ops/`): sampler, gate, archiver, monitor, eval |
 | **Multimodal** | **v2.1-VL** adapter (frozen SigLIP + projector + LoRA) — specified, ~¥61 to train |
 | **Behavioural eval** | **Chat 37 (empathy / off-topic / robotic phrasing / orality) + Letters 30 (structural)**; the 610-item benchmark is retired (see `docs/_archive-610-20261123/`) |
@@ -185,7 +185,7 @@ this 1.5B run** — it was used for the 500M research arms (`research/pretrain50
 |---|---|
 | Steps | **183,105** (196,608 tok/step = micro 3 × seq 4096 × accum 8 × 2 cards). The superseded 31B plan used 1,261,393 steps of 24,576 |
 | LR | **1.6e-4** since the 11-15 relaunch (code default 3e-4; lowered deliberately when the mnbvc swap raised entropy) · WSD: warm-up → constant → linear decay to a 5% floor over 93–100% |
-| Throughput | **≈21.5k tok/s** sustained (**74 GB/card**) |
+| Throughput | **≈21.5k tok/s** sustained (**68 GB/card** until the 11-23 restart, **74 GB/card** after) |
 | Checkpoints | every 500 steps, atomic write (`latest.pt` + `.tmp` rename) |
 | Milestone archive | 25 / 50 / 62 / 75 / 87% (+93% by the watcher) |
 
@@ -274,7 +274,7 @@ Two design decisions worth naming:
 | Optimiser | AdamW (β 0.9/0.95, wd 0.1), grad-clip 1.0 | weight decay only on matrices, not on norms/biases |
 | LR schedule | **WSD**: linear warm-up, constant, then linear decay to a **5% floor** over the last 7% (93→100%, `--stages 0.75,0.93`) | the anneal has to reach a low LR or the valley is unstable; the 5% floor keeps the tail from idling |
 | Parallelism | 2-GPU DDP + `torch.compile` | +18% throughput; compiled checkpoints carry `_orig_mod.` keys, so **resume requires `TRAIN_COMPILE=1`** |
-| Precision | bf16 fwd/bwd with fp32 master weights | 74 GB per device at micro-batch 3 × seq 4096 |
+| Precision | bf16 fwd/bwd with fp32 master weights | 68 GB per device at micro-batch 3 × seq 4096 (74 GB since the 11-23 restart) |
 | Attention | GQA (16 heads / 4 KV heads) + RoPE + SwiGLU | 4:1 KV ratio quarters the cache, which is what makes 4K context fit |
 | Sampling | 23 buckets draw a profile by **absolute token quota**, then a contiguous span | quotas are absolute tokens (36.000B total), not proportions |
 | Checkpointing | `latest.pt` (weights + optimiser, 17 GB) every 500 steps; `vault/` keeps 3 at 100k boundaries | a 17 GB write is ~40 s, cheaper than losing 500 steps |
