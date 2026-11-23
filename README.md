@@ -29,10 +29,12 @@ ETA ≈ 23:20, then chat-37 / letter-30 / suite evals run automatically.
 **Two small behavioural rulers (not benchmark scores).** See the next section — they are the ones
 that actually track "does it talk like a person".
 
-**The 610-item benchmark has been retired** (2026-11-23): items, answer keys, boards and every
-judging artefact now live in `docs/_archive-610-20261123/`. Why: three rubrics (regex, 0/1,
-partial-credit) disagreed by 10+ points on the same answers, so the column was measuring the judge
-rather than the model, and none of it tracked conversational quality.
+**The 610-item suite is reference-only.** Only the two boards and the machinery to regenerate
+them are kept: docs/bench/board610.json (+ oard610.png, oard610.html, oard610-v2.xlsx)
+for the full board and oard610_small.* for the small-model board. The answer keys
+(ench300-v3-1123.json) and the strict 0/1 judge column (strict_bin1123.json) stay with them.
+Every answer sheet and every judging artefact moved to docs/_archive-610-20261123/ — the benchmark
+measures knowledge/tool-calling, not conversational quality, so it no longer drives any decision.
 
 ## Speech & letters — the other two rulers (not part of the 610)
 
