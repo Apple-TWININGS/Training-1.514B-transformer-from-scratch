@@ -403,7 +403,7 @@ def main() -> int:
         warm = min(1.0, step / max(1, a.warmup))
         if bounds and len(bounds) >= 2 and step / max(1, total_steps) >= bounds[1]:
             tail = (step / max(1, total_steps) - bounds[1]) / max(1e-9, 1 - bounds[1])
-            lr_scale = warm * max(0.05, 1.0 - tail)   # 2026-11-21: 末尾不空转      #: decay：线性到 0
+            lr_scale = warm * max(0.05, 1.0 - tail)   # 2026-11-21: 末尾不空转      #: decay：线性衰减到 5% 地板（不是 0）
         else:
             lr_scale = warm                              #: base/mid：恒 1.0
         for g in opt.param_groups:
