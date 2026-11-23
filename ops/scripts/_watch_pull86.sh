@@ -24,7 +24,13 @@ PY
       /root/autodl-tmp/ckpt_31b_v2/latest.pt \
       root@connect.nma1.seetacloud.com:/root/autodl-tmp/ckpt1p5/base86p.pt && echo "  ✓ 已传 base86p.pt (step=$S)" || echo "  ✗ rsync 失败"
     echo "$S" > /root/_base86_step.txt
+    #: ⚠️ 2026-11-23 修过一个握手 bug：以前只在本机（002）上 touch，
+    #: 但 V10 链是在 021 上等**本机**的 /root/_base86.done，标记落错机器，V10 白等了半小时。
+    #: 现在两边都留标记：002 上留证据，021 上才是真正唤醒链的那个。
     touch /root/_base86.done
+    sshpass -p 'xM75ObpxcftH' ssh -o StrictHostKeyChecking=no \
+      -o UserKnownHostsFile=/dev/null -p 13597 root@connect.nma1.seetacloud.com \
+      "touch /root/_base86.done && echo 021-flag-ok" || echo "  ✗ 021 标记失败（需手动 touch）"
     break
   fi
   sleep 120

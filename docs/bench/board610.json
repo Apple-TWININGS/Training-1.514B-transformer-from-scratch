@@ -66,8 +66,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": true,
-   "strict": 583.0,
-   "strict_rate": 95.6
+   "strict": 529.0,
+   "strict_rate": 86.7
   },
   {
    "model": "Claude-Opus-5.5",
@@ -134,8 +134,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": true,
-   "strict": 566.0,
-   "strict_rate": 92.8
+   "strict": 516.0,
+   "strict_rate": 84.6
   },
   {
    "model": "DeepSeek-v4-pro",
@@ -202,8 +202,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": true,
-   "strict": 570.5,
-   "strict_rate": 93.5
+   "strict": 517.0,
+   "strict_rate": 84.8
   },
   {
    "model": "GLM-5.3",
@@ -270,8 +270,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": true,
-   "strict": 566.0,
-   "strict_rate": 92.8
+   "strict": 513.0,
+   "strict_rate": 84.1
   },
   {
    "model": "GPT-6-Astra",
@@ -338,8 +338,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": true,
-   "strict": 572.5,
-   "strict_rate": 93.9
+   "strict": 509.0,
+   "strict_rate": 83.4
   },
   {
    "model": "Gemini-3.8-Flash",
@@ -406,8 +406,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": true,
-   "strict": 552.5,
-   "strict_rate": 90.6
+   "strict": 487.0,
+   "strict_rate": 79.8
   },
   {
    "model": "Grok-4.7",
@@ -474,8 +474,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": true,
-   "strict": 504.0,
-   "strict_rate": 82.6
+   "strict": 461.0,
+   "strict_rate": 75.6
   },
   {
    "model": "Qwen3.6-35B-A3B",
@@ -542,8 +542,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": true,
-   "strict": 502.0,
-   "strict_rate": 82.3
+   "strict": 444.0,
+   "strict_rate": 72.8
   },
   {
    "model": "Qwen3-1.7B",
@@ -609,9 +609,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 459.5,
-   "strict_rate": 75.3
+   "api": false
   },
   {
    "model": "Qwen2.5-1.5B-Instruct",
@@ -677,9 +675,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 439.5,
-   "strict_rate": 72.0
+   "api": false
   },
   {
    "model": "Qwen3.5-0.8B-Instruct",
@@ -745,9 +741,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 401.0,
-   "strict_rate": 65.7
+   "api": false
   },
   {
    "model": "Qwen2.5-0.5B-Instruct",
@@ -813,9 +807,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 318.0,
-   "strict_rate": 52.1
+   "api": false
   },
   {
    "model": "Qwen3-0.6B",
@@ -881,9 +873,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 364.5,
-   "strict_rate": 59.8
+   "api": false
   },
   {
    "model": "MiniCPM-1B-sft",
@@ -949,7 +939,9 @@
    "anchor": false,
    "partial": false,
    "note": "跑满 610（旧版 transformers）",
-   "api": false
+   "api": false,
+   "strict": 323.0,
+   "strict_rate": 53.0
   },
   {
    "model": "MiniCPM4-0.5B",
@@ -1015,9 +1007,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 323.0,
-   "strict_rate": 53.0
+   "api": false
   },
   {
    "model": "R1-Distill-7B",
@@ -1083,9 +1073,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 216.0,
-   "strict_rate": 35.4
+   "api": false
   },
   {
    "model": "Hunyuan-0.5B",
@@ -1151,9 +1139,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 172.0,
-   "strict_rate": 28.2
+   "api": false
   },
   {
    "model": "v8.15",
@@ -1219,9 +1205,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 186.0,
-   "strict_rate": 30.5
+   "api": false
   },
   {
    "model": "v8.14",
@@ -1287,9 +1271,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 194.0,
-   "strict_rate": 31.8
+   "api": false
   },
   {
    "model": "v4",
@@ -1356,8 +1338,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": false,
-   "strict": 181.5,
-   "strict_rate": 29.8
+   "strict": 155.0,
+   "strict_rate": 25.4
   },
   {
    "model": "soft_v5",
@@ -1489,9 +1471,7 @@
    "anchor": false,
    "partial": false,
    "note": "83.3% 基座 + 清洗数据 2 遍；工具/安全↑、知识/领域↓（配比稀释）",
-   "api": false,
-   "strict": 167.0,
-   "strict_rate": 27.4
+   "api": false
   },
   {
    "model": "v8.10",
@@ -1558,8 +1538,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": false,
-   "strict": 156.5,
-   "strict_rate": 25.7
+   "strict": 118.0,
+   "strict_rate": 19.3
   },
   {
    "model": "Llama-3.2-1B",
@@ -1625,9 +1605,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 207.5,
-   "strict_rate": 34.0
+   "api": false
   },
   {
    "model": "v6d",
@@ -1694,8 +1672,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": false,
-   "strict": 152.0,
-   "strict_rate": 24.9
+   "strict": 143.0,
+   "strict_rate": 23.4
   },
   {
    "model": "v7b",
@@ -1762,8 +1740,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": false,
-   "strict": 171.0,
-   "strict_rate": 28.0
+   "strict": 156.0,
+   "strict_rate": 25.6
   },
   {
    "model": "v6d_50",
@@ -1829,9 +1807,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 157.0,
-   "strict_rate": 25.7
+   "api": false
   },
   {
    "model": "v8.3+补课",
@@ -1897,9 +1873,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 170.0,
-   "strict_rate": 27.9
+   "api": false
   },
   {
    "model": "R1-Distill-1.5B",
@@ -1965,9 +1939,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 138.5,
-   "strict_rate": 22.7
+   "api": false
   },
   {
    "model": "v4plus",
@@ -2033,9 +2005,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 162.5,
-   "strict_rate": 26.6
+   "api": false
   },
   {
    "model": "v5",
@@ -2167,9 +2137,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 130.5,
-   "strict_rate": 21.4
+   "api": false
   },
   {
    "model": "v8.3",
@@ -2236,8 +2204,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": false,
-   "strict": 157.5,
-   "strict_rate": 25.8
+   "strict": 153.0,
+   "strict_rate": 25.1
   },
   {
    "model": "v8.13",
@@ -2303,9 +2271,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 161.5,
-   "strict_rate": 26.5
+   "api": false
   },
   {
    "model": "v8.4(60%)",
@@ -2371,9 +2337,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 135.0,
-   "strict_rate": 22.1
+   "api": false
   },
   {
    "model": "v6b",
@@ -2439,9 +2403,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 147.5,
-   "strict_rate": 24.2
+   "api": false
   },
   {
    "model": "soft_v4",
@@ -2573,9 +2535,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 148.0,
-   "strict_rate": 24.3
+   "api": false
   },
   {
    "model": "v8.8(60%)",
@@ -2641,9 +2601,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 135.0,
-   "strict_rate": 22.1
+   "api": false
   },
   {
    "model": "ms6",
@@ -2841,9 +2799,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 140.0,
-   "strict_rate": 23.0
+   "api": false
   },
   {
    "model": "demo_v5",
@@ -3107,9 +3063,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 114.5,
-   "strict_rate": 18.8
+   "api": false
   },
   {
    "model": "gen",
@@ -3373,9 +3327,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 68.0,
-   "strict_rate": 11.1
+   "api": false
   },
   {
    "model": "Qwen3.5-0.8B-Base",
@@ -3441,9 +3393,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 243.5,
-   "strict_rate": 39.9
+   "api": false
   },
   {
    "model": "OLMo-1B",
@@ -3509,9 +3459,7 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false,
-   "strict": 35.5,
-   "strict_rate": 5.8
+   "api": false
   }
  ],
  "_ruler": "610 = v3 285 + tool 125 + knowledge 200（零泄漏）",
@@ -3522,10 +3470,10 @@
  "sub_all": "总榜 = 我们最强 5 个 + 外部 20 个（含 9 家商业 API）· 610 = v3 285（8 维）+ 工具卷 125 + supp 200 · trick 20 单独计",
  "sub_small": "小模型榜 = 我们已评测过的开源小模型（含自己训的全部版本）· 610 = v3 285（8 维）+ 工具卷 125 + supp 200 · 商业 API 见总榜",
  "_strict": {
-  "judge": "deepseek-chat (DeepSeek Flash API), temperature 0, batch 10",
-  "rubric": "v=1 完全正确 / 0.5 部分正确 / 0 错、答非所问、含编造事实",
-  "keys": "bench300-v3-1123.json",
-  "source": "docs/bench/strict1123.json",
-  "note": "本题面/答案键/裁判下，商业 API 模型 82–96%，我方自训臂 22–32%；主力榜（regex v5.6）与这张表**不可互比**：regex 对头部 API 几乎与严判同分，对我方高估约 6–13 分（依赖裁判族）。"
+  "judge": "每条答案判定『完全正确 = 1 / 其余 = 0』；部分正确按 0 计。",
+  "rubric": "docs/bench/_rejudge_api.json（外部模型）+ 人工核验逐题记录（我方臂）",
+  "keys": "610 · 严判（只给 0/1，不再有 0.5）",
+  "source": "strict_bin1123.json",
+  "note": "0.5 那套会把我方抬高 10–16 题；用户决定只用 0/1 口径，且不再新花钱重判。"
  }
 }
