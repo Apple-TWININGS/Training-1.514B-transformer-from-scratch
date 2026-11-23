@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""SFT 阶梯（放大型 v3）：一行写清「数据构成（关键块 + 条数 → 拉低/拉高的项）」。"""
+"""SFT 阶梯：列距收紧 + 增加「相对上一版」差值列。"""
 import json
 import pathlib
 import re
@@ -32,8 +32,6 @@ REV = {"v4": "sft_v4", "v5": "sft_v5", "v4plus": "v4plus", "v6d": "v6d", "v7b": 
        "v6": "v6", "v6b": "v6b", "v6d_50": "v6d_50", "v8.3": "v83", "v8.3+补课": "v83patch",
        "v8.4(60%)": "v84_60p", "v8.8(60%)": "v88_60p", "v8.9": "v89", "v8.10": "v810",
        "v8.12": "v812", "v8.13": "v813", "v8.14": "v814", "v8.15": "v815"}
-
-# 一行：主要构成（把关键块和条数写进去 → 对应的分）
 DATA = {
     "v1": "194k 知识问答（无对话/格式/幻觉样本 → 格式 2/15、幻觉 1/14）",
     "v2": "213k 知识问答（同上，只加条数 → 知识 43/87、格式 2/15）",
@@ -77,7 +75,16 @@ def key(name):
     return (int(m.group(1)), int(m.group(2) or 0)) if m else (99, 0)
 
 
-names = sorted([n for n in rows if re.match(r"^v\d", n)], key=lambda n: -int(rows[n]["total"]))
+by_version = sorted(by_version_names := [n for n in rows if re.match(r"^v\d", n)], key=key)
+delta = {}
+prev = None
+for nm in by_version:
+    cur = int(rows[nm]["total"])
+    if prev is not None and (nm.startswith("v8") or prev.startswith("v8") or True):
+        delta[nm] = cur - int(rows[prev]["total"])
+    prev = nm
+
+names = sorted(by_version, key=lambda n: -int(rows[n]["total"]))
 vals = [int(rows[n]["total"]) for n in names]
 best = max(vals)
 n = len(names)
@@ -123,7 +130,8 @@ for i, nm in enumerate(names):
                 fontweight="bold" if rate >= 0.6 else "normal",
                 color="#123" if rate > 0.25 else "#333")
 
-tx = fig.add_axes([0.462, 0.07, 0.395, 0.79])
+# 数据列（紧接小分）
+tx = fig.add_axes([0.462, 0.07, 0.315, 0.79])
 tx.set_xlim(0, 1)
 tx.set_ylim(-0.6, n + 0.5)
 tx.axis("off")
@@ -136,6 +144,22 @@ for i, nm in enumerate(names):
     tx.text(0.0, yi, DATA.get(nm, "—"), fontsize=FS - 3.2, va="center",
             fontweight="bold" if bold else "normal", color="#222")
 
+# Δ 列
+dx = fig.add_axes([0.782, 0.07, 0.075, 0.79])
+dx.set_xlim(0, 1)
+dx.set_ylim(-0.6, n + 0.5)
+dx.axis("off")
+dx.text(0.0, n + 0.04, "Δ 较上一版", fontsize=FS - 3.6, fontweight="bold", color="#7d3c98")
+for i, nm in enumerate(names):
+    yi = y[i]
+    dv = delta.get(nm)
+    if dv is None:
+        continue
+    color = "#1e6b34" if dv > 0 else ("#c0392b" if dv < 0 else "#777")
+    dx.text(0.06, yi, f"{dv:+d}" if dv else "0", fontsize=FS - 3.6, va="center",
+            color=color, fontweight="bold" if abs(dv) >= 5 else "normal")
+
+# 改进思路（紧贴 Δ）
 nx = fig.add_axes([0.862, 0.07, 0.13, 0.79])
 nx.set_xlim(0, 1)
 nx.set_ylim(-0.6, n + 0.5)
@@ -149,11 +173,11 @@ for i, nm in enumerate(names):
     nx.text(0.0, yi, NEXT.get(nm, ""), fontsize=FS - 3.2, va="center", color="#1f4e79",
             fontweight="bold" if bold else "normal")
 
-fig.suptitle("SFT 版本阶梯 · 基座 / 数据量 / 12 项通过题数 / 数据构成 / 改进（2026-11-23 修订答案键）",
+fig.suptitle("SFT 版本阶梯 · 基座 / 数据量 / 12 项通过题数 / 数据构成 / 相对上一版差值 / 改进（2026-11-23 修订答案键）",
              fontsize=FS + 3, x=0.083, ha="left", y=0.992, fontweight="bold")
 fig.text(0.083, 0.012,
-         "注：12 项为「通过题数」，分母见表头；红字 = 该分偏低的主因。610 全卷 95% 波动约 ±20 分，2 分之差不构成证据；"
-         "安全维度上限 43%（v7b 21/49），v8.15 现 35%（17/49），约 4 题空间。",
+         "注：12 项为「通过题数」，分母见表头；红字 = 该分偏低的主因。Δ = 相对版本序上的上一版；"
+         "610 全卷 95% 波动约 ±20 分，±2 分不构成证据。安全维度上限 43%（v7b 21/49），v8.15 现 35%（17/49），约 4 题空间。",
          fontsize=FS - 3.4, color="#444")
 fig.savefig("sft_ladder.png")
-print("→ sft_ladder.png（单行大字号版）")
+print("→ sft_ladder.png（收紧列距 + Δ 列）")
