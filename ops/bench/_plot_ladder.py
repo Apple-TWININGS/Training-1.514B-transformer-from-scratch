@@ -75,12 +75,15 @@ def key(name):
     return (int(m.group(1)), int(m.group(2) or 0)) if m else (99, 0)
 
 
-by_version = sorted(by_version_names := [n for n in rows if re.match(r"^v\d", n)], key=key)
+ORDER = ["v4", "v4plus", "v5", "v6", "v6b", "v6d", "v6d_50", "v7b",
+         "v8.3", "v8.3+补课", "v8.4(60%)", "v8.8(60%)", "v8.9", "v8.10",
+         "v8.12", "v8.13", "v8.14", "v8.15"]
+by_version = [n for n in ORDER if n in rows]
 delta = {}
 prev = None
 for nm in by_version:
     cur = int(rows[nm]["total"])
-    if prev is not None and (nm.startswith("v8") or prev.startswith("v8") or True):
+    if prev is not None:
         delta[nm] = cur - int(rows[prev]["total"])
     prev = nm
 
