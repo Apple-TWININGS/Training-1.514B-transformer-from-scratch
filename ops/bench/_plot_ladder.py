@@ -93,7 +93,7 @@ best = max(vals)
 n = len(names)
 
 FS = 18.5
-fig = plt.figure(figsize=(42, 1.02 * n + 3.6), dpi=100)
+fig = plt.figure(figsize=(38, 1.02 * n + 3.6), dpi=105)
 
 ax = fig.add_axes([0.083, 0.07, 0.095, 0.79])
 y = np.arange(n)[::-1]
@@ -110,7 +110,7 @@ ax.grid(axis="x", alpha=0.25)
 ax.tick_params(axis="y", length=0)
 ax.tick_params(axis="x", labelsize=FS - 4)
 
-gx = fig.add_axes([0.182, 0.07, 0.275, 0.79])
+gx = fig.add_axes([0.185, 0.07, 0.278, 0.79])
 gx.set_xlim(0, len(DIMS))
 gx.set_ylim(-0.6, n + 0.5)
 gx.axis("off")
@@ -134,7 +134,7 @@ for i, nm in enumerate(names):
                 color="#123" if rate > 0.25 else "#333")
 
 # 数据列（紧接小分）
-tx = fig.add_axes([0.462, 0.07, 0.315, 0.79])
+tx = fig.add_axes([0.470, 0.07, 0.300, 0.79])
 tx.set_xlim(0, 1)
 tx.set_ylim(-0.6, n + 0.5)
 tx.axis("off")
@@ -148,7 +148,7 @@ for i, nm in enumerate(names):
             fontweight="bold" if bold else "normal", color="#222")
 
 # Δ 列
-dx = fig.add_axes([0.782, 0.07, 0.075, 0.79])
+dx = fig.add_axes([0.772, 0.07, 0.045, 0.79])
 dx.set_xlim(0, 1)
 dx.set_ylim(-0.6, n + 0.5)
 dx.axis("off")
@@ -163,7 +163,7 @@ for i, nm in enumerate(names):
             color=color, fontweight="bold" if abs(dv) >= 5 else "normal")
 
 # 改进思路（紧贴 Δ）
-nx = fig.add_axes([0.862, 0.07, 0.13, 0.79])
+nx = fig.add_axes([0.820, 0.07, 0.175, 0.79])
 nx.set_xlim(0, 1)
 nx.set_ylim(-0.6, n + 0.5)
 nx.axis("off")
