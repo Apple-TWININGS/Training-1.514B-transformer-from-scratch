@@ -2,6 +2,19 @@
 
 > **English is the primary README.** 中文版：[`README.zh.md`](README.zh.md)
 
+
+## Training curves
+
+| ![](training_curve.png) |
+|---|
+| **Fig 1 — pretraining loss.** 400-step binned median with ±1σ band, plus per-language buckets (zh / en / code / math). The dashed line is the 93% annealing point (step 170,288). |
+
+| ![](training_throughput.png) | ![](sft_ladder.png) |
+|---|---|
+| **Fig 2 — throughput.** Flat around 20k tok/s on 2×A800; the step near 148k is a restart. | **Fig 3 — SFT ladder.** Our versions on the 610 suite (repaired answer keys). |
+
+Regenerate: `python ops/bench/_plot_training_curves.py`.
+
 ## Status — 2026-11-23 (**current**)
 
 **Pretraining (box 002):** step **~153,300 / 183,105 ≈ 83.7%**, **30.1B tokens**, **21.5k tok/s**,
