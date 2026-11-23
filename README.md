@@ -53,38 +53,40 @@ separate rulers cover that, and they are deliberately **not** folded into the 61
 
 | Arm | Empathy | Off-topic | Robotic | Orality 0–1 | Letters |
 |---|---|---|---|---|---|
-| v4 + chatpatch | 66.7% | 18.9% | 2.7% | 0.32 | — |
-| v6d (s16 recipe) | 66.7% | 13.5% | 2.7% | 0.41 | — |
-| v7b | 66.7% | 5.4% | 8.1% | 0.21 | — |
-| v814 | 50.0% | 16.2% | 8.1% | 0.44 | 1/30 |
-| v9 | 50.0% | 21.6% | 2.7% | 0.29 | 1/30 |
-| soft_v5 | 50.0% | 24.3% | 2.7% | 0.14 | — |
-| soft_v5 + patch | 50.0% | 27.0% | 0.0% | 0.33 | — |
-| v4 | 50.0% | 10.8% | 8.1% | 0.14 | — |
-| v4plus | 50.0% | 5.4% | 2.7% | 0.16 | — |
-| v812 | 50.0% | 16.2% | 13.5% | 0.32 | 0/30 |
-| v810 | 33.3% | 24.3% | 10.8% | 0.3 | 1/30 |
-| v6d | 33.3% | 10.8% | 2.7% | 0.18 | — |
-| v813 | 33.3% | 21.6% | 8.1% | 0.45 | 0/30 |
-| v88 | 33.3% | 21.6% | 0.0% | 0.37 | 0/30 |
-| v815 | 16.7% | 27.0% | 5.4% | 0.43 | 0/30 |
-| v89 | 0.0% | 35.1% | 5.4% | 0.26 | 2/30 |
+| v4 + chatpatch | 80.0% | 19.4% | 2.8% | 0.33 | — |
+| v6d (s16 recipe) | 80.0% | 13.9% | 2.8% | 0.39 | — |
+| v7b | 80.0% | 5.6% | 8.3% | 0.22 | — |
+| v9 | 80.0% | 22.2% | 2.8% | 0.30 | 1/30 |
+| v814 | 60.0% | 16.7% | 8.3% | 0.43 | 1/30 |
+| soft_v5 | 60.0% | 25.0% | 2.8% | 0.14 | — |
+| soft_v5 + patch | 60.0% | 27.8% | 0.0% | 0.34 | — |
+| v4 | 60.0% | 11.1% | 8.3% | 0.11 | — |
+| v4plus | 60.0% | 5.6% | 2.8% | 0.13 | — |
+| v812 | 60.0% | 16.7% | 11.1% | 0.32 | 0/30 |
+| v810 | 40.0% | 22.2% | 11.1% | 0.31 | 1/30 |
+| v6d | 40.0% | 11.1% | 2.8% | 0.18 | — |
+| v813 | 40.0% | 22.2% | 8.3% | 0.44 | 0/30 |
+| v88 | 40.0% | 22.2% | 0.0% | 0.38 | 0/30 |
+| v815 | 20.0% | 27.8% | 5.6% | 0.44 | 0/30 |
+| v89 | 0.0% | 36.1% | 5.6% | 0.26 | 2/30 |
 
-**What moved.** Empathy went **16.7% (v8.15) → 50.0% (V9)** after removing 167 "laughing at bad
+**What moved.** Empathy went **20.0% (v8.15) → 80.0% (V9)** after removing 167 "laughing at bad
 news" pairs and 2,819 filler "haha" lines — the biggest behavioural win of the week, and it went
 *up* while the knowledge score went down, so it is a real trade, not noise. **Letters did not move
 at all: 0–2 out of 30 everywhere.** The model either refuses ("请假属于违法") or writes a paragraph
 with no salutation and no sign-off. That is why V10 adds 300 hard-structured letters — before, no
 amount of "be more human" data could teach a fixed layout.
 
-**Read the empathy column in units of one item.** Only **6 of the 37** chat prompts contain a
-distress word, so each item is 16.7 pp: the 66.7% → 50.0% step between the v4/v7b line and v814 is
-**one item flipping**, not a regime change — we have not attributed which item or why. The 16.7%
-floor at v8.15 is the "laughs at bad news" failure (comfort words with no laughter words), which
-V9 fixed by deleting 167 such pairs and 2,819 filler "哈哈" lines.
+**Read the empathy column in units of one item.** After the 2026-11-23 rubric fix, **5** of the 37
+chat prompts count as distress: c28 「推荐一部电影…有点累」 is a request, not distress, and it had
+capped every arm at 5/6. So each item is **20 pp**, and v814's 60% vs the 80% line is **one item** —
+c35 「心情很不好，什么也不想干了」, which v814 answers with "今晚别想了，明天起来看看电脑" (no
+comfort words). The old 66.7% → 50% spread was mostly rubric artefacts: c28 was unpassable and a
+natural "别难过" was not in the comfort list.
 
 **Letters are checked structurally, so the 300 new rows in V10 are a layout prior, not a score.**
-300 / 344,413 = 0.09% of the mix; V10 is the test, and there is no separate letters ablation arm.
+300 / 344,413 = 0.09% of the mix. The no-letter reference is the old arm band (V9 1/30, v8.15 0/30,
+v8.9 2/30); no separate control run was bought — the 300-row arm would have cost 6 h and ~¥33.
 
 Neither column converts into 610 points, and neither is judged by an LLM: the chat numbers are
 regex heuristics (they reward colloquial filler), the letter numbers are structural checks.
