@@ -1,0 +1,42 @@
+{
+  "_comment": "2026-11-24 退火配比 v4：按用户「退火喂高质量 技术/CoT/代码/中文书/技术笔记/数学」重排。配合新配额（books 0.30 / dialog 0.32 / code 5.14 / math 2.25 / cot_math 0.45 / zh_pro 0.475）。",
+  "base": {
+    "ind": 0.2,
+    "zh_web": 0.6
+  },
+  "mid": {
+    "math": 1.2,
+    "code": 1.4,
+    "cot_math": 1.2,
+    "ultrafine_zh": 0.8,
+    "zh_web": 1.0,
+    "books_zh": 1.4,
+    "novel": 0.6,
+    "dialog": 1.0,
+    "wiki": 0.9,
+    "zh_pro": 0.8,
+    "ind": 0.2,
+    "en_edu": 0.9
+  },
+  "decay": {
+    "books_zh": 5.0,
+    "wiki": 3.5,
+    "dialog": 2.5,
+    "zh_pro": 4.0,
+    "instr_seed": 5.0,
+    "annual_report": 2.0,
+    "cot_math": 3.0,
+    "math": 2.2,
+    "code": 1.6,
+    "code_add": 1.8,
+    "dl_code2": 1.6,
+    "mnbvc_clean": 0.8,
+    "en_edu": 0.8,
+    "en_other": 0.3,
+    "guten_books": 0.8,
+    "judgement_zh": 1.0,
+    "novel": 1.2,
+    "ultrafine_zh": 0.3,
+    "zh_web": 0.2
+  }
+}
