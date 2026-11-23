@@ -15,6 +15,9 @@
 
 Regenerate: `python ops/bench/_plot_training_curves.py`.
 
+![](sft_arm_pros_cons.png)
+**Fig 3b — per-arm strengths and weaknesses.** Each arm ranked by its own 12 dimensions; green = its two strongest, red = its two weakest.
+
 ## Status — 2026-11-23 (**current**)
 
 **Pretraining (box 002):** step **~153,300 / 183,105 ≈ 83.7%**, **30.1B tokens**, **21.5k tok/s**,
