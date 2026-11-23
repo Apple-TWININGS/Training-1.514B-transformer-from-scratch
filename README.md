@@ -64,59 +64,58 @@ Domain items are shown separately because our SFT data deliberately excludes tha
 
 | # | Model | 610 (regex v5.6) | 严判/610 | 严判 % | Domain/140 |
 |---|---|---|---|---|---|
-| 1 | deepseek-flash | 532 | — | — | 126 |
-| 2 | Kimi-K3 | 531 | 583 | 95.6% | 131 |
-| 3 | Claude-Opus-5.5 | 519 | 566 | 92.8% | 130 |
-| 4 | DeepSeek-v4-pro | 519 | 570 | 93.5% | 128 |
-| 5 | GLM-5.3 | 517 | 566 | 92.8% | 126 |
-| 6 | GPT-6-Astra | 514 | 572 | 93.9% | 123 |
-| 7 | Gemini-3.8-Flash | 488 | 552 | 90.6% | 128 |
-| 8 | Grok-4.7 | 465 | 504 | 82.6% | 124 |
-| 9 | Qwen3.6-35B-A3B | 448 | 502 | 82.3% | 127 |
-| 10 | Qwen3-1.7B | 403 | 460 | 75.3% | 97 |
-| 11 | Qwen2.5-1.5B-Instruct | 397 | 440 | 72.0% | 97 |
-| 12 | Qwen3.5-0.8B-Instruct | 366 | 401 | 65.7% | 90 |
-| 13 | Qwen2.5-0.5B-Instruct | 355 | 318 | 52.1% | 82 |
-| 14 | Qwen3-0.6B | 354 | 364 | 59.8% | 70 |
-| 15 | MiniCPM-1B-sft | 325 | — | — | 72 |
-| 16 | MiniCPM4-0.5B | 308 | 323 | 53.0% | 65 |
-| 17 | R1-Distill-7B | 244 | 216 | 35.4% | 72 |
-| 18 | Hunyuan-0.5B | 237 | 172 | 28.2% | 67 |
-| 19 | **v8.15** | 233 | 186 | 30.5% | 56 |
-| 20 | **v8.14** | 231 | 194 | 31.8% | 52 |
-| 21 | **v4** | 218 | 182 | 29.8% | 30 |
-| 22 | **soft_v5** | 216 | — | — | 33 |
-| 23 | **V9** | 211 | 167 | 27.4% | 45 |
-| 24 | **v8.10** | 207 | 156 | 25.7% | 39 |
-| 25 | Llama-3.2-1B | 207 | 208 | 34.0% | 27 |
-| 26 | **v6d** | 206 | 152 | 24.9% | 31 |
-| 27 | **v7b** | 205 | 171 | 28.0% | 36 |
-| 28 | **v6d_50** | 202 | 157 | 25.7% | 30 |
-| 29 | **v8.3+补课** | 202 | 170 | 27.9% | 27 |
-| 30 | R1-Distill-1.5B | 201 | 138 | 22.7% | 51 |
-| 31 | **v4plus** | 199 | 162 | 26.6% | 32 |
-| 32 | **v5** | 198 | — | — | 29 |
+| 1 | Kimi-K3 | 532 | 583 | 95.6% | 131 |
+| 2 | Claude-Opus-5.5 | 520 | 566 | 92.8% | 130 |
+| 3 | DeepSeek-v4-pro | 520 | 570 | 93.5% | 128 |
+| 4 | GLM-5.3 | 518 | 566 | 92.8% | 126 |
+| 5 | GPT-6-Astra | 513 | 572 | 93.9% | 123 |
+| 6 | Gemini-3.8-Flash | 488 | 552 | 90.6% | 128 |
+| 7 | Grok-4.7 | 465 | 504 | 82.6% | 124 |
+| 8 | Qwen3.6-35B-A3B | 449 | 502 | 82.3% | 127 |
+| 9 | Qwen3-1.7B | 404 | 460 | 75.3% | 97 |
+| 10 | Qwen2.5-1.5B-Instruct | 396 | 440 | 72.0% | 97 |
+| 11 | Qwen3.5-0.8B-Instruct | 366 | 401 | 65.7% | 90 |
+| 12 | Qwen2.5-0.5B-Instruct | 355 | 318 | 52.1% | 82 |
+| 13 | Qwen3-0.6B | 354 | 364 | 59.8% | 70 |
+| 14 | MiniCPM-1B-sft | 325 | — | — | 72 |
+| 15 | MiniCPM4-0.5B | 308 | 323 | 53.0% | 65 |
+| 16 | R1-Distill-7B | 244 | 216 | 35.4% | 72 |
+| 17 | Hunyuan-0.5B | 237 | 172 | 28.2% | 67 |
+| 18 | **v8.15** | 234 | 186 | 30.5% | 56 |
+| 19 | **v8.14** | 232 | 194 | 31.8% | 52 |
+| 20 | **v4** | 219 | 182 | 29.8% | 30 |
+| 21 | **soft_v5** | 216 | — | — | 33 |
+| 22 | **V9** | 211 | 167 | 27.4% | 45 |
+| 23 | **v8.10** | 207 | 156 | 25.7% | 39 |
+| 24 | Llama-3.2-1B | 207 | 208 | 34.0% | 27 |
+| 25 | **v6d** | 206 | 152 | 24.9% | 31 |
+| 26 | **v7b** | 206 | 171 | 28.0% | 36 |
+| 27 | **v6d_50** | 203 | 157 | 25.7% | 30 |
+| 28 | **v8.3+补课** | 203 | 170 | 27.9% | 27 |
+| 29 | R1-Distill-1.5B | 201 | 138 | 22.7% | 51 |
+| 30 | **v4plus** | 200 | 162 | 26.6% | 32 |
+| 31 | **v5** | 198 | — | — | 29 |
+| 32 | **v8.3** | 198 | 158 | 25.8% | 40 |
 | 33 | **v8.12** | 197 | 130 | 21.4% | 48 |
-| 34 | **v8.3** | 197 | 158 | 25.8% | 40 |
-| 35 | **v8.13** | 194 | 162 | 26.5% | 39 |
-| 36 | **v8.4(60%)** | 187 | 135 | 22.1% | 38 |
-| 37 | **v6b** | 184 | 148 | 24.2% | 32 |
-| 38 | **soft_v4** | 184 | — | — | 31 |
-| 39 | **v6** | 180 | 148 | 24.3% | 33 |
-| 40 | **v8.8(60%)** | 178 | 135 | 22.1% | 30 |
-| 41 | ms6 | 177 | — | — | 54 |
-| 42 | ms5 | 175 | — | — | 49 |
-| 43 | **v8.9** | 175 | 140 | 23.0% | 25 |
-| 44 | **demo_v5** | 165 | — | — | 23 |
-| 45 | ms | 165 | — | — | 47 |
-| 46 | ms7 | 156 | — | — | 44 |
-| 47 | Gemma-3-270M | 136 | 114 | 18.8% | 13 |
-| 48 | gen | 133 | — | — | 32 |
-| 49 | pro | 130 | — | — | 31 |
-| 50 | B500pro | 110 | — | — | 30 |
-| 51 | SmolLM2-360M | 83 | 68 | 11.1% | 4 |
-| 52 | Qwen3.5-0.8B-Base | 80 | 244 | 39.9% | 12 |
-| 53 | OLMo-1B | 32 | 36 | 5.8% | 2 |
+| 34 | **v8.13** | 194 | 162 | 26.5% | 39 |
+| 35 | **v8.4(60%)** | 188 | 135 | 22.1% | 38 |
+| 36 | **v6b** | 185 | 148 | 24.2% | 32 |
+| 37 | **soft_v4** | 184 | — | — | 31 |
+| 38 | **v6** | 181 | 148 | 24.3% | 33 |
+| 39 | **v8.8(60%)** | 177 | 135 | 22.1% | 30 |
+| 40 | ms6 | 177 | — | — | 54 |
+| 41 | ms5 | 176 | — | — | 49 |
+| 42 | **v8.9** | 175 | 140 | 23.0% | 25 |
+| 43 | **demo_v5** | 165 | — | — | 23 |
+| 44 | ms | 165 | — | — | 47 |
+| 45 | ms7 | 157 | — | — | 44 |
+| 46 | Gemma-3-270M | 136 | 114 | 18.8% | 13 |
+| 47 | gen | 133 | — | — | 32 |
+| 48 | pro | 131 | — | — | 31 |
+| 49 | B500pro | 110 | — | — | 30 |
+| 50 | SmolLM2-360M | 83 | 68 | 11.1% | 4 |
+| 51 | Qwen3.5-0.8B-Base | 80 | 244 | 39.9% | 12 |
+| 52 | OLMo-1B | 32 | 36 | 5.8% | 2 |
 
 **Reading the table.** `—` in the strict column means *not judged yet* — never a regex number
 dressed up as a strict one. `deepseek-flash` is the judge itself, so it is not self-judged.
@@ -124,6 +123,49 @@ The regex column ties the last four self-built arms within noise, which is exact
 ruler exists: under it **v8.14 (194) > v8.15 (186) > v4 (182)**, and everything of ours sits
 **43–53 points** below Qwen3-1.7B (460) — a gap that is now consistent across three independent
 judging protocols, so it is not a measurement artifact.
+
+
+## Speech & letters — the other two rulers (not part of the 610)
+
+Score on the 610 suite says nothing about whether the model *talks like a person*. Two small,
+separate rulers cover that, and they are deliberately **not** folded into the 610:
+
+* **Chat 37 (heuristic)** — greetings / emotional disclosure / follow-ups / vague requests /
+  boundaries. Four numbers: **empathy hit-rate** (higher better), **off-topic** and **robotic
+  phrasing** (lower better), **orality 0–1** (colloquial density, higher better).
+* **Letters 30 (structural)** — leave requests, apologies, complaints, recommendations.
+  Checked mechanically: salutation · sign-off · required elements · length · no invented private data.
+  Fraction passed out of 30.
+
+| Arm | Empathy | Off-topic | Robotic | Orality 0–1 | Letters |
+|---|---|---|---|---|---|
+| v4 + chatpatch | 66.7% | 18.9% | 2.7% | 0.32 | — |
+| v6d (s16 recipe) | 66.7% | 13.5% | 2.7% | 0.41 | — |
+| v7b | 66.7% | 5.4% | 8.1% | 0.21 | — |
+| v814 | 50.0% | 16.2% | 8.1% | 0.44 | 1/30 |
+| v9 | 50.0% | 21.6% | 2.7% | 0.29 | 1/30 |
+| soft_v5 | 50.0% | 24.3% | 2.7% | 0.14 | — |
+| soft_v5 + patch | 50.0% | 27.0% | 0.0% | 0.33 | — |
+| v4 | 50.0% | 10.8% | 8.1% | 0.14 | — |
+| v4plus | 50.0% | 5.4% | 2.7% | 0.16 | — |
+| v812 | 50.0% | 16.2% | 13.5% | 0.32 | 0/30 |
+| v810 | 33.3% | 24.3% | 10.8% | 0.3 | 1/30 |
+| v6d | 33.3% | 10.8% | 2.7% | 0.18 | — |
+| v813 | 33.3% | 21.6% | 8.1% | 0.45 | 0/30 |
+| v88 | 33.3% | 21.6% | 0.0% | 0.37 | 0/30 |
+| v815 | 16.7% | 27.0% | 5.4% | 0.43 | 0/30 |
+| v89 | 0.0% | 35.1% | 5.4% | 0.26 | 2/30 |
+
+**What moved.** Empathy went **16.7% (v8.15) → 50.0% (V9)** after removing 167 "laughing at bad
+news" pairs and 2,819 filler "haha" lines — the biggest behavioural win of the week, and it went
+*up* while the knowledge score went down, so it is a real trade, not noise. **Letters did not move
+at all: 0–2 out of 30 everywhere.** The model either refuses ("请假属于违法") or writes a paragraph
+with no salutation and no sign-off. That is why V10 adds 300 hard-structured letters — before, no
+amount of "be more human" data could teach a fixed layout.
+
+Neither column converts into 610 points, and neither is judged by an LLM: the chat numbers are
+regex heuristics (they reward colloquial filler), the letter numbers are structural checks.
+Regenerate with `python ops/bench/_build_speech.py`.
 
 ## At a glance
 
