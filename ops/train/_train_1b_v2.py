@@ -73,7 +73,7 @@ BUCKETS: dict[str, list[str]] = {
     "zh_web": ["skypile_worker", "skypile_019", "zh_extra", "news", "md_news", "forum",
                "ic2_news"],
     "code": ["code_sc", "code_plus", "md_code", "cpp_plus_dd", "jihu_java", "my_code",
-             "dl_code"],
+             "dl_code", "code_gold"],
     "math": ["arxiv_ml", "md_math", "megamath"],   #: 2026-11-05 math_numina moved to cot_math (Q&A format belongs there); math keeps only web/paper/formula prose
     "en_other": ["en_dedup", "ml_en", "en_plus3", "camel_astro", "cosmopedia",
                  "guten_phil", "dl_en"],
@@ -90,6 +90,9 @@ BUCKETS: dict[str, list[str]] = {
     #: 旧映射 ["dialogue","dialog_zh2"] 实际只有 13.66M + 4.43M = 18.1M token（dialog_zh2 的
     #: state.json 声称 120M 是**计划值**，构建被打断只落了 3.7%），导致对话被反复过 34 遍。
     #: 收成单 profile 还有个好处：桶内是均匀抽 profile 的，多 profile 会让小池子被隐性放大。
+    #: ⚠️ 2026-11-24 记：dialog 桶早先映射过 ["qa", ...] 与 ["qa_v2", ...]（见 5b643e6）。
+    #: qa_v2 是 wikiHow 英文 how-to（"How to Dust Hair" 那种），混进对话桶后模型会学成
+    #: 说明书腔、答非所问（用户说的"抽风"）。已移除，**不要为了补对话量再加回来**。
     "dialog": ["dialog_zh3"],
     "books_zh": ["books_zh", "md_book", "public_domain"],
     "ind": ["ind"], "stem_text": ["stem_text"], "instr_seed": ["instr_seed", "instr_seed2", "instr_seed3"],

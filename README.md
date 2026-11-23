@@ -312,6 +312,14 @@ email / card number; they are also sha1-deduped. Two findings from the audit sta
 `dialog_zh3-001.bin` is **60% exact-duplicate turns** (it is the old dialog_zh2) and the pre-existing
 `dialog_zh3-000.bin` carries ~65 phone numbers per 20M tokens — both were already trained on.
 
+A second pass (same day) checked every bucket's mapping: **all 23 quota buckets have readable
+profiles**, no bucket lacks data, and `zh_misc` is the only mapping without a quota (expected).
+Bigger quota corrections went in with the v5 mix (Chinese 37%→48%, English 29%→18%), and the
+remaining real-book shard `books_v5/books_zh.bin` (0.25B tokens, 0% overlap with `md_book`) was
+added to `md_book`. Excluded on purpose: `qa_v2` (1.1B tokens — wikiHow English how-to; it sat in
+the dialog bucket in 5b643e6 and is what made the model talk like a manual), `dl_math` (actually
+C/C++/Haskell code despite the name), `megamath_orig_links` (dangling symlinks).
+
 ### 5.1 Bucket audit and cleaning (2026-11-12)
 
 Every bucket was scanned (6M tokens each): CJK/ASCII ratio, repeated-word errors, navigation
