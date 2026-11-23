@@ -118,11 +118,11 @@ Domain items are shown separately because our SFT data deliberately excludes tha
 | 52 | OLMo-1B | 32 | 36 | 5.8% | 2 |
 
 **Reading the table.** `—` in the strict column means *not judged yet* — never a regex number
-dressed up as a strict one. `deepseek-flash` is the judge itself, so it is not self-judged.
-The regex column ties the last four self-built arms within noise, which is exactly why the second
-ruler exists: under it **v8.14 (194) > v8.15 (186) > v4 (182)**, and everything of ours sits
-**43–53 points** below Qwen3-1.7B (460) — a gap that is now consistent across three independent
-judging protocols, so it is not a measurement artifact.
+dressed up as a strict one. The board uses **one judge only** (DeepSeek-V4.1-Flash) so the column is
+internally comparable; GPT-6 judged a couple of arms as an internal sanity check but its numbers
+never enter the table. The regex column ties the last four self-built arms within noise, which is
+exactly why the second ruler exists: under it **v8.14 (194) > v8.15 (186) > v4 (182)**, and
+everything of ours sits **43–53 points** below Qwen3-1.7B (460).
 
 
 ## Speech & letters — the other two rulers (not part of the 610)
