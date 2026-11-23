@@ -11,12 +11,10 @@
 
 | ![](training_throughput.png) | ![](sft_ladder.png) |
 |---|---|
-| **Fig 2 — throughput.** Flat around 20k tok/s on 2×A800; the step near 148k is a restart. | **Fig 3 — SFT ladder.** Our versions on the 610 suite (repaired answer keys). |
+| **Fig 2 — throughput.** Flat around 20k tok/s on 2×A800; the step near 148k is a restart. | **Fig 3 — SFT ladder.** Our versions on the 610 suite: base %, data size × epochs, and each arm's two strongest / weakest dimensions. |
 
 Regenerate: `python ops/bench/_plot_training_curves.py`.
 
-![](sft_arm_pros_cons.png)
-**Fig 3b — per-arm strengths and weaknesses.** Each arm ranked by its own 12 dimensions; green = its two strongest, red = its two weakest.
 
 ## Status — 2026-11-23 (**current**)
 
