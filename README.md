@@ -11,7 +11,7 @@
 
 | ![](training_throughput.png) | ![](sft_ladder.png) |
 |---|---|
-| **Fig 2 — throughput.** Flat around 20k tok/s on 2×A800; the step near 148k is a restart. | **Fig 3 — SFT ladder.** Our versions on the 610 suite: base %, data size × epochs, and each arm's two strongest / weakest dimensions. |
+| **Fig 2 — throughput.** Flat around 20k tok/s on 2×A800; the step near 148k is a restart. | **Fig 3 — SFT ladder, full view.** Left: 610 score with base % and data size × epochs. Middle: all 12 dimension pass-rates (denominators on the header). Right: why the score came out that way, and what to change next. |
 
 Regenerate: `python ops/bench/_plot_training_curves.py`.
 
