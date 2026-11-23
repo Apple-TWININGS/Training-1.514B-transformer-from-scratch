@@ -2,26 +2,23 @@
 
 > **English is the primary README.** 中文版：[`README.zh.md`](README.zh.md)
 
-## Status — morning of 2026-11-23 (**current**)
+## Status — 2026-11-23 (**current**)
 
-> Everything below the "Status (2026-11-21 20:00)" line is kept for history; the numbers here replace it.
+**Pretraining (box 002):** step **~153,300 / 183,105 ≈ 83.7%**, **30.1B tokens**, **21.5k tok/s**,
+val **2.675**, zero alerts, **98GB** disk free. About 17,000 steps (~42 h) to the 93% annealing point.
 
-**Pretraining (box 002, 2×A800):** step **~152,900 / 183,105 ≈ 83.5%**, **30.1B tokens**,
-**21.4k tok/s**, val **2.675** (129k protocol), zero alerts, **98GB** disk free.
-About 17,400 steps (~43 h) to the 93% annealing point (step 170,288). When it lands we take the
-snapshot and report it — the next step is up to you.
+**SFT (box 021):** **v8.15 = 233/610 (38.2%)** leads, then v8.14 231, v4 218, soft_v5 216, v8.10 207.
+**v8.16 is training** on the newest base `base83.3p.pt` (83.3%) with a four-point recipe
+(english ×2, code_exec ×2, html/2, tool +5k) plus 1,700 remediation rows and a cleaned conversation
+block (167 derisive-laughter pairs removed, 2,819 filler "haha" trimmed, 40 empathy exemplars added).
+365k rows · 111M tokens · 27,119 steps · ETA ≈ 12:40.
 
-**SFT (box 021):** **v8.15 = 233/610 (38.2%)** is the current best, followed by v8.14 231, v4 218,
-soft_v5 216 and v8.10 207 (all rows re-judged with the 2026-11-22 patch, so they are comparable).
-**v8.16 is training now** on the newest base **`base83.3p.pt`** (step 152,500 = 83.3%): the recipe
-doubles english and code_exec, halves html/css/js, adds 5k tool rows and 1,700 remediation rows
-(reasoning / creative / anti-hallucination / format / safety / time / assert-style code).
-365k rows · 111M tokens · 2 epochs = 27,124 steps · ETA ≈ 13:00.
-
-**Judge & leaderboard:** every row re-judged with the patched ruler (short-answer privilege removed, paraphrase
-accepted) plus the **2026-11-23 answer-key repair** (134 items widened, 3 broken checks fixed). Board: **`docs/bench/board610-v2.xlsx`** (610-only, plus a domain column and
-O1–O21 ids); charts `board610.png` / `board610_small.png`; interactive `board610.html`.
-Held-out 100 items (`docs/bench/heldout100.json`) stay out of all training data.
+**Judge & leaderboard:** two ruler upgrades landed today — the 2026-11-22 patch (short-answer
+privilege removed, paraphrase accepted) and the **2026-11-23 answer-key repair** (134 items widened
+with equivalent phrasings, 3 defective checks fixed: a bare "能" that accepted both polarities, a
+numeric item keyed on the wrong number, and a sequencing item without an order constraint).
+Board: **`docs/bench/board610-v2.xlsx`**; charts `board610.png` / `board610_small.png`;
+interactive `board610.html`. Held-out 100 items stay out of all training data.
 
 ## Leaderboard — 610-item suite (updated 2026-11-22)
 
