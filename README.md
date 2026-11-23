@@ -35,9 +35,15 @@ anti-hallucination 600, format 300, safety 200, empathy 300) + english ×2 + too
 * **610 (regex v5.6)** — deterministic, every answer key lives in the suite, reproducible offline.
   The **2026-11-23 answer-key repair** widened 134 items with equivalent phrasings and fixed 3
   defective checks.
-* **严判 (strict re-judge)** — the same answer sheets handed to **deepseek-chat** item by item
-  (batch of 10, temperature 0, key file 1123, content only, no style/length scoring), v ∈ {1, 0.5, 0}.
+* **严判 (strict re-judge)** — the same answer sheets handed to the DeepSeek API alias
+  **`deepseek-chat`, which routes to `deepseek-flash` = DeepSeek-V4.1-Flash**
+  (`system_fingerprint bc19ba97cbe0`) item by item — batch of 10, temperature 0, key file 1123,
+  content only, no style/length scoring, v ∈ {1, 0.5, 0}.
   Audit traces: `dist/20261123/`, unified table `docs/bench/strict1123.json`.
+  **Caveat:** the judge and two board rows (`deepseek-flash`, `deepseek-v4-pro`) come from the same
+  lab. It never scores itself (that row stays unjudged), and its sibling `v4-pro` lands *below*
+  Kimi-K3 (570.5 vs 583), so no self-preference shows up — but it is a shared-family judge and
+  should be read as one.
 
 The two columns are **not interchangeable — and the direction of the gap flips with the family**.
 For the commercial anchors the strict judge is **8–52 items more generous** than regex
