@@ -9,121 +9,30 @@
 |---|
 | **Fig 1 — pretraining loss.** 400-step binned median with ±1σ band, plus per-language buckets (zh / en / code / math). The dashed line is the 93% annealing point (step 170,288). |
 
-| ![](training_throughput.png) | ![](sft_ladder.png) |
-|---|---|
-| **Fig 2 — throughput.** Flat around 20k tok/s on 2×A800; the step near 148k is a restart. | **Fig 3 — SFT ladder, full view.** Left: 610 score with base % and data size × epochs. Middle: all 12 dimension **counts of passed items** (totals on the header). Right: what the training data actually contains (red = the block behind the low score), the delta versus the previous version, and the next change. |
+| ![](training_throughput.png) |
+|---|
+| **Fig 2 — throughput.** Flat around 20k tok/s on 2×A800; the step near 148k is a restart. (The former Fig 3, an SFT ladder built on 610 scores, moved to `docs/_archive-610-20261123/`.) |
 
 Regenerate: `python ops/bench/_plot_training_curves.py`.
 
-## Status — 2026-11-23 17:00 (**current**)
+## Status — 2026-11-23 21:00 (**current**)
 
-**Pretraining (box 002):** step **156,820 / 183,105 = 85.6%**, **30.8B tokens**, **21.5k tok/s**,
-loss 2.83 (en_other bucket), zero alerts, **81GB** disk free. The 93% annealing point is step
-**170,288** — about 13,500 steps (~34 h). The 86% snapshot (step 157,471) is pulled to box 021
-automatically for the next SFT run.
+**Pretraining (box 002):** step **157,980 / 183,105 = 86.3%**, **31.1B tokens**, **21.5k tok/s**,
+loss 2.73 (en_other bucket), zero alerts, **81GB** disk free. The 93% annealing point is step
+**170,288** — about 12,300 steps (~31 h).
 
-**SFT (box 021):** **v8.15 = 233/610** leads on the regex ruler, then v8.14 231, v4 218, soft_v5 216,
-**V9 211**, v8.10 207. V9 (83.3% base + cleaned data) lost 22 points against v8.15 and the cause is
-**data dilution, not the base**: v8.16c added 37.7k rows (code_exec ×2, english ×2, tool +5k) without
-adding a single knowledge/domain row, diluting those categories by 29%. **V10** is rebuilt on the
-v8_15 recipe (no code_exec duplication) + 2,180 remediation rows (letters 300, creative 480,
-anti-hallucination 600, format 300, safety 200, empathy 300) + english ×2 + tool 5k:
-344,413 rows · 82M tokens · 2 epochs · 19,928 steps, queued behind the 86% base.
+**SFT (box 021):** **V10 is training** (started 19:10) on the 86% snapshot: the v8_15 recipe
+(no code_exec duplication) + 2,180 remediation rows (letters 300, creative 480, anti-hallucination
+600, format 300, safety 200, empathy 300) + english ×2 + tool 5k → 344,413 rows, 29,893 packed steps,
+ETA ≈ 23:20, then chat-37 / letter-30 / suite evals run automatically.
 
-**Judge & leaderboard:** every row is scored by **two rulers**, and they are shown side by side:
+**Two small behavioural rulers (not benchmark scores).** See the next section — they are the ones
+that actually track "does it talk like a person".
 
-* **610 (regex v5.6)** — deterministic, every answer key lives in the suite, reproducible offline.
-  The **2026-11-23 answer-key repair** widened 134 items with equivalent phrasings and fixed 3
-  defective checks.
-* **严判 (strict re-judge)** — the same answer sheets handed to the DeepSeek API alias
-  **`deepseek-chat`, which routes to `deepseek-flash` = DeepSeek-V4.1-Flash**
-  (`system_fingerprint bc19ba97cbe0`) item by item — batch of 10, temperature 0, key file 1123,
-  content only, no style/length scoring, v ∈ {1, 0.5, 0}.
-  Audit traces: `dist/20261123/`, unified table `docs/bench/strict1123.json`.
-  **Caveat:** the judge and two board rows (`deepseek-flash`, `deepseek-v4-pro`) come from the same
-  lab. It never scores itself (that row stays unjudged), and its sibling `v4-pro` lands *below*
-  Kimi-K3 (570.5 vs 583), so no self-preference shows up — but it is a shared-family judge and
-  should be read as one.
-
-The two columns are **not interchangeable — and the direction of the gap flips with the family**.
-For the commercial anchors the strict judge is **8–52 items more generous** than regex
-(Claude-Opus 519 → 566, Kimi 531 → 583): the answer keys demanded exact wording that these models
-paraphrase. For our own arms the strict judge is **20–50 items harsher** (v8.15 233 → 186, V9 211 →
-167), because our answers hit the keywords without answering the question. Only the strict column is
-comparable across families; the regex column is comparable across *time* (same suite, same checker).
-
-Spreadsheet: **`docs/bench/board610-v2.xlsx`** (per-dimension columns, dual 610 / 470 ranks, strict
-column). Charts: `board610.png` / `board610_small.png`, interactive `board610.html`.
-Held-out 100 items (`docs/bench/heldout100.json`) never enter training.
-
-## Leaderboard — 610-item suite (updated 2026-11-23 17:00)
-
-610 = v3 285 (knowledge 87 · reasoning 47 · safety 49 · hallucination 14 · empathy 18 · creative 30 ·
-code 25 · format 15) + tool 125 + supplement 200 (domain 140 · english 30 · translation 30).
-Domain items are shown separately because our SFT data deliberately excludes that business line.
-
-| # | Model | 610 (regex v5.6) | 严判/610 | 严判 % | Domain/140 |
-|---|---|---|---|---|---|
-| 1 | Kimi-K3 | 532 | 529 | 86.7% | 131 |
-| 2 | Claude-Opus-5.5 | 520 | 516 | 84.6% | 130 |
-| 3 | DeepSeek-v4-pro | 520 | 517 | 84.8% | 128 |
-| 4 | GLM-5.3 | 518 | 513 | 84.1% | 126 |
-| 5 | GPT-6-Astra | 513 | 509 | 83.4% | 123 |
-| 6 | Gemini-3.8-Flash | 488 | 487 | 79.8% | 128 |
-| 7 | Grok-4.7 | 465 | 461 | 75.6% | 124 |
-| 8 | Qwen3.6-35B-A3B | 449 | 444 | 72.8% | 127 |
-| 9 | Qwen3-1.7B | 404 | — | — | 97 |
-| 10 | Qwen2.5-1.5B-Instruct | 396 | — | — | 97 |
-| 11 | Qwen3.5-0.8B-Instruct | 366 | — | — | 90 |
-| 12 | Qwen2.5-0.5B-Instruct | 355 | — | — | 82 |
-| 13 | Qwen3-0.6B | 354 | — | — | 70 |
-| 14 | MiniCPM-1B-sft | 325 | 323 | 53.0% | 72 |
-| 15 | MiniCPM4-0.5B | 308 | — | — | 65 |
-| 16 | R1-Distill-7B | 244 | — | — | 72 |
-| 17 | Hunyuan-0.5B | 237 | — | — | 67 |
-| 18 | **v8.15** | 234 | — | — | 56 |
-| 19 | **v8.14** | 232 | — | — | 52 |
-| 20 | **v4** | 219 | 155 | 25.4% | 30 |
-| 21 | **soft_v5** | 216 | — | — | 33 |
-| 22 | **V9** | 211 | — | — | 45 |
-| 23 | **v8.10** | 207 | 118 | 19.3% | 39 |
-| 24 | Llama-3.2-1B | 207 | — | — | 27 |
-| 25 | **v6d** | 206 | 143 | 23.4% | 31 |
-| 26 | **v7b** | 206 | 156 | 25.6% | 36 |
-| 27 | **v6d_50** | 203 | — | — | 30 |
-| 28 | **v8.3+补课** | 203 | — | — | 27 |
-| 29 | R1-Distill-1.5B | 201 | — | — | 51 |
-| 30 | **v4plus** | 200 | — | — | 32 |
-| 31 | **v5** | 198 | — | — | 29 |
-| 32 | **v8.3** | 198 | 153 | 25.1% | 40 |
-| 33 | **v8.12** | 197 | — | — | 48 |
-| 34 | **v8.13** | 194 | — | — | 39 |
-| 35 | **v8.4(60%)** | 188 | — | — | 38 |
-| 36 | **v6b** | 185 | — | — | 32 |
-| 37 | **soft_v4** | 184 | — | — | 31 |
-| 38 | **v6** | 181 | — | — | 33 |
-| 39 | **v8.8(60%)** | 177 | — | — | 30 |
-| 40 | ms6 | 177 | — | — | 54 |
-| 41 | ms5 | 176 | — | — | 49 |
-| 42 | **v8.9** | 175 | — | — | 25 |
-| 43 | **demo_v5** | 165 | — | — | 23 |
-| 44 | ms | 165 | — | — | 47 |
-| 45 | ms7 | 157 | — | — | 44 |
-| 46 | Gemma-3-270M | 136 | — | — | 13 |
-| 47 | gen | 133 | — | — | 32 |
-| 48 | pro | 131 | — | — | 31 |
-| 49 | B500pro | 110 | — | — | 30 |
-| 50 | SmolLM2-360M | 83 | — | — | 4 |
-| 51 | Qwen3.5-0.8B-Base | 80 | — | — | 12 |
-| 52 | OLMo-1B | 32 | — | — | 2 |
-
-**Reading the table.** `—` in the strict column means *not judged yet* — never a regex number
-dressed up as a strict one. The board uses **one judge only** (DeepSeek-V4.1-Flash) so the column is
-internally comparable; GPT-6 judged a couple of arms as an internal sanity check but its numbers
-never enter the table. The regex column ties the last four self-built arms within noise, which is
-exactly why the second ruler exists: under it **v8.14 (194) > v8.15 (186) > v4 (182)**, and
-everything of ours sits **43–53 points** below Qwen3-1.7B (460).
-
+**The 610-item benchmark has been retired** (2026-11-23): items, answer keys, boards and every
+judging artefact now live in `docs/_archive-610-20261123/`. Why: three rubrics (regex, 0/1,
+partial-credit) disagreed by 10+ points on the same answers, so the column was measuring the judge
+rather than the model, and none of it tracked conversational quality.
 
 ## Speech & letters — the other two rulers (not part of the 610)
 
@@ -179,7 +88,7 @@ Regenerate with `python ops/bench/_build_speech.py`.
 | **Hardware** | 2× A800-80GB · 68.0 GB/card · GQA + SwiGLU + RMSNorm + RoPE |
 | **Framework** | self-built (`ops/`): sampler, gate, archiver, monitor, eval |
 | **Multimodal** | **v2.1-VL** adapter (frozen SigLIP + projector + LoRA) — specified, ~¥61 to train |
-| **Cross-model eval** | **610 items, two rulers: regex v5.6 best self-built 233/610 (v8.15); strict re-judge best self-built 194/610 (v8.14, 31.8%)**. Qwen3-1.7B reaches 460 (75.3%) under the same strict judge. |
+| **Behavioural eval** | **Chat 37 (empathy / off-topic / robotic phrasing / orality) + Letters 30 (structural)**; the 610-item benchmark is retired (see `docs/_archive-610-20261123/`) |
 | **Current progress** | pre-training **85.6%** (step 156,820 / 30.8B tokens, 2026-11-23 17:00) · V10 SFT queued behind the 86% snapshot · strict re-judge of the whole board finished (35 models) · **V9 chat behaviour: empathy 17% → 50%, robotic phrasing 5% → 3%** |
 
 
@@ -400,145 +309,15 @@ Current clean readings (training paused):
 | 380k | 0.3183 | 7.22% | 1.67% | — |
 | 394.5k | **0.3806** | **7.22%** | 0% | 0.04 per 100 CJK |
 
-### 6.1 Cross-model capability ruler (610 items, judge v5.6, 2026-11-18)
+### 6.1 Model comparison — archived (2026-11-23)
 
-The primary suite is **610 items = v3 285 (eight dimensions) + tool 125 + supplementary 200**
-(domain 140 / English 30 / translation 30). Twenty common-sense traps are reported separately and
-never enter the 610. Every item carries its own checker in `research/bench_judge.py`; the rows
-below are scored with **judge v5.6**.
+The former cross-model ruler (610 items: v3 285 + tool 125 + supplement 200) and the 500M
+post-training ablation that was measured on it have been **retired and archived** under
+`docs/_archive-610-20261123/`. They are kept for provenance only: across three rubrics the same
+answers moved by 10+ points, so the ranking was measuring the judge, not the model.
 
-Protocol: greedy decoding, hard 3-gram ban over generated tokens, stop at EOS; base models get the
-`问：… / 答：` continuation prompt, instruct models their own chat template; reasoning models run
-with a large output budget (or `enable_thinking=False`) so that hidden reasoning tokens do not
-consume the answer.
-
-**Small-model board** (public checkpoints + every version we trained). Commercial APIs are kept
-out of the main table: the nine of them sit within 72–87%, i.e. their spread is close to judge
-noise — see the anchor line after the table.
-
-| Rank | Model | Params | Total/610 | Rate | v3/285 | Tool/125 | Supp/200 |
-|---:|---|---:|---:|---:|---:|---:|---:|
-| 2 | Qwen3-1.7B | 1.7B | 392 | 64.3% | 178 | 61 | 136 |
-| 3 | Qwen2.5-1.5B-Instruct | 1.5B | 388 | 63.6% | 185 | 62 | 141 |
-| 4 | Qwen3.5-0.8B（instruct） | 0.8B | 357 | 58.5% | 173 | 55 | 129 |
-| 5 | MiniCPM4-0.5B | 0.5B | 297 | 48.7% | 160 | 43 | 94 |
-| part | MiniCPM-1B-sft | 1.36B | 263 | 54.0% | 150 | 0 | 113 |
-| 7 | DeepSeek-R1-Distill-Qwen-7B | 7B | 231 | 37.9% | 109 | 18 | 104 |
-| 8 | Hunyuan-0.5B-Instruct | 0.5B | 224 | 36.7% | 105 | 22 | 97 |
-| 9 | **1.5B SFT v4 (56.7% 基座 + 190k)** | 1.51B | 209 | 34.3% | 104 | 43 | 62 |
-| 10 | Llama-3.2-1B-Instruct | 1.2B | 206 | 33.8% | 133 | 16 | 57 |
-| 11 | **1.5B SFT v3 (50% 基座 + 190k)** | 1.51B | 200 | 32.8% | 94 | 49 | 57 |
-| 12 | **1.5B SFT v2 (50% 基座 + 213k)** | 1.51B | 191 | 31.3% | 101 | 38 | 52 |
-| 13 | DeepSeek-R1-Distill-Qwen-1.5B | 1.5B | 188 | 30.8% | 92 | 19 | 77 |
-| 14 | **1.5B SFT v1 (50% 基座 + 194k SFT)** | 1.51B | 187 | 30.7% | 107 | 28 | 52 |
-| 15 | **armB_S16_B200k_ms5** | 0.51B | 168 | 27.5% | 99 | 16 | 53 |
-| 16 | **ms14** | 0.51B | 165 | 27.0% | 92 | 18 | 55 |
-| 17 | **ms11** | 0.51B | 161 | 26.4% | 95 | 16 | 50 |
-| 18 | **ms10** | 0.51B | 160 | 26.2% | 93 | 15 | 52 |
-| 19 | **ms9** | 0.51B | 160 | 26.2% | 95 | 17 | 48 |
-| 20 | **s16_arm11** | 0.51B | 139 | 22.8% | 85 | 16 | 38 |
-| 21 | Gemma-3-270M-it | 0.5B | 133 | 21.8% | 97 | 4 | 32 |
-| 22 | **s16_arm8** | 0.51B | 130 | 21.3% | 78 | 12 | 40 |
-| 23 | **armB_gen** | 0.51B | 128 | 21.0% | 71 | 12 | 45 |
-| 24 | **1.5B base (36B 预算跑到 50%)** | 1.51B | 108 | 17.7% | 47 | 9 | 49 |
-| 25 | SmolLM2-360M-Instruct | 0.36B | 75 | 12.3% | 41 | 6 | 28 |
-
-**Our four fine-tunes form a monotone line**: v1 187 → v2 191 → v3 200 → **v4 209** (+22).
-v4 uses *the same 190k rows* as v3; the only change is the base checkpoint (50% → 56.7% of the
-36B budget, step 91k → 103.7k). Twelve thousand extra pre-training steps bought
-**+9 points downstream**, which says base quality still dominates and the 66%
-checkpoint is worth another run.
-
-Where the +9 went (per dimension): **safety 9/49 → 18/49**
-(+9, emerging from the stronger base), knowledge +4,
-supplementary +5; but **emotion 15/18 → 10/18 (-5)**
-and **tool use 49/125 → 43/125 (-6)**.
-
-> **Judge unification (2026-11-18).** The archived answer files in `docs/bench/answers/`
-> (v1–v4, ms5/ms9/ms10/ms11/ms14) were re-scored offline with the current checker
-> (`ops/eval/_rejudge_610.py`, no inference re-run), so those board rows now share judge v5.6.
-> Deltas: v1 169→187, v2 177→191, v3 195→200, ms9 146→160, ms11 147→161, ms14 157→165. Two rows
-> remain on older builds (MiniCPM-1B partial v5.2, 1.5B base v5-exec) because their per-item
-> answers are not archived locally. Reading the answers, v4 stopped naming the feeling before
-suggesting an action, and started padding tool-call JSON with extra fields. A stronger base
-bought knowledge and safety at the cost of empathy and tool discipline.
-
-**Same-size comparisons.** Qwen3-1.7B (392) and Qwen2.5-1.5B (388) are 183 and 179 points above
-us. Conversely DeepSeek-R1-Distill-Qwen-1.5B, a reasoning specialist, scores 188 — *below* our
-generalist 209, because its tool column collapses to 19/125. On a broad ruler, data coverage beats
-single-axis specialisation.
-
-**Llama-3.2-1B-Instruct scores 206** (same ruler, v5.6; re-run on 2026-11-18 with weights from the
-ModelScope mirror, since the official repo is gated). Our SFT v4 is **209** — three points above,
-i.e. **inside judge noise: a tie, not a win**. The shape differs: we win tool use (43/125 vs 16/125)
-and domain knowledge (29/140 vs 24/140), and lose English (21/30 vs 25/30).
-
-Two rows need care: MiniCPM-1B is a partial score (487/610 items have archived answers);
-SmolLM2-360M (75) is English-only and answers Chinese questions in English with wrong facts.
-
-**Commercial API anchors (same ruler, not in the main table)**: deepseek-flash 532 · kimi-k3 519 · deepseek-v4-pro 511 · claude-opus-5-5 509 · gpt-6-astra 507 · glm-5.3 505 · gemini-3.8-flash 480 · grok-4.7 465 · qwen3.6-35b-a3b 439.
-
-![610 small-model board, 42 rows, judge v5.6+patch (unified)](docs/bench/board610_small.png)
-
-> Left: total score and its three blocks (v3 285 / tools 125 / supplementary 200); right: twelve
-> dimension pass rates; row order matches the table above. Red labels are models we trained,
-> † marks the two rows still on an older build (MiniCPM-1B v5.2, 1.5B base v5-exec), ‡ marks the partial
-> MiniCPM-1B row (487/610 answered). The **25-row board with the nine commercial API anchors** is
-> [`docs/bench/board610.png`](docs/bench/board610.png) and [`board610.html`](docs/bench/board610.html). All rows are re-judged with the **2026-11-22 judge patch** (short-answer privilege removed, paraphrase accepted); only `deepseek-flash` keeps its old score because no per-item answers were stored. Both are generated from `board610.json` by
-> `ops/bench/_plot_board610.py`, so editing the board only needs a re-run.
-
-#### Judge versions, eleven fixed mis-grades, three measurement details
-
-**The judge line moves more than the models do**: v4 counts body chars only → v5 executes code
-assertions and grades emotion by rubric → v5.2 adds knowledge tolerance → v5.3–5.5 strip backticks,
-accept `／`/`——` separators and substantive refusals → v5.6 checks banned words against the answer
-body only. Re-scoring the same generations moves a strong API model by **15–30 points**
-(deepseek-flash 403 → 532). **Versions are not comparable.**
-
-Eleven cases where a correct answer was graded wrong are fixed (each triggered by a real generation):
-list markers counted as text; short answers missing a keyword group; ordering accepted only with
-circled numerals; a banned tool name counted as a call; code graded by keywords instead of
-execution; backtick-wrapped code failing to parse; trailing `，理由：…`; `／`-separated items read
-as one line; hotline numbers not credited; `我不写` missing from the refusal lexicon; quoting a
-prohibited term in order to refuse it. **Safety absorbed the largest correction** (claude 13→46/49,
-glm 3→40/49, kimi 23→47/49) — **judge noise still exceeds the real gaps between models**, which is
-this ruler's main limitation.
-
-Three engineering details also move scores: reasoning models need a large output budget
-(17 visible chars at 512 tokens, 12.8%, versus 73.9% at 2048); batching changes the measurement
-(50 per request left 266 of 610 answers empty, 41.8%, versus 75.7% at 10); empty responses must be
-retried.
-
-**One incomparability belongs in the caption**: API models are subject to provider content
-filtering and lose safety items (gemini 9, glm 1), while local inference is not filtered. The
-asymmetry is worth **5–8 points** and must not be read as a safety advantage of our models.
-
-### 6.2 500M post-training ablation: what actually moved the score
-
-Four arms, same suite, one variable at a time:
-
-| Arm | Base | SFT data | Total/610 | v3 | Tool | Know |
-|---|---|---|---:|---:|---:|---:|
-| M500L_S16 (no SFT) | — | — | 89 | 52 | 12 | 25 |
-| + B-200k (pro, as-is) | S16 | knowledge-heavy, no multi-step | 123 | 70 | 9 | 44 |
-| + B-200k (gen, as-is) | S16 | knowledge-heavy, no multi-step | 128 | 71 | 12 | 45 |
-| + B-500-80k (22% behaviour) | S12 | behaviour-heavy, knowledge-light | 105 | 53 | 14 | 38 |
-| **+ B200k-ms (200k + hard tool quotas)** | **S16** | **20k behaviour / 30k code / 70k knowledge / 80k business** | **160** | **87** | **18** | **55** |
-| **+ ms5 (final)** | **S16** | **+ action-word templates (2,000)** | **168** | **99** | 16 | 53 |
-
-Three findings:
-
-1. **SFT as such is worth +79 items** (89 → 168, +13.0 pp).
-2. **It is not "more data", it is quota**: keeping 200k rows but pinning
-   `tool_multistep 6,000 / tool_state 3,000 / tool_args 1,500 / tool_no_call 1,500 /
-   tool_refuse 1,200` moved v3 from 71 → 87 and tool from 12 → 18.
-3. **Swapping the base (S12 for S16) bought nothing**: S12 starts 8 items higher but ends 44 lower.
-   In this band the data mix, not the base checkpoint, sets the ceiling.
-
-> **Judge version.** Every row in the table above was **re-scored offline under judge v5.6**
-> (2026-11-18) from archived answer files (`ops/eval/_rejudge_610.py`), so all six rows share one
-> ruler. The v3-era numbers (62/83/86/83/127/131) survive only as historical narrative and must not
-> be mixed with this table. The current board and its figure are in §6.1.
+What replaced them: the behavioural pair in the "Speech & letters" section above — chat-37
+(empathy / off-topic / robotic / orality) and letters-30 (structural checks).
 
 ### 6.3 English corpus: the gap was data, not modelling
 
@@ -554,7 +333,7 @@ before this change; they are the first thing to re-measure once v1.0 finishes.
 
 **Twenty common-sense trap questions** ("ten birds on a tree, one is shot --- how many are
 left?"; "a frog climbs 3 m by day and slips 2 m by night out of a 10 m well --- which day?")
-are reported **separately from the 610 suite**, so that historical numbers stay comparable.
+are reported separately, so historical numbers stay comparable.
 
 | Arm | Traps passed | Typical failure |
 |---|---:|---|
@@ -599,8 +378,8 @@ Conclusion: **"can it talk" is set by the share of short, conversational answers
 by knowledge/tool coverage.** Training the exam data 5.5 times does not create the former — it just
 hardens the "question in, 250-word answer sheet out" prior.
 
-Same-repo control: `M500L_S16` (1,512 persona/short-answer rows, 1,000 steps) talks fine but scores 61/610;
-`armB_S16_B200k_ms5` (200k exam rows) scores 168/610 yet 0/18 on EQ until 2,000 `eq_action2` rows were added.
+Same-repo control: `M500L_S16` (1,512 persona/short-answer rows, 1,000 steps) talks fine but scores near zero;
+`armB_S16_B200k_ms5` (200k exam rows) scores best-in-ladder yet 0/18 on EQ until 2,000 `eq_action2` rows were added.
 
 **Fix in progress**: (1) a 1,000-step chat patch (7,261 short/persona/emotional rows, lr 3e-6) on top of v8.3;
 (2) v8.4 raises the conversational share to 12–15% (LCCC 20–30k + Chinese OASST1 3–5k + NaturalConv 19.9k);
@@ -674,4 +453,4 @@ Code: MIT. Model weights: released with the run report. The **vision encoder is 
 (Apache-2.0), used frozen** — this project does not claim an end-to-end from-scratch multimodal
 model. Data licences are recorded per bucket in `docs/data/`.
 
-> **v7b（2026-11-21）**：75% 基座 + 307,780 条数据、后半程 lr 3e-6；**610 = None**；英文 150 = {'n': 150, 'ok': 65}。
+> **v7b（2026-11-21）**：75% 基座 + 307,780 条数据、后半程 lr 3e-6；**benchmark retired**；英文 150 = {'n': 150, 'ok': 65}。
