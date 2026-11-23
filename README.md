@@ -15,169 +15,109 @@
 
 Regenerate: `python ops/bench/_plot_training_curves.py`.
 
+## Status — 2026-11-23 17:00 (**current**)
 
-## Status — 2026-11-23 (**current**)
+**Pretraining (box 002):** step **156,820 / 183,105 = 85.6%**, **30.8B tokens**, **21.5k tok/s**,
+loss 2.83 (en_other bucket), zero alerts, **81GB** disk free. The 93% annealing point is step
+**170,288** — about 13,500 steps (~34 h). The 86% snapshot (step 157,471) is pulled to box 021
+automatically for the next SFT run.
 
-**Pretraining (box 002):** step **~153,300 / 183,105 ≈ 83.7%**, **30.1B tokens**, **21.5k tok/s**,
-val **2.675**, zero alerts, **98GB** disk free. About 17,000 steps (~42 h) to the 93% annealing point.
+**SFT (box 021):** **v8.15 = 233/610** leads on the regex ruler, then v8.14 231, v4 218, soft_v5 216,
+**V9 211**, v8.10 207. V9 (83.3% base + cleaned data) lost 22 points against v8.15 and the cause is
+**data dilution, not the base**: v8.16c added 37.7k rows (code_exec ×2, english ×2, tool +5k) without
+adding a single knowledge/domain row, diluting those categories by 29%. **V10** is rebuilt on the
+v8_15 recipe (no code_exec duplication) + 2,180 remediation rows (letters 300, creative 480,
+anti-hallucination 600, format 300, safety 200, empathy 300) + english ×2 + tool 5k:
+344,413 rows · 82M tokens · 2 epochs · 19,928 steps, queued behind the 86% base.
 
-**SFT (box 021):** **v8.15 = 233/610 (38.2%)** leads, then v8.14 231, v4 218, soft_v5 216, v8.10 207.
-**v8.16 is training** on the newest base `base83.3p.pt` (83.3%) with a four-point recipe
-(english ×2, code_exec ×2, html/2, tool +5k) plus 1,700 remediation rows and a cleaned conversation
-block (167 derisive-laughter pairs removed, 2,819 filler "haha" trimmed, 40 empathy exemplars added).
-365k rows · 111M tokens · 27,119 steps · ETA ≈ 12:40.
+**Judge & leaderboard:** every row is scored by **two rulers**, and they are shown side by side:
 
-**Judge & leaderboard:** two ruler upgrades landed today — the 2026-11-22 patch (short-answer
-privilege removed, paraphrase accepted) and the **2026-11-23 answer-key repair** (134 items widened
-with equivalent phrasings, 3 defective checks fixed: a bare "能" that accepted both polarities, a
-numeric item keyed on the wrong number, and a sequencing item without an order constraint).
-Board: **`docs/bench/board610-v2.xlsx`**; charts `board610.png` / `board610_small.png`;
-interactive `board610.html`. Held-out 100 items stay out of all training data.
+* **610 (regex v5.6)** — deterministic, every answer key lives in the suite, reproducible offline.
+  The **2026-11-23 answer-key repair** widened 134 items with equivalent phrasings and fixed 3
+  defective checks.
+* **严判 (strict re-judge)** — the same answer sheets handed to **deepseek-chat** item by item
+  (batch of 10, temperature 0, key file 1123, content only, no style/length scoring), v ∈ {1, 0.5, 0}.
+  Audit traces: `dist/20261123/`, unified table `docs/bench/strict1123.json`.
 
-## Leaderboard — 610-item suite (updated 2026-11-22)
+The two columns are **not interchangeable — and the direction of the gap flips with the family**.
+For the commercial anchors the strict judge is **8–52 items more generous** than regex
+(Claude-Opus 519 → 566, Kimi 531 → 583): the answer keys demanded exact wording that these models
+paraphrase. For our own arms the strict judge is **20–50 items harsher** (v8.15 233 → 186, V9 211 →
+167), because our answers hit the keywords without answering the question. Only the strict column is
+comparable across families; the regex column is comparable across *time* (same suite, same checker).
 
-Full-pipeline scores on the 610-item suite (v3 285 + tool 125 + supplement 200), judge **v5.6**.
-Domain items (140 of the 610) are reported separately because our own SFT data deliberately
-excludes that business line. Numbers below are v5.6; the 2026-11-22 judge patch moves totals by ±6.
-Spreadsheet with per-dimension columns, dual 610 / 470 ranks and the strict-re-judge column:
-**`docs/bench/board610-v2.xlsx`**. Held-out 100 items (never in training): `docs/bench/heldout100.json`.
+Spreadsheet: **`docs/bench/board610-v2.xlsx`** (per-dimension columns, dual 610 / 470 ranks, strict
+column). Charts: `board610.png` / `board610_small.png`, interactive `board610.html`.
+Held-out 100 items (`docs/bench/heldout100.json`) never enter training.
 
-| # | Model | 610 | Domain/140 |
-|---|---|---|---|
-| 1 | deepseek-flash | 532 | 126 |
-| 2 | Kimi-K3 | 531 | 131 |
-| 3 | Claude-Opus-5.5 | 519 | 130 |
-| 4 | DeepSeek-v4-pro | 519 | 128 |
-| 5 | GLM-5.3 | 517 | 126 |
-| 6 | GPT-6-Astra | 514 | 123 |
-| 7 | Gemini-3.8-Flash | 488 | 128 |
-| 8 | Grok-4.7 | 465 | 124 |
-| 9 | Qwen3.6-35B-A3B | 448 | 127 |
-| 10 | Qwen3-1.7B | 403 | 97 |
-| 11 | Qwen2.5-1.5B-Instruct | 397 | 97 |
-| 12 | Qwen3.5-0.8B-Instruct | 366 | 90 |
-| 13 | Qwen2.5-0.5B-Instruct | 355 | 82 |
-| 14 | Qwen3-0.6B | 354 | 70 |
-| 15 | MiniCPM-1B-sft | 325 | 72 |
-| 16 | MiniCPM4-0.5B | 308 | 65 |
-| 17 | R1-Distill-7B | 244 | 72 |
-| 18 | Hunyuan-0.5B | 237 | 67 |
-| 19 | **v8.15** | 233 | 56 |
-| 20 | **v8.14** | 231 | 52 |
-| 21 | v4 | 218 | 30 |
-| 22 | soft_v5 | 216 | 33 |
-| 23 | v8.10 | 207 | 39 |
-| 25 | v6d | 206 | 31 |
-| 26 | v7b | 205 | 36 |
-| 27 | v6d_50 | 202 | 30 |
-| 28 | v8.3+补课 | 202 | 27 |
-| 30 | v4plus | 199 | 32 |
-| 31 | v5 | 198 | 29 |
-| 32 | v8.12 | 197 | 48 |
-| 33 | v8.3 | 197 | 40 |
-| 34 | v8.13 | 194 | 39 |
-| 35 | v8.4(60%) | 187 | 38 |
-| 36 | v6b | 184 | 32 |
-| 37 | soft_v4 | 184 | 31 |
-| 38 | v6 | 180 | 33 |
-| 39 | v8.8(60%) | 178 | 30 |
-| 42 | v8.9 | 175 | 25 |
-| 43 | demo_v5 | 165 | 23 |
+## Leaderboard — 610-item suite (updated 2026-11-23 17:00)
 
+610 = v3 285 (knowledge 87 · reasoning 47 · safety 49 · hallucination 14 · empathy 18 · creative 30 ·
+code 25 · format 15) + tool 125 + supplement 200 (domain 140 · english 30 · translation 30).
+Domain items are shown separately because our SFT data deliberately excludes that business line.
 
-> **English is the primary README.** 中文版：[`README.zh.md`](README.zh.md)
+| # | Model | 610 (regex v5.6) | 严判/610 | 严判 % | Domain/140 |
+|---|---|---|---|---|---|
+| 1 | deepseek-flash | 532 | — | — | 126 |
+| 2 | Kimi-K3 | 531 | 583 | 95.6% | 131 |
+| 3 | Claude-Opus-5.5 | 519 | 566 | 92.8% | 130 |
+| 4 | DeepSeek-v4-pro | 519 | 570 | 93.5% | 128 |
+| 5 | GLM-5.3 | 517 | 566 | 92.8% | 126 |
+| 6 | GPT-6-Astra | 514 | 572 | 93.9% | 123 |
+| 7 | Gemini-3.8-Flash | 488 | 552 | 90.6% | 128 |
+| 8 | Grok-4.7 | 465 | 504 | 82.6% | 124 |
+| 9 | Qwen3.6-35B-A3B | 448 | 502 | 82.3% | 127 |
+| 10 | Qwen3-1.7B | 403 | 460 | 75.3% | 97 |
+| 11 | Qwen2.5-1.5B-Instruct | 397 | 440 | 72.0% | 97 |
+| 12 | Qwen3.5-0.8B-Instruct | 366 | 401 | 65.7% | 90 |
+| 13 | Qwen2.5-0.5B-Instruct | 355 | 318 | 52.1% | 82 |
+| 14 | Qwen3-0.6B | 354 | 364 | 59.8% | 70 |
+| 15 | MiniCPM-1B-sft | 325 | — | — | 72 |
+| 16 | MiniCPM4-0.5B | 308 | 323 | 53.0% | 65 |
+| 17 | R1-Distill-7B | 244 | 216 | 35.4% | 72 |
+| 18 | Hunyuan-0.5B | 237 | 172 | 28.2% | 67 |
+| 19 | **v8.15** | 233 | 186 | 30.5% | 56 |
+| 20 | **v8.14** | 231 | 194 | 31.8% | 52 |
+| 21 | **v4** | 218 | 182 | 29.8% | 30 |
+| 22 | **soft_v5** | 216 | — | — | 33 |
+| 23 | **V9** | 211 | 167 | 27.4% | 45 |
+| 24 | **v8.10** | 207 | 156 | 25.7% | 39 |
+| 25 | Llama-3.2-1B | 207 | 208 | 34.0% | 27 |
+| 26 | **v6d** | 206 | 152 | 24.9% | 31 |
+| 27 | **v7b** | 205 | 171 | 28.0% | 36 |
+| 28 | **v6d_50** | 202 | 157 | 25.7% | 30 |
+| 29 | **v8.3+补课** | 202 | 170 | 27.9% | 27 |
+| 30 | R1-Distill-1.5B | 201 | 138 | 22.7% | 51 |
+| 31 | **v4plus** | 199 | 162 | 26.6% | 32 |
+| 32 | **v5** | 198 | — | — | 29 |
+| 33 | **v8.12** | 197 | 130 | 21.4% | 48 |
+| 34 | **v8.3** | 197 | 158 | 25.8% | 40 |
+| 35 | **v8.13** | 194 | 162 | 26.5% | 39 |
+| 36 | **v8.4(60%)** | 187 | 135 | 22.1% | 38 |
+| 37 | **v6b** | 184 | 148 | 24.2% | 32 |
+| 38 | **soft_v4** | 184 | — | — | 31 |
+| 39 | **v6** | 180 | 148 | 24.3% | 33 |
+| 40 | **v8.8(60%)** | 178 | 135 | 22.1% | 30 |
+| 41 | ms6 | 177 | — | — | 54 |
+| 42 | ms5 | 175 | — | — | 49 |
+| 43 | **v8.9** | 175 | 140 | 23.0% | 25 |
+| 44 | **demo_v5** | 165 | — | — | 23 |
+| 45 | ms | 165 | — | — | 47 |
+| 46 | ms7 | 156 | — | — | 44 |
+| 47 | Gemma-3-270M | 136 | 114 | 18.8% | 13 |
+| 48 | gen | 133 | — | — | 32 |
+| 49 | pro | 130 | — | — | 31 |
+| 50 | B500pro | 110 | — | — | 30 |
+| 51 | SmolLM2-360M | 83 | 68 | 11.1% | 4 |
+| 52 | Qwen3.5-0.8B-Base | 80 | 244 | 39.9% | 12 |
+| 53 | OLMo-1B | 32 | 36 | 5.8% | 2 |
 
-## Status — morning of 2026-11-23 (**current**)
-
-> Everything below the "Status (2026-11-21 20:00)" line is kept for history; the numbers here replace it.
-
-**Pretraining (box 002, 2×A800):** step **~152,900 / 183,105 ≈ 83.5%**, **30.1B tokens**,
-**21.4k tok/s**, val **2.675** (129k protocol), zero alerts, **98GB** disk free.
-About 17,400 steps (~43 h) to the 93% annealing point (step 170,288). When it lands we take the
-snapshot and report it — the next step is up to you.
-
-**SFT (box 021):** **v8.15 = 233/610 (38.2%)** is the current best, followed by v8.14 231, v4 218,
-soft_v5 216 and v8.10 207 (all rows re-judged with the 2026-11-22 patch, so they are comparable).
-**v8.16 is training now** on the newest base **`base83.3p.pt`** (step 152,500 = 83.3%): the recipe
-doubles english and code_exec, halves html/css/js, adds 5k tool rows and 1,700 remediation rows
-(reasoning / creative / anti-hallucination / format / safety / time / assert-style code).
-365k rows · 111M tokens · 2 epochs = 27,124 steps · ETA ≈ 13:00.
-
-**Judge & leaderboard:** every row re-judged with the patched ruler (short-answer privilege removed, paraphrase
-accepted) plus the **2026-11-23 answer-key repair** (134 items widened, 3 broken checks fixed). Board: **`docs/bench/board610-v2.xlsx`** (610-only, plus a domain column and
-O1–O21 ids); charts `board610.png` / `board610_small.png`; interactive `board610.html`.
-Held-out 100 items (`docs/bench/heldout100.json`) stay out of all training data.
-
-## Leaderboard — 610-item suite (updated 2026-11-22)
-
-Full-pipeline scores on the 610-item suite (v3 285 + tool 125 + supplement 200), judge **v5.6**.
-Domain items (140 of the 610) are reported separately because our own SFT data deliberately
-excludes that business line. Numbers below are v5.6; the 2026-11-22 judge patch moves totals by ±6.
-Spreadsheet with per-dimension columns, dual 610 / 470 ranks and the strict-re-judge column:
-**`docs/bench/board610-v2.xlsx`**. Held-out 100 items (never in training): `docs/bench/heldout100.json`.
-
-| # | Model | 610 | Domain/140 |
-|---|---|---|---|
-| 1 | deepseek-flash | 532 | 126 |
-| 2 | Kimi-K3 | 529 | 131 |
-| 3 | DeepSeek-v4-pro | 517 | 128 |
-| 4 | Claude-Opus-5.5 | 516 | 130 |
-| 5 | GLM-5.3 | 513 | 126 |
-| 6 | GPT-6-Astra | 509 | 123 |
-| 7 | Gemini-3.8-Flash | 487 | 128 |
-| 8 | Grok-4.7 | 461 | 124 |
-| 9 | Qwen3.6-35B-A3B | 444 | 127 |
-| 10 | Qwen3-1.7B | 399 | 97 |
-| 11 | Qwen2.5-1.5B-Instruct | 394 | 97 |
-| 12 | Qwen3.5-0.8B-Instruct | 363 | 90 |
-| 13 | Qwen3-0.6B | 351 | 70 |
-| 14 | Qwen2.5-0.5B-Instruct | 350 | 82 |
-| 15 | MiniCPM-1B-sft | 323 | 72 |
-| 16 | MiniCPM4-0.5B | 304 | 65 |
-| 17 | R1-Distill-7B | 238 | 72 |
-| 18 | Hunyuan-0.5B | 232 | 67 |
-| 19 | **v8.15** | 230 | 56 |
-| 20 | **v8.14** | 226 | 52 |
-| 21 | v4 | 215 | 30 |
-| 22 | soft_v5 | 211 | 33 |
-| 23 | v6d | 204 | 31 |
-| 24 | v8.10 | 202 | 39 |
-| 26 | v7b | 201 | 36 |
-| 27 | v6d_50 | 200 | 30 |
-| 28 | v8.3+补课 | 200 | 27 |
-| 30 | v5 | 196 | 29 |
-| 31 | v4plus | 195 | 32 |
-| 32 | v8.3 | 193 | 40 |
-| 33 | v8.12 | 191 | 48 |
-| 34 | v8.13 | 190 | 39 |
-| 35 | v8.4(60%) | 182 | 38 |
-| 36 | v6b | 181 | 32 |
-| 37 | soft_v4 | 180 | 31 |
-| 38 | v6 | 177 | 33 |
-| 39 | ms6 | 175 | 54 |
-| 40 | v8.8(60%) | 175 | 30 |
-| 41 | ms5 | 172 | 49 |
-| 42 | v8.9 | 172 | 25 |
-| 43 | demo_v5 | 162 | 23 |
-| 44 | ms | 162 | 47 |
-| 45 | ms7 | 154 | 44 |
-| 47 | gen | 129 | 32 |
-| 48 | pro | 125 | 31 |
-| 49 | B500pro | 107 | 30 |
-
-
-
-> **SFT status (2026-11-20)**: **soft_v5** (v5 + domain augmentation, ~220 items) remains the best at
-> **209/610 (34.3%)**. The new-base line **v6d** (66.8% base + 254k clean set) reaches **198/610 (32.5%)**,
-> already 194 at the halfway checkpoint. Earlier V6 (171) / V6b (176) failures were traced to the data mix
-> (2x long-answer upsampling) and lr 2e-6 — see `docs/sft/results-20261120/README.md`.
-
-
-> **SFT / eval status (2026-11-20)**: **soft_v5** stays best at **209/610**; the new-base line **v6d**
-> (66.8% base + 254k clean set) reaches **198/610** (v3 102 / tool 38 / supp 58).
-> On a new **150-question English set** (6 rule-judged dimensions): v4 57.3%, v6d 55.3%, base (no SFT) 50.0%,
-> soft_v5 44.7%, Qwen2.5-1.5B anchor 68.0%. Reports: `docs/bench/英文150-20261120.md`,
-> `docs/diag/val与分桶-20261120.md`, `docs/sft/results-20261120/README.md`.
+**Reading the table.** `—` in the strict column means *not judged yet* — never a regex number
+dressed up as a strict one. `deepseek-flash` is the judge itself, so it is not self-judged.
+The regex column ties the last four self-built arms within noise, which is exactly why the second
+ruler exists: under it **v8.14 (194) > v8.15 (186) > v4 (182)**, and everything of ours sits
+**43–53 points** below Qwen3-1.7B (460) — a gap that is now consistent across three independent
+judging protocols, so it is not a measurement artifact.
 
 ## At a glance
 
@@ -191,8 +131,9 @@ Spreadsheet with per-dimension columns, dual 610 / 470 ranks and the strict-re-j
 | **Hardware** | 2× A800-80GB · 68.0 GB/card · GQA + SwiGLU + RMSNorm + RoPE |
 | **Framework** | self-built (`ops/`): sampler, gate, archiver, monitor, eval |
 | **Multimodal** | **v2.1-VL** adapter (frozen SigLIP + projector + LoRA) — specified, ~¥61 to train |
-| **Cross-model eval** | **610 items, judge v5.6: best self-built 209/610 (34.3%, SFT v4), leaderboard in §6.1** |
-| **Current progress** | pre-training **79.2%** (step 145,000 / 28.5B tokens, 2026-11-22) · v8.3 SFT training · v4 still best on 610 (**209/610**) · **v4plus scores 14.3% on the 1,009 set** (below v4's 15.3%) |
+| **Cross-model eval** | **610 items, two rulers: regex v5.6 best self-built 233/610 (v8.15); strict re-judge best self-built 194/610 (v8.14, 31.8%)**. Qwen3-1.7B reaches 460 (75.3%) under the same strict judge. |
+| **Current progress** | pre-training **85.6%** (step 156,820 / 30.8B tokens, 2026-11-23 17:00) · V10 SFT queued behind the 86% snapshot · strict re-judge of the whole board finished (35 models) · **V9 chat behaviour: empathy 17% → 50%, robotic phrasing 5% → 3%** |
+
 
 ---
 

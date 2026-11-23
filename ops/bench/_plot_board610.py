@@ -153,11 +153,14 @@ def main() -> None:
     ax1.barh(y, kn, left=v3 + tool, color=C_KN, label="知识/英文/翻译/200")
     for yy, r in zip(y, rows):
         t = r.get("total") or 0
+        #: 2026-11-23：条形右侧同时列 regex 分与**严判分**（没判过的不写，别用 regex 顶替）
+        st = r.get("strict")
+        tail = (f" · 严判 {st:.0f}（{st / 610:.0%}）" if st is not None else "")
         if r.get("partial"):
-            ax1.text(t + 6, yy, f"{t}（{r['rate']:.1f}% · {r['n']} 题）",
+            ax1.text(t + 6, yy, f"{t}（{r['rate']:.1f}% · {r['n']} 题）{tail}",
                      va="center", fontsize=8.2, color=C_OURS if r.get("ours") else "#333")
         else:
-            ax1.text(t + 6, yy, f"{t}（{t / 610:.0%}）", va="center", fontsize=9)
+            ax1.text(t + 6, yy, f"{t}（{t / 610:.0%}）{tail}", va="center", fontsize=9)
     ax1.set_yticks(y)
     ax1.set_yticklabels([label(r, i + 1) for i, r in enumerate(rows)], fontsize=9)
     for tick, r in zip(ax1.get_yticklabels(), rows):
@@ -169,7 +172,7 @@ def main() -> None:
     #: 两图共用同一 y 范围并夹死在 ±0.5，行才能**逐行左右对齐**
     #: （此前 barh 自动留 5% 边距，左边行距比右边的热力图略疏，看着错位）
     ax1.set_ylim(n_rows - 0.5, -0.5)
-    ax1.set_xlim(0, 600)
+    ax1.set_xlim(0, 760)
     ax1.set_xlabel("通过题数", fontsize=10)
     ax1.set_title("总排名（610 题）与构成", fontsize=14, pad=10)
     ax1.grid(axis="x", alpha=0.25)
@@ -229,11 +232,13 @@ def main() -> None:
     fig.suptitle(title, fontsize=15, y=0.985)
     if args.view == "small":
         note = ("† 该行判据不同（v5.6 旧版或未重判），与其它行不可直接比；"
-                "‡ MiniCPM-1B 已跑满 610（旧版 transformers 环境）。红字 = 我们训的模型（O 编号见 xlsx）。")
+                "‡ MiniCPM-1B 已跑满 610（旧版 transformers 环境）。红字 = 我们训的模型（O 编号见 xlsx）；"
+                "条形右侧「严判」= deepseek-chat 逐题复判（只判内容，未判的留空）。")
     else:
         note = ("† 该行判据不同（v5.6 旧版或未重判），与其它行不可直接比；"
                 "‡ MiniCPM-1B 已跑满 610（旧版 transformers 环境）。"
-                "红字 = 我们训的模型，灰字 = 商业 API 锚点。")
+                "红字 = 我们训的模型，灰字 = 商业 API 锚点；"
+                "条形右侧「严判」= deepseek-chat 逐题复判（只判内容不判格式，未判的留空）。")
     fig.text(0.5, 0.028, note, ha="center", fontsize=8.6, color="#444")
 
     if args.out:
