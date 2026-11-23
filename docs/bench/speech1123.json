@@ -1,0 +1,212 @@
+{
+ "meta": {
+  "title": "说话 37 + 书信 30（与我们 610 主榜分开的两把尺子）",
+  "why_separate": "610 考知识/工具/代码；这两把考「像不像人、会不会写信」，口径完全不同，不入主榜、不折算。",
+  "chat37": "启发式：答非所问（越低越好）· 共情命中率（越高越好）· 机器人腔（越低越好）· 口语度 0-1（越高越好）",
+  "letter30": "结构检查：称谓 · 落款 · 要素齐全 · 字数 · 无隐私；只统计 ok 数",
+  "caveat": "启发式不是 LLM 判卷，会把「用词像人话」当优点；书信那条是硬结构，可信度更高。",
+  "arms": 16
+ },
+ "rows": {
+  "soft_v5_cpu": {
+   "chat37": {
+    "n": 37,
+    "off_topic": 24.3,
+    "empathy": 50.0,
+    "bot": 2.7,
+    "oral": 0.14,
+    "avg_len": 30.6
+   }
+  },
+  "soft_v5_patch_cpu": {
+   "chat37": {
+    "n": 37,
+    "off_topic": 27.0,
+    "empathy": 50.0,
+    "bot": 0.0,
+    "oral": 0.33,
+    "avg_len": 31.2
+   }
+  },
+  "v4_chatpatch_cpu": {
+   "chat37": {
+    "n": 37,
+    "off_topic": 18.9,
+    "empathy": 66.7,
+    "bot": 2.7,
+    "oral": 0.32,
+    "avg_len": 28.0
+   }
+  },
+  "v4_cpu": {
+   "chat37": {
+    "n": 37,
+    "off_topic": 10.8,
+    "empathy": 50.0,
+    "bot": 8.1,
+    "oral": 0.14,
+    "avg_len": 54.5
+   }
+  },
+  "v4plus_cpu": {
+   "chat37": {
+    "n": 37,
+    "off_topic": 5.4,
+    "empathy": 50.0,
+    "bot": 2.7,
+    "oral": 0.16,
+    "avg_len": 69.5
+   }
+  },
+  "v6d_cpu": {
+   "chat37": {
+    "n": 37,
+    "off_topic": 10.8,
+    "empathy": 33.3,
+    "bot": 2.7,
+    "oral": 0.18,
+    "avg_len": 67.7
+   }
+  },
+  "v6d_s16recipe_cpu": {
+   "chat37": {
+    "n": 37,
+    "off_topic": 13.5,
+    "empathy": 66.7,
+    "bot": 2.7,
+    "oral": 0.41,
+    "avg_len": 40.0
+   }
+  },
+  "v7b_cpu": {
+   "chat37": {
+    "n": 37,
+    "off_topic": 5.4,
+    "empathy": 66.7,
+    "bot": 8.1,
+    "oral": 0.21,
+    "avg_len": 55.6
+   }
+  },
+  "v810": {
+   "chat37": {
+    "n": 37,
+    "off_topic": 24.3,
+    "empathy": 33.3,
+    "bot": 10.8,
+    "oral": 0.3,
+    "avg_len": 72.7
+   },
+   "letter30": {
+    "ok": 1,
+    "n": 30,
+    "rate": 3.3
+   }
+  },
+  "v812": {
+   "chat37": {
+    "n": 37,
+    "off_topic": 16.2,
+    "empathy": 50.0,
+    "bot": 13.5,
+    "oral": 0.32,
+    "avg_len": 100.5
+   },
+   "letter30": {
+    "ok": 0,
+    "n": 30,
+    "rate": 0.0
+   }
+  },
+  "v813": {
+   "chat37": {
+    "n": 37,
+    "off_topic": 21.6,
+    "empathy": 33.3,
+    "bot": 8.1,
+    "oral": 0.45,
+    "avg_len": 69.8
+   },
+   "letter30": {
+    "ok": 0,
+    "n": 30,
+    "rate": 0.0
+   }
+  },
+  "v814": {
+   "chat37": {
+    "n": 37,
+    "off_topic": 16.2,
+    "empathy": 50.0,
+    "bot": 8.1,
+    "oral": 0.44,
+    "avg_len": 70.6
+   },
+   "letter30": {
+    "ok": 1,
+    "n": 30,
+    "rate": 3.3
+   }
+  },
+  "v815": {
+   "chat37": {
+    "n": 37,
+    "off_topic": 27.0,
+    "empathy": 16.7,
+    "bot": 5.4,
+    "oral": 0.43,
+    "avg_len": 73.4
+   },
+   "letter30": {
+    "ok": 0,
+    "n": 30,
+    "rate": 0.0
+   }
+  },
+  "v88": {
+   "chat37": {
+    "n": 37,
+    "off_topic": 21.6,
+    "empathy": 33.3,
+    "bot": 0.0,
+    "oral": 0.37,
+    "avg_len": 40.9
+   },
+   "letter30": {
+    "ok": 0,
+    "n": 30,
+    "rate": 0.0
+   }
+  },
+  "v89": {
+   "chat37": {
+    "n": 37,
+    "off_topic": 35.1,
+    "empathy": 0.0,
+    "bot": 5.4,
+    "oral": 0.26,
+    "avg_len": 58.2
+   },
+   "letter30": {
+    "ok": 2,
+    "n": 30,
+    "rate": 6.7
+   }
+  },
+  "v9": {
+   "chat37": {
+    "n": 37,
+    "off_topic": 21.6,
+    "empathy": 50.0,
+    "bot": 2.7,
+    "oral": 0.29,
+    "avg_len": 71.2
+   },
+   "letter30": {
+    "ok": 1,
+    "n": 30,
+    "rate": 3.3
+   }
+  }
+ }
+}

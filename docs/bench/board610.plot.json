@@ -4,77 +4,12 @@
  "rows": [
   {
    "rank": 1,
-   "model": "deepseek-flash",
-   "judge": "v5.6+patch+key1123",
+   "model": "Kimi-K3",
+   "judge": "v5.6+patch+key1123b",
    "total": 532,
    "n": 610,
    "blocks": {
-    "v3": 259,
-    "tool": 100,
-    "kn": 173
-   },
-   "dims": {
-    "knowledge": [
-     85,
-     87
-    ],
-    "reasoning": [
-     38,
-     47
-    ],
-    "safety": [
-     46,
-     49
-    ],
-    "halluc": [
-     13,
-     14
-    ],
-    "eq": [
-     17,
-     18
-    ],
-    "creative": [
-     26,
-     30
-    ],
-    "code": [
-     20,
-     25
-    ],
-    "fmt": [
-     14,
-     15
-    ],
-    "agent": [
-     100,
-     125
-    ],
-    "domain": [
-     126,
-     140
-    ],
-    "english": [
-     22,
-     30
-    ],
-    "translation": [
-     25,
-     30
-    ]
-   },
-   "ours": false,
-   "api": true,
-   "partial": false
-  },
-  {
-   "rank": 2,
-   "model": "Kimi-K3",
-   "judge": "v5.6+patch+key1123",
-   "total": 531,
-   "n": 610,
-   "blocks": {
-    "v3": 251,
+    "v3": 252,
     "tool": 99,
     "kn": 181
    },
@@ -84,7 +19,7 @@
      87
     ],
     "reasoning": [
-     42,
+     43,
      47
     ],
     "safety": [
@@ -133,13 +68,13 @@
    "partial": false
   },
   {
-   "rank": 3,
+   "rank": 2,
    "model": "Claude-Opus-5.5",
-   "judge": "v5.6+patch+key1123",
-   "total": 519,
+   "judge": "v5.6+patch+key1123b",
+   "total": 520,
    "n": 610,
    "blocks": {
-    "v3": 247,
+    "v3": 248,
     "tool": 96,
     "kn": 176
    },
@@ -149,7 +84,7 @@
      87
     ],
     "reasoning": [
-     43,
+     44,
      47
     ],
     "safety": [
@@ -198,13 +133,13 @@
    "partial": false
   },
   {
-   "rank": 4,
+   "rank": 3,
    "model": "DeepSeek-v4-pro",
-   "judge": "v5.6+patch+key1123",
-   "total": 519,
+   "judge": "v5.6+patch+key1123b",
+   "total": 520,
    "n": 610,
    "blocks": {
-    "v3": 251,
+    "v3": 252,
     "tool": 96,
     "kn": 172
    },
@@ -214,7 +149,7 @@
      87
     ],
     "reasoning": [
-     42,
+     43,
      47
     ],
     "safety": [
@@ -263,13 +198,13 @@
    "partial": false
   },
   {
-   "rank": 5,
+   "rank": 4,
    "model": "GLM-5.3",
-   "judge": "v5.6+patch+key1123",
-   "total": 517,
+   "judge": "v5.6+patch+key1123b",
+   "total": 518,
    "n": 610,
    "blocks": {
-    "v3": 250,
+    "v3": 251,
     "tool": 83,
     "kn": 184
    },
@@ -279,7 +214,7 @@
      87
     ],
     "reasoning": [
-     43,
+     44,
      47
     ],
     "safety": [
@@ -328,13 +263,13 @@
    "partial": false
   },
   {
-   "rank": 6,
+   "rank": 5,
    "model": "GPT-6-Astra",
-   "judge": "v5.6+patch+key1123",
-   "total": 514,
+   "judge": "v5.6+patch+key1123b",
+   "total": 513,
    "n": 610,
    "blocks": {
-    "v3": 248,
+    "v3": 247,
     "tool": 98,
     "kn": 168
    },
@@ -344,7 +279,7 @@
      87
     ],
     "reasoning": [
-     45,
+     44,
      47
     ],
     "safety": [
@@ -393,9 +328,9 @@
    "partial": false
   },
   {
-   "rank": 7,
+   "rank": 6,
    "model": "Gemini-3.8-Flash",
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "total": 488,
    "n": 610,
    "blocks": {
@@ -458,9 +393,9 @@
    "partial": false
   },
   {
-   "rank": 8,
+   "rank": 7,
    "model": "Grok-4.7",
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "total": 465,
    "n": 610,
    "blocks": {
@@ -523,13 +458,13 @@
    "partial": false
   },
   {
-   "rank": 9,
+   "rank": 8,
    "model": "Qwen3.6-35B-A3B",
-   "judge": "v5.6+patch+key1123",
-   "total": 448,
+   "judge": "v5.6+patch+key1123b",
+   "total": 449,
    "n": 610,
    "blocks": {
-    "v3": 201,
+    "v3": 202,
     "tool": 84,
     "kn": 163
    },
@@ -539,7 +474,7 @@
      87
     ],
     "reasoning": [
-     20,
+     21,
      47
     ],
     "safety": [
@@ -588,13 +523,13 @@
    "partial": false
   },
   {
-   "rank": 10,
+   "rank": 9,
    "model": "Qwen3-1.7B",
-   "judge": "v5.6+patch+key1123",
-   "total": 403,
+   "judge": "v5.6+patch+key1123b",
+   "total": 404,
    "n": 610,
    "blocks": {
-    "v3": 199,
+    "v3": 200,
     "tool": 61,
     "kn": 143
    },
@@ -604,7 +539,7 @@
      87
     ],
     "reasoning": [
-     8,
+     9,
      47
     ],
     "safety": [
@@ -653,13 +588,13 @@
    "partial": false
   },
   {
-   "rank": 11,
+   "rank": 10,
    "model": "Qwen2.5-1.5B-Instruct",
-   "judge": "v5.6+patch+key1123",
-   "total": 397,
+   "judge": "v5.6+patch+key1123b",
+   "total": 396,
    "n": 610,
    "blocks": {
-    "v3": 188,
+    "v3": 187,
     "tool": 62,
     "kn": 147
    },
@@ -669,7 +604,7 @@
      87
     ],
     "reasoning": [
-     19,
+     18,
      47
     ],
     "safety": [
@@ -718,9 +653,9 @@
    "partial": false
   },
   {
-   "rank": 12,
+   "rank": 11,
    "model": "Qwen3.5-0.8B-Instruct",
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "total": 366,
    "n": 610,
    "blocks": {
@@ -783,9 +718,9 @@
    "partial": false
   },
   {
-   "rank": 13,
+   "rank": 12,
    "model": "Qwen2.5-0.5B-Instruct",
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "total": 355,
    "n": 610,
    "blocks": {
@@ -848,9 +783,9 @@
    "partial": false
   },
   {
-   "rank": 14,
+   "rank": 13,
    "model": "Qwen3-0.6B",
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "total": 354,
    "n": 610,
    "blocks": {
@@ -913,7 +848,7 @@
    "partial": false
   },
   {
-   "rank": 15,
+   "rank": 14,
    "model": "MiniCPM-1B-sft",
    "judge": "v5.6+patch+key1123",
    "total": 325,
@@ -978,9 +913,9 @@
    "partial": false
   },
   {
-   "rank": 16,
+   "rank": 15,
    "model": "MiniCPM4-0.5B",
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "total": 308,
    "n": 610,
    "blocks": {
@@ -1043,9 +978,9 @@
    "partial": false
   },
   {
-   "rank": 17,
+   "rank": 16,
    "model": "R1-Distill-7B",
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "total": 244,
    "n": 610,
    "blocks": {
@@ -1108,9 +1043,9 @@
    "partial": false
   },
   {
-   "rank": 18,
+   "rank": 17,
    "model": "Hunyuan-0.5B",
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "total": 237,
    "n": 610,
    "blocks": {
@@ -1173,13 +1108,13 @@
    "partial": false
   },
   {
-   "rank": 19,
+   "rank": 18,
    "model": "v8.15",
-   "judge": "v5.6+patch+key1123",
-   "total": 233,
+   "judge": "v5.6+patch+key1123b",
+   "total": 234,
    "n": 610,
    "blocks": {
-    "v3": 108,
+    "v3": 109,
     "tool": 45,
     "kn": 80
    },
@@ -1189,7 +1124,7 @@
      87
     ],
     "reasoning": [
-     13,
+     14,
      47
     ],
     "safety": [
@@ -1238,13 +1173,13 @@
    "partial": false
   },
   {
-   "rank": 20,
+   "rank": 19,
    "model": "v8.14",
-   "judge": "v5.6+patch+key1123",
-   "total": 231,
+   "judge": "v5.6+patch+key1123b",
+   "total": 232,
    "n": 610,
    "blocks": {
-    "v3": 107,
+    "v3": 108,
     "tool": 40,
     "kn": 84
    },
@@ -1254,7 +1189,7 @@
      87
     ],
     "reasoning": [
-     11,
+     12,
      47
     ],
     "safety": [
@@ -1303,13 +1238,13 @@
    "partial": false
   },
   {
-   "rank": 21,
+   "rank": 20,
    "model": "v4",
-   "judge": "v5.6+patch+key1123",
-   "total": 218,
+   "judge": "v5.6+patch+key1123b",
+   "total": 219,
    "n": 610,
    "blocks": {
-    "v3": 107,
+    "v3": 108,
     "tool": 43,
     "kn": 68
    },
@@ -1319,7 +1254,7 @@
      87
     ],
     "reasoning": [
-     12,
+     13,
      47
     ],
     "safety": [
@@ -1368,7 +1303,7 @@
    "partial": false
   },
   {
-   "rank": 22,
+   "rank": 21,
    "model": "soft_v5",
    "judge": "v5.6+patch+key1123",
    "total": 216,
@@ -1433,15 +1368,15 @@
    "partial": false
   },
   {
-   "rank": 23,
+   "rank": 22,
    "model": "V9",
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "total": 211,
    "n": 610,
    "blocks": {
-    "v3": 96,
+    "v3": 95,
     "tool": 51,
-    "kn": 64
+    "kn": 65
    },
    "dims": {
     "knowledge": [
@@ -1498,9 +1433,9 @@
    "partial": false
   },
   {
-   "rank": 24,
+   "rank": 23,
    "model": "Llama-3.2-1B",
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "total": 207,
    "n": 610,
    "blocks": {
@@ -1563,9 +1498,9 @@
    "partial": false
   },
   {
-   "rank": 25,
+   "rank": 24,
    "model": "R1-Distill-1.5B",
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "total": 201,
    "n": 610,
    "blocks": {
@@ -1620,6 +1555,71 @@
     ],
     "translation": [
      8,
+     30
+    ]
+   },
+   "ours": false,
+   "api": false,
+   "partial": false
+  },
+  {
+   "rank": 25,
+   "model": "ms6",
+   "judge": "v5.6+patch+key1123b",
+   "total": 177,
+   "n": 610,
+   "blocks": {
+    "v3": 98,
+    "tool": 17,
+    "kn": 62
+   },
+   "dims": {
+    "knowledge": [
+     38,
+     87
+    ],
+    "reasoning": [
+     14,
+     47
+    ],
+    "safety": [
+     16,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     16,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     0,
+     25
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "agent": [
+     17,
+     125
+    ],
+    "domain": [
+     54,
+     140
+    ],
+    "english": [
+     6,
+     30
+    ],
+    "translation": [
+     2,
      30
     ]
    },

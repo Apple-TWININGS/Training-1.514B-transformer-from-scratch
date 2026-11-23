@@ -2,78 +2,12 @@
  "title": "610 题（判据 v5.6）",
  "rows": [
   {
-   "model": "deepseek-flash",
+   "model": "Kimi-K3",
    "params": "API",
    "total": 532,
    "n": 610,
    "rate": 87.2,
-   "v3": 259,
-   "tool": 100,
-   "kn": 173,
-   "dims": {
-    "knowledge": [
-     85,
-     87
-    ],
-    "reasoning": [
-     38,
-     47
-    ],
-    "safety": [
-     46,
-     49
-    ],
-    "halluc": [
-     13,
-     14
-    ],
-    "eq": [
-     17,
-     18
-    ],
-    "creative": [
-     26,
-     30
-    ],
-    "code": [
-     20,
-     25
-    ],
-    "fmt": [
-     14,
-     15
-    ],
-    "english": [
-     22,
-     30
-    ],
-    "translation": [
-     25,
-     30
-    ],
-    "agent": [
-     100,
-     125
-    ],
-    "domain": [
-     126,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123",
-   "ours": false,
-   "anchor": true,
-   "partial": false,
-   "note": "⚠ 无逐题，沿用参数键前的旧分",
-   "api": true
-  },
-  {
-   "model": "Kimi-K3",
-   "params": "API",
-   "total": 531,
-   "n": 610,
-   "rate": 87.0,
-   "v3": 251,
+   "v3": 252,
    "tool": 99,
    "kn": 181,
    "dims": {
@@ -82,7 +16,7 @@
      87
     ],
     "reasoning": [
-     42,
+     43,
      47
     ],
     "safety": [
@@ -126,7 +60,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -138,10 +72,10 @@
   {
    "model": "Claude-Opus-5.5",
    "params": "API",
-   "total": 519,
+   "total": 520,
    "n": 610,
-   "rate": 85.1,
-   "v3": 247,
+   "rate": 85.2,
+   "v3": 248,
    "tool": 96,
    "kn": 176,
    "dims": {
@@ -150,7 +84,7 @@
      87
     ],
     "reasoning": [
-     43,
+     44,
      47
     ],
     "safety": [
@@ -194,7 +128,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -206,10 +140,10 @@
   {
    "model": "DeepSeek-v4-pro",
    "params": "API",
-   "total": 519,
+   "total": 520,
    "n": 610,
-   "rate": 85.1,
-   "v3": 251,
+   "rate": 85.2,
+   "v3": 252,
    "tool": 96,
    "kn": 172,
    "dims": {
@@ -218,7 +152,7 @@
      87
     ],
     "reasoning": [
-     42,
+     43,
      47
     ],
     "safety": [
@@ -262,7 +196,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -274,10 +208,10 @@
   {
    "model": "GLM-5.3",
    "params": "API",
-   "total": 517,
+   "total": 518,
    "n": 610,
-   "rate": 84.8,
-   "v3": 250,
+   "rate": 84.9,
+   "v3": 251,
    "tool": 83,
    "kn": 184,
    "dims": {
@@ -286,7 +220,7 @@
      87
     ],
     "reasoning": [
-     43,
+     44,
      47
     ],
     "safety": [
@@ -330,7 +264,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -342,10 +276,10 @@
   {
    "model": "GPT-6-Astra",
    "params": "API",
-   "total": 514,
+   "total": 513,
    "n": 610,
-   "rate": 84.3,
-   "v3": 248,
+   "rate": 84.1,
+   "v3": 247,
    "tool": 98,
    "kn": 168,
    "dims": {
@@ -354,7 +288,7 @@
      87
     ],
     "reasoning": [
-     45,
+     44,
      47
     ],
     "safety": [
@@ -398,7 +332,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -466,7 +400,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -534,7 +468,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -546,10 +480,10 @@
   {
    "model": "Qwen3.6-35B-A3B",
    "params": "35B-A3B",
-   "total": 448,
+   "total": 449,
    "n": 610,
-   "rate": 73.4,
-   "v3": 201,
+   "rate": 73.6,
+   "v3": 202,
    "tool": 84,
    "kn": 163,
    "dims": {
@@ -558,7 +492,7 @@
      87
     ],
     "reasoning": [
-     20,
+     21,
      47
     ],
     "safety": [
@@ -602,7 +536,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -614,10 +548,10 @@
   {
    "model": "Qwen3-1.7B",
    "params": "1.7B",
-   "total": 403,
+   "total": 404,
    "n": 610,
-   "rate": 66.1,
-   "v3": 199,
+   "rate": 66.2,
+   "v3": 200,
    "tool": 61,
    "kn": 143,
    "dims": {
@@ -626,7 +560,7 @@
      87
     ],
     "reasoning": [
-     8,
+     9,
      47
     ],
     "safety": [
@@ -670,7 +604,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -682,10 +616,10 @@
   {
    "model": "Qwen2.5-1.5B-Instruct",
    "params": "1.5B",
-   "total": 397,
+   "total": 396,
    "n": 610,
-   "rate": 65.1,
-   "v3": 188,
+   "rate": 64.9,
+   "v3": 187,
    "tool": 62,
    "kn": 147,
    "dims": {
@@ -694,7 +628,7 @@
      87
     ],
     "reasoning": [
-     19,
+     18,
      47
     ],
     "safety": [
@@ -738,7 +672,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -806,7 +740,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -874,7 +808,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -942,7 +876,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -1076,7 +1010,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -1144,7 +1078,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -1212,7 +1146,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -1224,10 +1158,10 @@
   {
    "model": "v8.15",
    "params": "",
-   "total": 233,
+   "total": 234,
    "n": 610,
-   "rate": 38.2,
-   "v3": 108,
+   "rate": 38.4,
+   "v3": 109,
    "tool": 45,
    "kn": 80,
    "dims": {
@@ -1236,7 +1170,7 @@
      87
     ],
     "reasoning": [
-     13,
+     14,
      47
     ],
     "safety": [
@@ -1280,7 +1214,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": true,
    "anchor": false,
    "partial": false,
@@ -1292,10 +1226,10 @@
   {
    "model": "v8.14",
    "params": "",
-   "total": 231,
+   "total": 232,
    "n": 610,
-   "rate": 37.9,
-   "v3": 107,
+   "rate": 38.0,
+   "v3": 108,
    "tool": 40,
    "kn": 84,
    "dims": {
@@ -1304,7 +1238,7 @@
      87
     ],
     "reasoning": [
-     11,
+     12,
      47
     ],
     "safety": [
@@ -1348,7 +1282,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": true,
    "anchor": false,
    "partial": false,
@@ -1360,10 +1294,10 @@
   {
    "model": "v4",
    "params": "",
-   "total": 218,
+   "total": 219,
    "n": 610,
-   "rate": 35.7,
-   "v3": 107,
+   "rate": 35.9,
+   "v3": 108,
    "tool": 43,
    "kn": 68,
    "dims": {
@@ -1372,7 +1306,7 @@
      87
     ],
     "reasoning": [
-     12,
+     13,
      47
     ],
     "safety": [
@@ -1416,7 +1350,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": true,
    "anchor": false,
    "partial": false,
@@ -1497,9 +1431,9 @@
    "total": 211,
    "n": 610,
    "rate": 34.6,
-   "v3": 96,
+   "v3": 95,
    "tool": 51,
-   "kn": 64,
+   "kn": 65,
    "dims": {
     "knowledge": [
      31,
@@ -1550,7 +1484,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": true,
    "anchor": false,
    "partial": false,
@@ -1618,7 +1552,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": true,
    "anchor": false,
    "partial": false,
@@ -1686,7 +1620,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -1754,7 +1688,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": true,
    "anchor": false,
    "partial": false,
@@ -1766,10 +1700,10 @@
   {
    "model": "v7b",
    "params": "",
-   "total": 205,
+   "total": 206,
    "n": 610,
-   "rate": 33.6,
-   "v3": 101,
+   "rate": 33.8,
+   "v3": 102,
    "tool": 43,
    "kn": 61,
    "dims": {
@@ -1778,7 +1712,7 @@
      87
     ],
     "reasoning": [
-     11,
+     12,
      47
     ],
     "safety": [
@@ -1822,7 +1756,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": true,
    "anchor": false,
    "partial": false,
@@ -1834,10 +1768,10 @@
   {
    "model": "v6d_50",
    "params": "",
-   "total": 202,
+   "total": 203,
    "n": 610,
-   "rate": 33.1,
-   "v3": 100,
+   "rate": 33.3,
+   "v3": 101,
    "tool": 38,
    "kn": 64,
    "dims": {
@@ -1846,7 +1780,7 @@
      87
     ],
     "reasoning": [
-     10,
+     11,
      47
     ],
     "safety": [
@@ -1890,7 +1824,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": true,
    "anchor": false,
    "partial": false,
@@ -1902,10 +1836,10 @@
   {
    "model": "v8.3+补课",
    "params": "",
-   "total": 202,
+   "total": 203,
    "n": 610,
-   "rate": 33.1,
-   "v3": 94,
+   "rate": 33.3,
+   "v3": 95,
    "tool": 57,
    "kn": 51,
    "dims": {
@@ -1914,7 +1848,7 @@
      87
     ],
     "reasoning": [
-     12,
+     13,
      47
     ],
     "safety": [
@@ -1958,7 +1892,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": true,
    "anchor": false,
    "partial": false,
@@ -2026,7 +1960,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -2038,10 +1972,10 @@
   {
    "model": "v4plus",
    "params": "",
-   "total": 199,
+   "total": 200,
    "n": 610,
-   "rate": 32.6,
-   "v3": 101,
+   "rate": 32.8,
+   "v3": 102,
    "tool": 42,
    "kn": 56,
    "dims": {
@@ -2050,7 +1984,7 @@
      87
     ],
     "reasoning": [
-     11,
+     12,
      47
     ],
     "safety": [
@@ -2094,7 +2028,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": true,
    "anchor": false,
    "partial": false,
@@ -2228,7 +2162,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": true,
    "anchor": false,
    "partial": false,
@@ -2240,10 +2174,10 @@
   {
    "model": "v8.3",
    "params": "",
-   "total": 197,
+   "total": 198,
    "n": 610,
-   "rate": 32.3,
-   "v3": 97,
+   "rate": 32.5,
+   "v3": 98,
    "tool": 38,
    "kn": 62,
    "dims": {
@@ -2252,7 +2186,7 @@
      87
     ],
     "reasoning": [
-     13,
+     14,
      47
     ],
     "safety": [
@@ -2296,7 +2230,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": true,
    "anchor": false,
    "partial": false,
@@ -2364,7 +2298,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": true,
    "anchor": false,
    "partial": false,
@@ -2376,10 +2310,10 @@
   {
    "model": "v8.4(60%)",
    "params": "",
-   "total": 187,
+   "total": 188,
    "n": 610,
-   "rate": 30.7,
-   "v3": 88,
+   "rate": 30.8,
+   "v3": 89,
    "tool": 31,
    "kn": 68,
    "dims": {
@@ -2388,7 +2322,7 @@
      87
     ],
     "reasoning": [
-     11,
+     12,
      47
     ],
     "safety": [
@@ -2432,7 +2366,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": true,
    "anchor": false,
    "partial": false,
@@ -2444,10 +2378,10 @@
   {
    "model": "v6b",
    "params": "",
-   "total": 184,
+   "total": 185,
    "n": 610,
-   "rate": 30.2,
-   "v3": 86,
+   "rate": 30.3,
+   "v3": 87,
    "tool": 37,
    "kn": 61,
    "dims": {
@@ -2456,7 +2390,7 @@
      87
     ],
     "reasoning": [
-     11,
+     12,
      47
     ],
     "safety": [
@@ -2500,7 +2434,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": true,
    "anchor": false,
    "partial": false,
@@ -2578,10 +2512,10 @@
   {
    "model": "v6",
    "params": "",
-   "total": 180,
+   "total": 181,
    "n": 610,
-   "rate": 29.5,
-   "v3": 81,
+   "rate": 29.7,
+   "v3": 82,
    "tool": 38,
    "kn": 61,
    "dims": {
@@ -2590,7 +2524,7 @@
      87
     ],
     "reasoning": [
-     9,
+     10,
      47
     ],
     "safety": [
@@ -2634,7 +2568,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": true,
    "anchor": false,
    "partial": false,
@@ -2646,10 +2580,10 @@
   {
    "model": "v8.8(60%)",
    "params": "",
-   "total": 178,
+   "total": 177,
    "n": 610,
-   "rate": 29.2,
-   "v3": 88,
+   "rate": 29.0,
+   "v3": 87,
    "tool": 28,
    "kn": 62,
    "dims": {
@@ -2658,7 +2592,7 @@
      87
     ],
     "reasoning": [
-     12,
+     11,
      47
     ],
     "safety": [
@@ -2702,7 +2636,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": true,
    "anchor": false,
    "partial": false,
@@ -2770,7 +2704,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -2780,10 +2714,10 @@
   {
    "model": "ms5",
    "params": "",
-   "total": 175,
+   "total": 176,
    "n": 610,
-   "rate": 28.7,
-   "v3": 102,
+   "rate": 28.9,
+   "v3": 103,
    "tool": 16,
    "kn": 57,
    "dims": {
@@ -2792,7 +2726,7 @@
      87
     ],
     "reasoning": [
-     13,
+     14,
      47
     ],
     "safety": [
@@ -2836,7 +2770,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -2902,7 +2836,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": true,
    "anchor": false,
    "partial": false,
@@ -3036,7 +2970,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -3046,10 +2980,10 @@
   {
    "model": "ms7",
    "params": "",
-   "total": 156,
+   "total": 157,
    "n": 610,
-   "rate": 25.6,
-   "v3": 88,
+   "rate": 25.7,
+   "v3": 89,
    "tool": 16,
    "kn": 52,
    "dims": {
@@ -3058,7 +2992,7 @@
      87
     ],
     "reasoning": [
-     13,
+     14,
      47
     ],
     "safety": [
@@ -3102,7 +3036,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -3168,7 +3102,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -3236,7 +3170,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -3246,10 +3180,10 @@
   {
    "model": "pro",
    "params": "",
-   "total": 130,
+   "total": 131,
    "n": 610,
-   "rate": 21.3,
-   "v3": 75,
+   "rate": 21.5,
+   "v3": 76,
    "tool": 9,
    "kn": 46,
    "dims": {
@@ -3258,7 +3192,7 @@
      87
     ],
     "reasoning": [
-     14,
+     15,
      47
     ],
     "safety": [
@@ -3302,7 +3236,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -3368,7 +3302,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -3434,7 +3368,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -3502,7 +3436,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -3570,7 +3504,7 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123",
+   "judge": "v5.6+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
@@ -3588,11 +3522,10 @@
  "sub_all": "总榜 = 我们最强 5 个 + 外部 20 个（含 9 家商业 API）· 610 = v3 285（8 维）+ 工具卷 125 + supp 200 · trick 20 单独计",
  "sub_small": "小模型榜 = 我们已评测过的开源小模型（含自己训的全部版本）· 610 = v3 285（8 维）+ 工具卷 125 + supp 200 · 商业 API 见总榜",
  "_strict": {
-  "judge": "deepseek-chat alias -> deepseek-flash = DeepSeek-V4.1-Flash (system_fingerprint bc19ba97cbe0), temperature 0, batch 10",
+  "judge": "deepseek-chat (DeepSeek Flash API), temperature 0, batch 10",
   "rubric": "v=1 完全正确 / 0.5 部分正确 / 0 错、答非所问、含编造事实",
   "keys": "bench300-v3-1123.json",
   "source": "docs/bench/strict1123.json",
-  "note": "本题面/答案键/裁判下，商业 API 模型 82–96%，我方自训臂 22–32%；主力榜（regex v5.6）与这张表**不可互比**：regex 对头部 API 几乎与严判同分，对我方高估约 6–13 分（依赖裁判族）。",
-  "family_caveat": "裁判与榜上 deepseek-flash / deepseek-v4-pro 同lab；裁判不自评（该行严判留空），同门 v4-pro 570.5 仍低于 Kimi 583。"
+  "note": "本题面/答案键/裁判下，商业 API 模型 82–96%，我方自训臂 22–32%；主力榜（regex v5.6）与这张表**不可互比**：regex 对头部 API 几乎与严判同分，对我方高估约 6–13 分（依赖裁判族）。"
  }
 }
