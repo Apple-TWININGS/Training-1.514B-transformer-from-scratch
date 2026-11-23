@@ -94,7 +94,7 @@ def main() -> int:
             f"<td class='p'>{r.get('params', '')}</td>",
             f"<td class='tot'>{r['total'] if r.get('total') is not None else '—'}</td>",
             f"<td>{(str(r['rate'])+'%') if r.get('rate') is not None else 'v3-only'}</td>",
-            f"<td class='st'>{st_v if st_v is not None else '—'}</td>",
+            f"<td class='st'>{f'{st_v:.0f}' if st_v is not None else '—'}</td>",
             f"<td>{f'{st_r:.1f}%' if st_r is not None else '—'}</td>",
             f"<td>{r.get('tool', '')}</td>",
         ]
