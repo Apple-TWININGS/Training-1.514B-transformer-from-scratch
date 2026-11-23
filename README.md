@@ -11,7 +11,7 @@
 
 | ![](training_throughput.png) | ![](sft_ladder.png) |
 |---|---|
-| **Fig 2 — throughput.** Flat around 20k tok/s on 2×A800; the step near 148k is a restart. | **Fig 3 — SFT ladder, full view.** Left: 610 score with base % and data size × epochs. Middle: all 12 dimension **counts of passed items** (totals on the header). Right: what the training data actually contains (red = the block that caused the low score) and the next change. |
+| **Fig 2 — throughput.** Flat around 20k tok/s on 2×A800; the step near 148k is a restart. | **Fig 3 — SFT ladder, full view.** Left: 610 score with base % and data size × epochs. Middle: all 12 dimension **counts of passed items** (totals on the header). Right: what the training data actually contains (red = the block behind the low score), the delta versus the previous version, and the next change. |
 
 Regenerate: `python ops/bench/_plot_training_curves.py`.
 
