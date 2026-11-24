@@ -48,25 +48,29 @@ $t \ge 3$ once window- and seed-variance are combined. The rule that follows is 
 \emph{choose the tokenizer by downstream behaviour at equal compute, and report BPB only as a
 descriptive statistic.}
 
-\textbf{(ii) A 610-item capability ruler, the audit the judge needed, and where our models actually
-land on it.} On a 610-item ruler (v3 285 + tools 125 + knowledge/English/translation 200) our
-\textbf{1.5B} SFT arm scores \textbf{209/610 (34.3\%)}, within three items of
-Llama-3.2-1B-Instruct (\textbf{206}) on the same harness --- a tie inside judge noise. Our
-\textbf{510M} arm, pre-trained on \textbf{10B tokens} and fine-tuned on 200k rows, scores
-\textbf{168/610 (27.5\%, judge v5.6)}, 38 items below that model: \emph{we therefore no longer
-claim that a 510M trunk matches a 1B model}, and we report the size that does (1.5B) instead of the
-one that does not. The strongest downloadable 1--1.7B checkpoints on the same ruler score
-\textbf{388} (Qwen2.5-1.5B) and \textbf{392} (Qwen3-1.7B), so the remaining gap is pre-training
-data, not post-training. Building the ruler required eleven checker fixes, each triggered by a real
+\textbf{(ii) A 610-item capability ruler, the audit the judge needed, and what it can and cannot
+settle.} We build a 610-item ruler (v3 285 + tools 125 + knowledge/English/translation 200) together
+with a frozen judging protocol: binary 0/1 verdicts, a single judge, a calibration set run before
+every batch, and a per-row record of the judge version. On that board the strongest downloadable
+1--1.7B checkpoints reach \textbf{396} (Qwen2.5-1.5B) and \textbf{404} (Qwen3-1.7B), which is the
+scale our own run is calibrated against. Our 1.5B SFT line is still being rebuilt --- mixture,
+persona and letter data are all under revision, and every new arm moves the number --- so this
+paper deliberately quotes no headline score for it; each arm is published per-row on the same frozen
+board instead. Building the ruler required eleven checker fixes, each triggered by a real
 generation; together they move the same answers by \textbf{15--30 points} (one API model
-403 $\rightarrow$ 532), which is larger than the gaps between most board entries, so judge versions
-are reported per row (Table~\ref{tab:ours610}). Getting to 209/610 also took 40\% of the candidate
-corpus removed --- whole-corpus 8-gram repetition falls from \textbf{21.5\%} to \textbf{9.2\%} ---
-while a modern-versus-legacy architecture swap moves validation loss by
-$0.246/0.193/0.204$~nat at the 0.5/1.0/1.5B-token checkpoints of a \emph{single} seed (the noise
-floor $\pm0.2$~nat is likewise single-seed), i.e.\ the difference is the same order as the noise.
-The gap to the 1.5B external model is not uniform: it is largest in knowledge (72/87 vs.\ 40/87) and
-tool use (62/125 vs.\ 43/125).
+403 $\rightarrow$ 532), which is larger than the gaps between most board entries --- hence judge
+versions are never mixed across rows, and the protocol is frozen once and for all. Three negative
+results about the ruler itself are reported: keyword judges are not proxies for code ability, the
+same answers score differently under strict 0/1 and partial-credit columns, and the ranking of two
+strong API models flips signs across three rubrics, so the ruler is used for capability data and
+not for leaderboard claims. On the modelling side, a \textbf{510M} trunk pre-trained on 10B tokens
+and fine-tuned on 200k rows reaches 168/610 (27.5\%, judge v5.6), 38 items below
+Llama-3.2-1B-Instruct on the same harness: \emph{a 510M trunk does not match a 1B model}, so we
+report the 1.5B scale instead. Getting there also took 40\% of the candidate corpus removed ---
+whole-corpus 8-gram repetition falls from \textbf{21.5\%} to \textbf{9.2\%} --- while a
+modern-versus-legacy architecture swap moves validation loss by $0.246/0.193/0.204$~nat at the
+0.5/1.0/1.5B-token checkpoints of a \emph{single} seed (the noise floor $\pm0.2$~nat is likewise
+single-seed), i.e.\ the difference is the same order as the noise.
 
 We also report what did not work --- chain-of-thought data as a general lever, keyword judges as
 proxies for code ability, a second GPU whose allreduce costs as much as the compute it adds --- and
@@ -93,7 +97,9 @@ embeddings) was trained from scratch on a 36B-token budget with a Chinese-first 
 steps to 2.675 at 129k; at 90.5\% the run had consumed 32.6B tokens with zero alerts.
 
 Supervised fine-tuning is where the conversational behaviour is decided, and the 1.5B line is still
-behind its 500M predecessor on that axis. The best 610 arm (v8.15) reaches \textbf{234/610} on the
+being rebuilt on that axis. The numbers below are \emph{interim} (2026-11-24) and are quoted only
+to show the shape of the problem; every arm is regenerated per-row on the frozen board and the
+final line will be reported when the SFT build is frozen. The best 610 arm (v8.15) reaches \textbf{234/610} on the
 frozen v5.6+patch board, the V9 arm \textbf{211/610} (35\%), and the newest 344k-row arm (V10)
 \textbf{210/610} (34.4\%) on the script checker --- V10 does not beat V9. Letters remain the weakest
 column: 0--2 of 30 for every 1.5B arm, because the mixture contains only 475 letter rows, while
