@@ -35,6 +35,42 @@
 | 100% 基座（待测） | — | v1.0 终态 |
 | V11 SFT（待测） | — | 32,381 条新 SFT |
 
+## 二点五、新臂入榜的标准流程（2026-11-25 定）
+
+**榜单口径 = v5.6+patch+key1123b（规则判分、无 API、可离线复现）**，实现已抽成独立小包
+`dist/judge_v5/`（`judge.py` + `_bench_judge_impl.py` + `bench/`）。给新臂加一行必须走这条路：
+
+```bash
+# 1) 生成答卷（1123 题库：v3 去 14 道 agent=285 + tool 125 + supp 200 = 610）
+python ops/eval/_board610_run.py --ckpt <ckpt.pt> --out /root/autodl-tmp/eval/board/<name>_610.jsonl
+
+# 2) 用榜单同一判据判分（本地、纯规则、0 成本）
+python - <<'PY'
+import json, pathlib, sys
+sys.path.insert(0, "dist/judge_v5")
+from judge import judge_item
+bench = {}
+for suite, fn, skip_agent in [("v3","docs/bench/bench300-v3-1123.json",True),
+                              ("tool","dist/20261122/bench/tool_125.json",False),
+                              ("supp","dist/20261122/bench/supp_200.json",False)]:
+    try: items = json.loads(pathlib.Path(fn).read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        items = json.loads(pathlib.Path("docs/_archive-610-20261123/"+fn).read_text(encoding="utf-8"))
+    for it in items:
+        if skip_agent and it.get("dim") == "agent": continue
+        bench[(suite, int(it["id"]))] = it
+rows = [json.loads(l) for l in open(sys.argv[1] if len(sys.argv)>1 else "/dev/null")]
+ok = sum(1 for r in rows if judge_item(bench[(r["suite"], r["qid"])], r["text"]).get("ok"))
+print(ok, "/", len(rows))
+PY
+
+# 3) 把 (总分, judge="v5.6+patch+key1123b") 追加进 docs/bench/board610.json，重画 png
+```
+
+⚠️ **不要用 `ops/eval/_judge610_batch.py` 给榜单加行**：那支是 **judge v5（0/1 语义判、DeepSeek API）**，
+用于快速筛查和跨判据对照（test–retest κ=0.990），**与榜单 v5.6+patch 不可比**。两者混用就是
+2026-11-23 那轮"同一批答案差 195 分"的来源。
+
 ## 三、怎么判（一次约 ¥0.5–1）
 
 ```bash
