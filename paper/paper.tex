@@ -22,8 +22,8 @@
 \newcommand{\nat}{\mathrm{nat}}
 \newcommand{\bpb}{\mathrm{BPB}}
 
-\title{\bfseries Tokenizers Do Not Compete on Perplexity,\\
-and Corpus Composition Bounds Capability at 500M Parameters\\[2pt]
+\title{\bfseries BPB Ordering Does Not Predict Compositional Generalisation,\\
+and a 500M Trunk Still Trails a 1B Model\\[2pt]
 \large A two-track study: a 1.3M-parameter character-level toy model for the tokenizer
 experiments, a 500M-parameter pre-training run for the data questions, and a 1.5B run (\textsc{Laniakea-1.5B}) nearing completion}
 
@@ -39,14 +39,17 @@ We train every component from scratch --- tokenizer, data pipeline, decoder-only
 training loop, evaluation harness --- and use it to establish two things that are usually asserted
 rather than measured.
 
-\textbf{(i) A tokenizer decision rule.} Under an equal-token protocol with eight tokenizers (byte,
-character, BPE at 4k/8k/16k/32k, a sub-character variant and an entropy-based variant), the
-ordering induced by bits-per-byte does \emph{not} agree with the ordering induced by compositional
-generalisation, and the sign of the disagreement depends on the accounting convention
-(Table~\ref{tab:trackA-matrix}). At the larger tier, none of the 15 tokenizer pairs is separable at
-$t \ge 3$ once window- and seed-variance are combined. The rule that follows is checkable:
-\emph{choose the tokenizer by downstream behaviour at equal compute, and report BPB only as a
-descriptive statistic.}
+\textbf{(i) A tokenizer decision rule, stated as a null result.} Under an equal-token protocol with
+eight tokenizers (byte, character, BPE at 4k/8k/16k/32k, a sub-character variant and an
+entropy-based variant), the ordering induced by bits-per-byte does \emph{not} agree with the
+ordering induced by compositional generalisation, and the sign of the disagreement depends on the
+accounting convention (Table~\ref{tab:trackA-matrix}). At the larger tier, none of the 15 tokenizer
+pairs is separable at $t \ge 3$ once window- and seed-variance are combined. This is a \emph{null
+result at our statistical power}, not a claim that no effect exists: we run no equivalence test
+(TOST) and no Bayes factor, so differences smaller than the noise floor are not excluded, and the
+title is restricted to what we measured. The rule that follows is checkable: \emph{choose the
+tokenizer by downstream behaviour at equal compute, and report BPB only as a descriptive
+statistic.}
 
 \textbf{(ii) A 610-item capability ruler, the audit the judge needed, and what it can and cannot
 settle.} We build a 610-item ruler (v3 285 + tools 125 + knowledge/English/translation 200) together
@@ -56,7 +59,13 @@ every batch, and a per-row record of the judge version. On that board the strong
 scale our own run is calibrated against. Our 1.5B SFT line is still being rebuilt --- mixture,
 persona and letter data are all under revision, and every new arm moves the number --- so this
 paper deliberately quotes no headline score for it; each arm is published per-row on the same frozen
-board instead. Building the ruler required eleven checker fixes, each triggered by a real
+board instead. Judge variants are not interchangeable: scoring the \emph{same} answer sheets under
+five judging variants spreads model totals by 129--195 points out of 610 (GPT-6 375$\to$570,
+Kimi-K3 453$\to$586), and between two adjacent board versions six of eight anchor models move by
+more than 10 points. Item sampling is not the binding uncertainty: at $n=610$ the 95\% binomial
+interval is $\pm 3.8$ percentage points ($\pm 23$ items). We therefore compare models only inside a
+single judge version and read the gap to a 1.5B external model as an order-of-magnitude statement
+about pre-training data, not as a calibrated distance. Building the ruler required eleven checker fixes, each triggered by a real
 generation; together they move the same answers by \textbf{15--30 points} (one API model
 403 $\rightarrow$ 532), which is larger than the gaps between most board entries --- hence judge
 versions are never mixed across rows, and the protocol is frozen once and for all. Three negative
@@ -66,7 +75,7 @@ strong API models flips signs across three rubrics, so the ruler is used for cap
 not for leaderboard claims. On the modelling side, a \textbf{510M} trunk pre-trained on 10B tokens
 and fine-tuned on 200k rows reaches 168/610 (27.5\%, judge v5.6), 38 items below
 Llama-3.2-1B-Instruct on the same harness: \emph{a 510M trunk does not match a 1B model}, so we
-report the 1.5B scale instead. Getting there also took 40\% of the candidate corpus removed ---
+report the 1.5B scale instead. Getting there also took 39.9\% of the candidate corpus removed ---
 whole-corpus 8-gram repetition falls from \textbf{21.5\%} to \textbf{9.2\%} --- while a
 modern-versus-legacy architecture swap moves validation loss by $0.246/0.193/0.204$~nat at the
 0.5/1.0/1.5B-token checkpoints of a \emph{single} seed (the noise floor $\pm0.2$~nat is likewise
@@ -95,6 +104,24 @@ embeddings) was trained from scratch on a 36B-token budget with a Chinese-first 
 80GB GPUs (2-way DDP), MFU $\approx 31\%$ against the A800 BF16 peak. Validation loss
 (819,200 held-out tokens, CPU-only so as not to contend with training) fell from 2.846 at 84.5k
 steps to 2.675 at 129k; at 90.5\% the run had consumed 32.6B tokens with zero alerts.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrl}
+\toprule
+stage (2$\times$A800) & tokens/s & GB/device & note \\
+\midrule
+earlier 1B probe, seq 2048, 200 steps & 17{,}229 & 67.7 & still ramping; 23{,}821 projected \\
+main run after four defects + \texttt{no\_sync} & 21{,}200 & 71.4 & sequence length 2048 \\
+main run, 2026-11-15 relaunch (36B budget) & 21{,}500 & 68 & sequence length 4096 from here \\
+main run, 2026-11-24 (annealing) & 21{,}360 & 74.0 & \texttt{micro} 3 $\times$ accum 8 \\
+\bottomrule
+\end{tabular}
+\caption{Throughput timeline of the 1.5B line. The 17{,}229 and 23{,}821 figures belong to the
+earlier 1B probe at sequence length 2048 and are \emph{not} the main-run numbers; the 36B run at
+sequence length 4096 measures 21.2--21.5k tokens/s throughout, with an MFU of about 31\%.}
+\label{tab:thru-timeline}
+\end{table}
+
 
 Supervised fine-tuning is where the conversational behaviour is decided, and the 1.5B line is still
 being rebuilt on that axis. The numbers below are \emph{interim} (2026-11-24) and are quoted only
@@ -158,9 +185,20 @@ schedule was changed; the in-force plan enters decay at step 165,709 and holds a
 \begin{figure}[h]\centering
 \includegraphics[width=0.86\linewidth]{figures/lr_family.png}
 \caption{Decay-shape family at $b_2=0.905$: same peak and same floor, three curvatures. The run in
-progress uses the linear member; cosine and power shapes are candidates for a continuation.}
+progress uses the linear member; cosine and power shapes are plotted for reference only and are
+not measured in this paper.}
 \label{fig:lrfamily}
 \end{figure}
+
+\paragraph{Restart confound.}
+The mid-run change of $b_2$ was implemented by restarting from the checkpoint at step 165{,}500:
+the trainer restores model weights and AdamW moments from that checkpoint and fast-forwards the
+sampler deterministically to the saved step, so no already-trained token is replayed. The change of
+$b_2$ is nevertheless confounded with the restart itself --- data order, allocator state and the
+exact RNG stream differ from an uninterrupted run --- and we have no control run that changes $b_2$
+without restarting. We therefore report the schedule change as a design decision and this confound
+as a limitation, not as an ablation. A same-$b_2$ restart control and a seed study are the two
+experiments this paper still owes.
 
 \section{Introduction}
 
@@ -198,8 +236,9 @@ Our contributions are:
   repetition (9.2\%, against 21.5\% for the corpus the small models actually saw), with
   the residual attributed to code and LaTeX markup rather than duplicated prose
   (Section~\ref{sec:v20}).
-\item A measured operating point for a 1.5B dense model on two A800s: 17{,}229 tok/s over
-  200 steps at 67.7\,GB per device (still ramping; 23{,}821 tok/s projected, i.e.\ 21.9
+\item A measured operating point for a 1.5B dense model on two A800s: 21.2--21.5k tok/s at
+  74.0\,GB per device in the main 36B run (an earlier 1B probe at sequence length 2048 measured
+  17{,}229 tok/s over 200 steps while still ramping, with 23{,}821 tok/s projected, i.e.\ 21.9
   days for the 45B-token run then planned) --- including three ablations whose
   answer is negative (gradient checkpointing costs 9\%; batching the Newton--Schulz iteration
   returns only 1.16$\times$ because the cost is matmul volume rather than launch count; and
@@ -228,7 +267,7 @@ and the sign of the disagreement flips with the accounting convention
 $t\ge3$. The actionable rule: \emph{choose the tokenizer by downstream behaviour at equal
 compute; report BPB only as description.}
 
-\item \textbf{A curation pipeline that removes 40\% of a candidate corpus and proves it.}
+\item \textbf{A curation pipeline that removes 39.9\% of a candidate corpus and proves it.}
 Deduplication dropped \textbf{929.2M of 2.33B} candidate tokens (39.9\%), whole-corpus 8-gram
 repetition fell from \textbf{21.5\%} (the corpus the small models actually trained on) to
 \textbf{9.2\%}, and the final ledger reconciles against the disk shard by shard with net
@@ -436,10 +475,12 @@ Holding data, budget and schedule fixed, we compare two complete stacks:
 \begin{table}[t]
 \centering\small
 \caption{Equal-token architecture comparison at 500M parameters. Negative
-$\Delta$~nat means the modern stack is better. All three language profiles win at
-all three checkpoints (single seed; the validation-set noise floor is
-$\pm 0.2$~nat, so the result is a statement about the \emph{stack}, not about any
-single component).}
+$\Delta$~nat means the modern stack is better. All three language profiles show the
+same sign at all three checkpoints --- but this is a \emph{single seed}, and the three
+checkpoints of one run are correlated observations, not independent replications. With
+a noise floor of $\pm 0.2$~nat the effect ($0.19$--$0.25$~nat) is the same order as the
+noise, so we report the \emph{direction} as consistent across checkpoints and mark it as
+below our separability threshold, not as a demonstrated component-level win.}
 \label{tab:arch}
 \begin{tabular}{lrrrr}
 \toprule
@@ -773,7 +814,9 @@ configuration table of Section~\ref{sec:throughput} (measured on the earlier 1B 
 two A800-80GB devices over PCIe/SYS with no NVLink. The adopted configuration is now
 1.5B ($d{=}2304$, 28 layers, 16 heads, 4 KV heads, context 4{,}096): it measures
 14{,}525 tok/s on one A800 and 17{,}229 tok/s on two over 200 steps (still ramping;
-23{,}821 tok/s projected). The absolute rows describe that earlier 1B model; every row
+23{,}821 tok/s projected). Those two numbers belong to the earlier 1B probe at sequence length
+2048; the main 1.5B run at sequence length 4096 measures 21.2--21.5k tok/s
+(Table~\ref{tab:thru-timeline}). The absolute rows describe that earlier 1B model; every row
 below the second rule is an ablation measured against it, and a rejected ablation is
 reported rather than silently dropped.}
 \label{tab:throughput}
@@ -1310,6 +1353,38 @@ unique-3-gram ratio 0.977, near-duplicate rate 0.0\%) and raised the English quo
 the remainder of the run. Whether that closes the gap is the first thing we will measure when
 v1.0 finishes; we report the change now because the 2/30 is a data-allocation fact, not a
 modelling failure.
+\subsection{Judge reliability, and when a cross-model gap is meaningful}\label{sec:judge-reliability}
+
+Our own negative results make the judge the largest single source of variance in the ruler. The
+\emph{same} answer sheets, scored under five judging variants we built over two weeks, span:
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+model & lenient v1 & strict 0/1 & board v5.6 & rubric v5 & half-credit v2 \\
+\midrule
+GPT-6-Astra     & 570 & 562 & 513 & 507 & 375 \\
+Kimi-K3         & 586 & 577 & 532 & 453 & 462 \\
+Claude-Opus-5.5 & 567 & 552 & 520 & 438 & --- \\
+\bottomrule
+\end{tabular}
+\caption{Same answers, five judging variants, totals out of 610. Per-model spread: GPT-6 195,
+Kimi-K3 133, Claude-Opus 129 points. Between the two adjacent board versions (v5 and v5.6) six of
+eight anchor models move by more than 10 points (Kimi $+79$, Claude-Opus $+82$).}
+\label{tab:judge-reliability}
+\end{table}
+
+Two consequences follow and we adopt both. First, \emph{cross-model comparisons are made only
+inside one judge version}: every row of Table~\ref{tab:ours610} carries its version and we never mix
+a v5 number with a v5.6 number. Second, item sampling is not the binding uncertainty: at $n=610$
+the 95\% binomial interval on a proportion is $\pm3.8$ percentage points ($\pm23$ items), whereas
+judge-version changes move totals by up to 195 points. We therefore read the gap between our 1.5B
+arm and the 396 of Qwen2.5-1.5B as an order-of-magnitude statement about pre-training data, not as a
+calibrated distance, and we decline to rank models whose totals differ by less than roughly 30
+points. A test--retest study of the judge (same checkpoint, same prompt, repeated runs) and a
+row-level bootstrap over items are \emph{not} reported here; they are the measurement work this
+paper still owes, and we list them as such in Section~\ref{sec:status}.
+
 \subsection{A measurement-error caution}
 \label{sec:leak}
 
@@ -1421,7 +1496,8 @@ at 100--180 tokens, not as a clean bill of health.
 reconciled here. The \textbf{31B} figure was the v1.0 plan ($1{,}261{,}393$ steps of 24{,}576
 tokens). After the corpus audit reported in Section~\ref{sec:audit} the plan was extended to
 \textbf{36B} (183{,}105 steps of 196{,}608 tokens, $\texttt{accum}\,8$), which is the budget the
-run is currently consuming. A continuation of \textbf{+10B to 20B} from the 93\% snapshot is
+run is currently consuming. A continuation of \textbf{+10B to 20B} from the 90.5\% checkpoint
+(stored as \texttt{vault/resume\_000165500\_preanneal.pt}) is
 planned, bringing the total to 46B--56B. The 45B column that used to sit beside the 30B one has been removed: it belonged to the
 superseded plan and carried no capability claim.
 
@@ -2379,7 +2455,11 @@ scores accordingly.
   one variable at a time, $0.5$--$1.0$B tokens per arm, two seeds.
 \item \textbf{Single seed.} Every scaling comparison here is one seed. Seed
   variance is sufficient to swallow pairwise differences of $0.01$~nat, so we
-  describe results as trends of the \emph{stack}, never of a component.
+  describe results as trends of the \emph{stack}, never of a component. For the
+  modern-versus-legacy comparison the effect ($0.19$--$0.25$~nat) is the same order as the
+  $\pm0.2$~nat noise floor, and the three checkpoints of one run are correlated, so we
+  downgrade the claim to ``directionally consistent across checkpoints, below the
+  separability threshold''; three seeds are the experiment we still owe.
 \item \textbf{Memory versus ability in the SFT rounds.} Gains from the data
   curriculum are bounded on two sides: a 118-item final set with zero overlap with any
   training data, and a 201-item unseen set that saturates at 63--64. We therefore read
@@ -2391,6 +2471,20 @@ scores accordingly.
 \item \textbf{One ruler.} The 200-item set is hand-built and its judge is strict but
   not psychometrically validated; we mitigate this by reporting per-dimension
   counts and an explicit noise floor.
+\item \textbf{Judge reliability is measured coarsely.} Section~\ref{sec:judge-reliability}
+  shows the same answer sheets moving 129--195 points across five judging variants, and
+  six of eight anchor models moving by more than 10 points between two adjacent board
+  versions. We do \emph{not} report a test--retest study (same checkpoint, same prompt,
+  repeated runs) or a row-level bootstrap over items; both are needed before any gap
+  below roughly 30 points can be interpreted.
+\item \textbf{The deployment gate's error rates are unmeasured.} The pre-model keyword
+  gate for self-harm phrases is deterministic and cheap, but its false-positive and
+  false-negative rates on held-out phrasing are not reported here; it is a safety net,
+  not a classifier, and should be validated before deployment.
+\item \textbf{The 1.3M toy model supports no capability claim.} It exists as a
+  minutes-level reproduction anchor for the tokenizer protocol; it is a memorisation
+  probe, and no statement in this paper about tokenizer quality or architecture is
+  supported by it.
 \item \textbf{Corpus licensing.} Licences are per-dataset; one Q\&A source declares
   no licence and is used for research only, never redistributed.
 \item \textbf{No held-out claim about tokenizers.} Track~A establishes that BPB
