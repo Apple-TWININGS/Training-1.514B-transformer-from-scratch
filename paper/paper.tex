@@ -2527,8 +2527,9 @@ scores accordingly.
   gate for self-harm phrases is deterministic and cheap, but its false-positive and
   false-negative rates on held-out phrasing are not reported here; it is a safety net,
   not a classifier, and should be validated before deployment. It is enforced in the
-  serving code path (\texttt{ops/serve}) before the model is called, so the safeguard
-  does not depend on the model learning the behaviour from SFT.
+  serving path before generation: \texttt{ops/serve/openai\_server.py} calls
+  \texttt{ops.chat.safety.screen} on the user turn and returns the hotline reply without
+  invoking the model, so the safeguard does not depend on SFT having taught the behaviour.
 \item \textbf{The 1.3M toy model supports no capability claim.} It exists as a
   minutes-level reproduction anchor for the tokenizer protocol; it is a memorisation
   probe, and no statement in this paper about tokenizer quality or architecture is
