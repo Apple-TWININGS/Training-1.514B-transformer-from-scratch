@@ -1,7 +1,18 @@
-# Training a 1.5B Transformer from Scratch
+# Laniakea-1.5B — Training a 1.5B Transformer from Scratch
 
 > **English is the primary README.** 中文版：[`README.zh.md`](README.zh.md)
 
+## At a glance
+
+| | |
+|---|---|
+| **Model** | **Laniakea-1.5B** · 1,513,627,776 params · d2304 · L28 · h16 · kv4 · ctx 4096 · tied embeddings |
+| **Budget** | 36B tokens = 183,105 steps × 196,608 tokens/step (≈ 24 tokens/param) |
+| **Hardware** | 2×A800 80GB PCIe · ~21k tok/s · 74 GB/card · 2×DDP with compile |
+| **Pretraining** | **89.6%** — step 164,000, 2026-11-24 12:00 · 93% annealing point at step 170,288 (≈ 11-25 04:07) |
+| **SFT** | V10 (2026-11-24): 610 **210/610** · letters **2/30** · chat-37 empathy **3/5** — does not beat V9 |
+| **Rulers** | chat-37 (empathy / off-topic / robotic / orality) + letters-30 (structural). 610 is reference-only |
+| **Repo** | `ops/train` trainer · `ops/corpus` sampler + cleaners · `ops/eval` rulers and judges · `docs/bench` 610 board · `docs/sft` recipes |
 
 ## Training curves
 
