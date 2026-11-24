@@ -1,0 +1,46 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: laniakea-health-probe
+  namespace: laniakea
+  labels:
+    app.kubernetes.io/name: laniakea-health-probe
+    app.kubernetes.io/part-of: laniakea-1.5b
+spec:
+  schedule: "*/5 * * * *"          # 每 5 分钟（演示用；生产按巡检频率改）
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      ttlSecondsAfterFinished: 600
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: laniakea-health-probe
+        spec:
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+          containers:
+            - name: probe
+              image: laniakea-serve:dev
+              imagePullPolicy: IfNotPresent
+              command:
+                - python
+                - -c
+                - |
+                  import json, sys, time, urllib.request
+                  ts = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+                  try:
+                      with urllib.request.urlopen("http://laniakea-serving.laniakea.svc.cluster.local/v1/models", timeout=5) as r:
+                          body = r.read().decode("utf-8", "replace")
+                      print(json.dumps({"ts": ts, "ok": True, "bytes": len(body)}))
+                  except Exception as exc:                      # noqa: BLE001
+                      print(json.dumps({"ts": ts, "ok": False, "error": repr(exc)[:200]}))
+                      sys.exit(1)                               # 让 Job 显式失败，kubectl 能看见
+              resources:
+                requests: {cpu: 50m, memory: 128Mi}
+                limits: {cpu: 500m, memory: 256Mi}

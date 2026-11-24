@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: laniakea
+  labels:
+    app.kubernetes.io/part-of: laniakea-1.5b
+    app.kubernetes.io/managed-by: kubectl

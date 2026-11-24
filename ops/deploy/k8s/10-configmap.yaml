@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: laniakea-serving
+  namespace: laniakea
+  labels:
+    app.kubernetes.io/name: laniakea-serving
+    app.kubernetes.io/part-of: laniakea-1.5b
+data:
+  #: 模型与分词器位置（镜像内已带分词器；权重从 hostPath/PVC 挂入 /models）
+  MODEL_DIR: "/models"
+  TOKENIZER_PATH: "/app/tokenizer65k/tokenizer.json"
+  #: 推理设备：kind 本地集群用 cpu；A800 节点改成 cuda 并打开下面 Deployment 的 GPU 段
+  DEVICE: "cpu"
+  #: 安全门（ops/chat/safety.py）在 serve 层先行拦截，命中即返回热线、不调用模型
+  SAFETY_GATE: "on"
+  #: 每容器允许的并发请求数（单进程 http.server 时用于背压）
+  MAX_CONCURRENCY: "4"

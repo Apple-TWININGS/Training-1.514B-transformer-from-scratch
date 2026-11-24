@@ -1,0 +1,55 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: laniakea-tokenizer-smoke
+  namespace: laniakea
+  labels:
+    app.kubernetes.io/name: laniakea-tokenizer-smoke
+    app.kubernetes.io/part-of: laniakea-1.5b
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: laniakea-tokenizer-smoke
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001
+      containers:
+        - name: smoke
+          image: laniakea-serve:dev
+          imagePullPolicy: IfNotPresent
+          command:
+            - python
+            - -c
+            - |
+              # 冒烟：验证镜像里的分词器 + PVC 挂载是否可用（不加载大模型）
+              import json, pathlib
+              from tokenizers import Tokenizer
+              tok = Tokenizer.from_file("/app/tokenizer65k/tokenizer.json")
+              text = "你好，我是陈深。白天是 DeepSeek，晚上七点变成人形。"
+              ids = tok.encode(text).ids
+              models = pathlib.Path("/models")
+              print(json.dumps({
+                  "tokenizer_vocab": tok.get_vocab_size(),
+                  "tokens": len(ids),
+                  "roundtrip_ok": tok.decode(ids) == text,
+                  "models_dir_exists": models.is_dir(),
+                  "models": sorted(p.name for p in models.iterdir())[:5] if models.is_dir() else [],
+              }, ensure_ascii=False))
+          volumeMounts:
+            - name: checkpoints
+              mountPath: /models
+              readOnly: true
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: "1", memory: 1Gi}
+      volumes:
+        - name: checkpoints
+          hostPath:
+            path: /models
+            type: DirectoryOrCreate

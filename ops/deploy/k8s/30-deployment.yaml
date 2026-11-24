@@ -1,0 +1,104 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: laniakea-serving
+  namespace: laniakea
+  labels:
+    app.kubernetes.io/name: laniakea-serving
+    app.kubernetes.io/part-of: laniakea-1.5b
+    app.kubernetes.io/version: "2026-11-25"
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0            # 零中断滚动：先起新 pod，再删旧 pod
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: laniakea-serving
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: laniakea-serving
+      annotations:
+        #: 改了 ConfigMap 后 `kubectl rollout restart deploy/laniakea-serving` 会触发这里
+        kubectl.kubernetes.io/default-container: server
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001
+      containers:
+        - name: server
+          image: laniakea-serve:dev
+          imagePullPolicy: IfNotPresent
+          args:
+            - --host=0.0.0.0
+            - --port=8000
+            - --device=$(DEVICE)
+          envFrom:
+            - configMapRef:
+                name: laniakea-serving
+          ports:
+            - name: http
+              containerPort: 8000
+          volumeMounts:
+            - name: checkpoints
+              mountPath: /models
+              readOnly: true
+          #: 启动探针：模型冷加载可能很慢；kind 上服务是懒加载，秒起
+          startupProbe:
+            httpGet:
+              path: /v1/models
+              port: http
+            periodSeconds: 5
+            failureThreshold: 24
+          readinessProbe:
+            httpGet:
+              path: /v1/models
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            timeoutSeconds: 3
+          resources:
+            requests:
+              cpu: "500m"
+              memory: 1Gi
+            limits:
+              cpu: "2"
+              memory: 4Gi
+              #: GPU 节点上启用下面一行（需要 NVIDIA device plugin）：
+              # nvidia.com/gpu: 1
+      volumes:
+        - name: checkpoints
+          #: 本地 kind 演示用 hostPath（kind 的 node 容器里 /models 由 extraMounts 注入）；
+          #: 生产/A800 节点换成 PVC 或 CSI：
+          #:   persistentVolumeClaim: {claimName: laniakea-ckpt}
+          hostPath:
+            path: /models
+            type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: laniakea-serving
+  namespace: laniakea
+  labels:
+    app.kubernetes.io/name: laniakea-serving
+    app.kubernetes.io/part-of: laniakea-1.5b
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: laniakea-serving
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

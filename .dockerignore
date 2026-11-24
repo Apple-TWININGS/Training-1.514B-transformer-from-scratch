@@ -1,0 +1,14 @@
+# .dockerignore — keep the serving image small and free of training artefacts.
+.git
+.cache
+.venv
+**/__pycache__
+**/*.pyc
+docs/_archive-610-20261123
+docs/sft
+paper
+dist
+*.pt
+*.pth
+*.bin
+!tokenizer65k/tokenizer.json
