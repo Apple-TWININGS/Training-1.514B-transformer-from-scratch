@@ -51,6 +51,7 @@ MODEL_KEYS = ("d", "n_layer", "n_head", "n_kv", "hidden", "max_seq")
 #: 评审时发现三处口径并存（1.2207B / 1.38B / 1.1956B），根因就是它。
 #: 现在 ARCH 由 `_model_arch()` 在启动时填充；缺字段直接报错，不静默走默认。
 ARCH: dict = {}
+MODEL_NAME = "Laniakea-1.5B"   #: 2026-11-24 定名（拉尼亚凯亚）
 
 
 def _model_arch(cfg_path: str) -> dict:
@@ -499,7 +500,7 @@ def main() -> int:
             #: 中途崩溃会留下半个 checkpoint；看门狗 cp latest.pt 也可能拷到写了一半的文件。
             _tmp = ck.parent / (ck.name + ".tmp")
             torch.save({"model": ddp.state_dict(), "opt": opt.state_dict(),
-                        "arch": ARCH, "vocab": VOCAB, "step": step,
+                        "arch": ARCH, "vocab": VOCAB, "model_name": MODEL_NAME, "step": step,
                         "tokens_seen": seen}, _tmp)
             os.replace(_tmp, ck)
             say(f"  ckpt → {ck}")
