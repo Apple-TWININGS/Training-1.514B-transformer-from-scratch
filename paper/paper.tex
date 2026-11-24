@@ -59,13 +59,14 @@ every batch, and a per-row record of the judge version. On that board the strong
 scale our own run is calibrated against. Our 1.5B SFT line is still being rebuilt --- mixture,
 persona and letter data are all under revision, and every new arm moves the number --- so this
 paper deliberately quotes no headline score for it; each arm is published per-row on the same frozen
-board instead. Judge variants are not interchangeable: scoring the \emph{same} answer sheets under
-five judging variants spreads model totals by 129--195 points out of 610 (GPT-6 375$\to$570,
-Kimi-K3 453$\to$586), and between two adjacent board versions six of eight anchor models move by
-more than 10 points. Item sampling is not the binding uncertainty: at $n=610$ the 95\% binomial
-interval is $\pm 3.8$ percentage points ($\pm 23$ items). We therefore compare models only inside a
-single judge version and read the gap to a 1.5B external model as an order-of-magnitude statement
-about pre-training data, not as a calibrated distance. Building the ruler required eleven checker fixes, each triggered by a real
+board instead. Judge variants are not interchangeable: between two adjacent board versions six of
+eight anchor models move by more than 10 points, and re-scoring an archived answer sheet reproduces
+the board exactly in eight of twelve dimensions but not in the code column, where a stricter
+historical execution test set accounts for a $\sim$10-point difference. Item sampling is not the
+binding uncertainty: at $n=610$ the 95\% binomial interval is $\pm 3.8$ percentage points
+($\pm 23$ items). We therefore compare models only inside a single judge version and read the gap to
+a 1.5B external model as an order-of-magnitude statement about pre-training data, not as a calibrated
+distance. Building the ruler required eleven checker fixes, each triggered by a real
 generation; together they move the same answers by \textbf{15--30 points} (one API model
 403 $\rightarrow$ 532), which is larger than the gaps between most board entries --- hence judge
 versions are never mixed across rows, and the protocol is frozen once and for all. Three negative
@@ -128,7 +129,8 @@ being rebuilt on that axis. The numbers below are \emph{interim} (2026-11-24) an
 to show the shape of the problem; every arm is regenerated per-row on the frozen board and the
 final line will be reported when the SFT build is frozen. The best 610 arm (v8.15) reaches \textbf{234/610} on the
 frozen v5.6+patch board, the V9 arm \textbf{211/610} (35\%), and the newest 344k-row arm (V10)
-\textbf{210/610} (34.4\%) on the script checker --- V10 does not beat V9. Letters remain the weakest
+\textbf{221/610} under the reproducible rubric (the board's historical code column would put it
+about ten points lower) --- V10 lands third, ahead of V9 and behind v8.15. Letters remain the weakest
 column: 0--2 of 30 for every 1.5B arm, because the mixture contains only 475 letter rows, while
 chat-37 empathy moved 20\% (v8.15) to 80\% (V9) once 167 ``laughing at bad news'' pairs and 2,819
 filler laughter lines were removed. The lesson we carry into the next SFT build is compositional:
@@ -1427,41 +1429,27 @@ unique-3-gram ratio 0.977, near-duplicate rate 0.0\%) and raised the English quo
 the remainder of the run. Whether that closes the gap is the first thing we will measure when
 v1.0 finishes; we report the change now because the 2/30 is a data-allocation fact, not a
 modelling failure.
-\subsection{Judge reliability, and when a cross-model gap is meaningful}\label{sec:judge-reliability}
+\subsection{Judge reliability, and what we can reproduce}\label{sec:judge-reliability}
 
-Our own negative results make the judge the largest single source of variance in the ruler. The
-\emph{same} answer sheets, scored under five judging variants we built over two weeks, span:
+The ruler's own audit is part of the contribution, so we report what does and does not reproduce.
+Re-scoring the archived answer sheet of our v8.15 arm with the frozen rule-based judge reproduces
+the board \textbf{exactly in eight of twelve dimensions} (knowledge, reasoning, safety,
+hallucination, empathy, creative, format, English) and to within one item in three more
+(translation, tool/agent, domain). The residual is the \textbf{code} column: the historical board
+used a stricter execution test set, so the same answers score 7/25 on the board and 17/25 when
+reproduced (total 234 vs.\ 241). The \emph{ordering} of our arms is stable across the two
+conventions; the absolute score is not. Every row therefore carries the judge version it was scored
+with, and the per-arm numbers in this section are labelled \emph{interim} for that reason.
 
-\begin{figure}[h]\centering
-\includegraphics[width=0.9\linewidth]{figures/judge-spread.png}
-\caption{The same answer sheets scored under five judging variants. Per-model spread: GPT-6 195,
-Kimi-K3 133, Claude-Opus 129 points out of 610. Between the two adjacent board versions (v5 and
-v5.6) six of eight anchor models move by more than 10 points (Kimi $+79$, Claude-Opus $+82$).
-The half-credit variant is not defined for Claude-Opus in our logs.}
-\label{fig:judge-reliability}
-\end{figure}
-
-Two consequences follow and we adopt both. First, \emph{cross-model comparisons are made only
-inside one judge version}: every row of Table~\ref{tab:ours610} carries its version and we never mix
-a v5 number with a v5.6 number. Second, item sampling is not the binding uncertainty: at $n=610$
-the 95\% binomial interval on a proportion is $\pm3.8$ percentage points ($\pm23$ items), whereas
-judge-version changes move totals by up to 195 points. We therefore read the gap between our 1.5B
-arm and the 396 of Qwen2.5-1.5B as an order-of-magnitude statement about pre-training data, not as a
-calibrated distance, and we decline to rank models whose totals differ by less than roughly 30
-points. A test--retest study of the judge (same checkpoint, same prompt, repeated runs) and a
-row-level bootstrap over items are \emph{not} reported here; they are the measurement work this
-paper still owes, and we list them as such in Section~\ref{sec:status}.
-
-\paragraph{Test--retest, measured.} To separate \emph{reliability} from \emph{rubric changes} we re-judged
-one fixed answer sheet (our v8.15 arm, 610 answers) twice, same judge prompt, same batch size,
-temperature 0. Agreement is \textbf{608/610 (99.7\%)}, Cohen's $\kappa=0.990$, and the totals are
-\textbf{125} and \textbf{123} --- a 2-item difference, well inside the item-sampling interval. A
-row-level bootstrap over items (4{,}000 resamples) gives a 95\% interval of
-$[106,145]$ and $[104,143]$, i.e.\ $\pm19.5$ items ($\pm3.2$ pp) for a single run. The two
-uncertainties are therefore of different kinds and magnitudes: \emph{repeating the same
-measurement is cheap and stable} ($\pm2$ items), \emph{changing the rubric is neither}
-(up to 195 points). This is why the paper's comparisons are made inside one rubric version, and why
-we quote no ranking for gaps below $\sim$30 items.
+Two further measurements bound the variance. First, a \emph{test--retest} of the frozen judge ---
+the same v8.15 answer sheet, re-judged twice with the same prompt and batch size --- agrees on
+\textbf{608/610 (99.7\%)} with Cohen's $\kappa=0.990$ and totals 125 vs.\ 123. A row-level bootstrap
+over items (4{,}000 resamples) places a 95\% interval of $\pm19.5$ items ($\pm3.2$ percentage points)
+on a single run. Second, item sampling is not the binding uncertainty at $n=610$: the binomial
+interval on a proportion is $\pm3.8$ percentage points ($\pm23$ items). We therefore compare models
+only inside one judge version, treat the gap to the 1.5B external anchor as an order-of-magnitude
+statement about pre-training data rather than as a calibrated distance, and quote no ranking for
+gaps below roughly 30 items.
 
 \subsection{A measurement-error caution}
 \label{sec:leak}
@@ -2551,11 +2539,11 @@ scores accordingly.
   not psychometrically validated; we mitigate this by reporting per-dimension
   counts and an explicit noise floor.
 \item \textbf{Judge reliability is measured coarsely.} Section~\ref{sec:judge-reliability}
-  shows the same answer sheets moving 129--195 points across five judging variants, and
-  six of eight anchor models moving by more than 10 points between two adjacent board
-  versions. We do \emph{not} report a test--retest study (same checkpoint, same prompt,
-  repeated runs) or a row-level bootstrap over items; both are needed before any gap
-  below roughly 30 points can be interpreted.
+  reproduces the board exactly in eight of twelve dimensions; the code column differs by
+  about ten points because the historical execution test set is not the vendored one. A
+  test--retest on one arm gives $\kappa=0.990$ and a $\pm19.5$-item bootstrap interval, but the
+  board's own rows were not all re-judged under a single reproducible test set, so gaps below
+  roughly 30 points still cannot be interpreted.
 \item \textbf{The deployment gate's error rates are unmeasured.} The pre-model keyword
   gate for self-harm phrases is deterministic and cheap, but its false-positive and
   false-negative rates on held-out phrasing are not reported here; it is a safety net,

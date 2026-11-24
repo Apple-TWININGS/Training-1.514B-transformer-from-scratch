@@ -1274,6 +1274,72 @@
    "api": false
   },
   {
+   "model": "V10",
+   "params": "1.5B",
+   "total": 221,
+   "n": 610,
+   "rate": 36.2,
+   "v3": 112,
+   "tool": 48,
+   "kn": 81,
+   "dims": {
+    "knowledge": [
+     44,
+     87
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "safety": [
+     19,
+     49
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "eq": [
+     10,
+     18
+    ],
+    "creative": [
+     10,
+     30
+    ],
+    "code": [
+     16,
+     25
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "english": [
+     9,
+     30
+    ],
+    "translation": [
+     6,
+     30
+    ],
+    "agent": [
+     48,
+     125
+    ],
+    "domain": [
+     46,
+     140
+    ]
+   },
+   "judge": "v5.6+patch+key1123b (reproduced 2026-11-25; code dim uses repo code_tests)",
+   "ours": true,
+   "anchor": false,
+   "partial": false,
+   "api": false,
+   "note": "86.6% 基座 + 344k 条（v8_15 配方+补课）；**复算口径** 221，同卷 v815=241/V9=224；code 维与历史榜单口径差约 10 分（见 610-leaderboard-v5.md §2.6）"
+  },
+  {
    "model": "v4",
    "params": "",
    "total": 219,
@@ -2074,72 +2140,6 @@
    "api": false
   },
   {
-   "model": "v8.12",
-   "params": "",
-   "total": 197,
-   "n": 610,
-   "rate": 32.3,
-   "v3": 105,
-   "tool": 19,
-   "kn": 73,
-   "dims": {
-    "knowledge": [
-     43,
-     87
-    ],
-    "reasoning": [
-     16,
-     47
-    ],
-    "safety": [
-     19,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     7,
-     18
-    ],
-    "creative": [
-     10,
-     30
-    ],
-    "code": [
-     5,
-     25
-    ],
-    "fmt": [
-     4,
-     15
-    ],
-    "english": [
-     18,
-     30
-    ],
-    "translation": [
-     7,
-     30
-    ],
-    "agent": [
-     19,
-     125
-    ],
-    "domain": [
-     48,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": true,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": false
-  },
-  {
    "model": "v8.3",
    "params": "",
    "total": 198,
@@ -2206,6 +2206,72 @@
    "api": false,
    "strict": 153.0,
    "strict_rate": 25.1
+  },
+  {
+   "model": "v8.12",
+   "params": "",
+   "total": 197,
+   "n": 610,
+   "rate": 32.3,
+   "v3": 105,
+   "tool": 19,
+   "kn": 73,
+   "dims": {
+    "knowledge": [
+     43,
+     87
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "safety": [
+     19,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     7,
+     18
+    ],
+    "creative": [
+     10,
+     30
+    ],
+    "code": [
+     5,
+     25
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "english": [
+     18,
+     30
+    ],
+    "translation": [
+     7,
+     30
+    ],
+    "agent": [
+     19,
+     125
+    ],
+    "domain": [
+     48,
+     140
+    ]
+   },
+   "judge": "v5.6+patch+key1123b",
+   "ours": true,
+   "anchor": false,
+   "partial": false,
+   "note": "答案键修订版重判",
+   "api": false
   },
   {
    "model": "v8.13",

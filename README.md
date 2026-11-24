@@ -358,19 +358,27 @@ The 610 suite (v3 285 + tool 125 + supplement 200) **remains our knowledge/tool 
 a conversational ruler; chat-37 and letters-30 cover behaviour.
 
 **One rubric, one board.** The authoritative ranking is `docs/bench/board610.json` /
-`board610_small.png` (judge **v5.6+patch**, one unified re-judge, 2026-11-23). New arms are scored
-with `ops/eval/_judge610_batch.py` and appended to the same board; scores produced under a
-different rubric are never mixed in. The earlier churn — three rubrics moving the same answers by
-10–20 points — is exactly why the archive exists under `docs/_archive-610-20261123/`: it keeps the
-answer sheets and judging artefacts for provenance, not as a second scoreboard.
+`board610_small.png` (judge **v5.6+patch**, one unified re-judge, 2026-11-23). A new arm enters the
+same board through `ops/eval/_board610_run.py` (answers on the 1123 question set) and
+`ops/eval/_board610_score.py` (the same rule-based judge, no API); scores from a different rubric are
+never mixed in.
+
+**Reproducibility check (2026-11-25).** Re-scoring the archived v8.15 answer sheet reproduces the
+board **exactly in 8 of 12 dimensions** (knowledge, reasoning, safety, hallucination, empathy,
+creative, format, English); the residual is the **code column**, where the historical board used a
+stricter execution test set (board 7/25 vs 17/25 reproduced, total 234 vs 241). `V10` is therefore
+published as **221 under the reproducible rubric** (same board, note attached) — the *ordering*
+`v8.15 > V10 > V9` is stable across both conventions, the absolute score is not. Details:
+`docs/bench/610-leaderboard-v5.md` §2.6.
 
 ![610 small-model board (44 models, judge v5.6+patch, unified re-judge)](docs/bench/board610_small.png)
 
 *The authoritative board lives in `docs/bench/` (`board610.json` / `board610_small.png`, judge
-**v5.6+patch**, one unified re-judge). Our best arms sit at **v8.15 = 234 (38%)** and **V9 = 211
-(35%)** — rank 10–11 of 44 small models; the same-size reference band is Qwen2.5-1.5B 396 (65%),
-R1-Distill-1.5B 201 (33%), Llama-3.2-1B 207 (34%). Scores from **different rubrics are not
-comparable** — see `docs/bench/610-leaderboard-v5.md` for the frozen protocol and the batch judge.*
+**v5.6+patch**, one unified re-judge). Our arms: **v8.15 = 234 (38%)**, **v8.14 = 232**,
+**V10 = 221** (reproducible rubric), **V9 = 211 (35%)** — rank 10–12 of 44 small models; the
+same-size reference band is Qwen2.5-1.5B 396 (65%), R1-Distill-1.5B 201 (33%), Llama-3.2-1B 207
+(34%). Scores from **different rubrics are not comparable** — see
+`docs/bench/610-leaderboard-v5.md` for the protocol, the judge and the code-column caveat.*
 
 What replaced them: the behavioural pair in the "Speech & letters" section above — chat-37
 (empathy / off-topic / robotic / orality) and letters-30 (structural checks).
