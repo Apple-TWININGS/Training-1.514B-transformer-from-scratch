@@ -14,9 +14,10 @@
 | **Next model** | **3B**, 32K-native — architecture TBD |
 | **Hardware** | 2× A800-80GB · **68 GB/card** for most of the run, **74 GB/card** since the 11-23 restart (same config; cause not pinned) · GQA + SwiGLU + RMSNorm + RoPE |
 | **Framework** | self-built (`ops/`): sampler, gate, archiver, monitor, eval |
+| **Serving** | CPU container + k8s manifests in `ops/deploy/`, verified on a local **kind** cluster (Deployment/Service/ConfigMap/CronJob/Job, zero-downtime rollout) — `docs/deploy/k8s.md` |
 | **Multimodal** | **v2.1-VL** adapter (frozen SigLIP + projector + LoRA) — specified, ~¥61 to train |
 | **Behavioural eval** | **Chat 37 (empathy / off-topic / robotic phrasing / orality) + Letters 30 (structural)** for behaviour; **610** (frozen rubric v5.6+patch) for knowledge/tool-calling — boards in `docs/bench/`, protocol in `docs/bench/610-leaderboard-v5.md` |
-| **Current progress** | pre-training **89.6%** (step 164,000 / 32.2B tokens, 2026-11-24 12:00) · **V10 SFT done** 11-24 01:19 (610 210/610, letters 2/30, empathy 3/5) · **V9 chat behaviour: empathy 17% → 50%, robotic phrasing 5% → 3%** |
+| **Current progress** | pre-training **91.5%** (step 167,600 / 32.9B tokens, 2026-11-25 01:45, **annealing since step 165,709**, lr 1.45e-4) · 100% ETA **11-26 ~17:30** · last CPU val **3.2161** (step 167k, down from 3.2536 at 163.5k) · **V10 SFT done** 11-24 01:19 (610 210/610, letters 2/30, empathy 3/5) |
 
 
 ---
@@ -527,7 +528,30 @@ Qwen2.5's own report credits the jump from 7T→18T tokens and specialised code/
 At 21k tok/s on 2×A800, 18T tokens would take **~27 years** — so "train more" is not a plan at this
 budget; the only levers are *better* data and *post-training*.
 
-### 8.4 Who is above us, and what it would take
+### 8.4 Deployment: container and Kubernetes (verified on kind)
+
+The repo originally had **no container and no orchestration** — every box is an autodl container
+driven by `nohup` + `ssh` + hand-rolled health loops. That is fine for training, but it means the
+serving path had never been packaged. On 2026-11-24 it was, and verified on a local **kind v1.37**
+cluster (no GPU):
+
+| Piece | What it is | Verified output |
+|---|---|---|
+| `ops/deploy/Dockerfile.serve` | CPU inference image (~3.4 GB, torch CPU wheel), non-root, `HEALTHCHECK`, model lazy-loaded from `/models` | image builds and loads into kind |
+| `ops/deploy/k8s/` | Deployment + Service + ConfigMap + CronJob (health probe) + Job (tokenizer smoke) + kustomization + kind config | `kubectl apply -k` → all six objects created |
+| Deployment | `maxUnavailable: 0`, startup/readiness/liveness probes on `/v1/models` | **1/1 Running**, kubelet probes `200 OK` |
+| Smoke Job | tokenizer round-trip + `/models` mount | `{"tokenizer_vocab": 65536, "roundtrip_ok": true, "models_dir_exists": true}` |
+| CronJob | probes the Service over cluster DNS every 5 min | manually triggered: `{"ok": true, "bytes": 27}` |
+| Rolling update | ConfigMap patch + `rollout restart` | new pod Ready **before** old pod terminates; `rollout status` success |
+
+Two defects were found and fixed, and they are exactly what "it built" hides: the first image
+omitted `fastapi/uvicorn/pydantic/numpy` and crash-looped with `ModuleNotFoundError`; and while the
+service was not yet Ready, the CronJob kept spawning failing probe Jobs (`concurrencyPolicy:
+Forbid` prevents concurrency, not retries). **Not verified:** GPU scheduling — `nvidia.com/gpu: 1`
+and a PVC checkpoint mount are in the manifests but commented out, since kind has no device plugin.
+Runbook: `docs/deploy/k8s.md`.
+
+### 8.5 Who is above us, and what it would take
 
 Small-model board (`docs/bench/board610_small.png`, 44 models, frozen judge v5.6+patch):
 
@@ -576,6 +600,7 @@ ops/data/                 bucket cleaning, dedupe, ingest
 ops/vlm/                  vision: encoder, projector, LoRA, tiling, mix, acceptance gate
 ops/chat/                 serving: constrained decoding, citation, prompt-lookup
 docs/                     data / plan / sft / serving / vlm documents
+docs/deploy         k8s runbook and verified outputs
 paper/                    LaTeX paper + compiled PDF
 ```
 
