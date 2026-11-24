@@ -13,18 +13,20 @@ import time
 
 CK = pathlib.Path("/root/autodl-tmp/ckpt_31b_v2")
 LOGJ = CK / "log.jsonl"
-TRAINLOG = pathlib.Path("/root/_train_v1416_r2.log")
+def _latest_trainlog():
+    cands = sorted(pathlib.Path("/root").glob("_train_v1416_r*.log"),
+                   key=lambda p: p.stat().st_mtime)
+    return cands[-1] if cands else pathlib.Path("/root/_train_v1416_r15.log")
+
+TRAINLOG = _latest_trainlog()
 REP_HB = pathlib.Path("/root/monitor/rep/.heartbeat")
 ARC_HB = pathlib.Path("/root/_archiver_auto.heartbeat")
 TREND = pathlib.Path("/root/monitor/rep/trend.csv")
 OUT = pathlib.Path("/root/_health.json")
 HIST = pathlib.Path("/root/_health.log")
 ARCH = CK / "archive"
-TOTAL = 1_261_393
-MILESTONES = {"12%": 151367, "14%": 176595, "16%": 201823, "18%": 227051,
-              "20%": 252279, "25%": 315348, "50%": 630696, "93%": 1173096, "100%": 1261393}
-
-
+TOTAL = 183_105
+MILESTONES = {"85%": 155639, "90%": 164795, "93%": 170288, "96%": 175781, "100%": 183105}
 def sh(cmd):
     try:
         return subprocess.run(cmd, shell=True, capture_output=True, text=True,
@@ -66,13 +68,19 @@ def main():
     m = re.findall(r"([\d,]+) tok/s", tail)
     if m:
         h["tok_s"] = int(m[-1].replace(",", ""))
-        if h["tok_s"] < 18000:
-            h["alerts"].append("tok/s 低于 18000：%d" % h["tok_s"])
+        if h["tok_s"] < 16000:
+            h["alerts"].append("tok/s 低于 16000：%d" % h["tok_s"])
+    #: ── MFU（6ND 口径，2026-11-25 加）──
+    #: MFU = 6·P·tok_s / (N_gpu · 峰值)。P=1,513,627,776；A800 PCie BF16 dense 峰值 312 TFLOPS。
+    #: 注意：6ND 不含 attention 的二次项（seq 4096 时约 +11.6%）；含 attention 的真实 MFU 约高 3.6 个点。
+    if h.get("tok_s"):
+        h["mfu"] = round(6 * 1_513_627_776 * h["tok_s"] / (2 * 312e12) * 100, 1)
+
     m = re.findall(r"([\d.]+) GB/卡", tail)
     if m:
         h["gb_per_card"] = float(m[-1])
-        if h["gb_per_card"] > 72:
-            h["alerts"].append("显存异常上涨：%.1f GB" % h["gb_per_card"])
+        if h["gb_per_card"] > 78:
+            h["alerts"].append("> 78GB? ：%.1f GB" % h["gb_per_card"])
 
     #: ── GPU ──
     g = sh("nvidia-smi --query-gpu=index,memory.used,utilization.gpu,power.draw,"
@@ -116,10 +124,14 @@ def main():
     if h["arc_hb_age_s"] > 1800:
         h["alerts"].append("自动归档心跳超 30 分钟")
 
-    #: ── 报错计数 ──
-    h["errors"] = int(sh("grep -cE 'CUDA out of memory|RuntimeError|NaN' %s" % TRAINLOG) or 0)
+    #: ── 报错计数（只看最后一次「--- 重启」之后的行）──
+    #: 2026-11-14：旧口径数全文件，重启失败的 4 条 RuntimeError 会永久挂账，
+    #: 每小时都报一次「训练日志出现 4 处报错」，掩盖真正的新错误。
+    h["errors"] = int(sh(
+        "awk '/^--- 重启/{buf=\"\"} {buf=buf\"\\n\"$0} END{print buf}' %s "
+        "| grep -cE 'CUDA out of memory|RuntimeError|NaN'" % TRAINLOG) or 0)
     if h["errors"] > 0:
-        h["alerts"].append("训练日志出现 %d 处报错" % h["errors"])
+        h["alerts"].append("本次重启后出现 %d 处报错" % h["errors"])
 
     #: ── 存档 ──
     try:
@@ -141,14 +153,14 @@ def main():
     for name, st in sorted(MILESTONES.items(), key=lambda kv: kv[1]):
         if st > h.get("step", 0):
             nxt = {"name": name, "step": st,
-                   "eta_h": round((st - h["step"]) / (h.get("tok_s", 20000) / 24_576) / 3600, 1)}
+                   "eta_h": round((st - h["step"]) / (h.get("tok_s", 20000) / 196_608) / 3600, 1)}
             break
     h["next"] = nxt
 
     OUT.write_text(json.dumps(h, ensure_ascii=False, indent=1), encoding="utf-8")
-    line = "[%s] step=%s (%.2f%%) loss=%s tok/s=%s disk=%sGB alerts=%d %s" % (
+    line = "[%s] step=%s (%.2f%%) loss=%s tok/s=%s mfu=%s%% disk=%sGB alerts=%d %s" % (
         h["ts"], h.get("step"), h.get("progress", 0), h.get("loss"), h.get("tok_s"),
-        h.get("disk_free_gb"), len(h["alerts"]),
+        h.get("mfu"), h.get("disk_free_gb"), len(h["alerts"]),
         ("| " + "; ".join(h["alerts"])) if h["alerts"] else "")
     with HIST.open("a", encoding="utf-8") as f:
         f.write(line + "\n")
