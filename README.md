@@ -526,7 +526,7 @@ AdamW fused, fp32 master weights + bf16 autocast — the same precision as the m
 | Pretraining tokens | **36B** (24 tok/param) | **18T** (≈ 500× more) |
 | Data | Chinese web/books + books_v5 OCR + math/code, hand-curated, ~23 buckets | web + academic + code + math + **synthetic data filtered by reward models**, multilingual |
 | Architecture | d2304 · L28 · h16 · kv4 · ctx 4096 · vocab 65,536 · tied | L28 · GQA 12 Q / 2 KV · ctx up to 128K · larger vocab |
-| Post-training | 344k SFT rows (V10) / 32k rows (V11) | SFT + preference optimisation on a much larger instruct set |
+| Post-training | 344k SFT rows (V10) / **36.8k rows (V11)** | SFT + preference optimisation on a much larger instruct set |
 | 610 (frozen board) | 234 (38%) | 396 (65%) |
 
 The gap is **almost entirely tokens and data**, not architecture: the same 28-layer depth and a
@@ -580,7 +580,7 @@ Realistic ladder to climb, cheapest first:
 
 | Lever | Cost | Expected |
 |---|---|---|
-| **V11 SFT** (32,381 curated rows, 2 epochs) | ¥10–20 | behaviour, not 610; may add 5–15 points from format/tool rows |
+| **V11 SFT** (36,759 curated rows incl. 2.5k code + 2.5k tool, 2 epochs) | ¥10–20 | behaviour, not 610; code/tool blocks keep the 25 code + 125 tool items from regressing |
 | **Distillation** from the paid answer sheets (GPTC/Claude/Grok on 610 + chat prompts) | API ¥ for more prompts | the only route to Qwen-class knowledge at our token budget |
 | **+100B tokens** (36B → 136B) at 21k tok/s | ¥7.3k, ~55 days | largest single gain available here; still 130× below Qwen |
 | **Post-training** (SFT → DPO on preference pairs) | ¥100s | +10–20 on format/robotics/empathy, small on knowledge |
@@ -592,7 +592,7 @@ and a reward-model data pipeline — a different project, not a different recipe
 
 Where that 250–270 comes from, concretely: **a stronger base** (dedup + filtering on mnbvc/zh_web,
 the books/wiki pools expanded, cfe-style low-quality web dropped, then the 93→100% anneal run to
-completion) plus **V11 SFT** (32k curated rows: a single persona, 3-sentence minimum, letters with
+completion) plus **V11 SFT** (36.8k curated rows: a single persona, 3-sentence minimum, letters with
 real incidents and length tiers, crisis responses with the 12356 hotline, an error-book from the
 arms' own failures) plus **distillation-driven data** (paid frontier answers from the 610 run,
 reused as teacher data instead of one-off scores). It is not one big jump — it is the accumulated
