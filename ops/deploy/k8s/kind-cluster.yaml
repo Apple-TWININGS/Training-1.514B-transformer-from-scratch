@@ -1,0 +1,24 @@
+# kind 集群定义：本地验证 k8s 清单用（无需 GPU）。
+#   kind create cluster --name laniakea --config ops/deploy/k8s/kind-cluster.yaml
+#
+# extraMounts 把宿主机目录挂到 node 里，Deployment 的 hostPath /models 因此可用：
+#   Windows docker desktop 下 hostPath 是 node 容器内路径，挂载点写成 /models 即可。
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: laniakea
+nodes:
+  - role: control-plane
+    kubeadmConfigPatches:
+      - |
+        kind: InitConfiguration
+        nodeRegistration:
+          kubeletExtraArgs:
+            node-labels: "ingress-ready=true"
+    extraPortMappings:
+      - containerPort: 30080
+        hostPort: 30080
+        protocol: TCP
+    extraMounts:
+      - hostPath: ./ops/deploy/k8s/models
+        containerPath: /models
+        readOnly: false

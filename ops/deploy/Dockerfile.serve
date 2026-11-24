@@ -1,0 +1,42 @@
+# syntax=docker/dockerfile:1
+# CPU-only serving image for the Laniakea-1.5B chat API (k8s demo / CI use).
+#
+# Build (from repo root):
+#   docker build -f ops/deploy/Dockerfile.serve -t laniakea-serve:dev .
+# Run:
+#   docker run --rm -p 8000:8000 -v /path/to/ckpt:/models:ro laniakea-serve:dev
+#
+# GPU variant: swap the base image for nvidia/cuda:12.8-runtime-ubuntu22.04 and install
+# torch from the matching cu128 index; the k8s manifest already carries the GPU resource key
+# (commented out for local kind clusters without the NVIDIA device plugin).
+
+FROM python:3.12-slim AS base
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    MODEL_DIR=/models \
+    TOKENIZER_PATH=/app/tokenizer65k/tokenizer.json
+
+WORKDIR /app
+
+#: 只装推理所需的最小集合（CPU wheel，约 200MB；GPU 版换 cu128 索引）
+RUN pip install --index-url https://download.pytorch.org/whl/cpu \
+        torch==2.8.0 && \
+    pip install tokenizers==0.21.0 fastapi==0.115.6 uvicorn==0.34.0 numpy==2.2.1
+
+COPY ops/ /app/ops/
+COPY research/ /app/research/
+COPY tokenizer65k/ /app/tokenizer65k/
+COPY docs/bench/bench_en_150.json /app/docs/bench/bench_en_150.json
+
+#: 非 root 运行；/models 由 PVC 挂入
+RUN useradd -m -u 10001 app && mkdir -p /models && chown -R app:app /app /models
+USER app
+
+EXPOSE 8000
+#: 探针走 /v1/models（不触发懒加载）；liveness 用 TCP，避免模型冷启动被误杀
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+    CMD python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/v1/models', timeout=3)"
+
+ENTRYPOINT ["python", "ops/serve/openai_server.py"]
+CMD ["--host", "0.0.0.0", "--port", "8000", "--device", "cpu"]
