@@ -85,7 +85,7 @@ BUCKETS: dict[str, list[str]] = {
     "zh_pro": ["law_zh", "law_zh2", "law_extra", "md_law", "md_gov", "md_finance",
                "med", "med2", "my_docs", "ml_zh", "ml_doc_zh", "dl_ref"],
     "zh_misc": ["ic2_lit", "ic2_film", "ic2_tech"],
-    "novel": ["novel"], "wiki": ["wiki_zh", "md_wiki", "wiki2"],
+    "novel": ["novel_clean"], "wiki": ["wiki_zh", "md_wiki", "wiki2"],
     #: ⭐ 2026-11-22 15:2x：换成重建的 dialog_zh3（LCCC 完整版 + Belle 多轮 + dialog_zh + dialog_zh2）。
     #: 旧映射 ["dialogue","dialog_zh2"] 实际只有 13.66M + 4.43M = 18.1M token（dialog_zh2 的
     #: state.json 声称 120M 是**计划值**，构建被打断只落了 3.7%），导致对话被反复过 34 遍。
@@ -100,9 +100,11 @@ BUCKETS: dict[str, list[str]] = {
     "ultrafine_zh": ["ultrafine_zh"],
     "cot_math": ["cot_math", "math_numina"],
     "parallel_zh_en": ["parallel_zh_en"],
-    "judgement_zh": ["judgement_zh"],
+    "judgement_zh": ["judgement_zh_clean"],
     "annual_report": ["annual_report"],
     "mnbvc_clean": ["mnbvc_clean"],   #: 2026-11-11 MNBVC 清洗版（bloom 去重后 5.35B token）
+    #: 2026-11-24：API 问答精选（knowledge/cot/math/cs408/llm_knowledge 等，去 PII/去印尼制度后 ~41M token）
+    "api_qa": ["api_qa"],
     "philosophy_zh": ["philosophy_zh"],
 
 }

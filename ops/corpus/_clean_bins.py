@@ -84,9 +84,23 @@ def run_file(tok, src: pathlib.Path, dst: pathlib.Path, check_cjk: bool, seen: s
             start = i + 1
             st["docs"] += 1
             n = len(doc)
-            if n < 50 or n > 8000:
+            if n < 50:
                 st["drop_short"] += 1
                 continue
+            if n > 8000:
+                #: 长文档按段落切成 ~3000 字的块，再逐块判（annual_report 这种没有 EOS 的）
+                parts, buf = [], ""
+                for para in doc.splitlines():
+                    if len(buf) + len(para) > 3000 and len(buf) >= 300:
+                        parts.append(buf); buf = ""
+                    buf += para + "\n"
+                if len(buf) >= 300:
+                    parts.append(buf)
+                doc = "\n".join(parts) if parts else ""
+                if not doc:
+                    st["drop_short"] += 1
+                    continue
+                n = len(doc)
             if check_cjk and sum(1 for ch in doc if "\u4e00" <= ch <= "\u9fff") / n < 0.3:
                 st["drop_cjk"] += 1
                 continue
