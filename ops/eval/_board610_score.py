@@ -1,0 +1,81 @@
+# -*- coding: utf-8 -*-
+"""用 **榜单口径 v5.6+patch+key1123b** 给一份 _board610_run.py 生成的答卷判分（本地、纯规则、0 成本）。
+
+与 `_judge610_batch.py` 的区别：
+  · 本脚本复用 `dist/judge_v5/judge.py`（榜单同一实现，规则判分）；
+  · 前者是 judge v5（DeepSeek API、0/1 语义判），只用于筛查/跨判据对照，**不能入榜**。
+
+用法：
+  python ops/eval/_board610_score.py --answers board/v10_610.jsonl --name v10
+输出：一行 JSON（总分/分卷/分维），可直接写进 board610.json。
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import pathlib
+import sys
+
+
+def load_bench(repo: pathlib.Path) -> dict:
+    bench = {}
+    specs = [("v3", repo / "docs/bench/bench300-v3-1123.json", True),
+             ("tool", repo / "dist/20261122/bench/tool_125.json", False),
+             ("supp", repo / "dist/20261122/bench/supp_200.json", False)]
+    for suite, p, skip_agent in specs:
+        if not p.is_file():
+            p = repo / "docs/_archive-610-20261123" / p.relative_to(repo)
+        items = json.loads(p.read_text(encoding="utf-8"))
+        for it in items:
+            if skip_agent and it.get("dim") == "agent":
+                continue
+            bench[(suite, int(it["id"]))] = it
+    return bench
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--answers", required=True)
+    ap.add_argument("--name", default="")
+    ap.add_argument("--repo", default=".")
+    a = ap.parse_args()
+    repo = pathlib.Path(a.repo).resolve()
+    sys.path.insert(0, str(repo / "dist/judge_v5"))
+    from judge import judge_code, judge_item  # noqa: E402
+
+    bench = load_bench(repo)
+    rows = [json.loads(l) for l in pathlib.Path(a.answers).open(encoding="utf-8") if l.strip()]
+    by_suite = collections.defaultdict(lambda: [0, 0])
+    by_dim = collections.defaultdict(lambda: [0, 0])
+    missing = 0
+    for r in rows:
+        key = (r["suite"], int(r["qid"]))
+        it = bench.get(key)
+        if it is None:
+            missing += 1
+            continue
+        #: code 维是**执行判据**（跑 bench/code_tests.json 的 assert），只验语法会把空壳判满分
+        if (r.get("dim") or it.get("dim")) == "code":
+            v = judge_code(it, r["text"])
+        else:
+            v = judge_item(it, r["text"])
+        ok = 1 if (v.get("ok") if isinstance(v, dict) else bool(v)) else 0
+        by_suite[r["suite"]][0] += ok
+        by_suite[r["suite"]][1] += 1
+        by_dim[r.get("dim") or it.get("dim") or "?"][0] += ok
+        by_dim[r.get("dim") or it.get("dim") or "?"][1] += 1
+    total = sum(x[0] for x in by_suite.values())
+    n = sum(x[1] for x in by_suite.values())
+    out = {"name": a.name or pathlib.Path(a.answers).stem,
+           "judge": "v5.6+patch+key1123b", "n": n, "total": total,
+           "rate": round(100.0 * total / max(1, n), 1),
+           "suites": {k: {"ok": v[0], "n": v[1]} for k, v in by_suite.items()},
+           "dims": {k: {"ok": v[0], "n": v[1]} for k, v in sorted(by_dim.items())},
+           "missing_bench_keys": missing}
+    print(json.dumps(out, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
