@@ -395,6 +395,83 @@ invalid per §3.0.1, so the first measurement is taken at the v1.0 stop.
 
 ---
 
+## 7. Training stack, and the gap to Qwen2.5-1.5B
+
+### 7.1 What we actually run (no FSDP, no Megatron)
+
+**We have no production FSDP or Megatron experience — and at this scale we do not need it.** The
+whole 36B-token run is plain **DDP (2 ranks) + `torch.compile`**, one full model replica per A800:
+
+| Item | Value |
+|---|---|
+| Parallelism | DDP ×2 (no TP / PP / FSDP / ZeRO sharding) |
+| Per-card footprint | 74 GB / 80 GB — model fp32 ≈ 6 GB, Adam moments ≈ 12 GB, rest is activations + compile workspace |
+| Micro-batch | `micro 3 × seq 4096 × accum 8` = 196,608 tokens/step |
+| Throughput | ~21k tok/s steady (2 cards), ~15–19k during data cleaning on the same box |
+| Checkpoint | 17 GB fp32 `latest.pt`, atomic write (`.tmp` + `os.replace`), every 500 steps |
+
+**Why sharding is unnecessary here:** 1.5B params × (4 B weights + 8 B Adam) ≈ 18 GB fits in 80 GB
+with room for activations; adding more cards only splits the batch, so DDP is the right tool.
+The failures we did hit were *not* parallelism failures: a killed chain after saving a checkpoint
+(no `训练 rc=`), a sampler that replayed already-seen data after restart, NCCL P2P/IB quirks on
+this host (fixed with `NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1`), and compile warmup making the first
+hundred steps look slow.
+
+**What would force FSDP/Megatron:** a 3B+ dense model (weights+optimizer > 80 GB with activations),
+long-context training at 8–32K (activation memory), or scaling past 2–4 cards where model-parallel
+actually pays. Practical path: **FSDP2** (`torch.distributed.fsdp`, shard params/optimizer, keep
+DDP-style code) first; **Megatron-Core** (TP + PP + sequence parallel) only above ~10B or when
+throughput per card becomes the bottleneck. Validate on a 3B × 2-card smoke run before touching a
+real run; the checkpoint writer must be replaced with sharded saves at the same time.
+
+### 7.2 Why we are behind Qwen2.5-1.5B (396 vs 234 on 610)
+
+| | Laniakea-1.5B | Qwen2.5-1.5B |
+|---|---|---|
+| Pretraining tokens | **36B** (24 tok/param) | **18T** (≈ 500× more) |
+| Data | Chinese web/books + books_v5 OCR + math/code, hand-curated, ~23 buckets | web + academic + code + math + **synthetic data filtered by reward models**, multilingual |
+| Architecture | d2304 · L28 · h16 · kv4 · ctx 4096 · vocab 65,536 · tied | L28 · GQA 12 Q / 2 KV · ctx up to 128K · larger vocab |
+| Post-training | 344k SFT rows (V10) / 32k rows (V11) | SFT + preference optimisation on a much larger instruct set |
+| 610 (frozen board) | 234 (38%) | 396 (65%) |
+
+The gap is **almost entirely tokens and data**, not architecture: the same 28-layer depth and a
+comparable width, but 500× less training and no reward-model filtering or synthetic curriculum.
+Qwen2.5's own report credits the jump from 7T→18T tokens and specialised code/math experts
+([Qwen2.5 Technical Report](https://arxiv.org/html/2412.15115), [model card](https://huggingface.co/Qwen/Qwen2.5-1.5B)).
+At 21k tok/s on 2×A800, 18T tokens would take **~27 years** — so "train more" is not a plan at this
+budget; the only levers are *better* data and *post-training*.
+
+### 7.3 Who is above us, and what it would take
+
+Small-model board (`docs/bench/board610_small.png`, 44 models, frozen judge v5.6+patch):
+
+| # | Model | Params | 610 |
+|---:|---|---:|---:|
+| 1 | Qwen3-1.7B | 1.7B | 404 |
+| 2 | Qwen2.5-1.5B-Instruct | 1.5B | 396 |
+| 3 | Qwen3.5-0.8B-Instruct | 0.8B | 366 |
+| 4 | Qwen2.5-0.5B-Instruct | 0.5B | 355 |
+| 5 | Qwen3-0.6B | 0.6B | 354 |
+| 6 | MiniCPM-1B-sft | 1B | 325 |
+| 7 | MiniCPM4-0.5B | 0.5B | 308 |
+| 8 | R1-Distill-7B | 7B | 244 |
+| 9 | Hunyuan-0.5B | 0.5B | 237 |
+| **10** | **v8.15 (ours)** | 1.5B | **234** |
+
+Realistic ladder to climb, cheapest first:
+
+| Lever | Cost | Expected |
+|---|---|---|
+| **V11 SFT** (32,381 curated rows, 2 epochs) | ¥10–20 | behaviour, not 610; may add 5–15 points from format/tool rows |
+| **Distillation** from the paid answer sheets (GPTC/Claude/Grok on 610 + chat prompts) | API ¥ for more prompts | the only route to Qwen-class knowledge at our token budget |
+| **+100B tokens** (36B → 136B) at 21k tok/s | ¥7.3k, ~55 days | largest single gain available here; still 130× below Qwen |
+| **Post-training** (SFT → DPO on preference pairs) | ¥100s | +10–20 on format/robotics/empathy, small on knowledge |
+| **Architecture** (8K ctx, GQA 16/2, 100k vocab) | rebuild from scratch | neutral-to-positive on 610, expensive |
+
+Honest target: **250–270 on the frozen 610** after V11 + distillation-driven data, i.e. past
+Hunyuan-0.5B and R1-Distill-7B, still far below Qwen2.5-1.5B. Getting to 396 needs ~10× the tokens
+and a reward-model data pipeline — a different project, not a different recipe.
+
 ### 6.4 Common-sense traps and an emotional-response probe (2026-11-15)
 
 **Twenty common-sense trap questions** ("ten birds on a tree, one is shot --- how many are
