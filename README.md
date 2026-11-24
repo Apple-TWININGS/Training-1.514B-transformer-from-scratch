@@ -52,24 +52,12 @@ separate rulers cover that, and they are deliberately **not** folded into the 61
   Checked mechanically: salutation · sign-off · required elements · length · no invented private data.
   Fraction passed out of 30.
 
-| Arm | Empathy | Off-topic | Robotic | Orality 0–1 | Letters |
-|---|---|---|---|---|---|
-| v4 + chatpatch | 80.0% | 19.4% | 2.8% | 0.33 | — |
-| v6d (s16 recipe) | 80.0% | 13.9% | 2.8% | 0.39 | — |
-| v7b | 80.0% | 5.6% | 8.3% | 0.22 | — |
-| v9 | 80.0% | 22.2% | 2.8% | 0.30 | 1/30 |
-| v814 | 60.0% | 16.7% | 8.3% | 0.43 | 1/30 |
-| soft_v5 | 60.0% | 25.0% | 2.8% | 0.14 | — |
-| soft_v5 + patch | 60.0% | 27.8% | 0.0% | 0.34 | — |
-| v4 | 60.0% | 11.1% | 8.3% | 0.11 | — |
-| v4plus | 60.0% | 5.6% | 2.8% | 0.13 | — |
-| v812 | 60.0% | 16.7% | 11.1% | 0.32 | 0/30 |
-| v810 | 40.0% | 22.2% | 11.1% | 0.31 | 1/30 |
-| v6d | 40.0% | 11.1% | 2.8% | 0.18 | — |
-| v813 | 40.0% | 22.2% | 8.3% | 0.44 | 0/30 |
-| v88 | 40.0% | 22.2% | 0.0% | 0.38 | 0/30 |
-| v815 | 20.0% | 27.8% | 5.6% | 0.44 | 0/30 |
-| v89 | 0.0% | 36.1% | 5.6% | 0.26 | 2/30 |
+![Chat-37 behavioural rulers — 16 SFT arms](docs/figs/chat37-arms.png)
+
+*Sixteen SFT arms on the same 37 prompts: empathy hit-rate (5 distress items, each worth 20 pp),
+off-topic, robotic phrasing, orality; the letters score (`x/30`, structural) sits next to the arm
+name. Raw numbers in `docs/reports/九题探针-20261123.md` and `.cache/chat37/*.json`; regenerate the
+figure with `ops/eval/_plot_chat37.py`.*
 
 **What moved.** Empathy went **20.0% (v8.15) → 80.0% (V9)** after removing 167 "laughing at bad
 news" pairs and 2,819 filler "haha" lines — the biggest behavioural win of the week, and it went
