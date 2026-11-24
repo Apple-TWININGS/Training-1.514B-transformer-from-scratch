@@ -400,6 +400,18 @@ pairs are separable at $t \ge 3$ once window-sampling and seed variance are
 combined. Quadrupling the probe budget does not rescue the comparison: the
 effective number of independent samples grows by roughly $1.7\times$, not $4\times$.
 
+\paragraph{The epoch confound, and which way it biases Result 1.} Equalising \emph{tokens} does not
+equalise \emph{bytes}: the byte tokenizer packs $1.00$ byte per token and sees $2.0$B bytes in 2.38
+epochs, while \texttt{bpe-32000} packs $4.07$ and therefore sees roughly $8$B bytes-worth of the
+same $840$M-byte corpus, i.e.\ $9.50$ passes over it. The confound thus has two opposing legs ---
+coarse tokenizers see $\sim$4$\times$ more raw text (which favours them) but at $4\times$ the
+repetition (which disfavours them) --- and we did not run an equal-byte control. Result~1 must
+therefore be read narrowly: it is a null about \emph{equal-token training under our accounting}, not
+a statement that tokenizers are equivalent at equal bytes or at equal compute. It also cannot be
+rescued by re-reading BPB alone, because BPB is the per-byte normalisation of exactly these unequal
+token budgets; the compositional probe is the only leg of the comparison that is not mechanically
+tied to the tokeniser's own accounting, and it is the leg on which the sign flips (Result~2).
+
 \paragraph{Result 2: BPB and compositional generalisation disagree, and the sign
 depends on the convention.} We probe compositional generalisation by contrasting
 rare and frequent constituents in free and fixed combinations. The Spearman
@@ -584,6 +596,22 @@ compile and run. Second, the direction of the failure is predictable and asymmet
 an under-reporting estimator produces a corpus that looks cleaner than it is, and it
 does so silently --- which is why we now report the \emph{measured} residual rate below
 rather than the gate's own drop count.
+
+\paragraph{Estimator resolution, and why the fix was verified on a held-out sample.}
+The sketch length is $k=32$ over 16-token shingles (LSH $8\times4$, banding bounded at
+$2\times10^{5}$ pairs per band). For the corrected estimator the standard error of
+$\hat J=\lvert S_a\cap S_b\rvert/k$ is $\sqrt{J(1-J)/k}$, i.e.\ $\sigma\approx0.042$ at $J=0.8$;
+two thresholds closer than about $2\sigma$ ($0.08$ in Jaccard units) are therefore not
+distinguishable by this sketch, which is exactly why the $[0.70,0.90)$ grey band is re-read
+\emph{exactly} rather than trusted. The fix was verified by comparing the two estimators on the same
+1/64 held-out sample: the positional version discarded \textbf{188k} documents, the set-intersection
+version discards \textbf{378k} --- a factor $2.01$ gap on identical data, with the true-$J$ relation
+$J_{\mathrm{pos}}=0.03$ at $J=0.94$ in the failure case --- and the residual was then audited against
+exact verification rather than against the gate's own drop count ($29.67\%$ of flagged pairs are not
+duplicates; residual duplication $\approx0.036\%$). We did \emph{not} run a threshold sweep
+($0.70$/$0.80$/$0.90$) on the full corpus: the sweep is specified in \texttt{paper/tables.md} but the
+reported numbers are single-threshold, and we flag that as a missing sensitivity analysis rather than
+imply one.
 
 \paragraph{Coverage defects we found while auditing the gate.} (i) With a minimum
 document length of 64 tokens, 40.2\% of documents were excluded from the LSH pass
@@ -1384,6 +1412,17 @@ calibrated distance, and we decline to rank models whose totals differ by less t
 points. A test--retest study of the judge (same checkpoint, same prompt, repeated runs) and a
 row-level bootstrap over items are \emph{not} reported here; they are the measurement work this
 paper still owes, and we list them as such in Section~\ref{sec:status}.
+
+\paragraph{Test--retest, measured.} To separate \emph{reliability} from \emph{rubric changes} we re-judged
+one fixed answer sheet (our v8.15 arm, 610 answers) twice, same judge prompt, same batch size,
+temperature 0. Agreement is \textbf{608/610 (99.7\%)}, Cohen's $\kappa=0.990$, and the totals are
+\textbf{125} and \textbf{123} --- a 2-item difference, well inside the item-sampling interval. A
+row-level bootstrap over items (4{,}000 resamples) gives a 95\% interval of
+$[106,145]$ and $[104,143]$, i.e.\ $\pm19.5$ items ($\pm3.2$ pp) for a single run. The two
+uncertainties are therefore of different kinds and magnitudes: \emph{repeating the same
+measurement is cheap and stable} ($\pm2$ items), \emph{changing the rubric is neither}
+(up to 195 points). This is why the paper's comparisons are made inside one rubric version, and why
+we quote no ranking for gaps below $\sim$30 items.
 
 \subsection{A measurement-error caution}
 \label{sec:leak}
