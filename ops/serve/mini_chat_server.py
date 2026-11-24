@@ -142,7 +142,7 @@ def generate(model, tok, prompt: str, n_tokens: int = 256, temp: float = 0.8,
     return tok.decode(out).strip(), hit_eos, len(out)
 
 
-PAGE = r"""<!doctype html><meta charset="utf-8"><title>1.5B 对话</title>
+PAGE = r"""<!doctype html><meta charset="utf-8"><title>Laniakea-1.5B 对话</title>
 <style>
 :root{--wp:linear-gradient(135deg,#1b2735 0%,#090a0f 100%)}
 *{box-sizing:border-box}
@@ -178,7 +178,7 @@ label{color:#aab3c0;font-size:13px}
 <div class="wrap">
 <div class="glass">
   <div class="head">
-    <h2>1.5B 对话</h2>
+    <h2>Laniakea-1.5B 对话</h2>
     <select id="m"></select>
     <span class="hint" id="s"></span>
     <span style="flex:1"></span>
