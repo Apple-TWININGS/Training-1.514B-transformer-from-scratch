@@ -52,13 +52,14 @@ def n_params(model):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["ddp", "fsdp2"], default="ddp")
+    ap.add_argument("--mode", choices=["ddp", "fsdp2", "zero3"], default="ddp")
     ap.add_argument("--arch", choices=list(ARCHS), default="1.5b")
     ap.add_argument("--steps", type=int, default=20)
     ap.add_argument("--warmup", type=int, default=3)
     ap.add_argument("--micro", type=int, default=2)
     ap.add_argument("--seq", type=int, default=2048)
     ap.add_argument("--lr", type=float, default=1e-4)
+    ap.add_argument("--zero-stage", type=int, default=3)
     ap.add_argument("--compile", type=int, default=0, help="1=torch.compile（与主训练一致）")
     ap.add_argument("--out", default="")
     a = ap.parse_args()
@@ -73,6 +74,19 @@ def main() -> int:
     model = build(arch).cuda()
     if a.compile:
         model = torch.compile(model)
+    engine = None
+    if a.mode == "zero3":
+        import deepspeed
+        cfgs = {
+            "zero3": {"zero_optimization": {"stage": a.zero_stage, "offload_optimizer": {"device": "none"}}},
+        }
+        ds_cfg = {"train_batch_size": a.micro * world, "train_micro_batch_size_per_gpu": a.micro,
+                  "gradient_accumulation_steps": 1, "steps_per_print": 10 ** 9,
+                  **cfgs["zero3"]}
+        _opt = torch.optim.AdamW(model.parameters(), lr=a.lr, betas=(0.9, 0.95),
+                                 weight_decay=0.1, fused=True)
+        model, opt, _, _ = deepspeed.initialize(model=model, optimizer=_opt, config=ds_cfg)
+        engine = model
     if a.mode == "fsdp2":
         from torch.distributed.fsdp import fully_shard, MixedPrecisionPolicy
         from torch.distributed.device_mesh import init_device_mesh
@@ -82,8 +96,9 @@ def main() -> int:
         fully_shard(model)
     else:
         model = torch.nn.parallel.DistributedDataParallel(model, device_ids=[local])
-    opt = torch.optim.AdamW(model.parameters(), lr=a.lr, betas=(0.9, 0.95),
-                            weight_decay=0.1, fused=True)
+    if engine is None:
+        opt = torch.optim.AdamW(model.parameters(), lr=a.lr, betas=(0.9, 0.95),
+                                weight_decay=0.1, fused=True)
 
     g = torch.Generator(device="cuda").manual_seed(1234 + rank)
     x = torch.randint(0, arch["vocab"], (a.micro, a.seq), device="cuda", generator=g)
@@ -91,12 +106,19 @@ def main() -> int:
     torch.cuda.reset_peak_memory_stats()
     t0 = None
     for s in range(1, a.steps + 1):
-        opt.zero_grad(set_to_none=True)
-        with torch.amp.autocast("cuda", dtype=torch.bfloat16):
-            logits = model(x)
-        loss = F.cross_entropy(logits.view(-1, logits.size(-1)).float(), x.view(-1))
-        loss.backward()
-        opt.step()
+        if engine is not None:
+            with torch.amp.autocast("cuda", dtype=torch.bfloat16):
+                logits = engine(x)
+            loss = F.cross_entropy(logits.view(-1, logits.size(-1)).float(), x.view(-1))
+            engine.backward(loss)
+            engine.step()
+        else:
+            opt.zero_grad(set_to_none=True)
+            with torch.amp.autocast("cuda", dtype=torch.bfloat16):
+                logits = model(x)
+            loss = F.cross_entropy(logits.view(-1, logits.size(-1)).float(), x.view(-1))
+            loss.backward()
+            opt.step()
         if s == a.warmup:
             torch.cuda.synchronize()
             t0 = time.time()
