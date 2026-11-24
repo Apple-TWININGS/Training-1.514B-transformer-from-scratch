@@ -1,4 +1,4 @@
-# 从零训练一个 1.5B Transformer（中文版）
+# Laniakea-1.5B：从零训练一个 1.5B Transformer（中文版）
 
 > 英文为**主版本**：[`README.md`](README.md)。本页只留当前状态与结论，历史长文在 git 历史里。
 
