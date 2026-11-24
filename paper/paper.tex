@@ -190,6 +190,39 @@ not measured in this paper.}
 \label{fig:lrfamily}
 \end{figure}
 
+\paragraph{Parallelism: what compilation and sharding buy at this size.}
+On a spare single A800 we benchmarked the training stack itself (synthetic tokens, AdamW fused,
+fp32 master weights with bf16 autocast, micro $2\times$ seq $2048$; Table~\ref{tab:parallel}).
+Two results matter for anyone reproducing a small model on rented hardware. First,
+\texttt{torch.compile} is the single largest lever: $+32\%$ throughput and, unexpectedly,
+$10.8$\,GB \emph{less} peak memory, because fusing the $65{,}536$-entry head with the loss removes
+the fp32 logits materialisation. Second, FSDP2 at world size $1$ is a \emph{memory} tool rather
+than a speed tool: it costs $3.3\%$ throughput for $8.3$\,GB of headroom, which is the difference
+between micro $2$ and micro $3$ (or seq $2048$ and $4096$) on the same card. A 3B trunk
+($2.66$B non-embedding-adjusted) fits on one $80$\,GB card at this batch size, so two-card
+experiments buy headroom rather than feasibility. DeepSpeed 0.20 hit three integration defects
+here --- ZeRO-1/2 ran without autocast (fp32 speed), ZeRO-3 failed on tied embeddings with a
+gradient-shape error, and its own \texttt{bf16} mode conflicts with the explicit fp32 casts in our
+attention --- which we report because "it installed" is not the same as "it trains".
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrr}
+\toprule
+configuration (1.5B unless noted) & tokens/s & peak VRAM & MFU \\
+\midrule
+DDP, eager                & 9{,}657  & 53.1\,GB & 29.7\% \\
+FSDP2, eager              & 9{,}047  & 41.5\,GB & 27.9\% \\
+DDP + \texttt{compile}    & \textbf{12{,}786} & 42.3\,GB & \textbf{39.4\%} \\
+FSDP2 + \texttt{compile}  & 12{,}368 & \textbf{34.0}\,GB & 38.1\% \\
+3B (2.66B) DDP, eager     & 6{,}303  & 73.6\,GB & 33.7\% \\
+\bottomrule
+\end{tabular}
+\caption{Single-card parallelism benchmark (spare A800, micro 2 $\times$ seq 2048, bf16 autocast,
+AdamW fused, synthetic tokens). MFU uses the 312 TFLOPS bf16 peak and includes the attention
+quadratic term. Measured 2026-11-24; harness \texttt{ops/scaling/\_bench\_parallel.py}.}
+\label{tab:parallel}
+\end{table}
+
 \paragraph{Restart confound.}
 The mid-run change of $b_2$ was implemented by restarting from the checkpoint at step 165{,}500:
 the trainer restores model weights and AdamW moments from that checkpoint and fast-forwards the

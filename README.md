@@ -461,8 +461,9 @@ Same-repo control: `M500L_S16` (1,512 persona/short-answer rows, 1,000 steps) ta
 
 ### 8.1 What we actually run (no FSDP, no Megatron)
 
-**We have no production FSDP or Megatron experience — and at this scale we do not need it.** The
-whole 36B-token run is plain **DDP (2 ranks) + `torch.compile`**, one full model replica per A800:
+**The production run has no FSDP or Megatron — at 1.5B it does not need them.** The whole 36B-token
+run is plain **DDP (2 ranks) + `torch.compile`**, one full model replica per A800. (FSDP2 was added
+as a measured side-car on 2026-11-24 — §8.2 — and is the chosen path for the 3B next model.)
 
 | Item | Value |
 |---|---|
@@ -486,7 +487,30 @@ DDP-style code) first; **Megatron-Core** (TP + PP + sequence parallel) only abov
 throughput per card becomes the bottleneck. Validate on a 3B × 2-card smoke run before touching a
 real run; the checkpoint writer must be replaced with sharded saves at the same time.
 
-### 8.2 Why we are behind Qwen2.5-1.5B (396 vs 234 on 610)
+### 8.2 Parallelism benchmark: what `compile` and FSDP buy at this size
+
+Measured on the spare **1×A800** with a synthetic-token harness (`ops/scaling/_bench_parallel.py`,
+AdamW fused, fp32 master weights + bf16 autocast — the same precision as the main run):
+
+| mode (1.5B, micro 2 × seq 2048) | tokens/s | peak VRAM | MFU |
+|---|---:|---:|---:|
+| DDP (eager) | 9,657 | 53.1 GB | 29.7% |
+| FSDP2 (eager) | 9,047 | 41.5 GB | 27.9% |
+| DDP + `torch.compile` | **12,786** | 42.3 GB | **39.4%** |
+| **FSDP2 + `torch.compile`** | 12,368 | **34.0 GB** | 38.1% |
+| **3B (2.66B actual) DDP, single card** | 6,303 | 73.6 GB | 33.7% |
+
+- **`compile` is the single biggest lever** (+32% over eager) and it also *frees* memory (−10.8 GB);
+- **FSDP2 at world=1 is a memory tool, not a speed tool**: −3.3% throughput for **−8.3 GB** — that is
+  what lets micro 2 → 3 or seq 2048 → 4096 on the same card;
+- **3B fits on one 80 GB card** at micro 2 × seq 2048 with bf16 autocast, so the two-card work is
+  about *headroom*, not about fitting;
+- DeepSpeed 0.20.0 hit three integration defects on this model: ZeRO-1/2 ran without autocast
+  (1.37k tok/s = fp32 speed), ZeRO-3 broke on **tied embeddings** (gradient-shape mismatch), and
+  DeepSpeed's own `bf16` conflicts with the fp32 casts inside our attention. Details and the
+  two-card plan: `docs/scaling/并行策略-20261125.md`.
+
+### 8.3 Why we are behind Qwen2.5-1.5B (396 vs 234 on 610)
 
 | | Laniakea-1.5B | Qwen2.5-1.5B |
 |---|---|---|
@@ -503,7 +527,7 @@ Qwen2.5's own report credits the jump from 7T→18T tokens and specialised code/
 At 21k tok/s on 2×A800, 18T tokens would take **~27 years** — so "train more" is not a plan at this
 budget; the only levers are *better* data and *post-training*.
 
-### 8.3 Who is above us, and what it would take
+### 8.4 Who is above us, and what it would take
 
 Small-model board (`docs/bench/board610_small.png`, 44 models, frozen judge v5.6+patch):
 
