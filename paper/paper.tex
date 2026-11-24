@@ -25,7 +25,7 @@
 \title{\bfseries Tokenizers Do Not Compete on Perplexity,\\
 and Corpus Composition Bounds Capability at 500M Parameters\\[2pt]
 \large A two-track study: a 1.3M-parameter character-level toy model for the tokenizer
-experiments, a 500M-parameter pre-training run for the data questions, and a 1.5B run in progress}
+experiments, a 500M-parameter pre-training run for the data questions, and a 1.5B run (\textsc{Laniakea-1.5B}) nearing completion}
 
 \author{Training-a-Transformer-from-Scratch}
 \date{\today}
@@ -86,12 +86,75 @@ pre-model gate returns 12356/120/110 for explicit self-harm phrases.
 
 \section{The 1.5B main run (2026-11)}\label{sec:main15}
 A 1.51B-parameter decoder (d=2304, L=28, H=16, KV=4, SwiGLU 5120, RoPE, QK-norm, tied
-embeddings) was trained from scratch on a 36B-token budget with a 30\% English,
-Chinese-mix curriculum; throughput 21.5k tokens/s on two 80GB GPUs (2-way DDP).
-Validation loss (819,200 held-out tokens) fell from 2.846 at 84.5k steps to 2.675 at 129k.
-After supervised fine-tuning (307,780 samples, ~0.5 epoch at lr 3e-6), the resulting model scores
-\textbf{197/610} (32.3\%) on our in-house 610-item suite and
-65/150 (43.3\%) on a rule-judged English suite.
+embeddings) was trained from scratch on a 36B-token budget with a Chinese-first curriculum
+(Chinese 47.7\%, English 18.0\%, code 25.4\%, math/CoT 7.5\%); throughput 21.4k tokens/s on two
+80GB GPUs (2-way DDP), MFU $\approx 31\%$ against the A800 BF16 peak. Validation loss
+(819,200 held-out tokens, CPU-only so as not to contend with training) fell from 2.846 at 84.5k
+steps to 2.675 at 129k; at 90.5\% the run had consumed 32.6B tokens with zero alerts.
+
+Supervised fine-tuning is where the conversational behaviour is decided, and the 1.5B line is still
+behind its 500M predecessor on that axis. The best 610 arm (v8.15) reaches \textbf{234/610} on the
+frozen v5.6+patch board, the V9 arm \textbf{211/610} (35\%), and the newest 344k-row arm (V10)
+\textbf{210/610} (34.4\%) on the script checker --- V10 does not beat V9. Letters remain the weakest
+column: 0--2 of 30 for every 1.5B arm, because the mixture contains only 475 letter rows, while
+chat-37 empathy moved 20\% (v8.15) to 80\% (V9) once 167 ``laughing at bad news'' pairs and 2,819
+filler laughter lines were removed. The lesson we carry into the next SFT build is compositional:
+a 300-row remediation block inside 344k rows is 0.09\% of the mixture and cannot teach a layout.
+
+
+\paragraph{Annealing: a parametric schedule, and a mid-run change.}
+The learning-rate schedule is a member of a three-knob family rather than a single recipe:
+\begin{equation}
+p(s)=\mathrm{clamp}\!\left(\frac{s/T-b_2}{1-b_2},\,0,\,1\right),
+\qquad
+\mathrm{lr}(s)=L_{\mathrm{peak}}\,w(s)\left[f+(1-f)\,g\big(p(s)\big)\right],
+\label{eq:lrfam}
+\end{equation}
+where $w(s)=\min(1,s/W)$ is a linear warm-up ($W=200$), $b_2$ is the step fraction that switches
+the decay on, $f$ is a non-zero floor, and $g$ is the decay shape
+($g_{\mathrm{lin}}=1-p$, $g_{\cos}=\tfrac12(1+\cos\pi p)$, $g_{\mathrm{pow}}=1-p^{\gamma}$).
+The run in progress uses the linear member with $L_{\mathrm{peak}}=1.6\times10^{-4}$, $W=200$,
+$f=0.05$ --- a floor of $8\times10^{-6}$ rather than zero, so that the final steps still take small
+corrections instead of freezing --- and $b_2=0.905$.
+
+The decay switch is \emph{coupled} to the data mixture. In the same step in which $s/T$ crosses
+$b_2$, the sampler replaces the mid-run multipliers with the annealing multipliers
+(books $5.0$, wiki $4.0$, Chinese professional $4.5$, instruction seeds $5.0$, math $2.2$, code
+$1.3$, English $0.5$, web $0.4$). The rationale is that annealing quality needs both conditions to
+coincide: decaying the learning rate while still drawing the code-heavy mid mixture spends the
+low-LR steps on the wrong data, whereas switching to high-quality data without decaying lets the
+high learning rate wash it out. Coupling them at one switch point also makes $b_2$ interpretable as
+\emph{a data switch}, not as a progress percentage.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+plan & $b_2$ & decay steps & decay tokens & lr reached at 93\% \\
+\midrule
+original (2026-11-05) & 0.930 & 12,817 & 2.52B (7.0\%) & $1.60\times10^{-4}$ \\
+in force (2026-11-24) & 0.905 & 17,395 & 3.42B (9.5\%) & $1.18\times10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\caption{Mid-run change of the annealing point. The decay length follows
+$d=\min(d_{\max},R)$ with $d_{\max}\approx0.10$--$0.20\,T$ and $R$ the remaining budget; 7\% is short
+by WSD practice, 15\% would starve the base phase, so 9.5\% was chosen and the run restarted from the
+$\sim$90.5\% checkpoint (one checkpoint, no replay of trained tokens).}
+\label{tab:anneal}
+\end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.86\linewidth]{figures/lr_schedule.png}
+\caption{Realised schedule under the two plans. The dotted line marks the step at which the
+schedule was changed; the in-force plan enters decay at step 165,709 and holds a $5\%$ floor.}
+\label{fig:lrsched}
+\end{figure}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.86\linewidth]{figures/lr_family.png}
+\caption{Decay-shape family at $b_2=0.905$: same peak and same floor, three curvatures. The run in
+progress uses the linear member; cosine and power shapes are candidates for a continuation.}
+\label{fig:lrfamily}
+\end{figure}
 
 \section{Introduction}
 
