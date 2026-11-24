@@ -8,7 +8,7 @@ PY=/root/miniconda3/bin/python
 OUT=/root/autodl-tmp/ckpt_31b_v2
 DIR=/root/monitor/rep
 LOG=/root/_rep_monitor.log
-TOTAL=1261393
+TOTAL=183105   #: 2026-11-24 修：183,105 步（36B token）计划；旧值 1,261,393 属 31B 计划
 mkdir -p "$DIR"
 
 say() { echo "[$(date '+%F %T')] $*" >> "$LOG"; }
@@ -50,7 +50,7 @@ except Exception: print(0)' 2>/dev/null || echo 0)
       if [ "$step" -ge "$want" ] && [ ! -f "$marker" ]; then
         say "step=$step >= ${pct}% ($want) -> 跑复读体检"
         if ( cd /root/repo && "$PY" ops/eval/rep_check.py \
-               --out "$DIR" --tag "pct_$pct" >> "$LOG" 2>&1 ); then
+               --out "$DIR" --tag "pct_$pct" --device cpu --n 12 --max-new 32 --samples 3 >> "$LOG" 2>&1 ); then
           date '+%F %T' > "$marker"
           #: 从 pct_*.json 重建 trend.csv（带上 profile 列，便于同 profile 比较）
           "$PY" /root/repo/ops/eval/_rebuild_trend.py >> "$LOG" 2>&1 || true
