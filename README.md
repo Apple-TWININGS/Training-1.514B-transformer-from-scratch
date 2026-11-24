@@ -11,7 +11,7 @@
 | **Hardware** | 2×A800 80GB PCIe · ~21k tok/s · 74 GB/card · 2×DDP with compile |
 | **Pretraining** | **89.6%** — step 164,000, 2026-11-24 12:00 · 93% annealing point at step 170,288 (≈ 11-25 04:07) |
 | **SFT** | V10 (2026-11-24): 610 **210/610** · letters **2/30** · chat-37 empathy **3/5** — does not beat V9 |
-| **Rulers** | chat-37 (empathy / off-topic / robotic / orality) + letters-30 (structural). 610 is reference-only |
+| **Rulers** | chat-37 + letters-30 (behaviour) · **610 (knowledge/tool, frozen rubric v5.6+patch, still in use)** |
 | **Repo** | `ops/train` trainer · `ops/corpus` sampler + cleaners · `ops/eval` rulers and judges · `docs/bench` 610 board · `docs/sft` recipes |
 
 ## Training curves
@@ -44,12 +44,13 @@ chat-37 empathy **3/5** (V9 4/5). **V10 does not beat V9.**
 **Two small behavioural rulers (not benchmark scores).** See the next section — they are the ones
 that actually track "does it talk like a person".
 
-**The 610-item suite is reference-only.** Only the two boards and the machinery to regenerate
-them are kept: `docs/bench/board610.json` (+ `board610.png`, `board610.html`, `board610-v2.xlsx`)
-for the full board and board610_small.* for the small-model board. The answer keys
-(bench300-v3-1123.json) and the strict 0/1 judge column (strict_bin1123.json) stay with them.
-Every answer sheet and every judging artefact moved to docs/_archive-610-20261123/ — the benchmark
-measures knowledge/tool-calling, not conversational quality, so it no longer drives any decision.
+**The 610-item suite stays in use — with a frozen rubric.** The authoritative board is
+`docs/bench/board610.json` (+ `board610.png`, `board610.html`, `board610-v2.xlsx`) and the
+small-model board `board610_small.*`, all judged under **v5.6+patch**. Future arms are scored with
+`ops/eval/_judge610_batch.py` (0/1, batched, calibration first); the protocol is written down in
+`docs/bench/610-leaderboard-v5.md`. What *is* retired is the **rubric churn** — answer sheets and
+earlier judging artefacts stay in `docs/_archive-610-20261123/` for provenance, but scores from a
+different rubric are never mixed into the board.
 
 ## Speech & letters — the other two rulers (not part of the 610)
 
@@ -104,7 +105,7 @@ Regenerate with `python ops/bench/_build_speech.py`.
 | **Hardware** | 2× A800-80GB · **68 GB/card** for most of the run, **74 GB/card** since the 11-23 restart (same config; cause not pinned) · GQA + SwiGLU + RMSNorm + RoPE |
 | **Framework** | self-built (`ops/`): sampler, gate, archiver, monitor, eval |
 | **Multimodal** | **v2.1-VL** adapter (frozen SigLIP + projector + LoRA) — specified, ~¥61 to train |
-| **Behavioural eval** | **Chat 37 (empathy / off-topic / robotic phrasing / orality) + Letters 30 (structural)**; the 610-item benchmark is retired (see `docs/_archive-610-20261123/`) |
+| **Behavioural eval** | **Chat 37 (empathy / off-topic / robotic phrasing / orality) + Letters 30 (structural)** for behaviour; **610** (frozen rubric v5.6+patch) for knowledge/tool-calling — boards in `docs/bench/`, protocol in `docs/bench/610-leaderboard-v5.md` |
 | **Current progress** | pre-training **86.6%** (step 158,480 / 31.16B tokens, 2026-11-23 21:07) · **V10 SFT done** 11-24 01:19 (610 210/610, letters 2/30, empathy 3/5) · **V9 chat behaviour: empathy 17% → 50%, robotic phrasing 5% → 3%** |
 
 
@@ -358,12 +359,17 @@ Current clean readings (training paused):
 | 380k | 0.3183 | 7.22% | 1.67% | — |
 | 394.5k | **0.3806** | **7.22%** | 0% | 0.04 per 100 CJK |
 
-### 6.1 Model comparison — archived (2026-11-23)
+### 6.1 Model comparison — 610 (frozen rubric v5.6+patch)
 
-The former cross-model ruler (610 items: v3 285 + tool 125 + supplement 200) and the 500M
-post-training ablation that was measured on it have been **retired and archived** under
-`docs/_archive-610-20261123/`. They are kept for provenance only: across three rubrics the same
-answers moved by 10+ points, so the ranking was measuring the judge, not the model.
+The 610 suite (v3 285 + tool 125 + supplement 200) **remains our knowledge/tool ruler**. It is not
+a conversational ruler; chat-37 and letters-30 cover behaviour.
+
+**One rubric, one board.** The authoritative ranking is `docs/bench/board610.json` /
+`board610_small.png` (judge **v5.6+patch**, one unified re-judge, 2026-11-23). New arms are scored
+with `ops/eval/_judge610_batch.py` and appended to the same board; scores produced under a
+different rubric are never mixed in. The earlier churn — three rubrics moving the same answers by
+10–20 points — is exactly why the archive exists under `docs/_archive-610-20261123/`: it keeps the
+answer sheets and judging artefacts for provenance, not as a second scoreboard.
 
 ![610 small-model board (44 models, judge v5.6+patch, unified re-judge)](docs/bench/board610_small.png)
 
@@ -518,4 +524,4 @@ Code: MIT. Model weights: released with the run report. The **vision encoder is 
 (Apache-2.0), used frozen** — this project does not claim an end-to-end from-scratch multimodal
 model. Data licences are recorded per bucket in `docs/data/`.
 
-> **v7b（2026-11-21）**：75% 基座 + 307,780 条数据、后半程 lr 3e-6；**benchmark retired**；英文 150 = {'n': 150, 'ok': 65}。
+> **v7b（2026-11-21）**：75% 基座 + 307,780 条数据、后半程 lr 3e-6；benchmark 按**旧判据**计；英文 150 = {'n': 150, 'ok': 65}。
