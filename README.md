@@ -354,11 +354,13 @@ post-training ablation that was measured on it have been **retired and archived*
 `docs/_archive-610-20261123/`. They are kept for provenance only: across three rubrics the same
 answers moved by 10+ points, so the ranking was measuring the judge, not the model.
 
-![610 model ladder](docs/figs/610-ladder.png)
+![610 small-model board (44 models, judge v5.6+patch, unified re-judge)](docs/bench/board610_small.png)
 
-*Script-graded ladder (one point per item), restored for provenance: **V10 = 210 / 610** against
-the best historical arm **v8.15 = 233**. Strict 0/1 grading was not run on V10. Regenerate with
-`ops/eval/_plot_610.py`.*
+*The authoritative board lives in `docs/bench/` (`board610.json` / `board610_small.png`, judge
+**v5.6+patch**, one unified re-judge). Our best arms sit at **v8.15 = 234 (38%)** and **V9 = 211
+(35%)** — rank 10–11 of 44 small models; the same-size reference band is Qwen2.5-1.5B 396 (65%),
+R1-Distill-1.5B 201 (33%), Llama-3.2-1B 207 (34%). Scores from **different rubrics are not
+comparable** — see `docs/bench/610-leaderboard-v5.md` for the frozen protocol and the batch judge.*
 
 What replaced them: the behavioural pair in the "Speech & letters" section above — chat-37
 (empathy / off-topic / robotic / orality) and letters-30 (structural checks).
