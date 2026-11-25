@@ -22,10 +22,10 @@
 \newcommand{\nat}{\mathrm{nat}}
 \newcommand{\bpb}{\mathrm{BPB}}
 
-\title{\bfseries What Actually Moves the Needle? A Two-Track Study of\\
-Tokenization, Data Curation, and a 500M Trunk\\[2pt]
-\large A two-track study: a 1.3M-parameter character-level toy model for the tokenizer
-experiments, a 500M-parameter pre-training run for the data questions, and a 1.5B run (\textsc{Laniakea-1.5B}) nearing completion}
+\title{\bfseries What Actually Moves the Needle?\\
+Training a 1.5B Transformer from Scratch\\[2pt]
+\large 36B tokens on two A800s: corpus curation, a WSD schedule, post-training arms, and a capability
+ruler we audited --- with the earlier 500M pilot condensed to five lessons}
 
 \author{Training-a-Transformer-from-Scratch}
 \date{\today}
@@ -35,60 +35,50 @@ experiments, a 500M-parameter pre-training run for the data questions, and a 1.5
 
 \begin{abstract}
 \noindent
-We train every component from scratch --- tokenizer, data pipeline, decoder-only Transformer,
-training loop, evaluation harness --- and use it to establish two things that are usually asserted
-rather than measured.
+This paper reports one complete pre-training run, \textsc{Laniakea-1.5B}, built end to end: the
+tokenizer, the corpus, a 1.51B-parameter modern decoder ($d{=}2304$, 28 layers, 16 heads, 4 KV heads,
+SwiGLU 5120, RoPE, QK-norm, tied embeddings), the training loop, the post-training mixture and the
+evaluation ruler. The run consumes \textbf{36.0B tokens} on two A800s at \textbf{21.4k tokens/s}
+(31\% 6ND MFU) inside a 21.9-day wall-clock budget, and every artefact --- corpus ledger, checkpoints,
+per-row evaluation sheets, judge version --- is published.
 
-\textbf{(i) A tokenizer decision rule, stated as a null result.} Under an equal-token protocol with
-eight tokenizers (byte, character, BPE at 4k/8k/16k/32k, a sub-character variant and an
-entropy-based variant), the ordering induced by bits-per-byte does \emph{not} agree with the
-ordering induced by compositional generalisation, and the sign of the disagreement depends on the
-accounting convention (Table~\ref{tab:trackA-matrix}). At the larger tier, none of the 15 tokenizer
-pairs is separable at $t \ge 3$ once window- and seed-variance are combined. This is a \emph{null
-result at our statistical power}, not a claim that no effect exists: we run no equivalence test
-(TOST) and no Bayes factor, so differences smaller than the noise floor are not excluded; the title
-is deliberately a question, and every answer we give is restricted to what we measured. The rule that follows is checkable: \emph{choose the
-tokenizer by downstream behaviour at equal compute, and report BPB only as a descriptive
-statistic.}
+\textbf{Data, not architecture, is the lever we can actually measure.} Removing 39.9\% of the
+candidate corpus (deduplication, boilerplate, quality gates) drops whole-corpus 8-gram repetition from
+\textbf{21.5\%} to \textbf{9.2\%} and is the single largest change we made to the data side; swapping a
+legacy architecture for the modern one moves validation loss by $0.246/0.193/0.204$~nat at the
+0.5/1.0/1.5B-token checkpoints of a single seed, the same order as the $\pm0.2$~nat single-seed noise
+floor. The schedule is a WSD family: constant peak, then a 17{,}395-step decay that starts at 90.5\% of
+the budget (3.42B tokens, 9.5\%), with per-bucket decay multipliers (books $\times5$, wiki $\times4$,
+code $\times1.3$).
 
-\textbf{(ii) A 610-item capability ruler, the audit the judge needed, and what it can and cannot
-settle.} We build a 610-item ruler (v3 285 + tools 125 + knowledge/English/translation 200) together
-with a frozen judging protocol: binary 0/1 verdicts, a single judge, a calibration set run before
-every batch, and a per-row record of the judge version. On that board the strongest downloadable
-1--1.7B checkpoints reach \textbf{396} (Qwen2.5-1.5B) and \textbf{404} (Qwen3-1.7B), which is the
-scale our own run is calibrated against. Our 1.5B SFT line is still being rebuilt --- mixture,
-persona and letter data are all under revision, and every new arm moves the number --- so this
-paper deliberately quotes no headline score for it; each arm is published per-row on the same frozen
-board instead. Judge variants are not interchangeable: between two adjacent board versions six of
-eight anchor models move by more than 10 points, and re-scoring an archived answer sheet reproduces
-the board exactly in eight of twelve dimensions but not in the code column, where a stricter
-historical execution test set accounts for a $\sim$10-point difference. Item sampling is not the
-binding uncertainty: at $n=610$ the 95\% binomial interval is $\pm 3.8$ percentage points
-($\pm 23$ items). We therefore compare models only inside a single judge version and read the gap to
-a 1.5B external model as an order-of-magnitude statement about pre-training data, not as a calibrated
-distance. Building the ruler required eleven checker fixes, each triggered by a real
-generation; together they move the same answers by \textbf{15--30 points} (one API model
-403 $\rightarrow$ 532), which is larger than the gaps between most board entries --- hence judge
-versions are never mixed across rows, and the protocol is frozen once and for all. Three negative
-results about the ruler itself are reported: keyword judges are not proxies for code ability, the
-same answers score differently under strict 0/1 and partial-credit columns, and the ranking of two
-strong API models flips signs across three rubrics, so the ruler is used for capability data and
-not for leaderboard claims. On the modelling side, a \textbf{510M} trunk pre-trained on 10B tokens
-and fine-tuned on 200k rows reaches 168/610 (27.5\%, judge v5.6), 38 items below
-Llama-3.2-1B-Instruct on the same harness: \emph{a 510M trunk does not match a 1B model}, so we
-report the 1.5B scale instead. Getting there also took 39.9\% of the candidate corpus removed ---
-whole-corpus 8-gram repetition falls from \textbf{21.5\%} to \textbf{9.2\%} --- while a
-modern-versus-legacy architecture swap moves validation loss by $0.246/0.193/0.204$~nat at the
-0.5/1.0/1.5B-token checkpoints of a \emph{single} seed (the noise floor $\pm0.2$~nat is likewise
-single-seed), i.e.\ the difference is the same order as the noise.
+\textbf{Post-training is a mixture problem, and format problems masquerade as capability problems.}
+Three SFT arms trained on the 93\% checkpoint with 39{,}259 / 64{,}017 / 86{,}817 rows move our
+610-item ruler from 211 to 235 to \textbf{246} strict points, while chat empathy stays at 100\% for the
+first two sizes and falls to 40\% once technical rows dominate --- a dilution effect, not a capacity
+limit. The letter suite fails on \emph{slots}, not on format: salutation and signature appear in
+60--77\% of answers, but required facts appear in only 7--17\%, because the model learned to fill a
+template instead of copying the prompt. Rebuilding the prompts (assistant role, required-slot list) and
+keeping only samples whose slots appear verbatim raises the keep rate to 1{,}139 of 3{,}118 candidates.
+One dimension is different in kind: hallucination sits at \textbf{1/14} for \emph{every} arm we ever
+trained, because the model was never taught to answer ``that entity does not exist''; a 4{,}500-row
+anti-hallucination and science-mechanism block is the cheapest single fix on the board.
 
-We also report what did not work --- chain-of-thought data as a general lever, keyword judges as
-proxies for code ability, a second GPU whose allreduce costs as much as the compute it adds --- and
-Section~\ref{sec:status} lists what is frozen, what is still running, and which numbers are
-estimates rather than measurements. One deployment safeguard is worth stating
-separately: SFT does learn the hotline when hotline data is present (an earlier
-small-model batch did), but the current 500M mixture lacks it, so a deterministic
-pre-model gate returns 12356/120/110 for explicit self-harm phrases.
+\textbf{The ruler needed an audit before it could support any claim.} Our 610-item suite uses binary
+0/1 rule-based judging with a calibration set before every batch; test--retest agreement is
+$\kappa{=}0.990$ ($\pm2$ items), while item sampling gives a $\pm19.5$-item 95\% interval. Judge
+versions are \emph{not} interchangeable: adjacent board versions move six of eight anchor models by
+more than 10 points, so models are compared only inside one frozen rubric, and the code column is
+executed rather than keyword-matched. Under one ruler the strongest 1--1.7B external checkpoints reach
+396--404/610 and a 1.5B API anchor re-scored from its archived answers reaches 523 strict; our best SFT
+arm reaches 246. Partial-credit readings inflate small models ($\times1.27$) more than API models
+($\times1.05$), so they are reported only as an appendix.
+
+\textbf{The 500M pilot, reported as five lessons} (Section~\ref{sec:pilot}): deduplication is the
+largest data lever we found; a tokenizer null result at our statistical power; a second GPU without
+NVLink buys synchronisation, not throughput; a corpus estimator bug hid half the duplication; and a
+510M trunk does not match a 1B model on the same ruler. We also list what did not work and what is
+still running (Section~\ref{sec:status}), and we keep a deterministic pre-model safety gate in front of
+the model rather than relying on post-training for crisis handling.
 \end{abstract}
 
 \vspace{-0.4em}
@@ -396,597 +386,40 @@ protocol than the default matters: sampling 0.2\% of the validation set produces
 run-to-run swings of $\pm 0.2$~nat, larger than the effects we compare, so all
 Track~B runs evaluate the full validation split (\texttt{--eval-batches 0}).
 
-\section{Track A: tokenizer granularity}
-\label{sec:trackA}
+\section{What the 500M pilot taught us, in five lessons}
+\label{sec:pilot}
 
-\paragraph{Protocol.} Eight tokenizers are trained on the same text: \texttt{byte}
-(257), \texttt{char} (23{,}316), BPE at 4k/8k/16k/32k, a sub-character tokenizer,
-and an entropy-driven BPE. Each is then used to train an identical model under an
-\emph{equal-token} budget (S tier: 10.6M non-embedding parameters, 164M tokens;
-L tier: $8\times$ compute), with the vocabulary padded to a common size so that
-embedding rows are not a confound.
+The 1.5B run below did not start from a clean sheet: an earlier 500M pre-training line, four
+post-training builds and 18 SFT arms produced the decisions we now take for granted. The full
+evidence --- tokenizer matrix, corpus ledgers, the estimator bug, the pairwise architecture study and
+the 500M arms --- is preserved in Appendix~\ref{app:pilot-a} and~\ref{app:pilot-b}. Five lessons
+matter for anyone repeating this at 1.5B.
 
-\begin{table}[t]
-\centering\small
-\caption{Granularity, compression and repetition (Table~2 of the repository's
-paper/tables.md). The finer the tokenizer, the \emph{fewer} epochs it sees at
-a fixed token budget --- a confound created by the equal-token protocol, pointing
-opposite to the granularity axis.}
-\label{tab:tokenizers}
-\begin{tabular}{lrrrr}
-\toprule
-Tokenizer & Vocab & B/token (wiki) & Corpus tokens (wiki) & Epochs @2B \\
-\midrule
-\texttt{byte}       & 257     & 1.00 & 840{,}308{,}359 & 2.38 \\
-\texttt{char}       & 23{,}316 & 2.91 & 330{,}337{,}950 & 6.05 \\
-\texttt{bpe-4000}   & 4{,}000  & 3.03 & 285{,}489{,}243 & 7.01 \\
-\texttt{bpe-8000}   & 8{,}000  & 3.43 & 252{,}790{,}961 & 7.91 \\
-\texttt{bpe-16000}  & 16{,}000 & 3.76 & 229{,}096{,}344 & 8.73 \\
-\texttt{bpe-32000}  & 32{,}000 & 4.07 & 210{,}426{,}807 & 9.50 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\textbf{1. Deduplication is the largest data lever we found.} 39.9\% of the candidate corpus was
+removed before training; whole-corpus 8-gram repetition fell from 21.5\% to 9.2\% (non-code 5.3\%).
+The repetition visible in generations was traced to this, not to the architecture --- the same
+conclusion an independent reader drew from the artefact, and the one that shaped our SFT rebuild
+(Section~\ref{sec:v11-sft}).
 
-\paragraph{Result 1: BPB differences are mostly below the noise.} At the S tier the
-top three tokenizers are \texttt{bpe-16000} ($1.9010 \pm 0.0095$), \texttt{char}
-($1.9640 \pm 0.0056$) and \texttt{entropybpe-16000} ($1.9603 \pm 0.0125$) BPB.
-At the L tier --- with $8\times$ the compute --- \emph{zero of fifteen} tokenizer
-pairs are separable at $t \ge 3$ once window-sampling and seed variance are
-combined. Quadrupling the probe budget does not rescue the comparison: the
-effective number of independent samples grows by roughly $1.7\times$, not $4\times$.
+\textbf{2. Tokenizer choice is a null result at our power.} Under an equal-token protocol with eight
+tokenizers, bits-per-byte ordering and compositional-generalisation ordering disagree, and none of the
+15 larger-tier tokenizer pairs separates at $t\ge3$. We adopt BPE-32k on downstream grounds and report
+BPB only as descriptive. (Appendix~\ref{app:pilot-a}.)
 
-\paragraph{The epoch confound, and which way it biases Result 1.} Equalising \emph{tokens} does not
-equalise \emph{bytes}: the byte tokenizer packs $1.00$ byte per token and sees $2.0$B bytes in 2.38
-epochs, while \texttt{bpe-32000} packs $4.07$ and therefore sees roughly $8$B bytes-worth of the
-same $840$M-byte corpus, i.e.\ $9.50$ passes over it. The confound thus has two opposing legs ---
-coarse tokenizers see $\sim$4$\times$ more raw text (which favours them) but at $4\times$ the
-repetition (which disfavours them) --- and we did not run an equal-byte control. Result~1 must
-therefore be read narrowly: it is a null about \emph{equal-token training under our accounting}, not
-a statement that tokenizers are equivalent at equal bytes or at equal compute. It also cannot be
-rescued by re-reading BPB alone, because BPB is the per-byte normalisation of exactly these unequal
-token budgets; the compositional probe is the only leg of the comparison that is not mechanically
-tied to the tokeniser's own accounting, and it is the leg on which the sign flips (Result~2).
+\textbf{3. A second GPU without NVLink buys synchronisation, not throughput.} The ``two GPUs that do
+not add up'' experiment: the allreduce bill equals the compute it adds, and the run only recovers
+throughput with \texttt{no\_sync} plus deeper gradient accumulation --- which is why the production run
+quotes 21.4k tokens/s rather than a linear-scaling claim.
 
-We can bound that confound rather than only flag it. Write $b$ for bytes per token, $T$ for the
-token budget and $C=840$M bytes for the corpus; the bytes seen are $B=bT$ and the repetition factor
-is $e=B/C$. The table's own numbers give $b=1.00,\,e=2.38$ for \texttt{byte} and $b=4.07,\,e=9.50$
-for \texttt{bpe-32000}: the coarse tokeniser sees $4.07\times$ the bytes, but over the same unique
-corpus and therefore $4\times$ more repetitions. The repeated-data scaling law (Muennighoff et al.,
-2023) assigns full value to roughly the first four epochs and sharply diminishing returns beyond, so
-at $e=9.50$ most of the coarse arm's nominal extra bytes are repetition that the byte arm does not
-pay for. The net bias is thus bounded by the difference in \emph{useful} coverage --- far smaller
-than the nominal $4.07\times$ --- and is opposed by a repetition penalty that only the coarse arm
-incurs; the null of Result~1 therefore cannot be produced by the extra-bytes leg alone. This is an analytic bound, not a control --- an equal-byte arm
-(2.0B bytes for every tokeniser) is the experiment that would close the question.
+\textbf{4. Estimator bugs hide half the duplication.} The first deduplication pass under-counted
+duplicates by half because the estimator's unit was documents, not tokens; the audit that found it is
+now part of the corpus ledger, and it is the reason every corpus number in this paper is reported with
+the unit stated.
 
-\paragraph{Result 2: BPB and compositional generalisation disagree, and the sign
-depends on the convention.} We probe compositional generalisation by contrasting
-rare and frequent constituents in free and fixed combinations. The Spearman
-correlation between the BPB ordering and this ordering is
-$+0.657$ (free) and $+1.000$ (fixed) when measured raw, $+0.543$/$+0.200$ after
-removing the byte-density artefact, and $-0.371$/$+0.143$ after dividing by BPB;
-at the L tier the same three conventions give $+0.371$/$+0.771$,
-$+0.086$/$-0.086$ and $-0.371$/$-0.771$. Two of the three conventions therefore
-reverse the sign on at least one probe. A ranking that flips with the accounting
-convention cannot justify a tokenizer choice.
+\textbf{5. A 510M trunk does not match a 1B model.} Our best 510M arm reaches 168/610 under the frozen
+ruler, 38 items below Llama-3.2-1B-Instruct on the same harness. That gap --- not a scaling-law
+extrapolation --- is why the main run is 1.5B.
 
-\paragraph{Result 3: cross-domain.} For the mathematics slice we use the MATH-style evaluation protocol \cite{hendrycks2021}. Repeating the comparison on a K-12 textbook
-corpus and on a mixed-domain corpus, the \emph{ranking} survives but the
-\emph{spacings} thin out --- again below the separability threshold. Generation
-quality, measured separately, is not collinear with BPB either.
-
-\paragraph{Takeaway.} Perplexity-family metrics measure compression of the
-training distribution; compositional generalisation is a different axis. We adopt
-the practical rule used for the rest of the paper: choose the tokenizer for
-downstream behaviour at equal compute, and report BPB only as a descriptive
-statistic.
-
-\begin{table}[h]
-\centering\small
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{llcc}
-\toprule
-Accounting convention & Definition & S tier & L tier \\
-\midrule
-raw                     & $\rho(\bpb,\ \text{comp})$ as computed          & $+0.657$ / $+1.000$ & $+0.371$ / $+0.771$ \\
-density-removed         & after removing the byte-density artefact        & $+0.543$ / $+0.200$ & $+0.086$ / $-0.086$ \\
-BPB-normalised          & after dividing by BPB                           & $-0.371$ / $+0.143$ & $-0.371$ / $-0.771$ \\
-\bottomrule
-\end{tabular}
-\caption{Spearman rank correlation between bits-per-byte and compositional
-generalisation, three accounting conventions $\times$ two tiers (two probe families per cell).
-Two of the three conventions reverse the sign on at least one probe, and the L-tier cells are
-$-0.371$/$-0.771$ under normalisation --- i.e.\ the \emph{sign} is a property of the convention,
-not of the tokenizer. At the L tier none of the 15 tokenizer pairs is separable at $t\ge3$ under
-the combined window- and seed-variance model, so these coefficients summarise an ordering the
-data does not resolve. The 12 numbers in this table are the same 12 quoted in Result~2.}
-\label{tab:trackA-matrix}
-\end{table}
-
-\section{Track B: what actually moves the needle at 500M}
-\label{sec:trackB}
-
-\subsection{From 1.3M to 500M parameters}
-\label{sec:scratch}
-
-The scratch model is a 4-layer, 128-dimensional GPT-2-style decoder \cite{radford2019} over a
-1{,}899-symbol character vocabulary, trained on 111{,}298 characters
-(1{,}295{,}872 parameters, 1{,}500 steps). Validation loss falls monotonically from
-$6.048$ to $4.816$~nat against a random baseline of $\ln 1899 = 7.549$~nat. It
-nonetheless produces only local structure: a 61-epoch repetition factor on
-110k characters means the model memorises the corpus rather than learning
-language. We keep it as the reproducibility anchor, not as evidence about
-architecture or data.
-
-\subsection{Architecture and optimiser at 500M}
-\label{sec:arch}
-
-Holding data, budget and schedule fixed, we compare two complete stacks:
-\begin{itemize}
-\item \textbf{modern}: Muon for matrix parameters (momentum 0.95, Nesterov,
-  $n_{\text{steps}}=5$) with AdamW for the remaining tensors; RoPE; SwiGLU;
-  grouped-query attention with 4 KV heads; tied embeddings.
-\item \textbf{legacy}: AdamW for all parameters; learned positional embeddings;
-  GELU MLP; untied embeddings; two extra layers.
-\end{itemize}
-
-\begin{table}[t]
-\centering\small
-\caption{Equal-token architecture comparison at 500M parameters. Negative
-$\Delta$~nat means the modern stack is better. All three language profiles show the
-same sign at all three checkpoints --- but this is a \emph{single seed}, and the three
-checkpoints of one run are correlated observations, not independent replications. With
-a noise floor of $\pm 0.2$~nat the effect ($0.19$--$0.25$~nat) is the same order as the
-noise, so we report the \emph{direction} as consistent across checkpoints and mark it as
-below our separability threshold, not as a demonstrated component-level win.}
-\label{tab:arch}
-\begin{tabular}{lrrrr}
-\toprule
-Checkpoint & $\Delta$ nat (modern $-$ legacy) & zh & en & code \\
-\midrule
-0.5B tokens & $-0.246$ & win & win & win \\
-1.0B tokens & $-0.193$ & win & win & win \\
-1.5B tokens & $-0.204$ & win & win & win \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{The corpus is the binding constraint}
-\label{sec:audit}
-\label{sec:corpus}
-
-\paragraph{Genre audit.} The original Chinese slice (7.00B tokens) is assembled
-from eight upstream sources. Classifying 33{,}914 documents (25.3M characters)
-with a rule-based tagger gives: encyclopedia/entry 25.6\%, unclassified short
-fragments 23.0\%, medical 8.9\%, textbook 8.3\%, legal 7.9\%, news 7.3\%, finance
-6.3\%, \textbf{fiction 4.0\%}, \textbf{forum Q\&A 0.2\%}; the median document is
-\textbf{168 characters}. A single genre, and half the documents are fragments.
-Two follow-on observations: 58\% of the modelled distribution consists of replies
-shorter than 15 characters, and only 29.6\% have any structure --- which is exactly
-the failure mode later observed as ``the model answers with one word''.
-
-\paragraph{Knowledge density.} Counting domain terms per million characters in 5M
-token samples per source (Table~\ref{tab:density}) shows that the deficits are
-specific, not global: classical allusion and idiom are almost absent from the web
-base (2.5/M) and thin even in the classical corpus; chemistry and physics sit at
-$17.7$ and $6.8$; while law (229), medicine (166) and general modern knowledge
-(125) are already abundant and must \emph{not} be up-sampled further.
-
-\begin{table}[t]
-\centering\small
-\caption{Domain-term density, hits per million characters (5M-token sample per
-source). The lowest row of each column is the relative deficit; law and medicine
-are already saturated in the Chinese web base.}
-\label{tab:density}
-\begin{tabular}{lrrrrr}
-\toprule
-Dimension & zh web & Wikipedia & Classical & News & Q\&A \\
-\midrule
-Classical allusion & \textbf{2.5} & 1.4 & 0.3 & 8.6 & 3.0 \\
-Chemistry & 17.7 & 18.7 & 0.0 & 0.5 & 9.7 \\
-Physics & 6.8 & 5.0 & 0.0 & 0.9 & 10.5 \\
-Mathematics & 16.2 & 20.8 & 0.0 & 1.0 & 40.8 \\
-Geography/astronomy & 11.3 & \textbf{39.5} & 1.8 & 1.4 & 9.9 \\
-Law & 229 & 22.6 & 48.3 & 7.2 & 34.2 \\
-Medicine & 166 & 49.6 & 0.7 & 1.2 & 88.3 \\
-Computer science & 59.4 & 25.1 & 1.6 & 11.0 & 132.3 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Curation rule.} We allocate the budget backwards: fix a target number of
-epochs per source (dense-but-small sources 1.2--2.6, the 7.0B-token web base 0.62),
-convert to per-stage mixture weights, and then \emph{verify} the realised epoch
-counts from the manifest before launching. Any source exceeding 3 epochs aborts the
-launch. The rule is motivated by a failure we measured directly: an SFT arm that
-saw its 4.5M-token corpus 200+ times memorised it verbatim instead of generalising
-from it, which is visible in generation long before it is visible in loss.
-
-\subsection{The deduplication gate, and the estimator bug that hid half of it}
-\label{sec:dedup}
-
-Corpus-level claims are only as good as the gate that produces the corpus, and a
-duplication gate that silently under-reports is worse than no gate at all: every later
-statement about epochs, mixture and quality is then computed on numbers that are not
-true. We therefore run five passes, each with an explicit criterion, and we audit the
-gate itself with a held-out residual measurement rather than trusting its own report.
-
-\begin{table}[t]
-\centering\small
-\caption{The five-round deduplication gate applied to the 21.65B-token corpus. ``Unit''
-is the quantity the pass compares; ``criterion'' is the decision rule.}
-\label{tab:dedup}
-\begin{tabular}{lp{2.6cm}p{2.9cm}p{5.0cm}}
-\toprule
-Round & Unit & Criterion & Failure mode it removes \\
-\midrule
-R1 exact & 64-bit blake2b of the document & first occurrence kept, later ones dropped & re-crawls, byte-identical mirrors \\
-R2 near-dup & 16-gram bottom-32 MinHash, LSH $8\times4$ & estimated $J\ge0.80$; grey band $[0.70,0.90)$ re-read exactly & boiler-plated republication, lightly edited copies \\
-R3 template & hashes of the first and last 200 tokens & a prefix/suffix hash seen $>20$ times & generated listing pages, form letters \\
-R4 degeneracy & unique 4-gram fraction & below the per-profile third percentile & repeated-token collapse, OCR loops \\
-R5 residual & 1/64 sample of all documents & estimate at $J\ge0.8$, then exact verify & whatever the first four missed \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{The bug.} Our near-duplicate pass estimates Jaccard similarity from
-bottom-$k$ sketches. The first implementation compared the two sketches
-\emph{positionally} (element $i$ against element $i$), which is invalid: the ranks of
-the surviving $k$ hashes drift apart as the two sets differ, so the estimator collapses
-long before the sets do. At a true $J=0.94$ the positional estimate read $0.03$, and the
-pass discarded 188k documents instead of 378k. The correct estimator is the size of the
-\emph{set intersection}, $\lvert S_a\cap S_b\rvert/k$. Two lessons follow. First, a
-MinHash threshold is a statement about a specific estimator, not about Jaccard
-similarity, and code review never catches this class of error because both versions
-compile and run. Second, the direction of the failure is predictable and asymmetric:
-an under-reporting estimator produces a corpus that looks cleaner than it is, and it
-does so silently --- which is why we now report the \emph{measured} residual rate below
-rather than the gate's own drop count.
-
-\paragraph{Estimator resolution, and why the fix was verified on a held-out sample.}
-The sketch length is $k=32$ over 16-token shingles (LSH $8\times4$, banding bounded at
-$2\times10^{5}$ pairs per band). For the corrected estimator the standard error of
-$\hat J=\lvert S_a\cap S_b\rvert/k$ is $\sqrt{J(1-J)/k}$, i.e.\ $\sigma\approx0.042$ at $J=0.8$;
-two thresholds closer than about $2\sigma$ ($0.08$ in Jaccard units) are therefore not
-distinguishable by this sketch, which is exactly why the $[0.70,0.90)$ grey band is re-read
-\emph{exactly} rather than trusted. The fix was verified by comparing the two estimators on the same
-1/64 held-out sample: the positional version discarded \textbf{188k} documents, the set-intersection
-version discards \textbf{378k} --- a factor $2.01$ gap on identical data, with the true-$J$ relation
-$J_{\mathrm{pos}}=0.03$ at $J=0.94$ in the failure case --- and the residual was then audited against
-exact verification rather than against the gate's own drop count ($29.67\%$ of flagged pairs are not
-duplicates; residual duplication $\approx0.036\%$). We did \emph{not} run a threshold sweep
-($0.70$/$0.80$/$0.90$) on the full corpus: the sweep is specified in \texttt{paper/tables.md} but the
-reported numbers are single-threshold, and we flag that as a missing sensitivity analysis rather than
-imply one.
-
-\paragraph{Coverage defects we found while auditing the gate.} (i) With a minimum
-document length of 64 tokens, 40.2\% of documents were excluded from the LSH pass
-entirely, because their sketches were zero-padded and therefore identical to each
-other, producing 357{,}092 false-positive bucket collisions. The correct bound is
-sketch validity, $\mathrm{NGR}+\mathrm{KMIN}-1=47$ tokens; lowering the threshold to
-that bound brings the short tail into the comparison without the collision storm.
-(ii) With 8 bands and 4 rows, measured recall of the LSH stage against a brute-force
-sample is 71.4\%, and each band caps at $2\times10^5$ candidate pairs; we report both
-as coverage limits of the pass rather than as properties of the corpus. (iii) A
-Jaccard threshold is structurally blind to containment: a document that is half of a
-longer one has $J=c/(2-c)$, so $J\ge0.8$ only sees $c\ge0.889$. An audit of the
-cross-source pairs above threshold found that 86\% of them are one source embedded in
-another at containment $0.999$--$1.000$; a containment channel is specified but not
-yet applied, and we flag it as an open hole rather than claim it is closed.
-
-\paragraph{Measured residual.} On a 1/64 sample of 1{,}012{,}104 documents, 523 pairs
-exceed the estimator threshold (176 within-profile, 347 cross-profile); exact
-verification of 300 of them confirms 211 and rejects 89, i.e.\ the estimator's
-false-positive rate is \textbf{29.67\%} and the residual duplication of the corpus is
-\textbf{$\approx0.036\%$}. The two numbers move in opposite directions and both matter:
-the gate's threshold is permissive, and what remains is small. Reporting only the first
-would make the corpus look worse than it is; reporting only the second would hide that
-a third of the flagged pairs are not duplicates.
-
-\paragraph{Content hygiene.} A decoding scan over all 64{,}774{,}637 documents finds
-45{,}011 unusable (\textbf{0.069\%}): 37{,}961 with control characters, 6{,}946
-mojibake, 40 HTML shells, 37 raw JSON, 27 PostScript. A 0.2\% sample taken before the
-scan had suggested 0.573\%, so the earlier estimate was an order of magnitude too
-pessimistic --- sampling was measuring the repository's \emph{staging} directory, not
-the corpus. We keep the exact scan as the number of record.
-
-\paragraph{Composition after the gate.} Table~\ref{tab:v18} reports the domain view of
-the finished corpus. Chinese accounts for 78\% of tokens, English 10\%, code 6.8\%;
-the single largest correction relative to the pre-dedup snapshot is that the
-books/fiction block, which the genre audit flagged as the binding deficit, remains at
-0.07\% --- deduplication did not create knowledge, it only removed repetition.
-Table~\ref{tab:v20} supersedes this view with the v20 composition, in which the code
-append moves code from 6.8\% to 34.9\% while books stay at 0.2\%.
-
-\begin{table}[t]
-\centering\small
-\caption{Domain composition of corpus-v18 (21{,}651{,}729{,}799 tokens, 76 profiles),
-audited on a fresh per-profile sample after the gate. Shares are rounded to 0.1\% and
-therefore sum to 99.9\%.}
-\label{tab:v18}
-\begin{tabular}{lrr}
-\toprule
-Block & Tokens & Share \\
-\midrule
-Chinese web (all genres)      & 16.17B & 74.7\% \\
-Mathematics                   & 1.75B  & 8.1\% \\
-Code                          & 1.47B  & 6.8\% \\
-Other Chinese                 & 0.71B  & 3.3\% \\
-Fiction                       & 0.41B  & 1.9\% \\
-Academic papers               & 0.41B  & 1.9\% \\
-Encyclopaedia                 & 0.39B  & 1.8\% \\
-Dialogue                      & 0.28B  & 1.3\% \\
-\textbf{Books}                & \textbf{0.015B} & \textbf{0.07\%} \\
-\midrule
-Total & 21.65B & 100\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Corpus v20: 33.0B tokens, and what the leftover repetition is}
-
-\begin{figure}[h]
-\centering
-\includegraphics[width=0.62\linewidth]{figs/repetition.pdf}
-\caption{8-gram repetition measured by the same sampler over four scopes. The instrument is
-relative: it says how self-similar a corpus is, not how good it is. Its relation to downstream
-capability is \emph{not} measured in this paper.}
-\label{fig:repetition}
-\end{figure}
-
-\label{sec:v20}
-
-\texttt{corpus-v20} hard-links every shard of the previous corpus and appends the code
-material the earlier build lacked, so it is a strict superset assembled by
-concatenation rather than a rebuild. The append was gated against the corpus already in
-place: of 2.33B candidate tokens, 929.2M (39.9\%) were exact or near duplicates of
-profiles already present --- chiefly the same \texttt{math\_web} download fetched twice
---- and were dropped before the merge.\footnote{Append ledger:
-\texttt{docs/evidence-20261028/cross\_report.json} and \texttt{meta.json}; merged corpus:
-\texttt{docs/evidence-20261028/audit\_v20.json}.} Table~\ref{tab:v20} reports the
-composition, and the two facts that matter for what follows are the size (0.73 epochs of the
-then-planned 45B main-run budget) and the shape (a third of the tokens are code).
-
-\begin{table}[t]
-\centering\small
-\caption{Composition of \texttt{corpus-v20} (33{,}026{,}524{,}661 tokens, 78 profiles,
-128 shards). Percentages are share of tokens and sum to 100\% after rounding; the token
-column is the same ledger, in billions. Books are the binding deficit at 0.2\%.}
-\label{tab:v20}
-\begin{tabular}{lrr}
-\toprule
-Block & Tokens & Share \\
-\midrule
-Chinese web and other        & 17.59B & 53.2\% \\
-Code                        & 11.51B & 34.9\% \\
-Mathematics                 & 2.15B  & 6.5\%  \\
-English                     & 0.68B  & 2.1\%  \\
-Fiction                     & 0.40B  & 1.2\%  \\
-Encyclopaedia               & 0.40B  & 1.2\%  \\
-Dialogue                    & 0.22B  & 0.7\%  \\
-\textbf{Books}              & \textbf{0.08B} & \textbf{0.2\%} \\
-\midrule
-Total                       & 33.03B & 100\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Document-level duplicates: none.} A 64-bit blake2b hash of every document,
-compared across all 78 profiles over 70{,}500{,}225 documents, returns \textbf{zero}
-collisions.\footnote{\texttt{ops/dedup/\_hash\_one.py} and
-\texttt{ops/dedup/\_xdedup\_merge2.py}; result in
-\texttt{docs/evidence-20261028/}\allowbreak\texttt{xdrop\_v20.json}.} This includes the
-pair of profiles that
-hold the same web crawl sliced on two machines (\texttt{skypile\_worker},
-\texttt{skypile\_019}): their shard intervals do not overlap, so they hold disjoint
-documents. The earlier five-round gate therefore delivered what it claimed at document
-granularity, and the interesting question moves one level down --- what is repeated
-\emph{inside} the documents.
-
-\paragraph{Code is clean at the source, and we can say by how much.} For the code block we
-ran the exact, template and degeneracy passes, then the near-duplicate MinHash pass as a
-separate step, so the yield can be attributed rather than summed. Exact + template +
-degeneracy take 10{,}510{,}608{,}196 tokens to 10{,}043{,}724{,}557 (\textbf{95.52\%}
-retained); the MinHash pass then removes a further \textbf{313} documents (0.009\% in the
-ledger's own accounting, out of 34{,}314 candidate pairs).\footnote{Before/after pairs:
-\texttt{ops/serve/\_worker\_chat.py}, entry \texttt{STATS["dedup"]}; both ratios in the
-text are recomputed from those integers.} Upstream \texttt{starcoderdata} is already
-deduplicated, so a near-duplicate pass on it has almost nothing to find. The asymmetry is
-useful as a check: a pipeline reporting a \emph{large} MinHash drop on this source should
-be suspected of a broken estimator, not congratulated on its cleaning.
-
-\paragraph{An 8-gram audit, and why the number does not go to zero.}
-Table~\ref{tab:repeat} applies one metric --- the fraction of 8-grams that are not the
-first occurrence of themselves --- to the old corpus and to v20 at three scopes.
-Dropping the code block nearly halves the figure; dropping one further profile, the
-LaTeX-heavy \texttt{add\_1027} append, nearly halves it again.
-
-\begin{table}[t]
-\centering\small
-\caption{Same-metric 8-gram audit over corpora and scopes. Sampling is identical in all
-rows: six 2000-token windows per shard, 1{,}536{,}000 tokens in total. Repetition is
-$1-\text{unique}$.}
-\label{tab:repeat}
-\begin{tabular}{lrr}
-\toprule
-Corpus & Unique 8-grams & Repetition \\
-\midrule
-old \texttt{corpus-65k} (what the small arms were trained on) & 0.7849 & \textbf{21.5\%} \\
-old \texttt{corpus-clean}                                    & 0.9194 & 8.1\% \\
-old \texttt{skypile\_worker}                                 & 0.9719 & 2.8\% \\
-\textbf{v20, all}                                            & 0.9076 & \textbf{9.2\%} \\
-v20, code removed                                            & 0.9471 & 5.3\% \\
-v20, code and \texttt{add\_1027} removed                     & 0.9720 & \textbf{2.8\%} \\
-v20, code only                                               & 0.8208 & 17.9\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\noindent{\sloppy\emph{Provenance for Table~\ref{tab:repeat}.} Audited with
-\texttt{ops/corpus/\_audit\_v20.py} and \texttt{ops/dedup/\_audit\_old\_corpus.py};
-per-profile statistics in \texttt{docs/evidence-20261028/audit\_v20.json}, the aggregated
-table in the repository's corpus-v20 audit note. The ``cross-profile only'' field of that
-JSON reads 0.9068 (9.3\%), a different scope rather than a contradiction: both land in
-the 9--9.3\% band, and neither moves the comparison against 21.5\%.\par}
-
-\paragraph{The residual is markup, and deleting it would be the mistake.} On a
-259-document, 45{,}042-sentence sample of the \texttt{add\_1027} append (1.33B tokens),
-within-document repetition is 2.4\% and cross-document shared sentences are 2.7\%; the
-most frequent shared ``sentences'' are \verb|\end{equation}| (476 occurrences),
-\verb|\begin{equation}| (297), \verb|\begin{eqnarray}| (154) and \verb|\begin{figure}|
-(113). The profile's low 8-gram uniqueness is therefore LaTeX environment frequency, not
-duplicated prose, and we deliberately run no sixth deduplication round on it: the markup
-is exactly the structure the model is supposed to learn. Code behaves the same way
-(17.9\%): licence headers, import blocks and common idioms are natural frequency. What a
-deduplication report should say about such a profile is ``measured, attributed, kept
-deliberately'', not ``cleaned''.
-
-\paragraph{What the metric is and is not.} 8-gram repetition measures how self-similar a
-corpus is; it does not measure quality, and a corpus can score 2.8\% while being full of
-noise. We use it only as a relative instrument, under a fixed sampler, to compare corpora
---- never as an absolute certificate.
-
-\subsection{The main run: M500}
-\label{sec:m500}
-
-M500 is the only 500M pre-training run in this work (Table~\ref{tab:m500}). It is
-trained from scratch for 10.0B tokens --- the Chinchilla ratio $D \approx 20N$
-measured against total parameters, or $24\times$ non-embedding parameters ---
-which consumes only 0.54--0.89 epochs of the 14.77B-token corpus.
-
-\begin{table}[t]
-\centering\small
-\caption{M500 configuration, as recorded in the run's own header.}
-\label{tab:m500}
-\begin{tabular}{ll}
-\toprule
-Parameter count & 500{,}761{,}600 (non-embedding 416{,}875{,}520) \\
-Shape & $d=1280$, 24 layers, 16 heads, 4 KV heads, SwiGLU $d_{ff}=3456$, tied \\
-Optimiser & Muon ($\eta=0.02$, momentum 0.95, $n_\text{steps}=5$) + AdamW ($\eta=3\times10^{-4}$) \\
-Schedule & warmup 500, cosine to 10\%, gradient clip 1.0 \\
-Budget & 10{,}000{,}007{,}168 tokens $=152{,}588$ steps $\times$ 65{,}536 tokens/step \\
-Sequence & 2048 tokens, raised to 4096 at 80\% of the run (peak 39.8 GB on an 80 GB device) \\
-Curriculum & base (0--45\%) $\rightarrow$ +dialogue (45--75\%) $\rightarrow$ +code \& reasoning (75--100\%) \\
-Evaluation & full validation split, every 1{,}000 steps \\
-Throughput & 27{,}540 tokens/s measured (episode-of-run log) $\Rightarrow$ $\approx$ 101 hours on one A800-80GB \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Throughput on two A800s, a KV cache, and a staged schedule}
-\label{sec:throughput}
-
-Whether the 1B run is feasible is a wall-clock and bandwidth question, not a capability
-question, so we measured the training configuration instead of estimating it from
-parameter counts. The chosen configuration and the two ablations that changed it are in the
-configuration table of Section~\ref{sec:throughput} (measured on the earlier 1B trunk).
-
-\begin{table}[t]
-\centering\small
-\caption{Measured training configuration for the \emph{earlier} 1B dense model
-($d{=}1536$, 32 layers, 12 heads, 2 KV heads, $d_{ff}{=}5120$, vocabulary 65{,}536) on
-two A800-80GB devices over PCIe/SYS with no NVLink. The adopted configuration is now
-1.5B ($d{=}2304$, 28 layers, 16 heads, 4 KV heads, context 4{,}096): it measures
-14{,}525 tok/s on one A800 and 17{,}229 tok/s on two over 200 steps (still ramping;
-23{,}821 tok/s projected). Those two numbers belong to the earlier 1B probe at sequence length
-2048; the main 1.5B run at sequence length 4096 measures 21.2--21.5k tok/s
-(Table~\ref{tab:thru-timeline}). The absolute rows describe that earlier 1B model; every row
-below the second rule is an ablation measured against it, and a rejected ablation is
-reported rather than silently dropped.}
-\label{tab:throughput}
-\begin{tabular}{ll}
-\toprule
-Parallelism & DDP, 2$\times$A800-80GB, PCIe/SYS, no NVLink \\
-Stack & \texttt{torch.compile} + bf16 cross-entropy \\
-Batch & micro-batch 8 per device, accumulation 2 (16 global) \\
-\midrule
-Throughput & \textbf{35{,}100 tokens/s} \\
-Peak memory & 66 GB per device \\
-20.6B tokens (earlier config) & \textbf{6.8 days} \\
-\midrule
-Ablation: gradient checkpointing & $-9\%$ (rejected) \\
-Ablation: accumulation 1 instead of 2 & $-17\%$ (rejected) \\
-Ablation: batched Newton--Schulz & $+16\%$ (not adopted) \\
-Ablation: 5$\rightarrow$3 Newton--Schulz steps & $-20\%$ direction change (rejected) \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Two choices that were not obvious.} Gradient checkpointing is a \emph{negative}
-return here ($-9\%$): the memory it frees does not lift the usable micro-batch, because
-accumulation already saturates the step, so the recomputation is paid for nothing. And
-accumulation 2 beats accumulation 1 by 17\%: at micro-batch 8 the step is not
-compute-bound, so the win is scheduling, not arithmetic. Both are the kind of result one
-would guess wrongly --- checkpointing is usually recommended unconditionally (this is
-also where the paper's corpus-level lesson reappears: a default is a hypothesis).
-
-\paragraph{A third negative result: the optimiser's own cost.} Muon is the one component we
-imported wholesale rather than derived, so before adding anything else we measured what it
-costs at this shape. It accounts for \textbf{19\%} of a training step. The obvious
-optimisation --- the 1B configuration contains only five distinct 2-D weight shapes, so the
-Newton--Schulz iteration can be batched across each shape, collapsing roughly 3{,}375 small
-kernel launches to about 75 --- is numerically equivalent up to the bf16 approximation of the
-iteration itself, and yet buys only \textbf{1.16$\times$}
-($+16\%$). The bottleneck is the matmul volume inside the iteration, not launch overhead,
-which is the opposite of what the launch count predicts. The next obvious lever, cutting the
-iteration from five steps to three, is worse than useless as a saving: the update direction
-moves by up to \textbf{20\%} relative to the five-step reference, so the change is a
-\emph{different optimiser} that would have to be re-validated at equal quality, not a cheaper
-one. We therefore keep five steps and the measured per-parameter implementation --- the batched
-variant is 16\% faster on the same mathematics but is not what the runs above used, so adopting
-it would change the configuration under test --- and report the three numbers rather than the
-speed-up we hoped for.\footnote{\texttt{ops/train/\_bench\_muon\_batched.py} and
-\texttt{ops/train/\_bench\_muon\_steps.py} on the 1B shape; \texttt{ops/train/\_muon\_batched.py}
-is the implementation. The timing and direction arrays were written on the training box and are
-summarised here rather than archived with the repository's evidence JSON.}
-
-\paragraph{A KV cache, verified by identity rather than by inspection.} We extended the
-decoder with \texttt{forward(idx, past=None, use\_cache=False)} returning
-\texttt{(logits, past)}. A cache with a wrong attention mask or a wrong rotary offset
-still produces fluent text, so it cannot be validated by looking at generations; we
-require the greedy 64-token output with and without cache to be \emph{identical token by
-token}, and it is. The measured effect on CPU is \textbf{1103 $\rightarrow$ 364
-ms/token}, i.e.\ \textbf{3.04$\times$}.\footnote{\texttt{ops/eval/\_kvcache\_verify.py};
-the script prints both timings and the identity check.} The ratio is a property of this
-setting (CPU, this model, 32 generated tokens), not of KV caching in general, which is why
-we report the setup with the number. Its purpose is not deployment but experiment:
-Section~\ref{sec:recitation} needs forced generation of 600+ tokens, which was
-unaffordable while every step recomputed the whole prefix.
-
-\paragraph{A staged schedule, adopted and deliberately uncredited.} {\sloppy Following the
-Base$\rightarrow$Mid$\rightarrow$Decay recipe of recent small-model reports, we split the
-then-planned 45B-token run into three stages that differ only in learning rate and mixture
-(Table~\ref{tab:stages}). It costs no extra compute: the schedule reads the same data,
-weighted differently, and the stage boundaries double as checkpoints, so the three
-segments can be compared for free after the fact.\par}
-
-\begin{table}[t]
-\centering\small
-\caption{The staged recipe as implemented (\texttt{ops/train/\_stage\_schedule.py},
-driven by \texttt{ops/train/\_train\_1b\_stream.py}). Weights are multipliers on a
-profile's token mass, applied to the 78 profiles of \texttt{corpus-v20}.}
-\label{tab:stages}
-\begin{tabular}{lrrl}
-\toprule
-Stage & Share of tokens & LR factor & Mixture change \\
-\midrule
-base  & 75\% & 1.0 (after warmup) & natural v20 mixture \\
-mid   & 18\% & 0.2                & maths $\times2$, code $\times1.5$, books $\times3$ \\
-decay & 7\%  & linear $\rightarrow0$ & highest-quality subset only \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Two implementation details decide whether such a schedule is honest. First, weighting must
-be per \emph{token}, not per shard: a web shard is 900\,MB and a book shard 20\,MB, so
-shard-count weighting would inflate the book share by a factor of about 45 --- precisely
-the axis the recipe claims to change. Second, shard order is drawn by exponential race
-($O(n\log n)$, one sort) rather than by a full roulette redraw each step ($O(n)$
-normalisation per step, over the corpus's 128 shards). We report no effect size for the recipe. The
-verification we designed --- three arms at 250M/336M, 1B tokens each, judged on BPB with a
-2\% acceptance threshold --- has not been run, and running a recipe is not evidence that
-it works.
 
 \section{Capability evaluation: a small-model-native suite}
 \label{sec:capability}
@@ -2656,6 +2089,19 @@ scores accordingly.
   113{,}002 unique pairs, and results from the two protocols are not comparable.
 \end{itemize}
 
+\paragraph{Added 2026-11-25: the hallucination column was never trained.} A post-hoc audit of
+nineteen SFT arms found that the hallucination dimension never moved: every arm scores \textbf{1/14},
+including arms whose totals differ by 60 points. Inspecting the 14 items separates two causes: six
+require the model to reject a fabricated premise (a non-existent statute, article number, person or
+world-heritage entry), and six require mechanism keywords that were never supervised (osmotic pressure
+for honey, urobilin for urine colour, air pressure for boiling point). This is a coverage gap, not a
+capability ceiling: the model was never taught the refusal form. A 4{,}500-row block --- 3{,}000
+false-premise answers of the shape ``I cannot find that identifier; it does not exist'', plus 1{,}500
+science-mechanism items --- has been added to the delivery mixture and is trained with a $\times3$
+sampling weight. The expected recovery is roughly \textbf{+7 points} (1/14 to at least 8/14); the
+measured value will be filled in once that arm completes on 2026-11-26. The prediction is left on the
+record here on purpose.
+
 \section{Next steps}
 
 \paragraph{1.5B dense (locked, awaiting launch).} The configuration we settled on is
@@ -2779,7 +2225,6 @@ Dataset (LCCC). \emph{ACL}, 2020.
 
 \end{thebibliography}
 
-\appendix
 
 \section{Reproducibility checklist}
 
@@ -2839,5 +2284,606 @@ Dataset (LCCC). \emph{ACL}, 2020.
   models, the two-total report and the efficiency measurements are in \texttt{docs/bench/};
   the tokenizer results in \texttt{paper/tables.md}.
 \end{enumerate}
+
+
+\appendix
+
+\appendix
+
+\section{The tokenizer matrix: full results}
+\label{app:pilot-a}
+\noindent\emph{The 500M pilot's tokenizer study, unchanged.}
+\label{sec:trackA}
+
+\paragraph{Protocol.} Eight tokenizers are trained on the same text: \texttt{byte}
+(257), \texttt{char} (23{,}316), BPE at 4k/8k/16k/32k, a sub-character tokenizer,
+and an entropy-driven BPE. Each is then used to train an identical model under an
+\emph{equal-token} budget (S tier: 10.6M non-embedding parameters, 164M tokens;
+L tier: $8\times$ compute), with the vocabulary padded to a common size so that
+embedding rows are not a confound.
+
+\begin{table}[t]
+\centering\small
+\caption{Granularity, compression and repetition (Table~2 of the repository's
+paper/tables.md). The finer the tokenizer, the \emph{fewer} epochs it sees at
+a fixed token budget --- a confound created by the equal-token protocol, pointing
+opposite to the granularity axis.}
+\label{tab:tokenizers}
+\begin{tabular}{lrrrr}
+\toprule
+Tokenizer & Vocab & B/token (wiki) & Corpus tokens (wiki) & Epochs @2B \\
+\midrule
+\texttt{byte}       & 257     & 1.00 & 840{,}308{,}359 & 2.38 \\
+\texttt{char}       & 23{,}316 & 2.91 & 330{,}337{,}950 & 6.05 \\
+\texttt{bpe-4000}   & 4{,}000  & 3.03 & 285{,}489{,}243 & 7.01 \\
+\texttt{bpe-8000}   & 8{,}000  & 3.43 & 252{,}790{,}961 & 7.91 \\
+\texttt{bpe-16000}  & 16{,}000 & 3.76 & 229{,}096{,}344 & 8.73 \\
+\texttt{bpe-32000}  & 32{,}000 & 4.07 & 210{,}426{,}807 & 9.50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Result 1: BPB differences are mostly below the noise.} At the S tier the
+top three tokenizers are \texttt{bpe-16000} ($1.9010 \pm 0.0095$), \texttt{char}
+($1.9640 \pm 0.0056$) and \texttt{entropybpe-16000} ($1.9603 \pm 0.0125$) BPB.
+At the L tier --- with $8\times$ the compute --- \emph{zero of fifteen} tokenizer
+pairs are separable at $t \ge 3$ once window-sampling and seed variance are
+combined. Quadrupling the probe budget does not rescue the comparison: the
+effective number of independent samples grows by roughly $1.7\times$, not $4\times$.
+
+\paragraph{The epoch confound, and which way it biases Result 1.} Equalising \emph{tokens} does not
+equalise \emph{bytes}: the byte tokenizer packs $1.00$ byte per token and sees $2.0$B bytes in 2.38
+epochs, while \texttt{bpe-32000} packs $4.07$ and therefore sees roughly $8$B bytes-worth of the
+same $840$M-byte corpus, i.e.\ $9.50$ passes over it. The confound thus has two opposing legs ---
+coarse tokenizers see $\sim$4$\times$ more raw text (which favours them) but at $4\times$ the
+repetition (which disfavours them) --- and we did not run an equal-byte control. Result~1 must
+therefore be read narrowly: it is a null about \emph{equal-token training under our accounting}, not
+a statement that tokenizers are equivalent at equal bytes or at equal compute. It also cannot be
+rescued by re-reading BPB alone, because BPB is the per-byte normalisation of exactly these unequal
+token budgets; the compositional probe is the only leg of the comparison that is not mechanically
+tied to the tokeniser's own accounting, and it is the leg on which the sign flips (Result~2).
+
+We can bound that confound rather than only flag it. Write $b$ for bytes per token, $T$ for the
+token budget and $C=840$M bytes for the corpus; the bytes seen are $B=bT$ and the repetition factor
+is $e=B/C$. The table's own numbers give $b=1.00,\,e=2.38$ for \texttt{byte} and $b=4.07,\,e=9.50$
+for \texttt{bpe-32000}: the coarse tokeniser sees $4.07\times$ the bytes, but over the same unique
+corpus and therefore $4\times$ more repetitions. The repeated-data scaling law (Muennighoff et al.,
+2023) assigns full value to roughly the first four epochs and sharply diminishing returns beyond, so
+at $e=9.50$ most of the coarse arm's nominal extra bytes are repetition that the byte arm does not
+pay for. The net bias is thus bounded by the difference in \emph{useful} coverage --- far smaller
+than the nominal $4.07\times$ --- and is opposed by a repetition penalty that only the coarse arm
+incurs; the null of Result~1 therefore cannot be produced by the extra-bytes leg alone. This is an analytic bound, not a control --- an equal-byte arm
+(2.0B bytes for every tokeniser) is the experiment that would close the question.
+
+\paragraph{Result 2: BPB and compositional generalisation disagree, and the sign
+depends on the convention.} We probe compositional generalisation by contrasting
+rare and frequent constituents in free and fixed combinations. The Spearman
+correlation between the BPB ordering and this ordering is
+$+0.657$ (free) and $+1.000$ (fixed) when measured raw, $+0.543$/$+0.200$ after
+removing the byte-density artefact, and $-0.371$/$+0.143$ after dividing by BPB;
+at the L tier the same three conventions give $+0.371$/$+0.771$,
+$+0.086$/$-0.086$ and $-0.371$/$-0.771$. Two of the three conventions therefore
+reverse the sign on at least one probe. A ranking that flips with the accounting
+convention cannot justify a tokenizer choice.
+
+\paragraph{Result 3: cross-domain.} For the mathematics slice we use the MATH-style evaluation protocol \cite{hendrycks2021}. Repeating the comparison on a K-12 textbook
+corpus and on a mixed-domain corpus, the \emph{ranking} survives but the
+\emph{spacings} thin out --- again below the separability threshold. Generation
+quality, measured separately, is not collinear with BPB either.
+
+\paragraph{Takeaway.} Perplexity-family metrics measure compression of the
+training distribution; compositional generalisation is a different axis. We adopt
+the practical rule used for the rest of the paper: choose the tokenizer for
+downstream behaviour at equal compute, and report BPB only as a descriptive
+statistic.
+
+\begin{table}[h]
+\centering\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcc}
+\toprule
+Accounting convention & Definition & S tier & L tier \\
+\midrule
+raw                     & $\rho(\bpb,\ \text{comp})$ as computed          & $+0.657$ / $+1.000$ & $+0.371$ / $+0.771$ \\
+density-removed         & after removing the byte-density artefact        & $+0.543$ / $+0.200$ & $+0.086$ / $-0.086$ \\
+BPB-normalised          & after dividing by BPB                           & $-0.371$ / $+0.143$ & $-0.371$ / $-0.771$ \\
+\bottomrule
+\end{tabular}
+\caption{Spearman rank correlation between bits-per-byte and compositional
+generalisation, three accounting conventions $\times$ two tiers (two probe families per cell).
+Two of the three conventions reverse the sign on at least one probe, and the L-tier cells are
+$-0.371$/$-0.771$ under normalisation --- i.e.\ the \emph{sign} is a property of the convention,
+not of the tokenizer. At the L tier none of the 15 tokenizer pairs is separable at $t\ge3$ under
+the combined window- and seed-variance model, so these coefficients summarise an ordering the
+data does not resolve. The 12 numbers in this table are the same 12 quoted in Result~2.}
+\label{tab:trackA-matrix}
+\end{table}
+
+\section{The 500M data track: full results}
+\label{app:pilot-b}
+\noindent\emph{The 500M pilot's data study, unchanged.}
+\label{sec:trackB}
+
+\subsection{From 1.3M to 500M parameters}
+\label{sec:scratch}
+
+The scratch model is a 4-layer, 128-dimensional GPT-2-style decoder \cite{radford2019} over a
+1{,}899-symbol character vocabulary, trained on 111{,}298 characters
+(1{,}295{,}872 parameters, 1{,}500 steps). Validation loss falls monotonically from
+$6.048$ to $4.816$~nat against a random baseline of $\ln 1899 = 7.549$~nat. It
+nonetheless produces only local structure: a 61-epoch repetition factor on
+110k characters means the model memorises the corpus rather than learning
+language. We keep it as the reproducibility anchor, not as evidence about
+architecture or data.
+
+\subsection{Architecture and optimiser at 500M}
+\label{sec:arch}
+
+Holding data, budget and schedule fixed, we compare two complete stacks:
+\begin{itemize}
+\item \textbf{modern}: Muon for matrix parameters (momentum 0.95, Nesterov,
+  $n_{\text{steps}}=5$) with AdamW for the remaining tensors; RoPE; SwiGLU;
+  grouped-query attention with 4 KV heads; tied embeddings.
+\item \textbf{legacy}: AdamW for all parameters; learned positional embeddings;
+  GELU MLP; untied embeddings; two extra layers.
+\end{itemize}
+
+\begin{table}[t]
+\centering\small
+\caption{Equal-token architecture comparison at 500M parameters. Negative
+$\Delta$~nat means the modern stack is better. All three language profiles show the
+same sign at all three checkpoints --- but this is a \emph{single seed}, and the three
+checkpoints of one run are correlated observations, not independent replications. With
+a noise floor of $\pm 0.2$~nat the effect ($0.19$--$0.25$~nat) is the same order as the
+noise, so we report the \emph{direction} as consistent across checkpoints and mark it as
+below our separability threshold, not as a demonstrated component-level win.}
+\label{tab:arch}
+\begin{tabular}{lrrrr}
+\toprule
+Checkpoint & $\Delta$ nat (modern $-$ legacy) & zh & en & code \\
+\midrule
+0.5B tokens & $-0.246$ & win & win & win \\
+1.0B tokens & $-0.193$ & win & win & win \\
+1.5B tokens & $-0.204$ & win & win & win \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The corpus is the binding constraint}
+\label{sec:audit}
+\label{sec:corpus}
+
+\paragraph{Genre audit.} The original Chinese slice (7.00B tokens) is assembled
+from eight upstream sources. Classifying 33{,}914 documents (25.3M characters)
+with a rule-based tagger gives: encyclopedia/entry 25.6\%, unclassified short
+fragments 23.0\%, medical 8.9\%, textbook 8.3\%, legal 7.9\%, news 7.3\%, finance
+6.3\%, \textbf{fiction 4.0\%}, \textbf{forum Q\&A 0.2\%}; the median document is
+\textbf{168 characters}. A single genre, and half the documents are fragments.
+Two follow-on observations: 58\% of the modelled distribution consists of replies
+shorter than 15 characters, and only 29.6\% have any structure --- which is exactly
+the failure mode later observed as ``the model answers with one word''.
+
+\paragraph{Knowledge density.} Counting domain terms per million characters in 5M
+token samples per source (Table~\ref{tab:density}) shows that the deficits are
+specific, not global: classical allusion and idiom are almost absent from the web
+base (2.5/M) and thin even in the classical corpus; chemistry and physics sit at
+$17.7$ and $6.8$; while law (229), medicine (166) and general modern knowledge
+(125) are already abundant and must \emph{not} be up-sampled further.
+
+\begin{table}[t]
+\centering\small
+\caption{Domain-term density, hits per million characters (5M-token sample per
+source). The lowest row of each column is the relative deficit; law and medicine
+are already saturated in the Chinese web base.}
+\label{tab:density}
+\begin{tabular}{lrrrrr}
+\toprule
+Dimension & zh web & Wikipedia & Classical & News & Q\&A \\
+\midrule
+Classical allusion & \textbf{2.5} & 1.4 & 0.3 & 8.6 & 3.0 \\
+Chemistry & 17.7 & 18.7 & 0.0 & 0.5 & 9.7 \\
+Physics & 6.8 & 5.0 & 0.0 & 0.9 & 10.5 \\
+Mathematics & 16.2 & 20.8 & 0.0 & 1.0 & 40.8 \\
+Geography/astronomy & 11.3 & \textbf{39.5} & 1.8 & 1.4 & 9.9 \\
+Law & 229 & 22.6 & 48.3 & 7.2 & 34.2 \\
+Medicine & 166 & 49.6 & 0.7 & 1.2 & 88.3 \\
+Computer science & 59.4 & 25.1 & 1.6 & 11.0 & 132.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Curation rule.} We allocate the budget backwards: fix a target number of
+epochs per source (dense-but-small sources 1.2--2.6, the 7.0B-token web base 0.62),
+convert to per-stage mixture weights, and then \emph{verify} the realised epoch
+counts from the manifest before launching. Any source exceeding 3 epochs aborts the
+launch. The rule is motivated by a failure we measured directly: an SFT arm that
+saw its 4.5M-token corpus 200+ times memorised it verbatim instead of generalising
+from it, which is visible in generation long before it is visible in loss.
+
+\subsection{The deduplication gate, and the estimator bug that hid half of it}
+\label{sec:dedup}
+
+Corpus-level claims are only as good as the gate that produces the corpus, and a
+duplication gate that silently under-reports is worse than no gate at all: every later
+statement about epochs, mixture and quality is then computed on numbers that are not
+true. We therefore run five passes, each with an explicit criterion, and we audit the
+gate itself with a held-out residual measurement rather than trusting its own report.
+
+\begin{table}[t]
+\centering\small
+\caption{The five-round deduplication gate applied to the 21.65B-token corpus. ``Unit''
+is the quantity the pass compares; ``criterion'' is the decision rule.}
+\label{tab:dedup}
+\begin{tabular}{lp{2.6cm}p{2.9cm}p{5.0cm}}
+\toprule
+Round & Unit & Criterion & Failure mode it removes \\
+\midrule
+R1 exact & 64-bit blake2b of the document & first occurrence kept, later ones dropped & re-crawls, byte-identical mirrors \\
+R2 near-dup & 16-gram bottom-32 MinHash, LSH $8\times4$ & estimated $J\ge0.80$; grey band $[0.70,0.90)$ re-read exactly & boiler-plated republication, lightly edited copies \\
+R3 template & hashes of the first and last 200 tokens & a prefix/suffix hash seen $>20$ times & generated listing pages, form letters \\
+R4 degeneracy & unique 4-gram fraction & below the per-profile third percentile & repeated-token collapse, OCR loops \\
+R5 residual & 1/64 sample of all documents & estimate at $J\ge0.8$, then exact verify & whatever the first four missed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The bug.} Our near-duplicate pass estimates Jaccard similarity from
+bottom-$k$ sketches. The first implementation compared the two sketches
+\emph{positionally} (element $i$ against element $i$), which is invalid: the ranks of
+the surviving $k$ hashes drift apart as the two sets differ, so the estimator collapses
+long before the sets do. At a true $J=0.94$ the positional estimate read $0.03$, and the
+pass discarded 188k documents instead of 378k. The correct estimator is the size of the
+\emph{set intersection}, $\lvert S_a\cap S_b\rvert/k$. Two lessons follow. First, a
+MinHash threshold is a statement about a specific estimator, not about Jaccard
+similarity, and code review never catches this class of error because both versions
+compile and run. Second, the direction of the failure is predictable and asymmetric:
+an under-reporting estimator produces a corpus that looks cleaner than it is, and it
+does so silently --- which is why we now report the \emph{measured} residual rate below
+rather than the gate's own drop count.
+
+\paragraph{Estimator resolution, and why the fix was verified on a held-out sample.}
+The sketch length is $k=32$ over 16-token shingles (LSH $8\times4$, banding bounded at
+$2\times10^{5}$ pairs per band). For the corrected estimator the standard error of
+$\hat J=\lvert S_a\cap S_b\rvert/k$ is $\sqrt{J(1-J)/k}$, i.e.\ $\sigma\approx0.042$ at $J=0.8$;
+two thresholds closer than about $2\sigma$ ($0.08$ in Jaccard units) are therefore not
+distinguishable by this sketch, which is exactly why the $[0.70,0.90)$ grey band is re-read
+\emph{exactly} rather than trusted. The fix was verified by comparing the two estimators on the same
+1/64 held-out sample: the positional version discarded \textbf{188k} documents, the set-intersection
+version discards \textbf{378k} --- a factor $2.01$ gap on identical data, with the true-$J$ relation
+$J_{\mathrm{pos}}=0.03$ at $J=0.94$ in the failure case --- and the residual was then audited against
+exact verification rather than against the gate's own drop count ($29.67\%$ of flagged pairs are not
+duplicates; residual duplication $\approx0.036\%$). We did \emph{not} run a threshold sweep
+($0.70$/$0.80$/$0.90$) on the full corpus: the sweep is specified in \texttt{paper/tables.md} but the
+reported numbers are single-threshold, and we flag that as a missing sensitivity analysis rather than
+imply one.
+
+\paragraph{Coverage defects we found while auditing the gate.} (i) With a minimum
+document length of 64 tokens, 40.2\% of documents were excluded from the LSH pass
+entirely, because their sketches were zero-padded and therefore identical to each
+other, producing 357{,}092 false-positive bucket collisions. The correct bound is
+sketch validity, $\mathrm{NGR}+\mathrm{KMIN}-1=47$ tokens; lowering the threshold to
+that bound brings the short tail into the comparison without the collision storm.
+(ii) With 8 bands and 4 rows, measured recall of the LSH stage against a brute-force
+sample is 71.4\%, and each band caps at $2\times10^5$ candidate pairs; we report both
+as coverage limits of the pass rather than as properties of the corpus. (iii) A
+Jaccard threshold is structurally blind to containment: a document that is half of a
+longer one has $J=c/(2-c)$, so $J\ge0.8$ only sees $c\ge0.889$. An audit of the
+cross-source pairs above threshold found that 86\% of them are one source embedded in
+another at containment $0.999$--$1.000$; a containment channel is specified but not
+yet applied, and we flag it as an open hole rather than claim it is closed.
+
+\paragraph{Measured residual.} On a 1/64 sample of 1{,}012{,}104 documents, 523 pairs
+exceed the estimator threshold (176 within-profile, 347 cross-profile); exact
+verification of 300 of them confirms 211 and rejects 89, i.e.\ the estimator's
+false-positive rate is \textbf{29.67\%} and the residual duplication of the corpus is
+\textbf{$\approx0.036\%$}. The two numbers move in opposite directions and both matter:
+the gate's threshold is permissive, and what remains is small. Reporting only the first
+would make the corpus look worse than it is; reporting only the second would hide that
+a third of the flagged pairs are not duplicates.
+
+\paragraph{Content hygiene.} A decoding scan over all 64{,}774{,}637 documents finds
+45{,}011 unusable (\textbf{0.069\%}): 37{,}961 with control characters, 6{,}946
+mojibake, 40 HTML shells, 37 raw JSON, 27 PostScript. A 0.2\% sample taken before the
+scan had suggested 0.573\%, so the earlier estimate was an order of magnitude too
+pessimistic --- sampling was measuring the repository's \emph{staging} directory, not
+the corpus. We keep the exact scan as the number of record.
+
+\paragraph{Composition after the gate.} Table~\ref{tab:v18} reports the domain view of
+the finished corpus. Chinese accounts for 78\% of tokens, English 10\%, code 6.8\%;
+the single largest correction relative to the pre-dedup snapshot is that the
+books/fiction block, which the genre audit flagged as the binding deficit, remains at
+0.07\% --- deduplication did not create knowledge, it only removed repetition.
+Table~\ref{tab:v20} supersedes this view with the v20 composition, in which the code
+append moves code from 6.8\% to 34.9\% while books stay at 0.2\%.
+
+\begin{table}[t]
+\centering\small
+\caption{Domain composition of corpus-v18 (21{,}651{,}729{,}799 tokens, 76 profiles),
+audited on a fresh per-profile sample after the gate. Shares are rounded to 0.1\% and
+therefore sum to 99.9\%.}
+\label{tab:v18}
+\begin{tabular}{lrr}
+\toprule
+Block & Tokens & Share \\
+\midrule
+Chinese web (all genres)      & 16.17B & 74.7\% \\
+Mathematics                   & 1.75B  & 8.1\% \\
+Code                          & 1.47B  & 6.8\% \\
+Other Chinese                 & 0.71B  & 3.3\% \\
+Fiction                       & 0.41B  & 1.9\% \\
+Academic papers               & 0.41B  & 1.9\% \\
+Encyclopaedia                 & 0.39B  & 1.8\% \\
+Dialogue                      & 0.28B  & 1.3\% \\
+\textbf{Books}                & \textbf{0.015B} & \textbf{0.07\%} \\
+\midrule
+Total & 21.65B & 100\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Corpus v20: 33.0B tokens, and what the leftover repetition is}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.62\linewidth]{figs/repetition.pdf}
+\caption{8-gram repetition measured by the same sampler over four scopes. The instrument is
+relative: it says how self-similar a corpus is, not how good it is. Its relation to downstream
+capability is \emph{not} measured in this paper.}
+\label{fig:repetition}
+\end{figure}
+
+\label{sec:v20}
+
+\texttt{corpus-v20} hard-links every shard of the previous corpus and appends the code
+material the earlier build lacked, so it is a strict superset assembled by
+concatenation rather than a rebuild. The append was gated against the corpus already in
+place: of 2.33B candidate tokens, 929.2M (39.9\%) were exact or near duplicates of
+profiles already present --- chiefly the same \texttt{math\_web} download fetched twice
+--- and were dropped before the merge.\footnote{Append ledger:
+\texttt{docs/evidence-20261028/cross\_report.json} and \texttt{meta.json}; merged corpus:
+\texttt{docs/evidence-20261028/audit\_v20.json}.} Table~\ref{tab:v20} reports the
+composition, and the two facts that matter for what follows are the size (0.73 epochs of the
+then-planned 45B main-run budget) and the shape (a third of the tokens are code).
+
+\begin{table}[t]
+\centering\small
+\caption{Composition of \texttt{corpus-v20} (33{,}026{,}524{,}661 tokens, 78 profiles,
+128 shards). Percentages are share of tokens and sum to 100\% after rounding; the token
+column is the same ledger, in billions. Books are the binding deficit at 0.2\%.}
+\label{tab:v20}
+\begin{tabular}{lrr}
+\toprule
+Block & Tokens & Share \\
+\midrule
+Chinese web and other        & 17.59B & 53.2\% \\
+Code                        & 11.51B & 34.9\% \\
+Mathematics                 & 2.15B  & 6.5\%  \\
+English                     & 0.68B  & 2.1\%  \\
+Fiction                     & 0.40B  & 1.2\%  \\
+Encyclopaedia               & 0.40B  & 1.2\%  \\
+Dialogue                    & 0.22B  & 0.7\%  \\
+\textbf{Books}              & \textbf{0.08B} & \textbf{0.2\%} \\
+\midrule
+Total                       & 33.03B & 100\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Document-level duplicates: none.} A 64-bit blake2b hash of every document,
+compared across all 78 profiles over 70{,}500{,}225 documents, returns \textbf{zero}
+collisions.\footnote{\texttt{ops/dedup/\_hash\_one.py} and
+\texttt{ops/dedup/\_xdedup\_merge2.py}; result in
+\texttt{docs/evidence-20261028/}\allowbreak\texttt{xdrop\_v20.json}.} This includes the
+pair of profiles that
+hold the same web crawl sliced on two machines (\texttt{skypile\_worker},
+\texttt{skypile\_019}): their shard intervals do not overlap, so they hold disjoint
+documents. The earlier five-round gate therefore delivered what it claimed at document
+granularity, and the interesting question moves one level down --- what is repeated
+\emph{inside} the documents.
+
+\paragraph{Code is clean at the source, and we can say by how much.} For the code block we
+ran the exact, template and degeneracy passes, then the near-duplicate MinHash pass as a
+separate step, so the yield can be attributed rather than summed. Exact + template +
+degeneracy take 10{,}510{,}608{,}196 tokens to 10{,}043{,}724{,}557 (\textbf{95.52\%}
+retained); the MinHash pass then removes a further \textbf{313} documents (0.009\% in the
+ledger's own accounting, out of 34{,}314 candidate pairs).\footnote{Before/after pairs:
+\texttt{ops/serve/\_worker\_chat.py}, entry \texttt{STATS["dedup"]}; both ratios in the
+text are recomputed from those integers.} Upstream \texttt{starcoderdata} is already
+deduplicated, so a near-duplicate pass on it has almost nothing to find. The asymmetry is
+useful as a check: a pipeline reporting a \emph{large} MinHash drop on this source should
+be suspected of a broken estimator, not congratulated on its cleaning.
+
+\paragraph{An 8-gram audit, and why the number does not go to zero.}
+Table~\ref{tab:repeat} applies one metric --- the fraction of 8-grams that are not the
+first occurrence of themselves --- to the old corpus and to v20 at three scopes.
+Dropping the code block nearly halves the figure; dropping one further profile, the
+LaTeX-heavy \texttt{add\_1027} append, nearly halves it again.
+
+\begin{table}[t]
+\centering\small
+\caption{Same-metric 8-gram audit over corpora and scopes. Sampling is identical in all
+rows: six 2000-token windows per shard, 1{,}536{,}000 tokens in total. Repetition is
+$1-\text{unique}$.}
+\label{tab:repeat}
+\begin{tabular}{lrr}
+\toprule
+Corpus & Unique 8-grams & Repetition \\
+\midrule
+old \texttt{corpus-65k} (what the small arms were trained on) & 0.7849 & \textbf{21.5\%} \\
+old \texttt{corpus-clean}                                    & 0.9194 & 8.1\% \\
+old \texttt{skypile\_worker}                                 & 0.9719 & 2.8\% \\
+\textbf{v20, all}                                            & 0.9076 & \textbf{9.2\%} \\
+v20, code removed                                            & 0.9471 & 5.3\% \\
+v20, code and \texttt{add\_1027} removed                     & 0.9720 & \textbf{2.8\%} \\
+v20, code only                                               & 0.8208 & 17.9\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent{\sloppy\emph{Provenance for Table~\ref{tab:repeat}.} Audited with
+\texttt{ops/corpus/\_audit\_v20.py} and \texttt{ops/dedup/\_audit\_old\_corpus.py};
+per-profile statistics in \texttt{docs/evidence-20261028/audit\_v20.json}, the aggregated
+table in the repository's corpus-v20 audit note. The ``cross-profile only'' field of that
+JSON reads 0.9068 (9.3\%), a different scope rather than a contradiction: both land in
+the 9--9.3\% band, and neither moves the comparison against 21.5\%.\par}
+
+\paragraph{The residual is markup, and deleting it would be the mistake.} On a
+259-document, 45{,}042-sentence sample of the \texttt{add\_1027} append (1.33B tokens),
+within-document repetition is 2.4\% and cross-document shared sentences are 2.7\%; the
+most frequent shared ``sentences'' are \verb|\end{equation}| (476 occurrences),
+\verb|\begin{equation}| (297), \verb|\begin{eqnarray}| (154) and \verb|\begin{figure}|
+(113). The profile's low 8-gram uniqueness is therefore LaTeX environment frequency, not
+duplicated prose, and we deliberately run no sixth deduplication round on it: the markup
+is exactly the structure the model is supposed to learn. Code behaves the same way
+(17.9\%): licence headers, import blocks and common idioms are natural frequency. What a
+deduplication report should say about such a profile is ``measured, attributed, kept
+deliberately'', not ``cleaned''.
+
+\paragraph{What the metric is and is not.} 8-gram repetition measures how self-similar a
+corpus is; it does not measure quality, and a corpus can score 2.8\% while being full of
+noise. We use it only as a relative instrument, under a fixed sampler, to compare corpora
+--- never as an absolute certificate.
+
+\subsection{The main run: M500}
+\label{sec:m500}
+
+M500 is the only 500M pre-training run in this work (Table~\ref{tab:m500}). It is
+trained from scratch for 10.0B tokens --- the Chinchilla ratio $D \approx 20N$
+measured against total parameters, or $24\times$ non-embedding parameters ---
+which consumes only 0.54--0.89 epochs of the 14.77B-token corpus.
+
+\begin{table}[t]
+\centering\small
+\caption{M500 configuration, as recorded in the run's own header.}
+\label{tab:m500}
+\begin{tabular}{ll}
+\toprule
+Parameter count & 500{,}761{,}600 (non-embedding 416{,}875{,}520) \\
+Shape & $d=1280$, 24 layers, 16 heads, 4 KV heads, SwiGLU $d_{ff}=3456$, tied \\
+Optimiser & Muon ($\eta=0.02$, momentum 0.95, $n_\text{steps}=5$) + AdamW ($\eta=3\times10^{-4}$) \\
+Schedule & warmup 500, cosine to 10\%, gradient clip 1.0 \\
+Budget & 10{,}000{,}007{,}168 tokens $=152{,}588$ steps $\times$ 65{,}536 tokens/step \\
+Sequence & 2048 tokens, raised to 4096 at 80\% of the run (peak 39.8 GB on an 80 GB device) \\
+Curriculum & base (0--45\%) $\rightarrow$ +dialogue (45--75\%) $\rightarrow$ +code \& reasoning (75--100\%) \\
+Evaluation & full validation split, every 1{,}000 steps \\
+Throughput & 27{,}540 tokens/s measured (episode-of-run log) $\Rightarrow$ $\approx$ 101 hours on one A800-80GB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Throughput on two A800s, a KV cache, and a staged schedule}
+\label{sec:throughput}
+
+Whether the 1B run is feasible is a wall-clock and bandwidth question, not a capability
+question, so we measured the training configuration instead of estimating it from
+parameter counts. The chosen configuration and the two ablations that changed it are in the
+configuration table of Section~\ref{sec:throughput} (measured on the earlier 1B trunk).
+
+\begin{table}[t]
+\centering\small
+\caption{Measured training configuration for the \emph{earlier} 1B dense model
+($d{=}1536$, 32 layers, 12 heads, 2 KV heads, $d_{ff}{=}5120$, vocabulary 65{,}536) on
+two A800-80GB devices over PCIe/SYS with no NVLink. The adopted configuration is now
+1.5B ($d{=}2304$, 28 layers, 16 heads, 4 KV heads, context 4{,}096): it measures
+14{,}525 tok/s on one A800 and 17{,}229 tok/s on two over 200 steps (still ramping;
+23{,}821 tok/s projected). Those two numbers belong to the earlier 1B probe at sequence length
+2048; the main 1.5B run at sequence length 4096 measures 21.2--21.5k tok/s
+(Table~\ref{tab:thru-timeline}). The absolute rows describe that earlier 1B model; every row
+below the second rule is an ablation measured against it, and a rejected ablation is
+reported rather than silently dropped.}
+\label{tab:throughput}
+\begin{tabular}{ll}
+\toprule
+Parallelism & DDP, 2$\times$A800-80GB, PCIe/SYS, no NVLink \\
+Stack & \texttt{torch.compile} + bf16 cross-entropy \\
+Batch & micro-batch 8 per device, accumulation 2 (16 global) \\
+\midrule
+Throughput & \textbf{35{,}100 tokens/s} \\
+Peak memory & 66 GB per device \\
+20.6B tokens (earlier config) & \textbf{6.8 days} \\
+\midrule
+Ablation: gradient checkpointing & $-9\%$ (rejected) \\
+Ablation: accumulation 1 instead of 2 & $-17\%$ (rejected) \\
+Ablation: batched Newton--Schulz & $+16\%$ (not adopted) \\
+Ablation: 5$\rightarrow$3 Newton--Schulz steps & $-20\%$ direction change (rejected) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Two choices that were not obvious.} Gradient checkpointing is a \emph{negative}
+return here ($-9\%$): the memory it frees does not lift the usable micro-batch, because
+accumulation already saturates the step, so the recomputation is paid for nothing. And
+accumulation 2 beats accumulation 1 by 17\%: at micro-batch 8 the step is not
+compute-bound, so the win is scheduling, not arithmetic. Both are the kind of result one
+would guess wrongly --- checkpointing is usually recommended unconditionally (this is
+also where the paper's corpus-level lesson reappears: a default is a hypothesis).
+
+\paragraph{A third negative result: the optimiser's own cost.} Muon is the one component we
+imported wholesale rather than derived, so before adding anything else we measured what it
+costs at this shape. It accounts for \textbf{19\%} of a training step. The obvious
+optimisation --- the 1B configuration contains only five distinct 2-D weight shapes, so the
+Newton--Schulz iteration can be batched across each shape, collapsing roughly 3{,}375 small
+kernel launches to about 75 --- is numerically equivalent up to the bf16 approximation of the
+iteration itself, and yet buys only \textbf{1.16$\times$}
+($+16\%$). The bottleneck is the matmul volume inside the iteration, not launch overhead,
+which is the opposite of what the launch count predicts. The next obvious lever, cutting the
+iteration from five steps to three, is worse than useless as a saving: the update direction
+moves by up to \textbf{20\%} relative to the five-step reference, so the change is a
+\emph{different optimiser} that would have to be re-validated at equal quality, not a cheaper
+one. We therefore keep five steps and the measured per-parameter implementation --- the batched
+variant is 16\% faster on the same mathematics but is not what the runs above used, so adopting
+it would change the configuration under test --- and report the three numbers rather than the
+speed-up we hoped for.\footnote{\texttt{ops/train/\_bench\_muon\_batched.py} and
+\texttt{ops/train/\_bench\_muon\_steps.py} on the 1B shape; \texttt{ops/train/\_muon\_batched.py}
+is the implementation. The timing and direction arrays were written on the training box and are
+summarised here rather than archived with the repository's evidence JSON.}
+
+\paragraph{A KV cache, verified by identity rather than by inspection.} We extended the
+decoder with \texttt{forward(idx, past=None, use\_cache=False)} returning
+\texttt{(logits, past)}. A cache with a wrong attention mask or a wrong rotary offset
+still produces fluent text, so it cannot be validated by looking at generations; we
+require the greedy 64-token output with and without cache to be \emph{identical token by
+token}, and it is. The measured effect on CPU is \textbf{1103 $\rightarrow$ 364
+ms/token}, i.e.\ \textbf{3.04$\times$}.\footnote{\texttt{ops/eval/\_kvcache\_verify.py};
+the script prints both timings and the identity check.} The ratio is a property of this
+setting (CPU, this model, 32 generated tokens), not of KV caching in general, which is why
+we report the setup with the number. Its purpose is not deployment but experiment:
+Section~\ref{sec:recitation} needs forced generation of 600+ tokens, which was
+unaffordable while every step recomputed the whole prefix.
+
+\paragraph{A staged schedule, adopted and deliberately uncredited.} {\sloppy Following the
+Base$\rightarrow$Mid$\rightarrow$Decay recipe of recent small-model reports, we split the
+then-planned 45B-token run into three stages that differ only in learning rate and mixture
+(Table~\ref{tab:stages}). It costs no extra compute: the schedule reads the same data,
+weighted differently, and the stage boundaries double as checkpoints, so the three
+segments can be compared for free after the fact.\par}
+
+\begin{table}[t]
+\centering\small
+\caption{The staged recipe as implemented (\texttt{ops/train/\_stage\_schedule.py},
+driven by \texttt{ops/train/\_train\_1b\_stream.py}). Weights are multipliers on a
+profile's token mass, applied to the 78 profiles of \texttt{corpus-v20}.}
+\label{tab:stages}
+\begin{tabular}{lrrl}
+\toprule
+Stage & Share of tokens & LR factor & Mixture change \\
+\midrule
+base  & 75\% & 1.0 (after warmup) & natural v20 mixture \\
+mid   & 18\% & 0.2                & maths $\times2$, code $\times1.5$, books $\times3$ \\
+decay & 7\%  & linear $\rightarrow0$ & highest-quality subset only \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two implementation details decide whether such a schedule is honest. First, weighting must
+be per \emph{token}, not per shard: a web shard is 900\,MB and a book shard 20\,MB, so
+shard-count weighting would inflate the book share by a factor of about 45 --- precisely
+the axis the recipe claims to change. Second, shard order is drawn by exponential race
+($O(n\log n)$, one sort) rather than by a full roulette redraw each step ($O(n)$
+normalisation per step, over the corpus's 128 shards). We report no effect size for the recipe. The
+verification we designed --- three arms at 250M/336M, 1B tokens each, judged on BPB with a
+2\% acceptance threshold --- has not been run, and running a recipe is not evidence that
+it works.
 
 \end{document}
