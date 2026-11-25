@@ -371,13 +371,24 @@ published as **221 under the reproducible rubric** (same board, note attached) �
 `v8.15 > V10 > V9` is stable across both conventions, the absolute score is not. Details:
 `docs/bench/610-leaderboard-v5.md` §2.6.
 
+**Semantic re-judging (2026-11-26).** The keyword ruler is a *floor*, not a neutral measurement:
+re-reading only the items it rejected with an independent DeepSeek-chat judge (archive answers in
+`docs/_archive-610-20261123/dist/api_runs/`) lifts API anchors by **+46 to +73** (Kimi 523→585,
+GPT-6 512→580, v4-pro 515→582, Opus 513→565, GLM 513→568, Gemini 485→558, Grok 469→525, Qwen3.6
+445→491), external small models by +20–130 (Qwen2.5-1.5B 340→469, Qwen2.5-0.5B 301→368, MiniCPM4
+297→358) and our own arms by +12–27 (V11-v2 246→**277**). The bias bites hardest in the **EQ column**:
+Kimi 13/18→18/18, v4-pro 15→18, GPT-6 17→18, while our arms already sat at 18/18 — the apparent
+empathy advantage over API models was a keyword artefact. The merged board's EQ column now uses the
+re-judged values (`board_merged.json` `judge_note`; rule-judge backup `board_merged.rule-eq.json`).
+Full per-item records: `docs/bench/DeepSeek重判-20261126.md`.
+
 ![610 small-model board (44 models, judge v5.6+patch, unified re-judge)](docs/bench/board610_small.png)
 
 *The authoritative board lives in `docs/bench/` (`board610.json` / `board610_small.png`, judge
 **v5.6+patch**, one unified re-judge). Our arms: **v8.15 = 234 (38%)**, **v8.14 = 232**,
 **V10 = 221** (reproducible rubric), **V9 = 211 (35%)** — rank 10–12 of 44 small models; the
-same-size reference band is Qwen2.5-1.5B 396 (65%), R1-Distill-1.5B 201 (33%), Llama-3.2-1B 207
-(34%). Scores from **different rubrics are not comparable** — see
+same-size reference band is Qwen2.5-1.5B 396 (65%; **469 after semantic re-judging**), R1-Distill-1.5B 201 (33%; 213), Llama-3.2-1B 207
+(34%; 253). Scores from **different rubrics are not comparable** — see
 `docs/bench/610-leaderboard-v5.md` for the protocol, the judge and the code-column caveat.*
 
 What replaced them: the behavioural pair in the "Speech & letters" section above — chat-37
@@ -401,7 +412,7 @@ reproducible, cross-model comparable). For diagnosis we also report the **per-di
 and a *partial-credit* reading (each criterion's pass fraction) appears only in an appendix: it
 multiplies small/medium models by ~1.27 but large API models by only ~1.05, so it would flatter us and
 is deliberately kept out of the ranking. Under the strict ruler our best arm is at 246/610
-(V11-v2), with the per-dimension gaps to MiniCPM4-0.5B concentrated in domain (−19.8), knowledge
+(V11-v2; **277 after semantic re-judging**), with the per-dimension gaps to MiniCPM4-0.5B concentrated in domain (−19.8), knowledge
 (−15.8), safety (−12.7) and reasoning (−9.0) — the targets of the delivery-data iterations.
 See `docs/bench/610小分榜-20261125.md` and `docs/bench/api-rejudge-20261125.md`.
 
@@ -637,7 +648,7 @@ unblocks it: the 4 GB card then runs the q4 model at **75 generated tokens/s**, 
 rate. (ROCm 10 still does not list this GPU, Navi 14 / gfx1012.) Full procedure:
 `docs/infer/amd-llama-cpp-20261125.md`.
 
-### 8.3 Why we are behind Qwen2.5-1.5B (396 vs 234 on 610)
+### 8.3 Why we are behind Qwen2.5-1.5B (396 vs 234 keyword; 469 vs 273 semantic)
 
 | | Laniakea-1.5B | Qwen2.5-1.5B |
 |---|---|---|
@@ -645,7 +656,8 @@ rate. (ROCm 10 still does not list this GPU, Navi 14 / gfx1012.) Full procedure:
 | Data | Chinese web/books + books_v5 OCR + math/code, hand-curated, ~23 buckets | web + academic + code + math + **synthetic data filtered by reward models**, multilingual |
 | Architecture | d2304 · L28 · h16 · kv4 · ctx 4096 · vocab 65,536 · tied | L28 · GQA 12 Q / 2 KV · ctx up to 128K · larger vocab |
 | Post-training | 344k SFT rows (V10) / **36.8k rows (V11)** | SFT + preference optimisation on a much larger instruct set |
-| 610 (frozen board) | 234 (38%) | 396 (65%) |
+| 610 (keyword ruler) | 234 (38%) | 396 (65%) |
+| 610 (semantic re-judge, 11-26) | **277** (V11-v2) | **469** |
 
 The gap is **almost entirely tokens and data**, not architecture: the same 28-layer depth and a
 comparable width, but 500× less training and no reward-model filtering or synthetic curriculum.
