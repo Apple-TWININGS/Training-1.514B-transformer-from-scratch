@@ -18,16 +18,24 @@ steps_for() { $PY -c "import math;print(math.ceil(float('$1')*$ROWS*257/(8*1024)
 STEPS=$(steps_for 2)
 mkdir -p "$OUT" /root/autodl-tmp/eval/board
 
-run_arm() {  # $1=name $2=args...
+run_arm() {  # $1=name $2=args...（可用 --data <path> 覆盖数据）
   local name="$1"; shift
   local gpu="$1"; shift
+  local data="$DATA"
+  local -a args=()
+  while [ "$#" -gt 0 ]; do
+    case "$1" in
+      --data) data="$2"; shift 2;;
+      *) args+=("$1"); shift;;
+    esac
+  done
   local ck="$OUT/sft_${name}.pt"
   local log="/root/_sft_${name}.log"
   [ -f "/root/_sft_${name}.done" ] && { echo "[$name] 已完成，跳过"; return; }
-  echo "== [$name] $(date '+%F %T') GPU$gpu"
-  CUDA_VISIBLE_DEVICES=$gpu $PY -u ops/train/_sft_from_ckpt_051.py --init "$BASE" --sft "$DATA" \
+  echo "== [$name] $(date '+%F %T') GPU$gpu data=$data"
+  CUDA_VISIBLE_DEVICES=$gpu $PY -u ops/train/_sft_from_ckpt_051.py --init "$BASE" --sft "$data" \
     --out "$ck" --steps "$STEPS" --pack 1 --batch 8 --seq 1024 --save-every 0 --log-every 200 \
-    "$@" > "$log" 2>&1
+    "${args[@]}" > "$log" 2>&1
   echo "[$name] 训练 rc=$?"
   mkdir -p /root/autodl-tmp/eval/board
   CUDA_VISIBLE_DEVICES=$gpu $PY /root/_chat_eval_run.py --ckpt "$ck" --name "$name" --out "/root/autodl-tmp/eval/chat37_${name}.json" > "/root/_eval_${name}_chat.log" 2>&1
@@ -63,6 +71,14 @@ MIX8='{"empathy*":3.5,"crisis":2.5,"persona":2.5,"chat_multi*":2.0,"letter*":1.5
 run_arm d7 0 --lr 2.5e-6 --warmup 100 --mix "$MIX7" &
 run_arm d8 1 --lr 2.5e-6 --warmup 100 --mix "$MIX8" &
 wait
+
+# 第 5 波：delivery3 = delivery2 + 2,903 领域 + 2,000 工具变体 + 2,000 翻译（冲小分）
+DATA3=/root/autodl-tmp/delivery3.jsonl
+if [ -f "$DATA3" ]; then
+  run_arm d9 0 --data "$DATA3" --lr 2.5e-6 --warmup 100 --mix "$MIXJSON" &
+  run_arm d10 1 --data "$DATA3" --lr 2.5e-6 --warmup 100 &
+  wait
+fi
 
 echo "===================== SFT 矩阵完成 $(date '+%F %T') ====================="
 ls -lh "$OUT"/*.pt 2>/dev/null | tail -10
