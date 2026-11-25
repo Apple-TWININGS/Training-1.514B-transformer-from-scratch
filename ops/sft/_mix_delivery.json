@@ -1,0 +1,19 @@
+{
+  "_note": "V11 交付臂采样权重（2026-11-26）。说话类加倍、技术类降权，抵消 6 万条技术数据对共情的稀释；tool_call 不降权（610 agent 需要）。",
+  "empathy*": 2.5,
+  "crisis": 2.0,
+  "persona": 2.0,
+  "chat_multi*": 1.5,
+  "letter*": 1.2,
+  "identity*": 1.5,
+  "errbook": 2.0,
+  "tool_call": 1.0,
+  "code*": 0.6,
+  "know": 0.6,
+  "knowledge": 0.6,
+  "cot*": 0.6,
+  "biz": 0.6,
+  "k12": 0.8,
+  "translation": 1.0,
+  "default": 1.0
+}

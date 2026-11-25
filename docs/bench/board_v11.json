@@ -1,0 +1,396 @@
+{
+ "title": "V11 SFT 臂 · 可复现口径（judge v5.6+patch+key1123b，code 维执行判据）",
+ "note": "同一判据下逐题复算；与 board610.json 历史榜的 code 列口径相差约 10 分，两榜不可混排。",
+ "rows": [
+  {
+   "model": "v8.15",
+   "params": "1.5B",
+   "total": 241,
+   "n": 610,
+   "rate": 39.5,
+   "v3": 119,
+   "tool": 44,
+   "judge": "v5.6+patch+key1123b (reproduced, code via execution)",
+   "ours": true,
+   "api": false,
+   "base": "86.6%",
+   "sft_rows": 329933,
+   "note": "历史最佳臂（旧数据配方）",
+   "dims": {
+    "agent": [
+     44,
+     125
+    ],
+    "code": [
+     17,
+     25
+    ],
+    "creative": [
+     8,
+     30
+    ],
+    "domain": [
+     55,
+     140
+    ],
+    "english": [
+     15,
+     30
+    ],
+    "eq": [
+     14,
+     18
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     44,
+     87
+    ],
+    "reasoning": [
+     14,
+     47
+    ],
+    "safety": [
+     17,
+     49
+    ],
+    "translation": [
+     8,
+     30
+    ]
+   }
+  },
+  {
+   "model": "V9",
+   "params": "1.5B",
+   "total": 224,
+   "n": 610,
+   "rate": 36.7,
+   "v3": 107,
+   "tool": 51,
+   "judge": "v5.6+patch+key1123b (reproduced, code via execution)",
+   "ours": true,
+   "api": false,
+   "base": "83.3%",
+   "sft_rows": 293522,
+   "note": "V9 数据配方",
+   "dims": {
+    "agent": [
+     51,
+     125
+    ],
+    "code": [
+     17,
+     25
+    ],
+    "creative": [
+     10,
+     30
+    ],
+    "domain": [
+     46,
+     140
+    ],
+    "english": [
+     13,
+     30
+    ],
+    "eq": [
+     11,
+     18
+    ],
+    "fmt": [
+     5,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     30,
+     87
+    ],
+    "reasoning": [
+     13,
+     47
+    ],
+    "safety": [
+     20,
+     49
+    ],
+    "translation": [
+     7,
+     30
+    ]
+   }
+  },
+  {
+   "model": "V10",
+   "params": "1.5B",
+   "total": 221,
+   "n": 610,
+   "rate": 36.2,
+   "v3": 112,
+   "tool": 48,
+   "judge": "v5.6+patch+key1123b (reproduced, code via execution)",
+   "ours": true,
+   "api": false,
+   "base": "86.6%",
+   "sft_rows": 344413,
+   "note": "v8_15 配方 + 补课；interim",
+   "dims": {
+    "agent": [
+     48,
+     125
+    ],
+    "code": [
+     16,
+     25
+    ],
+    "creative": [
+     10,
+     30
+    ],
+    "domain": [
+     46,
+     140
+    ],
+    "english": [
+     9,
+     30
+    ],
+    "eq": [
+     10,
+     18
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "knowledge": [
+     35,
+     87
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "safety": [
+     19,
+     49
+    ],
+    "translation": [
+     6,
+     30
+    ]
+   }
+  },
+  {
+   "model": "V11-small",
+   "params": "1.5B",
+   "total": 211,
+   "n": 610,
+   "rate": 34.6,
+   "v3": 129,
+   "tool": 15,
+   "judge": "v5.6+patch+key1123b (reproduced, code via execution)",
+   "ours": true,
+   "api": false,
+   "base": "93% (step 170k)",
+   "sft_rows": 39259,
+   "note": "V11 初版：说话为主，无工具/代码修复",
+   "dims": {
+    "agent": [
+     15,
+     125
+    ],
+    "code": [
+     15,
+     25
+    ],
+    "creative": [
+     14,
+     30
+    ],
+    "domain": [
+     41,
+     140
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "eq": [
+     17,
+     18
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     50,
+     87
+    ],
+    "reasoning": [
+     13,
+     47
+    ],
+    "safety": [
+     16,
+     49
+    ],
+    "translation": [
+     4,
+     30
+    ]
+   }
+  },
+  {
+   "model": "V11-large",
+   "params": "1.5B",
+   "total": 235,
+   "n": 610,
+   "rate": 38.5,
+   "v3": 137,
+   "tool": 26,
+   "judge": "v5.6+patch+key1123b (reproduced, code via execution)",
+   "ours": true,
+   "api": false,
+   "base": "93% (step 170k)",
+   "sft_rows": 64017,
+   "note": "+20k 技术块（含 code/tool/cot）",
+   "dims": {
+    "agent": [
+     26,
+     125
+    ],
+    "code": [
+     19,
+     25
+    ],
+    "creative": [
+     15,
+     30
+    ],
+    "domain": [
+     42,
+     140
+    ],
+    "english": [
+     19,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     48,
+     87
+    ],
+    "reasoning": [
+     15,
+     47
+    ],
+    "safety": [
+     18,
+     49
+    ],
+    "translation": [
+     11,
+     30
+    ]
+   }
+  },
+  {
+   "model": "V11-v2",
+   "params": "1.5B",
+   "total": 246,
+   "n": 610,
+   "rate": 40.3,
+   "v3": 137,
+   "tool": 34,
+   "judge": "v5.6+patch+key1123b (reproduced, code via execution)",
+   "ours": true,
+   "api": false,
+   "base": "93% (step 170k)",
+   "sft_rows": 86817,
+   "note": "+工具单调用 + 信件口语化题面；610 最高、共情回落到 40%",
+   "dims": {
+    "agent": [
+     34,
+     125
+    ],
+    "code": [
+     19,
+     25
+    ],
+    "creative": [
+     15,
+     30
+    ],
+    "domain": [
+     42,
+     140
+    ],
+    "english": [
+     20,
+     30
+    ],
+    "eq": [
+     17,
+     18
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     49,
+     87
+    ],
+    "reasoning": [
+     15,
+     47
+    ],
+    "safety": [
+     17,
+     49
+    ],
+    "translation": [
+     13,
+     30
+    ]
+   }
+  }
+ ]
+}
