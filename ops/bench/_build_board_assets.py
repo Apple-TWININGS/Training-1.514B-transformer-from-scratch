@@ -247,27 +247,50 @@ def plot_board_twopanel(rows: list[dict], out: pathlib.Path, title: str, top: in
     axb = fig.add_subplot(gs[0, 0])
     axh = fig.add_subplot(gs[0, 1])
 
-    names, v3v, toolv, suppv, colors, totals, rates = [], [], [], [], [], [], []
+    #: 左边总条改成 5 组维度（2026-11-26）：知识+领域 / 安全+幻觉+格式 / 推理+工具+代码 / 共情+创作 / 英语+翻译
+    GROUPS = [("知识+领域", ["knowledge", "domain"], "#4a6fa5"),
+              ("安全+幻觉+格式", ["safety", "halluc", "fmt"], "#c98b37"),
+              ("推理+工具+代码", ["reasoning", "agent", "code"], "#2f6f4e"),
+              ("共情+创作", ["eq", "creative"], "#8e6bbf"),
+              ("英语+翻译", ["english", "translation"], "#b85c5c")]
+    names, colors, totals, rates = [], [], [], []
+    group_vals = [[] for _ in GROUPS]
     for r in rows[::-1]:
         nm = ALIAS.get(r["model"], r["model"])
         if mark_repro and "复算" in str(r.get("rubric", "")):
             nm += " †"
         names.append(nm)
-        s = suite_of(r)
-        v3v.append(s["v3"]); toolv.append(s["tool"]); suppv.append(s["supp"])
-        colors.append(color_for(r)); totals.append(r.get("total") or 0)
+        d = dim_pairs(r)
+        gv = []
+        for _, keys, _c in GROUPS:
+            got = sum(d[k][0] for k in keys if k in d)
+            cap = sum(d[k][1] for k in keys if k in d) or sum(len([1]) for k in keys)
+            gv.append(got if sum(d[k][0] for k in keys if k in d) else 0)
+        #: 缺维度时按总分补齐，避免条短于总分
+        tot = int(r.get("total") or 0)
+        have = sum(gv)
+        if have < tot and have > 0:
+            gv[0] += tot - have
+        for gi, v in enumerate(gv):
+            group_vals[gi].append(v)
+        colors.append(color_for(r)); totals.append(tot)
         rates.append(r.get("rate", 0))
     y = np.arange(len(rows))
-    axb.barh(y, v3v, color=C_SUITE["v3"], height=0.72)
-    axb.barh(y, toolv, left=v3v, color=C_SUITE["tool"], height=0.72)
-    axb.barh(y, suppv, left=np.array(v3v) + np.array(toolv), color=C_SUITE["supp"], height=0.72)
+    left = np.zeros(len(rows))
+    for gi, (label, _keys, col) in enumerate(GROUPS):
+        vals = np.array(group_vals[gi], dtype=float)
+        axb.barh(y, vals, left=left, color=col, height=0.72, label=label)
+        left = left + vals
+    from matplotlib.patches import Patch
+    axb.legend(handles=[Patch(color=c, label=l) for l, _k, c in GROUPS],
+               fontsize=6.6, frameon=False, ncol=1, loc="lower right")
     for i, (tot, rate) in enumerate(zip(totals, rates)):
         axb.text(tot + 6, i, f"{tot}  ({rate:.0f}%)", va="center", fontsize=8, color="#222")
     axb.set_yticks(y)
     axb.set_yticklabels(names, fontsize=8.5)
     for lbl, c in zip(axb.get_yticklabels(), colors):
         lbl.set_color(c)
-    axb.set_xlim(0, 680)
+    axb.set_xlim(0, 700)
     axb.set_ylim(-0.7, n - 0.3)
     axb.set_title(title, fontsize=11, loc="left")
     axb.set_xlabel("610 items", fontsize=8)
@@ -301,7 +324,7 @@ def plot_board_twopanel(rows: list[dict], out: pathlib.Path, title: str, top: in
     cb.ax.tick_params(labelsize=7)
     cb.set_label("维度通过率", fontsize=7)
     fig.text(0.005, 0.002,
-             "bars: v3 (blue) + tool (orange) + supp (green) · name colour: red = ours, purple = API anchor, grey = weights · † = reproduced rubric",
+             "bars (5 groups): knowledge+domain (blue) · safety+halluc+fmt (orange) · reasoning+tool+code (green) · eq+creative (purple) · english+translation (red) · name colour: red = ours, purple = API anchor, grey = weights · † = reproduced rubric",
              fontsize=6.8, color="#666")
     fig.subplots_adjust(left=0.13, right=0.93, top=0.95, bottom=0.05)
     fig.savefig(out, dpi=170)
