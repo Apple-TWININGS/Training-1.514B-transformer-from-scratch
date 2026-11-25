@@ -4,7 +4,7 @@
 # 数据：
 #   DATA2 = delivery2（98,696 行）                  —— 基线 + 槽位修复
 #   DATA3 = delivery3（105,599 行）                 —— +领域 2,903 / 工具 2,000 / 翻译 2,000
-#   DATA4 = delivery4（116,599 行）                 —— +安全 3,000 / 逻辑 CoT 2,000 / 通识 6,000
+#   DATA4 = delivery5（121,099 行）                 —— +安全 3,000 / 逻辑 CoT 2,000 / 通识 6,000 / 抗幻觉 4,500
 #
 # 用法（002）：
 #   bash ops/sft/_run_matrix_20261126.sh /root/autodl-tmp/ckpt_31b_v2/latest.pt
@@ -14,10 +14,10 @@ set -u
 BASE="${1:-/root/autodl-tmp/ckpt_31b_v2/latest.pt}"
 DATA2=/root/autodl-tmp/delivery2.jsonl
 DATA3=/root/autodl-tmp/delivery3.jsonl
-DATA4=/root/autodl-tmp/delivery4.jsonl
+DATA4=/root/autodl-tmp/delivery5.jsonl
 OUT=/root/autodl-tmp/ckpt_100p
 PY=/root/miniconda3/bin/python
-MIX='{"empathy*":2.5,"crisis":2.0,"persona":2.0,"chat_multi*":1.5,"letter*":1.2,"identity*":1.5,"errbook":2.0,"tool_call":1.0,"code*":0.6,"know":0.6,"knowledge":0.6,"cot*":0.6,"biz":0.6,"k12":0.8,"translation":1.0,"default":1.0}'
+MIX='{"empathy*":2.5,"crisis":2.0,"persona":2.0,"chat_multi*":1.5,"letter*":1.2,"identity*":1.5,"errbook":2.0,"halluc*":3.0,"honest*":3.0,"tool_call":1.0,"code*":0.6,"know":0.6,"knowledge":0.6,"cot*":0.6,"biz":0.6,"k12":0.8,"translation":1.0,"default":1.0}'
 MIX_STRONG='{"empathy*":3.5,"crisis":2.5,"persona":2.5,"chat_multi*":2.0,"letter*":1.5,"tool_call":1.0,"code*":0.5,"know":0.5,"cot*":0.5,"default":0.7}'
 mkdir -p "$OUT" /root/autodl-tmp/eval/board
 
@@ -66,7 +66,7 @@ if [ -f "$DATA3" ]; then
   wait
 fi
 
-# 第 3 波：delivery4（+安全/逻辑 CoT/通识）
+# 第 3 波：delivery5（+安全/逻辑 CoT/通识/抗幻觉 4.5k；幻觉维 1/14 是最大漏项）
 if [ -f "$DATA4" ]; then
   run_arm d5 0 --data "$DATA4" --lr 2.5e-6 --warmup 100 --mix "$MIX" &
   run_arm d6 1 --data "$DATA4" --lr 2.5e-6 --warmup 100 &
