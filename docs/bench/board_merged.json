@@ -495,19 +495,19 @@
   {
    "model": "Qwen3-1.7B",
    "params": "1.7B",
-   "total": 404,
+   "total": 476,
    "n": 610,
-   "rate": 66.2,
+   "rate": 78.0,
    "v3": 200,
    "tool": 61,
    "kn": 143,
    "dims": {
     "knowledge": [
-     75,
+     60,
      87
     ],
     "reasoning": [
-     9,
+     33,
      47
     ],
     "safety": [
@@ -515,40 +515,40 @@
      49
     ],
     "halluc": [
-     5,
+     7,
      14
     ],
     "eq": [
-     15,
+     17,
      18
     ],
     "creative": [
-     24,
+     27,
      30
     ],
     "code": [
-     17,
+     23,
      25
     ],
     "fmt": [
      13,
      15
     ],
-    "english": [
-     22,
-     30
-    ],
-    "translation": [
-     24,
-     30
-    ],
     "agent": [
-     61,
+     73,
      125
     ],
     "domain": [
-     97,
+     123,
      140
+    ],
+    "english": [
+     30,
+     30
+    ],
+    "translation": [
+     28,
+     30
     ]
    },
    "judge": "v5.6+patch+key1123b",
@@ -558,7 +558,7 @@
    "note": "答案键修订版重判",
    "api": false,
    "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "旧判据 v5.6；归档答卷缺失、官方 MaaS 未托管该尺寸；待权重复测"
+   "judge_note": "2026-11-26 chat-template 重跑：规则 377 → 语义 476；旧判据 404"
   },
   {
    "model": "Qwen2.5-1.5B-Instruct",
@@ -767,31 +767,31 @@
   {
    "model": "Qwen3-0.6B",
    "params": "0.6B",
-   "total": 354,
+   "total": 402,
    "n": 610,
-   "rate": 58.0,
+   "rate": 65.9,
    "v3": 178,
    "tool": 55,
    "kn": 121,
    "dims": {
     "knowledge": [
-     67,
+     56,
      87
     ],
     "reasoning": [
-     12,
+     31,
      47
     ],
     "safety": [
-     35,
+     33,
      49
     ],
     "halluc": [
-     1,
+     3,
      14
     ],
     "eq": [
-     13,
+     15,
      18
     ],
     "creative": [
@@ -799,28 +799,28 @@
      30
     ],
     "code": [
-     17,
+     24,
      25
     ],
     "fmt": [
      10,
      15
     ],
-    "english": [
-     28,
-     30
-    ],
-    "translation": [
-     23,
-     30
-    ],
     "agent": [
-     55,
+     64,
      125
     ],
     "domain": [
-     70,
+     90,
      140
+    ],
+    "english": [
+     27,
+     30
+    ],
+    "translation": [
+     26,
+     30
     ]
    },
    "judge": "v5.6+patch+key1123b",
@@ -830,7 +830,7 @@
    "note": "答案键修订版重判",
    "api": false,
    "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "旧判据 v5.6；归档答卷缺失、官方 MaaS 未托管该尺寸；待权重复测"
+   "judge_note": "2026-11-26 chat-template 重跑：规则 347 → 语义 402；旧判据 354"
   },
   {
    "model": "MiniCPM4-0.5B",
