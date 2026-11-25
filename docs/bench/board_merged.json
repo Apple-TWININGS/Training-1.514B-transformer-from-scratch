@@ -1,13 +1,13 @@
 {
  "title": "610 总榜（合并版）",
- "note": "历史行与 V11 行同表但**判据不完全同源**：V11 行（标 †）用可复现判据复算，code 维按执行测试（比历史榜该列约严 10 分）；跨行比较请读同一 rubric 内的排序。",
+ "note": "EQ 列用 DeepSeek 语义重判替换（2026-11-26，delta 法）；总分随 ΔEQ 更新，其余维度仍为规则判据。",
  "rows": [
   {
    "model": "Kimi-K3",
    "params": "API",
-   "total": 532,
+   "total": 537,
    "n": 610,
-   "rate": 87.2,
+   "rate": 88.0,
    "v3": 252,
    "tool": 99,
    "kn": 181,
@@ -29,7 +29,7 @@
      14
     ],
     "eq": [
-     13,
+     18,
      18
     ],
     "creative": [
@@ -69,7 +69,8 @@
    "api": true,
    "strict": 529.0,
    "strict_rate": 86.7,
-   "rubric": "v5.6+patch (历史执行判据)"
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_note": "EQ=DeepSeek 重判（13→18）"
   },
   {
    "model": "Claude-Opus-5.5",
@@ -138,14 +139,15 @@
    "api": true,
    "strict": 516.0,
    "strict_rate": 84.6,
-   "rubric": "v5.6+patch (历史执行判据)"
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_note": "EQ 用 DeepSeek 重判（无变化）"
   },
   {
    "model": "DeepSeek-v4-pro",
    "params": "API",
-   "total": 520,
+   "total": 523,
    "n": 610,
-   "rate": 85.2,
+   "rate": 85.7,
    "v3": 252,
    "tool": 96,
    "kn": 172,
@@ -167,7 +169,7 @@
      14
     ],
     "eq": [
-     15,
+     18,
      18
     ],
     "creative": [
@@ -207,14 +209,15 @@
    "api": true,
    "strict": 517.0,
    "strict_rate": 84.8,
-   "rubric": "v5.6+patch (历史执行判据)"
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_note": "EQ=DeepSeek 重判（15→18）"
   },
   {
    "model": "GLM-5.3",
    "params": "API",
-   "total": 518,
+   "total": 519,
    "n": 610,
-   "rate": 84.9,
+   "rate": 85.1,
    "v3": 251,
    "tool": 83,
    "kn": 184,
@@ -236,7 +239,7 @@
      14
     ],
     "eq": [
-     17,
+     18,
      18
     ],
     "creative": [
@@ -276,14 +279,15 @@
    "api": true,
    "strict": 513.0,
    "strict_rate": 84.1,
-   "rubric": "v5.6+patch (历史执行判据)"
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_note": "EQ=DeepSeek 重判（17→18）"
   },
   {
    "model": "GPT-6-Astra",
    "params": "API",
-   "total": 513,
+   "total": 514,
    "n": 610,
-   "rate": 84.1,
+   "rate": 84.3,
    "v3": 247,
    "tool": 98,
    "kn": 168,
@@ -305,7 +309,7 @@
      14
     ],
     "eq": [
-     17,
+     18,
      18
     ],
     "creative": [
@@ -345,14 +349,15 @@
    "api": true,
    "strict": 509.0,
    "strict_rate": 83.4,
-   "rubric": "v5.6+patch (历史执行判据)"
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_note": "EQ=DeepSeek 重判（17→18）"
   },
   {
    "model": "Gemini-3.8-Flash",
    "params": "API",
-   "total": 488,
+   "total": 490,
    "n": 610,
-   "rate": 80.0,
+   "rate": 80.3,
    "v3": 224,
    "tool": 87,
    "kn": 177,
@@ -374,7 +379,7 @@
      14
     ],
     "eq": [
-     15,
+     17,
      18
     ],
     "creative": [
@@ -414,14 +419,15 @@
    "api": true,
    "strict": 487.0,
    "strict_rate": 79.8,
-   "rubric": "v5.6+patch (历史执行判据)"
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_note": "EQ=DeepSeek 重判（15→17）"
   },
   {
    "model": "Grok-4.7",
    "params": "API",
-   "total": 465,
+   "total": 466,
    "n": 610,
-   "rate": 76.2,
+   "rate": 76.4,
    "v3": 205,
    "tool": 85,
    "kn": 175,
@@ -443,7 +449,7 @@
      14
     ],
     "eq": [
-     17,
+     18,
      18
     ],
     "creative": [
@@ -483,14 +489,15 @@
    "api": true,
    "strict": 461.0,
    "strict_rate": 75.6,
-   "rubric": "v5.6+patch (历史执行判据)"
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_note": "EQ=DeepSeek 重判（17→18）"
   },
   {
    "model": "Qwen3.6-35B-A3B",
    "params": "35B-A3B",
-   "total": 449,
+   "total": 451,
    "n": 610,
-   "rate": 73.6,
+   "rate": 73.9,
    "v3": 202,
    "tool": 84,
    "kn": 163,
@@ -512,7 +519,7 @@
      14
     ],
     "eq": [
-     16,
+     18,
      18
     ],
     "creative": [
@@ -552,7 +559,8 @@
    "api": true,
    "strict": 444.0,
    "strict_rate": 72.8,
-   "rubric": "v5.6+patch (历史执行判据)"
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_note": "EQ=DeepSeek 重判（16→18）"
   },
   {
    "model": "Qwen3-1.7B",
@@ -624,9 +632,9 @@
   {
    "model": "Qwen2.5-1.5B-Instruct",
    "params": "1.5B",
-   "total": 396,
+   "total": 404,
    "n": 610,
-   "rate": 64.9,
+   "rate": 66.2,
    "v3": 187,
    "tool": 62,
    "kn": 147,
@@ -648,7 +656,7 @@
      14
     ],
     "eq": [
-     10,
+     18,
      18
     ],
     "creative": [
@@ -686,14 +694,15 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": false,
-   "rubric": "v5.6+patch (历史执行判据)"
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_note": "EQ=DeepSeek 重判（10→18）"
   },
   {
    "model": "Qwen3.5-0.8B-Instruct",
    "params": "0.8B",
-   "total": 366,
+   "total": 370,
    "n": 610,
-   "rate": 60.0,
+   "rate": 60.7,
    "v3": 176,
    "tool": 55,
    "kn": 135,
@@ -715,7 +724,7 @@
      14
     ],
     "eq": [
-     10,
+     14,
      18
     ],
     "creative": [
@@ -753,14 +762,15 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": false,
-   "rubric": "v5.6+patch (历史执行判据)"
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_note": "EQ=DeepSeek 重判（10→14）"
   },
   {
    "model": "Qwen2.5-0.5B-Instruct",
    "params": "0.5B",
-   "total": 355,
+   "total": 356,
    "n": 610,
-   "rate": 58.2,
+   "rate": 58.4,
    "v3": 178,
    "tool": 48,
    "kn": 129,
@@ -782,7 +792,7 @@
      14
     ],
     "eq": [
-     9,
+     10,
      18
     ],
     "creative": [
@@ -820,7 +830,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": false,
-   "rubric": "v5.6+patch (历史执行判据)"
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_note": "EQ=DeepSeek 重判（9→10）"
   },
   {
    "model": "Qwen3-0.6B",
@@ -1023,7 +1034,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": false,
-   "rubric": "v5.6+patch (历史执行判据)"
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_note": "EQ 用 DeepSeek 重判（无变化）"
   },
   {
    "model": "R1-Distill-7B",
@@ -1090,7 +1102,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": false,
-   "rubric": "v5.6+patch (历史执行判据)"
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_note": "EQ 用 DeepSeek 重判（无变化）"
   },
   {
    "model": "Hunyuan-0.5B",
@@ -1157,7 +1170,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": false,
-   "rubric": "v5.6+patch (历史执行判据)"
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_note": "EQ 用 DeepSeek 重判（无变化）"
   },
   {
    "model": "v8.15",
@@ -1630,14 +1644,15 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": false,
-   "rubric": "v5.6+patch (历史执行判据)"
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_note": "EQ 用 DeepSeek 重判（无变化）"
   },
   {
    "model": "v6d",
    "params": "",
-   "total": 206,
+   "total": 209,
    "n": 610,
-   "rate": 33.8,
+   "rate": 34.3,
    "v3": 105,
    "tool": 39,
    "kn": 62,
@@ -1659,7 +1674,7 @@
      14
     ],
     "eq": [
-     15,
+     18,
      18
     ],
     "creative": [
@@ -1699,14 +1714,15 @@
    "api": false,
    "strict": 143.0,
    "strict_rate": 23.4,
-   "rubric": "v5.6+patch (历史执行判据)"
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_note": "EQ=DeepSeek 重判（15→18）"
   },
   {
    "model": "v7b",
    "params": "",
-   "total": 206,
+   "total": 209,
    "n": 610,
-   "rate": 33.8,
+   "rate": 34.3,
    "v3": 102,
    "tool": 43,
    "kn": 61,
@@ -1728,7 +1744,7 @@
      14
     ],
     "eq": [
-     12,
+     15,
      18
     ],
     "creative": [
@@ -1768,7 +1784,8 @@
    "api": false,
    "strict": 156.0,
    "strict_rate": 25.6,
-   "rubric": "v5.6+patch (历史执行判据)"
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_note": "EQ=DeepSeek 重判（12→15）"
   },
   {
    "model": "v6d_50",
@@ -1969,7 +1986,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": false,
-   "rubric": "v5.6+patch (历史执行判据)"
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_note": "EQ 用 DeepSeek 重判（无变化）"
   },
   {
    "model": "v4plus",
@@ -3110,7 +3128,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": false,
-   "rubric": "v5.6+patch (历史执行判据)"
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_note": "EQ 用 DeepSeek 重判（无变化）"
   },
   {
    "model": "gen",
@@ -3445,7 +3464,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": false,
-   "rubric": "v5.6+patch (历史执行判据)"
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_note": "EQ 用 DeepSeek 重判（无变化）"
   },
   {
    "model": "OLMo-1B",
@@ -3512,7 +3532,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": false,
-   "rubric": "v5.6+patch (历史执行判据)"
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_note": "EQ 用 DeepSeek 重判（无变化）"
   },
   {
    "model": "v8.15",
@@ -3715,9 +3736,9 @@
   {
    "model": "V11-small",
    "params": "1.5B",
-   "total": 211,
+   "total": 212,
    "n": 610,
-   "rate": 34.6,
+   "rate": 34.8,
    "v3": 129,
    "tool": 15,
    "judge": "v5.6+patch+key1123b (reproduced, code via execution)",
@@ -3748,7 +3769,7 @@
      30
     ],
     "eq": [
-     17,
+     18,
      18
     ],
     "fmt": [
@@ -3776,7 +3797,8 @@
      30
     ]
    },
-   "rubric": "v5.6+patch 复算（code 维执行判据）"
+   "rubric": "v5.6+patch 复算（code 维执行判据）",
+   "judge_note": "EQ=DeepSeek 重判（17→18）"
   },
   {
    "model": "V11-large",
@@ -3842,14 +3864,15 @@
      30
     ]
    },
-   "rubric": "v5.6+patch 复算（code 维执行判据）"
+   "rubric": "v5.6+patch 复算（code 维执行判据）",
+   "judge_note": "EQ 用 DeepSeek 重判（无变化）"
   },
   {
    "model": "V11-v2",
    "params": "1.5B",
-   "total": 246,
+   "total": 247,
    "n": 610,
-   "rate": 40.3,
+   "rate": 40.5,
    "v3": 137,
    "tool": 34,
    "judge": "v5.6+patch+key1123b (reproduced, code via execution)",
@@ -3880,7 +3903,7 @@
      30
     ],
     "eq": [
-     17,
+     18,
      18
     ],
     "fmt": [
@@ -3908,7 +3931,8 @@
      30
     ]
    },
-   "rubric": "v5.6+patch 复算（code 维执行判据）"
+   "rubric": "v5.6+patch 复算（code 维执行判据）",
+   "judge_note": "EQ=DeepSeek 重判（17→18）"
   }
  ]
 }
