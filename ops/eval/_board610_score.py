@@ -48,6 +48,9 @@ def main() -> int:
     rows = [json.loads(l) for l in pathlib.Path(a.answers).open(encoding="utf-8") if l.strip()]
     by_suite = collections.defaultdict(lambda: [0, 0])
     by_dim = collections.defaultdict(lambda: [0, 0])
+    #: 小分（部分分）：judge 的 rate = 未被点名判据的比例；逐题累加
+    by_suite_p = collections.defaultdict(lambda: [0.0, 0])
+    by_dim_p = collections.defaultdict(lambda: [0.0, 0])
     missing = 0
     for r in rows:
         key = (r["suite"], int(r["qid"]))
@@ -61,17 +64,27 @@ def main() -> int:
         else:
             v = judge_item(it, r["text"])
         ok = 1 if (v.get("ok") if isinstance(v, dict) else bool(v)) else 0
+        rate = float(v.get("rate", ok)) if isinstance(v, dict) else float(ok)
         by_suite[r["suite"]][0] += ok
         by_suite[r["suite"]][1] += 1
         by_dim[r.get("dim") or it.get("dim") or "?"][0] += ok
         by_dim[r.get("dim") or it.get("dim") or "?"][1] += 1
+        by_suite_p[r["suite"]][0] += rate
+        by_suite_p[r["suite"]][1] += 1
+        by_dim_p[r.get("dim") or it.get("dim") or "?"][0] += rate
+        by_dim_p[r.get("dim") or it.get("dim") or "?"][1] += 1
     total = sum(x[0] for x in by_suite.values())
     n = sum(x[1] for x in by_suite.values())
+    partial_total = sum(x[0] for x in by_suite_p.values())
     out = {"name": a.name or pathlib.Path(a.answers).stem,
            "judge": "v5.6+patch+key1123b", "n": n, "total": total,
            "rate": round(100.0 * total / max(1, n), 1),
            "suites": {k: {"ok": v[0], "n": v[1]} for k, v in by_suite.items()},
            "dims": {k: {"ok": v[0], "n": v[1]} for k, v in sorted(by_dim.items())},
+           "partial_total": round(partial_total, 1),
+           "partial_rate": round(100.0 * partial_total / max(1, n), 1),
+           "dims_partial": {k: {"score": round(v[0], 1), "n": v[1]}
+                            for k, v in sorted(by_dim_p.items())},
            "missing_bench_keys": missing}
     print(json.dumps(out, ensure_ascii=False))
     return 0

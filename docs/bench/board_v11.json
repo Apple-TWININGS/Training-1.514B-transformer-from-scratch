@@ -65,7 +65,9 @@
      8,
      30
     ]
-   }
+   },
+   "partial_total": 298.2,
+   "partial_rate": 48.9
   },
   {
    "model": "V9",
@@ -130,7 +132,9 @@
      7,
      30
     ]
-   }
+   },
+   "partial_total": 280.0,
+   "partial_rate": 45.9
   },
   {
    "model": "V10",
@@ -195,7 +199,9 @@
      6,
      30
     ]
-   }
+   },
+   "partial_total": 278.3,
+   "partial_rate": 45.6
   },
   {
    "model": "V11-small",
@@ -260,7 +266,9 @@
      4,
      30
     ]
-   }
+   },
+   "partial_total": 276.9,
+   "partial_rate": 45.4
   },
   {
    "model": "V11-large",
@@ -325,7 +333,9 @@
      11,
      30
     ]
-   }
+   },
+   "partial_total": 298.2,
+   "partial_rate": 48.9
   },
   {
    "model": "V11-v2",
@@ -390,7 +400,9 @@
      13,
      30
     ]
-   }
+   },
+   "partial_total": 312.4,
+   "partial_rate": 51.2
   }
  ]
 }
