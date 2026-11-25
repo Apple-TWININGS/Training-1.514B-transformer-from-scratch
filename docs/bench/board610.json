@@ -2663,10 +2663,10 @@
     ]
    },
    "judge": "v5.6+patch+key1123b",
-   "ours": false,
+   "ours": true,
    "anchor": false,
    "partial": false,
-   "note": "答案键修订版重判",
+   "note": "答案键修订版重判 · 早期合成臂（我方）",
    "api": false
   },
   {
@@ -2729,10 +2729,10 @@
     ]
    },
    "judge": "v5.6+patch+key1123b",
-   "ours": false,
+   "ours": true,
    "anchor": false,
    "partial": false,
-   "note": "答案键修订版重判",
+   "note": "答案键修订版重判 · 早期合成臂（我方）",
    "api": false
   },
   {
@@ -2927,10 +2927,10 @@
     ]
    },
    "judge": "v5.6+patch+key1123b",
-   "ours": false,
+   "ours": true,
    "anchor": false,
    "partial": false,
-   "note": "答案键修订版重判",
+   "note": "答案键修订版重判 · 早期合成臂（我方）",
    "api": false
   },
   {
@@ -2993,10 +2993,10 @@
     ]
    },
    "judge": "v5.6+patch+key1123b",
-   "ours": false,
+   "ours": true,
    "anchor": false,
    "partial": false,
-   "note": "答案键修订版重判",
+   "note": "答案键修订版重判 · 早期合成臂（我方）",
    "api": false
   },
   {
@@ -3125,10 +3125,10 @@
     ]
    },
    "judge": "v5.6+patch+key1123b",
-   "ours": false,
+   "ours": true,
    "anchor": false,
    "partial": false,
-   "note": "答案键修订版重判",
+   "note": "答案键修订版重判 · 早期合成臂（我方）",
    "api": false
   },
   {
@@ -3191,10 +3191,10 @@
     ]
    },
    "judge": "v5.6+patch+key1123b",
-   "ours": false,
+   "ours": true,
    "anchor": false,
    "partial": false,
-   "note": "答案键修订版重判",
+   "note": "答案键修订版重判 · 早期合成臂（我方）",
    "api": false
   },
   {
@@ -3257,10 +3257,10 @@
     ]
    },
    "judge": "v5.6+patch+key1123b",
-   "ours": false,
+   "ours": true,
    "anchor": false,
    "partial": false,
-   "note": "答案键修订版重判",
+   "note": "答案键修订版重判 · 早期合成臂（我方）",
    "api": false
   },
   {
