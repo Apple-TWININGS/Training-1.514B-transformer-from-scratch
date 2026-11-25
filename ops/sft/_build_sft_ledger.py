@@ -158,12 +158,14 @@ def main() -> int:
                 if ws.cell(row=i, column=j).fill.fgColor.rgb in ("00000000", None):
                     ws.cell(row=i, column=j).fill = SUB_FILL
     # 计划行（100% 基座，待填）
-    plan = [("（100%）d1", "100%", "delivery2 98,696×2", "待跑"),
-            ("（100%）d2", "100%", "delivery2 98,696×2 无加权", "待跑"),
-            ("（100%）d3", "100%", "delivery3 105,599×2", "待跑"),
-            ("（100%）d4", "100%", "delivery3 105,599×2 无加权", "待跑"),
-            ("（100%）d5", "100%", "delivery5 121,099×2（+抗幻觉 4.5k）", "待跑"),
-            ("（100%）d6", "100%", "delivery5 121,099×2 无加权", "待跑")]
+    plan = [("（100%）d1", "100%", "d2c 基线 + mix", "待跑"),
+            ("（100%）d2", "100%", "d2c 基线 对照", "待跑"),
+            ("（100%）d3", "100%", "d3c（+领域/新工具/翻译/书信） + mix", "待跑"),
+            ("（100%）d4", "100%", "d3c 对照", "待跑"),
+            ("（100%）d5", "100%", "d4c（+安全/逻辑cot/通识） + mix", "待跑"),
+            ("（100%）d6", "100%", "d4c 对照", "待跑"),
+            ("（100%）d7", "100%", "d5c（+抗幻觉/科学机制） + mix", "待跑"),
+            ("（100%）d8", "100%", "d5c 对照", "待跑")]
     for i, (arm, base, data, st) in enumerate(plan, len(rows) + 3):
         ws.cell(row=i, column=1, value=arm).border = BORDER
         ws.cell(row=i, column=2, value=base).border = BORDER

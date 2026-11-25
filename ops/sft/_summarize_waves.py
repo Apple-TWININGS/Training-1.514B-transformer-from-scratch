@@ -5,7 +5,7 @@ import json, pathlib
 
 EV = pathlib.Path("/root/autodl-tmp/eval")
 rows = []
-for name in ["d1","d2","d3","d4","d5","d6"]:
+for name in ["d1","d2","d3","d4","d5","d6","d7","d8"]:
     r = {"arm": name}
     p = EV/f"chat37_{name}.json"
     if p.exists():
@@ -32,5 +32,5 @@ for r in rows:
     ls = f"{r.get('letter_ok','?')}/{r.get('letter_n','?')}"
     es = f"{r.get('en150','?')}/{r.get('en150_n','?')}"
     print(f"{r['arm']:4s} {ls:>9s} {es:>7s} {str(r.get('610_strict','?')):>6s} {str(r.get('610_partial','?')):>8s}")
-pathlib.Path(EV/"summary_wave3.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
-print("\nsaved", EV/"summary_wave3.json")
+pathlib.Path(EV/"summary_matrix.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+print("\nsaved", EV/"summary_matrix.json")

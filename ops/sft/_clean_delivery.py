@@ -30,6 +30,9 @@ BENCH_PATHS = [
     "docs/bench/bench_en_150.json",
 ]
 #: 同一 prompt 撞车时，保留谁：数值越小越优先
+#: prompt/答案 上限只对「聊天/人设类」生效；技术块(工具/翻译/知识)保留参数变体
+CAP_TAGS = {"chat_multi_nc", "chat_multi_lccc", "persona", "empathy_safety", "crisis",
+            "empathy_mid", "talk", "letter", "letter_para"}
 TAG_PRIORITY = ["letter_para", "halluc", "safety", "tool_call", "translation", "persona",
                 "empathy_safety", "crisis", "identity", "errbook", "letter", "biz",
                 "knowledge", "know", "cot_zh", "code_exec", "chat_multi_lccc",
@@ -98,14 +101,17 @@ def main() -> int:
     stage2 = []
     for n, group in by_prompt.items():
         group.sort(key=lambda r: (r["_pri"], -r["_al"]))
-        stage2 += group[:a.prompt_cap]
-        dropped["prompt_cap"] += max(0, len(group) - a.prompt_cap)
+        if group[0]["tag"] in CAP_TAGS:
+            stage2 += group[:a.prompt_cap]
+            dropped["prompt_cap"] += max(0, len(group) - a.prompt_cap)
+        else:
+            stage2 += group
 
     ans_count = collections.Counter()
     final = []
     for r in stage2:
         h = hashlib.md5(r["answer"].encode()).hexdigest()
-        if ans_count[h] >= a.answer_cap:
+        if r["tag"] in CAP_TAGS and ans_count[h] >= a.answer_cap:
             dropped["answer_cap"] += 1
             continue
         ans_count[h] += 1
