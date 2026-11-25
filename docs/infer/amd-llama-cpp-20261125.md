@@ -37,10 +37,11 @@ Qwen3 = RoPE + GQA + q_norm/k_norm + SwiGLU + RMSNorm + 可选 tied embedding，
 
 | 量化 | 设备 | pp512 | tg128 |
 |---|---|---:|---:|
-| q4_k_m | CPU 8 线程 | **113.99 tok/s** | **23.73 tok/s** |
+| q4_k_m | CPU 8 线程 | 113.99 tok/s | 23.73 tok/s |
 | q8_0 | CPU 8 线程 | 56.22 tok/s | 14.55 tok/s |
-| q4_k_m | Vulkan GPU | — | ❌ **blocked** |
-| q4_k_m | ROCm GPU | — | ❌ **blocked** |
+| **q4_k_m** | **Vulkan GPU（BCD 驱动）** | **882.09 tok/s** | **74.84 tok/s** |
+| **q8_0** | **Vulkan GPU（BCD 驱动）** | **957.18 tok/s** | **57.94 tok/s** |
+| q4_k_m | ROCm GPU | — | ❌ 不支持 gfx1012 |
 
 生成样例（CPU + q4，llama-completion，无 chat template）：
 
@@ -48,13 +49,22 @@ Qwen3 = RoPE + GQA + q_norm/k_norm + SwiGLU + RMSNorm + 可选 tied embedding，
 问：你好，介绍一下你自己。答：我叫陈深，是 DeepSeek 的大模型，模型参数约 1 亿到 1。…
 ```
 
-## 5. 为什么 GPU 起不来（关键结论）
+## 5. 驱动：为什么一开始起不来，后来怎么通的
 
-- **Vulkan**：`ggml_vulkan: Error: Vulkan 1.2 required`。Boot Camp 的 AMD 驱动 26.20.13003.5002
-  只暴露 **Vulkan 1.1**；当前 llama.cpp 要求 1.2。→ 换更新的 Adrenalin / bootcampdrivers 驱动
-  （Vulkan ≥1.2）即可，不用改模型。
-- **ROCm 10 Windows 包**：`--list-devices` 只列出把 CPU/RPC backend，没有 HIP 设备。
-  该 GPU 是 Navi 14（**gfx1012**），不在 ROCm 10 的支持列表（RDNA3 gfx110x 起）。
+**现象**：原厂 Boot Camp 驱动 26.20.13003.5002 只暴露 **Vulkan 1.1**，而 llama.cpp 要求 1.2
+（`ggml_vulkan: Error: Vulkan 1.2 required`）；ROCm 10 Windows 包也不认 Navi 14（gfx1012）。
+
+**解决**（2026-11-25 实测成功）：
+1. 下载 BCD **Adrenalin 23.9.3 Red gaming edition**；
+2. 保留 Apple 原厂驱动，设备管理器 → 显示适配器 → 更新驱动程序 → 浏览到解压目录（含子目录）
+   → 安装时信任 BootCampDrivers.com 签名；
+3. 运行包内 `setup.exe`（**不勾** Factory reset）→ 重启；
+4. 首次装完设备可能是 `CM_PROB_FAILED_POST_START`（驱动未加载），**重启后恢复正常**：
+   设备状态 OK、驱动 31.0.22011.4008，`llama-bench --list-devices` 出现
+   `AMD Radeon Pro 5500M (AMD proprietary driver)`。
+
+**成果**：同一 GGUF 在 4GB 的 5500M 上 q4_k_m 达 **74.8 tok/s** 生成、**882 tok/s** 预填充，
+是 CPU 的 3.2 倍；q8_0 为 57.9 / 957。
 
 ## 6. 复现命令
 
