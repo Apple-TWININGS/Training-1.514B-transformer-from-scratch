@@ -396,10 +396,14 @@ same recipe (2 epochs, lr 2.5e-6, batch 8 × seq 1024). Scores are on the reprod
 | **V11-v2** | 86,817 | *running* | — | — | — | — | — | — | — | — |
 | reference: V10 (old data, 86.6% base) | 344k | 221 | 44 | 16 | 48 | 14 | 3/5 | — | 2 | 54 (36%) |
 
-The same answers score **312.4 / 610 (51.2%)** under the partial-credit reading of the same judge
-(each criterion worth its own fraction), i.e. our best arm is **10.6 points short of MiniCPM4-0.5B
-(323)** and already above Hunyuan-0.5B (172) and R1-Distill-7B (216); the strict and partial views
-are reported side by side in `docs/bench/610小分榜-20261125.md`.
+**One ruler, two readings.** The public board uses strict 1/0 scoring (rule-based judge,
+reproducible, cross-model comparable). For diagnosis we also report the **per-dimension** breakdown,
+and a *partial-credit* reading (each criterion's pass fraction) appears only in an appendix: it
+multiplies small/medium models by ~1.27 but large API models by only ~1.05, so it would flatter us and
+is deliberately kept out of the ranking. Under the strict ruler our best arm is at 246/610
+(V11-v2), with the per-dimension gaps to MiniCPM4-0.5B concentrated in domain (−19.8), knowledge
+(−15.8), safety (−12.7) and reasoning (−9.0) — the targets of the delivery-data iterations.
+See `docs/bench/610小分榜-20261125.md` and `docs/bench/api-rejudge-20261125.md`.
 
 What the size increase bought: **610 +24 points** (211 → 235), driven by code (15 → 19), creative
 (14 → 15), translation (4 → 11) and agent (15 → 26); knowledge stayed flat and empathy is already
