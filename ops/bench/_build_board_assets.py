@@ -1,0 +1,214 @@
+# -*- coding: utf-8 -*-
+"""重建 docs/bench 的 Excel / HTML / 图（2026-11-25 版）。
+
+产出：
+  board610-v2.xlsx / board610.html / board610.png / board610_small.png   ← 历史榜（judge v5.6+patch+key1123b）
+  board_v11.xlsx / board_v11.html / board_v11.png                        ← 可复现口径榜（我方 6 个臂）
+
+数据：
+  docs/bench/board610.json         历史榜（52 行，外部锚点 + 下载权重 + 我方臂）
+  docs/bench/board_v11.json        可复现榜（v8.15 / V9 / V10 / V11-small / -large / -v2）
+
+用法：python ops/bench/_build_board_assets.py
+"""
+from __future__ import annotations
+
+import html
+import json
+import pathlib
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+from openpyxl import Workbook  # noqa: E402
+from openpyxl.styles import Alignment, Font, PatternFill  # noqa: E402
+from openpyxl.utils import get_column_letter  # noqa: E402
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+BENCH = ROOT / "docs/bench"
+DIM_CN = [("knowledge", "知识"), ("reasoning", "推理"), ("safety", "安全"), ("halluc", "抗幻觉"),
+          ("eq", "共情"), ("creative", "创作"), ("code", "代码"), ("fmt", "格式"),
+          ("english", "英语"), ("translation", "翻译"), ("agent", "工具"), ("domain", "领域")]
+C_OURS, C_API, C_REF = "#c94f37", "#4a6fa5", "#9bb7d4"
+C_SUITE = {"v3": "#4a6fa5", "tool": "#c98b37", "supp": "#2f6f4e"}
+#: 图里没有 CJK 字体，带中文的模型名用 ASCII 别名（只影响显示，不影响数据）
+ALIAS = {"v8.3+补课": "v8.3+extra"}
+
+
+def load_rows(path: pathlib.Path) -> list[dict]:
+    d = json.loads(path.read_text(encoding="utf-8"))
+    return d["rows"] if isinstance(d, dict) else d
+
+
+def dim_pairs(row: dict) -> dict[str, tuple[int, int]]:
+    out = {}
+    for k, v in (row.get("dims") or {}).items():
+        if isinstance(v, (list, tuple)) and len(v) == 2:
+            out[k] = (int(v[0]), int(v[1]))
+    return out
+
+
+def suite_of(row: dict) -> dict[str, int]:
+    d = dim_pairs(row)
+    agent = d.get("agent", (row.get("tool") or 0, 125))[0]
+    return {"v3": row.get("v3") or (row.get("total", 0) - (row.get("tool") or 0) - sum(d.get(k, (0, 0))[0] for k in ("domain", "english", "translation"))),
+            "tool": row.get("tool") if row.get("tool") not in (None, "") else agent,
+            "supp": (row.get("total", 0) - (row.get("v3") or 0) - (row.get("tool") if row.get("tool") not in (None, "") else agent))}
+
+
+def color_for(row: dict) -> str:
+    if row.get("ours"):
+        return C_OURS
+    if row.get("api"):
+        return C_API
+    return C_REF
+
+
+# ───────────────────────── 图 ─────────────────────────
+def plot_board(rows: list[dict], out: pathlib.Path, title: str, top: int = 30,
+               small: bool = False) -> None:
+    rows = sorted(rows, key=lambda r: -(r.get("total") or 0))[:top]
+    names = [ALIAS.get(r["model"], r["model"]) for r in rows][::-1]
+    suites = [suite_of(r) for r in rows][::-1]
+    v3 = np.array([s["v3"] for s in suites], dtype=float)
+    tool = np.array([s["tool"] for s in suites], dtype=float)
+    supp = np.array([s["supp"] for s in suites], dtype=float)
+    colors = [color_for(r) for r in rows][::-1]
+    fig, ax = plt.subplots(figsize=(11.5, max(4.0, 0.34 * len(rows) + 1.6)))
+    y = np.arange(len(rows))
+    ax.barh(y, v3, color=C_SUITE["v3"], label="v3 (285)")
+    ax.barh(y, tool, left=v3, color=C_SUITE["tool"], label="tool (125)")
+    ax.barh(y, supp, left=v3 + tool, color=C_SUITE["supp"], label="supp (200)")
+    for i, (r, s) in enumerate(zip(rows[::-1], suites)):
+        ax.text(s["v3"] + s["tool"] + s["supp"] + 4, i, str(r.get("total")), va="center", fontsize=7.5)
+    ax.set_yticks(y)
+    ax.set_yticklabels(names, fontsize=8)
+    for lbl, r in zip(ax.get_yticklabels(), rows[::-1]):
+        lbl.set_color(color_for(r))
+    ax.set_xlim(0, 660)
+    ax.set_xlabel("610 items (1 point each)", fontsize=9)
+    ax.set_title(title, fontsize=11)
+    ax.grid(axis="x", alpha=0.25)
+    ax.set_axisbelow(True)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    from matplotlib.patches import Patch
+    handles = [Patch(color=C_SUITE["v3"], label="v3 (285)"),
+               Patch(color=C_SUITE["tool"], label="tool (125)"),
+               Patch(color=C_SUITE["supp"], label="supp (200)"),
+               Patch(color=C_OURS, label="ours"), Patch(color=C_API, label="API anchor"),
+               Patch(color=C_REF, label="downloadable weights")]
+    ax.legend(handles=handles, fontsize=7.5, frameon=False, ncol=3, loc="lower right")
+    fig.tight_layout()
+    fig.savefig(out, dpi=160)
+    plt.close(fig)
+    print("saved", out.name)
+
+
+# ───────────────────────── HTML ─────────────────────────
+def write_html(rows: list[dict], out: pathlib.Path, title: str, png: str) -> None:
+    rows = sorted(rows, key=lambda r: -(r.get("total") or 0))
+    dims = [k for k, _ in DIM_CN if any(k in dim_pairs(r) for r in rows)]
+    head = "".join(f"<th>{cn}</th>" for k, cn in DIM_CN if k in dims)
+    trs = []
+    for i, r in enumerate(rows, 1):
+        d = dim_pairs(r)
+        cls = "ours" if r.get("ours") else ("api" if r.get("api") else "")
+        cells = []
+        for k in dims:
+            if k in d:
+                ok, n = d[k]
+                pct = ok / max(1, n)
+                bg = f"rgba(47,111,78,{0.10 + 0.55 * pct:.2f})"
+                cells.append(f'<td style="background:{bg}">{ok}/{n}</td>')
+            else:
+                cells.append("<td>—</td>")
+        trs.append(
+            f'<tr class="{cls}"><td>{i}</td><td class="m">{html.escape(str(r["model"]))}</td>'
+            f'<td class="t">{r.get("total")}</td>'
+            f'<td>{r.get("v3", "—")}</td><td>{r.get("tool", "—")}</td>'
+            f'<td>{r.get("rate", "")}%</td>{"".join(cells)}'
+            f'<td class="j">{html.escape(str(r.get("judge") or ""))}</td></tr>')
+    doc = f"""<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<title>{html.escape(title)}</title>
+<style>
+body{{font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans SC",sans-serif;margin:24px;color:#222}}
+h1{{font-size:18px}} .sub{{color:#666;font-size:12px;margin-bottom:14px}}
+table{{border-collapse:collapse;font-size:12px}}
+th,td{{border:1px solid #ddd;padding:3px 6px;text-align:right}}
+th{{background:#f4f5f7;position:sticky;top:0}}
+td.m,th:nth-child(2){{text-align:left}}
+td.j{{color:#888;font-size:10px;text-align:left}}
+tr.ours td{{font-weight:650}} tr.ours td.m{{color:{C_OURS}}}
+tr.api td.m{{color:{C_API}}}
+img{{max-width:1100px;width:100%;margin:16px 0}}
+.legend{{color:#666;font-size:11px}}
+</style></head><body>
+<h1>{html.escape(title)}</h1>
+<div class="sub">判据见 <code>docs/bench/610-leaderboard-v5.md</code>；跨判据分数不可比。
+绿底=该维通过率；<span style="color:{C_OURS}">红=我方</span>，<span style="color:{C_API}">蓝=API 锚点</span>，浅蓝=可下载权重。</div>
+<img src="{png}" alt="board">
+<table><thead><tr><th>#</th><th>模型</th><th>610</th><th>v3</th><th>tool</th><th>通过率</th>{head}<th>判据</th></tr></thead>
+<tbody>{''.join(trs)}</tbody></table>
+</body></html>"""
+    out.write_text(doc, encoding="utf-8")
+    print("saved", out.name)
+
+
+# ───────────────────────── XLSX ─────────────────────────
+def write_xlsx(rows: list[dict], out: pathlib.Path, title: str) -> None:
+    rows = sorted(rows, key=lambda r: -(r.get("total") or 0))
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "610榜"
+    headers = ["排名", "模型", "参数", "610", "通过率%", "v3", "tool", "supp",
+               "判据", "类别"] + [cn for _, cn in DIM_CN]
+    ws.append(headers)
+    for c in ws[1]:
+        c.font = Font(bold=True)
+        c.fill = PatternFill("solid", fgColor="F2F2F2")
+    for i, r in enumerate(rows, 1):
+        d = dim_pairs(r)
+        kind = "我方" if r.get("ours") else ("API" if r.get("api") else "权重")
+        ws.append([i, r["model"], r.get("params") or "", r.get("total"), r.get("rate"),
+                   r.get("v3"), r.get("tool"),
+                   r.get("total", 0) - (r.get("v3") or 0) - (r.get("tool") or 0),
+                   r.get("judge") or "—", kind] +
+                  [f"{d[k][0]}/{d[k][1]}" if k in d else "" for k, _ in DIM_CN])
+    widths = [6, 30, 10, 8, 9, 7, 7, 8, 26, 8] + [9] * len(DIM_CN)
+    for i, w in enumerate(widths, 1):
+        ws.column_dimensions[get_column_letter(i)].width = w
+    ws.freeze_panes = "C2"
+    ws2 = wb.create_sheet("说明")
+    ws2.append([title])
+    ws2.append(["判据：v5.6+patch+key1123b（规则判分）。跨判据分数不可比。"])
+    ws2.append(["可复现榜见 board_v11.xlsx（我方 6 个臂，同一可复现判据）"])
+    ws2.column_dimensions["A"].width = 90
+    wb.save(out)
+    print("saved", out.name)
+
+
+def main() -> int:
+    hist = load_rows(BENCH / "board610.json")
+    # 历史榜：保持原样（若混入可复现口径的 V10 行，移到 board_v11）
+    hist = [r for r in hist if r["model"] != "V10"]
+    small = [r for r in hist if not r.get("api")]
+    plot_board(hist, BENCH / "board610.png",
+               "610 board (judge v5.6+patch) — top 30 · stacked by suite")
+    write_html(hist, BENCH / "board610.html", "610 总榜（判据 v5.6+patch）", "board610.png")
+    write_xlsx(hist, BENCH / "board610-v2.xlsx", "610 总榜（判据 v5.6+patch）")
+    plot_board(small, BENCH / "board610_small.png",
+               "610 small-model board — downloadable weights + ours (no API anchors)", top=44)
+    write_html(small, BENCH / "board610_small.html", "610 小模型榜（无 API 锚点）", "board610_small.png")
+
+    v11 = load_rows(BENCH / "board_v11.json")
+    plot_board(v11, BENCH / "board_v11.png",
+               "V11 arms on the reproducible rubric (judge v5.6+patch, code via execution)")
+    write_html(v11, BENCH / "board_v11.html", "V11 SFT 臂（可复现口径）", "board_v11.png")
+    write_xlsx(v11, BENCH / "board_v11.xlsx", "V11 SFT 臂（可复现口径）")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
