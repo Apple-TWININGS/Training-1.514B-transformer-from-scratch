@@ -76,33 +76,55 @@ def main() -> int:
     res = json.loads((ROOT / "docs/_archive-610-20261123/dist/20261123/rescore_suites_1123.json")
                      .read_text(encoding="utf-8"))
     byk = {r["name"]: r for r in res}
+    #: 历史榜（v5.6+patch，答案键修订前的板）里还有 V9 等臂：用它的 total 当「原口径」
+    board_hist = {}
+    try:
+        bh = json.loads((ROOT / "docs/bench/board610.json").read_text(encoding="utf-8"))
+        for r in bh["rows"]:
+            board_hist[str(r["model"])] = int(r["total"])
+    except Exception:  # noqa: BLE001
+        pass
     v11 = json.loads((ROOT / ".cache/board_v11_partial.json").read_text(encoding="utf-8"))
 
-    rows = []
-    for nm in ORDER:
-        key = meta["REV"].get(nm)
-        r = byk.get(key)
-        if not r:
-            continue
-        rows.append({"arm": nm, "base": meta["SPEC"][nm][0], "data": meta["SPEC"][nm][1],
-                     "total": int(r["total"]), "dims": {k: v[0] for k, v in (r.get("dims") or {}).items()},
-                     "why": meta["DATA"].get(nm, ""), "next": meta["NEXT"].get(nm, ""),
-                     "tag": "1.5B 历史臂（50%→≈80% 基座）"})
-    #: 复算口径：同一判据重判；v8.15/V9/V10 是历史数据在同一判据下的复算值
+    #: 复算口径：同一判据重判（judge_v5+patch，code 执行），来自 board_v11_partial.json
     META = {
-        "v8.15": ("86.6%", "329,933×2", "历史数据复算（与上方历史行不同口径）"),
+        "v8.15": ("86.6%", "329,933×2", "历史数据复算（与左列不同判据口径）"),
         "V9": ("83.3%", "293,522×2", "V9 数据复算"),
         "V10": ("86.6%", "344,413×2", "v8_15+补课数据复算"),
         "V11-small": ("93% (step 170k)", "39,259×2", "V11 数据（说话为主）"),
         "V11-large": ("93% (step 170k)", "64,017×2", "V11 + 20k 技术块"),
         "V11-v2": ("93% (step 170k)", "86,817×2", "V11 + 工具单调用 + 书信口语题面"),
     }
+    canon = {"v815": "v8.15"}
+    recalc = {}
     for nm, d in v11.items():
+        recalc[canon.get(nm, nm)] = {"total": int(d["total"]),
+                                     "dims": {k: v["ok"] for k, v in d["dims"].items()},
+                                     "partial": d.get("partial_total")}
+    rows = []
+    seen = set()
+    for nm in ORDER:
+        r = byk.get(meta["REV"].get(nm))
+        if r:
+            rows.append({"arm": nm, "base": meta["SPEC"][nm][0], "data": meta["SPEC"][nm][1],
+                         "total": int(r["total"]),
+                         "dims": {k: v[0] for k, v in (r.get("dims") or {}).items()},
+                         "why": meta["DATA"].get(nm, ""), "next": meta["NEXT"].get(nm, ""),
+                         "tag": "1.5B 历史臂（原口径）", "recalc": None})
+            seen.add(nm)
+    for nm, rc in recalc.items():
+        if nm in seen:
+            for row in rows:
+                if row["arm"] == nm:
+                    row["recalc"] = rc["total"]
+            continue
         base, data, why = META.get(nm, ("?", "", ""))
-        rows.append({"arm": nm, "base": base, "data": data, "total": int(d["total"]),
-                     "dims": {k: v["ok"] for k, v in d["dims"].items()},
-                     "why": why, "next": "", "tag": "复算（可复现口径）",
-                     "partial": d.get("partial_total")})
+        old = board_hist.get(nm)
+        rows.append({"arm": nm, "base": base, "data": data,
+                     "total": old if old else rc["total"],
+                     "dims": rc["dims"], "why": why, "next": "",
+                     "tag": f"复算（原口径 {old}）" if old else "复算（可复现口径）",
+                     "recalc": rc["total"]})
     rows.sort(key=lambda x: -x["total"])
 
     wb = Workbook()
@@ -111,7 +133,7 @@ def main() -> int:
     ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=4 + len(DIMS) + 3)
     ws["A1"] = "SFT 版本阶梯 · 基座 / 数据量 / 12 项（通过题数）/ 归因 / 改进   —   2026-11-25 维护版"
     ws["A1"].font = Font(bold=True, size=13)
-    headers = ["臂", "基座", "数据量/遍数", "610"] + [f"{cn}/{n}" for _, cn, n in DIMS] + ["为什么是这个分", "改进思路", "口径"]
+    headers = ["臂", "基座", "数据量/遍数", "610（原口径）", "610（复算）"] + [f"{cn}/{n}" for _, cn, n in DIMS] + ["为什么是这个分", "改进思路", "口径"]
     for j, h in enumerate(headers, 1):
         c = ws.cell(row=2, column=j, value=h)
         c.fill = HDR_FILL
@@ -119,16 +141,16 @@ def main() -> int:
         c.alignment = CENTER
         c.border = BORDER
     for i, r in enumerate(rows, 3):
-        vals = [r["arm"], r["base"], r["data"], r["total"]] + [r["dims"].get(k, "—") for k, _, _ in DIMS] + \
-               [r["why"], r["next"], r["tag"]]
+        vals = [r["arm"], r["base"], r["data"], r["total"], r.get("recalc") or "—"] + \
+               [r["dims"].get(k, "—") for k, _, _ in DIMS] + [r["why"], r["next"], r["tag"]]
         for j, v in enumerate(vals, 1):
             c = ws.cell(row=i, column=j, value=v)
             c.border = BORDER
-            c.alignment = LEFT if j >= 5 + len(DIMS) else CENTER
+            c.alignment = LEFT if j >= 6 + len(DIMS) else CENTER
             if j == 4:
                 c.font = Font(bold=True)
-            if 5 <= j < 5 + len(DIMS):
-                k, _, n = DIMS[j - 5]
+            if 6 <= j < 6 + len(DIMS):
+                k, _, n = DIMS[j - 6]
                 if isinstance(v, int):
                     c.fill = ratio_fill(v, n)
         if r["tag"].startswith("复算") or r["tag"].startswith("V11"):
@@ -140,8 +162,8 @@ def main() -> int:
             ("（100%）d2", "100%", "delivery2 98,696×2 无加权", "待跑"),
             ("（100%）d3", "100%", "delivery3 105,599×2", "待跑"),
             ("（100%）d4", "100%", "delivery3 105,599×2 无加权", "待跑"),
-            ("（100%）d5", "100%", "delivery4 116,599×2", "待跑"),
-            ("（100%）d6", "100%", "delivery4 116,599×2 无加权", "待跑")]
+            ("（100%）d5", "100%", "delivery5 121,099×2（+抗幻觉 4.5k）", "待跑"),
+            ("（100%）d6", "100%", "delivery5 121,099×2 无加权", "待跑")]
     for i, (arm, base, data, st) in enumerate(plan, len(rows) + 3):
         ws.cell(row=i, column=1, value=arm).border = BORDER
         ws.cell(row=i, column=2, value=base).border = BORDER
@@ -151,11 +173,11 @@ def main() -> int:
             c = ws.cell(row=i, column=j)
             c.fill = PLAN_FILL
             c.border = BORDER
-            c.alignment = LEFT if j >= 5 + len(DIMS) else CENTER
-    widths = [12, 14, 22, 8] + [8] * len(DIMS) + [44, 16, 20]
+            c.alignment = LEFT if j >= 6 + len(DIMS) else CENTER
+    widths = [12, 14, 22, 10, 10] + [8] * len(DIMS) + [44, 16, 22]
     for j, w in enumerate(widths, 1):
         ws.column_dimensions[get_column_letter(j)].width = w
-    ws.freeze_panes = "E3"
+    ws.freeze_panes = "F3"
     ws.row_dimensions[1].height = 24
     ws.row_dimensions[2].height = 30
 
@@ -182,7 +204,7 @@ def main() -> int:
     for r in rules:
         ws2.append(list(r))
     ws2.append([])
-    ws2.append(["", "明天 100% 六臂预测（严格分）", ""])
+    ws2.append(["", "明天 100% 六臂预测（严格分；610 全卷 95% 波动约 ±20，区间按噪声放宽）", ""])
     ws2.append(["", "d1/d2 delivery2", "240–252（eq 回 70–100%）"])
     ws2.append(["", "d3/d4 delivery3", "245–256（domain +2~5、tool +2~4）"])
     ws2.append(["", "d5/d6 delivery4", "250–262（safety +4~8、knowledge +2~4）"])
