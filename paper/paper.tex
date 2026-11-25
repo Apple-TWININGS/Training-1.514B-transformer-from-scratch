@@ -2485,11 +2485,12 @@ further \textbf{+10B to 20B} continuation (46B--56B total) can start from a know
 format and runs outside the training stack: because the trunk carries QK-norm, the export target is
 the Qwen3 architecture, and the re-implemented forward matches the source model with logit cosine
 \textbf{0.999972}. Converting to GGUF and quantising to q4\_k\_m (898\,MB) yields a single file that
-runs on commodity hardware; on a four-year-old mobile GPU (Radeon Pro 5500M, 4\,GB) the GPU paths are
-blocked by the driver (Vulkan 1.1 vs the 1.2 that current llama.cpp requires; ROCm does not list this
-GPU), while the CPU path sustains \textbf{114} prompt tokens/s and \textbf{24} generated tokens/s.
-The export is a deployment artefact, not a new training result, but it shows the checkpoint is not
-tied to the training code.
+runs on commodity hardware. On a four-year-old 4\,GB mobile GPU (Radeon Pro 5500M) the stock Boot Camp
+driver exposes only Vulkan 1.1, which current llama.cpp rejects; after installing a community-signed
+Adrenalin package through Device Manager, the same GGUF runs at \textbf{882} prompt tokens/s and
+\textbf{74.8} generated tokens/s (q4\_k\_m; q8\_0: 957/57.9), 3.2$\times$ the CPU decode rate of
+23.7 tokens/s. The export is a deployment artefact, not a new training result, but it shows the
+checkpoint is not tied to the training code.
 
 \paragraph{Post-training builds.} Four 500M SFT builds and eleven 500M arms are frozen; the final
 arm \texttt{ms5} (200k rows) scores \textbf{168/610} under the current judge (v5.6) and

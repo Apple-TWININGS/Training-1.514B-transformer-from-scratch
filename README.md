@@ -616,15 +616,17 @@ i9-9880H), build b12716:
 
 | quant | size | device | pp512 | tg128 |
 |---|---:|---|---:|---:|
-| q4_k_m | 898 MB | CPU (8 threads) | 114.0 tok/s | **23.7 tok/s** |
+| q4_k_m | 898 MB | CPU (8 threads) | 114.0 tok/s | 23.7 tok/s |
 | q8_0 | 1.54 GB | CPU (8 threads) | 56.2 tok/s | 14.6 tok/s |
-| q4_k_m | 898 MB | Vulkan GPU | — | **blocked** |
-| q4_k_m | 898 MB | ROCm GPU | — | **blocked** |
+| **q4_k_m** | 898 MB | **Vulkan GPU** | **882.1 tok/s** | **74.8 tok/s** |
+| **q8_0** | 1.54 GB | **Vulkan GPU** | **957.2 tok/s** | **57.9 tok/s** |
 
-The GPU paths fail for driver reasons, not for model reasons: the Boot Camp driver
-(26.20.13003.5002) exposes only **Vulkan 1.1** while current llama.cpp requires **1.2**, and ROCm 10
-does not list this GPU (Navi 14 / gfx1012). A newer Adrenalin/Boot-Camp driver with Vulkan ≥1.2 should
-unblock the Vulkan path; the same GGUF runs on any ROCm-supported Linux box unchanged.
+On the stock Boot Camp driver (26.20.13003.5002) the Vulkan path is dead: it exposes only **Vulkan 1.1**
+while current llama.cpp requires **1.2**. Installing the community BCD Adrenalin 23.9.3 package
+(31.0.22011.4008, signed by BootCampDrivers.com) through Device Manager + `setup.exe` and rebooting
+unblocks it: the 4 GB card then runs the q4 model at **75 generated tokens/s**, 3.2x the CPU decode
+rate. (ROCm 10 still does not list this GPU, Navi 14 / gfx1012.) Full procedure:
+`docs/infer/amd-llama-cpp-20261125.md`.
 
 ### 8.3 Why we are behind Qwen2.5-1.5B (396 vs 234 on 610)
 
