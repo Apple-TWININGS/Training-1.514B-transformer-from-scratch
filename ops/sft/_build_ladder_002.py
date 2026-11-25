@@ -51,7 +51,7 @@ def main() -> int:
     d2 = load(OUT / "v2_base.jsonl")   # v2 基线 88,557 行（不是 002 上旧的 delivery2）
     add3 = (load(IN / "domain2k.jsonl") + load(IN / "tool2k_new.jsonl")
             + load(IN / "trans2k.jsonl") + load(IN / "letter_slotfix.jsonl"))
-    add4 = load(IN / "safe_add4k.jsonl") + load(IN / "gen_know6k.jsonl")
+    add4 = load(IN / "safe_add4k.jsonl") + load(IN / "gen_know6k.jsonl") + load(IN / "safety_interlock.jsonl")
     add5 = load(IN / "halluc_add5c.jsonl")
     print(f"d2 {len(d2)} | add3 {len(add3)} | add4 {len(add4)} | add5 {len(add5)}")
 
