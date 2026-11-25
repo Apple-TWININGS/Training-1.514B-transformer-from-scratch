@@ -617,3 +617,9 @@ docs/sft/buckets_fixed/sft_kb_facts.jsonl
 docs/sft/buckets_final4/sft_code_repo.jsonl
 docs/sft/buckets_final4/sft_kb_baike.jsonl
 docs/sft/buckets_final4/sft_kb_facts.jsonl
+
+# LaTeX build artefacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
