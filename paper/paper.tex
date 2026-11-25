@@ -1845,6 +1845,54 @@ pre-training budget, post-training already beats a released 1.5B instruct model 
 two dimensions our data emphasises; the gap is in knowledge, which more pre-training
 tokens should buy.
 
+\subsection{Three data sizes on a 93\% checkpoint, and why letters stay broken}
+\label{sec:v11-sft}
+
+Once the run reached 93\% (step 170{,}000), we stopped treating post-training data as a single
+recipe and tested its \emph{size} directly. Three arms share one base checkpoint and one recipe
+(two epochs, batch 8, sequence 1024, learning rate $2.5\times10^{-6}$) and differ only in the
+number of rows: 39{,}259 (V11-small), 64{,}017 (V11-large, adding 20k technical rows) and 86{,}817
+(V11-v2, adding single-call tool rows and colloquial letter prompts).
+
+\begin{table}[t]
+\centering
+\caption{Three V11 arms on the same 93\% base checkpoint, scored with the reproducible judge
+(rule-based v5.6+patch; code column executed). The size increase buys 610 items mainly through
+tool use, code and translation; empathy saturates and then \emph{degrades} when technical rows
+dilute the conversational share.}
+\label{tab:v11-arms}
+\begin{tabular}{lrrrrrrr}
+\toprule
+arm & rows & 610 & agent/125 & code/25 & transl./30 & knowledge/87 & letters/30 \\
+\midrule
+V11-small & 39{,}259 & 211 & 15 & 15 & 4  & 50 & 2 \\
+V11-large & 64{,}017 & 235 & 26 & 19 & 11 & 48 & 2 \\
+V11-v2    & 86{,}817 & \textbf{246} & \textbf{34} & 19 & \textbf{13} & 49 & \textbf{5} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:v11-arms} separates two effects that are usually conflated. Adding data helps where
+the base model has a \emph{format} deficit: tool items require a single JSON object, and explicit
+single-call examples raise that column from 15 to 34 of 125. It does not help knowledge (49--50 of
+87 across all three sizes) and it \emph{hurts} conversational behaviour: empathy on our 37-prompt
+chat set falls from 100\% (both 39k and 64k arms) to 40\% at 87k, because the added rows are
+technical. This is a mixture problem, not a capacity problem, and it is why the delivery recipe
+re-weights the sampler toward speaking rows instead of adding another arm.
+
+\paragraph{Letters fail on slots, not on format.} The 30-item letter suite scores four independent
+checks. Across all three arms the salutation and signature are present in 60--77\% of answers, but
+the \emph{required slots} appear in only \textbf{7--17\%} and the length target is met in
+27--43\% (training letters average 209 characters; the model emits 90--114). Inspecting failures
+shows what the model is doing: a leave-request prompt (``draft a leave note: half a day next Wednesday'') is answered as chat
+(``OK, I will go tomorrow''), and prompt facts are replaced by template values --- ``next Monday 9--12''
+becomes ``3:00--4:30 pm'', and ``December 6'' becomes ``December 5''. The model has learned a
+letter-shaped template and fills it with high-frequency training values instead of copying the
+slots. Two data-side fixes follow: prompts now state the assistant role explicitly (``you are the
+assistant, draft on the user's behalf'') and a sample is kept only if every digit, date and key noun
+from the prompt appears verbatim in the answer (3{,}118 candidates, \textbf{1{,}139 kept}, 1{,}979
+rejected). The 100\%-base delivery arm trains on the resulting 98{,}696-row mixture.
+
 \subsection{Reasoning judges must be adversarial, too}
 \label{sec:judge-hardening}
 
@@ -2428,9 +2476,20 @@ $d_{ff}{=}5120$, QK-norm, tied embeddings, 4{,}096-token context, \textbf{1{,}51
 parameters. Budget: \textbf{36.0B tokens} $=$ 183{,}105 steps of 196{,}608 tokens
 (\texttt{micro 3} $\times$ \texttt{seq 4096} $\times$ \texttt{accum 8} on two A800s); the earlier
 31B plan was extended after the audit summarised in Section~\ref{sec:audit}. At the time of
-writing the run is \textbf{60.0\%} through this budget (21.59B tokens seen, step 109{,}820 of
-183{,}105, 21{,}448 token/s sustained; Figure~\ref{fig:val}). A snapshot is reserved at 93\% so that a
+writing the run is \textbf{94.3\%} through this budget (33.95B tokens seen, step 172{,}680 of
+183{,}105, 21{,}420 token/s sustained; Figure~\ref{fig:val}); the remaining
+\textbf{10.4B} tokens are expected to finish on 2026-11-26. A snapshot is reserved at 93\% so that a
 further \textbf{+10B to 20B} continuation (46B--56B total) can start from a known state.
+
+\paragraph{Inference and portability.} The final 1.5B checkpoint exports to a standard HF
+format and runs outside the training stack: because the trunk carries QK-norm, the export target is
+the Qwen3 architecture, and the re-implemented forward matches the source model with logit cosine
+\textbf{0.999972}. Converting to GGUF and quantising to q4\_k\_m (898\,MB) yields a single file that
+runs on commodity hardware; on a four-year-old mobile GPU (Radeon Pro 5500M, 4\,GB) the GPU paths are
+blocked by the driver (Vulkan 1.1 vs the 1.2 that current llama.cpp requires; ROCm does not list this
+GPU), while the CPU path sustains \textbf{114} prompt tokens/s and \textbf{24} generated tokens/s.
+The export is a deployment artefact, not a new training result, but it shows the checkpoint is not
+tied to the training code.
 
 \paragraph{Post-training builds.} Four 500M SFT builds and eleven 500M arms are frozen; the final
 arm \texttt{ms5} (200k rows) scores \textbf{168/610} under the current judge (v5.6) and

@@ -404,6 +404,30 @@ sequences), and letters-30 uses colloquial triggers (“帮我写个请假条：
 were formal (“写一封请假条给部门经理，事由：…”). Both were patched in **V11-v2** (+2,000 single-call
 tool rows, +800 colloquial letter prompts); the run is on box 14655 and lands ~11:00.
 
+#### 6.6.1 Letters fail on slots, not on format
+
+Scoring `letters-30` as four independent checks shows where the 83% failure sits (V11 arms; the
+training letters average **209 characters**):
+
+| arm | pass | salutation | signature | **required slots** | **length ok** | mean chars |
+|---|---:|---:|---:|---:|---:|---:|
+| V11-small | 7% | 73% | 60% | **7%** | 33% | 114 |
+| V11-large | 7% | 60% | 43% | **13%** | 27% | 90 |
+| V11-v2 | 17% | 77% | 67% | **17%** | 43% | 114 |
+
+Format is *not* the problem (salutation/signature are 60–77%). The model (i) answers the request as
+chat ("好的，我明天就走"), (ii) rewrites the prompt's facts — "下周一 9–12 点" becomes
+"下午 15:00–16:30", "12 月 6 日" becomes "12 月 5 日" — and (iii) stops at ~half the target length,
+so the required slots never appear. Root cause: the training samples never said *"you are the
+assistant drafting on the user's behalf"*, and they allowed paraphrased numbers, so the model learned
+to fill a template instead of copying the slots.
+
+Fix (`ops/sft/_gen_letter_slotfix.py`): prompts become "你是助理，帮用户起草…；只输出正文；必须包含：<slots>";
+a sample is kept only if **every** digit/date/key noun from the prompt appears verbatim in the answer
+— 3,118 candidates → **1,139 kept**, 1,979 dropped. Delivery data is
+`docs/sft/V11数据集-20261126-delivery2.jsonl` (98,696 rows); diagnosis in
+`docs/sft/书信诊断-20261125.md`.
+
 ### 6.3 English corpus: the gap was data, not modelling
 
 `en_other` used to be 4.0% of the mixture while 4.47B English tokens sat available and unused.
@@ -574,6 +598,33 @@ reading: **copying experts adds compute, not knowledge** — the gain tracks the
 which is why the paper treats MoE as a budget decision rather than a free lunch. Detail and the
 "why not 1.5B yet" (optimizer state at 4.5B params does not fit one card):
 `docs/scaling/MoE上采样-20261125.md`.
+
+### 8.2.3 From `.pt` to GGUF: what an edge GPU actually runs
+
+The 1.5B SFT checkpoint exports cleanly. Because the modern trunk carries **QK-norm** (Llama has no
+such thing), the export target is **Qwen3** format (RoPE + GQA + per-head q/k RMSNorm + SwiGLU + tied
+embedding): `ops/infer/export_llama_hf.py` writes config + safetensors, and the HF forward matches the
+source model with **logit cosine 0.999972** (max |Δ| 0.17, bf16 noise). Conversion to GGUF then needs
+two practical fixes, both documented in `docs/infer/amd-llama-cpp-20261125.md`:
+
+- the tokenizer config must not declare a missing `unk_token` (otherwise ids exceed `vocab_size`);
+- our from-scratch 65k BPE is not in llama.cpp's pre-tokeniser table — it is byte-level GPT-2 style,
+  so the converter falls back to `gpt-2`.
+
+Results on the laptop that runs this repo (MacBookPro16,1 / Boot Camp, **Radeon Pro 5500M 4 GB**,
+i9-9880H), build b12716:
+
+| quant | size | device | pp512 | tg128 |
+|---|---:|---|---:|---:|
+| q4_k_m | 898 MB | CPU (8 threads) | 114.0 tok/s | **23.7 tok/s** |
+| q8_0 | 1.54 GB | CPU (8 threads) | 56.2 tok/s | 14.6 tok/s |
+| q4_k_m | 898 MB | Vulkan GPU | — | **blocked** |
+| q4_k_m | 898 MB | ROCm GPU | — | **blocked** |
+
+The GPU paths fail for driver reasons, not for model reasons: the Boot Camp driver
+(26.20.13003.5002) exposes only **Vulkan 1.1** while current llama.cpp requires **1.2**, and ROCm 10
+does not list this GPU (Navi 14 / gfx1012). A newer Adrenalin/Boot-Camp driver with Vulkan ≥1.2 should
+unblock the Vulkan path; the same GGUF runs on any ROCm-supported Linux box unchanged.
 
 ### 8.3 Why we are behind Qwen2.5-1.5B (396 vs 234 on 610)
 
