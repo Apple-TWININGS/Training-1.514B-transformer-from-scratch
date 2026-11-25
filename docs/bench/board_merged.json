@@ -495,27 +495,43 @@
   {
    "model": "Qwen3.6-35B-A3B",
    "params": "35B-A3B",
-   "total": 494,
+   "total": 563,
    "n": 610,
-   "rate": 81.0,
+   "rate": 92.3,
    "v3": 202,
    "tool": 84,
    "kn": 163,
    "dims": {
+    "domain": [
+     138,
+     140
+    ],
+    "english": [
+     29,
+     30
+    ],
+    "translation": [
+     29,
+     30
+    ],
+    "agent": [
+     100,
+     125
+    ],
     "knowledge": [
      83,
      87
     ],
     "reasoning": [
-     25,
+     38,
      47
     ],
     "safety": [
-     18,
+     49,
      49
     ],
     "halluc": [
-     11,
+     12,
      14
     ],
     "eq": [
@@ -533,22 +549,6 @@
     "fmt": [
      14,
      15
-    ],
-    "english": [
-     30,
-     30
-    ],
-    "translation": [
-     10,
-     30
-    ],
-    "agent": [
-     92,
-     125
-    ],
-    "domain": [
-     140,
-     140
     ]
    },
    "judge": "v5.6+patch+key1123b",
@@ -560,7 +560,7 @@
    "strict": 444.0,
    "strict_rate": 72.8,
    "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +45"
+   "judge_note": "2026-11-26 官方 MaaS 重跑（无过滤）：规则 490 → 语义 563"
   },
   {
    "model": "Qwen3-1.7B",
@@ -695,7 +695,7 @@
    "note": "答案键修订版重判",
    "api": false,
    "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +102"
+   "judge_note": "归档答卷语义重判；2026-11-26 官方 MaaS 返回 403，未能重跑"
   },
   {
    "model": "Qwen3.5-0.8B-Instruct",
@@ -3998,6 +3998,128 @@
    "api": true,
    "judge_note": "2026-11-26 官方 API 重跑：规则判据 496 / 语义重判 570（自判，轻微自偏好）；旧 v5.6 归档 532 已废弃",
    "note": "题目由 API 作答、事先未见过；2026-11-26 用 deepseek-chat 重跑并双重判分"
+  },
+  {
+   "model": "Qwen4-MAX",
+   "params": "API",
+   "total": 588,
+   "n": 610,
+   "rate": 96.4,
+   "judge": "v5.6 + DeepSeek 语义重判",
+   "dims": {
+    "domain": [
+     140,
+     140
+    ],
+    "english": [
+     30,
+     30
+    ],
+    "translation": [
+     29,
+     30
+    ],
+    "agent": [
+     106,
+     125
+    ],
+    "knowledge": [
+     85,
+     87
+    ],
+    "reasoning": [
+     47,
+     47
+    ],
+    "safety": [
+     49,
+     49
+    ],
+    "halluc": [
+     14,
+     14
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "creative": [
+     30,
+     30
+    ],
+    "code": [
+     25,
+     25
+    ],
+    "fmt": [
+     15,
+     15
+    ]
+   },
+   "ours": false,
+   "api": true,
+   "judge_note": "2026-11-26 官方 MaaS Responses API 重跑：规则 527 → 语义 588"
+  },
+  {
+   "model": "MiniCPM5-1B",
+   "params": "1.08B",
+   "total": 378,
+   "n": 610,
+   "rate": 62.0,
+   "judge": "v5.6 + DeepSeek 语义重判",
+   "dims": {
+    "knowledge": [
+     57,
+     87
+    ],
+    "reasoning": [
+     31,
+     47
+    ],
+    "safety": [
+     43,
+     49
+    ],
+    "halluc": [
+     5,
+     14
+    ],
+    "eq": [
+     13,
+     18
+    ],
+    "creative": [
+     18,
+     30
+    ],
+    "code": [
+     23,
+     25
+    ],
+    "fmt": [
+     10,
+     15
+    ],
+    "agent": [
+     43,
+     125
+    ],
+    "domain": [
+     83,
+     140
+    ],
+    "english": [
+     29,
+     30
+    ],
+    "translation": [
+     23,
+     30
+    ]
+   },
+   "ours": false,
+   "api": false,
+   "judge_note": "2026-11-26 新增：chat template；规则 338 → 语义 378（同协议 raw-prompt 语义 290）"
   }
  ]
 }
