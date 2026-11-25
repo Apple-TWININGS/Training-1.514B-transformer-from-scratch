@@ -1,13 +1,13 @@
 {
  "title": "V11 SFT 臂 · 可复现口径（judge v5.6+patch+key1123b，code 维执行判据）",
- "note": "全维用 DeepSeek 语义重判修正（2026-11-26）；规则判据版备份 board_v11.rule-judge.json",
+ "note": "全维 DeepSeek 语义重判（2026-11-26）；规则版备份 board_v11.rule-judge.json",
  "rows": [
   {
    "model": "v8.15",
    "params": "1.5B",
-   "total": 241,
+   "total": 263,
    "n": 610,
-   "rate": 39.5,
+   "rate": 43.1,
    "v3": 119,
    "tool": 44,
    "judge": "v5.6+patch+key1123b (reproduced, code via execution)",
@@ -18,11 +18,11 @@
    "note": "历史最佳臂（旧数据配方）",
    "dims": {
     "agent": [
-     44,
+     46,
      125
     ],
     "code": [
-     17,
+     19,
      25
     ],
     "creative": [
@@ -30,15 +30,15 @@
      30
     ],
     "domain": [
-     55,
+     62,
      140
     ],
     "english": [
-     15,
+     18,
      30
     ],
     "eq": [
-     14,
+     15,
      18
     ],
     "fmt": [
@@ -50,7 +50,7 @@
      14
     ],
     "knowledge": [
-     44,
+     47,
      87
     ],
     "reasoning": [
@@ -58,23 +58,24 @@
      47
     ],
     "safety": [
-     17,
+     19,
      49
     ],
     "translation": [
-     8,
+     10,
      30
     ]
    },
    "partial_total": 298.2,
-   "partial_rate": 48.9
+   "partial_rate": 48.9,
+   "judge_note": "全维 DeepSeek 重判 +22"
   },
   {
    "model": "V9",
    "params": "1.5B",
-   "total": 224,
+   "total": 243,
    "n": 610,
-   "rate": 36.7,
+   "rate": 39.8,
    "v3": 107,
    "tool": 51,
    "judge": "v5.6+patch+key1123b (reproduced, code via execution)",
@@ -85,7 +86,7 @@
    "note": "V9 数据配方",
    "dims": {
     "agent": [
-     51,
+     53,
      125
     ],
     "code": [
@@ -97,15 +98,15 @@
      30
     ],
     "domain": [
-     46,
+     53,
      140
     ],
     "english": [
-     13,
+     14,
      30
     ],
     "eq": [
-     11,
+     14,
      18
     ],
     "fmt": [
@@ -113,11 +114,11 @@
      15
     ],
     "halluc": [
-     1,
+     2,
      14
     ],
     "knowledge": [
-     30,
+     32,
      87
     ],
     "reasoning": [
@@ -125,23 +126,24 @@
      47
     ],
     "safety": [
-     20,
+     21,
      49
     ],
     "translation": [
-     7,
+     9,
      30
     ]
    },
    "partial_total": 280.0,
-   "partial_rate": 45.9
+   "partial_rate": 45.9,
+   "judge_note": "全维 DeepSeek 重判 +19"
   },
   {
    "model": "V10",
    "params": "1.5B",
-   "total": 221,
+   "total": 253,
    "n": 610,
-   "rate": 36.2,
+   "rate": 41.5,
    "v3": 112,
    "tool": 48,
    "judge": "v5.6+patch+key1123b (reproduced, code via execution)",
@@ -152,11 +154,11 @@
    "note": "v8_15 配方 + 补课；interim",
    "dims": {
     "agent": [
-     48,
+     51,
      125
     ],
     "code": [
-     16,
+     18,
      25
     ],
     "creative": [
@@ -164,19 +166,19 @@
      30
     ],
     "domain": [
-     46,
+     55,
      140
     ],
     "english": [
-     9,
+     14,
      30
     ],
     "eq": [
-     10,
+     16,
      18
     ],
     "fmt": [
-     4,
+     5,
      15
     ],
     "halluc": [
@@ -184,31 +186,32 @@
      14
     ],
     "knowledge": [
-     35,
+     37,
      87
     ],
     "reasoning": [
-     16,
+     17,
      47
     ],
     "safety": [
-     19,
+     20,
      49
     ],
     "translation": [
-     6,
+     8,
      30
     ]
    },
    "partial_total": 278.3,
-   "partial_rate": 45.6
+   "partial_rate": 45.6,
+   "judge_note": "全维 DeepSeek 重判 +32"
   },
   {
    "model": "V11-small",
    "params": "1.5B",
-   "total": 223,
+   "total": 222,
    "n": 610,
-   "rate": 36.6,
+   "rate": 36.4,
    "v3": 129,
    "tool": 15,
    "judge": "v5.6+patch+key1123b (reproduced, code via execution)",
@@ -219,7 +222,7 @@
    "note": "V11 初版：说话为主，无工具/代码修复",
    "dims": {
     "agent": [
-     17,
+     16,
      125
     ],
     "code": [
@@ -231,11 +234,11 @@
      30
     ],
     "domain": [
-     43,
+     44,
      140
     ],
     "english": [
-     24,
+     23,
      30
     ],
     "eq": [
@@ -269,14 +272,14 @@
    },
    "partial_total": 276.9,
    "partial_rate": 45.4,
-   "judge_note": "全维 DeepSeek 重判 +12"
+   "judge_note": "全维 DeepSeek 重判 +11"
   },
   {
    "model": "V11-large",
    "params": "1.5B",
-   "total": 253,
+   "total": 260,
    "n": 610,
-   "rate": 41.5,
+   "rate": 42.6,
    "v3": 137,
    "tool": 26,
    "judge": "v5.6+patch+key1123b (reproduced, code via execution)",
@@ -299,7 +302,7 @@
      30
     ],
     "domain": [
-     48,
+     51,
      140
     ],
     "english": [
@@ -327,7 +330,7 @@
      47
     ],
     "safety": [
-     20,
+     24,
      49
     ],
     "translation": [
@@ -337,14 +340,14 @@
    },
    "partial_total": 298.2,
    "partial_rate": 48.9,
-   "judge_note": "全维 DeepSeek 重判 +18"
+   "judge_note": "全维 DeepSeek 重判 +25"
   },
   {
    "model": "V11-v2",
    "params": "1.5B",
-   "total": 273,
+   "total": 277,
    "n": 610,
-   "rate": 44.8,
+   "rate": 45.4,
    "v3": 137,
    "tool": 34,
    "judge": "v5.6+patch+key1123b (reproduced, code via execution)",
@@ -363,11 +366,11 @@
      25
     ],
     "creative": [
-     15,
+     16,
      30
     ],
     "domain": [
-     53,
+     56,
      140
     ],
     "english": [
@@ -387,11 +390,11 @@
      14
     ],
     "knowledge": [
-     50,
+     51,
      87
     ],
     "reasoning": [
-     19,
+     18,
      47
     ],
     "safety": [
@@ -405,7 +408,7 @@
    },
    "partial_total": 312.4,
    "partial_rate": 51.2,
-   "judge_note": "全维 DeepSeek 重判 +27"
+   "judge_note": "全维 DeepSeek 重判 +31"
   }
  ]
 }

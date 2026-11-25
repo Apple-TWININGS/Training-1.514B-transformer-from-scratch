@@ -21,7 +21,8 @@ from judge import judge_item  # noqa: E402
 OUT = ROOT / "docs/bench/_rejudge_deepseek"
 SHEETS = ROOT / ".cache/v11eval"
 ARMS = [("V11-v2", "sft_v11v2_610.jsonl"), ("V11-large", "sft_v11large_610.jsonl"),
-        ("V11-probe", "sft_v11probe_610.jsonl")]
+        ("V11-probe", "sft_v11probe_610.jsonl"), ("V10", "sft_v10_610.jsonl"),
+        ("V9", "sft_v9_610.jsonl"), ("v8.15", "sft_v815_610.jsonl")]
 
 
 def main() -> int:

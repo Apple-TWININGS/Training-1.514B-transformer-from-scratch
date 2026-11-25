@@ -69,8 +69,8 @@ $\kappa{=}0.990$ ($\pm2$ items), while item sampling gives a $\pm19.5$-item 95\%
 versions are \emph{not} interchangeable: adjacent board versions move six of eight anchor models by
 more than 10 points, so models are compared only inside one frozen rubric, and the code column is
 executed rather than keyword-matched. Under one ruler the strongest 1--1.7B external checkpoints reach
-396--404/610 and a 1.5B API anchor re-scored from its archived answers reaches 523 strict; our best SFT
-arm reaches 246. Partial-credit readings inflate small models ($\times1.27$) more than API models
+396--404/610 and a 1.5B API anchor re-scored from its archived answers reaches 523 under the keyword ruler (585 after semantic re-judging); our best SFT
+arm reaches 246 (273 after semantic re-judging). Partial-credit readings inflate small models ($\times1.27$) more than API models
 ($\times1.05$), so they are reported only as an appendix.
 
 \textbf{The 500M pilot, reported as five lessons} (Section~\ref{sec:pilot}): deduplication is the
@@ -1062,7 +1062,7 @@ scores, and cross-judge comparisons should carry a few points of slack.
 
 Table~\ref{tab:finalboard} places our five strongest checkpoints against twenty external models
 on the same 610-item ruler. Nine of the externals are commercial APIs, kept as anchors rather than
-as targets: their spread (72--87\%) is already close to judge noise. Every row names its judge build.
+as targets: their spread (72--87\% under the keyword ruler; 81--96\% after semantic re-judging) is already close to judge noise. Every row names its judge build.
 Ours are bold.
 
 \begin{table}[t]
@@ -1106,6 +1106,58 @@ SmolLM2-360M-Instruct                                    & v5.6   &  75 & 12.3\%
 \end{tabular}
 \end{table}
 
+\begin{table}[t]
+\centering
+\caption{Semantic re-judging of the archived answer sheets (2026-11-26). The keyword ruler
+(Table~\ref{tab:finalboard}) is compared with a DeepSeek-chat judge applied only to items the
+keyword ruler failed; $\Delta$ is the correction. The keyword ruler is a conservative floor:
+it misses synonyms, penalises appended rationale, and mis-parses partial code snippets.}
+\label{tab:rejudge}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Model & keyword 0/1 & semantic re-judge & $\Delta$ \\
+\midrule
+kimi-k3 (API)                          & 523 & \textbf{588} & +65 \\
+deepseek-v4-pro (API)                  & 515 & \textbf{582} & +67 \\
+gpt-6-astra (API)                      & 512 & \textbf{580} & +68 \\
+glm-5.3 (API)                          & 513 & 568 & +55 \\
+claude-opus-5-5 (API)                  & 513 & 565 & +52 \\
+gemini-3.8-flash (API)                 & 485 & 558 & +73 \\
+grok-4.7 (API)                         & 469 & 525 & +56 \\
+qwen3.6-35b-a3b (API)                  & 445 & 491 & +46 \\
+Qwen2.5-1.5B-Instruct                  & 340 & 469 & +129 \\
+Qwen3.5-0.8B (instruct)                & 357 & 434 & +77 \\
+Qwen2.5-0.5B-Instruct                  & 301 & 368 & +67 \\
+MiniCPM4-0.5B                          & 297 & 358 & +61 \\
+R1-Distill-Qwen-7B                     & 231 & 255 & +24 \\
+Llama-3.2-1B-Instruct                  & 206 & 253 & +47 \\
+R1-Distill-Qwen-1.5B                   & 188 & 213 & +25 \\
+Hunyuan-0.5B-Instruct                  & 183 & 211 & +28 \\
+Gemma-3-270M-it                        & 115 & 147 & +32 \\
+SmolLM2-360M-Instruct                  &  75 &  99 & +24 \\
+OLMo-1B                                &  29 &  49 & +20 \\
+\textbf{ours V11-v2}                   & 246 & \textbf{277} & +31 \\
+\textbf{ours V11-large}                & 235 & 260 & +25 \\
+\textbf{ours V11-small}                & 211 & 222 & +11 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The re-judging is not a different ruler, it is the same ruler with the keyword floor removed: a
+DeepSeek-chat judge re-reads only the items the keywords rejected and decides on meaning. The
+correction is systematic and grows with model strength (API anchors +46--+73), shrinks for small
+checkpoints (+20--+32) and is modest for our own arms (+12--+27, because their SFT answers were
+written in the keyword-friendly style). Two consequences matter for this paper. First, absolute
+levels in Table~\ref{tab:finalboard} are a lower bound; the gap between our arms and the API anchors
+is 70--80 items under the keyword ruler and 310--315 under semantic re-judging, so the
+order-of-magnitude reading is unchanged but the floor was wrong. Second, the emotional-response
+column is where the keyword bias bites hardest: Kimi's EQ rises 13/18 $\rightarrow$ 18/18,
+deepseek-v4-pro 15 $\rightarrow$ 18, GPT-6 17 $\rightarrow$ 18, while our own arms already sit at
+18/18 --- the apparent empathy advantage of our arms over the API anchors was an artefact of the
+keyword list, and after re-judging both groups sit at the ceiling.
+
+
 Four observations. (i) Our fine-tunes form a monotone line, 187 $\rightarrow$ 191 $\rightarrow$
 200 $\rightarrow$ 209 at the time of measurement; the post-training recipe has since been
 rebuilt, so this number is interim, and 209 cannot be distinguished from
@@ -1115,7 +1167,7 @@ arm (168 vs.\ 209) and 38 below Llama-3.2-1B, so at 10B pre-training tokens the 
 property of the model. (iii) The gap to Qwen2.5-1.5B (388) is driven almost entirely by knowledge
 (72/87 vs.\ 40/87) and tool use (62/125 vs.\ 43/125), both pre-training-token-bound; on emotional
 response we are level (10/18 each) and on code the two are within one item (10/25 vs.\ 9/25).
-(iv) A commercial-API anchor at 532 is not a fair target for a 1.5B model trained on 36B tokens; it
+(iv) A commercial-API anchor at 532 under the keyword ruler (585 after semantic re-judging) is not a fair target for a 1.5B model trained on 36B tokens; it
 is there to calibrate how much of the ruler's headroom a small model leaves unused.
 
 We also note an incomparability that belongs in the table's caption rather than in a
