@@ -373,7 +373,7 @@ published as **221 under the reproducible rubric** (same board, note attached) �
 
 **Semantic re-judging (2026-11-26).** The keyword ruler is a *floor*, not a neutral measurement:
 re-reading only the items it rejected with an independent DeepSeek-chat judge (archive answers in
-`docs/_archive-610-20261123/dist/api_runs/`) lifts API anchors by **+46 to +73** (Kimi 523→585,
+`docs/_archive-610-20261123/dist/api_runs/`) lifts API anchors by **+46 to +73** (DeepSeek-Flash, re-run 11-26: rule 496 → semantic 570, old archive 532; Kimi 523→585,
 GPT-6 512→580, v4-pro 515→582, Opus 513→565, GLM 513→568, Gemini 485→558, Grok 469→525, Qwen3.6
 445→491), external small models by +20–130 (Qwen2.5-1.5B 340→469, Qwen2.5-0.5B 301→368, MiniCPM4
 297→358) and our own arms by +12–27 (V11-v2 246→**277**). The bias bites hardest in the **EQ column**:

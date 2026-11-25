@@ -1078,7 +1078,9 @@ final checker; they are not strictly comparable to the v5.6 rows and are marked 
 \toprule
 Model & judge & 610 & Rate \\
 \midrule
-deepseek-flash (API anchor)                              & v5.6   & 532 & 87.2\% \\
+deepseek-flash (API, re-run 11-26)                        & v5.6 & 496 & 81.3\% \\
+deepseek-flash (semantic re-judge of the re-run)         & +DS    & \textbf{570} & 93.4\% \\
+deepseek-flash (old v5.6 archive, answers lost)          & v5.6   & 532 & 87.2\% \\
 kimi-k3 (API)                                            & v5.6   & 519 & 85.1\% \\
 deepseek-v4-pro (API)                                    & v5.6   & 511 & 83.8\% \\
 claude-opus-5-5 (API)                                    & v5.6   & 509 & 83.4\% \\

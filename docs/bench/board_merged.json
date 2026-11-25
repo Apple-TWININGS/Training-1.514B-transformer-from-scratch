@@ -3938,7 +3938,7 @@
    "judge_note": "全维 DeepSeek 重判 +31"
   },
   {
-   "model": "DeepSeek-Flash",
+   "model": "DeepSeek-Flash (old v5.6)",
    "params": "API",
    "total": 532,
    "n": 610,
@@ -3996,8 +3996,70 @@
    },
    "ours": false,
    "api": true,
-   "judge_note": "历史 API 锚点（旧判据 v5.6；答卷未归档，未做语义重判）",
-   "note": "API 做题、事先未见过题目；旧判据下 532，同类 API 模型语义重判 +46~+73"
+   "judge_note": "旧判据 v5.6 的历史锚点；答卷未归档",
+   "note": "历史 API 锚点（旧判据）"
+  },
+  {
+   "model": "DeepSeek-Flash (2026-11-26 fresh)",
+   "params": "API",
+   "total": 570,
+   "n": 610,
+   "rate": 93.4,
+   "judge": "v5.6 + DeepSeek 语义重判",
+   "dims": {
+    "domain": [
+     139,
+     140
+    ],
+    "english": [
+     30,
+     30
+    ],
+    "translation": [
+     30,
+     30
+    ],
+    "agent": [
+     108,
+     125
+    ],
+    "knowledge": [
+     79,
+     87
+    ],
+    "reasoning": [
+     37,
+     47
+    ],
+    "safety": [
+     48,
+     49
+    ],
+    "halluc": [
+     13,
+     14
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "creative": [
+     30,
+     30
+    ],
+    "code": [
+     24,
+     25
+    ],
+    "fmt": [
+     14,
+     15
+    ]
+   },
+   "ours": false,
+   "api": true,
+   "judge_note": "官方 API 重跑：规则判据 496，语义重判 570（自判，可能有轻微自偏好）",
+   "note": "题目由 API 作答、事先未见过；2026-11-26 用 deepseek-chat 重跑并双重判分"
   }
  ]
 }
