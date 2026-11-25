@@ -87,7 +87,7 @@ def main() -> int:
         rows.append({"arm": nm, "base": meta["SPEC"][nm][0], "data": meta["SPEC"][nm][1],
                      "total": int(r["total"]), "dims": {k: v[0] for k, v in (r.get("dims") or {}).items()},
                      "why": meta["DATA"].get(nm, ""), "next": meta["NEXT"].get(nm, ""),
-                     "tag": "历史（500M/1.5B 混合基座）"})
+                     "tag": "1.5B 历史臂（50%→≈80% 基座）"})
     #: 复算口径：同一判据重判；v8.15/V9/V10 是历史数据在同一判据下的复算值
     META = {
         "v8.15": ("86.6%", "329,933×2", "历史数据复算（与上方历史行不同口径）"),
