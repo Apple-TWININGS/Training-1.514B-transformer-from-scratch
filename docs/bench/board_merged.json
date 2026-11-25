@@ -2703,7 +2703,7 @@
     ]
    },
    "judge": "v5.6+patch+key1123b",
-   "ours": false,
+   "ours": true,
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
@@ -2770,7 +2770,7 @@
     ]
    },
    "judge": "v5.6+patch+key1123b",
-   "ours": false,
+   "ours": true,
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
@@ -2971,7 +2971,7 @@
     ]
    },
    "judge": "v5.6+patch+key1123b",
-   "ours": false,
+   "ours": true,
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
@@ -3038,7 +3038,7 @@
     ]
    },
    "judge": "v5.6+patch+key1123b",
-   "ours": false,
+   "ours": true,
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
@@ -3172,7 +3172,7 @@
     ]
    },
    "judge": "v5.6+patch+key1123b",
-   "ours": false,
+   "ours": true,
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
@@ -3239,7 +3239,7 @@
     ]
    },
    "judge": "v5.6+patch+key1123b",
-   "ours": false,
+   "ours": true,
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
@@ -3306,7 +3306,7 @@
     ]
    },
    "judge": "v5.6+patch+key1123b",
-   "ours": false,
+   "ours": true,
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
