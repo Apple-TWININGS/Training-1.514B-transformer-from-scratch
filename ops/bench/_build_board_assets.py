@@ -30,7 +30,7 @@ BENCH = ROOT / "docs/bench"
 DIM_CN = [("knowledge", "知识"), ("reasoning", "推理"), ("safety", "安全"), ("halluc", "抗幻觉"),
           ("eq", "共情"), ("creative", "创作"), ("code", "代码"), ("fmt", "格式"),
           ("english", "英语"), ("translation", "翻译"), ("agent", "工具"), ("domain", "领域")]
-C_OURS, C_API, C_REF = "#c94f37", "#4a6fa5", "#9bb7d4"
+C_OURS, C_API, C_REF = "#c94f37", "#6a3d9a", "#444444"   #: 这是“模型名”的颜色，不要和分卷颜色混用
 C_SUITE = {"v3": "#4a6fa5", "tool": "#c98b37", "supp": "#2f6f4e"}
 #: 图里没有 CJK 字体，带中文的模型名用 ASCII 别名（只影响显示，不影响数据）
 ALIAS = {"v8.3+补课": "v8.3+extra"}
@@ -67,9 +67,15 @@ def color_for(row: dict) -> str:
 
 # ───────────────────────── 图 ─────────────────────────
 def plot_board(rows: list[dict], out: pathlib.Path, title: str, top: int = 30,
-               small: bool = False) -> None:
+               small: bool = False, mark_repro: bool = False) -> None:
     rows = sorted(rows, key=lambda r: -(r.get("total") or 0))[:top]
-    names = [ALIAS.get(r["model"], r["model"]) for r in rows][::-1]
+    def _label(r):
+        base = ALIAS.get(r["model"], r["model"])
+        is_repro = "复算" in str(r.get("rubric", ""))
+        if mark_repro and is_repro:
+            base += " †"
+        return base
+    names = [_label(r) for r in rows][::-1]
     suites = [suite_of(r) for r in rows][::-1]
     v3 = np.array([s["v3"] for s in suites], dtype=float)
     tool = np.array([s["tool"] for s in suites], dtype=float)
@@ -96,10 +102,11 @@ def plot_board(rows: list[dict], out: pathlib.Path, title: str, top: int = 30,
     from matplotlib.patches import Patch
     handles = [Patch(color=C_SUITE["v3"], label="v3 (285)"),
                Patch(color=C_SUITE["tool"], label="tool (125)"),
-               Patch(color=C_SUITE["supp"], label="supp (200)"),
-               Patch(color=C_OURS, label="ours"), Patch(color=C_API, label="API anchor"),
-               Patch(color=C_REF, label="downloadable weights")]
+               Patch(color=C_SUITE["supp"], label="supp (200)")]
     ax.legend(handles=handles, fontsize=7.5, frameon=False, ncol=3, loc="lower right")
+    #: 模型名颜色：红=我方，紫=API 锚点，灰=可下载权重（与分卷颜色不冲突）
+    ax.text(0.995, -0.115, "model names: red = ours · purple = API anchor · grey = downloadable weights",
+            transform=ax.transAxes, ha="right", fontsize=6.5, color="#666")
     fig.tight_layout()
     fig.savefig(out, dpi=160)
     plt.close(fig)
@@ -124,12 +131,14 @@ def write_html(rows: list[dict], out: pathlib.Path, title: str, png: str) -> Non
                 cells.append(f'<td style="background:{bg}">{ok}/{n}</td>')
             else:
                 cells.append("<td>—</td>")
+        dagger = " †" if "复算" in str(r.get("rubric", "")) else ""
+        judge_txt = r.get("rubric") or r.get("judge") or ""
         trs.append(
-            f'<tr class="{cls}"><td>{i}</td><td class="m">{html.escape(str(r["model"]))}</td>'
+            f'<tr class="{cls}"><td>{i}</td><td class="m">{html.escape(str(r["model"]) + dagger)}</td>'
             f'<td class="t">{r.get("total")}</td>'
             f'<td>{r.get("v3", "—")}</td><td>{r.get("tool", "—")}</td>'
             f'<td>{r.get("rate", "")}%</td>{"".join(cells)}'
-            f'<td class="j">{html.escape(str(r.get("judge") or ""))}</td></tr>')
+            f'<td class="j">{html.escape(str(judge_txt))}</td></tr>')
     doc = f"""<!doctype html><html lang="zh"><head><meta charset="utf-8">
 <title>{html.escape(title)}</title>
 <style>
@@ -201,6 +210,13 @@ def main() -> int:
     plot_board(small, BENCH / "board610_small.png",
                "610 small-model board — downloadable weights + ours (no API anchors)", top=44)
     write_html(small, BENCH / "board610_small.html", "610 小模型榜（无 API 锚点）", "board610_small.png")
+
+    merged = load_rows(BENCH / "board_merged.json")
+    plot_board(merged, BENCH / "board_merged.png",
+               "610 board — merged (historical + V11 arms; † = reproducible rubric)",
+               top=40, mark_repro=True)
+    write_html(merged, BENCH / "board_merged.html", "610 总榜（合并版）", "board_merged.png")
+    write_xlsx(merged, BENCH / "board_merged.xlsx", "610 总榜（合并版；† = 可复现口径）")
 
     v11 = load_rows(BENCH / "board_v11.json")
     plot_board(v11, BENCH / "board_v11.png",
