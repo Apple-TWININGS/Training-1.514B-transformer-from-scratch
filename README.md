@@ -17,7 +17,7 @@
 | **Serving** | CPU container + k8s manifests in `ops/deploy/`, verified on a local **kind** cluster (Deployment/Service/ConfigMap/CronJob/Job, zero-downtime rollout) — `docs/deploy/k8s.md` |
 | **Multimodal** | **v2.1-VL** adapter (frozen SigLIP + projector + LoRA) — specified, ~¥61 to train |
 | **Behavioural eval** | **Chat 37 (empathy / off-topic / robotic phrasing / orality) + Letters 30 (structural)** for behaviour; **610** (frozen rubric v5.6+patch) for knowledge/tool-calling — boards in `docs/bench/`, protocol in `docs/bench/610-leaderboard-v5.md` |
-| **Current progress** | pre-training **91.5%** (step 167,600 / 32.9B tokens, 2026-11-25 01:45, **annealing since step 165,709**, lr 1.45e-4) · 100% ETA **11-26 ~17:30** · last CPU val **3.2161** (step 167k, down from 3.2536 at 163.5k) · **V10 SFT done** 11-24 01:19 (610 210/610, letters 2/30, empathy 3/5) |
+| **Current progress** | pre-training **93.4%** (step 170,940 / 33.6B tokens, 2026-11-25 09:15, annealing; lr 1.12e-4) · **100% finishes 11-26 ~16:30** (tomorrow, not today) · 93% snapshot at step 170,000 is on disk (`resume93/`) · last CPU val **3.2161** (step 167k) |
 
 
 ---
@@ -382,6 +382,27 @@ same-size reference band is Qwen2.5-1.5B 396 (65%), R1-Distill-1.5B 201 (33%), L
 
 What replaced them: the behavioural pair in the "Speech & letters" section above — chat-37
 (empathy / off-topic / robotic / orality) and letters-30 (structural checks).
+
+### 6.6 V11 SFT arms — data size vs behaviour (interim, 2026-11-25)
+
+The V11 rebuild was trained in three sizes on the **93% checkpoint** (`base93p`, step 170,000) with the
+same recipe (2 epochs, lr 2.5e-6, batch 8 × seq 1024). Scores are on the reproducible judge
+(`v5.6+patch+key1123b`); the delivery run on the 100% base is scheduled for 11-26.
+
+| arm | rows | 610 | knowledge /87 | code /25 | agent /125 | empathy /18 | chat-37 empathy | robotic | letters /30 | en150 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **V11-small** | 39,259 | 211 | 50 | 15 | 15 | 17 | **100%** | 3% | 2 | 78 (52%) |
+| **V11-large** | 64,017 | **235** | 48 | 19 | 26 | **18/18** | **100%** | **0%** | 2 | 75 (50%) |
+| **V11-v2** | 86,817 | *running* | — | — | — | — | — | — | — | — |
+| reference: V10 (old data, 86.6% base) | 344k | 221 | 44 | 16 | 48 | 14 | 3/5 | — | 2 | 54 (36%) |
+
+What the size increase bought: **610 +24 points** (211 → 235), driven by code (15 → 19), creative
+(14 → 15), translation (4 → 11) and agent (15 → 26); knowledge stayed flat and empathy is already
+saturated at 18/18. Two known defects survive both sizes and are **format mismatches, not data
+volume**: 610's tool items expect a *single* JSON object (the old training block taught multi-step
+sequences), and letters-30 uses colloquial triggers (“帮我写个请假条：…”) while the training prompts
+were formal (“写一封请假条给部门经理，事由：…”). Both were patched in **V11-v2** (+2,000 single-call
+tool rows, +800 colloquial letter prompts); the run is on box 14655 and lands ~11:00.
 
 ### 6.3 English corpus: the gap was data, not modelling
 
