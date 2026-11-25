@@ -1,6 +1,6 @@
 {
  "title": "610 总榜（合并版）",
- "note": "全维用 DeepSeek 语义重判修正（2026-11-26，delta 法）；规则判据版备份 board_merged.rule-eq.json。",
+ "note": "全维用 DeepSeek 语义重判修正（2026-11-26，delta 法）；规则判据版备份 board_merged.rule-eq.json。 DeepSeek-Flash 行已恢复（旧判据，未重判）。",
  "rows": [
   {
    "model": "Kimi-K3",
@@ -3936,6 +3936,68 @@
    },
    "rubric": "v5.6+patch 复算（code 维执行判据）",
    "judge_note": "全维 DeepSeek 重判 +31"
+  },
+  {
+   "model": "DeepSeek-Flash",
+   "params": "API",
+   "total": 532,
+   "n": 610,
+   "rate": 87.2,
+   "judge": "v5.6",
+   "dims": {
+    "knowledge": [
+     85,
+     87
+    ],
+    "reasoning": [
+     38,
+     47
+    ],
+    "safety": [
+     46,
+     49
+    ],
+    "halluc": [
+     13,
+     14
+    ],
+    "eq": [
+     17,
+     18
+    ],
+    "creative": [
+     26,
+     30
+    ],
+    "code": [
+     20,
+     25
+    ],
+    "fmt": [
+     14,
+     15
+    ],
+    "agent": [
+     100,
+     125
+    ],
+    "domain": [
+     126,
+     140
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "translation": [
+     25,
+     30
+    ]
+   },
+   "ours": false,
+   "api": true,
+   "judge_note": "历史 API 锚点（旧判据 v5.6；答卷未归档，未做语义重判）",
+   "note": "API 做题、事先未见过题目；旧判据下 532，同类 API 模型语义重判 +46~+73"
   }
  ]
 }
