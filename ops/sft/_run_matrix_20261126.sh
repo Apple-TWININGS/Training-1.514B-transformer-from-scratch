@@ -46,6 +46,7 @@ run_arm() {  # $1=name $2=gpu ...（--data 覆盖数据）
   CUDA_VISIBLE_DEVICES=$gpu $PY /root/_chat_eval_run.py --ckpt "$ck" --name "$name" --out "/root/autodl-tmp/eval/chat37_${name}.json" > "/root/_eval_${name}_chat.log" 2>&1
   CUDA_VISIBLE_DEVICES=$gpu $PY ops/eval/_eval_letter30.py --ckpt "$ck" --name "$name" --out "/root/autodl-tmp/eval/letter30_${name}.json" > "/root/_eval_${name}_letter.log" 2>&1
   CUDA_VISIBLE_DEVICES=$gpu $PY ops/eval/_board610_run.py --ckpt "$ck" --out "/root/autodl-tmp/eval/board/sft_${name}_610.jsonl" > "/root/_eval_${name}_610.log" 2>&1
+  $PY ops/eval/_board610_score.py --answers "/root/autodl-tmp/eval/board/sft_${name}_610.jsonl" --name "$name" > "/root/autodl-tmp/eval/board/sft_${name}_610_score.json" 2>/dev/null || true
   CUDA_VISIBLE_DEVICES=$gpu $PY ops/eval/_eval_en.py --ckpt "$ck" --out "/root/autodl-tmp/eval/en150_${name}.json" > "/root/_eval_${name}_en.log" 2>&1
   touch "/root/_sft_${name}.done"
   echo "[$name] 完成 $(date '+%F %T')"
@@ -72,11 +73,9 @@ if [ -f "$DATA4" ]; then
   wait
 fi
 
-# 第 4 波：最优数据上两种说话权重（强共情 vs 温和），补齐“配比”这条轴
-BEST="$DATA4"; [ -f "$BEST" ] || BEST="$DATA3"; [ -f "$BEST" ] || BEST="$DATA2"
-run_arm d7 0 --data "$BEST" --lr 2.5e-6 --warmup 100 --mix "$MIX_STRONG" &
-run_arm d8 1 --data "$BEST" --lr 1.5e-6 --warmup 100 --mix "$MIX" &
-wait
-
+# 第 4 波（d7/d8）**不自动跑**：等 3 波结果汇总、看完单科分再决定（见 _run_wave4_20261126.sh）
+echo "===================== 3 波完成，汇总 $(date '+%F %T') ====================="
+$PY /root/_summarize_waves.py 2>&1 | tail -30
+touch /root/_sft_wave3.done
 echo "===================== SFT 矩阵完成 $(date '+%F %T') ====================="
 ls -lh "$OUT"/*.pt 2>/dev/null | tail -10
