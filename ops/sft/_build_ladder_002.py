@@ -48,7 +48,7 @@ def clean(src: pathlib.Path, dst: pathlib.Path) -> str:
 
 
 def main() -> int:
-    d2 = load(OUT / "delivery2.jsonl")
+    d2 = load(OUT / "v2_base.jsonl")   # v2 基线 88,557 行（不是 002 上旧的 delivery2）
     add3 = (load(IN / "domain2k.jsonl") + load(IN / "tool2k_new.jsonl")
             + load(IN / "trans2k.jsonl") + load(IN / "letter_slotfix.jsonl"))
     add4 = load(IN / "safe_add4k.jsonl") + load(IN / "gen_know6k.jsonl")
