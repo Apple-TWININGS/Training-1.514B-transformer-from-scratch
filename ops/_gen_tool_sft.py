@@ -92,7 +92,10 @@ def main() -> int:
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=400)
+    ap.add_argument("--seed", type=int, default=20261025)
     a = ap.parse_args()
+    global rng
+    rng = random.Random(a.seed)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     seen, rows = set(), []
     while len(rows) < a.n:
