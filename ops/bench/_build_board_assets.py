@@ -21,6 +21,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
+
+matplotlib.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
+matplotlib.rcParams["axes.unicode_minus"] = False
 from openpyxl import Workbook  # noqa: E402
 from openpyxl.styles import Alignment, Font, PatternFill  # noqa: E402
 from openpyxl.utils import get_column_letter  # noqa: E402
@@ -203,27 +206,107 @@ def main() -> int:
     # 历史榜：保持原样（若混入可复现口径的 V10 行，移到 board_v11）
     hist = [r for r in hist if r["model"] != "V10"]
     small = [r for r in hist if not r.get("api")]
-    plot_board(hist, BENCH / "board610.png",
-               "610 board (judge v5.6+patch) — top 30 · stacked by suite")
+    plot_board_twopanel(hist, BENCH / "board610.png",
+                        "610 board — judge v5.6+patch (top 26; our best 10 SFT arms)", max_ours=10)
     write_html(hist, BENCH / "board610.html", "610 总榜（判据 v5.6+patch）", "board610.png")
     write_xlsx(hist, BENCH / "board610-v2.xlsx", "610 总榜（判据 v5.6+patch）")
-    plot_board(small, BENCH / "board610_small.png",
-               "610 small-model board — downloadable weights + ours (no API anchors)", top=44)
+    plot_board_twopanel(small, BENCH / "board610_small.png",
+                        "610 small-model board (no API anchors, top 26; our best 10)", top=26, max_ours=10)
     write_html(small, BENCH / "board610_small.html", "610 小模型榜（无 API 锚点）", "board610_small.png")
 
     merged = load_rows(BENCH / "board_merged.json")
-    plot_board(merged, BENCH / "board_merged.png",
-               "610 board — merged (historical + V11 arms; † = reproducible rubric)",
-               top=40, mark_repro=True)
+    plot_board_twopanel(merged, BENCH / "board_merged.png",
+                        "610 board — merged (history + our best 10 SFT arms; † = reproducible rubric)",
+                        top=30, mark_repro=True, max_ours=10)
     write_html(merged, BENCH / "board_merged.html", "610 总榜（合并版）", "board_merged.png")
     write_xlsx(merged, BENCH / "board_merged.xlsx", "610 总榜（合并版；† = 可复现口径）")
 
     v11 = load_rows(BENCH / "board_v11.json")
-    plot_board(v11, BENCH / "board_v11.png",
-               "V11 arms on the reproducible rubric (judge v5.6+patch, code via execution)")
+    plot_board_twopanel(v11, BENCH / "board_v11.png",
+                        "V11 arms — reproducible rubric (code via execution)", max_ours=10)
     write_html(v11, BENCH / "board_v11.html", "V11 SFT 臂（可复现口径）", "board_v11.png")
     write_xlsx(v11, BENCH / "board_v11.xlsx", "V11 SFT 臂（可复现口径）")
     return 0
+
+
+
+# ─────────────────── 图（原版双面板：左边总分条 + 右边 12 维热力）───────────────────
+def plot_board_twopanel(rows: list[dict], out: pathlib.Path, title: str, top: int = 26,
+                         mark_repro: bool = False, max_ours: int | None = None) -> None:
+    #: 图上只保留我们最好的 N 个 SFT 臂（外部锚点/可下载权重全保留）
+    if max_ours is not None:
+        ours = sorted([r for r in rows if r.get("ours")], key=lambda r: -(r.get("total") or 0))
+        keep = {id(r) for r in ours[:max_ours]}
+        rows = [r for r in rows if (not r.get("ours")) or id(r) in keep]
+    rows = sorted(rows, key=lambda r: -(r.get("total") or 0))[:top]
+    dims = [(k, cn, max(dim_pairs(r).get(k, (0, 0))[1] for r in rows)) for k, cn in DIM_CN]
+    n = len(rows)
+    fig_h = max(5.0, 0.33 * n + 2.0)
+    fig = plt.figure(figsize=(16.5, fig_h))
+    gs = fig.add_gridspec(1, 2, width_ratios=[2.05, 5.6], wspace=0.03)
+    axb = fig.add_subplot(gs[0, 0])
+    axh = fig.add_subplot(gs[0, 1])
+
+    names, v3v, toolv, suppv, colors, totals, rates = [], [], [], [], [], [], []
+    for r in rows[::-1]:
+        nm = ALIAS.get(r["model"], r["model"])
+        if mark_repro and "复算" in str(r.get("rubric", "")):
+            nm += " †"
+        names.append(nm)
+        s = suite_of(r)
+        v3v.append(s["v3"]); toolv.append(s["tool"]); suppv.append(s["supp"])
+        colors.append(color_for(r)); totals.append(r.get("total") or 0)
+        rates.append(r.get("rate", 0))
+    y = np.arange(len(rows))
+    axb.barh(y, v3v, color=C_SUITE["v3"], height=0.72)
+    axb.barh(y, toolv, left=v3v, color=C_SUITE["tool"], height=0.72)
+    axb.barh(y, suppv, left=np.array(v3v) + np.array(toolv), color=C_SUITE["supp"], height=0.72)
+    for i, (tot, rate) in enumerate(zip(totals, rates)):
+        axb.text(tot + 6, i, f"{tot}  ({rate:.0f}%)", va="center", fontsize=8, color="#222")
+    axb.set_yticks(y)
+    axb.set_yticklabels(names, fontsize=8.5)
+    for lbl, c in zip(axb.get_yticklabels(), colors):
+        lbl.set_color(c)
+    axb.set_xlim(0, 680)
+    axb.set_ylim(-0.7, n - 0.3)
+    axb.set_title(title, fontsize=11, loc="left")
+    axb.set_xlabel("610 items", fontsize=8)
+    axb.grid(axis="x", alpha=0.25); axb.set_axisbelow(True)
+    for sp in ("top", "right"):
+        axb.spines[sp].set_visible(False)
+
+    data = np.full((n, len(dims)), np.nan)
+    for j, (k, cn, den) in enumerate(dims):
+        for i, r in enumerate(rows[::-1]):
+            d = dim_pairs(r)
+            if k in d:
+                data[i, j] = d[k][0] / max(1, d[k][1])
+    cmap = plt.get_cmap("YlGnBu").copy()
+    cmap.set_bad("#f5f5f5")
+    im = axh.imshow(data, aspect="auto", cmap=cmap, vmin=0, vmax=1)
+    axh.set_xticks(range(len(dims)))
+    axh.set_xticklabels([f"{cn}\n/{den}" for k, cn, den in dims], fontsize=8)
+    axh.set_yticks([])
+    axh.set_xticks(np.arange(-0.5, len(dims), 1), minor=True)
+    axh.set_yticks(np.arange(-0.5, n, 1), minor=True)
+    axh.grid(which="minor", color="white", linewidth=0.8)
+    axh.tick_params(which="minor", length=0)
+    for i, r in enumerate(rows[::-1]):
+        for j, (k, cn, den) in enumerate(dims):
+            d = dim_pairs(r)
+            if k in d:
+                axh.text(j, i, str(d[k][0]), ha="center", va="center", fontsize=6.5,
+                         color="#222" if data[i, j] < 0.55 else "white")
+    cb = fig.colorbar(im, ax=axh, fraction=0.018, pad=0.012)
+    cb.ax.tick_params(labelsize=7)
+    cb.set_label("维度通过率", fontsize=7)
+    fig.text(0.005, 0.002,
+             "bars: v3 (blue) + tool (orange) + supp (green) · name colour: red = ours, purple = API anchor, grey = weights · † = reproduced rubric",
+             fontsize=6.8, color="#666")
+    fig.subplots_adjust(left=0.13, right=0.93, top=0.95, bottom=0.05)
+    fig.savefig(out, dpi=170)
+    plt.close(fig)
+    print("saved", out.name)
 
 
 if __name__ == "__main__":
