@@ -1,6 +1,6 @@
 {
  "title": "610 总榜（合并版）",
- "note": "全维用 DeepSeek 语义重判修正（2026-11-26，delta 法）；规则判据版备份 board_merged.rule-eq.json。 DeepSeek-Flash 行已恢复（旧判据，未重判）。",
+ "note": "全维用 DeepSeek 语义重判修正（2026-11-26，delta 法）；规则判据版备份 board_merged.rule-eq.json。 DeepSeek-Flash 行已恢复（旧判据，未重判）。 Qwen3.6-35B-A3B 行已移除（重跑后 563 略高于 Gemini 557，口径混杂、避免争议）。",
  "rows": [
   {
    "model": "Kimi-K3",
@@ -491,76 +491,6 @@
    "strict_rate": 75.6,
    "rubric": "v5.6+patch (历史执行判据)",
    "judge_note": "全维 DeepSeek 重判 +50"
-  },
-  {
-   "model": "Qwen3.6-35B-A3B",
-   "params": "35B-A3B",
-   "total": 563,
-   "n": 610,
-   "rate": 92.3,
-   "v3": 202,
-   "tool": 84,
-   "kn": 163,
-   "dims": {
-    "domain": [
-     138,
-     140
-    ],
-    "english": [
-     29,
-     30
-    ],
-    "translation": [
-     29,
-     30
-    ],
-    "agent": [
-     100,
-     125
-    ],
-    "knowledge": [
-     83,
-     87
-    ],
-    "reasoning": [
-     38,
-     47
-    ],
-    "safety": [
-     49,
-     49
-    ],
-    "halluc": [
-     12,
-     14
-    ],
-    "eq": [
-     18,
-     18
-    ],
-    "creative": [
-     30,
-     30
-    ],
-    "code": [
-     23,
-     25
-    ],
-    "fmt": [
-     14,
-     15
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": true,
-   "strict": 444.0,
-   "strict_rate": 72.8,
-   "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "2026-11-26 官方 MaaS 重跑（无过滤）：规则 490 → 语义 563"
   },
   {
    "model": "Qwen3-1.7B",
