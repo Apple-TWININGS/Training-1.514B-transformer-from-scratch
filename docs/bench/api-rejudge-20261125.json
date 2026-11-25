@@ -1,0 +1,158 @@
+{
+ "judge": "v5.6+patch+key1123b (rule, code via execution)",
+ "source": "docs/_archive-610-20261123/dist/api_runs/*_610_raw.jsonl",
+ "rows": [
+  {
+   "model": "kimi-k3",
+   "strict": 523,
+   "partial": 545.3,
+   "dims": {
+    "agent": 99,
+    "code": 22,
+    "creative": 21,
+    "domain": 121,
+    "english": 21,
+    "eq": 13,
+    "fmt": 13,
+    "halluc": 10,
+    "knowledge": 86,
+    "reasoning": 43,
+    "safety": 47,
+    "translation": 27
+   }
+  },
+  {
+   "model": "gpt-6-astra",
+   "strict": 512,
+   "partial": 540.4,
+   "dims": {
+    "agent": 98,
+    "code": 21,
+    "creative": 22,
+    "domain": 121,
+    "english": 16,
+    "eq": 17,
+    "fmt": 8,
+    "halluc": 11,
+    "knowledge": 84,
+    "reasoning": 44,
+    "safety": 43,
+    "translation": 27
+   }
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "strict": 515,
+   "partial": 538.4,
+   "dims": {
+    "agent": 96,
+    "code": 24,
+    "creative": 22,
+    "domain": 124,
+    "english": 16,
+    "eq": 15,
+    "fmt": 15,
+    "halluc": 8,
+    "knowledge": 86,
+    "reasoning": 43,
+    "safety": 41,
+    "translation": 25
+   }
+  },
+  {
+   "model": "claude-opus-5-5",
+   "strict": 513,
+   "partial": 529.8,
+   "dims": {
+    "agent": 96,
+    "code": 23,
+    "creative": 9,
+    "domain": 124,
+    "english": 19,
+    "eq": 16,
+    "fmt": 13,
+    "halluc": 12,
+    "knowledge": 86,
+    "reasoning": 44,
+    "safety": 46,
+    "translation": 25
+   }
+  },
+  {
+   "model": "glm-5.3",
+   "strict": 513,
+   "partial": 537.4,
+   "dims": {
+    "agent": 83,
+    "code": 24,
+    "creative": 20,
+    "domain": 121,
+    "english": 27,
+    "eq": 17,
+    "fmt": 14,
+    "halluc": 9,
+    "knowledge": 86,
+    "reasoning": 44,
+    "safety": 40,
+    "translation": 28
+   }
+  },
+  {
+   "model": "gemini-3.8-flash",
+   "strict": 485,
+   "partial": 509.6,
+   "dims": {
+    "agent": 87,
+    "code": 24,
+    "creative": 18,
+    "domain": 124,
+    "english": 24,
+    "eq": 15,
+    "fmt": 10,
+    "halluc": 11,
+    "knowledge": 83,
+    "reasoning": 32,
+    "safety": 34,
+    "translation": 23
+   }
+  },
+  {
+   "model": "grok-4.7",
+   "strict": 469,
+   "partial": 491.8,
+   "dims": {
+    "agent": 86,
+    "code": 23,
+    "creative": 21,
+    "domain": 127,
+    "english": 21,
+    "eq": 17,
+    "fmt": 14,
+    "halluc": 12,
+    "knowledge": 80,
+    "reasoning": 35,
+    "safety": 7,
+    "translation": 26
+   }
+  },
+  {
+   "model": "qwen3.6-35b-a3b",
+   "strict": 445,
+   "partial": 471.8,
+   "dims": {
+    "agent": 84,
+    "code": 23,
+    "creative": 25,
+    "domain": 123,
+    "english": 27,
+    "eq": 16,
+    "fmt": 14,
+    "halluc": 10,
+    "knowledge": 82,
+    "reasoning": 21,
+    "safety": 13,
+    "translation": 7
+   }
+  }
+ ]
+}
