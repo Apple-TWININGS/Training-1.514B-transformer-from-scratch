@@ -80,5 +80,13 @@ if [ -f "$DATA3" ]; then
   wait
 fi
 
+# 第 6 波：delivery4 = delivery3 + 3,000 安全 + 2,000 逻辑 CoT + 6,000 医学百科知识（冲安全/知识/推理）
+DATA4=/root/autodl-tmp/delivery4.jsonl
+if [ -f "$DATA4" ]; then
+  run_arm d11 0 --data "$DATA4" --lr 2.5e-6 --warmup 100 --mix "$MIXJSON" &
+  run_arm d12 1 --data "$DATA4" --lr 2.5e-6 --warmup 100 &
+  wait
+fi
+
 echo "===================== SFT 矩阵完成 $(date '+%F %T') ====================="
 ls -lh "$OUT"/*.pt 2>/dev/null | tail -10
