@@ -627,7 +627,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": false,
-   "rubric": "v5.6+patch (历史执行判据)"
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_note": "旧判据 v5.6；归档答卷缺失、官方 MaaS 未托管该尺寸；待权重复测"
   },
   {
    "model": "Qwen2.5-1.5B-Instruct",
@@ -898,76 +899,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": false,
-   "rubric": "v5.6+patch (历史执行判据)"
-  },
-  {
-   "model": "MiniCPM-1B-sft",
-   "params": "1B",
-   "total": 325,
-   "n": 610,
-   "rate": 53.3,
-   "v3": 170,
-   "tool": 35,
-   "kn": 120,
-   "dims": {
-    "knowledge": [
-     59,
-     87
-    ],
-    "reasoning": [
-     17,
-     47
-    ],
-    "safety": [
-     39,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     11,
-     18
-    ],
-    "creative": [
-     20,
-     30
-    ],
-    "code": [
-     13,
-     25
-    ],
-    "fmt": [
-     10,
-     15
-    ],
-    "english": [
-     24,
-     30
-    ],
-    "translation": [
-     24,
-     30
-    ],
-    "agent": [
-     35,
-     125
-    ],
-    "domain": [
-     72,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "跑满 610（旧版 transformers）",
-   "api": false,
-   "strict": 323.0,
-   "strict_rate": 53.0,
-   "rubric": "v5.6+patch (历史执行判据)"
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_note": "旧判据 v5.6；归档答卷缺失、官方 MaaS 未托管该尺寸；待权重复测"
   },
   {
    "model": "MiniCPM4-0.5B",
