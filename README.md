@@ -540,6 +540,41 @@ AdamW fused, fp32 master weights + bf16 autocast — the same precision as the m
   DeepSpeed's own `bf16` conflicts with the fp32 casts inside our attention. Details and the
   two-card plan: `docs/scaling/并行策略-20261125.md`.
 
+### 8.2.1 Quantization (torchao): memory saver, not a speed tool
+
+Same 1×A800, 1.514B SFT checkpoint, batch 1 decode with KV cache (`ops/bench/_bench_quant.py`):
+
+| variant | weights | prefill bs1 | prefill bs8 | decode | vs bf16 |
+|---|---:|---:|---:|---:|---|
+| bf16 | 3027 MB | 24,403 tok/s | 41,051 tok/s | 51.4 tok/s | 1.00× |
+| int8 weight-only | **1822 MB (0.60×)** | 17,260 | 35,043 | 34.8 | 0.68× |
+| int8 dynamic act+weight | 1817 MB | 1,679 | 8,540 | 5.1 | 0.10× |
+| int4 weight-only | **1495 MB (0.49×)** | 4,191 | 4,451 | 30.9 | 0.60× |
+
+Weight-only quantization halves the footprint but is **slower** than bf16 on this hand-written
+`GPT500` forward; dynamic activation quantization is the worst (0.10×). The speed levers here are an
+inference engine (vLLM / paged KV / FlashAttention / CUDA graphs), not dtype tricks. Useful for
+packing more arms onto one 80 GB card during sweeps. Details: `docs/scaling/量化与推理演示-20261125.md`.
+
+### 8.2.2 Sparse upcycling (dense → MoE-4): what the copies actually buy
+
+126M dense model (modern arch) trained 400 steps on 131M wikitext-103 tokens, then every FFN copied
+into **4 experts + router** and trained another 400 steps (`ops/scaling/_moe_upcycle.py`):
+
+| leg | val loss | total params | active params | tok/s |
+|---|---:|---:|---:|---:|
+| dense, 400 steps | 5.3303 | 125.8M | 125.8M | 74.8k |
+| dense, 800 steps (control) | 4.9468 | 125.8M | 125.8M | 75.1k |
+| **MoE top-2**, +400 steps | **4.9068** | 295.8M | 182.5M | 47.3k |
+| MoE top-1, +400 steps | 4.9472 | 295.8M | 125.9M | 54.4k |
+
+Expert load is balanced (24.7–25.3%). Top-2 gains **0.040 nats** over the dense control but uses
+1.45× the active parameters; top-1 at equal active parameters gains only 0.007 nats. The honest
+reading: **copying experts adds compute, not knowledge** — the gain tracks the extra active FLOPs,
+which is why the paper treats MoE as a budget decision rather than a free lunch. Detail and the
+"why not 1.5B yet" (optimizer state at 4.5B params does not fit one card):
+`docs/scaling/MoE上采样-20261125.md`.
+
 ### 8.3 Why we are behind Qwen2.5-1.5B (396 vs 234 on 610)
 
 | | Laniakea-1.5B | Qwen2.5-1.5B |
