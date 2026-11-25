@@ -283,7 +283,7 @@ def plot_board_twopanel(rows: list[dict], out: pathlib.Path, title: str, top: in
                 data[i, j] = d[k][0] / max(1, d[k][1])
     cmap = plt.get_cmap("YlGnBu").copy()
     cmap.set_bad("#f5f5f5")
-    im = axh.imshow(data, aspect="auto", cmap=cmap, vmin=0, vmax=1)
+    im = axh.imshow(data, aspect="auto", cmap=cmap, vmin=0, vmax=1, origin="lower")  # origin=lower: 与左栏 barh 的 y 顺序一致
     axh.set_xticks(range(len(dims)))
     axh.set_xticklabels([f"{cn}\n/{den}" for k, cn, den in dims], fontsize=8)
     axh.set_yticks([])
