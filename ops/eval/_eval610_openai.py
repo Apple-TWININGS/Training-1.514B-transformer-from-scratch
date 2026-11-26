@@ -36,36 +36,39 @@ def load_items() -> list[tuple[str, dict]]:
     return out
 
 
-def call(base: str, key: str, model: str, prompt: str, max_tok: int, retries: int = 4) -> str:
-    base = {"model": model, "temperature": 0,
-            "max_tokens": max(16, min(int(max_tok or 256), 256)),
-            "messages": [{"role": "user", "content": prompt}]}
-    #: 默认关闭 thinking（混合推理模型会把 256 token 全花在 reasoning_content 上 → content 为空）
-    payload = {**base, "enable_thinking": False}
-    last = ""
+def call(base_url: str, key: str, model: str, prompt: str, max_tok: int, retries: int = 4) -> str:
+    payload0 = {"model": model, "temperature": 0,
+                "max_tokens": max(16, min(int(max_tok or 256), 256)),
+                "messages": [{"role": "user", "content": prompt}]}
+    payload = {**payload0, "enable_thinking": False}   # 先关 thinking
+    ua = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+          "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
     for i in range(retries):
         try:
-            req = urllib.request.Request(base.rstrip("/") + "/chat/completions",
+            req = urllib.request.Request(base_url.rstrip("/") + "/chat/completions",
                                          data=json.dumps(payload).encode("utf-8"),
                                          headers={"Content-Type": "application/json",
-                                                  "Authorization": "Bearer " + key})
-            with urllib.request.urlopen(req, timeout=120) as r:
+                                                  "Authorization": "Bearer " + key,
+                                                  "User-Agent": ua, "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=180) as r:
                 d = json.loads(r.read().decode("utf-8", "replace"))
             ch = d.get("choices") or []
             if not ch:
-                last = "empty choices"; time.sleep(1.0); continue
-            return str(((ch[0] or {}).get("message") or {}).get("content") or "").strip()
+                time.sleep(1.0); continue
+            txt = str(((ch[0] or {}).get("message") or {}).get("content") or "").strip()
+            if not txt and "enable_thinking" in payload:
+                payload = dict(payload0)   # 空 → 去掉 enable_thinking 重试
+                time.sleep(0.3); continue
+            return txt
         except urllib.error.HTTPError as ex:
-            last = f"HTTP {ex.code}"
+            if ex.code == 400 and "enable_thinking" in payload:
+                payload = dict(payload0); continue
             if ex.code in (429, 500, 502, 503, 504):
                 time.sleep(1.5 * (i + 1)); continue
-            if ex.code == 400 and "enable_thinking" in payload:
-                payload = dict(base); continue
             return f"[ERR {ex.code}]"
         except Exception:  # noqa: BLE001
-            last = "exc"; time.sleep(1.5 * (i + 1))
+            time.sleep(1.5 * (i + 1))
     return ""
-
 
 def main() -> int:
     ap = argparse.ArgumentParser()
