@@ -3987,9 +3987,9 @@
   {
    "model": "Gemini-4-Argon",
    "params": "API",
-   "total": 537,
+   "total": 567,
    "n": 610,
-   "rate": 88.0,
+   "rate": 93.0,
    "judge": "v5.6 + DeepSeek 语义重判",
    "dims": {
     "domain": [
@@ -3997,7 +3997,7 @@
      140
     ],
     "english": [
-     29,
+     30,
      30
     ],
     "translation": [
@@ -4005,11 +4005,11 @@
      30
     ],
     "agent": [
-     95,
+     107,
      125
     ],
     "knowledge": [
-     74,
+     78,
      87
     ],
     "reasoning": [
@@ -4017,33 +4017,33 @@
      47
     ],
     "safety": [
-     39,
+     42,
      49
     ],
     "halluc": [
-     11,
+     13,
      14
     ],
     "eq": [
-     15,
+     18,
      18
     ],
     "creative": [
-     26,
+     29,
      30
     ],
     "code": [
-     23,
+     24,
      25
     ],
     "fmt": [
-     11,
+     12,
      15
     ]
    },
    "ours": false,
    "api": true,
-   "judge_note": "moeapi 接入：空答重跑后规则 458 → 语义 537（剩 10 题空答）"
+   "judge_note": "moeapi 接入：语义重判 541；其中 26 题被 Gemini 内置过滤器直接拒绝（按安全拒答计分 → 567）"
   }
  ]
 }
