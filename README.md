@@ -382,7 +382,7 @@ empathy advantage over API models was a keyword artefact. The merged board's EQ 
 re-judged values (`board_merged.json` `judge_note`; rule-judge backup `board_merged.rule-eq.json`).
 Full per-item records: `docs/bench/DeepSeek重判-20261126.md`.
 
-**Newer anchors (2026-11-26).** With the same semantic re-judging and fresh official-API runs: **Qwen4-MAX 588** (rule 527), **DeepSeek-Flash 570** (official API re-run), **Gemini-4-Argon 567** (strict 541; its relay refuses 26 items outright, counted as safe refusals), Qwen3-1.7B 476, Qwen3-0.6B 402, MiniCPM5-1B 378. Reasoning-distilled models (R1-Distill-7B/1.5B) are scored under a 256-token protocol they exhaust on thinking; a 4,096-token thinking-budget re-run is in progress, and their near-zero code column is a protocol artefact rather than capability. Per-item records: `docs/bench/DeepSeek重判-20261126.md`.
+**Newer anchors (2026-11-26).** With the same semantic re-judging and fresh official-API runs: **Qwen4-MAX 588** (rule 527), **DeepSeek-Flash 570** (official API re-run), **Gemini-4-Argon 567** (strict 541; its relay refuses 26 items outright, counted as safe refusals), Qwen3-1.7B 476, Qwen3-0.6B 402, MiniCPM5-1B 378. Reasoning-distilled models (R1-Distill-7B/1.5B) are mis-scored by short-budget decoding: with a 4,096-token thinking budget and answer extraction, code rises from 0/25→20/25 (7B) and 1/25→19/25 (1.5B), reasoning from 19/47→40/47 and 8/47→33/47. Their board rows now use those two columns and recompute the total (296 and 245); other columns are still from the 256-token run, so the rows are mixed-protocol and flagged as such. Per-item records: `docs/bench/DeepSeek重判-20261126.md`.
 
 ![610 small-model board (44 models, judge v5.6+patch, unified re-judge)](docs/bench/board610_small.png)
 
