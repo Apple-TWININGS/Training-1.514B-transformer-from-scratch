@@ -966,7 +966,7 @@
    "note": "答案键修订版重判",
    "api": false,
    "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +24"
+   "judge_note": "旧协议 256 token 被思考链吃光；4096 思考预算重测：代码 0/25→20/25、推理 19/47→40/47（语义）"
   },
   {
    "model": "Hunyuan-0.5B",
@@ -1850,7 +1850,7 @@
    "note": "答案键修订版重判",
    "api": false,
    "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +25"
+   "judge_note": "旧协议 256 token 被思考链吃光；4096 思考预算重测：代码 1/25→19/25、推理 8/47→33/47（语义）"
   },
   {
    "model": "v4plus",

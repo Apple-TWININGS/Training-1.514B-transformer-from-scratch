@@ -1,0 +1,154 @@
+% !TEX program = pdflatex
+% Workshop draft (2026-11-26). Compile: pdflatex paper_workshop && pdflatex paper_workshop
+% Style: plain article + 2.2cm margins for now; swap in the official ICLR workshop class
+% (iclr20XX_conference.sty) once the target workshop template is known.
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=2pt}
+\setlength{\emergencystretch}{2em}
+
+\title{\bfseries What Actually Moves the Needle?\\
+Five Lessons from Training a 1.5B Language Model from Scratch on Two GPUs}
+\author{Anonymous authors\\ Paper under review}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We train a \textbf{1.51B}-parameter Transformer end to end --- tokenizer, corpus, decoder,
+schedule, post-training and evaluation ruler --- on \textbf{two A800 GPUs} for
+\textbf{36B tokens} (21.4k tokens/s, 21.9 days). The contribution is not a new method but a
+measured account of what changed the numbers. Five findings, each backed by an ablation:
+(i) corpus hygiene is the largest data lever (39.9\% of candidates removed; whole-corpus 8-gram
+repetition 21.5\%$\rightarrow$9.2\%), while swapping legacy for modern architecture moves validation
+loss by the same magnitude as single-seed noise; (ii) post-training is a \emph{mixture} problem ---
+three SFT sizes move our 610-item ruler from 211 to 235 to 277 points, and chat empathy collapses
+from 100\% to 40\% once technical rows dominate; (iii) format failures masquerade as capability
+failures (letter writing fails on slots, not on structure); (iv) the ruler itself must be audited ---
+keyword judging under-scores strong models by 46--73 points and manufactures an apparent empathy
+advantage for our own arms; (v) long-tail buckets are fixed by data engineering (splitting, filtering,
+EOS boundaries), not by nudging their sampling weight. We also list what did \emph{not} work and the
+threats to validity, and release the ruler, per-row sheets and corpus statistics.
+\end{abstract}
+
+\section{Setting: a from-scratch 1.5B run on two GPUs}
+\label{sec:setting}
+
+\textbf{Model.} 1,513{,}627{,}776 parameters: $d{=}2304$, 28 layers, 16 heads, 4 KV heads, SwiGLU
+5120, RoPE, QK-norm, tied embeddings, vocabulary 65{,}536, context 4096. \textbf{Data.} a Chinese-
+and English-heavy corpus (web, books, code, math, dialogue) curated in 19 buckets after removing
+39.9\% of candidates. \textbf{Compute.} two A800-80GB without NVLink; 23.8 tokens/parameter;
+21.4k tokens/s at 31\% 6ND MFU with \texttt{no\_sync} and deep gradient accumulation; 21.9 days
+including restarts. \textbf{Post-training.} a data mixture rebuilt three times on a 93\% checkpoint,
+scored by a 610-item ruler (285 knowledge/reasoning, 125 tool-use, 200 knowledge/English/translation).
+Every claim below is reproducible from released per-row records.
+
+\section{Five lessons}
+
+\paragraph{L1. Corpus hygiene is the lever; architecture is not.}
+Removing 39.9\% of candidate documents (deduplication, boilerplate, quality gates) took whole-corpus
+8-gram repetition from 21.5\% to 9.2\% (non-code 5.3\%) and changed generated text more than any
+architectural change we tried. A modern-vs-legacy swap (QK-norm, RoPE, tied embeddings) moves
+validation loss by 0.246/0.193/0.204 nat at 0.5/1.0/1.5B-token checkpoints of a \emph{single} seed,
+i.e.\ the same order as the $\pm0.2$ single-seed noise floor. \emph{Takeaway:} report corpus statistics
+with a stated unit, and treat architecture ablations below the noise floor as inconclusive rather than
+positive.
+
+\paragraph{L2. Post-training is a mixture problem, and dilution is the default.}
+Three SFT arms on the same 93\% checkpoint with 39{,}259 / 64{,}017 / 86{,}817 rows reach
+\textbf{211 / 235 / 246} points on the strict ruler (277 for the largest arm after semantic
+re-judging). The gains are uneven: code 15$\rightarrow$19, translation 4$\rightarrow$11, tool use
+15$\rightarrow$26, while knowledge stays flat. Empathy is the failure mode: 100\% on the two smaller
+arms, \textbf{40\%} once technical rows dominate the mixture --- a dilution effect, not a capacity
+limit. \emph{Takeaway:} keep a weighted-mixture arm and a plain-mixture control in every comparison;
+otherwise size and composition are confounded.
+
+\paragraph{L3. Format failures masquerade as capability failures.}
+The letter-writing suite fails on \emph{slots}, not on format: salutation and signature appear in
+60--77\% of answers, but the required facts appear in only 7--17\%, because the model learned to fill
+a template instead of copying the prompt. Rebuilding prompts with an explicit required-slot list and
+keeping only samples whose slots appear verbatim raises the keep rate to 1{,}139 of 3{,}118 candidates.
+\emph{Takeaway:} diagnose the distribution of failures before adding data; a format bug can absorb a
+large data budget.
+
+\paragraph{L4. Audit the ruler before trusting any ranking.}
+Test--retest agreement of our judge is $\kappa{=}0.990$ ($\pm2$ items) and item sampling gives a
+$\pm19.5$-item 95\% interval, yet \emph{judge versions are not interchangeable}: adjacent board versions
+move six of eight anchor models by more than 10 points, and a keyword-only judge under-scores API
+anchors by \textbf{46--73} points (Kimi 523$\rightarrow$585, GPT-6 512$\rightarrow$580) and our own arms
+by 12--31. The emotional-response column is the clearest artefact: after semantic re-judging, API
+anchors sit at 17--18/18 and our arms at 18/18, so the apparent empathy advantage over API models was a
+keyword artefact. \emph{Takeaway:} freeze the rubric, publish per-row verdicts, and never compare rows
+produced by different judge builds.
+
+\paragraph{L5. Long-tail buckets need data engineering, not weight nudging.}
+Two buckets dominated the residual training loss. Books had \textbf{23M} tokens but a 4$\times$
+sampling weight; extending to 250M tokens by filtering Chinese books from the wider pool and removing
+technical-English fragments cut the bucket loss. A 1.05B-token web bucket had \textbf{no} document
+separators and was under-weighted at 0.3; filtering to 300M tokens and inserting EOS boundaries between
+windows made it trainable. \emph{Takeaway:} before tuning sampling weights, check whether a bucket is
+too small, too noisy, or missing boundaries.
+
+\section{What did not work}
+
+\begin{table}[h]
+\centering\small
+\caption{Negative results, each measured on the same ruler.}
+\label{tab:negative}
+\begin{tabular}{p{0.34\linewidth}p{0.40\linewidth}p{0.20\linewidth}}
+\toprule
+Attempt & Observed & Lesson \\
+\midrule
+Same data for 3--5 epochs & Empathy 18$\rightarrow$10/18 at 5 epochs; a 3-epoch arm did not beat
+          the 2-epoch arm & epochs $\ne$ quality \\
+One epoch on 200k rows & Knowledge 31/87 (underfit) & $2$ epochs is the minimum \\
+Tokenizer choice (8 tokenizers) & No pair separable at $t\ge3$ at our power & null result; choose on
+          downstream behaviour \\
+Second GPU without NVLink & Allreduce costs $\approx$ the compute it adds; throughput recovered only
+          with \texttt{no\_sync} + deeper accumulation & scaling is not free \\
+Narrow-refusal safety data & Safety 5/49 with EQ-boost data & teach reasoning-based refusal \\
+Chat-log noise (LCCC patch) & Format and English both dropped & keep instruction data clean \\
+256-token protocol for reasoning models & Code 1/25$\rightarrow$\textbf{19/25} (1.5B) and
+          0/25$\rightarrow$\textbf{20/25} (7B); reasoning 8/47$\rightarrow$33/47 and 19/47$\rightarrow$40/47
+          with a 4{,}096-token budget + answer extraction & protocol is part of the measurement \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Threats to validity and artefacts}
+
+\textbf{Threats.} (i) \emph{Single seed} for architecture comparisons; reported deltas are of the same
+order as the noise floor, so we claim no architectural effect. (ii) \emph{Judge dependence}: absolute
+levels are not comparable across judge builds; we quote the build on every row. (iii) \emph{Provider
+filtering}: relay-served API models lose 13\% of items to content filters in one case; we count those
+refusals as safe behaviour and report the strict score alongside. (iv) \emph{Reasoning-model protocols}:
+models that spend tokens on thinking are mis-scored by short-budget greedy decoding; we report the
+re-run with a 4{,}096-token budget separately. (v) \emph{Scale}: one 1.5B model, one corpus family; the
+five lessons are offered as operational evidence, not as scaling laws.
+
+\textbf{Artefacts.} Tokenizer, corpus statistics with the unit stated, 610-item ruler with per-row
+answer sheets and judge version, the three post-training arms, and the two cleaned long-tail buckets.
+The public board marks every row with its judge build, and rule-judge backups are kept next to the
+semantic re-judge so that the correction can be audited.
+
+\begin{thebibliography}{9}
+\bibitem{qwen25} Qwen Team. Qwen2.5 technical report. 2024.
+\bibitem{llama3} Meta AI. The Llama 3 herd of models. 2024.
+\bibitem{r1} DeepSeek-AI. DeepSeek-R1: incentivizing reasoning capability in LLMs via reinforcement learning. 2025.
+\bibitem{minicpm4} MiniCPM Team. MiniCPM4: ultra-efficient LLMs on end devices. 2025.
+\bibitem{dedup} L. Lee et al. Deduplicating training data makes language models better. ACL 2022.
+\end{thebibliography}
+
+\end{document}
