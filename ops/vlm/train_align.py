@@ -120,6 +120,8 @@ def main():
                            hidden=4096, out_dim=arch["d"], depth=2).to(dev).to(dtype)
     if a.init_proj:
         sd = torch.load(a.init_proj, map_location=dev, weights_only=False)
+        if isinstance(sd, dict) and "projector" in sd:
+            sd = sd["projector"]
         proj.load_state_dict(sd)
         print(f'投影层从 {a.init_proj} 继续', flush=True)
     opt = torch.optim.AdamW(proj.parameters(), lr=a.lr, betas=(0.9, 0.95))

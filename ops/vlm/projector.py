@@ -73,7 +73,7 @@ class LoRALinear(nn.Module):
         if x.dtype != self.A.dtype:
             x = x.to(self.A.dtype)
         delta = (x @ self.A.to(x.dtype).T) @ self.B.to(x.dtype).T
-        return out + self.scale * delta
+        return out + self.scale * delta.to(out.dtype)
 
 
 def inject_lora(model: nn.Module, r: int = 8, alpha: float = 16.0,
