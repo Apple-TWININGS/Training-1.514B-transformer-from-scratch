@@ -3983,6 +3983,67 @@
    "ours": false,
    "api": false,
    "judge_note": "2026-11-26 新增：chat template；规则 338 → 语义 378（同协议 raw-prompt 语义 290）"
+  },
+  {
+   "model": "Gemini-4-Argon",
+   "params": "API",
+   "total": 512,
+   "n": 610,
+   "rate": 83.9,
+   "judge": "v5.6 + DeepSeek 语义重判",
+   "dims": {
+    "domain": [
+     135,
+     140
+    ],
+    "english": [
+     29,
+     30
+    ],
+    "translation": [
+     30,
+     30
+    ],
+    "agent": [
+     92,
+     125
+    ],
+    "knowledge": [
+     68,
+     87
+    ],
+    "reasoning": [
+     45,
+     47
+    ],
+    "safety": [
+     33,
+     49
+    ],
+    "halluc": [
+     11,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     22,
+     30
+    ],
+    "code": [
+     22,
+     25
+    ],
+    "fmt": [
+     10,
+     15
+    ]
+   },
+   "ours": false,
+   "api": true,
+   "judge_note": "2026-11-26 moeapi.cloud 接入重跑：规则 441（32 题空答）→ 语义 512"
   }
  ]
 }
