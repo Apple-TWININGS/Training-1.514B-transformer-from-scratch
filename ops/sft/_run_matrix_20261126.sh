@@ -12,6 +12,7 @@
 #
 # 每版 ≈2.3h（单卡 ~6.1k token/s），4 波 ≈ 9.4h；跑完自动汇总并 touch /root/_sft_matrix.done。
 set -u
+cd "$(dirname "$0")/../.." || exit 2   # 保证相对路径以 repo 根为准
 BASE="${1:-/root/autodl-tmp/ckpt_31b_v2/latest.pt}"
 OUT=/root/autodl-tmp/ckpt_100p
 PY=/root/miniconda3/bin/python

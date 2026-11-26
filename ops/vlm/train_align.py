@@ -98,6 +98,7 @@ def main():
     ap.add_argument("--prompt", default="读取图中文字：")
     ap.add_argument("--siglip", default="google/siglip-so400m-patch14-384")
     ap.add_argument("--out", default="/root/autodl-tmp/vlm_data/projector_smoke.pt")
+    ap.add_argument("--init-proj", default="", help="从已有 projector 权重继续（100%% 主干续训用）")
     a = ap.parse_args()
 
     from tokenizers import Tokenizer
@@ -117,6 +118,10 @@ def main():
     proc = AutoImageProcessor.from_pretrained(a.siglip)
     proj = VisionProjector(in_dim=enc.config.vision_config.hidden_size,
                            hidden=4096, out_dim=arch["d"], depth=2).to(dev).to(dtype)
+    if a.init_proj:
+        sd = torch.load(a.init_proj, map_location=dev, weights_only=False)
+        proj.load_state_dict(sd)
+        print(f'投影层从 {a.init_proj} 继续', flush=True)
     opt = torch.optim.AdamW(proj.parameters(), lr=a.lr, betas=(0.9, 0.95))
 
     t0 = time.time()
