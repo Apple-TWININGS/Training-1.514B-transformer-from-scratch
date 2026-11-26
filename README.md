@@ -17,7 +17,7 @@
 | **Serving** | CPU container + k8s manifests in `ops/deploy/`, verified on a local **kind** cluster (Deployment/Service/ConfigMap/CronJob/Job, zero-downtime rollout) — `docs/deploy/k8s.md` |
 | **Multimodal** | **v2.1-VL** adapter (frozen SigLIP + projector + LoRA) — specified, ~¥61 to train |
 | **Behavioural eval** | **Chat 37 (empathy / off-topic / robotic phrasing / orality) + Letters 30 (structural)** for behaviour; **610** (frozen rubric v5.6+patch) for knowledge/tool-calling — boards in `docs/bench/`, protocol in `docs/bench/610-leaderboard-v5.md` |
-| **Current progress** | pre-training **93.4%** (step 170,940 / 33.6B tokens, 2026-11-25 09:15, annealing; lr 1.12e-4) · **100% finishes 11-26 ~16:30** (tomorrow, not today) · 93% snapshot at step 170,000 is on disk (`resume93/`) · last CPU val **3.2161** (step 167k) |
+| **Current progress** | pre-training **99.2%** (step 181,860 / 35.7B tokens, 2026-11-26 13:00, annealing; lr 1.4e-5) · **100% finishes 2026-11-26 ~16:10** · 93% snapshot at step 170,000 is on disk (`resume93/`) · last CPU val **3.2161** (step 167k) |
 
 
 ---
@@ -27,7 +27,7 @@
 
 | ![](training_curve.png) |
 |---|
-| **Fig 1 — pretraining loss.** 400-step binned median with ±1σ band, plus per-language buckets (zh / en / code / math). The dashed line is the 93% annealing point (step 170,288). |
+| **Fig 1 — pretraining loss.** 20k-step binned median with ±1σ band, plus per-bucket curves (zh / en / code / math, 6k-step bins) up to step 181,860. Dashed line: 93% annealing point (170,288); dotted line: 100% (183,105). |
 
 | ![](training_throughput.png) |
 |---|
