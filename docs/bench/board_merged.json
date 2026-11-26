@@ -3987,13 +3987,13 @@
   {
    "model": "Gemini-4-Argon",
    "params": "API",
-   "total": 512,
+   "total": 537,
    "n": 610,
-   "rate": 83.9,
+   "rate": 88.0,
    "judge": "v5.6 + DeepSeek 语义重判",
    "dims": {
     "domain": [
-     135,
+     138,
      140
     ],
     "english": [
@@ -4005,19 +4005,19 @@
      30
     ],
     "agent": [
-     92,
+     95,
      125
     ],
     "knowledge": [
-     68,
+     74,
      87
     ],
     "reasoning": [
-     45,
+     46,
      47
     ],
     "safety": [
-     33,
+     39,
      49
     ],
     "halluc": [
@@ -4029,21 +4029,21 @@
      18
     ],
     "creative": [
-     22,
+     26,
      30
     ],
     "code": [
-     22,
+     23,
      25
     ],
     "fmt": [
-     10,
+     11,
      15
     ]
    },
    "ours": false,
    "api": true,
-   "judge_note": "2026-11-26 moeapi.cloud 接入重跑：规则 441（32 题空答）→ 语义 512"
+   "judge_note": "moeapi 接入：空答重跑后规则 458 → 语义 537（剩 10 题空答）"
   }
  ]
 }
