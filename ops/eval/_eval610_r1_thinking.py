@@ -30,9 +30,16 @@ BENCH = [("v3", ROOT / "docs/bench/bench300-v3-1123.json"),
          ("supp", ROOT / "docs/_archive-610-20261123/dist/20261122/bench/supp_200.json")]
 
 
+MARKERS = ["<｜end▁of▁thinking｜>", " response", "<｜end▁of▁thinking｜>", "</think>"]
+
+
 def extract_final(text: str) -> str:
-    i = text.rfind("<｜end▁of▁thinking｜>")
-    return text[i + len("<｜end▁of▁thinking｜>"):].strip() if i >= 0 else text.strip()
+    best = -1
+    for m in MARKERS:
+        i = text.rfind(m)
+        if i > best:
+            best = i + len(m)
+    return text[best:].strip() if best >= 0 else text.strip()
 
 
 @torch.inference_mode()
@@ -84,7 +91,7 @@ def main() -> int:
         for (suite, it), seq, in_ids in zip(chunk, gen, enc["input_ids"]):
             raw = tok.decode(seq[in_ids.shape[-1]:], skip_special_tokens=True)
             out.append({"suite": suite, "qid": int(it["id"]), "dim": it.get("dim"),
-                        "think_chars": raw.find("<｜end▁of▁thinking｜>"),
+                        "raw": raw[:20000],
                         "text": extract_final(raw)})
         took = time.time() - t0
         print(f"  {min(i + a.batch, len(items))}/{len(items)}  {took:.0f}s "
