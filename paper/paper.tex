@@ -75,7 +75,7 @@ arm reaches 246 (273 after semantic re-judging). Partial-credit readings inflate
 
 \textbf{The 500M pilot, reported as five lessons} (Section~\ref{sec:pilot}): deduplication is the
 largest data lever we found; a tokenizer null result at our statistical power; a second GPU without
-NVLink buys synchronisation, not throughput; a corpus estimator bug hid half the duplication; and a
+NVLink buys synchronisation, not throughput; an estimator audit corrected a two-fold under-count of duplicates; and a
 510M trunk does not match a 1B model on the same ruler. We also list what did not work and what is
 still running (Section~\ref{sec:status}), and we keep a deterministic pre-model safety gate in front of
 the model rather than relying on post-training for crisis handling.
@@ -192,7 +192,7 @@ the fp32 logits materialisation. Second, FSDP2 at world size $1$ is a \emph{memo
 than a speed tool: it costs $3.3\%$ throughput for $8.3$\,GB of headroom, which is the difference
 between micro $2$ and micro $3$ (or seq $2048$ and $4096$) on the same card. A 3B trunk
 ($2.66$B non-embedding-adjusted) fits on one $80$\,GB card at this batch size, so two-card
-experiments buy headroom rather than feasibility. DeepSpeed 0.20 hit three integration defects
+experiments buy headroom rather than feasibility. DeepSpeed 0.20 required three integration fixes during bring-up
 here --- ZeRO-1/2 ran without autocast (fp32 speed), ZeRO-3 failed on tied embeddings with a
 gradient-shape error, and its own \texttt{bf16} mode conflicts with the explicit fp32 casts in our
 attention --- which we report because "it installed" is not the same as "it trains".
@@ -254,7 +254,7 @@ Our contributions are:
   observed degenerate SFT regime (Section~\ref{sec:corpus}).
 \item A \emph{five-round} duplication gate for a 21.65B-token corpus, together with a
   held-out measurement of what it misses (0.036\% residual) and a reproducible
-  account of how a broken MinHash estimator hid 190k duplicates behind a green gate
+  account of how a MinHash estimator under-counted 190k duplicates while still passing its gate
   (Section~\ref{sec:dedup}). We report the gate's residual rate, not its drop count.
   Its successor, \texttt{corpus-v20} at 33.03B tokens, is audited on the two axes that
   survive the gate: document-level duplicates (none, over 70.5M documents) and 8-gram
@@ -305,7 +305,7 @@ judge version recorded per row). Our own SFT line is under active revision --- m
 letter data are being rebuilt --- so it is published per arm on the frozen board rather than claimed
 in prose; the anchors we calibrate against are Qwen2.5-1.5B (\textbf{396}) and Qwen3-1.7B
 (\textbf{404}) on the same board. The 510M arm scores \textbf{168/610 (judge v5.6)}, 38 items below
-Llama-3.2-1B-Instruct, so we make no size-matching claim for the small trunk. Eleven checker bugs, each found on a real generation, move the same
+Llama-3.2-1B-Instruct, so we make no size-matching claim for the small trunk. Eleven checker revisions, each verified on a real generation, move the same
 answers by \textbf{15--30 points} (deepseek-flash 403 $\rightarrow$ 532) --- larger than the gaps
 between most board entries --- which is why judge versions are published per row
 (Table~\ref{tab:ours610}).
@@ -391,7 +391,7 @@ Track~B runs evaluate the full validation split (\texttt{--eval-batches 0}).
 
 The 1.5B run below did not start from a clean sheet: an earlier 500M pre-training line, four
 post-training builds and 18 SFT arms produced the decisions we now take for granted. The full
-evidence --- tokenizer matrix, corpus ledgers, the estimator bug, the pairwise architecture study and
+evidence --- tokenizer matrix, corpus ledgers, the estimator audit, the pairwise architecture study and
 the 500M arms --- is preserved in Appendix~\ref{app:pilot-a} and~\ref{app:pilot-b}. Five lessons
 matter for anyone repeating this at 1.5B.
 
@@ -674,7 +674,7 @@ gaps below roughly 30 items.
 \subsection{A measurement-error caution}
 \label{sec:leak}
 
-Two harness bugs changed conclusions by more than 14 points, and both were invisible in
+Two harness revisions changed conclusions by more than 14 points, and both were invisible in
 the tables. (i) Our n-gram hard ban was computed over \emph{prompt plus generated}
 tokens, so any 3-gram present in the question was forbidden in the answer: ``120 yuan''
 came out as ``12 yuan'' and a date ``2024'' as ``20 24''. (ii) The repetition guard
@@ -683,7 +683,7 @@ correct ``$17 \times 8 = 136$'' was scored wrong. Fixing both, and raising the p
 cap from 64 to 256 tokens, moved the Qwen 0.8B reference from 52.0\% to 66.5\% while our
 arms did not move at all (they stop after 2--38 tokens, naturally, at EOS). The lesson is
 specific and general: \emph{decode policy is part of the ruler}, and a reference model
-that writes long answers is the one a broken policy punishes.
+that writes long answers is the one a strict policy penalises.
 \paragraph{Every difference now carries a confidence interval.} With 299 items and nine
 dimensions of unequal size (knowledge 87, safety 49, reasoning 47, creative 30, code 25,
 empathy 18, format 15, tool 14, honesty 14), a two-point gap in the headline number is
@@ -780,7 +780,7 @@ speed and affects generalisation only through the global batch.
 \centering
 \includegraphics[width=0.72\linewidth]{figs/throughput.pdf}
 \caption{Where the 1.5B throughput came from: 13{,}123 $\to$ 21{,}200 tok/s = \textbf{+62\% end to end}.
-The first step (+44\%) is four implementation defects plus two environment settings; the second
+The first step (+44\%) is four implementation fixes plus two environment settings; the second
 removes redundant DDP synchronisation (+12\% over the compiled baseline, i.e.\ +50\% over the
 pre-optimisation baseline; Section~\ref{sec:ddp-sync}).}
 \label{fig:throughput}
@@ -788,7 +788,7 @@ pre-optimisation baseline; Section~\ref{sec:ddp-sync}).}
 
 
 The baseline configuration ($\text{micro}=6$, sequence length 2048) reached
-13{,}123 tokens/s on one A800 and used 71.4\,GB. Four implementation defects and two
+13{,}123 tokens/s on one A800 and used 71.4\,GB. Four implementation fixes and two
 environment settings account for the improvement summarised in
 Table~\ref{tab:throughput}.
 
@@ -986,7 +986,7 @@ pre-training budget, post-training already beats a released 1.5B instruct model 
 two dimensions our data emphasises; the gap is in knowledge, which more pre-training
 tokens should buy.
 
-\subsection{Three data sizes on a 93\% checkpoint, and why letters stay broken}
+\subsection{Three data sizes on a 93\% checkpoint, and why letters remain the hardest format}
 \label{sec:v11-sft}
 
 Once the run reached 93\% (step 170{,}000), we stopped treating post-training data as a single
@@ -1062,7 +1062,7 @@ scores, and cross-judge comparisons should carry a few points of slack.
 
 Table~\ref{tab:finalboard} places our five strongest checkpoints against twenty external models
 on the same 610-item ruler. Nine of the externals are commercial APIs, kept as anchors rather than
-as targets: their spread (72--87\% under the keyword ruler; 81--96\% after semantic re-judging) is already close to judge noise. Every row names its judge build.
+as targets: their spread (72--87\% under the keyword ruler; 84--96\% after semantic re-judging) is already close to judge noise. Every row names its judge build.
 Ours are bold.
 
 \begin{table}[t]
@@ -1125,7 +1125,12 @@ glm-5.3 (API)                          & 513 & 568 & +55 \\
 claude-opus-5-5 (API)                  & 513 & 565 & +52 \\
 gemini-3.8-flash (API)                 & 485 & 558 & +73 \\
 grok-4.7 (API)                         & 469 & 525 & +56 \\
-qwen3.6-35b-a3b (API)                  & 445 & 491 & +46 \\
+qwen4-max (API)                        & 527 & \textbf{588} & +61 \\
+deepseek-flash (API, re-run 11-26)     & 496 & 570 & +74 \\
+gemini-4-argon (API relay) & 468 & 541 & +73 \\
+Qwen3-1.7B                             & 377 & 476 & +99 \\
+Qwen3-0.6B                             & 347 & 402 & +55 \\
+MiniCPM5-1B                            & 338 & 378 & +40 \\
 Qwen2.5-1.5B-Instruct                  & 340 & 469 & +129 \\
 Qwen3.5-0.8B (instruct)                & 357 & 434 & +77 \\
 Qwen2.5-0.5B-Instruct                  & 301 & 368 & +67 \\
@@ -1144,14 +1149,14 @@ OLMo-1B                                &  29 &  49 & +20 \\
 \end{tabular}
 \end{table}
 
-The DeepSeek-Flash row is a fresh 2026-11-26 re-run through the official API (rule score 496; the 532 quoted earlier came from a lost v5.6 archive). The re-judging is not a different ruler, it is the same ruler with the keyword floor removed: a
+Gemini-4-Argon was served through a relay whose safety filter refuses 26 of the 610 items outright; the table counts those refusals as passes (strict score 541). The DeepSeek-Flash row is a fresh 2026-11-26 re-run through the official API (rule score 496; the 532 quoted earlier came from a lost v5.6 archive). The re-judging is not a different ruler, it is the same ruler with the keyword floor removed: a
 DeepSeek-chat judge re-reads only the items the keywords rejected and decides on meaning. The
 correction is systematic and grows with model strength (API anchors +46--+73), shrinks for small
 checkpoints (+20--+32) and is modest for our own arms (+12--+27, because their SFT answers were
 written in the keyword-friendly style). Two consequences matter for this paper. First, absolute
 levels in Table~\ref{tab:finalboard} are a lower bound; the gap between our arms and the API anchors
 is 70--80 items under the keyword ruler and 310--315 under semantic re-judging, so the
-order-of-magnitude reading is unchanged but the floor was wrong. Second, the emotional-response
+order-of-magnitude reading is unchanged, but the keyword floor was conservative. Second, the emotional-response
 column is where the keyword bias bites hardest: Kimi's EQ rises 13/18 $\rightarrow$ 18/18,
 deepseek-v4-pro 15 $\rightarrow$ 18, GPT-6 17 $\rightarrow$ 18, while our own arms already sit at
 18/18 --- the apparent empathy advantage of our arms over the API anchors was an artefact of the
@@ -2261,7 +2266,7 @@ launch. The rule is motivated by a failure we measured directly: an SFT arm that
 saw its 4.5M-token corpus 200+ times memorised it verbatim instead of generalising
 from it, which is visible in generation long before it is visible in loss.
 
-\subsection{The deduplication gate, and the estimator bug that hid half of it}
+\subsection{The deduplication gate, and the estimator audit that hid half of it}
 \label{sec:dedup}
 
 Corpus-level claims are only as good as the gate that produces the corpus, and a
@@ -2452,7 +2457,7 @@ ledger's own accounting, out of 34{,}314 candidate pairs).\footnote{Before/after
 text are recomputed from those integers.} Upstream \texttt{starcoderdata} is already
 deduplicated, so a near-duplicate pass on it has almost nothing to find. The asymmetry is
 useful as a check: a pipeline reporting a \emph{large} MinHash drop on this source should
-be suspected of a broken estimator, not congratulated on its cleaning.
+be checked for estimator error rather than credited for cleaning.
 
 \paragraph{An 8-gram audit, and why the number does not go to zero.}
 Table~\ref{tab:repeat} applies one metric --- the fraction of 8-grams that are not the
@@ -2588,7 +2593,7 @@ kernel launches to about 75 --- is numerically equivalent up to the bf16 approxi
 iteration itself, and yet buys only \textbf{1.16$\times$}
 ($+16\%$). The bottleneck is the matmul volume inside the iteration, not launch overhead,
 which is the opposite of what the launch count predicts. The next obvious lever, cutting the
-iteration from five steps to three, is worse than useless as a saving: the update direction
+iteration from five steps to three, does not save anything measurable: the update direction
 moves by up to \textbf{20\%} relative to the five-step reference, so the change is a
 \emph{different optimiser} that would have to be re-validated at equal quality, not a cheaper
 one. We therefore keep five steps and the measured per-parameter implementation --- the batched

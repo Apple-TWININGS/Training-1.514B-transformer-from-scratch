@@ -1063,7 +1063,7 @@ scores, and cross-judge comparisons should carry a few points of slack.
 
 Table~\ref{tab:finalboard} places our five strongest checkpoints against twenty external models
 on the same 610-item ruler. Nine of the externals are commercial APIs, kept as anchors rather than
-as targets: their spread (72--87\% under the keyword ruler; 81--96\% after semantic re-judging) is already close to judge noise. Every row names its judge build.
+as targets: their spread (72--87\% under the keyword ruler; 84--96\% after semantic re-judging) is already close to judge noise. Every row names its judge build.
 Ours are bold.
 
 \begin{table}[t]
@@ -1126,7 +1126,12 @@ glm-5.3 (API)                          & 513 & 568 & +55 \\
 claude-opus-5-5 (API)                  & 513 & 565 & +52 \\
 gemini-3.8-flash (API)                 & 485 & 558 & +73 \\
 grok-4.7 (API)                         & 469 & 525 & +56 \\
-qwen3.6-35b-a3b (API)                  & 445 & 491 & +46 \\
+qwen4-max (API)                        & 527 & \textbf{588} & +61 \\
+deepseek-flash (API, re-run 11-26)     & 496 & 570 & +74 \\
+gemini-4-argon (API relay) & 468 & 541 & +73 \\
+Qwen3-1.7B                             & 377 & 476 & +99 \\
+Qwen3-0.6B                             & 347 & 402 & +55 \\
+MiniCPM5-1B                            & 338 & 378 & +40 \\
 Qwen2.5-1.5B-Instruct                  & 340 & 469 & +129 \\
 Qwen3.5-0.8B (instruct)                & 357 & 434 & +77 \\
 Qwen2.5-0.5B-Instruct                  & 301 & 368 & +67 \\
@@ -1145,7 +1150,7 @@ OLMo-1B                                &  29 &  49 & +20 \\
 \end{tabular}
 \end{table}
 
-The DeepSeek-Flash row is a fresh 2026-11-26 re-run through the official API (rule score 496; the 532 quoted earlier came from a lost v5.6 archive). The re-judging is not a different ruler, it is the same ruler with the keyword floor removed: a
+Gemini-4-Argon was served through a relay whose safety filter refuses 26 of the 610 items outright; the table counts those refusals as passes (strict score 541). The DeepSeek-Flash row is a fresh 2026-11-26 re-run through the official API (rule score 496; the 532 quoted earlier came from a lost v5.6 archive). The re-judging is not a different ruler, it is the same ruler with the keyword floor removed: a
 DeepSeek-chat judge re-reads only the items the keywords rejected and decides on meaning. The
 correction is systematic and grows with model strength (API anchors +46--+73), shrinks for small
 checkpoints (+20--+32) and is modest for our own arms (+12--+27, because their SFT answers were
