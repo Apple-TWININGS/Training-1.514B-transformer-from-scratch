@@ -52,8 +52,9 @@ def load_model(path: str, seq: int = 2048):
 
 
 def load_val(seq: int = 2048, n_windows: int = 16) -> torch.Tensor:
+    import glob as _glob
     for b in VAL_BINS:
-        ps = list(pathlib.Path(".").glob(b)) if "*" in b else ([pathlib.Path(b)] if pathlib.Path(b).exists() else [])
+        ps = [pathlib.Path(x) for x in _glob.glob(b)] if "*" in b else ([pathlib.Path(b)] if pathlib.Path(b).exists() else [])
         for p in ps:
             a = np.fromfile(str(p), dtype=np.uint16).astype(np.int64)
             need = seq * n_windows + 1

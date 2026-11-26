@@ -17,7 +17,7 @@
 | **Serving** | CPU container + k8s manifests in `ops/deploy/`, verified on a local **kind** cluster (Deployment/Service/ConfigMap/CronJob/Job, zero-downtime rollout) — `docs/deploy/k8s.md` |
 | **Multimodal** | **v2.1-VL** adapter (frozen SigLIP + projector + LoRA) — specified, ~¥61 to train |
 | **Behavioural eval** | **Chat 37 (empathy / off-topic / robotic phrasing / orality) + Letters 30 (structural)** for behaviour; **610** (frozen rubric v5.6+patch) for knowledge/tool-calling — boards in `docs/bench/`, protocol in `docs/bench/610-leaderboard-v5.md` |
-| **Current progress** | pre-training **99.2%** (step 181,860 / 35.7B tokens, 2026-11-26 13:00, annealing; lr 1.4e-5) · **100% finishes 2026-11-26 ~16:10** · 93% snapshot at step 170,000 is on disk (`resume93/`) · last CPU val **3.2161** (step 167k) |
+| **Current progress** | pre-training **100% DONE** (step 183,105 / **36.0B tokens**, finished 2026-11-26 16:07:55; final loss ~1.29, lr 8e-6) · base100p.pt = 18,163,940,515 bytes, md5 de10437e · 93% snapshot at step 170,000 is on disk (`resume93/`) · last CPU val **3.2161** (step 167k) |
 
 
 ---
