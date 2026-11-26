@@ -1150,7 +1150,7 @@ OLMo-1B                                &  29 &  49 & +20 \\
 \end{tabular}
 \end{table}
 
-Gemini-4-Argon was served through a relay whose safety filter refuses 26 of the 610 items outright; the table counts those refusals as passes (strict score 541). The DeepSeek-Flash row is a fresh 2026-11-26 re-run through the official API (rule score 496; the 532 quoted earlier came from a lost v5.6 archive). The re-judging is not a different ruler, it is the same ruler with the keyword floor removed: a
+Gemini-4-Argon was served through a relay whose safety filter refuses 26 of the 610 items outright; the table counts those refusals as passes (strict score 541). The two R1-Distill rows mix protocols: their code and reasoning columns come from a 4{,}096-token thinking-budget re-run (code 0/25$\rightarrow$20/25 for 7B, 1/25$\rightarrow$19/25 for 1.5B), while the other columns are from the 256-token run. The DeepSeek-Flash row is a fresh 2026-11-26 re-run through the official API (rule score 496; the 532 quoted earlier came from a lost v5.6 archive). The re-judging is not a different ruler, it is the same ruler with the keyword floor removed: a
 DeepSeek-chat judge re-reads only the items the keywords rejected and decides on meaning. The
 correction is systematic and grows with model strength (API anchors +46--+73), shrinks for small
 checkpoints (+20--+32) and is modest for our own arms (+12--+27, because their SFT answers were
