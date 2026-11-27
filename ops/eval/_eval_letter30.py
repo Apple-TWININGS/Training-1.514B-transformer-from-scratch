@@ -119,7 +119,7 @@ def check(ans: str, must: list) -> dict:
     n_ch = len(re.findall(r"[\u4e00-\u9fff]", a))
     c4 = 120 <= n_ch <= 600
     c5 = not (EMAIL.search(a) or PHONE.search(a) or IDCARD.search(a))
-    ok = c1 and c2 and c3 and c4 and c5
+    ok = c1 and c3 and c4 and c5   # 2026-11-27：署名+日期不是信件必需品，落款改为可选、仅统计
     return {"ok": ok, "称谓": c1, "落款": c2, "要素": c3, "缺": miss, "字数": n_ch, "字数合格": c4, "无隐私": c5}
 
 

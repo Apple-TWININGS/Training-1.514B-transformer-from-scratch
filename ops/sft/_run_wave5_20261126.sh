@@ -34,7 +34,7 @@ run_arm() {  # $1=name $2=gpu $3=data $4=epochs
 }
 
 echo "===================== 第五波（d6c + 长训） $(date '+%F %T') ====================="
-run_arm d9 0 /root/autodl-tmp/ladder_d6c.jsonl 3 &
+run_arm d5c_w_e3 0 /root/autodl-tmp/ladder_d6c.jsonl 3 &
 wait
 echo "===================== 第五波完成 $(date '+%F %T') ====================="
 touch /root/_sft_wave5.done

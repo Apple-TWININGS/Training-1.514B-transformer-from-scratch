@@ -87,6 +87,7 @@ def main() -> int:
     ap.add_argument("--landmark", default="/root/autodl-tmp/vlm_scene/landmark/landmark_pairs.jsonl")
     ap.add_argument("--ckpt", default="/root/autodl-tmp/ckpt_100p/base100p.pt")
     ap.add_argument("--init-proj", default="/root/autodl-tmp/vlm_data/projector_scene_1126.pt")
+    ap.add_argument("--init-lora", default="")
     ap.add_argument("--out-proj", default="/root/autodl-tmp/vlm_data/projector_vsft_1126.pt")
     ap.add_argument("--out-lora", default="/root/autodl-tmp/vlm_data/lora_vsft_1126.pt")
     ap.add_argument("--siglip", default="google/siglip-so400m-patch14-384")
@@ -118,6 +119,11 @@ def main() -> int:
     proj.load_state_dict(sd)
     n_lora = inject_lora_attn_mlp(model, r=8, alpha=16.0)
     model = model.to(device=dev)          # 注入的 LoRA 参数默认在 CPU，必须搬回 GPU
+    if a.init_lora and pathlib.Path(a.init_lora).exists():
+        _lk = torch.load(a.init_lora, map_location=dev, weights_only=False)
+        _st = _lk["lora"] if isinstance(_lk, dict) and "lora" in _lk else _lk
+        _missing, _unexpected = model.load_state_dict(_st, strict=False)
+        print(f"LoRA 初始化：{a.init_lora} · missing={len(_missing)} unexpected={len(_unexpected)}", flush=True)
     for name, p in model.named_parameters():
         if "A" in name.split(".")[-1] or "B" in name.split(".")[-1]:
             pass

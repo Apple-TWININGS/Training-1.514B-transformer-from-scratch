@@ -1034,6 +1034,30 @@ assistant, draft on the user's behalf'') and a sample is kept only if every digi
 from the prompt appears verbatim in the answer (3{,}118 candidates, \textbf{1{,}139 kept}, 1{,}979
 rejected). The 100\%-base delivery arm trains on the resulting 98{,}696-row mixture.
 
+\subsection{A stronger base does not rescue a diluted SFT recipe}
+\label{sec:base-vs-recipe}
+
+The 100\% checkpoint (step 183{,}105) comes with an obvious offer: rerun the same recipe on a stronger base and collect the gain. We tested that offer as a two-arm pair, re-scoring both answer sheets with one unified rubric (rule-based judge plus DeepSeek semantic re-judging of the items the rule judge fails). \textbf{V11-v2} keeps its 93\% base, 86{,}817 rows and two epochs, and scores 246/610 under the rule judge. The delivery arm, \textbf{V11-v2$+$weak}, keeps V11-v2's 88{,}557 rows, adds 16{,}717 benchmark-shaped ``weak-spot'' rows (5{,}000 format, 6{,}000 hallucination-resistance, 1{,}780 tool, 3{,}000 chain-of-thought, 939 letters), trains for the same two epochs at the same learning rate on the 100\% base, and scores 239. Under the unified ruler the pair reads \textbf{278} vs \textbf{265}: upgrading the base and adding the augmentation moved the score \emph{down} by 13 points.
+
+\begin{table}[t]
+\centering
+\caption{A stronger base does not rescue a diluted recipe. V11-v2 and its 100\%-base delivery arm share the recipe (two epochs, learning rate $2.5\times10^{-6}$); the delivery arm adds 16{,}717 weak-spot rows. Under one unified ruler (rule judge plus DeepSeek semantic re-judge) the pair reads 278 vs 265.}
+\label{tab:base-vs-recipe}
+\begin{tabular}{lrrrr}
+\toprule
+arm & base & rows & 610 (rule) & 610 (unified) \\
+\midrule
+V11-v2        & 93\%  & 86{,}817  & 246 & \textbf{278} \\
+V11-v2$+$weak & 100\% & 105{,}274 & 239 & 265 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The per-dimension deltas locate the loss: creative 15$\rightarrow$12, english 20$\rightarrow$16, domain 42$\rightarrow$37 and agent 34$\rightarrow$30, against small gains in reasoning (15$\rightarrow$17), translation (13$\rightarrow$15), safety (17$\rightarrow$18) and format (4$\rightarrow$5). The augmented rows are exactly what a benchmark-shaped audit asks for, and they crowd out the style and coverage rows that gave V11-v2 its profile. The negative result is not an argument against the 100\% base: with a different recipe (clean ladder data, weighted sampler, no weak-spot block) the same base reaches \textbf{293} on the unified ruler, our best post-training arm. A base upgrade is not a free lever; the recipe has to preserve the strength blocks that made the previous arm good. A base upgrade is not a free lever; the recipe has to preserve the strength blocks that made the previous arm good. This pattern is consistent with three lines of evidence: instruction tuning mainly shifts surface form while knowledge stays with the base (pseudo-forgetting \cite{zhang2024pattern}; LIMA's superficial-alignment hypothesis \cite{zhou2023lima}), the optimal data mixture changes with model scale \cite{gu2025phase}, and SFT scores are unreliable indicators of downstream capability \cite{kang2025quagmire}.
+
+Two caveats. First, the pair changes the base and the data together, so it identifies the joint intervention rather than the base alone; a base-only upgrade in an earlier generation of our own line also pushed empathy down (15 to 10) without touching data, which is consistent with a stronger assistant prior overwriting SFT-taught behaviour. Second, the numbers are single-run strict 0/1 scores on the 610-item ruler; semantic re-judging moves totals by a few points (Section~\ref{sec:judge-reliability}), so the comparison should be read as a 13-point shift, not as a precise effect size.
+
+
 \subsection{Reasoning judges must be adversarial, too}
 \label{sec:judge-hardening}
 
@@ -1734,6 +1758,9 @@ it was visible from a genre audit before any training run. We also report a dedu
 estimator bug that inflated the false-deduplication rate to 29.67\% --- a reminder that curation
 tooling needs its own verification.
 
+\paragraph{Mixture scaling and instruction-tuning forgetting.} Two recent results sharpen the mixture view. Knowledge acquisition in a mixture can undergo a phase transition in the mixing ratio, with a critical ratio that follows a power law in model size, so a mixture tuned at one scale need not be optimal at another \cite{gu2025phase}. Instruction fine-tuning itself appears to shift surface form more than knowledge --- the ``pseudo-forgetting'' stage, in which knowledge is preserved while the response pattern moves away from the pre-training distribution \cite{zhang2024pattern} --- consistent with LIMA's superficial-alignment hypothesis that pre-training supplies the knowledge and SFT mainly supplies response format \cite{zhou2023lima}. SFT scores also poorly predict later capability: high SFT scores can reflect easier or more homogeneous data and can reverse after subsequent training \cite{kang2025quagmire}. Our two-arm comparison in Section~\ref{sec:base-vs-recipe} is a small instance of both effects on one from-scratch base.
+
+
 \paragraph{Small-model capability suites.} Public small-model leaderboards mix
 constraint-following and capability items and rarely report leak status. Our 610-item suite
 separates capability (knowledge, reasoning, code) from constraint (length, format, JSON) and
@@ -1986,6 +2013,10 @@ Dataset (LCCC). \emph{ACL}, 2020.
 
 \bibitem{xie2023} S.~Xie et al. DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pre-Training. \emph{NeurIPS}, 2023.
 \bibitem{ye2024} J.~Ye et al. Data Mixing Laws: Optimizing Data Mixtures by Predicting Language Modeling Performance. 2024.
+\bibitem{gu2025phase} X.~Gu et al. Data Mixing Can Induce Phase Transitions in Knowledge Acquisition. NeurIPS 2025 (Spotlight). arXiv:2505.18091.
+\bibitem{zhang2024pattern} C.~Zhang et al. Pattern Shifting or Knowledge Losing? A Forgetting Perspective for Understanding the Effect of Instruction Fine-Tuning. CCL 2024.
+\bibitem{zhou2023lima} C.~Zhou et al. LIMA: Less Is More for Alignment. NeurIPS 2023. arXiv:2305.11206.
+\bibitem{kang2025quagmire} F.~Kang et al. Quagmires in SFT-RL Post-Training: When High SFT Scores Mislead and What to Use Instead. arXiv:2510.01624, 2025.
 \bibitem{penedo2024} G.~Penedo et al. The FineWeb Datasets. 2024.
 
 \end{thebibliography}

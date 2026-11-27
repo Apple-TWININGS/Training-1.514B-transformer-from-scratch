@@ -15,8 +15,8 @@
 | **Hardware** | 2× A800-80GB · **68 GB/card** for most of the run, **74 GB/card** since the 11-23 restart (same config; cause not pinned) · GQA + SwiGLU + RMSNorm + RoPE |
 | **Framework** | self-built (`ops/`): sampler, gate, archiver, monitor, eval |
 | **Serving** | CPU container + k8s manifests in `ops/deploy/`, verified on a local **kind** cluster (Deployment/Service/ConfigMap/CronJob/Job, zero-downtime rollout) — `docs/deploy/k8s.md` |
-| **Multimodal** | **v2.1-VL** adapter (frozen SigLIP + projector + LoRA) — specified, ~¥61 to train |
-| **Behavioural eval** | **Chat 37 (empathy / off-topic / robotic phrasing / orality) + Letters 30 (structural)** for behaviour; **610** (frozen rubric v5.6+patch) for knowledge/tool-calling — boards in `docs/bench/`, protocol in `docs/bench/610-leaderboard-v5.md` |
+| **Multimodal** | **v2.1-VL** adapter trained (frozen SigLIP-so400m + 2-layer projector + LoRA, 8.34M trainable): text gate **PASS** (CE +1.7%), landmark blindbox 36/36; vision-v3 inference fix killed the repetition loops but the landmark prior still leaks (cars→Great Wall, castle→Leshan); one tuning pass (landmark weight 0.2, LoRA re-init from vsft) is queued |
+| **Behavioural eval** | **Chat 37 (empathy / off-topic / robotic phrasing / orality) + Letters 30 (structural)** for behaviour; **610** (frozen rubric v5.7+patch) for knowledge/tool-calling — boards in `docs/bench/`, protocol in `docs/bench/610-leaderboard-v5.md` |
 | **Current progress** | pre-training **100% DONE** (step 183,105 / **36.0B tokens**, finished 2026-11-26 16:07:55; final loss ~1.29, lr 8e-6) · base100p.pt = 18,163,940,515 bytes, md5 de10437e · 93% snapshot at step 170,000 is on disk (`resume93/`) · last CPU val **3.2161** (step 167k) |
 
 
@@ -29,39 +29,62 @@
 |---|
 | **Fig 1 — pretraining loss.** 20k-step binned median with ±1σ band, plus per-bucket curves (zh / en / code / math, 6k-step bins) up to step 181,860. Dashed line: 93% annealing point (170,288); dotted line: 100% (183,105). |
 
-| ![](training_throughput.png) |
-|---|
-| **Fig 2 — throughput.** Flat around 20k tok/s on 2×A800; the step near 148k is a restart. (The former Fig 3, an SFT ladder built on 610 scores, moved to `docs/_archive-610-20261123/`.) |
 
 Regenerate: `python ops/bench/_plot_training_curves.py`.
 
-## Status — 2026-11-24 12:00 (**the single current snapshot**)
+## Status — 2026-11-28 04:30 (**the single current snapshot**)
 
 Every number in this section is one moment. Elsewhere the README only repeats this snapshot or
-carries a date of its own (e.g. §6.5).
+carries a date of its own (e.g. §6.5, §6.7).
 
-**Pretraining (box 002):** step **164,000 / 183,105 = 89.6%**, **32.24B tokens**, **21.3k tok/s**,
-loss 2.75 (en_edu bucket), zero alerts, **85GB** disk free. The 93% annealing point is step
-**170,288** — 6,288 steps, ~16 h (≈ 11-25 04:07). Cleaning between 11-23 and 11-24 removed the
-`cfe` web shards (2.2B tokens of 农技/养生 pages), filtered `mnbvc_clean` for forum boilerplate and
-PII, and added books (OCR textbooks, +0.44B) and wiki (+1.8B) — see §5.1.
+**Pretraining (box 002): 100% DONE** — step **183,105 / 183,105 = 36.0B tokens**, finished
+**2026-11-26 16:07:55**, final loss ~1.29 (lr 8e-6), **`base100p.pt` = 18,163,940,515 bytes**
+(md5 `de10437e08bb7da4fb772baadd3e5f6d`). The 93% snapshot (step 170,288) is kept on disk
+(`resume93/`) for comparison arms.
 
-**SFT (box 021):** **V10 finished 2026-11-24 01:19** (29,893 steps ≈ 3 passes, 6 h 11 min) on
-the 86% snapshot, v8_15 recipe + 2,180 remediation rows (letters 300, creative 480,
-anti-hallucination 600, format 300, safety 200, empathy 300) + english ×2 + tool 5k:
-610 **210/610 = 34.4%** on the script checker (v8.15 233), letters **2/30** (V9 1/30),
-chat-37 empathy **3/5** (V9 4/5). **V10 does not beat V9.**
+**SFT on the 100% base (the current line).** The repair chain now reads **295 → 302–304 → 304 → 305**:
+- `chatfix-mix-b100-lr2.5e-6` = **295** (rule 273): identity / spoken-style / EQ repair plus the v4
+  strong blocks; chat quality is still not "normal talk" (see §6.8).
+- Weight soup (0.65–0.75 × chatfix + clean-safe) = **302–304** plateau; 0.5/0.5 collapses to 267 —
+  merging absolute weights works only inside a narrow basin.
+- `legal-boost-b100-lr1e-6` = **304** (rule 284): 1,191-step lr-1e-6 continuation on 32k
+  legal/contract/compliance rows from the v3–v5 SFT pools plus 6k replay.
+- `safety-boost-b100-lr1e-6` = **305** (rule 282): 187 steps on 5,966 safety rows
+  (v5 safety / refusal / crisis + replay). Safety 31→36 and empathy 16→18, at the cost of
+  knowledge 53→50 and tool 35→32.
+- Two controlled arms settle the base/lr question: same data and lr, the 93% base scores **272** vs
+  **293** at 100%; lr 5e-6 on the 100% base scores **278** vs **293** at 2.5e-6.
 
-**Two small behavioural rulers (not benchmark scores).** See the next section — they are the ones
-that actually track "does it talk like a person".
+Earlier recipes re-scored on the same ruler: **V11-v2** (93% base) **278**, `Stronger` 265,
+`v815plus-b100` 263, `v816v10plus-b100` 255. A new negative result (11-27): upgrading the 93% base
+to 100% *and* adding 16.7k benchmark-shaped weak-spot rows moved the score **278 → 265** — the base
+upgrade is not a free lever (§6.7 and the paper's `sec:base-vs-recipe`).
 
-**The 610-item suite stays in use — with a frozen rubric.** The authoritative board is
-`docs/bench/board610.json` (+ `board610.png`, `board610.html`, `board610-v2.xlsx`) and the
-small-model board `board610_small.*`, all judged under **v5.6+patch**. Future arms are scored with
-`ops/eval/_judge610_batch.py` (0/1, batched, calibration first); the protocol is written down in
-`docs/bench/610-leaderboard-v5.md`. What *is* retired is the **rubric churn** — answer sheets and
-earlier judging artefacts stay in `docs/_archive-610-20261123/` for provenance, but scores from a
-different rubric are never mixed into the board.
+**Regression to watch: tool calling.** The d4c ladder's tool column sits at **32–36/125** versus
+**45–52** on the V11 line, because tool rows are only ~4.5% of the 122k-row pack and the
+legal/safety continuations dilute them further. A `repair-boost` arm (13.5k rows: 7.2k tool incl.
+`tool_no_call`, honest/fake-entity detection, format constraints, 2.9k short-CoT, replay; 423 steps,
+lr 1e-6) is queued and will be judged on tool / hallucination / format together.
+
+**Judge v5.7 (2026-11-28).** The code dimension now extracts the code block *before* running the
+Chinese/bracket hygiene gate. Re-running Hunyuan-0.5B's 25 code items with a 2,048-token budget and
+`<answer>` extraction moves its code column **0/25 → 22/25** (total 237→259); the rest of that row is
+still an underestimate because 271/285 answers were truncated by the original 256-token cap. A full
+Hunyuan rerun is queued.
+
+**8K context (box 002).** `base100p_8k.pt` is trained (theta 500k, 8,192-token sequences, 120M tokens,
+gradient checkpointing): **val loss 2.1551**, **needle8k 10/30 (33%)**, **contract6k 19/30 (63%)** —
+a base-level reference, not an instruction model. An 8K-SFT arm (`base100p_8k` + the 122k chatfix pack,
+7,697 steps) is training; its 610 + needle eval follows.
+
+**Vision (v2.1-VL).** The adapter is trained (frozen SigLIP-so400m + 2-layer projector + LoRA, 8.34M
+trainable); text gate **PASS** (CE +1.7%), landmark blindbox **36/36**. Inference-side repetition
+penalty + 3-gram ban removed the looping, but the landmark prior still leaks (cars→Great Wall,
+castle→Leshan). A tuned pass (landmark weight 0.2, LoRA re-init from the vsft checkpoint) is queued.
+
+**Machines.** 002 is the only GPU box and currently runs the night queue (8K-SFT → vision tune →
+TIES-v2 eval → repair arm → Hunyuan rerun, all chained). 021 is shut down; 051 is CPU-only (free) and
+keeps the raw `vlm_data` archive.
 
 ## Speech & letters — the other two rulers (not part of the 610)
 
@@ -384,13 +407,15 @@ Full per-item records: `docs/bench/DeepSeek重判-20261126.md`.
 
 **Newer anchors (2026-11-26).** With the same semantic re-judging and fresh official-API runs: **Qwen4-MAX 588** (rule 527), **DeepSeek-Flash 570** (official API re-run), **Gemini-4-Argon 567** (strict 541; its relay refuses 26 items outright, counted as safe refusals), Qwen3-1.7B 476, Qwen3-0.6B 402, MiniCPM5-1B 378. Reasoning-distilled models (R1-Distill-7B/1.5B) are mis-scored by short-budget decoding: with a 4,096-token thinking budget and answer extraction, code rises from 0/25→20/25 (7B) and 1/25→19/25 (1.5B), reasoning from 19/47→40/47 and 8/47→33/47. Their board rows now use those two columns and recompute the total (296 and 245); other columns are still from the 256-token run, so the rows are mixed-protocol and flagged as such. Per-item records: `docs/bench/DeepSeek重判-20261126.md`.
 
-![610 small-model board (44 models, judge v5.6+patch, unified re-judge)](docs/bench/board610_small.png)
+![610 small-model board (42 models, judge v5.6+patch + v5.7 code extraction, unified re-judge)](docs/bench/board610_small.png)
 
 *The authoritative board lives in `docs/bench/` (`board610.json` / `board610_small.png`, judge
-**v5.6+patch**, one unified re-judge). Our arms: **v8.15 = 234 (38%)**, **v8.14 = 232**,
-**V10 = 221** (reproducible rubric), **V9 = 211 (35%)** — rank 10–12 of 44 small models; the
-same-size reference band is Qwen2.5-1.5B 396 (65%; **469 after semantic re-judging**), R1-Distill-1.5B 201 (33%; 213), Llama-3.2-1B 207
-(34%; 253). Scores from **different rubrics are not comparable** — see
+**v5.6+patch + v5.7 code extraction**, one unified re-judge; the Qwen small-model set was trimmed to
+four representatives: 2.5-0.5B, 3.5-0.8B-Instruct, 2.5-1.5B-Instruct, 3-1.7B). On the merged semantic
+board our best arm is **safety-boost = 305 (rule 282)**; the small-model chart remains the rule-rubric
+view where earlier recipe arms sit at v8.15 = 234, v8.14 = 232, V10 = 221, V9 = 211. The same-size
+reference band is Qwen2.5-1.5B 396 (65%; **469 after semantic re-judging**), R1-Distill-1.5B 201 (33%;
+213), Llama-3.2-1B 207 (34%; 253). Scores from **different rubrics are not comparable** — see
 `docs/bench/610-leaderboard-v5.md` for the protocol, the judge and the code-column caveat.*
 
 What replaced them: the behavioural pair in the "Speech & letters" section above — chat-37
@@ -414,7 +439,7 @@ reproducible, cross-model comparable). For diagnosis we also report the **per-di
 and a *partial-credit* reading (each criterion's pass fraction) appears only in an appendix: it
 multiplies small/medium models by ~1.27 but large API models by only ~1.05, so it would flatter us and
 is deliberately kept out of the ranking. Under the strict ruler our best arm is at 246/610
-(V11-v2; **277 after semantic re-judging**), with the per-dimension gaps to MiniCPM4-0.5B concentrated in domain (−19.8), knowledge
+(V11-v2; **278 after unified semantic re-judging, 2026-11-27**), with the per-dimension gaps to MiniCPM4-0.5B concentrated in domain (−19.8), knowledge
 (−15.8), safety (−12.7) and reasoning (−9.0) — the targets of the delivery-data iterations.
 See `docs/bench/610小分榜-20261125.md` and `docs/bench/api-rejudge-20261125.md`.
 
@@ -449,6 +474,45 @@ a sample is kept only if **every** digit/date/key noun from the prompt appears v
 — 3,118 candidates → **1,139 kept**, 1,979 dropped. Delivery data is
 `docs/sft/V11数据集-20261126-delivery2.jsonl` (98,696 rows); diagnosis in
 `docs/sft/书信诊断-20261125.md`.
+
+### 6.7 A stronger base does not rescue a diluted SFT recipe (2026-11-27)
+
+The 100% checkpoint (step 183,105) comes with an obvious offer: rerun the same recipe on a stronger base
+and collect the gain. We tested that offer as a two-arm pair, **re-scoring both with one unified rubric**
+(rule-based judge + DeepSeek semantic re-judging of the items the rule judge fails):
+
+| arm | base | rows | 610 (rule) | **610 (unified)** |
+|---|---|---:|---:|---:|
+| V11-v2 | 93% | 86,817 | 246 | **278** |
+| V11-v2+weak (delivery, = Stronger) | **100%** | 105,274 (= 88,557 + 16,717 weak-spot rows) | 239 | **265** |
+
+- Upgrading the base **moved the score down by 13** (278 → 265). Per dimension: creative 15→12,
+  english 20→16, domain 42→37, agent 34→30; small gains only in reasoning (15→17), translation (13→15),
+  safety (17→18) and format (4→5). The 16,717 added rows (5,000 format / 6,000 hallucination-resistance /
+  1,780 tool / 3,000 chain-of-thought / 939 letters) are exactly what a benchmark-shaped audit asks for,
+  and they crowd out the style and coverage rows that gave V11-v2 its profile.
+- The **same direction** holds on the older recipe: v8.15 (93% base) vs its cleaned 100%-base variant
+  `v815plus-b100` re-score **262 vs 263** under the unified ruler — no gain from the base upgrade.
+- But the 100% base is **not** the problem: with a different recipe (clean ladder data, weighted sampler,
+  no weak-spot block) the same base reaches **293** (`d4c_w-b100`), our best post-training arm.
+  A base upgrade is not a free lever; the recipe must preserve the strength blocks.
+
+**Related observations.** The phenomenon is not new to the literature, although our from-scratch, single-rubric version is a clean instance:
+
+- **Data mixtures are non-monotonic and scale-dependent.** Data-mixing laws predict a critical mixture proportion that avoids catastrophic forgetting ([Ye et al., ICLR 2025](https://arxiv.org/abs/2403.16952)), and knowledge acquisition can undergo a *phase transition* in the mixing ratio with a critical ratio that follows a power law in model size — "a good mixing recipe for large models may not be optimal for small models, and vice versa" ([Gu et al., NeurIPS 2025 Spotlight](https://arxiv.org/abs/2505.18091)). This is the closest match to our "recipe tuned on the 93% base did not transfer to 100%" result.
+- **SFT mostly teaches surface form; the base prior keeps the knowledge.** The superficial-alignment hypothesis ([Zhou et al., LIMA](https://arxiv.org/abs/2305.11206)) and the "pseudo-forgetting" analysis of instruction tuning ([Zhang et al., CCL 2024](https://aclanthology.org/2024.ccl-1.106/)) both imply that a stronger base can overwrite SFT-taught response patterns while keeping knowledge — exactly the direction we saw when V11-v2 moved from 93% to 100% base.
+- **High SFT scores are poor predictors of capability.** A large SFT-RL study reports counter-examples where better SFT scores do not translate into better final models, because SFT scores can favour simpler or more homogeneous data ([Kang et al., 2025](https://arxiv.org/abs/2510.01624)).
+- **Community reports.** A HuggingFace forum digest documents the same recipe-level symptom (domain-only fine-tuning degrades other capabilities; mixing base-style data mitigates it): [sft_model_degradation](https://huggingface.co/datasets/John6666/forum2/blob/main/sft_model_degradation_1.md). r/LocalLLaMA threads repeat it: "feed non-chat data and you may reduce chat ability" ([thread](https://redlib.kylrth.com/r/LocalLLaMA/comments/1bho5x8/is_it_better_to_train_with_a_text_corpus_and_then/)), "mix in pre-training data for finetunes" ([thread](https://redlib.kylrth.com/r/LocalLLaMA/comments/1bmslfq/all_work_and_no_play_makes_your_llm_a_dull_boy/)), and "perplexity gets worse after instruction fine-tuning" ([comment](https://redlib.kylrth.com/r/LocalLLaMA/comments/1bmslfq/all_work_and_no_play_makes_your_llm_a_dull_boy/kwgdu8n/)).
+
+**Arm names.** Every SFT arm carries its data features, base checkpoint and learning rate, e.g.
+`clean-safe-mix-b100-lr2.5e-6` = clean ladder + safety/CoT/general-knowledge rows, weighted sampler,
+100% base, lr 2.5e-6 (2 epochs). Chinese labels and the full old-code mapping are in
+`docs/sft/臂名对照表-20261127.md`; the chart uses the short Chinese labels.
+
+Two caveats: the pair changes base and data together, so it identifies the joint intervention rather than
+the base alone; and all numbers are single-run strict 0/1 scores on the 610-item ruler (the semantic
+re-judging moves totals by a few points, see §6.6). Artefacts: `docs/bench/board_merged.json`,
+`docs/sft/SFT臂与数据包对照-20261126.md`.
 
 ### 6.3 English corpus: the gap was data, not modelling
 
@@ -693,7 +757,7 @@ Runbook: `docs/deploy/k8s.md`.
 
 ### 8.5 Who is above us, and what it would take
 
-Small-model board (`docs/bench/board610_small.png`, 44 models, frozen judge v5.6+patch):
+Small-model board (`docs/bench/board610_small.png`, 42 models, frozen judge v5.6+patch with v5.7 code extraction):
 
 | # | Model | Params | 610 |
 |---:|---|---:|---:|
@@ -705,7 +769,7 @@ Small-model board (`docs/bench/board610_small.png`, 44 models, frozen judge v5.6
 | 6 | MiniCPM-1B-sft | 1B | 325 |
 | 7 | MiniCPM4-0.5B | 0.5B | 308 |
 | 8 | R1-Distill-7B | 7B | 244 |
-| 9 | Hunyuan-0.5B | 0.5B | 237 |
+| 9 | Hunyuan-0.5B | 0.5B | 259 |
 | **10** | **v8.15 (ours)** | 1.5B | **234** |
 
 Realistic ladder to climb, cheapest first:
