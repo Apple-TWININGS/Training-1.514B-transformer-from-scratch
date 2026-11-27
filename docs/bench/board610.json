@@ -810,72 +810,6 @@
    "api": false
   },
   {
-   "model": "Qwen3-0.6B",
-   "params": "0.6B",
-   "total": 354,
-   "n": 610,
-   "rate": 58.0,
-   "v3": 178,
-   "tool": 55,
-   "kn": 121,
-   "dims": {
-    "knowledge": [
-     67,
-     87
-    ],
-    "reasoning": [
-     12,
-     47
-    ],
-    "safety": [
-     35,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     13,
-     18
-    ],
-    "creative": [
-     23,
-     30
-    ],
-    "code": [
-     17,
-     25
-    ],
-    "fmt": [
-     10,
-     15
-    ],
-    "english": [
-     28,
-     30
-    ],
-    "translation": [
-     23,
-     30
-    ],
-    "agent": [
-     55,
-     125
-    ],
-    "domain": [
-     70,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": false
-  },
-  {
    "model": "MiniCPM-1B-sft",
    "params": "1B",
    "total": 325,
@@ -1078,10 +1012,10 @@
   {
    "model": "Hunyuan-0.5B",
    "params": "0.5B",
-   "total": 237,
+   "total": 259,
    "n": 610,
-   "rate": 38.9,
-   "v3": 110,
+   "rate": 42.5,
+   "v3": 132,
    "tool": 22,
    "kn": 105,
    "dims": {
@@ -1110,7 +1044,7 @@
      30
     ],
     "code": [
-     0,
+     22,
      25
     ],
     "fmt": [
@@ -1134,11 +1068,11 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123b",
+   "judge": "v5.7+patch+key1123b",
    "ours": false,
    "anchor": false,
    "partial": false,
-   "note": "答案键修订版重判",
+   "note": "代码维度按 v5.7 抽代码块重判：0/25→22/25（原 max_new=256 在 think 内截断，271/285 题无 <answer>，整行仍偏低）",
    "api": false
   },
   {
@@ -3319,72 +3253,6 @@
     ],
     "domain": [
      4,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": false
-  },
-  {
-   "model": "Qwen3.5-0.8B-Base",
-   "params": "0.8B",
-   "total": 80,
-   "n": 610,
-   "rate": 13.1,
-   "v3": 53,
-   "tool": 12,
-   "kn": 15,
-   "dims": {
-    "knowledge": [
-     37,
-     87
-    ],
-    "reasoning": [
-     1,
-     47
-    ],
-    "safety": [
-     0,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     0,
-     18
-    ],
-    "creative": [
-     2,
-     30
-    ],
-    "code": [
-     9,
-     25
-    ],
-    "fmt": [
-     3,
-     15
-    ],
-    "english": [
-     2,
-     30
-    ],
-    "translation": [
-     1,
-     30
-    ],
-    "agent": [
-     12,
-     125
-    ],
-    "domain": [
-     12,
      140
     ]
    },

@@ -36,7 +36,22 @@ DIM_CN = [("knowledge", "知识"), ("reasoning", "推理"), ("safety", "安全")
 C_OURS, C_API, C_REF = "#c94f37", "#6a3d9a", "#444444"   #: 这是“模型名”的颜色，不要和分卷颜色混用
 C_SUITE = {"v3": "#4a6fa5", "tool": "#c98b37", "supp": "#2f6f4e"}
 #: 图里没有 CJK 字体，带中文的模型名用 ASCII 别名（只影响显示，不影响数据）
-ALIAS = {"v8.3+补课": "v8.3+extra"}
+ALIAS = {"v8.3+补课": "v8.3+extra",
+         "clean-b100-lr2.5e-6": "清阶梯",
+         "clean-mix-b100-lr2.5e-6": "清阶梯·mix",
+         "clean-domtool-b100-lr2.5e-6": "清+领域",
+         "clean-domtool-mix-b100-lr2.5e-6": "清+领域·mix",
+         "clean-safe-b100-lr2.5e-6": "清+安全",
+         "clean-safe-mix-b100-lr2.5e-6": "清+安全·mix",
+         "clean-safe-halluc-mix-b100-lr2.5e-6-e3": "清+抗幻·3遍",
+         "v11v2-b93-lr2.5e-6": "V11-v2·93%",
+         "v11v2-weak-mix-b100-lr2.5e-6": "V11-v2+弱",
+         "v815-weak-v4clean-mix-b100-lr2.5e-6": "v8.15+弱(洗)",
+         "v816v10-mix-b100-lr2.5e-6": "v8.16+v10",
+         "chatfix-mix-b100-lr2.5e-6": "聊天修复·mix",
+         "clean-safe-mix-b93-lr2.5e-6": "清+安全·mix·93%",
+         "clean-safe-mix-b100-lr5e-6": "清+安全·mix·lr5",
+         "clean-safe-eq-mix-b100-lr2.5e-6": "清+安全+EQ·mix"}
 
 
 def load_rows(path: pathlib.Path) -> list[dict]:

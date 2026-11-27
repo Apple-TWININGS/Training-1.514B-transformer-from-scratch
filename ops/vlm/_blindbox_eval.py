@@ -39,14 +39,19 @@ def strip(k: str) -> str:
 
 def load_backbone(path, dev, dtype):
     ck = torch.load(path, map_location="cpu", weights_only=False, mmap=True)
-    arch, vocab, sd = ck["arch"], ck["vocab"], ck["model"]
+    sd = ck["model"]
+    meta = ck.get("meta") or {}
+    cfg = dict(meta.get("arch_cfg") or ck.get("arch") or {})
+    vocab = int(cfg.pop("vocab", ck.get("vocab") or 65536))
+    for _k in ("heads", "kv_heads", "layers", "arch", "modern", "tie", "tokenizer"):
+        cfg.pop(_k, None)
     sd = {strip(k): v for k, v in sd.items()}
-    m = GPT500(vocab=vocab, modern=arch.get("modern", True), tie=True, **arch)
-    m.load_state_dict(sd, strict=True)
+    m = GPT500(vocab=vocab, modern=True, tie=True, **cfg)
+    m.load_state_dict(sd, strict=False)
     m.eval()
     for p in m.parameters():
         p.requires_grad = False
-    return m.to(device=dev, dtype=dtype), arch
+    return m.to(device=dev, dtype=dtype), cfg
 
 
 def inject(model):
@@ -62,7 +67,26 @@ def inject(model):
 
 
 @torch.no_grad()
-def describe(model, proj, enc, proc, tok, img, prompt, max_new=40):
+def _next_token(logits, cur, rp=1.3, ban=3, temp=0.0):
+    lg = logits[0, -1].float().clone()
+    if rp and rp > 1.0:
+        for t in set(cur[-40:]):
+            if lg[t] > 0:
+                lg[t] = lg[t] / rp
+            else:
+                lg[t] = lg[t] * rp
+    if ban and ban >= 2 and len(cur) >= ban - 1:
+        tail = tuple(cur[-(ban - 1):])
+        for i in range(len(cur) - ban + 1):
+            if tuple(cur[i:i + ban - 1]) == tail:
+                lg[cur[i + ban - 1]] = -1e9
+    if temp and temp > 0:
+        probs = torch.softmax(lg / temp, dim=-1)
+        return int(torch.multinomial(probs, 1))
+    return int(lg.argmax())
+
+
+def describe(model, proj, enc, proc, tok, img, prompt, max_new=40, rp=1.3, ban=3, temp=0.0):
     pix = proc(images=[img], return_tensors="pt")["pixel_values"].cuda().to(torch.bfloat16)
     vis = proj(enc.vision_model(pixel_values=pix).last_hidden_state)
     pid = tok.encode(prompt).ids
@@ -72,7 +96,7 @@ def describe(model, proj, enc, proc, tok, img, prompt, max_new=40):
                          use_cache=True, inputs_embeds=emb)
     cur = []
     for _ in range(max_new):
-        nx = int(logits[0, -1].argmax())
+        nx = _next_token(logits, cur, rp=rp, ban=ban, temp=temp)
         if nx in (0, 1):
             break
         cur.append(nx)
@@ -86,6 +110,11 @@ def main() -> int:
     ap.add_argument("--ckpt", default="/root/autodl-tmp/ckpt_100p/base100p.pt")
     ap.add_argument("--proj", default="/root/autodl-tmp/vlm_data/projector_vsft_1126.pt")
     ap.add_argument("--lora", default="/root/autodl-tmp/vlm_data/lora_vsft_1126.pt")
+    ap.add_argument("--siglip", default="google/siglip-so400m-patch14-384")
+    ap.add_argument("--max-new", type=int, default=64)
+    ap.add_argument("--rp", type=float, default=1.3)
+    ap.add_argument("--ban", type=int, default=3)
+    ap.add_argument("--temp", type=float, default=0.0)
     ap.add_argument("--per-class", type=int, default=2)
     ap.add_argument("--out", default="/root/autodl-tmp/eval/blindbox.json")
     a = ap.parse_args()
@@ -102,9 +131,9 @@ def main() -> int:
     state = sd["lora"] if isinstance(sd, dict) and "lora" in sd else sd
     miss = model.load_state_dict(state, strict=False)
     print(f"LoRA {n} 层 · missing={len(miss.missing_keys)} unexpected={len(miss.unexpected_keys)}", flush=True)
-    enc = SiglipModel.from_pretrained("google/siglip-so400m-patch14-384",
+    enc = SiglipModel.from_pretrained(a.siglip,
                                       torch_dtype=torch.bfloat16).to(dev).eval()
-    proc = AutoImageProcessor.from_pretrained("google/siglip-so400m-patch14-384")
+    proc = AutoImageProcessor.from_pretrained(a.siglip)
     proj = VisionProjector(in_dim=enc.config.vision_config.hidden_size, hidden=4096,
                            out_dim=arch["d"], depth=2).to(dev).to(torch.bfloat16)
     ps = torch.load(a.proj, map_location=dev, weights_only=False)

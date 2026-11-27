@@ -53,23 +53,23 @@ run_arm() {  # $1=name $2=gpu ...（--data 覆盖数据）
 echo "===================== SFT 干净阶梯 $(date '+%F %T') base=$BASE ====================="
 
 # 波 1：d2c 基线（加权 vs 对照）
-run_arm d1 0 --data /root/autodl-tmp/ladder_d2c.jsonl --lr 2.5e-6 --warmup 100 --mix "$MIX" &
-run_arm d2 1 --data /root/autodl-tmp/ladder_d2c.jsonl --lr 2.5e-6 --warmup 100 &
+run_arm d2c_w 0 --data /root/autodl-tmp/ladder_d2c.jsonl --lr 2.5e-6 --warmup 100 --mix "$MIX" &
+run_arm d2c 1 --data /root/autodl-tmp/ladder_d2c.jsonl --lr 2.5e-6 --warmup 100 &
 wait
 
 # 波 2：d3c（+领域/新工具/翻译/书信槽位）
-run_arm d3 0 --data /root/autodl-tmp/ladder_d3c.jsonl --lr 2.5e-6 --warmup 100 --mix "$MIX" &
-run_arm d4 1 --data /root/autodl-tmp/ladder_d3c.jsonl --lr 2.5e-6 --warmup 100 &
+run_arm d3c_w 0 --data /root/autodl-tmp/ladder_d3c.jsonl --lr 2.5e-6 --warmup 100 --mix "$MIX" &
+run_arm d3c 1 --data /root/autodl-tmp/ladder_d3c.jsonl --lr 2.5e-6 --warmup 100 &
 wait
 
 # 波 3：d4c（+安全/逻辑 CoT/通识）
-run_arm d5 0 --data /root/autodl-tmp/ladder_d4c.jsonl --lr 2.5e-6 --warmup 100 --mix "$MIX" &
-run_arm d6 1 --data /root/autodl-tmp/ladder_d4c.jsonl --lr 2.5e-6 --warmup 100 &
+run_arm d4c_w 0 --data /root/autodl-tmp/ladder_d4c.jsonl --lr 2.5e-6 --warmup 100 --mix "$MIX" &
+run_arm d4c 1 --data /root/autodl-tmp/ladder_d4c.jsonl --lr 2.5e-6 --warmup 100 &
 wait
 
 # 波 4：d5c（+抗幻觉/科学机制）
-run_arm d7 0 --data /root/autodl-tmp/ladder_d5c.jsonl --lr 2.5e-6 --warmup 100 --mix "$MIX" &
-run_arm d8 1 --data /root/autodl-tmp/ladder_d5c.jsonl --lr 2.5e-6 --warmup 100 &
+run_arm d5c_w 0 --data /root/autodl-tmp/ladder_d5c.jsonl --lr 2.5e-6 --warmup 100 --mix "$MIX" &
+run_arm d5c 1 --data /root/autodl-tmp/ladder_d5c.jsonl --lr 2.5e-6 --warmup 100 &
 wait
 
 echo "===================== 4 波完成，汇总 $(date '+%F %T') ====================="

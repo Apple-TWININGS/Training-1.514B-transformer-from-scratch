@@ -27,7 +27,7 @@ from research.pretrain500 import GPT500               # noqa: E402
 from ops.vlm.projector import LoRALinear              # noqa: E402
 
 STRIP = ("module.", "_orig_mod.")
-VAL_BIN = "/root/autodl-tmp/corpus-v21/guten_books/*.bin"
+VAL_BIN = "/root/_val_slices/*.bin"
 
 
 def strip(k: str) -> str:

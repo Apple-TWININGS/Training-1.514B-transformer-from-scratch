@@ -30,20 +30,44 @@ def strip(k: str) -> str:
     return k
 
 
-def load_backbone(path: str, dev, dtype):
+def load_backbone(path, dev, dtype):
     ck = torch.load(path, map_location="cpu", weights_only=False, mmap=True)
-    arch, vocab, sd = ck["arch"], ck["vocab"], ck["model"]
+    sd = ck["model"]
+    meta = ck.get("meta") or {}
+    cfg = dict(meta.get("arch_cfg") or ck.get("arch") or {})
+    vocab = int(cfg.pop("vocab", ck.get("vocab") or 65536))
+    for _k in ("heads", "kv_heads", "layers", "arch", "modern", "tie", "tokenizer"):
+        cfg.pop(_k, None)
     sd = {strip(k): v for k, v in sd.items()}
-    m = GPT500(vocab=vocab, modern=arch.get("modern", True), tie=True, **arch)
-    m.load_state_dict(sd, strict=True)
+    m = GPT500(vocab=vocab, modern=True, tie=True, **cfg)
+    m.load_state_dict(sd, strict=False)
     m.eval()
     for p in m.parameters():
         p.requires_grad = False
-    return m.to(device=dev, dtype=dtype), arch
+    return m.to(device=dev, dtype=dtype), cfg
 
 
 @torch.no_grad()
-def describe(model, proj, enc, proc, tok, img, prompt_ids, max_new=32):
+def _next_token(logits, cur, rp=1.3, ban=3, temp=0.0):
+    lg = logits[0, -1].float().clone()
+    if rp and rp > 1.0:
+        for t in set(cur[-40:]):
+            if lg[t] > 0:
+                lg[t] = lg[t] / rp
+            else:
+                lg[t] = lg[t] * rp
+    if ban and ban >= 2 and len(cur) >= ban - 1:
+        tail = tuple(cur[-(ban - 1):])
+        for i in range(len(cur) - ban + 1):
+            if tuple(cur[i:i + ban - 1]) == tail:
+                lg[cur[i + ban - 1]] = -1e9
+    if temp and temp > 0:
+        probs = torch.softmax(lg / temp, dim=-1)
+        return int(torch.multinomial(probs, 1))
+    return int(lg.argmax())
+
+
+def describe(model, proj, enc, proc, tok, img, prompt_ids, max_new=32, rp=1.3, ban=3, temp=0.0):
     pix = proc(images=[img], return_tensors="pt")["pixel_values"].cuda().to(torch.bfloat16)
     vis = proj(enc.vision_model(pixel_values=pix).last_hidden_state)        # [1, N, d]
     pe = model.tok_emb(torch.tensor(prompt_ids, device="cuda"))             # [P, d]
@@ -53,7 +77,7 @@ def describe(model, proj, enc, proc, tok, img, prompt_ids, max_new=32):
     logits, past = out
     cur: list[int] = []
     for _ in range(max_new):
-        nx = int(logits[0, -1].argmax())
+        nx = _next_token(logits, cur, rp=rp, ban=ban, temp=temp)
         if nx in (0, 1):
             break
         cur.append(nx)
@@ -70,6 +94,9 @@ def main() -> int:
     ap.add_argument("--siglip", default="google/siglip-so400m-patch14-384")
     ap.add_argument("--prompt", default="请用一句话描述这张图片。")
     ap.add_argument("--max-new", type=int, default=32)
+    ap.add_argument("--rp", type=float, default=1.3)
+    ap.add_argument("--ban", type=int, default=3)
+    ap.add_argument("--temp", type=float, default=0.0)
     a = ap.parse_args()
     from PIL import Image
     from tokenizers import Tokenizer
