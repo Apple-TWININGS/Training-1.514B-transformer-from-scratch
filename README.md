@@ -105,12 +105,12 @@ off-topic, robotic phrasing, orality; the letters score (`x/30`, structural) sit
 name. Raw numbers in `docs/reports/九题探针-20261123.md` and `.cache/chat37/*.json`; regenerate the
 figure with `ops/eval/_plot_chat37.py`.*
 
-**What moved.** Empathy went **20.0% (v8.15) → 80.0% (V9)** after removing 167 "laughing at bad
-news" pairs and 2,819 filler "haha" lines — the biggest behavioural win of the week, and it went
-*up* while the knowledge score went down, so it is a real trade, not noise. **Letters did not move
-at all: 0–2 out of 30 everywhere.** The model either refuses ("请假属于违法") or writes a paragraph
-with no salutation and no sign-off. That is why V10 adds 300 hard-structured letters — before, no
-amount of "be more human" data could teach a fixed layout.
+**What moved.** Chat-37 empathy rose from **20.0% (v8.15) to 80.0% (V9)** after cleaning 167
+mislabeled empathy pairs and 2,819 filler turns from the corpus — the week's clearest behavioural
+gain, and it came with a small knowledge decrease, so it is a genuine trade rather than noise.
+**Letters stayed flat at 0–2/30 across all arms**: generations were either declined or written as
+unstructured paragraphs without a salutation or sign-off. V10 therefore adds 300 hard-structured
+letter examples — prompt-level instruction alone does not reliably teach layout.
 
 **Read the empathy column in units of one item.** After the 2026-11-23 rubric fix, **5** of the 37
 chat prompts count as distress: c28 「推荐一部电影…有点累」 is a request, not distress, and it had
