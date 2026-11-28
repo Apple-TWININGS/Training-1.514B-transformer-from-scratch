@@ -18,7 +18,7 @@ import pathlib
 import random
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-OUT = ROOT / ".cache/abstain_block_v1.jsonl"
+OUT = ROOT / ".cache/abstain_block_v2.jsonl"
 RND = random.Random(20261128)
 
 
@@ -66,8 +66,14 @@ def main() -> int:
     for i, r in enumerate(unknown):
         ctx = "\n\n".join(f"[{j+1}] {texts[(i*2+j) % len(texts)][:400]}" for j in range(2))
         prompt = f"资料：\n{ctx}\n\n问题：{r['prompt']}\n答："
+        # 实体感知的拒答：答案里必须出现问题中的对象，不能只念"不知道就说不知道"
+        entity = r["prompt"].strip()
+        entity = entity.lstrip("请回答：请说明：问：").rstrip("？?。！!")
+        entity = entity[:18]
         if i % 3 == 0:
-            answer = "资料中没有相关内容，无法据此判断；建议补充或核对原始材料。"
+            answer = f"资料中没有关于「{entity}」的内容，无法据此判断；建议补充或核对原始材料。"
+        elif i % 3 == 1:
+            answer = f"资料中没有关于「{entity}」的内容。"
         else:
             answer = "资料中没有相关内容。"
         synth.append({"prompt": prompt, "answer": answer, "tag": "abstain_synth"})

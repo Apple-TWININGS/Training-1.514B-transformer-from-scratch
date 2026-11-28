@@ -49,36 +49,53 @@ def call(url: str, token: str, path: str, payload: dict | None = None, timeout: 
 
 
 SHOTS = [
-    ("你是谁？", "我是小深，陈深训练的自研 1.5B，今晚在群里陪大家聊天。"),
+    ("介绍一下清华大学", "清华大学位于北京，1911 年建校，前身是清华学堂；它是中国顶尖的综合性大学，工科尤其强。"),
+    ("离散数学研究什么？", "离散数学研究离散结构：集合、图、逻辑、组合、数论、代数结构这些。"),
     ("他们说你答不上来。", "不知道就说不知道，我不编。"),
-    ("你在群里干什么？", "先回答别人的问题，再补充；听爹的话。"),
 ]
 
 
-def clean_msg(msg: str) -> str:
+def clean_msg(msg: str, name: str = "") -> str:
     msg = re.sub(r"@\S+", "", msg)          # 去掉 @名字
+    if name:
+        msg = re.sub(rf"^\s*{re.escape(name)}[\s，,：:、]*", "", msg)  # 去掉句首群名片
     parts = [p.strip() for p in msg.splitlines() if p.strip()]
-    return parts[-1] if parts else msg[:300]
+    out = parts[-1] if parts else msg[:300]
+    return re.sub(r"^[你您][\s，,]*", "", out).strip() or out
 
 
 def gen_reply_self(ev, model, tok, msg: str, max_new: int, shots: bool = True, name: str = "小深") -> str:
-    msg = clean_msg(msg)[:300]
-    if shots:
-        shots_text = "".join(f"问：{q}\n答：{a}\n" for q, a in SHOTS).replace("小深", name)
-        prompt = shots_text + f"问：{msg}\n答："
-    else:
-        prompt = f"问：{msg}\n答："
+    prompt = f"问：{msg}\n答：" if not shots else "".join(
+        f"问：{q}\n答：{a}\n" for q, a in SHOTS).replace("小深", name) + f"问：{msg}\n答："
     try:
-        out = ev.gen(model, tok, prompt, max_new=max_new)
+        out = clean(ev.gen(model, tok, prompt, max_new=max_new))
     except TypeError:
-        out = ev.gen(model, tok, prompt)
-    return clean(out)
+        out = clean(ev.gen(model, tok, prompt))
+    if degenerate(out):
+        retry = f"问：{msg}（请具体回答，不要同义反复、不要用「X是X」句式，不要编造）\n答："
+        try:
+            out2 = clean(ev.gen(model, tok, retry, max_new=max_new))
+            if not degenerate(out2):
+                out = out2
+        except Exception:
+            pass
+    return out
 
 
 def clean(out: str) -> str:
     out = (out or "").strip()
     out = re.sub(r"\n{3,}", "\n\n", out)
     return out[:1200]
+
+
+def degenerate(out: str) -> bool:
+    """短到没信息、或出现 X 是 X 的复读。"""
+    t = out.strip()
+    if len(t) < 8:
+        return True
+    if re.search(r"(.{2,6})是\1", t):
+        return True
+    return False
 
 
 def main() -> int:
