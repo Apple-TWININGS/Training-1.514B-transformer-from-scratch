@@ -87,19 +87,25 @@ Chinese/bracket hygiene gate. Re-running Hunyuan-0.5B's 25 code items with a 2,0
 still an underestimate because 271/285 answers were truncated by the original 256-token cap. A full
 Hunyuan rerun is queued.
 
-**8K context (box 002).** `base100p_8k.pt` is trained (theta 500k, 8,192-token sequences, 120M tokens,
-gradient checkpointing): **val loss 2.1551**, **needle8k 10/30 (33%)**, **contract6k 19/30 (63%)** —
-a base-level reference, not an instruction model. An 8K-SFT arm (`base100p_8k` + the 122k chatfix pack,
-7,697 steps) is training; its 610 + needle eval follows.
+**8K context (box 002).** Two CPT variants were trained on `base100p` (120M tokens, 8,192-token
+sequences, gradient checkpointing), differing only in RoPE theta:
+- **theta 500k** (`base100p_8k.pt`): val **2.1551**, needle8k **10/30 (33%)**, contract6k **19/30 (63%)**;
+- **theta 100k** (`base100p_8k_theta100k.pt`): val **2.1494**, needle8k **14/30 (47%)**,
+  contract6k **22/30 (73%)** → **the gentler theta wins for 8K** (+4 / +3 items and lower val loss);
+  if we later target 32K, start from the theta-500k variant rather than re-tuning theta again.
+- **8K-SFT v2** (theta-500k base + the 122k chatfix pack, 7,697 steps): 610 semantic **256**
+  (short-context/instruction drop), but needle **20/30 (67%)** and contract **29/30 (97%)** — SFT on
+  top of an 8K base buys long-context behaviour at the cost of the 4K score.
 
 **Vision (v2.1-VL).** The adapter is trained (frozen SigLIP-so400m + 2-layer projector + LoRA, 8.34M
 trainable); text gate **PASS** (CE +1.7%), landmark blindbox **36/36**. Inference-side repetition
 penalty + 3-gram ban removed the looping, but the landmark prior still leaks (cars→Great Wall,
 castle→Leshan). A tuned pass queued: the fix is a **4k-image outdoor-without-landmark negative set** (translated captions + "cannot determine location" answers) mixed ~2:1 into the generic stream; lowering the landmark weight alone only suppresses naming (cars→Great Wall is a learned outdoor→landmark prior).
 
-**Machines.** 002 is the only GPU box and currently runs the night queue (8K-SFT → vision tune →
-TIES-v2 eval → repair arm → Hunyuan rerun, all chained). 021 is shut down; 051 is CPU-only (free) and
-keeps the raw `vlm_data` archive.
+**Machines.** Two of our boxes are active: **002** (night8 balance-tool arm → vision negative-set
+tune) and **019** (parallel SFT: v8.3 tool-patch arm then the balanced arm). **021** is assigned to the
+risk-control colleague's 象屿/印尼 OSS arms; **051** is CPU-only (free) and keeps the raw `vlm_data`
+archive.
 
 ## Speech & letters — the other two rulers (not part of the 610)
 
