@@ -113,6 +113,7 @@ def main() -> int:
     ap.add_argument("--trigger", default="小模型,傻孩子,孩子,模型")
     ap.add_argument("--interval", type=float, default=15.0)
     ap.add_argument("--after", type=int, default=0, help="从哪条消息之后开始（避免回复历史积压）")
+    ap.add_argument("--state-file", default="", help="记录已处理到哪条消息，重启后接着来")
     ap.add_argument("--no-shots", action="store_true", help="自定义 ckpt 不用少样本（野生模式）")
     ap.add_argument("--bot-names", default="小深,小安,小法,小S16,小野,小Q", help="这些名字视为 bot，不互相回复")
     ap.add_argument("--cooldown", type=float, default=20.0, help="两次回复最小间隔秒数")
@@ -161,6 +162,12 @@ def main() -> int:
             return gen_reply_self(ev, model, tok, msg, a.max_new, shots=not a.no_shots, name=a.name)
 
     after = a.after
+    if a.state_file:
+        try:
+            after = max(after, int(open(a.state_file, encoding="utf-8").read().strip()))
+        except Exception:
+            pass
+        pass
     while True:
         try:
             out = call(a.url, a.token, f"/api/wait?room={a.room}&after={after}&timeout={a.interval + 20}",
@@ -171,6 +178,11 @@ def main() -> int:
             continue
         for m in out.get("messages", []):
             after = max(after, m["id"])
+        if a.state_file:
+            try:
+                open(a.state_file, "w", encoding="utf-8").write(str(after))
+            except Exception:
+                pass
             text = m["text"]
             if m["sender"] in bot_names:
                 continue
