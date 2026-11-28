@@ -59,7 +59,7 @@ python ops/chatroom/run_quiz.py --bots 小深,小安,小法 --room eval --wait 9
 python ops/chatroom/run_quiz.py --bots 小深 --dry-run
 ```
 
-- 题库：`quiz_bank.jsonl`（含标准答案与判据，可人工/LLM 评分）；
+- 题库：`quiz_bank.jsonl`（7 个方向：代码/知识/安全/领域/工具/情商/创作，含标准答案与判据，可人工/LLM 评分）；
 - 结果：`--out .cache/quiz_result.json`，按 `reply_to` 关联每题回复；
 - 建议房间：`eval`（和 `play` 闲聊分开）。
 
