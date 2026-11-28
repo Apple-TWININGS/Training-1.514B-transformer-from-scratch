@@ -59,6 +59,10 @@ def init_db() -> None:
             text TEXT NOT NULL, reply_to INTEGER)"""
     )
     conn.execute("CREATE INDEX IF NOT EXISTS idx_room_id ON messages(room, id)")
+    try:
+        conn.execute("ALTER TABLE messages ADD COLUMN sender_id TEXT")
+    except sqlite3.OperationalError:
+        pass
     conn.commit()
     conn.close()
 
@@ -79,21 +83,21 @@ def bump() -> None:
 def fetch(room: str, after: int, limit: int = 200) -> list[dict]:
     conn = db()
     rows = conn.execute(
-        "SELECT id, ts, room, sender, text, reply_to FROM messages WHERE room=? AND id>? ORDER BY id LIMIT ?",
+        "SELECT id, ts, room, sender, sender_id, text, reply_to FROM messages WHERE room=? AND id>? ORDER BY id LIMIT ?",
         (room, after, limit),
     ).fetchall()
     conn.close()
     return [dict(r) for r in rows]
 
 
-def send(room: str, sender: str, text: str, reply_to: int | None = None) -> dict:
+def send(room: str, sender: str, text: str, reply_to: int | None = None, sender_id: str = "") -> dict:
     conn = db()
     cur = conn.execute(
-        "INSERT INTO messages(ts, room, sender, text, reply_to) VALUES(?,?,?,?,?)",
-        (time.time(), room, sender, text, reply_to),
+        "INSERT INTO messages(ts, room, sender, sender_id, text, reply_to) VALUES(?,?,?,?,?,?)",
+        (time.time(), room, sender, sender_id, text, reply_to),
     )
     mid = cur.lastrowid
-    row = conn.execute("SELECT id, ts, room, sender, text, reply_to FROM messages WHERE id=?", (mid,)).fetchone()
+    row = conn.execute("SELECT id, ts, room, sender, sender_id, text, reply_to FROM messages WHERE id=?", (mid,)).fetchone()
     conn.commit()
     conn.close()
     bump()
@@ -142,7 +146,7 @@ const fmt = (ts) => new Date(ts*1000).toLocaleTimeString('zh-CN',{hour12:false})
 function addMsg(m){
   const el = document.createElement('div');
   el.className = 'msg' + (m.sender.startsWith('002') ? ' me' : '');
-  el.innerHTML = '<div class="meta">' + m.sender + ' · ' + fmt(m.ts) + '</div><div class="text"></div>';
+  el.innerHTML = '<div class="meta">' + m.sender + (m.sender_id ? ' · ' + m.sender_id : '') + ' · ' + fmt(m.ts) + '</div><div class="text"></div>';
   el.querySelector('.text').textContent = m.text;
   log.appendChild(el); log.scrollTop = log.scrollHeight;
 }
@@ -172,7 +176,7 @@ document.getElementById('send').onsubmit = async (e) => {
   e.preventDefault();
   const t = document.getElementById('text'); const text = t.value.trim(); if(!text) return;
   const resp = await fetch('/api/send?token='+encodeURIComponent(token), {method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({room, sender: document.getElementById('who').value, text})});
+    body: JSON.stringify({room, sender: document.getElementById('who').value, sender_id: 'human', text})});
   if(!resp.ok){ document.getElementById('status').textContent = '发送失败：'+resp.status+'（token 错或服务没起）'; return; }
   t.value = ''; document.getElementById('status').textContent = '已发送';
 };
@@ -251,9 +255,10 @@ class Handler(BaseHTTPRequestHandler):
             sender = str(payload.get("sender") or "unknown")
             text = str(payload.get("text") or "").strip()
             reply_to = payload.get("reply_to")
+            sender_id = str(payload.get("sender_id") or "")
             if not text:
                 raise ValueError("empty text")
-            row = send(room, sender, text, int(reply_to) if reply_to else None)
+            row = send(room, sender, text, int(reply_to) if reply_to else None, sender_id)
             self._json({"ok": True, "message": row})
         except Exception as ex:
             self._json({"error": f"{type(ex).__name__}: {ex}"}, 400)
