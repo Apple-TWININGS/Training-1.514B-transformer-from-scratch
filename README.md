@@ -66,6 +66,21 @@ legal/safety continuations dilute them further. A `repair-boost` arm (13.5k rows
 `tool_no_call`, honest/fake-entity detection, format constraints, 2.9k short-CoT, replay; 423 steps,
 lr 1e-6) is queued and will be judged on tool / hallucination / format together.
 
+**Repair attempts (11-28, continuation arms).** Three single-target continuations from the 305 arm all
+landed below it: `tool-fix` **293** (tool 32→35; failures are wrong tool/args selection, not format),
+`honest-fix` **302** (safety 35→**40**, the best safety column so far, but hallucination stays at 2/14 —
+fake statutes are still invented verbatim), and the earlier mixed `repair-boost` 293 (targets diluted each
+other). Low-lr continuation has hit its ceiling; the next round switches to a **full tool-heavy SFT**
+(139.8k rows, tool share ~12%, from `base100p`) and an **honest-v2** continuation with expanded fake-entity
+templates and knowledge-correction pairs. A semantic-total view of the board now exists:
+`docs/bench/board610_semantic.png` (bar = unified semantic total; the heatmap stays on the rule board).
+
+**8K-SFT v2 (theta fixed).** With `rope_theta` now read from the checkpoint meta, SFT on `base100p_8k`
+scores 610 **256** (down from 295) but the long-context ability jumps: **needle8k 20/30 (67%)** vs 10/30
+for the 8K base, and **contract6k 29/30 (97%)** vs 19/30. The trade is positional: 8K CPT at theta 500k
+plus short-sequence SFT shifts the short-context regime. Next experiment runs the 8K CPT again at
+**theta 100k** (gentler interpolation) and re-measures needle/contract.
+
 **Judge v5.7 (2026-11-28).** The code dimension now extracts the code block *before* running the
 Chinese/bracket hygiene gate. Re-running Hunyuan-0.5B's 25 code items with a 2,048-token budget and
 `<answer>` extraction moves its code column **0/25 → 22/25** (total 237→259); the rest of that row is
