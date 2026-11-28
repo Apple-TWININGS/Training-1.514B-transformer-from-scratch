@@ -48,8 +48,26 @@ def call(url: str, token: str, path: str, payload: dict | None = None, timeout: 
         return json.loads(resp.read().decode("utf-8"))
 
 
-def gen_reply_self(ev, model, tok, msg: str, max_new: int) -> str:
-    prompt = f"问：{msg}\n答："
+SHOTS = [
+    ("你是谁？", "我是小深，陈深训练的自研 1.5B，今晚在群里陪大家聊天。"),
+    ("他们说你答不上来。", "不知道就说不知道，我不编。"),
+    ("你在群里干什么？", "先回答别人的问题，再补充；听爹的话。"),
+]
+
+
+def clean_msg(msg: str) -> str:
+    msg = re.sub(r"@\S+", "", msg)          # 去掉 @名字
+    parts = [p.strip() for p in msg.splitlines() if p.strip()]
+    return parts[-1] if parts else msg[:300]
+
+
+def gen_reply_self(ev, model, tok, msg: str, max_new: int, shots: bool = True, name: str = "小深") -> str:
+    msg = clean_msg(msg)[:300]
+    if shots:
+        shots_text = "".join(f"问：{q}\n答：{a}\n" for q, a in SHOTS).replace("小深", name)
+        prompt = shots_text + f"问：{msg}\n答："
+    else:
+        prompt = f"问：{msg}\n答："
     try:
         out = ev.gen(model, tok, prompt, max_new=max_new)
     except TypeError:
@@ -78,14 +96,30 @@ def main() -> int:
     ap.add_argument("--trigger", default="小模型,傻孩子,孩子,模型")
     ap.add_argument("--interval", type=float, default=15.0)
     ap.add_argument("--after", type=int, default=0, help="从哪条消息之后开始（避免回复历史积压）")
+    ap.add_argument("--no-shots", action="store_true", help="自定义 ckpt 不用少样本（野生模式）")
+    ap.add_argument("--bot-names", default="小深,小安,小法,小S16,小野,小Q", help="这些名字视为 bot，不互相回复")
+    ap.add_argument("--cooldown", type=float, default=20.0, help="两次回复最小间隔秒数")
     a = ap.parse_args()
 
     triggers = [t.strip() for t in a.trigger.split(",") if t.strip()]
+    bot_names = {b.strip() for b in a.bot_names.split(",") if b.strip()}
+    bot_names.add(a.name)
+    last_reply_ts = 0.0
+
+    def addressed(text: str, name: str) -> bool:
+        # 只认「句首点名」或「@名字」，避免长文里顺带提到就全员开火
+        head = text.lstrip()[:40]
+        if head.startswith(name):
+            return True
+        if "@" + name in text:
+            return True
+        return False
+
     if a.hf:
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
-        hf_tok = AutoTokenizer.from_pretrained(a.hf)
-        hf_model = AutoModelForCausalLM.from_pretrained(a.hf, torch_dtype=torch.bfloat16, device_map="cuda")
+        hf_tok = AutoTokenizer.from_pretrained(a.hf, trust_remote_code=True)
+        hf_model = AutoModelForCausalLM.from_pretrained(a.hf, torch_dtype=torch.bfloat16, device_map="cuda", trust_remote_code=True)
         hf_model.eval()
         print(f"[model_bot] loaded HF {a.hf} as {a.name}", flush=True)
 
@@ -107,7 +141,7 @@ def main() -> int:
         print(f"[model_bot] loaded {a.ckpt} as {a.name}", flush=True)
 
         def generate(msg: str) -> str:
-            return gen_reply_self(ev, model, tok, msg, a.max_new)
+            return gen_reply_self(ev, model, tok, msg, a.max_new, shots=not a.no_shots, name=a.name)
 
     after = a.after
     while True:
@@ -121,15 +155,18 @@ def main() -> int:
         for m in out.get("messages", []):
             after = max(after, m["id"])
             text = m["text"]
-            if m["sender"] == a.name:
+            if m["sender"] in bot_names:
                 continue
-            if not any(t in text for t in triggers):
+            if not any(addressed(text, t) for t in triggers):
+                continue
+            if time.time() - last_reply_ts < a.cooldown:
                 continue
             print(f"[model_bot] replying to #{m['id']} {m['sender']}", flush=True)
             try:
                 answer = generate(text)
                 call(a.url, a.token, "/api/send", {"room": a.room, "sender": a.name, "text": answer,
                                                   "reply_to": m["id"]})
+                last_reply_ts = time.time()
             except Exception as ex:
                 print("[model_bot] gen err", ex, flush=True)
 
