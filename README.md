@@ -15,7 +15,7 @@
 | **Hardware** | 2× A800-80GB · **68 GB/card** for most of the run, **74 GB/card** since the 11-23 restart (same config; cause not pinned) · GQA + SwiGLU + RMSNorm + RoPE |
 | **Framework** | self-built (`ops/`): sampler, gate, archiver, monitor, eval |
 | **Serving** | CPU container + k8s manifests in `ops/deploy/`, verified on a local **kind** cluster (Deployment/Service/ConfigMap/CronJob/Job, zero-downtime rollout) — `docs/deploy/k8s.md` |
-| **Multimodal** | **v2.1-VL** adapter trained (frozen SigLIP-so400m + 2-layer projector + LoRA, 8.34M trainable): text gate **PASS** (CE +1.7%), landmark blindbox 36/36; vision-v3 inference fix killed the repetition loops but the landmark prior still leaks (cars→Great Wall, castle→Leshan); one tuning pass (landmark weight 0.2, LoRA re-init from vsft) is queued |
+| **Multimodal** | **v2.1-VL** adapter trained (frozen SigLIP-so400m + 2-layer projector + LoRA, 8.34M trainable): text gate **PASS** (CE +1.7%), landmark blindbox 36/36; vision-v3 inference fix killed the repetition loops but the landmark prior still leaks (cars→Great Wall, castle→Leshan); a tuning pass on a 4k-image outdoor-without-landmark negative set is queued (weight tuning alone only suppresses naming) |
 | **Behavioural eval** | **Chat 37 (empathy / off-topic / robotic phrasing / orality) + Letters 30 (structural)** for behaviour; **610** (frozen rubric v5.7+patch) for knowledge/tool-calling — boards in `docs/bench/`, protocol in `docs/bench/610-leaderboard-v5.md` |
 | **Current progress** | pre-training **100% DONE** (step 183,105 / **36.0B tokens**, finished 2026-11-26 16:07:55; final loss ~1.29, lr 8e-6) · base100p.pt = 18,163,940,515 bytes, md5 de10437e · 93% snapshot at step 170,000 is on disk (`resume93/`) · last CPU val **3.2161** (step 167k) |
 
@@ -95,7 +95,7 @@ a base-level reference, not an instruction model. An 8K-SFT arm (`base100p_8k` +
 **Vision (v2.1-VL).** The adapter is trained (frozen SigLIP-so400m + 2-layer projector + LoRA, 8.34M
 trainable); text gate **PASS** (CE +1.7%), landmark blindbox **36/36**. Inference-side repetition
 penalty + 3-gram ban removed the looping, but the landmark prior still leaks (cars→Great Wall,
-castle→Leshan). A tuned pass (landmark weight 0.2, LoRA re-init from the vsft checkpoint) is queued.
+castle→Leshan). A tuned pass queued: the fix is a **4k-image outdoor-without-landmark negative set** (translated captions + "cannot determine location" answers) mixed ~2:1 into the generic stream; lowering the landmark weight alone only suppresses naming (cars→Great Wall is a learned outdoor→landmark prior).
 
 **Machines.** 002 is the only GPU box and currently runs the night queue (8K-SFT → vision tune →
 TIES-v2 eval → repair arm → Hunyuan rerun, all chained). 021 is shut down; 051 is CPU-only (free) and
