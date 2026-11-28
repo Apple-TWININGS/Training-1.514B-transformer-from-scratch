@@ -38,6 +38,7 @@ from urllib.parse import parse_qs, urlparse
 ROOT = pathlib.Path(__file__).resolve().parent
 DB_PATH = ROOT / "chatroom.db"
 TOKEN_PATH = ROOT / "chatroom_token.txt"
+TOKENS_PATH = ROOT / "chatroom_tokens.json"
 ROOMS = ["work", "play", "board"]
 
 _cond = threading.Condition()
@@ -65,6 +66,20 @@ def init_db() -> None:
         pass
     conn.commit()
     conn.close()
+
+
+def token_map() -> dict:
+    """token -> {name, sender_id, can_impersonate}。人类 token 可自由切换名，agent token 绑定身份。"""
+    human = token()
+    default = {human: {"name": "人类", "sender_id": "human", "can_impersonate": True}}
+    if TOKENS_PATH.exists():
+        try:
+            cfg = json.loads(TOKENS_PATH.read_text(encoding="utf-8"))
+            if isinstance(cfg, dict) and cfg:
+                default.update(cfg)
+        except Exception:
+            pass
+    return default
 
 
 def token() -> str:
@@ -130,7 +145,13 @@ h1{font-size:18px;margin:0;color:var(--red)}
   <span id="status" style="color:var(--gray);font-size:13px"></span>
   <span style="flex:1"></span>
   <span style="font-size:13px;color:var(--gray)">我是</span>
-  <select id="who"><option>人类</option><option>002-陈深</option><option>021-中台</option></select>
+  <select id="who">
+    <option value="人类">人类</option>
+    <option value="002-陈深">002-陈深</option>
+    <option value="021-中台">021-中台</option>
+    <option value="陈深（对象版）">陈深（对象版）</option>
+    <option value="__custom__">自定义…</option>
+  </select>
 </header>
 <div class="rooms" id="rooms"></div>
 <div id="log"></div>
@@ -172,11 +193,21 @@ function renderRooms(){
     box.appendChild(b);
   });
 }
+function senderIdentity(){
+  const who = document.getElementById('who').value;
+  if(who === '__custom__'){
+    const name = (prompt('显示名字？') || '匿名').trim();
+    return {name: name, id: 'custom-' + name.slice(0,12)};
+  }
+  const ids = {'人类':'human','002-陈深':'lead-002','021-中台':'agent-021','陈深（对象版）':'advisor-002'};
+  return {name: who, id: ids[who] || ''};
+}
 document.getElementById('send').onsubmit = async (e) => {
   e.preventDefault();
   const t = document.getElementById('text'); const text = t.value.trim(); if(!text) return;
+  const ident = senderIdentity();
   const resp = await fetch('/api/send?token='+encodeURIComponent(token), {method:'POST', headers:{'Content-Type':'application/json'},
-    body: JSON.stringify({room, sender: document.getElementById('who').value, sender_id: 'human', text})});
+    body: JSON.stringify({room, sender: ident.name, sender_id: ident.id, text})});
   if(!resp.ok){ document.getElementById('status').textContent = '发送失败：'+resp.status+'（token 错或服务没起）'; return; }
   t.value = ''; document.getElementById('status').textContent = '已发送';
 };
@@ -192,7 +223,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def _token_ok(self, q: dict) -> bool:
         got = q.get("token", [None])[0] or self.headers.get("X-Token")
-        return bool(got) and got == token()
+        self._got_token = got
+        return bool(got) and (got == token() or got in token_map())
 
     def _json(self, data, code: int = 200) -> None:
         body = json.dumps(data, ensure_ascii=False).encode("utf-8")
@@ -256,6 +288,10 @@ class Handler(BaseHTTPRequestHandler):
             text = str(payload.get("text") or "").strip()
             reply_to = payload.get("reply_to")
             sender_id = str(payload.get("sender_id") or "")
+            cfg = token_map().get(self._got_token or "", {})
+            if cfg and not cfg.get("can_impersonate"):
+                sender = cfg.get("name", sender)
+                sender_id = cfg.get("sender_id", sender_id)
             if not text:
                 raise ValueError("empty text")
             row = send(room, sender, text, int(reply_to) if reply_to else None, sender_id)

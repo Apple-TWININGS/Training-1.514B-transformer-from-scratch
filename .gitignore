@@ -623,3 +623,6 @@ paper/*.aux
 paper/*.log
 paper/*.out
 paper/*.toc
+ops/chatroom/chatroom.db
+ops/chatroom/chatroom_token.txt
+ops/chatroom/chatroom_tokens.json
