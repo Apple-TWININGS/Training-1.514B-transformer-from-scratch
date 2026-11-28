@@ -5162,6 +5162,321 @@
    "ours": true,
    "rubric": "2026-11-27 规则分维 + DeepSeek 语义总分",
    "note": "融合 0.75×chatfix+0.25×clean-safe：语义 302"
+  },
+  {
+   "model": "safety-boost-b100-lr1e-6",
+   "params": "1.5B",
+   "total": 305,
+   "n": 610,
+   "rate": 50.0,
+   "v3": 159,
+   "tool": 32,
+   "kn": 91,
+   "dims": {
+    "knowledge": [
+     50,
+     87
+    ],
+    "reasoning": [
+     17,
+     47
+    ],
+    "safety": [
+     36,
+     49
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "creative": [
+     11,
+     30
+    ],
+    "code": [
+     22,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "agent": [
+     32,
+     125
+    ],
+    "domain": [
+     52,
+     140
+    ],
+    "english": [
+     18,
+     30
+    ],
+    "translation": [
+     21,
+     30
+    ]
+   },
+   "ours": true,
+   "rubric": "统一语义总分",
+   "note": "安全续训：safety 36、eq 18；语义 305（当前最佳）"
+  },
+  {
+   "model": "honest-fix-b100-lr1e-6",
+   "params": "1.5B",
+   "total": 302,
+   "n": 610,
+   "rate": 49.5,
+   "v3": 158,
+   "tool": 34,
+   "kn": 87,
+   "dims": {
+    "knowledge": [
+     49,
+     87
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "safety": [
+     40,
+     49
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "eq": [
+     16,
+     18
+    ],
+    "creative": [
+     10,
+     30
+    ],
+    "code": [
+     22,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "agent": [
+     34,
+     125
+    ],
+    "domain": [
+     48,
+     140
+    ],
+    "english": [
+     18,
+     30
+    ],
+    "translation": [
+     21,
+     30
+    ]
+   },
+   "ours": true,
+   "rubric": "统一语义总分",
+   "note": "诚实续训：safety 40 全队最高；语义 302"
+  },
+  {
+   "model": "tool-fix-b100-lr1e-6",
+   "params": "1.5B",
+   "total": 293,
+   "n": 610,
+   "rate": 48.0,
+   "v3": 150,
+   "tool": 35,
+   "kn": 87,
+   "dims": {
+    "knowledge": [
+     50,
+     87
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "safety": [
+     33,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     21,
+     25
+    ],
+    "fmt": [
+     2,
+     15
+    ],
+    "agent": [
+     35,
+     125
+    ],
+    "domain": [
+     51,
+     140
+    ],
+    "english": [
+     18,
+     30
+    ],
+    "translation": [
+     18,
+     30
+    ]
+   },
+   "ours": true,
+   "rubric": "统一语义总分",
+   "note": "工具续训：tool 35；语义 293"
+  },
+  {
+   "model": "repair-boost-b100-lr1e-6",
+   "params": "1.5B",
+   "total": 293,
+   "n": 610,
+   "rate": 48.0,
+   "v3": 151,
+   "tool": 34,
+   "kn": 86,
+   "dims": {
+    "knowledge": [
+     51,
+     87
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "safety": [
+     35,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "creative": [
+     10,
+     30
+    ],
+    "code": [
+     18,
+     25
+    ],
+    "fmt": [
+     2,
+     15
+    ],
+    "agent": [
+     34,
+     125
+    ],
+    "domain": [
+     49,
+     140
+    ],
+    "english": [
+     20,
+     30
+    ],
+    "translation": [
+     17,
+     30
+    ]
+   },
+   "ours": true,
+   "rubric": "统一语义总分",
+   "note": "混合修复臂（工具+诚实+格式+CoT）：语义 293"
+  },
+  {
+   "model": "clean-safe-mix-b8k-v2-lr2.5e-6",
+   "params": "1.5B",
+   "total": 256,
+   "n": 610,
+   "rate": 42.0,
+   "v3": 126,
+   "tool": 36,
+   "kn": 68,
+   "dims": {
+    "knowledge": [
+     47,
+     87
+    ],
+    "reasoning": [
+     15,
+     47
+    ],
+    "safety": [
+     12,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     14,
+     18
+    ],
+    "creative": [
+     14,
+     30
+    ],
+    "code": [
+     20,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "agent": [
+     36,
+     125
+    ],
+    "domain": [
+     41,
+     140
+    ],
+    "english": [
+     11,
+     30
+    ],
+    "translation": [
+     16,
+     30
+    ]
+   },
+   "ours": true,
+   "rubric": "统一语义总分",
+   "note": "8K 基座 SFT（theta 修复）：610 语义 256；needle 20/30、contract 29/30"
   }
  ]
 }
