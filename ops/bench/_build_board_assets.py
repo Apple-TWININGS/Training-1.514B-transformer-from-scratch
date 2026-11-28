@@ -51,7 +51,14 @@ ALIAS = {"v8.3+补课": "v8.3+extra",
          "chatfix-mix-b100-lr2.5e-6": "聊天修复·mix",
          "clean-safe-mix-b93-lr2.5e-6": "清+安全·mix·93%",
          "clean-safe-mix-b100-lr5e-6": "清+安全·mix·lr5",
-         "clean-safe-eq-mix-b100-lr2.5e-6": "清+安全+EQ·mix"}
+         "clean-safe-eq-mix-b100-lr2.5e-6": "清+安全+EQ·mix",
+         "legal-boost-b100-lr1e-6": "法务补课·b100",
+         "safety-boost-b100-lr1e-6": "安全补课·b100",
+         "soup-chatfix-cs-7030": "融合·0.7",
+         "soup-chatfix-cs-6535": "融合·0.65",
+         "tool-fix-b100-lr1e-6": "工具补课·b100",
+         "honest-fix-b100-lr1e-6": "诚实补课·b100",
+         "repair-boost-b100-lr1e-6": "修复补课·旧",}
 
 
 def load_rows(path: pathlib.Path) -> list[dict]:

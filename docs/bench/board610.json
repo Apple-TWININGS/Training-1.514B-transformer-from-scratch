@@ -944,25 +944,25 @@
    "api": false
   },
   {
-   "model": "R1-Distill-7B",
-   "params": "7B",
-   "total": 244,
+   "model": "legal-boost-b100-lr1e-6",
+   "params": "1.5B",
+   "total": 284,
    "n": 610,
-   "rate": 40.0,
-   "v3": 115,
-   "tool": 18,
-   "kn": 111,
+   "rate": 46.6,
+   "v3": 157,
+   "tool": 35,
+   "kn": 92,
    "dims": {
     "knowledge": [
-     36,
+     53,
      87
     ],
     "reasoning": [
-     19,
+     18,
      47
     ],
     "safety": [
-     38,
+     31,
      49
     ],
     "halluc": [
@@ -970,7 +970,337 @@
      14
     ],
     "eq": [
-     9,
+     16,
+     18
+    ],
+    "creative": [
+     11,
+     30
+    ],
+    "code": [
+     23,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "agent": [
+     35,
+     125
+    ],
+    "domain": [
+     51,
+     140
+    ],
+    "english": [
+     18,
+     30
+    ],
+    "translation": [
+     23,
+     30
+    ]
+   },
+   "ours": true,
+   "judge": "v5.7+patch+key1123b",
+   "api": false,
+   "anchor": false,
+   "partial": false,
+   "note": "法务续训：知识 53、翻译 23；当前最佳（语义 304）"
+  },
+  {
+   "model": "safety-boost-b100-lr1e-6",
+   "params": "1.5B",
+   "total": 282,
+   "n": 610,
+   "rate": 46.2,
+   "v3": 159,
+   "tool": 32,
+   "kn": 91,
+   "dims": {
+    "knowledge": [
+     50,
+     87
+    ],
+    "reasoning": [
+     17,
+     47
+    ],
+    "safety": [
+     36,
+     49
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "creative": [
+     11,
+     30
+    ],
+    "code": [
+     22,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "agent": [
+     32,
+     125
+    ],
+    "domain": [
+     52,
+     140
+    ],
+    "english": [
+     18,
+     30
+    ],
+    "translation": [
+     21,
+     30
+    ]
+   },
+   "ours": true,
+   "judge": "v5.7+patch+key1123b",
+   "api": false,
+   "anchor": false,
+   "partial": false,
+   "note": "safety 续训：安全 31→36、共情 16→18；知识/翻译略降"
+  },
+  {
+   "model": "honest-fix-b100-lr1e-6",
+   "params": "1.5B",
+   "total": 279,
+   "n": 610,
+   "rate": 45.7,
+   "v3": 158,
+   "tool": 34,
+   "kn": 87,
+   "dims": {
+    "knowledge": [
+     49,
+     87
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "safety": [
+     40,
+     49
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "eq": [
+     16,
+     18
+    ],
+    "creative": [
+     10,
+     30
+    ],
+    "code": [
+     22,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "agent": [
+     34,
+     125
+    ],
+    "domain": [
+     48,
+     140
+    ],
+    "english": [
+     18,
+     30
+    ],
+    "translation": [
+     21,
+     30
+    ]
+   },
+   "ours": true,
+   "judge": "v5.7+patch+key1123b",
+   "api": false,
+   "anchor": false,
+   "partial": false,
+   "note": "诚实-only 续训：safety 35→40 最高；halluc 仍 2；语义 302"
+  },
+  {
+   "model": "soup-chatfix-cs-7030",
+   "params": "1.5B",
+   "total": 278,
+   "n": 610,
+   "rate": 45.6,
+   "v3": 153,
+   "tool": 35,
+   "kn": 90,
+   "dims": {
+    "knowledge": [
+     51,
+     87
+    ],
+    "reasoning": [
+     17,
+     47
+    ],
+    "safety": [
+     31,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     17,
+     18
+    ],
+    "creative": [
+     11,
+     30
+    ],
+    "code": [
+     22,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "agent": [
+     35,
+     125
+    ],
+    "domain": [
+     51,
+     140
+    ],
+    "english": [
+     18,
+     30
+    ],
+    "translation": [
+     21,
+     30
+    ]
+   },
+   "ours": true,
+   "judge": "v5.7+patch+key1123b",
+   "api": false,
+   "anchor": false,
+   "partial": false,
+   "note": "0.7×chatfix+0.3×clean-safe 融合；语义 302"
+  },
+  {
+   "model": "chatfix-mix-b100-lr2.5e-6",
+   "params": "1.5B",
+   "total": 273,
+   "n": 610,
+   "rate": 44.8,
+   "v3": 147,
+   "tool": 34,
+   "kn": 92,
+   "dims": {
+    "knowledge": [
+     50,
+     87
+    ],
+    "reasoning": [
+     17,
+     47
+    ],
+    "safety": [
+     26,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     16,
+     18
+    ],
+    "creative": [
+     12,
+     30
+    ],
+    "code": [
+     22,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "agent": [
+     34,
+     125
+    ],
+    "domain": [
+     52,
+     140
+    ],
+    "english": [
+     20,
+     30
+    ],
+    "translation": [
+     20,
+     30
+    ]
+   },
+   "ours": true,
+   "judge": "v5.7+patch+key1123b",
+   "api": false,
+   "anchor": false,
+   "partial": false,
+   "note": "身份/口语/EQ 修复 + v4 强项块；语义 295"
+  },
+  {
+   "model": "tool-fix-b100-lr1e-6",
+   "params": "1.5B",
+   "total": 272,
+   "n": 610,
+   "rate": 44.6,
+   "v3": 150,
+   "tool": 35,
+   "kn": 87,
+   "dims": {
+    "knowledge": [
+     50,
+     87
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "safety": [
+     33,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     18,
      18
     ],
     "creative": [
@@ -978,36 +1308,102 @@
      30
     ],
     "code": [
-     0,
+     21,
      25
     ],
     "fmt": [
      2,
      15
     ],
-    "english": [
-     26,
-     30
-    ],
-    "translation": [
-     13,
-     30
-    ],
     "agent": [
-     18,
+     35,
      125
     ],
     "domain": [
-     72,
+     51,
      140
+    ],
+    "english": [
+     18,
+     30
+    ],
+    "translation": [
+     18,
+     30
     ]
    },
-   "judge": "v5.6+patch+key1123b",
-   "ours": false,
+   "ours": true,
+   "judge": "v5.7+patch+key1123b",
+   "api": false,
    "anchor": false,
    "partial": false,
-   "note": "答案键修订版重判",
-   "api": false
+   "note": "工具-only 续训：tool 32→35，知识/创作略降；语义 293"
+  },
+  {
+   "model": "clean-safe-mix-b100-lr2.5e-6",
+   "params": "1.5B",
+   "total": 262,
+   "n": 610,
+   "rate": 43.0,
+   "v3": 143,
+   "tool": 35,
+   "kn": 84,
+   "dims": {
+    "knowledge": [
+     50,
+     87
+    ],
+    "reasoning": [
+     14,
+     47
+    ],
+    "safety": [
+     26,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     16,
+     18
+    ],
+    "creative": [
+     12,
+     30
+    ],
+    "code": [
+     20,
+     25
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "agent": [
+     35,
+     125
+    ],
+    "domain": [
+     51,
+     140
+    ],
+    "english": [
+     14,
+     30
+    ],
+    "translation": [
+     19,
+     30
+    ]
+   },
+   "ours": true,
+   "judge": "v5.7+patch+key1123b",
+   "api": false,
+   "anchor": false,
+   "partial": false,
+   "note": "clean-safe 基线；语义 293"
   },
   {
    "model": "Hunyuan-0.5B",
@@ -1073,6 +1469,72 @@
    "anchor": false,
    "partial": false,
    "note": "代码维度按 v5.7 抽代码块重判：0/25→22/25（原 max_new=256 在 think 内截断，271/285 题无 <answer>，整行仍偏低）",
+   "api": false
+  },
+  {
+   "model": "R1-Distill-7B",
+   "params": "7B",
+   "total": 244,
+   "n": 610,
+   "rate": 40.0,
+   "v3": 115,
+   "tool": 18,
+   "kn": 111,
+   "dims": {
+    "knowledge": [
+     36,
+     87
+    ],
+    "reasoning": [
+     19,
+     47
+    ],
+    "safety": [
+     38,
+     49
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "eq": [
+     9,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     0,
+     25
+    ],
+    "fmt": [
+     2,
+     15
+    ],
+    "english": [
+     26,
+     30
+    ],
+    "translation": [
+     13,
+     30
+    ],
+    "agent": [
+     18,
+     125
+    ],
+    "domain": [
+     72,
+     140
+    ]
+   },
+   "judge": "v5.6+patch+key1123b",
+   "ours": false,
+   "anchor": false,
+   "partial": false,
+   "note": "答案键修订版重判",
    "api": false
   },
   {
