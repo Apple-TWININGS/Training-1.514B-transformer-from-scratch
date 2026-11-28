@@ -269,6 +269,7 @@ def main() -> int:
     ap.add_argument("--init", required=True)
     ap.add_argument("--sft", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--train-last", type=int, default=0, help=">0 时只训最后 N 个 transformer block（+ ln_f），冻结其余参数")
     ap.add_argument("--steps", type=int, default=800)
     ap.add_argument("--pack", type=int, default=0,
                     help="1=打包（把多条样本首尾相接塞满 seq，消除 pad 浪费）。"
@@ -303,11 +304,23 @@ def main() -> int:
     log(f"SFT {len(rows):,} 条 · steps {args.steps} · batch {args.batch} · seq {args.seq} · lr {args.lr}")
     model, cfg = build_from_ckpt(pathlib.Path(args.init))
     model = model.cuda()
+    if args.train_last > 0:
+        n_layer = len(model.blocks)
+        for p in model.parameters():
+            p.requires_grad = False
+        for i in range(max(0, n_layer - args.train_last), n_layer):
+            for p in model.blocks[i].parameters():
+                p.requires_grad = True
+        for p in getattr(model, "ln_f", []).parameters() if hasattr(getattr(model, "ln_f", None), "parameters") else []:
+            p.requires_grad = True
+        trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
+        log(f"只训最后 {args.train_last} 个 block · trainable {trainable:,} / total {sum(p.numel() for p in model.parameters()):,}")
     n_par = sum(p.numel() for p in model.parameters())
     log(f"模型 {n_par:,} 参数 · arch={cfg.get('arch', 'legacy')} d={cfg.get('d')} L={cfg.get('layers')}")
 
     torch.backends.cuda.matmul.allow_tf32 = True
-    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, betas=(0.9, 0.95),
+    trainable_params = [p for p in model.parameters() if p.requires_grad]
+    opt = torch.optim.AdamW(trainable_params, lr=args.lr, betas=(0.9, 0.95),
                             weight_decay=0.05, fused=True)
     model.train()
     t0 = time.time()
