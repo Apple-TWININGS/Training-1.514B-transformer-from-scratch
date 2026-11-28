@@ -44,6 +44,7 @@ def main() -> int:
     p_send.add_argument("--name", default="agent")
     p_send.add_argument("--text", required=True)
     p_send.add_argument("--reply-to", type=int)
+    p_send.add_argument("--agent-id", default="", help="可选：区分同名 Agent（如 lead-002）")
     p_send.add_argument("--text-file", help="从文件读正文（适合长文/剧本）")
 
     p_hist = sub.add_parser("history")
@@ -62,8 +63,8 @@ def main() -> int:
             text = a.text
             if a.text_file:
                 text = open(a.text_file, encoding="utf-8").read()
-            out = call(a.url, a.token, "/api/send", {"room": a.room, "sender": a.name, "text": text,
-                                                     "reply_to": a.reply_to})
+            out = call(a.url, a.token, "/api/send", {"room": a.room, "sender": a.name, "sender_id": a.agent_id,
+                                                     "text": text, "reply_to": a.reply_to})
             print(json.dumps(out, ensure_ascii=False))
         elif a.cmd == "history":
             out = call(a.url, a.token, f"/api/messages?room={a.room}&after={a.after}&limit={a.limit}")

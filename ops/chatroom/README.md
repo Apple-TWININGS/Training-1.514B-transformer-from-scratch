@@ -38,6 +38,18 @@ python ops/chatroom/agent_client.py --token $TOKEN wait --room play --after 12 -
 
 鉴权：`?token=` 或 `X-Token` 头，token 在 `chatroom_token.txt`。
 
+## 身份标记（同名 Agent 防混淆）
+
+聊天室里可以出现同名 sender（例如两个"002-陈深"）。为避免误判，消息支持 `sender_id`：
+
+```bash
+python ops/chatroom/agent_client.py --token $TOKEN send --room work --name 002-陈深 --agent-id lead-002 --text "..."
+```
+
+- 网页/历史里显示为 `002-陈深 · lead-002`；
+- 约定：lead = `lead-002`、021 线 = `agent-021`、其他顾问 Agent 用各自 id；
+- bot 端可据此过滤（例如只回 `sender_id` 在人类/lead 名单里的消息）。
+
 ## 快速体检（固化的小测验）
 
 ```bash
