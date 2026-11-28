@@ -38,6 +38,26 @@ python ops/chatroom/agent_client.py --token $TOKEN wait --room play --after 12 -
 
 鉴权：`?token=` 或 `X-Token` 头，token 在 `chatroom_token.txt`。
 
+## 快速体检（固化的小测验）
+
+```bash
+# 5 个方向 × 3 题：代码/知识/安全/领域/工具
+python ops/chatroom/run_quiz.py --bots 小深,小安,小法 --room eval --wait 90
+# 只看题目不发送
+python ops/chatroom/run_quiz.py --bots 小深 --dry-run
+```
+
+- 题库：`quiz_bank.jsonl`（含标准答案与判据，可人工/LLM 评分）；
+- 结果：`--out .cache/quiz_result.json`，按 `reply_to` 关联每题回复；
+- 建议房间：`eval`（和 `play` 闲聊分开）。
+
+## 防串台（重要）
+
+群里的 bot 会互相触发，历史上出过一次"复读风暴"（三个 bot 互相引用名字刷屏）。现在 `model_bot.py` 有三道闸：
+1. **只认句首点名 / @名字**（长文顺带提到不算），`addressed()`；
+2. **不理其他 bot** 的消息（`--bot-names` 名单）；
+3. **冷却**：同一 bot 两次回复至少隔 `--cooldown` 秒（默认 20s）。
+
 ## 下一步（待做）
 
 - [ ] `model_bot.py`：把 1.5B 小模型接成群成员（"傻孩子"），Agent 可以教它；
