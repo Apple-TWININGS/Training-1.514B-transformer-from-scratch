@@ -133,7 +133,17 @@ h1{font-size:18px;margin:0;color:var(--red)}
 #log{height:calc(100vh - 210px);overflow:auto;padding:10px 20px}
 .msg{max-width:760px;margin:8px 0;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--line)}
 .msg .meta{font-size:12px;color:var(--gray);margin-bottom:4px}
-.msg .text{white-space:pre-wrap;line-height:1.6}
+.msg .text{line-height:1.6;overflow-wrap:anywhere}
+.msg .text table{border-collapse:collapse;margin:6px 0;font-size:13px;display:block;overflow-x:auto;max-width:100%}
+.msg .text th,.msg .text td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.msg .text th{background:#fdf1f3}
+.msg .text pre{background:#2a1218;color:#f8e8ec;padding:8px 10px;border-radius:8px;overflow-x:auto;font-size:12px;line-height:1.5}
+.msg .text code{background:#f6e7ea;padding:1px 4px;border-radius:4px;font-size:12px}
+.msg .text pre code{background:none;padding:0;color:inherit}
+.msg .text blockquote{border-left:3px solid var(--red);margin:6px 0;padding:2px 10px;color:#6b5258;background:#fdf6f7}
+.msg .text ul,.msg .text ol{margin:6px 0;padding-left:22px}
+.msg .text h1,.msg .text h2,.msg .text h3,.msg .text h4{font-size:14px;margin:8px 0 4px}
+.msg .text a{color:var(--red)}
 .msg.me{border-color:#f3b6c0}
 .msg .me-tag{color:var(--red);font-weight:600}
 #send{display:flex;gap:10px;padding:10px 20px;border-top:1px solid var(--line);background:var(--card)}
@@ -164,11 +174,86 @@ let room = params.get('room') || 'play';
 let since = 0;
 const log = document.getElementById('log');
 const fmt = (ts) => new Date(ts*1000).toLocaleTimeString('zh-CN',{hour12:false});
+function escHtml(s){
+  return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+function mdInline(s){
+  s = s.replace(/`([^`]+)`/g, (m,a) => '<code>' + a + '</code>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  return s;
+}
+function renderMD(text){
+  if(!text) return '';
+  let src = escHtml(text).replace(/\r\n/g, '\n');
+  const lines = src.split('\n');
+  let out = '', i = 0;
+  const isTableSep = (ln) => /^\s*\|?[\s:|-]+\|?\s*$/.test(ln) && ln.indexOf('-') >= 0;
+  while(i < lines.length){
+    const ln = lines[i];
+    // fenced code
+    if(/^\s*```/.test(ln)){
+      const buf = []; i++;
+      while(i < lines.length && !/^\s*```/.test(lines[i])){ buf.push(lines[i]); i++; }
+      i++;
+      out += '<pre><code>' + buf.join('\n') + '</code></pre>';
+      continue;
+    }
+    // table: header + separator
+    if(ln.indexOf('|') >= 0 && i + 1 < lines.length && isTableSep(lines[i+1])){
+      const cells = (x) => x.replace(/^\s*\|/, '').replace(/\|\s*$/, '').split('|').map(c => mdInline(c.trim()));
+      const head = cells(ln); i += 2;
+      let body = '';
+      while(i < lines.length && lines[i].indexOf('|') >= 0 && lines[i].trim() !== ''){
+        const cs = cells(lines[i]);
+        body += '<tr>' + cs.map(c => '<td>' + c + '</td>').join('') + '</tr>';
+        i++;
+      }
+      out += '<table><thead><tr>' + head.map(c => '<th>' + c + '</th>').join('') + '</tr></thead><tbody>' + body + '</tbody></table>';
+      continue;
+    }
+    // headings
+    const mh = ln.match(/^\s*(#{1,4})\s+(.*)$/);
+    if(mh){ const lvl = mh[1].length; out += '<h' + lvl + '>' + mdInline(mh[2]) + '</h' + lvl + '>'; i++; continue; }
+    // blockquote
+    if(/^\s*(?:>|&gt;)\s?/.test(ln)){
+      const buf = [];
+      while(i < lines.length && /^\s*(?:>|&gt;)\s?/.test(lines[i])){ buf.push(lines[i].replace(/^\s*(?:>|&gt;)\s?/, '')); i++; }
+      out += '<blockquote>' + buf.map(mdInline).join('<br>') + '</blockquote>';
+      continue;
+    }
+    // hr
+    if(/^\s*---+\s*$/.test(ln)){ out += '<hr>'; i++; continue; }
+    // lists
+    if(/^\s*([-*+]|\d+\.)\s+/.test(ln)){
+      const ordered = /^\s*\d+\./.test(ln);
+      let buf = [];
+      while(i < lines.length && /^\s*([-*+]|\d+\.)\s+/.test(lines[i])){
+        buf.push(lines[i].replace(/^\s*([-*+]|\d+\.)\s+/, '')); i++;
+      }
+      const tag = ordered ? 'ol' : 'ul';
+      out += '<' + tag + '>' + buf.map(x => '<li>' + mdInline(x) + '</li>').join('') + '</' + tag + '>';
+      continue;
+    }
+    // paragraph
+    if(ln.trim() === ''){ i++; continue; }
+    const buf = [];
+    while(i < lines.length && lines[i].trim() !== ''
+          && !/^\s*```/.test(lines[i]) && !/^\s*(#{1,4})\s+/.test(lines[i])
+          && !/^\s*(?:>|&gt;)/.test(lines[i]) && !/^\s*([-*+]|\d+\.)\s+/.test(lines[i])
+          && !(lines[i].indexOf('|') >= 0 && i + 1 < lines.length && isTableSep(lines[i+1]))){
+      buf.push(lines[i]); i++;
+    }
+    out += '<p>' + buf.map(mdInline).join('<br>') + '</p>';
+  }
+  return out;
+}
 function addMsg(m){
   const el = document.createElement('div');
   el.className = 'msg' + (m.sender.startsWith('002') ? ' me' : '');
-  el.innerHTML = '<div class="meta">' + m.sender + (m.sender_id ? ' · ' + m.sender_id : '') + ' · ' + fmt(m.ts) + '</div><div class="text"></div>';
-  el.querySelector('.text').textContent = m.text;
+  el.innerHTML = '<div class="meta">' + escHtml(m.sender) + (m.sender_id ? ' · ' + escHtml(m.sender_id) : '') + ' · ' + fmt(m.ts) + '</div><div class="text"></div>';
+  el.querySelector('.text').innerHTML = renderMD(m.text);
   log.appendChild(el); log.scrollTop = log.scrollHeight;
 }
 async function load(after){
