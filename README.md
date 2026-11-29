@@ -128,7 +128,7 @@ safety/refusal behaviour inside the model and measured the price; it is too high
   which is exactly why it should not be trained into a 1.5B model that has to keep tool calling.
 * **Model-layer ORPO is a dose-response disaster.** From `base100p` (610 semantic 136, benign-probe
   over-refusal 58%), ORPO on 1,500 boundary preference pairs at 300 steps / lr 5e-6 collapses the
-  model to **8/610 and 100% over-refusal** (catastrophic forgetting). A 60-step / lr-1e-6 variant still lands at **61/610 (semantic 64)** with benign-probe
+  model to **8/610 and 100% over-refusal** (catastrophic forgetting). A 60-step / lr-1e-6 variant still lands at **104/610 (semantic 114)** with benign-probe
   over-refusal 68% — small doses are not safe either. The useful conclusion is not
   “ORPO bad” but **“do not retrain 305 for safety”** — a second SFT pass already costs ~62 points
   (legal-304 → 242 in our earlier arm).
