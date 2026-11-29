@@ -32,7 +32,7 @@
 
 Regenerate: `python ops/bench/_plot_training_curves.py`.
 
-## Status — 2026-11-28 04:30 (**the single current snapshot**)
+## Status — 2026-11-29 09:45 (**the single current snapshot**)
 
 Every number in this section is one moment. Elsewhere the README only repeats this snapshot or
 carries a date of its own (e.g. §6.5, §6.7).
@@ -106,6 +106,46 @@ castle→Leshan). A tuned pass queued: the fix is a **4k-image outdoor-without-l
 tune) and **019** (parallel SFT: v8.3 tool-patch arm then the balanced arm). **021** is assigned to the
 risk-control colleague's 象屿/印尼 OSS arms; **051** is CPU-only (free) and keeps the raw `vlm_data`
 archive.
+
+**11-29: alignment tax, and the system-layer alternative.** After the 305 arm we tried to buy
+safety/refusal behaviour inside the model and measured the price; it is too high at 1.5B.
+
+* **Product candidate (new): `tool-safety-repair`** — 700 steps lr-1e-6 on 5.4k rows
+  (safety / tool-CoT / chat replay, equal thirds) from the balance-tool arm: **610 semantic 299**
+  (rule 271), **tool 38** (vs 39 before), **safety 34** (31 → +3), knowledge 48, domain 53.
+  This is the best trade so far: it keeps the tool column while recovering safety (fusion was 295;
+  305 has safety 36 but tool only 32).
+* **The grounding/abstain line is closed as a negative result.** Three arms from `base100p`, all
+  measured on the same three tiers and the 610:
+  | arm | 610 rule/semantic | relevant pass | benign-relevant false abstain | irr abstain |
+  |---|---:|---:|---:|---:|
+  | grounding only, 2 ep | 129 / **147** | 14 | 36 | 57% |
+  | + 22% random replay | 92 / **101** | 19 | 27 | 45% |
+  | + 40% stratified replay (safety/knowledge/tool 1:1:1) | 175 / **196** | 10 | 43 | 47% |
+  Conclusion: **extractive “passage → answer” SFT overwrites tool/code/safety behaviour, and replay
+  ratio is not the cure** (40% replay only recovers half of the loss). The abstain capability itself
+  is cheap to induce (zero-negative-data ground-only already refuses 57% on irrelevant context) —
+  which is exactly why it should not be trained into a 1.5B model that has to keep tool calling.
+* **Model-layer ORPO is a dose-response disaster.** From `base100p` (610 semantic 136, benign-probe
+  over-refusal 58%), ORPO on 1,500 boundary preference pairs at 300 steps / lr 5e-6 collapses the
+  model to **8/610 and 100% over-refusal** (catastrophic forgetting). A 60-step / lr-1e-6 variant
+  leaves the model essentially unchanged (evaluation in progress). The useful conclusion is not
+  “ORPO bad” but **“do not retrain 305 for safety”** — a second SFT pass already costs ~62 points
+  (legal-304 → 242 in our earlier arm).
+* **System layer instead.** `ops/chat/safety.py` (crisis gate v2: **15/15** crisis recall,
+  **0/62** benign false positives) + `ops/chat/risk_gate.py` (L1 crisis → L2 rules → L2 classifier →
+  model → L3 output) + a 3-class TF-IDF/LR classifier (`risk_clf_v2`): **85.6% recall @ 1.3%
+  benign false-block** on a held-out split, hard-blocks 0/50 benign edge probes, catches 5/5
+  out-of-scope prompts (4 hard + 1 soft). On the RAG side we measured **85–92% false refusal on real
+  named-document questions**, traced it to BM25 treating the 《title》 as noise, and the system-layer
+  fix (doc-scoped retrieval + IDF coverage) moved an 82-question judgement set from 18/82 to
+  **81/82 correct decisions**. Paper line: **capability to the model, policy to the system.**
+* **External-base reference (same 610 ruler).** Qwen2.5-1.5B LoRA: rule 378 / semantic **425**;
+  Qwen2.5-7B LoRA: 344 / **415**; 7B + abstain-mix: 287 / **364** (abstain goes 7%→25% while
+  relevant false-abstain falls 9→3, but knowledge drops 64→38). Our best from-scratch 1.5B (305)
+  is therefore ~110–120 semantic points behind a mature 1.5B base — a **base** gap, not a
+  recipe gap. Back-filled arms: xiangyu-indoss ×2 **231/251**, domain-v2facts ×4 **237/262**
+  (validates the 021-line script score 235 within 2 points).
 
 ## Speech & letters — the other two rulers (not part of the 610)
 
