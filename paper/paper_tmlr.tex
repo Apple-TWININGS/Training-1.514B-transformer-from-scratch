@@ -1650,7 +1650,7 @@ grounding only, 2 token-epochs            & 129 & 147 & 14 & 36 & 57\% \\
 \quad + 22\% random replay                &  92 & 101 & 19 & 27 & 45\% \\
 \quad + 40\% stratified replay            & 175 & 196 & 10 & 43 & 47\% \\
 ORPO v1 (1.5k preference pairs, 300 steps, lr $5{\times}10^{-6}$) & 8 & 8 & -- & -- & -- \\
-ORPO v2 (same pairs, 60 steps, lr $1{\times}10^{-6}$) & 61 & 64 & -- & -- & -- \\
+ORPO v2 (same pairs, 60 steps, lr $1{\times}10^{-6}$) & 104 & 114 & -- & -- & -- \\
 \bottomrule
 \end{tabular}
 \caption{Model-layer attempts to buy refusal/grounding behaviour. The ``false abstain'' column counts
@@ -1671,7 +1671,7 @@ distribution squeezes tool, code and safety behaviour out of the model.
 continue on refusal data --- is the failure mode reported in \cite{qi2023,lermen2024}. In our own
 history a second SFT pass on the legal arm (\texttt{legal-304}) already costs about 62 semantic points
 (304 $\rightarrow$ 242), and a 300-step preference-optimisation pass collapses the model to 8/610 with
-100\% over-refusal, and even a 60-step, lr-$10^{-6}$ variant still lands at 64/610. We therefore freeze the 305 arm and move the policy out of the weights.
+100\% over-refusal, and even a 60-step, lr-$10^{-6}$ variant still lands at 114/610. We therefore freeze the 305 arm and move the policy out of the weights.
 
 \paragraph{System layer instead.} We implement four layers --- a rule-based crisis gate, weighted
 evidence rules, a three-class character-ngram classifier, and an output check --- and measure each on
