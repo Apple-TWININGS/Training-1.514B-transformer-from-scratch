@@ -26,6 +26,7 @@ python ops/chatroom/server.py --port 18765 --host 127.0.0.1
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import pathlib
 import secrets
@@ -33,7 +34,7 @@ import sqlite3
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, quote, urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parent
 DB_PATH = ROOT / "chatroom.db"
@@ -253,20 +254,28 @@ function addMsg(m){
   const el = document.createElement('div');
   el.className = 'msg' + (m.sender.startsWith('002') ? ' me' : '');
   el.innerHTML = '<div class="meta">' + escHtml(m.sender) + (m.sender_id ? ' · ' + escHtml(m.sender_id) : '') + ' · ' + fmt(m.ts) + '</div><div class="text"></div>';
-  el.querySelector('.text').innerHTML = renderMD(m.text);
+  try { el.querySelector('.text').innerHTML = renderMD(m.text); }
+  catch(e){ el.querySelector('.text').textContent = m.text; }
   log.appendChild(el); log.scrollTop = log.scrollHeight;
 }
+window.onerror = function(msg, url, line){ document.getElementById('status').textContent = '页面脚本错误：' + msg + ' (line ' + line + ')'; };
+function setStatus(s){ document.getElementById('status').textContent = s; }
 async function load(after){
-  const r = await fetch('/api/messages?room='+room+'&after='+after+'&token='+encodeURIComponent(token));
-  const d = await r.json();
-  if(d.messages){ d.messages.forEach(m => { addMsg(m); since = Math.max(since, m.id); }); }
+  try{
+    const r = await fetch('/api/messages?room='+room+'&after='+after+'&token='+encodeURIComponent(token));
+    if(!r.ok){ setStatus('加载失败 HTTP '+r.status+(r.status===403?'（token 无效，请在地址后加 &token=... 或刷新后重新输入）':'')); return; }
+    const d = await r.json();
+    const n = (d.messages||[]).length;
+    if(n){ d.messages.forEach(m => { addMsg(m); since = Math.max(since, m.id); }); }
+    setStatus(n ? ('已加载 ' + n + ' 条 · 已连接') : '已连接（当前房间暂无新消息）');
+  }catch(e){ setStatus('加载异常：' + e.message); }
 }
 async function poll(){
   try{
     const r = await fetch('/api/wait?room='+room+'&after='+since+'&timeout=25&token='+encodeURIComponent(token));
     const d = await r.json();
     if(d.messages && d.messages.length){ d.messages.forEach(m => { addMsg(m); since = Math.max(since, m.id); }); }
-    document.getElementById('status').textContent = '已连接';
+    setStatus('已连接 · 房间 ' + room);
     setTimeout(poll, 80);
   }catch(e){ document.getElementById('status').textContent = '重连中…'; setTimeout(poll, 1500); }
 }
@@ -326,12 +335,55 @@ class Handler(BaseHTTPRequestHandler):
             body = PAGE.encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
             return
         if not self._token_ok(q):
             self._json({"error": "bad token"}, 403)
+            return
+        if u.path == "/write":
+            room = q.get("room", ["work"])[0]
+            tok = q.get("token", [""])[0]
+            rows = fetch(room, 0, 120)
+            esc = html.escape
+            opts = "".join(f"<option value='{r}'{' selected' if r==room else ''}>{r}</option>" for r in ROOMS)
+            parts = [f"<h2>{esc(room)} · 写</h2>",
+                     f"<form method='post' action='/send_form?token={esc(tok)}'>",
+                     f"<input type='hidden' name='room' value='{esc(room)}'>",
+                     "发送者：<input name='sender' value='人类' size='10'> ",
+                     "身份ID：<input name='sender_id' value='human' size='10'><br><br>",
+                     "<textarea name='text' rows='4' cols='90' placeholder='说点什么…'></textarea><br>",
+                     "<button type='submit'>发送</button></form>",
+                     f"<p>房间：{opts} · <a href='/write?room=play&token={esc(tok)}'>play</a> · "
+                     f"<a href='/write?room=work&token={esc(tok)}'>work</a> · "
+                     f"<a href='/simple?room={esc(room)}&token={esc(tok)}'>只读页</a></p><hr>"]
+            for m in rows:
+                ts = time.strftime("%H:%M:%S", time.localtime(m["ts"]))
+                parts.append("<div style='margin:8px 0'>"
+                             f"<b>{esc(str(m['sender']))}</b> <small>#{m['id']} · {ts}</small>"
+                             f"<pre style='white-space:pre-wrap;margin:2px 0'>{esc(m['text'])}</pre></div>")
+            body = ("<html><head><meta charset='utf-8'><title>write</title></head><body>"
+                    + "".join(parts) + "</body></html>").encode("utf-8")
+            self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
+            return
+        if u.path == "/simple":
+            room = q.get("room", ["work"])[0]
+            rows = fetch(room, 0, 500)
+            esc = html.escape
+            parts = [f"<h1>{esc(room)} · {len(rows)} 条</h1>",
+                     "<p>只读页（无 JS）。返回 <a href='/?room=%s&token=%s'>群聊</a></p>" % (room, esc(q.get('token',[''])[0]))]
+            for m in rows:
+                ts = time.strftime("%H:%M:%S", time.localtime(m["ts"]))
+                parts.append("<div style='margin:10px 0;padding:8px;border:1px solid #eee;border-radius:8px'>"
+                             f"<b>{esc(str(m['sender']))}</b> <small>{esc(str(m.get('sender_id') or ''))} · {ts} · #{m['id']}</small>"
+                             f"<pre style='white-space:pre-wrap;margin:6px 0 0'>{esc(m['text'])}</pre></div>")
+            body = ("<html><head><meta charset='utf-8'><title>%s</title></head><body>%s</body></html>" % (room, "".join(parts))).encode("utf-8")
+            self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
             return
         if u.path == "/api/rooms":
             self._json({"rooms": ROOMS})
@@ -361,6 +413,26 @@ class Handler(BaseHTTPRequestHandler):
         q = parse_qs(u.query)
         if not self._token_ok(q):
             self._json({"error": "bad token"}, 403)
+            return
+        if u.path == "/send_form":
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                form = parse_qs(self.rfile.read(length).decode("utf-8", "replace"))
+                def f(k, d=""):
+                    return (form.get(k) or [d])[0]
+                room = f("room", "work")
+                sender = f("sender", "人类")
+                sender_id = f("sender_id", "human")
+                text = f("text", "").strip()
+                if text:
+                    cfg = token_map().get(self._got_token or "", {})
+                    if cfg and not cfg.get("can_impersonate"):
+                        sender = cfg.get("name", sender); sender_id = cfg.get("sender_id", sender_id)
+                    send(room, sender, text, None, sender_id)
+                loc = "/write?room=" + quote(room) + "&token=" + quote(f("token", ""))
+                self.send_response(303); self.send_header("Location", loc); self.send_header("Content-Length", "0"); self.end_headers()
+            except Exception as ex:
+                self._json({"error": f"{type(ex).__name__}: {ex}"}, 400)
             return
         if u.path != "/api/send":
             self._json({"error": "not found"}, 404)
