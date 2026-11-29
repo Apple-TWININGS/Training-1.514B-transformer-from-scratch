@@ -106,6 +106,18 @@ def fetch(room: str, after: int, limit: int = 200) -> list[dict]:
     return [dict(r) for r in rows]
 
 
+def fetch_tail(room: str, limit: int = 20) -> list[dict]:
+    """返回房间最近 limit 条消息（按 id 升序），用于"先看最新"的场景。"""
+    limit = max(1, min(int(limit), 500))
+    conn = db()
+    rows = conn.execute(
+        "SELECT id, ts, room, sender, sender_id, text, reply_to FROM messages WHERE room=? ORDER BY id DESC LIMIT ?",
+        (room, limit),
+    ).fetchall()
+    conn.close()
+    return [dict(r) for r in reversed(rows)]
+
+
 def send(room: str, sender: str, text: str, reply_to: int | None = None, sender_id: str = "") -> dict:
     conn = db()
     cur = conn.execute(
@@ -340,6 +352,9 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
+        if u.path == "/api/health":
+            self._json({"ok": True, "rooms": ROOMS})
+            return
         if not self._token_ok(q):
             self._json({"error": "bad token"}, 403)
             return
@@ -391,7 +406,10 @@ class Handler(BaseHTTPRequestHandler):
             room = q.get("room", ["play"])[0]
             after = int(q.get("after", ["0"])[0])
             limit = int(q.get("limit", ["200"])[0])
-            self._json({"messages": fetch(room, after, limit)})
+            if q.get("tail", ["0"])[0] == "1":
+                self._json({"messages": fetch_tail(room, limit)})
+            else:
+                self._json({"messages": fetch(room, after, limit)})
         elif u.path == "/api/wait":
             room = q.get("room", ["play"])[0]
             after = int(q.get("after", ["0"])[0])
