@@ -51,7 +51,7 @@ v8.16 起改用 002 最新基座（83.3%）并采用「英语 ×2、代码 ×2�
 | + 22% random replay | base100p | 同上 + 随机 replay | 92 / **101** | rel 19 / 误伤 27 / irr 45% / none 0% |
 | + 40% stratified replay | base100p | grounding + abstain + replay 4,140（1:1:1） | 175 / **196** | rel 10 / 误伤 43 / irr 47% / none 5% |
 | ORPO v1 | base100p | 1,500 偏好对，300 步，lr 5e-6 | **8 / 8** | 良性探针过度拒答 **58% → 100%** |
-| ORPO v2 | base100p | 60 步，lr 1e-6，混 replay 对 | 评测中 | 训练 loss 几乎不动（剂量过小） |
+| ORPO v2 | base100p | 60 步，lr 1e-6，混 replay 对 | **61 / 64** | 良性探针过度拒答 58% → **68%**（小剂量仍大幅伤能力） |
 
 三条读法：
 1. **extractive「资料→摘抄」SFT 会覆盖 tool/code/safety 行为**，且 replay 比例不是解药（22%→40% 只把
@@ -114,7 +114,7 @@ v8.16 起改用 002 最新基座（83.3%）并采用「英语 ×2、代码 ×2�
   arXiv:2310.03693, 2023。
 - Lermen et al., *LoRA Fine-tuning Efficiently Undoes Safety Training in Llama 2-Chat 70B*, ICLR 2024。
 - 我们的差异：在 1.5B 上把"安全/拒答数据本身"作为变量，量化**行为覆盖**（grounding 数据会顺带毁掉
-  tool/code/safety，即使不含拒答负例），并给出 ORPO 的**剂量-响应崩溃点**（300 步/lr5e-6 → 8/610）。
+  tool/code/safety，即使不含拒答负例），并给出 ORPO 的**剂量-响应崩溃点**（300 步/lr5e-6 → 8/610；60 步/lr1e-6 → 64/610——剂量-响应不单调安全）。
 
 ### 3. 过度拒答 / 安全边界（over-refusal）
 - Röttger et al., *XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language
