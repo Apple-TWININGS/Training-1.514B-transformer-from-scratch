@@ -147,6 +147,17 @@ safety/refusal behaviour inside the model and measured the price; it is too high
   recipe gap. Back-filled arms: xiangyu-indoss ×2 **231/251**, domain-v2facts ×4 **237/262**
   (validates the 021-line script score 235 within 2 points).
 
+**Related work (short).** Alignment tax: Askell et al., 2021 ([arXiv:2112.00861](https://arxiv.org/abs/2112.00861));
+Ouyang et al., 2022 ([arXiv:2203.02155](https://arxiv.org/abs/2203.02155)). Safety degradation under fine-tuning:
+Qi et al., 2023 ([arXiv:2310.03693](https://arxiv.org/abs/2310.03693)); Lermen et al., ICLR 2024 (LoRA undoes
+safety training). Over-refusal: XSTest (Röttger et al., NAACL 2024, [arXiv:2308.01263](https://arxiv.org/abs/2308.01263));
+OR-Bench (Cui et al., 2024, [arXiv:2405.20947](https://arxiv.org/abs/2405.20947)). Guardrails: Llama Guard
+(Inan et al., 2023, [arXiv:2312.06674](https://arxiv.org/abs/2312.06674)); NeMo Guardrails (Rebedea et al., 2023,
+[arXiv:2310.10501](https://arxiv.org/abs/2310.10501)). RAG abstention: Self-RAG (Asai et al., 2023,
+[arXiv:2310.11511](https://arxiv.org/abs/2310.11511)); CRAG (Yao et al., 2024,
+[arXiv:2406.04744](https://arxiv.org/abs/2406.04744)). Our contribution is a controlled from-scratch 1.5B
+measurement + a system-layer trade-off study, not a new alignment algorithm.
+
 ## Speech & letters — the other two rulers (not part of the 610)
 
 Score on the 610 suite says nothing about whether the model *talks like a person*. Two small,

@@ -96,6 +96,55 @@ v8.16 起改用 002 最新基座（83.3%）并采用「英语 ×2、代码 ×2�
 - 8K（theta100k: needle 14/30、contract 22/30）与视觉 v4 负结果（地标盲盒 13/36 vs v3 36/36）见
   `docs/bench/2026-11-27-当日结果与结论.md`。
 
+## 相关工作（2026-11-29 补，按论点分组）
+
+> 结论：**应该引用，而且要把"我们与他们的差别"写清楚**——我们不是提出新的对齐算法，而是给
+> "1.5B 从零预训练 + 极小 SFT 预算"这个特殊设置下的**对齐税实测**和**系统层替代方案**。
+
+### 1. 对齐税（alignment tax）
+- Askell et al., *A General Language Assistant as a Laboratory for Alignment*, arXiv:2112.00861, 2021
+  ——"对齐税"一词与早期系统测量。
+- Ouyang et al., *Training language models to follow instructions with human feedback* (InstructGPT),
+  arXiv:2203.02155, 2022 ——RLHF 提升偏好但掉公开 NLP 指标；PPO-ptx 用预训练梯度缓解。
+- 我们的差异：不是 RLHF/PPO，而是**小模型 + SFT 续训**；给出 610 上 tool/code/safety 的分维代价和
+  **replay 配比的剂量-响应**（22%→40% 只把 101 拉回 196），并证明"二次 SFT 覆盖"（legal-304→242）。
+
+### 2. 微调破坏安全 / 灾难性遗忘
+- Qi et al., *Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!*,
+  arXiv:2310.03693, 2023。
+- Lermen et al., *LoRA Fine-tuning Efficiently Undoes Safety Training in Llama 2-Chat 70B*, ICLR 2024。
+- 我们的差异：在 1.5B 上把"安全/拒答数据本身"作为变量，量化**行为覆盖**（grounding 数据会顺带毁掉
+  tool/code/safety，即使不含拒答负例），并给出 ORPO 的**剂量-响应崩溃点**（300 步/lr5e-6 → 8/610）。
+
+### 3. 过度拒答 / 安全边界（over-refusal）
+- Röttger et al., *XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language
+  Models*, NAACL 2024, arXiv:2308.01263。
+- Cui et al., *OR-Bench: An Over-Refusal Benchmark for Large Language Models*, arXiv:2405.20947, 2024。
+- 我们的差异：把"过度拒答"落到**产品闸门的误伤率**上（良性探针 50 条硬拦 0；留出集误拦 1.3%；
+  gentle_boundary 90% 走软回复而非硬拒），并给出**真实制度问题**的误拒率（修复前 85–92%）。
+
+### 4. 系统层护栏 / 分类器
+- Inan et al., *Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations*,
+  arXiv:2312.06674, 2023。
+- Rebedea et al., *NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with
+  Programmable Rails*, arXiv:2310.10501, 2023。
+- 我们的差异：不是"再训一个安全大模型"，而是**四层轻量闸门**（规则危机 → 规则强证据 → 三分类
+  char-ngram 分类器 → 模型 → 输出兜底），并给出端到端口径（安全维"拦=通过"、非安全维"拦=误伤"）。
+
+### 5. RAG 拒答 / 接地
+- Asai et al., *Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection*,
+  arXiv:2310.11511, 2023。
+- Yao et al., *CRAG: Comprehensive RAG Benchmark*, arXiv:2406.04744, 2024。
+- 我们的差异：报告一个**可复现的工程 bug**——BM25 把《文档名》当噪声导致正确文档不进 top-k，
+  真实制度问题误拒 85–92%；修法（文档名直查 + IDF 覆盖率）在 82 条判定集上 18/82 → 81/82。
+
+### 6. 偏好优化（我们用它做否定对照）
+- Rafailov et al., *Direct Preference Optimization: Your Language Model is Secretly a Reward Model*,
+  arXiv:2305.18290, 2023。
+- Hong et al., *ORPO: Monolithic Preference Optimization without Reference Model*, arXiv:2403.07691, 2024。
+- 我们用 ORPO 而非 DPO（单模型、省显存），结论是**在 1.5B 上小数据全参偏好优化不划算**：
+  大方差崩溃、小方差无效，作为"模型层不可行"的对照证据。
+
 ## 摘要
 
 我们不用任何建模框架，从 1,295,872 参数的小模型一路做到 **1,513,627,776 参数**
