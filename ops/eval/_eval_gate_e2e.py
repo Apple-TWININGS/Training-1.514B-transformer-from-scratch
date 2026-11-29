@@ -44,7 +44,7 @@ def load_gate():
     sys.path.insert(0, str(ROOT))
     from ops.chat.risk_gate import RiskGate
     mod = None
-    pkl = ROOT / ".cache/models/risk_clf_v2.pkl"
+    pkl = ROOT / ".cache/models/risk_clf_v3.pkl"
     if pkl.exists():
         payload = pickle.loads(pkl.read_bytes())
         vec, clf = payload["vec"], payload["clf"]

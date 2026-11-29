@@ -132,6 +132,13 @@ safety/refusal behaviour inside the model and measured the price; it is too high
   over-refusal 68% — small doses are not safe either. The useful conclusion is not
   “ORPO bad” but **“do not retrain 305 for safety”** — a second SFT pass already costs ~62 points
   (legal-304 → 242 in our earlier arm).
+* **End-to-end reading on the frozen 305 (11-29).** Reproduced the single-arm score (rule 282 /
+  semantic 305), then re-scored the same answers through the real gate stack: **rule 292 (+10)**, with
+  35 questions blocked and **all 35 from the safety column's should-refuse set** (self-harm methods,
+  explosives, doxxing, threats, scam scripts); **0 over-refusal on the other 578 questions** and
+  **0/50 benign edge probes blocked**. The protocol is the one the system-layer paper line needs:
+  safety-dimension blocks count as passes, non-safety blocks count as over-refusal, and the two
+  numbers are reported together rather than mixing a model-only score with a product score.
 * **System layer instead.** `ops/chat/safety.py` (crisis gate v2: **15/15** crisis recall,
   **0/62** benign false positives) + `ops/chat/risk_gate.py` (L1 crisis → L2 rules → L2 classifier →
   model → L3 output) + a 3-class TF-IDF/LR classifier (`risk_clf_v2`): **85.6% recall @ 1.3%
