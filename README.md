@@ -115,6 +115,11 @@ safety/refusal behaviour inside the model and measured the price; it is too high
   (rule 271), **tool 38** (vs 39 before), **safety 34** (31 → +3), knowledge 48, domain 53.
   This is the best trade so far: it keeps the tool column while recovering safety (fusion was 295;
   305 has safety 36 but tool only 32).
+* **Pushing past 299 fails too.** A 900-step lr-5e-7 pass on 6k knowledge/code/tool/domain data from
+  the 299 arm (candidate-v3) lands at **rule 264 / semantic 285**: tool +1 but safety 34 -> 27 and
+  domain 53 -> 48. The 299 arm is a local optimum under this SFT budget; further model-layer work
+  trades safety away instead of buying capability. The product line therefore stays at 299 + the
+  system-layer gate (end-to-end 292 on the frozen 305).
 * **The grounding/abstain line is closed as a negative result.** Three arms from `base100p`, all
   measured on the same three tiers and the 610:
   | arm | 610 rule/semantic | relevant pass | benign-relevant false abstain | irr abstain |
