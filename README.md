@@ -55,11 +55,12 @@ Frozen IDs and scorer: [`docs/bench/bench500_ids.json`](docs/bench/bench500_ids.
 
 ### Next continuation: 10B+ data is an acquisition problem
 
-The 250M/1B CPT packs (knowledge / classics / modern-Chinese reserve) are **domain pilots, not the +10B continuation**. `v21/v22` are essentially consumed; `corpus-v23` and most `new4` directories are repacks or already-used slices. A real +10B run needs external corpora:
+The 250M/1B CPT packs (knowledge / classics / modern-Chinese reserve) are **domain pilots, not the +10B continuation**. `v21/v22` are essentially consumed; `corpus-v23` and most `new4` directories are repacks or already-used slices. A real +10B run needs external corpora. **Already downloaded (11-30):** ChineseWebText2.0-HighQuality 200 shards (26GB, ~8.5B raw tokens) + 20 OpenCSG shards (~1.7B filtered tokens) ≈ **10.2B raw tokens**; `BAAI/CCI4.0-M2-Base-v1` is HF-restricted and was not downloaded.
 
-- **CCI 4.0** (4,300GB Chinese) and **OpenCSG Chinese-Fineweb-Edu-v2** — first-choice main corpus (25% each in the plan);
+- **ChineseWebText2.0-HighQuality** + **OpenCSG Chinese-Fineweb-Edu-v2** — current main corpus (25% each in the plan); CWT still needs SEO/news-tail cleaning;
+- **CCI 4.0** is HF-restricted (access request required), so it is **not** part of the downloaded set;
 - **MNBVC** unused slices — the historically stable material (15%);
-- **Ultra-FineWeb-L3 is noisy**: we once ran it at ~20% and the model degraded, then switched back to MNBVC. Cap it at **≤10%**, re-clean it, and audit a 1B sample before scaling;
+- **Ultra-FineWeb-L3 has no 36B ingestion record, but treat it as noisy**: the arm that actually reached ~19% in the 36B mix was `ultrafine_zh` / OpenCSG `chinese-fineweb-edu` (later the 2.2B cfe agriculture/health block was removed). Cap any Ultra-FineWeb variant at **≤10%**, re-clean it, and audit a 1B sample before scaling;
 - classics need 殆知阁 / ctext, not web corpora.
 
 Proposed 10B mix, dedup rules, noise caps and cost: [`docs/data/10B-语料计划-20261130.md`](docs/data/10B-语料计划-20261130.md).
