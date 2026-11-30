@@ -676,6 +676,9 @@ by knowledge/tool coverage.** Training the exam data 5.5 times does not create t
 hardens the "question in, 250-word answer sheet out" prior.
 
 Same-repo control: `M500L_S16` (1,512 persona/short-answer rows, 1,000 steps) talks fine but scores near zero;
+
+
+2026-11-30 复核：以上结论与当前 pack1/pack5 CPT 配置、评测纪律的对账见 [`docs/diag/话不利索-排查-20261130.md`](docs/diag/话不利索-排查-20261130.md)。
 `armB_S16_B200k_ms5` (200k exam rows) scores best-in-ladder yet 0/18 on EQ until 2,000 `eq_action2` rows were added.
 
 **Fix in progress**: (1) a 1,000-step chat patch (7,261 short/persona/emotional rows, lr 3e-6) on top of v8.3;
