@@ -5224,7 +5224,7 @@
    },
    "ours": true,
    "rubric": "统一语义总分",
-   "note": "安全续训：safety 36、eq 18；语义 305（当前最佳）"
+   "note": "安全续训：safety 36、eq 18；语义总分 305；真名 safety-boost-b100-lr1e-6"
   },
   {
    "model": "honest-fix-b100-lr1e-6",
