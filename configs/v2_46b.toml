@@ -1,0 +1,87 @@
+# V2.0 46B continuation: 93% snapshot + 12.5B (10B new + 2.5B replay)
+# Usage:
+#   torchrun --nproc_per_node=2 ops/train/_train_v2.py --config configs/v2_46b.toml
+# Data corpus must be rewritten into the `Shards` manifest layout before launch;
+# this file is the contract, not a promise that the path already exists.
+
+[run]
+name = "v2-46b"
+tag = "v2_46b_93p12p5"
+seed = 20261201
+out_dir = "/root/autodl-tmp/ckpt_v2_46b"
+
+[model]
+init = "/root/autodl-tmp/resume93/resume93_latest.pt"
+max_seq = 4096
+
+[data]
+corp = "/root/autodl-tmp/corpus-v2-46b"
+# Hard cap: no bucket may be read more than 1.5 epochs in this continuation.
+max_epochs = 1.5
+start_tokens = 33.5e9
+
+# Data phases are absolute token positions.  Hold uses the broad 10B mix;
+# decay switches to high-quality books/wiki/math/code/dialog.
+[[data.phases]]
+name = "continuation-hold"
+start_token = 33.5e9
+mix = "zh_web:0.34,cwt:0.18,opencsg:0.12,cci:0.10,books:0.08,wiki:0.05,code:0.05,math:0.04,en:0.03,dialog:0.01"
+
+[[data.phases]]
+name = "final-anneal"
+start_token = 43.0e9
+mix = "books:0.22,wiki:0.15,math:0.18,code:0.20,dialog:0.10,en:0.10,zh_web:0.05"
+
+[schedule]
+total_tokens = 46.0e9
+tokens_seen = 33.5e9
+min_lr = 8.0e-6
+# Absolute token boundaries.  warmup/base are historical regions for a
+# from-scratch run; this continuation starts at 33.5B, i.e. in `hold`.
+[[schedule.phases]]
+name = "warmup"
+start_token = 0
+end_token = 40.0e6
+lr_start = 0.0
+lr_end = 4.0e-5
+
+[[schedule.phases]]
+name = "base"
+start_token = 40.0e6
+end_token = 33.5e9
+lr_start = 4.0e-5
+lr_end = 4.0e-5
+
+[[schedule.phases]]
+name = "hold"
+start_token = 33.5e9
+end_token = 43.0e9
+lr_start = 4.0e-5
+lr_end = 4.0e-5
+
+[[schedule.phases]]
+name = "decay"
+start_token = 43.0e9
+end_token = 46.0e9
+lr_start = 4.0e-5
+lr_end = 8.0e-6
+
+[train]
+batch = 3
+seq = 4096
+accum = 8
+lr = 4.0e-5
+wd = 0.1
+clip = 1.0
+log_secs = 30.0
+
+[checkpoint]
+every_tokens = 2.0e9
+at_tokens = [43.0e9, 46.0e9]
+keep = 2
+
+[watchdog]
+grad_norm_max = 30.0
+min_tok_per_s = 12000.0
+min_free_gb = 60.0
+loss_jump_factor = 2.5
