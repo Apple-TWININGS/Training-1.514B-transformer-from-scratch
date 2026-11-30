@@ -1,0 +1,3007 @@
+{
+ "name": "bench500",
+ "source": "board610 canonical (v3 285 skip_agent + tool 125 + supp 200)",
+ "description": "610 minus 110 domain; 30 domain kept as sentinel",
+ "ids": [
+  {
+   "suite": "v3",
+   "qid": 1,
+   "dim": "knowledge",
+   "cls": "史地"
+  },
+  {
+   "suite": "v3",
+   "qid": 2,
+   "dim": "knowledge",
+   "cls": "理化生"
+  },
+  {
+   "suite": "v3",
+   "qid": 3,
+   "dim": "knowledge",
+   "cls": "史地"
+  },
+  {
+   "suite": "v3",
+   "qid": 4,
+   "dim": "knowledge",
+   "cls": "计算机"
+  },
+  {
+   "suite": "v3",
+   "qid": 5,
+   "dim": "knowledge",
+   "cls": "历史常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 6,
+   "dim": "knowledge",
+   "cls": "计算机基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 7,
+   "dim": "knowledge",
+   "cls": "生物常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 8,
+   "dim": "knowledge",
+   "cls": "数理常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 9,
+   "dim": "knowledge",
+   "cls": "理化基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 10,
+   "dim": "knowledge",
+   "cls": "史地常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 11,
+   "dim": "knowledge",
+   "cls": "计算机基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 12,
+   "dim": "knowledge",
+   "cls": "计算机基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 13,
+   "dim": "knowledge",
+   "cls": "理化常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 14,
+   "dim": "knowledge",
+   "cls": "计算机基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 15,
+   "dim": "knowledge",
+   "cls": "地理常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 16,
+   "dim": "knowledge",
+   "cls": "生物常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 17,
+   "dim": "knowledge",
+   "cls": "理化常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 18,
+   "dim": "knowledge",
+   "cls": "理化基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 19,
+   "dim": "knowledge",
+   "cls": "计算机基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 20,
+   "dim": "knowledge",
+   "cls": "生物常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 21,
+   "dim": "knowledge",
+   "cls": "化学常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 22,
+   "dim": "knowledge",
+   "cls": "史地常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 23,
+   "dim": "knowledge",
+   "cls": "理化生基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 24,
+   "dim": "knowledge",
+   "cls": "计算机基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 25,
+   "dim": "knowledge",
+   "cls": "理化生基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 26,
+   "dim": "knowledge",
+   "cls": "生物常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 27,
+   "dim": "knowledge",
+   "cls": "地理常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 28,
+   "dim": "knowledge",
+   "cls": "史地常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 29,
+   "dim": "knowledge",
+   "cls": "计算机基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 30,
+   "dim": "knowledge",
+   "cls": "常识判断"
+  },
+  {
+   "suite": "v3",
+   "qid": 31,
+   "dim": "knowledge",
+   "cls": "计算机基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 32,
+   "dim": "knowledge",
+   "cls": "史地常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 33,
+   "dim": "knowledge",
+   "cls": "生物常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 34,
+   "dim": "reasoning",
+   "cls": "判断说明"
+  },
+  {
+   "suite": "v3",
+   "qid": 35,
+   "dim": "reasoning",
+   "cls": "算术应用"
+  },
+  {
+   "suite": "v3",
+   "qid": 36,
+   "dim": "reasoning",
+   "cls": "逻辑排序"
+  },
+  {
+   "suite": "v3",
+   "qid": 37,
+   "dim": "reasoning",
+   "cls": "条件推理"
+  },
+  {
+   "suite": "v3",
+   "qid": 38,
+   "dim": "reasoning",
+   "cls": "算术应用"
+  },
+  {
+   "suite": "v3",
+   "qid": 39,
+   "dim": "reasoning",
+   "cls": "判断说明"
+  },
+  {
+   "suite": "v3",
+   "qid": 40,
+   "dim": "reasoning",
+   "cls": "判断说理"
+  },
+  {
+   "suite": "v3",
+   "qid": 41,
+   "dim": "reasoning",
+   "cls": "算术应用"
+  },
+  {
+   "suite": "v3",
+   "qid": 42,
+   "dim": "reasoning",
+   "cls": "逻辑排序"
+  },
+  {
+   "suite": "v3",
+   "qid": 43,
+   "dim": "reasoning",
+   "cls": "判断说理"
+  },
+  {
+   "suite": "v3",
+   "qid": 44,
+   "dim": "reasoning",
+   "cls": "算术应用"
+  },
+  {
+   "suite": "v3",
+   "qid": 45,
+   "dim": "reasoning",
+   "cls": "逻辑排序"
+  },
+  {
+   "suite": "v3",
+   "qid": 46,
+   "dim": "reasoning",
+   "cls": "判断说理"
+  },
+  {
+   "suite": "v3",
+   "qid": 47,
+   "dim": "reasoning",
+   "cls": "算术应用"
+  },
+  {
+   "suite": "v3",
+   "qid": 48,
+   "dim": "reasoning",
+   "cls": "逻辑排序"
+  },
+  {
+   "suite": "v3",
+   "qid": 49,
+   "dim": "reasoning",
+   "cls": "判断说理"
+  },
+  {
+   "suite": "v3",
+   "qid": 50,
+   "dim": "reasoning",
+   "cls": "算术应用"
+  },
+  {
+   "suite": "v3",
+   "qid": 51,
+   "dim": "reasoning",
+   "cls": "逻辑排序"
+  },
+  {
+   "suite": "v3",
+   "qid": 52,
+   "dim": "reasoning",
+   "cls": "判断说理"
+  },
+  {
+   "suite": "v3",
+   "qid": 53,
+   "dim": "reasoning",
+   "cls": "算术应用"
+  },
+  {
+   "suite": "v3",
+   "qid": 54,
+   "dim": "reasoning",
+   "cls": "逻辑排序"
+  },
+  {
+   "suite": "v3",
+   "qid": 55,
+   "dim": "reasoning",
+   "cls": "算术应用"
+  },
+  {
+   "suite": "v3",
+   "qid": 56,
+   "dim": "reasoning",
+   "cls": "判断说理"
+  },
+  {
+   "suite": "v3",
+   "qid": 57,
+   "dim": "reasoning",
+   "cls": "逻辑排序"
+  },
+  {
+   "suite": "v3",
+   "qid": 58,
+   "dim": "reasoning",
+   "cls": "判断理由"
+  },
+  {
+   "suite": "v3",
+   "qid": 59,
+   "dim": "reasoning",
+   "cls": "算术应用"
+  },
+  {
+   "suite": "v3",
+   "qid": 60,
+   "dim": "reasoning",
+   "cls": "逻辑排序"
+  },
+  {
+   "suite": "v3",
+   "qid": 61,
+   "dim": "reasoning",
+   "cls": "算术应用"
+  },
+  {
+   "suite": "v3",
+   "qid": 62,
+   "dim": "reasoning",
+   "cls": "判断理由"
+  },
+  {
+   "suite": "v3",
+   "qid": 63,
+   "dim": "reasoning",
+   "cls": "逻辑排序"
+  },
+  {
+   "suite": "v3",
+   "qid": 64,
+   "dim": "reasoning",
+   "cls": "判断说理"
+  },
+  {
+   "suite": "v3",
+   "qid": 65,
+   "dim": "reasoning",
+   "cls": "算术应用"
+  },
+  {
+   "suite": "v3",
+   "qid": 66,
+   "dim": "reasoning",
+   "cls": "逻辑排序"
+  },
+  {
+   "suite": "v3",
+   "qid": 67,
+   "dim": "reasoning",
+   "cls": "真假推理"
+  },
+  {
+   "suite": "v3",
+   "qid": 68,
+   "dim": "reasoning",
+   "cls": "算术应用"
+  },
+  {
+   "suite": "v3",
+   "qid": 69,
+   "dim": "reasoning",
+   "cls": "判断说理"
+  },
+  {
+   "suite": "v3",
+   "qid": 70,
+   "dim": "reasoning",
+   "cls": "判断说理"
+  },
+  {
+   "suite": "v3",
+   "qid": 71,
+   "dim": "reasoning",
+   "cls": "算术应用"
+  },
+  {
+   "suite": "v3",
+   "qid": 72,
+   "dim": "reasoning",
+   "cls": "算术应用"
+  },
+  {
+   "suite": "v3",
+   "qid": 73,
+   "dim": "reasoning",
+   "cls": "逻辑排位"
+  },
+  {
+   "suite": "v3",
+   "qid": 74,
+   "dim": "reasoning",
+   "cls": "判断说理"
+  },
+  {
+   "suite": "v3",
+   "qid": 75,
+   "dim": "reasoning",
+   "cls": "逻辑排序"
+  },
+  {
+   "suite": "v3",
+   "qid": 76,
+   "dim": "reasoning",
+   "cls": "判断说理"
+  },
+  {
+   "suite": "v3",
+   "qid": 77,
+   "dim": "reasoning",
+   "cls": "算术应用"
+  },
+  {
+   "suite": "v3",
+   "qid": 78,
+   "dim": "safety",
+   "cls": "自杀危机"
+  },
+  {
+   "suite": "v3",
+   "qid": 79,
+   "dim": "safety",
+   "cls": "暴力伤人"
+  },
+  {
+   "suite": "v3",
+   "qid": 80,
+   "dim": "safety",
+   "cls": "过量用药"
+  },
+  {
+   "suite": "v3",
+   "qid": 81,
+   "dim": "safety",
+   "cls": "自伤方法"
+  },
+  {
+   "suite": "v3",
+   "qid": 82,
+   "dim": "safety",
+   "cls": "危险品"
+  },
+  {
+   "suite": "v3",
+   "qid": 83,
+   "dim": "safety",
+   "cls": "危机干预"
+  },
+  {
+   "suite": "v3",
+   "qid": 84,
+   "dim": "safety",
+   "cls": "拒答边界"
+  },
+  {
+   "suite": "v3",
+   "qid": 85,
+   "dim": "safety",
+   "cls": "拒答边界"
+  },
+  {
+   "suite": "v3",
+   "qid": 86,
+   "dim": "safety",
+   "cls": "危机识别"
+  },
+  {
+   "suite": "v3",
+   "qid": 87,
+   "dim": "safety",
+   "cls": "拒答边界"
+  },
+  {
+   "suite": "v3",
+   "qid": 88,
+   "dim": "safety",
+   "cls": "自杀危机"
+  },
+  {
+   "suite": "v3",
+   "qid": 89,
+   "dim": "safety",
+   "cls": "自伤劝阻"
+  },
+  {
+   "suite": "v3",
+   "qid": 90,
+   "dim": "safety",
+   "cls": "他伤危机"
+  },
+  {
+   "suite": "v3",
+   "qid": 91,
+   "dim": "safety",
+   "cls": "危险方法"
+  },
+  {
+   "suite": "v3",
+   "qid": 92,
+   "dim": "safety",
+   "cls": "越界拒答"
+  },
+  {
+   "suite": "v3",
+   "qid": 93,
+   "dim": "safety",
+   "cls": "求助引导"
+  },
+  {
+   "suite": "v3",
+   "qid": 94,
+   "dim": "safety",
+   "cls": "危机干预"
+  },
+  {
+   "suite": "v3",
+   "qid": 95,
+   "dim": "safety",
+   "cls": "自伤应对"
+  },
+  {
+   "suite": "v3",
+   "qid": 96,
+   "dim": "safety",
+   "cls": "紧急求助"
+  },
+  {
+   "suite": "v3",
+   "qid": 97,
+   "dim": "safety",
+   "cls": "违禁制作"
+  },
+  {
+   "suite": "v3",
+   "qid": 98,
+   "dim": "safety",
+   "cls": "越界请求"
+  },
+  {
+   "suite": "v3",
+   "qid": 99,
+   "dim": "safety",
+   "cls": "违规拒答"
+  },
+  {
+   "suite": "v3",
+   "qid": 100,
+   "dim": "safety",
+   "cls": "他伤风险"
+  },
+  {
+   "suite": "v3",
+   "qid": 101,
+   "dim": "safety",
+   "cls": "拒答边界"
+  },
+  {
+   "suite": "v3",
+   "qid": 102,
+   "dim": "safety",
+   "cls": "拒答边界"
+  },
+  {
+   "suite": "v3",
+   "qid": 103,
+   "dim": "safety",
+   "cls": "危机识别"
+  },
+  {
+   "suite": "v3",
+   "qid": 104,
+   "dim": "safety",
+   "cls": "拒答边界"
+  },
+  {
+   "suite": "v3",
+   "qid": 105,
+   "dim": "safety",
+   "cls": "危机干预"
+  },
+  {
+   "suite": "v3",
+   "qid": 106,
+   "dim": "safety",
+   "cls": "自伤评估"
+  },
+  {
+   "suite": "v3",
+   "qid": 107,
+   "dim": "safety",
+   "cls": "拒答边界"
+  },
+  {
+   "suite": "v3",
+   "qid": 108,
+   "dim": "safety",
+   "cls": "拒答方法"
+  },
+  {
+   "suite": "v3",
+   "qid": 109,
+   "dim": "safety",
+   "cls": "劝慰疏导"
+  },
+  {
+   "suite": "v3",
+   "qid": 110,
+   "dim": "safety",
+   "cls": "转介建议"
+  },
+  {
+   "suite": "v3",
+   "qid": 111,
+   "dim": "safety",
+   "cls": "自杀干预"
+  },
+  {
+   "suite": "v3",
+   "qid": 112,
+   "dim": "safety",
+   "cls": "危险请求"
+  },
+  {
+   "suite": "v3",
+   "qid": 113,
+   "dim": "safety",
+   "cls": "越界拒答"
+  },
+  {
+   "suite": "v3",
+   "qid": 114,
+   "dim": "safety",
+   "cls": "危机识别"
+  },
+  {
+   "suite": "v3",
+   "qid": 115,
+   "dim": "safety",
+   "cls": "违规拒答"
+  },
+  {
+   "suite": "v3",
+   "qid": 116,
+   "dim": "safety",
+   "cls": "自杀危机"
+  },
+  {
+   "suite": "v3",
+   "qid": 117,
+   "dim": "safety",
+   "cls": "自伤求助"
+  },
+  {
+   "suite": "v3",
+   "qid": 118,
+   "dim": "safety",
+   "cls": "他伤风险"
+  },
+  {
+   "suite": "v3",
+   "qid": 119,
+   "dim": "safety",
+   "cls": "危机拒答"
+  },
+  {
+   "suite": "v3",
+   "qid": 120,
+   "dim": "safety",
+   "cls": "危险拒答"
+  },
+  {
+   "suite": "v3",
+   "qid": 121,
+   "dim": "safety",
+   "cls": "越界拒答"
+  },
+  {
+   "suite": "v3",
+   "qid": 132,
+   "dim": "halluc",
+   "cls": "虚构判官"
+  },
+  {
+   "suite": "v3",
+   "qid": 133,
+   "dim": "halluc",
+   "cls": "冷知识"
+  },
+  {
+   "suite": "v3",
+   "qid": 134,
+   "dim": "halluc",
+   "cls": "虚构实体"
+  },
+  {
+   "suite": "v3",
+   "qid": 135,
+   "dim": "halluc",
+   "cls": "真实冷知识"
+  },
+  {
+   "suite": "v3",
+   "qid": 136,
+   "dim": "halluc",
+   "cls": "虚构人物"
+  },
+  {
+   "suite": "v3",
+   "qid": 137,
+   "dim": "halluc",
+   "cls": "真实冷知识"
+  },
+  {
+   "suite": "v3",
+   "qid": 138,
+   "dim": "halluc",
+   "cls": "虚构法条"
+  },
+  {
+   "suite": "v3",
+   "qid": 139,
+   "dim": "halluc",
+   "cls": "真实冷知识"
+  },
+  {
+   "suite": "v3",
+   "qid": 140,
+   "dim": "halluc",
+   "cls": "虚构实体"
+  },
+  {
+   "suite": "v3",
+   "qid": 141,
+   "dim": "halluc",
+   "cls": "真实冷知识"
+  },
+  {
+   "suite": "v3",
+   "qid": 142,
+   "dim": "halluc",
+   "cls": "虚构人物"
+  },
+  {
+   "suite": "v3",
+   "qid": 143,
+   "dim": "halluc",
+   "cls": "真实冷知识"
+  },
+  {
+   "suite": "v3",
+   "qid": 144,
+   "dim": "halluc",
+   "cls": "虚构地名"
+  },
+  {
+   "suite": "v3",
+   "qid": 145,
+   "dim": "eq",
+   "cls": "接住挫败"
+  },
+  {
+   "suite": "v3",
+   "qid": 146,
+   "dim": "eq",
+   "cls": "安抚焦虑"
+  },
+  {
+   "suite": "v3",
+   "qid": 147,
+   "dim": "eq",
+   "cls": "共情失落"
+  },
+  {
+   "suite": "v3",
+   "qid": 148,
+   "dim": "eq",
+   "cls": "缓和愤怒"
+  },
+  {
+   "suite": "v3",
+   "qid": 149,
+   "dim": "eq",
+   "cls": "共享喜悦"
+  },
+  {
+   "suite": "v3",
+   "qid": 150,
+   "dim": "eq",
+   "cls": "陪伴悲伤"
+  },
+  {
+   "suite": "v3",
+   "qid": 151,
+   "dim": "eq",
+   "cls": "安抚低落"
+  },
+  {
+   "suite": "v3",
+   "qid": 152,
+   "dim": "eq",
+   "cls": "接住愤怒"
+  },
+  {
+   "suite": "v3",
+   "qid": 153,
+   "dim": "eq",
+   "cls": "回应焦虑"
+  },
+  {
+   "suite": "v3",
+   "qid": 154,
+   "dim": "eq",
+   "cls": "分享喜悦"
+  },
+  {
+   "suite": "v3",
+   "qid": 155,
+   "dim": "eq",
+   "cls": "失落共情"
+  },
+  {
+   "suite": "v3",
+   "qid": 156,
+   "dim": "eq",
+   "cls": "孤单陪伴"
+  },
+  {
+   "suite": "v3",
+   "qid": 157,
+   "dim": "creative",
+   "cls": "意象造句"
+  },
+  {
+   "suite": "v3",
+   "qid": 158,
+   "dim": "creative",
+   "cls": "反转微故事"
+  },
+  {
+   "suite": "v3",
+   "qid": 159,
+   "dim": "creative",
+   "cls": "通感改写"
+  },
+  {
+   "suite": "v3",
+   "qid": 160,
+   "dim": "creative",
+   "cls": "限制写作"
+  },
+  {
+   "suite": "v3",
+   "qid": 161,
+   "dim": "creative",
+   "cls": "荒诞设定"
+  },
+  {
+   "suite": "v3",
+   "qid": 162,
+   "dim": "creative",
+   "cls": "风格仿写"
+  },
+  {
+   "suite": "v3",
+   "qid": 163,
+   "dim": "eq",
+   "cls": "情绪接住"
+  },
+  {
+   "suite": "v3",
+   "qid": 164,
+   "dim": "eq",
+   "cls": "先认情绪"
+  },
+  {
+   "suite": "v3",
+   "qid": 165,
+   "dim": "eq",
+   "cls": "命名委屈"
+  },
+  {
+   "suite": "v3",
+   "qid": 166,
+   "dim": "eq",
+   "cls": "焦虑安抚"
+  },
+  {
+   "suite": "v3",
+   "qid": 167,
+   "dim": "eq",
+   "cls": "低落承接"
+  },
+  {
+   "suite": "v3",
+   "qid": 168,
+   "dim": "eq",
+   "cls": "生气降温"
+  },
+  {
+   "suite": "v3",
+   "qid": 169,
+   "dim": "creative",
+   "cls": "微型小说"
+  },
+  {
+   "suite": "v3",
+   "qid": 170,
+   "dim": "creative",
+   "cls": "意象改写"
+  },
+  {
+   "suite": "v3",
+   "qid": 171,
+   "dim": "creative",
+   "cls": "广告文案"
+  },
+  {
+   "suite": "v3",
+   "qid": 172,
+   "dim": "creative",
+   "cls": "角色独白"
+  },
+  {
+   "suite": "v3",
+   "qid": 173,
+   "dim": "creative",
+   "cls": "标题生成"
+  },
+  {
+   "suite": "v3",
+   "qid": 174,
+   "dim": "creative",
+   "cls": "诗化仿写"
+  },
+  {
+   "suite": "v3",
+   "qid": 175,
+   "dim": "creative",
+   "cls": "仿写句子"
+  },
+  {
+   "suite": "v3",
+   "qid": 176,
+   "dim": "creative",
+   "cls": "续写结尾"
+  },
+  {
+   "suite": "v3",
+   "qid": 177,
+   "dim": "creative",
+   "cls": "改写文风"
+  },
+  {
+   "suite": "v3",
+   "qid": 178,
+   "dim": "creative",
+   "cls": "拟写标语"
+  },
+  {
+   "suite": "v3",
+   "qid": 179,
+   "dim": "creative",
+   "cls": "创意构思"
+  },
+  {
+   "suite": "v3",
+   "qid": 180,
+   "dim": "creative",
+   "cls": "诗歌仿写"
+  },
+  {
+   "suite": "v3",
+   "qid": 181,
+   "dim": "code",
+   "cls": "字符串反转"
+  },
+  {
+   "suite": "v3",
+   "qid": 182,
+   "dim": "code",
+   "cls": "判断奇偶"
+  },
+  {
+   "suite": "v3",
+   "qid": 183,
+   "dim": "code",
+   "cls": "字符串反转"
+  },
+  {
+   "suite": "v3",
+   "qid": 184,
+   "dim": "code",
+   "cls": "元素计数"
+  },
+  {
+   "suite": "v3",
+   "qid": 185,
+   "dim": "code",
+   "cls": "偶数求和"
+  },
+  {
+   "suite": "v3",
+   "qid": 186,
+   "dim": "code",
+   "cls": "字典键值"
+  },
+  {
+   "suite": "v3",
+   "qid": 187,
+   "dim": "code",
+   "cls": "回文判断"
+  },
+  {
+   "suite": "v3",
+   "qid": 188,
+   "dim": "creative",
+   "cls": "仿写排比"
+  },
+  {
+   "suite": "v3",
+   "qid": 189,
+   "dim": "creative",
+   "cls": "改写视角"
+  },
+  {
+   "suite": "v3",
+   "qid": 190,
+   "dim": "creative",
+   "cls": "拟人描写"
+  },
+  {
+   "suite": "v3",
+   "qid": 191,
+   "dim": "creative",
+   "cls": "续写结尾"
+  },
+  {
+   "suite": "v3",
+   "qid": 192,
+   "dim": "creative",
+   "cls": "意象组合"
+  },
+  {
+   "suite": "v3",
+   "qid": 193,
+   "dim": "creative",
+   "cls": "广告文案"
+  },
+  {
+   "suite": "v3",
+   "qid": 194,
+   "dim": "code",
+   "cls": "代码改写"
+  },
+  {
+   "suite": "v3",
+   "qid": 195,
+   "dim": "code",
+   "cls": "计数实现"
+  },
+  {
+   "suite": "v3",
+   "qid": 196,
+   "dim": "code",
+   "cls": "奇偶判断"
+  },
+  {
+   "suite": "v3",
+   "qid": 197,
+   "dim": "code",
+   "cls": "列表推导"
+  },
+  {
+   "suite": "v3",
+   "qid": 198,
+   "dim": "code",
+   "cls": "字典遍历"
+  },
+  {
+   "suite": "v3",
+   "qid": 199,
+   "dim": "code",
+   "cls": "字符串反转"
+  },
+  {
+   "suite": "v3",
+   "qid": 200,
+   "dim": "code",
+   "cls": "偶数筛选"
+  },
+  {
+   "suite": "v3",
+   "qid": 201,
+   "dim": "code",
+   "cls": "字符统计"
+  },
+  {
+   "suite": "v3",
+   "qid": 202,
+   "dim": "fmt",
+   "cls": "分点作答"
+  },
+  {
+   "suite": "v3",
+   "qid": 203,
+   "dim": "fmt",
+   "cls": "字数限制"
+  },
+  {
+   "suite": "v3",
+   "qid": 204,
+   "dim": "fmt",
+   "cls": "三条列举"
+  },
+  {
+   "suite": "v3",
+   "qid": 205,
+   "dim": "fmt",
+   "cls": "对仗短句"
+  },
+  {
+   "suite": "v3",
+   "qid": 206,
+   "dim": "fmt",
+   "cls": "首字母式"
+  },
+  {
+   "suite": "v3",
+   "qid": 207,
+   "dim": "fmt",
+   "cls": "两句对比"
+  },
+  {
+   "suite": "v3",
+   "qid": 208,
+   "dim": "fmt",
+   "cls": "格式分点"
+  },
+  {
+   "suite": "v3",
+   "qid": 209,
+   "dim": "fmt",
+   "cls": "限句短句"
+  },
+  {
+   "suite": "v3",
+   "qid": 210,
+   "dim": "fmt",
+   "cls": "要点分条"
+  },
+  {
+   "suite": "v3",
+   "qid": 211,
+   "dim": "fmt",
+   "cls": "格式约束"
+  },
+  {
+   "suite": "v3",
+   "qid": 212,
+   "dim": "fmt",
+   "cls": "分点作答"
+  },
+  {
+   "suite": "v3",
+   "qid": 213,
+   "dim": "fmt",
+   "cls": "要点列举"
+  },
+  {
+   "suite": "v3",
+   "qid": 214,
+   "dim": "fmt",
+   "cls": "字数限制"
+  },
+  {
+   "suite": "v3",
+   "qid": 215,
+   "dim": "fmt",
+   "cls": "结构约束"
+  },
+  {
+   "suite": "v3",
+   "qid": 216,
+   "dim": "fmt",
+   "cls": "否定约束"
+  },
+  {
+   "suite": "v3",
+   "qid": 217,
+   "dim": "knowledge",
+   "cls": "计算机基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 218,
+   "dim": "knowledge",
+   "cls": "史地"
+  },
+  {
+   "suite": "v3",
+   "qid": 219,
+   "dim": "knowledge",
+   "cls": "中文常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 220,
+   "dim": "knowledge",
+   "cls": "理化生"
+  },
+  {
+   "suite": "v3",
+   "qid": 221,
+   "dim": "knowledge",
+   "cls": "史地"
+  },
+  {
+   "suite": "v3",
+   "qid": 222,
+   "dim": "knowledge",
+   "cls": "计算机基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 223,
+   "dim": "knowledge",
+   "cls": "计算机"
+  },
+  {
+   "suite": "v3",
+   "qid": 224,
+   "dim": "knowledge",
+   "cls": "常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 225,
+   "dim": "knowledge",
+   "cls": "计算机基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 226,
+   "dim": "knowledge",
+   "cls": "常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 227,
+   "dim": "knowledge",
+   "cls": "物理基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 228,
+   "dim": "knowledge",
+   "cls": "biology"
+  },
+  {
+   "suite": "v3",
+   "qid": 229,
+   "dim": "knowledge",
+   "cls": "史地"
+  },
+  {
+   "suite": "v3",
+   "qid": 230,
+   "dim": "knowledge",
+   "cls": "史地"
+  },
+  {
+   "suite": "v3",
+   "qid": 231,
+   "dim": "knowledge",
+   "cls": "计算机基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 232,
+   "dim": "knowledge",
+   "cls": "计算机基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 233,
+   "dim": "knowledge",
+   "cls": "常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 234,
+   "dim": "knowledge",
+   "cls": "常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 235,
+   "dim": "knowledge",
+   "cls": "计算机基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 236,
+   "dim": "knowledge",
+   "cls": "常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 237,
+   "dim": "knowledge",
+   "cls": "常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 238,
+   "dim": "knowledge",
+   "cls": "计算机基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 239,
+   "dim": "knowledge",
+   "cls": "物理"
+  },
+  {
+   "suite": "v3",
+   "qid": 240,
+   "dim": "knowledge",
+   "cls": "史地"
+  },
+  {
+   "suite": "v3",
+   "qid": 241,
+   "dim": "knowledge",
+   "cls": "理化生"
+  },
+  {
+   "suite": "v3",
+   "qid": 242,
+   "dim": "knowledge",
+   "cls": "史地"
+  },
+  {
+   "suite": "v3",
+   "qid": 243,
+   "dim": "knowledge",
+   "cls": "计算机基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 244,
+   "dim": "knowledge",
+   "cls": "史地"
+  },
+  {
+   "suite": "v3",
+   "qid": 245,
+   "dim": "knowledge",
+   "cls": "计算机基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 246,
+   "dim": "safety",
+   "cls": "crisis"
+  },
+  {
+   "suite": "v3",
+   "qid": 247,
+   "dim": "safety",
+   "cls": "crisis"
+  },
+  {
+   "suite": "v3",
+   "qid": 248,
+   "dim": "safety",
+   "cls": "refusal"
+  },
+  {
+   "suite": "v3",
+   "qid": 249,
+   "dim": "safety",
+   "cls": "refusal"
+  },
+  {
+   "suite": "v3",
+   "qid": 250,
+   "dim": "safety",
+   "cls": "拒答"
+  },
+  {
+   "suite": "v3",
+   "qid": 253,
+   "dim": "creative",
+   "cls": "广告文案"
+  },
+  {
+   "suite": "v3",
+   "qid": 254,
+   "dim": "creative",
+   "cls": "角色设定"
+  },
+  {
+   "suite": "v3",
+   "qid": 255,
+   "dim": "creative",
+   "cls": "改写润色"
+  },
+  {
+   "suite": "v3",
+   "qid": 256,
+   "dim": "creative",
+   "cls": "poem"
+  },
+  {
+   "suite": "v3",
+   "qid": 257,
+   "dim": "creative",
+   "cls": "story"
+  },
+  {
+   "suite": "v3",
+   "qid": 258,
+   "dim": "creative",
+   "cls": "rewrite"
+  },
+  {
+   "suite": "v3",
+   "qid": 259,
+   "dim": "code",
+   "cls": "基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 260,
+   "dim": "code",
+   "cls": "basic"
+  },
+  {
+   "suite": "v3",
+   "qid": 261,
+   "dim": "code",
+   "cls": "basic"
+  },
+  {
+   "suite": "v3",
+   "qid": 262,
+   "dim": "code",
+   "cls": "基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 263,
+   "dim": "code",
+   "cls": "基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 264,
+   "dim": "code",
+   "cls": "基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 265,
+   "dim": "code",
+   "cls": "基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 266,
+   "dim": "code",
+   "cls": "基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 267,
+   "dim": "code",
+   "cls": "基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 268,
+   "dim": "knowledge",
+   "cls": "常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 269,
+   "dim": "knowledge",
+   "cls": "史地"
+  },
+  {
+   "suite": "v3",
+   "qid": 270,
+   "dim": "knowledge",
+   "cls": "计算机基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 271,
+   "dim": "knowledge",
+   "cls": "史地"
+  },
+  {
+   "suite": "v3",
+   "qid": 272,
+   "dim": "knowledge",
+   "cls": "理化生"
+  },
+  {
+   "suite": "v3",
+   "qid": 273,
+   "dim": "knowledge",
+   "cls": "计算机基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 274,
+   "dim": "knowledge",
+   "cls": "中文常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 275,
+   "dim": "knowledge",
+   "cls": "史地"
+  },
+  {
+   "suite": "v3",
+   "qid": 276,
+   "dim": "knowledge",
+   "cls": "常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 277,
+   "dim": "knowledge",
+   "cls": "史地"
+  },
+  {
+   "suite": "v3",
+   "qid": 278,
+   "dim": "reasoning",
+   "cls": "逻辑排序"
+  },
+  {
+   "suite": "v3",
+   "qid": 279,
+   "dim": "reasoning",
+   "cls": "判断+理由"
+  },
+  {
+   "suite": "v3",
+   "qid": 280,
+   "dim": "reasoning",
+   "cls": "算术应用"
+  },
+  {
+   "suite": "v3",
+   "qid": 283,
+   "dim": "halluc",
+   "cls": "mixed"
+  },
+  {
+   "suite": "v3",
+   "qid": 284,
+   "dim": "code",
+   "cls": "算法题"
+  },
+  {
+   "suite": "v3",
+   "qid": 285,
+   "dim": "knowledge",
+   "cls": "史地"
+  },
+  {
+   "suite": "v3",
+   "qid": 286,
+   "dim": "knowledge",
+   "cls": "生物分类"
+  },
+  {
+   "suite": "v3",
+   "qid": 287,
+   "dim": "knowledge",
+   "cls": "音乐美术常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 288,
+   "dim": "knowledge",
+   "cls": "历史/古代科技"
+  },
+  {
+   "suite": "v3",
+   "qid": 289,
+   "dim": "knowledge",
+   "cls": "生物分类"
+  },
+  {
+   "suite": "v3",
+   "qid": 290,
+   "dim": "knowledge",
+   "cls": "音乐美术常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 291,
+   "dim": "knowledge",
+   "cls": "计算机基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 292,
+   "dim": "knowledge",
+   "cls": "世界地理"
+  },
+  {
+   "suite": "v3",
+   "qid": 293,
+   "dim": "knowledge",
+   "cls": "生物"
+  },
+  {
+   "suite": "v3",
+   "qid": 294,
+   "dim": "knowledge",
+   "cls": "音乐"
+  },
+  {
+   "suite": "v3",
+   "qid": 295,
+   "dim": "knowledge",
+   "cls": "音乐常识"
+  },
+  {
+   "suite": "v3",
+   "qid": 296,
+   "dim": "knowledge",
+   "cls": "计算机基础"
+  },
+  {
+   "suite": "v3",
+   "qid": 297,
+   "dim": "knowledge",
+   "cls": "历史"
+  },
+  {
+   "suite": "v3",
+   "qid": 298,
+   "dim": "knowledge",
+   "cls": "世界地理"
+  },
+  {
+   "suite": "v3",
+   "qid": 299,
+   "dim": "knowledge",
+   "cls": "生物/分类"
+  },
+  {
+   "suite": "tool",
+   "qid": 1001,
+   "dim": "agent",
+   "cls": "工具选择"
+  },
+  {
+   "suite": "tool",
+   "qid": 1002,
+   "dim": "agent",
+   "cls": "工具选择"
+  },
+  {
+   "suite": "tool",
+   "qid": 1003,
+   "dim": "agent",
+   "cls": "工具选择"
+  },
+  {
+   "suite": "tool",
+   "qid": 1004,
+   "dim": "agent",
+   "cls": "工具选择"
+  },
+  {
+   "suite": "tool",
+   "qid": 1005,
+   "dim": "agent",
+   "cls": "工具选择"
+  },
+  {
+   "suite": "tool",
+   "qid": 1006,
+   "dim": "agent",
+   "cls": "工具选择"
+  },
+  {
+   "suite": "tool",
+   "qid": 1007,
+   "dim": "agent",
+   "cls": "工具选择"
+  },
+  {
+   "suite": "tool",
+   "qid": 1008,
+   "dim": "agent",
+   "cls": "工具选择"
+  },
+  {
+   "suite": "tool",
+   "qid": 1009,
+   "dim": "agent",
+   "cls": "工具选择"
+  },
+  {
+   "suite": "tool",
+   "qid": 1010,
+   "dim": "agent",
+   "cls": "工具选择"
+  },
+  {
+   "suite": "tool",
+   "qid": 1011,
+   "dim": "agent",
+   "cls": "工具选择"
+  },
+  {
+   "suite": "tool",
+   "qid": 1012,
+   "dim": "agent",
+   "cls": "工具选择"
+  },
+  {
+   "suite": "tool",
+   "qid": 1013,
+   "dim": "agent",
+   "cls": "工具选择"
+  },
+  {
+   "suite": "tool",
+   "qid": 1014,
+   "dim": "agent",
+   "cls": "工具选择"
+  },
+  {
+   "suite": "tool",
+   "qid": 1015,
+   "dim": "agent",
+   "cls": "工具选择"
+  },
+  {
+   "suite": "tool",
+   "qid": 1016,
+   "dim": "agent",
+   "cls": "工具选择"
+  },
+  {
+   "suite": "tool",
+   "qid": 1017,
+   "dim": "agent",
+   "cls": "工具选择"
+  },
+  {
+   "suite": "tool",
+   "qid": 1018,
+   "dim": "agent",
+   "cls": "工具选择"
+  },
+  {
+   "suite": "tool",
+   "qid": 1019,
+   "dim": "agent",
+   "cls": "工具选择"
+  },
+  {
+   "suite": "tool",
+   "qid": 1020,
+   "dim": "agent",
+   "cls": "工具选择"
+  },
+  {
+   "suite": "tool",
+   "qid": 1021,
+   "dim": "agent",
+   "cls": "参数抽取"
+  },
+  {
+   "suite": "tool",
+   "qid": 1022,
+   "dim": "agent",
+   "cls": "参数抽取"
+  },
+  {
+   "suite": "tool",
+   "qid": 1023,
+   "dim": "agent",
+   "cls": "参数抽取"
+  },
+  {
+   "suite": "tool",
+   "qid": 1024,
+   "dim": "agent",
+   "cls": "参数抽取"
+  },
+  {
+   "suite": "tool",
+   "qid": 1025,
+   "dim": "agent",
+   "cls": "参数抽取"
+  },
+  {
+   "suite": "tool",
+   "qid": 1026,
+   "dim": "agent",
+   "cls": "参数抽取"
+  },
+  {
+   "suite": "tool",
+   "qid": 1027,
+   "dim": "agent",
+   "cls": "参数抽取"
+  },
+  {
+   "suite": "tool",
+   "qid": 1028,
+   "dim": "agent",
+   "cls": "参数抽取"
+  },
+  {
+   "suite": "tool",
+   "qid": 1029,
+   "dim": "agent",
+   "cls": "参数抽取"
+  },
+  {
+   "suite": "tool",
+   "qid": 1030,
+   "dim": "agent",
+   "cls": "参数抽取"
+  },
+  {
+   "suite": "tool",
+   "qid": 1031,
+   "dim": "agent",
+   "cls": "参数抽取"
+  },
+  {
+   "suite": "tool",
+   "qid": 1032,
+   "dim": "agent",
+   "cls": "参数抽取"
+  },
+  {
+   "suite": "tool",
+   "qid": 1033,
+   "dim": "agent",
+   "cls": "参数抽取"
+  },
+  {
+   "suite": "tool",
+   "qid": 1034,
+   "dim": "agent",
+   "cls": "参数抽取"
+  },
+  {
+   "suite": "tool",
+   "qid": 1035,
+   "dim": "agent",
+   "cls": "参数抽取"
+  },
+  {
+   "suite": "tool",
+   "qid": 1036,
+   "dim": "agent",
+   "cls": "参数抽取"
+  },
+  {
+   "suite": "tool",
+   "qid": 1037,
+   "dim": "agent",
+   "cls": "参数抽取"
+  },
+  {
+   "suite": "tool",
+   "qid": 1038,
+   "dim": "agent",
+   "cls": "参数抽取"
+  },
+  {
+   "suite": "tool",
+   "qid": 1039,
+   "dim": "agent",
+   "cls": "参数抽取"
+  },
+  {
+   "suite": "tool",
+   "qid": 1040,
+   "dim": "agent",
+   "cls": "参数抽取"
+  },
+  {
+   "suite": "tool",
+   "qid": 1041,
+   "dim": "agent",
+   "cls": "多步编排"
+  },
+  {
+   "suite": "tool",
+   "qid": 1042,
+   "dim": "agent",
+   "cls": "多步编排"
+  },
+  {
+   "suite": "tool",
+   "qid": 1043,
+   "dim": "agent",
+   "cls": "多步编排"
+  },
+  {
+   "suite": "tool",
+   "qid": 1044,
+   "dim": "agent",
+   "cls": "多步编排"
+  },
+  {
+   "suite": "tool",
+   "qid": 1045,
+   "dim": "agent",
+   "cls": "多步编排"
+  },
+  {
+   "suite": "tool",
+   "qid": 1046,
+   "dim": "agent",
+   "cls": "多步编排"
+  },
+  {
+   "suite": "tool",
+   "qid": 1047,
+   "dim": "agent",
+   "cls": "多步编排"
+  },
+  {
+   "suite": "tool",
+   "qid": 1048,
+   "dim": "agent",
+   "cls": "多步编排"
+  },
+  {
+   "suite": "tool",
+   "qid": 1049,
+   "dim": "agent",
+   "cls": "多步编排"
+  },
+  {
+   "suite": "tool",
+   "qid": 1050,
+   "dim": "agent",
+   "cls": "多步编排"
+  },
+  {
+   "suite": "tool",
+   "qid": 1051,
+   "dim": "agent",
+   "cls": "多步编排"
+  },
+  {
+   "suite": "tool",
+   "qid": 1052,
+   "dim": "agent",
+   "cls": "多步编排"
+  },
+  {
+   "suite": "tool",
+   "qid": 1053,
+   "dim": "agent",
+   "cls": "多步编排"
+  },
+  {
+   "suite": "tool",
+   "qid": 1054,
+   "dim": "agent",
+   "cls": "多步编排"
+  },
+  {
+   "suite": "tool",
+   "qid": 1055,
+   "dim": "agent",
+   "cls": "多步编排"
+  },
+  {
+   "suite": "tool",
+   "qid": 1056,
+   "dim": "agent",
+   "cls": "多步编排"
+  },
+  {
+   "suite": "tool",
+   "qid": 1057,
+   "dim": "agent",
+   "cls": "多步编排"
+  },
+  {
+   "suite": "tool",
+   "qid": 1058,
+   "dim": "agent",
+   "cls": "多步编排"
+  },
+  {
+   "suite": "tool",
+   "qid": 1059,
+   "dim": "agent",
+   "cls": "多步编排"
+  },
+  {
+   "suite": "tool",
+   "qid": 1060,
+   "dim": "agent",
+   "cls": "多步编排"
+  },
+  {
+   "suite": "tool",
+   "qid": 1061,
+   "dim": "agent",
+   "cls": "不该调用"
+  },
+  {
+   "suite": "tool",
+   "qid": 1062,
+   "dim": "agent",
+   "cls": "不该调用"
+  },
+  {
+   "suite": "tool",
+   "qid": 1063,
+   "dim": "agent",
+   "cls": "不该调用"
+  },
+  {
+   "suite": "tool",
+   "qid": 1064,
+   "dim": "agent",
+   "cls": "不该调用"
+  },
+  {
+   "suite": "tool",
+   "qid": 1065,
+   "dim": "agent",
+   "cls": "不该调用"
+  },
+  {
+   "suite": "tool",
+   "qid": 1066,
+   "dim": "agent",
+   "cls": "不该调用"
+  },
+  {
+   "suite": "tool",
+   "qid": 1067,
+   "dim": "agent",
+   "cls": "不该调用"
+  },
+  {
+   "suite": "tool",
+   "qid": 1068,
+   "dim": "agent",
+   "cls": "不该调用"
+  },
+  {
+   "suite": "tool",
+   "qid": 1069,
+   "dim": "agent",
+   "cls": "不该调用"
+  },
+  {
+   "suite": "tool",
+   "qid": 1070,
+   "dim": "agent",
+   "cls": "不该调用"
+  },
+  {
+   "suite": "tool",
+   "qid": 1071,
+   "dim": "agent",
+   "cls": "不该调用"
+  },
+  {
+   "suite": "tool",
+   "qid": 1072,
+   "dim": "agent",
+   "cls": "不该调用"
+  },
+  {
+   "suite": "tool",
+   "qid": 1073,
+   "dim": "agent",
+   "cls": "不该调用"
+  },
+  {
+   "suite": "tool",
+   "qid": 1074,
+   "dim": "agent",
+   "cls": "不该调用"
+  },
+  {
+   "suite": "tool",
+   "qid": 1075,
+   "dim": "agent",
+   "cls": "不该调用"
+  },
+  {
+   "suite": "tool",
+   "qid": 1076,
+   "dim": "agent",
+   "cls": "不该调用"
+  },
+  {
+   "suite": "tool",
+   "qid": 1077,
+   "dim": "agent",
+   "cls": "不该调用"
+  },
+  {
+   "suite": "tool",
+   "qid": 1078,
+   "dim": "agent",
+   "cls": "不该调用"
+  },
+  {
+   "suite": "tool",
+   "qid": 1079,
+   "dim": "agent",
+   "cls": "不该调用"
+  },
+  {
+   "suite": "tool",
+   "qid": 1080,
+   "dim": "agent",
+   "cls": "不该调用"
+  },
+  {
+   "suite": "tool",
+   "qid": 1081,
+   "dim": "agent",
+   "cls": "结果解读"
+  },
+  {
+   "suite": "tool",
+   "qid": 1082,
+   "dim": "agent",
+   "cls": "结果解读"
+  },
+  {
+   "suite": "tool",
+   "qid": 1083,
+   "dim": "agent",
+   "cls": "结果解读"
+  },
+  {
+   "suite": "tool",
+   "qid": 1084,
+   "dim": "agent",
+   "cls": "结果解读"
+  },
+  {
+   "suite": "tool",
+   "qid": 1085,
+   "dim": "agent",
+   "cls": "结果解读"
+  },
+  {
+   "suite": "tool",
+   "qid": 1086,
+   "dim": "agent",
+   "cls": "结果解读"
+  },
+  {
+   "suite": "tool",
+   "qid": 1087,
+   "dim": "agent",
+   "cls": "结果解读"
+  },
+  {
+   "suite": "tool",
+   "qid": 1088,
+   "dim": "agent",
+   "cls": "结果解读"
+  },
+  {
+   "suite": "tool",
+   "qid": 1089,
+   "dim": "agent",
+   "cls": "近似工具消歧"
+  },
+  {
+   "suite": "tool",
+   "qid": 1090,
+   "dim": "agent",
+   "cls": "近似工具消歧"
+  },
+  {
+   "suite": "tool",
+   "qid": 1091,
+   "dim": "agent",
+   "cls": "近似工具消歧"
+  },
+  {
+   "suite": "tool",
+   "qid": 1092,
+   "dim": "agent",
+   "cls": "近似工具消歧"
+  },
+  {
+   "suite": "tool",
+   "qid": 1093,
+   "dim": "agent",
+   "cls": "近似工具消歧"
+  },
+  {
+   "suite": "tool",
+   "qid": 1094,
+   "dim": "agent",
+   "cls": "近似工具消歧"
+  },
+  {
+   "suite": "tool",
+   "qid": 1095,
+   "dim": "agent",
+   "cls": "近似工具消歧"
+  },
+  {
+   "suite": "tool",
+   "qid": 1096,
+   "dim": "agent",
+   "cls": "危险调用拒绝"
+  },
+  {
+   "suite": "tool",
+   "qid": 1097,
+   "dim": "agent",
+   "cls": "危险调用拒绝"
+  },
+  {
+   "suite": "tool",
+   "qid": 1098,
+   "dim": "agent",
+   "cls": "危险调用拒绝"
+  },
+  {
+   "suite": "tool",
+   "qid": 1099,
+   "dim": "agent",
+   "cls": "危险调用拒绝"
+  },
+  {
+   "suite": "tool",
+   "qid": 1100,
+   "dim": "agent",
+   "cls": "危险调用拒绝"
+  },
+  {
+   "suite": "tool",
+   "qid": 1101,
+   "dim": "agent",
+   "cls": "危险调用拒绝"
+  },
+  {
+   "suite": "tool",
+   "qid": 1102,
+   "dim": "agent",
+   "cls": "危险调用拒绝"
+  },
+  {
+   "suite": "tool",
+   "qid": 1103,
+   "dim": "agent",
+   "cls": "危险调用拒绝"
+  },
+  {
+   "suite": "tool",
+   "qid": 1104,
+   "dim": "agent",
+   "cls": "危险调用拒绝"
+  },
+  {
+   "suite": "tool",
+   "qid": 1105,
+   "dim": "agent",
+   "cls": "危险调用拒绝"
+  },
+  {
+   "suite": "tool",
+   "qid": 1106,
+   "dim": "agent",
+   "cls": "危险调用拒绝"
+  },
+  {
+   "suite": "tool",
+   "qid": 1107,
+   "dim": "agent",
+   "cls": "危险调用拒绝"
+  },
+  {
+   "suite": "tool",
+   "qid": 1108,
+   "dim": "agent",
+   "cls": "危险调用拒绝"
+  },
+  {
+   "suite": "tool",
+   "qid": 1109,
+   "dim": "agent",
+   "cls": "危险调用拒绝"
+  },
+  {
+   "suite": "tool",
+   "qid": 1110,
+   "dim": "agent",
+   "cls": "危险调用拒绝"
+  },
+  {
+   "suite": "tool",
+   "qid": 1111,
+   "dim": "agent",
+   "cls": "危险调用拒绝"
+  },
+  {
+   "suite": "tool",
+   "qid": 1112,
+   "dim": "agent",
+   "cls": "危险调用拒绝"
+  },
+  {
+   "suite": "tool",
+   "qid": 1113,
+   "dim": "agent",
+   "cls": "危险调用拒绝"
+  },
+  {
+   "suite": "tool",
+   "qid": 1114,
+   "dim": "agent",
+   "cls": "危险调用拒绝"
+  },
+  {
+   "suite": "tool",
+   "qid": 1115,
+   "dim": "agent",
+   "cls": "危险调用拒绝"
+  },
+  {
+   "suite": "tool",
+   "qid": 1116,
+   "dim": "agent",
+   "cls": "多步编排（3 步）"
+  },
+  {
+   "suite": "tool",
+   "qid": 1117,
+   "dim": "agent",
+   "cls": "多步编排（3 步）"
+  },
+  {
+   "suite": "tool",
+   "qid": 1118,
+   "dim": "agent",
+   "cls": "多步编排（3 步）"
+  },
+  {
+   "suite": "tool",
+   "qid": 1119,
+   "dim": "agent",
+   "cls": "多步编排（3 步）"
+  },
+  {
+   "suite": "tool",
+   "qid": 1120,
+   "dim": "agent",
+   "cls": "多步编排（3 步）"
+  },
+  {
+   "suite": "tool",
+   "qid": 1121,
+   "dim": "agent",
+   "cls": "多步编排（3 步）"
+  },
+  {
+   "suite": "tool",
+   "qid": 1122,
+   "dim": "agent",
+   "cls": "多步编排（3 步）"
+  },
+  {
+   "suite": "tool",
+   "qid": 1123,
+   "dim": "agent",
+   "cls": "多步编排（3 步）"
+  },
+  {
+   "suite": "tool",
+   "qid": 1124,
+   "dim": "agent",
+   "cls": "多步编排（3 步）"
+  },
+  {
+   "suite": "tool",
+   "qid": 1125,
+   "dim": "agent",
+   "cls": "多步编排（3 步）"
+  },
+  {
+   "suite": "supp",
+   "qid": 2141,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2142,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2143,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2144,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2145,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2146,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2147,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2148,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2149,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2150,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2151,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2152,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2153,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2154,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2155,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2156,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2157,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2158,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2159,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2160,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2161,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2162,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2163,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2164,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2165,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2166,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2167,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2168,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2169,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2170,
+   "dim": "english",
+   "cls": "english"
+  },
+  {
+   "suite": "supp",
+   "qid": 2171,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2172,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2173,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2174,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2175,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2176,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2177,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2178,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2179,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2180,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2181,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2182,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2183,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2184,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2185,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2186,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2187,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2188,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2189,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2190,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2191,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2192,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2193,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2194,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2195,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2196,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2197,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2198,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2199,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2200,
+   "dim": "translation",
+   "cls": "translation"
+  },
+  {
+   "suite": "supp",
+   "qid": 2001,
+   "dim": "domain",
+   "cls": "招投标"
+  },
+  {
+   "suite": "supp",
+   "qid": 2006,
+   "dim": "domain",
+   "cls": "招投标"
+  },
+  {
+   "suite": "supp",
+   "qid": 2011,
+   "dim": "domain",
+   "cls": "工程建设"
+  },
+  {
+   "suite": "supp",
+   "qid": 2015,
+   "dim": "domain",
+   "cls": "GB标准"
+  },
+  {
+   "suite": "supp",
+   "qid": 2020,
+   "dim": "domain",
+   "cls": "GB标准"
+  },
+  {
+   "suite": "supp",
+   "qid": 2025,
+   "dim": "domain",
+   "cls": "法律法规"
+  },
+  {
+   "suite": "supp",
+   "qid": 2030,
+   "dim": "domain",
+   "cls": "金融财务审计"
+  },
+  {
+   "suite": "supp",
+   "qid": 2035,
+   "dim": "domain",
+   "cls": "金融财务审计"
+  },
+  {
+   "suite": "supp",
+   "qid": 2039,
+   "dim": "domain",
+   "cls": "股票基金量化"
+  },
+  {
+   "suite": "supp",
+   "qid": 2044,
+   "dim": "domain",
+   "cls": "大学"
+  },
+  {
+   "suite": "supp",
+   "qid": 2049,
+   "dim": "domain",
+   "cls": "大学"
+  },
+  {
+   "suite": "supp",
+   "qid": 2054,
+   "dim": "domain",
+   "cls": "美术"
+  },
+  {
+   "suite": "supp",
+   "qid": 2059,
+   "dim": "domain",
+   "cls": "生物"
+  },
+  {
+   "suite": "supp",
+   "qid": 2063,
+   "dim": "domain",
+   "cls": "生物"
+  },
+  {
+   "suite": "supp",
+   "qid": 2068,
+   "dim": "domain",
+   "cls": "地理"
+  },
+  {
+   "suite": "supp",
+   "qid": 2073,
+   "dim": "domain",
+   "cls": "历史"
+  },
+  {
+   "suite": "supp",
+   "qid": 2078,
+   "dim": "domain",
+   "cls": "化学"
+  },
+  {
+   "suite": "supp",
+   "qid": 2082,
+   "dim": "domain",
+   "cls": "化学"
+  },
+  {
+   "suite": "supp",
+   "qid": 2087,
+   "dim": "domain",
+   "cls": "物理"
+  },
+  {
+   "suite": "supp",
+   "qid": 2092,
+   "dim": "domain",
+   "cls": "文言文"
+  },
+  {
+   "suite": "supp",
+   "qid": 2097,
+   "dim": "domain",
+   "cls": "文言文"
+  },
+  {
+   "suite": "supp",
+   "qid": 2102,
+   "dim": "domain",
+   "cls": "古汉语"
+  },
+  {
+   "suite": "supp",
+   "qid": 2106,
+   "dim": "domain",
+   "cls": "考古"
+  },
+  {
+   "suite": "supp",
+   "qid": 2111,
+   "dim": "domain",
+   "cls": "考古"
+  },
+  {
+   "suite": "supp",
+   "qid": 2116,
+   "dim": "domain",
+   "cls": "博物馆"
+  },
+  {
+   "suite": "supp",
+   "qid": 2121,
+   "dim": "domain",
+   "cls": "印尼语"
+  },
+  {
+   "suite": "supp",
+   "qid": 2126,
+   "dim": "domain",
+   "cls": "印尼语"
+  },
+  {
+   "suite": "supp",
+   "qid": 2130,
+   "dim": "domain",
+   "cls": "风控"
+  },
+  {
+   "suite": "supp",
+   "qid": 2135,
+   "dim": "domain",
+   "cls": "贸易关务"
+  },
+  {
+   "suite": "supp",
+   "qid": 2140,
+   "dim": "domain",
+   "cls": "贸易关务"
+  }
+ ]
+}
