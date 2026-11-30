@@ -101,7 +101,7 @@ def main() -> int:
         for arm, base, data, total, dims12, sem, why, next_, kind in NEW:
             if arm in existing:
                 continue
-            vals = [arm, base, data, total, *dims12, f"{why}；语义 {sem}。", next_]
+            vals = [arm, base, data, total, sem, *dims12, f"{why}；语义 {sem}。", next_]
             for c, v in enumerate(vals, 1):
                 cell = ws.cell(row, c, v)
                 cell.border = BORDER
