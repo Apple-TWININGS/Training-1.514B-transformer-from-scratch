@@ -57,12 +57,12 @@ Frozen IDs and scorer: [`docs/bench/bench500_ids.json`](docs/bench/bench500_ids.
 
 The 250M/1B CPT packs (knowledge / classics / modern-Chinese reserve) are **domain pilots, not the +10B continuation**. `v21/v22` are essentially consumed; `corpus-v23` and most `new4` directories are repacks or already-used slices. A real +10B run needs external corpora:
 
-- **Ultra-FineWeb-L3** (200B+ Chinese tokens) / **Ultra-FineWeb** (120B) — first choice;
-- **CCI 4.0** (4,300GB Chinese) — quality-scored, stream a subset;
-- **OpenCSG Chinese-Fineweb-Edu-v2** (already used for pack6) — scale by adding shards;
+- **CCI 4.0** (4,300GB Chinese) and **OpenCSG Chinese-Fineweb-Edu-v2** — first-choice main corpus (25% each in the plan);
+- **MNBVC** unused slices — the historically stable material (15%);
+- **Ultra-FineWeb-L3 is noisy**: we once ran it at ~20% and the model degraded, then switched back to MNBVC. Cap it at **≤10%**, re-clean it, and audit a 1B sample before scaling;
 - classics need 殆知阁 / ctext, not web corpora.
 
-Proposed 10B mix, dedup rules, cost and next steps: [`docs/data/10B-语料计划-20261130.md`](docs/data/10B-语料计划-20261130.md).
+Proposed 10B mix, dedup rules, noise caps and cost: [`docs/data/10B-语料计划-20261130.md`](docs/data/10B-语料计划-20261130.md).
 
 
 
