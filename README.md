@@ -9,7 +9,7 @@
 | **Project** | **a personal, from-scratch run** — one person, no borrowed weights, ~¥5.5k of rented A800 time |
 | **Parameters** | **1,513,627,776** (1.51B, embedding-tied) |
 | **Main run** | **36B tokens** = **23.8×** params · **183,105 steps** (196,608 tok/step) |
-| **Continuation plan** | **+10B–20B from the 93% snapshot (≈step 170,000; the 93% point is 170,288 of 183,105) → 46B–56B total**; the 1.17M step index belongs to the superseded 31B plan |
+| **Continuation plan** | **+10B–20B from the 93% snapshot (≈step 170,000; the 93% point is 170,288 of 183,105) → 46B–56B total**; the 1.17M step index belongs to the superseded 31B plan. **The in-repo corpus has no 10B strict-new tokens left** — external corpora must be acquired first, see [`docs/data/10B-语料计划-20261130.md`](docs/data/10B-语料计划-20261130.md) |
 | **Context** | 4K shipping · **32K ladder planned** · YaRN to 64K at inference |
 | **Next model** | **3B**, 32K-native — architecture TBD |
 | **Hardware** | 2× A800-80GB · **68 GB/card** for most of the run, **74 GB/card** since the 11-23 restart (same config; cause not pinned) · GQA + SwiGLU + RMSNorm + RoPE |
@@ -35,6 +35,32 @@
 Also cleaned the RAG KB: **HTML tool/UI pages removed** (17 docs / 22 chunks; 3613 → 3591 chunks), so UI mock text like "清华紫 · 玻璃面板" can no longer be mistaken for knowledge.
 
 Full table and provenance: [`docs/bench/2026-11-30-295-vs-305-良性拒答与RAG.md`](docs/bench/2026-11-30-295-vs-305-良性拒答与RAG.md).
+
+### Bench500 — product ruler (2026-11-30)
+
+610 is kept as the historical ruler; **new arms are judged on Bench500** = 610 minus 110 domain items, keeping 30 domain sentinels. Semantic scores (rule pass + DeepSeek re-judge of rule-fail items):
+
+| Arm | 500 semantic | note |
+|---|---:|---|
+| **305** safety-boost | **256 / 500** | our best; safety 37, agent 32 |
+| 299 tool-safety-repair | 255 / 500 | tool/agent strong, safety 35 |
+| 295 chatfix | 251 / 500 | front-end candidate |
+| **v6 fresh full-mix SFT** | **223 / 500** | failed; safety 19 — not a replacement |
+| Qwen2.5-1.5B LoRA | **336 / 486** | historical answers miss 14 canonical v3 items; still ~80 ahead |
+| Qwen2.5-7B LoRA | 307 / 486 | reader strong, 500 weaker than 1.5B |
+
+Frozen IDs and scorer: [`docs/bench/bench500_ids.json`](docs/bench/bench500_ids.json), [`ops/bench/_score_arm500.py`](ops/bench/_score_arm500.py). Domain is reported but not a KPI.
+
+### Next continuation: 10B+ data is an acquisition problem
+
+The 250M/1B CPT packs (knowledge / classics / modern-Chinese reserve) are **domain pilots, not the +10B continuation**. `v21/v22` are essentially consumed; `corpus-v23` and most `new4` directories are repacks or already-used slices. A real +10B run needs external corpora:
+
+- **Ultra-FineWeb-L3** (200B+ Chinese tokens) / **Ultra-FineWeb** (120B) — first choice;
+- **CCI 4.0** (4,300GB Chinese) — quality-scored, stream a subset;
+- **OpenCSG Chinese-Fineweb-Edu-v2** (already used for pack6) — scale by adding shards;
+- classics need 殆知阁 / ctext, not web corpora.
+
+Proposed 10B mix, dedup rules, cost and next steps: [`docs/data/10B-语料计划-20261130.md`](docs/data/10B-语料计划-20261130.md).
 
 
 
@@ -613,6 +639,8 @@ the base alone; and all numbers are single-run strict 0/1 scores on the 610-item
 re-judging moves totals by a few points, see §6.6). Artefacts: `docs/bench/board_merged.json`,
 `docs/sft/SFT臂与数据包对照-20261126.md`.
 
+**2026-11-30 follow-up.** A fresh full-mix SFT from `base100p` (v6: 140k rows, chatfix + safety + tool + code + math/CoT + notes + classics traps) scored **244/610 rule, 207/500 rule** — below 295/305. Fresh data volume alone does not rescue the recipe; component attribution is in [`docs/bench/bench500-20261130.md`](docs/bench/bench500-20261130.md).
+
 ### 6.3 English corpus: the gap was data, not modelling
 
 `en_other` used to be 4.0% of the mixture while 4.47B English tokens sat available and unused.
@@ -826,6 +854,7 @@ rate. (ROCm 10 still does not list this GPU, Navi 14 / gfx1012.) Full procedure:
 | Post-training | 344k SFT rows (V10) / **36.8k rows (V11)** | SFT + preference optimisation on a much larger instruct set |
 | 610 (keyword ruler) | 234 (38%) | 396 (65%) |
 | 610 (semantic re-judge, 11-26) | **277** (V11-v2) | **469** |
+| **Bench500 semantic (11-30)** | **256 / 500** (305 arm) | **336 / 486** (Qwen answers miss 14 canonical items) |
 
 The gap is **almost entirely tokens and data**, not architecture: the same 28-layer depth and a
 comparable width, but 500× less training and no reward-model filtering or synthetic curriculum.
