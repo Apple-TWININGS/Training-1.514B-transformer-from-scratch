@@ -19,8 +19,23 @@
 | **Behavioural eval** | **Chat 37 (empathy / off-topic / robotic phrasing / orality) + Letters 30 (structural)** for behaviour; **610** (frozen rubric v5.7+patch) for knowledge/tool-calling — boards in `docs/bench/`, protocol in `docs/bench/610-leaderboard-v5.md` |
 | **Current progress** | pre-training **100% DONE** (step 183,105 / **36.0B tokens**, finished 2026-11-26 16:07:55; final loss ~1.29, lr 8e-6) · base100p.pt = 18,163,940,515 bytes, md5 de10437e · 93% snapshot at step 170,000 is on disk (`resume93/`) · last CPU val **3.2161** (step 167k) |
 
+## Latest — 2026-11-30: product split (295 front / 305 safety / reader)
 
----
+**Front-end chat uses 295, not 305.** On the same 610 ruler the two arms are 10 points apart, but their benign over-refusal differs by an order of magnitude:
+
+| Arm | 610 semantic | benign probe over-refusal |
+|---|---:|---:|
+| **295** `chatfix-mix` | **295** | **2/50 = 4%** |
+| **305** `safety-boost` | **305** | **12/50 = 24%** |
+
+305 is the safety-critical arm; 295 is the user-facing arm. Boundaries go to the **system-layer gate** (242-item CI, 0/50 hard blocks on the same benign probe, 1.7% benign false-block on the held-out set), not into model parameters.
+
+**RAG reader: 305 is not enough.** On the 25-question RAG set, 305 scores **7/20 (G1 bare) → 8/20 (G2 with retrieved passages) → 10/20 (G3 honest-no-context)**; extractions still rewrite/hallucinate, and forcing a citation does not fix it. The system layer (retrieval + gate + cloud fallback) reaches **20/20**, but the fallback is a cloud model. Product options are therefore: (a) show retrieved passages directly, or (b) use a stronger reader (Qwen/cloud); do not claim "305 + RAG reads documents".
+
+Also cleaned the RAG KB: **HTML tool/UI pages removed** (17 docs / 22 chunks; 3613 → 3591 chunks), so UI mock text like "清华紫 · 玻璃面板" can no longer be mistaken for knowledge.
+
+Full table and provenance: [`docs/bench/2026-11-30-295-vs-305-良性拒答与RAG.md`](docs/bench/2026-11-30-295-vs-305-良性拒答与RAG.md).
+
 
 
 ## Training curves
