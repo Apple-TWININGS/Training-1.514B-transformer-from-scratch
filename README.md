@@ -30,6 +30,8 @@
 
 305 is the safety-critical arm; 295 is the user-facing arm. Boundaries go to the **system-layer gate** (242-item CI, 0/50 hard blocks on the same benign probe, 1.7% benign false-block on the held-out set), not into model parameters.
 
+**Chat capability has moved on.** The 295/305 `chatfix` line can now hold a conversation; the remaining problem is **fluency / verbosity / answer shape**, not "the model can't talk". §6.5 is a historical v8.3 diagnosis and is marked as such.
+
 **RAG reader: 305 is not enough.** On the 25-question RAG set, 305 scores **7/20 (G1 bare) → 8/20 (G2 with retrieved passages) → 10/20 (G3 honest-no-context)**; extractions still rewrite/hallucinate, and forcing a citation does not fix it. The system layer (retrieval + gate + cloud fallback) reaches **20/20**, but the fallback is a cloud model. Product options are therefore: (a) show retrieved passages directly, or (b) use a stronger reader (Qwen/cloud); do not claim "305 + RAG reads documents".
 
 Also cleaned the RAG KB: **HTML tool/UI pages removed** (17 docs / 22 chunks; 3613 → 3591 chunks), so UI mock text like "清华紫 · 玻璃面板" can no longer be mistaken for knowledge.
@@ -679,7 +681,7 @@ The probe exists because 1,009 of the 200k SFT rows used exactly the minimising
 15k subset and keeps only answers that validate first and then give an actionable step.
 
 
-### 6.5 2026-11-22: v4plus, v8.3, and why the model "can't talk"
+### 6.5 2026-11-22: v4plus, v8.3, and why the model "couldn't talk" (historical)
 
 | Item | Value |
 |---|---|
@@ -702,6 +704,12 @@ The probe exists because 1,009 of the 200k SFT rows used exactly the minimising
 Conclusion: **"can it talk" is set by the share of short, conversational answers; "can it answer exams"
 by knowledge/tool coverage.** Training the exam data 5.5 times does not create the former — it just
 hardens the "question in, 250-word answer sheet out" prior.
+
+> **2026-11-30 update.** This is a **historical** diagnosis of v8.3. The later `chatfix` line
+> (`295`) and the safety arm (`305`) **can hold a conversation** — the remaining defect is
+> **fluency / verbosity / answer shape**, not "cannot talk". Do not quote §6.5 as the current
+> state; see [`docs/diag/话不利索-排查-20261130.md`](docs/diag/话不利索-排查-20261130.md) and the
+> Bench500 row in **Latest**.
 
 Same-repo control: `M500L_S16` (1,512 persona/short-answer rows, 1,000 steps) talks fine but scores near zero;
 
