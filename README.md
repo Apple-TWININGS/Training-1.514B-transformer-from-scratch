@@ -4,6 +4,8 @@
 
 ## At a glance
 
+> **Handoff after context compression:** [`docs/status/HANDOFF-20261201-1055.md`](docs/status/HANDOFF-20261201-1055.md).
+
 > **Closed decisions** (do not re-open): [`docs/decisions.md`](docs/decisions.md) — safety/abstain stays at the system layer, Bench500 semantic is the KPI, no more SFT data expansion after V9-clean, no 100%+2B/93%+2B product CPT.
 
 | | |
