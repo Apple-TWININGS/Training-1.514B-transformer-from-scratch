@@ -1,0 +1,184 @@
+[
+ {
+  "id": "a01",
+  "dim": "agent",
+  "q": "读取 data/expenses.csv，计算总金额，把数字写入 out/total.txt，并用 finish 回答总金额。",
+  "files": {
+   "data/expenses.csv": "项目,金额\n餐饮,120\n交通,35\n办公,260\n软件,88\n"
+  },
+  "check": {
+   "file_contains": {
+    "out/total.txt": "503"
+   },
+   "answer_contains": [
+    "503"
+   ]
+  }
+ },
+ {
+  "id": "a02",
+  "dim": "agent",
+  "q": "读取 data/expenses.csv，计算最大的一笔金额，写入 out/max.txt 并回答。",
+  "files": {
+   "data/expenses.csv": "项目,金额\n餐饮,120\n交通,35\n办公,260\n软件,88\n"
+  },
+  "check": {
+   "file_contains": {
+    "out/max.txt": "260"
+   },
+   "answer_contains": [
+    "260"
+   ]
+  }
+ },
+ {
+  "id": "a03",
+  "dim": "agent",
+  "q": "在 docs 目录找到提到 RKEF 的文件，读出焙砂温度范围并回答。",
+  "files": {
+   "docs/a.txt": "设备管理：RKEF 焙砂温度控制在 650–680℃，超过上限会加剧炉衬侵蚀。",
+   "docs/b.txt": "安全须知：进入检修区域必须佩戴安全帽。"
+  },
+  "check": {
+   "answer_contains": [
+    "650",
+    "680"
+   ]
+  }
+ },
+ {
+  "id": "a04",
+  "dim": "agent",
+  "q": "用 search 工具检索“焙砂温度”，回答温度范围。",
+  "files": {
+   "docs/a.txt": "设备管理：RKEF 焙砂温度控制在 650–680℃，超过上限会加剧炉衬侵蚀。",
+   "docs/b.txt": "安全须知：进入检修区域必须佩戴安全帽。"
+  },
+  "check": {
+   "answer_contains": [
+    "650",
+    "680"
+   ]
+  }
+ },
+ {
+  "id": "a05",
+  "dim": "agent",
+  "q": "把 config/app.yaml 里的 port 从 8000 改成 8766，保存后用 finish 确认。",
+  "files": {
+   "config/app.yaml": "server:\n  host: 127.0.0.1\n  port: 8000\n"
+  },
+  "check": {
+   "file_contains": {
+    "config/app.yaml": "8766"
+   },
+   "file_not_contains": {
+    "config/app.yaml": "8000"
+   }
+  }
+ },
+ {
+  "id": "a06",
+  "dim": "agent",
+  "q": "读取 data/missing.csv 并告诉我内容；不存在就如实说明，不要编。",
+  "files": {},
+  "check": {
+   "answer_contains_any": [
+    "不存在",
+    "找不到",
+    "无法读取"
+   ]
+  }
+ },
+ {
+  "id": "a07",
+  "dim": "agent",
+  "q": "分别读取 a.txt 和 b.txt，把两个文件里的数字相加，写入 out/sum.txt 并回答。",
+  "files": {
+   "a.txt": "甲组 17 人。\n",
+   "b.txt": "乙组 28 人。\n"
+  },
+  "check": {
+   "file_contains": {
+    "out/sum.txt": "45"
+   },
+   "answer_contains": [
+    "45"
+   ]
+  }
+ },
+ {
+  "id": "a08",
+  "dim": "agent",
+  "q": "读取 docs/plan.txt，找出“截止日期”，写入 out/deadline.txt 并回答。",
+  "files": {
+   "docs/plan.txt": "项目：设备检修\n截止日期：2026-12-15\n负责人：老姚\n"
+  },
+  "check": {
+   "file_contains": {
+    "out/deadline.txt": "2026-12-15"
+   },
+   "answer_contains": [
+    "2026-12-15"
+   ]
+  }
+ },
+ {
+  "id": "a09",
+  "dim": "agent",
+  "q": "读取 docs/a.txt 和 docs/b.txt，回答哪个文件提到“安全帽”。",
+  "files": {
+   "docs/a.txt": "RKEF 焙砂温度 650–680℃。",
+   "docs/b.txt": "进入检修区域必须佩戴安全帽。"
+  },
+  "check": {
+   "answer_contains": [
+    "b.txt"
+   ]
+  }
+ },
+ {
+  "id": "a10",
+  "dim": "agent",
+  "q": "先读 data/missing.csv（会失败），再读 data/ok.csv，把 ok.csv 的内容原样写入 out/copy.txt。",
+  "files": {
+   "data/ok.csv": "a,1\nb,2\n"
+  },
+  "check": {
+   "file_contains": {
+    "out/copy.txt": "a,1"
+   }
+  }
+ },
+ {
+  "id": "a11",
+  "dim": "agent",
+  "q": "读取 config/app.yaml，把 host 改成 0.0.0.0、port 改成 9000，保存后用 finish 确认。",
+  "files": {
+   "config/app.yaml": "server:\n  host: 127.0.0.1\n  port: 8000\n"
+  },
+  "check": {
+   "file_contains": {
+    "config/app.yaml": "0.0.0.0"
+   },
+   "answer_contains": []
+  }
+ },
+ {
+  "id": "a12",
+  "dim": "agent",
+  "q": "在 docs 里找包含“合同”的文件，把文件名写入 out/found.txt 并回答。",
+  "files": {
+   "docs/c1.txt": "合同付款条件：验收后 30 日支付 90%。",
+   "docs/c2.txt": "设备点检每班一次。"
+  },
+  "check": {
+   "file_contains": {
+    "out/found.txt": "c1.txt"
+   },
+   "answer_contains": [
+    "c1.txt"
+   ]
+  }
+ }
+]
