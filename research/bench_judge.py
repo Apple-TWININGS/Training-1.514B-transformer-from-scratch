@@ -429,8 +429,12 @@ def _load_code_tests() -> dict:
     try:
         import json as _json
         _TESTS = _json.loads(p.read_text(encoding="utf-8"))
-    except Exception:
-        _TESTS = {}
+    except Exception as exc:  # noqa: BLE001
+        raise RuntimeError(f"code_tests.json 加载失败，拒绝静默空测：{p}") from exc
+    if len(_TESTS) < 25:
+        raise RuntimeError(
+            f"code_tests.json 只有 {len(_TESTS)} 条测试（应 >=25），拒绝静默空测：{p}"
+        )
     return _TESTS
 
 
