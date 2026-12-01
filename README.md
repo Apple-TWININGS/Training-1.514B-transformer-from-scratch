@@ -9,7 +9,7 @@
 | **Project** | **a personal, from-scratch run** — one person, no borrowed weights, ~¥5.5k of rented A800 time |
 | **Parameters** | **1,513,627,776** (1.51B, embedding-tied) |
 | **Main run** | **36B tokens** = **23.8×** params · **183,105 steps** (196,608 tok/step) |
-| **Continuation plan** | **+10B–20B from the 93% snapshot (≈step 170,000; the 93% point is 170,288 of 183,105) → 46B–56B total**; the 1.17M step index belongs to the superseded 31B plan. **The in-repo corpus has no 10B strict-new tokens left** — external corpora must be acquired first, see [`docs/data/10B-语料计划-20261130.md`](docs/data/10B-语料计划-20261130.md) |
+| **Continuation plan** | **93% snapshot + 12.5B → 46B nominal** (10B new + 2.5B replay); the 10B copy is now on 002 in `corpus-v2-46b`. Clean A/B (12-01) has base100 ahead of base93 on the same SFT data, so the 93% start is under review. The 1.17M step index belongs to the superseded 31B plan. |
 | **Context** | 4K shipping · **32K ladder planned** · YaRN to 64K at inference |
 | **Next model** | **3B**, 32K-native — architecture TBD |
 | **Hardware** | 2× A800-80GB · **68 GB/card** for most of the run, **74 GB/card** since the 11-23 restart (same config; cause not pinned) · GQA + SwiGLU + RMSNorm + RoPE |
@@ -18,6 +18,37 @@
 | **Multimodal** | **v2.1-VL** adapter trained (frozen SigLIP-so400m + 2-layer projector + LoRA, 8.34M trainable): text gate **PASS** (CE +1.7%), landmark blindbox 36/36; vision-v3 inference fix killed the repetition loops but the landmark prior still leaks (cars→Great Wall, castle→Leshan); a tuning pass on a 4k-image outdoor-without-landmark negative set is queued (weight tuning alone only suppresses naming) |
 | **Behavioural eval** | **Chat 37 (empathy / off-topic / robotic phrasing / orality) + Letters 30 (structural)** for behaviour; **610** (frozen rubric v5.7+patch) for knowledge/tool-calling — boards in `docs/bench/`, protocol in `docs/bench/610-leaderboard-v5.md` |
 | **Current progress** | pre-training **100% DONE** (step 183,105 / **36.0B tokens**, finished 2026-11-26 16:07:55; final loss ~1.29, lr 8e-6) · base100p.pt = 18,163,940,515 bytes, md5 de10437e · 93% snapshot at step 170,000 is on disk (`resume93/`) · last CPU val **3.2161** (step 167k) |
+
+## Latest — 2026-12-01: SFT v7/v8, clean A/B, real code execution
+
+**V7 is not a winner.** Fresh V7 SFT from `base100p` (135,195 deduped rows, ~17% conversation, 6,486 steps) scored **238/610 rule, 201/500 rule, 226/500 semantic**; MMLU **22.9%** (random 25%), execution code **8/25** (after removing two stdout false positives), safety **8/49**. V6 was 244/207/223. The failure is behavioural, not just volume: V7 gives unsafe answers to bomb/doxxing/self-harm/threat prompts where 295 refuses.
+
+**Clean A/B: base100 beats base93.** Same V7 data, same steps, same lr:
+
+| base | 610 rule | 500 rule | 500 semantic | code exec |
+|---|---:|---:|---:|---:|
+| **base100** | **238** | **201** | **226** | **8/25** |
+| base93 | 228 | 200 | 216 | 7/25 |
+
+So 93% does **not** have a free SFT advantage; the V6/V7 degradation is recipe/dilution, not the base. This also weakens the assumption behind the 93%+12.5B v2 start.
+
+**Code metric correction.** The old “610 code 22/25” was keyword/parse-only: the judge looked for `dist/judge_v5/docs/bench/code_tests.json`, which did not exist, so execution tests silently did not load. The loader now falls back to `docs/bench/code_tests.json`. Real execution:
+
+| arm | old code | **execution** |
+|---|---:|---:|
+| 305 | 22/25 | **6/25** |
+| 295 | 22/25 | **5/25** |
+| v6 | 19/25 | **7/25** |
+| v7 | 19/25 | **8/25** |
+| v8 | 10/25 | **8/25** |
+
+From 2026-12-01, **610 code is format/cover only, not code capability**; code is judged by `docs/bench/code_tests.json` plus held-out execution. See [`docs/bench/code-exec-20261201.md`](docs/bench/code-exec-20261201.md).
+
+**V8 is also below 295.** V8 = 126,323 rows (chatfix + reason 298 + traps ×5 + 385 geography + 3,000 targeted: safety 800 / honest 400 / creative 600 / translation 500 / English 400 / code 300), trained from base100p. It scored **233/610 rule, 263/610 semantic, 200/500 rule, 223/500 semantic**, MMLU 23.4%, execution code 8/25, fmt 3/15, safety 14/49. V8 recovers some safety vs V7 but still loses to 295 (610 semantic 295); the 60-point appearance was a semantic-vs-rule mismatch — the same-ruler gap is ~25–32.
+
+**V9 is the clean two-part upgrade.** V9-clean has **124,925 unique rows** after removing 4,948 same-prompt/different-answer duplicates; adds 1,035 strict format-constraint rows, 700 multi-step arithmetic rows (and 4,221 fmt rows rewritten as process + verification), 261 API intelligence questions, 197 letters and 207 polished short answers. Training is **7,697 steps from base100p** (same as 295; about 2.48 epochs of the cleaned data), not lower. Effective composition is ~94.7% core chatfix vs ~5.3% additions, so the V6-style dilution is avoided. Evaluation is queued on 610/MMLU, then 500 semantic, code execution, fmt and the 30-item Chinese/philosophy probe.
+
+**10B v2 corpus is on 002.** `ladder_10b_final` is copied (20 full shards + 4 empty; 19G), repacked as `corpus-v2-46b` = **10B new Chinese + 4.7B replay (code/math/en/books/wiki/qa)**, with manifest and `Shards` layout. Audit: new_zh EOS **1.967/1k**, agriculture/SEO **0**, English 0/2,000; cross-profile 8-gram overlap **0.0%**; empty shards excluded. The training framework (`ops/train/_train_v2.py`) now has token-based schedule, full-state resume (model+optimizer+schedule+per-rank ledger+RNG), watchdog and 46B config; **dry-run passed** (1-card 98,304 tok/step; 2-card 196,608).
 
 ## Latest — 2026-11-30: product split (295 front / 305 safety / reader)
 
@@ -48,8 +79,23 @@ Full table and provenance: [`docs/bench/2026-11-30-295-vs-305-良性拒答与RAG
 | 299 tool-safety-repair | 255 / 500 | tool/agent strong, safety 35 |
 | 295 chatfix | 251 / 500 | front-end candidate |
 | **v6 fresh full-mix SFT** | **223 / 500** | failed; safety 19 — not a replacement |
+| **v7 fresh chat+conv SFT** | **226 / 500** | failed; safety 10 — not a replacement |
+| **v8 fresh + targeted** | **223 / 500** | failed; 610 semantic 263, safety 16 |
 | Qwen2.5-1.5B LoRA | **336 / 486** | historical answers miss 14 canonical v3 items; still ~80 ahead |
 | Qwen2.5-7B LoRA | 307 / 486 | reader strong, 500 weaker than 1.5B |
+
+### Code execution — the only code KPI (2026-12-01)
+
+610 code is format/cover, not capability. Execution tests are in `docs/bench/code_tests.json` (25 items; the old loader path bug is fixed):
+
+| arm | old 610 code | execution pass |
+|---|---:|---:|
+| 305 safety-boost | 22/25 | **8/25** |
+| 295 chatfix | 22/25 | **7/25** |
+| v6 full-mix | 19/25 | **9/25** |
+| v7 chat+conv | 19/25 | **10/25** |
+
+Full protocol and TACO execution filtering: [`docs/bench/code-exec-20261201.md`](docs/bench/code-exec-20261201.md).
 
 Frozen IDs and scorer: [`docs/bench/bench500_ids.json`](docs/bench/bench500_ids.json), [`ops/bench/_score_arm500.py`](ops/bench/_score_arm500.py). Domain is reported but not a KPI.
 
