@@ -4,6 +4,8 @@
 
 ## At a glance
 
+> **Closed decisions** (do not re-open): [`docs/decisions.md`](docs/decisions.md) — safety/abstain stays at the system layer, Bench500 semantic is the KPI, no more SFT data expansion after V9-clean, no 100%+2B/93%+2B product CPT.
+
 | | |
 |---|---|
 | **Project** | **a personal, from-scratch run** — one person, no borrowed weights, ~¥5.5k of rented A800 time |
