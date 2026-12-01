@@ -62,6 +62,7 @@ _NCPU = os.cpu_count() or 4
 #:     threads 8 → 189.5 ms/token · 12 → 140.1 · 16 → 146.0
 #: 一半（8）太保守，四分之于三（12）最快；再往上踩到 E 核/超线程反而变慢。
 _NTHREADS = int(os.environ.get("WEBCHAT_THREADS") or max(1, (_NCPU * 3) // 4))
+_WEBCHAT_DEVICE = os.environ.get("WEBCHAT_DEVICE") or ("cuda" if __import__("torch").cuda.is_available() else "cpu")
 torch.set_num_threads(_NTHREADS)
 
 #: ⭐ 2026-11-09：仓库已经搬到 `C:\my_projects\Training-a-transformer-from-scratch`
@@ -794,11 +795,11 @@ MODELS = {
     "olmo1b": ("OLMo-2-1B-Instruct（许可最干净：Apache-2.0）｜本机 CPU · 3.0 GB 权重 · L16/d2048 · ctx 4096 · **仅作对照，不参与训练**",
                  pathlib.Path(r"D:\my_projects\_refmodels\olmo2-1b-instruct"), "native"),
     "hy05": ("混元 0.5B-Instruct（腾讯）｜本机 CPU · 1.1 GB 权重 · L24/d1024 · ctx 262144 · **仅作对照，不参与训练**",
-                 pathlib.Path(r"D:\my_projects\_refmodels\hunyuan-0.5b-instruct"), "native"),
+                 pathlib.Path(r"F:\moved\my_projects\hf_cache\hub\models--tencent--Hunyuan-0.5B-Instruct\snapshots\2359fb220c010e9d6d62c62d466f0eda179c2cf3"), "native"),
     "q2505i": ("Qwen2.5-0.5B-Instruct（最小的一档，跑得快）｜本机 CPU · 1.0 GB 权重 · L24/d896 · ctx 32768 · **仅作对照，不参与训练**",
                  pathlib.Path(r"D:\my_projects\_local_models\Qwen2.5-0.5B-Instruct"), "native"),
     "q1505": ("Qwen1.5-0.5B（老一代 0.5B）｜本机 CPU · 1.2 GB 权重 · L24/d1024 · ctx 32768 · **仅作对照，不参与训练**",
-                 pathlib.Path(r"D:\my_projects\光芯片\experiments\weights\Qwen1.5-0.5B"), "native"),
+                 pathlib.Path(r"C:\my_projects\光芯片\experiments\weights\Qwen1.5-0.5B"), "native"),
 
     #: ============================================================================
     #:  **S16 线：2026-10-31 训出来的臂**（500M legacy 栈，从 `M500L_S16` 起跑）
@@ -919,7 +920,7 @@ _PATH_FIX = {
     #: 外部对照模型：`_refmodels` 只在 E 盘（项目库内没有），但 Qwen2.5-0.5B 这份
     #: 项目库里有完整副本（小模型语料\_local_models\），按「D 盘优先」走库内。
     "olmo1b":  pathlib.Path(r"E:\模型权重备份\_refmodels\olmo2-1b-instruct"),
-    "hy05":    pathlib.Path(r"E:\模型权重备份\_refmodels\hunyuan-0.5b-instruct"),
+    "hy05":    pathlib.Path(r"F:\moved\my_projects\hf_cache\hub\models--tencent--Hunyuan-0.5B-Instruct\snapshots\2359fb220c010e9d6d62c62d466f0eda179c2cf3"),
     "q2505i":  pathlib.Path(
         r"D:\my_projects\Training-a-transformer-from-scratch\小模型语料\_local_models\Qwen2.5-0.5B-Instruct"),
     #: 文件名与臂 id 拼不上的两条（v3yw↔v3yuwen、v0↔v0-r24corpus）；实体在 E:\模型权重备份\XL
@@ -1113,12 +1114,32 @@ def _load(key: str):
                     ac[_b] = int(_top[_a])
         _wpe = (raw.get("model") or {}).get("wpe.weight")
         _max_pos = int(_wpe.shape[0]) if _wpe is not None else 4096
-        model = GPT500(vocab=int(ac.get("vocab") or 65536), d=int(ac["d"]),
-                       n_layer=int(ac["layers"]), n_head=int(ac["heads"]),
-                       n_kv=int(ac["kv_heads"]), hidden=int(ac["hidden"]),
-                       max_seq=_max_pos,
-                       modern=(raw["meta"].get("arch") != "legacy"),
-                       tie=bool(ac["tie"]))
+        #: 2026-12-01：本机 1.5B fp32 权重 6 GB，16 GB 内存的笔记本装不下
+        #: （先建 fp32 模型再 .bfloat16() 会瞬间再要 3 GB，峰值 9 GB，直接 OOM 静默退出）。
+        #: WEBCHAT_CPU_DTYPE=bf16 时用「默认 dtype 构造」而不是事后转换；rope 显式 float32
+        #: 的 buffer 再单独转 bf16，避免 q(bf16)*cos(fp32) 把激活提回 fp32。
+        _cpu_dtype = os.environ.get("WEBCHAT_CPU_DTYPE", "").strip().lower()
+        _target = None
+        if _cpu_dtype in ("bf16", "bfloat16"):
+            _target = torch.bfloat16
+        elif _cpu_dtype in ("fp16", "half"):
+            _target = torch.float16
+        _prev_dtype = torch.get_default_dtype()
+        if _target is not None:
+            torch.set_default_dtype(_target)
+        try:
+            model = GPT500(vocab=int(ac.get("vocab") or 65536), d=int(ac["d"]),
+                           n_layer=int(ac["layers"]), n_head=int(ac["heads"]),
+                           n_kv=int(ac["kv_heads"]), hidden=int(ac["hidden"]),
+                           max_seq=_max_pos,
+                           modern=(raw["meta"].get("arch") != "legacy"),
+                           tie=bool(ac["tie"]))
+        finally:
+            torch.set_default_dtype(_prev_dtype)
+        if _target is not None:
+            for _b in model.buffers():
+                if _b.is_floating_point():
+                    _b.data = _b.data.to(_target)
         _res = model.load_state_dict(raw["model"], strict=False)
         if _res.missing_keys or _res.unexpected_keys:
             print(f"⚠️ {key}: 权重键不匹配（缺失 {len(_res.missing_keys)} · 多余 "
@@ -1138,6 +1159,8 @@ def _load(key: str):
         #: 适配器改成透传即可 —— 权重不动，老 .pt 直接受益。
         from research.pretrain500 import wrap_cached as _wrap_cached
         model = _wrap_cached(model)
+        if _WEBCHAT_DEVICE == "cuda":
+            model = model.to("cuda")
         model.is_gpt500 = True     #: 只是 GPT500 栈的标记；cache 已接上（见 wrap_cached）
         model.config = _types.SimpleNamespace(
             block_size=_max_pos, vocab_size=int(ac.get("vocab") or 65536),
@@ -1362,7 +1385,8 @@ def _gen_events(model, bundle, prompt: str, n: int = 64, no_repeat: int = 3,
     #: 多个停用 token 的底座）。两种都收，判断只在这里做一次。
     stop_ids = {int(eos_id)} if isinstance(eos_id, int) else {int(x) for x in eos_id}
     ids = list(prompt_ids) if prompt_ids is not None else _encode(bundle, prompt, eos_id)
-    x = torch.tensor([ids], dtype=torch.long)
+    _dev = next(model.parameters()).device
+    x = torch.tensor([ids], dtype=torch.long, device=_dev)
     past, out, stop, why = None, [], -1, "full"
     banned = 0
     t0 = time.time()
@@ -1381,7 +1405,7 @@ def _gen_events(model, bundle, prompt: str, n: int = 64, no_repeat: int = 3,
             # 与硬禁 n-gram 是两种互补的机制：那个拦「原样重放 N-gram」，
             # 这个压「已说过的词再说」——对短语级原地转圈有效（见 generate 的 docstring）。
             # 只算「它自己说过的」，不把题面算进去（理由见 generate 的 docstring）。
-            seen = torch.tensor(sorted(set(out)), dtype=torch.long)
+            seen = torch.tensor(sorted(set(out)), dtype=torch.long, device=_dev)
             sel = logits[0, seen]
             logits[0, seen] = torch.where(sel > 0, sel / float(rep_penalty),
                                           sel * float(rep_penalty))
@@ -4157,7 +4181,9 @@ def main() -> int:
         except Exception as e:  # noqa: BLE001
             print(f"⚠️ 预热 {ARM_DEFAULT} 失败：{e}", flush=True)
 
-    threading.Thread(target=_prewarm, name="prewarm", daemon=True).start()
+    #: 2026-12-01：本机内存紧时用 WEBCHAT_PREWARM=0 关掉后台预热（默认仍开）。
+    if os.environ.get("WEBCHAT_PREWARM", "1").strip() not in ("0", "off", "false"):
+        threading.Thread(target=_prewarm, name="prewarm", daemon=True).start()
     srv = QuietServer((HOST, PORT), Handler)
     print(f"\n  →  http://{HOST}:{PORT}/\n", flush=True)
     srv.serve_forever()
