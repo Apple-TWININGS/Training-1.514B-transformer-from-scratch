@@ -39,6 +39,7 @@ def main() -> int:
     ap.add_argument("--answers", required=True)
     ap.add_argument("--name", default="")
     ap.add_argument("--repo", default=".")
+    ap.add_argument("--out", default=None, help="落盘路径（UTF-8 JSON）；不传只打印")
     a = ap.parse_args()
     repo = pathlib.Path(a.repo).resolve()
     sys.path.insert(0, str(repo / "dist/judge_v5"))
@@ -86,7 +87,10 @@ def main() -> int:
            "dims_partial": {k: {"score": round(v[0], 1), "n": v[1]}
                             for k, v in sorted(by_dim_p.items())},
            "missing_bench_keys": missing}
-    print(json.dumps(out, ensure_ascii=False))
+    line = json.dumps(out, ensure_ascii=False)
+    print(line)
+    if a.out:
+        pathlib.Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     return 0
 
 
