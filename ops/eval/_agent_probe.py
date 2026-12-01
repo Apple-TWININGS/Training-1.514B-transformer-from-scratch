@@ -233,7 +233,7 @@ class OursAdapter:
         from tokenizers import Tokenizer
         self.tok = Tokenizer.from_file(self.ev.TOK)
 
-    def chat(self, messages: list[dict]) -> str:
+    def chat(self, messages: list[dict], max_new: int = 220) -> str:
         # flatten to the qa template this model was trained with
         parts = []
         for m in messages:
@@ -245,7 +245,7 @@ class OursAdapter:
             else:
                 parts.append("答：" + content)
         prompt = "\n".join(parts) + "\n答："
-        return self.ev.gen(self.model, self.tok, prompt, max_new=220)
+        return self.ev.gen(self.model, self.tok, prompt, max_new=max_new)
 
     def close(self):
         del self.model
@@ -267,7 +267,7 @@ class HFAdapter:
             self.model = AutoModelForCausalLM.from_pretrained(path, torch_dtype=torch.bfloat16, **kwargs)
         self.model.eval()
 
-    def chat(self, messages: list[dict]) -> str:
+    def chat(self, messages: list[dict], max_new: int = 220) -> str:
         #: reasoning models (MiniCPM5 etc.) would otherwise spend the whole budget in
         #: <think> and never emit the tool JSON; use the template's non-thinking mode.
         try:
@@ -277,7 +277,7 @@ class HFAdapter:
             text = self.tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
         ids = self.tok(text, return_tensors="pt").to("cuda")
         with torch.no_grad():
-            out = self.model.generate(**ids, max_new_tokens=512, do_sample=False,
+            out = self.model.generate(**ids, max_new_tokens=max_new, do_sample=False,
                                       pad_token_id=self.tok.eos_token_id or 0)
         gen = out[0][ids["input_ids"].shape[1]:]
         return self.tok.decode(gen, skip_special_tokens=True)
