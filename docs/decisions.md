@@ -10,6 +10,6 @@
 6. **No new safety arm, no new domain arm, no new tool-heavy full run until V9/V10 scores exist.**
 7. **Training-paused hard gate** must precede any new bench score; concurrent training inflates rep_span ~3×.
 8. **v2 remains on the 93% plan only as a pending experiment.** The 10B corpus and framework are on 002, but no v2 training starts until the V9/V10 SFT decision is closed.
-9. **The next SFT run is a reproducibility control, not a new mix.** `repro295` = base100p + `ladder_chatfix_b100` (122,668 rows), 7,697 steps, lr2.5e-6, same recipe as 295. Only if it reproduces ≈289 do we consider a reduced-fmt V10 against that real baseline; otherwise 295's 289 needs re-explaining before any further SFT spend.
+9. **The 295 vs V6–V9 gap is a recipe mismatch, not data/权重/ruler.** 295 was launched by `ops/sft/_run_002_chatfix_b100.sh` **with `--mix` sampling weights** (empathy/crisis/eq/speech/greet/identity/helpful ×2–3, fmt ×2, halluc ×3, honest ×3, safety_v4 ×1.5; code 0.8, know/knowledge/cot/biz 0.6). V6/V7/V8/V9/patch runs all ran **without `--mix`** (logs have no “采样权重生效”). The trainer's only change since Nov 27 is an inert `--train-last` option; ruler drift is ≤6 (295 re-score 289 vs recorded 295, V8 262 vs 263). The current control is `repro295mix` = base100p + chatfix_b100 + 2 epochs + the original `--mix`. If it reproduces ≈289, the next V10 must be V9-like data **with the original mix**, not a reduced-fmt run.
 
 Links: [`docs/status/README-status-20261129.md`](status/README-status-20261129.md) is an archived README snapshot.
