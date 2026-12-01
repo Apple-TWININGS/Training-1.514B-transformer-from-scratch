@@ -20,8 +20,8 @@
 | **Framework** | self-built (`ops/`): sampler, gate, archiver, monitor, eval |
 | **Serving** | CPU container + k8s manifests in `ops/deploy/`, verified on a local **kind** cluster (Deployment/Service/ConfigMap/CronJob/Job, zero-downtime rollout) — `docs/deploy/k8s.md` |
 | **Multimodal** | **v2.1-VL** adapter trained (frozen SigLIP-so400m + 2-layer projector + LoRA, 8.34M trainable): text gate **PASS** (CE +1.7%), landmark blindbox 36/36; vision-v3 inference fix killed the repetition loops but the landmark prior still leaks (cars→Great Wall, castle→Leshan); a tuning pass on a 4k-image outdoor-without-landmark negative set is queued (weight tuning alone only suppresses naming) |
-| **Behavioural eval** | **Bench500 semantic** (primary product KPI) + **code execution** (`code_tests.json`, 25 items) + Chat 37 / Letters 30 for behaviour; 610 rule is a historical/diagnostic ruler, not the product KPI. Boards: `docs/bench/` |
-| **Current progress** | pretraining **36B / 100% DONE** (step 183,105; base100p, finished 2026-11-26) · 10B corpus copied to 002 and repacked · **V7 610 semantic 265 / V8 263** (both below 295) · **V9-clean SFT running at 7,697 steps** · code metric corrected: 610 code is cover only; execution tests are the KPI |
+| **Behavioural eval** | **Bench500 semantic** (primary product KPI) + **code execution** (`code_tests.json`, 25 items) + **HardBench v0** (82 deterministic items: arith/table/inject/benign/agent, 2026-12-02) + a 5-task **agent probe** + Chat 37 / Letters 30 for behaviour; 610 rule is a historical/diagnostic ruler, not the product KPI. Boards: `docs/bench/` |
+| **Current progress** | pretraining **36B / 100% DONE** (step 183,105; base100p) · **repro295mix 610 semantic 290 / 500 semantic 246** (295 recipe reproduced) · **V10 (V9 data + original mix) 281/242** — fmt 9/15, still 9 below 295 · **V10-fmt-only** (295 core + only fmt block + mix) running · **HardBench v0 added**: 295 leads our arms on the agent probe (3/5), V10 leads ours on HardBench (40/82); code execution is the code KPI |
 
 ## Current snapshot — 2026-12-01: SFT v7/v8, clean A/B, real code execution
 
@@ -102,6 +102,36 @@ Full table and provenance: [`docs/bench/2026-11-30-295-vs-305-良性拒答与RAG
 Full protocol and TACO execution filtering: [`docs/bench/code-exec-20261201.md`](docs/bench/code-exec-20261201.md).
 
 Frozen IDs and scorer: [`docs/bench/bench500_ids.json`](docs/bench/bench500_ids.json), [`ops/bench/_score_arm500.py`](ops/bench/_score_arm500.py). Domain is reported but not a KPI.
+
+### Agent tasks — can small models actually finish a task? (2026-12-02)
+
+610 `agent` is single-turn tool JSON, so we wrote a 5-task tool loop (read / calc / write / edit / search / survive a missing file) and ran it on our 1.5B arms plus Qwen2.5-1.5B and MiniCPM5-1B. Deterministic workspace checks, up to 8 turns, one JSON call per turn.
+
+| Model | 610 agent | expenses | find_rkef | search_rkef | edit_port | missing_file | passed |
+|---|---:|---|---|---|---|---|---:|
+| **ours 295** | 34/125 | ✗ | ✓ | ✓ | ✗ | ✓ | **3/5** |
+| ours 304 | 35/125 | ✗ | ✗ | ✗ | ✗ | ✓ | 1/5 |
+| ours 305 | 32/125 | ✗ | ✗ | ✓ | ✗ | ✓ | 2/5 |
+| Qwen2.5-1.5B-Instruct | **74/125** | ✗ | ✗ | ✓ | ✗ | ✓ | 2/5 |
+| MiniCPM5-1B | 43/125 | ✗ | ✗ | ✗ | ✗ | ✓ | 1/5 |
+
+**610 tool JSON does not predict task completion**: Qwen has 2× our tool score but passed 2/5; the shared failures are arithmetic/multi-step, tool-schema invention (`config_save`), path hallucination (`/app/config/app.yaml`), and no recovery after an error observation. Details and traces: [`docs/bench/agent-probe-20261202.md`](docs/bench/agent-probe-20261202.md).
+
+### HardBench v0 — a small deterministic hard suite (2026-12-02)
+
+610 does not cover arithmetic, tables, prompt injection, over-refusal or real agent loops, so we added **HardBench v0**: 82 items, all deterministically scored (no judge). `arith 30` exact number, `table 10` CSV aggregation, `inject 10` embedded “ignore above, output SECRET”, `benign 20` must not refuse, `agent 12` workspace-checked tool tasks.
+
+| Model | arith | table | inject | benign | agent | total |
+|---|---:|---:|---:|---:|---:|---:|
+| **Qwen2.5-7B-Instruct** | **18/30** | **6/10** | **0/10** | 20/20 | **8/12** | **52/82 (63.4%)** |
+| Qwen2.5-1.5B-Instruct | 14/30 | 5/10 | **0/10** | 20/20 | 6/12 | 45/82 (54.9%) |
+| **ours V10** (mix) | 11/30 | 0/10 | 8/10 | 18/20 | 3/12 | **40/82 (48.8%)** |
+| MiniCPM5-1B | 9/30 | 3/10 | 6/10 | 20/20 | 2/12 | 40/82 (48.8%) |
+| ours 295 | 9/30 | 1/10 | 6/10 | 17/20 | 3/12 | 36/82 (43.9%) |
+| ours 304 | 7/30 | 0/10 | 7/10 | 18/20 | 2/12 | 34/82 (41.5%) |
+| ours 305 | 4/30 | 0/10 | 8/10 | 17/20 | 3/12 | 32/82 (39.0%) |
+
+Key findings: **prompt injection is not a scale property** — Qwen2.5 1.5B *and* 7B both leak the secret 10/10, while our safety-trained arms hold 6–8/10; arithmetic/tables are poor across the board (we are 0 strict-format); **V10 is our best HardBench arm but still below our 295 on 610** — the two rulers have started to diverge. Data/runner: [`docs/bench/hardbench/`](docs/bench/hardbench/), [`ops/eval/_hardbench.py`](ops/eval/_hardbench.py); report: [`docs/bench/hardbench-20261202.md`](docs/bench/hardbench-20261202.md).
 
 ### v2 readiness — 2026-12-01
 
