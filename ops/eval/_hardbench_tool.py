@@ -84,9 +84,11 @@ def main() -> int:
     ap.add_argument("--model", action="append", required=True, help="name:path:ours|hf")
     ap.add_argument("--out", required=True)
     ap.add_argument("--dims", default="arith,table")
+    ap.add_argument("--data-dir", default=str(REPO / "docs" / "bench" / "hardbench"))
     a = ap.parse_args()
     dims = [x for x in a.dims.split(",") if x]
-    data = {d: json.loads((DATA / f"{d}.json").read_text(encoding="utf-8")) for d in dims}
+    data_dir = pathlib.Path(a.data_dir)
+    data = {d: json.loads((data_dir / f"{d}.json").read_text(encoding="utf-8")) for d in dims}
     report = {"models": {}}
     for spec in a.model:
         name, path, kind = spec.split(":", 2)
