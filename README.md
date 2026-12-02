@@ -21,7 +21,32 @@
 | **Serving** | CPU container + k8s manifests in `ops/deploy/`, verified on a local **kind** cluster (Deployment/Service/ConfigMap/CronJob/Job, zero-downtime rollout) — `docs/deploy/k8s.md` |
 | **Multimodal** | **v2.1-VL** adapter trained (frozen SigLIP-so400m + 2-layer projector + LoRA, 8.34M trainable): text gate **PASS** (CE +1.7%), landmark blindbox 36/36; vision-v3 inference fix killed the repetition loops but the landmark prior still leaks (cars→Great Wall, castle→Leshan); a tuning pass on a 4k-image outdoor-without-landmark negative set is queued (weight tuning alone only suppresses naming) |
 | **Behavioural eval** | **Bench500 semantic** (primary product KPI) + **code execution** (`code_tests.json`, 25 items) + **HardBench v0** (82 deterministic items: arith/table/inject/benign/agent, 2026-12-02) + a 5-task **agent probe** + Chat 37 / Letters 30 for behaviour; 610 rule is a historical/diagnostic ruler, not the product KPI. Boards: `docs/bench/` |
-| **Current progress** | pretraining **36B / 100% DONE** (step 183,105; base100p) · **repro295mix 610 semantic 290 / 500 semantic 246** (295 recipe reproduced) · **V10 (V9 data + original mix) 281/242** — fmt 9/15, still 9 below 295 · **V10-fmt-only** (295 core + only fmt block + mix) running · **HardBench v0 added**: 295 leads our arms on the agent probe (3/5), V10 leads ours on HardBench (40/82); code execution is the code KPI |
+| **Current progress** | pretraining **36B / 100% DONE** (step 183,105; base100p) · **repro295mix 290/246** (295 recipe reproduced) · **V10-fmt 288/249** (best 610/500, fmt 10–11/15) · **tool execution**: table 10/10, 610 285/247 · **A2 expression planning**: arith 16/30, 610 286/246 · **HardBench v0** added, V10 leads ours at 40/82 · **Puro-2B-Base** (external, zero-shot) 610 213 / HardBench 36/82 · Puro-2B SFT with our 295 recipe training |
+
+## Latest — 2026-12-02: V10-fmt, tool execution, HardBench, Puro-2B
+
+**V10-fmt (295 core + only the fmt block + original mix) is the best 610/500 arm so far**: 610 semantic **288** / 500 semantic **249**, fmt **10–11/15** — it ties 295 (289/246) on 610 and beats it on 500, but HardBench drops to **35/82** (V10 40/82). The two rulers are diverging.
+
+**Tool execution beats internal arithmetic for tables.** A tool-mode SFT arm (`toolv0`: model emits `{"tool":"table"|"calc",...}`, harness executes) got **table 10/10** on HardBench and 610 semantic **285** / 500 **247**. The remaining arithmetic gap is expression planning, not tool calling: 16/30 tool calls execute, only 11/30 produce the right number.
+
+**A2 expression-planning (tool JSON) is the new arithmetic best**: 610 semantic **286** / 500 **246**, HardBench-tool **arith 16/30**, **table 10/10**. A3 code-mode (`print(expr)`) failed: **3/30**, and it pulled tool-mode arith back to 11/30 — at 1.5B, tool JSON > Python code.
+
+**R3/teacher distillation did not help**: 792/800 program-verified DeepSeek traces → 610 semantic **281** / 500 **243**, HardBench 38/82. Correct teacher traces teach style, not computation.
+
+**Puro-2B-Base (Tsinghua PACMAN, 2.03B, 1.4T tokens, base model, no SFT/instruct)** was evaluated on our rulers: 610 semantic **213** / 500 semantic **192**, HardBench **36/82**, 5-task agent probe **0/5**. It is a base model, so this is zero-shot, not comparable to SFT arms. A Puro-2B SFT run with our 295 chatfix/mix recipe is training on 021.
+
+| Arm (same semantic ruler; 295 = 289/246) | 610 sem | 500 sem | HardBench | note |
+|---|---:|---:|---:|---|
+| legal-boost (304) | **293** | 250 | — | best 610 same-ruler |
+| safety-boost (305) | 291 | 249 | — | safety arm |
+| repro295mix | 290 | 246 | — | 295 recipe reproduced |
+| 295 chatfix | 289 | 246 | 36/82 | front-end |
+| **V10-fmt** | **288** | **249** | 35/82 | fmt specialization |
+| **exprv0 (A2)** | **286** | 246 | — (tool arith 16, table 10/10) | expression planning |
+| toolv0 (A) | 285 | 247 | 38/82 | tool execution |
+| codev0 (A3) | 285 | 246 | — (code arith 3/30) | code route failed |
+| V10 | 281 | 242 | 40/82 | best HardBench ours |
+| Puro-2B-Base | 213 | 192 | 36/82 | base, zero-shot |
 
 ## Current snapshot — 2026-12-01: SFT v7/v8, clean A/B, real code execution
 

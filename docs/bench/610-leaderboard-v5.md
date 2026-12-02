@@ -1,5 +1,9 @@
 # 610 排行榜（judge v5，冻结口径）
 
+> **2026-12-01 代码口径变更**：610 `code` 维只作卷面/格式诊断，**不再作为代码能力指标**。
+> 代码能力统一看 `docs/bench/code_tests.json` 的 25 题执行测试；详见
+> [`code-exec-20261201.md`](code-exec-20261201.md)。总榜引用 code 维时必须标注旧关键词口径。
+
 > **权威榜单在 `docs/bench/`**：`board610.json` / `board610_small.png`（44 个小模型 + API 锚点，
 > 判据 **v5.6+patch，统一重判**，2026-11-23）。本文件不再重复榜单，只定义**下一次判卷的冻结协议**
 > （judge v5 的 0/1 口径 + 批量 + 校准），以及成本规则。
@@ -154,3 +158,24 @@ DEEPSEEK_API_KEY=sk-... python ops/eval/_judge610_batch.py \
 - 因此本榜里「我们 246 vs Kimi 532」这类差距**只会被低估、不会被夸大**；
 - 对外只允许在**同一判据**内比较；若要引用宽松口径的锚点，必须同时标注它不可与本榜严格分混用。
 - 我方在宽松口径下的分数**没有可复现实现**，不引用；我方只用「严格 1/0 + 单科分维」做结论。
+
+
+## 2026-12-02 最新：同尺重判（610 / 500 语义）
+
+> 口径：DeepSeek 语义重判，**295 同尺 = 289 / 246**。下表是 2026-12-02 的新臂；历史榜的 295=295/304=304 是旧判据，不可直接混读。
+
+| 臂 | 610 语义 | 500 语义 | 备注 |
+|---|---:|---:|---|
+| **legal-boost（304）** | **293** | 250 | 当前 610 同尺最高 |
+| safety-boost（305） | 291 | 249 | 安全关键臂 |
+| repro295mix | 290 | 246 | 295 配方复现 |
+| 295 chatfix | 289 | 246 | 前台 |
+| **V10-fmt** | **288** | **249** | 295 core + 仅 fmt + mix；fmt 10–11/15，610/500 最好 |
+| exprv0（A2 表达式规划） | **286** | 246 | HardBench-tool arith 16/30、table 10/10 |
+| toolv0（A 工具执行） | 285 | 247 | HardBench table 10/10，arith 11/30 |
+| codev0（A3 代码） | 285 | 246 | code arith 3/30，工具模式 arith 回落 |
+| V10 | 281 | 242 | HardBench 最佳 ours：40/82 |
+| r3v0（R3/teacher） | 281 | 243 | 无增益，HardBench 38/82 |
+| Puro-2B-Base（外部，zero-shot） | 213 | 192 | base 模型，无 SFT/Instruct；HardBench 36/82，Agent 0/5 |
+
+图表已重绘：`docs/bench/board610_semantic_total.png`、`board610_small_semantic.png`（外部模型 + OSS-1.5B-safety / OSS-1.5B-Legal；新增 Puro-2B-Base）。
