@@ -161,11 +161,13 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--dims", default=",".join(DIMS))
     ap.add_argument("--ws-root", default="/root/hardbench_ws")
+    ap.add_argument("--data-dir", default=str(REPO / "docs" / "bench" / "hardbench"))
     a = ap.parse_args()
     dims = [x for x in a.dims.split(",") if x]
+    data_dir = pathlib.Path(a.data_dir)
     ws_root = pathlib.Path(a.ws_root)
     ws_root.mkdir(parents=True, exist_ok=True)
-    data = {d: json.loads((DATA / f"{d}.json").read_text(encoding="utf-8")) for d in dims}
+    data = {d: json.loads((data_dir / f"{d}.json").read_text(encoding="utf-8")) for d in dims}
 
     report = {"started": time.strftime("%F %T"), "dims": dims, "models": {}}
     for spec in a.model:
