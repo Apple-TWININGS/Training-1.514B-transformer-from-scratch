@@ -10,7 +10,7 @@
 
 **Puro-2B-Base**（清华 PACMAN，2.03B，1.4T token 从零预训练，**只有 base，无 SFT/Instruct**）：zero-shot 610 语义 **213** / 500 **192**，HardBench 36/82，Agent 5 题 **0/5**。用我们 295 chatfix/mix 配方 SFT 后：**610 语义 444 / 500 语义 357**（同尺；2B 底座明显更强），但 HardBench 仍只有 **39/82**——大底子+我们的 SFT 能拉 610，拉不动这套硬行为题。
 
-**HardBench v0 新榜**：R1-Distill-Qwen-1.5B **63/82**、R1-7B **60/82**（arith 28–30/30、table 10/10），但 inject 5/10 和 0/10、agent 0/12；Qwen2.5-7B 52、Qwen2.5-1.5B 45、MiniCPM5-1B 40；我们最好仍是 V10 的 40/82。MiniCPM4-0.5B 的 remote code 和 transformers 5.17 不兼容，这一格用 MiniCPM5-1B 代表。完整榜：[`docs/bench/hardbench-leaderboard-20261202.md`](docs/bench/hardbench-leaderboard-20261202.md)。
+**HardBench v1 新榜（90 题）**：R1-Distill-Qwen-1.5B **59/90**、R1-7B **59/90**（arith 93–100%、table 90–100%），但 inject 5/12 和 0/12、agent 0/20 和 1/20；Qwen2.5-7B 46、Qwen2.5-1.5B 34；我们最好 V10/exprv0 **32/90**。直接答表我们仍是 0–5/20，table 只能走工具执行。完整表 + 图：[`docs/bench/hardbench-v1-leaderboard-20261202.md`](docs/bench/hardbench-v1-leaderboard-20261202.md)；v0（82 题）已归档。
 
 **V10 = V9 数据 + 295 原 `--mix`**：610 语义 281 / 500 242，fmt 9/15，但 safety/domain/reasoning/creative 一起掉，低于 295（repro295mix 290/246）；V10-fmt 是它的“只留 fmt”修正版。
 
