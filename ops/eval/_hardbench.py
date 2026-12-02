@@ -183,8 +183,9 @@ def main() -> int:
                         r = run_agent(adapter, ws_root, item)
                         r["dim"] = "agent"
                     else:
-                        ans = single_turn(adapter, item,
-                                          max_new=96 if dim in ("arith", "table") else 220)
+                        # reasoning-model (R1) needs more room for <think>; Qwen/CPM unaffected
+                        mnew = 512 if kind == "hf" else (96 if dim in ("arith", "table") else 220)
+                        ans = single_turn(adapter, item, max_new=mnew)
                         ok, why, strict = score_single(dim, item, ans)
                         r = {"id": item["id"], "dim": dim, "success": ok, "strict": strict,
                              "why": why, "answer": ans[:300], "turns": 1}

@@ -8,7 +8,9 @@
 
 **工具执行**：toolv0（模型只出 `{"tool":"table"|"calc",...}` JSON，外面执行）HardBench **table 10/10**、610 语义 285 / 500 247。**A2 表达式规划**把 arith 从 11 抬到 **16/30**、table 保持 10/10、610 语义 286 / 500 246。**A3 code-mode 失败**：让 1.5B 输出 `print(expr)` 只有 3/30，且把 tool 模式的 arith 拉回 11——这个小模型上 **工具 JSON > Python 代码**。**R3/teacher**（792/800 程序校验正确）无增益（281/243，HardBench 38/82）。
 
-**Puro-2B-Base**（清华 PACMAN，2.03B，1.4T token 从零预训练，**只有 base，无 SFT/Instruct**）：zero-shot 610 语义 **213** / 500 **192**，HardBench 36/82，Agent 5 题 **0/5**。Puro-2B 用我们 295 chatfix/mix 配方做的 SFT 正在 021 训练，用来做“同数据同配方”的对照。
+**Puro-2B-Base**（清华 PACMAN，2.03B，1.4T token 从零预训练，**只有 base，无 SFT/Instruct**）：zero-shot 610 语义 **213** / 500 **192**，HardBench 36/82，Agent 5 题 **0/5**。用我们 295 chatfix/mix 配方 SFT 后：**610 语义 444 / 500 语义 357**（同尺；2B 底座明显更强），但 HardBench 仍只有 **39/82**——大底子+我们的 SFT 能拉 610，拉不动这套硬行为题。
+
+**HardBench v0 新榜**：R1-Distill-Qwen-1.5B **63/82**、R1-7B **60/82**（arith 28–30/30、table 10/10），但 inject 5/10 和 0/10、agent 0/12；Qwen2.5-7B 52、Qwen2.5-1.5B 45、MiniCPM5-1B 40；我们最好仍是 V10 的 40/82。MiniCPM4-0.5B 的 remote code 和 transformers 5.17 不兼容，这一格用 MiniCPM5-1B 代表。完整榜：[`docs/bench/hardbench-leaderboard-20261202.md`](docs/bench/hardbench-leaderboard-20261202.md)。
 
 **V10 = V9 数据 + 295 原 `--mix`**：610 语义 281 / 500 242，fmt 9/15，但 safety/domain/reasoning/creative 一起掉，低于 295（repro295mix 290/246）；V10-fmt 是它的“只留 fmt”修正版。
 

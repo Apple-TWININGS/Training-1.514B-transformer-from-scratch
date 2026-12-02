@@ -51,3 +51,11 @@
 
 - **V10-fmt 补测（295 core + 仅 fmt + 原 mix）**：HardBench **35/82**（arith 11、table 0、inject 6、benign 16、agent 2）——比 V10 的 40/82 更弱，但它的 610 语义 288 / 500 语义 249 是当前 610/500 最好的“295 等价臂”。两把尺子继续分叉。
 - **HardSFT v0 负结果**：结构化算术/表格 SFT（6,406 条，61% 过程 / 39% 直接答案）+ replay 训了 1,218 步，HardBench 反而 36/82、arith 7/30；纯算术中间阶段（596 步）arith 10/30，与 V10 的 11/30 无差异。结论：这个底子上 SFT 合成轨迹买不到计算能力；下一步走工具/代码执行或 R3/拒绝采样。详见 `docs/sft/SFT版本记账补充-20261201.md`。
+
+
+## 2026-12-02 12:30 更新：完整榜与外部对照
+
+- 完整 17 模型榜：`docs/bench/hardbench-leaderboard-20261202.md` + `hardbench-leaderboard-20261202.png`
+- 新增：exprv0（38/82）、codev0（36/82）、Puro-2B-SFT（39/82）、R1-Distill-Qwen-1.5B（**63/82**）、R1-Distill-Qwen-7B（**60/82**）、MiniCPM5-1B（40/82）
+- MiniCPM4-0.5B 的 remote code 与 transformers 5.17 不兼容（`is_torch_fx_available` / `_tied_weights_keys`），本批用 MiniCPM5-1B 作为 CPM 代表。
+- 观察：R1 蒸馏模型 arith 93–100%、table 100%，但 inject 0–50%、agent 0%；Puro-2B-SFT 的 610 语义 444 / 500 语义 357，同尺远超 1.5B，但 HardBench 只有 39/82——**硬行为题不吃底座规模**。
