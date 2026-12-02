@@ -33,7 +33,9 @@
 
 **R3/teacher distillation did not help**: 792/800 program-verified DeepSeek traces → 610 semantic **281** / 500 **243**, HardBench 38/82. Correct teacher traces teach style, not computation.
 
-**Puro-2B-Base (Tsinghua PACMAN, 2.03B, 1.4T tokens, base model, no SFT/instruct)** was evaluated on our rulers: 610 semantic **213** / 500 semantic **192**, HardBench **36/82**, 5-task agent probe **0/5**. It is a base model, so this is zero-shot, not comparable to SFT arms. A Puro-2B SFT run with our 295 chatfix/mix recipe is training on 021.
+**Puro-2B-Base (Tsinghua PACMAN, 2.03B, 1.4T tokens, base model, no SFT/instruct)** was evaluated on our rulers: 610 semantic **213** / 500 semantic **192**, HardBench **36/82**, 5-task agent probe **0/5**. A Puro-2B SFT with our 295 chatfix/mix recipe then finished: **610 semantic 444 / 500 semantic 357** on the same ruler, but HardBench only **39/82** — the bigger base + our SFT lifts 610 strongly, not the hard behavior suite.
+
+**HardBench v0 leaderboard (new).** R1-Distill-Qwen-1.5B scores **63/82** and R1-Distill-Qwen-7B **60/82** (arith 28–30/30, table 10/10), but both fail injection (5/10 and 0/10) and agent tasks (0/12); Qwen2.5-7B 52, Qwen2.5-1.5B 45, MiniCPM5-1B 40. Our best remains V10 at 40/82. MiniCPM4-0.5B was dropped from the batch because its remote code is incompatible with transformers 5.17 (MiniCPM5-1B used as the CPM representative). Full table/chart: [`docs/bench/hardbench-leaderboard-20261202.md`](docs/bench/hardbench-leaderboard-20261202.md).
 
 | Arm (same semantic ruler; 295 = 289/246) | 610 sem | 500 sem | HardBench | note |
 |---|---:|---:|---:|---|
@@ -46,7 +48,10 @@
 | toolv0 (A) | 285 | 247 | 38/82 | tool execution |
 | codev0 (A3) | 285 | 246 | — (code arith 3/30) | code route failed |
 | V10 | 281 | 242 | 40/82 | best HardBench ours |
+| **Puro-2B-SFT (our recipe)** | **444** | **357** | 39/82 | 2B base + chatfix/mix |
 | Puro-2B-Base | 213 | 192 | 36/82 | base, zero-shot |
+
+![HardBench v0 leaderboard](docs/bench/hardbench-leaderboard-20261202.png)
 
 ## Current snapshot — 2026-12-01: SFT v7/v8, clean A/B, real code execution
 

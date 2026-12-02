@@ -179,3 +179,16 @@ DEEPSEEK_API_KEY=sk-... python ops/eval/_judge610_batch.py \
 | Puro-2B-Base（外部，zero-shot） | 213 | 192 | base 模型，无 SFT/Instruct；HardBench 36/82，Agent 0/5 |
 
 图表已重绘：`docs/bench/board610_semantic_total.png`、`board610_small_semantic.png`（外部模型 + OSS-1.5B-safety / OSS-1.5B-Legal；新增 Puro-2B-Base）。
+
+
+## 2026-12-02 外部对照：Puro-2B-SFT 与 R1-Distill
+
+| 模型 | 610 语义 | 500 语义 | HardBench | 备注 |
+|---|---:|---:|---:|---|
+| Puro-2B-SFT（我们 295 配方） | **444** | **357** | 39/82 | 2B base + chatfix/mix；610 同尺最高 |
+| Puro-2B-Base | 213 | 192 | 36/82 | base、zero-shot |
+| R1-Distill-Qwen-1.5B | — | — | **63/82** | HardBench 最高；inject 5/10、agent 0/12 |
+| R1-Distill-Qwen-7B | — | — | 60/82 | arith 30/30、table 10/10；inject 0/10 |
+
+- Puro-2B 用我们的 SFT 配方后 **610/500 都远超 1.5B 自研臂**（444/357 vs 293/250），说明“同一份 chatfix 数据 + 更大底座”能拉总分；但 HardBench 行为分只有 39/82，**硬行为题不是靠底座大小送的**。
+- R1 蒸馏模型在 HardBench 的 arith/table 上极强（93–100%），但在 inject 和 agent 上几乎全挂；完整榜见 [`hardbench-leaderboard-20261202.md`](hardbench-leaderboard-20261202.md)。

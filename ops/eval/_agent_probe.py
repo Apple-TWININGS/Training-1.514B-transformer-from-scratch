@@ -280,7 +280,12 @@ class HFAdapter:
             out = self.model.generate(**ids, max_new_tokens=max_new, do_sample=False,
                                       pad_token_id=self.tok.eos_token_id or 0)
         gen = out[0][ids["input_ids"].shape[1]:]
-        return self.tok.decode(gen, skip_special_tokens=True)
+        text = self.tok.decode(gen, skip_special_tokens=True)
+        # reasoning models (R1 distill etc.) may wrap the answer in <think>...</think>
+        text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
+        if "<think>" in text:
+            text = text.split("<think>", 1)[0]
+        return text.strip()
 
     def close(self):
         del self.model
