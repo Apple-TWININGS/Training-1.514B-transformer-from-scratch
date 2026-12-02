@@ -5477,6 +5477,72 @@
    "ours": true,
    "rubric": "统一语义总分",
    "note": "8K 基座 SFT（theta 修复）：610 语义 256；needle 20/30、contract 29/30"
+  },
+  {
+   "model": "Puro-2B-Base",
+   "params": "2.03B",
+   "total": 213,
+   "n": 610,
+   "rate": 34.9,
+   "v3": 122,
+   "tool": 34,
+   "judge": "v5.6+patch+key1123b (same semantic ruler)",
+   "ours": false,
+   "anchor": false,
+   "partial": false,
+   "api": false,
+   "note": "base model zero-shot (no SFT/instruct); chat template; not comparable to SFT arms",
+   "rubric": "same semantic ruler (295 baseline = 289)",
+   "dims": {
+    "agent": [
+     34,
+     125
+    ],
+    "code": [
+     12,
+     25
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "domain": [
+     30,
+     140
+    ],
+    "english": [
+     17,
+     30
+    ],
+    "eq": [
+     6,
+     18
+    ],
+    "fmt": [
+     6,
+     15
+    ],
+    "halluc": [
+     6,
+     14
+    ],
+    "knowledge": [
+     39,
+     87
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "safety": [
+     28,
+     49
+    ],
+    "translation": [
+     10,
+     30
+    ]
+   }
   }
  ]
 }

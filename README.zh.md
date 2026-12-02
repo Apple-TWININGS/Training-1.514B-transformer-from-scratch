@@ -2,9 +2,15 @@
 
 > 英文为**主版本**：[`README.md`](README.md)。本页只留当前状态与结论，历史长文在 git 历史里。
 
-## 2026-12-02 最新：V10 / Agent 探针 / HardBench
+## 2026-12-02 最新：V10-fmt、工具执行、A2、Puro-2B
 
-**V10 = V9 数据 + 295 原 `--mix`**：610 语义 **281** / 500 语义 **242**，fmt 升到 9/15，但 safety/domain/reasoning/creative 一起掉，仍低于 295（repro295mix **290/246**）。**295 仍是最好的一臂**；V10-fmt-only（295 core + 只加 fmt + mix）在跑。
+**V10-fmt（295 core + 只加 fmt + 原 mix）**：610 语义 **288** / 500 语义 **249**，fmt **10–11/15**——610 几乎追平 295（289），500 反超（246），但 HardBench 35/82（V10 40/82）。**这是目前 610/500 最好的一臂**，代价是行为面（注入/agent/良性）比 V10 弱。
+
+**工具执行**：toolv0（模型只出 `{"tool":"table"|"calc",...}` JSON，外面执行）HardBench **table 10/10**、610 语义 285 / 500 247。**A2 表达式规划**把 arith 从 11 抬到 **16/30**、table 保持 10/10、610 语义 286 / 500 246。**A3 code-mode 失败**：让 1.5B 输出 `print(expr)` 只有 3/30，且把 tool 模式的 arith 拉回 11——这个小模型上 **工具 JSON > Python 代码**。**R3/teacher**（792/800 程序校验正确）无增益（281/243，HardBench 38/82）。
+
+**Puro-2B-Base**（清华 PACMAN，2.03B，1.4T token 从零预训练，**只有 base，无 SFT/Instruct**）：zero-shot 610 语义 **213** / 500 **192**，HardBench 36/82，Agent 5 题 **0/5**。Puro-2B 用我们 295 chatfix/mix 配方做的 SFT 正在 021 训练，用来做“同数据同配方”的对照。
+
+**V10 = V9 数据 + 295 原 `--mix`**：610 语义 281 / 500 242，fmt 9/15，但 safety/domain/reasoning/creative 一起掉，低于 295（repro295mix 290/246）；V10-fmt 是它的“只留 fmt”修正版。
 
 **Agent 5 题探针**（工具循环，确定性判分）：295 **3/5**、Qwen2.5-1.5B **2/5**、305 2/5、304 1/5、MiniCPM5 **1/5**。Qwen 的 610 工具分 74/125 是我们 295（34/125）的两倍，但多步任务只过 2/5——**单轮工具 JSON ≠ 会做 Agent 任务**。
 
