@@ -929,6 +929,287 @@ def gen_report_docs(tok: Tokenizer, bucket: "Bucket", max_tokens: int, rng: rand
     log("annual_report facts docs", got)
 
 
+# ----------------------------------------- raw tool-call datasets (2026-12-03)
+RAW = ROOT / "dl"
+GLAIVE_JSON = RAW / "toolcall2" / "glaive_v2" / "glaive-function-calling-v2.json"
+HERMES7K = RAW / "toolcall" / "hermes7k" / "hermes_function_calling_swift.jsonl"
+HERMES_OFFICIAL = RAW / "toolcall2" / "hermes_official" / "func-calling.json"
+GLAIVE_ZH = RAW / "toolcall" / "glaive_zh" / "glaive_toolcall_zh_1k.json"
+TPEX = RAW / "toolcall" / "tpex" / "data" / "train-00000-of-00001.parquet"
+XLAM = RAW / "toolcall2" / "xlam60k" / "xlam_function_calling_60k.json"
+
+
+def _tools_text(raw, limit: int = 2200) -> str:
+    if isinstance(raw, str):
+        t = raw
+    else:
+        t = json.dumps(raw, ensure_ascii=False)
+    t = re.sub(r"^\s*SYSTEM:", "", t).strip()
+    return t[:limit]
+
+
+def _args_of(x):
+    if isinstance(x, dict):
+        return x
+    if isinstance(x, str):
+        t = x.strip()
+        for cand in (t, t[1:-1] if len(t) >= 2 and t[0] == t[-1] == "'" else None):
+            if cand is None:
+                continue
+            try:
+                v = json.loads(cand)
+                if isinstance(v, dict):
+                    return v
+            except Exception:
+                pass
+        return {"raw": t[:300]}
+    return {"raw": str(x)[:300]}
+
+
+def _calls_of(raw) -> list:
+    """把 '[{"name":..,"arguments":..}]' / list[dict] 统一成 [(name, args)]。"""
+    if raw is None:
+        return []
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except Exception:
+            return []
+    if isinstance(raw, dict):
+        raw = [raw]
+    out = []
+    for c in raw:
+        if not isinstance(c, dict):
+            continue
+        name = c.get("name") or c.get("tool") or ""
+        args = c.get("arguments", c.get("args", {}))
+        if name:
+            out.append((name, _args_of(args)))
+    return out
+
+
+def _render_traj(task: str, tools: str, steps: list, final: str = "") -> str:
+    parts = [f"【任务】{task.strip()[:1200]}"]
+    if tools:
+        parts.append(f"【可用工具】{tools}")
+    for i, (think, name, args, obs) in enumerate(steps, 1):
+        parts.append(f"【第{i}步】")
+        if think:
+            parts.append(f"思考：{str(think)[:400]}")
+        parts.append("调用：" + json.dumps({"tool": name, "args": args}, ensure_ascii=False))
+        if obs is not None:
+            parts.append("【观察】" + str(obs)[:1200])
+    if final:
+        parts.append(f"【回答】{str(final)[:1500]}")
+    return "\n".join(parts)
+
+
+def _take(bucket: "Bucket", docs, source: str, cap_tokens: int) -> int:
+    start = bucket.writer.total
+    n = 0
+    for doc, gate_text in docs:
+        if bucket.writer.total - start >= cap_tokens or not bucket.want():
+            break
+        if len(doc) > 9000:
+            continue
+        if bucket.put(doc, source, gate_text=gate_text, near_dup=False):
+            n += 1
+            if n % 50 == 0:
+                bucket.writer.flush()
+    bucket.writer.flush()
+    log(f"  {source}: docs {n} · tokens +{bucket.writer.total - start:,}")
+    return n
+
+
+def iter_glaive_raw():
+    data = json.load(open(GLAIVE_JSON, encoding="utf-8"))
+    log("  glaive raw items", len(data))
+    role_re = re.compile(r"(?m)^(USER|ASSISTANT|FUNCTION RESPONSE):[ \t]*")
+    for it in data:
+        tools = _tools_text(it.get("system", ""))
+        chat = it.get("chat", "") or ""
+        blocks = role_re.split(chat)
+        msgs = [(blocks[i].strip(), blocks[i + 1]) for i in range(1, len(blocks) - 1, 2)]
+        task, steps, final, pending = "", [], "", ""
+        for role, content in msgs:
+            content = content.replace("<|endoftext|>", "").strip()
+            if role == "USER":
+                task = task or content[:1000]
+            elif role == "ASSISTANT":
+                call = _parse_call(content) if "<functioncall>" in content else None
+                if call is not None:
+                    steps.append([pending[:400], call[0], call[1], None])
+                    pending = ""
+                else:
+                    if len(content) <= 200 and "\n" not in content:
+                        pending = content
+                    final = content[:1500]
+            elif role == "FUNCTION RESPONSE":
+                if steps and steps[-1][3] is None:
+                    steps[-1][3] = content[:1200]
+        steps = [s for s in steps if s[3] is not None]
+        if not steps or not task:
+            continue
+        yield _render_traj(task, tools, steps, final), task
+    del data
+
+
+def iter_hermes7k():
+    with open(HERMES7K, encoding="utf-8") as fh:
+        for line in fh:
+            try:
+                it = json.loads(line)
+            except Exception:
+                continue
+            tools = _tools_text(it.get("tools", ""))
+            task, calls, obs, final = "", [], [], ""
+            for m in it.get("messages") or []:
+                role, c = m.get("role"), m.get("content")
+                if role == "user":
+                    task = task or str(c)[:1000]
+                elif role == "tool_call":
+                    d = c
+                    if isinstance(c, str):
+                        try:
+                            import ast
+                            d = ast.literal_eval(c.strip())
+                        except Exception:
+                            d = None
+                    if isinstance(d, dict):
+                        name = d.get("name") or ""
+                        if name:
+                            calls.append((name, _args_of(d.get("arguments"))))
+                elif role == "tool_response":
+                    obs.append(str(c))
+                elif role == "assistant":
+                    final = str(c)[:1500]
+            if not calls or not task:
+                continue
+            steps = []
+            for i, (name, args) in enumerate(calls):
+                ob = obs[i] if i < len(obs) else None
+                steps.append(["", name, args, ob])
+            yield _render_traj(task, tools, steps, final), task
+
+
+def iter_hermes_official():
+    data = json.load(open(HERMES_OFFICIAL, encoding="utf-8"))
+    log("  hermes official items", len(data))
+    call_re = re.compile(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", re.S)
+    resp_re = re.compile(r"<tool_response>\s*(.*?)\s*</tool_response>", re.S)
+    for it in data:
+        conv = it.get("conversations") or []
+        tools, task, final = "", "", ""
+        steps = []  # [think,name,args,obs]
+        pending_idx = []
+        obs_iter = []
+        for m in conv:
+            role, val = m.get("from"), str(m.get("value") or "")
+            if role == "system":
+                mt = re.search(r"<tools>\s*(.*?)\s*</tools>", val, re.S)
+                tools = _tools_text(mt.group(1) if mt else val)
+            elif role == "human":
+                task = task or val[:1000]
+            elif role == "gpt":
+                calls = call_re.findall(val)
+                if calls:
+                    for raw in calls:
+                        try:
+                            c = json.loads(raw)
+                        except Exception:
+                            continue
+                        name = c.get("name") or ""
+                        if not name:
+                            continue
+                        steps.append(["", name, _args_of(c.get("arguments")), None])
+                        pending_idx.append(len(steps) - 1)
+                else:
+                    final = val[:1500]
+            elif role == "tool":
+                for raw in resp_re.findall(val):
+                    obs_iter.append(raw[:1200])
+        for idx, ob in zip(pending_idx, obs_iter):
+            steps[idx][3] = ob
+        steps = [s for s in steps if s[3] is not None]
+        if not steps or not task:
+            continue
+        yield _render_traj(task, tools, steps, final), task
+    del data
+
+
+def iter_glaive_zh():
+    data = json.load(open(GLAIVE_ZH, encoding="utf-8"))
+    log("  glaive_zh items", len(data))
+    for it in data:
+        tools = _tools_text(it.get("tools", ""))
+        task, steps, final = "", [], ""
+        for m in it.get("conversations") or []:
+            role, val = m.get("from"), str(m.get("value") or "")
+            if role == "human":
+                task = task or val[:1000]
+            elif role == "function_call":
+                calls = _calls_of(val)
+                if calls:
+                    steps.append(["", calls[0][0], calls[0][1], None])
+            elif role == "observation":
+                if steps and steps[-1][3] is None:
+                    steps[-1][3] = val[:1200]
+            elif role == "gpt":
+                final = val[:1500]
+        steps = [s for s in steps if s[3] is not None]
+        if not steps or not task:
+            continue
+        yield _render_traj(task, tools, steps, final), task
+    del data
+
+
+def iter_tpex():
+    import pyarrow.parquet as pq
+    rows = pq.read_table(TPEX).to_pylist()
+    log("  tpex rows", len(rows))
+    for it in rows:
+        task = (it.get("query_zhtw") or it.get("query") or "").strip()
+        tools = _tools_text(it.get("tools", ""))
+        calls = _calls_of(it.get("answer"))
+        if not task or not calls:
+            continue
+        think = (it.get("think") or "")[:600]
+        steps = [[think, n, a, None] for n, a in calls]
+        yield _render_traj(task, tools, steps), task
+
+
+def iter_xlam():
+    data = json.load(open(XLAM, encoding="utf-8"))
+    log("  xlam items", len(data))
+    for it in data:
+        task = (it.get("query") or "").strip()
+        tools = _tools_text(it.get("tools", ""))
+        calls = _calls_of(it.get("answers"))
+        if not task or not calls:
+            continue
+        steps = [["", n, a, None] for n, a in calls]
+        yield _render_traj(task, tools, steps), task
+    del data
+
+
+def gen_raw_agent(bucket: "Bucket", max_tokens: int):
+    """真轨迹源，按比例上限依次填；容错：缺文件就跳过。"""
+    plan = [
+        (iter_glaive_raw, "glaive", 0.32),
+        (iter_hermes7k, "hermes7k", 0.14),
+        (iter_hermes_official, "hermes", 0.06),
+        (iter_glaive_zh, "glaive_zh", 0.03),
+        (iter_tpex, "tpex", 0.03),
+        (iter_xlam, "xlam", 0.10),
+    ]
+    for fn, name, frac in plan:
+        cap = int(max_tokens * frac)
+        try:
+            _take(bucket, fn(), name, cap)
+        except Exception as e:
+            log(f"  {name}: SKIP {type(e).__name__}: {e}")
+
+
 # ------------------------------------------------------------------- agent
 def _parse_call(content: str):
     """解析 <functioncall> {...}；兼容 arguments 用单引号包 JSON 的变体。"""
@@ -1047,34 +1328,43 @@ def build_agent(max_tokens: int, out_dir: Path, seed: int = 0):
     bucket = Bucket(out_dir, max_tokens)
     log("== agent_traj ==", "gate items", bucket.gate.n_items, "out", out_dir)
 
-    cap_glaive = int(max_tokens * 0.40)
-    cap_synth = int(max_tokens * 0.55)
+    gen_raw_agent(bucket, max_tokens)
+    target = int(max_tokens * 0.96)
 
-    tok = bucket.writer.tok
-    gen_glaive_docs(tok, bucket, cap_glaive)
-
-    # 合成文件任务
+    # 合成文件任务（多样性比 calc 高，先填到 96%）
     n_file = 0
-    while bucket.writer.total < cap_glaive + cap_synth:
+    while bucket.writer.total < target:
         doc, gate_text = gen_agent_doc(rng)
         bucket.put(doc, "synth_file", gate=False, near_dup=False)
         n_file += 1
         if n_file % 1000 == 0:
+            bucket.writer.flush()
             log("  synth_file docs", n_file, "tokens", bucket.writer.total)
+    bucket.writer.flush()
     log("synth_file docs", n_file, "tokens", bucket.writer.total)
 
-    # 合成 calc+email 任务
+    # 合成 calc+email 任务：只补到约 1.5M，避免模板占比过高
     n_calc = 0
-    while bucket.writer.total < max_tokens:
+    calc_limit = bucket.writer.total + 1_500_000
+    while bucket.writer.total < min(max_tokens, calc_limit):
         doc = gen_calc_doc(rng)
         if doc:
             bucket.put(doc, "synth_calc", gate=False, near_dup=False)
             n_calc += 1
         if n_calc % 2000 == 0:
+            bucket.writer.flush()
             log("  synth_calc docs", n_calc, "tokens", bucket.writer.total)
+    bucket.writer.flush()
+    while bucket.writer.total < max_tokens:
+        doc, gate_text = gen_agent_doc(rng)
+        if bucket.put(doc, "synth_file", gate=False, near_dup=False):
+            n_file += 1
+    bucket.writer.flush()
     log("synth_calc docs", n_calc)
+    tok = bucket.writer.tok
     bucket.close("agent_traj", out_dir,
-                 "Agent 轨迹先验：任务→思考→tool JSON→观察→下一步→回答；合成观测值可验证；对齐 HardBench v1 agent 形态")
+                 "Agent 轨迹先验：真轨迹（glaive raw / hermes / xlam / tpex / glaive_zh）+ 合成文件任务；"
+                 "任务→思考→tool JSON→观察→下一步→回答；对齐 HardBench v1 agent 形态")
     write_preview(out_dir, tok)
 
 

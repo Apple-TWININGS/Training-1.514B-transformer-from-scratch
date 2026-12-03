@@ -378,11 +378,27 @@
 【回答】I'm sorry, but I'm unable to send emails as it's an external task and I don't have a function provided for that task. However, I can assist you in creating calendar events.
 ```
 
-## sample 10（1248 字）
+## sample 10（1246 字）
 
 ```
-【任务】You are given a sequence of numbers: 2, 4, 6, 8, 10. Each number represents a moment in time, just like the waves in the ocean. As you continue the sequence, you notice that the difference between each number remains the same. Just like how the winds and currents shape the waves in the ocean, something is shaping the sequence of numbers. What is the next number in the sequence and what does it represent in relation to time?
-【可用工具】You are a helpful assistant, with no access to external functions.
+【任务】Can you find information about the movie "Inception"?
+【可用工具】You are a helpful assistant with access to the following functions. Use them if required -
+{
+    "name": "search_movie",
+    "description": "Search for a movie by title",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "title": {
+                "type": "string",
+                "description": "The title of the movie"
+            }
+        },
+        "required": [
+            "title"
+        ]
+    }
+}
 【第1步】
 调用：{"tool": "search_movie", "args": {"title": "Inception"}}
 【观察】{"title": "Inception", "director": "Christopher Nolan", "release_date": "2010", "genre": "Science fiction", "rating": "8.8/10"}
@@ -393,11 +409,44 @@
 【回答】The movie "The Godfather" was directed by Francis Ford Coppola and was released in the year 1972. It falls under the genre of Crime and Drama and has a rating of 9.2/10.
 ```
 
-## sample 11（1003 字）
+## sample 11（1234 字）
 
 ```
-【任务】What are some practical tips and guidance we can provide in an excel table format to motivate individuals to make healthy food choices and empower them to cook nutritious meals from scratch? The table should include information about the benefits of fresh ingredients, herbs, and spices, as well as emphasize the role of planning and preparation in achieving a healthy diet. Additionally, what code can we use to create the excel table? Let's strive for a program that not only teaches cooking skills but also inspires individuals to take control of their health and lead a healthier lifestyle.
-【可用工具】You are a helpful assistant, with no access to external functions.
+【任务】Hey, can you tell me the current price of Apple's stock?
+【可用工具】You are a helpful assistant with access to the following functions. Use them if required -
+{
+    "name": "get_stock_price",
+    "description": "Get the current stock price",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "stock_symbol": {
+                "type": "string",
+                "description": "The symbol of the stock, e.g. AAPL"
+            }
+        },
+        "required": [
+            "stock_symbol"
+        ]
+    }
+}
+
+{
+    "name": "calculate_age",
+    "description": "Calculate the age of a person",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "birth_date": {
+                "type": "string",
+                "description": "The birth date of the person"
+            }
+        },
+        "required": [
+            "birth_date"
+        ]
+    }
+}
 【第1步】
 调用：{"tool": "get_stock_price", "args": {"stock_symbol": "AAPL"}}
 【观察】{"stock_price": "$150.75"}
@@ -408,15 +457,62 @@
 【回答】You're welcome! If you have any other questions, feel free to ask.
 ```
 
-## sample 12（658 字）
+## sample 12（1940 字）
 
 ```
-【任务】Enumerate five unique properties that differentiate maritime polar and continental tropical air masses based on their temperature, humidity, and pressure.
-【可用工具】You are a helpful assistant, with no access to external functions.
+【任务】Hi, I need some help with a loan I'm considering.
+【可用工具】You are a helpful assistant with access to the following functions. Use them if required -
+{
+    "name": "calculate_loan_payment",
+    "description": "Calculate the monthly payment amount for a loan",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "loan_amount": {
+                "type": "number",
+                "description": "The total loan amount"
+            },
+            "interest_rate": {
+                "type": "number",
+                "description": "The annual interest rate"
+            },
+            "loan_term": {
+                "type": "integer",
+                "description": "The duration of the loan in months"
+            }
+        },
+        "required": [
+            "loan_amount",
+            "interest_rate",
+            "loan_term"
+        ]
+    }
+}
+
+{
+    "name": "calculate_discounted_price",
+    "description": "Calculate the discounted price based on a given original price and discount percentage",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "original_price": {
+                "type": "number",
+                "description": "The original price before discount"
+            },
+            "discount_percentage": {
+                "type": "number",
+                "description": "The percentage of the discount"
+            }
+        },
+        "required": [
+            "original_price",
+            "discount_percentage"
+        ]
+    }
+}
 【第1步】
 思考：Of course, I'd be happy to help. Could you please provide me with the total loan amount, the annual interest rate, and the duration of the loan in months?
 调用：{"tool": "calculate_loan_payment", "args": {"loan_amount": 200000, "interest_rate": 3.5, "loan_term": 360}}
-【观察】{"monthly_payment": 898.09}
-【回答】Based on the information you provided, your estimated monthly payment for this loan would be approximately $898.09.
+【观察】{"month
 ```
 
