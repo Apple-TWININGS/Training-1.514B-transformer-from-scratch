@@ -4,11 +4,14 @@
 
 ## 1. TL;DR
 
-- **v2 text CPT is running**, not planned: 002 (2×A800), 1B-token pilot from `resume93_latest.pt`.
-- Live at 2026-12-03 10:13 CST: step **~320 / 340,?** (pilot target 5,086 smoke steps), **~21.6k tok/s**, loss **5.3–6.6** (new-mix early), 67.8 GB/card, gnorm ~2.7–3.0.
+- **v2 text CPT is running**, not planned: 002 (2×A800), 1B-token pilot **from `resume93_latest.pt`**.
+- ⚠️ **2026-12-03 10:51 修正**：09:23 启动的那次实际是**从零初始化**（`latest.pt` 不存在，trainer 没有加载 ckpt；日志无「续训」、进度 0%、loss 10.9→5.2）。10:51 停掉，恢复 `latest.pt -> resume93_latest.pt` 软链，10:52 重开。旧日志 `/root/_v2_pilot1b3.log` 只留档，**不要引用它的指标**。
+- Live at 2026-12-03 11:00 CST: step **169,5xx**（= resume93 的 169,500 + 已跑 ~60 步；pilot 目标 5,086 步 / 1B token），**~20.8k tok/s**，loss **2.2–3.2**（resume93 在新 mix 上的正常水平），68 GB/card，gnorm 0.5–1.2。
+- Baseline held-out val（新 10B，seq 4096）：**3.9506**；pilot 硬闸：1B 后 val ≤ **3.9006**（−0.05）且 NaN=0，见 `v2-data-plan-20261203.md` §4。
 - Data is **doc-aligned, EOS-safe**; no mid-document truncation. 1B pilot corpus: `999,982,186` tokens.
-- Checkpoint every 1000 steps (single atomic `latest.pt`, 17G, overwritten). 2h monitor writes loss/tok/s/gnorm/profile + held-out val loss.
-- **Do not connect the full 10B from the pilot's short decay checkpoint.** Full run restarts from `resume93` with a proper base→mid→decay schedule.
+- Checkpoint every 1000 steps (single atomic `latest.pt`, 17G, overwritten)。首次保存在绝对 step 170,000。
+- 2h 巡检：`docs/bench/pilot1b-resume-monitor.jsonl`（loss/val/gnorm/tok/s/ckpt/磁盘）。
+- **Do not connect the full 10B from the pilot checkpoint.** Full run restarts from `resume93` with a proper base→mid→decay schedule; new mix + gates in `v2-data-plan-20261203.md`.
 - 021 is shut down; 019 is storage/no-GPU; 002 is the only active machine.
 
 ## 2. Live training (002)
@@ -16,17 +19,25 @@
 | item | value |
 |---|---|
 | machine | 002, 2×A800-80GB, 2026-12-03 |
-| start | from `resume93_latest.pt` (33.325B tokens) |
+| start | from `resume93_latest.pt` (33.325B tokens)，通过 `ckpt_v2_pilot1b3/latest.pt` 软链加载 |
 | trainer | `/root/repo/ops/train/_train_1b_v2_smoke.py` (copy of 002-era `_train_1b_v2.py` + V2Sampler + save-at-smoke-stop) |
 | sampler | `/root/repo/ops/train/_v2_sampler.py` (`V2Sampler`, sequential memmap, 4 profiles) |
 | data | `/root/autodl-tmp/corpus-v2-pilot1b3` |
 | output | `/root/autodl-tmp/ckpt_v2_pilot1b3/latest.pt` |
-| log | `/root/_v2_pilot1b3.log` |
+| log | `/root/_v2_pilot1b3_resume.log`（旧 `/root/_v2_pilot1b3.log` 是从零跑，留档勿用） |
 | command | see §2.1 |
-| checkpoint | every 1000 steps; atomic tmp+replace; single latest, not accumulating |
-| monitor | 2h loop on local agent; records to `docs/bench/pilot1b-monitor.jsonl`; val script `ops/train/_val_loss_smoke.py`, val bin `corpus-v2-pilot1b3/val/val.bin` (2M tokens) |
+| checkpoint | every 1000 steps；原子 tmp+replace；只留一个 latest，不累积；首次在 step 170,000 |
+| monitor | `.cache/pilot_monitor.py` 2h loop → `docs/bench/pilot1b-resume-monitor.jsonl`；val 脚本 `ops/train/_val_loss_smoke.py`（bf16 + CE 分块，训练中可跑，~36s），val bin `corpus-v2-pilot1b3/val/val.bin`（2M tokens） |
 
 ### 2.1 exact launch
+
+**重启前必须确认 checkpoint 存在**（trainer 只自动读 `<out>/latest.pt`，没有 `--resume` 参数）：
+
+```bash
+ln -sf /root/autodl-tmp/resume93_latest.pt /root/autodl-tmp/ckpt_v2_pilot1b3/latest.pt
+# 启动后日志必须出现：续训：ckpt step 169500 · 已看 33.33B token
+# 且「进入 base 阶段（进度 73%）」；若进度 0% / 无「续训」= 从零，立刻停
+```
 
 ```bash
 cd /root/repo && TRAIN_COMPILE=1 SAMPLER_FF=0 \
@@ -56,10 +67,11 @@ Path: `/root/autodl-tmp/corpus-v2-pilot1b3`, manifest there. All profiles **end 
 | en | 199,988,875 | 182,963 | 915 | corpus-v21 `en_edu` replay, explicit replay |
 | **total** | **999,982,186** | | | |
 
-Dedup policy:
+Dedup policy（2026-12-03 修订，分语言/分桶，详见 `v2-data-plan-20261203.md` §3）：
 - zh_high: new 10B, 13-gram audit already done; do not replace with corpus-v21 (seen in 36B).
 - instr: UltraChat, never in pretraining.
 - code_math/en: **replay**, do not count as new.
+- 行为桶：合成数据只做精确哈希；真实文本（年报/glaive）才走 n-gram；英文按 13 词、中文按 13 字。
 - Never mix corpus-v21 MNBVC/books/wiki into zh_high without dedup; v21/v22 were largely consumed by the 36B run.
 
 Builders:
@@ -75,27 +87,30 @@ Builders:
 
 ## 5. Pending / next steps (priority order)
 
-1. **Watch 1B pilot** to 5,086 steps (~10–11h). Check `pilot1b-monitor.jsonl` at 2h intervals; val loss on 2M held-out new10B.
-2. **Story work** (user priority):
-   - build 10% Chinese narrative bucket (whole docs/books, EOS); existing `guten_books`/`novel`/`books_zh_src` are corpus-v21 → **replay**, mark as such; need new public-domain/authorized narrative for truly new.
-   - story-continuation SFT: prefix (65%) → real continuation (35%), 5–10万 pairs, + negative examples (restart/summary/meta/name drift); small DPO.
-3. **Agent + table/RAG buckets**:
-   - full 10B plan: agent **2% / 200M**, table+RAG **3% / 300M**; pilot-scale 30–50M each first.
-   - agent format: `think → tool JSON → observation → next`; table/RAG: grounded doc→Q→A→citation.
-   - sources: `ladder_toolpatch_v83` (99MB), `hard_sft_v0`, `math_struct`, `qa_v2`; template only for long tail, no giant synthetic repetition.
-4. **Full 10B** only if pilot passes: restart from `resume93` (not pilot checkpoint), old trainer, total ~45.825e9, stages 0.75/0.93; add narrative 10% + agent 2% + table/RAG 3%; keep EOS/dedup audit.
+1. **Watch 1B pilot** to 5,086 steps（10:52 起，ETA ~23:40 CST）。硬闸见 `v2-data-plan-20261203.md` §4：
+   val ≤ 3.9006、NaN=0、gnorm p99<5；任一不过就不开 10B。
+2. **Agent + table/RAG 桶**：pilot 版已落盘（各 ~30M token，`/root/autodl-tmp/corpus-v2-buckets/`，
+   构建器 `ops/corpus/_build_v2_buckets.py`）。全量 10B 前需补真实数据：
+   - Agent：重下 xlam/API-Bank/ToolACE（raw 数据当时被删，~600MB）→ 真实轨迹 + 合成补足 300M；
+   - 表格/RAG：合成可扩，但真实中文表格源只有年报节选 ~24M，需再找 1–2 个源（财务/统计年鉴）。
+3. **Story work**（用户优先级）：10% 中文叙事桶；现有 guten/novel 是 corpus-v21 → **replay**，真新料不足。
+   续写 SFT：prefix 65% → continuation 35%，5–10万对，加负例（重开/总结/出戏/改人名）；小 DPO；CPT 后再做。
+4. **Full 10B** only if pilot passes: restart from `resume93`（not pilot checkpoint）, total ~45.825e9,
+   stages 0.75/0.93, new mix 30/10/23/20/3/4/10（§6）。
 
-## 6. 10B mix target (revised)
+## 6. 10B mix target (revised 2026-12-03)
 
 | bucket | share |
 |---|---:|
-| Chinese knowledge/encyclopedia/books | 30% |
+| Chinese knowledge/encyclopedia/books | 31% |
 | Chinese narrative/story | 10% |
-| Chinese-English instruction/format | 20% |
+| Chinese-English instruction/format | 22% |
 | code + math (with process) | 20% |
-| Agent trajectories | 2% |
-| table/RAG grounded QA | 3% |
-| high-quality English | 15% |
+| Agent trajectories | 3% |
+| table/RAG grounded QA | 4% |
+| high-quality English | 10% |
+
+依据/缺口/闸门：`v2-data-plan-20261203.md`（英文 15→10；13-gram 分语言；pilot 判据写死）。
 
 ## 7. Vision + 8K context
 
@@ -114,13 +129,18 @@ Builders:
 ## 9. Artifacts / commits
 
 - README / README.zh / docs/PAPER.md updated: `cc4f8e9`, `7e21dcb`.
+- 配比/去重/判据修订：`docs/status/v2-data-plan-20261203.md`
+- 行为桶构建器：`ops/corpus/_build_v2_buckets.py`（agent / table_rag 子命令）
+- val 脚本：`ops/train/_val_loss_smoke.py`（bf16 权重 + CE 分块，训练中也能跑，~36s）
 - HardBench v1 board: `docs/bench/hardbench-v1-leaderboard-20261202.md` / `.png`; v0 archived.
 - Story probe: `docs/bench/story-probe-20261202.md` (our 1.5B collapses; Qwen/MiniCPM normal; R1 meta).
 - Table-tool negative result: `docs/bench/table-tool-v0-20261202.md`.
 
 ## 10. Don'ts
 
-- Do not resume training from the pilot's decay checkpoint into a 12B schedule (LR would jump decay→mid).
+- **不要在 `<out>/latest.pt` 不存在时启动**：trainer 没有 `--resume`，只会静默从零初始化；启动后必须看到「续训：ckpt step 169500 · 已看 33.33B」和「进度 73%」。
+- 不要引用旧 `/root/_v2_pilot1b3.log` 的 loss（那是从零初始化的一次误跑，10:51 已停）。
+- Do not resume training from the pilot's checkpoint into a 12B schedule (LR would jump decay→mid).
 - Do not use `corpus-v21` MNBVC/books/wiki as “new” zh data; they are seen.
 - Do not launch a multi-day full run without a 2h monitor and checkpoint/val plan.
 - Do not “fix” table/agent by adding direct-answer SFT; use tool execution/system layer.
