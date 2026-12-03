@@ -1,0 +1,45 @@
+{
+ "bucket": "table_rag",
+ "built_at": "2026-12-03 11:05:31",
+ "eos": 1,
+ "tokenizer": "/root/autodl-tmp/tokenizer65k/tokenizer.json",
+ "max_tokens": 30000000,
+ "total_tokens": 30035578,
+ "docs": 212480,
+ "shards": [
+  {
+   "file": "part-000.bin",
+   "tokens": 10000008,
+   "docs": 92896
+  },
+  {
+   "file": "part-001.bin",
+   "tokens": 10000068,
+   "docs": 81670
+  },
+  {
+   "file": "part-002.bin",
+   "tokens": 10000156,
+   "docs": 37831
+  },
+  {
+   "file": "part-003.bin",
+   "tokens": 35346,
+   "docs": 83
+  }
+ ],
+ "source_docs": {
+  "synth_table": 153600,
+  "synth_doc": 45568,
+  "annual_report": 13312
+ },
+ "dropped": {
+  "dup": 17955,
+  "gate": 29,
+  "short": 0
+ },
+ "ngram_dedup": 13,
+ "bench_gate_items": 3150,
+ "bench_gate_hits": 29,
+ "note": "表格/RAG grounded QA 先验：证据→问题→定位→答案+依据；合成表格对齐 HardBench v1 table 形态，年报节选为原文引用"
+}

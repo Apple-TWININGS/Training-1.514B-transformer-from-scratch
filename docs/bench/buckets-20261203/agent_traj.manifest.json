@@ -1,0 +1,45 @@
+{
+ "bucket": "agent_traj",
+ "built_at": "2026-12-03 11:06:02",
+ "eos": 1,
+ "tokenizer": "/root/autodl-tmp/tokenizer65k/tokenizer.json",
+ "max_tokens": 30000000,
+ "total_tokens": 30088536,
+ "docs": 99328,
+ "shards": [
+  {
+   "file": "part-000.bin",
+   "tokens": 10000009,
+   "docs": 28898
+  },
+  {
+   "file": "part-001.bin",
+   "tokens": 10000047,
+   "docs": 33551
+  },
+  {
+   "file": "part-002.bin",
+   "tokens": 10000087,
+   "docs": 36481
+  },
+  {
+   "file": "part-003.bin",
+   "tokens": 88393,
+   "docs": 398
+  }
+ ],
+ "source_docs": {
+  "glaive": 34816,
+  "synth_file": 57856,
+  "synth_calc": 6656
+ },
+ "dropped": {
+  "dup": 50581,
+  "gate": 0,
+  "short": 0
+ },
+ "ngram_dedup": 13,
+ "bench_gate_items": 3150,
+ "bench_gate_hits": 0,
+ "note": "Agent 轨迹先验：任务→思考→tool JSON→观察→下一步→回答；合成观测值可验证；对齐 HardBench v1 agent 形态"
+}
