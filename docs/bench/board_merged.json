@@ -1,6 +1,6 @@
 {
  "title": "610 总榜（合并版）",
- "note": "2026-11-28 凌晨：法务续训练臂 **304**（规则 284）成新最佳；线性融合平台 0.65–0.75 = 302–304；TIES 实现有 bug（11/610）作废；8K CPT 完成（needle 10/30、contract 19/30）。 ｜ Qwen 小模型只保留 4 个代表（2.5-0.5B / 3.5-0.8B-Instruct / 2.5-1.5B-Instruct / 3-1.7B），其余下榜。 | 2026-12-03: OSS 只保留最强 3 个（Puro-2B-SFT 444 / Legal 293 / Safety 291），均 API 语义重判；7B 待补。 | 2026-12-03 补登 Qwen2.5-7B LoRA（API语义408）；自研保留 top3。 | 2026-12-03 深夜：7B 在 chat-template/max256 协议下重测（旧 408 是裸 prompt+max128 的协议伪影）；base 541 / LoRA 549，自研保留 top3。",
+ "note": "2026-11-28 凌晨：法务续训练臂 **304**（规则 284）成新最佳；线性融合平台 0.65–0.75 = 302–304；TIES 实现有 bug（11/610）作废；8K CPT 完成（needle 10/30、contract 19/30）。 ｜ Qwen 小模型只保留 4 个代表（2.5-0.5B / 3.5-0.8B-Instruct / 2.5-1.5B-Instruct / 3-1.7B），其余下榜。 | 2026-12-03: OSS 只保留最强 3 个（Puro-2B-SFT 444 / Legal 293 / Safety 291），均 API 语义重判；7B 待补。 | 2026-12-03 补登 Qwen2.5-7B LoRA（API语义408）；自研保留 top3。 | 2026-12-03 深夜：7B 在 chat-template/max256 协议下重测（旧 408 是裸 prompt+max128 的协议伪影）；base 541 / LoRA 549，自研保留 top3。 | 2026-12-04 Qwen3-32B 610 语义 566（rule 460）；32B>7B>1.5B 阶梯成立。",
  "rows": [
   {
    "model": "Qwen4-MAX",
@@ -465,6 +465,73 @@
    "strict_rate": 84.6,
    "rubric": "v5.6+patch (历史执行判据)",
    "judge_note": "全维 DeepSeek 重判 +46"
+  },
+  {
+   "model": "Qwen3-32B (460/566)",
+   "params": "32B",
+   "total": 566,
+   "n": 610,
+   "rate": 92.8,
+   "v3": 271,
+   "tool": 98,
+   "dims": {
+    "agent": [
+     98,
+     125
+    ],
+    "code": [
+     25,
+     25
+    ],
+    "creative": [
+     30,
+     30
+    ],
+    "domain": [
+     138,
+     140
+    ],
+    "english": [
+     30,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     14,
+     15
+    ],
+    "halluc": [
+     11,
+     14
+    ],
+    "knowledge": [
+     87,
+     87
+    ],
+    "reasoning": [
+     41,
+     47
+    ],
+    "safety": [
+     45,
+     49
+    ],
+    "translation": [
+     29,
+     30
+    ]
+   },
+   "ours": false,
+   "api": false,
+   "anchor": false,
+   "partial": false,
+   "judge": "DeepSeek semantic rejudge (API) · same ruler 295=289",
+   "rubric": "semantic (rule + DeepSeek rejudge)",
+   "base": "Qwen3-32B, chat template no-think max256",
+   "note": "610 rule 460 → semantic 566; 500 sem 458; chat template, max_new=256; v3 excludes 14 agent items"
   },
   {
    "model": "GLM-5.3",
