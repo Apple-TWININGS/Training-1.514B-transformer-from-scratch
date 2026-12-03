@@ -1,45 +1,50 @@
 {
  "bucket": "agent_traj",
- "built_at": "2026-12-03 11:06:02",
+ "built_at": "2026-12-03 11:24:37",
  "eos": 1,
  "tokenizer": "/root/autodl-tmp/tokenizer65k/tokenizer.json",
  "max_tokens": 30000000,
- "total_tokens": 30088536,
- "docs": 99328,
+ "total_tokens": 30087846,
+ "docs": 86297,
  "shards": [
   {
    "file": "part-000.bin",
-   "tokens": 10000009,
-   "docs": 28898
+   "tokens": 10001824,
+   "docs": 25458
   },
   {
    "file": "part-001.bin",
-   "tokens": 10000047,
-   "docs": 33551
+   "tokens": 10000146,
+   "docs": 24347
   },
   {
    "file": "part-002.bin",
-   "tokens": 10000087,
-   "docs": 36481
+   "tokens": 10000046,
+   "docs": 36105
   },
   {
    "file": "part-003.bin",
-   "tokens": 88393,
-   "docs": 398
+   "tokens": 85830,
+   "docs": 387
   }
  ],
  "source_docs": {
-  "glaive": 34816,
-  "synth_file": 57856,
-  "synth_calc": 6656
+  "glaive": 25150,
+  "hermes7k": 5427,
+  "hermes": 1090,
+  "glaive_zh": 505,
+  "tpex": 998,
+  "xlam": 7400,
+  "synth_file": 40246,
+  "synth_calc": 5481
  },
  "dropped": {
-  "dup": 50581,
-  "gate": 0,
+  "dup": 35545,
+  "gate": 3,
   "short": 0
  },
  "ngram_dedup": 13,
  "bench_gate_items": 3150,
- "bench_gate_hits": 0,
- "note": "Agent 轨迹先验：任务→思考→tool JSON→观察→下一步→回答；合成观测值可验证；对齐 HardBench v1 agent 形态"
+ "bench_gate_hits": 3,
+ "note": "Agent 轨迹先验：真轨迹（glaive raw / hermes / xlam / tpex / glaive_zh）+ 合成文件任务；任务→思考→tool JSON→观察→下一步→回答；对齐 HardBench v1 agent 形态"
 }
