@@ -356,7 +356,7 @@ same time.
 | Budget | 31.0B / 1,261,393 steps (24,576 tok/step) | **36.0B / 183,105 steps (196,608 tok/step)** |
 | Gradient sync | allreduce (3 GB) on every micro-step | **ddp.no_sync() + accum 8**, once per 8 micro-steps |
 | Throughput | 14,059 tok/s | **21,200 tok/s (+50%)** |
-| Quota | 21 buckets / 29.487B | **23 buckets / 36.000B** |
+| Quota | 21 buckets / 29.487B | **24 buckets / 36.07B** |
 | Mixture | hand-copied on the command line | **ops/train/_mix_v3_actual.json** (the mix the run actually used; `_mix_v3.json` is a later proposal) |
 
 **Why synchronisation dominated.** The two A800s are connected over SYS (cross-NUMA, **no
@@ -405,7 +405,7 @@ Two design decisions worth naming:
 | Parallelism | 2-GPU DDP + `torch.compile` | +18% throughput; compiled checkpoints carry `_orig_mod.` keys, so **resume requires `TRAIN_COMPILE=1`** |
 | Precision | bf16 fwd/bwd with fp32 master weights | 68 GB per device at micro-batch 3 × seq 4096 (74 GB since the 11-23 restart) |
 | Attention | GQA (16 heads / 4 KV heads) + RoPE + SwiGLU | 4:1 KV ratio quarters the cache, which is what makes 4K context fit |
-| Sampling | 23 buckets draw a profile by **absolute token quota**, then a contiguous span | quotas are absolute tokens (36.000B total), not proportions |
+| Sampling | 24 buckets draw a profile by **absolute token quota**, then a contiguous span | quotas are absolute tokens (36.000B total), not proportions |
 | Checkpointing | `latest.pt` (weights + optimiser, 17 GB) every 500 steps; `vault/` keeps 3 at 100k boundaries | a 17 GB write is ~40 s, cheaper than losing 500 steps |
 
 ### 4.2 Four hard mechanisms on the data side
@@ -421,24 +421,34 @@ Two design decisions worth naming:
 
 ## 5. Data pipeline
 
-23 buckets, 36.000B token quota (`v21_quota_ACTIVE.json::by_bucket`); each bucket's quota is
+24 buckets, 36.07B token quota (`v21_quota_ACTIVE.json::by_bucket`); each bucket's quota is
 absolute tokens, drawn as a contiguous span rather than as a proportion.
 
-**2026-11-24 — quotas vs actual pools.** The audit found three buckets whose quota is several
-times their real pool: `books_zh` 0.80B quota vs 0.11B of data (9.2 passes), `dialog` 0.81B vs
-0.14B (6.2×), `wiki` 1.65B vs 0.40B (4.6×). The sampler re-reads shards silently, so the anneal
-was re-reading the same small books. Fix in place: copied `new4/zhwiki` (36 shards, 1.8B tokens)
-into `corpus-v20/wiki2/` and `new4/books_more` + `new4/guten_books_zh` + `corpus-v22/books_zh`
-into `corpus-v20/md_book/` — wiki is now 0.77× and books 2.7×; the block sampler re-globs shards,
-so the running job picks them up without a restart. `dialog` was expanded the same day: Belle
-multiturn (71.7M tokens) + the unused LCCC remainder (100M tokens, skipping the 2.69M rows the
-first build consumed) → 0.14B→0.315B (2.6×). The new dialog shards drop assistant turns that are
+**2026-11-24 — quota drafts vs the pool that actually ran.** An intermediate quota draft
+(`v21_quota_30B_v7–v12`) gave three buckets several times their real pools — that draft is where
+the widely-quoted `books_zh` 9.2× / `dialog` 6.2× / `wiki` 4.6× figures come from. **The draft was
+rejected before launch; the run used `v21_quota_ACTIVE.json`**, so the actual ratios were:
+
+| bucket | ACTIVE quota | real pool at run time | actual passes |
+|---|---:|---:|---:|
+| `books_zh` | 0.30B | 0.745B (`books_zh` 0.024B + `books_v5` 0.721B) | **0.40×** |
+| `dialog` | 0.32B | 0.315B (after the Belle + LCCC expansion below) | **~1.0×** |
+| `wiki` | 1.65B | 2.16B (`wiki_zh` 0.22 + `md_wiki` 0.11 + `wiki2` 1.82) | **0.76×** |
+
+The base model therefore saw `books_zh/books_v5` about **0.4 passes**, not 9.2 (training log:
+52 `books_zh/books_v5` lines out of 2,746 step samples). The 2026-11-24 in-place fixes did happen —
+`new4/zhwiki` copied into `corpus-v20/wiki2/`, `new4/books_more` + `new4/guten_books_zh` +
+`corpus-v22/books_zh` into `corpus-v20/md_book/`; the block sampler re-globs shards, so the running
+job picks them up without a restart. `dialog` was expanded the same day: Belle multiturn
+(71.7M tokens) + the unused LCCC remainder (100M tokens, skipping the 2.69M rows the first build
+consumed) → 0.14B→0.315B, i.e. **~1.0× against the ACTIVE 0.32B quota** (the "2.6×" quoted in
+earlier drafts was against the 0.81B draft quota). New dialog shards drop assistant turns that are
 pure laughter, conversations with >8% 哈哈 density, and any turn containing a phone / 18-digit ID /
 email / card number; they are also sha1-deduped. Two findings from the audit stay open: the moved
 `dialog_zh3-001.bin` is **60% exact-duplicate turns** (it is the old dialog_zh2) and the pre-existing
 `dialog_zh3-000.bin` carries ~65 phone numbers per 20M tokens — both were already trained on.
 
-A second pass (same day) checked every bucket's mapping: **all 23 quota buckets have readable
+A second pass (same day) checked every bucket's mapping: **all 24 quota buckets have readable
 profiles**, no bucket lacks data, and `zh_misc` is the only mapping without a quota (expected).
 Bigger quota corrections went in with the v5 mix (Chinese 37%→48%, English 29%→18%), and the
 remaining real-book shard `books_v5/books_zh.bin` (0.25B tokens, 0% overlap with `md_book`) was
