@@ -1,45 +1,46 @@
 {
  "bucket": "agent_traj",
- "built_at": "2026-12-03 11:24:37",
+ "built_at": "2026-12-03 12:04:43",
  "eos": 1,
  "tokenizer": "/root/autodl-tmp/tokenizer65k/tokenizer.json",
  "max_tokens": 30000000,
- "total_tokens": 30087846,
- "docs": 86297,
+ "total_tokens": 30086158,
+ "docs": 70702,
  "shards": [
   {
    "file": "part-000.bin",
-   "tokens": 10001824,
-   "docs": 25458
+   "tokens": 10000190,
+   "docs": 13840
   },
   {
    "file": "part-001.bin",
-   "tokens": 10000146,
-   "docs": 24347
+   "tokens": 10000122,
+   "docs": 22132
   },
   {
    "file": "part-002.bin",
-   "tokens": 10000046,
-   "docs": 36105
+   "tokens": 10000160,
+   "docs": 34344
   },
   {
    "file": "part-003.bin",
-   "tokens": 85830,
-   "docs": 387
+   "tokens": 85686,
+   "docs": 386
   }
  ],
  "source_docs": {
-  "glaive": 25150,
-  "hermes7k": 5427,
+  "dsh_logs": 3842,
+  "glaive": 21250,
+  "hermes7k": 5150,
+  "xlam": 5150,
   "hermes": 1090,
-  "glaive_zh": 505,
   "tpex": 998,
-  "xlam": 7400,
-  "synth_file": 40246,
-  "synth_calc": 5481
+  "glaive_zh": 505,
+  "synth_file": 27237,
+  "synth_calc": 5480
  },
  "dropped": {
-  "dup": 35545,
+  "dup": 23758,
   "gate": 3,
   "short": 0
  },

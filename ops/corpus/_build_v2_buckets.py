@@ -937,6 +937,7 @@ HERMES_OFFICIAL = RAW / "toolcall2" / "hermes_official" / "func-calling.json"
 GLAIVE_ZH = RAW / "toolcall" / "glaive_zh" / "glaive_toolcall_zh_1k.json"
 TPEX = RAW / "toolcall" / "tpex" / "data" / "train-00000-of-00001.parquet"
 XLAM = RAW / "toolcall2" / "xlam60k" / "xlam_function_calling_60k.json"
+DSH_DOCS = ROOT / "dsh_agent" / "docs.jsonl"
 
 
 def _tools_text(raw, limit: int = 2200) -> str:
@@ -1192,15 +1193,35 @@ def iter_xlam():
     del data
 
 
+def iter_dsh_jsonl():
+    """本机 DSH / DSH old 真实 session 日志（已脱敏、按 turn 转成轨迹文档）。"""
+    if not DSH_DOCS.exists():
+        raise FileNotFoundError(DSH_DOCS)
+    with DSH_DOCS.open(encoding="utf-8") as fh:
+        for line in fh:
+            try:
+                it = json.loads(line)
+            except Exception:
+                continue
+            text = (it.get("text") or "").strip()
+            if not text:
+                continue
+            task = text.split("\n", 1)[0]
+            if task.startswith("【任务】"):
+                task = task[4:]
+            yield text, task
+
+
 def gen_raw_agent(bucket: "Bucket", max_tokens: int):
     """真轨迹源，按比例上限依次填；容错：缺文件就跳过。"""
     plan = [
-        (iter_glaive_raw, "glaive", 0.32),
-        (iter_hermes7k, "hermes7k", 0.14),
-        (iter_hermes_official, "hermes", 0.06),
-        (iter_glaive_zh, "glaive_zh", 0.03),
-        (iter_tpex, "tpex", 0.03),
-        (iter_xlam, "xlam", 0.10),
+        (iter_dsh_jsonl, "dsh_logs", 0.25),
+        (iter_glaive_raw, "glaive", 0.27),
+        (iter_hermes7k, "hermes7k", 0.10),
+        (iter_xlam, "xlam", 0.07),
+        (iter_hermes_official, "hermes", 0.04),
+        (iter_tpex, "tpex", 0.02),
+        (iter_glaive_zh, "glaive_zh", 0.01),
     ]
     for fn, name, frac in plan:
         cap = int(max_tokens * frac)
