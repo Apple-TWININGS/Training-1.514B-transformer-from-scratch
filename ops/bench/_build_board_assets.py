@@ -238,7 +238,7 @@ def main() -> int:
 
     merged = load_rows(BENCH / "board_merged.json")
     plot_board_twopanel(merged, BENCH / "board_merged.png",
-                        "610 board — merged (history + our best 10 SFT arms; † = reproducible rubric)",
+                        "610 board — merged (history + our best 3 SFT arms; OSS labels = rule/API-semantic)",
                         top=30, mark_repro=True, max_ours=10)
     write_html(merged, BENCH / "board_merged.html", "610 总榜（合并版）", "board_merged.png")
     write_xlsx(merged, BENCH / "board_merged.xlsx", "610 总榜（合并版；† = 可复现口径）")
@@ -265,7 +265,7 @@ def plot_board_twopanel(rows: list[dict], out: pathlib.Path, title: str, top: in
     n = len(rows)
     fig_h = max(5.0, 0.33 * n + 2.0)
     fig = plt.figure(figsize=(16.5, fig_h))
-    gs = fig.add_gridspec(1, 2, width_ratios=[2.05, 5.6], wspace=0.03)
+    gs = fig.add_gridspec(1, 2, width_ratios=[2.55, 5.6], wspace=0.03)
     axb = fig.add_subplot(gs[0, 0])
     axh = fig.add_subplot(gs[0, 1])
 
