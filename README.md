@@ -13,8 +13,8 @@
 | **Project** | **a personal, from-scratch run** — one person, no borrowed weights, ~¥5.5k of rented A800 time |
 | **Parameters** | **1,513,627,776** (1.51B, embedding-tied) |
 | **Main run** | **36B tokens** = **23.8×** params · **183,105 steps** (196,608 tok/step) |
-| **Continuation plan** | **10B corpus is on 002** (`corpus-v2-46b` = 10B new + 4.7B replay); v2 not launched. Clean SFT A/B favours base100 (610 semantic 265 vs 256 for base93), so the 93% start needs a 2B-token 93-vs-100 CPT A/B before committing. The 1.17M step index belongs to the superseded 31B plan. |
-| **Context** | 4K shipping · **32K ladder planned** · YaRN to 64K at inference |
+| **Continuation** | **v2 1B pilot running (2026-12-03, 002 2×A800)** — doc-aligned EOS mix: **400M new-10B Chinese + 200M UltraChat instruction + 200M code/math replay + 200M English replay = 999,982,186 tokens**; 98M gate: loss **3.2228**, **13,140 tok/s** single card. Full 10B adds a **10% narrative/story bucket**; vision and 8K context remain separate stages. |
+| **Context** | 4K shipping · 8K/32K ladder planned; **10B text CPT does not retrain context or vision** — old 8K/YaRN and v2.1-VL checkpoints stay usable, but a new text base needs its own context ladder + re-tuned vision projector/LoRA. |
 | **Next model** | **3B**, 32K-native — architecture TBD |
 | **Hardware** | 2× A800-80GB · **68 GB/card** for most of the run, **74 GB/card** since the 11-23 restart (same config; cause not pinned) · GQA + SwiGLU + RMSNorm + RoPE |
 | **Framework** | self-built (`ops/`): sampler, gate, archiver, monitor, eval |
@@ -22,6 +22,24 @@
 | **Multimodal** | **v2.1-VL** adapter trained (frozen SigLIP-so400m + 2-layer projector + LoRA, 8.34M trainable): text gate **PASS** (CE +1.7%), landmark blindbox 36/36; vision-v3 inference fix killed the repetition loops but the landmark prior still leaks (cars→Great Wall, castle→Leshan); a tuning pass on a 4k-image outdoor-without-landmark negative set is queued (weight tuning alone only suppresses naming) |
 | **Behavioural eval** | **Bench500 semantic** (primary product KPI) + **code execution** (`code_tests.json`, 25 items) + **HardBench v0** (82 deterministic items: arith/table/inject/benign/agent, 2026-12-02; **v1 is a separate 90-item superset**) + a 5-task **agent probe** + Chat 37 / Letters 30 for behaviour; 610 rule is a historical/diagnostic ruler, not the product KPI. **Rule ≠ semantic, do not mix**: on the same arm rule reads 25–35 pts lower (e.g. repro295mix rule 257 → semantic 290), and the old 209-class numbers (v4 / soft_v5, rule v5.6, short-answer protocol) are **not comparable** to any semantic figure. Boards: `docs/bench/` |
 | **Current progress** | pretraining **36B / 100% DONE** (step 183,105; base100p) · **three 610-semantic arms within noise**: 295 **289**, repro295mix **290** (recipe reproduced), V10-fmt **288** — V10-fmt wins on 500 semantic (249 vs 246) and fmt (10–11 vs 9) but gives up behaviour (HardBench 35 vs V10's 40) · **tool execution**: table 10/10, 610 285/247 · **A2 expression planning**: arith 16/30, 610 286/246 · **HardBench v0** added, V10 leads ours at 40/82 · **Puro-2B-Base** (external, zero-shot) 610 213 / HardBench 36/82 · Puro-2B SFT with our 295 recipe training |
+
+## Latest — 2026-12-03: v2 CPT 1B pilot (doc-aligned), story bucket plan
+
+**v2 text CPT is now running, not just planned.** On 002 (2×A800) we run the 002-era `_train_1b_v2.py` with a small `V2Sampler` adapter over a **document-aligned, EOS-safe** 1B pilot corpus:
+
+| profile | tokens | EOS | last token | provenance |
+|---|---:|---:|---:|---|
+| zh_high | 399,999,962 | 1,057,290 | 1 | new 10B (`ladder_10b_final`), audited new material |
+| instr | 199,998,510 | 153,093 | 1 | UltraChat-200k, unseen; EOS per conversation |
+| code_math | 199,994,839 | 100,046 | 1 | corpus-v21 replay (explicit) |
+| en | 199,988,875 | 182,963 | 1 | corpus-v21 `en_edu` replay (explicit) |
+| **total** | **999,982,186** | | | no mid-document cuts |
+
+- **98M gate (1000 steps)**: loss **3.2228**, **13,140 tok/s**, 74 GB/card, no NaN/OOM → pilot launched for 1B tokens.
+- Checkpoint every 1000 steps (~2h) is a single atomic `latest.pt` (17G, overwritten), not a growing archive; disk stays safe.
+- Every 2h the monitor records window loss / tok/s / grad-norm / profile + a held-out **val loss** on 2M doc-aligned new-10B tokens.
+- **Story plan**: full 10B adds a **10% Chinese narrative bucket** (whole books/novels, EOS-aligned), then a story-continuation SFT (prefix→real continuation, 5–10万 pairs) + small DPO against restart/summary/meta failures. The 1B pilot stays a knowledge/format baseline and does not include story data.
+- **Vision/8K**: the v2.1-VL adapter is a plug-in on the text base; the 10B CPT changes text weights, so the old vision checkpoint remains usable as-is but any new vision model must re-tune the projector/LoRA on the new base. 8K/32K context is a separate ladder (4K CPT does not create it); the old 8K/YaRN checkpoint is unaffected.
 
 ## Latest — 2026-12-02: V10-fmt, tool execution, HardBench, Puro-2B
 

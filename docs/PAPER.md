@@ -1,6 +1,26 @@
 # 一个 1.5B 参数中英印尼三语模型：从零训练的技术报告
 
 
+## 2026-12-03 更新：v2 CPT 1B pilot、doc-aligned/EOS 数据、故事续写路线
+
+**v2 文本 CPT 已进入 pilot 阶段**，不再是“计划”：002（2×A800）上用 002 的 `_train_1b_v2.py` + `V2Sampler` 跑 **1B token**，起点 `resume93`（33.325B），单卡 13.1k tok/s，2 卡约 1B/10–11h。
+
+**1B pilot 数据（全部按整篇文档 + EOS 切）**：
+
+| profile | tokens | EOS/百万 | 末 token | 来源/去重 |
+|---|---:|---:|---:|---|
+| zh_high | 399,999,962 | 2,643 | 1 | 新 10B `ladder_10b_final`，已审计新料 |
+| instr | 199,998,510 | 765 | 1 | UltraChat-200k，未进预训练；每对话补 EOS |
+| code_math | 199,994,839 | 500 | 1 | corpus-v21 replay（明确标 replay） |
+| en | 199,988,875 | 915 | 1 | corpus-v21 `en_edu` replay |
+| **合计** | **999,982,186** | | | 无中段截断 |
+
+**98M gate**：1000 步、loss **3.2228**、**13,140 tok/s**、74 GB/卡，无 NaN/OOM。checkpoint 每 1000 步（~2h）原子覆盖单个 `latest.pt`（17G，不累积）；每 2h 巡检窗口 loss/tok/s/grad-norm/profile + 2M doc-aligned held-out val loss。
+
+**故事续写路线**：全量 10B 增加 **10% 中文叙事桶**（整本/整篇、EOS 对齐），CPT 后做续写 SFT（前文→真实后续 5–10 万对，附复读/总结/出戏负例）+ 小 DPO；评测沿用“火锅/富豪 + 续写 300 字”探针，看长度、复读、人设一致性。1B pilot 保持知识/格式 baseline，不含故事桶。
+
+**视觉/8K 的边界**：v2.1-VL（SigLIP + projector + LoRA）是文本底座上的插件；10B CPT 会改变文本权重，**旧视觉 checkpoint 仍可用，但新底座上的视觉模型必须重新调 projector/LoRA**。8K/32K 上下文是独立的长度 ladder，4K CPT 不会自动产生；旧 8K/YaRN 模型不受影响。
+
 ## 2026-12-01 更新：SFT v7、干净 A/B、真实代码执行与 v2 语料
 
 > 本节晚于 11-24 基线，优先于下文；只记录已经跑出的数；V8 已出分，V9-clean 进行中，V2 仍待开跑。
