@@ -15,7 +15,7 @@
 | en | 199,988,875 | 915 | 1 | corpus-v21 `en_edu` replay |
 | **合计** | **999,982,186** | | | 无中段截断 |
 
-**98M gate**：1000 步、loss **3.2228**、**13,140 tok/s**、74 GB/卡，无 NaN/OOM。checkpoint 每 1000 步（~2h）原子覆盖单个 `latest.pt`（17G，不累积）；每 2h 巡检窗口 loss/tok/s/grad-norm/profile + 2M doc-aligned held-out val loss。
+**98M gate**：1000 步、loss **3.2228**、**13,140 tok/s**、74 GB/卡，无 NaN/OOM。1B pilot 在 2 卡上实测 **~21.6k tok/s**。checkpoint 每 1000 步（~2h）原子覆盖单个 `latest.pt`（17G，不累积）；每 2h 巡检窗口 loss/tok/s/grad-norm/profile + 2M doc-aligned held-out val loss。
 
 **故事续写路线**：全量 10B 增加 **10% 中文叙事桶**（整本/整篇、EOS 对齐），CPT 后做续写 SFT（前文→真实后续 5–10 万对，附复读/总结/出戏负例）+ 小 DPO；评测沿用“火锅/富豪 + 续写 300 字”探针，看长度、复读、人设一致性。1B pilot 保持知识/格式 baseline，不含故事桶。
 

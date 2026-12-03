@@ -35,7 +35,7 @@
 | en | 199,988,875 | 182,963 | 1 | corpus-v21 `en_edu` replay (explicit) |
 | **total** | **999,982,186** | | | no mid-document cuts |
 
-- **98M gate (1000 steps)**: loss **3.2228**, **13,140 tok/s**, 74 GB/card, no NaN/OOM → pilot launched for 1B tokens.
+- **98M gate (1000 steps)**: loss **3.2228**, **13,140 tok/s**, 74 GB/card, no NaN/OOM → pilot launched for 1B tokens; the 2-card pilot is running at **~21.6k tok/s**.
 - Checkpoint every 1000 steps (~2h) is a single atomic `latest.pt` (17G, overwritten), not a growing archive; disk stays safe.
 - Every 2h the monitor records window loss / tok/s / grad-norm / profile + a held-out **val loss** on 2M doc-aligned new-10B tokens.
 - **Story plan**: full 10B adds a **10% Chinese narrative bucket** (whole books/novels, EOS-aligned), then a story-continuation SFT (prefix→real continuation, 5–10万 pairs) + small DPO against restart/summary/meta failures. The 1B pilot stays a knowledge/format baseline and does not include story data.
