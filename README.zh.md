@@ -2,6 +2,24 @@
 
 > 英文为**主版本**：[`README.md`](README.md)。本页只留当前状态与结论，历史长文在 git 历史里。
 
+## 2026-12-03 最新：v2 CPT 1B pilot（doc-aligned）与故事桶
+
+**v2 文本 CPT 已经开跑，不再只是“计划”。** 002（2×A800）上用 002 当年的 `_train_1b_v2.py` + 一个小 `V2Sampler`，跑 **按整篇 + EOS 对齐** 的 1B pilot：
+
+| profile | tokens | EOS/百万 | 末 token | 来源 |
+|---|---:|---:|---:|---|
+| zh_high | 399,999,962 | 2,643 | 1 | 新 10B，已审计新料 |
+| instr | 199,998,510 | 765 | 1 | UltraChat-200k，未进预训练 |
+| code_math | 199,994,839 | 500 | 1 | corpus-v21 replay（明确标记） |
+| en | 199,988,875 | 915 | 1 | corpus-v21 en_edu replay |
+| **合计** | **999,982,186** | | | 无中段截断 |
+
+- **98M gate（1000 步）**：loss **3.2228**、**13,140 tok/s**、74 GB/卡，无 NaN/OOM → 已开 1B pilot；
+- checkpoint 每 1000 步（约 2 小时）只覆盖一个 `latest.pt`（17G），不累积；
+- 每 2 小时巡检：窗口 loss / tok/s / grad-norm / profile + 2M doc-aligned held-out **val loss**；
+- **故事计划**：全量 10B 加 **10% 中文叙事桶**（整本/整篇、EOS 对齐），CPT 后做续写 SFT（前文→真实后续，5–10 万对）+ 小 DPO，专治复读/总结/出戏。1B pilot 只做知识/格式 baseline，不含故事桶。
+- **视觉/8K**：v2.1-VL 是文本底座上的插件；10B CPT 换了文本权重，旧视觉 checkpoint 仍可用，但新底座要重新调 projector/LoRA。8K/32K 是独立 ladder，4K CPT 不会自动产生；旧 8K/YaRN 模型不受影响。
+
 ## 2026-12-02 最新：V10-fmt、工具执行、A2、Puro-2B
 
 **V10-fmt（295 core + 只加 fmt + 原 mix）**：610 语义 **288** / 500 语义 **249**，fmt **10–11/15**——610 几乎追平 295（289），500 反超（246），但 HardBench 35/82（V10 40/82）。**这是目前 610/500 最好的一臂**，代价是行为面（注入/agent/良性）比 V10 弱。
