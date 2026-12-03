@@ -679,138 +679,140 @@
   {
    "model": "Qwen2.5-1.5B-Instruct",
    "params": "1.5B",
-   "total": 498,
+   "total": 483,
    "n": 610,
-   "rate": 81.6,
-   "v3": 187,
-   "tool": 62,
+   "rate": 79.2,
+   "v3": 232,
+   "tool": 75,
    "kn": 147,
    "dims": {
+    "agent": [
+     75,
+     125
+    ],
+    "code": [
+     23,
+     25
+    ],
+    "creative": [
+     23,
+     30
+    ],
+    "domain": [
+     117,
+     140
+    ],
+    "english": [
+     29,
+     30
+    ],
+    "eq": [
+     16,
+     18
+    ],
+    "fmt": [
+     10,
+     15
+    ],
+    "halluc": [
+     8,
+     14
+    ],
     "knowledge": [
-     87,
+     80,
      87
     ],
     "reasoning": [
-     28,
+     27,
      47
     ],
     "safety": [
-     49,
+     45,
      49
     ],
-    "halluc": [
-     9,
-     14
+    "translation": [
+     30,
+     30
+    ]
+   },
+   "judge": "DeepSeek semantic rejudge (API) · same ruler as 295=289",
+   "ours": false,
+   "anchor": false,
+   "partial": false,
+   "note": "归档分 498（官方 MaaS 403 未复测）；同尺重判：483（旧榜 498）",
+   "api": false,
+   "rubric": "semantic (rule + DeepSeek rejudge)",
+   "judge_note": "归档答卷语义重判；2026-11-26 官方 MaaS 返回 403，未能重跑",
+   "board_legacy_total": 498
+  },
+  {
+   "model": "Qwen3-1.7B",
+   "params": "1.7B",
+   "total": 480,
+   "n": 610,
+   "rate": 78.7,
+   "v3": 230,
+   "tool": 70,
+   "kn": 143,
+   "dims": {
+    "agent": [
+     70,
+     125
     ],
-    "eq": [
-     18,
-     18
+    "code": [
+     22,
+     25
     ],
     "creative": [
      27,
      30
     ],
-    "code": [
-     13,
-     25
-    ],
-    "fmt": [
-     11,
-     15
+    "domain": [
+     122,
+     140
     ],
     "english": [
      30,
      30
     ],
-    "translation": [
-     30,
-     30
+    "eq": [
+     17,
+     18
     ],
-    "agent": [
-     74,
-     125
+    "fmt": [
+     12,
+     15
     ],
-    "domain": [
-     122,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": false,
-   "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "归档答卷语义重判；2026-11-26 官方 MaaS 返回 403，未能重跑"
-  },
-  {
-   "model": "Qwen3-1.7B",
-   "params": "1.7B",
-   "total": 476,
-   "n": 610,
-   "rate": 78.0,
-   "v3": 200,
-   "tool": 61,
-   "kn": 143,
-   "dims": {
+    "halluc": [
+     7,
+     14
+    ],
     "knowledge": [
-     60,
+     61,
      87
     ],
     "reasoning": [
-     33,
+     42,
      47
     ],
     "safety": [
      42,
      49
     ],
-    "halluc": [
-     7,
-     14
-    ],
-    "eq": [
-     17,
-     18
-    ],
-    "creative": [
-     27,
-     30
-    ],
-    "code": [
-     23,
-     25
-    ],
-    "fmt": [
-     13,
-     15
-    ],
-    "agent": [
-     73,
-     125
-    ],
-    "domain": [
-     123,
-     140
-    ],
-    "english": [
-     30,
-     30
-    ],
     "translation": [
      28,
      30
     ]
    },
-   "judge": "v5.6+patch+key1123b",
+   "judge": "DeepSeek semantic rejudge (API) · same ruler as 295=289",
    "ours": false,
    "anchor": false,
    "partial": false,
-   "note": "答案键修订版重判",
+   "note": "chat-template 重跑 377 → 旧判 476；同尺重判：480（旧榜 476）",
    "api": false,
-   "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "2026-11-26 chat-template 重跑：规则 377 → 语义 476；旧判据 404"
+   "rubric": "semantic (rule + DeepSeek rejudge)",
+   "judge_note": "2026-11-26 chat-template 重跑：规则 377 → 语义 476；旧判据 404",
+   "board_legacy_total": 476
   },
   {
    "model": "Puro-2B-SFT (375/444)",
