@@ -813,7 +813,7 @@
    "judge_note": "2026-11-26 chat-template 重跑：规则 377 → 语义 476；旧判据 404"
   },
   {
-   "model": "Puro-2B-SFT（375规则 / 444API语义）",
+   "model": "Puro-2B-SFT (375/444)",
    "params": "2B",
    "total": 444,
    "n": 610,
@@ -1282,7 +1282,7 @@
    "judge_note": "4096 思考预算重测（470/610 题：代码/推理/知识/安全/工具/幻觉/共情/创作/格式/英语/翻译）；领域维仍为旧 256-token 口径"
   },
   {
-   "model": "OSS-1.5B-Legal（304规则 / 293API语义）",
+   "model": "OSS-1.5B-Legal (304/293)",
    "params": "1.5B",
    "total": 293,
    "n": 610,
@@ -1350,7 +1350,7 @@
    "rule610": "304"
   },
   {
-   "model": "OSS-1.5B-Safety（305规则 / 291API语义）",
+   "model": "OSS-1.5B-Safety (305/291)",
    "params": "1.5B",
    "total": 291,
    "n": 610,
