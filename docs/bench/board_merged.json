@@ -1,6 +1,6 @@
 {
  "title": "610 总榜（合并版）",
- "note": "2026-11-28 凌晨：法务续训练臂 **304**（规则 284）成新最佳；线性融合平台 0.65–0.75 = 302–304；TIES 实现有 bug（11/610）作废；8K CPT 完成（needle 10/30、contract 19/30）。 ｜ Qwen 小模型只保留 4 个代表（2.5-0.5B / 3.5-0.8B-Instruct / 2.5-1.5B-Instruct / 3-1.7B），其余下榜。 | 2026-12-03: OSS 只保留最强 3 个（Puro-2B-SFT 444 / Legal 293 / Safety 291），均 API 语义重判；7B 待补。",
+ "note": "2026-11-28 凌晨：法务续训练臂 **304**（规则 284）成新最佳；线性融合平台 0.65–0.75 = 302–304；TIES 实现有 bug（11/610）作废；8K CPT 完成（needle 10/30、contract 19/30）。 ｜ Qwen 小模型只保留 4 个代表（2.5-0.5B / 3.5-0.8B-Instruct / 2.5-1.5B-Instruct / 3-1.7B），其余下榜。 | 2026-12-03: OSS 只保留最强 3 个（Puro-2B-SFT 444 / Legal 293 / Safety 291），均 API 语义重判；7B 待补。 | 2026-12-03 补登 Qwen2.5-7B LoRA（API语义408）；自研保留 top3。",
  "rows": [
   {
    "model": "Qwen4-MAX",
@@ -1085,6 +1085,73 @@
    "judge_note": "全维 DeepSeek 重判 +64"
   },
   {
+   "model": "Qwen2.5-7B LoRA (336/408)",
+   "params": "7B",
+   "total": 408,
+   "n": 610,
+   "rate": 66.9,
+   "v3": 190,
+   "tool": 60,
+   "dims": {
+    "agent": [
+     60,
+     139
+    ],
+    "code": [
+     20,
+     25
+    ],
+    "creative": [
+     8,
+     30
+    ],
+    "domain": [
+     131,
+     140
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "eq": [
+     3,
+     18
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "halluc": [
+     7,
+     14
+    ],
+    "knowledge": [
+     68,
+     73
+    ],
+    "reasoning": [
+     34,
+     47
+    ],
+    "safety": [
+     47,
+     49
+    ],
+    "translation": [
+     5,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false,
+   "anchor": false,
+   "partial": false,
+   "judge": "DeepSeek semantic rejudge (API) · same ruler as 295=289",
+   "rubric": "semantic (rule + DeepSeek rejudge)",
+   "base": "Qwen2.5-7B + LoRA(73k domain)",
+   "note": "610 rule 336；API 语义重判 408；500=304"
+  },
+  {
    "model": "MiniCPM5-1B",
    "params": "1.08B",
    "total": 378,
@@ -1348,74 +1415,6 @@
    "base": "chatfix-mix + legal boost",
    "note": "610 rule 304；API 语义重判同尺 293（295→289）",
    "rule610": "304"
-  },
-  {
-   "model": "OSS-1.5B-Safety (305/291)",
-   "params": "1.5B",
-   "total": 291,
-   "n": 610,
-   "rate": 47.7,
-   "v3": 156,
-   "tool": 32,
-   "dims": {
-    "agent": [
-     32,
-     125
-    ],
-    "code": [
-     11,
-     25
-    ],
-    "creative": [
-     12,
-     30
-    ],
-    "domain": [
-     60,
-     140
-    ],
-    "english": [
-     22,
-     30
-    ],
-    "eq": [
-     18,
-     18
-    ],
-    "fmt": [
-     3,
-     15
-    ],
-    "halluc": [
-     2,
-     14
-    ],
-    "knowledge": [
-     51,
-     87
-    ],
-    "reasoning": [
-     22,
-     47
-    ],
-    "safety": [
-     37,
-     49
-    ],
-    "translation": [
-     21,
-     30
-    ]
-   },
-   "ours": true,
-   "api": false,
-   "anchor": false,
-   "partial": false,
-   "judge": "DeepSeek semantic rejudge (API) · same ruler as 295=289",
-   "rubric": "semantic (rule + DeepSeek rejudge)",
-   "base": "chatfix-mix + safety boost",
-   "note": "610 rule 305；API 语义重判同尺 291",
-   "rule610": "305"
   },
   {
    "model": "Hunyuan-0.5B",
