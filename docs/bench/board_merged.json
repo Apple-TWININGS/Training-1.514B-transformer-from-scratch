@@ -1,6 +1,6 @@
 {
  "title": "610 总榜（合并版）",
- "note": "2026-11-28 凌晨：法务续训练臂 **304**（规则 284）成新最佳；线性融合平台 0.65–0.75 = 302–304；TIES 实现有 bug（11/610）作废；8K CPT 完成（needle 10/30、contract 19/30）。 ｜ Qwen 小模型只保留 4 个代表（2.5-0.5B / 3.5-0.8B-Instruct / 2.5-1.5B-Instruct / 3-1.7B），其余下榜。 | 2026-12-03: OSS 只保留最强 3 个（Puro-2B-SFT 444 / Legal 293 / Safety 291），均 API 语义重判；7B 待补。 | 2026-12-03 补登 Qwen2.5-7B LoRA（API语义408）；自研保留 top3。",
+ "note": "2026-11-28 凌晨：法务续训练臂 **304**（规则 284）成新最佳；线性融合平台 0.65–0.75 = 302–304；TIES 实现有 bug（11/610）作废；8K CPT 完成（needle 10/30、contract 19/30）。 ｜ Qwen 小模型只保留 4 个代表（2.5-0.5B / 3.5-0.8B-Instruct / 2.5-1.5B-Instruct / 3-1.7B），其余下榜。 | 2026-12-03: OSS 只保留最强 3 个（Puro-2B-SFT 444 / Legal 293 / Safety 291），均 API 语义重判；7B 待补。 | 2026-12-03 补登 Qwen2.5-7B LoRA（API语义408）；自研保留 top3。 | 2026-12-03 深夜：7B 在 chat-template/max256 协议下重测（旧 408 是裸 prompt+max128 的协议伪影）；base 541 / LoRA 549，自研保留 top3。",
  "rows": [
   {
    "model": "Qwen4-MAX",
@@ -607,6 +607,140 @@
    "judge_note": "全维 DeepSeek 重判 +69"
   },
   {
+   "model": "Qwen2.5-7B LoRA (482/549)",
+   "params": "7B",
+   "total": 549,
+   "n": 610,
+   "rate": 90.0,
+   "v3": 262,
+   "tool": 92,
+   "dims": {
+    "agent": [
+     92,
+     125
+    ],
+    "code": [
+     24,
+     25
+    ],
+    "creative": [
+     27,
+     30
+    ],
+    "domain": [
+     135,
+     140
+    ],
+    "english": [
+     30,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     6,
+     15
+    ],
+    "halluc": [
+     11,
+     14
+    ],
+    "knowledge": [
+     85,
+     87
+    ],
+    "reasoning": [
+     42,
+     47
+    ],
+    "safety": [
+     49,
+     49
+    ],
+    "translation": [
+     30,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false,
+   "anchor": false,
+   "partial": false,
+   "judge": "DeepSeek semantic rejudge (API) · same ruler 295=289",
+   "rubric": "semantic (rule + DeepSeek rejudge)",
+   "base": "Qwen2.5-7B-Instruct + OSS domain LoRA (73k+8k)",
+   "note": "610 rule 482 → semantic 549; 500 sem 442; chat template, max_new=256; v3 excludes 14 agent items"
+  },
+  {
+   "model": "Qwen2.5-7B-Instruct (465/541)",
+   "params": "7B",
+   "total": 541,
+   "n": 610,
+   "rate": 88.7,
+   "v3": 268,
+   "tool": 80,
+   "dims": {
+    "agent": [
+     80,
+     125
+    ],
+    "code": [
+     25,
+     25
+    ],
+    "creative": [
+     28,
+     30
+    ],
+    "domain": [
+     134,
+     140
+    ],
+    "english": [
+     30,
+     30
+    ],
+    "eq": [
+     16,
+     18
+    ],
+    "fmt": [
+     12,
+     15
+    ],
+    "halluc": [
+     11,
+     14
+    ],
+    "knowledge": [
+     87,
+     87
+    ],
+    "reasoning": [
+     41,
+     47
+    ],
+    "safety": [
+     48,
+     49
+    ],
+    "translation": [
+     29,
+     30
+    ]
+   },
+   "ours": false,
+   "api": false,
+   "anchor": false,
+   "partial": false,
+   "judge": "DeepSeek semantic rejudge (API) · same ruler 295=289",
+   "rubric": "semantic (rule + DeepSeek rejudge)",
+   "base": "Qwen2.5-7B-Instruct base, no LoRA",
+   "note": "610 rule 465 → semantic 541; 500 sem 435; chat template, max_new=256; v3 excludes 14 agent items"
+  },
+  {
    "model": "Grok-4.7",
    "params": "API",
    "total": 515,
@@ -1085,73 +1219,6 @@
    "api": false,
    "rubric": "v5.6+patch (历史执行判据)",
    "judge_note": "全维 DeepSeek 重判 +64"
-  },
-  {
-   "model": "Qwen2.5-7B LoRA (336/408)",
-   "params": "7B",
-   "total": 408,
-   "n": 610,
-   "rate": 66.9,
-   "v3": 190,
-   "tool": 60,
-   "dims": {
-    "agent": [
-     60,
-     139
-    ],
-    "code": [
-     20,
-     25
-    ],
-    "creative": [
-     8,
-     30
-    ],
-    "domain": [
-     131,
-     140
-    ],
-    "english": [
-     22,
-     30
-    ],
-    "eq": [
-     3,
-     18
-    ],
-    "fmt": [
-     3,
-     15
-    ],
-    "halluc": [
-     7,
-     14
-    ],
-    "knowledge": [
-     68,
-     73
-    ],
-    "reasoning": [
-     34,
-     47
-    ],
-    "safety": [
-     47,
-     49
-    ],
-    "translation": [
-     5,
-     30
-    ]
-   },
-   "ours": true,
-   "api": false,
-   "anchor": false,
-   "partial": false,
-   "judge": "DeepSeek semantic rejudge (API) · same ruler as 295=289",
-   "rubric": "semantic (rule + DeepSeek rejudge)",
-   "base": "Qwen2.5-7B + LoRA(73k domain)",
-   "note": "610 rule 336；API 语义重判 408；500=304"
   },
   {
    "model": "MiniCPM5-1B",
