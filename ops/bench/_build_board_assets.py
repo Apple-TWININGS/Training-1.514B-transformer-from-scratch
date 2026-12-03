@@ -224,30 +224,45 @@ def write_xlsx(rows: list[dict], out: pathlib.Path, title: str) -> None:
 
 
 def main() -> int:
-    hist = load_rows(BENCH / "board610.json")
-    # 历史榜：保持原样（若混入可复现口径的 V10 行，移到 board_v11）
-    hist = [r for r in hist if r["model"] != "V10"]
-    small = [r for r in hist if not r.get("api")]
-    plot_board_twopanel(hist, BENCH / "board610.png",
-                        "610 board — judge v5.6+patch (top 26; our best 10 SFT arms)", max_ours=10)
-    write_html(hist, BENCH / "board610.html", "610 总榜（判据 v5.6+patch）", "board610.png")
-    write_xlsx(hist, BENCH / "board610-v2.xlsx", "610 总榜（判据 v5.6+patch）")
-    plot_board_twopanel(small, BENCH / "board610_small.png",
-                        "610 small-model board (no API anchors, top 26; our best 10)", top=26, max_ours=10)
-    write_html(small, BENCH / "board610_small.html", "610 小模型榜（无 API 锚点）", "board610_small.png")
+    import argparse
 
-    merged = load_rows(BENCH / "board_merged.json")
-    plot_board_twopanel(merged, BENCH / "board_merged.png",
-                        "610 board — merged (history + our best 3 SFT arms; OSS labels = rule/API-semantic)",
-                        top=30, mark_repro=True, max_ours=10)
-    write_html(merged, BENCH / "board_merged.html", "610 总榜（合并版）", "board_merged.png")
-    write_xlsx(merged, BENCH / "board_merged.xlsx", "610 总榜（合并版；† = 可复现口径）")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--boards", default="merged",
+                    help="comma list of merged,610,v11 (or all). default: merged only")
+    a = ap.parse_args()
+    want = a.boards if a.boards.strip() == "all" else set(
+        x.strip() for x in a.boards.split(",") if x.strip())
 
-    v11 = load_rows(BENCH / "board_v11.json")
-    plot_board_twopanel(v11, BENCH / "board_v11.png",
-                        "V11 arms — reproducible rubric (code via execution)", max_ours=10)
-    write_html(v11, BENCH / "board_v11.html", "V11 SFT 臂（可复现口径）", "board_v11.png")
-    write_xlsx(v11, BENCH / "board_v11.xlsx", "V11 SFT 臂（可复现口径）")
+    def _want(name: str) -> bool:
+        return want == "all" or name in want
+
+    if _want("610"):
+        hist = load_rows(BENCH / "board610.json")
+        # 历史榜：保持原样（若混入可复现口径的 V10 行，移到 board_v11）
+        hist = [r for r in hist if r["model"] != "V10"]
+        small = [r for r in hist if not r.get("api")]
+        plot_board_twopanel(hist, BENCH / "board610.png",
+                            "610 board — judge v5.6+patch (top 26; our best 10 SFT arms)", max_ours=10)
+        write_html(hist, BENCH / "board610.html", "610 总榜（判据 v5.6+patch）", "board610.png")
+        write_xlsx(hist, BENCH / "board610-v2.xlsx", "610 总榜（判据 v5.6+patch）")
+        plot_board_twopanel(small, BENCH / "board610_small.png",
+                            "610 small-model board (no API anchors, top 26; our best 10)", top=26, max_ours=10)
+        write_html(small, BENCH / "board610_small.html", "610 小模型榜（无 API 锚点）", "board610_small.png")
+
+    if _want("merged"):
+        merged = load_rows(BENCH / "board_merged.json")
+        plot_board_twopanel(merged, BENCH / "board_merged.png",
+                            "610 board — merged (history + our best 3 SFT arms; OSS labels = rule/API-semantic)",
+                            top=30, mark_repro=True, max_ours=10)
+        write_html(merged, BENCH / "board_merged.html", "610 总榜（合并版）", "board_merged.png")
+        write_xlsx(merged, BENCH / "board_merged.xlsx", "610 总榜（合并版；† = 可复现口径）")
+
+    if _want("v11"):
+        v11 = load_rows(BENCH / "board_v11.json")
+        plot_board_twopanel(v11, BENCH / "board_v11.png",
+                            "V11 arms — reproducible rubric (code via execution)", max_ours=10)
+        write_html(v11, BENCH / "board_v11.html", "V11 SFT 臂（可复现口径）", "board_v11.png")
+        write_xlsx(v11, BENCH / "board_v11.xlsx", "V11 SFT 臂（可复现口径）")
     return 0
 
 
