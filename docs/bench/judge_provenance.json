@@ -1,0 +1,234 @@
+[
+ {
+  "model": "Qwen4-MAX",
+  "total": 588,
+  "rule": null,
+  "judge_id": "semantic-deepseek-chat",
+  "judge_legacy": "v5.6 + DeepSeek 语义重判",
+  "rubric": null
+ },
+ {
+  "model": "Kimi-K3",
+  "total": 585,
+  "rule": null,
+  "judge_id": "rule-v5.6-patch-key1123b",
+  "judge_legacy": "v5.6+patch+key1123b",
+  "rubric": "v5.6+patch (历史执行判据)"
+ },
+ {
+  "model": "GPT-6-Astra",
+  "total": 579,
+  "rule": null,
+  "judge_id": "rule-v5.6-patch-key1123b",
+  "judge_legacy": "v5.6+patch+key1123b",
+  "rubric": "v5.6+patch (历史执行判据)"
+ },
+ {
+  "model": "DeepSeek-v4-pro",
+  "total": 578,
+  "rule": null,
+  "judge_id": "rule-v5.6-patch-key1123b",
+  "judge_legacy": "v5.6+patch+key1123b",
+  "rubric": "v5.6+patch (历史执行判据)"
+ },
+ {
+  "model": "DeepSeek-Flash",
+  "total": 570,
+  "rule": null,
+  "judge_id": "semantic-deepseek-chat",
+  "judge_legacy": "v5.6 + DeepSeek 语义重判",
+  "rubric": null
+ },
+ {
+  "model": "Gemini-4-Argon",
+  "total": 567,
+  "rule": null,
+  "judge_id": "semantic-deepseek-chat",
+  "judge_legacy": "v5.6 + DeepSeek 语义重判",
+  "rubric": null
+ },
+ {
+  "model": "Claude-Opus-5.5",
+  "total": 566,
+  "rule": null,
+  "judge_id": "rule-v5.6-patch-key1123b",
+  "judge_legacy": "v5.6+patch+key1123b",
+  "rubric": "v5.6+patch (历史执行判据)"
+ },
+ {
+  "model": "Qwen3-32B (460/566)",
+  "total": 566,
+  "rule": null,
+  "judge_id": "semantic-deepseek-chat",
+  "judge_legacy": "DeepSeek semantic rejudge (API) · same ruler 295=289",
+  "rubric": "semantic (rule + DeepSeek rejudge)"
+ },
+ {
+  "model": "GLM-5.3",
+  "total": 565,
+  "rule": null,
+  "judge_id": "rule-v5.6-patch-key1123b",
+  "judge_legacy": "v5.6+patch+key1123b",
+  "rubric": "v5.6+patch (历史执行判据)"
+ },
+ {
+  "model": "Gemini-3.8-Flash",
+  "total": 557,
+  "rule": null,
+  "judge_id": "rule-v5.6-patch-key1123b",
+  "judge_legacy": "v5.6+patch+key1123b",
+  "rubric": "v5.6+patch (历史执行判据)"
+ },
+ {
+  "model": "Qwen2.5-7B LoRA (482/549)",
+  "total": 549,
+  "rule": null,
+  "judge_id": "semantic-deepseek-chat",
+  "judge_legacy": "DeepSeek semantic rejudge (API) · same ruler 295=289",
+  "rubric": "semantic (rule + DeepSeek rejudge)"
+ },
+ {
+  "model": "Qwen2.5-7B-Instruct (465/541)",
+  "total": 541,
+  "rule": null,
+  "judge_id": "semantic-deepseek-chat",
+  "judge_legacy": "DeepSeek semantic rejudge (API) · same ruler 295=289",
+  "rubric": "semantic (rule + DeepSeek rejudge)"
+ },
+ {
+  "model": "Grok-4.7",
+  "total": 515,
+  "rule": null,
+  "judge_id": "rule-v5.6-patch-key1123b",
+  "judge_legacy": "v5.6+patch+key1123b",
+  "rubric": "v5.6+patch (历史执行判据)"
+ },
+ {
+  "model": "Qwen2.5-1.5B-Instruct",
+  "total": 483,
+  "rule": null,
+  "judge_id": "semantic-deepseek-chat",
+  "judge_legacy": "DeepSeek semantic rejudge (API) · same ruler as 295=289",
+  "rubric": "semantic (rule + DeepSeek rejudge)"
+ },
+ {
+  "model": "Qwen3-1.7B",
+  "total": 480,
+  "rule": null,
+  "judge_id": "semantic-deepseek-chat",
+  "judge_legacy": "DeepSeek semantic rejudge (API) · same ruler as 295=289",
+  "rubric": "semantic (rule + DeepSeek rejudge)"
+ },
+ {
+  "model": "Puro-2B-SFT (375/444)",
+  "total": 444,
+  "rule": "375",
+  "judge_id": "semantic-deepseek-chat",
+  "judge_legacy": "DeepSeek semantic rejudge (API) · same ruler as 295=289",
+  "rubric": "semantic (rule + DeepSeek rejudge)"
+ },
+ {
+  "model": "Qwen3.5-0.8B-Instruct",
+  "total": 443,
+  "rule": null,
+  "judge_id": "rule-v5.6-patch-key1123b",
+  "judge_legacy": "v5.6+patch+key1123b",
+  "rubric": "v5.6+patch (历史执行判据)"
+ },
+ {
+  "model": "R1-Distill-7B",
+  "total": 425,
+  "rule": null,
+  "judge_id": "rule-v5.6-patch-key1123b",
+  "judge_legacy": "v5.6+patch+key1123b",
+  "rubric": "v5.6+patch (历史执行判据)"
+ },
+ {
+  "model": "Qwen2.5-0.5B-Instruct",
+  "total": 419,
+  "rule": null,
+  "judge_id": "rule-v5.6-patch-key1123b",
+  "judge_legacy": "v5.6+patch+key1123b",
+  "rubric": "v5.6+patch (历史执行判据)"
+ },
+ {
+  "model": "MiniCPM5-1B",
+  "total": 378,
+  "rule": null,
+  "judge_id": "semantic-deepseek-chat",
+  "judge_legacy": "v5.6 + DeepSeek 语义重判",
+  "rubric": null
+ },
+ {
+  "model": "MiniCPM4-0.5B",
+  "total": 369,
+  "rule": null,
+  "judge_id": "rule-v5.6-patch-key1123b",
+  "judge_legacy": "v5.6+patch+key1123b",
+  "rubric": "v5.6+patch (历史执行判据)"
+ },
+ {
+  "model": "R1-Distill-1.5B",
+  "total": 308,
+  "rule": null,
+  "judge_id": "rule-v5.6-patch-key1123b",
+  "judge_legacy": "v5.6+patch+key1123b",
+  "rubric": "v5.6+patch (历史执行判据)"
+ },
+ {
+  "model": "OSS-1.5B-Legal (304/293)",
+  "total": 293,
+  "rule": "304",
+  "judge_id": "semantic-deepseek-chat",
+  "judge_legacy": "DeepSeek semantic rejudge (API) · same ruler as 295=289",
+  "rubric": "semantic (rule + DeepSeek rejudge)"
+ },
+ {
+  "model": "Hunyuan-0.5B",
+  "total": 287,
+  "rule": null,
+  "judge_id": "rule-v5.6-patch-key1123b",
+  "judge_legacy": "v5.6+patch+key1123b",
+  "rubric": "v5.6+patch (历史执行判据)"
+ },
+ {
+  "model": "Llama-3.2-1B",
+  "total": 254,
+  "rule": null,
+  "judge_id": "rule-v5.6-patch-key1123b",
+  "judge_legacy": "v5.6+patch+key1123b",
+  "rubric": "v5.6+patch (历史执行判据)"
+ },
+ {
+  "model": "Puro-2B-Base",
+  "total": 213,
+  "rule": null,
+  "judge_id": "semantic-deepseek-chat",
+  "judge_legacy": "v5.6+patch+key1123b (same semantic ruler)",
+  "rubric": "same semantic ruler (295 baseline = 289)"
+ },
+ {
+  "model": "Gemma-3-270M",
+  "total": 168,
+  "rule": null,
+  "judge_id": "rule-v5.6-patch-key1123b",
+  "judge_legacy": "v5.6+patch+key1123b",
+  "rubric": "v5.6+patch (历史执行判据)"
+ },
+ {
+  "model": "SmolLM2-360M",
+  "total": 83,
+  "rule": null,
+  "judge_id": "rule-v5.6-patch-key1123b",
+  "judge_legacy": "v5.6+patch+key1123b",
+  "rubric": "v5.6+patch (历史执行判据)"
+ },
+ {
+  "model": "OLMo-1B",
+  "total": 52,
+  "rule": null,
+  "judge_id": "rule-v5.6-patch-key1123b",
+  "judge_legacy": "v5.6+patch+key1123b",
+  "rubric": "v5.6+patch (历史执行判据)"
+ }
+]
