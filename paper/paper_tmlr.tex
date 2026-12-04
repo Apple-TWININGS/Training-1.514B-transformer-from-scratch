@@ -36,6 +36,16 @@ capability ruler we audited --- with the earlier 500M pilot condensed to five le
 
 \begin{abstract}
 This paper reports one complete pre-training run, \textsc{Laniakea-1.5B}, built end to end: the tokenizer, the corpus, a 1.51B-parameter modern decoder ($d{=}2304$, 28 layers, 16 heads, 4 KV heads, SwiGLU 5120, RoPE, QK-norm, tied embeddings), the training loop, the post-training mixture and the evaluation ruler. The run consumes \textbf{36.0B tokens} on two A800s at \textbf{21.4k tokens/s} (31\% 6ND MFU) inside a 21.9-day wall-clock budget, and every artefact --- corpus ledger, checkpoints, per-row evaluation sheets, judge version --- is published. \textbf{Data, not architecture, is the lever we can actually measure.} Removing 39.9\% of the candidate corpus (deduplication, boilerplate, quality gates) drops whole-corpus 8-gram repetition from \textbf{21.5\%} to \textbf{9.2\%} and is the single largest change we made to the data side; swapping a legacy architecture for the modern one moves validation loss by $0.246/0.193/0.204$~nat at the 0.5/1.0/1.5B-token checkpoints of a single seed, the same order as the $\pm0.2$~nat single-seed noise floor. The schedule is a WSD family: constant peak, then a 17{,}395-step decay that starts at 90.5\% of the budget (3.42B tokens, 9.5\%), with per-bucket decay multipliers (books $\times5$, wiki $\times4$, code $\times1.3$). \textbf{Post-training is a mixture problem, and format problems masquerade as capability problems.} Three SFT arms trained on the 93\% checkpoint with 39{,}259 / 64{,}017 / 86{,}817 rows move our 610-item ruler from 211 to 235 to \textbf{246} strict points, while chat empathy stays at 100\% for the first two sizes and falls to 40\% once technical rows dominate --- a dilution effect, not a capacity limit. The letter suite fails on \emph{slots}, not on format: salutation and signature appear in 60--77\% of answers, but required facts appear in only 7--17\%, because the model learned to fill a template instead of copying the prompt. Rebuilding the prompts (assistant role, required-slot list) and keeping only samples whose slots appear verbatim raises the keep rate to 1{,}139 of 3{,}118 candidates. One dimension is different in kind: hallucination sits at \textbf{1/14} for \emph{every} arm we ever trained, because the model was never taught to answer ``that entity does not exist''; a 4{,}500-row anti-hallucination and science-mechanism block is the cheapest single fix on the board. \textbf{The ruler needed an audit before it could support any claim.} Our 610-item suite uses binary 0/1 rule-based judging with a calibration set before every batch; test--retest agreement is $\kappa{=}0.990$ ($\pm2$ items), while item sampling gives a $\pm19.5$-item 95\% interval. Judge versions are \emph{not} interchangeable: adjacent board versions move six of eight anchor models by more than 10 points, so models are compared only inside one frozen rubric, and the code column is executed rather than keyword-matched. Under one ruler the strongest 1--1.7B external checkpoints reach 396--404/610 under the keyword ruler (up to 498 after semantic re-judging), the strongest API anchors reach 585--588, and our best SFT arm reaches 246 (277 after semantic re-judging). Partial-credit readings inflate small models ($\times1.27$) more than API models ($\times1.05$), so they are reported only as an appendix. \textbf{The 500M pilot, reported as five lessons} (Section~\ref{sec:pilot}): deduplication is the largest data lever we found; a tokenizer null result at our statistical power; a second GPU without NVLink buys synchronisation, not throughput; a corpus estimator bug hid half the duplication; and a 510M trunk does not match a 1B model on the same ruler. We also list what did not work and what is still running (Section~\ref{sec:status}), and we keep a deterministic pre-model safety gate in front of the model rather than relying on post-training for crisis handling.
+
+\textbf{December 2026 continuation.} Starting from the 93\% snapshot (step 169{,}500,
+33.33B tokens) we add 12.5B tokens with 20\% replay and a rebalanced Chinese-main mixture
+(new Chinese 56.6\%).  After 0.74B new tokens the held-out document-aligned validation loss falls
+from 3.9502 to \textbf{3.4463} ($-0.504$~nat).  A per-bucket diagnostic shows the format-maintenance
+buckets (agent trajectories, table QA) are already at 0.21/0.33~nat, so their quotas are cut to
+part-epoch maintenance.  We also correct a judge-side measurement error: a last-number rule marks
+all 117 tool-calling arithmetic/table answers wrong, while executing the emitted expressions shows
+28 were correct --- moving our expression-planning arm from 11/50 to 21/50 with no weight change.
+
 \end{abstract}
 
 \noindent\textit{Code and artefacts:} released with the camera-ready version; the full artefact set
@@ -1718,11 +1728,73 @@ Qwen2.5-7B LoRA (external base) & 344 & 415 & 60 & 45 \\
 \label{tab:external-bases}
 \end{table}
 
+\section{The December continuation: v7}\label{sec:v7}
+
+\paragraph{From a 93\% snapshot.} The 1.5B line did not stop at the 36B budget.  We take the
+93\% snapshot (step 169{,}500, 33.325B tokens, learning rate already inside its decay) and add a
+further \textbf{12.5B tokens}, for a 45.825B-token total (233{,}078 steps of 196{,}608 tokens).
+The point is to test whether a curated Chinese-heavy continuation can move a checkpoint that has
+already seen 33B tokens, rather than to re-run a compute-optimal recipe.
+
+\paragraph{Held-out validation.} On a document-aligned Chinese held-out set (819{,}200 tokens;
+the same set was used for the 1B pilot) validation loss falls from \textbf{3.9502} at the snapshot
+to \textbf{3.4463} at step 173{,}250, after only 0.74B new tokens ($\mathbf{-0.504}$~nat,
+seq 4096, eight windows).  The validation set is excluded from training by document hash, and the
+number is a single-checkpoint evaluation; we report it as a checkpoint reading, not a
+three-seed median (the noise discipline of Section~\ref{sec:judge-reliability} still applies).
+
+\paragraph{The rebalanced mixture.} The 12.5B budget is: new Chinese \textbf{7.08B} (56.6\%),
+replay \textbf{2.50B} (20.0\%; English 0.80, code 0.80, math 0.40, Chinese wiki 0.50),
+new foreign English 0.80B + code 0.50B + math 0.30B (12.8\%), encyclopedia 0.40B,
+extras 0.50B, instruction seed 0.20B, behaviour 0.05B, and format maintenance 0.22B.
+Every replay source stays below 0.3 epoch; \texttt{new\_zh} sees 0.71 epoch.  Cross-profile 13-gram
+overlap measured at $\le 1.1\%$ (en 0.04\%, code 1.09\%, math 0.01\%, encyclopedia$\to$Chinese
+0.00--0.04\%), and full-text deduplication of the replay-math pool removed only 803 of
+2{,}110{,}732 documents (0.04\%) --- the earlier 44\% "duplicate" reading was a header-only
+fingerprint artefact.
+
+\paragraph{Format maintenance is not free.} At step 173{,}250 the agent-trajectory bucket sits at
+\textbf{0.207}~nat and the table-QA bucket at \textbf{0.333}~nat: the model has already memorised
+their templates, so the gradient signal is small.  Keeping them at their original 0.38B/0.45B
+quotas (1.0/1.1 epoch) would spend about 6.6\% of the whole continuation on tightening a format
+the model already knows.  We therefore cut them to 0.10B/0.12B (0.26/0.29 epoch) and record the
+intent explicitly: these buckets are \emph{part-epoch maintenance}, not a data shortage.  A first
+0.8B run before the cut had a healthy curve (loss 2.60$\to$2.47 over 1{,}400 steps, gnorm
+0.33--0.58, new\_zh 2.95$\to$2.87), which is the evidence that the continuation itself is stable;
+the cut is a compute/over-fitting decision, not a stability fix.
+
+\paragraph{A judge correction worth more than its points.} The arithmetic and table columns of our
+hard suite used to take the \emph{last number} in an answer.  When a model emits
+\texttt{\{"tool": "calc", "args": \{"expr": "293+164+257+250+137+85"\}\}}, the last number is a
+\emph{parameter}, not the result.  Across 17 arms and 50 arithmetic/table items, \textbf{117 answers
+contain a tool call and none is judged correct}; executing the safely evaluable expressions shows
+\textbf{28 are in fact equal to gold} (16 arithmetic, 12 table).  The expression-planning arm moves
+from 11/50 to \textbf{21/50} and the tool arm from 10/50 to \textbf{18/50} with no change to any
+model weight.  Two reporting rules follow: (i) report \textbf{strict} (exactly one number in the
+answer) and \textbf{executed} (run the emitted arithmetic) separately, with the denominator of the
+strict column, because "only one number, but wrong" and "no number" mean opposite things for
+training; (ii) store \emph{full} answers --- the archived JSON truncated answers to 300 characters,
+which made 32 rows unreproducible under the strict replay and initially looked like a corpus-version
+mismatch.  The executed column is a lower bound: 27 of the 117 calls remain outside the safe
+evaluator (and table tools that need a CSV are not executed at all).
+
+\paragraph{A 32B side track.} In parallel we test whether the same OSS chat recipe transfers to a
+larger base.  Full bf16 LoRA with ZeRO-3 over two PCIe A800s measures 144 s/step (about 9 days for
+the 5{,}593-step build); 4-bit NF4 QLoRA with DDP on the same two cards and packed 2{,}048-token
+blocks measures \textbf{28.6 s/step} (1{,}472 steps, about 11.6 hours).  Results are pending at the
+time of writing; the engineering point is that the packing plus QLoRA removes the padding and
+all-gather costs that made the bf16 path impractical on this interconnect.
+
+
 \section{Status and artefacts}
 \label{sec:status}
 
 This section is deliberately \emph{not} part of the argument: it records what exists at the time
 of writing so that a reader can tell a result from a running experiment.
+
+\paragraph{December 2026 update.} The v1 run described in this section was stopped at its 93\%
+snapshot (step 169{,}500, 33.325B tokens) to start the v7 continuation (Section~\ref{sec:v7});
+the figures below describe the v1 run, not the 45.8B continuation.
 
 \paragraph{Corpus versions.} \texttt{corpus-v20} holds \textbf{33{,}026{,}524{,}661} tokens over
 78 profiles in 128 shards, with a ledger that reconciles against the disk shard by shard (net
