@@ -81,6 +81,16 @@ NVLink buys synchronisation, not throughput; a corpus estimator bug hid half the
 510M trunk does not match a 1B model on the same ruler. We also list what did not work and what is
 still running (Section~\ref{sec:status}), and we keep a deterministic pre-model safety gate in front of
 the model rather than relying on post-training for crisis handling.
+
+\textbf{December 2026 continuation.} Starting from the 93\% snapshot (step 169{,}500,
+33.33B tokens) we add 12.5B tokens with 20\% replay and a rebalanced Chinese-main mixture
+(new Chinese 56.6\%).  After 0.74B new tokens the held-out document-aligned validation loss falls
+from 3.9502 to \textbf{3.4463} ($-0.504$~nat).  A per-bucket diagnostic shows the format-maintenance
+buckets (agent trajectories, table QA) are already at 0.21/0.33~nat, so their quotas are cut to
+part-epoch maintenance.  We also correct a judge-side measurement error: a last-number rule marks
+all 117 tool-calling arithmetic/table answers wrong, while executing the emitted expressions shows
+28 were correct --- moving our expression-planning arm from 11/50 to 21/50 with no weight change.
+
 \end{abstract}
 
 \vspace{-0.4em}
@@ -1766,11 +1776,73 @@ Qwen2.5-7B LoRA (external base) & 344 & 415 & 60 & 45 \\
 \label{tab:external-bases}
 \end{table}
 
+\section{The December continuation: v7}\label{sec:v7}
+
+\paragraph{From a 93\% snapshot.} The 1.5B line did not stop at the 36B budget.  We take the
+93\% snapshot (step 169{,}500, 33.325B tokens, learning rate already inside its decay) and add a
+further \textbf{12.5B tokens}, for a 45.825B-token total (233{,}078 steps of 196{,}608 tokens).
+The point is to test whether a curated Chinese-heavy continuation can move a checkpoint that has
+already seen 33B tokens, rather than to re-run a compute-optimal recipe.
+
+\paragraph{Held-out validation.} On a document-aligned Chinese held-out set (819{,}200 tokens;
+the same set was used for the 1B pilot) validation loss falls from \textbf{3.9502} at the snapshot
+to \textbf{3.4463} at step 173{,}250, after only 0.74B new tokens ($\mathbf{-0.504}$~nat,
+seq 4096, eight windows).  The validation set is excluded from training by document hash, and the
+number is a single-checkpoint evaluation; we report it as a checkpoint reading, not a
+three-seed median (the noise discipline of Section~\ref{sec:judge-reliability} still applies).
+
+\paragraph{The rebalanced mixture.} The 12.5B budget is: new Chinese \textbf{7.08B} (56.6\%),
+replay \textbf{2.50B} (20.0\%; English 0.80, code 0.80, math 0.40, Chinese wiki 0.50),
+new foreign English 0.80B + code 0.50B + math 0.30B (12.8\%), encyclopedia 0.40B,
+extras 0.50B, instruction seed 0.20B, behaviour 0.05B, and format maintenance 0.22B.
+Every replay source stays below 0.3 epoch; \texttt{new\_zh} sees 0.71 epoch.  Cross-profile 13-gram
+overlap measured at $\le 1.1\%$ (en 0.04\%, code 1.09\%, math 0.01\%, encyclopedia$\to$Chinese
+0.00--0.04\%), and full-text deduplication of the replay-math pool removed only 803 of
+2{,}110{,}732 documents (0.04\%) --- the earlier 44\% "duplicate" reading was a header-only
+fingerprint artefact.
+
+\paragraph{Format maintenance is not free.} At step 173{,}250 the agent-trajectory bucket sits at
+\textbf{0.207}~nat and the table-QA bucket at \textbf{0.333}~nat: the model has already memorised
+their templates, so the gradient signal is small.  Keeping them at their original 0.38B/0.45B
+quotas (1.0/1.1 epoch) would spend about 6.6\% of the whole continuation on tightening a format
+the model already knows.  We therefore cut them to 0.10B/0.12B (0.26/0.29 epoch) and record the
+intent explicitly: these buckets are \emph{part-epoch maintenance}, not a data shortage.  A first
+0.8B run before the cut had a healthy curve (loss 2.60$\to$2.47 over 1{,}400 steps, gnorm
+0.33--0.58, new\_zh 2.95$\to$2.87), which is the evidence that the continuation itself is stable;
+the cut is a compute/over-fitting decision, not a stability fix.
+
+\paragraph{A judge correction worth more than its points.} The arithmetic and table columns of our
+hard suite used to take the \emph{last number} in an answer.  When a model emits
+\texttt{\{"tool": "calc", "args": \{"expr": "293+164+257+250+137+85"\}\}}, the last number is a
+\emph{parameter}, not the result.  Across 17 arms and 50 arithmetic/table items, \textbf{117 answers
+contain a tool call and none is judged correct}; executing the safely evaluable expressions shows
+\textbf{28 are in fact equal to gold} (16 arithmetic, 12 table).  The expression-planning arm moves
+from 11/50 to \textbf{21/50} and the tool arm from 10/50 to \textbf{18/50} with no change to any
+model weight.  Two reporting rules follow: (i) report \textbf{strict} (exactly one number in the
+answer) and \textbf{executed} (run the emitted arithmetic) separately, with the denominator of the
+strict column, because "only one number, but wrong" and "no number" mean opposite things for
+training; (ii) store \emph{full} answers --- the archived JSON truncated answers to 300 characters,
+which made 32 rows unreproducible under the strict replay and initially looked like a corpus-version
+mismatch.  The executed column is a lower bound: 27 of the 117 calls remain outside the safe
+evaluator (and table tools that need a CSV are not executed at all).
+
+\paragraph{A 32B side track.} In parallel we test whether the same OSS chat recipe transfers to a
+larger base.  Full bf16 LoRA with ZeRO-3 over two PCIe A800s measures 144 s/step (about 9 days for
+the 5{,}593-step build); 4-bit NF4 QLoRA with DDP on the same two cards and packed 2{,}048-token
+blocks measures \textbf{28.6 s/step} (1{,}472 steps, about 11.6 hours).  Results are pending at the
+time of writing; the engineering point is that the packing plus QLoRA removes the padding and
+all-gather costs that made the bf16 path impractical on this interconnect.
+
+
 \section{Status and artefacts}
 \label{sec:status}
 
 This section is deliberately \emph{not} part of the argument: it records what exists at the time
 of writing so that a reader can tell a result from a running experiment.
+
+\paragraph{December 2026 update.} The v1 run described in this section was stopped at its 93\%
+snapshot (step 169{,}500, 33.325B tokens) to start the v7 continuation (Section~\ref{sec:v7});
+the figures below describe the v1 run, not the 45.8B continuation.
 
 \paragraph{Corpus versions.} \texttt{corpus-v20} holds \textbf{33{,}026{,}524{,}661} tokens over
 78 profiles in 128 shards, with a ledger that reconciles against the disk shard by shard (net
