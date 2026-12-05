@@ -6,15 +6,17 @@ and used as the model layer of an OSS risk/compliance audit chat product:
 **295** for front-end chat, **305** for safety. English is the primary README;
 中文版见 [`README.zh.md`](README.zh.md). Full run history lives in the archive notes below.
 
-## Status — 2026-12-04
+## Status — 2026-12-05
 
 | | |
 |---|---|
-| **v7 continuation (running)** | from the 93% snapshot `resume93` (step 169,500 / 33.33B tokens) for **+12.5B tokens → 45.825B**; step ~169.5k at restart, **21.7k tok/s**, ETA ~2026-12-11 on 002 (2×A800, DDP + `torch.compile`) |
-| **v7 held-out validation** | **3.4463** vs resume93 **3.9502** at step 173,250 (0.74B new tokens): **−0.504 nat** on a document-aligned Chinese held-out set (seq 4096) |
-| **v7 mix (12.5B)** | new_zh **7.08B (56.6%)**, replay **2.5B (20%)**, new foreign en/code/math 1.6B, encyclopedia 0.40B, extras 0.50B, instr 0.20B, behaviour 0.05B, format maintenance 0.22B |
-| **32B LoRA (side track)** | Qwen3-32B + OSS LoRA, 4-bit NF4 DDP on 2×A800 with packed blocks: 28.6 s/step × 1472 ≈ **11.6 h**; evaluation pending (~16:50) |
-| **Main run** | 36B-token budget, 183,105 steps of 196,608 tokens; final base `base100p` done; the 93% snapshot is the v7 starting point |
+| **v8i3 continuation (running)** | from step 172,150 / 33.89B tokens for **+12.5B tokens → 45.825B**; `step 172,390`, **21.0k tok/s**, 4 processes, final restart 17:13 on 002 (2×A800, DDP + `torch.compile`) |
+| **v8i3 mix (12.5B)** | new_zh **5.800B**, MNBVC **1.300B**, `new_subject` 0.150B, `new_project_code` 0.035B, `new_k12` 0.015B, `new_letter` 0.0006B, `new_user_dialogue` 0.0002B, replay 2.157B (17.3%), code 1.582B, English 1.48B, math 0.89B, encyclopedia 0.600B |
+| **Data audit** | full-document hash check new_zh ↔ MNBVC: **38 shared docs / 14,337 tokens** (0.002% of MNBVC docs); OCR index pages removed from `new_subject`; K12 merged from 魔搭 `OpenDataLab/K12textbook`; old `new_dialogue` and `extra_knowledge` buckets removed |
+| **Observed step loss** | v8i3 first 21 logged steps: all-bucket mean **2.465**, new_zh mean **2.37** (max 2.97); this is batch-level loss, not per-bucket validation |
+| **Reference held-out validation (v7 checkpoint)** | **3.4463** vs resume93 **3.9502** at step 173,250 (0.74B new tokens): **−0.504 nat** (seq 4096, document-aligned Chinese held-out set) |
+| **32B LoRA (side track)** | Qwen3-32B + OSS LoRA, 4-bit NF4 DDP on 2×A800: 28.6 s/step × 1,472 ≈ **11.6 h**; evaluation pending |
+| **Main run** | 36B-token budget, 183,105 steps of 196,608 tokens; final base `base100p` done; the 93% snapshot is the v7/v8 starting point |
 
 ## Results (same semantic ruler; 295 = 289 / 246)
 
@@ -35,6 +37,18 @@ and used as the model layer of an OSS risk/compliance audit chat product:
 > correct**, moving `exprv0` from 11/50 to 21/50. Reports now split **strict** (one number only)
 > and **executed** (tool run) columns, and archive full answers — the old 300-char truncation
 > made 32 rows unreproducible. See §7 of [`docs/status/v7-launch-20261204.md`](docs/status/v7-launch-20261204.md).
+
+### SFT length audit (2026-12-05)
+
+The 295 and 305 arms are under-answering, not just "concise": on the frozen 610 set, 295 has a
+median answer of **62 characters**, **48.5%** of answers are at most one sentence, and the
+knowledge dimension has a median of **25 characters** with **51.7%** one-sentence answers.
+305 is nearly identical (median 64, 45.1% one-sentence; knowledge median 25, 49.4%).
+Some one-sentence knowledge answers are also factually wrong (water density 9.2 g/cm³,
+1011₂ = 36). The audit and examples are in
+[`docs/bench/295-305-length-audit-20261205.md`](docs/bench/295-305-length-audit-20261205.md).
+The fix belongs in SFT data, not in the CPT mixture: short social replies stay short, while
+knowledge/technical questions need multi-paragraph answers and a length-matching rubric.
 
 ## Repository map
 
@@ -70,7 +84,12 @@ the anneal checkpoint at step ≥209,700 is snapshotted to `resume90p_v7_anneal.
 ## Documentation
 
 - Paper: [`paper/paper.tex`](paper/paper.tex) — from-scratch 1.5B run, WSD schedule, data audit,
-  post-training arms, measurement-error cautions, v7 continuation.
+  post-training arms, measurement-error cautions, v7/v8 continuation.
+- Corpus ledgers: [`docs/data/v8i3-corpus-ledger-20261205.md`](docs/data/v8i3-corpus-ledger-20261205.md),
+  [`docs/data/v8h-corpus-ledger-20261205.md`](docs/data/v8h-corpus-ledger-20261205.md),
+  [`docs/data/v8g-bucket-ledger-20261205.md`](docs/data/v8g-bucket-ledger-20261205.md)
+- SFT length audit: [`docs/bench/295-305-length-audit-20261205.md`](docs/bench/295-305-length-audit-20261205.md);
+  v8i bucket spotcheck: [`docs/data/v8i-spotcheck-20261205.md`](docs/data/v8i-spotcheck-20261205.md)
 - Launch/preflight gates: [`docs/status/v7-launch-20261204.md`](docs/status/v7-launch-20261204.md),
   [`docs/status/v7-preflight-20261204.md`](docs/status/v7-preflight-20261204.md)
 - Boards: [`docs/bench/board610.json`](docs/bench/board610.json),

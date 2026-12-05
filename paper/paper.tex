@@ -1833,6 +1833,83 @@ time of writing; the engineering point is that the packing plus QLoRA removes th
 all-gather costs that made the bf16 path impractical on this interconnect.
 
 
+\subsection{The December 5 data refresh: v8i3}\label{sec:v8i3}
+
+The v7 mixture was not the last data decision.  Audits of intermediate corpora (v8g--v8i2) found
+three classes of leakage/noise that aggregate loss hid: (i) cross-bucket document duplicates,
+(ii) OCR front/back matter (indexes, glossaries, term lists) in the textbook bucket, and
+(iii) source-level style defects (SEO soft ads in Chinese web text, patent/legal boilerplate in
+MNBVC, game-wiki entries in the ``knowledge'' bucket, and fragmented one-to-three-turn chat
+fragments in the dialogue bucket).  The final refresh, \textbf{v8i3}, fixes these before the
+remaining 12.5B tokens are spent.  Its weights and the new-bucket data sizes are in
+Table~\ref{tab:v8i3}.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+bucket & weight (B) & data (B) & epoch \\
+\midrule
+\texttt{new\_zh} (web, cleaned) & 5.800 & 4.511 & 1.29 \\
+\texttt{new\_zh\_mnbvc} (cleaned) & 1.300 & 1.041 & 1.25 \\
+\texttt{new\_subject} (CN/EN textbooks) & 0.150 & 0.116 & 1.29 \\
+\texttt{new\_project\_code} (repo/path) & 0.035 & 0.035 & 1.00 \\
+\texttt{new\_k12} (textbooks + exams) & 0.015 & 0.013 & 1.11 \\
+\texttt{new\_letter} (API letters) & 0.0006 & 0.00048 & 1.24 \\
+\texttt{new\_user\_dialogue} (private chat) & 0.0002 & 0.000165 & 1.21 \\
+replay (en/code/math/zh) & 2.157 & 24.68 & $\le0.24$ \\
+\texttt{new\_foreign\_code} & 0.782 & 0.782 & 1.00 \\
+\texttt{new\_foreign\_en} & 0.680 & 0.682 & 1.00 \\
+\texttt{new\_foreign\_math} & 0.490 & 0.492 & 1.00 \\
+\texttt{new\_encyclopedia} & 0.600 & 0.739 & 0.81 \\
+maintenance (instr/table/agent/story/behaviour) & 0.490 & --- & $\le1.0$ \\
+\midrule
+total & \textbf{12.500} & --- & \\
+\bottomrule
+\end{tabular}
+\caption{v8i3 continuation mixture.  ``Data'' is the cleaned bin total; replay epoch is per
+component.  The previous v7 table (7.08B new Chinese, 20\% replay) is historical; v8i3 supersedes
+it for the final data refresh.}
+\label{tab:v8i3}
+\end{table}
+
+\paragraph{What the refresh removes.}  Two Chinese main buckets were cleaned rather than replaced:
+the soft-ad/medical-spam filter removed 185{,}971 documents from \texttt{new\_zh}; the MNBVC
+filter removed 169{,}153 patent documents and retained only 10\% of legal documents (to avoid a
+court-judgment monoculture).  The old dialogue bucket (fragmented LCCC-style turns) and the game
+wiki bucket were removed entirely, and the short-answer behaviour bucket was halved.  A full
+document-hash join between the two main Chinese buckets finds only \textbf{38 shared documents}
+(14{,}337 tokens, 0.002\% of MNBVC documents), so the remaining repetition is negligible.
+
+\paragraph{New buckets are small but real.}  \texttt{new\_subject} holds 116.26M tokens of Chinese
+and English textbooks after removing 2{,}236 OCR index/glossary pages; the Chinese-only subset is
+43.8M, but the English physics/mathematics pages were kept because the user objective is
+knowledge retention in both languages.  \texttt{new\_k12} combines the existing 7.4M-token
+textbook extraction with 6.07M tokens from the ModelScope \texttt{OpenDataLab/K12textbook}
+corpus, for 13.47M tokens after deduplication.  \texttt{new\_project\_code} contains 34.85M tokens
+from 5{,}533 real project files, each prefixed by its repository and path; it is deliberately
+file-level rather than a set of full buildable repositories, and 24 files matched a
+secret/API-key regex and were reviewed rather than used as a quality signal.
+
+\paragraph{An SFT length defect, relevant to the data story.}  Re-scoring the 295/305 answer sheets
+reveals that the problem is not merely ``concise'': 295 has a median answer of 62 characters,
+48.5\% of answers are at most one sentence, and the knowledge dimension has a median of
+\textbf{25 characters} with \textbf{51.7\%} one-sentence answers; 305 is similar (median 64,
+45.1\% one-sentence; knowledge median 25, 49.4\%).  Some one-sentence knowledge answers are also
+factually wrong (water density 9.2\,g/cm$^3$; $1011_2=36$).  This is an SFT-mixture defect, not a
+reason to avoid long-form documents in CPT; the fix is a length-matching SFT rubric that keeps
+social replies short and requires multi-paragraph answers for knowledge/technical questions.
+
+\paragraph{Observed loss is not validation.}  In the first 21 logged steps of v8i3, the batch-level
+step loss has mean 2.465 and the \texttt{new\_zh} subset mean 2.37 (max 2.97), versus 2.72 for
+\texttt{new\_zh} in the longer v8i2 log.  This is a training-batch statistic, not a per-bucket
+validation loss: each step draws from one bucket and the sample of steps per bucket is tiny.  We
+use it only as a stability reading; a per-bucket held-out table requires dedicated evaluation.
+The corpus ledger and audits are in
+\texttt{docs/data/v8i3-corpus-ledger-20261205.md} and
+\texttt{docs/bench/295-305-length-audit-20261205.md}.
+
 \section{Status and artefacts}
 \label{sec:status}
 
