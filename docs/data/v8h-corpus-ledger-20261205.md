@@ -68,3 +68,40 @@
 - `new_zh_mnbvc` epoch **1.054**，是唯一 >1.0 的桶；没有超过 1.3 的桶。
 - 本次审计是抽样审计，不等于全量去重；新英文/代码/数学在入库前已做过全量文档级去重或过滤。
 - 语料路径：`/root/autodl-tmp/corpus-v2-full-v8h`；过滤源：`v8h_*`。
+
+## 五、EOS / 重复 / 学科抽样（2026-12-05 09:35 追加）
+
+### EOS
+
+- new_zh / new_zh_mnbvc / new_dialogue / new_foreign_en / new_foreign_code / new_foreign_math / replay_zh：**docs == EOS**，empty EOS 0，short doc 0；
+- 全量 280 个 bin 尾部扫描：发现 **8 个 replay_code/code_add 分片末尾缺 EOS**，已补 `EOS=1`（每个 +1 token，共 +8 token），复扫尾部全部为 EOS；
+- 最长文档：new_zh 106k token、MNBVC 304k token（书籍/长文，正常，非 EOS 缺失）。
+
+### 重复
+
+| 桶 | 篇内 13-gram 重复率 | 备注 |
+|---|---:|---|
+| new_zh | 1.66% | 新闻/网页轻度重复 |
+| new_zh_mnbvc | 0.13% | 干净 |
+| new_encyclopedia | 0.70% | |
+| extra_knowledge | 0.15% | |
+| new_dialogue | 1.23% | 口语重复 |
+| replay_zh | **7.84%** | wiki 模板/infobox 重复 |
+| new_foreign_code | **10.36%** | license/import 样板重复 |
+
+- 跨桶抽样（每桶 1500 篇整篇 hash）：7 对全部 **shared 0**（new_zh↔MNBVC、↔replay_zh、code↔replay_code、en↔replay_en、math↔replay_math 等）。
+
+### 学科覆盖（强关键词抽样，1200 篇/桶）
+
+| 学科 | new_zh | MNBVC | new_encyclopedia |
+|---|---:|---:|---:|
+| 语文 | 5.0% | 1.3% | 0.7% |
+| 历史 | 13.6% | 11.3% | 20.8% |
+| 地理 | 6.1% | 4.7% | 6.0% |
+| 心理学 | 8.5% | 7.0% | 1.7% |
+| 物理 | 9.4% | 6.2% | 2.0% |
+| 化学 | 10.4% | 5.7% | 2.0% |
+| 生物 | 12.2% | 8.8% | 3.3% |
+| 计算机 | 6.2% | 4.8% | 1.2% |
+
+**判断：有零散覆盖，但没有系统性教材/课本体。** 抽样实际内容以新闻、宗教、法律文书、生活/科普文章为主，学科词命中多为顺带出现；若目标是"语文/历史/地理/心理/物化生/计算机"的成体系知识，需要单独加 `new_subject`（教材/教辅/百科学科条目）0.5–1B，而不是继续从 CWT/MNBVC 里捞。
