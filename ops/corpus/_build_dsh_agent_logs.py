@@ -1,14 +1,18 @@
 # -*- coding: utf-8 -*-
-"""把本机 DSH / DSH old 的 session 日志（.jsonl.zstd）转成 CPT 用的 Agent 轨迹 JSONL。
+"""把本机 DSH / DSH old 的 session 日志转成 CPT 用的 Agent 轨迹 JSONL（可排除指定 workspace）。
 
-本地跑（Windows，需要 zstandard），输出后 scp 到 002：
-  python ops/corpus/_build_dsh_agent_logs.py --out .cache/dsh_agent/docs.jsonl --max-chars 90000000
+本地跑（Windows，需要 zstandard）：
+  python ops/corpus/_build_dsh_agent_logs.py \
+      --out .cache/dsh_agent/docs.jsonl --max-chars 400000000 \
+      --exclude .cache/dsh_exclude.json
+
+- 排除名单：workspace 解码名集合（如 "D-夜神月"、"C-夜神月-简历"），整目录跳过；
+- 每个 turn 按「≤1 个任务块 + 若干步骤」切成多篇文档（长 turn 不再截断丢中间步骤）；
+- 只保留「≥1 次工具调用 + 有工具返回」的 turn；
+- 所有内容过 secrets/隐私脱敏（HF token、API key、私钥、手机号、身份证、邮箱）。
+输出后 scp 到 002：
   scp -P 20639 -i D:\\from-laptop\\.ssh\\a800 .cache/dsh_agent/docs.jsonl \\
       root@connect.nma1.seetacloud.com:/root/autodl-tmp/dsh_agent/docs.jsonl
-
-每条文档 = 一个 turn：用户任务 → assistant 思考/工具调用 → 工具观察 → …… → 最终回答。
-只保留至少 1 次工具调用且有工具返回的 turn；纯聊天不要。
-所有内容过 secrets/隐私脱敏（HF token、API key、私钥、手机号、身份证、邮箱）。
 """
 from __future__ import annotations
 
@@ -41,6 +45,13 @@ SECRET_PATTERNS = [
     (re.compile(r"(?<![\w.])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}(?![\w.])"), "[EMAIL]"),
 ]
 
+BLOCK_BUDGET = 5200   # 单篇文档的步骤块字符预算（token 留余量）
+MAX_STEPS = 12
+TASK_CLIP = 1500
+THINK_CLIP = 600
+OBS_CLIP = 1200
+FINAL_CLIP = 1200
+
 
 def redact(text: str) -> str:
     text = text.replace("\ufffd", "")
@@ -54,6 +65,15 @@ def clip(text: str, n: int) -> str:
     if len(text) <= n:
         return text
     return text[:n].rstrip() + "…"
+
+
+def decode_ws(name: str) -> str:
+    s = name
+    if s.startswith("--"):
+        s = s[2:]
+    if s.endswith("--"):
+        s = s[:-2]
+    return re.sub(r"~([0-9A-Fa-f]{4})", lambda m: chr(int(m.group(1), 16)), s)
 
 
 def content_text(content) -> str:
@@ -71,8 +91,31 @@ def load_raw(path: pathlib.Path) -> str:
             return r.read().decode("utf-8", "replace")
 
 
-def session_docs(raw: str, src: str, session_id: str, max_steps: int = 6):
-    """按 turn 生成轨迹文档。"""
+def _is_json(s: str) -> bool:
+    try:
+        json.loads(s)
+        return True
+    except Exception:
+        return False
+
+
+def _render_block(i: int, st: dict) -> str:
+    lines = [f"【第{i}步】"]
+    if st["think"]:
+        lines.append(f"思考：{clip(' '.join(st['think'].split()), THINK_CLIP)}")
+    for cid, name, args in st["calls"]:
+        obs = st["obs"].get(cid)
+        if obs is None:
+            continue
+        arg_text = args if isinstance(args, str) else json.dumps(args, ensure_ascii=False)
+        args_obj = json.loads(arg_text) if _is_json(arg_text) else {"raw": clip(arg_text, 700)}
+        lines.append("调用：" + json.dumps({"tool": name, "args": args_obj}, ensure_ascii=False))
+        lines.append(f"【观察】{clip(obs, OBS_CLIP)}")
+    return "\n".join(lines)
+
+
+def session_docs(raw: str, src: str, session_id: str):
+    """按 turn 生成轨迹文档；长 turn 切成多篇（任务重复，步骤接续）。"""
     events = []
     cur = None
     for line in raw.splitlines():
@@ -117,67 +160,53 @@ def session_docs(raw: str, src: str, session_id: str, max_steps: int = 6):
                         break
     out = []
     for ev in events:
-        task = clip(ev["user"], 1200)
+        task = clip(ev["user"], TASK_CLIP)
         if len(task) < 15:
             continue
         steps = [s for s in ev["steps"] if any(cid in s["obs"] for cid, _, _ in s["calls"])]
         if not steps:
             continue
-        steps = steps[:max_steps]
-        lines = [f"【任务】{task}"]
-        for i, st in enumerate(steps, 1):
-            lines.append(f"【第{i}步】")
-            if st["think"]:
-                lines.append(f"思考：{clip(' '.join(st['think'].split()), 500)}")
-            for cid, name, args in st["calls"]:
-                obs = st["obs"].get(cid)
-                if obs is None:
-                    continue
-                arg_text = args if isinstance(args, str) else json.dumps(args, ensure_ascii=False)
-                lines.append("调用：" + json.dumps({"tool": name, "args": json.loads(arg_text) if _is_json(arg_text) else {"raw": clip(arg_text, 800)}}, ensure_ascii=False))
-                lines.append(f"【观察】{clip(obs, 800)}")
-        if len("\n".join(lines)) > 6200:
-            keep = len(lines) - 1
-            for i in range(len(lines) - 1, 0, -1):
-                if lines[i].startswith("【第"):
-                    keep = i
-                    break
-            if keep > 1:
-                lines = lines[:1] + ["…（中间步骤省略）"] + lines[keep:]
-        if ev["final"]:
-            remain = max(300, 6200 - len("\n".join(lines)))
-            lines.append(f"【回答】{clip(ev['final'], min(1200, remain))}")
-        doc = redact("\n".join(lines))
-        if len(doc) < 120:
-            continue
-        out.append((doc, ev["n"]))
+        steps = steps[:MAX_STEPS]
+        blocks = [_render_block(i, st) for i, st in enumerate(steps, 1)]
+        chunks, cur_chunk, cur_len = [], [], len(task) + 30
+        for b in blocks:
+            if cur_chunk and cur_len + len(b) > BLOCK_BUDGET:
+                chunks.append(cur_chunk)
+                cur_chunk, cur_len = [], 0
+            cur_chunk.append(b)
+            cur_len += len(b)
+        if cur_chunk:
+            chunks.append(cur_chunk)
+        for ci, ch in enumerate(chunks):
+            lines = [f"【任务】{task}"] + ch
+            if ci == len(chunks) - 1 and ev["final"]:
+                lines.append(f"【回答】{clip(ev['final'], FINAL_CLIP)}")
+            out.append(("\n".join(lines), ev["n"] * 100 + ci))
     return out
-
-
-def _is_json(s: str) -> bool:
-    try:
-        json.loads(s)
-        return True
-    except Exception:
-        return False
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=".cache/dsh_agent/docs.jsonl")
-    ap.add_argument("--max-chars", type=int, default=90_000_000)
-    ap.add_argument("--per-session", type=int, default=60)
+    ap.add_argument("--max-chars", type=int, default=400_000_000)
+    ap.add_argument("--exclude", default=".cache/dsh_exclude.json")
     ap.add_argument("--max-files", type=int, default=0)
     a = ap.parse_args()
     out = pathlib.Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
+    excluded = set()
+    if a.exclude and pathlib.Path(a.exclude).exists():
+        excluded = set(json.loads(pathlib.Path(a.exclude).read_text(encoding="utf-8")))
+    print(f"exclude workspaces: {len(excluded)}")
     roots = [r for r in ROOTS + [OLD] if r.exists()]
     files = []
     for root in roots:
         for p in root.rglob("session*.jsonl.zstd"):
             try:
-                if p.is_file():
-                    files.append((p, "dsh" if root != OLD else "dsh_old"))
+                if not p.is_file():
+                    continue
+                ws = decode_ws(p.parent.parent.name)
+                files.append((p, "dsh" if root != OLD else "dsh_old", ws))
             except Exception:
                 pass
     files.sort(key=lambda x: x[0].stat().st_size, reverse=True)
@@ -185,13 +214,20 @@ def main():
         files = files[:a.max_files]
     print(f"session files: {len(files)}")
     seen = set()
-    stats = {"files": 0, "sessions": 0, "turns": 0, "docs": 0, "chars": 0,
-             "drop_dup": 0, "drop_short": 0, "bytes": 0}
+    stats = {"files": 0, "excluded_files": 0, "excluded_mb": 0.0, "sessions": 0,
+             "turns": 0, "docs": 0, "chars": 0, "drop_dup": 0, "bytes": 0}
     t0 = time.time()
     with out.open("w", encoding="utf-8") as fh:
-        for i, (p, src) in enumerate(files):
+        for i, (p, src, ws) in enumerate(files):
             if stats["chars"] >= a.max_chars:
                 break
+            if ws in excluded:
+                stats["excluded_files"] += 1
+                try:
+                    stats["excluded_mb"] += p.stat().st_size / 1e6
+                except Exception:
+                    pass
+                continue
             try:
                 raw = load_raw(p)
             except Exception:
@@ -206,10 +242,9 @@ def main():
             if not docs:
                 continue
             stats["sessions"] += 1
-            for doc, turn in docs[: a.per_session]:
+            for doc, turn in docs:
                 stats["turns"] += 1
                 if len(doc) < 120:
-                    stats["drop_short"] += 1
                     continue
                 h = hashlib.blake2b(doc.encode("utf-8"), digest_size=8).hexdigest()
                 if h in seen:
@@ -220,9 +255,11 @@ def main():
                                     ensure_ascii=False) + "\n")
                 stats["docs"] += 1
                 stats["chars"] += len(doc)
-            if (i + 1) % 50 == 0:
-                print(f"  {i+1}/{len(files)} files · docs {stats['docs']} · chars {stats['chars']/1e6:.1f}M · {time.time()-t0:.0f}s", flush=True)
+            if (i + 1) % 100 == 0:
+                print(f"  {i+1}/{len(files)} · docs {stats['docs']} · chars {stats['chars']/1e6:.1f}M "
+                      f"· excluded {stats['excluded_files']} · {time.time()-t0:.0f}s", flush=True)
     stats["seconds"] = round(time.time() - t0, 1)
+    stats["excluded_mb"] = round(stats["excluded_mb"], 1)
     (out.parent / "manifest.json").write_text(json.dumps(stats, ensure_ascii=False, indent=1), encoding="utf-8")
     print("DONE", json.dumps(stats, ensure_ascii=False))
 

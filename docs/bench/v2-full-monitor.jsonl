@@ -1,0 +1,1 @@
+{"time": "2026-12-03 16:34:15", "round": 0, "step": 169540, "loss": 3.1577, "tok_s": 20035, "seen_b": 33.33, "gnorm": 0.61, "ckpt": "lrwxrwxrwx 1 root root 35 1796286420 /root/autodl-tmp/ckpt_v2_full/latest.pt -> /root/autodl-tmp/resume93_latest.pt", "disk_free_g": "71G", "gpu_mem": "76263 MiB 76263 MiB", "val_raw": ""}

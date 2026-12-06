@@ -24,6 +24,10 @@ import jieba
 
 SRC = pathlib.Path(r"C:\my_projects\HTML")
 OUT = pathlib.Path(__file__).with_name("kb_index.json.gz")
+#: 2026-11-30：`工具/` 下是个人做的单页应用/UI demo（五道口租房、大厂120、计算器…），
+#: 不是知识文档；老索引把它们当资料抽进 RAG，导致模型把页面文案当事实（"清华紫·玻璃面板"）。
+#: 这里按目录排除，后续如需把某个工具页当资料，应单独放进 docs/ 而不是自动全收。
+EXCLUDE_DIRS = {"工具"}
 CN = re.compile(r"[\u4e00-\u9fff]")
 TAG = re.compile(r"<script.*?</script>|<style.*?</style>", re.S | re.I)
 HTMLTAG = re.compile(r"<[^>]+>")
@@ -68,7 +72,9 @@ def tokenize(s: str) -> list[str]:
 
 
 def main() -> None:
-    files = [p for p in SRC.rglob("*") if p.suffix.lower() in (".html", ".md", ".txt", ".pdf")]
+    files = [p for p in SRC.rglob("*")
+             if p.suffix.lower() in (".html", ".md", ".txt", ".pdf")
+             and not any(part in EXCLUDE_DIRS for part in p.relative_to(SRC).parts)]
     print(f"文件 {len(files)} 份")
     chunks, df, total = [], collections.Counter(), 0
     for i, p in enumerate(files, 1):

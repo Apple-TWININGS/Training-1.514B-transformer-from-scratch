@@ -1215,13 +1215,13 @@ def iter_dsh_jsonl():
 def gen_raw_agent(bucket: "Bucket", max_tokens: int):
     """真轨迹源，按比例上限依次填；容错：缺文件就跳过。"""
     plan = [
-        (iter_dsh_jsonl, "dsh_logs", 0.25),
-        (iter_glaive_raw, "glaive", 0.27),
-        (iter_hermes7k, "hermes7k", 0.10),
-        (iter_xlam, "xlam", 0.07),
-        (iter_hermes_official, "hermes", 0.04),
-        (iter_tpex, "tpex", 0.02),
-        (iter_glaive_zh, "glaive_zh", 0.01),
+        (iter_dsh_jsonl, "dsh_logs", 0.36),
+        (iter_glaive_raw, "glaive", 0.18),
+        (iter_hermes7k, "hermes7k", 0.06),
+        (iter_xlam, "xlam", 0.05),
+        (iter_hermes_official, "hermes", 0.025),
+        (iter_tpex, "tpex", 0.015),
+        (iter_glaive_zh, "glaive_zh", 0.005),
     ]
     for fn, name, frac in plan:
         cap = int(max_tokens * frac)
@@ -1416,6 +1416,14 @@ def build_table_rag(max_tokens: int, out_dir: Path, seed: int = 0):
     log("synth_doc docs", n_doc, "tokens", bucket.writer.total)
 
     gen_report_docs(tok, bucket, max_tokens, rng)
+    # 年报真实 RAG 量有限；不够就用合成表格/文档补满
+    while bucket.writer.total < max_tokens:
+        doc = gen_table_doc(rng)
+        bucket.put(doc, "synth_table", gate=False, near_dup=False)
+        if bucket.writer.total % 20_000_000 < 3000:
+            bucket.writer.flush()
+            log("  backfill tables", bucket.writer.total)
+    bucket.writer.flush()
     bucket.close("table_rag", out_dir,
                  "表格/RAG grounded QA 先验：证据→问题→定位→答案+依据；合成表格对齐 HardBench v1 table 形态，年报节选为原文引用")
     write_preview(out_dir, tok)

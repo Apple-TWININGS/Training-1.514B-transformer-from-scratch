@@ -1,4 +1,4 @@
-﻿# 一键拉起 / 自检：021 GPU 模型页 → 隧道 → 适配器 → 演示前端（2026-11-19）
+# 一键拉起 / 自检：021 GPU 模型页 → 隧道 → 适配器 → 演示前端（2026-11-19）
 # 用法：
 #   powershell -ExecutionPolicy Bypass -File tools\start_demo.ps1           # 起（已在跑则只体检）
 #   powershell -ExecutionPolicy Bypass -File tools\start_demo.ps1 -Restart  # 强制重启本机三段
@@ -75,7 +75,7 @@ if (-not (Test-Port 8769)) {
 if ($Restart) { Stop-Port 8768 }
 if (-not (Test-Port 8768)) {
     $args = @('ops\serve\openai_adapter.py', '--port', '8768', '--upstream', 'http://127.0.0.1:8769',
-              '--model', 'sft_soft_v5', '--max-tokens', '840',
+              '--model', 'sft_soft_v5', '--max-tokens', '840', '--stream',
               '--rag', 'ops\rag\index.json.gz', '--rag-top', '3', '--rag-extractive',
               '--mock', 'web/demo-chat/mock_answers.json', '--wiki', 'web/demo-chat\wiki.json',
               '--kb', 'ops\rag\kb_index.json.gz', '--lc', 'ops\rag\lc_index.json.gz',

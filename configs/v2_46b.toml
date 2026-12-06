@@ -11,7 +11,7 @@ seed = 20261201
 out_dir = "/root/autodl-tmp/ckpt_v2_46b"
 
 [model]
-init = "/root/autodl-tmp/resume93/resume93_latest.pt"
+init = "/root/autodl-tmp/resume93_latest.pt"
 max_seq = 4096
 
 [data]
@@ -25,12 +25,12 @@ start_tokens = 33.5e9
 [[data.phases]]
 name = "continuation-hold"
 start_token = 33.5e9
-mix = "zh_web:0.34,cwt:0.18,opencsg:0.12,cci:0.10,books:0.08,wiki:0.05,code:0.05,math:0.04,en:0.03,dialog:0.01"
+mix = "new_zh:0.90,replay_code:0.04,replay_math:0.02,replay_en:0.02,replay_book:0.01,replay_wiki:0.01"
 
 [[data.phases]]
 name = "final-anneal"
 start_token = 43.0e9
-mix = "books:0.22,wiki:0.15,math:0.18,code:0.20,dialog:0.10,en:0.10,zh_web:0.05"
+mix = "new_zh:0.48,replay_book:0.14,replay_wiki:0.10,replay_math:0.10,replay_code:0.12,replay_en:0.06"
 
 [schedule]
 total_tokens = 46.0e9

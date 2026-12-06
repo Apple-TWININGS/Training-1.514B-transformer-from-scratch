@@ -1,0 +1,65 @@
+# V2 CPT 200M-token smoke: 93% snapshot, 2-card DDP validation
+# Usage: TRAIN_COMPILE=1 torchrun --nproc_per_node=2 ops/train/_train_v2.py --config configs/v2_46b_smoke_200m.toml
+[run]
+name = "v2-smoke-200m"
+tag = "v2_m3_short"
+seed = 20261202
+out_dir = "/root/autodl-tmp/ckpt_v2_m3_short"
+
+[model]
+init = "/root/autodl-tmp/resume93_latest.pt"
+max_seq = 4096
+
+[data]
+corp = "/root/autodl-tmp/corpus-v2-46b"
+max_epochs = 1.5
+start_tokens = 33.325056e9
+
+[[data.phases]]
+name = "smoke-hold"
+start_token = 33.325056e9
+mix = "new_zh:0.90,replay_code:0.04,replay_math:0.02,replay_en:0.02,replay_book:0.01,replay_wiki:0.01"
+
+[schedule]
+total_tokens = 33.330056e9
+tokens_seen = 33.325056e9
+min_lr = 8.0e-6
+
+[[schedule.phases]]
+name = "warmup"
+start_token = 0
+end_token = 40.0e6
+lr_start = 0.0
+lr_end = 4.0e-5
+
+[[schedule.phases]]
+name = "base"
+start_token = 40.0e6
+end_token = 33.325056e9
+lr_start = 4.0e-5
+lr_end = 4.0e-5
+
+[[schedule.phases]]
+name = "smoke-hold"
+start_token = 33.325056e9
+end_token = 33.330056e9
+lr_start = 4.0e-5
+lr_end = 4.0e-5
+
+[train]
+batch = 3
+seq = 4096
+accum = 8
+lr = 4.0e-5
+wd = 0.1
+clip = 1.0
+log_secs = 15.0
+
+[checkpoint]
+every_tokens = 99e9
+at_tokens = []
+
+[watchdog]
+grad_norm_max = 200.0
+loss_jump_factor = 10.0
+min_free_gb = 20.0

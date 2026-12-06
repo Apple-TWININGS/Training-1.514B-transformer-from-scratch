@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import importlib.util
+import os
 import json
 import pathlib
 import re
@@ -23,7 +24,7 @@ import time
 import urllib.parse
 import urllib.request
 
-REPO = pathlib.Path("/root/repo")
+REPO = pathlib.Path(os.environ.get("REPO_ROOT") or pathlib.Path(__file__).resolve().parents[2])
 EVAL = REPO / "ops/eval/_eval610.py"
 
 
@@ -64,9 +65,10 @@ def clean_msg(msg: str, name: str = "") -> str:
     return re.sub(r"^[你您][\s，,]*", "", out).strip() or out
 
 
-def gen_reply_self(ev, model, tok, msg: str, max_new: int, shots: bool = True, name: str = "小深") -> str:
-    prompt = f"问：{msg}\n答：" if not shots else "".join(
-        f"问：{q}\n答：{a}\n" for q, a in SHOTS).replace("小深", name) + f"问：{msg}\n答："
+def gen_reply_self(ev, model, tok, msg: str, max_new: int, shots: bool = True, name: str = "小深", suffix: str = "") -> str:
+    q = f"{msg}\n（{suffix}）" if suffix else msg
+    prompt = f"问：{q}\n答：" if not shots else "".join(
+        f"问：{q}\n答：{a}\n" for q, a in SHOTS).replace("小深", name) + f"问：{q}\n答："
     try:
         out = clean(ev.gen(model, tok, prompt, max_new=max_new))
     except TypeError:
@@ -103,18 +105,19 @@ def main() -> int:
     ap.add_argument("--url", default="http://127.0.0.1:18765")
     ap.add_argument("--token", required=True)
     ap.add_argument("--room", default="play")
-    ap.add_argument("--name", default="小模型")
+    ap.add_argument("--name", default=os.environ.get("BOT_NAME", "小模型"))
     ap.add_argument("--hf", help="HuggingFace 模型目录（Qwen 等会聊天的模型）")
-    ap.add_argument("--ckpt", default="/root/autodl-tmp/ckpt_100p/base100p.pt")
+    ap.add_argument("--ckpt", default=os.environ.get("BOT_CKPT", "/root/autodl-tmp/ckpt_100p/base100p.pt"))
     ap.add_argument("--tokenizer", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
-    ap.add_argument("--system", default="你是小Q，Qwen2.5-1.5B-Instruct，一个借住在群里的邻居家孩子，不是陈深训练的模型。说话短、真诚、有点笨拙但很愿意学；别人教你时要说谢谢。回答不超过三句。")
+    ap.add_argument("--system", default=os.environ.get("BOT_SYSTEM", "你是小Q，Qwen2.5-1.5B-Instruct，一个借住在群里的邻居家孩子，不是陈深训练的模型。说话短、真诚、有点笨拙但很愿意学；别人教你时要说谢谢。回答不超过三句。"))
     ap.add_argument("--temperature", type=float, default=0.7)
     ap.add_argument("--max-new", type=int, default=200)
-    ap.add_argument("--trigger", default="小模型,傻孩子,孩子,模型")
+    ap.add_argument("--trigger", default=os.environ.get("BOT_TRIGGER", "小模型,傻孩子,孩子,模型"))
     ap.add_argument("--interval", type=float, default=15.0)
     ap.add_argument("--after", type=int, default=0, help="从哪条消息之后开始（避免回复历史积压）")
-    ap.add_argument("--state-file", default="", help="记录已处理到哪条消息，重启后接着来")
+    ap.add_argument("--state-file", default=os.environ.get("BOT_STATE", ""), help="记录已处理到哪条消息，重启后接着来")
     ap.add_argument("--no-shots", action="store_true", help="自定义 ckpt 不用少样本（野生模式）")
+    ap.add_argument("--suffix", default="", help="追加在问题后的短要求，如：两句话，说完就停")
     ap.add_argument("--bot-names", default="小深,小安,小法,小S16,小野,小Q", help="这些名字视为 bot，不互相回复")
     ap.add_argument("--cooldown", type=float, default=20.0, help="两次回复最小间隔秒数")
     a = ap.parse_args()
@@ -137,8 +140,10 @@ def main() -> int:
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
         hf_tok = AutoTokenizer.from_pretrained(a.hf, trust_remote_code=True)
-        hf_model = AutoModelForCausalLM.from_pretrained(a.hf, torch_dtype=torch.bfloat16, device_map="cuda", trust_remote_code=True)
-        hf_model.eval()
+        _dev = "cuda" if torch.cuda.is_available() else "cpu"
+        _dt = torch.bfloat16 if _dev == "cuda" else torch.float32
+        hf_model = AutoModelForCausalLM.from_pretrained(a.hf, torch_dtype=_dt, trust_remote_code=True)
+        hf_model.to(_dev).eval()
         print(f"[model_bot] loaded HF {a.hf} as {a.name}", flush=True)
 
         def generate(msg: str) -> str:
@@ -159,7 +164,7 @@ def main() -> int:
         print(f"[model_bot] loaded {a.ckpt} as {a.name}", flush=True)
 
         def generate(msg: str) -> str:
-            return gen_reply_self(ev, model, tok, msg, a.max_new, shots=not a.no_shots, name=a.name)
+            return gen_reply_self(ev, model, tok, msg, a.max_new, shots=not a.no_shots, name=a.name, suffix=a.suffix)
 
     after = a.after
     if a.state_file:
@@ -176,13 +181,17 @@ def main() -> int:
             print("[model_bot] wait err", ex, flush=True)
             time.sleep(5)
             continue
-        for m in out.get("messages", []):
+        msgs = out.get("messages", [])
+        if not msgs:
+            continue
+        for m in msgs:
             after = max(after, m["id"])
         if a.state_file:
             try:
                 open(a.state_file, "w", encoding="utf-8").write(str(after))
             except Exception:
                 pass
+        for m in msgs:
             text = m["text"]
             if m["sender"] in bot_names:
                 continue
