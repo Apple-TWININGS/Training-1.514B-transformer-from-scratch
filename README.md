@@ -72,9 +72,11 @@ corpus and every audit script live in `ops/corpus/` and `docs/data/`.
   budget and ETA are unchanged.
 - **2026-12-12 ≈ 06:20 (step 233,078)**: finish, checkpoint averaging and held-out validation,
   then the 610 / chat / long-form evaluation pass.
-- **After CPT**: SFT hybrid-thinking experiments — 70% direct answers + 30% short think traces
-  with a textual control token, plus a cost router fallback; both modes are scored on 610
-  with latency. The same R1 short traces are the SFT source, so no new data is needed.
+- **After CPT**: retrain SFT on the frozen v2.0 base (recorded as **v2.1** arms in the
+  [SFT ledger](docs/sft/SFT臂账本-20261205.md)) — baseline recipe, a length-fixed arm, and
+  hybrid-thinking experiments (70% direct answers + 30% short think traces with a textual
+  control token, plus a cost router fallback); both modes are scored on 610 with latency.
+  The same R1 short traces are the SFT source, so no new data is needed.
 
 ## Results (same semantic ruler; 295 = 289 / 246)
 
@@ -148,6 +150,8 @@ the anneal checkpoint at step ≥209,700 is snapshotted to `resume90p_v7_anneal.
   [`docs/data/v8g-bucket-ledger-20261205.md`](docs/data/v8g-bucket-ledger-20261205.md);
   current mix in [`weights_v8i4.json`](weights_v8i4.json) and [`ops/corpus/_build_v8i4.py`](ops/corpus/_build_v8i4.py)
 - Per-bucket loss for v8i4: [`docs/bench/per-bucket-loss-v8i4-20261206.md`](docs/bench/per-bucket-loss-v8i4-20261206.md)
+- SFT ledger (1.5B arms + 30B/32B side line + v2.1 plan):
+  [`docs/sft/SFT臂账本-20261205.md`](docs/sft/SFT臂账本-20261205.md)
 - SFT length audit: [`docs/bench/295-305-length-audit-20261205.md`](docs/bench/295-305-length-audit-20261205.md);
   v8i bucket spotcheck: [`docs/data/v8i-spotcheck-20261205.md`](docs/data/v8i-spotcheck-20261205.md)
 - Launch/preflight gates: [`docs/status/v7-launch-20261204.md`](docs/status/v7-launch-20261204.md),
