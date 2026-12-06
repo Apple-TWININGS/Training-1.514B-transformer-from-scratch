@@ -30,6 +30,8 @@ BENCH = {
     "trick": "/root/autodl-tmp/bench/trick_20.json",
 }
 EOS = 1
+DEVICE = os.environ.get("EVAL_DEVICE", "cuda")
+EVAL_DTYPE = os.environ.get("EVAL_DTYPE", "")
 
 
 def build(ckpt_path):
@@ -91,10 +93,11 @@ def build(ckpt_path):
                    n_kv=max(1, int(round(n_head * wk.shape[0] / wq.shape[1]))),
                    hidden=int(hidden), max_seq=max_seq,
                    modern=wpe is None, tie=bool(cfg.get("tie", False)))
-    sd = {k.replace("module._orig_mod.", "").replace("module.", ""): v.float()
+    _dt = {"bf16": torch.bfloat16, "fp16": torch.float16, "fp32": torch.float32}.get(EVAL_DTYPE, torch.float32)
+    sd = {k.replace("module._orig_mod.", "").replace("module.", ""): v.to(_dt)
           for k, v in m.items() if torch.is_tensor(v)}
     model.load_state_dict(sd, strict=False)
-    return model.eval().cuda()
+    return model.eval().to(DEVICE if (DEVICE == "cpu" or torch.cuda.is_available()) else "cpu").to(_dt)
 
 
 @torch.no_grad()
@@ -103,7 +106,8 @@ def gen(model, tok, prompt: str, max_new: int = 256, ban: int = 3) -> str:
     ids = tok.encode(prompt).ids
     out = list(ids)
     recent = {}
-    x = torch.tensor([ids], dtype=torch.long, device="cuda")
+    dev = next(model.parameters()).device
+    x = torch.tensor([ids], dtype=torch.long, device=dev)
     past = None
     for _ in range(max_new):
         cur = x[:, -1:] if past is not None else x[:, -2048:]
@@ -123,7 +127,7 @@ def gen(model, tok, prompt: str, max_new: int = 256, ban: int = 3) -> str:
         out.append(nxt)
         if nxt == EOS:
             break
-        x = torch.tensor([nxt], dtype=torch.long, device="cuda").view(1, 1)
+        x = torch.tensor([nxt], dtype=torch.long, device=dev).view(1, 1)
     return tok.decode(out[len(ids):])
 
 

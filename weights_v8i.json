@@ -1,0 +1,21 @@
+{
+ "new_zh": 4590000000.0,
+ "new_encyclopedia": 400000000.0,
+ "new_foreign_math": 490000000.0,
+ "replay_en": 800000000.0,
+ "replay_code": 800000000.0,
+ "replay_math": 400000000.0,
+ "replay_zh": 157000000.0,
+ "agent_traj": 100000000.0,
+ "table_rag": 120000000.0,
+ "instr": 200000000.0,
+ "new_behavior": 38000000.0,
+ "extra_knowledge": 300000000.0,
+ "extra_zh_story": 50000000.0,
+ "new_foreign_en": 680000000.0,
+ "new_foreign_code": 782000000.0,
+ "new_zh_mnbvc": 2186000000.0,
+ "new_dialogue": 250000000.0,
+ "new_subject": 150000000.0,
+ "new_k12": 7000000.0
+}

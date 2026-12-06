@@ -150,7 +150,8 @@ def _split(host_url: str) -> tuple[str, int]:
 #: 这些是 HF 原生 chat 格式的对照臂：必须让模型页套它自己的 chat 模板，
 #: 否则裸题面会被当成对话续写（实测 Qwen 会自己往下编当然，我很乐意帮助你…）
 NATIVE_ARMS = {"q2515", "q1518", "q1505", "q2505i", "qwen08-acc", "qwen08-toolb",
-               "qwen08-ali", "olmo1b", "hy05", "r1d15", "minicpm1b", "minicpm2b"}
+               "qwen08-ali", "olmo1b", "hy05", "r1d15", "minicpm1b", "minicpm2b",
+               "sft_soft_v5", "sft_v4_1p5b"}
 
 
 def _ask_endpoint(prompt: str, model: str, n: int, no_repeat: int = -1, rep: float = -1.0) -> str:
@@ -196,29 +197,27 @@ def _upstream_chat(prompt: str, model: str, history: list[dict], n: int, temp=No
         detail = resp.read()[:400].decode("utf-8", "replace")
         conn.close()
         raise RuntimeError(f"上游 {resp.status}: {detail}")
-    buf = b""
     while True:
-        chunk = resp.read(2048)
-        if not chunk:
+        # readline() forwards each NDJSON event as soon as webchat emits it.
+        # read(2048) would wait for a full 2 KB and visibly collapse streaming.
+        line = resp.readline()
+        if not line:
             break
-        buf += chunk
-        while b"\n" in buf:
-            line, buf = buf.split(b"\n", 1)
-            if not line.strip():
-                continue
-            try:
-                ev = json.loads(line.decode("utf-8"))
-            except Exception:  # noqa: BLE001
-                continue
-            t = ev.get("t")
-            if t == "d":
-                yield ev.get("v") or ""
-            elif t == "end":
-                conn.close()
-                return
-            elif t == "err":
-                conn.close()
-                raise RuntimeError(str(ev.get("error"))[:300])
+        if not line.strip():
+            continue
+        try:
+            ev = json.loads(line.decode("utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        t = ev.get("t")
+        if t == "d":
+            yield ev.get("v") or ""
+        elif t == "end":
+            conn.close()
+            return
+        elif t == "err":
+            conn.close()
+            raise RuntimeError(str(ev.get("error"))[:300])
     conn.close()
 
 
@@ -1596,8 +1595,10 @@ def main() -> int:
                     help="只回答最后一条用户消息（默认开）")
     ap.add_argument("--multi-turn", dest="single_turn", action="store_false",
                     help="保留多轮上下文")
-    ap.add_argument("--stream", dest="buffer", action="store_false", default=True,
-                    help="逐字流式（默认关，一次性返回）")
+    ap.add_argument("--stream", dest="buffer", action="store_false", default=False,
+                    help="逐字流式（默认开；保留此参数兼容旧启动脚本）")
+    ap.add_argument("--buffer", dest="buffer", action="store_true",
+                    help="一次性返回完整答案（调试用，关闭流式）")
     ap.add_argument("--mock", default="", help="预置答案 JSON 路径；给了就开启演示兜底")
     ap.add_argument("--rag", default="", help="RAG 索引路径（ops/rag/index.json.gz）；给了就开启检索")
     ap.add_argument("--wiki", default="", help="词条库 JSON（web/demo-chat/wiki.json）；给了就支持\"介绍一下X\"")

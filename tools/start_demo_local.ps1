@@ -72,6 +72,7 @@ if ($Restart) { Stop-Port 8768 }
 if (-not (Test-Port 8768)) {
     $args = @('ops\serve\openai_adapter.py', '--port', '8768',
               '--upstream', 'http://127.0.0.1:8766', '--model', $Model, '--max-tokens', '840',
+              '--stream',
               '--rag', 'ops\rag\index.json.gz', '--rag-top', '3', '--rag-extractive',
               '--kb', 'ops\rag\kb_index.json.gz', '--lc', 'ops\rag\lc_index.json.gz',
               '--gk', 'web\demo-chat\gk.json')

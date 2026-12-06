@@ -18,6 +18,8 @@ import json
 import math
 import os
 import pathlib
+import queue
+import threading
 import shutil
 import sys
 import time
@@ -55,14 +57,55 @@ def load_model(init: str, max_seq: int):
     if cfg:
         arch.update({k: cfg[k] for k in ("d", "layers", "heads", "kv_heads", "hidden", "tie", "vocab") if k in cfg})
         arch["arch"] = meta.get("arch") or arch.get("arch", "modern")
+    elif ck.get("arch"):
+        ca = ck["arch"]
+        arch.update({
+            "d": int(ca["d"]), "layers": int(ca["n_layer"]),
+            "heads": int(ca["n_head"]), "kv_heads": int(ca["n_kv"]),
+            "hidden": int(ca["hidden"]), "vocab": int(ck.get("vocab", 65536)),
+            "tie": "head.weight" not in ck["model"], "arch": "modern",
+            "max_seq": int(ca.get("max_seq", max_seq)),
+        })
     model = build(arch, max_seq=max(max_seq, int(arch.get("max_seq", max_seq))))
-    model.load_state_dict(ck["model"], strict=False)
+    sd = ck["model"]
+    prefixes = ("module._orig_mod.", "module.", "_orig_mod.")
+    for pref in prefixes:
+        if sd and all(k.startswith(pref) for k in list(sd)[:8]):
+            sd = {k[len(pref):]: v for k, v in sd.items()}
+            break
+    missing, unexpected = model.load_state_dict(sd, strict=False)
+    print(f"load_model: missing={len(missing)} unexpected={len(unexpected)} "
+          f"arch={arch}", flush=True)
+    if missing:
+        print("missing[:8]=", missing[:8], flush=True)
+    if unexpected:
+        print("unexpected[:8]=", unexpected[:8], flush=True)
     return model, arch, ck
+
+
+class CappedSource:
+    """Adapter: CappedShards -> Prefetcher.next_tokens() interface."""
+
+    def __init__(self, capped, batch: int, seq: int, rng):
+        self.capped = capped
+        self.batch = int(batch)
+        self.seq = int(seq)
+        self.rng = rng
+        self.last_prof = "?"
+        self.last_bucket = "?"
+
+    def next_tokens(self, need: int):
+        prof = self.capped.pick_profile(self.rng)
+        buf = self.capped.batch(prof, self.batch, self.seq, self.rng)
+        self.last_prof = prof
+        self.last_bucket = prof
+        return np.asarray(buf).reshape(-1)
 
 
 def init_dist():
     import torch
     import torch.distributed as dist
+    import torch.nn.functional as F
 
     if "RANK" not in os.environ:
         return 0, 1, 0, "cuda:0" if torch.cuda.is_available() else "cpu"
@@ -87,27 +130,39 @@ def main() -> int:
     rank, world, local, dev = init_dist()
     import torch
     import torch.distributed as dist
+    import torch.nn.functional as F
     from research.pretrain500 import Shards, ce_loss, eval_val
 
     torch.manual_seed(int(cfg["run"].get("seed", 1337)) + rank)
+    if dev.startswith("cuda"):
+        torch.backends.cuda.matmul.allow_tf32 = True
+        torch.backends.cudnn.allow_tf32 = True
+        torch.set_float32_matmul_precision("high")
     out_dir = pathlib.Path(cfg["run"]["out_dir"])
     tag = cfg["run"].get("tag", "v2")
     if rank == 0:
         out_dir.mkdir(parents=True, exist_ok=True)
         say(f"run={tag} rank={rank}/{world} device={dev} out={out_dir}")
 
-    # ── model ──
+    # model
     init = cfg["model"]["init"]
-    model, arch, _ = load_model(init, int(cfg["model"].get("max_seq", 4096)))
-    model = model.to(dev)
+    model, arch, init_ck = load_model(init, int(cfg["model"].get("max_seq", 4096)))
+    base_model = model.to(dev)
+    raw_model = base_model
+    train_model = base_model
+    if dev.startswith("cuda") and os.environ.get("TRAIN_COMPILE", "1") == "1":
+        train_model = torch.compile(base_model)
+        if rank == 0:
+            say("torch.compile enabled")
     if world > 1:
         model = torch.nn.parallel.DistributedDataParallel(
-            model, device_ids=[local] if dev.startswith("cuda") else None,
-            find_unused_parameters=False,
+            train_model, device_ids=[local] if dev.startswith("cuda") else None,
+            find_unused_parameters=False, gradient_as_bucket_view=True,
+            broadcast_buffers=False, bucket_cap_mb=200,
         )
-    raw_model = model.module if hasattr(model, "module") else model
+    else:
+        model = train_model
 
-    # ── data ──
     corp = pathlib.Path(cfg["data"]["corp"])
     data_phases = cfg["data"]["phases"]
     shards = Shards(corp, mix=data_phases[0]["mix"])
@@ -121,6 +176,15 @@ def main() -> int:
     # 为每个桶预填 batch token 数（否则 choose_profile 看不到任何候选）
     capped.batch_tokens = {k: int(cfg["train"]["batch"]) * int(cfg["train"]["seq"])
                            for k in shards.profiles}
+    feed = None
+    use_prefetch = bool(cfg["data"].get("prefetch", True))
+    if use_prefetch:
+        from ops.corpus._block_sampler import Prefetcher
+        source = CappedSource(capped, int(cfg["train"]["batch"]), int(cfg["train"]["seq"]), np.random.default_rng(int(cfg["run"].get("seed", 1337)) + rank))
+        feed = Prefetcher(source, need=int(cfg["train"]["batch"]) * int(cfg["train"]["seq"]),
+                          depth=int(cfg["data"].get("prefetch_depth", 16)))
+        if rank == 0:
+            say(f"I/O prefetch enabled: depth={int(cfg['data'].get('prefetch_depth', 16))}")
     if rank == 0:
         say("data epochs @ full run: " + json.dumps(
             {k: round(caps[k] / max(1, available[k]), 3) for k in caps}, ensure_ascii=False))
@@ -137,6 +201,28 @@ def main() -> int:
                             betas=(0.9, 0.95), weight_decay=float(cfg["train"].get("wd", 0.1)),
                             fused=dev.startswith("cuda"))
     opts = {"adamw": opt}
+    #: legacy 36B snapshots store the optimizer under `opt`, not `optimizers`.
+    #: Load it explicitly so the continuation does not silently restart AdamW.
+    init_opt = init_ck.get("opt")
+    if init_opt:
+        try:
+            groups = init_opt.get("param_groups") or []
+            params = list(raw_model.parameters())
+            if len(groups) == 1 and len(groups[0].get("params") or []) == len(params):
+                old_state = init_opt.get("state") or {}
+                old_ids = groups[0]["params"]
+                new_state = {i: old_state[pid] for i, pid in enumerate(old_ids) if pid in old_state}
+                g = dict(groups[0])
+                g["params"] = list(range(len(params)))
+                opt.load_state_dict({"state": new_state, "param_groups": [g]})
+                if rank == 0:
+                    say(f"loaded AdamW state from init checkpoint ({len(new_state)} tensors)")
+            elif rank == 0:
+                say(f"WARN init optimizer group mismatch: groups={len(groups)} "
+                    f"old={len(groups[0].get('params') or []) if groups else 0} cur={len(params)}")
+        except Exception as exc:
+            if rank == 0:
+                say(f"WARN init optimizer state not loaded: {exc!r}")
 
     # ── resume ──
     if a.resume:
@@ -250,18 +336,39 @@ def main() -> int:
             for g in opt.param_groups:
                 g["lr"] = lr
             opt.zero_grad(set_to_none=True)
-            tr_total, tr_n = 0.0, 0
-            prof_losses: dict[str, list[float]] = {}
+            tr_total, tr_n = None, 0
+            prof_losses: dict[str, list] = {}
             for mi in range(int(cfg["train"]["accum"])):
                 prof = capped.pick_profile(rng)
-                xb = capped.batch(prof, int(cfg["train"]["batch"]), int(cfg["train"]["seq"]), rng).to(dev)
+                if feed is not None:
+                    buf, (prof, _bk) = feed.get()
+                    xb = torch.from_numpy(buf.astype(np.int64)).view(
+                        int(cfg["train"]["batch"]), int(cfg["train"]["seq"]) + 1).to(dev, non_blocking=True)
+                else:
+                    prof = capped.pick_profile(rng)
+                    xb = capped.batch(prof, int(cfg["train"]["batch"]), int(cfg["train"]["seq"]), rng).to(dev, non_blocking=True)
                 ctx = model.no_sync() if (mi < int(cfg["train"]["accum"]) - 1 and world > 1) else contextlib.nullcontext()
                 with ctx:
                     with torch.autocast("cuda", dtype=torch.bfloat16) if dev.startswith("cuda") else contextlib.nullcontext():
-                        loss = ce_loss(model, xb)
+                        if os.environ.get("CE_BF16", "1") == "1":
+                            logits = model(xb[:, :-1])
+                            y = xb[:, 1:].reshape(-1)
+                            V = logits.size(-1)
+                            lf = logits.reshape(-1, V)
+                            chunk = int(os.environ.get("CE_CHUNK", "4096"))
+                            total = None
+                            n = 0
+                            for ci in range(0, lf.size(0), chunk):
+                                part = lf[ci:ci + chunk]
+                                s = F.cross_entropy(part, y[ci:ci + chunk], reduction="sum")
+                                total = s if total is None else total + s
+                                n += part.size(0)
+                            loss = total / max(n, 1)
+                        else:
+                            loss = ce_loss(model, xb)
                     loss.backward()
-                lv = float(loss.detach())
-                tr_total += lv
+                lv = loss.detach()
+                tr_total = lv if tr_total is None else tr_total + lv
                 tr_n += 1
                 prof_losses.setdefault(prof, []).append(lv)
             gn = float(torch.nn.utils.clip_grad_norm_(model.parameters(), float(cfg["train"].get("clip", 1.0))))
@@ -274,13 +381,14 @@ def main() -> int:
             alerts = []
             if rank == 0 and (now - last_log >= float(cfg["train"].get("log_secs", 30))):
                 free_gb = shutil.disk_usage(out_dir).free / 2**30
-                alerts = wd.check(loss=tr_total / max(1, tr_n), grad_norm=gn, tok_per_s=tps,
+                loss_val = float(tr_total / max(1, tr_n))
+                alerts = wd.check(loss=loss_val, grad_norm=gn, tok_per_s=tps,
                                   free_gb=free_gb, step=schedule.tokens_seen // step_tokens)
                 rec = {
                     "tokens": schedule.tokens_seen, "total": schedule.total_tokens,
-                    "lr": lr, "loss": round(tr_total / max(1, tr_n), 4), "grad_norm": round(gn, 3),
+                    "lr": lr, "loss": round(loss_val, 4), "grad_norm": round(gn, 3),
                     "tok_per_s": round(tps), "free_gb": round(free_gb, 1),
-                    "per_prof": {k: round(sum(v) / len(v), 3) for k, v in prof_losses.items()},
+                    "per_prof": {k: round(float(sum(v) / len(v)), 3) for k, v in prof_losses.items()},
                     "alerts": alerts,
                 }
                 say(json.dumps(rec, ensure_ascii=False))
