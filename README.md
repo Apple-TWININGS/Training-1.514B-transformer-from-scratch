@@ -151,7 +151,8 @@ the anneal checkpoint at step ≥209,700 is snapshotted to `resume90p_v7_anneal.
   current mix in [`weights_v8i4.json`](weights_v8i4.json) and [`ops/corpus/_build_v8i4.py`](ops/corpus/_build_v8i4.py)
 - Per-bucket loss for v8i4: [`docs/bench/per-bucket-loss-v8i4-20261206.md`](docs/bench/per-bucket-loss-v8i4-20261206.md)
 - SFT ledger (1.5B arms + 30B/32B side line + v2.1 plan):
-  [`docs/sft/SFT臂账本-20261205.md`](docs/sft/SFT臂账本-20261205.md)
+  [`docs/sft/SFT臂账本-20261205.md`](docs/sft/SFT臂账本-20261205.md); version ladder
+  workbook [`docs/sft/SFT版本阶梯-20261201.xlsx`](docs/sft/SFT版本阶梯-20261201.xlsx)
 - SFT length audit: [`docs/bench/295-305-length-audit-20261205.md`](docs/bench/295-305-length-audit-20261205.md);
   v8i bucket spotcheck: [`docs/data/v8i-spotcheck-20261205.md`](docs/data/v8i-spotcheck-20261205.md)
 - Launch/preflight gates: [`docs/status/v7-launch-20261204.md`](docs/status/v7-launch-20261204.md),
