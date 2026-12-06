@@ -6,17 +6,75 @@ and used as the model layer of an OSS risk/compliance audit chat product:
 **295** for front-end chat, **305** for safety. English is the primary README;
 中文版见 [`README.zh.md`](README.zh.md). Full run history lives in the archive notes below.
 
-## Status — 2026-12-05
+## Status — 2026-12-06
 
 | | |
 |---|---|
-| **v8i3 continuation (running)** | from step 172,150 / 33.89B tokens for **+12.5B tokens → 45.825B**; `step 172,390`, **21.0k tok/s**, 4 processes, final restart 17:13 on 002 (2×A800, DDP + `torch.compile`) |
-| **v8i3 mix (12.5B)** | new_zh **5.800B**, MNBVC **1.300B**, `new_subject` 0.150B, `new_project_code` 0.035B, `new_k12` 0.015B, `new_letter` 0.0006B, `new_user_dialogue` 0.0002B, replay 2.157B (17.3%), code 1.582B, English 1.48B, math 0.89B, encyclopedia 0.600B |
-| **Data audit** | full-document hash check new_zh ↔ MNBVC: **38 shared docs / 14,337 tokens** (0.002% of MNBVC docs); OCR index pages removed from `new_subject`; K12 merged from 魔搭 `OpenDataLab/K12textbook`; old `new_dialogue` and `extra_knowledge` buckets removed |
-| **Observed step loss** | v8i3 first 21 logged steps: all-bucket mean **2.465**, new_zh mean **2.37** (max 2.97); this is batch-level loss, not per-bucket validation |
+| **v8i4 continuation (running)** | resume step 172,500 (33.91B tokens seen) → **45.825B**; `step 178,470` at 09:35, **21.2k tok/s**, 4 processes, 2×A800 DDP + `torch.compile` |
+| **Timeline** | LR decay (WSD `--stages 0.75,0.90`) starts at step **209,770** ≈ **2026-12-09 18:15**; run ends step **233,078** ≈ **2026-12-12 06:20** |
+| **Data audit** | replay_math rebuilt from verified CoT (old `dl_math` was **95.2% C++**); replay_code de-licensed (1.20B tokens / 369,899 docs); new_zh ↔ MNBVC full-document hash: **38 shared docs / 14,337 tokens**; all buckets have docs == EOS |
+| **Observed loss (v8i4)** | 441 logged records step 172,510–176,910: all-bucket mean **2.555** / median 2.573, new_zh 2.579, MNBVC 2.699, code 2.39, math 2.33; later windows plateau at **2.59–2.61**, last window 2.587 — no divergence |
 | **Reference held-out validation (v7 checkpoint)** | **3.4463** vs resume93 **3.9502** at step 173,250 (0.74B new tokens): **−0.504 nat** (seq 4096, document-aligned Chinese held-out set) |
-| **32B LoRA (side track)** | Qwen3-32B + OSS LoRA, 4-bit NF4 DDP on 2×A800: 28.6 s/step × 1,472 ≈ **11.6 h**; evaluation pending |
+| **32B LoRA (side track)** | Qwen3-32B + OSS LoRA, 4-bit NF4 DDP on 2×A800: 610 rule **505** / semantic **574**; HardBench **45/90** (base 62/90) — not the product replacement |
 | **Main run** | 36B-token budget, 183,105 steps of 196,608 tokens; final base `base100p` done; the 93% snapshot is the v7/v8 starting point |
+
+## Continuation: the v8 series
+
+v8 replaces the earlier anneal-only continuation with a rebuilt 12.5B mixture drawn from
+clean, mostly newly downloaded sources. v8i4 is the current running iteration; its whole
+corpus and every audit script live in `ops/corpus/` and `docs/data/`.
+
+### What is new in v8i4
+
+- **Replay repaired, not recycled.** `replay_math` was rebuilt from verified CoT: the old
+  `dl_math` source turned out to be **95.2% C++** (a mislabelled bucket), now replaced by
+  831.6M tokens of real math CoT; `replay_code` lost its license-header shards and now holds
+  1.20B tokens / 369,899 documents. This also removes the "same code stream seen three times"
+  issue that the first v8 audit found (**99.97%** duplicate docs).
+- **Chinese upgraded.** `new_zh` is the filtered CWT2.0-HQ + OpenCSG stream; MNBVC adds a
+  cleaned 1.30B-token book/blog/crawler slice with political/news/junk filtered. The pair is
+  cross-checked by full-document hash (38 shared docs / 14,337 tokens, 0.002%).
+- **Knowledge and school subjects.** 116.3M tokens of Chinese+English textbooks
+  (`new_subject`, OCR index pages removed), 13.5M tokens of K12 textbook/exam material
+  (ModelScope `OpenDataLab/K12textbook` + strict-filtered MNBVC), plus letters and a small
+  human-dialogue bucket.
+- **Real project code.** 34.9M tokens from 5,533 files of real multi-file repositories
+  (Raft consensus engine, training harness, carbon-aware serving, algorithm notes) — not
+  standalone snippets.
+- **Chinese instructions.** `new_instr_zh` (158k tokens: LeetCode/ACM/Python notes) fixes the
+  "instr is all English" problem found in the spotcheck.
+- **Bookkeeping fixes.** 8 truncated `replay_code` bins got a final EOS; every bucket now has
+  docs == EOS; one single-batch gnorm outlier (46.95) was clipped and nothing else left the
+  normal range.
+
+### v8i4 mixture (12.5B tokens)
+
+| group | B | share |
+|---|---:|---:|
+| Chinese new (`new_zh` + MNBVC) | 7.100 | 56.8% |
+| replay (`replay_zh/en/code/math`) | 2.157 | 17.3% |
+| new English (`new_foreign_en`) | 0.680 | 5.4% |
+| new code (`new_foreign_code` + project code) | 0.817 | 6.5% |
+| new math (`new_foreign_math`) | 0.490 | 3.9% |
+| encyclopedia | 0.600 | 4.8% |
+| `instr` + `new_instr_zh` | 0.200 | 1.6% |
+| `new_subject` + `new_k12` | 0.165 | 1.3% |
+| `table_rag` | 0.120 | 1.0% |
+| `agent_traj` | 0.100 | 0.8% |
+| `extra_zh_story` / `new_behavior` / letters / dialogue | 0.071 | 0.6% |
+
+### Plan
+
+- **2026-12-09 ≈ 18:15 (step 209,770)**: anneal restart. LR decay begins; at the same time
+  `new_r1_short` enters the mixture — 0.05–0.08B tokens of filtered R1 reasoning traces
+  (≤2048 tokens, complete verified answers, Chinese-first; OpenR1-Math-220k + Chinese
+  R1-distill-110k), reallocated from `new_zh` inside the same 12.5B budget, so the total
+  budget and ETA are unchanged.
+- **2026-12-12 ≈ 06:20 (step 233,078)**: finish, checkpoint averaging and held-out validation,
+  then the 610 / chat / long-form evaluation pass.
+- **After CPT**: SFT hybrid-thinking experiments — 70% direct answers + 30% short think traces
+  with a textual control token, plus a cost router fallback; both modes are scored on 610
+  with latency. The same R1 short traces are the SFT source, so no new data is needed.
 
 ## Results (same semantic ruler; 295 = 289 / 246)
 
@@ -87,7 +145,9 @@ the anneal checkpoint at step ≥209,700 is snapshotted to `resume90p_v7_anneal.
   post-training arms, measurement-error cautions, v7/v8 continuation.
 - Corpus ledgers: [`docs/data/v8i3-corpus-ledger-20261205.md`](docs/data/v8i3-corpus-ledger-20261205.md),
   [`docs/data/v8h-corpus-ledger-20261205.md`](docs/data/v8h-corpus-ledger-20261205.md),
-  [`docs/data/v8g-bucket-ledger-20261205.md`](docs/data/v8g-bucket-ledger-20261205.md)
+  [`docs/data/v8g-bucket-ledger-20261205.md`](docs/data/v8g-bucket-ledger-20261205.md);
+  current mix in [`weights_v8i4.json`](weights_v8i4.json) and [`ops/corpus/_build_v8i4.py`](ops/corpus/_build_v8i4.py)
+- Per-bucket loss for v8i4: [`docs/bench/per-bucket-loss-v8i4-20261206.md`](docs/bench/per-bucket-loss-v8i4-20261206.md)
 - SFT length audit: [`docs/bench/295-305-length-audit-20261205.md`](docs/bench/295-305-length-audit-20261205.md);
   v8i bucket spotcheck: [`docs/data/v8i-spotcheck-20261205.md`](docs/data/v8i-spotcheck-20261205.md)
 - Launch/preflight gates: [`docs/status/v7-launch-20261204.md`](docs/status/v7-launch-20261204.md),

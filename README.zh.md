@@ -1,6 +1,10 @@
 # Laniakea-1.5B：从零训练一个 1.5B Transformer（中文版）
 
 > 英文为**主版本**：[`README.md`](README.md)。本页只留当前状态与结论，历史长文在 git 历史里。
+>
+> **最新状态（2026-12-06）**：续训已进入 **v8i4**（12.5B 新配比，step 178,470 / 233,078），
+> 12/09 退火点加 `new_r1_short`，12/12 跑完。详细的新增内容与计划见英文 README 的
+> [Status](README.md#status--2026-12-06) 和 [Continuation](README.md#continuation-the-v8-series) 两节。
 
 ## 2026-12-03 最新：v2 CPT 1B pilot（doc-aligned）与故事桶
 
