@@ -1957,7 +1957,7 @@
    "note": "610 rule 505 → semantic 574; 500 sem pending; chat template no-think max_new=256; v3 excludes 14 agent items"
   },
   {
-   "model": "OSS-1.5B-chatfix (258/289)",
+   "model": "OSS-1.5B-295 (258/289)",
    "params": "1.51B (self-trained)",
    "total": 289,
    "n": 610,
@@ -1966,7 +1966,7 @@
    "ours": true,
    "api": false,
    "partial": false,
-   "note": "295 chatfix-mix, 122k short answers; front-end baseline",
+   "note": "295 chatfix-mix: front-end baseline (295-line arm)",
    "judge_note": "610 rule 258 / semantic 289",
    "dims": {
     "agent": [
@@ -2020,7 +2020,7 @@
    }
   },
   {
-   "model": "OSS-1.5B-safety (268/291)",
+   "model": "OSS-1.5B-305 (268/291)",
    "params": "1.51B (self-trained)",
    "total": 291,
    "n": 610,
@@ -2029,7 +2029,7 @@
    "ours": true,
    "api": false,
    "partial": false,
-   "note": "safety-boost, 305-line safety arm",
+   "note": "305 safety arm (safety-boost, 305-line)",
    "judge_note": "610 rule 268 / semantic 291",
    "dims": {
     "agent": [
@@ -2083,7 +2083,7 @@
    }
   },
   {
-   "model": "OSS-1.5B-t2r (270/292)",
+   "model": "OSS-1.5B-t2r (270/292 · new 297)",
    "params": "1.51B (self-trained)",
    "total": 292,
    "n": 610,
@@ -2092,7 +2092,7 @@
    "ours": true,
    "api": false,
    "partial": false,
-   "note": "2026-12-07 best long-answer arm: 295->teacher->refusal; rule 297 (new check), length +8",
+   "note": "2026-12-07 best long-answer arm: 295->teacher2->refusal; old-ruler 270/292, new check ruler 297",
    "judge_note": "610 rule 270 / semantic 292",
    "dims": {
     "agent": [
