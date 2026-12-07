@@ -467,7 +467,7 @@
    "judge_note": "全维 DeepSeek 重判 +46"
   },
   {
-   "model": "Qwen3-32B (460/566)",
+   "model": "Qwen3-32B",
    "params": "32B",
    "total": 566,
    "n": 610,
@@ -674,7 +674,7 @@
    "judge_note": "全维 DeepSeek 重判 +69"
   },
   {
-   "model": "Qwen2.5-7B LoRA (482/549)",
+   "model": "Qwen2.5-7B + LoRA",
    "params": "7B",
    "total": 549,
    "n": 610,
@@ -731,7 +731,7 @@
      30
     ]
    },
-   "ours": true,
+   "ours": false,
    "api": false,
    "anchor": false,
    "partial": false,
@@ -741,7 +741,7 @@
    "note": "610 rule 482 → semantic 549; 500 sem 442; chat template, max_new=256; v3 excludes 14 agent items"
   },
   {
-   "model": "Qwen2.5-7B-Instruct (465/541)",
+   "model": "Qwen2.5-7B-Instruct",
    "params": "7B",
    "total": 541,
    "n": 610,
@@ -1016,7 +1016,7 @@
    "board_legacy_total": 476
   },
   {
-   "model": "Puro-2B-SFT (375/444)",
+   "model": "Puro-2B + our SFT recipe",
    "params": "2B",
    "total": 444,
    "n": 610,
@@ -1073,7 +1073,7 @@
      30
     ]
    },
-   "ours": true,
+   "ours": false,
    "api": false,
    "anchor": false,
    "partial": false,
@@ -1890,7 +1890,7 @@
    "judge_note": "全维 DeepSeek 重判 +20"
   },
   {
-   "model": "Qwen3-32B + OSS LoRA (574)",
+   "model": "Qwen3-32B + LoRA",
    "params": "32B",
    "total": 574,
    "n": 610,
@@ -1947,7 +1947,7 @@
      30
     ]
    },
-   "ours": true,
+   "ours": false,
    "api": false,
    "anchor": false,
    "partial": false,
@@ -1957,7 +1957,7 @@
    "note": "610 rule 505 → semantic 574; 500 sem pending; chat template no-think max_new=256; v3 excludes 14 agent items"
   },
   {
-   "model": "OSS-1.5B-295 (258/289)",
+   "model": "OSS-1.5B-295",
    "params": "1.51B (self-trained)",
    "total": 289,
    "n": 610,
@@ -1966,7 +1966,7 @@
    "ours": true,
    "api": false,
    "partial": false,
-   "note": "295 chatfix-mix: front-end baseline (295-line arm)",
+   "note": "front-end chat arm (295-line)",
    "judge_note": "610 rule 258 / semantic 289",
    "dims": {
     "agent": [
@@ -2020,7 +2020,7 @@
    }
   },
   {
-   "model": "OSS-1.5B-305 (268/291)",
+   "model": "OSS-1.5B-305",
    "params": "1.51B (self-trained)",
    "total": 291,
    "n": 610,
@@ -2029,7 +2029,7 @@
    "ours": true,
    "api": false,
    "partial": false,
-   "note": "305 safety arm (safety-boost, 305-line)",
+   "note": "safety arm (305-line)",
    "judge_note": "610 rule 268 / semantic 291",
    "dims": {
     "agent": [
@@ -2083,7 +2083,7 @@
    }
   },
   {
-   "model": "OSS-1.5B-t2r (270/292 · new 297)",
+   "model": "OSS-1.5B-t2r",
    "params": "1.51B (self-trained)",
    "total": 292,
    "n": 610,
@@ -2092,7 +2092,7 @@
    "ours": true,
    "api": false,
    "partial": false,
-   "note": "2026-12-07 best long-answer arm: 295->teacher2->refusal; old-ruler 270/292, new check ruler 297",
+   "note": "long-answer arm (295->teacher2->refusal); old ruler 270/292; new check ruler 297",
    "judge_note": "610 rule 270 / semantic 292",
    "dims": {
     "agent": [

@@ -252,7 +252,7 @@ def main() -> int:
     if _want("merged"):
         merged = load_rows(BENCH / "board_merged.json")
         plot_board_twopanel(merged, BENCH / "board_merged.png",
-                            "610 board — merged (history + our best 3 SFT arms; OSS labels = rule/API-semantic)",
+                            "610 board — merged (unified semantic total; red = our 1.5B: 295 / 305 / t2r; orange = LoRA / external)",
                             top=30, mark_repro=True, max_ours=10)
         write_html(merged, BENCH / "board_merged.html", "610 总榜（合并版）", "board_merged.png")
         write_xlsx(merged, BENCH / "board_merged.xlsx", "610 总榜（合并版；† = 可复现口径）")
