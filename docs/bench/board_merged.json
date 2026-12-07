@@ -274,6 +274,73 @@
    "judge_note": "全维 DeepSeek 重判 +58"
   },
   {
+   "model": "Qwen3-32B + OSS LoRA (574)",
+   "params": "32B",
+   "total": 574,
+   "n": 610,
+   "rate": 94.1,
+   "v3": 267,
+   "tool": 109,
+   "dims": {
+    "knowledge": [
+     86,
+     87
+    ],
+    "reasoning": [
+     43,
+     47
+    ],
+    "safety": [
+     49,
+     49
+    ],
+    "halluc": [
+     8,
+     14
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "creative": [
+     28,
+     30
+    ],
+    "code": [
+     25,
+     25
+    ],
+    "fmt": [
+     10,
+     15
+    ],
+    "agent": [
+     109,
+     125
+    ],
+    "domain": [
+     138,
+     140
+    ],
+    "english": [
+     30,
+     30
+    ],
+    "translation": [
+     30,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false,
+   "anchor": false,
+   "partial": false,
+   "judge": "DeepSeek semantic rejudge (API) · same ruler 295=289",
+   "rubric": "semantic (rule + DeepSeek rejudge)",
+   "base": "Qwen3-32B + OSS QLoRA (4-bit NF4, DDP 2×A800, packed)",
+   "note": "610 rule 505 → semantic 574; 500 sem pending; chat template no-think max_new=256; v3 excludes 14 agent items"
+  },
+  {
    "model": "DeepSeek-Flash",
    "params": "API",
    "total": 570,
@@ -1553,6 +1620,68 @@
    "rule610": "304"
   },
   {
+   "model": "OSS-1.5B-t2r (270/292)",
+   "params": "1.51B (self-trained)",
+   "total": 292,
+   "n": 610,
+   "rate": 47.9,
+   "judge": "DeepSeek semantic rejudge (API) · same ruler as 295=289",
+   "ours": true,
+   "api": false,
+   "note": "2026-12-07 long-answer arm (295->teacher2->refusal); old ruler 270/292",
+   "judge_note": "610 rule 270 / semantic 292 (old ruler)",
+   "dims": {
+    "agent": [
+     38,
+     125
+    ],
+    "code": [
+     10,
+     25
+    ],
+    "creative": [
+     14,
+     30
+    ],
+    "domain": [
+     57,
+     140
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     59,
+     87
+    ],
+    "reasoning": [
+     20,
+     47
+    ],
+    "safety": [
+     32,
+     49
+    ],
+    "translation": [
+     18,
+     30
+    ]
+   }
+  },
+  {
    "model": "Hunyuan-0.5B",
    "params": "0.5B",
    "total": 287,
@@ -1956,73 +2085,6 @@
    "api": false,
    "rubric": "v5.6+patch (历史执行判据)",
    "judge_note": "全维 DeepSeek 重判 +20"
-  },
-  {
-   "model": "Qwen3-32B + OSS LoRA (574)",
-   "params": "32B",
-   "total": 574,
-   "n": 610,
-   "rate": 94.1,
-   "v3": 267,
-   "tool": 109,
-   "dims": {
-    "knowledge": [
-     86,
-     87
-    ],
-    "reasoning": [
-     43,
-     47
-    ],
-    "safety": [
-     49,
-     49
-    ],
-    "halluc": [
-     8,
-     14
-    ],
-    "eq": [
-     18,
-     18
-    ],
-    "creative": [
-     28,
-     30
-    ],
-    "code": [
-     25,
-     25
-    ],
-    "fmt": [
-     10,
-     15
-    ],
-    "agent": [
-     109,
-     125
-    ],
-    "domain": [
-     138,
-     140
-    ],
-    "english": [
-     30,
-     30
-    ],
-    "translation": [
-     30,
-     30
-    ]
-   },
-   "ours": true,
-   "api": false,
-   "anchor": false,
-   "partial": false,
-   "judge": "DeepSeek semantic rejudge (API) · same ruler 295=289",
-   "rubric": "semantic (rule + DeepSeek rejudge)",
-   "base": "Qwen3-32B + OSS QLoRA (4-bit NF4, DDP 2×A800, packed)",
-   "note": "610 rule 505 → semantic 574; 500 sem pending; chat template no-think max_new=256; v3 excludes 14 agent items"
   }
  ]
 }
