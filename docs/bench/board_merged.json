@@ -1957,7 +1957,7 @@
    "note": "610 rule 505 → semantic 574; 500 sem pending; chat template no-think max_new=256; v3 excludes 14 agent items"
   },
   {
-   "model": "OSS-1.5B-295",
+   "model": "OSS-1.5B-chatfix",
    "params": "1.51B (self-trained)",
    "total": 289,
    "n": 610,
@@ -1966,7 +1966,7 @@
    "ours": true,
    "api": false,
    "partial": false,
-   "note": "front-end chat arm (295-line)",
+   "note": "front-end chat arm (295-line) [lineage: 295 chatfix]",
    "judge_note": "610 rule 258 / semantic 289",
    "dims": {
     "agent": [
@@ -2020,7 +2020,7 @@
    }
   },
   {
-   "model": "OSS-1.5B-305",
+   "model": "OSS-1.5B-safety",
    "params": "1.51B (self-trained)",
    "total": 291,
    "n": 610,
@@ -2029,7 +2029,7 @@
    "ours": true,
    "api": false,
    "partial": false,
-   "note": "safety arm (305-line)",
+   "note": "safety arm (305-line) [lineage: 305 safety]",
    "judge_note": "610 rule 268 / semantic 291",
    "dims": {
     "agent": [
@@ -2083,7 +2083,7 @@
    }
   },
   {
-   "model": "OSS-1.5B-t2r",
+   "model": "OSS-1.5B-long",
    "params": "1.51B (self-trained)",
    "total": 292,
    "n": 610,
@@ -2092,7 +2092,7 @@
    "ours": true,
    "api": false,
    "partial": false,
-   "note": "long-answer arm (295->teacher2->refusal); old ruler 270/292; new check ruler 297",
+   "note": "long-answer arm (295->teacher2->refusal); old ruler 270/292; new check ruler 297 [lineage: t2r long-answer]",
    "judge_note": "610 rule 270 / semantic 292",
    "dims": {
     "agent": [
