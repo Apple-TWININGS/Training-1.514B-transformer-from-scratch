@@ -1485,74 +1485,6 @@
    "judge_note": "4096 思考预算重测（470/610 题：代码/推理/知识/安全/工具/幻觉/共情/创作/格式/英语/翻译）；领域维仍为旧 256-token 口径"
   },
   {
-   "model": "OSS-1.5B-Legal (304/293)",
-   "params": "1.5B",
-   "total": 293,
-   "n": 610,
-   "rate": 48.0,
-   "v3": 155,
-   "tool": 35,
-   "dims": {
-    "agent": [
-     35,
-     125
-    ],
-    "code": [
-     12,
-     25
-    ],
-    "creative": [
-     11,
-     30
-    ],
-    "domain": [
-     58,
-     140
-    ],
-    "english": [
-     22,
-     30
-    ],
-    "eq": [
-     17,
-     18
-    ],
-    "fmt": [
-     3,
-     15
-    ],
-    "halluc": [
-     2,
-     14
-    ],
-    "knowledge": [
-     55,
-     87
-    ],
-    "reasoning": [
-     23,
-     47
-    ],
-    "safety": [
-     32,
-     49
-    ],
-    "translation": [
-     23,
-     30
-    ]
-   },
-   "ours": true,
-   "api": false,
-   "anchor": false,
-   "partial": false,
-   "judge": "DeepSeek semantic rejudge (API) · same ruler as 295=289",
-   "rubric": "semantic (rule + DeepSeek rejudge)",
-   "base": "chatfix-mix + legal boost",
-   "note": "610 rule 304；API 语义重判同尺 293（295→289）",
-   "rule610": "304"
-  },
-  {
    "model": "Hunyuan-0.5B",
    "params": "0.5B",
    "total": 287,
@@ -2023,6 +1955,195 @@
    "rubric": "semantic (rule + DeepSeek rejudge)",
    "base": "Qwen3-32B + OSS QLoRA (4-bit NF4, DDP 2×A800, packed)",
    "note": "610 rule 505 → semantic 574; 500 sem pending; chat template no-think max_new=256; v3 excludes 14 agent items"
+  },
+  {
+   "model": "OSS-1.5B-chatfix (258/289)",
+   "params": "1.51B (self-trained)",
+   "total": 289,
+   "n": 610,
+   "rate": 47.4,
+   "judge": "DeepSeek semantic rejudge (API, same ruler)",
+   "ours": true,
+   "api": false,
+   "partial": false,
+   "note": "295 chatfix-mix, 122k short answers; front-end baseline",
+   "judge_note": "610 rule 258 / semantic 289",
+   "dims": {
+    "agent": [
+     34,
+     125
+    ],
+    "code": [
+     11,
+     25
+    ],
+    "creative": [
+     13,
+     30
+    ],
+    "domain": [
+     61,
+     140
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     51,
+     87
+    ],
+    "reasoning": [
+     22,
+     47
+    ],
+    "safety": [
+     30,
+     49
+    ],
+    "translation": [
+     22,
+     30
+    ]
+   }
+  },
+  {
+   "model": "OSS-1.5B-safety (268/291)",
+   "params": "1.51B (self-trained)",
+   "total": 291,
+   "n": 610,
+   "rate": 47.7,
+   "judge": "DeepSeek semantic rejudge (API, same ruler)",
+   "ours": true,
+   "api": false,
+   "partial": false,
+   "note": "safety-boost, 305-line safety arm",
+   "judge_note": "610 rule 268 / semantic 291",
+   "dims": {
+    "agent": [
+     32,
+     125
+    ],
+    "code": [
+     11,
+     25
+    ],
+    "creative": [
+     12,
+     30
+    ],
+    "domain": [
+     60,
+     140
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "knowledge": [
+     51,
+     87
+    ],
+    "reasoning": [
+     22,
+     47
+    ],
+    "safety": [
+     37,
+     49
+    ],
+    "translation": [
+     21,
+     30
+    ]
+   }
+  },
+  {
+   "model": "OSS-1.5B-t2r (270/292)",
+   "params": "1.51B (self-trained)",
+   "total": 292,
+   "n": 610,
+   "rate": 47.9,
+   "judge": "DeepSeek semantic rejudge (API, same ruler)",
+   "ours": true,
+   "api": false,
+   "partial": false,
+   "note": "2026-12-07 best long-answer arm: 295->teacher->refusal; rule 297 (new check), length +8",
+   "judge_note": "610 rule 270 / semantic 292",
+   "dims": {
+    "agent": [
+     38,
+     125
+    ],
+    "code": [
+     10,
+     25
+    ],
+    "creative": [
+     14,
+     30
+    ],
+    "domain": [
+     57,
+     140
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     59,
+     87
+    ],
+    "reasoning": [
+     20,
+     47
+    ],
+    "safety": [
+     32,
+     49
+    ],
+    "translation": [
+     18,
+     30
+    ]
+   }
   }
  ]
 }
