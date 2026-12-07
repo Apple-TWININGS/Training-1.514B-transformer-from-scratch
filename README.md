@@ -18,7 +18,7 @@ and used as the model layer of an OSS risk/compliance audit chat product:
 | **32B LoRA (side track)** | Qwen3-32B + OSS LoRA, 4-bit NF4 DDP on 2×A800: 610 rule **505** / semantic **574**; HardBench **45/90** (base 62/90) — not the product replacement |
 | **Main run** | 36B-token budget, 183,105 steps of 196,608 tokens; final base `base100p` done; the 93% snapshot is the v7/v8 starting point |
 | **SFT 长答改造 (2026-12-07)** | 295 基线规则 610 **281**；最佳臂 **t2r**（295 → teacher2 → refusal 300 步 lr5e-7）规则 **297/610**、safety **5.12**（295 4.78）、中位 70 字；从 base100p 直接长答 SFT 失败（234，safety 0.92、EQ 1.11）。长答数据审计删掉 40% 垃圾（OCR 教科书残页/英文代码/复读/广告）。账本见 [`训练账本-20261123.md`](docs/reports/训练账本-20261123.md) |
-| **Vision (2026-12-07 审计)** | A 基线（base100p + proj + LoRA，中性 prompt、复读惩罚）在 16 张新图约 **7–8/16** 像样（二校门→清华已修，办公楼→山脉仍错）；盲盒 **36/36 作废**（测试图即训练图 + “标签出现即算对”，输出可见“这是故宫。这是故宫……”复读）。对外定位**文档识读（OCR/合同扫描）**，landmark 仅 demo |
+| **Vision (2026-12-07 审计,结论)** | 16 张新图约 7–8/16 像样；盲盒 36/36 作废（训练集内+宽松判据）。**P1/P2 合同字段抽取三轮全失败**：base100p JSON 0%、t2r JSON 94% 但字段 0%，v0/v1/v2 重训后解析 ≤28.6%、字段全程 0；“完美 OCR 文本 + 1.5B” 也抽不出字段。结论：**视觉臂只做图片描述/demo，合同字段走 OCR+规则/API 大模型**。详见 [`vision-ocr-p1-p2-report-20261207.md`](docs/vlm/vision-ocr-p1-p2-report-20261207.md) |
 
 ## Continuation: the v8 series
 

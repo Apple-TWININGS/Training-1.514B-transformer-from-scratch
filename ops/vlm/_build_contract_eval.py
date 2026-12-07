@@ -26,10 +26,10 @@ FONT_CANDIDATES = [
     "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
 ]
 
-W, H = 1240, 1754  # A4 @150dpi
-MARGIN = 90
-FONT_SIZE = 26
-LINE_H = 40
+W, H = 1000, 1414  # A4 @150dpi
+MARGIN = 70
+FONT_SIZE = 22
+LINE_H = 34
 
 DATE_RE = re.compile(r"(20\d{2})\s*[-年/.]\s*(\d{1,2})\s*[-月/.]\s*(\d{1,2})\s*日?")
 CLAUSE_RE = re.compile(r"第\s*[一二三四五六七八九十百零0-9]+\s*条|Pasal\s*\d+")
@@ -124,7 +124,7 @@ def extract_gold(page: str, row: dict):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(ROOT / ".cache" / "contract_eval"))
+    ap.add_argument("--out", default=str(ROOT / ".cache" / "contract_eval_1000"))
     ap.add_argument("--docs", type=int, default=12)
     ap.add_argument("--pages-per-doc", type=int, default=8)
     ap.add_argument("--page-chars", type=int, default=800)

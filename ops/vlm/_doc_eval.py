@@ -28,9 +28,8 @@ from transformers import AutoImageProcessor, SiglipModel  # noqa: E402
 TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
 SIGLIP = "google/siglip-so400m-patch14-384"
 PROMPT = (
-    "你是合同信息抽取工具。请从这张合同页图片中抽取字段，输出 JSON："
-    '{"parties": ["甲方/乙方名称"], "amount": ["金额"], "dates": ["日期"], '
-    '"contract_no": ["合同编号"], "clauses": ["条款号"]}。只输出 JSON，不要解释。'
+    "问：从这张合同页图片中抽取甲乙方名称、金额、日期、合同编号、条款号，"
+    '只输出 JSON（形如 {"parties":[],"amount":[],"dates":[],"contract_no":[],"clauses":[]}），不要解释。\n答：'
 )
 _recent = {}
 
@@ -112,7 +111,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--tiles", type=int, default=4)
     ap.add_argument("--tile-size", type=int, default=384)
-    ap.add_argument("--max-new", type=int, default=256)
+    ap.add_argument("--max-new", type=int, default=128)
     a = ap.parse_args()
 
     tok = Tokenizer.from_file(TOK)
