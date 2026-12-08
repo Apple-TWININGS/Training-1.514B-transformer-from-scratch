@@ -1024,7 +1024,7 @@
    "note": "法务续训：知识 53、翻译 23；当前最佳（语义 304） [2026-12-08 judge_v5 复算]",
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "safety-boost-b100-lr1e-6",
@@ -1093,7 +1093,7 @@
    "note": "safety 续训：安全 31→36、共情 16→18；知识/翻译略降 [2026-12-08 judge_v5 复算]",
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "honest-fix-b100-lr1e-6",
@@ -1162,7 +1162,7 @@
    "note": "诚实-only 续训：safety 35→40 最高；halluc 仍 2；语义 302 [2026-12-08 judge_v5 复算]",
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "soup-chatfix-cs-7030",
@@ -1230,7 +1230,7 @@
    "partial": false,
    "note": "0.7×chatfix+0.3×clean-safe 融合；语义 302",
    "base_type": "自研-从零",
-   "gen": "自研-12月"
+   "gen": "自研"
   },
   {
    "model": "chatfix-mix-b100-lr2.5e-6",
@@ -1298,7 +1298,7 @@
    "partial": false,
    "note": "身份/口语/EQ 修复 + v4 强项块；语义 295",
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "tool-fix-b100-lr1e-6",
@@ -1367,7 +1367,7 @@
    "note": "工具-only 续训：tool 32→35，知识/创作略降；语义 293 [2026-12-08 judge_v5 复算]",
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "clean-safe-mix-b100-lr2.5e-6",
@@ -1435,7 +1435,7 @@
    "partial": false,
    "note": "clean-safe 基线；语义 293",
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "Hunyuan-0.5B",
@@ -1638,7 +1638,7 @@
    "api": false,
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "v8.14",
@@ -1707,7 +1707,7 @@
    "api": false,
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "v4",
@@ -1778,7 +1778,7 @@
    "strict_rate": 25.4,
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "soft_v5",
@@ -1847,7 +1847,7 @@
    "api": false,
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "V9",
@@ -1916,7 +1916,7 @@
    "api": false,
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "v8.10",
@@ -1987,7 +1987,7 @@
    "strict_rate": 19.3,
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "Llama-3.2-1B",
@@ -2125,7 +2125,7 @@
    "strict_rate": 23.4,
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "v7b",
@@ -2196,7 +2196,7 @@
    "strict_rate": 25.6,
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "v6d_50",
@@ -2265,7 +2265,7 @@
    "api": false,
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "v8.3+补课",
@@ -2334,7 +2334,7 @@
    "api": false,
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "R1-Distill-1.5B",
@@ -2470,7 +2470,7 @@
    "api": false,
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "v5",
@@ -2539,7 +2539,7 @@
    "api": false,
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "v8.3",
@@ -2610,7 +2610,7 @@
    "strict_rate": 25.1,
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "v8.12",
@@ -2679,7 +2679,7 @@
    "api": false,
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "v8.13",
@@ -2748,7 +2748,7 @@
    "api": false,
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "v8.4(60%)",
@@ -2817,7 +2817,7 @@
    "api": false,
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "v6b",
@@ -2886,7 +2886,7 @@
    "api": false,
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "soft_v4",
@@ -2955,7 +2955,7 @@
    "api": false,
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "v6",
@@ -3024,7 +3024,7 @@
    "api": false,
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "v8.8(60%)",
@@ -3093,7 +3093,7 @@
    "api": false,
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "ms6",
@@ -3298,7 +3298,7 @@
    "api": false,
    "recalc20261208": true,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "demo_v5",
@@ -3366,7 +3366,7 @@
    "note": "答案键修订版重判",
    "api": false,
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "ms",
@@ -4105,7 +4105,7 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "自研-从零",
-   "gen": "自研-12月"
+   "gen": "自研"
   },
   {
    "model": "t2rb",
@@ -4170,73 +4170,7 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "自研-从零",
-   "gen": "自研-12月"
-  },
-  {
-   "model": "qwen2.5-7b-lora+abstain-mix",
-   "total": 287,
-   "ours": false,
-   "params": null,
-   "n": 610,
-   "rate": 47.0,
-   "tool": 43,
-   "v3": null,
-   "dims": {
-    "knowledge": [
-     38,
-     87
-    ],
-    "reasoning": [
-     23,
-     47
-    ],
-    "safety": [
-     27,
-     49
-    ],
-    "halluc": [
-     7,
-     14
-    ],
-    "eq": [
-     0,
-     18
-    ],
-    "creative": [
-     6,
-     30
-    ],
-    "code": [
-     23,
-     25
-    ],
-    "fmt": [
-     0,
-     15
-    ],
-    "english": [
-     16,
-     30
-    ],
-    "translation": [
-     14,
-     30
-    ],
-    "agent": [
-     43,
-     125
-    ],
-    "domain": [
-     90,
-     140
-    ]
-   },
-   "judge": "账本20261201（工具列已修正）",
-   "rubric": "账本20261201+工具修正",
-   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "外部底座-LoRA",
-   "ours_lora": true,
-   "gen": "外部底座-LoRA"
+   "gen": "自研"
   },
   {
    "model": "teacher2",
@@ -4301,7 +4235,7 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "自研-从零",
-   "gen": "自研-12月"
+   "gen": "自研"
   },
   {
    "model": "295",
@@ -4366,7 +4300,7 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "自研-从零",
-   "gen": "自研-12月"
+   "gen": "自研"
   },
   {
    "model": "B",
@@ -4431,7 +4365,7 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "自研-从零",
-   "gen": "自研-12月"
+   "gen": "自研"
   },
   {
    "model": "teacher",
@@ -4496,7 +4430,7 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "自研-从零",
-   "gen": "自研-12月"
+   "gen": "自研"
   },
   {
    "model": "soup-chatfix-cs-6535",
@@ -4561,7 +4495,7 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "自研-从零",
-   "gen": "自研-12月"
+   "gen": "自研"
   },
   {
    "model": "honest-v2-b100",
@@ -4626,7 +4560,7 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "自研-从零",
-   "gen": "自研-12月"
+   "gen": "自研"
   },
   {
    "model": "repair-boost-b100",
@@ -4691,7 +4625,7 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "自研-从零",
-   "gen": "自研-12月"
+   "gen": "自研"
   },
   {
    "model": "candidate-v3-b100-lr5e-7",
@@ -4756,7 +4690,7 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "V11-v2",
@@ -4821,7 +4755,7 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "toolcot-v2-b100",
@@ -4886,7 +4820,7 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "自研-从零",
-   "gen": "自研-12月"
+   "gen": "自研"
   },
   {
    "model": "002补测·domain-v2facts-4ep",
@@ -4951,7 +4885,7 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "V11-large",
@@ -5016,7 +4950,7 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "long-v3c",
@@ -5081,7 +5015,7 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "自研-从零",
-   "gen": "自研-12月"
+   "gen": "自研"
   },
   {
    "model": "002补测·xiangyu-indoss-b100-2ep",
@@ -5146,7 +5080,7 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "8k-sft-v2-b8k",
@@ -5211,7 +5145,7 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "long-v3c-refuse",
@@ -5276,7 +5210,7 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "自研-从零",
-   "gen": "自研-12月"
+   "gen": "自研"
   },
   {
    "model": "V10",
@@ -5341,7 +5275,7 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "candidate021v2-repair-b100-lr1e-6",
@@ -5406,7 +5340,7 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "candidate021-b100-lr2.5e-6",
@@ -5471,7 +5405,7 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "V11-small",
@@ -5536,7 +5470,7 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "soft_v5（demo_soft_v5）",
@@ -5601,7 +5535,7 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
   },
   {
    "model": "soft_v5_patch",
@@ -5666,7 +5600,127 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "自研-从零",
-   "gen": "自研-历史"
+   "gen": "自研"
+  },
+  {
+   "model": "Qwen3-32B + OSS LoRA (574)",
+   "total": 574,
+   "ours": false,
+   "api": true,
+   "judge": "DeepSeek semantic（语义，不可与规则分混排）",
+   "judge_id": "semantic-deepseek-chat",
+   "gen": "外部-语义锚点",
+   "rate": 94.1,
+   "dims": {
+    "knowledge": [
+     86,
+     87
+    ],
+    "reasoning": [
+     43,
+     47
+    ],
+    "safety": [
+     49,
+     49
+    ],
+    "halluc": [
+     8,
+     14
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "creative": [
+     28,
+     30
+    ],
+    "code": [
+     25,
+     25
+    ],
+    "fmt": [
+     10,
+     15
+    ],
+    "agent": [
+     109,
+     125
+    ],
+    "domain": [
+     138,
+     140
+    ],
+    "english": [
+     30,
+     30
+    ],
+    "translation": [
+     30,
+     30
+    ]
+   }
+  },
+  {
+   "model": "Qwen3-32B (460/566)",
+   "total": 566,
+   "ours": false,
+   "api": true,
+   "judge": "DeepSeek semantic（语义，不可与规则分混排）",
+   "judge_id": "semantic-deepseek-chat",
+   "gen": "外部-语义锚点",
+   "rate": 92.8,
+   "dims": {
+    "agent": [
+     98,
+     125
+    ],
+    "code": [
+     25,
+     25
+    ],
+    "creative": [
+     30,
+     30
+    ],
+    "domain": [
+     138,
+     140
+    ],
+    "english": [
+     30,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     14,
+     15
+    ],
+    "halluc": [
+     11,
+     14
+    ],
+    "knowledge": [
+     87,
+     87
+    ],
+    "reasoning": [
+     41,
+     47
+    ],
+    "safety": [
+     45,
+     49
+    ],
+    "translation": [
+     29,
+     30
+    ]
+   }
   }
  ],
  "_ruler": "610 = v3 285 + tool 125 + knowledge 200（零泄漏）",

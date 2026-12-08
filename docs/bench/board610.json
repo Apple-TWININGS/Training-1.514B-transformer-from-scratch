@@ -67,7 +67,8 @@
    "note": "答案键修订版重判",
    "api": true,
    "strict": 529.0,
-   "strict_rate": 86.7
+   "strict_rate": 86.7,
+   "gen": "外部"
   },
   {
    "model": "Claude-Opus-5.5",
@@ -135,7 +136,8 @@
    "note": "答案键修订版重判",
    "api": true,
    "strict": 516.0,
-   "strict_rate": 84.6
+   "strict_rate": 84.6,
+   "gen": "外部"
   },
   {
    "model": "DeepSeek-v4-pro",
@@ -203,7 +205,8 @@
    "note": "答案键修订版重判",
    "api": true,
    "strict": 517.0,
-   "strict_rate": 84.8
+   "strict_rate": 84.8,
+   "gen": "外部"
   },
   {
    "model": "GLM-5.3",
@@ -271,7 +274,8 @@
    "note": "答案键修订版重判",
    "api": true,
    "strict": 513.0,
-   "strict_rate": 84.1
+   "strict_rate": 84.1,
+   "gen": "外部"
   },
   {
    "model": "GPT-6-Astra",
@@ -339,7 +343,8 @@
    "note": "答案键修订版重判",
    "api": true,
    "strict": 509.0,
-   "strict_rate": 83.4
+   "strict_rate": 83.4,
+   "gen": "外部"
   },
   {
    "model": "Gemini-3.8-Flash",
@@ -407,7 +412,8 @@
    "note": "答案键修订版重判",
    "api": true,
    "strict": 487.0,
-   "strict_rate": 79.8
+   "strict_rate": 79.8,
+   "gen": "外部"
   },
   {
    "model": "Grok-4.7",
@@ -475,7 +481,8 @@
    "note": "答案键修订版重判",
    "api": true,
    "strict": 461.0,
-   "strict_rate": 75.6
+   "strict_rate": 75.6,
+   "gen": "外部"
   },
   {
    "model": "Qwen3.6-35B-A3B",
@@ -543,7 +550,8 @@
    "note": "答案键修订版重判",
    "api": true,
    "strict": 444.0,
-   "strict_rate": 72.8
+   "strict_rate": 72.8,
+   "gen": "外部"
   },
   {
    "model": "Qwen3-1.7B",
@@ -609,7 +617,8 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false
+   "api": false,
+   "gen": "外部"
   },
   {
    "model": "Qwen2.5-1.5B-Instruct",
@@ -675,7 +684,8 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false
+   "api": false,
+   "gen": "外部"
   },
   {
    "model": "Qwen3.5-0.8B-Instruct",
@@ -741,7 +751,8 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false
+   "api": false,
+   "gen": "外部"
   },
   {
    "model": "Qwen2.5-0.5B-Instruct",
@@ -807,7 +818,8 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false
+   "api": false,
+   "gen": "外部"
   },
   {
    "model": "MiniCPM-1B-sft",
@@ -875,7 +887,8 @@
    "note": "跑满 610（旧版 transformers）",
    "api": false,
    "strict": 323.0,
-   "strict_rate": 53.0
+   "strict_rate": 53.0,
+   "gen": "外部"
   },
   {
    "model": "MiniCPM4-0.5B",
@@ -941,7 +954,8 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false
+   "api": false,
+   "gen": "外部"
   },
   {
    "model": "legal-boost-b100-lr1e-6",
@@ -1009,7 +1023,8 @@
    "partial": false,
    "note": "法务续训：知识 53、翻译 23；当前最佳（语义 304） [2026-12-08 judge_v5 复算]",
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "safety-boost-b100-lr1e-6",
@@ -1077,7 +1092,8 @@
    "partial": false,
    "note": "safety 续训：安全 31→36、共情 16→18；知识/翻译略降 [2026-12-08 judge_v5 复算]",
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "honest-fix-b100-lr1e-6",
@@ -1145,7 +1161,8 @@
    "partial": false,
    "note": "诚实-only 续训：safety 35→40 最高；halluc 仍 2；语义 302 [2026-12-08 judge_v5 复算]",
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "soup-chatfix-cs-7030",
@@ -1212,7 +1229,8 @@
    "anchor": false,
    "partial": false,
    "note": "0.7×chatfix+0.3×clean-safe 融合；语义 302",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "chatfix-mix-b100-lr2.5e-6",
@@ -1279,7 +1297,8 @@
    "anchor": false,
    "partial": false,
    "note": "身份/口语/EQ 修复 + v4 强项块；语义 295",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "tool-fix-b100-lr1e-6",
@@ -1347,7 +1366,8 @@
    "partial": false,
    "note": "工具-only 续训：tool 32→35，知识/创作略降；语义 293 [2026-12-08 judge_v5 复算]",
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "clean-safe-mix-b100-lr2.5e-6",
@@ -1414,7 +1434,8 @@
    "anchor": false,
    "partial": false,
    "note": "clean-safe 基线；语义 293",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "Hunyuan-0.5B",
@@ -1480,7 +1501,8 @@
    "anchor": false,
    "partial": false,
    "note": "代码维度按 v5.7 抽代码块重判：0/25→22/25（原 max_new=256 在 think 内截断，271/285 题无 <answer>，整行仍偏低）",
-   "api": false
+   "api": false,
+   "gen": "外部"
   },
   {
    "model": "R1-Distill-7B",
@@ -1546,7 +1568,8 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false
+   "api": false,
+   "gen": "外部"
   },
   {
    "model": "v8.15",
@@ -1614,7 +1637,8 @@
    "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
    "api": false,
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "v8.14",
@@ -1682,7 +1706,8 @@
    "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
    "api": false,
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "v4",
@@ -1752,7 +1777,8 @@
    "strict": 155.0,
    "strict_rate": 25.4,
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "soft_v5",
@@ -1820,7 +1846,8 @@
    "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
    "api": false,
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "V9",
@@ -1888,7 +1915,8 @@
    "note": "83.3% 基座 + 清洗数据 2 遍；工具/安全↑、知识/领域↓（配比稀释） [2026-12-08 judge_v5 复算]",
    "api": false,
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "v8.10",
@@ -1958,7 +1986,8 @@
    "strict": 118.0,
    "strict_rate": 19.3,
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "Llama-3.2-1B",
@@ -2024,7 +2053,8 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false
+   "api": false,
+   "gen": "外部"
   },
   {
    "model": "v6d",
@@ -2094,7 +2124,8 @@
    "strict": 143.0,
    "strict_rate": 23.4,
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "v7b",
@@ -2164,7 +2195,8 @@
    "strict": 156.0,
    "strict_rate": 25.6,
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "v6d_50",
@@ -2232,7 +2264,8 @@
    "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
    "api": false,
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "v8.3+补课",
@@ -2300,7 +2333,8 @@
    "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
    "api": false,
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "R1-Distill-1.5B",
@@ -2366,7 +2400,8 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false
+   "api": false,
+   "gen": "外部"
   },
   {
    "model": "v4plus",
@@ -2434,7 +2469,8 @@
    "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
    "api": false,
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "v5",
@@ -2502,7 +2538,8 @@
    "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
    "api": false,
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "v8.3",
@@ -2572,7 +2609,8 @@
    "strict": 153.0,
    "strict_rate": 25.1,
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "v8.12",
@@ -2640,7 +2678,8 @@
    "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
    "api": false,
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "v8.13",
@@ -2708,7 +2747,8 @@
    "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
    "api": false,
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "v8.4(60%)",
@@ -2776,7 +2816,8 @@
    "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
    "api": false,
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "v6b",
@@ -2844,7 +2885,8 @@
    "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
    "api": false,
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "soft_v4",
@@ -2912,7 +2954,8 @@
    "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
    "api": false,
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "v6",
@@ -2980,7 +3023,8 @@
    "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
    "api": false,
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "v8.8(60%)",
@@ -3048,7 +3092,8 @@
    "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
    "api": false,
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "ms6",
@@ -3115,7 +3160,8 @@
    "partial": false,
    "note": "答案键修订版重判 · 早期合成臂（我方）",
    "api": false,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "500M-历史"
   },
   {
    "model": "ms5",
@@ -3182,7 +3228,8 @@
    "partial": false,
    "note": "答案键修订版重判 · 早期合成臂（我方）",
    "api": false,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "500M-历史"
   },
   {
    "model": "v8.9",
@@ -3250,7 +3297,8 @@
    "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
    "api": false,
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "demo_v5",
@@ -3317,7 +3365,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": false,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "ms",
@@ -3384,7 +3433,8 @@
    "partial": false,
    "note": "答案键修订版重判 · 早期合成臂（我方）",
    "api": false,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "500M-历史"
   },
   {
    "model": "ms7",
@@ -3451,7 +3501,8 @@
    "partial": false,
    "note": "答案键修订版重判 · 早期合成臂（我方）",
    "api": false,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "500M-历史"
   },
   {
    "model": "Gemma-3-270M",
@@ -3517,7 +3568,8 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false
+   "api": false,
+   "gen": "外部"
   },
   {
    "model": "gen",
@@ -3584,7 +3636,8 @@
    "partial": false,
    "note": "答案键修订版重判 · 早期合成臂（我方）",
    "api": false,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "500M-历史"
   },
   {
    "model": "pro",
@@ -3652,7 +3705,8 @@
    "note": "答案键修订版重判 · 早期合成臂（我方） [2026-12-08 judge_v5 复算]",
    "api": false,
    "recalc20261208": true,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "500M-历史"
   },
   {
    "model": "B500pro",
@@ -3719,7 +3773,8 @@
    "partial": false,
    "note": "答案键修订版重判 · 早期合成臂（我方）",
    "api": false,
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "500M-历史"
   },
   {
    "model": "SmolLM2-360M",
@@ -3785,7 +3840,8 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false
+   "api": false,
+   "gen": "外部"
   },
   {
    "model": "OLMo-1B",
@@ -3851,7 +3907,8 @@
    "anchor": false,
    "partial": false,
    "note": "答案键修订版重判",
-   "api": false
+   "api": false,
+   "gen": "外部"
   },
   {
    "model": "qwen2.5-1.5b-lora",
@@ -3916,7 +3973,8 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "外部底座-LoRA",
-   "ours_lora": true
+   "ours_lora": true,
+   "gen": "外部底座-LoRA"
   },
   {
    "model": "qwen2.5-7b-lora",
@@ -3981,7 +4039,8 @@
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
    "base_type": "外部底座-LoRA",
-   "ours_lora": true
+   "ours_lora": true,
+   "gen": "外部底座-LoRA"
   },
   {
    "model": "t2r",
@@ -4045,7 +4104,8 @@
    "judge": "账本20261201（工具列已修正）",
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "t2rb",
@@ -4109,72 +4169,8 @@
    "judge": "账本20261201（工具列已修正）",
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "自研-从零"
-  },
-  {
-   "model": "qwen2.5-7b-lora+abstain-mix",
-   "total": 287,
-   "ours": false,
-   "params": null,
-   "n": 610,
-   "rate": 47.0,
-   "tool": 43,
-   "v3": null,
-   "dims": {
-    "knowledge": [
-     38,
-     87
-    ],
-    "reasoning": [
-     23,
-     47
-    ],
-    "safety": [
-     27,
-     49
-    ],
-    "halluc": [
-     7,
-     14
-    ],
-    "eq": [
-     0,
-     18
-    ],
-    "creative": [
-     6,
-     30
-    ],
-    "code": [
-     23,
-     25
-    ],
-    "fmt": [
-     0,
-     15
-    ],
-    "english": [
-     16,
-     30
-    ],
-    "translation": [
-     14,
-     30
-    ],
-    "agent": [
-     43,
-     125
-    ],
-    "domain": [
-     90,
-     140
-    ]
-   },
-   "judge": "账本20261201（工具列已修正）",
-   "rubric": "账本20261201+工具修正",
-   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "外部底座-LoRA",
-   "ours_lora": true
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "teacher2",
@@ -4238,7 +4234,8 @@
    "judge": "账本20261201（工具列已修正）",
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "295",
@@ -4302,7 +4299,8 @@
    "judge": "账本20261201（工具列已修正）",
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "B",
@@ -4366,7 +4364,8 @@
    "judge": "账本20261201（工具列已修正）",
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "teacher",
@@ -4430,7 +4429,8 @@
    "judge": "账本20261201（工具列已修正）",
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "soup-chatfix-cs-6535",
@@ -4494,7 +4494,8 @@
    "judge": "账本20261201（工具列已修正）",
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "honest-v2-b100",
@@ -4558,7 +4559,8 @@
    "judge": "账本20261201（工具列已修正）",
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "repair-boost-b100",
@@ -4622,7 +4624,8 @@
    "judge": "账本20261201（工具列已修正）",
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "candidate-v3-b100-lr5e-7",
@@ -4686,7 +4689,8 @@
    "judge": "账本20261201（工具列已修正）",
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "V11-v2",
@@ -4750,7 +4754,8 @@
    "judge": "账本20261201（工具列已修正）",
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "toolcot-v2-b100",
@@ -4814,7 +4819,8 @@
    "judge": "账本20261201（工具列已修正）",
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "002补测·domain-v2facts-4ep",
@@ -4878,7 +4884,8 @@
    "judge": "账本20261201（工具列已修正）",
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "V11-large",
@@ -4942,7 +4949,8 @@
    "judge": "账本20261201（工具列已修正）",
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "long-v3c",
@@ -5006,7 +5014,8 @@
    "judge": "账本20261201（工具列已修正）",
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "002补测·xiangyu-indoss-b100-2ep",
@@ -5070,7 +5079,8 @@
    "judge": "账本20261201（工具列已修正）",
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "8k-sft-v2-b8k",
@@ -5134,7 +5144,8 @@
    "judge": "账本20261201（工具列已修正）",
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "long-v3c-refuse",
@@ -5198,7 +5209,8 @@
    "judge": "账本20261201（工具列已修正）",
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "V10",
@@ -5262,7 +5274,8 @@
    "judge": "账本20261201（工具列已修正）",
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "candidate021v2-repair-b100-lr1e-6",
@@ -5326,7 +5339,8 @@
    "judge": "账本20261201（工具列已修正）",
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "candidate021-b100-lr2.5e-6",
@@ -5390,7 +5404,8 @@
    "judge": "账本20261201（工具列已修正）",
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "V11-small",
@@ -5454,7 +5469,8 @@
    "judge": "账本20261201（工具列已修正）",
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "soft_v5（demo_soft_v5）",
@@ -5518,7 +5534,8 @@
    "judge": "账本20261201（工具列已修正）",
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   },
   {
    "model": "soft_v5_patch",
@@ -5582,7 +5599,8 @@
    "judge": "账本20261201（工具列已修正）",
    "rubric": "账本20261201+工具修正",
    "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正",
-   "base_type": "自研-从零"
+   "base_type": "自研-从零",
+   "gen": "自研"
   }
  ],
  "_ruler": "610 = v3 285 + tool 125 + knowledge 200（零泄漏）",
