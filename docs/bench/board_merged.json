@@ -292,7 +292,7 @@
   "n": 610,
   "rate": 94.1,
   "ours": false,
-  "api": true
+  "api": false
  },
  {
   "model": "DeepSeek-Flash",
@@ -705,7 +705,7 @@
   "n": 610,
   "rate": 90.0,
   "ours": false,
-  "api": true
+  "api": false
  },
  {
   "model": "Qwen2.5-7B-Instruct",
@@ -764,7 +764,7 @@
   "n": 610,
   "rate": 88.7,
   "ours": false,
-  "api": true
+  "api": false
  },
  {
   "model": "Grok-4.7",
@@ -941,7 +941,7 @@
   "n": 610,
   "rate": 79.2,
   "ours": false,
-  "api": true
+  "api": false
  },
  {
   "model": "Qwen3-1.7B",
@@ -1000,7 +1000,7 @@
   "n": 610,
   "rate": 78.7,
   "ours": false,
-  "api": true
+  "api": false
  },
  {
   "model": "Puro-2B-SFT",
@@ -1059,7 +1059,7 @@
   "n": 610,
   "rate": 72.8,
   "ours": false,
-  "api": true
+  "api": false
  },
  {
   "model": "Qwen3.5-0.8B-Instruct",
@@ -1119,7 +1119,7 @@
   "rate": 71.1,
   "judge_note": "分维取自规则口径（无独立语义分维）",
   "ours": false,
-  "api": true
+  "api": false
  },
  {
   "model": "R1-Distill-7B",
@@ -1179,7 +1179,7 @@
   "rate": 69.7,
   "judge_note": "分维取自规则口径（无独立语义分维）",
   "ours": false,
-  "api": true
+  "api": false
  },
  {
   "model": "Qwen2.5-1.5B LoRA",
@@ -1238,7 +1238,7 @@
   "n": 610,
   "rate": 68.0,
   "ours": false,
-  "api": true
+  "api": false
  },
  {
   "model": "MiniCPM5-1B",
@@ -1298,7 +1298,7 @@
   "rate": 62.0,
   "judge_note": "分维取自规则口径（无独立语义分维）",
   "ours": false,
-  "api": true
+  "api": false
  },
  {
   "model": "Qwen2.5-0.5B-Instruct",
@@ -1358,7 +1358,7 @@
   "rate": 60.3,
   "judge_note": "分维取自规则口径（无独立语义分维）",
   "ours": false,
-  "api": true
+  "api": false
  },
  {
   "model": "MiniCPM4-0.5B",
@@ -1418,7 +1418,7 @@
   "rate": 58.7,
   "judge_note": "分维取自规则口径（无独立语义分维）",
   "ours": false,
-  "api": true
+  "api": false
  },
  {
   "model": "R1-Distill-1.5B",
@@ -1478,7 +1478,7 @@
   "rate": 50.5,
   "judge_note": "分维取自规则口径（无独立语义分维）",
   "ours": false,
-  "api": true
+  "api": false
  },
  {
   "model": "OSS-1.5B-Legal",
@@ -1656,7 +1656,7 @@
   "rate": 47.0,
   "judge_note": "分维取自规则口径（无独立语义分维）",
   "ours": false,
-  "api": true
+  "api": false
  },
  {
   "model": "Llama-3.2-1B",
@@ -1716,7 +1716,7 @@
   "rate": 41.5,
   "judge_note": "分维取自规则口径（无独立语义分维）",
   "ours": false,
-  "api": true
+  "api": false
  },
  {
   "model": "Puro-2B-Base",
@@ -1775,7 +1775,7 @@
   "n": 610,
   "rate": 34.9,
   "ours": false,
-  "api": true
+  "api": false
  },
  {
   "model": "Gemma-3-270M",
@@ -1835,7 +1835,7 @@
   "rate": 24.1,
   "judge_note": "分维取自规则口径（无独立语义分维）",
   "ours": false,
-  "api": true
+  "api": false
  },
  {
   "model": "SmolLM2-360M-Instruct",
@@ -1895,7 +1895,7 @@
   "rate": 16.2,
   "judge_note": "分维取自规则口径（无独立语义分维）",
   "ours": false,
-  "api": true
+  "api": false
  },
  {
   "model": "OLMo-1B",
@@ -1955,6 +1955,6 @@
   "rate": 8.0,
   "judge_note": "分维取自规则口径（无独立语义分维）",
   "ours": false,
-  "api": true
+  "api": false
  }
 ]

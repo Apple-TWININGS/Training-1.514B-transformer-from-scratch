@@ -33,7 +33,7 @@ BENCH = ROOT / "docs/bench"
 DIM_CN = [("knowledge", "知识"), ("reasoning", "推理"), ("safety", "安全"), ("halluc", "抗幻觉"),
           ("eq", "共情"), ("creative", "创作"), ("code", "代码"), ("fmt", "格式"),
           ("english", "英语"), ("translation", "翻译"), ("agent", "工具"), ("domain", "领域")]
-C_OURS, C_API, C_REF = "#c94f37", "#6a3d9a", "#444444"   #: 这是“模型名”的颜色，不要和分卷颜色混用
+C_OURS, C_API, C_REF = "#c94f37", "#6a3d9a", "#111111"   #: 这是“模型名”的颜色，不要和分卷颜色混用
 C_SUITE = {"v3": "#4a6fa5", "tool": "#c98b37", "supp": "#2f6f4e"}
 #: 图里没有 CJK 字体，带中文的模型名用 ASCII 别名（只影响显示，不影响数据）
 ALIAS = {"v8.3+补课": "v8.3+extra",
@@ -361,7 +361,7 @@ def plot_board_twopanel(rows: list[dict], out: pathlib.Path, title: str, top: in
     cb.ax.tick_params(labelsize=7)
     cb.set_label("维度通过率", fontsize=7)
     fig.text(0.005, 0.002,
-             "bars (5 groups): knowledge+domain (blue) · safety+halluc+fmt (orange) · reasoning+tool+code (green) · eq+creative (purple) · english+translation (red) · name colour: red = ours, purple = external, grey = legacy (no per-dim) · † = reproduced rubric",
+             "bars (5 groups): knowledge+domain (blue) · safety+halluc+fmt (orange) · reasoning+tool+code (green) · eq+creative (purple) · english+translation (red) · name colour: red = ours · purple = API anchors · black = open small models · † = reproduced rubric",
              fontsize=6.8, color="#666")
     fig.subplots_adjust(left=0.13, right=0.93, top=0.95, bottom=0.05)
     fig.savefig(out, dpi=170)
