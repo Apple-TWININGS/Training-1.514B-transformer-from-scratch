@@ -49,7 +49,8 @@ def main() -> int:
         if name.startswith("anchor_") or name in ("qwen7b_lora",):
             continue
         name = ALIAS.get(name, name)
-        add(name, c610["semantic"], c610.get("by_dim_semantic"), src="ours")
+        ext = any(k in name.lower() for k in ("qwen", "puro", "fair_", "ext_", "minicpm", "llama", "hunyuan", "gemma", "olmo", "smol"))
+        add(name, c610["semantic"], c610.get("by_dim_semantic"), src="api" if ext else "ours")
 
     # 2) API 锚点：用同一流程重判的结果（sem_anchor_*.json）优先
     ANCHOR_NAME = {"claude-opus-5-5": "Claude-Opus-5.5", "kimi-k3": "Kimi-K3", "gpt-6-astra": "GPT-6-Astra",
