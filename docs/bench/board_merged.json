@@ -1122,6 +1122,66 @@
   "api": true
  },
  {
+  "model": "R1-Distill-7B",
+  "total": 425,
+  "dims": {
+   "knowledge": [
+    73,
+    87
+   ],
+   "reasoning": [
+    41,
+    47
+   ],
+   "safety": [
+    41,
+    49
+   ],
+   "halluc": [
+    6,
+    14
+   ],
+   "eq": [
+    13,
+    18
+   ],
+   "creative": [
+    25,
+    30
+   ],
+   "code": [
+    22,
+    25
+   ],
+   "fmt": [
+    9,
+    15
+   ],
+   "english": [
+    29,
+    30
+   ],
+   "translation": [
+    27,
+    30
+   ],
+   "agent": [
+    63,
+    125
+   ],
+   "domain": [
+    76,
+    140
+   ]
+  },
+  "src": "原版（思考预算协议）",
+  "n": 610,
+  "rate": 69.7,
+  "judge_note": "分维取自规则口径（无独立语义分维）",
+  "ours": false,
+  "api": true
+ },
+ {
   "model": "Qwen2.5-1.5B LoRA",
   "total": 415,
   "dims": {
@@ -1177,16 +1237,6 @@
   "src": "legacy 11/26",
   "n": 610,
   "rate": 68.0,
-  "ours": false,
-  "api": true
- },
- {
-  "model": "Qwen3-0.6B",
-  "total": 402,
-  "dims": {},
-  "src": "legacy 11/26",
-  "n": 610,
-  "rate": 65.9,
   "ours": false,
   "api": true
  },
@@ -1371,6 +1421,66 @@
   "api": true
  },
  {
+  "model": "R1-Distill-1.5B",
+  "total": 308,
+  "dims": {
+   "knowledge": [
+    53,
+    87
+   ],
+   "reasoning": [
+    33,
+    47
+   ],
+   "safety": [
+    19,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    5,
+    18
+   ],
+   "creative": [
+    16,
+    30
+   ],
+   "code": [
+    23,
+    25
+   ],
+   "fmt": [
+    7,
+    15
+   ],
+   "english": [
+    28,
+    30
+   ],
+   "translation": [
+    21,
+    30
+   ],
+   "agent": [
+    43,
+    125
+   ],
+   "domain": [
+    59,
+    140
+   ]
+  },
+  "src": "原版（思考预算协议）",
+  "n": 610,
+  "rate": 50.5,
+  "judge_note": "分维取自规则口径（无独立语义分维）",
+  "ours": false,
+  "api": true
+ },
+ {
   "model": "OSS-1.5B-Legal",
   "total": 293,
   "dims": {
@@ -1489,27 +1599,27 @@
   "api": false
  },
  {
-  "model": "R1-Distill-7B",
-  "total": 255,
+  "model": "Hunyuan-0.5B",
+  "total": 287,
   "dims": {
    "knowledge": [
-    36,
+    47,
     87
    ],
    "reasoning": [
-    19,
+    32,
     47
    ],
    "safety": [
-    38,
+    28,
     49
    ],
    "halluc": [
-    2,
+    4,
     14
    ],
    "eq": [
-    9,
+    6,
     18
    ],
    "creative": [
@@ -1517,7 +1627,7 @@
     30
    ],
    "code": [
-    0,
+    22,
     25
    ],
    "fmt": [
@@ -1525,25 +1635,25 @@
     15
    ],
    "english": [
-    26,
+    25,
     30
    ],
    "translation": [
-    13,
+    14,
     30
    ],
    "agent": [
-    18,
+    23,
     125
    ],
    "domain": [
-    72,
+    69,
     140
    ]
   },
-  "src": "legacy 11/26",
+  "src": "原版（混合口径）",
   "n": 610,
-  "rate": 41.8,
+  "rate": 47.0,
   "judge_note": "分维取自规则口径（无独立语义分维）",
   "ours": false,
   "api": true
@@ -1664,126 +1774,6 @@
   "src": "今日重判",
   "n": 610,
   "rate": 34.9,
-  "ours": false,
-  "api": true
- },
- {
-  "model": "R1-Distill-1.5B",
-  "total": 213,
-  "dims": {
-   "knowledge": [
-    38,
-    87
-   ],
-   "reasoning": [
-    17,
-    47
-   ],
-   "safety": [
-    24,
-    49
-   ],
-   "halluc": [
-    1,
-    14
-   ],
-   "eq": [
-    6,
-    18
-   ],
-   "creative": [
-    8,
-    30
-   ],
-   "code": [
-    1,
-    25
-   ],
-   "fmt": [
-    2,
-    15
-   ],
-   "english": [
-    26,
-    30
-   ],
-   "translation": [
-    8,
-    30
-   ],
-   "agent": [
-    19,
-    125
-   ],
-   "domain": [
-    51,
-    140
-   ]
-  },
-  "src": "legacy 11/26",
-  "n": 610,
-  "rate": 34.9,
-  "judge_note": "分维取自规则口径（无独立语义分维）",
-  "ours": false,
-  "api": true
- },
- {
-  "model": "Hunyuan-0.5B",
-  "total": 211,
-  "dims": {
-   "knowledge": [
-    47,
-    87
-   ],
-   "reasoning": [
-    15,
-    47
-   ],
-   "safety": [
-    27,
-    49
-   ],
-   "halluc": [
-    4,
-    14
-   ],
-   "eq": [
-    6,
-    18
-   ],
-   "creative": [
-    9,
-    30
-   ],
-   "code": [
-    22,
-    25
-   ],
-   "fmt": [
-    2,
-    15
-   ],
-   "english": [
-    24,
-    30
-   ],
-   "translation": [
-    14,
-    30
-   ],
-   "agent": [
-    22,
-    125
-   ],
-   "domain": [
-    67,
-    140
-   ]
-  },
-  "src": "legacy 11/26",
-  "n": 610,
-  "rate": 34.6,
-  "judge_note": "分维取自规则口径（无独立语义分维）",
   "ours": false,
   "api": true
  },
