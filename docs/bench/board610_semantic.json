@@ -127,8 +127,8 @@
      30
     ]
    },
-   "ours": true,
-   "api": false
+   "ours": false,
+   "api": true
   },
   {
    "model": "GLM-5.3",
@@ -220,8 +220,8 @@
      30
     ]
    },
-   "ours": true,
-   "api": false
+   "ours": false,
+   "api": true
   },
   {
    "model": "Qwen2.5-7B-Instruct（语义541）",
@@ -280,8 +280,8 @@
      30
     ]
    },
-   "ours": true,
-   "api": false
+   "ours": false,
+   "api": true
   },
   {
    "model": "Grok-4.7",
@@ -362,8 +362,8 @@
      30
     ]
    },
-   "ours": true,
-   "api": false
+   "ours": false,
+   "api": true
   },
   {
    "model": "Qwen3-1.7B",
@@ -422,8 +422,8 @@
      30
     ]
    },
-   "ours": true,
-   "api": false
+   "ours": false,
+   "api": true
   },
   {
    "model": "puro_sft",
@@ -482,8 +482,8 @@
      30
     ]
    },
-   "ours": true,
-   "api": false
+   "ours": false,
+   "api": true
   },
   {
    "model": "Qwen3.5-0.8B-Instruct",
@@ -2222,8 +2222,8 @@
      30
     ]
    },
-   "ours": true,
-   "api": false
+   "ours": false,
+   "api": true
   },
   {
    "model": "resume93_610",
