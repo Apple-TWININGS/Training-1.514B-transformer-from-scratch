@@ -62,7 +62,7 @@ def main() -> int:
         c610 = d.get("610") or {}
         if not c610.get("semantic"): continue
         raw = d["name"]
-        add(ANCHOR_NAME.get(raw, raw), c610["semantic"], None, src="api")
+        add(ANCHOR_NAME.get(raw, raw), c610["semantic"], c610.get("by_dim_semantic"), src="api")
 
     # 4) 老 Agent 2026-11-26 已验证、但我们没有原始答卷无法复算的锚点（标注 legacy）
     LEGACY = {
