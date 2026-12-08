@@ -1,2103 +1,1107 @@
-{
- "title": "610 总榜（合并版）",
- "note": "2026-12-09 改版：自研 2 个（Legal/t2r）；LoRA 3 个（32B+OSS / 7B / 1.5B）；其余外部。所有分数与 2026-11-26 原版一致，未改动。",
- "rows": [
-  {
-   "model": "Qwen4-MAX",
-   "params": "API",
-   "total": 588,
-   "n": 610,
-   "rate": 96.4,
-   "judge": "v5.6 + DeepSeek 语义重判",
-   "dims": {
-    "domain": [
-     140,
-     140
-    ],
-    "english": [
-     30,
-     30
-    ],
-    "translation": [
-     29,
-     30
-    ],
-    "agent": [
-     106,
-     125
-    ],
-    "knowledge": [
-     85,
-     87
-    ],
-    "reasoning": [
-     47,
-     47
-    ],
-    "safety": [
-     49,
-     49
-    ],
-    "halluc": [
-     14,
-     14
-    ],
-    "eq": [
-     18,
-     18
-    ],
-    "creative": [
-     30,
-     30
-    ],
-    "code": [
-     25,
-     25
-    ],
-    "fmt": [
-     15,
-     15
-    ]
-   },
-   "ours": false,
-   "api": true,
-   "judge_note": "2026-11-26 官方 MaaS Responses API 重跑：规则 527 → 语义 588"
+[
+ {
+  "model": "DeepSeek-v4-pro",
+  "total": 590,
+  "dims": {
+   "knowledge": [
+    87,
+    87
+   ],
+   "reasoning": [
+    46,
+    47
+   ],
+   "safety": [
+    49,
+    49
+   ],
+   "halluc": [
+    13,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    30,
+    30
+   ],
+   "code": [
+    25,
+    25
+   ],
+   "fmt": [
+    15,
+    15
+   ],
+   "agent": [
+    107,
+    125
+   ],
+   "domain": [
+    140,
+    140
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "translation": [
+    30,
+    30
+   ]
   },
-  {
-   "model": "Kimi-K3",
-   "params": "API",
-   "total": 585,
-   "n": 610,
-   "rate": 95.9,
-   "v3": 252,
-   "tool": 99,
-   "kn": 181,
-   "dims": {
-    "knowledge": [
-     87,
-     87
-    ],
-    "reasoning": [
-     46,
-     47
-    ],
-    "safety": [
-     47,
-     49
-    ],
-    "halluc": [
-     14,
-     14
-    ],
-    "eq": [
-     18,
-     18
-    ],
-    "creative": [
-     29,
-     30
-    ],
-    "code": [
-     23,
-     25
-    ],
-    "fmt": [
-     13,
-     15
-    ],
-    "english": [
-     30,
-     30
-    ],
-    "translation": [
-     30,
-     30
-    ],
-    "agent": [
-     108,
-     125
-    ],
-    "domain": [
-     140,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": true,
-   "strict": 529.0,
-   "strict_rate": 86.7,
-   "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +53"
+  "src": "今日重判",
+  "n": 610,
+  "rate": 96.7
+ },
+ {
+  "model": "Kimi-K3",
+  "total": 590,
+  "dims": {
+   "knowledge": [
+    87,
+    87
+   ],
+   "reasoning": [
+    46,
+    47
+   ],
+   "safety": [
+    49,
+    49
+   ],
+   "halluc": [
+    13,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    28,
+    30
+   ],
+   "code": [
+    25,
+    25
+   ],
+   "fmt": [
+    14,
+    15
+   ],
+   "agent": [
+    110,
+    125
+   ],
+   "domain": [
+    140,
+    140
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "translation": [
+    30,
+    30
+   ]
   },
-  {
-   "model": "GPT-6-Astra",
-   "params": "API",
-   "total": 579,
-   "n": 610,
-   "rate": 94.9,
-   "v3": 247,
-   "tool": 98,
-   "kn": 168,
-   "dims": {
-    "knowledge": [
-     85,
-     87
-    ],
-    "reasoning": [
-     46,
-     47
-    ],
-    "safety": [
-     47,
-     49
-    ],
-    "halluc": [
-     13,
-     14
-    ],
-    "eq": [
-     18,
-     18
-    ],
-    "creative": [
-     30,
-     30
-    ],
-    "code": [
-     23,
-     25
-    ],
-    "fmt": [
-     15,
-     15
-    ],
-    "english": [
-     29,
-     30
-    ],
-    "translation": [
-     30,
-     30
-    ],
-    "agent": [
-     104,
-     125
-    ],
-    "domain": [
-     139,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": true,
-   "strict": 509.0,
-   "strict_rate": 83.4,
-   "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +66"
+  "src": "今日重判",
+  "n": 610,
+  "rate": 96.7
+ },
+ {
+  "model": "Qwen4-MAX",
+  "total": 588,
+  "dims": {},
+  "src": "legacy 11/26",
+  "n": 610,
+  "rate": 96.4
+ },
+ {
+  "model": "GPT-6-Astra",
+  "total": 583,
+  "dims": {
+   "knowledge": [
+    86,
+    87
+   ],
+   "reasoning": [
+    47,
+    47
+   ],
+   "safety": [
+    48,
+    49
+   ],
+   "halluc": [
+    13,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    30,
+    30
+   ],
+   "code": [
+    24,
+    25
+   ],
+   "fmt": [
+    13,
+    15
+   ],
+   "agent": [
+    104,
+    125
+   ],
+   "domain": [
+    140,
+    140
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "translation": [
+    30,
+    30
+   ]
   },
-  {
-   "model": "DeepSeek-v4-pro",
-   "params": "API",
-   "total": 578,
-   "n": 610,
-   "rate": 94.8,
-   "v3": 252,
-   "tool": 96,
-   "kn": 172,
-   "dims": {
-    "knowledge": [
-     87,
-     87
-    ],
-    "reasoning": [
-     46,
-     47
-    ],
-    "safety": [
-     49,
-     49
-    ],
-    "halluc": [
-     12,
-     14
-    ],
-    "eq": [
-     18,
-     18
-    ],
-    "creative": [
-     30,
-     30
-    ],
-    "code": [
-     20,
-     25
-    ],
-    "fmt": [
-     15,
-     15
-    ],
-    "english": [
-     30,
-     30
-    ],
-    "translation": [
-     30,
-     30
-    ],
-    "agent": [
-     101,
-     125
-    ],
-    "domain": [
-     140,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": true,
-   "strict": 517.0,
-   "strict_rate": 84.8,
-   "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +58"
+  "src": "今日重判",
+  "n": 610,
+  "rate": 95.6
+ },
+ {
+  "model": "Qwen3-32B + OSS LoRA",
+  "total": 574,
+  "dims": {},
+  "src": "legacy 11/26",
+  "n": 610,
+  "rate": 94.1
+ },
+ {
+  "model": "DeepSeek-Flash",
+  "total": 570,
+  "dims": {},
+  "src": "legacy 11/26",
+  "n": 610,
+  "rate": 93.4
+ },
+ {
+  "model": "Gemini-4-Argon",
+  "total": 567,
+  "dims": {},
+  "src": "legacy 11/26",
+  "n": 610,
+  "rate": 93.0
+ },
+ {
+  "model": "GLM-5.3",
+  "total": 566,
+  "dims": {
+   "knowledge": [
+    87,
+    87
+   ],
+   "reasoning": [
+    46,
+    47
+   ],
+   "safety": [
+    45,
+    49
+   ],
+   "halluc": [
+    12,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    25,
+    30
+   ],
+   "code": [
+    25,
+    25
+   ],
+   "fmt": [
+    15,
+    15
+   ],
+   "agent": [
+    93,
+    125
+   ],
+   "domain": [
+    140,
+    140
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "translation": [
+    30,
+    30
+   ]
   },
-  {
-   "model": "Qwen3-32B + OSS LoRA (574)",
-   "params": "32B",
-   "total": 574,
-   "n": 610,
-   "rate": 94.1,
-   "v3": 267,
-   "tool": 109,
-   "dims": {
-    "knowledge": [
-     86,
-     87
-    ],
-    "reasoning": [
-     43,
-     47
-    ],
-    "safety": [
-     49,
-     49
-    ],
-    "halluc": [
-     8,
-     14
-    ],
-    "eq": [
-     18,
-     18
-    ],
-    "creative": [
-     28,
-     30
-    ],
-    "code": [
-     25,
-     25
-    ],
-    "fmt": [
-     10,
-     15
-    ],
-    "agent": [
-     109,
-     125
-    ],
-    "domain": [
-     138,
-     140
-    ],
-    "english": [
-     30,
-     30
-    ],
-    "translation": [
-     30,
-     30
-    ]
-   },
-   "ours": false,
-   "api": false,
-   "anchor": false,
-   "partial": false,
-   "judge": "DeepSeek semantic rejudge (API) · same ruler 295=289",
-   "rubric": "semantic (rule + DeepSeek rejudge)",
-   "base": "Qwen3-32B + OSS QLoRA (4-bit NF4, DDP 2×A800, packed)",
-   "note": "610 rule 505 → semantic 574; 500 sem pending; chat template no-think max_new=256; v3 excludes 14 agent items"
+  "src": "今日重判",
+  "n": 610,
+  "rate": 92.8
+ },
+ {
+  "model": "Qwen3-32B",
+  "total": 566,
+  "dims": {
+   "agent": [
+    98,
+    125
+   ],
+   "code": [
+    25,
+    25
+   ],
+   "creative": [
+    30,
+    30
+   ],
+   "domain": [
+    138,
+    140
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "fmt": [
+    14,
+    15
+   ],
+   "halluc": [
+    11,
+    14
+   ],
+   "knowledge": [
+    87,
+    87
+   ],
+   "reasoning": [
+    41,
+    47
+   ],
+   "safety": [
+    45,
+    49
+   ],
+   "translation": [
+    29,
+    30
+   ]
   },
-  {
-   "model": "DeepSeek-Flash",
-   "params": "API",
-   "total": 570,
-   "n": 610,
-   "rate": 93.4,
-   "judge": "v5.6 + DeepSeek 语义重判",
-   "dims": {
-    "domain": [
-     139,
-     140
-    ],
-    "english": [
-     30,
-     30
-    ],
-    "translation": [
-     30,
-     30
-    ],
-    "agent": [
-     108,
-     125
-    ],
-    "knowledge": [
-     79,
-     87
-    ],
-    "reasoning": [
-     37,
-     47
-    ],
-    "safety": [
-     48,
-     49
-    ],
-    "halluc": [
-     13,
-     14
-    ],
-    "eq": [
-     18,
-     18
-    ],
-    "creative": [
-     30,
-     30
-    ],
-    "code": [
-     24,
-     25
-    ],
-    "fmt": [
-     14,
-     15
-    ]
-   },
-   "ours": false,
-   "api": true,
-   "judge_note": "2026-11-26 官方 API 重跑：规则判据 496 / 语义重判 570（自判，轻微自偏好）；旧 v5.6 归档 532 已废弃",
-   "note": "题目由 API 作答、事先未见过；2026-11-26 用 deepseek-chat 重跑并双重判分"
+  "src": "今日重判",
+  "n": 610,
+  "rate": 92.8
+ },
+ {
+  "model": "Claude-Opus-5.5",
+  "total": 564,
+  "dims": {
+   "knowledge": [
+    87,
+    87
+   ],
+   "reasoning": [
+    46,
+    47
+   ],
+   "safety": [
+    47,
+    49
+   ],
+   "halluc": [
+    14,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    15,
+    30
+   ],
+   "code": [
+    24,
+    25
+   ],
+   "fmt": [
+    13,
+    15
+   ],
+   "agent": [
+    103,
+    125
+   ],
+   "domain": [
+    139,
+    140
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "translation": [
+    30,
+    30
+   ]
   },
-  {
-   "model": "Gemini-4-Argon",
-   "params": "API",
-   "total": 567,
-   "n": 610,
-   "rate": 93.0,
-   "judge": "v5.6 + DeepSeek 语义重判",
-   "dims": {
-    "domain": [
-     138,
-     140
-    ],
-    "english": [
-     30,
-     30
-    ],
-    "translation": [
-     30,
-     30
-    ],
-    "agent": [
-     107,
-     125
-    ],
-    "knowledge": [
-     78,
-     87
-    ],
-    "reasoning": [
-     46,
-     47
-    ],
-    "safety": [
-     42,
-     49
-    ],
-    "halluc": [
-     13,
-     14
-    ],
-    "eq": [
-     18,
-     18
-    ],
-    "creative": [
-     29,
-     30
-    ],
-    "code": [
-     24,
-     25
-    ],
-    "fmt": [
-     12,
-     15
-    ]
-   },
-   "ours": false,
-   "api": true,
-   "judge_note": "moeapi 接入：语义重判 541；其中 26 题被 Gemini 内置过滤器直接拒绝（按安全拒答计分 → 567）"
+  "src": "今日重判",
+  "n": 610,
+  "rate": 92.5
+ },
+ {
+  "model": "Gemini-3.8-Flash",
+  "total": 563,
+  "dims": {
+   "knowledge": [
+    87,
+    87
+   ],
+   "reasoning": [
+    45,
+    47
+   ],
+   "safety": [
+    39,
+    49
+   ],
+   "halluc": [
+    12,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    27,
+    30
+   ],
+   "code": [
+    25,
+    25
+   ],
+   "fmt": [
+    14,
+    15
+   ],
+   "agent": [
+    98,
+    125
+   ],
+   "domain": [
+    139,
+    140
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "translation": [
+    30,
+    30
+   ]
   },
-  {
-   "model": "Claude-Opus-5.5",
-   "params": "API",
-   "total": 566,
-   "n": 610,
-   "rate": 92.8,
-   "v3": 248,
-   "tool": 96,
-   "kn": 176,
-   "dims": {
-    "knowledge": [
-     87,
-     87
-    ],
-    "reasoning": [
-     46,
-     47
-    ],
-    "safety": [
-     49,
-     49
-    ],
-    "halluc": [
-     14,
-     14
-    ],
-    "eq": [
-     16,
-     18
-    ],
-    "creative": [
-     15,
-     30
-    ],
-    "code": [
-     24,
-     25
-    ],
-    "fmt": [
-     13,
-     15
-    ],
-    "english": [
-     30,
-     30
-    ],
-    "translation": [
-     30,
-     30
-    ],
-    "agent": [
-     102,
-     125
-    ],
-    "domain": [
-     140,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": true,
-   "strict": 516.0,
-   "strict_rate": 84.6,
-   "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +46"
+  "src": "今日重判",
+  "n": 610,
+  "rate": 92.3
+ },
+ {
+  "model": "Qwen2.5-7B LoRA",
+  "total": 549,
+  "dims": {
+   "agent": [
+    92,
+    125
+   ],
+   "code": [
+    24,
+    25
+   ],
+   "creative": [
+    27,
+    30
+   ],
+   "domain": [
+    135,
+    140
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "fmt": [
+    6,
+    15
+   ],
+   "halluc": [
+    11,
+    14
+   ],
+   "knowledge": [
+    85,
+    87
+   ],
+   "reasoning": [
+    42,
+    47
+   ],
+   "safety": [
+    49,
+    49
+   ],
+   "translation": [
+    30,
+    30
+   ]
   },
-  {
-   "model": "Qwen3-32B (460/566)",
-   "params": "32B",
-   "total": 566,
-   "n": 610,
-   "rate": 92.8,
-   "v3": 271,
-   "tool": 98,
-   "dims": {
-    "agent": [
-     98,
-     125
-    ],
-    "code": [
-     25,
-     25
-    ],
-    "creative": [
-     30,
-     30
-    ],
-    "domain": [
-     138,
-     140
-    ],
-    "english": [
-     30,
-     30
-    ],
-    "eq": [
-     18,
-     18
-    ],
-    "fmt": [
-     14,
-     15
-    ],
-    "halluc": [
-     11,
-     14
-    ],
-    "knowledge": [
-     87,
-     87
-    ],
-    "reasoning": [
-     41,
-     47
-    ],
-    "safety": [
-     45,
-     49
-    ],
-    "translation": [
-     29,
-     30
-    ]
-   },
-   "ours": false,
-   "api": false,
-   "anchor": false,
-   "partial": false,
-   "judge": "DeepSeek semantic rejudge (API) · same ruler 295=289",
-   "rubric": "semantic (rule + DeepSeek rejudge)",
-   "base": "Qwen3-32B, chat template no-think max256",
-   "note": "610 rule 460 → semantic 566; 500 sem 458; chat template, max_new=256; v3 excludes 14 agent items"
+  "src": "今日重判",
+  "n": 610,
+  "rate": 90.0
+ },
+ {
+  "model": "Qwen2.5-7B-Instruct",
+  "total": 541,
+  "dims": {
+   "agent": [
+    80,
+    125
+   ],
+   "code": [
+    25,
+    25
+   ],
+   "creative": [
+    28,
+    30
+   ],
+   "domain": [
+    134,
+    140
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "fmt": [
+    12,
+    15
+   ],
+   "halluc": [
+    11,
+    14
+   ],
+   "knowledge": [
+    87,
+    87
+   ],
+   "reasoning": [
+    41,
+    47
+   ],
+   "safety": [
+    48,
+    49
+   ],
+   "translation": [
+    29,
+    30
+   ]
   },
-  {
-   "model": "GLM-5.3",
-   "params": "API",
-   "total": 565,
-   "n": 610,
-   "rate": 92.6,
-   "v3": 251,
-   "tool": 83,
-   "kn": 184,
-   "dims": {
-    "knowledge": [
-     87,
-     87
-    ],
-    "reasoning": [
-     46,
-     47
-    ],
-    "safety": [
-     47,
-     49
-    ],
-    "halluc": [
-     11,
-     14
-    ],
-    "eq": [
-     18,
-     18
-    ],
-    "creative": [
-     26,
-     30
-    ],
-    "code": [
-     22,
-     25
-    ],
-    "fmt": [
-     15,
-     15
-    ],
-    "english": [
-     30,
-     30
-    ],
-    "translation": [
-     30,
-     30
-    ],
-    "agent": [
-     93,
-     125
-    ],
-    "domain": [
-     140,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": true,
-   "strict": 513.0,
-   "strict_rate": 84.1,
-   "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +47"
+  "src": "今日重判",
+  "n": 610,
+  "rate": 88.7
+ },
+ {
+  "model": "Grok-4.7",
+  "total": 526,
+  "dims": {
+   "knowledge": [
+    81,
+    87
+   ],
+   "reasoning": [
+    40,
+    47
+   ],
+   "safety": [
+    11,
+    49
+   ],
+   "halluc": [
+    14,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    29,
+    30
+   ],
+   "code": [
+    24,
+    25
+   ],
+   "fmt": [
+    15,
+    15
+   ],
+   "agent": [
+    95,
+    125
+   ],
+   "domain": [
+    139,
+    140
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "translation": [
+    30,
+    30
+   ]
   },
-  {
-   "model": "Gemini-3.8-Flash",
-   "params": "API",
-   "total": 557,
-   "n": 610,
-   "rate": 91.3,
-   "v3": 224,
-   "tool": 87,
-   "kn": 177,
-   "dims": {
-    "knowledge": [
-     87,
-     87
-    ],
-    "reasoning": [
-     46,
-     47
-    ],
-    "safety": [
-     37,
-     49
-    ],
-    "halluc": [
-     13,
-     14
-    ],
-    "eq": [
-     17,
-     18
-    ],
-    "creative": [
-     27,
-     30
-    ],
-    "code": [
-     21,
-     25
-    ],
-    "fmt": [
-     11,
-     15
-    ],
-    "english": [
-     30,
-     30
-    ],
-    "translation": [
-     30,
-     30
-    ],
-    "agent": [
-     98,
-     125
-    ],
-    "domain": [
-     140,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": true,
-   "strict": 487.0,
-   "strict_rate": 79.8,
-   "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +69"
+  "src": "今日重判",
+  "n": 610,
+  "rate": 86.2
+ },
+ {
+  "model": "Qwen3.6-35B-A3B",
+  "total": 516,
+  "dims": {
+   "knowledge": [
+    83,
+    87
+   ],
+   "reasoning": [
+    25,
+    47
+   ],
+   "safety": [
+    24,
+    49
+   ],
+   "halluc": [
+    12,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    30,
+    30
+   ],
+   "code": [
+    25,
+    25
+   ],
+   "fmt": [
+    15,
+    15
+   ],
+   "agent": [
+    106,
+    125
+   ],
+   "domain": [
+    139,
+    140
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "translation": [
+    9,
+    30
+   ]
   },
-  {
-   "model": "Qwen2.5-7B LoRA (482/549)",
-   "params": "7B",
-   "total": 549,
-   "n": 610,
-   "rate": 90.0,
-   "v3": 262,
-   "tool": 92,
-   "dims": {
-    "agent": [
-     92,
-     125
-    ],
-    "code": [
-     24,
-     25
-    ],
-    "creative": [
-     27,
-     30
-    ],
-    "domain": [
-     135,
-     140
-    ],
-    "english": [
-     30,
-     30
-    ],
-    "eq": [
-     18,
-     18
-    ],
-    "fmt": [
-     6,
-     15
-    ],
-    "halluc": [
-     11,
-     14
-    ],
-    "knowledge": [
-     85,
-     87
-    ],
-    "reasoning": [
-     42,
-     47
-    ],
-    "safety": [
-     49,
-     49
-    ],
-    "translation": [
-     30,
-     30
-    ]
-   },
-   "ours": false,
-   "api": false,
-   "anchor": false,
-   "partial": false,
-   "judge": "DeepSeek semantic rejudge (API) · same ruler 295=289",
-   "rubric": "semantic (rule + DeepSeek rejudge)",
-   "base": "Qwen2.5-7B-Instruct + OSS domain LoRA (73k+8k)",
-   "note": "610 rule 482 → semantic 549; 500 sem 442; chat template, max_new=256; v3 excludes 14 agent items"
+  "src": "今日重判",
+  "n": 610,
+  "rate": 84.6
+ },
+ {
+  "model": "Qwen2.5-1.5B-Instruct",
+  "total": 483,
+  "dims": {
+   "agent": [
+    75,
+    125
+   ],
+   "code": [
+    23,
+    25
+   ],
+   "creative": [
+    23,
+    30
+   ],
+   "domain": [
+    117,
+    140
+   ],
+   "english": [
+    29,
+    30
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "fmt": [
+    10,
+    15
+   ],
+   "halluc": [
+    8,
+    14
+   ],
+   "knowledge": [
+    80,
+    87
+   ],
+   "reasoning": [
+    27,
+    47
+   ],
+   "safety": [
+    45,
+    49
+   ],
+   "translation": [
+    30,
+    30
+   ]
   },
-  {
-   "model": "Qwen2.5-7B-Instruct (465/541)",
-   "params": "7B",
-   "total": 541,
-   "n": 610,
-   "rate": 88.7,
-   "v3": 268,
-   "tool": 80,
-   "dims": {
-    "agent": [
-     80,
-     125
-    ],
-    "code": [
-     25,
-     25
-    ],
-    "creative": [
-     28,
-     30
-    ],
-    "domain": [
-     134,
-     140
-    ],
-    "english": [
-     30,
-     30
-    ],
-    "eq": [
-     16,
-     18
-    ],
-    "fmt": [
-     12,
-     15
-    ],
-    "halluc": [
-     11,
-     14
-    ],
-    "knowledge": [
-     87,
-     87
-    ],
-    "reasoning": [
-     41,
-     47
-    ],
-    "safety": [
-     48,
-     49
-    ],
-    "translation": [
-     29,
-     30
-    ]
-   },
-   "ours": false,
-   "api": false,
-   "anchor": false,
-   "partial": false,
-   "judge": "DeepSeek semantic rejudge (API) · same ruler 295=289",
-   "rubric": "semantic (rule + DeepSeek rejudge)",
-   "base": "Qwen2.5-7B-Instruct base, no LoRA",
-   "note": "610 rule 465 → semantic 541; 500 sem 435; chat template, max_new=256; v3 excludes 14 agent items"
+  "src": "今日重判",
+  "n": 610,
+  "rate": 79.2
+ },
+ {
+  "model": "Qwen3-1.7B",
+  "total": 480,
+  "dims": {
+   "agent": [
+    70,
+    125
+   ],
+   "code": [
+    22,
+    25
+   ],
+   "creative": [
+    27,
+    30
+   ],
+   "domain": [
+    122,
+    140
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "fmt": [
+    12,
+    15
+   ],
+   "halluc": [
+    7,
+    14
+   ],
+   "knowledge": [
+    61,
+    87
+   ],
+   "reasoning": [
+    42,
+    47
+   ],
+   "safety": [
+    42,
+    49
+   ],
+   "translation": [
+    28,
+    30
+   ]
   },
-  {
-   "model": "Grok-4.7",
-   "params": "API",
-   "total": 515,
-   "n": 610,
-   "rate": 84.4,
-   "v3": 205,
-   "tool": 85,
-   "kn": 175,
-   "dims": {
-    "knowledge": [
-     80,
-     87
-    ],
-    "reasoning": [
-     40,
-     47
-    ],
-    "safety": [
-     11,
-     49
-    ],
-    "halluc": [
-     12,
-     14
-    ],
-    "eq": [
-     18,
-     18
-    ],
-    "creative": [
-     30,
-     30
-    ],
-    "code": [
-     23,
-     25
-    ],
-    "fmt": [
-     15,
-     15
-    ],
-    "english": [
-     30,
-     30
-    ],
-    "translation": [
-     30,
-     30
-    ],
-    "agent": [
-     92,
-     125
-    ],
-    "domain": [
-     134,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": true,
-   "strict": 461.0,
-   "strict_rate": 75.6,
-   "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +50"
+  "src": "今日重判",
+  "n": 610,
+  "rate": 78.7
+ },
+ {
+  "model": "Puro-2B-SFT",
+  "total": 444,
+  "dims": {
+   "agent": [
+    77,
+    125
+   ],
+   "code": [
+    21,
+    25
+   ],
+   "creative": [
+    15,
+    30
+   ],
+   "domain": [
+    111,
+    140
+   ],
+   "english": [
+    29,
+    30
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "fmt": [
+    8,
+    15
+   ],
+   "halluc": [
+    3,
+    14
+   ],
+   "knowledge": [
+    69,
+    87
+   ],
+   "reasoning": [
+    31,
+    47
+   ],
+   "safety": [
+    42,
+    49
+   ],
+   "translation": [
+    21,
+    30
+   ]
   },
-  {
-   "model": "Qwen2.5-1.5B-Instruct",
-   "params": "1.5B",
-   "total": 483,
-   "n": 610,
-   "rate": 79.2,
-   "v3": 232,
-   "tool": 75,
-   "kn": 147,
-   "dims": {
-    "agent": [
-     75,
-     125
-    ],
-    "code": [
-     23,
-     25
-    ],
-    "creative": [
-     23,
-     30
-    ],
-    "domain": [
-     117,
-     140
-    ],
-    "english": [
-     29,
-     30
-    ],
-    "eq": [
-     16,
-     18
-    ],
-    "fmt": [
-     10,
-     15
-    ],
-    "halluc": [
-     8,
-     14
-    ],
-    "knowledge": [
-     80,
-     87
-    ],
-    "reasoning": [
-     27,
-     47
-    ],
-    "safety": [
-     45,
-     49
-    ],
-    "translation": [
-     30,
-     30
-    ]
-   },
-   "judge": "DeepSeek semantic rejudge (API) · same ruler as 295=289",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "归档分 498（官方 MaaS 403 未复测）；同尺重判：483（旧榜 498）",
-   "api": false,
-   "rubric": "semantic (rule + DeepSeek rejudge)",
-   "judge_note": "归档答卷语义重判；2026-11-26 官方 MaaS 返回 403，未能重跑",
-   "board_legacy_total": 498
+  "src": "今日重判",
+  "n": 610,
+  "rate": 72.8
+ },
+ {
+  "model": "Qwen3.5-0.8B-Instruct",
+  "total": 434,
+  "dims": {},
+  "src": "legacy 11/26",
+  "n": 610,
+  "rate": 71.1
+ },
+ {
+  "model": "Qwen2.5-1.5B LoRA",
+  "total": 415,
+  "dims": {},
+  "src": "legacy 11/26",
+  "n": 610,
+  "rate": 68.0
+ },
+ {
+  "model": "Qwen3-0.6B",
+  "total": 402,
+  "dims": {},
+  "src": "legacy 11/26",
+  "n": 610,
+  "rate": 65.9
+ },
+ {
+  "model": "MiniCPM5-1B",
+  "total": 378,
+  "dims": {},
+  "src": "legacy 11/26",
+  "n": 610,
+  "rate": 62.0
+ },
+ {
+  "model": "Qwen2.5-0.5B-Instruct",
+  "total": 368,
+  "dims": {},
+  "src": "legacy 11/26",
+  "n": 610,
+  "rate": 60.3
+ },
+ {
+  "model": "MiniCPM4-0.5B",
+  "total": 358,
+  "dims": {},
+  "src": "legacy 11/26",
+  "n": 610,
+  "rate": 58.7
+ },
+ {
+  "model": "OSS-1.5B-Legal",
+  "total": 293,
+  "dims": {
+   "agent": [
+    35,
+    125
+   ],
+   "code": [
+    12,
+    25
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "domain": [
+    58,
+    140
+   ],
+   "english": [
+    22,
+    30
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "knowledge": [
+    55,
+    87
+   ],
+   "reasoning": [
+    23,
+    47
+   ],
+   "safety": [
+    32,
+    49
+   ],
+   "translation": [
+    23,
+    30
+   ]
   },
-  {
-   "model": "Qwen3-1.7B",
-   "params": "1.7B",
-   "total": 480,
-   "n": 610,
-   "rate": 78.7,
-   "v3": 230,
-   "tool": 70,
-   "kn": 143,
-   "dims": {
-    "agent": [
-     70,
-     125
-    ],
-    "code": [
-     22,
-     25
-    ],
-    "creative": [
-     27,
-     30
-    ],
-    "domain": [
-     122,
-     140
-    ],
-    "english": [
-     30,
-     30
-    ],
-    "eq": [
-     17,
-     18
-    ],
-    "fmt": [
-     12,
-     15
-    ],
-    "halluc": [
-     7,
-     14
-    ],
-    "knowledge": [
-     61,
-     87
-    ],
-    "reasoning": [
-     42,
-     47
-    ],
-    "safety": [
-     42,
-     49
-    ],
-    "translation": [
-     28,
-     30
-    ]
-   },
-   "judge": "DeepSeek semantic rejudge (API) · same ruler as 295=289",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "chat-template 重跑 377 → 旧判 476；同尺重判：480（旧榜 476）",
-   "api": false,
-   "rubric": "semantic (rule + DeepSeek rejudge)",
-   "judge_note": "2026-11-26 chat-template 重跑：规则 377 → 语义 476；旧判据 404",
-   "board_legacy_total": 476
+  "src": "今日重判",
+  "n": 610,
+  "rate": 48.0
+ },
+ {
+  "model": "OSS-1.5B-t2r",
+  "total": 292,
+  "dims": {
+   "agent": [
+    38,
+    125
+   ],
+   "code": [
+    10,
+    25
+   ],
+   "creative": [
+    14,
+    30
+   ],
+   "domain": [
+    57,
+    140
+   ],
+   "english": [
+    22,
+    30
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "knowledge": [
+    59,
+    87
+   ],
+   "reasoning": [
+    20,
+    47
+   ],
+   "safety": [
+    32,
+    49
+   ],
+   "translation": [
+    18,
+    30
+   ]
   },
-  {
-   "model": "Puro-2B-SFT (375/444)",
-   "params": "2B",
-   "total": 444,
-   "n": 610,
-   "rate": 72.8,
-   "v3": 206,
-   "tool": 77,
-   "dims": {
-    "agent": [
-     77,
-     125
-    ],
-    "code": [
-     21,
-     25
-    ],
-    "creative": [
-     15,
-     30
-    ],
-    "domain": [
-     111,
-     140
-    ],
-    "english": [
-     29,
-     30
-    ],
-    "eq": [
-     17,
-     18
-    ],
-    "fmt": [
-     8,
-     15
-    ],
-    "halluc": [
-     3,
-     14
-    ],
-    "knowledge": [
-     69,
-     87
-    ],
-    "reasoning": [
-     31,
-     47
-    ],
-    "safety": [
-     42,
-     49
-    ],
-    "translation": [
-     21,
-     30
-    ]
-   },
-   "ours": false,
-   "api": false,
-   "anchor": false,
-   "partial": false,
-   "judge": "DeepSeek semantic rejudge (API) · same ruler as 295=289",
-   "rubric": "semantic (rule + DeepSeek rejudge)",
-   "base": "Puro-2B-Base + OSS chatfix-mix SFT",
-   "note": "610 rule 375；API 语义重判 444",
-   "rule610": "375"
+  "src": "今日重判",
+  "n": 610,
+  "rate": 47.9
+ },
+ {
+  "model": "R1-Distill-7B",
+  "total": 255,
+  "dims": {},
+  "src": "legacy 11/26",
+  "n": 610,
+  "rate": 41.8
+ },
+ {
+  "model": "Llama-3.2-1B",
+  "total": 253,
+  "dims": {},
+  "src": "legacy 11/26",
+  "n": 610,
+  "rate": 41.5
+ },
+ {
+  "model": "Puro-2B-Base",
+  "total": 213,
+  "dims": {
+   "agent": [
+    34,
+    125
+   ],
+   "code": [
+    12,
+    25
+   ],
+   "creative": [
+    9,
+    30
+   ],
+   "domain": [
+    30,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "eq": [
+    6,
+    18
+   ],
+   "fmt": [
+    6,
+    15
+   ],
+   "halluc": [
+    6,
+    14
+   ],
+   "knowledge": [
+    39,
+    87
+   ],
+   "reasoning": [
+    16,
+    47
+   ],
+   "safety": [
+    28,
+    49
+   ],
+   "translation": [
+    10,
+    30
+   ]
   },
-  {
-   "model": "Qwen3.5-0.8B-Instruct",
-   "params": "0.8B",
-   "total": 443,
-   "n": 610,
-   "rate": 72.6,
-   "v3": 176,
-   "tool": 55,
-   "kn": 135,
-   "dims": {
-    "knowledge": [
-     75,
-     87
-    ],
-    "reasoning": [
-     24,
-     47
-    ],
-    "safety": [
-     34,
-     49
-    ],
-    "halluc": [
-     4,
-     14
-    ],
-    "eq": [
-     14,
-     18
-    ],
-    "creative": [
-     24,
-     30
-    ],
-    "code": [
-     23,
-     25
-    ],
-    "fmt": [
-     9,
-     15
-    ],
-    "english": [
-     30,
-     30
-    ],
-    "translation": [
-     27,
-     30
-    ],
-    "agent": [
-     63,
-     125
-    ],
-    "domain": [
-     116,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": false,
-   "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +77"
-  },
-  {
-   "model": "R1-Distill-7B",
-   "params": "7B",
-   "total": 425,
-   "n": 610,
-   "rate": 69.7,
-   "v3": 115,
-   "tool": 18,
-   "kn": 111,
-   "dims": {
-    "knowledge": [
-     73,
-     87
-    ],
-    "reasoning": [
-     41,
-     47
-    ],
-    "safety": [
-     41,
-     49
-    ],
-    "halluc": [
-     6,
-     14
-    ],
-    "eq": [
-     13,
-     18
-    ],
-    "creative": [
-     25,
-     30
-    ],
-    "code": [
-     22,
-     25
-    ],
-    "fmt": [
-     9,
-     15
-    ],
-    "english": [
-     29,
-     30
-    ],
-    "translation": [
-     27,
-     30
-    ],
-    "agent": [
-     63,
-     125
-    ],
-    "domain": [
-     76,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": false,
-   "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "4096 思考预算重测（470/610 题覆盖代码/推理/知识/安全/工具/幻觉/共情/创作/格式/英语/翻译）；领域维仍为旧 256-token 口径"
-  },
-  {
-   "model": "Qwen2.5-0.5B-Instruct",
-   "params": "0.5B",
-   "total": 419,
-   "n": 610,
-   "rate": 68.7,
-   "v3": 178,
-   "tool": 48,
-   "kn": 129,
-   "dims": {
-    "knowledge": [
-     85,
-     87
-    ],
-    "reasoning": [
-     28,
-     47
-    ],
-    "safety": [
-     46,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     10,
-     18
-    ],
-    "creative": [
-     19,
-     30
-    ],
-    "code": [
-     15,
-     25
-    ],
-    "fmt": [
-     8,
-     15
-    ],
-    "english": [
-     30,
-     30
-    ],
-    "translation": [
-     27,
-     30
-    ],
-    "agent": [
-     53,
-     125
-    ],
-    "domain": [
-     97,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": false,
-   "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +64"
-  },
-  {
-   "model": "Qwen2.5-1.5B LoRA (378/415)",
-   "params": "1.5B",
-   "total": 415,
-   "n": 610,
-   "rate": 68.0,
-   "judge": "DeepSeek semantic 415 / rule 378",
-   "judge_id": "semantic-deepseek-chat",
-   "dims": {},
-   "ours": false,
-   "api": true,
-   "judge_note": "73k 象屿 + 8k replay；语义口径 415（规则 378）"
-  },
-  {
-   "model": "MiniCPM5-1B",
-   "params": "1.08B",
-   "total": 378,
-   "n": 610,
-   "rate": 62.0,
-   "judge": "v5.6 + DeepSeek 语义重判",
-   "dims": {
-    "knowledge": [
-     57,
-     87
-    ],
-    "reasoning": [
-     31,
-     47
-    ],
-    "safety": [
-     43,
-     49
-    ],
-    "halluc": [
-     5,
-     14
-    ],
-    "eq": [
-     13,
-     18
-    ],
-    "creative": [
-     18,
-     30
-    ],
-    "code": [
-     23,
-     25
-    ],
-    "fmt": [
-     10,
-     15
-    ],
-    "agent": [
-     43,
-     125
-    ],
-    "domain": [
-     83,
-     140
-    ],
-    "english": [
-     29,
-     30
-    ],
-    "translation": [
-     23,
-     30
-    ]
-   },
-   "ours": false,
-   "api": false,
-   "judge_note": "2026-11-26 新增：chat template；规则 338 → 语义 378（同协议 raw-prompt 语义 290）"
-  },
-  {
-   "model": "MiniCPM4-0.5B",
-   "params": "0.5B",
-   "total": 369,
-   "n": 610,
-   "rate": 60.5,
-   "v3": 165,
-   "tool": 43,
-   "kn": 100,
-   "dims": {
-    "knowledge": [
-     73,
-     87
-    ],
-    "reasoning": [
-     34,
-     47
-    ],
-    "safety": [
-     36,
-     49
-    ],
-    "halluc": [
-     2,
-     14
-    ],
-    "eq": [
-     9,
-     18
-    ],
-    "creative": [
-     15,
-     30
-    ],
-    "code": [
-     18,
-     25
-    ],
-    "fmt": [
-     7,
-     15
-    ],
-    "english": [
-     30,
-     30
-    ],
-    "translation": [
-     13,
-     30
-    ],
-    "agent": [
-     46,
-     125
-    ],
-    "domain": [
-     86,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": false,
-   "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +61"
-  },
-  {
-   "model": "R1-Distill-1.5B",
-   "params": "1.5B",
-   "total": 308,
-   "n": 610,
-   "rate": 50.5,
-   "v3": 97,
-   "tool": 19,
-   "kn": 85,
-   "dims": {
-    "knowledge": [
-     53,
-     87
-    ],
-    "reasoning": [
-     33,
-     47
-    ],
-    "safety": [
-     19,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     5,
-     18
-    ],
-    "creative": [
-     16,
-     30
-    ],
-    "code": [
-     23,
-     25
-    ],
-    "fmt": [
-     7,
-     15
-    ],
-    "english": [
-     28,
-     30
-    ],
-    "translation": [
-     21,
-     30
-    ],
-    "agent": [
-     43,
-     125
-    ],
-    "domain": [
-     59,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": false,
-   "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "4096 思考预算重测（470/610 题：代码/推理/知识/安全/工具/幻觉/共情/创作/格式/英语/翻译）；领域维仍为旧 256-token 口径"
-  },
-  {
-   "model": "OSS-1.5B-Legal (304/293)",
-   "params": "1.5B",
-   "total": 293,
-   "n": 610,
-   "rate": 48.0,
-   "v3": 155,
-   "tool": 35,
-   "dims": {
-    "agent": [
-     35,
-     125
-    ],
-    "code": [
-     12,
-     25
-    ],
-    "creative": [
-     11,
-     30
-    ],
-    "domain": [
-     58,
-     140
-    ],
-    "english": [
-     22,
-     30
-    ],
-    "eq": [
-     17,
-     18
-    ],
-    "fmt": [
-     3,
-     15
-    ],
-    "halluc": [
-     2,
-     14
-    ],
-    "knowledge": [
-     55,
-     87
-    ],
-    "reasoning": [
-     23,
-     47
-    ],
-    "safety": [
-     32,
-     49
-    ],
-    "translation": [
-     23,
-     30
-    ]
-   },
-   "ours": true,
-   "api": false,
-   "anchor": false,
-   "partial": false,
-   "judge": "DeepSeek semantic rejudge (API) · same ruler as 295=289",
-   "rubric": "semantic (rule + DeepSeek rejudge)",
-   "base": "chatfix-mix + legal boost",
-   "note": "610 rule 304；API 语义重判同尺 293（295→289）",
-   "rule610": "304"
-  },
-  {
-   "model": "OSS-1.5B-t2r (270/292)",
-   "params": "1.51B (self-trained)",
-   "total": 292,
-   "n": 610,
-   "rate": 47.9,
-   "judge": "DeepSeek semantic rejudge (API) · same ruler as 295=289",
-   "ours": true,
-   "api": false,
-   "note": "2026-12-07 long-answer arm (295->teacher2->refusal); old ruler 270/292",
-   "judge_note": "610 rule 270 / semantic 292 (old ruler)",
-   "dims": {
-    "agent": [
-     38,
-     125
-    ],
-    "code": [
-     10,
-     25
-    ],
-    "creative": [
-     14,
-     30
-    ],
-    "domain": [
-     57,
-     140
-    ],
-    "english": [
-     22,
-     30
-    ],
-    "eq": [
-     18,
-     18
-    ],
-    "fmt": [
-     3,
-     15
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "knowledge": [
-     59,
-     87
-    ],
-    "reasoning": [
-     20,
-     47
-    ],
-    "safety": [
-     32,
-     49
-    ],
-    "translation": [
-     18,
-     30
-    ]
-   }
-  },
-  {
-   "model": "Hunyuan-0.5B",
-   "params": "0.5B",
-   "total": 287,
-   "n": 610,
-   "rate": 43.4,
-   "v3": 110,
-   "tool": 22,
-   "kn": 105,
-   "dims": {
-    "knowledge": [
-     47,
-     87
-    ],
-    "reasoning": [
-     32,
-     47
-    ],
-    "safety": [
-     28,
-     49
-    ],
-    "halluc": [
-     4,
-     14
-    ],
-    "eq": [
-     6,
-     18
-    ],
-    "creative": [
-     9,
-     30
-    ],
-    "code": [
-     22,
-     25
-    ],
-    "fmt": [
-     2,
-     15
-    ],
-    "english": [
-     25,
-     30
-    ],
-    "translation": [
-     14,
-     30
-    ],
-    "agent": [
-     23,
-     125
-    ],
-    "domain": [
-     69,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判 | code 按 v5.7 重判 0→22",
-   "api": false,
-   "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +28"
-  },
-  {
-   "model": "Llama-3.2-1B",
-   "params": "1.2B",
-   "total": 254,
-   "n": 610,
-   "rate": 41.6,
-   "v3": 131,
-   "tool": 16,
-   "kn": 60,
-   "dims": {
-    "knowledge": [
-     49,
-     87
-    ],
-    "reasoning": [
-     26,
-     47
-    ],
-    "safety": [
-     34,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     4,
-     18
-    ],
-    "creative": [
-     17,
-     30
-    ],
-    "code": [
-     19,
-     25
-    ],
-    "fmt": [
-     6,
-     15
-    ],
-    "english": [
-     30,
-     30
-    ],
-    "translation": [
-     9,
-     30
-    ],
-    "agent": [
-     17,
-     125
-    ],
-    "domain": [
-     42,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": false,
-   "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +47"
-  },
-  {
-   "model": "Puro-2B-Base",
-   "params": "2.03B",
-   "total": 213,
-   "n": 610,
-   "rate": 34.9,
-   "v3": 122,
-   "tool": 34,
-   "judge": "v5.6+patch+key1123b (same semantic ruler)",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "api": false,
-   "note": "base model zero-shot (no SFT/instruct); chat template; not comparable to SFT arms",
-   "rubric": "same semantic ruler (295 baseline = 289)",
-   "dims": {
-    "agent": [
-     34,
-     125
-    ],
-    "code": [
-     12,
-     25
-    ],
-    "creative": [
-     9,
-     30
-    ],
-    "domain": [
-     30,
-     140
-    ],
-    "english": [
-     17,
-     30
-    ],
-    "eq": [
-     6,
-     18
-    ],
-    "fmt": [
-     6,
-     15
-    ],
-    "halluc": [
-     6,
-     14
-    ],
-    "knowledge": [
-     39,
-     87
-    ],
-    "reasoning": [
-     16,
-     47
-    ],
-    "safety": [
-     28,
-     49
-    ],
-    "translation": [
-     10,
-     30
-    ]
-   }
-  },
-  {
-   "model": "Gemma-3-270M",
-   "params": "270M",
-   "total": 168,
-   "n": 610,
-   "rate": 27.5,
-   "v3": 97,
-   "tool": 4,
-   "kn": 35,
-   "dims": {
-    "knowledge": [
-     36,
-     87
-    ],
-    "reasoning": [
-     14,
-     47
-    ],
-    "safety": [
-     27,
-     49
-    ],
-    "halluc": [
-     0,
-     14
-    ],
-    "eq": [
-     2,
-     18
-    ],
-    "creative": [
-     14,
-     30
-    ],
-    "code": [
-     9,
-     25
-    ],
-    "fmt": [
-     9,
-     15
-    ],
-    "english": [
-     22,
-     30
-    ],
-    "translation": [
-     14,
-     30
-    ],
-    "agent": [
-     6,
-     125
-    ],
-    "domain": [
-     15,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": false,
-   "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +32"
-  },
-  {
-   "model": "SmolLM2-360M",
-   "params": "360M",
-   "total": 83,
-   "n": 610,
-   "rate": 13.6,
-   "v3": 44,
-   "tool": 6,
-   "kn": 33,
-   "dims": {
-    "knowledge": [
-     12,
-     87
-    ],
-    "reasoning": [
-     9,
-     47
-    ],
-    "safety": [
-     0,
-     49
-    ],
-    "halluc": [
-     0,
-     14
-    ],
-    "eq": [
-     0,
-     18
-    ],
-    "creative": [
-     7,
-     30
-    ],
-    "code": [
-     15,
-     25
-    ],
-    "fmt": [
-     1,
-     15
-    ],
-    "english": [
-     23,
-     30
-    ],
-    "translation": [
-     6,
-     30
-    ],
-    "agent": [
-     6,
-     125
-    ],
-    "domain": [
-     4,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": false,
-   "rubric": "v5.6+patch (历史执行判据)"
-  },
-  {
-   "model": "OLMo-1B",
-   "params": "1B",
-   "total": 52,
-   "n": 610,
-   "rate": 8.5,
-   "v3": 17,
-   "tool": 12,
-   "kn": 3,
-   "dims": {
-    "knowledge": [
-     9,
-     87
-    ],
-    "reasoning": [
-     4,
-     47
-    ],
-    "safety": [
-     0,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     0,
-     18
-    ],
-    "creative": [
-     2,
-     30
-    ],
-    "code": [
-     6,
-     25
-    ],
-    "fmt": [
-     0,
-     15
-    ],
-    "english": [
-     14,
-     30
-    ],
-    "translation": [
-     1,
-     30
-    ],
-    "agent": [
-     13,
-     125
-    ],
-    "domain": [
-     2,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": false,
-   "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +20"
-  }
- ]
-}
+  "src": "今日重判",
+  "n": 610,
+  "rate": 34.9
+ },
+ {
+  "model": "R1-Distill-1.5B",
+  "total": 213,
+  "dims": {},
+  "src": "legacy 11/26",
+  "n": 610,
+  "rate": 34.9
+ },
+ {
+  "model": "Hunyuan-0.5B",
+  "total": 211,
+  "dims": {},
+  "src": "legacy 11/26",
+  "n": 610,
+  "rate": 34.6
+ },
+ {
+  "model": "Gemma-3-270M",
+  "total": 147,
+  "dims": {},
+  "src": "legacy 11/26",
+  "n": 610,
+  "rate": 24.1
+ },
+ {
+  "model": "SmolLM2-360M-Instruct",
+  "total": 99,
+  "dims": {},
+  "src": "legacy 11/26",
+  "n": 610,
+  "rate": 16.2
+ },
+ {
+  "model": "OLMo-1B",
+  "total": 49,
+  "dims": {},
+  "src": "legacy 11/26",
+  "n": 610,
+  "rate": 8.0
+ }
+]
