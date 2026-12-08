@@ -46,7 +46,7 @@ def main() -> int:
         c610 = d.get("610") or {}
         if not c610.get("semantic"): continue
         name = re.sub(r"^sem_", "", pathlib.Path(p).stem)
-        if name.startswith("anchor_"):
+        if name.startswith("anchor_") or name in ("qwen7b_lora",):
             continue
         name = ALIAS.get(name, name)
         add(name, c610["semantic"], c610.get("by_dim_semantic"), src="ours")
