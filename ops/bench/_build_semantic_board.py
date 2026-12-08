@@ -46,22 +46,22 @@ def main() -> int:
         c610 = d.get("610") or {}
         if not c610.get("semantic"): continue
         name = re.sub(r"^sem_", "", pathlib.Path(p).stem)
+        if name.startswith("anchor_"):
+            continue
         name = ALIAS.get(name, name)
         add(name, c610["semantic"], c610.get("by_dim_semantic"), src="ours")
 
-    # 2) API 锚点
-    api = json.loads((BENCH / "_rejudge_api.json").read_text(encoding="utf-8"))
-    for name, v in api.items():
-        if isinstance(v, dict) and v.get("total"):
-            dims = {k: (v.get("dims") or {}).get(k, [0, 0])[0] for k in DIM_KEYS}
-            add(name, v["total"], dims, src="api")
-
-    # 3) merged 里的语义行（历史记录）
-    merged = json.loads((BENCH / "board_merged.json").read_text(encoding="utf-8"))
-    for r in merged["rows"]:
-        if r.get("judge_id") == "semantic-deepseek-chat" and r.get("total"):
-            dims = {k: (r.get("dims") or {}).get(k, [0,0])[0] for k in DIM_KEYS}
-            add(str(r["model"]), r["total"], dims, src="api")
+    # 2) API 锚点：用同一流程重判的结果（sem_anchor_*.json）优先
+    ANCHOR_NAME = {"claude-opus-5-5": "Claude-Opus-5.5", "kimi-k3": "Kimi-K3", "gpt-6-astra": "GPT-6-Astra",
+                   "deepseek-v4-pro": "DeepSeek-v4-pro", "glm-5.3": "GLM-5.3", "gemini-3.8-flash": "Gemini-3.8-Flash",
+                   "grok-4.7": "Grok-4.7", "qwen3.6-35b-a3b": "Qwen3.6-35B-A3B"}
+    for p2 in sorted(glob.glob(str(ROOT / ".cache/sem_anchor_*.json"))):
+        try: d = json.loads(pathlib.Path(p2).read_text(encoding="utf-8"))
+        except Exception: continue
+        c610 = d.get("610") or {}
+        if not c610.get("semantic"): continue
+        raw = d["name"]
+        add(ANCHOR_NAME.get(raw, raw), c610["semantic"], None, src="api")
 
     out = sorted(rows.values(), key=lambda r: -r["total"])
     (BENCH / "board610_semantic.json").write_text(json.dumps({"title": "610 语义榜（DeepSeek semantic）", "rows": out},
