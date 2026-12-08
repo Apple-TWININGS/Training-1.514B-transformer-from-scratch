@@ -1,0 +1,1 @@
+legacy（仅有总分、无分维数据）：Qwen4-MAX 588 · DeepSeek-Flash 570 · Gemini-4-Argon 567 · Qwen3.5-0.8B-Instruct 434 · Qwen3-0.6B 402 · MiniCPM5-1B 378 · Qwen2.5-0.5B-Instruct 368 · MiniCPM4-0.5B 358
