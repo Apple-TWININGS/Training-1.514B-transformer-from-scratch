@@ -1239,9 +1239,9 @@
   {
    "model": "R1-Distill-7B",
    "params": "7B",
-   "total": 425,
+   "total": 244,
    "n": 610,
-   "rate": 69.7,
+   "rate": 40.0,
    "v3": 115,
    "tool": 18,
    "kn": 111,
@@ -1295,11 +1295,11 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123b",
+   "judge": "v5.6+patch+key1123b（规则）",
    "ours": false,
    "anchor": false,
    "partial": false,
-   "note": "答案键修订版重判",
+   "note": "原记 425 为误值，2026-12-09 按 board610 规则分修正（R1-7B 实测 231–244）",
    "api": false,
    "rubric": "v5.6+patch (历史执行判据)",
    "judge_note": "4096 思考预算重测（470/610 题覆盖代码/推理/知识/安全/工具/幻觉/共情/创作/格式/英语/翻译）；领域维仍为旧 256-token 口径",
@@ -1508,9 +1508,9 @@
   {
    "model": "R1-Distill-1.5B",
    "params": "1.5B",
-   "total": 308,
+   "total": 201,
    "n": 610,
-   "rate": 50.5,
+   "rate": 33.0,
    "v3": 97,
    "tool": 19,
    "kn": 85,
@@ -1564,11 +1564,11 @@
      140
     ]
    },
-   "judge": "v5.6+patch+key1123b",
+   "judge": "v5.6+patch+key1123b（规则）",
    "ours": false,
    "anchor": false,
    "partial": false,
-   "note": "答案键修订版重判",
+   "note": "原记 308 为误值，2026-12-09 按 board610 规则分修正（R1-7B 实测 231–244）",
    "api": false,
    "rubric": "v5.6+patch (历史执行判据)",
    "judge_note": "4096 思考预算重测（470/610 题：代码/推理/知识/安全/工具/幻觉/共情/创作/格式/英语/翻译）；领域维仍为旧 256-token 口径",
