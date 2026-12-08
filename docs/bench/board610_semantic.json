@@ -450,66 +450,6 @@
    "api": false
   },
   {
-   "model": "qwen7b_lora",
-   "total": 408,
-   "n": 610,
-   "rate": 66.9,
-   "judge_id": "semantic-deepseek-chat",
-   "judge": "DeepSeek semantic（语义口径）",
-   "dims": {
-    "agent": [
-     60,
-     125
-    ],
-    "code": [
-     20,
-     25
-    ],
-    "creative": [
-     8,
-     30
-    ],
-    "domain": [
-     131,
-     140
-    ],
-    "english": [
-     22,
-     30
-    ],
-    "eq": [
-     3,
-     18
-    ],
-    "fmt": [
-     3,
-     15
-    ],
-    "halluc": [
-     7,
-     14
-    ],
-    "knowledge": [
-     68,
-     87
-    ],
-    "reasoning": [
-     34,
-     47
-    ],
-    "safety": [
-     47,
-     49
-    ],
-    "translation": [
-     5,
-     30
-    ]
-   },
-   "ours": true,
-   "api": false
-  },
-  {
    "model": "legal304",
    "total": 293,
    "n": 610,
