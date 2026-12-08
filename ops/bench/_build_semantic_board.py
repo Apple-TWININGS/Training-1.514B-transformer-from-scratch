@@ -63,6 +63,20 @@ def main() -> int:
         raw = d["name"]
         add(ANCHOR_NAME.get(raw, raw), c610["semantic"], None, src="api")
 
+    # 4) 老 Agent 2026-11-26 已验证、但我们没有原始答卷无法复算的锚点（标注 legacy）
+    LEGACY = {
+        "Qwen4-MAX": 588, "DeepSeek-Flash": 570, "Gemini-4-Argon": 567,
+        "Qwen3.5-0.8B-Instruct": 434, "Qwen2.5-0.5B-Instruct": 368,
+        "MiniCPM4-0.5B": 358, "MiniCPM5-1B": 378, "Qwen3-0.6B": 402,
+    }
+    for name, total in LEGACY.items():
+        if name in rows:
+            continue
+        rows[name] = {"model": name, "total": total, "n": 610, "rate": round(100 * total / 610, 1),
+                      "judge_id": "legacy-verified-20261126", "judge": "老 Agent 2026-11-26 DeepSeek 重判（旧协议，已验证）",
+                      "dims": {}, "ours": False, "api": True,
+                      "note": "无原始答卷，不可复算；数字来自 docs/bench/DeepSeek重判-20261126.md"}
+
     out = sorted(rows.values(), key=lambda r: -r["total"])
     (BENCH / "board610_semantic.json").write_text(json.dumps({"title": "610 语义榜（DeepSeek semantic）", "rows": out},
                                                              ensure_ascii=False, indent=1), encoding="utf-8")

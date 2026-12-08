@@ -24,6 +24,18 @@
    "api": true
   },
   {
+   "model": "Qwen4-MAX",
+   "total": 588,
+   "n": 610,
+   "rate": 96.4,
+   "judge_id": "legacy-verified-20261126",
+   "judge": "老 Agent 2026-11-26 DeepSeek 重判（旧协议，已验证）",
+   "dims": {},
+   "ours": false,
+   "api": true,
+   "note": "无原始答卷，不可复算；数字来自 docs/bench/DeepSeek重判-20261126.md"
+  },
+  {
    "model": "GPT-6-Astra",
    "total": 583,
    "n": 610,
@@ -33,6 +45,30 @@
    "dims": {},
    "ours": false,
    "api": true
+  },
+  {
+   "model": "DeepSeek-Flash",
+   "total": 570,
+   "n": 610,
+   "rate": 93.4,
+   "judge_id": "legacy-verified-20261126",
+   "judge": "老 Agent 2026-11-26 DeepSeek 重判（旧协议，已验证）",
+   "dims": {},
+   "ours": false,
+   "api": true,
+   "note": "无原始答卷，不可复算；数字来自 docs/bench/DeepSeek重判-20261126.md"
+  },
+  {
+   "model": "Gemini-4-Argon",
+   "total": 567,
+   "n": 610,
+   "rate": 93.0,
+   "judge_id": "legacy-verified-20261126",
+   "judge": "老 Agent 2026-11-26 DeepSeek 重判（旧协议，已验证）",
+   "dims": {},
+   "ours": false,
+   "api": true,
+   "note": "无原始答卷，不可复算；数字来自 docs/bench/DeepSeek重判-20261126.md"
   },
   {
    "model": "Qwen3-32B (460/566)",
@@ -448,6 +484,66 @@
    },
    "ours": true,
    "api": false
+  },
+  {
+   "model": "Qwen3.5-0.8B-Instruct",
+   "total": 434,
+   "n": 610,
+   "rate": 71.1,
+   "judge_id": "legacy-verified-20261126",
+   "judge": "老 Agent 2026-11-26 DeepSeek 重判（旧协议，已验证）",
+   "dims": {},
+   "ours": false,
+   "api": true,
+   "note": "无原始答卷，不可复算；数字来自 docs/bench/DeepSeek重判-20261126.md"
+  },
+  {
+   "model": "Qwen3-0.6B",
+   "total": 402,
+   "n": 610,
+   "rate": 65.9,
+   "judge_id": "legacy-verified-20261126",
+   "judge": "老 Agent 2026-11-26 DeepSeek 重判（旧协议，已验证）",
+   "dims": {},
+   "ours": false,
+   "api": true,
+   "note": "无原始答卷，不可复算；数字来自 docs/bench/DeepSeek重判-20261126.md"
+  },
+  {
+   "model": "MiniCPM5-1B",
+   "total": 378,
+   "n": 610,
+   "rate": 62.0,
+   "judge_id": "legacy-verified-20261126",
+   "judge": "老 Agent 2026-11-26 DeepSeek 重判（旧协议，已验证）",
+   "dims": {},
+   "ours": false,
+   "api": true,
+   "note": "无原始答卷，不可复算；数字来自 docs/bench/DeepSeek重判-20261126.md"
+  },
+  {
+   "model": "Qwen2.5-0.5B-Instruct",
+   "total": 368,
+   "n": 610,
+   "rate": 60.3,
+   "judge_id": "legacy-verified-20261126",
+   "judge": "老 Agent 2026-11-26 DeepSeek 重判（旧协议，已验证）",
+   "dims": {},
+   "ours": false,
+   "api": true,
+   "note": "无原始答卷，不可复算；数字来自 docs/bench/DeepSeek重判-20261126.md"
+  },
+  {
+   "model": "MiniCPM4-0.5B",
+   "total": 358,
+   "n": 610,
+   "rate": 58.7,
+   "judge_id": "legacy-verified-20261126",
+   "judge": "老 Agent 2026-11-26 DeepSeek 重判（旧协议，已验证）",
+   "dims": {},
+   "ours": false,
+   "api": true,
+   "note": "无原始答卷，不可复算；数字来自 docs/bench/DeepSeek重判-20261126.md"
   },
   {
    "model": "legal304",
