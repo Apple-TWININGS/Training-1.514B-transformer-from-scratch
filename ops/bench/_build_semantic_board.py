@@ -81,9 +81,19 @@ def main() -> int:
     out = sorted(rows.values(), key=lambda r: -r["total"])
     (BENCH / "board610_semantic.json").write_text(json.dumps({"title": "610 语义榜（DeepSeek semantic）", "rows": out},
                                                              ensure_ascii=False, indent=1), encoding="utf-8")
-    bba.plot_board_twopanel(out, BENCH / "board610_semantic.png",
-                            "610 board — semantic ruler (DeepSeek rejudge; same ruler for every row)", top=40, max_ours=12)
+    # 无分维的 legacy 行不画热力图（空白格会被误读成 0），单独在图注列出
+    plot_rows = [r for r in out if r.get("dims")]
+    legacy_rows = [r for r in out if not r.get("dims")]
+    title = "610 board — semantic ruler (DeepSeek rejudge; only rows with per-dim data plotted)"
+    bba.plot_board_twopanel(plot_rows, BENCH / "board610_semantic.png", title, top=30, max_ours=14)
+    (BENCH / "board610_semantic_legacy.txt").write_text(
+        "legacy（仅有总分、无分维数据）：" + " · ".join(f"{r['model']} {r['total']}" for r in legacy_rows),
+        encoding="utf-8")
     bba.write_html(out, BENCH / "board610_semantic.html", "610 语义榜（DeepSeek semantic 重判）", "board610_semantic.png")
+    hp = BENCH / "board610_semantic.html"
+    note = "<p style='color:#666;font-size:12px'>legacy（仅总分、无分维数据）：" + \
+           " · ".join(f"{r['model']} {r['total']}" for r in legacy_rows) + "</p>"
+    hp.write_text(hp.read_text(encoding="utf-8").replace("</body>", note + "</body>"), encoding="utf-8")
     bba.write_xlsx(out, BENCH / "board610_semantic.xlsx", "610 语义榜")
     print("rows", len(out))
     for r in out[:15]:
