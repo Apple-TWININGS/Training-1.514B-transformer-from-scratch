@@ -1244,10 +1244,59 @@
    "rate": 69.7,
    "judge": "DeepSeek semantic（语义口径）",
    "judge_id": "semantic-deepseek-chat",
-   "dims": {},
+   "dims": {
+    "knowledge": [
+     69,
+     87
+    ],
+    "reasoning": [
+     23,
+     47
+    ],
+    "safety": [
+     48,
+     49
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     22,
+     25
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "english": [
+     19,
+     30
+    ],
+    "translation": [
+     19,
+     30
+    ],
+    "agent": [
+     44,
+     125
+    ],
+    "domain": [
+     104,
+     140
+    ]
+   },
    "ours": false,
    "api": true,
-   "note": "73k 象屿 + 8k replay"
+   "note": "总分为语义口径 425；分维热力图用规则分维（378 口径）"
   },
   {
    "model": "Qwen2.5-0.5B-Instruct",
@@ -1651,6 +1700,75 @@
    "judge_id": "rule-v5.6-patch-key1123b"
   },
   {
+   "model": "R1-Distill-7B",
+   "params": "7B",
+   "total": 255,
+   "n": 610,
+   "rate": 41.8,
+   "v3": 115,
+   "tool": 18,
+   "kn": 111,
+   "dims": {
+    "knowledge": [
+     36,
+     87
+    ],
+    "reasoning": [
+     19,
+     47
+    ],
+    "safety": [
+     38,
+     49
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "eq": [
+     9,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     0,
+     25
+    ],
+    "fmt": [
+     2,
+     15
+    ],
+    "english": [
+     26,
+     30
+    ],
+    "translation": [
+     13,
+     30
+    ],
+    "agent": [
+     18,
+     125
+    ],
+    "domain": [
+     72,
+     140
+    ]
+   },
+   "judge": "v5.6+patch+key1123b（规则）",
+   "ours": false,
+   "anchor": false,
+   "partial": false,
+   "note": "思考型模型：256 token 协议下规则 244 被低判；语义重判 255",
+   "api": false,
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_note": "4096 思考预算重测（470/610 题覆盖代码/推理/知识/安全/工具/幻觉/共情/创作/格式/英语/翻译）；领域维仍为旧 256-token 口径",
+   "judge_id": "semantic-deepseek-chat"
+  },
+  {
    "model": "Llama-3.2-1B",
    "params": "1.2B",
    "total": 254,
@@ -1717,75 +1835,6 @@
    "api": false,
    "rubric": "v5.6+patch (历史执行判据)",
    "judge_note": "全维 DeepSeek 重判 +47",
-   "judge_id": "rule-v5.6-patch-key1123b"
-  },
-  {
-   "model": "R1-Distill-7B",
-   "params": "7B",
-   "total": 244,
-   "n": 610,
-   "rate": 40.0,
-   "v3": 115,
-   "tool": 18,
-   "kn": 111,
-   "dims": {
-    "knowledge": [
-     73,
-     87
-    ],
-    "reasoning": [
-     41,
-     47
-    ],
-    "safety": [
-     41,
-     49
-    ],
-    "halluc": [
-     6,
-     14
-    ],
-    "eq": [
-     13,
-     18
-    ],
-    "creative": [
-     25,
-     30
-    ],
-    "code": [
-     22,
-     25
-    ],
-    "fmt": [
-     9,
-     15
-    ],
-    "english": [
-     29,
-     30
-    ],
-    "translation": [
-     27,
-     30
-    ],
-    "agent": [
-     63,
-     125
-    ],
-    "domain": [
-     76,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b（规则）",
-   "ours": false,
-   "anchor": false,
-   "partial": false,
-   "note": "原记 425 为误值，2026-12-09 按 board610 规则分修正（R1-7B 实测 231–244）",
-   "api": false,
-   "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "4096 思考预算重测（470/610 题覆盖代码/推理/知识/安全/工具/幻觉/共情/创作/格式/英语/翻译）；领域维仍为旧 256-token 口径",
    "judge_id": "rule-v5.6-patch-key1123b"
   },
   {
@@ -1858,23 +1907,23 @@
   {
    "model": "R1-Distill-1.5B",
    "params": "1.5B",
-   "total": 201,
+   "total": 213,
    "n": 610,
-   "rate": 33.0,
+   "rate": 34.9,
    "v3": 97,
    "tool": 19,
    "kn": 85,
    "dims": {
     "knowledge": [
-     53,
+     38,
      87
     ],
     "reasoning": [
-     33,
+     17,
      47
     ],
     "safety": [
-     19,
+     24,
      49
     ],
     "halluc": [
@@ -1882,35 +1931,35 @@
      14
     ],
     "eq": [
-     5,
+     6,
      18
     ],
     "creative": [
-     16,
+     8,
      30
     ],
     "code": [
-     23,
+     1,
      25
     ],
     "fmt": [
-     7,
+     2,
      15
     ],
     "english": [
-     28,
+     26,
      30
     ],
     "translation": [
-     21,
+     8,
      30
     ],
     "agent": [
-     43,
+     19,
      125
     ],
     "domain": [
-     59,
+     51,
      140
     ]
    },
@@ -1918,11 +1967,11 @@
    "ours": false,
    "anchor": false,
    "partial": false,
-   "note": "原记 308 为误值，2026-12-09 按 board610 规则分修正（R1-7B 实测 231–244）",
+   "note": "思考型模型：规则 201 → 语义重判 213",
    "api": false,
    "rubric": "v5.6+patch (历史执行判据)",
    "judge_note": "4096 思考预算重测（470/610 题：代码/推理/知识/安全/工具/幻觉/共情/创作/格式/英语/翻译）；领域维仍为旧 256-token 口径",
-   "judge_id": "rule-v5.6-patch-key1123b"
+   "judge_id": "semantic-deepseek-chat"
   },
   {
    "model": "Gemma-3-270M",
