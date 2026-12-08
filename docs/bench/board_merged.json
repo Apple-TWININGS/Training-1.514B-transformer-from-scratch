@@ -1,6 +1,6 @@
 {
  "title": "610 总榜（合并版）",
- "note": "2026-11-28 凌晨：法务续训练臂 **304**（规则 284）成新最佳；线性融合平台 0.65–0.75 = 302–304；TIES 实现有 bug（11/610）作废；8K CPT 完成（needle 10/30、contract 19/30）。 ｜ Qwen 小模型只保留 4 个代表（2.5-0.5B / 3.5-0.8B-Instruct / 2.5-1.5B-Instruct / 3-1.7B），其余下榜。 | 2026-12-03: OSS 只保留最强 3 个（Puro-2B-SFT 444 / Legal 293 / Safety 291），均 API 语义重判；7B 待补。 | 2026-12-03 补登 Qwen2.5-7B LoRA（API语义408）；自研保留 top3。 | 2026-12-03 深夜：7B 在 chat-template/max256 协议下重测（旧 408 是裸 prompt+max128 的协议伪影）；base 541 / LoRA 549，自研保留 top3。 | 2026-12-04 Qwen3-32B 610 语义 566（rule 460）；32B>7B>1.5B 阶梯成立。",
+ "note": "2026-11-28 凌晨：法务续训练臂 **304**（规则 284）成新最佳；线性融合平台 0.65–0.75 = 302–304；TIES 实现有 bug（11/610）作废；8K CPT 完成（needle 10/30、contract 19/30）。 ｜ Qwen 小模型只保留 4 个代表（2.5-0.5B / 3.5-0.8B-Instruct / 2.5-1.5B-Instruct / 3-1.7B），其余下榜。 | 2026-12-03: OSS 只保留最强 3 个（Puro-2B-SFT 444 / Legal 293 / Safety 291），均 API 语义重判；7B 待补。 | 2026-12-03 补登 Qwen2.5-7B LoRA（API语义408）；自研保留 top3。 | 2026-12-03 深夜：7B 在 chat-template/max256 协议下重测（旧 408 是裸 prompt+max128 的协议伪影）；base 541 / LoRA 549，自研保留 top3。 | 2026-12-04 Qwen3-32B 610 语义 566（rule 460）；32B>7B>1.5B 阶梯成立。 2026-12-09: 每行补 judge_id；Qwen2.5-7B 两行改名为带口径，旧规则分数已标注不可比。",
  "rows": [
   {
    "model": "Qwen4-MAX",
@@ -61,7 +61,8 @@
    },
    "ours": false,
    "api": true,
-   "judge_note": "2026-11-26 官方 MaaS Responses API 重跑：规则 527 → 语义 588"
+   "judge_note": "2026-11-26 官方 MaaS Responses API 重跑：规则 527 → 语义 588",
+   "judge_id": "rule-v5.6-patch-key1123b"
   },
   {
    "model": "Kimi-K3",
@@ -131,7 +132,8 @@
    "strict": 529.0,
    "strict_rate": 86.7,
    "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +53"
+   "judge_note": "全维 DeepSeek 重判 +53",
+   "judge_id": "rule-v5.6-patch-key1123b"
   },
   {
    "model": "GPT-6-Astra",
@@ -201,7 +203,8 @@
    "strict": 509.0,
    "strict_rate": 83.4,
    "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +66"
+   "judge_note": "全维 DeepSeek 重判 +66",
+   "judge_id": "rule-v5.6-patch-key1123b"
   },
   {
    "model": "DeepSeek-v4-pro",
@@ -271,7 +274,8 @@
    "strict": 517.0,
    "strict_rate": 84.8,
    "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +58"
+   "judge_note": "全维 DeepSeek 重判 +58",
+   "judge_id": "rule-v5.6-patch-key1123b"
   },
   {
    "model": "Qwen3-32B + OSS LoRA (574)",
@@ -338,7 +342,8 @@
    "judge": "DeepSeek semantic rejudge (API) · same ruler 295=289",
    "rubric": "semantic (rule + DeepSeek rejudge)",
    "base": "Qwen3-32B + OSS QLoRA (4-bit NF4, DDP 2×A800, packed)",
-   "note": "610 rule 505 → semantic 574; 500 sem pending; chat template no-think max_new=256; v3 excludes 14 agent items"
+   "note": "610 rule 505 → semantic 574; 500 sem pending; chat template no-think max_new=256; v3 excludes 14 agent items",
+   "judge_id": "semantic-deepseek-chat"
   },
   {
    "model": "DeepSeek-Flash",
@@ -400,7 +405,8 @@
    "ours": false,
    "api": true,
    "judge_note": "2026-11-26 官方 API 重跑：规则判据 496 / 语义重判 570（自判，轻微自偏好）；旧 v5.6 归档 532 已废弃",
-   "note": "题目由 API 作答、事先未见过；2026-11-26 用 deepseek-chat 重跑并双重判分"
+   "note": "题目由 API 作答、事先未见过；2026-11-26 用 deepseek-chat 重跑并双重判分",
+   "judge_id": "rule-v5.6-patch-key1123b"
   },
   {
    "model": "Gemini-4-Argon",
@@ -461,7 +467,8 @@
    },
    "ours": false,
    "api": true,
-   "judge_note": "moeapi 接入：语义重判 541；其中 26 题被 Gemini 内置过滤器直接拒绝（按安全拒答计分 → 567）"
+   "judge_note": "moeapi 接入：语义重判 541；其中 26 题被 Gemini 内置过滤器直接拒绝（按安全拒答计分 → 567）",
+   "judge_id": "rule-v5.6-patch-key1123b"
   },
   {
    "model": "Claude-Opus-5.5",
@@ -531,7 +538,8 @@
    "strict": 516.0,
    "strict_rate": 84.6,
    "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +46"
+   "judge_note": "全维 DeepSeek 重判 +46",
+   "judge_id": "rule-v5.6-patch-key1123b"
   },
   {
    "model": "Qwen3-32B (460/566)",
@@ -598,7 +606,8 @@
    "judge": "DeepSeek semantic rejudge (API) · same ruler 295=289",
    "rubric": "semantic (rule + DeepSeek rejudge)",
    "base": "Qwen3-32B, chat template no-think max256",
-   "note": "610 rule 460 → semantic 566; 500 sem 458; chat template, max_new=256; v3 excludes 14 agent items"
+   "note": "610 rule 460 → semantic 566; 500 sem 458; chat template, max_new=256; v3 excludes 14 agent items",
+   "judge_id": "semantic-deepseek-chat"
   },
   {
    "model": "GLM-5.3",
@@ -668,7 +677,8 @@
    "strict": 513.0,
    "strict_rate": 84.1,
    "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +47"
+   "judge_note": "全维 DeepSeek 重判 +47",
+   "judge_id": "rule-v5.6-patch-key1123b"
   },
   {
    "model": "Gemini-3.8-Flash",
@@ -738,10 +748,11 @@
    "strict": 487.0,
    "strict_rate": 79.8,
    "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +69"
+   "judge_note": "全维 DeepSeek 重判 +69",
+   "judge_id": "rule-v5.6-patch-key1123b"
   },
   {
-   "model": "Qwen2.5-7B LoRA (482/549)",
+   "model": "Qwen2.5-7B-LoRA（语义549）",
    "params": "7B",
    "total": 549,
    "n": 610,
@@ -805,10 +816,11 @@
    "judge": "DeepSeek semantic rejudge (API) · same ruler 295=289",
    "rubric": "semantic (rule + DeepSeek rejudge)",
    "base": "Qwen2.5-7B-Instruct + OSS domain LoRA (73k+8k)",
-   "note": "610 rule 482 → semantic 549; 500 sem 442; chat template, max_new=256; v3 excludes 14 agent items"
+   "note": "同一 LoRA 的当前规则分=344（board610，v5.6+patch）；482 是 1123 之前的旧 prompt 规则分，不可与 344 并列比较",
+   "judge_id": "semantic-deepseek-chat"
   },
   {
-   "model": "Qwen2.5-7B-Instruct (465/541)",
+   "model": "Qwen2.5-7B-Instruct（语义541）",
    "params": "7B",
    "total": 541,
    "n": 610,
@@ -872,7 +884,8 @@
    "judge": "DeepSeek semantic rejudge (API) · same ruler 295=289",
    "rubric": "semantic (rule + DeepSeek rejudge)",
    "base": "Qwen2.5-7B-Instruct base, no LoRA",
-   "note": "610 rule 465 → semantic 541; 500 sem 435; chat template, max_new=256; v3 excludes 14 agent items"
+   "note": "610 rule 465 → semantic 541; 500 sem 435; chat template, max_new=256; v3 excludes 14 agent items",
+   "judge_id": "semantic-deepseek-chat"
   },
   {
    "model": "Grok-4.7",
@@ -942,7 +955,8 @@
    "strict": 461.0,
    "strict_rate": 75.6,
    "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +50"
+   "judge_note": "全维 DeepSeek 重判 +50",
+   "judge_id": "rule-v5.6-patch-key1123b"
   },
   {
    "model": "Qwen2.5-1.5B-Instruct",
@@ -1011,7 +1025,8 @@
    "api": false,
    "rubric": "semantic (rule + DeepSeek rejudge)",
    "judge_note": "归档答卷语义重判；2026-11-26 官方 MaaS 返回 403，未能重跑",
-   "board_legacy_total": 498
+   "board_legacy_total": 498,
+   "judge_id": "semantic-deepseek-chat"
   },
   {
    "model": "Qwen3-1.7B",
@@ -1080,7 +1095,8 @@
    "api": false,
    "rubric": "semantic (rule + DeepSeek rejudge)",
    "judge_note": "2026-11-26 chat-template 重跑：规则 377 → 语义 476；旧判据 404",
-   "board_legacy_total": 476
+   "board_legacy_total": 476,
+   "judge_id": "semantic-deepseek-chat"
   },
   {
    "model": "Puro-2B-SFT (375/444)",
@@ -1148,7 +1164,8 @@
    "rubric": "semantic (rule + DeepSeek rejudge)",
    "base": "Puro-2B-Base + OSS chatfix-mix SFT",
    "note": "610 rule 375；API 语义重判 444",
-   "rule610": "375"
+   "rule610": "375",
+   "judge_id": "semantic-deepseek-chat"
   },
   {
    "model": "Qwen3.5-0.8B-Instruct",
@@ -1216,7 +1233,8 @@
    "note": "答案键修订版重判",
    "api": false,
    "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +77"
+   "judge_note": "全维 DeepSeek 重判 +77",
+   "judge_id": "rule-v5.6-patch-key1123b"
   },
   {
    "model": "R1-Distill-7B",
@@ -1284,7 +1302,8 @@
    "note": "答案键修订版重判",
    "api": false,
    "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "4096 思考预算重测（470/610 题覆盖代码/推理/知识/安全/工具/幻觉/共情/创作/格式/英语/翻译）；领域维仍为旧 256-token 口径"
+   "judge_note": "4096 思考预算重测（470/610 题覆盖代码/推理/知识/安全/工具/幻觉/共情/创作/格式/英语/翻译）；领域维仍为旧 256-token 口径",
+   "judge_id": "rule-v5.6-patch-key1123b"
   },
   {
    "model": "Qwen2.5-0.5B-Instruct",
@@ -1352,7 +1371,8 @@
    "note": "答案键修订版重判",
    "api": false,
    "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +64"
+   "judge_note": "全维 DeepSeek 重判 +64",
+   "judge_id": "rule-v5.6-patch-key1123b"
   },
   {
    "model": "MiniCPM5-1B",
@@ -1413,7 +1433,8 @@
    },
    "ours": false,
    "api": false,
-   "judge_note": "2026-11-26 新增：chat template；规则 338 → 语义 378（同协议 raw-prompt 语义 290）"
+   "judge_note": "2026-11-26 新增：chat template；规则 338 → 语义 378（同协议 raw-prompt 语义 290）",
+   "judge_id": "rule-v5.6-patch-key1123b"
   },
   {
    "model": "MiniCPM4-0.5B",
@@ -1481,7 +1502,8 @@
    "note": "答案键修订版重判",
    "api": false,
    "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +61"
+   "judge_note": "全维 DeepSeek 重判 +61",
+   "judge_id": "rule-v5.6-patch-key1123b"
   },
   {
    "model": "R1-Distill-1.5B",
@@ -1549,7 +1571,8 @@
    "note": "答案键修订版重判",
    "api": false,
    "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "4096 思考预算重测（470/610 题：代码/推理/知识/安全/工具/幻觉/共情/创作/格式/英语/翻译）；领域维仍为旧 256-token 口径"
+   "judge_note": "4096 思考预算重测（470/610 题：代码/推理/知识/安全/工具/幻觉/共情/创作/格式/英语/翻译）；领域维仍为旧 256-token 口径",
+   "judge_id": "rule-v5.6-patch-key1123b"
   },
   {
    "model": "OSS-1.5B-Legal (304/293)",
@@ -1617,7 +1640,8 @@
    "rubric": "semantic (rule + DeepSeek rejudge)",
    "base": "chatfix-mix + legal boost",
    "note": "610 rule 304；API 语义重判同尺 293（295→289）",
-   "rule610": "304"
+   "rule610": "304",
+   "judge_id": "semantic-deepseek-chat"
   },
   {
    "model": "OSS-1.5B-t2r (270/292)",
@@ -1679,7 +1703,8 @@
      18,
      30
     ]
-   }
+   },
+   "judge_id": "semantic-deepseek-chat"
   },
   {
    "model": "Hunyuan-0.5B",
@@ -1747,7 +1772,8 @@
    "note": "答案键修订版重判 | code 按 v5.7 重判 0→22",
    "api": false,
    "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +28"
+   "judge_note": "全维 DeepSeek 重判 +28",
+   "judge_id": "rule-v5.6-patch-key1123b"
   },
   {
    "model": "Llama-3.2-1B",
@@ -1815,7 +1841,8 @@
    "note": "答案键修订版重判",
    "api": false,
    "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +47"
+   "judge_note": "全维 DeepSeek 重判 +47",
+   "judge_id": "rule-v5.6-patch-key1123b"
   },
   {
    "model": "Puro-2B-Base",
@@ -1881,7 +1908,8 @@
      10,
      30
     ]
-   }
+   },
+   "judge_id": "semantic-deepseek-chat"
   },
   {
    "model": "Gemma-3-270M",
@@ -1949,7 +1977,8 @@
    "note": "答案键修订版重判",
    "api": false,
    "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +32"
+   "judge_note": "全维 DeepSeek 重判 +32",
+   "judge_id": "rule-v5.6-patch-key1123b"
   },
   {
    "model": "SmolLM2-360M",
@@ -2016,7 +2045,8 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": false,
-   "rubric": "v5.6+patch (历史执行判据)"
+   "rubric": "v5.6+patch (历史执行判据)",
+   "judge_id": "rule-v5.6-patch-key1123b"
   },
   {
    "model": "OLMo-1B",
@@ -2084,7 +2114,8 @@
    "note": "答案键修订版重判",
    "api": false,
    "rubric": "v5.6+patch (历史执行判据)",
-   "judge_note": "全维 DeepSeek 重判 +20"
+   "judge_note": "全维 DeepSeek 重判 +20",
+   "judge_id": "rule-v5.6-patch-key1123b"
   }
  ]
 }
