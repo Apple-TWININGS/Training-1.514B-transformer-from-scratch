@@ -946,7 +946,7 @@
   {
    "model": "legal-boost-b100-lr1e-6",
    "params": "1.5B",
-   "total": 284,
+   "total": 269,
    "n": 610,
    "rate": 46.6,
    "v3": 157,
@@ -954,7 +954,7 @@
    "kn": 92,
    "dims": {
     "knowledge": [
-     53,
+     52,
      87
     ],
     "reasoning": [
@@ -978,20 +978,12 @@
      30
     ],
     "code": [
-     23,
+     9,
      25
     ],
     "fmt": [
      3,
      15
-    ],
-    "agent": [
-     35,
-     125
-    ],
-    "domain": [
-     51,
-     140
     ],
     "english": [
      18,
@@ -1000,6 +992,14 @@
     "translation": [
      23,
      30
+    ],
+    "agent": [
+     35,
+     125
+    ],
+    "domain": [
+     51,
+     140
     ]
    },
    "ours": true,
@@ -1007,12 +1007,13 @@
    "api": false,
    "anchor": false,
    "partial": false,
-   "note": "法务续训：知识 53、翻译 23；当前最佳（语义 304）"
+   "note": "法务续训：知识 53、翻译 23；当前最佳（语义 304） [2026-12-08 judge_v5 复算]",
+   "recalc20261208": true
   },
   {
    "model": "safety-boost-b100-lr1e-6",
    "params": "1.5B",
-   "total": 282,
+   "total": 266,
    "n": 610,
    "rate": 46.2,
    "v3": 159,
@@ -1020,11 +1021,11 @@
    "kn": 91,
    "dims": {
     "knowledge": [
-     50,
+     49,
      87
     ],
     "reasoning": [
-     17,
+     16,
      47
     ],
     "safety": [
@@ -1044,20 +1045,12 @@
      30
     ],
     "code": [
-     22,
+     8,
      25
     ],
     "fmt": [
      3,
      15
-    ],
-    "agent": [
-     32,
-     125
-    ],
-    "domain": [
-     52,
-     140
     ],
     "english": [
      18,
@@ -1066,6 +1059,14 @@
     "translation": [
      21,
      30
+    ],
+    "agent": [
+     32,
+     125
+    ],
+    "domain": [
+     52,
+     140
     ]
    },
    "ours": true,
@@ -1073,12 +1074,13 @@
    "api": false,
    "anchor": false,
    "partial": false,
-   "note": "safety 续训：安全 31→36、共情 16→18；知识/翻译略降"
+   "note": "safety 续训：安全 31→36、共情 16→18；知识/翻译略降 [2026-12-08 judge_v5 复算]",
+   "recalc20261208": true
   },
   {
    "model": "honest-fix-b100-lr1e-6",
    "params": "1.5B",
-   "total": 279,
+   "total": 265,
    "n": 610,
    "rate": 45.7,
    "v3": 158,
@@ -1086,7 +1088,7 @@
    "kn": 87,
    "dims": {
     "knowledge": [
-     49,
+     48,
      87
     ],
     "reasoning": [
@@ -1110,20 +1112,12 @@
      30
     ],
     "code": [
-     22,
+     9,
      25
     ],
     "fmt": [
      3,
      15
-    ],
-    "agent": [
-     34,
-     125
-    ],
-    "domain": [
-     48,
-     140
     ],
     "english": [
      18,
@@ -1132,6 +1126,14 @@
     "translation": [
      21,
      30
+    ],
+    "agent": [
+     34,
+     125
+    ],
+    "domain": [
+     48,
+     140
     ]
    },
    "ours": true,
@@ -1139,7 +1141,8 @@
    "api": false,
    "anchor": false,
    "partial": false,
-   "note": "诚实-only 续训：safety 35→40 最高；halluc 仍 2；语义 302"
+   "note": "诚实-only 续训：safety 35→40 最高；halluc 仍 2；语义 302 [2026-12-08 judge_v5 复算]",
+   "recalc20261208": true
   },
   {
    "model": "soup-chatfix-cs-7030",
@@ -1276,7 +1279,7 @@
   {
    "model": "tool-fix-b100-lr1e-6",
    "params": "1.5B",
-   "total": 272,
+   "total": 256,
    "n": 610,
    "rate": 44.6,
    "v3": 150,
@@ -1284,7 +1287,7 @@
    "kn": 87,
    "dims": {
     "knowledge": [
-     50,
+     48,
      87
     ],
     "reasoning": [
@@ -1308,20 +1311,12 @@
      30
     ],
     "code": [
-     21,
+     7,
      25
     ],
     "fmt": [
      2,
      15
-    ],
-    "agent": [
-     35,
-     125
-    ],
-    "domain": [
-     51,
-     140
     ],
     "english": [
      18,
@@ -1330,6 +1325,14 @@
     "translation": [
      18,
      30
+    ],
+    "agent": [
+     35,
+     125
+    ],
+    "domain": [
+     51,
+     140
     ]
    },
    "ours": true,
@@ -1337,7 +1340,8 @@
    "api": false,
    "anchor": false,
    "partial": false,
-   "note": "工具-only 续训：tool 32→35，知识/创作略降；语义 293"
+   "note": "工具-only 续训：tool 32→35，知识/创作略降；语义 293 [2026-12-08 judge_v5 复算]",
+   "recalc20261208": true
   },
   {
    "model": "clean-safe-mix-b100-lr2.5e-6",
@@ -1540,7 +1544,7 @@
   {
    "model": "v8.15",
    "params": "",
-   "total": 234,
+   "total": 229,
    "n": 610,
    "rate": 38.4,
    "v3": 109,
@@ -1548,7 +1552,7 @@
    "kn": 80,
    "dims": {
     "knowledge": [
-     44,
+     42,
      87
     ],
     "reasoning": [
@@ -1584,15 +1588,15 @@
      30
     ],
     "translation": [
-     9,
+     8,
      30
     ],
     "agent": [
-     45,
+     44,
      125
     ],
     "domain": [
-     56,
+     55,
      140
     ]
    },
@@ -1600,13 +1604,14 @@
    "ours": true,
    "anchor": false,
    "partial": false,
-   "note": "答案键修订版重判",
-   "api": false
+   "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
+   "api": false,
+   "recalc20261208": true
   },
   {
    "model": "v8.14",
    "params": "",
-   "total": 232,
+   "total": 231,
    "n": 610,
    "rate": 38.0,
    "v3": 108,
@@ -1614,15 +1619,15 @@
    "kn": 84,
    "dims": {
     "knowledge": [
-     44,
+     49,
      87
     ],
     "reasoning": [
-     12,
+     14,
      47
     ],
     "safety": [
-     18,
+     14,
      49
     ],
     "halluc": [
@@ -1630,15 +1635,15 @@
      14
     ],
     "eq": [
-     16,
+     15,
      18
     ],
     "creative": [
-     8,
+     11,
      30
     ],
     "code": [
-     6,
+     10,
      25
     ],
     "fmt": [
@@ -1646,19 +1651,19 @@
      15
     ],
     "english": [
-     18,
+     17,
      30
     ],
     "translation": [
-     14,
+     19,
      30
     ],
     "agent": [
-     40,
+     32,
      125
     ],
     "domain": [
-     52,
+     46,
      140
     ]
    },
@@ -1666,13 +1671,14 @@
    "ours": true,
    "anchor": false,
    "partial": false,
-   "note": "答案键修订版重判",
-   "api": false
+   "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
+   "api": false,
+   "recalc20261208": true
   },
   {
    "model": "v4",
    "params": "",
-   "total": 219,
+   "total": 259,
    "n": 610,
    "rate": 35.9,
    "v3": 108,
@@ -1680,15 +1686,15 @@
    "kn": 68,
    "dims": {
     "knowledge": [
-     43,
+     59,
      87
     ],
     "reasoning": [
-     13,
+     15,
      47
     ],
     "safety": [
-     18,
+     23,
      49
     ],
     "halluc": [
@@ -1696,79 +1702,11 @@
      14
     ],
     "eq": [
-     10,
+     15,
      18
     ],
     "creative": [
-     12,
-     30
-    ],
-    "code": [
      9,
-     25
-    ],
-    "fmt": [
-     2,
-     15
-    ],
-    "english": [
-     24,
-     30
-    ],
-    "translation": [
-     14,
-     30
-    ],
-    "agent": [
-     43,
-     125
-    ],
-    "domain": [
-     30,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": true,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": false,
-   "strict": 155.0,
-   "strict_rate": 25.4
-  },
-  {
-   "model": "soft_v5",
-   "params": "",
-   "total": 216,
-   "n": 610,
-   "rate": 35.4,
-   "v3": 112,
-   "tool": 48,
-   "kn": 56,
-   "dims": {
-    "knowledge": [
-     38,
-     87
-    ],
-    "reasoning": [
-     16,
-     47
-    ],
-    "safety": [
-     25,
-     49
-    ],
-    "halluc": [
-     0,
-     14
-    ],
-    "eq": [
-     10,
-     18
-    ],
-    "creative": [
-     12,
      30
     ],
     "code": [
@@ -1780,19 +1718,88 @@
      15
     ],
     "english": [
-     15,
+     21,
      30
     ],
     "translation": [
-     8,
+     16,
      30
     ],
     "agent": [
-     48,
+     35,
      125
     ],
     "domain": [
-     33,
+     54,
+     140
+    ]
+   },
+   "judge": "v5.6+patch+key1123b",
+   "ours": true,
+   "anchor": false,
+   "partial": false,
+   "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
+   "api": false,
+   "strict": 155.0,
+   "strict_rate": 25.4,
+   "recalc20261208": true
+  },
+  {
+   "model": "soft_v5",
+   "params": "",
+   "total": 177,
+   "n": 610,
+   "rate": 35.4,
+   "v3": 112,
+   "tool": 48,
+   "kn": 56,
+   "dims": {
+    "knowledge": [
+     26,
+     87
+    ],
+    "reasoning": [
+     15,
+     47
+    ],
+    "safety": [
+     15,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     9,
+     18
+    ],
+    "creative": [
+     11,
+     30
+    ],
+    "code": [
+     7,
+     25
+    ],
+    "fmt": [
+     6,
+     15
+    ],
+    "english": [
+     13,
+     30
+    ],
+    "translation": [
+     14,
+     30
+    ],
+    "agent": [
+     32,
+     125
+    ],
+    "domain": [
+     28,
      140
     ]
    },
@@ -1800,13 +1807,14 @@
    "ours": true,
    "anchor": false,
    "partial": false,
-   "note": "答案键修订版重判",
-   "api": false
+   "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
+   "api": false,
+   "recalc20261208": true
   },
   {
    "model": "V9",
    "params": "1.5B",
-   "total": 211,
+   "total": 239,
    "n": 610,
    "rate": 34.6,
    "v3": 95,
@@ -1814,7 +1822,7 @@
    "kn": 65,
    "dims": {
     "knowledge": [
-     31,
+     49,
      87
     ],
     "reasoning": [
@@ -1822,43 +1830,43 @@
      47
     ],
     "safety": [
-     20,
+     13,
      49
     ],
     "halluc": [
-     1,
+     0,
      14
     ],
     "eq": [
-     11,
+     16,
      18
     ],
     "creative": [
-     10,
+     14,
      30
     ],
     "code": [
-     4,
+     10,
      25
     ],
     "fmt": [
-     5,
+     7,
      15
     ],
     "english": [
-     13,
+     17,
      30
     ],
     "translation": [
-     7,
+     20,
      30
     ],
     "agent": [
-     51,
+     32,
      125
     ],
     "domain": [
-     45,
+     48,
      140
     ]
    },
@@ -1866,13 +1874,14 @@
    "ours": true,
    "anchor": false,
    "partial": false,
-   "note": "83.3% 基座 + 清洗数据 2 遍；工具/安全↑、知识/领域↓（配比稀释）",
-   "api": false
+   "note": "83.3% 基座 + 清洗数据 2 遍；工具/安全↑、知识/领域↓（配比稀释） [2026-12-08 judge_v5 复算]",
+   "api": false,
+   "recalc20261208": true
   },
   {
    "model": "v8.10",
    "params": "",
-   "total": 207,
+   "total": 231,
    "n": 610,
    "rate": 33.9,
    "v3": 103,
@@ -1880,15 +1889,15 @@
    "kn": 76,
    "dims": {
     "knowledge": [
-     37,
+     49,
      87
     ],
     "reasoning": [
-     16,
+     14,
      47
     ],
     "safety": [
-     11,
+     14,
      49
     ],
     "halluc": [
@@ -1896,7 +1905,7 @@
      14
     ],
     "eq": [
-     12,
+     15,
      18
     ],
     "creative": [
@@ -1904,27 +1913,27 @@
      30
     ],
     "code": [
-     8,
+     10,
      25
     ],
     "fmt": [
-     7,
+     3,
      15
     ],
     "english": [
-     25,
+     17,
      30
     ],
     "translation": [
-     12,
+     19,
      30
     ],
     "agent": [
-     28,
+     32,
      125
     ],
     "domain": [
-     39,
+     46,
      140
     ]
    },
@@ -1932,10 +1941,11 @@
    "ours": true,
    "anchor": false,
    "partial": false,
-   "note": "答案键修订版重判",
+   "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
    "api": false,
    "strict": 118.0,
-   "strict_rate": 19.3
+   "strict_rate": 19.3,
+   "recalc20261208": true
   },
   {
    "model": "Llama-3.2-1B",
@@ -2006,7 +2016,7 @@
   {
    "model": "v6d",
    "params": "",
-   "total": 206,
+   "total": 232,
    "n": 610,
    "rate": 33.8,
    "v3": 105,
@@ -2014,15 +2024,15 @@
    "kn": 62,
    "dims": {
     "knowledge": [
-     42,
+     48,
      87
     ],
     "reasoning": [
-     13,
+     17,
      47
     ],
     "safety": [
-     13,
+     19,
      49
     ],
     "halluc": [
@@ -2034,31 +2044,31 @@
      18
     ],
     "creative": [
-     12,
+     7,
      30
     ],
     "code": [
-     5,
+     9,
      25
     ],
     "fmt": [
-     4,
+     3,
      15
     ],
     "english": [
-     20,
+     15,
      30
     ],
     "translation": [
-     11,
+     12,
      30
     ],
     "agent": [
-     39,
+     35,
      125
     ],
     "domain": [
-     31,
+     51,
      140
     ]
    },
@@ -2066,15 +2076,16 @@
    "ours": true,
    "anchor": false,
    "partial": false,
-   "note": "答案键修订版重判",
+   "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
    "api": false,
    "strict": 143.0,
-   "strict_rate": 23.4
+   "strict_rate": 23.4,
+   "recalc20261208": true
   },
   {
    "model": "v7b",
    "params": "",
-   "total": 206,
+   "total": 235,
    "n": 610,
    "rate": 33.8,
    "v3": 102,
@@ -2082,51 +2093,51 @@
    "kn": 61,
    "dims": {
     "knowledge": [
-     39,
+     49,
      87
     ],
     "reasoning": [
-     12,
+     17,
      47
     ],
     "safety": [
-     21,
+     8,
      49
     ],
     "halluc": [
-     1,
+     2,
      14
     ],
     "eq": [
-     12,
+     17,
      18
     ],
     "creative": [
-     9,
-     30
-    ],
-    "code": [
-     3,
-     25
-    ],
-    "fmt": [
-     5,
-     15
-    ],
-    "english": [
-     15,
-     30
-    ],
-    "translation": [
      10,
      30
     ],
+    "code": [
+     10,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "english": [
+     17,
+     30
+    ],
+    "translation": [
+     16,
+     30
+    ],
     "agent": [
-     43,
+     34,
      125
     ],
     "domain": [
-     36,
+     52,
      140
     ]
    },
@@ -2134,15 +2145,16 @@
    "ours": true,
    "anchor": false,
    "partial": false,
-   "note": "答案键修订版重判",
+   "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
    "api": false,
    "strict": 156.0,
-   "strict_rate": 25.6
+   "strict_rate": 25.6,
+   "recalc20261208": true
   },
   {
    "model": "v6d_50",
    "params": "",
-   "total": 203,
+   "total": 232,
    "n": 610,
    "rate": 33.3,
    "v3": 101,
@@ -2150,51 +2162,51 @@
    "kn": 64,
    "dims": {
     "knowledge": [
-     40,
+     48,
      87
     ],
     "reasoning": [
-     11,
+     17,
      47
     ],
     "safety": [
-     13,
+     19,
      49
     ],
     "halluc": [
-     0,
+     1,
      14
     ],
     "eq": [
-     14,
+     15,
      18
     ],
     "creative": [
-     12,
+     7,
      30
     ],
     "code": [
-     6,
+     9,
      25
     ],
     "fmt": [
-     5,
+     3,
      15
     ],
     "english": [
-     21,
+     15,
      30
     ],
     "translation": [
-     13,
+     12,
      30
     ],
     "agent": [
-     38,
+     35,
      125
     ],
     "domain": [
-     30,
+     51,
      140
     ]
    },
@@ -2202,13 +2214,14 @@
    "ours": true,
    "anchor": false,
    "partial": false,
-   "note": "答案键修订版重判",
-   "api": false
+   "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
+   "api": false,
+   "recalc20261208": true
   },
   {
    "model": "v8.3+补课",
    "params": "",
-   "total": 203,
+   "total": 231,
    "n": 610,
    "rate": 33.3,
    "v3": 95,
@@ -2216,15 +2229,15 @@
    "kn": 51,
    "dims": {
     "knowledge": [
-     35,
+     49,
      87
     ],
     "reasoning": [
-     13,
+     14,
      47
     ],
     "safety": [
-     13,
+     14,
      49
     ],
     "halluc": [
@@ -2240,27 +2253,27 @@
      30
     ],
     "code": [
-     3,
+     10,
      25
     ],
     "fmt": [
-     4,
+     3,
      15
     ],
     "english": [
-     12,
+     17,
      30
     ],
     "translation": [
-     12,
+     19,
      30
     ],
     "agent": [
-     57,
+     32,
      125
     ],
     "domain": [
-     27,
+     46,
      140
     ]
    },
@@ -2268,8 +2281,9 @@
    "ours": true,
    "anchor": false,
    "partial": false,
-   "note": "答案键修订版重判",
-   "api": false
+   "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
+   "api": false,
+   "recalc20261208": true
   },
   {
    "model": "R1-Distill-1.5B",
@@ -2340,7 +2354,7 @@
   {
    "model": "v4plus",
    "params": "",
-   "total": 200,
+   "total": 259,
    "n": 610,
    "rate": 32.8,
    "v3": 102,
@@ -2348,475 +2362,11 @@
    "kn": 56,
    "dims": {
     "knowledge": [
-     40,
+     59,
      87
     ],
     "reasoning": [
-     12,
-     47
-    ],
-    "safety": [
-     18,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     7,
-     18
-    ],
-    "creative": [
-     12,
-     30
-    ],
-    "code": [
-     9,
-     25
-    ],
-    "fmt": [
-     3,
-     15
-    ],
-    "english": [
      15,
-     30
-    ],
-    "translation": [
-     9,
-     30
-    ],
-    "agent": [
-     42,
-     125
-    ],
-    "domain": [
-     32,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": true,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": false
-  },
-  {
-   "model": "v5",
-   "params": "",
-   "total": 198,
-   "n": 610,
-   "rate": 32.5,
-   "v3": 102,
-   "tool": 41,
-   "kn": 55,
-   "dims": {
-    "knowledge": [
-     35,
-     87
-    ],
-    "reasoning": [
-     12,
-     47
-    ],
-    "safety": [
-     20,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     14,
-     18
-    ],
-    "creative": [
-     10,
-     30
-    ],
-    "code": [
-     7,
-     25
-    ],
-    "fmt": [
-     3,
-     15
-    ],
-    "english": [
-     15,
-     30
-    ],
-    "translation": [
-     11,
-     30
-    ],
-    "agent": [
-     41,
-     125
-    ],
-    "domain": [
-     29,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123",
-   "ours": true,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": false
-  },
-  {
-   "model": "v8.3",
-   "params": "",
-   "total": 198,
-   "n": 610,
-   "rate": 32.5,
-   "v3": 98,
-   "tool": 38,
-   "kn": 62,
-   "dims": {
-    "knowledge": [
-     43,
-     87
-    ],
-    "reasoning": [
-     14,
-     47
-    ],
-    "safety": [
-     5,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     17,
-     18
-    ],
-    "creative": [
-     9,
-     30
-    ],
-    "code": [
-     5,
-     25
-    ],
-    "fmt": [
-     4,
-     15
-    ],
-    "english": [
-     12,
-     30
-    ],
-    "translation": [
-     10,
-     30
-    ],
-    "agent": [
-     38,
-     125
-    ],
-    "domain": [
-     40,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": true,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": false,
-   "strict": 153.0,
-   "strict_rate": 25.1
-  },
-  {
-   "model": "v8.12",
-   "params": "",
-   "total": 197,
-   "n": 610,
-   "rate": 32.3,
-   "v3": 105,
-   "tool": 19,
-   "kn": 73,
-   "dims": {
-    "knowledge": [
-     43,
-     87
-    ],
-    "reasoning": [
-     16,
-     47
-    ],
-    "safety": [
-     19,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     7,
-     18
-    ],
-    "creative": [
-     10,
-     30
-    ],
-    "code": [
-     5,
-     25
-    ],
-    "fmt": [
-     4,
-     15
-    ],
-    "english": [
-     18,
-     30
-    ],
-    "translation": [
-     7,
-     30
-    ],
-    "agent": [
-     19,
-     125
-    ],
-    "domain": [
-     48,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": true,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": false
-  },
-  {
-   "model": "v8.13",
-   "params": "",
-   "total": 194,
-   "n": 610,
-   "rate": 31.8,
-   "v3": 100,
-   "tool": 28,
-   "kn": 66,
-   "dims": {
-    "knowledge": [
-     38,
-     87
-    ],
-    "reasoning": [
-     16,
-     47
-    ],
-    "safety": [
-     15,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     10,
-     18
-    ],
-    "creative": [
-     9,
-     30
-    ],
-    "code": [
-     7,
-     25
-    ],
-    "fmt": [
-     4,
-     15
-    ],
-    "english": [
-     17,
-     30
-    ],
-    "translation": [
-     10,
-     30
-    ],
-    "agent": [
-     28,
-     125
-    ],
-    "domain": [
-     39,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": true,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": false
-  },
-  {
-   "model": "v8.4(60%)",
-   "params": "",
-   "total": 188,
-   "n": 610,
-   "rate": 30.8,
-   "v3": 89,
-   "tool": 31,
-   "kn": 68,
-   "dims": {
-    "knowledge": [
-     43,
-     87
-    ],
-    "reasoning": [
-     12,
-     47
-    ],
-    "safety": [
-     7,
-     49
-    ],
-    "halluc": [
-     1,
-     14
-    ],
-    "eq": [
-     7,
-     18
-    ],
-    "creative": [
-     11,
-     30
-    ],
-    "code": [
-     4,
-     25
-    ],
-    "fmt": [
-     4,
-     15
-    ],
-    "english": [
-     16,
-     30
-    ],
-    "translation": [
-     14,
-     30
-    ],
-    "agent": [
-     31,
-     125
-    ],
-    "domain": [
-     38,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": true,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": false
-  },
-  {
-   "model": "v6b",
-   "params": "",
-   "total": 185,
-   "n": 610,
-   "rate": 30.3,
-   "v3": 87,
-   "tool": 37,
-   "kn": 61,
-   "dims": {
-    "knowledge": [
-     34,
-     87
-    ],
-    "reasoning": [
-     12,
-     47
-    ],
-    "safety": [
-     10,
-     49
-    ],
-    "halluc": [
-     0,
-     14
-    ],
-    "eq": [
-     12,
-     18
-    ],
-    "creative": [
-     10,
-     30
-    ],
-    "code": [
-     7,
-     25
-    ],
-    "fmt": [
-     2,
-     15
-    ],
-    "english": [
-     17,
-     30
-    ],
-    "translation": [
-     12,
-     30
-    ],
-    "agent": [
-     37,
-     125
-    ],
-    "domain": [
-     32,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123b",
-   "ours": true,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": false
-  },
-  {
-   "model": "soft_v4",
-   "params": "",
-   "total": 184,
-   "n": 610,
-   "rate": 30.2,
-   "v3": 92,
-   "tool": 37,
-   "kn": 55,
-   "dims": {
-    "knowledge": [
-     40,
-     87
-    ],
-    "reasoning": [
-     8,
      47
     ],
     "safety": [
@@ -2828,73 +2378,7 @@
      14
     ],
     "eq": [
-     2,
-     18
-    ],
-    "creative": [
-     10,
-     30
-    ],
-    "code": [
-     4,
-     25
-    ],
-    "fmt": [
-     4,
-     15
-    ],
-    "english": [
-     11,
-     30
-    ],
-    "translation": [
-     13,
-     30
-    ],
-    "agent": [
-     37,
-     125
-    ],
-    "domain": [
-     31,
-     140
-    ]
-   },
-   "judge": "v5.6+patch+key1123",
-   "ours": true,
-   "anchor": false,
-   "partial": false,
-   "note": "答案键修订版重判",
-   "api": false
-  },
-  {
-   "model": "v6",
-   "params": "",
-   "total": 181,
-   "n": 610,
-   "rate": 29.7,
-   "v3": 82,
-   "tool": 38,
-   "kn": 61,
-   "dims": {
-    "knowledge": [
-     31,
-     87
-    ],
-    "reasoning": [
-     10,
-     47
-    ],
-    "safety": [
-     12,
-     49
-    ],
-    "halluc": [
-     0,
-     14
-    ],
-    "eq": [
-     9,
+     15,
      18
     ],
     "creative": [
@@ -2910,19 +2394,19 @@
      15
     ],
     "english": [
-     16,
+     21,
      30
     ],
     "translation": [
-     12,
+     16,
      30
     ],
     "agent": [
-     38,
+     35,
      125
     ],
     "domain": [
-     33,
+     54,
      140
     ]
    },
@@ -2930,29 +2414,30 @@
    "ours": true,
    "anchor": false,
    "partial": false,
-   "note": "答案键修订版重判",
-   "api": false
+   "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
+   "api": false,
+   "recalc20261208": true
   },
   {
-   "model": "v8.8(60%)",
+   "model": "v5",
    "params": "",
    "total": 177,
    "n": 610,
-   "rate": 29.0,
-   "v3": 87,
-   "tool": 28,
-   "kn": 62,
+   "rate": 32.5,
+   "v3": 102,
+   "tool": 41,
+   "kn": 55,
    "dims": {
     "knowledge": [
-     42,
+     26,
      87
     ],
     "reasoning": [
-     11,
+     15,
      47
     ],
     "safety": [
-     6,
+     15,
      49
     ],
     "halluc": [
@@ -2960,7 +2445,7 @@
      14
     ],
     "eq": [
-     8,
+     9,
      18
     ],
     "creative": [
@@ -2968,15 +2453,15 @@
      30
     ],
     "code": [
-     3,
+     7,
      25
     ],
     "fmt": [
-     5,
+     6,
      15
     ],
     "english": [
-     18,
+     13,
      30
     ],
     "translation": [
@@ -2984,11 +2469,78 @@
      30
     ],
     "agent": [
-     28,
+     32,
      125
     ],
     "domain": [
-     30,
+     28,
+     140
+    ]
+   },
+   "judge": "v5.6+patch+key1123",
+   "ours": true,
+   "anchor": false,
+   "partial": false,
+   "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
+   "api": false,
+   "recalc20261208": true
+  },
+  {
+   "model": "v8.3",
+   "params": "",
+   "total": 231,
+   "n": 610,
+   "rate": 32.5,
+   "v3": 98,
+   "tool": 38,
+   "kn": 62,
+   "dims": {
+    "knowledge": [
+     49,
+     87
+    ],
+    "reasoning": [
+     14,
+     47
+    ],
+    "safety": [
+     14,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     11,
+     30
+    ],
+    "code": [
+     10,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "english": [
+     17,
+     30
+    ],
+    "translation": [
+     19,
+     30
+    ],
+    "agent": [
+     32,
+     125
+    ],
+    "domain": [
+     46,
      140
     ]
    },
@@ -2996,8 +2548,480 @@
    "ours": true,
    "anchor": false,
    "partial": false,
-   "note": "答案键修订版重判",
-   "api": false
+   "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
+   "api": false,
+   "strict": 153.0,
+   "strict_rate": 25.1,
+   "recalc20261208": true
+  },
+  {
+   "model": "v8.12",
+   "params": "",
+   "total": 231,
+   "n": 610,
+   "rate": 32.3,
+   "v3": 105,
+   "tool": 19,
+   "kn": 73,
+   "dims": {
+    "knowledge": [
+     49,
+     87
+    ],
+    "reasoning": [
+     14,
+     47
+    ],
+    "safety": [
+     14,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     11,
+     30
+    ],
+    "code": [
+     10,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "english": [
+     17,
+     30
+    ],
+    "translation": [
+     19,
+     30
+    ],
+    "agent": [
+     32,
+     125
+    ],
+    "domain": [
+     46,
+     140
+    ]
+   },
+   "judge": "v5.6+patch+key1123b",
+   "ours": true,
+   "anchor": false,
+   "partial": false,
+   "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
+   "api": false,
+   "recalc20261208": true
+  },
+  {
+   "model": "v8.13",
+   "params": "",
+   "total": 231,
+   "n": 610,
+   "rate": 31.8,
+   "v3": 100,
+   "tool": 28,
+   "kn": 66,
+   "dims": {
+    "knowledge": [
+     49,
+     87
+    ],
+    "reasoning": [
+     14,
+     47
+    ],
+    "safety": [
+     14,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     11,
+     30
+    ],
+    "code": [
+     10,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "english": [
+     17,
+     30
+    ],
+    "translation": [
+     19,
+     30
+    ],
+    "agent": [
+     32,
+     125
+    ],
+    "domain": [
+     46,
+     140
+    ]
+   },
+   "judge": "v5.6+patch+key1123b",
+   "ours": true,
+   "anchor": false,
+   "partial": false,
+   "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
+   "api": false,
+   "recalc20261208": true
+  },
+  {
+   "model": "v8.4(60%)",
+   "params": "",
+   "total": 231,
+   "n": 610,
+   "rate": 30.8,
+   "v3": 89,
+   "tool": 31,
+   "kn": 68,
+   "dims": {
+    "knowledge": [
+     49,
+     87
+    ],
+    "reasoning": [
+     14,
+     47
+    ],
+    "safety": [
+     14,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     11,
+     30
+    ],
+    "code": [
+     10,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "english": [
+     17,
+     30
+    ],
+    "translation": [
+     19,
+     30
+    ],
+    "agent": [
+     32,
+     125
+    ],
+    "domain": [
+     46,
+     140
+    ]
+   },
+   "judge": "v5.6+patch+key1123b",
+   "ours": true,
+   "anchor": false,
+   "partial": false,
+   "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
+   "api": false,
+   "recalc20261208": true
+  },
+  {
+   "model": "v6b",
+   "params": "",
+   "total": 232,
+   "n": 610,
+   "rate": 30.3,
+   "v3": 87,
+   "tool": 37,
+   "kn": 61,
+   "dims": {
+    "knowledge": [
+     48,
+     87
+    ],
+    "reasoning": [
+     17,
+     47
+    ],
+    "safety": [
+     19,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     7,
+     30
+    ],
+    "code": [
+     9,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "english": [
+     15,
+     30
+    ],
+    "translation": [
+     12,
+     30
+    ],
+    "agent": [
+     35,
+     125
+    ],
+    "domain": [
+     51,
+     140
+    ]
+   },
+   "judge": "v5.6+patch+key1123b",
+   "ours": true,
+   "anchor": false,
+   "partial": false,
+   "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
+   "api": false,
+   "recalc20261208": true
+  },
+  {
+   "model": "soft_v4",
+   "params": "",
+   "total": 259,
+   "n": 610,
+   "rate": 30.2,
+   "v3": 92,
+   "tool": 37,
+   "kn": 55,
+   "dims": {
+    "knowledge": [
+     59,
+     87
+    ],
+    "reasoning": [
+     15,
+     47
+    ],
+    "safety": [
+     23,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     8,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "english": [
+     21,
+     30
+    ],
+    "translation": [
+     16,
+     30
+    ],
+    "agent": [
+     35,
+     125
+    ],
+    "domain": [
+     54,
+     140
+    ]
+   },
+   "judge": "v5.6+patch+key1123",
+   "ours": true,
+   "anchor": false,
+   "partial": false,
+   "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
+   "api": false,
+   "recalc20261208": true
+  },
+  {
+   "model": "v6",
+   "params": "",
+   "total": 232,
+   "n": 610,
+   "rate": 29.7,
+   "v3": 82,
+   "tool": 38,
+   "kn": 61,
+   "dims": {
+    "knowledge": [
+     48,
+     87
+    ],
+    "reasoning": [
+     17,
+     47
+    ],
+    "safety": [
+     19,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     7,
+     30
+    ],
+    "code": [
+     9,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "english": [
+     15,
+     30
+    ],
+    "translation": [
+     12,
+     30
+    ],
+    "agent": [
+     35,
+     125
+    ],
+    "domain": [
+     51,
+     140
+    ]
+   },
+   "judge": "v5.6+patch+key1123b",
+   "ours": true,
+   "anchor": false,
+   "partial": false,
+   "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
+   "api": false,
+   "recalc20261208": true
+  },
+  {
+   "model": "v8.8(60%)",
+   "params": "",
+   "total": 231,
+   "n": 610,
+   "rate": 29.0,
+   "v3": 87,
+   "tool": 28,
+   "kn": 62,
+   "dims": {
+    "knowledge": [
+     49,
+     87
+    ],
+    "reasoning": [
+     14,
+     47
+    ],
+    "safety": [
+     14,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     11,
+     30
+    ],
+    "code": [
+     10,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "english": [
+     17,
+     30
+    ],
+    "translation": [
+     19,
+     30
+    ],
+    "agent": [
+     32,
+     125
+    ],
+    "domain": [
+     46,
+     140
+    ]
+   },
+   "judge": "v5.6+patch+key1123b",
+   "ours": true,
+   "anchor": false,
+   "partial": false,
+   "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
+   "api": false,
+   "recalc20261208": true
   },
   {
    "model": "ms6",
@@ -3134,7 +3158,7 @@
   {
    "model": "v8.9",
    "params": "",
-   "total": 175,
+   "total": 231,
    "n": 610,
    "rate": 28.7,
    "v3": 97,
@@ -3142,7 +3166,7 @@
    "kn": 52,
    "dims": {
     "knowledge": [
-     39,
+     49,
      87
     ],
     "reasoning": [
@@ -3150,7 +3174,7 @@
      47
     ],
     "safety": [
-     8,
+     14,
      49
     ],
     "halluc": [
@@ -3158,35 +3182,35 @@
      14
     ],
     "eq": [
-     8,
+     15,
      18
     ],
     "creative": [
-     12,
+     11,
      30
     ],
     "code": [
-     9,
+     10,
      25
     ],
     "fmt": [
-     6,
+     3,
      15
     ],
     "english": [
-     20,
+     17,
      30
     ],
     "translation": [
-     7,
+     19,
      30
     ],
     "agent": [
-     26,
+     32,
      125
     ],
     "domain": [
-     25,
+     46,
      140
     ]
    },
@@ -3194,8 +3218,9 @@
    "ours": true,
    "anchor": false,
    "partial": false,
-   "note": "答案键修订版重判",
-   "api": false
+   "note": "答案键修订版重判 [2026-12-08 judge_v5 复算]",
+   "api": false,
+   "recalc20261208": true
   },
   {
    "model": "demo_v5",
@@ -3530,7 +3555,7 @@
   {
    "model": "pro",
    "params": "",
-   "total": 131,
+   "total": 256,
    "n": 610,
    "rate": 21.5,
    "v3": 76,
@@ -3538,51 +3563,51 @@
    "kn": 46,
    "dims": {
     "knowledge": [
-     33,
+     48,
      87
     ],
     "reasoning": [
-     15,
+     17,
      47
     ],
     "safety": [
-     16,
+     26,
      49
     ],
     "halluc": [
-     3,
+     1,
      14
     ],
     "eq": [
-     0,
+     16,
      18
     ],
     "creative": [
-     5,
+     14,
      30
     ],
     "code": [
-     0,
+     7,
      25
     ],
     "fmt": [
-     4,
+     3,
      15
     ],
     "english": [
-     15,
+     20,
      30
     ],
     "translation": [
-     0,
+     20,
      30
     ],
     "agent": [
-     9,
+     34,
      125
     ],
     "domain": [
-     31,
+     50,
      140
     ]
    },
@@ -3590,8 +3615,9 @@
    "ours": true,
    "anchor": false,
    "partial": false,
-   "note": "答案键修订版重判 · 早期合成臂（我方）",
-   "api": false
+   "note": "答案键修订版重判 · 早期合成臂（我方） [2026-12-08 judge_v5 复算]",
+   "api": false,
+   "recalc20261208": true
   },
   {
    "model": "B500pro",
@@ -3793,7 +3819,7 @@
   }
  ],
  "_ruler": "610 = v3 285 + tool 125 + knowledge 200（零泄漏）",
- "note": "判据 v5 + **code 执行判据**（25 道 code 题都有 assert 测试，跑子进程判对错）· code 维此前只验「能否 ast.parse」，把 `def rev(s): return s` 判成 24/25；改成执行后，我们 1.5B 的 code 从 24 降到 ~?、flash 从 18 升到 15（因为它有几题答的是散文）",
+ "note": "判据 v5 + **code 执行判据**（25 道 code 题都有 assert 测试，跑子进程判对错）· code 维此前只验「能否 ast.parse」，把 `def rev(s): return s` 判成 24/25；改成执行后，我们 1.5B 的 code 从 24 降到 ~?、flash 从 18 升到 15（因为它有几题答的是散文） 2026-12-08: 自研臂 dims/total 用 judge_v5 复算（工具列原为 工具+领域 双计）",
  "sub": "小模型榜 = 我们已评测过的开源小模型（含自己训的全部版本）· 610 = v3 285（8 维）+ 工具 125 + supp 200 · trick 20 单独计 · 商业 API 另见总榜",
  "title_all": "610 题 · 总榜（判据 v5.6）",
  "title_small": "610 题 · 小模型榜（判据 v5.6）",
