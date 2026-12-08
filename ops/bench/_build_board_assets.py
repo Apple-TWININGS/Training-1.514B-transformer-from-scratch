@@ -130,7 +130,7 @@ def plot_board(rows: list[dict], out: pathlib.Path, title: str, top: int = 30,
                Patch(color=C_SUITE["supp"], label="supp (200)")]
     ax.legend(handles=handles, fontsize=7.5, frameon=False, ncol=3, loc="lower right")
     #: 模型名颜色：红=我方，紫=API 锚点，灰=可下载权重（与分卷颜色不冲突）
-    ax.text(0.995, -0.115, "model names: red = ours · purple = API anchor · grey = downloadable weights",
+    ax.text(0.995, -0.115, "model names: red = ours · purple = external · grey = legacy (no per-dim)",
             transform=ax.transAxes, ha="right", fontsize=6.5, color="#666")
     fig.tight_layout()
     fig.savefig(out, dpi=160)
@@ -181,7 +181,7 @@ img{{max-width:1100px;width:100%;margin:16px 0}}
 </style></head><body>
 <h1>{html.escape(title)}</h1>
 <div class="sub">判据见 <code>docs/bench/610-leaderboard-v5.md</code>；跨判据分数不可比。
-绿底=该维通过率；<span style="color:{C_OURS}">红=我方</span>，<span style="color:{C_API}">蓝=API 锚点</span>，浅蓝=可下载权重。</div>
+绿底=该维通过率；<span style="color:{C_OURS}">红=自研（我方）</span>，<span style="color:{C_API}">紫=外部模型</span>，灰格=该行无分维数据。</div>
 <img src="{png}" alt="board">
 <table><thead><tr><th>#</th><th>模型</th><th>610</th><th>v3</th><th>tool</th><th>通过率</th>{head}<th>判据</th></tr></thead>
 <tbody>{''.join(trs)}</tbody></table>
