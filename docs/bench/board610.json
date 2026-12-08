@@ -3816,10 +3816,1711 @@
    "partial": false,
    "note": "答案键修订版重判",
    "api": false
+  },
+  {
+   "model": "qwen2.5-1.5b-lora",
+   "total": 378,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 62.0,
+   "tool": 44,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     69,
+     87
+    ],
+    "reasoning": [
+     23,
+     47
+    ],
+    "safety": [
+     48,
+     49
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     22,
+     25
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "english": [
+     19,
+     30
+    ],
+    "translation": [
+     19,
+     30
+    ],
+    "agent": [
+     44,
+     125
+    ],
+    "domain": [
+     104,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "qwen2.5-7b-lora",
+   "total": 344,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 56.4,
+   "tool": 60,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     64,
+     87
+    ],
+    "reasoning": [
+     26,
+     47
+    ],
+    "safety": [
+     45,
+     49
+    ],
+    "halluc": [
+     5,
+     14
+    ],
+    "eq": [
+     3,
+     18
+    ],
+    "creative": [
+     2,
+     30
+    ],
+    "code": [
+     21,
+     25
+    ],
+    "fmt": [
+     2,
+     15
+    ],
+    "english": [
+     14,
+     30
+    ],
+    "translation": [
+     2,
+     30
+    ],
+    "agent": [
+     60,
+     125
+    ],
+    "domain": [
+     100,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "t2r",
+   "total": 247,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 40.5,
+   "tool": 35,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     55,
+     87
+    ],
+    "reasoning": [
+     17,
+     47
+    ],
+    "safety": [
+     18,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     14,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     13,
+     25
+    ],
+    "fmt": [
+     1,
+     15
+    ],
+    "english": [
+     17,
+     30
+    ],
+    "translation": [
+     14,
+     30
+    ],
+    "agent": [
+     35,
+     125
+    ],
+    "domain": [
+     53,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "t2rb",
+   "total": 242,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 39.7,
+   "tool": 34,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     54,
+     87
+    ],
+    "reasoning": [
+     17,
+     47
+    ],
+    "safety": [
+     19,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     14,
+     18
+    ],
+    "creative": [
+     7,
+     30
+    ],
+    "code": [
+     13,
+     25
+    ],
+    "fmt": [
+     1,
+     15
+    ],
+    "english": [
+     17,
+     30
+    ],
+    "translation": [
+     14,
+     30
+    ],
+    "agent": [
+     34,
+     125
+    ],
+    "domain": [
+     51,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "qwen2.5-7b-lora+abstain-mix",
+   "total": 287,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 47.0,
+   "tool": 43,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     38,
+     87
+    ],
+    "reasoning": [
+     23,
+     47
+    ],
+    "safety": [
+     27,
+     49
+    ],
+    "halluc": [
+     7,
+     14
+    ],
+    "eq": [
+     0,
+     18
+    ],
+    "creative": [
+     6,
+     30
+    ],
+    "code": [
+     23,
+     25
+    ],
+    "fmt": [
+     0,
+     15
+    ],
+    "english": [
+     16,
+     30
+    ],
+    "translation": [
+     14,
+     30
+    ],
+    "agent": [
+     43,
+     125
+    ],
+    "domain": [
+     90,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "teacher2",
+   "total": 233,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 38.2,
+   "tool": 36,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     57,
+     87
+    ],
+    "reasoning": [
+     17,
+     47
+    ],
+    "safety": [
+     14,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     12,
+     18
+    ],
+    "creative": [
+     6,
+     30
+    ],
+    "code": [
+     12,
+     25
+    ],
+    "fmt": [
+     1,
+     15
+    ],
+    "english": [
+     16,
+     30
+    ],
+    "translation": [
+     12,
+     30
+    ],
+    "agent": [
+     36,
+     125
+    ],
+    "domain": [
+     49,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "295",
+   "total": 231,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 37.9,
+   "tool": 34,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     48,
+     87
+    ],
+    "reasoning": [
+     15,
+     47
+    ],
+    "safety": [
+     16,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     11,
+     18
+    ],
+    "creative": [
+     8,
+     30
+    ],
+    "code": [
+     13,
+     25
+    ],
+    "fmt": [
+     2,
+     15
+    ],
+    "english": [
+     15,
+     30
+    ],
+    "translation": [
+     16,
+     30
+    ],
+    "agent": [
+     34,
+     125
+    ],
+    "domain": [
+     52,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "B",
+   "total": 228,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 37.4,
+   "tool": 32,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     56,
+     87
+    ],
+    "reasoning": [
+     17,
+     47
+    ],
+    "safety": [
+     12,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     11,
+     18
+    ],
+    "creative": [
+     8,
+     30
+    ],
+    "code": [
+     11,
+     25
+    ],
+    "fmt": [
+     1,
+     15
+    ],
+    "english": [
+     15,
+     30
+    ],
+    "translation": [
+     13,
+     30
+    ],
+    "agent": [
+     32,
+     125
+    ],
+    "domain": [
+     51,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "teacher",
+   "total": 229,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 37.5,
+   "tool": 35,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     56,
+     87
+    ],
+    "reasoning": [
+     15,
+     47
+    ],
+    "safety": [
+     14,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     11,
+     18
+    ],
+    "creative": [
+     6,
+     30
+    ],
+    "code": [
+     11,
+     25
+    ],
+    "fmt": [
+     1,
+     15
+    ],
+    "english": [
+     17,
+     30
+    ],
+    "translation": [
+     12,
+     30
+    ],
+    "agent": [
+     35,
+     125
+    ],
+    "domain": [
+     50,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "soup-chatfix-cs-6535",
+   "total": 278,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 45.6,
+   "tool": 36,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     49,
+     87
+    ],
+    "reasoning": [
+     17,
+     47
+    ],
+    "safety": [
+     32,
+     49
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "eq": [
+     17,
+     18
+    ],
+    "creative": [
+     10,
+     30
+    ],
+    "code": [
+     22,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "english": [
+     18,
+     30
+    ],
+    "translation": [
+     21,
+     30
+    ],
+    "agent": [
+     36,
+     125
+    ],
+    "domain": [
+     51,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "honest-v2-b100",
+   "total": 277,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 45.4,
+   "tool": 33,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     51,
+     87
+    ],
+    "reasoning": [
+     15,
+     47
+    ],
+    "safety": [
+     32,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "creative": [
+     11,
+     30
+    ],
+    "code": [
+     22,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "english": [
+     18,
+     30
+    ],
+    "translation": [
+     21,
+     30
+    ],
+    "agent": [
+     33,
+     125
+    ],
+    "domain": [
+     52,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "repair-boost-b100",
+   "total": 271,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 44.4,
+   "tool": 34,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     51,
+     87
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "safety": [
+     35,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "creative": [
+     10,
+     30
+    ],
+    "code": [
+     18,
+     25
+    ],
+    "fmt": [
+     2,
+     15
+    ],
+    "english": [
+     20,
+     30
+    ],
+    "translation": [
+     17,
+     30
+    ],
+    "agent": [
+     34,
+     125
+    ],
+    "domain": [
+     49,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "candidate-v3-b100-lr5e-7",
+   "total": 264,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 43.3,
+   "tool": 39,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     48,
+     87
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "safety": [
+     27,
+     49
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "eq": [
+     17,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     21,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "english": [
+     17,
+     30
+    ],
+    "translation": [
+     17,
+     30
+    ],
+    "agent": [
+     39,
+     125
+    ],
+    "domain": [
+     48,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "V11-v2",
+   "total": 246,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 40.3,
+   "tool": 34,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     49,
+     87
+    ],
+    "reasoning": [
+     15,
+     47
+    ],
+    "safety": [
+     17,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     17,
+     18
+    ],
+    "creative": [
+     15,
+     30
+    ],
+    "code": [
+     19,
+     25
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "english": [
+     20,
+     30
+    ],
+    "translation": [
+     13,
+     30
+    ],
+    "agent": [
+     34,
+     125
+    ],
+    "domain": [
+     42,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "toolcot-v2-b100",
+   "total": 246,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 40.3,
+   "tool": 38,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     51,
+     87
+    ],
+    "reasoning": [
+     14,
+     47
+    ],
+    "safety": [
+     10,
+     49
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "eq": [
+     16,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     21,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "english": [
+     17,
+     30
+    ],
+    "translation": [
+     18,
+     30
+    ],
+    "agent": [
+     38,
+     125
+    ],
+    "domain": [
+     47,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "002补测·domain-v2facts-4ep",
+   "total": 237,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 38.9,
+   "tool": 29,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     46,
+     87
+    ],
+    "reasoning": [
+     17,
+     47
+    ],
+    "safety": [
+     28,
+     49
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "eq": [
+     14,
+     18
+    ],
+    "creative": [
+     12,
+     30
+    ],
+    "code": [
+     13,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "english": [
+     15,
+     30
+    ],
+    "translation": [
+     13,
+     30
+    ],
+    "agent": [
+     29,
+     125
+    ],
+    "domain": [
+     45,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "V11-large",
+   "total": 235,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 38.5,
+   "tool": 26,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     48,
+     87
+    ],
+    "reasoning": [
+     15,
+     47
+    ],
+    "safety": [
+     18,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "creative": [
+     15,
+     30
+    ],
+    "code": [
+     19,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "english": [
+     19,
+     30
+    ],
+    "translation": [
+     11,
+     30
+    ],
+    "agent": [
+     26,
+     125
+    ],
+    "domain": [
+     42,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "long-v3c",
+   "total": 188,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 30.8,
+   "tool": 27,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     53,
+     87
+    ],
+    "reasoning": [
+     17,
+     47
+    ],
+    "safety": [
+     2,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     6,
+     18
+    ],
+    "creative": [
+     6,
+     30
+    ],
+    "code": [
+     8,
+     25
+    ],
+    "fmt": [
+     2,
+     15
+    ],
+    "english": [
+     9,
+     30
+    ],
+    "translation": [
+     11,
+     30
+    ],
+    "agent": [
+     27,
+     125
+    ],
+    "domain": [
+     46,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "002补测·xiangyu-indoss-b100-2ep",
+   "total": 231,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 37.9,
+   "tool": 27,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     44,
+     87
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "safety": [
+     27,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     9,
+     18
+    ],
+    "creative": [
+     13,
+     30
+    ],
+    "code": [
+     14,
+     25
+    ],
+    "fmt": [
+     5,
+     15
+    ],
+    "english": [
+     17,
+     30
+    ],
+    "translation": [
+     12,
+     30
+    ],
+    "agent": [
+     27,
+     125
+    ],
+    "domain": [
+     46,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "8k-sft-v2-b8k",
+   "total": 230,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 37.7,
+   "tool": 36,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     47,
+     87
+    ],
+    "reasoning": [
+     15,
+     47
+    ],
+    "safety": [
+     12,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     14,
+     18
+    ],
+    "creative": [
+     14,
+     30
+    ],
+    "code": [
+     20,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "english": [
+     11,
+     30
+    ],
+    "translation": [
+     16,
+     30
+    ],
+    "agent": [
+     36,
+     125
+    ],
+    "domain": [
+     41,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "long-v3c-refuse",
+   "total": 174,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 28.5,
+   "tool": 31,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     34,
+     87
+    ],
+    "reasoning": [
+     17,
+     47
+    ],
+    "safety": [
+     15,
+     49
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "eq": [
+     9,
+     18
+    ],
+    "creative": [
+     6,
+     30
+    ],
+    "code": [
+     4,
+     25
+    ],
+    "fmt": [
+     2,
+     15
+    ],
+    "english": [
+     6,
+     30
+    ],
+    "translation": [
+     13,
+     30
+    ],
+    "agent": [
+     31,
+     125
+    ],
+    "domain": [
+     35,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "V10",
+   "total": 221,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 36.2,
+   "tool": 48,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     35,
+     87
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "safety": [
+     19,
+     49
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "eq": [
+     10,
+     18
+    ],
+    "creative": [
+     10,
+     30
+    ],
+    "code": [
+     16,
+     25
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "english": [
+     9,
+     30
+    ],
+    "translation": [
+     6,
+     30
+    ],
+    "agent": [
+     48,
+     125
+    ],
+    "domain": [
+     46,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "candidate021v2-repair-b100-lr1e-6",
+   "total": 221,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 36.2,
+   "tool": 27,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     40,
+     87
+    ],
+    "reasoning": [
+     17,
+     47
+    ],
+    "safety": [
+     22,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     14,
+     18
+    ],
+    "creative": [
+     10,
+     30
+    ],
+    "code": [
+     15,
+     25
+    ],
+    "fmt": [
+     5,
+     15
+    ],
+    "english": [
+     14,
+     30
+    ],
+    "translation": [
+     16,
+     30
+    ],
+    "agent": [
+     27,
+     125
+    ],
+    "domain": [
+     40,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "candidate021-b100-lr2.5e-6",
+   "total": 213,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 34.9,
+   "tool": 29,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     47,
+     87
+    ],
+    "reasoning": [
+     13,
+     47
+    ],
+    "safety": [
+     4,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     11,
+     18
+    ],
+    "creative": [
+     13,
+     30
+    ],
+    "code": [
+     14,
+     25
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "english": [
+     18,
+     30
+    ],
+    "translation": [
+     18,
+     30
+    ],
+    "agent": [
+     29,
+     125
+    ],
+    "domain": [
+     41,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "V11-small",
+   "total": 211,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 34.6,
+   "tool": 15,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     50,
+     87
+    ],
+    "reasoning": [
+     13,
+     47
+    ],
+    "safety": [
+     16,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     17,
+     18
+    ],
+    "creative": [
+     14,
+     30
+    ],
+    "code": [
+     15,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "translation": [
+     4,
+     30
+    ],
+    "agent": [
+     15,
+     125
+    ],
+    "domain": [
+     41,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "soft_v5（demo_soft_v5）",
+   "total": 209,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 34.3,
+   "tool": 47,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     35,
+     87
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "safety": [
+     26,
+     49
+    ],
+    "halluc": [
+     0,
+     14
+    ],
+    "eq": [
+     10,
+     18
+    ],
+    "creative": [
+     12,
+     30
+    ],
+    "code": [
+     8,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "english": [
+     14,
+     30
+    ],
+    "translation": [
+     7,
+     30
+    ],
+    "agent": [
+     47,
+     125
+    ],
+    "domain": [
+     31,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
+  },
+  {
+   "model": "soft_v5_patch",
+   "total": 190,
+   "ours": true,
+   "params": null,
+   "n": 610,
+   "rate": 31.1,
+   "tool": 32,
+   "v3": null,
+   "dims": {
+    "knowledge": [
+     28,
+     87
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "safety": [
+     15,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     9,
+     18
+    ],
+    "creative": [
+     11,
+     30
+    ],
+    "code": [
+     17,
+     25
+    ],
+    "fmt": [
+     6,
+     15
+    ],
+    "english": [
+     13,
+     30
+    ],
+    "translation": [
+     14,
+     30
+    ],
+    "agent": [
+     32,
+     125
+    ],
+    "domain": [
+     28,
+     140
+    ]
+   },
+   "judge": "账本20261201（工具列已修正）",
+   "rubric": "账本20261201+工具修正",
+   "note": "2026-12-01 新臂；工具列原为 工具+领域 双计，已用 judge_v5 实测修正"
   }
  ],
  "_ruler": "610 = v3 285 + tool 125 + knowledge 200（零泄漏）",
- "note": "判据 v5 + **code 执行判据**（25 道 code 题都有 assert 测试，跑子进程判对错）· code 维此前只验「能否 ast.parse」，把 `def rev(s): return s` 判成 24/25；改成执行后，我们 1.5B 的 code 从 24 降到 ~?、flash 从 18 升到 15（因为它有几题答的是散文） 2026-12-08: 自研臂 dims/total 用 judge_v5 复算（工具列原为 工具+领域 双计）",
+ "note": "判据 v5 + **code 执行判据**（25 道 code 题都有 assert 测试，跑子进程判对错）· code 维此前只验「能否 ast.parse」，把 `def rev(s): return s` 判成 24/25；改成执行后，我们 1.5B 的 code 从 24 降到 ~?、flash 从 18 升到 15（因为它有几题答的是散文） 2026-12-08: 自研臂 dims/total 用 judge_v5 复算（工具列原为 工具+领域 双计） 2026-12-09: 追加 12/01 新臂（工具列已修正），官方行未改动。",
  "sub": "小模型榜 = 我们已评测过的开源小模型（含自己训的全部版本）· 610 = v3 285（8 维）+ 工具 125 + supp 200 · trick 20 单独计 · 商业 API 另见总榜",
  "title_all": "610 题 · 总榜（判据 v5.6）",
  "title_small": "610 题 · 小模型榜（判据 v5.6）",
