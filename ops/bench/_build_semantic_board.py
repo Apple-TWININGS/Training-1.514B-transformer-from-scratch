@@ -46,7 +46,7 @@ def plot_semantic(rows, out, title):
         elif r.get("ours"):
             colors.append("#c94f37")
         else:
-            colors.append("#6a3d9a")
+            colors.append("#7d8899")
     ax.barh(names, vals, color=colors)
     for y, v in enumerate(vals):
         ax.text(v + 4, y, str(v), va="center", fontsize=7.5)
