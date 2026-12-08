@@ -22,6 +22,60 @@ DIM_MAX = {"knowledge":87,"reasoning":47,"safety":49,"halluc":14,"eq":18,"creati
            "english":30,"translation":30,"agent":125,"domain":140}
 
 
+def plot_semantic(rows, out, title):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Patch
+    matplotlib.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
+    matplotlib.rcParams["axes.unicode_minus"] = False
+    rows = sorted(rows, key=lambda r: -(r.get("total") or 0))
+    dims = ["knowledge","reasoning","safety","halluc","eq","creative","code","fmt","english","translation","agent","domain"]
+    cn = ["知识","推理","安全","抗幻觉","共情","创作","代码","格式","英语","翻译","工具","领域"]
+    nmax = {"knowledge":87,"reasoning":47,"safety":49,"halluc":14,"eq":18,"creative":30,"code":25,"fmt":15,"english":30,"translation":30,"agent":125,"domain":140}
+    n = len(rows)
+    fig = plt.figure(figsize=(16.5, max(6.0, 0.30 * n + 2.2)))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 1.55], wspace=0.02)
+    ax = fig.add_subplot(gs[0]); axh = fig.add_subplot(gs[1])
+    names = [r["model"] if len(r["model"]) <= 26 else r["model"][:25] + "…" for r in rows][::-1]
+    vals = [r["total"] for r in rows][::-1]
+    colors = []
+    for r in rows[::-1]:
+        if r.get("model") in ("Qwen4-MAX","DeepSeek-Flash","Gemini-4-Argon") or not r.get("dims"):
+            colors.append("#aaaaaa")
+        elif r.get("ours"):
+            colors.append("#c94f37")
+        else:
+            colors.append("#6a3d9a")
+    ax.barh(names, vals, color=colors)
+    for y, v in enumerate(vals):
+        ax.text(v + 4, y, str(v), va="center", fontsize=7.5)
+    ax.set_xlim(0, max(vals) * 1.13); ax.set_xlabel("610", fontsize=8)
+    ax.tick_params(labelsize=7.5)
+    for sp in ("top", "right"): ax.spines[sp].set_visible(False)
+    ax.set_title("总分", fontsize=10)
+    # heatmap（缺失 = 灰格 + —）
+    for j, d in enumerate(dims):
+        for i, r in enumerate(rows[::-1]):
+            v = (r.get("dims") or {}).get(d)
+            if v:
+                pct = v[0] / nmax[d]
+                axh.add_patch(plt.Rectangle((j, i - 0.5), 1, 1, color=plt.cm.YlGnBu(0.08 + 0.85 * pct)))
+                axh.text(j + 0.5, i, str(v[0]), ha="center", va="center", fontsize=6.5,
+                         color="white" if pct > 0.55 else "#222")
+            else:
+                axh.add_patch(plt.Rectangle((j, i - 0.5), 1, 1, color="#e6e6e6"))
+                axh.text(j + 0.5, i, "—", ha="center", va="center", fontsize=6.5, color="#999")
+    axh.set_xlim(0, len(dims)); axh.set_ylim(-0.5, n - 0.5)
+    axh.set_xticks([j + 0.5 for j in range(len(dims))]); axh.set_xticklabels([f"{c}/{nmax[d]}" for c, d in zip(cn, dims)], fontsize=7)
+    axh.set_yticks([]); axh.tick_params(axis="x", rotation=0)
+    for sp in axh.spines.values(): sp.set_visible(False)
+    axh.set_title("分维通过数（灰 = legacy 无数据）", fontsize=10)
+    fig.suptitle(title, fontsize=11)
+    fig.tight_layout(rect=[0, 0, 1, 0.95]); fig.savefig(out, dpi=150); plt.close(fig)
+    print("saved", out.name)
+
+
 def main() -> int:
     spec = importlib.util.spec_from_file_location("bba", ROOT / "ops/bench/_build_board_assets.py")
     bba = importlib.util.module_from_spec(spec); spec.loader.exec_module(bba)
@@ -81,11 +135,9 @@ def main() -> int:
     out = sorted(rows.values(), key=lambda r: -r["total"])
     (BENCH / "board610_semantic.json").write_text(json.dumps({"title": "610 语义榜（DeepSeek semantic）", "rows": out},
                                                              ensure_ascii=False, indent=1), encoding="utf-8")
-    # 无分维的 legacy 行不画热力图（空白格会被误读成 0），单独在图注列出
-    plot_rows = [r for r in out if r.get("dims")]
+    title = "610 board — semantic ruler (DeepSeek rejudge; grey = legacy, no per-dim data)"
+    plot_semantic(out, BENCH / "board610_semantic.png", title)
     legacy_rows = [r for r in out if not r.get("dims")]
-    title = "610 board — semantic ruler (DeepSeek rejudge; only rows with per-dim data plotted)"
-    bba.plot_board_twopanel(plot_rows, BENCH / "board610_semantic.png", title, top=30, max_ours=14)
     (BENCH / "board610_semantic_legacy.txt").write_text(
         "legacy（仅有总分、无分维数据）：" + " · ".join(f"{r['model']} {r['total']}" for r in legacy_rows),
         encoding="utf-8")
