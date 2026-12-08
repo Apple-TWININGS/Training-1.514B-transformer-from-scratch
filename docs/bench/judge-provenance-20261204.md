@@ -45,3 +45,13 @@ across `judge_id` values.
 3. Cross-judge: run a second judge (local Qwen3-32B on the spare A800) over the same answers, report
    agreement / Cohen's kappa with DeepSeek, and hand-review the disagreements (few dozen items).
 4. Until then, report every semantic number as `deepseek-chat rubric v1`, not as an absolute score.
+
+## 2026-12-09 补充：Qwen2.5-7B 的「分数不一致」解释
+
+- 我们只对 Qwen2.5-7B 做过**一次** LoRA（73k 象屿 + 8k replay），不存在“旧 v 系列 LoRA”。
+- 榜面出现 344 / 415 / 482 / 549 四个数，来源不同：
+  - **344** = `board610.json`（规则 v5.6+patch）当前规则分 ← 引用这个
+  - **415** = 账本「610（语义）」列，DeepSeek 语义重判
+  - **482** = 1123 之前的旧 prompt 规则分（已废弃口径，**不可与 344 比较**）
+  - **549** = `board_merged.json` 的语义重判分（与规则分不可混排）
+- 已处理：`board_merged.json` 每行补 `judge_id`；Qwen2.5-7B 两行改名带口径（语义549 / 语义541），旧 482 标注为不可比。
