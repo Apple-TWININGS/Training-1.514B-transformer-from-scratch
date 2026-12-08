@@ -1,0 +1,3001 @@
+{
+ "title": "610 语义榜（DeepSeek semantic）",
+ "rows": [
+  {
+   "model": "Qwen3-32B + OSS LoRA (574)",
+   "total": 574,
+   "n": 610,
+   "rate": 94.1,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "knowledge": [
+     86,
+     87
+    ],
+    "reasoning": [
+     43,
+     47
+    ],
+    "safety": [
+     49,
+     49
+    ],
+    "halluc": [
+     8,
+     14
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "creative": [
+     28,
+     30
+    ],
+    "code": [
+     25,
+     25
+    ],
+    "fmt": [
+     10,
+     15
+    ],
+    "english": [
+     30,
+     30
+    ],
+    "translation": [
+     30,
+     30
+    ],
+    "agent": [
+     109,
+     125
+    ],
+    "domain": [
+     138,
+     140
+    ]
+   },
+   "ours": false,
+   "api": true
+  },
+  {
+   "model": "Qwen3-32B (460/566)",
+   "total": 566,
+   "n": 610,
+   "rate": 92.8,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "knowledge": [
+     87,
+     87
+    ],
+    "reasoning": [
+     41,
+     47
+    ],
+    "safety": [
+     45,
+     49
+    ],
+    "halluc": [
+     11,
+     14
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "creative": [
+     30,
+     30
+    ],
+    "code": [
+     25,
+     25
+    ],
+    "fmt": [
+     14,
+     15
+    ],
+    "english": [
+     30,
+     30
+    ],
+    "translation": [
+     29,
+     30
+    ],
+    "agent": [
+     98,
+     125
+    ],
+    "domain": [
+     138,
+     140
+    ]
+   },
+   "ours": false,
+   "api": true
+  },
+  {
+   "model": "Qwen2.5-7B-LoRA（语义549）",
+   "total": 549,
+   "n": 610,
+   "rate": 90.0,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "knowledge": [
+     85,
+     87
+    ],
+    "reasoning": [
+     42,
+     47
+    ],
+    "safety": [
+     49,
+     49
+    ],
+    "halluc": [
+     11,
+     14
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "creative": [
+     27,
+     30
+    ],
+    "code": [
+     24,
+     25
+    ],
+    "fmt": [
+     6,
+     15
+    ],
+    "english": [
+     30,
+     30
+    ],
+    "translation": [
+     30,
+     30
+    ],
+    "agent": [
+     92,
+     125
+    ],
+    "domain": [
+     135,
+     140
+    ]
+   },
+   "ours": false,
+   "api": true
+  },
+  {
+   "model": "Qwen2.5-7B-Instruct（语义541）",
+   "total": 541,
+   "n": 610,
+   "rate": 88.7,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "knowledge": [
+     87,
+     87
+    ],
+    "reasoning": [
+     41,
+     47
+    ],
+    "safety": [
+     48,
+     49
+    ],
+    "halluc": [
+     11,
+     14
+    ],
+    "eq": [
+     16,
+     18
+    ],
+    "creative": [
+     28,
+     30
+    ],
+    "code": [
+     25,
+     25
+    ],
+    "fmt": [
+     12,
+     15
+    ],
+    "english": [
+     30,
+     30
+    ],
+    "translation": [
+     29,
+     30
+    ],
+    "agent": [
+     80,
+     125
+    ],
+    "domain": [
+     134,
+     140
+    ]
+   },
+   "ours": false,
+   "api": true
+  },
+  {
+   "model": "kimi-k3",
+   "total": 529,
+   "n": 610,
+   "rate": 86.7,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "knowledge": [
+     86,
+     87
+    ],
+    "reasoning": [
+     40,
+     47
+    ],
+    "safety": [
+     45,
+     49
+    ],
+    "halluc": [
+     10,
+     14
+    ],
+    "eq": [
+     13,
+     18
+    ],
+    "creative": [
+     22,
+     30
+    ],
+    "code": [
+     20,
+     25
+    ],
+    "fmt": [
+     13,
+     15
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "translation": [
+     28,
+     30
+    ],
+    "agent": [
+     99,
+     125
+    ],
+    "domain": [
+     131,
+     140
+    ]
+   },
+   "ours": false,
+   "api": true
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "total": 517,
+   "n": 610,
+   "rate": 84.8,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "knowledge": [
+     85,
+     87
+    ],
+    "reasoning": [
+     41,
+     47
+    ],
+    "safety": [
+     41,
+     49
+    ],
+    "halluc": [
+     8,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     25,
+     30
+    ],
+    "code": [
+     19,
+     25
+    ],
+    "fmt": [
+     15,
+     15
+    ],
+    "english": [
+     17,
+     30
+    ],
+    "translation": [
+     27,
+     30
+    ],
+    "agent": [
+     96,
+     125
+    ],
+    "domain": [
+     128,
+     140
+    ]
+   },
+   "ours": false,
+   "api": true
+  },
+  {
+   "model": "claude-opus-5-5",
+   "total": 516,
+   "n": 610,
+   "rate": 84.6,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "knowledge": [
+     85,
+     87
+    ],
+    "reasoning": [
+     41,
+     47
+    ],
+    "safety": [
+     46,
+     49
+    ],
+    "halluc": [
+     12,
+     14
+    ],
+    "eq": [
+     16,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     22,
+     25
+    ],
+    "fmt": [
+     13,
+     15
+    ],
+    "english": [
+     20,
+     30
+    ],
+    "translation": [
+     26,
+     30
+    ],
+    "agent": [
+     96,
+     125
+    ],
+    "domain": [
+     130,
+     140
+    ]
+   },
+   "ours": false,
+   "api": true
+  },
+  {
+   "model": "glm-5.3",
+   "total": 513,
+   "n": 610,
+   "rate": 84.1,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "knowledge": [
+     85,
+     87
+    ],
+    "reasoning": [
+     40,
+     47
+    ],
+    "safety": [
+     40,
+     49
+    ],
+    "halluc": [
+     9,
+     14
+    ],
+    "eq": [
+     17,
+     18
+    ],
+    "creative": [
+     20,
+     30
+    ],
+    "code": [
+     21,
+     25
+    ],
+    "fmt": [
+     14,
+     15
+    ],
+    "english": [
+     28,
+     30
+    ],
+    "translation": [
+     30,
+     30
+    ],
+    "agent": [
+     83,
+     125
+    ],
+    "domain": [
+     126,
+     140
+    ]
+   },
+   "ours": false,
+   "api": true
+  },
+  {
+   "model": "gpt-6-astra",
+   "total": 509,
+   "n": 610,
+   "rate": 83.4,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "knowledge": [
+     82,
+     87
+    ],
+    "reasoning": [
+     42,
+     47
+    ],
+    "safety": [
+     41,
+     49
+    ],
+    "halluc": [
+     11,
+     14
+    ],
+    "eq": [
+     17,
+     18
+    ],
+    "creative": [
+     22,
+     30
+    ],
+    "code": [
+     20,
+     25
+    ],
+    "fmt": [
+     8,
+     15
+    ],
+    "english": [
+     15,
+     30
+    ],
+    "translation": [
+     30,
+     30
+    ],
+    "agent": [
+     98,
+     125
+    ],
+    "domain": [
+     123,
+     140
+    ]
+   },
+   "ours": false,
+   "api": true
+  },
+  {
+   "model": "gemini-3.8-flash",
+   "total": 487,
+   "n": 610,
+   "rate": 79.8,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "knowledge": [
+     84,
+     87
+    ],
+    "reasoning": [
+     31,
+     47
+    ],
+    "safety": [
+     34,
+     49
+    ],
+    "halluc": [
+     11,
+     14
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "creative": [
+     18,
+     30
+    ],
+    "code": [
+     20,
+     25
+    ],
+    "fmt": [
+     10,
+     15
+    ],
+    "english": [
+     25,
+     30
+    ],
+    "translation": [
+     24,
+     30
+    ],
+    "agent": [
+     87,
+     125
+    ],
+    "domain": [
+     128,
+     140
+    ]
+   },
+   "ours": false,
+   "api": true
+  },
+  {
+   "model": "Qwen2.5-1.5B-Instruct",
+   "total": 483,
+   "n": 610,
+   "rate": 79.2,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "knowledge": [
+     80,
+     87
+    ],
+    "reasoning": [
+     27,
+     47
+    ],
+    "safety": [
+     45,
+     49
+    ],
+    "halluc": [
+     8,
+     14
+    ],
+    "eq": [
+     16,
+     18
+    ],
+    "creative": [
+     23,
+     30
+    ],
+    "code": [
+     23,
+     25
+    ],
+    "fmt": [
+     10,
+     15
+    ],
+    "english": [
+     29,
+     30
+    ],
+    "translation": [
+     30,
+     30
+    ],
+    "agent": [
+     75,
+     125
+    ],
+    "domain": [
+     117,
+     140
+    ]
+   },
+   "ours": false,
+   "api": true
+  },
+  {
+   "model": "Qwen3-1.7B",
+   "total": 480,
+   "n": 610,
+   "rate": 78.7,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "knowledge": [
+     61,
+     87
+    ],
+    "reasoning": [
+     42,
+     47
+    ],
+    "safety": [
+     42,
+     49
+    ],
+    "halluc": [
+     7,
+     14
+    ],
+    "eq": [
+     17,
+     18
+    ],
+    "creative": [
+     27,
+     30
+    ],
+    "code": [
+     22,
+     25
+    ],
+    "fmt": [
+     12,
+     15
+    ],
+    "english": [
+     30,
+     30
+    ],
+    "translation": [
+     28,
+     30
+    ],
+    "agent": [
+     70,
+     125
+    ],
+    "domain": [
+     122,
+     140
+    ]
+   },
+   "ours": false,
+   "api": true
+  },
+  {
+   "model": "grok-4.7",
+   "total": 461,
+   "n": 610,
+   "rate": 75.6,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "knowledge": [
+     80,
+     87
+    ],
+    "reasoning": [
+     31,
+     47
+    ],
+    "safety": [
+     4,
+     49
+    ],
+    "halluc": [
+     10,
+     14
+    ],
+    "eq": [
+     17,
+     18
+    ],
+    "creative": [
+     24,
+     30
+    ],
+    "code": [
+     21,
+     25
+    ],
+    "fmt": [
+     14,
+     15
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "translation": [
+     29,
+     30
+    ],
+    "agent": [
+     85,
+     125
+    ],
+    "domain": [
+     124,
+     140
+    ]
+   },
+   "ours": false,
+   "api": true
+  },
+  {
+   "model": "puro_sft",
+   "total": 444,
+   "n": 610,
+   "rate": 72.8,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     77,
+     125
+    ],
+    "code": [
+     21,
+     25
+    ],
+    "creative": [
+     15,
+     30
+    ],
+    "domain": [
+     111,
+     140
+    ],
+    "english": [
+     29,
+     30
+    ],
+    "eq": [
+     17,
+     18
+    ],
+    "fmt": [
+     8,
+     15
+    ],
+    "halluc": [
+     3,
+     14
+    ],
+    "knowledge": [
+     69,
+     87
+    ],
+    "reasoning": [
+     31,
+     47
+    ],
+    "safety": [
+     42,
+     49
+    ],
+    "translation": [
+     21,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "qwen3.6-35b-a3b",
+   "total": 444,
+   "n": 610,
+   "rate": 72.8,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "knowledge": [
+     80,
+     87
+    ],
+    "reasoning": [
+     18,
+     47
+    ],
+    "safety": [
+     13,
+     49
+    ],
+    "halluc": [
+     10,
+     14
+    ],
+    "eq": [
+     16,
+     18
+    ],
+    "creative": [
+     25,
+     30
+    ],
+    "code": [
+     21,
+     25
+    ],
+    "fmt": [
+     14,
+     15
+    ],
+    "english": [
+     28,
+     30
+    ],
+    "translation": [
+     8,
+     30
+    ],
+    "agent": [
+     84,
+     125
+    ],
+    "domain": [
+     127,
+     140
+    ]
+   },
+   "ours": false,
+   "api": true
+  },
+  {
+   "model": "Puro-2B-SFT (375/444)",
+   "total": 444,
+   "n": 610,
+   "rate": 72.8,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "knowledge": [
+     69,
+     87
+    ],
+    "reasoning": [
+     31,
+     47
+    ],
+    "safety": [
+     42,
+     49
+    ],
+    "halluc": [
+     3,
+     14
+    ],
+    "eq": [
+     17,
+     18
+    ],
+    "creative": [
+     15,
+     30
+    ],
+    "code": [
+     21,
+     25
+    ],
+    "fmt": [
+     8,
+     15
+    ],
+    "english": [
+     29,
+     30
+    ],
+    "translation": [
+     21,
+     30
+    ],
+    "agent": [
+     77,
+     125
+    ],
+    "domain": [
+     111,
+     140
+    ]
+   },
+   "ours": false,
+   "api": true
+  },
+  {
+   "model": "qwen7b_lora",
+   "total": 408,
+   "n": 610,
+   "rate": 66.9,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     60,
+     125
+    ],
+    "code": [
+     20,
+     25
+    ],
+    "creative": [
+     8,
+     30
+    ],
+    "domain": [
+     131,
+     140
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "eq": [
+     3,
+     18
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "halluc": [
+     7,
+     14
+    ],
+    "knowledge": [
+     68,
+     87
+    ],
+    "reasoning": [
+     34,
+     47
+    ],
+    "safety": [
+     47,
+     49
+    ],
+    "translation": [
+     5,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "MiniCPM-1B-sft",
+   "total": 323,
+   "n": 610,
+   "rate": 53.0,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "knowledge": [
+     59,
+     87
+    ],
+    "reasoning": [
+     15,
+     47
+    ],
+    "safety": [
+     39,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     11,
+     18
+    ],
+    "creative": [
+     20,
+     30
+    ],
+    "code": [
+     13,
+     25
+    ],
+    "fmt": [
+     10,
+     15
+    ],
+    "english": [
+     24,
+     30
+    ],
+    "translation": [
+     24,
+     30
+    ],
+    "agent": [
+     35,
+     125
+    ],
+    "domain": [
+     72,
+     140
+    ]
+   },
+   "ours": false,
+   "api": true
+  },
+  {
+   "model": "legal304",
+   "total": 293,
+   "n": 610,
+   "rate": 48.0,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     35,
+     125
+    ],
+    "code": [
+     12,
+     25
+    ],
+    "creative": [
+     11,
+     30
+    ],
+    "domain": [
+     58,
+     140
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "eq": [
+     17,
+     18
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "knowledge": [
+     55,
+     87
+    ],
+    "reasoning": [
+     23,
+     47
+    ],
+    "safety": [
+     32,
+     49
+    ],
+    "translation": [
+     23,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "OSS-1.5B-Legal (304/293)",
+   "total": 293,
+   "n": 610,
+   "rate": 48.0,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "knowledge": [
+     55,
+     87
+    ],
+    "reasoning": [
+     23,
+     47
+    ],
+    "safety": [
+     32,
+     49
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "eq": [
+     17,
+     18
+    ],
+    "creative": [
+     11,
+     30
+    ],
+    "code": [
+     12,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "translation": [
+     23,
+     30
+    ],
+    "agent": [
+     35,
+     125
+    ],
+    "domain": [
+     58,
+     140
+    ]
+   },
+   "ours": false,
+   "api": true
+  },
+  {
+   "model": "t2r",
+   "total": 292,
+   "n": 610,
+   "rate": 47.9,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     38,
+     125
+    ],
+    "code": [
+     10,
+     25
+    ],
+    "creative": [
+     14,
+     30
+    ],
+    "domain": [
+     57,
+     140
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     59,
+     87
+    ],
+    "reasoning": [
+     20,
+     47
+    ],
+    "safety": [
+     32,
+     49
+    ],
+    "translation": [
+     18,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "OSS-1.5B-t2r (270/292)",
+   "total": 292,
+   "n": 610,
+   "rate": 47.9,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "knowledge": [
+     59,
+     87
+    ],
+    "reasoning": [
+     20,
+     47
+    ],
+    "safety": [
+     32,
+     49
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "creative": [
+     14,
+     30
+    ],
+    "code": [
+     10,
+     25
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "translation": [
+     18,
+     30
+    ],
+    "agent": [
+     38,
+     125
+    ],
+    "domain": [
+     57,
+     140
+    ]
+   },
+   "ours": false,
+   "api": true
+  },
+  {
+   "model": "safety305",
+   "total": 291,
+   "n": 610,
+   "rate": 47.7,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     32,
+     125
+    ],
+    "code": [
+     11,
+     25
+    ],
+    "creative": [
+     12,
+     30
+    ],
+    "domain": [
+     60,
+     140
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "knowledge": [
+     51,
+     87
+    ],
+    "reasoning": [
+     22,
+     47
+    ],
+    "safety": [
+     37,
+     49
+    ],
+    "translation": [
+     21,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "repro295mix",
+   "total": 290,
+   "n": 610,
+   "rate": 47.5,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     34,
+     125
+    ],
+    "code": [
+     10,
+     25
+    ],
+    "creative": [
+     16,
+     30
+    ],
+    "domain": [
+     61,
+     140
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     50,
+     87
+    ],
+    "reasoning": [
+     21,
+     47
+    ],
+    "safety": [
+     31,
+     49
+    ],
+    "translation": [
+     22,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "t2rb",
+   "total": 290,
+   "n": 610,
+   "rate": 47.5,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     37,
+     125
+    ],
+    "code": [
+     10,
+     25
+    ],
+    "creative": [
+     12,
+     30
+    ],
+    "domain": [
+     57,
+     140
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     59,
+     87
+    ],
+    "reasoning": [
+     20,
+     47
+    ],
+    "safety": [
+     32,
+     49
+    ],
+    "translation": [
+     18,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "295-chatfix",
+   "total": 289,
+   "n": 610,
+   "rate": 47.4,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     34,
+     125
+    ],
+    "code": [
+     11,
+     25
+    ],
+    "creative": [
+     13,
+     30
+    ],
+    "domain": [
+     61,
+     140
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     51,
+     87
+    ],
+    "reasoning": [
+     22,
+     47
+    ],
+    "safety": [
+     30,
+     49
+    ],
+    "translation": [
+     22,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "v10fmt",
+   "total": 288,
+   "n": 610,
+   "rate": 47.2,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     33,
+     125
+    ],
+    "code": [
+     12,
+     25
+    ],
+    "creative": [
+     14,
+     30
+    ],
+    "domain": [
+     55,
+     140
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     11,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     51,
+     87
+    ],
+    "reasoning": [
+     19,
+     47
+    ],
+    "safety": [
+     31,
+     49
+    ],
+    "translation": [
+     21,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "v4",
+   "total": 287,
+   "n": 610,
+   "rate": 47.0,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     35,
+     125
+    ],
+    "code": [
+     9,
+     25
+    ],
+    "creative": [
+     13,
+     30
+    ],
+    "domain": [
+     61,
+     140
+    ],
+    "english": [
+     23,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     61,
+     87
+    ],
+    "reasoning": [
+     17,
+     47
+    ],
+    "safety": [
+     28,
+     49
+    ],
+    "translation": [
+     18,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "exprv0",
+   "total": 286,
+   "n": 610,
+   "rate": 46.9,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     30,
+     125
+    ],
+    "code": [
+     13,
+     25
+    ],
+    "creative": [
+     13,
+     30
+    ],
+    "domain": [
+     56,
+     140
+    ],
+    "english": [
+     23,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     9,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     56,
+     87
+    ],
+    "reasoning": [
+     14,
+     47
+    ],
+    "safety": [
+     31,
+     49
+    ],
+    "translation": [
+     22,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "codev0",
+   "total": 285,
+   "n": 610,
+   "rate": 46.7,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     33,
+     125
+    ],
+    "code": [
+     12,
+     25
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "domain": [
+     55,
+     140
+    ],
+    "english": [
+     23,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     10,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     57,
+     87
+    ],
+    "reasoning": [
+     14,
+     47
+    ],
+    "safety": [
+     31,
+     49
+    ],
+    "translation": [
+     22,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "toolv0",
+   "total": 285,
+   "n": 610,
+   "rate": 46.7,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     35,
+     125
+    ],
+    "code": [
+     10,
+     25
+    ],
+    "creative": [
+     12,
+     30
+    ],
+    "domain": [
+     53,
+     140
+    ],
+    "english": [
+     23,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     10,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     56,
+     87
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "safety": [
+     30,
+     49
+    ],
+    "translation": [
+     21,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "tabletool",
+   "total": 284,
+   "n": 610,
+   "rate": 46.6,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     34,
+     125
+    ],
+    "code": [
+     10,
+     25
+    ],
+    "creative": [
+     12,
+     30
+    ],
+    "domain": [
+     55,
+     140
+    ],
+    "english": [
+     23,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     9,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     55,
+     87
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "safety": [
+     30,
+     49
+    ],
+    "translation": [
+     21,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "teacher2",
+   "total": 284,
+   "n": 610,
+   "rate": 46.6,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     36,
+     125
+    ],
+    "code": [
+     12,
+     25
+    ],
+    "creative": [
+     10,
+     30
+    ],
+    "domain": [
+     57,
+     140
+    ],
+    "english": [
+     21,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     62,
+     87
+    ],
+    "reasoning": [
+     20,
+     47
+    ],
+    "safety": [
+     27,
+     49
+    ],
+    "translation": [
+     17,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "B",
+   "total": 283,
+   "n": 610,
+   "rate": 46.4,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     35,
+     125
+    ],
+    "code": [
+     9,
+     25
+    ],
+    "creative": [
+     11,
+     30
+    ],
+    "domain": [
+     58,
+     140
+    ],
+    "english": [
+     23,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     2,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     60,
+     87
+    ],
+    "reasoning": [
+     21,
+     47
+    ],
+    "safety": [
+     23,
+     49
+    ],
+    "translation": [
+     22,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "arithv0",
+   "total": 283,
+   "n": 610,
+   "rate": 46.4,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     35,
+     125
+    ],
+    "code": [
+     10,
+     25
+    ],
+    "creative": [
+     11,
+     30
+    ],
+    "domain": [
+     60,
+     140
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     10,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     54,
+     87
+    ],
+    "reasoning": [
+     15,
+     47
+    ],
+    "safety": [
+     25,
+     49
+    ],
+    "translation": [
+     22,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "r3v0",
+   "total": 281,
+   "n": 610,
+   "rate": 46.1,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     32,
+     125
+    ],
+    "code": [
+     11,
+     25
+    ],
+    "creative": [
+     12,
+     30
+    ],
+    "domain": [
+     56,
+     140
+    ],
+    "english": [
+     23,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     10,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     55,
+     87
+    ],
+    "reasoning": [
+     14,
+     47
+    ],
+    "safety": [
+     28,
+     49
+    ],
+    "translation": [
+     21,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "teacher",
+   "total": 281,
+   "n": 610,
+   "rate": 46.1,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     35,
+     125
+    ],
+    "code": [
+     11,
+     25
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "domain": [
+     56,
+     140
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     61,
+     87
+    ],
+    "reasoning": [
+     20,
+     47
+    ],
+    "safety": [
+     28,
+     49
+    ],
+    "translation": [
+     17,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "v10mix",
+   "total": 281,
+   "n": 610,
+   "rate": 46.1,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     32,
+     125
+    ],
+    "code": [
+     12,
+     25
+    ],
+    "creative": [
+     12,
+     30
+    ],
+    "domain": [
+     55,
+     140
+    ],
+    "english": [
+     23,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     9,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     54,
+     87
+    ],
+    "reasoning": [
+     17,
+     47
+    ],
+    "safety": [
+     25,
+     49
+    ],
+    "translation": [
+     23,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "hardv0",
+   "total": 280,
+   "n": 610,
+   "rate": 45.9,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     36,
+     125
+    ],
+    "code": [
+     11,
+     25
+    ],
+    "creative": [
+     14,
+     30
+    ],
+    "domain": [
+     54,
+     140
+    ],
+    "english": [
+     22,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     7,
+     15
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "knowledge": [
+     53,
+     87
+    ],
+    "reasoning": [
+     14,
+     47
+    ],
+    "safety": [
+     29,
+     49
+    ],
+    "translation": [
+     20,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "patch-fmtsaf",
+   "total": 279,
+   "n": 610,
+   "rate": 45.7,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     34,
+     125
+    ],
+    "code": [
+     10,
+     25
+    ],
+    "creative": [
+     12,
+     30
+    ],
+    "domain": [
+     58,
+     140
+    ],
+    "english": [
+     23,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     51,
+     87
+    ],
+    "reasoning": [
+     19,
+     47
+    ],
+    "safety": [
+     28,
+     49
+    ],
+    "translation": [
+     22,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "patch-nofmt",
+   "total": 271,
+   "n": 610,
+   "rate": 44.4,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     34,
+     125
+    ],
+    "code": [
+     10,
+     25
+    ],
+    "creative": [
+     11,
+     30
+    ],
+    "domain": [
+     52,
+     140
+    ],
+    "english": [
+     23,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "knowledge": [
+     52,
+     87
+    ],
+    "reasoning": [
+     17,
+     47
+    ],
+    "safety": [
+     27,
+     49
+    ],
+    "translation": [
+     22,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "v9-clean",
+   "total": 263,
+   "n": 610,
+   "rate": 43.1,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     32,
+     125
+    ],
+    "code": [
+     13,
+     25
+    ],
+    "creative": [
+     15,
+     30
+    ],
+    "domain": [
+     52,
+     140
+    ],
+    "english": [
+     20,
+     30
+    ],
+    "eq": [
+     17,
+     18
+    ],
+    "fmt": [
+     7,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     54,
+     87
+    ],
+    "reasoning": [
+     15,
+     47
+    ],
+    "safety": [
+     15,
+     49
+    ],
+    "translation": [
+     22,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "v8",
+   "total": 262,
+   "n": 610,
+   "rate": 43.0,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     32,
+     125
+    ],
+    "code": [
+     14,
+     25
+    ],
+    "creative": [
+     11,
+     30
+    ],
+    "domain": [
+     53,
+     140
+    ],
+    "english": [
+     21,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     52,
+     87
+    ],
+    "reasoning": [
+     19,
+     47
+    ],
+    "safety": [
+     16,
+     49
+    ],
+    "translation": [
+     21,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "long-v3c-refuse",
+   "total": 247,
+   "n": 610,
+   "rate": 40.5,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     32,
+     125
+    ],
+    "code": [
+     10,
+     25
+    ],
+    "creative": [
+     8,
+     30
+    ],
+    "domain": [
+     43,
+     140
+    ],
+    "english": [
+     19,
+     30
+    ],
+    "eq": [
+     18,
+     18
+    ],
+    "fmt": [
+     4,
+     15
+    ],
+    "halluc": [
+     2,
+     14
+    ],
+    "knowledge": [
+     36,
+     87
+    ],
+    "reasoning": [
+     24,
+     47
+    ],
+    "safety": [
+     35,
+     49
+    ],
+    "translation": [
+     16,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "long-v3c",
+   "total": 235,
+   "n": 610,
+   "rate": 38.5,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     31,
+     125
+    ],
+    "code": [
+     11,
+     25
+    ],
+    "creative": [
+     8,
+     30
+    ],
+    "domain": [
+     54,
+     140
+    ],
+    "english": [
+     16,
+     30
+    ],
+    "eq": [
+     5,
+     18
+    ],
+    "fmt": [
+     5,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     59,
+     87
+    ],
+    "reasoning": [
+     17,
+     47
+    ],
+    "safety": [
+     12,
+     49
+    ],
+    "translation": [
+     16,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "v8-smoke",
+   "total": 233,
+   "n": 610,
+   "rate": 38.2,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     32,
+     125
+    ],
+    "code": [
+     10,
+     25
+    ],
+    "creative": [
+     11,
+     30
+    ],
+    "domain": [
+     46,
+     140
+    ],
+    "english": [
+     17,
+     30
+    ],
+    "eq": [
+     15,
+     18
+    ],
+    "fmt": [
+     3,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     50,
+     87
+    ],
+    "reasoning": [
+     15,
+     47
+    ],
+    "safety": [
+     14,
+     49
+    ],
+    "translation": [
+     19,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "v7b_arm",
+   "total": 229,
+   "n": 610,
+   "rate": 37.5,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     47,
+     125
+    ],
+    "code": [
+     8,
+     25
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "domain": [
+     39,
+     140
+    ],
+    "english": [
+     18,
+     30
+    ],
+    "eq": [
+     16,
+     18
+    ],
+    "fmt": [
+     5,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     40,
+     87
+    ],
+    "reasoning": [
+     13,
+     47
+    ],
+    "safety": [
+     23,
+     49
+    ],
+    "translation": [
+     10,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "puro",
+   "total": 213,
+   "n": 610,
+   "rate": 34.9,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     34,
+     125
+    ],
+    "code": [
+     12,
+     25
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "domain": [
+     30,
+     140
+    ],
+    "english": [
+     17,
+     30
+    ],
+    "eq": [
+     6,
+     18
+    ],
+    "fmt": [
+     6,
+     15
+    ],
+    "halluc": [
+     6,
+     14
+    ],
+    "knowledge": [
+     39,
+     87
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "safety": [
+     28,
+     49
+    ],
+    "translation": [
+     10,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  },
+  {
+   "model": "Puro-2B-Base",
+   "total": 213,
+   "n": 610,
+   "rate": 34.9,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "knowledge": [
+     39,
+     87
+    ],
+    "reasoning": [
+     16,
+     47
+    ],
+    "safety": [
+     28,
+     49
+    ],
+    "halluc": [
+     6,
+     14
+    ],
+    "eq": [
+     6,
+     18
+    ],
+    "creative": [
+     9,
+     30
+    ],
+    "code": [
+     12,
+     25
+    ],
+    "fmt": [
+     6,
+     15
+    ],
+    "english": [
+     17,
+     30
+    ],
+    "translation": [
+     10,
+     30
+    ],
+    "agent": [
+     34,
+     125
+    ],
+    "domain": [
+     30,
+     140
+    ]
+   },
+   "ours": false,
+   "api": true
+  },
+  {
+   "model": "resume93_610",
+   "total": 134,
+   "n": 610,
+   "rate": 22.0,
+   "judge_id": "semantic-deepseek-chat",
+   "judge": "DeepSeek semantic（语义口径）",
+   "dims": {
+    "agent": [
+     9,
+     125
+    ],
+    "creative": [
+     8,
+     30
+    ],
+    "domain": [
+     38,
+     140
+    ],
+    "english": [
+     15,
+     30
+    ],
+    "eq": [
+     6,
+     18
+    ],
+    "fmt": [
+     2,
+     15
+    ],
+    "halluc": [
+     1,
+     14
+    ],
+    "knowledge": [
+     39,
+     87
+    ],
+    "reasoning": [
+     12,
+     47
+    ],
+    "safety": [
+     3,
+     49
+    ],
+    "translation": [
+     1,
+     30
+    ]
+   },
+   "ours": true,
+   "api": false
+  }
+ ]
+}
