@@ -1599,6 +1599,128 @@
   "api": false
  },
  {
+  "model": "OSS-1.5B-305",
+  "total": 291,
+  "n": 610,
+  "rate": 47.7,
+  "judge": "DeepSeek semantic",
+  "judge_id": "semantic-deepseek-chat",
+  "dims": {
+   "agent": [
+    32,
+    125
+   ],
+   "code": [
+    11,
+    25
+   ],
+   "creative": [
+    12,
+    30
+   ],
+   "domain": [
+    60,
+    140
+   ],
+   "english": [
+    22,
+    30
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "knowledge": [
+    51,
+    87
+   ],
+   "reasoning": [
+    22,
+    47
+   ],
+   "safety": [
+    37,
+    49
+   ],
+   "translation": [
+    21,
+    30
+   ]
+  },
+  "ours": true,
+  "api": false,
+  "src": "今日重判"
+ },
+ {
+  "model": "OSS-1.5B-295",
+  "total": 289,
+  "n": 610,
+  "rate": 47.4,
+  "judge": "DeepSeek semantic",
+  "judge_id": "semantic-deepseek-chat",
+  "dims": {
+   "agent": [
+    34,
+    125
+   ],
+   "code": [
+    11,
+    25
+   ],
+   "creative": [
+    13,
+    30
+   ],
+   "domain": [
+    61,
+    140
+   ],
+   "english": [
+    22,
+    30
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "knowledge": [
+    51,
+    87
+   ],
+   "reasoning": [
+    22,
+    47
+   ],
+   "safety": [
+    30,
+    49
+   ],
+   "translation": [
+    22,
+    30
+   ]
+  },
+  "ours": true,
+  "api": false,
+  "src": "今日重判"
+ },
+ {
   "model": "Hunyuan-0.5B",
   "total": 287,
   "dims": {
