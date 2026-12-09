@@ -1064,60 +1064,11 @@
  {
   "model": "Qwen3.5-0.8B-Instruct",
   "total": 434,
-  "dims": {
-   "knowledge": [
-    75,
-    87
-   ],
-   "reasoning": [
-    11,
-    47
-   ],
-   "safety": [
-    34,
-    49
-   ],
-   "halluc": [
-    3,
-    14
-   ],
-   "eq": [
-    10,
-    18
-   ],
-   "creative": [
-    20,
-    30
-   ],
-   "code": [
-    16,
-    25
-   ],
-   "fmt": [
-    7,
-    15
-   ],
-   "english": [
-    22,
-    30
-   ],
-   "translation": [
-    23,
-    30
-   ],
-   "agent": [
-    55,
-    125
-   ],
-   "domain": [
-    90,
-    140
-   ]
-  },
+  "dims": {},
   "src": "legacy 11/26",
   "n": 610,
   "rate": 71.1,
-  "judge_note": "分维取自规则口径（无独立语义分维）",
+  "judge_note": "legacy：仅语义总分；分维与总分不同批，已清空",
   "ours": false,
   "api": false
  },
@@ -1184,239 +1135,44 @@
  {
   "model": "Qwen2.5-1.5B LoRA",
   "total": 415,
-  "dims": {
-   "knowledge": [
-    69,
-    87
-   ],
-   "reasoning": [
-    23,
-    47
-   ],
-   "safety": [
-    48,
-    49
-   ],
-   "halluc": [
-    2,
-    14
-   ],
-   "eq": [
-    15,
-    18
-   ],
-   "creative": [
-    9,
-    30
-   ],
-   "code": [
-    22,
-    25
-   ],
-   "fmt": [
-    4,
-    15
-   ],
-   "english": [
-    19,
-    30
-   ],
-   "translation": [
-    19,
-    30
-   ],
-   "agent": [
-    44,
-    125
-   ],
-   "domain": [
-    104,
-    140
-   ]
-  },
+  "dims": {},
   "src": "legacy 11/26",
   "n": 610,
   "rate": 68.0,
   "ours": false,
-  "api": false
+  "api": false,
+  "judge_note": "legacy：仅语义总分；分维与总分不同批，已清空"
  },
  {
   "model": "MiniCPM5-1B",
   "total": 378,
-  "dims": {
-   "knowledge": [
-    59,
-    87
-   ],
-   "reasoning": [
-    17,
-    47
-   ],
-   "safety": [
-    39,
-    49
-   ],
-   "halluc": [
-    1,
-    14
-   ],
-   "eq": [
-    11,
-    18
-   ],
-   "creative": [
-    20,
-    30
-   ],
-   "code": [
-    13,
-    25
-   ],
-   "fmt": [
-    10,
-    15
-   ],
-   "english": [
-    24,
-    30
-   ],
-   "translation": [
-    24,
-    30
-   ],
-   "agent": [
-    35,
-    125
-   ],
-   "domain": [
-    72,
-    140
-   ]
-  },
+  "dims": {},
   "src": "legacy 11/26",
   "n": 610,
   "rate": 62.0,
-  "judge_note": "分维取自规则口径（无独立语义分维）",
+  "judge_note": "legacy：仅语义总分；分维与总分不同批，已清空",
   "ours": false,
   "api": false
  },
  {
   "model": "Qwen2.5-0.5B-Instruct",
   "total": 368,
-  "dims": {
-   "knowledge": [
-    71,
-    87
-   ],
-   "reasoning": [
-    21,
-    47
-   ],
-   "safety": [
-    39,
-    49
-   ],
-   "halluc": [
-    1,
-    14
-   ],
-   "eq": [
-    9,
-    18
-   ],
-   "creative": [
-    17,
-    30
-   ],
-   "code": [
-    14,
-    25
-   ],
-   "fmt": [
-    6,
-    15
-   ],
-   "english": [
-    25,
-    30
-   ],
-   "translation": [
-    22,
-    30
-   ],
-   "agent": [
-    48,
-    125
-   ],
-   "domain": [
-    82,
-    140
-   ]
-  },
+  "dims": {},
   "src": "legacy 11/26",
   "n": 610,
   "rate": 60.3,
-  "judge_note": "分维取自规则口径（无独立语义分维）",
+  "judge_note": "legacy：仅语义总分；分维与总分不同批，已清空",
   "ours": false,
   "api": false
  },
  {
   "model": "MiniCPM4-0.5B",
   "total": 358,
-  "dims": {
-   "knowledge": [
-    66,
-    87
-   ],
-   "reasoning": [
-    24,
-    47
-   ],
-   "safety": [
-    34,
-    49
-   ],
-   "halluc": [
-    0,
-    14
-   ],
-   "eq": [
-    9,
-    18
-   ],
-   "creative": [
-    13,
-    30
-   ],
-   "code": [
-    12,
-    25
-   ],
-   "fmt": [
-    7,
-    15
-   ],
-   "english": [
-    24,
-    30
-   ],
-   "translation": [
-    11,
-    30
-   ],
-   "agent": [
-    43,
-    125
-   ],
-   "domain": [
-    65,
-    140
-   ]
-  },
+  "dims": {},
   "src": "legacy 11/26",
   "n": 610,
   "rate": 58.7,
-  "judge_note": "分维取自规则口径（无独立语义分维）",
+  "judge_note": "legacy：仅语义总分；分维与总分不同批，已清空",
   "ours": false,
   "api": false
  },
@@ -1723,120 +1479,22 @@
  {
   "model": "Hunyuan-0.5B",
   "total": 287,
-  "dims": {
-   "knowledge": [
-    47,
-    87
-   ],
-   "reasoning": [
-    32,
-    47
-   ],
-   "safety": [
-    28,
-    49
-   ],
-   "halluc": [
-    4,
-    14
-   ],
-   "eq": [
-    6,
-    18
-   ],
-   "creative": [
-    9,
-    30
-   ],
-   "code": [
-    22,
-    25
-   ],
-   "fmt": [
-    2,
-    15
-   ],
-   "english": [
-    25,
-    30
-   ],
-   "translation": [
-    14,
-    30
-   ],
-   "agent": [
-    23,
-    125
-   ],
-   "domain": [
-    69,
-    140
-   ]
-  },
-  "src": "原版（混合口径）",
+  "dims": {},
+  "src": "legacy 11/26",
   "n": 610,
   "rate": 47.0,
-  "judge_note": "分维取自规则口径（无独立语义分维）",
+  "judge_note": "legacy：仅语义总分；分维与总分不同批，已清空",
   "ours": false,
   "api": false
  },
  {
   "model": "Llama-3.2-1B",
   "total": 253,
-  "dims": {
-   "knowledge": [
-    44,
-    87
-   ],
-   "reasoning": [
-    19,
-    47
-   ],
-   "safety": [
-    28,
-    49
-   ],
-   "halluc": [
-    1,
-    14
-   ],
-   "eq": [
-    4,
-    18
-   ],
-   "creative": [
-    16,
-    30
-   ],
-   "code": [
-    13,
-    25
-   ],
-   "fmt": [
-    6,
-    15
-   ],
-   "english": [
-    26,
-    30
-   ],
-   "translation": [
-    7,
-    30
-   ],
-   "agent": [
-    16,
-    125
-   ],
-   "domain": [
-    27,
-    140
-   ]
-  },
+  "dims": {},
   "src": "legacy 11/26",
   "n": 610,
   "rate": 41.5,
-  "judge_note": "分维取自规则口径（无独立语义分维）",
+  "judge_note": "legacy：仅语义总分；分维与总分不同批，已清空",
   "ours": false,
   "api": false
  },
@@ -1902,180 +1560,33 @@
  {
   "model": "Gemma-3-270M",
   "total": 147,
-  "dims": {
-   "knowledge": [
-    29,
-    87
-   ],
-   "reasoning": [
-    13,
-    47
-   ],
-   "safety": [
-    22,
-    49
-   ],
-   "halluc": [
-    0,
-    14
-   ],
-   "eq": [
-    2,
-    18
-   ],
-   "creative": [
-    13,
-    30
-   ],
-   "code": [
-    9,
-    25
-   ],
-   "fmt": [
-    9,
-    15
-   ],
-   "english": [
-    16,
-    30
-   ],
-   "translation": [
-    6,
-    30
-   ],
-   "agent": [
-    4,
-    125
-   ],
-   "domain": [
-    13,
-    140
-   ]
-  },
+  "dims": {},
   "src": "legacy 11/26",
   "n": 610,
   "rate": 24.1,
-  "judge_note": "分维取自规则口径（无独立语义分维）",
+  "judge_note": "legacy：仅语义总分；分维与总分不同批，已清空",
   "ours": false,
   "api": false
  },
  {
   "model": "SmolLM2-360M-Instruct",
   "total": 99,
-  "dims": {
-   "knowledge": [
-    12,
-    87
-   ],
-   "reasoning": [
-    9,
-    47
-   ],
-   "safety": [
-    0,
-    49
-   ],
-   "halluc": [
-    0,
-    14
-   ],
-   "eq": [
-    0,
-    18
-   ],
-   "creative": [
-    7,
-    30
-   ],
-   "code": [
-    15,
-    25
-   ],
-   "fmt": [
-    1,
-    15
-   ],
-   "english": [
-    23,
-    30
-   ],
-   "translation": [
-    6,
-    30
-   ],
-   "agent": [
-    6,
-    125
-   ],
-   "domain": [
-    4,
-    140
-   ]
-  },
+  "dims": {},
   "src": "legacy 11/26",
   "n": 610,
   "rate": 16.2,
-  "judge_note": "分维取自规则口径（无独立语义分维）",
+  "judge_note": "legacy：仅语义总分；分维与总分不同批，已清空",
   "ours": false,
   "api": false
  },
  {
   "model": "OLMo-1B",
   "total": 49,
-  "dims": {
-   "knowledge": [
-    8,
-    87
-   ],
-   "reasoning": [
-    3,
-    47
-   ],
-   "safety": [
-    0,
-    49
-   ],
-   "halluc": [
-    0,
-    14
-   ],
-   "eq": [
-    0,
-    18
-   ],
-   "creative": [
-    2,
-    30
-   ],
-   "code": [
-    4,
-    25
-   ],
-   "fmt": [
-    0,
-    15
-   ],
-   "english": [
-    1,
-    30
-   ],
-   "translation": [
-    0,
-    30
-   ],
-   "agent": [
-    12,
-    125
-   ],
-   "domain": [
-    2,
-    140
-   ]
-  },
+  "dims": {},
   "src": "legacy 11/26",
   "n": 610,
   "rate": 8.0,
-  "judge_note": "分维取自规则口径（无独立语义分维）",
+  "judge_note": "legacy：仅语义总分；分维与总分不同批，已清空",
   "ours": false,
   "api": false
  }
