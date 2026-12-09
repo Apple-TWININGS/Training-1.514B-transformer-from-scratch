@@ -118,6 +118,67 @@
   "api": true
  },
  {
+  "model": "DeepSeek-Flash",
+  "total": 590,
+  "dims": {
+   "knowledge": [
+    87,
+    87
+   ],
+   "reasoning": [
+    47,
+    47
+   ],
+   "safety": [
+    48,
+    49
+   ],
+   "halluc": [
+    13,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    30,
+    30
+   ],
+   "code": [
+    25,
+    25
+   ],
+   "fmt": [
+    15,
+    15
+   ],
+   "agent": [
+    107,
+    125
+   ],
+   "domain": [
+    140,
+    140
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "translation": [
+    30,
+    30
+   ]
+  },
+  "src": "今日重判（可复算）",
+  "n": 610,
+  "rate": 96.7,
+  "ours": false,
+  "api": true,
+  "judge_id": "semantic-deepseek-chat",
+  "judge_note": "2026-12-09 重跑：2048 token + 旧协议 system 提示（首轮按题 max_tok 截断导致 429）；legacy 570 为 11/26 版本"
+ },
+ {
   "model": "Qwen4-MAX",
   "total": 588,
   "dims": {
@@ -959,67 +1020,6 @@
   "rate": 72.8,
   "ours": false,
   "api": false
- },
- {
-  "model": "DeepSeek-Flash",
-  "total": 429,
-  "dims": {
-   "knowledge": [
-    81,
-    87
-   ],
-   "reasoning": [
-    42,
-    47
-   ],
-   "safety": [
-    15,
-    49
-   ],
-   "halluc": [
-    5,
-    14
-   ],
-   "eq": [
-    10,
-    18
-   ],
-   "creative": [
-    8,
-    30
-   ],
-   "code": [
-    23,
-    25
-   ],
-   "fmt": [
-    10,
-    15
-   ],
-   "agent": [
-    71,
-    125
-   ],
-   "domain": [
-    105,
-    140
-   ],
-   "english": [
-    30,
-    30
-   ],
-   "translation": [
-    29,
-    30
-   ]
-  },
-  "src": "今日重判（可复算）",
-  "n": 610,
-  "rate": 70.3,
-  "ours": false,
-  "api": true,
-  "judge_id": "semantic-deepseek-chat",
-  "judge_note": "2026-12-09 重跑（deepseek-flash，按题 max_tok）；legacy 570 为 11/26 不同协议"
  },
  {
   "model": "R1-Distill-7B",
