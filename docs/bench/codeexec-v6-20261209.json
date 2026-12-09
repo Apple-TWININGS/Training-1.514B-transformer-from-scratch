@@ -1,0 +1,11 @@
+{
+ "tests": "C:\\my_projects\\Training-a-transformer-from-scratch\\docs\\bench\\code_tests.json",
+ "results": {
+  "v6": {
+   "n": 25,
+   "pass": 0,
+   "rate": 0.0,
+   "qids": []
+  }
+ }
+}
