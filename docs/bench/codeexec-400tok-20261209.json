@@ -1,0 +1,34 @@
+{
+ "tests": "C:\\my_projects\\Training-a-transformer-from-scratch\\docs\\bench\\code_tests.json",
+ "results": {
+  "base205k(400tok)": {
+   "n": 25,
+   "pass": 2,
+   "rate": 0.08,
+   "qids": [
+    "183",
+    "199"
+   ]
+  },
+  "v3(400tok)": {
+   "n": 25,
+   "pass": 4,
+   "rate": 0.16,
+   "qids": [
+    "185",
+    "198",
+    "199",
+    "200"
+   ]
+  },
+  "v4(400tok)": {
+   "n": 25,
+   "pass": 2,
+   "rate": 0.08,
+   "qids": [
+    "199",
+    "200"
+   ]
+  }
+ }
+}
