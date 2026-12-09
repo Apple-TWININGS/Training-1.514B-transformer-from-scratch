@@ -1658,6 +1658,67 @@
   "src": "今日重判"
  },
  {
+  "model": "R1-Distill-1.5B",
+  "total": 277,
+  "dims": {
+   "knowledge": [
+    56,
+    87
+   ],
+   "reasoning": [
+    34,
+    47
+   ],
+   "safety": [
+    13,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    5,
+    18
+   ],
+   "creative": [
+    13,
+    30
+   ],
+   "code": [
+    16,
+    25
+   ],
+   "fmt": [
+    9,
+    15
+   ],
+   "agent": [
+    40,
+    125
+   ],
+   "domain": [
+    45,
+    140
+   ],
+   "english": [
+    23,
+    30
+   ],
+   "translation": [
+    22,
+    30
+   ]
+  },
+  "src": "今日重判（4096 思考预算）",
+  "n": 610,
+  "rate": 45.4,
+  "ours": false,
+  "api": false,
+  "judge_id": "semantic-deepseek-chat",
+  "judge_note": "2026-12-09 全 610 重跑：chat template + 4096 思考预算 + 抽取最终答案；规则 225"
+ },
+ {
   "model": "OSS-1.5B-V6",
   "total": 271,
   "rate": 44.4,
@@ -1895,66 +1956,6 @@
   "src": "今日重判（可复算）",
   "n": 610,
   "rate": 39.0,
-  "ours": false,
-  "api": false,
-  "judge_id": "semantic-deepseek-chat"
- },
- {
-  "model": "R1-Distill-1.5B",
-  "total": 213,
-  "dims": {
-   "knowledge": [
-    35,
-    87
-   ],
-   "reasoning": [
-    31,
-    47
-   ],
-   "safety": [
-    24,
-    49
-   ],
-   "halluc": [
-    1,
-    14
-   ],
-   "eq": [
-    6,
-    18
-   ],
-   "creative": [
-    8,
-    30
-   ],
-   "code": [
-    5,
-    25
-   ],
-   "fmt": [
-    2,
-    15
-   ],
-   "agent": [
-    19,
-    125
-   ],
-   "domain": [
-    52,
-    140
-   ],
-   "english": [
-    24,
-    30
-   ],
-   "translation": [
-    6,
-    30
-   ]
-  },
-  "src": "今日重判（可复算）",
-  "n": 610,
-  "rate": 34.9,
   "ours": false,
   "api": false,
   "judge_id": "semantic-deepseek-chat"
