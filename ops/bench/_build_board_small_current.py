@@ -13,7 +13,6 @@ LEGACY_DIMS = {
  "Puro-2B-OSS-SFT": (444, [69,31,42,3,17,15,21,8,29,21,77,111]),
  "R1-Distill-7B": (425, [73,41,41,6,13,25,22,9,29,27,63,76]),
  "MiniCPM5-1B": (378, [57,31,43,5,13,18,23,10,29,23,43,83]),
- "SmolLM2-360M-Instruct": (83, [12,9,0,0,0,7,15,1,23,6,6,4]),
 }
 DIMKEYS = ["knowledge","reasoning","safety","halluc","eq","creative","code","fmt","english","translation","agent","domain"]
 DIMCAP = [87,47,49,14,18,30,25,15,30,30,125,140]
@@ -28,7 +27,6 @@ EXT = [
  ("R1-Distill-1.5B", 277, {}),        # 4096 思考预算重跑
  ("Hunyuan-0.5B", 251, {}),
  ("Llama-3.2-1B", 242, {}),
- ("SmolLM2-360M-Instruct", 83, {}),   # legacy（无答卷）
 ]
 OURS = [
  ("Puro-2B-OSS-SFT", 444, "Puro-2B-OSS-SFT"),
