@@ -159,3 +159,19 @@ third-party evaluation models retain their own licences.
   and OpenAI-compatible `/v1/chat/completions`; questions are punctuation-normalised because a missing `。` used to
   flip code questions into the safety template.
 - Backups: `sft_ct_v3.pt` on cold box (md5 recorded) and `E:\checkpoint\sft_ct_v3.pt`.
+
+### Stale code scores in the old ledger (2026-12-10 late check)
+
+The high `code 22/25` numbers in `docs/bench/board610.json` for the 295-era soup/honest arms were produced by the
+**old keyword/AST rubric** (`v5.6+patch+key1123b`). Re-judging the same answer sheets with the current judge_v5
+(execution-based since 2026-11-17) gives:
+
+| old arm | ledger (old rubric) | judge_v5 now |
+|---|---:|---:|
+| `sft_soup_chatfix-cs-6535` | 22 | **7/25** |
+| `sft_honest-v2-b100-lr1e-6` | 22 | **9/25** |
+
+So "old arms had much higher code" is a ruler artifact: under one ruler, our `ctV3` (5/25) and the old arms (7–9/25)
+are within a few questions of each other, and none of them reaches 12/25. Only genuinely strong models
+(Qwen2.5-1.5B 21/25, MiniCPM5 13/25, R1-1.5B 12/25) clear that bar. Code therefore still needs the V8
+function-level data, not a different old recipe.
