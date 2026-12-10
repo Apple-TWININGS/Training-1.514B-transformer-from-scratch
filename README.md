@@ -142,3 +142,20 @@ torchrun --nproc_per_node=2 ops/train/_train_1b_v2_smoke.py \
 
 See [`LICENSE`](LICENSE). Model weights and data artefacts are produced by this repository;
 third-party evaluation models retain their own licences.
+
+## Latest — 2026-12-10 (evening)
+
+- **New best SFT arm**: `OSS-1.5B-ctV3` = code-CPT base (`ckpt_codetool`, 0.5B code tokens on cleaned corpus) + V3 SFT recipe.
+  610 **rule 316 / semantic 338**; code dim 5/25 keyword, 3/25 execution, 7/25 lenient-semantic; K12 17.1%, calc 22.4%.
+- Two follow-up arms, neither better: `ct_chatfix` (code base + 60k chatfix / 40k V3) = 301/324, code 3/25;
+  `soupV3` (high-code soup arm + 800 steps V3) = 244/261, code 8/25.
+- Code remains the weak dimension: the model often emits prose/pseudocode instead of an executable `def`.
+  V8 code data (function-level, execution-verified) is being generated (target 6,000 rows, 1,700 done).
+- Boards: [`board610_small.png`](docs/bench/board610_small.png) (13 rows, red = ours / purple = external),
+  [`board_merged.png`](docs/bench/board_merged.png) (37 rows incl. API anchors),
+  [`board610_small_nohallu.png`](docs/bench/board610_small_nohallu.png) (hallucination dim removed, totals over 596 —
+  that dimension has no discriminative power: 0–7/14 for every model).
+- 051 now also serves a local chat page on **:8766** (`serve_local_ui.py`, loads `sft_ct_v3.pt`), with `/chat`, `/ask`
+  and OpenAI-compatible `/v1/chat/completions`; questions are punctuation-normalised because a missing `。` used to
+  flip code questions into the safety template.
+- Backups: `sft_ct_v3.pt` on cold box (md5 recorded) and `E:\checkpoint\sft_ct_v3.pt`.
