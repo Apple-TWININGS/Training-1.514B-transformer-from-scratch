@@ -34,6 +34,7 @@ EXT = [
 ]
 OURS = [
  ("Puro-2B-OSS-SFT", 444, "Puro-2B-OSS-SFT"),
+ ("OSS-1.5B-ctV3", 338, "ctsft_051"),
  ("OSS-1.5B-V3", 313, "v3sft"),
  ("OSS-1.5B-V7", 305, "v7sft"),
  ("OSS-1.5B-V4", 303, "v4sft"),
