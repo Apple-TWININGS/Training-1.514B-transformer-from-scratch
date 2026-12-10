@@ -1,0 +1,197 @@
+# Laniakea-1.5B：从零训练一个 1.5B Transformer（中文版）
+
+> 英文为**主版本**：[`README.md`](README.md)。本页与英文版同步，只写当前状态、结论和可复现路径。
+
+一个 1.51B 参数的 modern decoder（d=2304、28 层、16 头、4 个 KV 头、SwiGLU 5120、RoPE、
+QK-norm、tied embedding、4096 上下文），在两台 A800 上从零训练，作为 OSS 风险/合规审计
+聊天产品的模型层：**295** 做前台聊天，**305** 做安全。
+
+## 当前状态 — 2026-12-10
+
+| | |
+|---|---|
+| **CPT（002，运行中）** | 退火阶段，已切到**清洗版语料**；step **213,690 / 233,078**（已看 **42.01B / 45.825B** token），21.7k tok/s，2×A800，gnorm 0.4–0.6 |
+| **退火语料** | 2026-12-10 23:10 从 `code18d` 切到 `corpus-v2-full-v8ianneal-clean`（**33 个桶、池 5.04B、代码 17.44%——配比不变，只去重/清洗**） |
+| **结束时间** | step 233,078 ≈ **2026-12-12 04:00**（WSD `--stages 0.75,0.90`） |
+| **051 代码实验** | 0.5B token 代码 CPT 试点（清洗版 `corpus-codetool-2b-clean`，11 个桶：代码 49%、agent+table 12%、回放 39%），lr 1e-5 + 余弦到 0，step ~332k，13.3k tok/s |
+| **SFT 阶梯** | V1–V7 已训；**V3 最好（610 语义 313 / 规则 293）**；V7 305、V4 303、V6 271、V5 266 |
+| **610 榜** | 只有一张合并语义榜（40 行）：[`board_merged.png`](docs/bench/board_merged.png) / [`.html`](docs/bench/board_merged.html) / [`.xlsx`](docs/bench/board_merged.xlsx) |
+| **外部重跑** | DeepSeek-Flash **591**（GPT-6-Luna 交叉判；自判 590）、R1-Distill-1.5B **277**（全 610、4096 思考预算） |
+| **备份** | V3/V4/V7 已进冷备（`from051_arms_20261210`，V3 md5 `39fd8f7a…`）；V3 另存 `E:\checkpoint\sft_v3_latest.pt` |
+
+### 语料清洗（2026-12-09 → 12-10）
+
+12-09 的审计发现了之前几轮漏掉的问题：
+
+- **以前只查跨桶重复，没查桶内重复**：`replay_math` 看起来只保留 65%，复测显示**桶内重复仅
+  0.1%**，掉的主要是**跨桶重叠（24.5% 文档，与 replay_en/new_zh 撞）+ license 头 + 短文档**。
+  教训：审计必须同时报"桶内 + 跨桶"两个去重指标。
+- `replay_math` 里还混入**英文百科/人口普查文本**；加数学内容过滤（数字≥3 + 数学特征，
+  剔除 "Passage/households/census"）后保留 98.65%，去掉 5.5 万条非数学。
+- `code_exec`（9,265 条）**全是英文 ICPC/CodeChef 竞赛题**，不是函数级任务；`translation`
+  （2,175 条）是字幕 + 法律文书混料、对齐脏；`tool_call` **没有负样本**（"这题不用工具"）。
+  这三条是"代码崩 / 合规→Understandable / 解释题误调工具"的根因，写在
+  [`docs/sft/V8-数据修正清单-20261209.md`](docs/sft/V8-数据修正清单-20261209.md)。
+
+清洗版（002）：33 桶、池 5.04B、**退火权重与之前完全一致（代码 17.44%）**，去掉重复/license/
+样板词/过短文档，`replay_math` 过数学过滤。切换发生在 **211,750 存盘点，零步损失**；分桶 loss
+重新基线（replay_code 2.13→2.36、replay_math 2.34→2.04、ALL 2.27→2.29 —— 是换分布的重算，
+不是退化）。
+
+## SFT 阶梯（V1–V7，都基于当时的 CPT 基座）
+
+| 臂 | 基座 | 配方 | 步数/lr | 610 规则 | 610 语义 | K12-200 | 计算-210 | 工作流（严格） |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| V2 | 200,750 | core 72k + calc 25k + agent 7k | 1500/1e-6 | — | — | 14.1% | **21.9%** | 0/20 |
+| **V3** | 205k | core 72k + safety 9k + law 20k + calc 20k + agent 8k | 1500/1e-6 | **293** | **313** | **17.1%** | 18.1% | 0/20 |
+| V4 | 205k | V3 + calc 30k + agent 12k | 1500/1e-6 | 287 | 303 | 16.1% | 19.0% | 1/20 |
+| V7 | 205k | V4 + 真工具数据 18k（已去重）+ 翻译 | 1500/1e-6 | 288 | 305 | **17.1%** | **20.0%** | 0/20 |
+| V6 | 205k | 所谓"工具补课"数据（后查实是全量阶梯快照） | 1200/5e-7 | 259 | 271 | 15.1% | 10.0% | 0/20 |
+| V5 | 200,750 | V4 配方 + 代码/翻译 | 1200/5e-7 | 255 | 266 | 14.1% | 15.7% | 0/20 |
+
+两份 20 题抽样：[`arm-probe-v3-v7-20261209.md`](docs/bench/arm-probe-v3-v7-20261209.md)（610 题切片）与
+[`longqa-v3-v7-20261209.md`](docs/bench/longqa-v3-v7-20261209.md)（长答题）。两臂都能写长
+（中位 241–250 字），但在 copyleft、合同法条、Transformer 数学、多步推理上大量幻觉——
+这正是 V8 要修的地方。
+
+## 051 代码实验（运行中）
+
+目的：在不碰 002 的前提下回答"纯代码 CPT 能否救代码维"。
+
+| | |
+|---|---|
+| 语料 | `corpus-codetool-2b-clean`：代码 49%（replay 30 / foreign 17 / project 2）、agent_traj 6%、table_rag 6%、replay_zh 11%、new_zh 10%、replay_en 6%、数学 8%、百科 4%，池 4.76B |
+| 计划 | 0.5B token 试点，lr 1e-5、warmup 3%、余弦到 0，单卡 A800（micro 3 × 4096 × accum 10） |
+| 判据 | 610 代码维 ≥8/25（现在最好 9/25）且知识/领域掉 <3 分 → 002 CPT 结束后上 1B 版本 |
+
+## 评测尺子（永不混用）
+
+1. **规则尺**：`dist/judge_v5`（`v5.6+patch+key1123b`，0/1），`610 = v3(285, 去掉 agent) + tool_125 + supp_200`。
+2. **语义尺**：所有规则失败题交 `deepseek-chat` 重判；同族模型用 **GPT-6-Luna 交叉判**。
+3. **代码执行尺**：`ops/bench/_judge610_codeexec.py` + `docs/bench/code_tests.json`。
+
+当前榜顶：DeepSeek-Flash **591**（GPT 交叉判）、DeepSeek-v4-pro **590**、Kimi-K3 **590**、
+Qwen4-MAX **588**（采信）、GPT-6-Astra **583**、32B+OSS LoRA **574**（采信）、Gemini-4-Argon **567**
+（采信）、GLM-5.3 / Qwen3-32B **566**、Claude-Opus-5.5 **564**。
+我们自己的臂：**V3 313、V7 305、V4 303、Legal 293、t2r 292、305 291、295 289、V6 271、V5 266**。
+
+采信行（只有总分、任何机器都没有答卷）：Qwen4-MAX、32B+OSS LoRA、Gemini-4-Argon、
+Qwen2.5-1.5B LoRA、MiniCPM5-1B、R1-Distill-7B；榜里都标注了 legacy。
+
+## V8 计划
+
+详见 [`docs/sft/V8-数据修正清单-20261209.md`](docs/sft/V8-数据修正清单-20261209.md)。目标混料：
+core 72k + safety 10k + law 15k + calc 30k + agent 8k + **代码 6.5k（函数级+工程题，全部执行校验）**
++ **翻译 4k（干净对 + 术语表）** + **工具 19.5k（含 2.5k 负样本）**。验收：610 语义 ≥320、
+代码 ≥10/25、翻译 ≥20/30、工具 ≥45/125。数据生成走**批量 API**（每次 5 题，只用 deepseek-flash）。
+
+## 机器与操作红线
+
+| 机器 | 角色 | 备注 |
+|---|---|---|
+| **002** | CPT 训练（2×A800） | `V2_CORP` 选语料；只在 250 步存盘点切换；每 250 步存一次（约 18G） |
+| **051** | SFT + 实验 + 评测（1×A800 80G） | `ops/train/_sft_from_ckpt_051.py`；语料从 002 走 SSH key 拉取 |
+| **019** | 历史 SFT/agent 机器 | 已无 GPU，保留旧臂 |
+| **冷备** | 备份 | `from051_arms_20261210` 存 V3/V4/V7 + md5；`from002_*` 存历史臂 |
+
+血泪规则：
+
+1. **一张表不混两把尺子**，每行带 `judge_id`。
+2. **删之前先备份**——v8.15/soup 臂那次删丢花了一天。
+3. **只在存盘点重启**；切换用存盘哨兵，不盲杀。
+4. **API 批量请求**，**610 不重复跑两遍**：账单显示 30 天 10,302 次请求 / $38.48，很多是浪费。
+5. **审计同时查桶内与跨桶重复** + EOS + 内容过滤。
+
+## 快速开始
+
+```bash
+# 单元测试 / 冒烟
+python -m pytest -q
+
+# 复现续训（完整参数见启动记录）
+torchrun --nproc_per_node=2 ops/train/_train_1b_v2_smoke.py \
+  --config config-1_5b.yaml --micro 3 --seq 4096 --accum 8 \
+  --out /path/to/ckpt --tokens 45.825e9 --stages 0.75,0.90 --lr 1e-4 --mix '{}'
+```
+
+## 文档
+
+- 榜单：[`board_merged.png`](docs/bench/board_merged.png) / [`board_merged.json`](docs/bench/board_merged.json)；
+  判据溯源 [`judge-provenance-20261204.md`](docs/bench/judge-provenance-20261204.md)、
+  [`DeepSeek重判-20261126.md`](docs/bench/DeepSeek重判-20261126.md)
+- 语料审计：[`anneal-code18d-audit-20261209.md`](docs/data/anneal-code18d-audit-20261209.md)；
+  台账 [`v8i3-corpus-ledger-20261205.md`](docs/data/v8i3-corpus-ledger-20261205.md)、
+  [`v8h-corpus-ledger-20261205.md`](docs/data/v8h-corpus-ledger-20261205.md)
+- SFT：[`V8-数据修正清单-20261209.md`](docs/sft/V8-数据修正清单-20261209.md)、
+  账本 [`SFT臂账本-20261205.md`](docs/sft/SFT臂账本-20261205.md)、
+  版本阶梯 [`SFT版本阶梯-20261208-修正.xlsx`](docs/sft/SFT版本阶梯-20261208-修正.xlsx)
+- 抽样：[`arm-probe-v3-v7-20261209.md`](docs/bench/arm-probe-v3-v7-20261209.md)、
+  [`longqa-v3-v7-20261209.md`](docs/bench/longqa-v3-v7-20261209.md)
+- 代码执行判据：[`ops/bench/_judge610_codeexec.py`](ops/bench/_judge610_codeexec.py)、
+  结果 [`docs/bench/codeexec-20261209.json`](docs/bench/codeexec-20261209.json)
+- 历史 README：[`docs/_archive-README-20261204.md`](docs/_archive-README-20261204.md)
+
+## 许可
+
+见 [`LICENSE`](LICENSE)。模型权重与数据产物由本仓库产生；第三方评测模型各遵循其许可。
+
+## 最新 — 2026-12-10（晚间）
+
+- **新最好 SFT 臂**：`OSS-1.5B-ctV3` = 代码 CPT 基座（`ckpt_codetool`，干净语料上 0.5B 代码 token）+ V3 配方。
+  610 **规则 316 / 语义 338**；代码维按 judge_v5 执行判据（2026-11-17 起：抽代码 → 跑 docs/bench/code_tests.json 的 assert）5/25；更严格的独立执行器给 3/25；K12 17.1%，计算 22.4%。
+- 两个后续臂都没超过它：`ct_chatfix`（代码基座 + chatfix 60k / V3 40k）= 301/324，代码 3/25；
+  `soupV3`（高代码 soup 臂 + 800 步 V3）= 244/261，代码 8/25。
+- 代码仍是短板：模型经常输出散文/伪代码，而不是可执行的 `def`。V8 函数级代码数据正在生成（目标 6,000 条，已完成 1,700）。
+- 榜单：[`board610_small.png`](docs/bench/board610_small.png)（13 行，红=自研 / 紫=外部）、
+  [`board_merged.png`](docs/bench/board_merged.png)（37 行含 API）、
+  [`board610_small_nohallu.png`](docs/bench/board610_small_nohallu.png)（去掉抗幻觉维、按 596 题重算总分——
+  该维对全场模型都是 0–7/14，没有区分度）。
+- 051 上新增本地对话页 **:8766**（`serve_local_ui.py`，加载 `sft_ct_v3.pt`），提供 `/chat`、`/ask` 和 OpenAI 兼容接口；
+  服务端对问题做标点归一化（缺 `。` 会让代码问题误触发安全模板）。
+- 备份：`sft_ct_v3.pt` 已进冷备（含 md5）和 `E:\checkpoint\sft_ct_v3.pt`。
+
+### 老账本里的代码高分是旧尺残留（2026-12-10 深夜核查）
+
+`docs/bench/board610.json` 里 295 时代 soup/honest 臂的 `代码 22/25`，是**旧的关键词/AST 判据**
+（`v5.6+patch+key1123b`）留下的。用现在的 judge_v5（2026-11-17 起执行判据）重判同一批答卷：
+
+| 老臂 | 账本（旧尺） | 现在 judge_v5 |
+|---|---:|---:|
+| `sft_soup_chatfix-cs-6535` | 22 | **7/25** |
+| `sft_honest-v2-b100-lr1e-6` | 22 | **9/25** |
+
+也就是说"老臂代码高很多"是尺子问题：同一把尺下 `ctV3`（5/25）和老臂（7–9/25）只差 2–4 题，
+而且**没有哪个老臂过 12/25**；真正过线的是 Qwen2.5-1.5B（21）、MiniCPM5（13）、R1-1.5B（12）。
+所以代码还得靠 V8 的函数级数据，换老配方没用。
+
+## 服务化与部署
+
+服务链路在 **2026-11-24** 完成容器化并在本地 **kind v1.37** 集群验证（此前从未打包过）。
+
+| 产物 | 说明 | 状态 |
+|---|---|---|
+| `ops/deploy/Dockerfile.serve` | CPU 推理镜像（约 3.4 GB，torch CPU wheel），非 root、`HEALTHCHECK`、模型从 `/models` 懒加载 | 可构建、可运行 |
+| `ops/deploy/k8s/` | Deployment + Service + ConfigMap + CronJob（健康探针）+ Job（tokenizer 冒烟）+ kustomization + kind 配置 | `kubectl apply -k` 后全部 Ready |
+| `ops/serve/` | OpenAI 兼容适配器（`/v1/chat/completions`）、受限解码、RAG、prompt-lookup | 051 上可跑（`serve_local_ui.py`，端口 8766） |
+
+GPU device plugin 和 PVC 挂载写在 manifest 里但默认注释（kind 没有 GPU）。
+操作手册：[`docs/deploy/k8s.md`](docs/deploy/k8s.md)。GPU 侧另有 051 的本地对话页，加载 SFT checkpoint，提供
+`/chat`、`/ask`、`/v1/chat/completions`。
+
+## 仓库结构
+
+```
+ops/train/      训练器：1B CPT、从 checkpoint 续训 SFT、采样器、语料流水线
+ops/eval/       610 / 500 / hardbench / 代码执行 / 长答评测
+ops/bench/      榜单生成（总榜 + 小模型榜）、判据、代码执行测试
+ops/serve/      OpenAI 兼容适配器与本地对话页
+ops/deploy/     Dockerfile.serve、k8s manifests（已在 kind 验证）
+models/         模型实现（GPT-500、1.5B modern decoder、paged attention）
+research/       预训练实验（250M/336M/500M）、Muon/AdamW 开关
+docs/           语料审计、SFT 账本、评测榜、服务化手册
+paper/          paper.tex
+tests/          单元测试
+```
+
+2026-11-04 → 2026-12-04 的完整历史（含 K8s 验证、所有扫描与负结果）保留在
+[`docs/_archive-README-20261204.md`](docs/_archive-README-20261204.md)。

@@ -1,0 +1,210 @@
+# Laniakea-1.5B — a 1.5B Transformer trained from scratch
+
+A 1.51B-parameter modern decoder (d=2304, 28 layers, 16 heads, 4 KV heads, SwiGLU 5120,
+RoPE, QK-norm, tied embeddings, 4096-token context) trained from scratch on two A800s,
+and used as the model layer of an OSS risk/compliance audit chat product:
+**295** for front-end chat, **305** for safety. English is the primary README;
+中文版见 [`README.zh.md`](README.zh.md). Long-form run history lives in the archive notes below.
+
+## Status — 2026-12-10
+
+| | |
+|---|---|
+| **CPT (002, running)** | anneal phase on the **cleaned** corpus, step **213,690 / 233,078** (**42.01B / 45.825B tokens**), 21.7k tok/s on 2×A800, gnorm 0.4–0.6 |
+| **Anneal corpus** | switched 2026-12-10 23:10 from `code18d` to `corpus-v2-full-v8ianneal-clean` (**33 buckets, 5.04B pool, code 17.44% — same ratio, deduplicated**) |
+| **Run end** | step 233,078 ≈ **2026-12-12 04:00**; WSD schedule `--stages 0.75,0.90` |
+| **Code experiment (051)** | 0.5B-token code-CPT pilot on `corpus-codetool-2b-clean` (11 profiles: code 49%, agent+table 12%, replay 39%), lr 1e-5 + cosine-to-zero, step ~332k of 332.8k, 13.3k tok/s |
+| **SFT ladder** | V1–V7 trained; **V3 is the best arm (610 semantic 313, rule 293)**; V7 305, V4 303, V6 271, V5 266 |
+| **610 board** | one merged semantic board (40 rows): [`docs/bench/board_merged.png`](docs/bench/board_merged.png) / [`.html`](docs/bench/board_merged.html) / [`.xlsx`](docs/bench/board_merged.xlsx) |
+| **External reruns** | DeepSeek-Flash **591** (cross-judged by GPT-6-Luna; self-judge 590), R1-Distill-1.5B **277** (full 610, 4096-token thinking budget) |
+| **Backups** | V3/V4/V7 on the cold box (`from051_arms_20261210`, md5 `39fd8f7a…` for V3) + V3 on `E:\checkpoint\sft_v3_latest.pt` |
+
+### Cleaning the anneal corpus (2026-12-09 → 12-10)
+
+The 2026-12-09 audit of `code18d` found noise that the earlier cross-bucket audits had missed:
+
+- **Within-bucket duplication was not checked before** — `replay_math` looked like 65% retained;
+  measuring again showed **within-bucket duplicate rate 0.1%** (the drop was **cross-bucket
+  overlap, 24.5% of docs**, mostly against `replay_en` / `new_zh`), plus license headers and
+  short documents. Lesson: audits must report **both** within-bucket and cross-bucket dedup.
+- `replay_math` also contained **English Wikipedia / census passages** mixed into the math CoT;
+  a math-content filter (digits ≥3 and math markers, drop "Passage:/households/census") keeps
+  98.65% and removes 55k non-math docs.
+- `code_exec` (9,265 rows) is **all English ICPC/CodeChef competitive-programming problems**, not
+  function-level tasks; `translation` (2,175 rows) is subtitle + legal-text mixture with dirty
+  alignment; `tool_call` has **no negative samples** ("question does not need a tool"). These are
+  the three root causes behind the "code collapse / compliance→Understandable / explain-then-days"
+  failures, written up in [`docs/sft/V8-数据修正清单-20261209.md`](docs/sft/V8-数据修正清单-20261209.md).
+
+Cleaned corpus (002): 33 buckets, pool 5.04B, **same anneal weights as before (code 17.44%)**,
+duplicates/license/boilerplate/short docs removed and `replay_math` math-filtered. The switch
+happened at the 211,750 save with **zero step loss**; per-bucket loss re-baselined (replay_code
+2.13→2.36, replay_math 2.34→2.04, ALL 2.27→2.29 — a distribution reset, not a regression).
+
+## SFT ladder on the live CPT base (V1–V7)
+
+| arm | base | mix | steps / lr | 610 rule | 610 semantic | K12-200 | calc-210 | workflow (strict) |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| V2 | 200,750 | core 72k + calc 25k + agent 7k | 1500 / 1e-6 | — | — | 14.1% | **21.9%** | 0/20 |
+| **V3** | 205k | core 72k + safety 9k + law 20k + calc 20k + agent 8k | 1500 / 1e-6 | **293** | **313** | **17.1%** | 18.1% | 0/20 |
+| V4 | 205k | V3 + calc 30k + agent 12k | 1500 / 1e-6 | 287 | 303 | 16.1% | 19.0% | 1/20 |
+| V7 | 205k | V4 + real tool data (18k, deduped) + translation | 1500 / 1e-6 | 288 | 305 | **17.1%** | **20.0%** | 0/20 |
+| V6 | 205k | tool-heavy "patch" data (later found to be a full ladder dump) | 1200 / 5e-7 | 259 | 271 | 15.1% | 10.0% | 0/20 |
+| V5 | 200,750 | V4 recipe + code/translation | 1200 / 5e-7 | 255 | 266 | 14.1% | 15.7% | 0/20 |
+
+Two samples of 20 questions each (610 slice and new long-answer prompts) are in
+[`docs/bench/arm-probe-v3-v7-20261209.md`](docs/bench/arm-probe-v3-v7-20261209.md) and
+[`docs/bench/longqa-v3-v7-20261209.md`](docs/bench/longqa-v3-v7-20261209.md). Both arms answer
+long (median 241–250 chars) but hallucinate on copyleft, contract law, Transformer math and
+multi-step reasoning — the V8 data fixes target exactly these.
+
+## Code experiment on 051 (running)
+
+Purpose: answer "can a pure-code CPT repair the code dimension?" without touching 002.
+
+| | |
+|---|---|
+| Corpus | `corpus-codetool-2b-clean`: code 49% (replay 30 / foreign 17 / project 2), agent_traj 6%, table_rag 6%, replay_zh 11%, new_zh 10%, replay_en 6%, math 8%, encyclopedia 4% — 4.76B pool |
+| Schedule | 0.5B tokens (pilot), lr 1e-5, warmup 3%, cosine → 0, single A800 (micro 3 × 4096 × accum 10) |
+| Gate | 610 code dim ≥8/25 (now 9/25 best) and knowledge/domain drop <3 points → then run the 1B version on 002 after CPT |
+
+## Evaluation rulers (never mix)
+
+1. **Rule ruler** `dist/judge_v5` (`v5.6+patch+key1123b`, 0/1): `610 = v3(285, agent excluded) + tool_125 + supp_200`.
+2. **Semantic ruler**: every rule failure re-judged by `deepseek-chat` (or cross-judged by GPT-6-Luna for same-family models).
+3. **Execution judge for code** (`ops/bench/_judge610_codeexec.py`) with `docs/bench/code_tests.json`.
+
+Current board top: DeepSeek-Flash **591** (GPT cross-judge), DeepSeek-v4-pro **590**, Kimi-K3 **590**,
+Qwen4-MAX **588** (legacy), GPT-6-Astra **583**, 32B+OSS LoRA **574** (legacy), Gemini-4-Argon **567**
+(legacy), GLM-5.3 / Qwen3-32B **566**, Claude-Opus-5.5 **564**.
+Our arms: **V3 313, V7 305, V4 303, Legal 293, t2r 292, 305 291, 295 289, V6 271, V5 266**.
+
+Legacy rows (only a total, no answer sheet anywhere) are marked in the board and are used as
+trusted historical numbers: Qwen4-MAX, 32B+OSS LoRA, Gemini-4-Argon, Qwen2.5-1.5B LoRA,
+MiniCPM5-1B, R1-Distill-7B.
+
+## V8 plan (next SFT)
+
+See [`docs/sft/V8-数据修正清单-20261209.md`](docs/sft/V8-数据修正清单-20261209.md). Target mix:
+core 72k + safety 10k + law 15k + calc 30k + agent 8k + **code 6.5k (function-level + engineering,
+execution-verified)** + **translation 4k (clean pairs + terminology table)** + **tool 19.5k
+(with 2.5k negatives)**. Acceptance: 610 semantic ≥320, code ≥10/25, translation ≥20/30,
+tool ≥45/125. Data generation runs in batched API calls (5 items/request, deepseek-flash only).
+
+## Machines and operational contracts
+
+| box | role | notes |
+|---|---|---|
+| **002** | CPT training (2×A800) | `V2_CORP` selects the corpus; swap only at a 250-step save; checkpoints every 250 steps (~18G) |
+| **051** | SFT + experiments + eval (1×A800 80G) | `ops/train/_sft_from_ckpt_051.py`; corpus pulls from 002 over SSH keys |
+| **019** | historical SFT/agent box | no GPU now; keeps old arms |
+| **cold** | backup | `from051_arms_20261210` holds V3/V4/V7 with md5; `from002_*` holds historical arms |
+
+Hard rules learned the hard way:
+
+1. **Never mix rulers** in one table; every row carries a `judge_id`.
+2. **Back up before delete** — deleting `v8.15` / soup arms once cost a day.
+3. **A restart is only allowed on a fresh save**; switches are save-boundary watchers, not blind kills.
+4. **Batch API work** (multiple items per request) and **never rerun a 610 twice** — a 30-day
+   dashboard showed 10,302 requests / $38.48, much of it avoidable.
+5. **Audit both within-bucket and cross-bucket duplication**, plus EOS and content filters.
+
+## Quick start
+
+```bash
+# unit tests / smoke
+python -m pytest -q
+
+# reproduce the continuation run (full flags in the launch note)
+torchrun --nproc_per_node=2 ops/train/_train_1b_v2_smoke.py \
+  --config config-1_5b.yaml --micro 3 --seq 4096 --accum 8 \
+  --out /path/to/ckpt --tokens 45.825e9 --stages 0.75,0.90 --lr 1e-4 --mix '{}'
+```
+
+## Documentation
+
+- Board: [`board_merged.png`](docs/bench/board_merged.png) / [`board_merged.json`](docs/bench/board_merged.json);
+  provenance [`judge-provenance-20261204.md`](docs/bench/judge-provenance-20261204.md),
+  [`DeepSeek重判-20261126.md`](docs/bench/DeepSeek重判-20261126.md)
+- Corpus audits: [`anneal-code18d-audit-20261209.md`](docs/data/anneal-code18d-audit-20261209.md);
+  ledgers [`v8i3-corpus-ledger-20261205.md`](docs/data/v8i3-corpus-ledger-20261205.md),
+  [`v8h-corpus-ledger-20261205.md`](docs/data/v8h-corpus-ledger-20261205.md)
+- SFT: [`V8-数据修正清单-20261209.md`](docs/sft/V8-数据修正清单-20261209.md),
+  ledger [`SFT臂账本-20261205.md`](docs/sft/SFT臂账本-20261205.md),
+  version ladder [`SFT版本阶梯-20261208-修正.xlsx`](docs/sft/SFT版本阶梯-20261208-修正.xlsx)
+- Probes: [`arm-probe-v3-v7-20261209.md`](docs/bench/arm-probe-v3-v7-20261209.md),
+  [`longqa-v3-v7-20261209.md`](docs/bench/longqa-v3-v7-20261209.md)
+- Execution judge: [`ops/bench/_judge610_codeexec.py`](ops/bench/_judge610_codeexec.py),
+  results [`docs/bench/codeexec-20261209.json`](docs/bench/codeexec-20261209.json)
+- Historical README: [`docs/_archive-README-20261204.md`](docs/_archive-README-20261204.md)
+
+## Licence
+
+See [`LICENSE`](LICENSE). Model weights and data artefacts are produced by this repository;
+third-party evaluation models retain their own licences.
+
+## Latest — 2026-12-10 (evening)
+
+- **New best SFT arm**: `OSS-1.5B-ctV3` = code-CPT base (`ckpt_codetool`, 0.5B code tokens on cleaned corpus) + V3 SFT recipe.
+  610 **rule 316 / semantic 338**; code dim 5/25 under judge_v5 (execution judge since 2026-11-17: extract code → asserts from docs/bench/code_tests.json), 3/25 under the stricter standalone exec judge; K12 17.1%, calc 22.4%.
+- Two follow-up arms, neither better: `ct_chatfix` (code base + 60k chatfix / 40k V3) = 301/324, code 3/25;
+  `soupV3` (high-code soup arm + 800 steps V3) = 244/261, code 8/25.
+- Code remains the weak dimension: the model often emits prose/pseudocode instead of an executable `def`.
+  V8 code data (function-level, execution-verified) is being generated (target 6,000 rows, 1,700 done).
+- Boards: [`board610_small.png`](docs/bench/board610_small.png) (13 rows, red = ours / purple = external),
+  [`board_merged.png`](docs/bench/board_merged.png) (37 rows incl. API anchors),
+  [`board610_small_nohallu.png`](docs/bench/board610_small_nohallu.png) (hallucination dim removed, totals over 596 —
+  that dimension has no discriminative power: 0–7/14 for every model).
+- 051 now also serves a local chat page on **:8766** (`serve_local_ui.py`, loads `sft_ct_v3.pt`), with `/chat`, `/ask`
+  and OpenAI-compatible `/v1/chat/completions`; questions are punctuation-normalised because a missing `。` used to
+  flip code questions into the safety template.
+- Backups: `sft_ct_v3.pt` on cold box (md5 recorded) and `E:\checkpoint\sft_ct_v3.pt`.
+
+### Stale code scores in the old ledger (2026-12-10 late check)
+
+The high `code 22/25` numbers in `docs/bench/board610.json` for the 295-era soup/honest arms were produced by the
+**old keyword/AST rubric** (`v5.6+patch+key1123b`). Re-judging the same answer sheets with the current judge_v5
+(execution-based since 2026-11-17) gives:
+
+| old arm | ledger (old rubric) | judge_v5 now |
+|---|---:|---:|
+| `sft_soup_chatfix-cs-6535` | 22 | **7/25** |
+| `sft_honest-v2-b100-lr1e-6` | 22 | **9/25** |
+
+So "old arms had much higher code" is a ruler artifact: under one ruler, our `ctV3` (5/25) and the old arms (7–9/25)
+are within a few questions of each other, and none of them reaches 12/25. Only genuinely strong models
+(Qwen2.5-1.5B 21/25, MiniCPM5 13/25, R1-1.5B 12/25) clear that bar. Code therefore still needs the V8
+function-level data, not a different old recipe.
+
+## Serving & deployment
+
+The serving path was packaged and verified on 2026-11-24 on a local **kind v1.37** cluster — previously it had
+never been containerised.
+
+| artefact | what it is | status |
+|---|---|---|
+| `ops/deploy/Dockerfile.serve` | CPU inference image (~3.4 GB, torch CPU wheel), non-root, `HEALTHCHECK`, model lazy-loaded from `/models` | builds, runs |
+| `ops/deploy/k8s/` | Deployment + Service + ConfigMap + CronJob (health probe) + Job (tokenizer smoke) + kustomization + kind config | `kubectl apply -k` → all objects Ready |
+| `ops/serve/` | OpenAI-compatible adapter (`/v1/chat/completions`), constrained decoding, RAG, prompt-lookup | runnable on 051 (see `serve_local_ui.py`, port 8766) |
+
+GPU device plugin and a PVC checkpoint mount are present in the manifests but commented out (kind has no GPU).
+Runbook: [`docs/deploy/k8s.md`](docs/deploy/k8s.md). A GPU-side dev server is also kept on 051: `serve_local_ui.py`
+loads an SFT checkpoint and exposes `/chat`, `/ask`, `/v1/chat/completions`.
+
+## Repository layout
+
+```
+ops/train/      trainers: 1B CPT, SFT from checkpoint, sampler, corpus pipeline
+ops/eval/       610 / 500 / hardbench / code-exec / long-form runners
+ops/bench/      board builders (merged + small), judges, code execution tests
+ops/serve/      OpenAI-compatible adapter and local chat page
+ops/deploy/     Dockerfile.serve, k8s manifests (verified on kind)
+models/         model implementation (GPT-500, 1.5B modern decoder, paged attention)
+research/       pretraining experiments (250M/336M/500M), Muon/AdamW switches
+docs/           data audits, SFT ledgers, bench boards, serving runbooks
+paper/          paper.tex
+tests/          unit tests
+```
+
+Full 2026-11-04 → 2026-12-04 history (including the K8s run, every sweep and every negative result) is preserved in
+[`docs/_archive-README-20261204.md`](docs/_archive-README-20261204.md).
