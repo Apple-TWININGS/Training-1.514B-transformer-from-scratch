@@ -10,6 +10,8 @@ bba = importlib.util.module_from_spec(spec); spec.loader.exec_module(bba)
 # 原图里的 legacy 行：总分 + 小分（我此前跑过，分维和=总分）
 LEGACY_DIMS = {
  "ms6_old": (177, [38,14,16,1,16,9,0,4,6,2,17,54]),
+ "Gemma-3-270M": (150, [32,13,23,0,2,13,11,9,19,11,4,13]),
+ "SmolLM2-360M-Instruct": (83, [12,9,0,0,0,7,15,1,23,6,6,4]),
  "Puro-2B-OSS-SFT": (444, [69,31,42,3,17,15,21,8,29,21,77,111]),
  "R1-Distill-7B": (425, [73,41,41,6,13,25,22,9,29,27,63,76]),
  "MiniCPM5-1B": (378, [57,31,43,5,13,18,23,10,29,23,43,83]),
@@ -23,7 +25,9 @@ def legacy_dims(name):
 EXT = [
  ("Qwen2.5-1.5B-Instruct", 461, {}),
  ("Qwen3.5-0.8B-Instruct", 415, {}),
- ("MiniCPM5-1B", 378, {}),            # legacy（无答卷）
+ ("MiniCPM5-1B", 378, {}),
+ ("Gemma-3-270M", 150, {}),
+ ("SmolLM2-360M-Instruct", 83, {}),            # legacy（无答卷）
  ("R1-Distill-1.5B", 277, {}),        # 4096 思考预算重跑
  ("Hunyuan-0.5B", 251, {}),
  ("Llama-3.2-1B", 242, {}),
@@ -33,6 +37,7 @@ OURS = [
  ("OSS-1.5B-V7", 305, "v7sft"),
  ("OSS-1.5B-V4", 303, "v4sft"),
  ("OSS-1.5B-Legal", 293, "legal304"),
+ ("OSS-1.5B-295", 289, "295-chatfix"),
  ("OSS-0.5B-ms6†", 177, "ms6_old"),
 ]
 # 1.5B domain LoRA（2026-11-29，021 上有答卷）：总分 410，行为维很强
