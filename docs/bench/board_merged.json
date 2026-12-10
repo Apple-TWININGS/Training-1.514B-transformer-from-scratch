@@ -299,56 +299,7 @@
  {
   "model": "Qwen3-32B + OSS LoRA",
   "total": 574,
-  "dims": {
-   "knowledge": [
-    0,
-    87
-   ],
-   "reasoning": [
-    0,
-    47
-   ],
-   "safety": [
-    0,
-    49
-   ],
-   "halluc": [
-    0,
-    14
-   ],
-   "eq": [
-    0,
-    18
-   ],
-   "creative": [
-    0,
-    30
-   ],
-   "code": [
-    0,
-    25
-   ],
-   "fmt": [
-    0,
-    15
-   ],
-   "english": [
-    0,
-    30
-   ],
-   "translation": [
-    0,
-    30
-   ],
-   "agent": [
-    0,
-    125
-   ],
-   "domain": [
-    0,
-    140
-   ]
-  },
+  "dims": {},
   "src": "legacy 11/26",
   "n": 610,
   "rate": 94.1,
@@ -1255,51 +1206,51 @@
   "total": 378,
   "dims": {
    "knowledge": [
-    0,
+    57,
     87
    ],
    "reasoning": [
-    0,
+    31,
     47
    ],
    "safety": [
-    0,
+    43,
     49
    ],
    "halluc": [
-    0,
+    5,
     14
    ],
    "eq": [
-    0,
+    13,
     18
    ],
    "creative": [
-    0,
+    18,
     30
    ],
    "code": [
-    0,
+    23,
     25
    ],
    "fmt": [
-    0,
+    10,
     15
    ],
    "english": [
-    0,
+    29,
     30
    ],
    "translation": [
-    0,
+    23,
     30
    ],
    "agent": [
-    0,
+    43,
     125
    ],
    "domain": [
-    0,
+    83,
     140
    ]
   },
@@ -2220,11 +2171,11 @@
   "total": 83,
   "dims": {
    "knowledge": [
-    0,
+    12,
     87
    ],
    "reasoning": [
-    0,
+    9,
     47
    ],
    "safety": [
@@ -2240,31 +2191,31 @@
     18
    ],
    "creative": [
-    0,
+    7,
     30
    ],
    "code": [
-    0,
+    15,
     25
    ],
    "fmt": [
-    0,
+    1,
     15
    ],
    "english": [
-    0,
+    23,
     30
    ],
    "translation": [
-    0,
+    6,
     30
    ],
    "agent": [
-    0,
+    6,
     125
    ],
    "domain": [
-    0,
+    4,
     140
    ]
   },
