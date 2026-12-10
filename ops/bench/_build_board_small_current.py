@@ -21,16 +21,16 @@ def legacy_dims(name):
     return {k: [v, c] for k, v, c in zip(DIMKEYS, vals, DIMCAP) if v}
 EXT = [
  ("Qwen2.5-1.5B-Instruct", 461, {}),
- ("Qwen3.5-0.8B-Instruct", 413, {}),
- ("Qwen2.5-0.5B-Instruct", 377, {}),
- ("MiniCPM5-1B", 378, {}),            # legacy
- ("MiniCPM4-0.5B", 345, {}),
- ("R1-Distill-1.5B", 277, {}),        # 4096 预算重跑
- ("Hunyuan-0.5B", 243, {}),
- ("Llama-3.2-1B", 238, {}),
- ("Gemma-3-270M", 147, {}),
- ("SmolLM2-360M-Instruct", 83, {}),
- ("OLMo-1B", 45, {}),
+ ("Qwen3.5-0.8B-Instruct", 415, {}),
+ ("MiniCPM5-1B", 378, {}),            # legacy（无答卷）
+ ("Qwen2.5-0.5B-Instruct", 380, {}),
+ ("MiniCPM4-0.5B", 346, {}),
+ ("R1-Distill-1.5B", 277, {}),        # 4096 思考预算重跑
+ ("Hunyuan-0.5B", 251, {}),
+ ("Llama-3.2-1B", 242, {}),
+ ("Gemma-3-270M", 150, {}),
+ ("SmolLM2-360M-Instruct", 83, {}),   # legacy（无答卷）
+ ("OLMo-1B", 48, {}),
 ]
 OURS = [
  ("OSS-1.5B-V3", 313, "v3sft"), ("OSS-1.5B-V7", 305, "v7sft"),
@@ -47,11 +47,15 @@ def dims_of(stem):
     return {k: [dd[k], DM[k]] for k in dd if k in DM}
 rows = []
 EXT_STEM = {
- "Qwen2.5-1.5B-Instruct": "qwen25_1p5b_recheck", "Qwen3-1.7B": "ext_qwen3_1p7b",
- "Qwen3.5-0.8B-Instruct": "ext_qwen35-0.8b-instruct", "Qwen2.5-0.5B-Instruct": "ext_qwen25-0.5b-inst",
- "MiniCPM4-0.5B": "ext_minicpm4-0.5b", "R1-Distill-1.5B": "ext_r1-distill-1.5b",
- "Hunyuan-0.5B": "ext_hunyuan-0.5b", "Llama-3.2-1B": "ext_llama-3.2-1b-instruct",
- "Gemma-3-270M": "ext_gemma-3-270m-it", "OLMo-1B": "ext_olmo-1b",
+ "Qwen2.5-1.5B-Instruct": "ext_re_qwen25-1.5b-inst",
+ "Qwen3.5-0.8B-Instruct": "ext_re_qwen35-0.8b-instruct",
+ "Qwen2.5-0.5B-Instruct": "ext_re_qwen25-0.5b-inst",
+ "MiniCPM4-0.5B": "ext_re_minicpm4-0.5b",
+ "R1-Distill-1.5B": "r1_1p5b_full",
+ "Hunyuan-0.5B": "ext_re_hunyuan-0.5b",
+ "Llama-3.2-1B": "ext_re_llama-3.2-1b-instruct",
+ "Gemma-3-270M": "ext_re_gemma-3-270m-it",
+ "OLMo-1B": "ext_re_olmo-1b",
 }
 for name, total, _ in EXT:
     rows.append({"model": name, "total": total, "n": 610, "rate": round(100*total/610,1),
