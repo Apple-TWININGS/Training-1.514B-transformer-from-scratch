@@ -21,9 +21,7 @@ def legacy_dims(name):
     return {k: [v, c] for k, v, c in zip(DIMKEYS, vals, DIMCAP) if v}
 EXT = [
  ("Qwen2.5-1.5B-Instruct", 483, {}),
- ("Qwen3-1.7B", 480, {}),
  ("Qwen3.5-0.8B-Instruct", 413, {}),
- ("R1-Distill-7B", 425, {}),          # 4096 思考预算（legacy 协议）
  ("Qwen2.5-0.5B-Instruct", 377, {}),
  ("MiniCPM5-1B", 378, {}),            # legacy
  ("MiniCPM4-0.5B", 345, {}),
