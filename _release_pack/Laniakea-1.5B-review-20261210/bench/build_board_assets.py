@@ -303,11 +303,15 @@ def plot_board_twopanel(rows: list[dict], out: pathlib.Path, title: str, top: in
             got = sum(d[k][0] for k in keys if k in d)
             cap = sum(d[k][1] for k in keys if k in d) or sum(len([1]) for k in keys)
             gv.append(got if sum(d[k][0] for k in keys if k in d) else 0)
-        #: 缺维度时按总分补齐，避免条短于总分
+        #: 条长必须等于总分：分维按总分等比缩放（缺维/多维也一致）
         tot = int(r.get("total") or 0)
         have = sum(gv)
-        if have < tot and have > 0:
-            gv[0] += tot - have
+        if have > 0 and have != tot:
+            scale = tot / have
+            gv = [v * scale for v in gv]
+            gv = [int(round(v)) for v in gv]
+            diff = tot - sum(gv)
+            gv[0] = max(0, gv[0] + diff)
         for gi, v in enumerate(gv):
             group_vals[gi].append(v)
         colors.append(color_for(r)); totals.append(tot)
