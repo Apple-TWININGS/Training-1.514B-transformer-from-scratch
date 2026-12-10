@@ -36,7 +36,8 @@ OURS = [
  ("OSS-1.5B-V3", 313, "v3sft"), ("OSS-1.5B-V7", 305, "v7sft"),
  ("OSS-1.5B-V4", 303, "v4sft"), ("OSS-1.5B-Legal", 293, "legal304"),
 ]
-LORA = []  # 7B 参数量太大、1.5B LoRA 低于原版，都撤掉
+# 1.5B domain LoRA（2026-11-29，021 上有答卷）：总分 410，行为维很强
+LORA = [("Qwen2.5-1.5B LoRA", 410, "qwen15b_lora_20261129")]
 DM = {"knowledge":87,"reasoning":47,"safety":49,"halluc":14,"eq":18,"creative":30,"code":25,"fmt":15,"english":30,"translation":30,"agent":125,"domain":140}
 def dims_of(stem):
     p = ROOT/f".cache/sem_{stem}.json"
@@ -59,7 +60,7 @@ for name, total, stem in OURS:
     rows.append({"model": name, "total": total, "n": 610, "rate": round(100*total/610,1), "dims": dims_of(stem), "ours": True})
 for name, total, stem in LORA:
     rows.append({"model": name, "total": total, "n": 610, "rate": round(100*total/610,1),
-                 "dims": dims_of(stem) if stem else {}, "ours": True, "judge_note": "LoRA (base Qwen)"})
+                 "dims": dims_of(stem) if stem else {}, "ours": False, "api": True, "judge_note": "LoRA (base Qwen2.5-1.5B)"})
 rows.sort(key=lambda r: -r["total"])
 bba.plot_board_twopanel(rows, BENCH/"board610_small.png",
     "610 small-model board — unified semantic (no API anchors; red = ours, purple = open external)", top=24, max_ours=4)
