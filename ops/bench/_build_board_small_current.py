@@ -79,6 +79,7 @@ EXEC_CODE = {
     "Qwen2.5-1.5B-Instruct": 9, "Qwen3.5-0.8B-Instruct": 10, "MiniCPM5-1B": 13,
     "R1-Distill-1.5B": 12, "Hunyuan-0.5B": 0, "Llama-3.2-1B": 10, "Gemma-3-270M": 8,
     "OSS-1.5B-ctV3": 3, "OSS-1.5B-V3": 2, "OSS-1.5B-V7": 2,
+    "SmolLM2-360M-Instruct": 0,  # 无执行答卷，旧尺分数虚高
 }
 for r in rows:
     if r["model"] in EXEC_CODE and r.get("dims"):

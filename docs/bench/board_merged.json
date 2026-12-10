@@ -2245,7 +2245,7 @@
     30
    ],
    "code": [
-    15,
+    0,
     25
    ],
    "fmt": [
@@ -2274,7 +2274,8 @@
   "rate": 13.6,
   "ours": false,
   "api": false,
-  "judge_id": "semantic-deepseek-chat"
+  "judge_id": "semantic-deepseek-chat",
+  "judge_note": "旧尺关键词代码分虚高，无执行答卷，代码维归零"
  },
  {
   "model": "OLMo-1B",
