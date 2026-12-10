@@ -361,7 +361,7 @@ def plot_board_twopanel(rows: list[dict], out: pathlib.Path, title: str, top: in
     cb.ax.tick_params(labelsize=7)
     cb.set_label("维度通过率", fontsize=7)
     fig.text(0.005, 0.002,
-             "bars (5 groups): knowledge+domain (blue) · safety+halluc+fmt (orange) · reasoning+tool+code (green) · eq+creative (purple) · english+translation (red) · name colour: red = ours · purple = external · blank row = no per-dim answer sheet · † = old ruler (v5.6) · ≈ = dims estimated · † = reproduced rubric",
+             "bars (5 groups): knowledge+domain (blue) · safety+halluc+fmt (orange) · reasoning+tool+code (green) · eq+creative (purple) · english+translation (red) · name colour: red = ours · purple = external · blank row = no per-dim answer sheet · † = old ruler (v5.6) · code = execution judge · ≈ = dims estimated · † = reproduced rubric",
              fontsize=6.8, color="#666")
     fig.subplots_adjust(left=0.13, right=0.93, top=0.95, bottom=0.05)
     fig.savefig(out, dpi=170)
