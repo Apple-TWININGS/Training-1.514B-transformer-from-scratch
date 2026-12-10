@@ -33,12 +33,12 @@ EXT = [
  ("Llama-3.2-1B", 242, {}),
 ]
 OURS = [
+ ("Puro-2B-OSS-SFT", 444, "Puro-2B-OSS-SFT"),
  ("OSS-1.5B-V3", 313, "v3sft"),
  ("OSS-1.5B-V7", 305, "v7sft"),
  ("OSS-1.5B-V4", 303, "v4sft"),
  ("OSS-1.5B-Legal", 293, "legal304"),
  ("OSS-1.5B-295", 289, "295-chatfix"),
- ("OSS-0.5B-ms6†", 177, "ms6_old"),
 ]
 # 1.5B domain LoRA（2026-11-29，021 上有答卷）：总分 410，行为维很强
 LORA = []  # 评委问"为什么 LoRA 失败"，不展示
