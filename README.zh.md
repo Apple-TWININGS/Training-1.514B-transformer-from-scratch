@@ -163,3 +163,35 @@ torchrun --nproc_per_node=2 ops/train/_train_1b_v2_smoke.py \
 也就是说"老臂代码高很多"是尺子问题：同一把尺下 `ctV3`（5/25）和老臂（7–9/25）只差 2–4 题，
 而且**没有哪个老臂过 12/25**；真正过线的是 Qwen2.5-1.5B（21）、MiniCPM5（13）、R1-1.5B（12）。
 所以代码还得靠 V8 的函数级数据，换老配方没用。
+
+## 服务化与部署
+
+服务链路在 **2026-11-24** 完成容器化并在本地 **kind v1.37** 集群验证（此前从未打包过）。
+
+| 产物 | 说明 | 状态 |
+|---|---|---|
+| `ops/deploy/Dockerfile.serve` | CPU 推理镜像（约 3.4 GB，torch CPU wheel），非 root、`HEALTHCHECK`、模型从 `/models` 懒加载 | 可构建、可运行 |
+| `ops/deploy/k8s/` | Deployment + Service + ConfigMap + CronJob（健康探针）+ Job（tokenizer 冒烟）+ kustomization + kind 配置 | `kubectl apply -k` 后全部 Ready |
+| `ops/serve/` | OpenAI 兼容适配器（`/v1/chat/completions`）、受限解码、RAG、prompt-lookup | 051 上可跑（`serve_local_ui.py`，端口 8766） |
+
+GPU device plugin 和 PVC 挂载写在 manifest 里但默认注释（kind 没有 GPU）。
+操作手册：[`docs/deploy/k8s.md`](docs/deploy/k8s.md)。GPU 侧另有 051 的本地对话页，加载 SFT checkpoint，提供
+`/chat`、`/ask`、`/v1/chat/completions`。
+
+## 仓库结构
+
+```
+ops/train/      训练器：1B CPT、从 checkpoint 续训 SFT、采样器、语料流水线
+ops/eval/       610 / 500 / hardbench / 代码执行 / 长答评测
+ops/bench/      榜单生成（总榜 + 小模型榜）、判据、代码执行测试
+ops/serve/      OpenAI 兼容适配器与本地对话页
+ops/deploy/     Dockerfile.serve、k8s manifests（已在 kind 验证）
+models/         模型实现（GPT-500、1.5B modern decoder、paged attention）
+research/       预训练实验（250M/336M/500M）、Muon/AdamW 开关
+docs/           语料审计、SFT 账本、评测榜、服务化手册
+paper/          paper.tex
+tests/          单元测试
+```
+
+2026-11-04 → 2026-12-04 的完整历史（含 K8s 验证、所有扫描与负结果）保留在
+[`docs/_archive-README-20261204.md`](docs/_archive-README-20261204.md)。

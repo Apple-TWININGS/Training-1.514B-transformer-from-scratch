@@ -175,3 +175,36 @@ So "old arms had much higher code" is a ruler artifact: under one ruler, our `ct
 are within a few questions of each other, and none of them reaches 12/25. Only genuinely strong models
 (Qwen2.5-1.5B 21/25, MiniCPM5 13/25, R1-1.5B 12/25) clear that bar. Code therefore still needs the V8
 function-level data, not a different old recipe.
+
+## Serving & deployment
+
+The serving path was packaged and verified on 2026-11-24 on a local **kind v1.37** cluster — previously it had
+never been containerised.
+
+| artefact | what it is | status |
+|---|---|---|
+| `ops/deploy/Dockerfile.serve` | CPU inference image (~3.4 GB, torch CPU wheel), non-root, `HEALTHCHECK`, model lazy-loaded from `/models` | builds, runs |
+| `ops/deploy/k8s/` | Deployment + Service + ConfigMap + CronJob (health probe) + Job (tokenizer smoke) + kustomization + kind config | `kubectl apply -k` → all objects Ready |
+| `ops/serve/` | OpenAI-compatible adapter (`/v1/chat/completions`), constrained decoding, RAG, prompt-lookup | runnable on 051 (see `serve_local_ui.py`, port 8766) |
+
+GPU device plugin and a PVC checkpoint mount are present in the manifests but commented out (kind has no GPU).
+Runbook: [`docs/deploy/k8s.md`](docs/deploy/k8s.md). A GPU-side dev server is also kept on 051: `serve_local_ui.py`
+loads an SFT checkpoint and exposes `/chat`, `/ask`, `/v1/chat/completions`.
+
+## Repository layout
+
+```
+ops/train/      trainers: 1B CPT, SFT from checkpoint, sampler, corpus pipeline
+ops/eval/       610 / 500 / hardbench / code-exec / long-form runners
+ops/bench/      board builders (merged + small), judges, code execution tests
+ops/serve/      OpenAI-compatible adapter and local chat page
+ops/deploy/     Dockerfile.serve, k8s manifests (verified on kind)
+models/         model implementation (GPT-500, 1.5B modern decoder, paged attention)
+research/       pretraining experiments (250M/336M/500M), Muon/AdamW switches
+docs/           data audits, SFT ledgers, bench boards, serving runbooks
+paper/          paper.tex
+tests/          unit tests
+```
+
+Full 2026-11-04 → 2026-12-04 history (including the K8s run, every sweep and every negative result) is preserved in
+[`docs/_archive-README-20261204.md`](docs/_archive-README-20261204.md).
