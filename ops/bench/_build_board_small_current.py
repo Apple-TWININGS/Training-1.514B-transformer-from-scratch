@@ -7,6 +7,18 @@ spec = importlib.util.spec_from_file_location("bba", ROOT/"ops/bench/_build_boar
 bba = importlib.util.module_from_spec(spec); spec.loader.exec_module(bba)
 
 # 外部（可复算语义；legacy 行标注）
+# 原图里的 legacy 行：总分 + 小分（我此前跑过，分维和=总分）
+LEGACY_DIMS = {
+ "R1-Distill-7B": (425, [73,41,41,6,13,25,22,9,29,27,63,76]),
+ "MiniCPM5-1B": (378, [57,31,43,5,13,18,23,10,29,23,43,83]),
+ "SmolLM2-360M-Instruct": (83, [12,9,0,0,0,7,15,1,23,6,6,4]),
+}
+DIMKEYS = ["knowledge","reasoning","safety","halluc","eq","creative","code","fmt","english","translation","agent","domain"]
+DIMCAP = [87,47,49,14,18,30,25,15,30,30,125,140]
+def legacy_dims(name):
+    if name not in LEGACY_DIMS: return {}
+    vals = LEGACY_DIMS[name][1]
+    return {k: [v, c] for k, v, c in zip(DIMKEYS, vals, DIMCAP) if v}
 EXT = [
  ("Qwen2.5-1.5B-Instruct", 483, {}),
  ("Qwen3-1.7B", 480, {}),
@@ -19,7 +31,7 @@ EXT = [
  ("Hunyuan-0.5B", 243, {}),
  ("Llama-3.2-1B", 238, {}),
  ("Gemma-3-270M", 147, {}),
- ("SmolLM2-360M-Instruct", 99, {}),
+ ("SmolLM2-360M-Instruct", 83, {}),
  ("OLMo-1B", 45, {}),
 ]
 OURS = [
@@ -45,7 +57,7 @@ EXT_STEM = {
 }
 for name, total, _ in EXT:
     rows.append({"model": name, "total": total, "n": 610, "rate": round(100*total/610,1),
-                 "dims": dims_of(EXT_STEM[name]) if name in EXT_STEM else {}, "ours": False})
+                 "dims": dims_of(EXT_STEM[name]) if name in EXT_STEM else legacy_dims(name), "ours": False})
 for name, total, stem in OURS:
     rows.append({"model": name, "total": total, "n": 610, "rate": round(100*total/610,1), "dims": dims_of(stem), "ours": True})
 rows.sort(key=lambda r: -r["total"])
