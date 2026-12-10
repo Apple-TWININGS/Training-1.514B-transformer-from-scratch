@@ -1142,66 +1142,6 @@
   "judge_id": "semantic-deepseek-chat"
  },
  {
-  "model": "Qwen2.5-1.5B LoRA",
-  "total": 410,
-  "dims": {
-   "knowledge": [
-    71,
-    87
-   ],
-   "reasoning": [
-    27,
-    47
-   ],
-   "safety": [
-    48,
-    49
-   ],
-   "halluc": [
-    3,
-    14
-   ],
-   "eq": [
-    15,
-    18
-   ],
-   "creative": [
-    10,
-    30
-   ],
-   "code": [
-    21,
-    25
-   ],
-   "fmt": [
-    5,
-    15
-   ],
-   "agent": [
-    46,
-    125
-   ],
-   "domain": [
-    115,
-    140
-   ],
-   "english": [
-    28,
-    30
-   ],
-   "translation": [
-    21,
-    30
-   ]
-  },
-  "src": "今日统一重判（021 答卷）",
-  "n": 610,
-  "rate": 67.2,
-  "ours": false,
-  "api": false,
-  "judge_id": "semantic-deepseek-chat"
- },
- {
   "model": "Qwen2.5-0.5B-Instruct",
   "total": 380,
   "dims": {

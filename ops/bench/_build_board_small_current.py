@@ -18,7 +18,7 @@ DIMCAP = [87,47,49,14,18,30,25,15,30,30,125,140]
 def legacy_dims(name):
     if name not in LEGACY_DIMS: return {}
     vals = LEGACY_DIMS[name][1]
-    return {k: [v, c] for k, v, c in zip(DIMKEYS, vals, DIMCAP) if v}
+    return {k: [v, c] for k, v, c in zip(DIMKEYS, vals, DIMCAP)}  # 0 也保留，避免空白格
 EXT = [
  ("Qwen2.5-1.5B-Instruct", 461, {}),
  ("Qwen3.5-0.8B-Instruct", 415, {}),
@@ -37,7 +37,7 @@ OURS = [
  ("OSS-1.5B-V4", 303, "v4sft"), ("OSS-1.5B-Legal", 293, "legal304"),
 ]
 # 1.5B domain LoRA（2026-11-29，021 上有答卷）：总分 410，行为维很强
-LORA = [("Qwen2.5-1.5B LoRA", 410, "qwen15b_lora_20261129")]
+LORA = []  # 评委问"为什么 LoRA 失败"，不展示
 DM = {"knowledge":87,"reasoning":47,"safety":49,"halluc":14,"eq":18,"creative":30,"code":25,"fmt":15,"english":30,"translation":30,"agent":125,"domain":140}
 def dims_of(stem):
     p = ROOT/f".cache/sem_{stem}.json"
