@@ -1322,6 +1322,67 @@
   "judge_id": "semantic-deepseek-chat"
  },
  {
+  "model": "OSS-1.5B-ctV3",
+  "total": 338,
+  "n": 610,
+  "rate": 55.4,
+  "dims": {
+   "knowledge": [
+    63,
+    87
+   ],
+   "reasoning": [
+    19,
+    47
+   ],
+   "safety": [
+    40,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    15,
+    18
+   ],
+   "creative": [
+    15,
+    30
+   ],
+   "code": [
+    5,
+    25
+   ],
+   "fmt": [
+    7,
+    15
+   ],
+   "english": [
+    23,
+    30
+   ],
+   "translation": [
+    19,
+    30
+   ],
+   "agent": [
+    48,
+    125
+   ],
+   "domain": [
+    82,
+    140
+   ]
+  },
+  "ours": true,
+  "api": false,
+  "anchor": false,
+  "judge_id": "semantic-deepseek-chat",
+  "src": "代码CPT 0.5B 基座 + V3 配方 SFT（2026-12-10）"
+ },
+ {
   "model": "OSS-1.5B-V3",
   "total": 313,
   "rate": 51.3,
