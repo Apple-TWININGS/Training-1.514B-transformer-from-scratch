@@ -73,6 +73,17 @@ ALLCAP = [87,47,49,14,18,30,25,15,30,30,125,140]
 for r in rows:
     d = r.get("dims") or {}
     r["dims"] = {k: d.get(k, [0, c]) for k, c in zip(ALLKEYS, ALLCAP)}
+
+# 代码维统一改为「执行判据」结果（kw 判据会把散文算对，横比不可信）
+EXEC_CODE = {
+    "Qwen2.5-1.5B-Instruct": 9, "Qwen3.5-0.8B-Instruct": 10, "MiniCPM5-1B": 13,
+    "R1-Distill-1.5B": 12, "Hunyuan-0.5B": 0, "Llama-3.2-1B": 10, "Gemma-3-270M": 8,
+    "OSS-1.5B-ctV3": 3, "OSS-1.5B-V3": 2, "OSS-1.5B-V7": 2,
+}
+for r in rows:
+    if r["model"] in EXEC_CODE and r.get("dims"):
+        r["dims"]["code"] = [EXEC_CODE[r["model"]], 25]
+
 rows.sort(key=lambda r: -r["total"])
 bba.plot_board_twopanel(rows, BENCH/"board610_small.png",
     "610 small-model board — unified semantic (no API anchors; red = ours, purple = open external)", top=24, max_ours=7)
