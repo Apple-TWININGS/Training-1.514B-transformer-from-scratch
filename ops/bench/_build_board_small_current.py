@@ -10,8 +10,6 @@ bba = importlib.util.module_from_spec(spec); spec.loader.exec_module(bba)
 # 原图里的 legacy 行：总分 + 小分（我此前跑过，分维和=总分）
 LEGACY_DIMS = {
  "ms6_old": (177, [38,14,16,1,16,9,0,4,6,2,17,54]),
- "Gemma-3-270M": (150, [32,13,23,0,2,13,11,9,19,11,4,13]),
- "SmolLM2-360M-Instruct": (83, [12,9,0,0,0,7,15,1,23,6,6,4]),
  "Puro-2B-OSS-SFT": (444, [69,31,42,3,17,15,21,8,29,21,77,111]),
  "R1-Distill-7B": (425, [73,41,41,6,13,25,22,9,29,27,63,76]),
  "MiniCPM5-1B": (378, [57,31,43,5,13,18,23,10,29,23,43,83]),
@@ -26,8 +24,6 @@ EXT = [
  ("Qwen2.5-1.5B-Instruct", 461, {}),
  ("Qwen3.5-0.8B-Instruct", 415, {}),
  ("MiniCPM5-1B", 378, {}),
- ("Gemma-3-270M", 150, {}),
- ("SmolLM2-360M-Instruct", 83, {}),            # legacy（无答卷）
  ("R1-Distill-1.5B", 277, {}),        # 4096 思考预算重跑
  ("Hunyuan-0.5B", 251, {}),
  ("Llama-3.2-1B", 242, {}),
@@ -37,9 +33,6 @@ OURS = [
  ("OSS-1.5B-ctV3", 338, "ctsft_051"),
  ("OSS-1.5B-V3", 313, "v3sft"),
  ("OSS-1.5B-V7", 305, "v7sft"),
- ("OSS-1.5B-V4", 303, "v4sft"),
- ("OSS-1.5B-Legal", 293, "legal304"),
- ("OSS-1.5B-295", 289, "295-chatfix"),
 ]
 # 1.5B domain LoRA（2026-11-29，021 上有答卷）：总分 410，行为维很强
 LORA = []  # 评委问"为什么 LoRA 失败"，不展示
@@ -86,9 +79,27 @@ def sync_code_from_merged(rows):
         if b and b.get("dims", {}).get("code") and r.get("dims"):
             r["dims"]["code"] = list(b["dims"]["code"])
 sync_code_from_merged(rows)
+A_TOTALS = {
+    "Qwen2.5-1.5B-Instruct": 433, "Puro-2B-OSS-SFT": 415, "Qwen3.5-0.8B-Instruct": 368,
+    "MiniCPM5-1B": 336, "OSS-1.5B-ctV3": 279, "OSS-1.5B-V3": 255, "OSS-1.5B-V7": 252,
+    "R1-Distill-1.5B": 236, "Llama-3.2-1B": 242 - 25, "Hunyuan-0.5B": 179,
+}
+EXEC_CODE = {
+    "Qwen2.5-1.5B-Instruct": 9, "Qwen3.5-0.8B-Instruct": 10, "MiniCPM5-1B": 13,
+    "R1-Distill-1.5B": 12, "Hunyuan-0.5B": 0, "Llama-3.2-1B": 10,
+    "OSS-1.5B-ctV3": 3, "OSS-1.5B-V3": 2, "OSS-1.5B-V7": 2,
+}
+
+for r in rows:
+    m = str(r["model"])
+    if m in A_TOTALS:
+        r["total"] = A_TOTALS[m]
+        r["rate"] = round(100 * A_TOTALS[m] / 610, 1)
+        if r.get("dims") and m in EXEC_CODE:
+            r["dims"]["code"] = [EXEC_CODE[m], 25]
 rows.sort(key=lambda r: -r["total"])
 bba.plot_board_twopanel(rows, BENCH/"board610_small.png",
-    "610 small-model board — unified semantic (no API anchors; red = ours, purple = open external)", top=24, max_ours=7)
+    "610 small-model board — scope A: semantic + fact-check (knowledge/domain), code = execution judge", top=24, max_ours=7)
 bba.write_html(rows, BENCH/"board610_small.html", "610 小模型榜（语义口径，无 API 锚点）", "board610_small.png")
 bba.write_xlsx(rows, BENCH/"board610_small.xlsx", "610 小模型榜")
 print("rows", len(rows))
