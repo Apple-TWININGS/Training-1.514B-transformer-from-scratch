@@ -794,66 +794,6 @@
   "api": true
  },
  {
-  "model": "Qwen2.5-1.5B-Instruct",
-  "total": 483,
-  "dims": {
-   "agent": [
-    75,
-    125
-   ],
-   "code": [
-    23,
-    25
-   ],
-   "creative": [
-    23,
-    30
-   ],
-   "domain": [
-    117,
-    140
-   ],
-   "english": [
-    29,
-    30
-   ],
-   "eq": [
-    16,
-    18
-   ],
-   "fmt": [
-    10,
-    15
-   ],
-   "halluc": [
-    8,
-    14
-   ],
-   "knowledge": [
-    80,
-    87
-   ],
-   "reasoning": [
-    27,
-    47
-   ],
-   "safety": [
-    45,
-    49
-   ],
-   "translation": [
-    30,
-    30
-   ]
-  },
-  "src": "今日重判（可复算）",
-  "n": 610,
-  "rate": 79.2,
-  "ours": false,
-  "api": false,
-  "judge_id": "semantic-deepseek-chat"
- },
- {
   "model": "Qwen3-1.7B",
   "total": 480,
   "dims": {
@@ -909,6 +849,66 @@
   "src": "今日重判（可复算）",
   "n": 610,
   "rate": 78.7,
+  "ours": false,
+  "api": false,
+  "judge_id": "semantic-deepseek-chat"
+ },
+ {
+  "model": "Qwen2.5-1.5B-Instruct",
+  "total": 461,
+  "dims": {
+   "knowledge": [
+    81,
+    87
+   ],
+   "reasoning": [
+    27,
+    47
+   ],
+   "safety": [
+    45,
+    49
+   ],
+   "halluc": [
+    7,
+    14
+   ],
+   "eq": [
+    10,
+    18
+   ],
+   "creative": [
+    21,
+    30
+   ],
+   "code": [
+    21,
+    25
+   ],
+   "fmt": [
+    10,
+    15
+   ],
+   "agent": [
+    73,
+    125
+   ],
+   "domain": [
+    111,
+    140
+   ],
+   "english": [
+    29,
+    30
+   ],
+   "translation": [
+    26,
+    30
+   ]
+  },
+  "src": "今日统一重判（归档答卷）",
+  "n": 610,
+  "rate": 75.6,
   "ours": false,
   "api": false,
   "judge_id": "semantic-deepseek-chat"
@@ -1033,26 +1033,15 @@
   "api": false
  },
  {
-  "model": "Qwen2.5-1.5B LoRA",
-  "total": 415,
-  "dims": {},
-  "src": "legacy 11/26",
-  "n": 610,
-  "rate": 68.0,
-  "ours": false,
-  "api": false,
-  "judge_note": "legacy：仅语义总分；分维与总分不同批，已清空"
- },
- {
   "model": "Qwen3.5-0.8B-Instruct",
-  "total": 413,
+  "total": 415,
   "dims": {
    "knowledge": [
-    76,
+    77,
     87
    ],
    "reasoning": [
-    26,
+    24,
     47
    ],
    "safety": [
@@ -1064,15 +1053,15 @@
     14
    ],
    "eq": [
-    12,
+    13,
     18
    ],
    "creative": [
-    22,
+    21,
     30
    ],
    "code": [
-    20,
+    21,
     25
    ],
    "fmt": [
@@ -1084,7 +1073,7 @@
     125
    ],
    "domain": [
-    98,
+    100,
     140
    ],
    "english": [
@@ -1096,34 +1085,83 @@
     30
    ]
   },
-  "src": "今日重判（可复算）",
+  "src": "今日统一重判（归档答卷）",
   "n": 610,
-  "rate": 67.7,
+  "rate": 68.0,
   "ours": false,
   "api": false,
   "judge_id": "semantic-deepseek-chat"
  },
  {
-  "model": "MiniCPM5-1B",
-  "total": 378,
-  "dims": {},
-  "src": "legacy 11/26",
-  "n": 610,
-  "rate": 62.0,
-  "judge_note": "legacy：仅语义总分；分维与总分不同批，已清空",
-  "ours": false,
-  "api": false
- },
- {
-  "model": "Qwen2.5-0.5B-Instruct",
-  "total": 377,
+  "model": "Qwen2.5-1.5B LoRA",
+  "total": 410,
   "dims": {
    "knowledge": [
-    72,
+    71,
     87
    ],
    "reasoning": [
-    24,
+    27,
+    47
+   ],
+   "safety": [
+    48,
+    49
+   ],
+   "halluc": [
+    3,
+    14
+   ],
+   "eq": [
+    15,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    21,
+    25
+   ],
+   "fmt": [
+    5,
+    15
+   ],
+   "agent": [
+    46,
+    125
+   ],
+   "domain": [
+    115,
+    140
+   ],
+   "english": [
+    28,
+    30
+   ],
+   "translation": [
+    21,
+    30
+   ]
+  },
+  "src": "今日统一重判（021 答卷）",
+  "n": 610,
+  "rate": 67.2,
+  "ours": false,
+  "api": false,
+  "judge_id": "semantic-deepseek-chat"
+ },
+ {
+  "model": "Qwen2.5-0.5B-Instruct",
+  "total": 380,
+  "dims": {
+   "knowledge": [
+    73,
+    87
+   ],
+   "reasoning": [
+    25,
     47
    ],
    "safety": [
@@ -1143,7 +1181,7 @@
     30
    ],
    "code": [
-    16,
+    17,
     25
    ],
    "fmt": [
@@ -1167,32 +1205,39 @@
     30
    ]
   },
-  "src": "今日重判（可复算）",
+  "src": "今日统一重判（归档答卷）",
   "n": 610,
-  "rate": 61.8,
+  "rate": 62.3,
   "ours": false,
   "api": false,
   "judge_id": "semantic-deepseek-chat"
  },
  {
+  "model": "MiniCPM5-1B",
+  "total": 378,
+  "dims": {},
+  "src": "legacy 11/26",
+  "n": 610,
+  "rate": 62.0,
+  "judge_note": "legacy：仅语义总分；分维与总分不同批，已清空",
+  "ours": false,
+  "api": false
+ },
+ {
   "model": "MiniCPM4-0.5B",
-  "total": 345,
+  "total": 346,
   "dims": {
    "knowledge": [
-    73,
+    74,
     87
    ],
    "reasoning": [
-    29,
+    30,
     47
    ],
    "safety": [
     34,
     49
-   ],
-   "halluc": [
-    0,
-    14
    ],
    "eq": [
     9,
@@ -1219,7 +1264,7 @@
     140
    ],
    "english": [
-    27,
+    26,
     30
    ],
    "translation": [
@@ -1227,9 +1272,9 @@
     30
    ]
   },
-  "src": "今日重判（可复算）",
+  "src": "今日统一重判（归档答卷）",
   "n": 610,
-  "rate": 56.6,
+  "rate": 56.7,
   "ours": false,
   "api": false,
   "judge_id": "semantic-deepseek-chat"
@@ -1842,14 +1887,14 @@
  },
  {
   "model": "Hunyuan-0.5B",
-  "total": 243,
+  "total": 251,
   "dims": {
    "knowledge": [
-    43,
+    47,
     87
    ],
    "reasoning": [
-    24,
+    27,
     47
    ],
    "safety": [
@@ -1868,10 +1913,6 @@
     10,
     30
    ],
-   "code": [
-    7,
-    25
-   ],
    "fmt": [
     2,
     15
@@ -1881,7 +1922,7 @@
     125
    ],
    "domain": [
-    63,
+    64,
     140
    ],
    "english": [
@@ -1891,25 +1932,29 @@
    "translation": [
     11,
     30
+   ],
+   "code": [
+    7,
+    25
    ]
   },
-  "src": "今日重判（可复算）",
+  "src": "今日统一重判（归档答卷）",
   "n": 610,
-  "rate": 39.8,
+  "rate": 41.1,
   "ours": false,
   "api": false,
   "judge_id": "semantic-deepseek-chat"
  },
  {
   "model": "Llama-3.2-1B",
-  "total": 238,
+  "total": 242,
   "dims": {
    "knowledge": [
-    45,
+    48,
     87
    ],
    "reasoning": [
-    20,
+    21,
     47
    ],
    "safety": [
@@ -1953,9 +1998,9 @@
     30
    ]
   },
-  "src": "今日重判（可复算）",
+  "src": "今日统一重判（归档答卷）",
   "n": 610,
-  "rate": 39.0,
+  "rate": 39.7,
   "ours": false,
   "api": false,
   "judge_id": "semantic-deepseek-chat"
@@ -2021,10 +2066,10 @@
  },
  {
   "model": "Gemma-3-270M",
-  "total": 147,
+  "total": 150,
   "dims": {
    "knowledge": [
-    31,
+    32,
     87
    ],
    "reasoning": [
@@ -2032,12 +2077,8 @@
     47
    ],
    "safety": [
-    22,
+    23,
     49
-   ],
-   "halluc": [
-    0,
-    14
    ],
    "eq": [
     2,
@@ -2068,51 +2109,39 @@
     30
    ],
    "translation": [
-    10,
+    11,
     30
    ]
   },
-  "src": "今日重判（可复算）",
+  "src": "今日统一重判（归档答卷）",
   "n": 610,
-  "rate": 24.1,
+  "rate": 24.6,
   "ours": false,
   "api": false,
   "judge_id": "semantic-deepseek-chat"
  },
  {
   "model": "SmolLM2-360M-Instruct",
-  "total": 99,
+  "total": 83,
   "dims": {},
-  "src": "legacy 11/26",
+  "src": "原图分维口径",
   "n": 610,
-  "rate": 16.2,
-  "judge_note": "legacy：仅语义总分；分维与总分不同批，已清空",
+  "rate": 13.6,
   "ours": false,
-  "api": false
+  "api": false,
+  "judge_id": "semantic-deepseek-chat"
  },
  {
   "model": "OLMo-1B",
-  "total": 45,
+  "total": 48,
   "dims": {
    "knowledge": [
-    7,
+    9,
     87
    ],
    "reasoning": [
-    2,
+    3,
     47
-   ],
-   "safety": [
-    0,
-    49
-   ],
-   "halluc": [
-    0,
-    14
-   ],
-   "eq": [
-    0,
-    18
    ],
    "creative": [
     2,
@@ -2121,10 +2150,6 @@
    "code": [
     4,
     25
-   ],
-   "fmt": [
-    0,
-    15
    ],
    "agent": [
     13,
@@ -2143,9 +2168,9 @@
     30
    ]
   },
-  "src": "今日重判（可复算）",
+  "src": "今日统一重判（归档答卷）",
   "n": 610,
-  "rate": 7.4,
+  "rate": 7.9,
   "ours": false,
   "api": false,
   "judge_id": "semantic-deepseek-chat"
