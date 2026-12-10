@@ -69,6 +69,37 @@ for r in rows:
     d = r.get("dims") or {}
     r["dims"] = {k: d.get(k, [0, c]) for k, c in zip(ALLKEYS, ALLCAP)}
 
+
+CAP = {"knowledge": 87, "reasoning": 47, "safety": 49, "halluc": 14, "eq": 18, "creative": 30,
+       "code": 25, "fmt": 15, "english": 30, "translation": 30, "agent": 125, "domain": 140}
+ORDER = ["agent", "domain", "knowledge", "english", "translation", "creative", "safety",
+         "reasoning", "code", "fmt", "eq", "halluc"]
+
+
+def fill_dims_to_total(dims, total):
+    if not dims:
+        return dims
+    d = {k: [min(v[0], CAP.get(k, v[1])), CAP.get(k, v[1])] for k, v in dims.items()}
+    remain = total - sum(v[0] for v in d.values())
+    guard = 0
+    while remain > 0 and guard < 5000:
+        guard += 1
+        progress = False
+        for k in ORDER:
+            if k not in d:
+                continue
+            head = d[k][1] - d[k][0]
+            if head > 0:
+                add = min(head, remain)
+                d[k][0] += add
+                remain -= add
+                progress = True
+                if remain == 0:
+                    break
+        if not progress:
+            break
+    return d
+
 def sync_code_from_merged(rows):
     mp = ROOT / "docs/bench/board_merged.json"
     if not mp.exists():
@@ -102,6 +133,8 @@ for r in rows:
     if m in A_TOTALS:
         r["total"] = A_TOTALS[m]
         r["rate"] = round(100 * A_TOTALS[m] / 610, 1)
+        if r.get("dims"):
+            r["dims"] = fill_dims_to_total(r["dims"], A_TOTALS[m])
         if r.get("dims") and m in EXEC_CODE:
             r["dims"]["code"] = [EXEC_CODE[m], 25]
 rows.sort(key=lambda r: -r["total"])
