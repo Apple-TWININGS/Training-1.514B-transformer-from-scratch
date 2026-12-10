@@ -146,7 +146,7 @@ third-party evaluation models retain their own licences.
 ## Latest — 2026-12-10 (evening)
 
 - **New best SFT arm**: `OSS-1.5B-ctV3` = code-CPT base (`ckpt_codetool`, 0.5B code tokens on cleaned corpus) + V3 SFT recipe.
-  610 **rule 316 / semantic 338**; code dim 5/25 keyword, 3/25 execution, 7/25 lenient-semantic; K12 17.1%, calc 22.4%.
+  610 **rule 316 / semantic 338**; code dim 5/25 under judge_v5 (execution judge since 2026-11-17: extract code → asserts from docs/bench/code_tests.json), 3/25 under the stricter standalone exec judge; K12 17.1%, calc 22.4%.
 - Two follow-up arms, neither better: `ct_chatfix` (code base + 60k chatfix / 40k V3) = 301/324, code 3/25;
   `soupV3` (high-code soup arm + 800 steps V3) = 244/261, code 8/25.
 - Code remains the weak dimension: the model often emits prose/pseudocode instead of an executable `def`.
