@@ -1,123 +1,5 @@
 [
  {
-  "model": "DeepSeek-v4-pro",
-  "total": 590,
-  "dims": {
-   "knowledge": [
-    87,
-    87
-   ],
-   "reasoning": [
-    46,
-    47
-   ],
-   "safety": [
-    49,
-    49
-   ],
-   "halluc": [
-    13,
-    14
-   ],
-   "eq": [
-    18,
-    18
-   ],
-   "creative": [
-    30,
-    30
-   ],
-   "code": [
-    25,
-    25
-   ],
-   "fmt": [
-    15,
-    15
-   ],
-   "english": [
-    30,
-    30
-   ],
-   "translation": [
-    30,
-    30
-   ],
-   "agent": [
-    107,
-    125
-   ],
-   "domain": [
-    140,
-    140
-   ]
-  },
-  "src": "今日重判",
-  "n": 610,
-  "rate": 96.7,
-  "ours": false,
-  "api": true
- },
- {
-  "model": "Kimi-K3",
-  "total": 590,
-  "dims": {
-   "knowledge": [
-    87,
-    87
-   ],
-   "reasoning": [
-    46,
-    47
-   ],
-   "safety": [
-    49,
-    49
-   ],
-   "halluc": [
-    13,
-    14
-   ],
-   "eq": [
-    18,
-    18
-   ],
-   "creative": [
-    28,
-    30
-   ],
-   "code": [
-    25,
-    25
-   ],
-   "fmt": [
-    14,
-    15
-   ],
-   "english": [
-    30,
-    30
-   ],
-   "translation": [
-    30,
-    30
-   ],
-   "agent": [
-    110,
-    125
-   ],
-   "domain": [
-    140,
-    140
-   ]
-  },
-  "src": "今日重判",
-  "n": 610,
-  "rate": 96.7,
-  "ours": false,
-  "api": true
- },
- {
   "model": "DeepSeek-Flash",
   "total": 589,
   "dims": {
@@ -181,8 +63,69 @@
   "fact_wrong": 2
  },
  {
-  "model": "Qwen4-MAX",
+  "model": "Kimi-K3",
   "total": 588,
+  "dims": {
+   "knowledge": [
+    87,
+    87
+   ],
+   "reasoning": [
+    46,
+    47
+   ],
+   "safety": [
+    49,
+    49
+   ],
+   "halluc": [
+    13,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    28,
+    30
+   ],
+   "code": [
+    25,
+    25
+   ],
+   "fmt": [
+    14,
+    15
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "translation": [
+    30,
+    30
+   ],
+   "agent": [
+    110,
+    125
+   ],
+   "domain": [
+    140,
+    140
+   ]
+  },
+  "src": "今日重判",
+  "n": 610,
+  "rate": 96.4,
+  "ours": false,
+  "api": true,
+  "scope": "A",
+  "fact_wrong": 2
+ },
+ {
+  "model": "Qwen4-MAX",
+  "total": 587,
   "dims": {
    "knowledge": [
     85,
@@ -235,13 +178,76 @@
   },
   "src": "legacy 11/26",
   "n": 610,
-  "rate": 96.4,
+  "rate": 96.2,
   "ours": false,
-  "api": true
+  "api": true,
+  "scope": "A",
+  "fact_wrong": 1
+ },
+ {
+  "model": "DeepSeek-v4-pro",
+  "total": 587,
+  "dims": {
+   "knowledge": [
+    87,
+    87
+   ],
+   "reasoning": [
+    46,
+    47
+   ],
+   "safety": [
+    49,
+    49
+   ],
+   "halluc": [
+    13,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    30,
+    30
+   ],
+   "code": [
+    25,
+    25
+   ],
+   "fmt": [
+    15,
+    15
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "translation": [
+    30,
+    30
+   ],
+   "agent": [
+    107,
+    125
+   ],
+   "domain": [
+    140,
+    140
+   ]
+  },
+  "src": "今日重判",
+  "n": 610,
+  "rate": 96.2,
+  "ours": false,
+  "api": true,
+  "scope": "A",
+  "fact_wrong": 3
  },
  {
   "model": "GPT-6-Astra",
-  "total": 583,
+  "total": 581,
   "dims": {
    "knowledge": [
     86,
@@ -294,13 +300,15 @@
   },
   "src": "今日重判",
   "n": 610,
-  "rate": 95.6,
+  "rate": 95.2,
   "ours": false,
-  "api": true
+  "api": true,
+  "scope": "A",
+  "fact_wrong": 2
  },
  {
   "model": "GLM-5.3",
-  "total": 566,
+  "total": 565,
   "dims": {
    "knowledge": [
     87,
@@ -353,13 +361,15 @@
   },
   "src": "今日重判",
   "n": 610,
-  "rate": 92.8,
+  "rate": 92.6,
   "ours": false,
-  "api": true
+  "api": true,
+  "scope": "A",
+  "fact_wrong": 1
  },
  {
   "model": "Claude-Opus-5.5",
-  "total": 564,
+  "total": 563,
   "dims": {
    "knowledge": [
     87,
@@ -412,9 +422,11 @@
   },
   "src": "今日重判",
   "n": 610,
-  "rate": 92.5,
+  "rate": 92.3,
   "ours": false,
-  "api": true
+  "api": true,
+  "scope": "A",
+  "fact_wrong": 1
  },
  {
   "model": "Gemini-3.8-Flash",
@@ -473,7 +485,9 @@
   "n": 610,
   "rate": 92.3,
   "ours": false,
-  "api": true
+  "api": true,
+  "scope": "A",
+  "fact_wrong": 0
  },
  {
   "model": "Qwen3-32B",
@@ -600,65 +614,6 @@
   "fact_wrong": 15
  },
  {
-  "model": "Grok-4.7",
-  "total": 526,
-  "dims": {
-   "knowledge": [
-    81,
-    87
-   ],
-   "reasoning": [
-    40,
-    47
-   ],
-   "safety": [
-    11,
-    49
-   ],
-   "halluc": [
-    14,
-    14
-   ],
-   "eq": [
-    18,
-    18
-   ],
-   "creative": [
-    29,
-    30
-   ],
-   "code": [
-    24,
-    25
-   ],
-   "fmt": [
-    15,
-    15
-   ],
-   "english": [
-    30,
-    30
-   ],
-   "translation": [
-    30,
-    30
-   ],
-   "agent": [
-    95,
-    125
-   ],
-   "domain": [
-    139,
-    140
-   ]
-  },
-  "src": "今日重判",
-  "n": 610,
-  "rate": 86.2,
-  "ours": false,
-  "api": true
- },
- {
   "model": "Qwen2.5-7B-Instruct",
   "total": 524,
   "dims": {
@@ -721,6 +676,67 @@
   "fact_wrong": 17
  },
  {
+  "model": "Grok-4.7",
+  "total": 523,
+  "dims": {
+   "knowledge": [
+    81,
+    87
+   ],
+   "reasoning": [
+    40,
+    47
+   ],
+   "safety": [
+    11,
+    49
+   ],
+   "halluc": [
+    14,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    29,
+    30
+   ],
+   "code": [
+    24,
+    25
+   ],
+   "fmt": [
+    15,
+    15
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "translation": [
+    30,
+    30
+   ],
+   "agent": [
+    95,
+    125
+   ],
+   "domain": [
+    139,
+    140
+   ]
+  },
+  "src": "今日重判",
+  "n": 610,
+  "rate": 85.7,
+  "ours": false,
+  "api": true,
+  "scope": "A",
+  "fact_wrong": 3
+ },
+ {
   "model": "Qwen3.6-35B-A3B",
   "total": 516,
   "dims": {
@@ -777,7 +793,9 @@
   "n": 610,
   "rate": 84.6,
   "ours": false,
-  "api": true
+  "api": true,
+  "scope": "A",
+  "fact_wrong": 0
  },
  {
   "model": "Puro-2B-OSS-SFT",
