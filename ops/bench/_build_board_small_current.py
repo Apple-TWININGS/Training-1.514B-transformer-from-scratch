@@ -24,7 +24,6 @@ EXT = [
  ("Qwen2.5-1.5B-Instruct", 461, {}),
  ("Qwen3.5-0.8B-Instruct", 415, {}),
  ("MiniCPM5-1B", 378, {}),            # legacy（无答卷）
- ("Qwen2.5-0.5B-Instruct", 380, {}),
  ("MiniCPM4-0.5B", 346, {}),
  ("R1-Distill-1.5B", 277, {}),        # 4096 思考预算重跑
  ("Hunyuan-0.5B", 251, {}),
@@ -50,7 +49,6 @@ rows = []
 EXT_STEM = {
  "Qwen2.5-1.5B-Instruct": "ext_re_qwen25-1.5b-inst",
  "Qwen3.5-0.8B-Instruct": "ext_re_qwen35-0.8b-instruct",
- "Qwen2.5-0.5B-Instruct": "ext_re_qwen25-0.5b-inst",
  "MiniCPM4-0.5B": "ext_re_minicpm4-0.5b",
  "R1-Distill-1.5B": "r1_1p5b_full",
  "Hunyuan-0.5B": "ext_re_hunyuan-0.5b",
@@ -76,7 +74,7 @@ for r in rows:
     r["dims"] = {k: d.get(k, [0, c]) for k, c in zip(ALLKEYS, ALLCAP)}
 rows.sort(key=lambda r: -r["total"])
 bba.plot_board_twopanel(rows, BENCH/"board610_small.png",
-    "610 small-model board — unified semantic (no API anchors; red = ours, purple = open external)", top=24, max_ours=5)
+    "610 small-model board — unified semantic (no API anchors; red = ours, purple = open external)", top=24, max_ours=4)
 bba.write_html(rows, BENCH/"board610_small.html", "610 小模型榜（语义口径，无 API 锚点）", "board610_small.png")
 bba.write_xlsx(rows, BENCH/"board610_small.xlsx", "610 小模型榜")
 print("rows", len(rows))
