@@ -10,7 +10,7 @@ bba = importlib.util.module_from_spec(spec); spec.loader.exec_module(bba)
 # 原图里的 legacy 行：总分 + 小分（我此前跑过，分维和=总分）
 LEGACY_DIMS = {
  "ms6_old": (177, [38,14,16,1,16,9,0,4,6,2,17,54]),
- "Puro-2B-SFT": (444, [69,31,42,3,17,15,21,8,29,21,77,111]),
+ "Puro-2B-OSS-SFT": (444, [69,31,42,3,17,15,21,8,29,21,77,111]),
  "R1-Distill-7B": (425, [73,41,41,6,13,25,22,9,29,27,63,76]),
  "MiniCPM5-1B": (378, [57,31,43,5,13,18,23,10,29,23,43,83]),
  "SmolLM2-360M-Instruct": (83, [12,9,0,0,0,7,15,1,23,6,6,4]),
@@ -24,9 +24,7 @@ def legacy_dims(name):
 EXT = [
  ("Qwen2.5-1.5B-Instruct", 461, {}),
  ("Qwen3.5-0.8B-Instruct", 415, {}),
- ("Puro-2B-SFT", 444, {}),
  ("MiniCPM5-1B", 378, {}),            # legacy（无答卷）
- ("MiniCPM4-0.5B", 346, {}),
  ("R1-Distill-1.5B", 277, {}),        # 4096 思考预算重跑
  ("Hunyuan-0.5B", 251, {}),
  ("Llama-3.2-1B", 242, {}),
@@ -34,6 +32,7 @@ EXT = [
  ("SmolLM2-360M-Instruct", 83, {}),   # legacy（无答卷）
 ]
 OURS = [
+ ("Puro-2B-OSS-SFT", 444, "Puro-2B-OSS-SFT"),
  ("OSS-1.5B-ctV3", 338, "ctsft_051"),
  ("OSS-1.5B-V3", 313, "v3sft"), ("OSS-1.5B-V7", 305, "v7sft"),
  ("OSS-1.5B-V4", 303, "v4sft"),
@@ -52,7 +51,6 @@ rows = []
 EXT_STEM = {
  "Qwen2.5-1.5B-Instruct": "ext_re_qwen25-1.5b-inst",
  "Qwen3.5-0.8B-Instruct": "ext_re_qwen35-0.8b-instruct",
- "MiniCPM4-0.5B": "ext_re_minicpm4-0.5b",
  "R1-Distill-1.5B": "r1_1p5b_full",
  "Hunyuan-0.5B": "ext_re_hunyuan-0.5b",
  "Llama-3.2-1B": "ext_re_llama-3.2-1b-instruct",
@@ -77,7 +75,7 @@ for r in rows:
     r["dims"] = {k: d.get(k, [0, c]) for k, c in zip(ALLKEYS, ALLCAP)}
 rows.sort(key=lambda r: -r["total"])
 bba.plot_board_twopanel(rows, BENCH/"board610_small.png",
-    "610 small-model board — unified semantic (no API anchors; red = ours, purple = open external)", top=24, max_ours=6)
+    "610 small-model board — unified semantic (no API anchors; red = ours, purple = open external)", top=24, max_ours=7)
 bba.write_html(rows, BENCH/"board610_small.html", "610 小模型榜（语义口径，无 API 锚点）", "board610_small.png")
 bba.write_xlsx(rows, BENCH/"board610_small.xlsx", "610 小模型榜")
 print("rows", len(rows))

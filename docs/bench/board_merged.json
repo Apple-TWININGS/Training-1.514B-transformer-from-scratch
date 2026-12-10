@@ -1012,7 +1012,7 @@
   "judge_id": "semantic-deepseek-chat"
  },
  {
-  "model": "Puro-2B-SFT",
+  "model": "Puro-2B-OSS-SFT",
   "total": 444,
   "dims": {
    "knowledge": [
@@ -1064,10 +1064,10 @@
     140
    ]
   },
-  "src": "今日重判",
+  "src": "Puro-2B 底座 + 我们的 SFT 配方（1.5B 同款）",
   "n": 610,
   "rate": 72.8,
-  "ours": false,
+  "ours": true,
   "api": false
  },
  {
@@ -1309,66 +1309,6 @@
   "judge_note": "legacy：仅语义总分；分维与总分不同批，已清空",
   "ours": false,
   "api": false
- },
- {
-  "model": "MiniCPM4-0.5B",
-  "total": 346,
-  "dims": {
-   "knowledge": [
-    74,
-    87
-   ],
-   "reasoning": [
-    30,
-    47
-   ],
-   "safety": [
-    34,
-    49
-   ],
-   "halluc": [
-    0,
-    14
-   ],
-   "eq": [
-    9,
-    18
-   ],
-   "creative": [
-    14,
-    30
-   ],
-   "code": [
-    18,
-    25
-   ],
-   "fmt": [
-    7,
-    15
-   ],
-   "english": [
-    26,
-    30
-   ],
-   "translation": [
-    12,
-    30
-   ],
-   "agent": [
-    47,
-    125
-   ],
-   "domain": [
-    75,
-    140
-   ]
-  },
-  "src": "今日统一重判（归档答卷）",
-  "n": 610,
-  "rate": 56.7,
-  "ours": false,
-  "api": false,
-  "judge_id": "semantic-deepseek-chat"
  },
  {
   "model": "OSS-1.5B-ctV3",
