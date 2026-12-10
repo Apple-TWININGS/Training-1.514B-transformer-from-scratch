@@ -31,6 +31,8 @@ EXT = [
 OURS = [
  ("OSS-1.5B-V3", 313, "v3sft"),
  ("OSS-1.5B-V7", 305, "v7sft"),
+ ("OSS-1.5B-V4", 303, "v4sft"),
+ ("OSS-1.5B-Legal", 293, "legal304"),
  ("OSS-0.5B-ms6†", 177, "ms6_old"),
 ]
 # 1.5B domain LoRA（2026-11-29，021 上有答卷）：总分 410，行为维很强
