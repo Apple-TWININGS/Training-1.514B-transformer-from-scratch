@@ -134,3 +134,18 @@ torchrun --nproc_per_node=2 ops/train/_train_1b_v2_smoke.py \
 ## 许可
 
 见 [`LICENSE`](LICENSE)。模型权重与数据产物由本仓库产生；第三方评测模型各遵循其许可。
+
+## 最新 — 2026-12-10（晚间）
+
+- **新最好 SFT 臂**：`OSS-1.5B-ctV3` = 代码 CPT 基座（`ckpt_codetool`，干净语料上 0.5B 代码 token）+ V3 配方。
+  610 **规则 316 / 语义 338**；代码维 关键词 5/25、执行 3/25、宽松语义 7/25；K12 17.1%，计算 22.4%。
+- 两个后续臂都没超过它：`ct_chatfix`（代码基座 + chatfix 60k / V3 40k）= 301/324，代码 3/25；
+  `soupV3`（高代码 soup 臂 + 800 步 V3）= 244/261，代码 8/25。
+- 代码仍是短板：模型经常输出散文/伪代码，而不是可执行的 `def`。V8 函数级代码数据正在生成（目标 6,000 条，已完成 1,700）。
+- 榜单：[`board610_small.png`](docs/bench/board610_small.png)（13 行，红=自研 / 紫=外部）、
+  [`board_merged.png`](docs/bench/board_merged.png)（37 行含 API）、
+  [`board610_small_nohallu.png`](docs/bench/board610_small_nohallu.png)（去掉抗幻觉维、按 596 题重算总分——
+  该维对全场模型都是 0–7/14，没有区分度）。
+- 051 上新增本地对话页 **:8766**（`serve_local_ui.py`，加载 `sft_ct_v3.pt`），提供 `/chat`、`/ask` 和 OpenAI 兼容接口；
+  服务端对问题做标点归一化（缺 `。` 会让代码问题误触发安全模板）。
+- 备份：`sft_ct_v3.pt` 已进冷备（含 md5）和 `E:\checkpoint\sft_ct_v3.pt`。
