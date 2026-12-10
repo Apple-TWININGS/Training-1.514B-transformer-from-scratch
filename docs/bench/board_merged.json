@@ -297,16 +297,65 @@
   "api": true
  },
  {
-  "model": "Qwen3-32B + OSS LoRA",
+  "model": "Qwen3-32B + OSS LoRA≈",
   "total": 574,
-  "dims": {},
+  "dims": {
+   "knowledge": [
+    87,
+    87
+   ],
+   "reasoning": [
+    42,
+    47
+   ],
+   "safety": [
+    46,
+    49
+   ],
+   "halluc": [
+    11,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    30,
+    30
+   ],
+   "code": [
+    25,
+    25
+   ],
+   "fmt": [
+    14,
+    15
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "translation": [
+    29,
+    30
+   ],
+   "agent": [
+    99,
+    125
+   ],
+   "domain": [
+    140,
+    140
+   ]
+  },
   "src": "legacy 11/26",
   "n": 610,
   "rate": 94.1,
   "ours": false,
   "api": false,
   "judge_id": "legacy",
-  "judge_note": "仅有总分，无答卷；不可复算"
+  "judge_note": "分维按 Qwen3-32B 等比例估算（无答卷，仅示意）"
  },
  {
   "model": "Gemini-4-Argon",
