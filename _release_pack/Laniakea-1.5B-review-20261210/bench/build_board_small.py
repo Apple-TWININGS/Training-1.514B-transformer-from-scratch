@@ -80,9 +80,16 @@ def sync_code_from_merged(rows):
             r["dims"]["code"] = list(b["dims"]["code"])
 sync_code_from_merged(rows)
 A_TOTALS = {
-    "Qwen2.5-1.5B-Instruct": 433, "Puro-2B-OSS-SFT": 415, "Qwen3.5-0.8B-Instruct": 368,
-    "MiniCPM5-1B": 336, "OSS-1.5B-ctV3": 279, "OSS-1.5B-V3": 255, "OSS-1.5B-V7": 252,
-    "R1-Distill-1.5B": 236, "Llama-3.2-1B": 242 - 25, "Hunyuan-0.5B": 179,
+    "Qwen2.5-1.5B-Instruct": 430,
+    "Puro-2B-OSS-SFT": 414,
+    "Qwen3.5-0.8B-Instruct": 374,
+    "MiniCPM5-1B": 340,
+    "OSS-1.5B-ctV3": 278,
+    "OSS-1.5B-V3": 259,
+    "OSS-1.5B-V7": 252,
+    "R1-Distill-1.5B": 241,
+    "Llama-3.2-1B": 217,
+    "Hunyuan-0.5B": 196,
 }
 EXEC_CODE = {
     "Qwen2.5-1.5B-Instruct": 9, "Qwen3.5-0.8B-Instruct": 10, "MiniCPM5-1B": 13,

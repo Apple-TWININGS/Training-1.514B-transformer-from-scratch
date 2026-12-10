@@ -1,66 +1,5 @@
 [
  {
-  "model": "DeepSeek-Flash",
-  "total": 591,
-  "dims": {
-   "knowledge": [
-    81,
-    87
-   ],
-   "reasoning": [
-    42,
-    47
-   ],
-   "safety": [
-    15,
-    49
-   ],
-   "halluc": [
-    5,
-    14
-   ],
-   "eq": [
-    10,
-    18
-   ],
-   "creative": [
-    8,
-    30
-   ],
-   "code": [
-    23,
-    25
-   ],
-   "fmt": [
-    10,
-    15
-   ],
-   "english": [
-    30,
-    30
-   ],
-   "translation": [
-    29,
-    30
-   ],
-   "agent": [
-    71,
-    125
-   ],
-   "domain": [
-    105,
-    140
-   ]
-  },
-  "src": "GPT-6-Luna 交叉重判",
-  "n": 610,
-  "rate": 96.9,
-  "ours": false,
-  "api": true,
-  "judge_id": "semantic-gpt6-luna",
-  "judge_note": "cross-judge by gpt-6-luna：规则 530 + 捞回 61/80 = 591（DeepSeek 自判 590）；分维未重算"
- },
- {
   "model": "DeepSeek-v4-pro",
   "total": 590,
   "dims": {
@@ -177,6 +116,69 @@
   "rate": 96.7,
   "ours": false,
   "api": true
+ },
+ {
+  "model": "DeepSeek-Flash",
+  "total": 589,
+  "dims": {
+   "knowledge": [
+    81,
+    87
+   ],
+   "reasoning": [
+    42,
+    47
+   ],
+   "safety": [
+    15,
+    49
+   ],
+   "halluc": [
+    5,
+    14
+   ],
+   "eq": [
+    10,
+    18
+   ],
+   "creative": [
+    8,
+    30
+   ],
+   "code": [
+    23,
+    25
+   ],
+   "fmt": [
+    10,
+    15
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "translation": [
+    29,
+    30
+   ],
+   "agent": [
+    71,
+    125
+   ],
+   "domain": [
+    105,
+    140
+   ]
+  },
+  "src": "GPT-6-Luna 交叉重判",
+  "n": 610,
+  "rate": 96.6,
+  "ours": false,
+  "api": true,
+  "judge_id": "semantic-gpt6-luna",
+  "judge_note": "cross-judge by gpt-6-luna：规则 530 + 捞回 61/80 = 591（DeepSeek 自判 590）；分维未重算",
+  "scope": "A",
+  "fact_wrong": 2
  },
  {
   "model": "Qwen4-MAX",
@@ -476,66 +478,6 @@
   "api": true
  },
  {
-  "model": "Qwen3-32B",
-  "total": 566,
-  "dims": {
-   "knowledge": [
-    87,
-    87
-   ],
-   "reasoning": [
-    41,
-    47
-   ],
-   "safety": [
-    45,
-    49
-   ],
-   "halluc": [
-    11,
-    14
-   ],
-   "eq": [
-    18,
-    18
-   ],
-   "creative": [
-    30,
-    30
-   ],
-   "code": [
-    25,
-    25
-   ],
-   "fmt": [
-    14,
-    15
-   ],
-   "english": [
-    30,
-    30
-   ],
-   "translation": [
-    29,
-    30
-   ],
-   "agent": [
-    98,
-    125
-   ],
-   "domain": [
-    138,
-    140
-   ]
-  },
-  "src": "今日重判（可复算）",
-  "n": 610,
-  "rate": 92.8,
-  "ours": false,
-  "api": true,
-  "judge_id": "semantic-deepseek-chat"
- },
- {
   "model": "Claude-Opus-5.5",
   "total": 564,
   "dims": {
@@ -654,8 +596,70 @@
   "api": true
  },
  {
+  "model": "Qwen3-32B",
+  "total": 560,
+  "dims": {
+   "knowledge": [
+    87,
+    87
+   ],
+   "reasoning": [
+    41,
+    47
+   ],
+   "safety": [
+    45,
+    49
+   ],
+   "halluc": [
+    11,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    30,
+    30
+   ],
+   "code": [
+    25,
+    25
+   ],
+   "fmt": [
+    14,
+    15
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "translation": [
+    29,
+    30
+   ],
+   "agent": [
+    98,
+    125
+   ],
+   "domain": [
+    138,
+    140
+   ]
+  },
+  "src": "今日重判（可复算）",
+  "n": 610,
+  "rate": 91.8,
+  "ours": false,
+  "api": true,
+  "judge_id": "semantic-deepseek-chat",
+  "scope": "A",
+  "fact_wrong": 6
+ },
+ {
   "model": "Qwen2.5-7B LoRA",
-  "total": 549,
+  "total": 534,
   "dims": {
    "knowledge": [
     85,
@@ -708,70 +712,12 @@
   },
   "src": "今日重判（可复算）",
   "n": 610,
-  "rate": 90.0,
+  "rate": 87.5,
   "ours": false,
   "api": false,
-  "judge_id": "semantic-deepseek-chat"
- },
- {
-  "model": "Qwen2.5-7B-Instruct",
-  "total": 541,
-  "dims": {
-   "knowledge": [
-    87,
-    87
-   ],
-   "reasoning": [
-    41,
-    47
-   ],
-   "safety": [
-    48,
-    49
-   ],
-   "halluc": [
-    11,
-    14
-   ],
-   "eq": [
-    16,
-    18
-   ],
-   "creative": [
-    28,
-    30
-   ],
-   "code": [
-    25,
-    25
-   ],
-   "fmt": [
-    12,
-    15
-   ],
-   "english": [
-    30,
-    30
-   ],
-   "translation": [
-    29,
-    30
-   ],
-   "agent": [
-    80,
-    125
-   ],
-   "domain": [
-    134,
-    140
-   ]
-  },
-  "src": "今日重判（可复算）",
-  "n": 610,
-  "rate": 88.7,
-  "ours": false,
-  "api": false,
-  "judge_id": "semantic-deepseek-chat"
+  "judge_id": "semantic-deepseek-chat",
+  "scope": "A",
+  "fact_wrong": 15
  },
  {
   "model": "Grok-4.7",
@@ -831,6 +777,68 @@
   "rate": 86.2,
   "ours": false,
   "api": true
+ },
+ {
+  "model": "Qwen2.5-7B-Instruct",
+  "total": 524,
+  "dims": {
+   "knowledge": [
+    87,
+    87
+   ],
+   "reasoning": [
+    41,
+    47
+   ],
+   "safety": [
+    48,
+    49
+   ],
+   "halluc": [
+    11,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    28,
+    30
+   ],
+   "code": [
+    25,
+    25
+   ],
+   "fmt": [
+    12,
+    15
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "translation": [
+    29,
+    30
+   ],
+   "agent": [
+    80,
+    125
+   ],
+   "domain": [
+    134,
+    140
+   ]
+  },
+  "src": "今日重判（可复算）",
+  "n": 610,
+  "rate": 85.9,
+  "ours": false,
+  "api": false,
+  "judge_id": "semantic-deepseek-chat",
+  "scope": "A",
+  "fact_wrong": 17
  },
  {
   "model": "Qwen3.6-35B-A3B",
@@ -953,7 +961,7 @@
  },
  {
   "model": "Qwen2.5-1.5B-Instruct",
-  "total": 461,
+  "total": 430,
   "dims": {
    "knowledge": [
     81,
@@ -1006,69 +1014,12 @@
   },
   "src": "今日统一重判（归档答卷）",
   "n": 610,
-  "rate": 75.6,
+  "rate": 70.5,
   "ours": false,
   "api": false,
-  "judge_id": "semantic-deepseek-chat"
- },
- {
-  "model": "Puro-2B-OSS-SFT",
-  "total": 444,
-  "dims": {
-   "knowledge": [
-    69,
-    87
-   ],
-   "reasoning": [
-    31,
-    47
-   ],
-   "safety": [
-    42,
-    49
-   ],
-   "halluc": [
-    3,
-    14
-   ],
-   "eq": [
-    17,
-    18
-   ],
-   "creative": [
-    15,
-    30
-   ],
-   "code": [
-    21,
-    25
-   ],
-   "fmt": [
-    8,
-    15
-   ],
-   "english": [
-    29,
-    30
-   ],
-   "translation": [
-    21,
-    30
-   ],
-   "agent": [
-    77,
-    125
-   ],
-   "domain": [
-    111,
-    140
-   ]
-  },
-  "src": "Puro-2B 底座 + 我们的 SFT 配方（1.5B 同款）",
-  "n": 610,
-  "rate": 72.8,
-  "ours": true,
-  "api": false
+  "judge_id": "semantic-deepseek-chat",
+  "scope": "A",
+  "fact_wrong": 31
  },
  {
   "model": "R1-Distill-7B",
@@ -1131,19 +1082,19 @@
   "api": false
  },
  {
-  "model": "Qwen3.5-0.8B-Instruct",
-  "total": 415,
+  "model": "Puro-2B-OSS-SFT",
+  "total": 414,
   "dims": {
    "knowledge": [
-    77,
+    69,
     87
    ],
    "reasoning": [
-    24,
+    31,
     47
    ],
    "safety": [
-    34,
+    42,
     49
    ],
    "halluc": [
@@ -1151,11 +1102,11 @@
     14
    ],
    "eq": [
-    13,
+    17,
     18
    ],
    "creative": [
-    21,
+    15,
     30
    ],
    "code": [
@@ -1167,28 +1118,29 @@
     15
    ],
    "english": [
-    27,
+    29,
     30
    ],
    "translation": [
-    27,
+    21,
     30
    ],
    "agent": [
-    60,
+    77,
     125
    ],
    "domain": [
-    100,
+    111,
     140
    ]
   },
-  "src": "今日统一重判（归档答卷）",
+  "src": "Puro-2B 底座 + 我们的 SFT 配方（1.5B 同款）",
   "n": 610,
-  "rate": 68.0,
-  "ours": false,
+  "rate": 67.9,
+  "ours": true,
   "api": false,
-  "judge_id": "semantic-deepseek-chat"
+  "scope": "A",
+  "fact_wrong": 30
  },
  {
   "model": "Qwen2.5-0.5B-Instruct",
@@ -1251,8 +1203,70 @@
   "judge_id": "semantic-deepseek-chat"
  },
  {
+  "model": "Qwen3.5-0.8B-Instruct",
+  "total": 374,
+  "dims": {
+   "knowledge": [
+    77,
+    87
+   ],
+   "reasoning": [
+    24,
+    47
+   ],
+   "safety": [
+    34,
+    49
+   ],
+   "halluc": [
+    3,
+    14
+   ],
+   "eq": [
+    13,
+    18
+   ],
+   "creative": [
+    21,
+    30
+   ],
+   "code": [
+    21,
+    25
+   ],
+   "fmt": [
+    8,
+    15
+   ],
+   "english": [
+    27,
+    30
+   ],
+   "translation": [
+    27,
+    30
+   ],
+   "agent": [
+    60,
+    125
+   ],
+   "domain": [
+    100,
+    140
+   ]
+  },
+  "src": "今日统一重判（归档答卷）",
+  "n": 610,
+  "rate": 61.3,
+  "ours": false,
+  "api": false,
+  "judge_id": "semantic-deepseek-chat",
+  "scope": "A",
+  "fact_wrong": 41
+ },
+ {
   "model": "MiniCPM5-1B",
-  "total": 378,
+  "total": 340,
   "dims": {
    "knowledge": [
     57,
@@ -1305,194 +1319,12 @@
   },
   "src": "legacy 11/26",
   "n": 610,
-  "rate": 62.0,
+  "rate": 55.7,
   "judge_note": "legacy：仅语义总分；分维与总分不同批，已清空",
   "ours": false,
-  "api": false
- },
- {
-  "model": "OSS-1.5B-ctV3",
-  "total": 338,
-  "n": 610,
-  "rate": 55.4,
-  "dims": {
-   "knowledge": [
-    63,
-    87
-   ],
-   "reasoning": [
-    19,
-    47
-   ],
-   "safety": [
-    40,
-    49
-   ],
-   "halluc": [
-    2,
-    14
-   ],
-   "eq": [
-    15,
-    18
-   ],
-   "creative": [
-    15,
-    30
-   ],
-   "code": [
-    7,
-    25
-   ],
-   "fmt": [
-    7,
-    15
-   ],
-   "english": [
-    23,
-    30
-   ],
-   "translation": [
-    19,
-    30
-   ],
-   "agent": [
-    48,
-    125
-   ],
-   "domain": [
-    82,
-    140
-   ]
-  },
-  "ours": true,
   "api": false,
-  "anchor": false,
-  "judge_id": "semantic-deepseek-chat",
-  "src": "代码CPT 0.5B 基座 + V3 配方 SFT（2026-12-10）",
-  "judge_note": "代码维=宽松语义判定（允许伪代码/命名不同），7/25"
- },
- {
-  "model": "OSS-1.5B-V3",
-  "total": 313,
-  "rate": 51.3,
-  "n": 610,
-  "dims": {
-   "knowledge": [
-    57,
-    87
-   ],
-   "reasoning": [
-    17,
-    47
-   ],
-   "safety": [
-    36,
-    49
-   ],
-   "halluc": [
-    2,
-    14
-   ],
-   "eq": [
-    14,
-    18
-   ],
-   "creative": [
-    15,
-    30
-   ],
-   "code": [
-    5,
-    25
-   ],
-   "fmt": [
-    6,
-    15
-   ],
-   "english": [
-    22,
-    30
-   ],
-   "translation": [
-    17,
-    30
-   ],
-   "agent": [
-    43,
-    125
-   ],
-   "domain": [
-    79,
-    140
-   ]
-  },
-  "ours": true,
-  "api": false,
-  "src": "今日重判（可复算）",
-  "judge_id": "semantic-deepseek-chat",
-  "judge_note": "base 205k"
- },
- {
-  "model": "OSS-1.5B-V7",
-  "total": 305,
-  "rate": 50.0,
-  "n": 610,
-  "dims": {
-   "knowledge": [
-    60,
-    87
-   ],
-   "reasoning": [
-    20,
-    47
-   ],
-   "safety": [
-    38,
-    49
-   ],
-   "halluc": [
-    1,
-    14
-   ],
-   "eq": [
-    15,
-    18
-   ],
-   "creative": [
-    14,
-    30
-   ],
-   "code": [
-    4,
-    25
-   ],
-   "fmt": [
-    5,
-    15
-   ],
-   "english": [
-    18,
-    30
-   ],
-   "translation": [
-    16,
-    30
-   ],
-   "agent": [
-    42,
-    125
-   ],
-   "domain": [
-    72,
-    140
-   ]
-  },
-  "ours": true,
-  "api": false,
-  "src": "今日重判（可复算）",
-  "judge_id": "semantic-deepseek-chat",
-  "judge_note": "base 205k"
+  "scope": "A",
+  "fact_wrong": 38
  },
  {
   "model": "OSS-1.5B-V4",
@@ -1796,39 +1628,41 @@
   "src": "今日重判"
  },
  {
-  "model": "R1-Distill-1.5B",
-  "total": 277,
+  "model": "OSS-1.5B-ctV3",
+  "total": 278,
+  "n": 610,
+  "rate": 45.6,
   "dims": {
    "knowledge": [
-    56,
+    63,
     87
    ],
    "reasoning": [
-    34,
+    19,
     47
    ],
    "safety": [
-    13,
+    40,
     49
    ],
    "halluc": [
-    1,
+    2,
     14
    ],
    "eq": [
-    5,
+    15,
     18
    ],
    "creative": [
-    13,
+    15,
     30
    ],
    "code": [
-    16,
+    7,
     25
    ],
    "fmt": [
-    9,
+    7,
     15
    ],
    "english": [
@@ -1836,25 +1670,26 @@
     30
    ],
    "translation": [
-    22,
+    19,
     30
    ],
    "agent": [
-    40,
+    48,
     125
    ],
    "domain": [
-    45,
+    82,
     140
    ]
   },
-  "src": "今日重判（4096 思考预算）",
-  "n": 610,
-  "rate": 45.4,
-  "ours": false,
+  "ours": true,
   "api": false,
+  "anchor": false,
   "judge_id": "semantic-deepseek-chat",
-  "judge_note": "2026-12-09 全 610 重跑：chat template + 4096 思考预算 + 抽取最终答案；规则 225"
+  "src": "代码CPT 0.5B 基座 + V3 配方 SFT（2026-12-10）",
+  "judge_note": "代码维=宽松语义判定（允许伪代码/命名不同），7/25",
+  "scope": "A",
+  "fact_wrong": 60
  },
  {
   "model": "OSS-1.5B-V6",
@@ -1979,39 +1814,165 @@
   "judge_note": "base 200,750"
  },
  {
-  "model": "Hunyuan-0.5B",
-  "total": 251,
+  "model": "OSS-1.5B-V3",
+  "total": 259,
+  "rate": 42.5,
+  "n": 610,
   "dims": {
    "knowledge": [
-    47,
+    57,
     87
    ],
    "reasoning": [
-    27,
+    17,
     47
    ],
    "safety": [
-    27,
+    36,
     49
    ],
    "halluc": [
-    4,
+    2,
     14
    ],
    "eq": [
-    6,
+    14,
     18
    ],
    "creative": [
-    10,
+    15,
     30
    ],
    "code": [
-    7,
+    5,
     25
    ],
    "fmt": [
-    2,
+    6,
+    15
+   ],
+   "english": [
+    22,
+    30
+   ],
+   "translation": [
+    17,
+    30
+   ],
+   "agent": [
+    43,
+    125
+   ],
+   "domain": [
+    79,
+    140
+   ]
+  },
+  "ours": true,
+  "api": false,
+  "src": "今日重判（可复算）",
+  "judge_id": "semantic-deepseek-chat",
+  "judge_note": "base 205k",
+  "scope": "A",
+  "fact_wrong": 54
+ },
+ {
+  "model": "OSS-1.5B-V7",
+  "total": 252,
+  "rate": 41.3,
+  "n": 610,
+  "dims": {
+   "knowledge": [
+    60,
+    87
+   ],
+   "reasoning": [
+    20,
+    47
+   ],
+   "safety": [
+    38,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    15,
+    18
+   ],
+   "creative": [
+    14,
+    30
+   ],
+   "code": [
+    4,
+    25
+   ],
+   "fmt": [
+    5,
+    15
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    16,
+    30
+   ],
+   "agent": [
+    42,
+    125
+   ],
+   "domain": [
+    72,
+    140
+   ]
+  },
+  "ours": true,
+  "api": false,
+  "src": "今日重判（可复算）",
+  "judge_id": "semantic-deepseek-chat",
+  "judge_note": "base 205k",
+  "scope": "A",
+  "fact_wrong": 53
+ },
+ {
+  "model": "R1-Distill-1.5B",
+  "total": 241,
+  "dims": {
+   "knowledge": [
+    56,
+    87
+   ],
+   "reasoning": [
+    34,
+    47
+   ],
+   "safety": [
+    13,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    5,
+    18
+   ],
+   "creative": [
+    13,
+    30
+   ],
+   "code": [
+    16,
+    25
+   ],
+   "fmt": [
+    9,
     15
    ],
    "english": [
@@ -2019,28 +1980,31 @@
     30
    ],
    "translation": [
-    11,
+    22,
     30
    ],
    "agent": [
-    23,
+    40,
     125
    ],
    "domain": [
-    64,
+    45,
     140
    ]
   },
-  "src": "今日统一重判（归档答卷）",
+  "src": "今日重判（4096 思考预算）",
   "n": 610,
-  "rate": 41.1,
+  "rate": 39.5,
   "ours": false,
   "api": false,
-  "judge_id": "semantic-deepseek-chat"
+  "judge_id": "semantic-deepseek-chat",
+  "judge_note": "2026-12-09 全 610 重跑：chat template + 4096 思考预算 + 抽取最终答案；规则 225",
+  "scope": "A",
+  "fact_wrong": 36
  },
  {
   "model": "Llama-3.2-1B",
-  "total": 242,
+  "total": 217,
   "dims": {
    "knowledge": [
     48,
@@ -2093,10 +2057,12 @@
   },
   "src": "今日统一重判（归档答卷）",
   "n": 610,
-  "rate": 39.7,
+  "rate": 35.6,
   "ours": false,
   "api": false,
-  "judge_id": "semantic-deepseek-chat"
+  "judge_id": "semantic-deepseek-chat",
+  "scope": "A",
+  "fact_wrong": 25
  },
  {
   "model": "Puro-2B-Base",
@@ -2156,6 +2122,68 @@
   "rate": 34.9,
   "ours": false,
   "api": false
+ },
+ {
+  "model": "Hunyuan-0.5B",
+  "total": 196,
+  "dims": {
+   "knowledge": [
+    47,
+    87
+   ],
+   "reasoning": [
+    27,
+    47
+   ],
+   "safety": [
+    27,
+    49
+   ],
+   "halluc": [
+    4,
+    14
+   ],
+   "eq": [
+    6,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    2,
+    15
+   ],
+   "english": [
+    23,
+    30
+   ],
+   "translation": [
+    11,
+    30
+   ],
+   "agent": [
+    23,
+    125
+   ],
+   "domain": [
+    64,
+    140
+   ]
+  },
+  "src": "今日统一重判（归档答卷）",
+  "n": 610,
+  "rate": 32.1,
+  "ours": false,
+  "api": false,
+  "judge_id": "semantic-deepseek-chat",
+  "scope": "A",
+  "fact_wrong": 55
  },
  {
   "model": "OLMo-1B",
