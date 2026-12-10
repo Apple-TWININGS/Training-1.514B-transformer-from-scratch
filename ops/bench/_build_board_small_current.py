@@ -74,7 +74,7 @@ for r in rows:
     r["dims"] = {k: d.get(k, [0, c]) for k, c in zip(ALLKEYS, ALLCAP)}
 rows.sort(key=lambda r: -r["total"])
 bba.plot_board_twopanel(rows, BENCH/"board610_small.png",
-    "610 small-model board — unified semantic (no API anchors; red = ours, purple = open external)", top=24, max_ours=4)
+    "610 small-model board — unified semantic (no API anchors; red = ours, purple = open external)", top=24, max_ours=5)
 bba.write_html(rows, BENCH/"board610_small.html", "610 小模型榜（语义口径，无 API 锚点）", "board610_small.png")
 bba.write_xlsx(rows, BENCH/"board610_small.xlsx", "610 小模型榜")
 print("rows", len(rows))
