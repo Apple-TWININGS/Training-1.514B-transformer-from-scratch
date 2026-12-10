@@ -36,7 +36,7 @@ EXT = [
 ]
 OURS = [
  ("OSS-1.5B-V3", 313, "v3sft"), ("OSS-1.5B-V7", 305, "v7sft"),
- ("OSS-1.5B-V4", 303, "v4sft"), ("OSS-1.5B-Legal304", 293, "legal304"),
+ ("OSS-1.5B-V4", 303, "v4sft"), ("OSS-1.5B-Legal", 293, "legal304"),
 ]
 LORA = []  # 7B 参数量太大、1.5B LoRA 低于原版，都撤掉
 DM = {"knowledge":87,"reasoning":47,"safety":49,"halluc":14,"eq":18,"creative":30,"code":25,"fmt":15,"english":30,"translation":30,"agent":125,"domain":140}
