@@ -32,6 +32,7 @@ EXT = [
  ("SmolLM2-360M-Instruct", 83, {}),   # legacy（无答卷）
 ]
 OURS = [
+ ("OSS-1.5B-ctV3", 338, "ctsft_051"),
  ("OSS-1.5B-V3", 313, "v3sft"), ("OSS-1.5B-V7", 305, "v7sft"),
  ("OSS-1.5B-V4", 303, "v4sft"),
  ("OSS-0.5B-ms6†", 177, "ms6_old"), ("OSS-1.5B-Legal", 293, "legal304"),
@@ -74,7 +75,7 @@ for r in rows:
     r["dims"] = {k: d.get(k, [0, c]) for k, c in zip(ALLKEYS, ALLCAP)}
 rows.sort(key=lambda r: -r["total"])
 bba.plot_board_twopanel(rows, BENCH/"board610_small.png",
-    "610 small-model board — unified semantic (no API anchors; red = ours, purple = open external)", top=24, max_ours=5)
+    "610 small-model board — unified semantic (no API anchors; red = ours, purple = open external)", top=24, max_ours=6)
 bba.write_html(rows, BENCH/"board610_small.html", "610 小模型榜（语义口径，无 API 锚点）", "board610_small.png")
 bba.write_xlsx(rows, BENCH/"board610_small.xlsx", "610 小模型榜")
 print("rows", len(rows))
