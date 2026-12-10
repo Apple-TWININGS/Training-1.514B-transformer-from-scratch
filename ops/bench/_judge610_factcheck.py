@@ -167,6 +167,7 @@ def main() -> int:
         "fact_unknown": sum(1 for v in verdicts if v is None),
         "fact_wrong": len(bad),
         "fact_wrong_rate": round(100 * len(bad) / max(1, len(known)), 1),
+        "wrong_ids": [[k[0], k[1], it.get("dim")] for k, it, _a in bad],
         "examples": [{"suite": k[0], "qid": k[1], "dim": it.get("dim"),
                       "q": str(it.get("q"))[:80], "a": a[:120]} for k, it, a in bad[:5]],
     }
