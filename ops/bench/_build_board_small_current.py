@@ -65,6 +65,11 @@ for name, total, stem in OURS:
 for name, total, stem in LORA:
     rows.append({"model": name, "total": total, "n": 610, "rate": round(100*total/610,1),
                  "dims": dims_of(stem) if stem else {}, "ours": False, "api": True, "judge_note": "LoRA (base Qwen2.5-1.5B)"})
+ALLKEYS = ["knowledge","reasoning","safety","halluc","eq","creative","code","fmt","english","translation","agent","domain"]
+ALLCAP = [87,47,49,14,18,30,25,15,30,30,125,140]
+for r in rows:
+    d = r.get("dims") or {}
+    r["dims"] = {k: d.get(k, [0, c]) for k, c in zip(ALLKEYS, ALLCAP)}
 rows.sort(key=lambda r: -r["total"])
 bba.plot_board_twopanel(rows, BENCH/"board610_small.png",
     "610 small-model board — unified semantic (no API anchors; red = ours, purple = open external)", top=24, max_ours=4)
