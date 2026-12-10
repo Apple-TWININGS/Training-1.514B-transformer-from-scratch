@@ -35,10 +35,14 @@ EXT = [
  ("OLMo-1B", 45, {}),
 ]
 OURS = [
- ("OSS-1.5B-V3", 313, "v3sft"), ("OSS-1.5B-V7", 305, "v7sft"), ("OSS-1.5B-V4", 303, "v4sft"),
- ("OSS-1.5B-Legal304", 293, "legal304"), ("OSS-1.5B-t2r", 292, "t2r"),
- ("OSS-1.5B-safety305", 291, "safety305"), ("OSS-1.5B-295", 289, "295-chatfix"),
- ("OSS-1.5B-V6", 271, "v6sft"), ("OSS-1.5B-V5", 266, "v5sft"),
+ ("OSS-1.5B-V3", 313, "v3sft"), ("OSS-1.5B-V7", 305, "v7sft"),
+ ("OSS-1.5B-V4", 303, "v4sft"), ("OSS-1.5B-Legal304", 293, "legal304"),
+]
+# LoRA 类：外部底座 + 我们的 LoRA 配方
+LORA = [
+ ("Qwen2.5-7B LoRA", 549, "fair_qwen7b_lora_chat"),
+ ("Qwen2.5-7B-Instruct", 541, "fair_qwen7b_base_chat"),
+ ("Qwen2.5-1.5B LoRA", 415, None),
 ]
 DM = {"knowledge":87,"reasoning":47,"safety":49,"halluc":14,"eq":18,"creative":30,"code":25,"fmt":15,"english":30,"translation":30,"agent":125,"domain":140}
 def dims_of(stem):
@@ -60,9 +64,12 @@ for name, total, _ in EXT:
                  "dims": dims_of(EXT_STEM[name]) if name in EXT_STEM else legacy_dims(name), "ours": False})
 for name, total, stem in OURS:
     rows.append({"model": name, "total": total, "n": 610, "rate": round(100*total/610,1), "dims": dims_of(stem), "ours": True})
+for name, total, stem in LORA:
+    rows.append({"model": name, "total": total, "n": 610, "rate": round(100*total/610,1),
+                 "dims": dims_of(stem) if stem else {}, "ours": True, "judge_note": "LoRA (base Qwen)"})
 rows.sort(key=lambda r: -r["total"])
 bba.plot_board_twopanel(rows, BENCH/"board610_small.png",
-    "610 small-model board — unified semantic (no API anchors; external open models + our 1.5B arms)", top=24, max_ours=9)
+    "610 small-model board — unified semantic (no API anchors; external open models + our 4 arms + 3 LoRA)", top=24, max_ours=7)
 bba.write_html(rows, BENCH/"board610_small.html", "610 小模型榜（语义口径，无 API 锚点）", "board610_small.png")
 bba.write_xlsx(rows, BENCH/"board610_small.xlsx", "610 小模型榜")
 print("rows", len(rows))
