@@ -2,7 +2,56 @@
  {
   "model": "DeepSeek-Flash",
   "total": 591,
-  "dims": {},
+  "dims": {
+   "knowledge": [
+    81,
+    87
+   ],
+   "reasoning": [
+    42,
+    47
+   ],
+   "safety": [
+    15,
+    49
+   ],
+   "halluc": [
+    5,
+    14
+   ],
+   "eq": [
+    10,
+    18
+   ],
+   "creative": [
+    8,
+    30
+   ],
+   "code": [
+    23,
+    25
+   ],
+   "fmt": [
+    10,
+    15
+   ],
+   "agent": [
+    71,
+    125
+   ],
+   "domain": [
+    105,
+    140
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "translation": [
+    29,
+    30
+   ]
+  },
   "src": "GPT-6-Luna 交叉重判",
   "n": 610,
   "rate": 96.9,
