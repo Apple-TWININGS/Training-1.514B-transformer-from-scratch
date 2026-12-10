@@ -85,6 +85,17 @@ for r in rows:
     if r["model"] in EXEC_CODE and r.get("dims"):
         r["dims"]["code"] = [EXEC_CODE[r["model"]], 25]
 
+# 代码列与大语义榜保持一致（单一数据源）
+def sync_code_from_merged(rows):
+    mp = ROOT / "docs/bench/board_merged.json"
+    if not mp.exists():
+        return
+    big = {str(x["model"]): x for x in json.loads(mp.read_text(encoding="utf-8"))}
+    for r in rows:
+        b = big.get(str(r["model"]))
+        if b and b.get("dims", {}).get("code") and r.get("dims"):
+            r["dims"]["code"] = list(b["dims"]["code"])
+sync_code_from_merged(rows)
 rows.sort(key=lambda r: -r["total"])
 bba.plot_board_twopanel(rows, BENCH/"board610_small.png",
     "610 small-model board — unified semantic (no API anchors; red = ours, purple = open external)", top=24, max_ours=7)
