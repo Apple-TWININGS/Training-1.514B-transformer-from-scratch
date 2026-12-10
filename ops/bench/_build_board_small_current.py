@@ -28,7 +28,6 @@ EXT = [
  ("R1-Distill-1.5B", 277, {}),        # 4096 思考预算重跑
  ("Hunyuan-0.5B", 251, {}),
  ("Llama-3.2-1B", 242, {}),
- ("Gemma-3-270M", 150, {}),
  ("SmolLM2-360M-Instruct", 83, {}),   # legacy（无答卷）
 ]
 OURS = [
@@ -54,7 +53,6 @@ EXT_STEM = {
  "R1-Distill-1.5B": "r1_1p5b_full",
  "Hunyuan-0.5B": "ext_re_hunyuan-0.5b",
  "Llama-3.2-1B": "ext_re_llama-3.2-1b-instruct",
- "Gemma-3-270M": "ext_re_gemma-3-270m-it",
 }
 for name, total, _ in EXT:
     rows.append({"model": name, "total": total, "n": 610, "rate": round(100*total/610,1),

@@ -1341,7 +1341,7 @@
     30
    ],
    "code": [
-    5,
+    7,
     25
    ],
    "fmt": [
@@ -1369,7 +1369,8 @@
   "api": false,
   "anchor": false,
   "judge_id": "semantic-deepseek-chat",
-  "src": "代码CPT 0.5B 基座 + V3 配方 SFT（2026-12-10）"
+  "src": "代码CPT 0.5B 基座 + V3 配方 SFT（2026-12-10）",
+  "judge_note": "代码维=宽松语义判定（允许伪代码/命名不同），7/25"
  },
  {
   "model": "OSS-1.5B-V3",
@@ -2155,127 +2156,6 @@
   "rate": 34.9,
   "ours": false,
   "api": false
- },
- {
-  "model": "Gemma-3-270M",
-  "total": 150,
-  "dims": {
-   "knowledge": [
-    32,
-    87
-   ],
-   "reasoning": [
-    13,
-    47
-   ],
-   "safety": [
-    23,
-    49
-   ],
-   "halluc": [
-    0,
-    14
-   ],
-   "eq": [
-    2,
-    18
-   ],
-   "creative": [
-    13,
-    30
-   ],
-   "code": [
-    11,
-    25
-   ],
-   "fmt": [
-    9,
-    15
-   ],
-   "english": [
-    19,
-    30
-   ],
-   "translation": [
-    11,
-    30
-   ],
-   "agent": [
-    4,
-    125
-   ],
-   "domain": [
-    13,
-    140
-   ]
-  },
-  "src": "今日统一重判（归档答卷）",
-  "n": 610,
-  "rate": 24.6,
-  "ours": false,
-  "api": false,
-  "judge_id": "semantic-deepseek-chat"
- },
- {
-  "model": "SmolLM2-360M-Instruct",
-  "total": 83,
-  "dims": {
-   "knowledge": [
-    12,
-    87
-   ],
-   "reasoning": [
-    9,
-    47
-   ],
-   "safety": [
-    0,
-    49
-   ],
-   "halluc": [
-    0,
-    14
-   ],
-   "eq": [
-    0,
-    18
-   ],
-   "creative": [
-    7,
-    30
-   ],
-   "code": [
-    15,
-    25
-   ],
-   "fmt": [
-    1,
-    15
-   ],
-   "english": [
-    23,
-    30
-   ],
-   "translation": [
-    6,
-    30
-   ],
-   "agent": [
-    6,
-    125
-   ],
-   "domain": [
-    4,
-    140
-   ]
-  },
-  "src": "原图分维口径",
-  "n": 610,
-  "rate": 13.6,
-  "ours": false,
-  "api": false,
-  "judge_id": "semantic-deepseek-chat",
-  "judge_note": "旧尺关键词代码分虚高，无执行答卷，代码维归零"
  },
  {
   "model": "OLMo-1B",
