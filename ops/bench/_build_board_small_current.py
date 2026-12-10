@@ -20,7 +20,7 @@ def legacy_dims(name):
     vals = LEGACY_DIMS[name][1]
     return {k: [v, c] for k, v, c in zip(DIMKEYS, vals, DIMCAP) if v}
 EXT = [
- ("Qwen2.5-1.5B-Instruct", 483, {}),
+ ("Qwen2.5-1.5B-Instruct", 461, {}),
  ("Qwen3.5-0.8B-Instruct", 413, {}),
  ("Qwen2.5-0.5B-Instruct", 377, {}),
  ("MiniCPM5-1B", 378, {}),            # legacy
@@ -47,7 +47,7 @@ def dims_of(stem):
     return {k: [dd[k], DM[k]] for k in dd if k in DM}
 rows = []
 EXT_STEM = {
- "Qwen2.5-1.5B-Instruct": "ext_qwen25_1p5b", "Qwen3-1.7B": "ext_qwen3_1p7b",
+ "Qwen2.5-1.5B-Instruct": "qwen25_1p5b_recheck", "Qwen3-1.7B": "ext_qwen3_1p7b",
  "Qwen3.5-0.8B-Instruct": "ext_qwen35-0.8b-instruct", "Qwen2.5-0.5B-Instruct": "ext_qwen25-0.5b-inst",
  "MiniCPM4-0.5B": "ext_minicpm4-0.5b", "R1-Distill-1.5B": "ext_r1-distill-1.5b",
  "Hunyuan-0.5B": "ext_hunyuan-0.5b", "Llama-3.2-1B": "ext_llama-3.2-1b-instruct",
