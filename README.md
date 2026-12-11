@@ -239,4 +239,10 @@ books judgments 74%→~0%, replay_zh deduped (weight 0), plus 610M C++/Java/Go/R
 
 A-run (200,750→233,078, 83h) restarted 12/11, ETA 12/14 evening, with lr/optimizer/symlink/token-id/sampling/
 VRAM/disk checks (section A–E above).
+## Acknowledgements
+
+This project is a human–AI collaboration: 夜神月GSK set direction, guarded the evaluation criteria and made
+the key trade-offs; the DeepSeek Agent handled training, evaluation, data audits and engineering execution.
+Both sides held the same rule — verify before you train — and every change landed as a reproducible check.
+
 
