@@ -226,3 +226,23 @@ tiny buckets starved), every A-run launch must pass A–E; otherwise no launch.
   220,000 snapshot.
 - **E. Reproducibility**: exact command, corpus version `v8ianneal-fixed2-20261211`, dedicated eval node.
 
+
+## 2026-12-11 corpus incident and fix
+
+The 12/10 audit found the "cleaned" annealing corpus was head-truncated by `LIMIT=200M/bucket`
+(new_zh 4.51B→199.9M, replay_en 12.53B→199.2M, encyclopedia 2.72B→199.2M, **0 of 1.79B Chinese Wikipedia
+made it in**). Loss looked healthy because the model memorised the 200M book sample; factual error rate was 44%.
+
+Rebuilt as **fixed3** (35 buckets, 26.03B pool, sample weight 6,356,495,232 exact): Wikipedia 1,394.8M tokens
+(1,187,765 docs), markup residue 0%, replay_code `ast` pass 0.33%→100%, code_pairs license 45.8%→0.07%,
+books judgments 74%→~0%, replay_zh deduped (weight 0), plus 610M C++/Java/Go/Rust, 22 QA buckets zeroed.
+
+A-run (200,750→233,078, 83h) restarted 12/11, ETA 12/14 evening, with lr/optimizer/symlink/token-id/sampling/
+VRAM/disk checks (section A–E above).
+
+## Acknowledgements
+
+Human + AI collaboration: 夜神月GSK set direction and held the line on data quality (insisting the run must not
+start without Wikipedia in the corpus); the DeepSeek Agent ran training, evaluation, audits and repairs.
+In 48 hours we turned a severe corpus incident into a reproducible A–E checklist that now lives in this README.
+
