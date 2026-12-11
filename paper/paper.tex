@@ -24,7 +24,7 @@
 
 \title{\bfseries What Actually Moves the Needle?\\
 Training a 1.5B Transformer from Scratch\\[2pt]
-\large 36B tokens on two A800s: corpus curation, a WSD schedule, post-training arms, and a capability
+\large 45.8B tokens on two A800s: corpus curation, a WSD schedule, post-training arms, and a capability
 ruler we audited --- with the earlier 500M pilot condensed to five lessons}
 
 \author{Training-a-Transformer-from-Scratch}
@@ -1951,14 +1951,14 @@ the figures below describe the v1 run, not the 45.8B continuation.
 \paragraph{Corpus versions.} \texttt{corpus-v20} holds \textbf{33{,}026{,}524{,}661} tokens over
 78 profiles in 128 shards, with a ledger that reconciles against the disk shard by shard (net
 difference $+0$). The successor used for the 1.5B run, \texttt{corpus-v21}, holds \textbf{44.7B}
-tokens across 31 buckets, of which \textbf{36.0B} is allocated by the active quota.
+tokens across 33 buckets, of which \textbf{45.8B} is allocated by the active quota (36.0B for the November run plus a 4.3B anneal extension).
 Document-level exact comparison over 70{,}500{,}225 documents finds \textbf{zero} cross-profile
 duplicates, and the 8-gram audit puts whole-corpus repetition at \textbf{9.2\%}
 (Figure~\ref{fig:repetition}).
 
 \paragraph{The 1.5B run.} Architecture: $d{=}2304$, 28 layers, 16 heads, 4 KV heads, SwiGLU
 $d_{ff}{=}5120$, QK-norm, tied embeddings, 4{,}096-token context, \textbf{1{,}513{,}627{,}776}
-parameters. Budget: \textbf{36.0B tokens} $=$ 183{,}105 steps of 196{,}608 tokens
+parameters. Budget: \textbf{45.8B tokens} $=$ 233{,}078 steps of 196{,}608 tokens
 (\texttt{micro 3} $\times$ \texttt{seq 4096} $\times$ \texttt{accum 8} on two A800s); the earlier
 31B plan was extended after the audit summarised in Section~\ref{sec:audit}. At the time of
 writing the run is \textbf{94.3\%} through this budget (33.95B tokens seen, step 172{,}680 of
@@ -2062,7 +2062,7 @@ with a name-leakage criterion so that it does not contaminate knowledge scores.
 \section{Limitations}
 
 \paragraph{Scale of the token budget.}
-A 1.5B model trained on 36B tokens should not be expected to exhibit emergent
+A 1.5B model trained on 45.8B tokens should not be expected to exhibit emergent
 multi-step reasoning. Published small-model results that report such behaviour use
 two to three orders of magnitude more data: TinyLlama (1.1B) is trained on 3T
 tokens, MobileLLM-R1 ($<$1B) on roughly 2T, and the first SmolLM generation on about
@@ -2181,7 +2181,7 @@ embeddings, a 65k vocabulary and a 4{,}096-token context:
 1.03B plan and the earlier $d{=}2048$/22-layer sketch (1.126B); a MiniCPM-style deep-narrow
 shape was rejected because at equal nameplate size it becomes 1.531B parameters, needs
 73.5\,GB of activation memory, and the 1--3\% effect it is supposed to buy is below our
-benchmark's resolution. The budget is \textbf{36B tokens} ($23.8\times$ the parameter
+benchmark's resolution. The budget is \textbf{45.8B tokens} ($30.2\times$ the parameter
 count --- deliberately over-trained); the 33.03B-token corpus covers 0.92 epochs of it,
 with \textbf{+15.5B} of newly measured supply available. The launch is also the first to use
 the staged schedule of Table~\ref{tab:stages}; the boundary checkpoints it produces are
