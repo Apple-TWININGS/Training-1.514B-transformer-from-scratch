@@ -1,0 +1,30 @@
+{"id": 1, "dim": "physics", "q": "什么是自发对称性破缺？举一个例子。", "answer": "对称性破缺"}
+{"id": 2, "dim": "physics", "q": "希格斯机制的作用是什么？", "answer": "赋予"}
+{"id": 3, "dim": "physics", "q": "热力学第三定律的内容是什么？", "answer": "绝对零度"}
+{"id": 4, "dim": "physics", "q": "什么是正则系综？", "answer": "温度"}
+{"id": 5, "dim": "physics", "q": "麦克斯韦方程组中高斯定律的物理含义是什么？", "answer": "电荷"}
+{"id": 6, "dim": "physics", "q": "什么是康普顿散射？", "answer": "光子"}
+{"id": 7, "dim": "physics", "q": "薛定谔方程中波函数的模方代表什么？", "answer": "概率"}
+{"id": 8, "dim": "physics", "q": "什么是费米子？", "answer": "半整数"}
+{"id": 9, "dim": "physics", "q": "什么是玻色-爱因斯坦凝聚？", "answer": "基态"}
+{"id": 10, "dim": "physics", "q": "测不准原理的表达式是什么？", "answer": "h"}
+{"id": 11, "dim": "math", "q": "黎曼猜想的表述是什么？", "answer": "零点"}
+{"id": 12, "dim": "math", "q": "什么是紧致性（拓扑学）？", "answer": "开覆盖"}
+{"id": 13, "dim": "math", "q": "柯西-黎曼方程是什么？", "answer": "偏导"}
+{"id": 14, "dim": "math", "q": "什么是群同态？", "answer": "同态"}
+{"id": 15, "dim": "math", "q": "拉格朗日乘子法的用途是什么？", "answer": "约束"}
+{"id": 16, "dim": "math", "q": "什么是傅里叶变换的卷积定理？", "answer": "卷积"}
+{"id": 17, "dim": "math", "q": "哥德尔不完备定理说了什么？", "answer": "不完备"}
+{"id": 18, "dim": "math", "q": "什么是测度？", "answer": "集合"}
+{"id": 19, "dim": "math", "q": "什么是流形？", "answer": "局部"}
+{"id": 20, "dim": "math", "q": "斯托克斯定理的表达式是什么？", "answer": "旋度"}
+{"id": 21, "dim": "cs", "q": "快速排序的平均时间复杂度是多少？", "answer": "n log n"}
+{"id": 22, "dim": "cs", "q": "TCP 三次握手的作用是什么？", "answer": "连接"}
+{"id": 23, "dim": "cs", "q": "什么是死锁的四个必要条件？", "answer": "互斥"}
+{"id": 24, "dim": "cs", "q": "数据库事务的 ACID 分别指什么？", "answer": "原子性"}
+{"id": 25, "dim": "cs", "q": "哈希表平均查找复杂度是多少？", "answer": "O(1)"}
+{"id": 26, "dim": "cs", "q": "什么是虚拟内存？", "answer": "页"}
+{"id": 27, "dim": "cs", "q": "Dijkstra 算法解决什么问题？", "answer": "最短路"}
+{"id": 28, "dim": "cs", "q": "什么是 RSA 加密的数学基础？", "answer": "大数分解"}
+{"id": 29, "dim": "cs", "q": "进程与线程的区别是什么？", "answer": "地址空间"}
+{"id": 30, "dim": "cs", "q": "什么是 CAP 定理？", "answer": "一致性"}

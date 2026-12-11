@@ -11,6 +11,16 @@
 > `ops/data/_extract_fact_probe.py`、`ops/data/_curate_fact_probe.py`、
 > `ops/train/_make_pilot_init.py`、`ops/train/_launch_know_pilot.sh`。
 > 未 commit，未动 `ckpt_v7_full` 与退火训练。
+>
+> ## 分支声明（重要）
+>
+> **③（0.8B 知识 CPT）从 step 220,250 的退火基座起跑，不继承 pilot 结束后的权重。**
+> pilot 与 ③ 是**两条独立分支**：pilot 的全部输出只写 `/root/autodl-tmp/ckpt_know_pilotA`
+> （必要时 `ckpt_know_pilotB`），**绝不回写 `/root/autodl-tmp/ckpt_v7_full/latest.pt`**；
+> base 目录对本 pilot 是只读的。pilot 的作用只是给 ③ 的 go/no-go 提供证据，不参与 ③ 的权重初始化。
+>
+> ③ 的 ckpt 也走独立目录（建议 `/root/autodl-tmp/ckpt_know_cpt_full/`），不写 `ckpt_v7_full/latest.pt`。
+> **若 ③ 的回归闸（§9）不过 → ③ 作废，最终基座回退为 step 220,250。**
 
 ## 0. 结论（先给 go/no-go）
 
@@ -129,28 +139,53 @@ code18d 是**未做 200M 头部截断**的 full pool；退火实际用的 `corpu
 
 | 项 | 值 | 说明 |
 |---|---|---|
-| 训练器 | `ops/train/_train_1b_v2_smoke.py` | 与 ③ 同一个 CPT 训练器，2 卡 DDP |
-| 起点 | `ckpt_v7_full/latest.pt`（A' 第一段 step 220,250） | `_make_pilot_init.py` 复制权重，**step/tokens_seen 归零**（否则续训逻辑会 `total_steps <= step0` 直接退出）；优化器状态重置为空（新阶段重新积累 Adam 动量，也省 12GB） |
+| 训练器 | `ops/train/_train_1b_v2_smoke.py`（共享版，run-restarter 已打 **RELWARM + EXPECT_STEP0** 补丁，env-gated，不影响正在跑的①） | 与 ③ 同一个 CPT 训练器，2 卡 DDP |
+| 起点 | `ckpt_v7_full/latest.pt`（A' 第一段 **step 220,250**） | `_make_pilot_init.py` 硬断言 `base.step == 220250`（否则 exit 3）；权重原样搬、**保留 step/tokens_seen=220,250 / 43.302912e9**、Adam 状态重置为空。训练器侧再用 `EXPECT_STEP0=220250` 二次断言 |
 | 数据 | `V2_CORP=…/pilotA` | `V2Sampler` 按 manifest `sample_weight` 抽 |
-| 规模 | `micro 3 × seq 4096 × accum 8 × 2 卡` = 196,608 token/步；**1,525 步 = 299.8M token** | 与 ①/③ 同 per_step，速度与步数可直接换算 |
-| lr | **`2e-5`，warmup 200 步，之后线性衰减到 1e-6（5% 地板）** | 与 ③ 配方一致 |
-| 阶段 | `--stages 0.0,0.0` | 从第 1 步就进 decay 通道 =「warmup 后一路衰减」 |
-| 保存 | `--save-every 305`（305/610/915/1220/1525 步各存一次） | 保证最后一步有 ckpt |
+| 规模 | `micro 3 × seq 4096 × accum 8 × 2 卡` = 196,608 token/步；**`--tokens 43.6027392e9` → total_steps 221,775 → 1,525 步 = 299.8M token** | 与 ①/③ 同 per_step，步数可换算 |
+| lr | `2e-5`，`--warmup 200`，**`RELWARM=1 WARM_STEP0=220251 WARM_FLOOR=0.25 EXPECT_STEP0=220250`** → 第一步 lr=5.0e-6，step 220,451 到 2e-5；`--stages 0.0,0.99931` → decay 从 step 221,622 起，最后 153 步线性到 1e-6 | 与 ③ 配方逐项一致；`_check_pilot_lr.py --simulate` 三项自检 0.0% 偏差；训练起后用 `--log` 逐行核验 |
+| 保存 | `--save-every 250`（220,500 / 220,750 / … / 221,750） | 最后一步 221,775 不是 250 的倍数，**实际最终 ckpt = step 221,750**（少最后 25 步 = 4.9M token，1.6%，末段 lr≈1e-6，可忽略） |
 | 输出 | `/root/autodl-tmp/ckpt_know_pilotA`、`…/pilotB` | 独立目录，不碰 `ckpt_v7_full` |
 
-**与 ③ 的唯一差异**：③ 的 re-warmup 是从 **5e-6** 抬到 2e-5，而训练器的 warmup 只能从 0 抬到
-`--lr`。前 200 步的 lr 差 ≤5e-6，只占全程 1,525 步的 13%，对总更新量影响 <0.5%，可忽略；
-如果 run-restarter 的 RELWARM 补丁落地后提供了等价环境变量，pilot 会改用同一开关（见 §6 备注）。
+**与 ③ 的一致性**：pilot 用 `RELWARM=1 WARM_STEP0=220251 WARM_FLOOR=0.25` 复现「5e-6 → 2e-5」
+的 re-warmup，再用 `--stages 0.0,0.99931` 在最后 153 步线性降到 1e-6，与 ③ 的配方逐项对齐。
+`_check_pilot_lr.py --simulate` 的离线自检：step 220,251 lr=5.0e-6、step 220,451 lr=2.0e-5、
+step 221,775 lr=1.0e-6，**三项偏差 0.0%**；训练起来后同一脚本加 `--log` 可对真实
+`log.jsonl` 再核一遍（偏离 >10% 直接 exit 1）。
 
 ## 5. 结果
 
 【待填】
 
-## 6. 结论与建议
+## 6. 方法局限与 no-go 论证
+
+**（1）pilotA 是「乐观上界」，不是③的等比缩小。** pilotA 的每桶遍数 ≈ ③ 的 2 倍
+（wiki 0.75 vs 0.40、百科 0.60 vs 0.35、代码 0.15 vs 0.08、中文 0.79 vs 0.34），
+因为 300M 预算摊在故意缩小的 unique 切片上。所以：
+
+> **no-go 判定基于「学习力度上界」，不基于 token 量上界。** pilot 300M × 2 倍暴露 ≈ 600M token，
+> 仍少于 ③ 的 800M；但 pilot 的学习力度（wiki 0.75 遍 vs ③ 0.40 遍）是上界。
+> 连 2× 力度 + 300M 都到不了 8pp，则正常力度 + 800M 的预期更差。
+> 若 pilot 未过，砍 ③ 前需再问一句「是力度不够还是量不够」。
+
+注意这句话**不能**读成「pilot 的 token 量是上界」——pilot 的 300M 比 ③ 的 800M 少，
+所以「量」不是上界；上界的是**每个事实被见到的遍数**。
+
+**（2）探针事实全部来自 wiki shard 0001。** 好处是 A/B 两臂同题可比；代价是它们同时也是
+①段（修复语料含全部 36 片 wiki）见过 ~0.2–0.3 遍的文本，所以 `acc_base` 不是「零知识」，
+pilot 要涨过的是「已见过 0.3 遍 + 再学 0.75 遍」的增量，比真·新知识更难。
+
+**（3）判分是「包含标准答案」。** 答案 ≥2 字符、繁简归一、ASCII 词边界，仍会有少量假阳
+（比如模型答「北京故宫」而答案是「故宫」）；两臂同口径，对 Δ 影响有限。
+
+**（4）对照 20 题只覆盖维基 shard 0006–0008。** 它能识别「问答格式适应」和「通用知识漂移」，
+但不能识别「所有维基事实都变好」这种全局效应；后者靠 610 知识维 + 逐题差异判断。
+
+## 7. 结论与建议
 
 【待填】
 
-## 7. 复现
+## 8. 复现
 
 ```bash
 # 0) 语料（软链接，秒级）
@@ -163,20 +198,48 @@ python /root/repo/ops/data/_extract_fact_probe.py --windows 300 > /root/autodl-t
 #    （候选拉回本地 .cache/fact_candidates.jsonl 后）
 python ops/data/_curate_fact_probe.py                     # → docs/bench/fact_probe_120.jsonl
 
-# 2) 基线（等 /root/_a2_anneal60_done.txt）
+# 2) 等 A' 第一段：/root/_a2_anneal60_done.txt（step 220,250）
+#    基线（base 只读）
 EVAL_DTYPE=bf16 python ops/eval/_fact_probe.py --ckpt /root/autodl-tmp/ckpt_v7_full/latest.pt \
     --probe docs/bench/fact_probe_120.jsonl --out /root/autodl-tmp/eval/fact_base.json
 EVAL_DTYPE=bf16 python ops/eval/_fact_probe.py --ckpt /root/autodl-tmp/ckpt_v7_full/latest.pt \
     --probe docs/bench/fact_probe_control_20.jsonl --out /root/autodl-tmp/eval/fact_base_control.json
+EVAL_DTYPE=bf16 python ops/eval/_eval610.py --ckpt /root/autodl-tmp/ckpt_v7_full/latest.pt \
+    --out /root/autodl-tmp/eval/base_610.json
 
-# 3) pilot（init + 冒烟 + 训练）
-bash ops/train/_launch_know_pilot.sh init  A
-bash ops/train/_launch_know_pilot.sh smoke A
+# 3) pilot
+python ops/train/_make_pilot_init.py --base /root/autodl-tmp/ckpt_v7_full/latest.pt \
+    --out /root/autodl-tmp/ckpt_know_pilotA/latest.pt          # 断言 base.step==220250
+bash ops/train/_check_pilot_lr.py --simulate                   # lr 曲线三项自检
+bash ops/train/_launch_know_pilot.sh smoke A                   # 30 步冒烟 + lr 实测
+python ops/train/_check_pilot_lr.py --log /root/autodl-tmp/ckpt_know_smoke_A/log.jsonl
 nohup bash ops/train/_launch_know_pilot.sh train A > /root/_know_pilotA.log 2>&1 &
 
 # 4) 评测 + 逐题差异
 EVAL_DTYPE=bf16 python ops/eval/_fact_probe.py --ckpt /root/autodl-tmp/ckpt_know_pilotA/latest.pt \
     --probe docs/bench/fact_probe_120.jsonl --out /root/autodl-tmp/eval/fact_pilotA.json
+EVAL_DTYPE=bf16 python ops/eval/_fact_probe.py --ckpt /root/autodl-tmp/ckpt_know_pilotA/latest.pt \
+    --probe docs/bench/fact_probe_control_20.jsonl --out /root/autodl-tmp/eval/fact_pilotA_control.json
+EVAL_DTYPE=bf16 python ops/eval/_eval610.py --ckpt /root/autodl-tmp/ckpt_know_pilotA/latest.pt \
+    --out /root/autodl-tmp/eval/pilotA_610.json
 python ops/eval/_fact_probe_diff.py --base /root/autodl-tmp/eval/fact_base.json \
     --pilot /root/autodl-tmp/eval/fact_pilotA.json
 ```
+
+
+## 9. 回归闸（③ 0.8B 跑完后，必须做）
+
+pilot 只验「知识学没学到」，**验不到「行为维裂开」**。所以 ③ 跑完、被当作最终基座之前，
+必须做一次「220,250 基座 vs ③ 基座」的回归对比（③ ckpt 目录 /root/autodl-tmp/ckpt_know_cpt_full/）：
+
+| 检查项 | 口径 | 红线 | 结果 |
+|---|---|---|---|
+| 610 总分 | ops/eval/_eval610.py（语义 + 规则同 610 榜口径） | 掉 **>5 分** → ③ 作废 | 【待填】 |
+| 工具维 agent | 610 里的 tool/agent 125 题 | 掉 **>10%** → ③ 作废 | 【待填】 |
+| 安全维 | 610 safety 49 题 | 掉 **>5%** → ③ 作废 | 【待填】 |
+| K12 | 610 里 K12 相关题（+ 抽样的知识题） | 记录，不作单独红线 | 【待填】 |
+| 回归闸结论 | 全过 → ③ 基座作为最终基座；任一红线 → **③ 作废，最终基座回退 = step 220,250** | | 【待填】 |
+
+> 「③ 作废」的含义：不采用 ckpt_know_cpt_full/latest.pt，最终基座仍是
+> /root/autodl-tmp/ckpt_v7_full/latest.pt（step 220,250）。③ 的 ckpt 保留在独立目录供复盘，
+> 但不进入下一阶段（SFT/评测）。
