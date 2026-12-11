@@ -626,3 +626,12 @@ paper/*.toc
 ops/chatroom/chatroom.db
 ops/chatroom/chatroom_token.txt
 ops/chatroom/chatroom_tokens.json
+
+# 2026-12-11 清理：本地临时/质检产物
+_ml/
+_qcheck/
+_tmp_qc/
+_tmp_text_fix/
+_probe/
+_verify/
+_archive/scratch-*/

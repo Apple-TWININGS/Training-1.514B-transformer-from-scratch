@@ -208,3 +208,41 @@ tests/          unit tests
 
 Full 2026-11-04 → 2026-12-04 history (including the K8s run, every sweep and every negative result) is preserved in
 [`docs/_archive-README-20261204.md`](docs/_archive-README-20261204.md).
+
+## Training quality assurance (checks A–E, since 2026-12-11)
+
+After the 12/10 audit revealed the "cleaned" corpus was a head-200M truncated sample (no Wikipedia,
+tiny buckets starved), every A-run launch must pass A–E; otherwise no launch.
+
+- **A. Data contract**: manifest sha256 `429bb749…`, tokenizer sha256 `9315e7cd…`, Σweight = 6,356,495,232,
+  35 profiles, wiki 1.46B tokens (0% markup residue), small buckets >=1 pass, code 2.34B (repo 1.52B
+  cleaned + pairs 0.21B + multilang 0.61B), cross-bucket duplicate sampling 0% overlap, sampler selftest
+  matches weights, EOS integrity checked.
+- **B. Training robustness**: resume from 200,750 verified (step continuity, lr 1.0e-4), checkpoint load
+  check, 3.7G VRAM headroom (OOM fallback `--micro 2 --accum 12`), 112G disk with <40G alert, 30-min monitor.
+- **C. Signal validation**: held-out 200k wiki loss + 232-item probe at milestones 209,751 / 220,001 /
+  233,078; full 610 only on the final base; no-go if held-out loss plateaus or probe gain <8pp.
+- **D. Rollback**: 200,750 / 223,000 backups + auto milestone snapshots; failure falls back to the
+  220,000 snapshot.
+- **E. Reproducibility**: exact command, corpus version `v8ianneal-fixed2-20261211`, dedicated eval node.
+
+
+## 2026-12-11 corpus incident and fix
+
+The 12/10 audit found the "cleaned" annealing corpus was head-truncated by `LIMIT=200M/bucket`
+(new_zh 4.51B→199.9M, replay_en 12.53B→199.2M, encyclopedia 2.72B→199.2M, **0 of 1.79B Chinese Wikipedia
+made it in**). Loss looked healthy because the model memorised the 200M book sample; factual error rate was 44%.
+
+Rebuilt as **fixed3** (35 buckets, 26.03B pool, sample weight 6,356,495,232 exact): Wikipedia 1,394.8M tokens
+(1,187,765 docs), markup residue 0%, replay_code `ast` pass 0.33%→100%, code_pairs license 45.8%→0.07%,
+books judgments 74%→~0%, replay_zh deduped (weight 0), plus 610M C++/Java/Go/Rust, 22 QA buckets zeroed.
+
+A-run (200,750→233,078, 83h) restarted 12/11, ETA 12/14 evening, with lr/optimizer/symlink/token-id/sampling/
+VRAM/disk checks (section A–E above).
+## Acknowledgements
+
+This project is a human–AI collaboration: 夜神月GSK set direction, guarded the evaluation criteria and made
+the key trade-offs; the DeepSeek Agent handled training, evaluation, data audits and engineering execution.
+Both sides held the same rule — verify before you train — and every change landed as a reproducible check.
+
+

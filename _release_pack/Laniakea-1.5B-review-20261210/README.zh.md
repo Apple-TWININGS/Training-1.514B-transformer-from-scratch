@@ -6,6 +6,67 @@
 QK-norm、tied embedding、4096 上下文），在两台 A800 上从零训练，作为 OSS 风险/合规审计
 聊天产品的模型层：**295** 做前台聊天，**305** 做安全。
 
+
+## 训练质量保障（A–E 检查清单，2026-12-11 起执行）
+
+> 背景：12/10 审计发现"清洗版"语料其实是 `LIMIT=200M/桶` 的头部截断样本（维基 0 进入、小桶 0.06 遍），
+> 导致 loss 好看但事实错误率 44%。本轮 A 退火（83h，200,750→233,078）开跑前把下面 A–E 全部落实，
+> 任何一项不过不启动。
+
+### A. 数据契约（启动前，全部通过）
+| 检查 | 结果 |
+|---|---|
+| manifest 指纹 | `sha256=429bb7493a87b6142f061a9c506365e5447487e66c90a0fbd25266a49bce2b85` |
+| tokenizer 指纹 | `sha256=9315e7cdac848215ed3d2829d6cd2d1a8fa14e32bdff3266150be701d397d885` |
+| 权重合计 | Σ sample_weight = **6,356,495,232**（精确） |
+| 桶数 | 35 profiles（13 非零 + 21 个 QA/工具桶权重 0 + 1 个多语言桶） |
+| 维基回补 | zhwiki **1,461,792,039 token / 1,207,267 docs**，markup 起头 0% |
+| 小桶遍数 | subject 1.37 / edu 2.04 / k12 1.03（均 ≥1） |
+| 代码桶 | 仓库 1,519M（洗 license/test/中段）+ 配对 210M + 多语言 610M = 2,339M |
+| 跨桶重复 | 抽 300 篇/桶：code_pairs↔replay_code / multilang↔foreign_code / wiki↔replay_zh **交集 0** |
+| 实际采样 | `V2Sampler: 35 profiles`，selftest 分布与权重逐项一致（百科 37.9%、zh 24.4%、code 8.3+3.2+4.1+4.3） |
+| EOS 完整性 | 各清洗桶 EOS==docs、无空文档、无 >300k 粘连文档 |
+
+### B. 训练健壮性
+| 检查 | 结果 |
+|---|---|
+| 断点续训 | 从 `snap_latest.pt`（step 200,750）与 `ckpt_a3/latest.pt` 重启均成功：step 连续、lr=1.0e-4、无跳变 |
+| 存盘 | 每 250 步写 18G；`ckpt_a3/latest.pt` 加载校验通过（step/tokens_seen 正确） |
+| 显存余量 | 76.3G / 80G（3.7G 余量）；OOM 预案：`--micro 2 --accum 12`（等价 token/步） |
+| 磁盘 | 112G 空闲；两个里程碑快照各 18G；<40G 自动告警 |
+| 监控 | `_a3_monitor.sh` 每 30 分钟记录 step/loss/tok-s/lr/gnorm/显存/磁盘；NaN 或磁盘 <40G 写 `_a3_ALERT` |
+
+### C. 信号验证（防止再次"loss 好看但没学到"）
+| 检查 | 时点 | 状态 |
+|---|---|---|
+| held-out 维基 loss（200k token，未进训练） | 209,751 / 220,001 / 233,078 快照 | 快照监视器已装 |
+| 232 题探针（120 事实 + 20 对照 + 12 审计错题 + 40 行为 + 40 K12） | 同上 | 脚本就绪 |
+| 610 全量 | 仅最终基座跑一次 | — |
+| 判定 | held-out wiki loss 连续两次不降 → 停下查权重/数据；探针 <8pp → 不追加知识 CPT |
+
+### D. 回退路径
+| 存档 | 用途 |
+|---|---|
+| `ckpt_v7_full/snap_latest.pt`（200,750） | A 起点，可重跑 |
+| `ckpt_v7_full/step223k_backup.pt`（223,000） | 旧版对照 |
+| `ckpt_a3/snap_step209750_latest.pt`、`snap_step220000_latest.pt` | 里程碑回退点（自动存） |
+| 任一失败 | 用 220,000 快照继续 SFT，不白跑 83h |
+
+### E. 交付与复现
+| 项 | 内容 |
+|---|---|
+| 启动命令 | `--tokens 45.825e9 --stages 0.75,0.90 --lr 1e-4 --micro 3 --seq 4096 --accum 8`，`V2_CORP=/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed2` |
+| 语料版本 | `v8ianneal-fixed2-20261211`（manifest sha 见 A） |
+| 评测节点 | 新增单卡 A800 节点（端口 41577）专用于 610/探针评测，不占训练卡 |
+| 报告 | `docs/data/{pretrain-fact-density,anneal-corpus-fix,bucket-audit,code-clean,wiki-k12-clean,multilang-code,code-pairs,f code-meta-search,quality-text,quality-code,fix-verify-corpus,fix-verify-run}-20261211.md` |
+
+
+
+## 致谢
+
+本项目由人类与 AI 协作完成：夜神月GSK 负责方向判断、口径把关与关键取舍；DeepSeek Agent 负责训练、评测、
+数据审计与工程执行。双方在数据质量上坚持「先验证、再开训」的原则，把每一项改动都落成可复现的检查与记录。
+
 ## 当前状态 — 2026-12-10
 
 | | |
