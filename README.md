@@ -208,3 +208,21 @@ tests/          unit tests
 
 Full 2026-11-04 → 2026-12-04 history (including the K8s run, every sweep and every negative result) is preserved in
 [`docs/_archive-README-20261204.md`](docs/_archive-README-20261204.md).
+
+## Training quality assurance (checks A–E, since 2026-12-11)
+
+After the 12/10 audit revealed the "cleaned" corpus was a head-200M truncated sample (no Wikipedia,
+tiny buckets starved), every A-run launch must pass A–E; otherwise no launch.
+
+- **A. Data contract**: manifest sha256 `429bb749…`, tokenizer sha256 `9315e7cd…`, Σweight = 6,356,495,232,
+  35 profiles, wiki 1.46B tokens (0% markup residue), small buckets >=1 pass, code 2.34B (repo 1.52B
+  cleaned + pairs 0.21B + multilang 0.61B), cross-bucket duplicate sampling 0% overlap, sampler selftest
+  matches weights, EOS integrity checked.
+- **B. Training robustness**: resume from 200,750 verified (step continuity, lr 1.0e-4), checkpoint load
+  check, 3.7G VRAM headroom (OOM fallback `--micro 2 --accum 12`), 112G disk with <40G alert, 30-min monitor.
+- **C. Signal validation**: held-out 200k wiki loss + 232-item probe at milestones 209,751 / 220,001 /
+  233,078; full 610 only on the final base; no-go if held-out loss plateaus or probe gain <8pp.
+- **D. Rollback**: 200,750 / 223,000 backups + auto milestone snapshots; failure falls back to the
+  220,000 snapshot.
+- **E. Reproducibility**: exact command, corpus version `v8ianneal-fixed2-20261211`, dedicated eval node.
+
