@@ -240,9 +240,3 @@ books judgments 74%→~0%, replay_zh deduped (weight 0), plus 610M C++/Java/Go/R
 A-run (200,750→233,078, 83h) restarted 12/11, ETA 12/14 evening, with lr/optimizer/symlink/token-id/sampling/
 VRAM/disk checks (section A–E above).
 
-## Acknowledgements
-
-Human + AI collaboration: 夜神月GSK set direction and held the line on data quality (insisting the run must not
-start without Wikipedia in the corpus); the DeepSeek Agent ran training, evaluation, audits and repairs.
-In 48 hours we turned a severe corpus incident into a reproducible A–E checklist that now lives in this README.
-
