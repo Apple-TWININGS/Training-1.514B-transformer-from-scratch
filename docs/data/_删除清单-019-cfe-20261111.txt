@@ -1,0 +1,21 @@
+== cfe parquet 清单 ==
+15G	/root/autodl-tmp/dl/cfe
+     840448580 /root/autodl-tmp/dl/cfe/IndustryCorpus_00000.parquet
+     849466002 /root/autodl-tmp/dl/cfe/IndustryCorpus_00001.parquet
+     855012643 /root/autodl-tmp/dl/cfe/IndustryCorpus_00002.parquet
+     775630915 /root/autodl-tmp/dl/cfe/IndustryCorpus_00047.parquet
+     767395899 /root/autodl-tmp/dl/cfe/IndustryCorpus_00048.parquet
+     769978326 /root/autodl-tmp/dl/cfe/IndustryCorpus_00049.parquet
+     771949521 /root/autodl-tmp/dl/cfe/IndustryCorpus_00050.parquet
+     776594865 /root/autodl-tmp/dl/cfe/IndustryCorpus_00051.parquet
+     777416984 /root/autodl-tmp/dl/cfe/IndustryCorpus_00052.parquet
+     782288776 /root/autodl-tmp/dl/cfe/IndustryCorpus_00053.parquet
+     782572968 /root/autodl-tmp/dl/cfe/IndustryCorpus_00054.parquet
+     785589058 /root/autodl-tmp/dl/cfe/IndustryCorpus_00055.parquet
+     787515670 /root/autodl-tmp/dl/cfe/IndustryCorpus_00056.parquet
+     791924100 /root/autodl-tmp/dl/cfe/IndustryCorpus_00057.parquet
+     810299350 /root/autodl-tmp/dl/cfe/IndustryCorpus_00058.parquet
+     868090989 /root/autodl-tmp/dl/cfe/IndustryCorpus_00069.parquet
+     873419761 /root/autodl-tmp/dl/cfe/IndustryCorpus_00070.parquet
+     876161104 /root/autodl-tmp/dl/cfe/IndustryCorpus_00071.parquet
+     574625130 /root/autodl-tmp/dl/cfe/IndustryCorpus_00078.parquet
