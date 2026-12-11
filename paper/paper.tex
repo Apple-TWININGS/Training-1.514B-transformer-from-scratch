@@ -38,7 +38,7 @@ ruler we audited --- with the earlier 500M pilot condensed to five lessons}
 This paper reports one complete pre-training run, \textsc{Laniakea-1.5B}, built end to end: the
 tokenizer, the corpus, a 1.51B-parameter modern decoder ($d{=}2304$, 28 layers, 16 heads, 4 KV heads,
 SwiGLU 5120, RoPE, QK-norm, tied embeddings), the training loop, the post-training mixture and the
-evaluation ruler. The run consumes \textbf{36.0B tokens} on two A800s at \textbf{21.4k tokens/s}
+evaluation ruler. The final run consumes \textbf{45.8B tokens} on two A800s at \textbf{21.6k tokens/s}
 (31\% 6ND MFU) inside a 21.9-day wall-clock budget, and every artefact --- corpus ledger, checkpoints,
 per-row evaluation sheets, judge version --- is published.
 
@@ -70,7 +70,7 @@ versions are \emph{not} interchangeable: adjacent board versions move six of eig
 more than 10 points, so models are compared only inside one frozen rubric, and the code column is
 executed rather than keyword-matched. Under one ruler the strongest 1--1.7B external checkpoints reach
 396--404/610 and a 1.5B API anchor re-scored from its archived answers reaches 523 under the keyword ruler (585 after semantic re-judging); our best SFT
-arm reaches 246 (273 after semantic re-judging). Partial-credit readings inflate small models ($\times1.27$) more than API models
+arm reaches \textbf{338} semantic points and \textbf{279} under a scope-A ruler (semantic score minus knowledge/domain fact errors); the same ruler puts a 1.5B external checkpoint at 430. Partial-credit readings inflate small models ($\times1.27$) more than API models
 ($\times1.05$), so they are reported only as an appendix.
 
 \textbf{The 500M pilot, reported as five lessons} (Section~\ref{sec:pilot}): deduplication is the
@@ -1909,6 +1909,34 @@ use it only as a stability reading; a per-bucket held-out table requires dedicat
 The corpus ledger and audits are in
 \texttt{docs/data/v8i3-corpus-ledger-20261205.md} and
 \texttt{docs/bench/295-305-length-audit-20261205.md}.
+
+\section{The December 2026 final run: 45.8B tokens and a two-gate ruler}\label{sec:dec-final}
+
+\textbf{A longer schedule.} The main run was extended from 36.0B to \textbf{45.8B tokens} (main 41.5B plus a
+4.3B anneal tail), still on two A800s at 21.6k tokens/s: the last 32{,}328 steps cover 6.36B tokens with a WSD
+schedule (\texttt{--stages 0.75,0.90}), landing at exactly 233{,}078 steps and a 5\% learning-rate floor.
+
+\textbf{Corpus v8i-final: 35 buckets, 26.0B-token pool, 6.36B sampling weight.} The anneal corpus is verified
+bucket by bucket before launch: Wikipedia contributes 1.39B tokens (1.19M documents, markup residue 0\%); the
+code pool is rebuilt from a syntax-checked source (Python \texttt{ast} pass rate 100\%, up from 0.33\%), plus
+210M test--source pairs and 610M C++/Java/Go/Rust tokens; 22 instruction/tool buckets are explicitly weighted
+zero so that QA formatting never enters pre-training. Small factual buckets are guaranteed at least one pass
+(K-12 1.03, education 2.04, subject 1.37), and the sampler self-test reproduces the intended proportions.
+
+\textbf{Two judge gates.} Because the rule ruler and the semantic re-judge both reward surface plausibility, we
+add a \emph{fact gate}: a batched yes/no check of knowledge/domain answers against ground truth. \emph{Scope A}
+is defined as semantic score minus fact-wrong items, with the code dimension always executed rather than matched.
+On 1--1.7B checkpoints this reorders the board: Qwen2.5-1.5B 461$\to$430, Qwen3.5-0.8B 415$\to$374,
+MiniCPM5-1B 378$\to$340, our best SFT arm (ctV3) 338$\to$\textbf{279}; API anchors lose at most 1--4 points
+(0.5--1.4\% fact-error rate). Our arms sit at a 40--45\% fact-error rate against 19\% for a same-size Qwen
+checkpoint, which is a pre-training property, not a post-training one.
+
+\textbf{Post-training ceiling.} Seven post-training variants (continued training, three weight-space soups, two
+knowledge-mixture recipes and a 300M knowledge-CPT pilot) all land at 275--280 scope A; the best semantic score
+(342, ctV3$\oplus$v8lite soup) does not survive the fact gate. The board, per-dimension matrices, the 610-item
+suite, the judge specification and the corpus ledger are published under \texttt{docs/bench} and
+\texttt{docs/data}, and the launch-time checklist (data contract, robustness, signal validation, rollback,
+reproducibility) is recorded in the repository README.
 
 \section{Status and artefacts}
 \label{sec:status}
