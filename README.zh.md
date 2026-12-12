@@ -148,6 +148,14 @@ QK-norm、tied embedding、4096 上下文），在两台 A800 上从零训练，
 
 ## 评测尺子（永不混用）
 
+> **固定指标：事实错误率**（2026-12-12 起）。只对 610 中 knowledge+domain 被现有判据判为正确的答案做事实核查，
+> 记录 `被查 / 事实错误 / 错误率 / 事实校正分`。当前值：ctV3 44.1%、mixv5 41.0%、combo 43.8%、V3-223k 47.8%、
+> mixv4 46.0%；基座（203,750）35.6%；外部 Qwen2.5-1.5B 16.7%。
+> **流程**：训练前跑 `ops/sft/_audit_sft_facts.py`（>30% 禁止开训）；训练后跑
+> `ops/bench/_judge610_factcheck.py --dims knowledge,domain`；新臂进榜必须带该指标。
+
+
+
 1. **规则尺**：`dist/judge_v5`（`v5.6+patch+key1123b`，0/1），`610 = v3(285, 去掉 agent) + tool_125 + supp_200`。
 2. **语义尺**：所有规则失败题交 `deepseek-chat` 重判；同族模型用 **GPT-6-Luna 交叉判**。
 3. **代码执行尺**：`ops/bench/_judge610_codeexec.py` + `docs/bench/code_tests.json`。

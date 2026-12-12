@@ -91,6 +91,15 @@ Final recipe for the 233,078 base: 0.5B code CPT (same mix as codetool) → mix_
 
 ## Evaluation rulers (never mix)
 
+> **Fixed metric since 2026-12-12: fact-error rate.** Every knowledge/domain answer judged correct is
+> fact-checked; we record `checked / wrong / rate / fact-corrected score`. Current: ctV3 44.1%,
+> mixv5 41.0%, combo 43.8%, V3-223k 47.8%, mixv4 46.0%, base (203,750) 35.6%, Qwen2.5-1.5B 16.7%.
+> **Gate**: run `ops/sft/_audit_sft_facts.py` before training (>30% blocks the run), then
+> `ops/bench/_judge610_factcheck.py --dims knowledge,domain` after training; every new arm on the
+> board must carry this metric.
+
+
+
 1. **Rule ruler** `dist/judge_v5` (`v5.6+patch+key1123b`, 0/1): `610 = v3(285, agent excluded) + tool_125 + supp_200`.
 2. **Semantic ruler**: every rule failure re-judged by `deepseek-chat` (or cross-judged by GPT-6-Luna for same-family models).
 3. **Execution judge for code** (`ops/bench/_judge610_codeexec.py`) with `docs/bench/code_tests.json`.
