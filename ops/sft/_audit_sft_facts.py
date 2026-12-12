@@ -112,6 +112,7 @@ def main() -> int:
     ap.add_argument("--batch", type=int, default=10)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--max-rate", type=float, default=0.30)
+    ap.add_argument("--short-only", type=int, default=1, help="只抽短答（15–300 字），长答案容易误判")
     ap.add_argument("--out", default="")
     a = ap.parse_args()
 
@@ -125,6 +126,8 @@ def main() -> int:
         except Exception:
             continue
         if d.get("tag") in tags and d.get("prompt") and d.get("answer"):
+            if a.short_only and not (15 <= len(str(d["answer"])) <= 300):
+                continue
             rows.append(d)
     if not rows:
         print("没有匹配 tag 的行"); return 1
@@ -147,7 +150,15 @@ def main() -> int:
         try:
             return ask_batch(b)
         except Exception as ex:
-            print("batch fail", str(ex)[:80]); return ["unknown"] * len(b)
+            print("batch fail -> per-item retry", str(ex)[:60])
+            out = []
+            for it in b:
+                try:
+                    v = ask_batch([it])
+                    out.append(v[0] if len(v) == 1 else "unknown")
+                except Exception:
+                    out.append("unknown")
+            return out
 
     verdicts = []
     with ThreadPoolExecutor(max_workers=a.workers) as ex:
