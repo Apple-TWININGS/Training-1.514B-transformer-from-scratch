@@ -79,7 +79,8 @@ def main() -> int:
     for d in todo:
         v = verdicts[vi] if vi < len(verdicts) else "unknown"
         vi += 1
-        cache[key(d)] = v
+        if v != "unknown":
+            cache[key(d)] = v
     save_cache(cache)
 
     out = pathlib.Path(a.out)

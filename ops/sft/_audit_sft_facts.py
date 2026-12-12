@@ -61,43 +61,67 @@ def save_cache(c: dict) -> None:
     CACHE.write_text(json.dumps(c, ensure_ascii=False), encoding="utf-8")
 
 
+def _parse_verdicts(text: str, n: int) -> list[str]:
+    """从模型输出解析 n 个 yes/no；优先 JSON 数组，其次按出现顺序取 yes/no。"""
+    import re
+    text = text.strip()
+    # 1) JSON 数组
+    m = re.search(r"\[.*?\]", text, re.S)
+    if m:
+        try:
+            arr = json.loads(m.group(0))
+            if isinstance(arr, list) and len(arr) == n:
+                return ["yes" if str(v).strip().lower().startswith("y") else
+                        ("no" if str(v).strip().lower().startswith("n") else "unknown")
+                        for v in arr]
+        except Exception:
+            pass
+    # 2) 按顺序抓 yes/no / 是/否 / 正确/错误
+    toks = re.findall(r"\b(yes|no)\b|(是|否|正确|错误)", text.lower())
+    vals = []
+    for a, b in toks:
+        v = a or b
+        if v in ("yes", "是", "正确"):
+            vals.append("yes")
+        elif v in ("no", "否", "错误"):
+            vals.append("no")
+    if len(vals) == n:
+        return vals
+    return []
+
+
 def ask_batch(items: list[tuple[str, str]]) -> list[str]:
-    """严格对齐：返回长度必须 == len(items)；否则逐条重试，仍失败标 unknown。"""
     if not items:
         return []
-    body = {
-        "model": "deepseek-chat",
-        "messages": [
-            {"role": "system", "content": SYS},
-            {"role": "user", "content": "\n\n".join(
-                f"【题{i+1}】问题：{q[:500]}\n答案：{a[:800]}" for i, (q, a) in enumerate(items))},
-        ],
-        "temperature": 0,
-    }
-    import re
-    def call_once(batch):
+    payload = "\n\n".join(
+        f"【题{i+1}】问题：{q[:500]}\n答案：{a[:800]}" for i, (q, a) in enumerate(items))
+    body = {"model": "deepseek-chat",
+            "messages": [{"role": "system", "content": SYS},
+                         {"role": "user", "content": payload}],
+            "temperature": 0}
+
+    def call(txt):
         b = dict(body)
-        b["messages"] = body["messages"][:1] + [{"role": "user", "content": "\n\n".join(
-            f"【题{i+1}】问题：{q[:500]}\n答案：{a[:800]}" for i, (q, a) in enumerate(batch))}]
+        b["messages"] = [{"role": "system", "content": SYS}, {"role": "user", "content": txt}]
         req = urllib.request.Request(URL, data=json.dumps(b).encode(),
                                      headers={"Content-Type": "application/json",
                                               "Authorization": f"Bearer {KEY}"})
         with urllib.request.urlopen(req, timeout=120) as r:
             out = json.loads(r.read().decode())
-        text = out["choices"][0]["message"]["content"]
-        arr = re.search(r"\[.*\]", text, re.S)
-        vals = json.loads(arr.group(0)) if arr else []
-        return ["yes" if str(v).strip().lower().startswith("y") else "no" for v in vals]
+        return out["choices"][0]["message"]["content"]
 
-    vals = call_once(items)
-    if len(vals) == len(items):
-        return vals
-    # 长度不符 → 逐条重试（保证对齐）
-    print(f"batch 长度不符 {len(vals)}!={len(items)}，逐条重试")
+    try:
+        vals = _parse_verdicts(call(payload + "\n\n只输出 JSON 数组，如 [\"yes\",\"no\"]。"), len(items))
+        if len(vals) == len(items):
+            return vals
+    except Exception:
+        pass
+    # 逐条兜底
     out = []
     for it in items:
         try:
-            v = call_once([it])
+            one = f"【题1】问题：{it[0][:500]}\n答案：{it[1][:800]}\n\n事实是否正确？只回答 yes 或 no。"
+            v = _parse_verdicts(call(one), 1)
             out.append(v[0] if len(v) == 1 else "unknown")
         except Exception:
             out.append("unknown")
@@ -171,7 +195,8 @@ def main() -> int:
             continue
         v = verdicts[vi] if vi < len(verdicts) else "unknown"
         vi += 1
-        cache[k] = v
+        if v != "unknown":
+            cache[k] = v
     save_cache(cache)
 
     got = [cache[k] for k in keys]
