@@ -162,7 +162,7 @@ def write_html(rows: list[dict], out: pathlib.Path, title: str, png: str) -> Non
             f'<tr class="{cls}"><td>{i}</td><td class="m">{html.escape(str(r["model"]) + dagger)}</td>'
             f'<td class="t">{r.get("total")}</td>'
             f'<td>{r.get("v3", "—")}</td><td>{r.get("tool", "—")}</td>'
-            f'<td>{r.get("rate", "")}%</td>{"".join(cells)}'
+            f'<td>{r.get("rate", "")}%</td><td>{r.get("fact_rate", "—")}</td>{"".join(cells)}'
             f'<td class="j">{html.escape(str(judge_txt))}</td></tr>')
     doc = f"""<!doctype html><html lang="zh"><head><meta charset="utf-8">
 <title>{html.escape(title)}</title>
@@ -183,7 +183,7 @@ img{{max-width:1100px;width:100%;margin:16px 0}}
 <div class="sub">判据见 <code>docs/bench/610-leaderboard-v5.md</code>；跨判据分数不可比。
 绿底=该维通过率；<span style="color:{C_OURS}">红=自研（我方）</span>，<span style="color:{C_API}">紫=外部模型</span>，灰格=该行无分维数据。</div>
 <img src="{png}" alt="board">
-<table><thead><tr><th>#</th><th>模型</th><th>610</th><th>v3</th><th>tool</th><th>通过率</th>{head}<th>判据</th></tr></thead>
+<table><thead><tr><th>#</th><th>模型</th><th>610</th><th>v3</th><th>tool</th><th>通过率</th><th>事实错误率</th>{head}<th>判据</th></tr></thead>
 <tbody>{''.join(trs)}</tbody></table>
 </body></html>"""
     out.write_text(doc, encoding="utf-8")
@@ -196,7 +196,7 @@ def write_xlsx(rows: list[dict], out: pathlib.Path, title: str) -> None:
     wb = Workbook()
     ws = wb.active
     ws.title = "610榜"
-    headers = ["排名", "模型", "参数", "610", "通过率%", "v3", "tool", "supp",
+    headers = ["排名", "模型", "参数", "610", "通过率%", "事实错误率%", "v3", "tool", "supp",
                "判据", "类别"] + [cn for _, cn in DIM_CN]
     ws.append(headers)
     for c in ws[1]:
@@ -205,12 +205,12 @@ def write_xlsx(rows: list[dict], out: pathlib.Path, title: str) -> None:
     for i, r in enumerate(rows, 1):
         d = dim_pairs(r)
         kind = "我方" if r.get("ours") else ("API" if r.get("api") else "权重")
-        ws.append([i, r["model"], r.get("params") or "", r.get("total"), r.get("rate"),
+        ws.append([i, r["model"], r.get("params") or "", r.get("total"), r.get("rate"), r.get("fact_rate"),
                    r.get("v3"), r.get("tool"),
                    r.get("total", 0) - (r.get("v3") or 0) - (r.get("tool") or 0),
                    r.get("judge") or "—", kind] +
                   [f"{d[k][0]}/{d[k][1]}" if k in d else "" for k, _ in DIM_CN])
-    widths = [6, 30, 10, 8, 9, 7, 7, 8, 26, 8] + [9] * len(DIM_CN)
+    widths = [6, 30, 10, 8, 9, 12, 7, 7, 8, 26, 8] + [9] * len(DIM_CN)
     for i, w in enumerate(widths, 1):
         ws.column_dimensions[get_column_letter(i)].width = w
     ws.freeze_panes = "C2"
