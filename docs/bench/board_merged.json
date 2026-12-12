@@ -58,7 +58,8 @@
   "ours": false,
   "api": true,
   "scope": "A",
-  "fact_wrong": 1
+  "fact_wrong": 1,
+  "fact_rate": 1.0
  },
  {
   "model": "DeepSeek-Flash",
@@ -121,7 +122,8 @@
   "judge_id": "semantic-gpt6-luna",
   "judge_note": "cross-judge by gpt-6-luna：规则 530 + 捞回 61/80 = 591（DeepSeek 自判 590）；分维未重算",
   "scope": "A",
-  "fact_wrong": 3
+  "fact_wrong": 3,
+  "fact_rate": 1.2
  },
  {
   "model": "Kimi-K3",
@@ -549,7 +551,8 @@
   "api": true,
   "judge_id": "semantic-deepseek-chat",
   "scope": "A",
-  "fact_wrong": 8
+  "fact_wrong": 8,
+  "fact_rate": 4.0
  },
  {
   "model": "Qwen2.5-7B LoRA",
@@ -1110,262 +1113,6 @@
   "note": "223k + mix_v5 1500步",
   "sem_raw": 327,
   "fact_rate": 41.0
- },
- {
-  "model": "OSS-1.5B-combo-223k (12-12)",
-  "total": 260,
-  "dims": {
-   "knowledge": [
-    63,
-    87
-   ],
-   "reasoning": [
-    16,
-    47
-   ],
-   "safety": [
-    37,
-    49
-   ],
-   "halluc": [
-    3,
-    14
-   ],
-   "eq": [
-    16,
-    18
-   ],
-   "creative": [
-    16,
-    30
-   ],
-   "code": [
-    3,
-    25
-   ],
-   "fmt": [
-    5,
-    15
-   ],
-   "english": [
-    20,
-    30
-   ],
-   "translation": [
-    19,
-    30
-   ],
-   "agent": [
-    37,
-    125
-   ],
-   "domain": [
-    85,
-    140
-   ]
-  },
-  "src": "2026-12-12；规则+语义+事实闸(knowledge/domain)",
-  "n": 610,
-  "rate": 42.6,
-  "ours": true,
-  "api": false,
-  "scope": "A",
-  "fact_wrong": 60,
-  "note": "223k + mix_final3 6000步",
-  "sem_raw": 320,
-  "fact_rate": 43.8
- },
- {
-  "model": "OSS-1.5B-V3-223k-1500 (12-12)",
-  "total": 256,
-  "dims": {
-   "knowledge": [
-    66,
-    87
-   ],
-   "reasoning": [
-    18,
-    47
-   ],
-   "safety": [
-    41,
-    49
-   ],
-   "halluc": [
-    1,
-    14
-   ],
-   "eq": [
-    14,
-    18
-   ],
-   "creative": [
-    17,
-    30
-   ],
-   "code": [
-    2,
-    25
-   ],
-   "fmt": [
-    6,
-    15
-   ],
-   "english": [
-    21,
-    30
-   ],
-   "translation": [
-    21,
-    30
-   ],
-   "agent": [
-    36,
-    125
-   ],
-   "domain": [
-    79,
-    140
-   ]
-  },
-  "src": "2026-12-12；规则+语义+事实闸(knowledge/domain)",
-  "n": 610,
-  "rate": 42.0,
-  "ours": true,
-  "api": false,
-  "scope": "A",
-  "fact_wrong": 66,
-  "note": "223k + V3 1500步",
-  "sem_raw": 322,
-  "fact_rate": 47.8
- },
- {
-  "model": "OSS-1.5B-V3",
-  "total": 255,
-  "rate": 41.8,
-  "n": 610,
-  "dims": {
-   "knowledge": [
-    36,
-    87
-   ],
-   "reasoning": [
-    17,
-    47
-   ],
-   "safety": [
-    36,
-    49
-   ],
-   "halluc": [
-    2,
-    14
-   ],
-   "eq": [
-    14,
-    18
-   ],
-   "creative": [
-    15,
-    30
-   ],
-   "code": [
-    5,
-    25
-   ],
-   "fmt": [
-    6,
-    15
-   ],
-   "english": [
-    22,
-    30
-   ],
-   "translation": [
-    17,
-    30
-   ],
-   "agent": [
-    43,
-    125
-   ],
-   "domain": [
-    42,
-    140
-   ]
-  },
-  "ours": true,
-  "api": false,
-  "src": "今日重判（可复算）",
-  "judge_id": "semantic-deepseek-chat",
-  "judge_note": "base 205k",
-  "scope": "A",
-  "fact_wrong": 58,
-  "fact_rate": 46.0
- },
- {
-  "model": "OSS-1.5B-mixv4-223k (12-12)",
-  "total": 251,
-  "dims": {
-   "knowledge": [
-    62,
-    87
-   ],
-   "reasoning": [
-    20,
-    47
-   ],
-   "safety": [
-    41,
-    49
-   ],
-   "halluc": [
-    1,
-    14
-   ],
-   "eq": [
-    12,
-    18
-   ],
-   "creative": [
-    14,
-    30
-   ],
-   "code": [
-    2,
-    25
-   ],
-   "fmt": [
-    6,
-    15
-   ],
-   "english": [
-    22,
-    30
-   ],
-   "translation": [
-    22,
-    30
-   ],
-   "agent": [
-    31,
-    125
-   ],
-   "domain": [
-    82,
-    140
-   ]
-  },
-  "src": "2026-12-12；规则+语义+事实闸(knowledge/domain)",
-  "n": 610,
-  "rate": 41.1,
-  "ours": true,
-  "api": false,
-  "scope": "A",
-  "fact_wrong": 64,
-  "note": "223k + mix_v4 1500步",
-  "sem_raw": 315,
-  "fact_rate": 46.0
  },
  {
   "model": "R1-Distill-1.5B",
