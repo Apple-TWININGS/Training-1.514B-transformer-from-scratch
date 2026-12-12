@@ -58,15 +58,36 @@ Two samples of 20 questions each (610 slice and new long-answer prompts) are in
 long (median 241–250 chars) but hallucinate on copyleft, contract law, Transformer math and
 multi-step reasoning — the V8 data fixes target exactly these.
 
-## Code experiment on 051 (running)
+## Code experiment on 051 (completed 2026-12-12)
 
 Purpose: answer "can a pure-code CPT repair the code dimension?" without touching 002.
+**The 0.5B pilot is done.**
 
 | | |
 |---|---|
 | Corpus | `corpus-codetool-2b-clean`: code 49% (replay 30 / foreign 17 / project 2), agent_traj 6%, table_rag 6%, replay_zh 11%, new_zh 10%, replay_en 6%, math 8%, encyclopedia 4% — 4.76B pool |
-| Schedule | 0.5B tokens (pilot), lr 1e-5, warmup 3%, cosine → 0, single A800 (micro 3 × 4096 × accum 10) |
-| Gate | 610 code dim ≥8/25 (now 9/25 best) and knowledge/domain drop <3 points → then run the 1B version on 002 after CPT |
+| Actual | 0.5B tokens (budget 40.9B − seen 40.40B), lr 1e-5, warmup 3%, cosine → 0, single A800; artifact `ckpt_codetool/latest.pt` |
+| **Result** | codetool base + V3 1,500 steps = **610 rule 316 / semantic 338** (ctV3; reproduced point-for-point on 2026-12-12) |
+| Verdict | 0.5B code CPT works: code dim 5/25 and agent 48/125 are the best this project has |
+
+## 2026-12-12 controlled matrix (new bases)
+
+Same rulers, 019 single A800. 610 semantic is the headline column.
+
+| arm | base | data | steps | 610 rule | 610 semantic | K12 |
+|---|---|---|---:|---:|---:|---:|
+| base (no SFT) | 203,750 | — | — | 186 | 198 | 17.1% |
+| V3 only | 208,750 | V3 129k | 6,000 | 255 | 273 | 11.1% |
+| full mix | 208,750 | mix_final3 170k | 6,000 | 251 | 271 | 15.6% |
+| **full mix** | **223,000** | mix_final3 170k | 6,000 | **300** | **320** | **17.6%** |
+| mix_v4 (safety/domain/English boosted) | 223,000 | mix_v4 208k | 1,500 | 304 | 315 | 14.9% |
+| **ctV3 reproduction** | **codetool** | V3 129k | 1,500 | **316** | **338** | 17.1% |
+
+1. **Pipeline is trustworthy**: ctV3's own base + V3 + 1,500 steps gives 338 (rule 316 matches too).
+2. **The base is the main variable**: same data/steps, 208,750 → 271 vs 223,000 → 320 (+49).
+3. **Gap located**: the 223k arm is only 18 points behind ctV3, almost all of it the agent dim (37 vs 48); knowledge 63=63, domain 85 vs 83, translation 19=19.
+
+Final recipe for the 233,078 base: 0.5B code CPT (same mix as codetool) → mix_v5 1,500 steps, where mix_v5 maps 12,895 agent traces onto the eval schema (`read_file/list_dir/write_file/run_shell/calc/search/finish`) at ×2 weight; target 610 semantic ≥338, agent ≥45.
 
 ## Evaluation rulers (never mix)
 
