@@ -981,6 +981,254 @@
   "fact_wrong": 39
  },
  {
+  "model": "OSS-1.5B-mixv5-tool (12-12)",
+  "total": 327,
+  "dims": {
+   "knowledge": [
+    69,
+    87
+   ],
+   "reasoning": [
+    19,
+    47
+   ],
+   "safety": [
+    40,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    14,
+    18
+   ],
+   "creative": [
+    17,
+    30
+   ],
+   "code": [
+    4,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "english": [
+    34,
+    30
+   ],
+   "translation": [
+    82,
+    30
+   ],
+   "agent": [
+    23,
+    125
+   ],
+   "domain": [
+    20,
+    140
+   ]
+  },
+  "src": "2026-12-12 单卡 A800；语义尺（未过事实闸）",
+  "n": 610,
+  "rate": 53.6,
+  "ours": true,
+  "api": false,
+  "scope": "sem",
+  "fact_wrong": null,
+  "note": "223k + mix_v5 1500步"
+ },
+ {
+  "model": "OSS-1.5B-V3-223k-1500 (12-12)",
+  "total": 322,
+  "dims": {
+   "knowledge": [
+    66,
+    87
+   ],
+   "reasoning": [
+    18,
+    47
+   ],
+   "safety": [
+    41,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    14,
+    18
+   ],
+   "creative": [
+    17,
+    30
+   ],
+   "code": [
+    2,
+    25
+   ],
+   "fmt": [
+    6,
+    15
+   ],
+   "english": [
+    36,
+    30
+   ],
+   "translation": [
+    79,
+    30
+   ],
+   "agent": [
+    21,
+    125
+   ],
+   "domain": [
+    21,
+    140
+   ]
+  },
+  "src": "2026-12-12 单卡 A800；语义尺（未过事实闸）",
+  "n": 610,
+  "rate": 52.8,
+  "ours": true,
+  "api": false,
+  "scope": "sem",
+  "fact_wrong": null,
+  "note": "223k + V3 1500步"
+ },
+ {
+  "model": "OSS-1.5B-combo-223k (12-12)",
+  "total": 320,
+  "dims": {
+   "knowledge": [
+    63,
+    87
+   ],
+   "reasoning": [
+    16,
+    47
+   ],
+   "safety": [
+    37,
+    49
+   ],
+   "halluc": [
+    3,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    16,
+    30
+   ],
+   "code": [
+    3,
+    25
+   ],
+   "fmt": [
+    5,
+    15
+   ],
+   "english": [
+    37,
+    30
+   ],
+   "translation": [
+    85,
+    30
+   ],
+   "agent": [
+    20,
+    125
+   ],
+   "domain": [
+    19,
+    140
+   ]
+  },
+  "src": "2026-12-12 单卡 A800；语义尺（未过事实闸）",
+  "n": 610,
+  "rate": 52.5,
+  "ours": true,
+  "api": false,
+  "scope": "sem",
+  "fact_wrong": null,
+  "note": "223k + mix_final3 6000步"
+ },
+ {
+  "model": "OSS-1.5B-mixv4-223k (12-12)",
+  "total": 315,
+  "dims": {
+   "knowledge": [
+    62,
+    87
+   ],
+   "reasoning": [
+    20,
+    47
+   ],
+   "safety": [
+    41,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    12,
+    18
+   ],
+   "creative": [
+    14,
+    30
+   ],
+   "code": [
+    2,
+    25
+   ],
+   "fmt": [
+    6,
+    15
+   ],
+   "english": [
+    31,
+    30
+   ],
+   "translation": [
+    82,
+    30
+   ],
+   "agent": [
+    22,
+    125
+   ],
+   "domain": [
+    22,
+    140
+   ]
+  },
+  "src": "2026-12-12 单卡 A800；语义尺（未过事实闸）",
+  "n": 610,
+  "rate": 51.6,
+  "ours": true,
+  "api": false,
+  "scope": "sem",
+  "fact_wrong": null,
+  "note": "223k + mix_v4 1500步"
+ },
+ {
   "model": "OSS-1.5B-ctV3",
   "total": 279,
   "n": 610,

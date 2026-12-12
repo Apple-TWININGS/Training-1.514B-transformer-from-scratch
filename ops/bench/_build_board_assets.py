@@ -252,7 +252,7 @@ def main() -> int:
     if _want("merged"):
         merged = load_rows(BENCH / "board_merged.json")
         plot_board_twopanel(merged, BENCH / "board_merged.png",
-                            "610 board — merged (history + our best 3 SFT arms; OSS labels = rule/API-semantic)",
+                            "610 board — merged (新臂=语义尺, 未过事实闸; ctV3/V3=scope A 事实闸后)",
                             top=30, mark_repro=True, max_ours=10)
         write_html(merged, BENCH / "board_merged.html", "610 总榜（合并版）", "board_merged.png")
         write_xlsx(merged, BENCH / "board_merged.xlsx", "610 总榜（合并版；† = 可复现口径）")
@@ -268,7 +268,7 @@ def main() -> int:
 
 
 # ─────────────────── 图（原版双面板：左边总分条 + 右边 12 维热力）───────────────────
-def plot_board_twopanel(rows: list[dict], out: pathlib.Path, title: str, top: int = 26,
+def plot_board_twopanel(rows: list[dict], out: pathlib.Path, title: str, top: int = 26, note_scope: bool = True,
                          mark_repro: bool = False, max_ours: int | None = None) -> None:
     #: 图上只保留我们最好的 N 个 SFT 臂（外部锚点/可下载权重全保留）
     if max_ours is not None:
