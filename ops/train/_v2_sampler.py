@@ -25,6 +25,7 @@ class V2Sampler:
             # 支持显式采样权重（tokens），未设置时退回文件大小加权
             self.weights.append(float(info["sample_weight"]) if "sample_weight" in info else float(info["train_tokens"]))
             self.shards[name] = files
+        self.base_weights = list(self.weights)
         self.rng = random.Random(seed)
         #: 随机窗口采样：避免顺序读只覆盖大池子的前缀（replay 池 10B 级，权重只有 1B）
         self.random_offset = os.environ.get("V2_RANDOM_OFFSET", "1") != "0"
@@ -43,8 +44,15 @@ class V2Sampler:
 
 
     def set_stage(self, scale: dict) -> None:
-        #: 阶段乘数只影响桶选择；1B gate 用原配额即可
-        return None
+        #: 阶段乘数只影响桶选择；保持 base_weights 不变，按 profile 名乘
+        if not scale:
+            self.weights = list(self.base_weights)
+            return
+        self.weights = [self.base_weights[i] * float(scale.get(p, 1.0))
+                        for i, p in enumerate(self.profiles)]
+        if os.environ.get("SAMPLER_SELFTEST") == "1":
+            tot=sum(self.weights)
+            print("STAGE_MIX " + ", ".join(f"{p}:{100*w/max(1,tot):.1f}%" for p,w in zip(self.profiles,self.weights)), flush=True)
 
     def _map(self, path):
         key = str(path)
