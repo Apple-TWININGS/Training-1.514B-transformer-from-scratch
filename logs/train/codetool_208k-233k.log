@@ -1,0 +1,327 @@
+W1214 01:03:07.521000 756476 site-packages/torch/distributed/run.py:774] 
+W1214 01:03:07.521000 756476 site-packages/torch/distributed/run.py:774] *****************************************
+W1214 01:03:07.521000 756476 site-packages/torch/distributed/run.py:774] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1214 01:03:07.521000 756476 site-packages/torch/distributed/run.py:774] *****************************************
+配额：22 个桶 · 合计 35.714B token
+BUCKETS：24 个桶
+⚠️ 有桶无配额（永不被采样）：['zh_misc']
+结构来自 config-1_5b.yaml：{'d': 2304, 'n_layer': 28, 'n_head': 16, 'n_kv': 4, 'hidden': 5120, 'max_seq': 4096}（modern=True, tie=True）
+torch.compile：开（首次 forward 会编译 1–3 分钟）
+续训：ckpt step 332750 · 已看 40.89B token
+  ⚠️ per_step 变了（196,608）：step0 332,750 → 207,968（按已看 40.89B token 反推）
+预算：42.9B token（来源：命令行）
+⚠️ 配额合计 35.71B 与预算 42.85B 偏差 >1%（采样按配比重归一）
+桶内权重：100 个 profile
+验证集排除：183,854 篇 / 122 片（val_index_clean.json）
+V2Sampler: 13 profiles @ /root/autodl-tmp/corpus-v2-full-v8ianneal-fixed6
+══ 进入 base 阶段（进度 0%）· 配比乘数 {}
+══ 进入 mid 阶段（进度 75%）· 配比乘数 {}
+══ 进入 decay 阶段（进度 90%）· 配比乘数 {}
+采样器快进：空转 1,663,744 步到 step 207,968（按阶段重放，跳过 0 个零 batch）· 用时 657.9s
+  ⇒ 数据流从 step 207,969 继续，不重放已训过的 40.89B token
+I/O：顺序读 16.0M token 块 + 后台预取（深度 16）
+2 卡 · {'d': 2304, 'n_layer': 28, 'n_head': 16, 'n_kv': 4, 'hidden': 5120, 'max_seq': 4096} · micro 3 × seq 4096 × accum 8 → 196,608 token/步 · 总 217,969 步 · 目标 42.9B
+  step 207970 · loss 2.5440 ·     8,451 tok/s · 74.0 GB/卡 · 已看 40.89B · new_zh/new_zh · gnorm 0.45
+  step 207980 · loss 2.1342 ·    17,397 tok/s · 74.0 GB/卡 · 已看 40.89B · new_zh/new_zh · gnorm 0.35
+  step 207990 · loss 1.7734 ·    19,184 tok/s · 74.0 GB/卡 · 已看 40.89B · replay_code/replay_code · gnorm 0.41
+  step 208000 · loss 2.4418 ·    19,950 tok/s · 74.0 GB/卡 · 已看 40.89B · new_encyclopedia/new_encyclopedia · gnorm 0.35
+  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  step 208010 · loss 2.5656 ·    19,208 tok/s · 74.0 GB/卡 · 已看 40.90B · misc_cn_edu/misc_cn_edu · gnorm 0.48
+  step 208020 · loss 3.0005 ·    19,670 tok/s · 74.0 GB/卡 · 已看 40.90B · new_zh/new_zh · gnorm 0.37
+  step 208030 · loss 2.6410 ·    19,990 tok/s · 74.0 GB/卡 · 已看 40.90B · misc_domain/misc_domain · gnorm 0.37
+  step 208040 · loss 1.7294 ·    20,231 tok/s · 74.0 GB/卡 · 已看 40.90B · extra_multilang_code/extra_multilang_code · gnorm 0.35
+  step 208050 · loss 2.4311 ·    20,415 tok/s · 74.0 GB/卡 · 已看 40.90B · new_encyclopedia/new_encyclopedia · gnorm 0.37
+  step 208060 · loss 2.2139 ·    20,563 tok/s · 74.0 GB/卡 · 已看 40.91B · misc_domain/misc_domain · gnorm 0.37
+  step 208070 · loss 1.9928 ·    20,682 tok/s · 74.0 GB/卡 · 已看 40.91B · new_foreign_code/new_foreign_code · gnorm 0.35
+W1214 01:31:56.089000 757948 site-packages/torch/distributed/run.py:774] 
+W1214 01:31:56.089000 757948 site-packages/torch/distributed/run.py:774] *****************************************
+W1214 01:31:56.089000 757948 site-packages/torch/distributed/run.py:774] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1214 01:31:56.089000 757948 site-packages/torch/distributed/run.py:774] *****************************************
+配额：22 个桶 · 合计 35.714B token
+BUCKETS：24 个桶
+⚠️ 有桶无配额（永不被采样）：['zh_misc']
+结构来自 config-1_5b.yaml：{'d': 2304, 'n_layer': 28, 'n_head': 16, 'n_kv': 4, 'hidden': 5120, 'max_seq': 4096}（modern=True, tie=True）
+torch.compile：开（首次 forward 会编译 1–3 分钟）
+续训：ckpt step 208000 · 已看 40.89B token
+预算：45.8B token（来源：命令行）
+⚠️ 配额合计 35.71B 与预算 45.83B 偏差 >1%（采样按配比重归一）
+桶内权重：100 个 profile
+验证集排除：183,854 篇 / 122 片（val_index_clean.json）
+V2Sampler: 13 profiles @ /root/autodl-tmp/corpus-v2-full-v8ianneal-fixed6
+══ 进入 base 阶段（进度 0%）· 配比乘数 {}
+══ 进入 mid 阶段（进度 75%）· 配比乘数 {}
+采样器快进：空转 1,664,000 步到 step 208,000（按阶段重放，跳过 0 个零 batch）· 用时 665.4s
+  ⇒ 数据流从 step 208,001 继续，不重放已训过的 40.89B token
+I/O：顺序读 16.0M token 块 + 后台预取（深度 16）
+2 卡 · {'d': 2304, 'n_layer': 28, 'n_head': 16, 'n_kv': 4, 'hidden': 5120, 'max_seq': 4096} · micro 3 × seq 4096 × accum 8 → 196,608 token/步 · 总 233,078 步 · 目标 45.8B
+  step 208010 · loss 2.5727 ·    16,710 tok/s · 74.0 GB/卡 · 已看 40.90B · misc_cn_edu/misc_cn_edu · gnorm 0.38
+  step 208020 · loss 3.0152 ·    18,979 tok/s · 74.0 GB/卡 · 已看 40.90B · new_zh/new_zh · gnorm 0.51
+  step 208030 · loss 2.6624 ·    19,870 tok/s · 74.0 GB/卡 · 已看 40.90B · misc_domain/misc_domain · gnorm 0.42
+  step 208040 · loss 1.7425 ·    20,352 tok/s · 74.0 GB/卡 · 已看 40.90B · extra_multilang_code/extra_multilang_code · gnorm 0.40
+  step 208050 · loss 2.4559 ·    20,642 tok/s · 74.0 GB/卡 · 已看 40.90B · new_encyclopedia/new_encyclopedia · gnorm 0.72
+  step 208060 · loss 2.2339 ·    20,841 tok/s · 74.0 GB/卡 · 已看 40.91B · misc_domain/misc_domain · gnorm 0.94
+  step 208070 · loss 2.0135 ·    20,986 tok/s · 74.0 GB/卡 · 已看 40.91B · new_foreign_code/new_foreign_code · gnorm 0.71
+W1214 01:55:44.995000 760954 site-packages/torch/distributed/run.py:774] 
+W1214 01:55:44.995000 760954 site-packages/torch/distributed/run.py:774] *****************************************
+W1214 01:55:44.995000 760954 site-packages/torch/distributed/run.py:774] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1214 01:55:44.995000 760954 site-packages/torch/distributed/run.py:774] *****************************************
+配额：22 个桶 · 合计 35.714B token
+BUCKETS：24 个桶
+⚠️ 有桶无配额（永不被采样）：['zh_misc']
+结构来自 config-1_5b.yaml：{'d': 2304, 'n_layer': 28, 'n_head': 16, 'n_kv': 4, 'hidden': 5120, 'max_seq': 4096}（modern=True, tie=True）
+torch.compile：开（首次 forward 会编译 1–3 分钟）
+续训：ckpt step 208000 · 已看 40.89B token
+预算：45.8B token（来源：命令行）
+⚠️ 配额合计 35.71B 与预算 45.83B 偏差 >1%（采样按配比重归一）
+桶内权重：100 个 profile
+验证集排除：183,854 篇 / 122 片（val_index_clean.json）
+V2Sampler: 13 profiles @ /root/autodl-tmp/corpus-v2-full-v8ianneal-fixed6
+══ 进入 base 阶段（进度 0%）· 配比乘数 {}
+══ 进入 mid 阶段（进度 75%）· 配比乘数 {}
+采样器快进：空转 1,664,000 步到 step 208,000（按阶段重放，跳过 0 个零 batch）· 用时 655.1s
+  ⇒ 数据流从 step 208,001 继续，不重放已训过的 40.89B token
+I/O：顺序读 16.0M token 块 + 后台预取（深度 16）
+2 卡 · {'d': 2304, 'n_layer': 28, 'n_head': 16, 'n_kv': 4, 'hidden': 5120, 'max_seq': 4096} · micro 3 × seq 4096 × accum 8 → 196,608 token/步 · 总 233,078 步 · 目标 45.8B
+  step 208010 · loss 2.5050 ·    16,603 tok/s · 74.0 GB/卡 · 已看 40.90B · new_encyclopedia/new_encyclopedia · gnorm 0.43
+  step 208020 · loss 2.1547 ·    18,913 tok/s · 74.0 GB/卡 · 已看 40.90B · new_zh/new_zh · gnorm 0.44
+  step 208030 · loss 2.8353 ·    19,822 tok/s · 74.0 GB/卡 · 已看 40.90B · new_zh/new_zh · gnorm 0.42
+  step 208040 · loss 2.4870 ·    20,312 tok/s · 74.0 GB/卡 · 已看 40.90B · new_zh/new_zh · gnorm 0.71
+  step 208050 · loss 2.5884 ·    20,610 tok/s · 74.0 GB/卡 · 已看 40.90B · new_zh/new_zh · gnorm 0.40
+  step 208060 · loss 2.7308 ·    20,819 tok/s · 74.0 GB/卡 · 已看 40.91B · new_zh/new_zh · gnorm 0.81
+  step 208070 · loss 1.9314 ·    20,968 tok/s · 74.0 GB/卡 · 已看 40.91B · misc_cn_edu/misc_cn_edu · gnorm 0.56
+  step 208080 · loss 2.1606 ·    21,079 tok/s · 74.0 GB/卡 · 已看 40.91B · misc_behavior/misc_behavior · gnorm 0.45
+  step 208090 · loss 2.0451 ·    21,168 tok/s · 74.0 GB/卡 · 已看 40.91B · misc_behavior/misc_behavior · gnorm 0.42
+  step 208100 · loss 1.3631 ·    21,238 tok/s · 74.0 GB/卡 · 已看 40.91B · new_encyclopedia/new_encyclopedia · gnorm 0.38
+W1214 02:24:09.863000 762806 site-packages/torch/distributed/run.py:774] 
+W1214 02:24:09.863000 762806 site-packages/torch/distributed/run.py:774] *****************************************
+W1214 02:24:09.863000 762806 site-packages/torch/distributed/run.py:774] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1214 02:24:09.863000 762806 site-packages/torch/distributed/run.py:774] *****************************************
+配额：22 个桶 · 合计 35.714B token
+BUCKETS：24 个桶
+⚠️ 有桶无配额（永不被采样）：['zh_misc']
+结构来自 config-1_5b.yaml：{'d': 2304, 'n_layer': 28, 'n_head': 16, 'n_kv': 4, 'hidden': 5120, 'max_seq': 4096}（modern=True, tie=True）
+torch.compile：开（首次 forward 会编译 1–3 分钟）
+续训：ckpt step 208000 · 已看 40.89B token
+预算：45.8B token（来源：命令行）
+⚠️ 配额合计 35.71B 与预算 45.83B 偏差 >1%（采样按配比重归一）
+桶内权重：100 个 profile
+验证集排除：183,854 篇 / 122 片（val_index_clean.json）
+V2Sampler: 14 profiles @ /root/autodl-tmp/corpus-v2-full-v8ianneal-fixed6
+══ 进入 base 阶段（进度 0%）· 配比乘数 {}
+══ 进入 mid 阶段（进度 75%）· 配比乘数 {}
+采样器快进：空转 1,664,000 步到 step 208,000（按阶段重放，跳过 0 个零 batch）· 用时 602.1s
+  ⇒ 数据流从 step 208,001 继续，不重放已训过的 40.89B token
+I/O：顺序读 16.0M token 块 + 后台预取（深度 16）
+2 卡 · {'d': 2304, 'n_layer': 28, 'n_head': 16, 'n_kv': 4, 'hidden': 5120, 'max_seq': 4096} · micro 3 × seq 4096 × accum 8 → 196,608 token/步 · 总 233,078 步 · 目标 45.8B
+  step 208010 · loss 1.8571 ·    16,411 tok/s · 74.0 GB/卡 · 已看 40.90B · replay_en/replay_en · gnorm 0.53
+  step 208020 · loss 1.9505 ·    18,803 tok/s · 74.0 GB/卡 · 已看 40.90B · code_pairs/code_pairs · gnorm 0.48
+  step 208030 · loss 1.7458 ·    19,753 tok/s · 74.0 GB/卡 · 已看 40.90B · replay_code/replay_code · gnorm 0.38
+  step 208040 · loss 2.1084 ·    20,260 tok/s · 74.0 GB/卡 · 已看 40.90B · new_encyclopedia/new_encyclopedia · gnorm 0.40
+  step 208050 · loss 2.0201 ·    20,575 tok/s · 74.0 GB/卡 · 已看 40.90B · new_zh/new_zh · gnorm 0.45
+  step 208060 · loss 2.1859 ·    20,787 tok/s · 74.0 GB/卡 · 已看 40.91B · misc_behavior/misc_behavior · gnorm 0.42
+  step 208070 · loss 2.6405 ·    20,941 tok/s · 74.0 GB/卡 · 已看 40.91B · new_encyclopedia/new_encyclopedia · gnorm 0.62
+  step 208080 · loss 1.6706 ·    21,058 tok/s · 74.0 GB/卡 · 已看 40.91B · new_zh/new_zh · gnorm 0.47
+  step 208090 · loss 1.5284 ·    21,143 tok/s · 74.0 GB/卡 · 已看 40.91B · new_foreign_code/new_foreign_code · gnorm 0.39
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/root/repo/ops/train/_train_1b_v2_smoke.py", line 540, in <module>
+[rank1]:     raise SystemExit(main())
+[rank1]:                      ^^^^^^
+[rank1]:   File "/root/repo/ops/train/_train_1b_v2_smoke.py", line 447, in main
+[rank1]:     _raw, (_prof, _bk) = feed.get()
+[rank1]:                          ^^^^^^^^^^
+[rank1]:   File "/root/repo/ops/corpus/_block_sampler.py", line 165, in get
+[rank1]:     raise self.err
+[rank1]:   File "/root/repo/ops/corpus/_block_sampler.py", line 146, in _run
+[rank1]:     batch = self.sampler.next_tokens(self.need)
+[rank1]:             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/repo/ops/train/_v2_sampler.py", line 107, in next_tokens
+[rank1]:     data = self._map(files[i])
+[rank1]:            ^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/repo/ops/train/_v2_sampler.py", line 61, in _map
+[rank1]:     m = np.memmap(path, dtype=np.uint16, mode="r")
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/miniconda3/lib/python3.12/site-packages/numpy/_core/memmap.py", line 235, in __new__
+[rank1]:     f_ctx = open(
+[rank1]:             ^^^^^
+[rank1]: FileNotFoundError: [Errno 2] No such file or directory: '/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed6/new_wiki_k12/k12__zhwiki_clean__zhwiki_p0_0024.clean.bin'
+W1214 02:50:25.716000 762806 site-packages/torch/distributed/elastic/multiprocessing/api.py:900] Sending process 762882 closing signal SIGTERM
+E1214 02:50:27.335000 762806 site-packages/torch/distributed/elastic/multiprocessing/api.py:874] failed (exitcode: 1) local_rank: 1 (pid: 762883) of binary: /root/miniconda3/bin/python
+Traceback (most recent call last):
+  File "/root/miniconda3/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 357, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/run.py", line 901, in main
+    run(args)
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/run.py", line 892, in run
+    elastic_launch(
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 143, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 277, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+ops/train/_train_1b_v2_smoke.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-14_02:50:25
+  host      : localhost
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 762883)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+W1214 02:50:55.848000 764570 site-packages/torch/distributed/run.py:774] 
+W1214 02:50:55.848000 764570 site-packages/torch/distributed/run.py:774] *****************************************
+W1214 02:50:55.848000 764570 site-packages/torch/distributed/run.py:774] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1214 02:50:55.848000 764570 site-packages/torch/distributed/run.py:774] *****************************************
+配额：22 个桶 · 合计 35.714B token
+BUCKETS：24 个桶
+⚠️ 有桶无配额（永不被采样）：['zh_misc']
+结构来自 config-1_5b.yaml：{'d': 2304, 'n_layer': 28, 'n_head': 16, 'n_kv': 4, 'hidden': 5120, 'max_seq': 4096}（modern=True, tie=True）
+torch.compile：开（首次 forward 会编译 1–3 分钟）
+续训：ckpt step 208000 · 已看 40.89B token
+预算：45.8B token（来源：命令行）
+⚠️ 配额合计 35.71B 与预算 45.83B 偏差 >1%（采样按配比重归一）
+桶内权重：100 个 profile
+验证集排除：183,854 篇 / 122 片（val_index_clean.json）
+V2Sampler: 14 profiles @ /root/autodl-tmp/corpus-v2-full-v8ianneal-fixed6
+══ 进入 base 阶段（进度 0%）· 配比乘数 {}
+══ 进入 mid 阶段（进度 75%）· 配比乘数 {}
+采样器快进：空转 1,664,000 步到 step 208,000（按阶段重放，跳过 0 个零 batch）· 用时 624.0s
+  ⇒ 数据流从 step 208,001 继续，不重放已训过的 40.89B token
+I/O：顺序读 16.0M token 块 + 后台预取（深度 16）
+2 卡 · {'d': 2304, 'n_layer': 28, 'n_head': 16, 'n_kv': 4, 'hidden': 5120, 'max_seq': 4096} · micro 3 × seq 4096 × accum 8 → 196,608 token/步 · 总 233,078 步 · 目标 45.8B
+  step 208010 · loss 1.7861 ·    16,401 tok/s · 74.0 GB/卡 · 已看 40.90B · new_encyclopedia/new_encyclopedia · gnorm 0.40
+  step 208020 · loss 2.4601 ·    18,777 tok/s · 74.0 GB/卡 · 已看 40.90B · new_wiki_k12/new_wiki_k12 · gnorm 0.50
+  step 208030 · loss 2.3741 ·    19,723 tok/s · 74.0 GB/卡 · 已看 40.90B · new_encyclopedia/new_encyclopedia · gnorm 0.38
+  step 208040 · loss 2.2692 ·    20,234 tok/s · 74.0 GB/卡 · 已看 40.90B · misc_cn_edu/misc_cn_edu · gnorm 0.44
+  step 208050 · loss 2.8855 ·    20,545 tok/s · 74.0 GB/卡 · 已看 40.90B · misc_cn_edu/misc_cn_edu · gnorm 0.53
+  step 208060 · loss 1.7882 ·    20,762 tok/s · 74.0 GB/卡 · 已看 40.91B · new_zh/new_zh · gnorm 0.47
+  step 208070 · loss 2.5142 ·    20,918 tok/s · 74.0 GB/卡 · 已看 40.91B · misc_domain/misc_domain · gnorm 0.46
+  step 208080 · loss 1.9988 ·    21,036 tok/s · 74.0 GB/卡 · 已看 40.91B · new_encyclopedia/new_encyclopedia · gnorm 0.43
+  step 208090 · loss 2.4184 ·    21,127 tok/s · 74.0 GB/卡 · 已看 40.91B · misc_cn_edu/misc_cn_edu · gnorm 0.50
+  step 208100 · loss 2.2871 ·    21,204 tok/s · 74.0 GB/卡 · 已看 40.91B · new_foreign_code/new_foreign_code · gnorm 0.55
+  step 208110 · loss 2.0844 ·    21,262 tok/s · 74.0 GB/卡 · 已看 40.92B · replay_code/replay_code · gnorm 0.45
+  step 208120 · loss 2.0395 ·    21,315 tok/s · 74.0 GB/卡 · 已看 40.92B · new_zh/new_zh · gnorm 0.82
+  step 208130 · loss 2.9199 ·    21,360 tok/s · 74.0 GB/卡 · 已看 40.92B · new_zh/new_zh · gnorm 0.65
+  step 208140 · loss 2.2772 ·    21,398 tok/s · 74.0 GB/卡 · 已看 40.92B · new_wiki_k12/new_wiki_k12 · gnorm 0.66
+  step 208150 · loss 2.2340 ·    21,431 tok/s · 74.0 GB/卡 · 已看 40.92B · new_encyclopedia/new_encyclopedia · gnorm 0.73
+  step 208160 · loss 2.8560 ·    21,459 tok/s · 74.0 GB/卡 · 已看 40.93B · new_zh/new_zh · gnorm 0.59
+  step 208170 · loss 2.1331 ·    21,485 tok/s · 74.0 GB/卡 · 已看 40.93B · new_encyclopedia/new_encyclopedia · gnorm 0.39
+  step 208180 · loss 2.4183 ·    21,508 tok/s · 74.0 GB/卡 · 已看 40.93B · misc_cn_edu/misc_cn_edu · gnorm 0.56
+  step 208190 · loss 2.1591 ·    21,529 tok/s · 74.0 GB/卡 · 已看 40.93B · misc_cn_edu/misc_cn_edu · gnorm 0.48
+  step 208200 · loss 2.3029 ·    21,550 tok/s · 74.0 GB/卡 · 已看 40.93B · replay_en/replay_en · gnorm 0.62
+  step 208210 · loss 2.1820 ·    21,567 tok/s · 74.0 GB/卡 · 已看 40.94B · new_encyclopedia/new_encyclopedia · gnorm 0.53
+  step 208220 · loss 1.9981 ·    21,579 tok/s · 74.0 GB/卡 · 已看 40.94B · misc_behavior/misc_behavior · gnorm 0.34
+  step 208230 · loss 2.5553 ·    21,592 tok/s · 74.0 GB/卡 · 已看 40.94B · new_encyclopedia/new_encyclopedia · gnorm 0.40
+  step 208240 · loss 2.4047 ·    21,604 tok/s · 74.0 GB/卡 · 已看 40.94B · new_zh/new_zh · gnorm 0.44
+  step 208250 · loss 2.4523 ·    21,615 tok/s · 74.0 GB/卡 · 已看 40.94B · extra_multilang_code/extra_multilang_code · gnorm 0.86
+  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  step 208260 · loss 2.4806 ·    21,404 tok/s · 74.0 GB/卡 · 已看 40.95B · new_zh_mnbvc/new_zh_mnbvc · gnorm 0.44
+  step 208270 · loss 1.9986 ·    21,422 tok/s · 74.0 GB/卡 · 已看 40.95B · new_zh/new_zh · gnorm 0.45
+  step 208280 · loss 2.5586 ·    21,437 tok/s · 74.0 GB/卡 · 已看 40.95B · new_zh/new_zh · gnorm 0.42
+  step 208290 · loss 1.7981 ·    21,451 tok/s · 74.0 GB/卡 · 已看 40.95B · new_zh/new_zh · gnorm 0.35
+  step 208300 · loss 2.3350 ·    21,466 tok/s · 74.0 GB/卡 · 已看 40.95B · misc_behavior/misc_behavior · gnorm 0.54
+  step 208310 · loss 2.4123 ·    21,479 tok/s · 74.0 GB/卡 · 已看 40.96B · new_zh/new_zh · gnorm 0.44
+  step 208320 · loss 2.3854 ·    21,493 tok/s · 74.0 GB/卡 · 已看 40.96B · replay_en/replay_en · gnorm 0.66
+  step 208330 · loss 2.0569 ·    21,505 tok/s · 74.0 GB/卡 · 已看 40.96B · misc_behavior/misc_behavior · gnorm 0.94
+  step 208340 · loss 1.6331 ·    21,516 tok/s · 74.0 GB/卡 · 已看 40.96B · misc_math/misc_math · gnorm 0.40
+  step 208350 · loss 2.1200 ·    21,528 tok/s · 74.0 GB/卡 · 已看 40.96B · misc_behavior/misc_behavior · gnorm 0.37
+  step 208360 · loss 3.0820 ·    21,538 tok/s · 74.0 GB/卡 · 已看 40.97B · new_zh/new_zh · gnorm 0.48
+  step 208370 · loss 1.8236 ·    21,549 tok/s · 74.0 GB/卡 · 已看 40.97B · misc_math/misc_math · gnorm 0.37
+  step 208380 · loss 2.4837 ·    21,563 tok/s · 74.0 GB/卡 · 已看 40.97B · new_zh/new_zh · gnorm 0.49
+  step 208390 · loss 2.2604 ·    21,571 tok/s · 74.0 GB/卡 · 已看 40.97B · misc_behavior/misc_behavior · gnorm 0.44
+  step 208400 · loss 2.3113 ·    21,578 tok/s · 74.0 GB/卡 · 已看 40.97B · new_zh/new_zh · gnorm 0.43
+  step 208410 · loss 1.7957 ·    21,586 tok/s · 74.0 GB/卡 · 已看 40.98B · new_zh/new_zh · gnorm 0.49
+  step 208420 · loss 2.4561 ·    21,594 tok/s · 74.0 GB/卡 · 已看 40.98B · misc_cn_edu/misc_cn_edu · gnorm 0.63
+  step 208430 · loss 1.4731 ·    21,602 tok/s · 74.0 GB/卡 · 已看 40.98B · misc_math/misc_math · gnorm 0.80
+  step 208440 · loss 2.0951 ·    21,608 tok/s · 74.0 GB/卡 · 已看 40.98B · replay_code/replay_code · gnorm 0.47
+  step 208450 · loss 2.0355 ·    21,614 tok/s · 74.0 GB/卡 · 已看 40.98B · misc_math/misc_math · gnorm 0.39
+  step 208460 · loss 2.5723 ·    21,620 tok/s · 74.0 GB/卡 · 已看 40.99B · new_encyclopedia/new_encyclopedia · gnorm 0.46
+  step 208470 · loss 2.3166 ·    21,627 tok/s · 74.0 GB/卡 · 已看 40.99B · new_encyclopedia/new_encyclopedia · gnorm 0.47
+  step 208480 · loss 1.7333 ·    21,632 tok/s · 74.0 GB/卡 · 已看 40.99B · extra_multilang_code/extra_multilang_code · gnorm 0.50
+  step 208490 · loss 1.8299 ·    21,638 tok/s · 74.0 GB/卡 · 已看 40.99B · new_zh/new_zh · gnorm 0.39
+  step 208500 · loss 2.1638 ·    21,644 tok/s · 74.0 GB/卡 · 已看 40.99B · new_zh/new_zh · gnorm 0.59
+  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  step 208510 · loss 1.7975 ·    21,580 tok/s · 74.0 GB/卡 · 已看 40.99B · new_zh/new_zh · gnorm 0.56
+  step 208520 · loss 2.2405 ·    21,587 tok/s · 74.0 GB/卡 · 已看 41.00B · misc_cn_edu/misc_cn_edu · gnorm 0.60
+  step 208530 · loss 2.1442 ·    21,593 tok/s · 74.0 GB/卡 · 已看 41.00B · new_zh/new_zh · gnorm 1.20
+  step 208540 · loss 2.6835 ·    21,599 tok/s · 74.0 GB/卡 · 已看 41.00B · new_zh/new_zh · gnorm 0.78
+  step 208550 · loss 2.0792 ·    21,604 tok/s · 74.0 GB/卡 · 已看 41.00B · misc_behavior/misc_behavior · gnorm 0.51
+  step 208560 · loss 2.3365 ·    21,610 tok/s · 74.0 GB/卡 · 已看 41.00B · replay_en/replay_en · gnorm 0.49
+  step 208570 · loss 2.2395 ·    21,615 tok/s · 74.0 GB/卡 · 已看 41.01B · replay_code/replay_code · gnorm 0.41
+  step 208580 · loss 2.4270 ·    21,620 tok/s · 74.0 GB/卡 · 已看 41.01B · replay_code/replay_code · gnorm 0.41
+  step 208590 · loss 2.3128 ·    21,625 tok/s · 74.0 GB/卡 · 已看 41.01B · misc_cn_edu/misc_cn_edu · gnorm 0.39
+  step 208600 · loss 2.3834 ·    21,630 tok/s · 74.0 GB/卡 · 已看 41.01B · new_foreign_en/new_foreign_en · gnorm 0.39
+  step 208610 · loss 2.2316 ·    21,634 tok/s · 74.0 GB/卡 · 已看 41.01B · new_encyclopedia/new_encyclopedia · gnorm 0.39
+  step 208620 · loss 2.2369 ·    21,639 tok/s · 74.0 GB/卡 · 已看 41.02B · new_encyclopedia/new_encyclopedia · gnorm 0.48
+  step 208630 · loss 2.4328 ·    21,644 tok/s · 74.0 GB/卡 · 已看 41.02B · misc_domain/misc_domain · gnorm 0.41
+  step 208640 · loss 1.7184 ·    21,649 tok/s · 74.0 GB/卡 · 已看 41.02B · code_pairs/code_pairs · gnorm 0.38
+  step 208650 · loss 2.5867 ·    21,653 tok/s · 74.0 GB/卡 · 已看 41.02B · new_zh/new_zh · gnorm 0.72
+  step 208660 · loss 2.1954 ·    21,657 tok/s · 74.0 GB/卡 · 已看 41.02B · replay_code/replay_code · gnorm 0.53
+  step 208670 · loss 2.5272 ·    21,661 tok/s · 74.0 GB/卡 · 已看 41.03B · misc_domain/misc_domain · gnorm 0.39
+  step 208680 · loss 2.6338 ·    21,664 tok/s · 74.0 GB/卡 · 已看 41.03B · new_zh/new_zh · gnorm 0.41
+  step 208690 · loss 1.8978 ·    21,668 tok/s · 74.0 GB/卡 · 已看 41.03B · misc_behavior/misc_behavior · gnorm 0.43
+  step 208700 · loss 2.3145 ·    21,671 tok/s · 74.0 GB/卡 · 已看 41.03B · new_zh/new_zh · gnorm 0.39
+  step 208710 · loss 2.1929 ·    21,674 tok/s · 74.0 GB/卡 · 已看 41.03B · new_foreign_code/new_foreign_code · gnorm 0.56
+  step 208720 · loss 2.0825 ·    21,677 tok/s · 74.0 GB/卡 · 已看 41.04B · new_foreign_code/new_foreign_code · gnorm 1.02
+  step 208730 · loss 3.0583 ·    21,681 tok/s · 74.0 GB/卡 · 已看 41.04B · new_zh/new_zh · gnorm 0.49
+  step 208740 · loss 2.5121 ·    21,684 tok/s · 74.0 GB/卡 · 已看 41.04B · new_encyclopedia/new_encyclopedia · gnorm 0.41
+  step 208750 · loss 2.3373 ·    21,688 tok/s · 74.0 GB/卡 · 已看 41.04B · new_foreign_en/new_foreign_en · gnorm 0.41
+  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  step 208760 · loss 1.6592 ·    21,618 tok/s · 74.0 GB/卡 · 已看 41.04B · misc_math/misc_math · gnorm 0.43
+  step 208770 · loss 2.4405 ·    21,622 tok/s · 74.0 GB/卡 · 已看 41.05B · new_zh/new_zh · gnorm 0.46
+  step 208780 · loss 2.4202 ·    21,628 tok/s · 74.0 GB/卡 · 已看 41.05B · new_zh/new_zh · gnorm 0.52
+  step 208790 · loss 2.0007 ·    21,629 tok/s · 74.0 GB/卡 · 已看 41.05B · new_zh/new_zh · gnorm 0.43
+  step 208800 · loss 1.9468 ·    21,632 tok/s · 74.0 GB/卡 · 已看 41.05B · replay_code/replay_code · gnorm 0.43
+  step 208810 · loss 2.1643 ·    21,636 tok/s · 74.0 GB/卡 · 已看 41.05B · new_zh/new_zh · gnorm 0.42
+  step 208820 · loss 2.3145 ·    21,640 tok/s · 74.0 GB/卡 · 已看 41.06B · misc_math/misc_math · gnorm 0.62
+  step 208830 · loss 1.3506 ·    21,643 tok/s · 74.0 GB/卡 · 已看 41.06B · extra_multilang_code/extra_multilang_code · gnorm 0.88
+  step 208840 · loss 1.1787 ·    21,646 tok/s · 74.0 GB/卡 · 已看 41.06B · misc_cn_edu/misc_cn_edu · gnorm 0.46
+  step 208850 · loss 2.3116 ·    21,649 tok/s · 74.0 GB/卡 · 已看 41.06B · extra_multilang_code/extra_multilang_code · gnorm 0.62
+  step 208860 · loss 1.9307 ·    21,652 tok/s · 74.0 GB/卡 · 已看 41.06B · replay_en/replay_en · gnorm 0.58
+  step 208870 · loss 1.9541 ·    21,655 tok/s · 74.0 GB/卡 · 已看 41.07B · new_encyclopedia/new_encyclopedia · gnorm 0.45
+  step 208880 · loss 1.7795 ·    21,658 tok/s · 74.0 GB/卡 · 已看 41.07B · replay_code/replay_code · gnorm 0.46
+  step 208890 · loss 1.9711 ·    21,661 tok/s · 74.0 GB/卡 · 已看 41.07B · new_zh/new_zh · gnorm 0.38
+  step 208900 · loss 2.1561 ·    21,664 tok/s · 74.0 GB/卡 · 已看 41.07B · misc_cn_edu/misc_cn_edu · gnorm 0.42
+  step 208910 · loss 2.2611 ·    21,666 tok/s · 74.0 GB/卡 · 已看 41.07B · new_encyclopedia/new_encyclopedia · gnorm 0.41
+  step 208920 · loss 1.7224 ·    21,669 tok/s · 74.0 GB/卡 · 已看 41.08B · new_zh/new_zh · gnorm 0.38
+  step 208930 · loss 2.0251 ·    21,672 tok/s · 74.0 GB/卡 · 已看 41.08B · misc_cn_edu/misc_cn_edu · gnorm 0.49
+  step 208940 · loss 2.0800 ·    21,675 tok/s · 74.0 GB/卡 · 已看 41.08B · new_foreign_en/new_foreign_en · gnorm 0.39
+  step 208950 · loss 2.5263 ·    21,678 tok/s · 74.0 GB/卡 · 已看 41.08B · new_foreign_en/new_foreign_en · gnorm 0.48
+  step 208960 · loss 2.9867 ·    21,681 tok/s · 74.0 GB/卡 · 已看 41.08B · misc_cn_edu/misc_cn_edu · gnorm 0.36
+  step 208970 · loss 2.2200 ·    21,683 tok/s · 74.0 GB/卡 · 已看 41.09B · new_encyclopedia/new_encyclopedia · gnorm 0.38
+  step 208980 · loss 2.3680 ·    21,685 tok/s · 74.0 GB/卡 · 已看 41.09B · new_zh/new_zh · gnorm 0.47
+  step 208990 · loss 1.9959 ·    21,688 tok/s · 74.0 GB/卡 · 已看 41.09B · replay_en/replay_en · gnorm 0.46
+  step 209000 · loss 1.9037 ·    21,690 tok/s · 74.0 GB/卡 · 已看 41.09B · extra_multilang_code/extra_multilang_code · gnorm 0.42
+  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  step 209010 · loss 2.0106 ·    21,656 tok/s · 74.0 GB/卡 · 已看 41.09B · new_zh/new_zh · gnorm 0.55
+  step 209020 · loss 1.9873 ·    21,659 tok/s · 74.0 GB/卡 · 已看 41.10B · replay_en/replay_en · gnorm 0.54
+  step 209030 · loss 1.8774 ·    21,662 tok/s · 74.0 GB/卡 · 已看 41.10B · misc_behavior/misc_behavior · gnorm 0.62
+  step 209040 · loss 2.2505 ·    21,664 tok/s · 74.0 GB/卡 · 已看 41.10B · misc_behavior/misc_behavior · gnorm 0.80
+  step 209050 · loss 2.1611 ·    21,666 tok/s · 74.0 GB/卡 · 已看 41.10B · new_zh/new_zh · gnorm 0.54
+  step 209060 · loss 2.0577 ·    21,669 tok/s · 74.0 GB/卡 · 已看 41.10B · new_wiki_k12/new_wiki_k12 · gnorm 0.44
+  step 209070 · loss 1.7816 ·    21,671 tok/s · 74.0 GB/卡 · 已看 41.10B · misc_math/misc_math · gnorm 0.46
+  step 209080 · loss 1.8439 ·    21,674 tok/s · 74.0 GB/卡 · 已看 41.11B · extra_multilang_code/extra_multilang_code · gnorm 0.49
+  step 209090 · loss 2.0453 ·    21,676 tok/s · 74.0 GB/卡 · 已看 41.11B · replay_code/replay_code · gnorm 0.41
+  step 209100 · loss 2.2083 ·    21,678 tok/s · 74.0 GB/卡 · 已看 41.11B · code_pairs/code_pairs · gnorm 0.44
+  step 209110 · loss 2.6899 ·    21,680 tok/s · 74.0 GB/卡 · 已看 41.11B · new_zh/new_zh · gnorm 0.45
+  step 209120 · loss 1.3416 ·    21,683 tok/s · 74.0 GB/卡 · 已看 41.11B · misc_behavior/misc_behavior · gnorm 0.39
+  step 209130 · loss 2.2360 ·    21,685 tok/s · 74.0 GB/卡 · 已看 41.12B · new_encyclopedia/new_encyclopedia · gnorm 0.43
+  step 209140 · loss 2.2008 ·    21,687 tok/s · 74.0 GB/卡 · 已看 41.12B · new_encyclopedia/new_encyclopedia · gnorm 0.43
+  step 209150 · loss 2.5928 ·    21,688 tok/s · 74.0 GB/卡 · 已看 41.12B · replay_en/replay_en · gnorm 0.58
+  step 209160 · loss 2.4310 ·    21,690 tok/s · 74.0 GB/卡 · 已看 41.12B · replay_code/replay_code · gnorm 0.51
+  step 209170 · loss 2.1663 ·    21,692 tok/s · 74.0 GB/卡 · 已看 41.12B · new_zh/new_zh · gnorm 0.57
+  step 209180 · loss 2.0249 ·    21,696 tok/s · 74.0 GB/卡 · 已看 41.13B · misc_behavior/misc_behavior · gnorm 0.43
+  step 209190 · loss 2.3718 ·    21,697 tok/s · 74.0 GB/卡 · 已看 41.13B · new_encyclopedia/new_encyclopedia · gnorm 0.81
+  step 209200 · loss 1.9179 ·    21,698 tok/s · 74.0 GB/卡 · 已看 41.13B · replay_code/replay_code · gnorm 0.43
+  step 209210 · loss 2.1197 ·    21,700 tok/s · 74.0 GB/卡 · 已看 41.13B · new_encyclopedia/new_encyclopedia · gnorm 0.46
+  step 209220 · loss 2.0923 ·    21,702 tok/s · 74.0 GB/卡 · 已看 41.13B · misc_behavior/misc_behavior · gnorm 0.62

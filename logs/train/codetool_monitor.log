@@ -1,0 +1,18 @@
+[2026-12-14 01:54:33] step=208060 loss=2.2339 gnorm=0.94 tok=40.91B disk=105G
+[2026-12-14 02:04:13] guard step=208070 loss=2.0135 gnorm=0.71 disk=105G idle=0
+[2026-12-14 02:24:33] step=208100 loss=1.3631 gnorm=0.38 tok=40.91B disk=105G
+[2026-12-14 02:34:13] guard step=208100 loss=1.3631 gnorm=0.38 disk=105G idle=0
+[2026-12-14 02:54:33] step=208090 loss=1.5284 gnorm=0.39 tok=40.91B disk=102G
+[2026-12-14 03:04:12] guard step=208090 loss=1.5284 gnorm=0.39 disk=102G idle=1
+[2026-12-14 03:24:32] step=208140 loss=2.2772 gnorm=0.66 tok=40.92B disk=102G
+[2026-12-14 03:34:12] guard step=208200 loss=2.3029 gnorm=0.62 disk=102G idle=0
+[2026-12-14 03:54:32] step=208340 loss=1.6331 gnorm=0.40 tok=40.96B disk=102G
+[2026-12-14 04:04:12] guard step=208400 loss=2.3113 gnorm=0.43 disk=102G idle=0
+[2026-12-14 04:24:32] step=208540 loss=2.6835 gnorm=0.78 tok=41.00B disk=102G
+[2026-12-14 04:34:12] guard step=208600 loss=2.3834 gnorm=0.39 disk=102G idle=0
+[2026-12-14 04:54:32] step=208740 loss=2.5121 gnorm=0.41 tok=41.04B disk=102G
+[2026-12-14 05:04:11] guard step=208800 loss=1.9468 gnorm=0.43 disk=102G idle=0
+[2026-12-14 05:24:31] step=208940 loss=2.0800 gnorm=0.39 tok=41.08B disk=102G
+[2026-12-14 05:34:11] guard step=209000 loss=1.9037 gnorm=0.42 disk=102G idle=0
+[2026-12-14 05:54:31] step=209130 loss=2.2360 gnorm=0.43 tok=41.12B disk=102G
+[2026-12-14 06:04:12] guard step=209200 loss=1.9179 gnorm=0.43 disk=102G idle=0

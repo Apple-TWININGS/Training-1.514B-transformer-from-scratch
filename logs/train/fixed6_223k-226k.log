@@ -1,0 +1,275 @@
+W1213 18:40:01.326000 741011 site-packages/torch/distributed/run.py:774] 
+W1213 18:40:01.326000 741011 site-packages/torch/distributed/run.py:774] *****************************************
+W1213 18:40:01.326000 741011 site-packages/torch/distributed/run.py:774] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1213 18:40:01.326000 741011 site-packages/torch/distributed/run.py:774] *****************************************
+配额：22 个桶 · 合计 35.714B token
+BUCKETS：24 个桶
+⚠️ 有桶无配额（永不被采样）：['zh_misc']
+结构来自 config-1_5b.yaml：{'d': 2304, 'n_layer': 28, 'n_head': 16, 'n_kv': 4, 'hidden': 5120, 'max_seq': 4096}（modern=True, tie=True）
+torch.compile：开（首次 forward 会编译 1–3 分钟）
+续训：ckpt step 223250 · 已看 43.89B token
+预算：45.8B token（来源：命令行）
+⚠️ 配额合计 35.71B 与预算 45.83B 偏差 >1%（采样按配比重归一）
+桶内权重：100 个 profile
+验证集排除：183,854 篇 / 122 片（val_index_clean.json）
+V2Sampler: 13 profiles @ /root/autodl-tmp/corpus-v2-full-v8ianneal-fixed6
+══ 进入 base 阶段（进度 0%）· 配比乘数 {}
+══ 进入 mid 阶段（进度 75%）· 配比乘数 {}
+══ 进入 decay 阶段（进度 90%）· 配比乘数 {}
+采样器快进：空转 1,786,000 步到 step 223,250（按阶段重放，跳过 0 个零 batch）· 用时 696.5s
+  ⇒ 数据流从 step 223,251 继续，不重放已训过的 43.89B token
+I/O：顺序读 16.0M token 块 + 后台预取（深度 16）
+2 卡 · {'d': 2304, 'n_layer': 28, 'n_head': 16, 'n_kv': 4, 'hidden': 5120, 'max_seq': 4096} · micro 3 × seq 4096 × accum 8 → 196,608 token/步 · 总 233,078 步 · 目标 45.8B
+  step 223260 · loss 2.3669 ·    15,618 tok/s · 74.0 GB/卡 · 已看 43.89B · new_encyclopedia/new_encyclopedia · gnorm 0.44
+  step 223270 · loss 1.5399 ·    18,235 tok/s · 74.0 GB/卡 · 已看 43.90B · new_encyclopedia/new_encyclopedia · gnorm 0.37
+  step 223280 · loss 2.2373 ·    19,315 tok/s · 74.0 GB/卡 · 已看 43.90B · new_encyclopedia/new_encyclopedia · gnorm 0.40
+  step 223290 · loss 2.3455 ·    19,907 tok/s · 74.0 GB/卡 · 已看 43.90B · misc_cn_edu/misc_cn_edu · gnorm 0.44
+  step 223300 · loss 1.7709 ·    20,289 tok/s · 74.0 GB/卡 · 已看 43.90B · replay_code/replay_code · gnorm 0.40
+  step 223310 · loss 2.8588 ·    20,540 tok/s · 74.0 GB/卡 · 已看 43.90B · new_zh/new_zh · gnorm 0.46
+  step 223320 · loss 2.4774 ·    20,727 tok/s · 74.0 GB/卡 · 已看 43.91B · replay_en/replay_en · gnorm 0.44
+  step 223330 · loss 2.0930 ·    20,873 tok/s · 74.0 GB/卡 · 已看 43.91B · new_zh/new_zh · gnorm 0.41
+  step 223340 · loss 2.1691 ·    20,987 tok/s · 74.0 GB/卡 · 已看 43.91B · new_zh/new_zh · gnorm 0.41
+  step 223350 · loss 1.9763 ·    21,077 tok/s · 74.0 GB/卡 · 已看 43.91B · replay_en/replay_en · gnorm 0.37
+  step 223360 · loss 2.5476 ·    21,149 tok/s · 74.0 GB/卡 · 已看 43.91B · new_zh/new_zh · gnorm 0.48
+  step 223370 · loss 1.8049 ·    21,212 tok/s · 74.0 GB/卡 · 已看 43.92B · new_encyclopedia/new_encyclopedia · gnorm 0.57
+  step 223380 · loss 2.2977 ·    21,269 tok/s · 74.0 GB/卡 · 已看 43.92B · new_zh/new_zh · gnorm 0.56
+  step 223390 · loss 2.0830 ·    21,313 tok/s · 74.0 GB/卡 · 已看 43.92B · misc_cn_edu/misc_cn_edu · gnorm 0.56
+  step 223400 · loss 2.0132 ·    21,351 tok/s · 74.0 GB/卡 · 已看 43.92B · extra_multilang_code/extra_multilang_code · gnorm 0.41
+  step 223410 · loss 1.1142 ·    21,388 tok/s · 74.0 GB/卡 · 已看 43.92B · misc_math/misc_math · gnorm 0.36
+  step 223420 · loss 1.6806 ·    21,418 tok/s · 74.0 GB/卡 · 已看 43.93B · misc_domain/misc_domain · gnorm 0.39
+  step 223430 · loss 2.5199 ·    21,446 tok/s · 74.0 GB/卡 · 已看 43.93B · new_zh/new_zh · gnorm 0.57
+  step 223440 · loss 2.7594 ·    21,472 tok/s · 74.0 GB/卡 · 已看 43.93B · new_zh/new_zh · gnorm 0.45
+  step 223450 · loss 2.1559 ·    21,496 tok/s · 74.0 GB/卡 · 已看 43.93B · new_zh/new_zh · gnorm 0.44
+  step 223460 · loss 2.5131 ·    21,518 tok/s · 74.0 GB/卡 · 已看 43.93B · new_encyclopedia/new_encyclopedia · gnorm 0.49
+  step 223470 · loss 2.1211 ·    21,533 tok/s · 74.0 GB/卡 · 已看 43.94B · new_zh/new_zh · gnorm 0.47
+  step 223480 · loss 2.0082 ·    21,549 tok/s · 74.0 GB/卡 · 已看 43.94B · new_zh_mnbvc/new_zh_mnbvc · gnorm 0.42
+  step 223490 · loss 2.4918 ·    21,566 tok/s · 74.0 GB/卡 · 已看 43.94B · new_encyclopedia/new_encyclopedia · gnorm 0.44
+  step 223500 · loss 2.7369 ·    21,579 tok/s · 74.0 GB/卡 · 已看 43.94B · new_zh/new_zh · gnorm 0.55
+  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  step 223510 · loss 2.2574 ·    21,399 tok/s · 74.0 GB/卡 · 已看 43.94B · new_encyclopedia/new_encyclopedia · gnorm 0.45
+  step 223520 · loss 2.9325 ·    21,418 tok/s · 74.0 GB/卡 · 已看 43.95B · new_zh/new_zh · gnorm 0.49
+  step 223530 · loss 1.8931 ·    21,436 tok/s · 74.0 GB/卡 · 已看 43.95B · extra_multilang_code/extra_multilang_code · gnorm 0.39
+  step 223540 · loss 1.7957 ·    21,453 tok/s · 74.0 GB/卡 · 已看 43.95B · new_encyclopedia/new_encyclopedia · gnorm 0.38
+  step 223550 · loss 1.6021 ·    21,468 tok/s · 74.0 GB/卡 · 已看 43.95B · extra_multilang_code/extra_multilang_code · gnorm 0.64
+  step 223560 · loss 2.3688 ·    21,483 tok/s · 74.0 GB/卡 · 已看 43.95B · new_foreign_en/new_foreign_en · gnorm 0.38
+  step 223570 · loss 1.9479 ·    21,495 tok/s · 74.0 GB/卡 · 已看 43.96B · misc_behavior/misc_behavior · gnorm 0.52
+  step 223580 · loss 1.8159 ·    21,507 tok/s · 74.0 GB/卡 · 已看 43.96B · new_zh_mnbvc/new_zh_mnbvc · gnorm 0.42
+  step 223590 · loss 1.6727 ·    21,518 tok/s · 74.0 GB/卡 · 已看 43.96B · new_zh/new_zh · gnorm 0.46
+  step 223600 · loss 2.5237 ·    21,528 tok/s · 74.0 GB/卡 · 已看 43.96B · replay_en/replay_en · gnorm 0.40
+  step 223610 · loss 2.2068 ·    21,538 tok/s · 74.0 GB/卡 · 已看 43.96B · new_foreign_code/new_foreign_code · gnorm 0.41
+  step 223620 · loss 2.2089 ·    21,549 tok/s · 74.0 GB/卡 · 已看 43.97B · new_encyclopedia/new_encyclopedia · gnorm 0.39
+  step 223630 · loss 1.5205 ·    21,559 tok/s · 74.0 GB/卡 · 已看 43.97B · misc_math/misc_math · gnorm 0.44
+  step 223640 · loss 1.8962 ·    21,569 tok/s · 74.0 GB/卡 · 已看 43.97B · code_pairs/code_pairs · gnorm 0.49
+  step 223650 · loss 2.6570 ·    21,579 tok/s · 74.0 GB/卡 · 已看 43.97B · new_encyclopedia/new_encyclopedia · gnorm 0.45
+  step 223660 · loss 2.3291 ·    21,587 tok/s · 74.0 GB/卡 · 已看 43.97B · new_encyclopedia/new_encyclopedia · gnorm 0.40
+  step 223670 · loss 1.7703 ·    21,595 tok/s · 74.0 GB/卡 · 已看 43.98B · new_encyclopedia/new_encyclopedia · gnorm 0.43
+  step 223680 · loss 2.0934 ·    21,604 tok/s · 74.0 GB/卡 · 已看 43.98B · new_encyclopedia/new_encyclopedia · gnorm 0.38
+  step 223690 · loss 2.4073 ·    21,612 tok/s · 74.0 GB/卡 · 已看 43.98B · new_encyclopedia/new_encyclopedia · gnorm 0.39
+  step 223700 · loss 2.7954 ·    21,620 tok/s · 74.0 GB/卡 · 已看 43.98B · new_encyclopedia/new_encyclopedia · gnorm 0.50
+  step 223710 · loss 1.9497 ·    21,627 tok/s · 74.0 GB/卡 · 已看 43.98B · code_pairs/code_pairs · gnorm 0.44
+  step 223720 · loss 2.6418 ·    21,634 tok/s · 74.0 GB/卡 · 已看 43.99B · new_zh/new_zh · gnorm 0.47
+  step 223730 · loss 1.7654 ·    21,640 tok/s · 74.0 GB/卡 · 已看 43.99B · replay_en/replay_en · gnorm 1.97
+  step 223740 · loss 1.5894 ·    21,645 tok/s · 74.0 GB/卡 · 已看 43.99B · misc_behavior/misc_behavior · gnorm 0.44
+  step 223750 · loss 1.6353 ·    21,651 tok/s · 74.0 GB/卡 · 已看 43.99B · new_zh/new_zh · gnorm 0.42
+  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  step 223760 · loss 2.0591 ·    21,563 tok/s · 74.0 GB/卡 · 已看 43.99B · new_zh/new_zh · gnorm 0.44
+  step 223770 · loss 2.2821 ·    21,570 tok/s · 74.0 GB/卡 · 已看 43.99B · new_encyclopedia/new_encyclopedia · gnorm 0.49
+  step 223780 · loss 1.8842 ·    21,576 tok/s · 74.0 GB/卡 · 已看 44.00B · replay_en/replay_en · gnorm 0.39
+  step 223790 · loss 1.6410 ·    21,584 tok/s · 74.0 GB/卡 · 已看 44.00B · misc_behavior/misc_behavior · gnorm 0.42
+  step 223800 · loss 2.0267 ·    21,590 tok/s · 74.0 GB/卡 · 已看 44.00B · new_encyclopedia/new_encyclopedia · gnorm 0.44
+  step 223810 · loss 2.5493 ·    21,596 tok/s · 74.0 GB/卡 · 已看 44.00B · misc_domain/misc_domain · gnorm 0.39
+  step 223820 · loss 2.0643 ·    21,601 tok/s · 74.0 GB/卡 · 已看 44.00B · misc_math/misc_math · gnorm 0.46
+  step 223830 · loss 2.6881 ·    21,608 tok/s · 74.0 GB/卡 · 已看 44.01B · new_encyclopedia/new_encyclopedia · gnorm 0.47
+  step 223840 · loss 1.8453 ·    21,613 tok/s · 74.0 GB/卡 · 已看 44.01B · new_zh/new_zh · gnorm 0.46
+  step 223850 · loss 2.4671 ·    21,619 tok/s · 74.0 GB/卡 · 已看 44.01B · new_zh_mnbvc/new_zh_mnbvc · gnorm 0.41
+  step 223860 · loss 2.0167 ·    21,624 tok/s · 74.0 GB/卡 · 已看 44.01B · new_zh/new_zh · gnorm 0.42
+  step 223870 · loss 1.8351 ·    21,630 tok/s · 74.0 GB/卡 · 已看 44.01B · new_zh/new_zh · gnorm 0.42
+  step 223880 · loss 2.0531 ·    21,635 tok/s · 74.0 GB/卡 · 已看 44.02B · replay_code/replay_code · gnorm 0.48
+  step 223890 · loss 1.5576 ·    21,639 tok/s · 74.0 GB/卡 · 已看 44.02B · replay_code/replay_code · gnorm 0.44
+  step 223900 · loss 1.8831 ·    21,644 tok/s · 74.0 GB/卡 · 已看 44.02B · new_encyclopedia/new_encyclopedia · gnorm 0.46
+  step 223910 · loss 2.4322 ·    21,647 tok/s · 74.0 GB/卡 · 已看 44.02B · new_encyclopedia/new_encyclopedia · gnorm 0.37
+  step 223920 · loss 1.8717 ·    21,651 tok/s · 74.0 GB/卡 · 已看 44.02B · replay_code/replay_code · gnorm 0.44
+  step 223930 · loss 2.6397 ·    21,656 tok/s · 74.0 GB/卡 · 已看 44.03B · new_encyclopedia/new_encyclopedia · gnorm 0.51
+  step 223940 · loss 1.7612 ·    21,659 tok/s · 74.0 GB/卡 · 已看 44.03B · replay_code/replay_code · gnorm 0.37
+  step 223950 · loss 2.1229 ·    21,662 tok/s · 74.0 GB/卡 · 已看 44.03B · new_zh/new_zh · gnorm 0.44
+  step 223960 · loss 2.1579 ·    21,666 tok/s · 74.0 GB/卡 · 已看 44.03B · new_zh/new_zh · gnorm 0.41
+  step 223970 · loss 2.3624 ·    21,670 tok/s · 74.0 GB/卡 · 已看 44.03B · extra_multilang_code/extra_multilang_code · gnorm 0.49
+  step 223980 · loss 2.1111 ·    21,673 tok/s · 74.0 GB/卡 · 已看 44.04B · new_encyclopedia/new_encyclopedia · gnorm 0.37
+  step 223990 · loss 2.4198 ·    21,677 tok/s · 74.0 GB/卡 · 已看 44.04B · new_foreign_en/new_foreign_en · gnorm 0.45
+  step 224000 · loss 2.8121 ·    21,680 tok/s · 74.0 GB/卡 · 已看 44.04B · new_zh/new_zh · gnorm 0.49
+  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  step 224010 · loss 2.0259 ·    21,619 tok/s · 74.0 GB/卡 · 已看 44.04B · replay_code/replay_code · gnorm 0.48
+  step 224020 · loss 1.8984 ·    21,623 tok/s · 74.0 GB/卡 · 已看 44.04B · replay_code/replay_code · gnorm 0.45
+  step 224030 · loss 2.6275 ·    21,626 tok/s · 74.0 GB/卡 · 已看 44.05B · replay_code/replay_code · gnorm 0.47
+  step 224040 · loss 2.3785 ·    21,630 tok/s · 74.0 GB/卡 · 已看 44.05B · replay_code/replay_code · gnorm 0.37
+  step 224050 · loss 1.6740 ·    21,634 tok/s · 74.0 GB/卡 · 已看 44.05B · new_encyclopedia/new_encyclopedia · gnorm 0.41
+  step 224060 · loss 2.1652 ·    21,637 tok/s · 74.0 GB/卡 · 已看 44.05B · misc_math/misc_math · gnorm 0.53
+  step 224070 · loss 2.2979 ·    21,640 tok/s · 74.0 GB/卡 · 已看 44.05B · misc_behavior/misc_behavior · gnorm 0.43
+  step 224080 · loss 1.8107 ·    21,644 tok/s · 74.0 GB/卡 · 已看 44.06B · new_foreign_en/new_foreign_en · gnorm 0.38
+  step 224090 · loss 1.8054 ·    21,647 tok/s · 74.0 GB/卡 · 已看 44.06B · misc_cn_edu/misc_cn_edu · gnorm 0.43
+  step 224100 · loss 1.1556 ·    21,651 tok/s · 74.0 GB/卡 · 已看 44.06B · misc_behavior/misc_behavior · gnorm 0.40
+  step 224110 · loss 2.4822 ·    21,654 tok/s · 74.0 GB/卡 · 已看 44.06B · new_zh/new_zh · gnorm 0.39
+  step 224120 · loss 2.7383 ·    21,657 tok/s · 74.0 GB/卡 · 已看 44.06B · misc_behavior/misc_behavior · gnorm 0.49
+  step 224130 · loss 1.7749 ·    21,660 tok/s · 74.0 GB/卡 · 已看 44.07B · replay_code/replay_code · gnorm 0.49
+  step 224140 · loss 1.9105 ·    21,663 tok/s · 74.0 GB/卡 · 已看 44.07B · replay_en/replay_en · gnorm 0.43
+  step 224150 · loss 2.0052 ·    21,666 tok/s · 74.0 GB/卡 · 已看 44.07B · replay_code/replay_code · gnorm 0.38
+  step 224160 · loss 2.7888 ·    21,669 tok/s · 74.0 GB/卡 · 已看 44.07B · misc_domain/misc_domain · gnorm 0.45
+  step 224170 · loss 2.4483 ·    21,672 tok/s · 74.0 GB/卡 · 已看 44.07B · new_zh/new_zh · gnorm 0.44
+  step 224180 · loss 2.1715 ·    21,675 tok/s · 74.0 GB/卡 · 已看 44.08B · new_zh/new_zh · gnorm 0.42
+  step 224190 · loss 2.2555 ·    21,678 tok/s · 74.0 GB/卡 · 已看 44.08B · new_foreign_en/new_foreign_en · gnorm 0.42
+  step 224200 · loss 2.3236 ·    21,680 tok/s · 74.0 GB/卡 · 已看 44.08B · misc_domain/misc_domain · gnorm 0.42
+  step 224210 · loss 2.3202 ·    21,683 tok/s · 74.0 GB/卡 · 已看 44.08B · misc_math/misc_math · gnorm 0.44
+  step 224220 · loss 2.5878 ·    21,686 tok/s · 74.0 GB/卡 · 已看 44.08B · new_foreign_en/new_foreign_en · gnorm 0.56
+  step 224230 · loss 1.7743 ·    21,688 tok/s · 74.0 GB/卡 · 已看 44.09B · new_encyclopedia/new_encyclopedia · gnorm 0.42
+  step 224240 · loss 2.0192 ·    21,691 tok/s · 74.0 GB/卡 · 已看 44.09B · replay_code/replay_code · gnorm 0.39
+  step 224250 · loss 2.6462 ·    21,693 tok/s · 74.0 GB/卡 · 已看 44.09B · new_foreign_en/new_foreign_en · gnorm 0.47
+  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  step 224260 · loss 1.8238 ·    21,665 tok/s · 74.0 GB/卡 · 已看 44.09B · misc_math/misc_math · gnorm 0.42
+  step 224270 · loss 2.4833 ·    21,667 tok/s · 74.0 GB/卡 · 已看 44.09B · new_zh/new_zh · gnorm 0.50
+  step 224280 · loss 1.6380 ·    21,670 tok/s · 74.0 GB/卡 · 已看 44.10B · replay_code/replay_code · gnorm 0.40
+  step 224290 · loss 1.5989 ·    21,673 tok/s · 74.0 GB/卡 · 已看 44.10B · new_zh/new_zh · gnorm 0.39
+  step 224300 · loss 2.0186 ·    21,675 tok/s · 74.0 GB/卡 · 已看 44.10B · misc_cn_edu/misc_cn_edu · gnorm 0.49
+  step 224310 · loss 2.5990 ·    21,678 tok/s · 74.0 GB/卡 · 已看 44.10B · new_encyclopedia/new_encyclopedia · gnorm 0.52
+  step 224320 · loss 2.4692 ·    21,681 tok/s · 74.0 GB/卡 · 已看 44.10B · misc_math/misc_math · gnorm 0.55
+  step 224330 · loss 2.3341 ·    21,683 tok/s · 74.0 GB/卡 · 已看 44.11B · misc_domain/misc_domain · gnorm 0.44
+  step 224340 · loss 2.3978 ·    21,685 tok/s · 74.0 GB/卡 · 已看 44.11B · new_zh/new_zh · gnorm 0.44
+  step 224350 · loss 2.6229 ·    21,687 tok/s · 74.0 GB/卡 · 已看 44.11B · new_zh/new_zh · gnorm 0.59
+  step 224360 · loss 2.0816 ·    21,690 tok/s · 74.0 GB/卡 · 已看 44.11B · misc_cn_edu/misc_cn_edu · gnorm 0.44
+  step 224370 · loss 2.3130 ·    21,692 tok/s · 74.0 GB/卡 · 已看 44.11B · new_encyclopedia/new_encyclopedia · gnorm 0.56
+  step 224380 · loss 1.4405 ·    21,694 tok/s · 74.0 GB/卡 · 已看 44.11B · misc_behavior/misc_behavior · gnorm 0.57
+  step 224390 · loss 2.3441 ·    21,695 tok/s · 74.0 GB/卡 · 已看 44.12B · new_zh/new_zh · gnorm 0.45
+  step 224400 · loss 2.1119 ·    21,697 tok/s · 74.0 GB/卡 · 已看 44.12B · new_zh/new_zh · gnorm 0.40
+  step 224410 · loss 2.0330 ·    21,698 tok/s · 74.0 GB/卡 · 已看 44.12B · misc_behavior/misc_behavior · gnorm 0.44
+  step 224420 · loss 1.9515 ·    21,700 tok/s · 74.0 GB/卡 · 已看 44.12B · new_zh/new_zh · gnorm 0.42
+  step 224430 · loss 1.8332 ·    21,702 tok/s · 74.0 GB/卡 · 已看 44.12B · replay_code/replay_code · gnorm 0.41
+  step 224440 · loss 2.0044 ·    21,703 tok/s · 74.0 GB/卡 · 已看 44.13B · new_encyclopedia/new_encyclopedia · gnorm 0.38
+  step 224450 · loss 2.7729 ·    21,705 tok/s · 74.0 GB/卡 · 已看 44.13B · replay_en/replay_en · gnorm 0.43
+  step 224460 · loss 1.4133 ·    21,707 tok/s · 74.0 GB/卡 · 已看 44.13B · new_encyclopedia/new_encyclopedia · gnorm 0.34
+  step 224470 · loss 2.6448 ·    21,709 tok/s · 74.0 GB/卡 · 已看 44.13B · misc_cn_edu/misc_cn_edu · gnorm 0.42
+  step 224480 · loss 2.1873 ·    21,711 tok/s · 74.0 GB/卡 · 已看 44.13B · new_foreign_en/new_foreign_en · gnorm 0.38
+  step 224490 · loss 2.2697 ·    21,714 tok/s · 74.0 GB/卡 · 已看 44.14B · misc_cn_edu/misc_cn_edu · gnorm 0.40
+  step 224500 · loss 2.4654 ·    21,716 tok/s · 74.0 GB/卡 · 已看 44.14B · new_zh/new_zh · gnorm 0.41
+  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  step 224510 · loss 2.5457 ·    21,691 tok/s · 74.0 GB/卡 · 已看 44.14B · misc_cn_edu/misc_cn_edu · gnorm 0.44
+  step 224520 · loss 2.4510 ·    21,692 tok/s · 74.0 GB/卡 · 已看 44.14B · misc_cn_edu/misc_cn_edu · gnorm 0.39
+  step 224530 · loss 1.8177 ·    21,695 tok/s · 74.0 GB/卡 · 已看 44.14B · extra_multilang_code/extra_multilang_code · gnorm 0.40
+  step 224540 · loss 2.4294 ·    21,697 tok/s · 74.0 GB/卡 · 已看 44.15B · new_encyclopedia/new_encyclopedia · gnorm 0.41
+  step 224550 · loss 2.1346 ·    21,699 tok/s · 74.0 GB/卡 · 已看 44.15B · misc_math/misc_math · gnorm 0.54
+  step 224560 · loss 2.1303 ·    21,701 tok/s · 74.0 GB/卡 · 已看 44.15B · misc_behavior/misc_behavior · gnorm 0.50
+  step 224570 · loss 2.1859 ·    21,702 tok/s · 74.0 GB/卡 · 已看 44.15B · misc_behavior/misc_behavior · gnorm 0.44
+  step 224580 · loss 2.1669 ·    21,704 tok/s · 74.0 GB/卡 · 已看 44.15B · new_foreign_en/new_foreign_en · gnorm 0.49
+  step 224590 · loss 2.1585 ·    21,706 tok/s · 74.0 GB/卡 · 已看 44.16B · misc_behavior/misc_behavior · gnorm 0.46
+  step 224600 · loss 2.5445 ·    21,708 tok/s · 74.0 GB/卡 · 已看 44.16B · new_foreign_en/new_foreign_en · gnorm 0.42
+  step 224610 · loss 2.4682 ·    21,710 tok/s · 74.0 GB/卡 · 已看 44.16B · misc_domain/misc_domain · gnorm 0.40
+  step 224620 · loss 2.3800 ·    21,711 tok/s · 74.0 GB/卡 · 已看 44.16B · new_zh/new_zh · gnorm 0.40
+  step 224630 · loss 2.1290 ·    21,713 tok/s · 74.0 GB/卡 · 已看 44.16B · misc_cn_edu/misc_cn_edu · gnorm 0.40
+  step 224640 · loss 2.3711 ·    21,715 tok/s · 74.0 GB/卡 · 已看 44.17B · new_zh/new_zh · gnorm 0.42
+  step 224650 · loss 2.6906 ·    21,716 tok/s · 74.0 GB/卡 · 已看 44.17B · new_zh/new_zh · gnorm 0.55
+  step 224660 · loss 2.1000 ·    21,717 tok/s · 74.0 GB/卡 · 已看 44.17B · misc_cn_edu/misc_cn_edu · gnorm 0.43
+  step 224670 · loss 2.4307 ·    21,719 tok/s · 74.0 GB/卡 · 已看 44.17B · new_zh/new_zh · gnorm 0.41
+  step 224680 · loss 1.5442 ·    21,720 tok/s · 74.0 GB/卡 · 已看 44.17B · misc_math/misc_math · gnorm 0.40
+  step 224690 · loss 2.3964 ·    21,722 tok/s · 74.0 GB/卡 · 已看 44.18B · new_zh_mnbvc/new_zh_mnbvc · gnorm 0.43
+  step 224700 · loss 2.7613 ·    21,723 tok/s · 74.0 GB/卡 · 已看 44.18B · new_zh/new_zh · gnorm 0.45
+  step 224710 · loss 2.6402 ·    21,724 tok/s · 74.0 GB/卡 · 已看 44.18B · new_zh/new_zh · gnorm 0.43
+  step 224720 · loss 1.8112 ·    21,726 tok/s · 74.0 GB/卡 · 已看 44.18B · new_encyclopedia/new_encyclopedia · gnorm 0.38
+  step 224730 · loss 1.7129 ·    21,727 tok/s · 74.0 GB/卡 · 已看 44.18B · misc_math/misc_math · gnorm 0.47
+  step 224740 · loss 1.7663 ·    21,729 tok/s · 74.0 GB/卡 · 已看 44.19B · code_pairs/code_pairs · gnorm 0.41
+  step 224750 · loss 2.1428 ·    21,730 tok/s · 74.0 GB/卡 · 已看 44.19B · new_encyclopedia/new_encyclopedia · gnorm 0.43
+  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  step 224760 · loss 1.8779 ·    21,711 tok/s · 74.0 GB/卡 · 已看 44.19B · misc_behavior/misc_behavior · gnorm 0.64
+  step 224770 · loss 2.7217 ·    21,712 tok/s · 74.0 GB/卡 · 已看 44.19B · new_zh/new_zh · gnorm 0.43
+  step 224780 · loss 2.1766 ·    21,713 tok/s · 74.0 GB/卡 · 已看 44.19B · replay_en/replay_en · gnorm 0.46
+  step 224790 · loss 2.3610 ·    21,715 tok/s · 74.0 GB/卡 · 已看 44.20B · new_zh/new_zh · gnorm 0.43
+  step 224800 · loss 2.0198 ·    21,716 tok/s · 74.0 GB/卡 · 已看 44.20B · new_zh/new_zh · gnorm 0.35
+  step 224810 · loss 2.3524 ·    21,717 tok/s · 74.0 GB/卡 · 已看 44.20B · misc_math/misc_math · gnorm 0.38
+  step 224820 · loss 2.3038 ·    21,719 tok/s · 74.0 GB/卡 · 已看 44.20B · code_pairs/code_pairs · gnorm 0.50
+  step 224830 · loss 2.4158 ·    21,720 tok/s · 74.0 GB/卡 · 已看 44.20B · code_pairs/code_pairs · gnorm 0.44
+  step 224840 · loss 1.6079 ·    21,721 tok/s · 74.0 GB/卡 · 已看 44.21B · new_zh/new_zh · gnorm 0.46
+  step 224850 · loss 2.4965 ·    21,722 tok/s · 74.0 GB/卡 · 已看 44.21B · misc_domain/misc_domain · gnorm 0.52
+  step 224860 · loss 2.4701 ·    21,724 tok/s · 74.0 GB/卡 · 已看 44.21B · replay_code/replay_code · gnorm 0.62
+  step 224870 · loss 2.4367 ·    21,725 tok/s · 74.0 GB/卡 · 已看 44.21B · replay_en/replay_en · gnorm 0.42
+  step 224880 · loss 2.6552 ·    21,726 tok/s · 74.0 GB/卡 · 已看 44.21B · new_foreign_en/new_foreign_en · gnorm 0.43
+  step 224890 · loss 2.2980 ·    21,728 tok/s · 74.0 GB/卡 · 已看 44.22B · replay_code/replay_code · gnorm 0.49
+  step 224900 · loss 2.2762 ·    21,729 tok/s · 74.0 GB/卡 · 已看 44.22B · replay_code/replay_code · gnorm 0.42
+  step 224910 · loss 2.1465 ·    21,730 tok/s · 74.0 GB/卡 · 已看 44.22B · new_zh/new_zh · gnorm 0.39
+  step 224920 · loss 1.9768 ·    21,731 tok/s · 74.0 GB/卡 · 已看 44.22B · extra_multilang_code/extra_multilang_code · gnorm 0.39
+  step 224930 · loss 1.2168 ·    21,733 tok/s · 74.0 GB/卡 · 已看 44.22B · new_foreign_en/new_foreign_en · gnorm 0.36
+  step 224940 · loss 2.5633 ·    21,734 tok/s · 74.0 GB/卡 · 已看 44.23B · new_zh/new_zh · gnorm 0.40
+  step 224950 · loss 2.6879 ·    21,735 tok/s · 74.0 GB/卡 · 已看 44.23B · code_pairs/code_pairs · gnorm 0.44
+  step 224960 · loss 2.3428 ·    21,736 tok/s · 74.0 GB/卡 · 已看 44.23B · misc_math/misc_math · gnorm 0.39
+  step 224970 · loss 2.2581 ·    21,737 tok/s · 74.0 GB/卡 · 已看 44.23B · new_zh_mnbvc/new_zh_mnbvc · gnorm 0.39
+  step 224980 · loss 1.7318 ·    21,739 tok/s · 74.0 GB/卡 · 已看 44.23B · code_pairs/code_pairs · gnorm 0.40
+  step 224990 · loss 1.9941 ·    21,740 tok/s · 74.0 GB/卡 · 已看 44.23B · misc_behavior/misc_behavior · gnorm 0.40
+  step 225000 · loss 2.4106 ·    21,741 tok/s · 74.0 GB/卡 · 已看 44.24B · new_encyclopedia/new_encyclopedia · gnorm 0.38
+  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  step 225010 · loss 1.5237 ·    21,724 tok/s · 74.0 GB/卡 · 已看 44.24B · misc_behavior/misc_behavior · gnorm 0.45
+  step 225020 · loss 1.8527 ·    21,725 tok/s · 74.0 GB/卡 · 已看 44.24B · new_encyclopedia/new_encyclopedia · gnorm 0.37
+  step 225030 · loss 1.9115 ·    21,726 tok/s · 74.0 GB/卡 · 已看 44.24B · misc_behavior/misc_behavior · gnorm 0.37
+  step 225040 · loss 2.0755 ·    21,728 tok/s · 74.0 GB/卡 · 已看 44.24B · misc_behavior/misc_behavior · gnorm 0.43
+  step 225050 · loss 2.6769 ·    21,729 tok/s · 74.0 GB/卡 · 已看 44.25B · new_encyclopedia/new_encyclopedia · gnorm 0.46
+  step 225060 · loss 2.5479 ·    21,730 tok/s · 74.0 GB/卡 · 已看 44.25B · replay_en/replay_en · gnorm 0.41
+  step 225070 · loss 1.8813 ·    21,731 tok/s · 74.0 GB/卡 · 已看 44.25B · new_zh/new_zh · gnorm 0.42
+  step 225080 · loss 2.0891 ·    21,732 tok/s · 74.0 GB/卡 · 已看 44.25B · new_encyclopedia/new_encyclopedia · gnorm 0.45
+  step 225090 · loss 1.8974 ·    21,733 tok/s · 74.0 GB/卡 · 已看 44.25B · new_foreign_code/new_foreign_code · gnorm 0.47
+  step 225100 · loss 2.2666 ·    21,735 tok/s · 74.0 GB/卡 · 已看 44.26B · new_foreign_en/new_foreign_en · gnorm 0.40
+  step 225110 · loss 1.9462 ·    21,736 tok/s · 74.0 GB/卡 · 已看 44.26B · replay_en/replay_en · gnorm 0.40
+  step 225120 · loss 2.6040 ·    21,737 tok/s · 74.0 GB/卡 · 已看 44.26B · new_zh/new_zh · gnorm 0.41
+  step 225130 · loss 2.2672 ·    21,738 tok/s · 74.0 GB/卡 · 已看 44.26B · misc_domain/misc_domain · gnorm 0.42
+  step 225140 · loss 1.9328 ·    21,739 tok/s · 74.0 GB/卡 · 已看 44.26B · misc_math/misc_math · gnorm 0.40
+  step 225150 · loss 2.0563 ·    21,741 tok/s · 74.0 GB/卡 · 已看 44.27B · misc_math/misc_math · gnorm 0.42
+  step 225160 · loss 2.1398 ·    21,742 tok/s · 74.0 GB/卡 · 已看 44.27B · replay_code/replay_code · gnorm 0.38
+  step 225170 · loss 2.2855 ·    21,743 tok/s · 74.0 GB/卡 · 已看 44.27B · new_encyclopedia/new_encyclopedia · gnorm 0.72
+  step 225180 · loss 1.9724 ·    21,744 tok/s · 74.0 GB/卡 · 已看 44.27B · misc_math/misc_math · gnorm 0.46
+  step 225190 · loss 1.6284 ·    21,745 tok/s · 74.0 GB/卡 · 已看 44.27B · new_foreign_code/new_foreign_code · gnorm 0.41
+  step 225200 · loss 2.0161 ·    21,746 tok/s · 74.0 GB/卡 · 已看 44.28B · replay_code/replay_code · gnorm 0.44
+  step 225210 · loss 2.1278 ·    21,747 tok/s · 74.0 GB/卡 · 已看 44.28B · new_encyclopedia/new_encyclopedia · gnorm 0.44
+  step 225220 · loss 2.5271 ·    21,748 tok/s · 74.0 GB/卡 · 已看 44.28B · new_zh/new_zh · gnorm 0.41
+  step 225230 · loss 1.8165 ·    21,750 tok/s · 74.0 GB/卡 · 已看 44.28B · new_zh/new_zh · gnorm 0.43
+  step 225240 · loss 2.5839 ·    21,750 tok/s · 74.0 GB/卡 · 已看 44.28B · replay_code/replay_code · gnorm 0.41
+  step 225250 · loss 2.1776 ·    21,751 tok/s · 74.0 GB/卡 · 已看 44.29B · new_foreign_en/new_foreign_en · gnorm 0.41
+  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  step 225260 · loss 1.6364 ·    21,736 tok/s · 74.0 GB/卡 · 已看 44.29B · new_foreign_en/new_foreign_en · gnorm 0.41
+  step 225270 · loss 1.7836 ·    21,737 tok/s · 74.0 GB/卡 · 已看 44.29B · misc_math/misc_math · gnorm 0.37
+  step 225280 · loss 2.1871 ·    21,738 tok/s · 74.0 GB/卡 · 已看 44.29B · replay_code/replay_code · gnorm 0.42
+  step 225290 · loss 2.0942 ·    21,739 tok/s · 74.0 GB/卡 · 已看 44.29B · new_foreign_code/new_foreign_code · gnorm 0.38
+  step 225300 · loss 1.9254 ·    21,740 tok/s · 74.0 GB/卡 · 已看 44.30B · extra_multilang_code/extra_multilang_code · gnorm 0.43
+  step 225310 · loss 1.8959 ·    21,740 tok/s · 74.0 GB/卡 · 已看 44.30B · new_zh/new_zh · gnorm 0.41
+  step 225320 · loss 2.4115 ·    21,741 tok/s · 74.0 GB/卡 · 已看 44.30B · replay_code/replay_code · gnorm 0.45
+  step 225330 · loss 1.7441 ·    21,742 tok/s · 74.0 GB/卡 · 已看 44.30B · new_zh/new_zh · gnorm 0.42
+  step 225340 · loss 2.5279 ·    21,743 tok/s · 74.0 GB/卡 · 已看 44.30B · new_zh/new_zh · gnorm 0.40
+  step 225350 · loss 2.3779 ·    21,744 tok/s · 74.0 GB/卡 · 已看 44.31B · replay_en/replay_en · gnorm 0.48
+  step 225360 · loss 1.7660 ·    21,745 tok/s · 74.0 GB/卡 · 已看 44.31B · new_encyclopedia/new_encyclopedia · gnorm 0.42
+  step 225370 · loss 2.9172 ·    21,746 tok/s · 74.0 GB/卡 · 已看 44.31B · new_zh/new_zh · gnorm 0.40
+  step 225380 · loss 1.7575 ·    21,747 tok/s · 74.0 GB/卡 · 已看 44.31B · misc_behavior/misc_behavior · gnorm 0.39
+  step 225390 · loss 2.1256 ·    21,747 tok/s · 74.0 GB/卡 · 已看 44.31B · replay_code/replay_code · gnorm 0.45
+  step 225400 · loss 2.4993 ·    21,748 tok/s · 74.0 GB/卡 · 已看 44.32B · new_zh/new_zh · gnorm 0.42
+  step 225410 · loss 2.1878 ·    21,749 tok/s · 74.0 GB/卡 · 已看 44.32B · replay_code/replay_code · gnorm 0.40
+  step 225420 · loss 2.3854 ·    21,750 tok/s · 74.0 GB/卡 · 已看 44.32B · new_encyclopedia/new_encyclopedia · gnorm 0.46
+  step 225430 · loss 1.7250 ·    21,751 tok/s · 74.0 GB/卡 · 已看 44.32B · misc_math/misc_math · gnorm 0.44
+  step 225440 · loss 2.4418 ·    21,752 tok/s · 74.0 GB/卡 · 已看 44.32B · new_zh/new_zh · gnorm 0.45
+  step 225450 · loss 1.7010 ·    21,753 tok/s · 74.0 GB/卡 · 已看 44.33B · new_zh/new_zh · gnorm 0.37
+  step 225460 · loss 2.3132 ·    21,754 tok/s · 74.0 GB/卡 · 已看 44.33B · new_zh/new_zh · gnorm 0.47
+  step 225470 · loss 2.0524 ·    21,755 tok/s · 74.0 GB/卡 · 已看 44.33B · code_pairs/code_pairs · gnorm 0.39
+  step 225480 · loss 2.1427 ·    21,755 tok/s · 74.0 GB/卡 · 已看 44.33B · misc_behavior/misc_behavior · gnorm 0.49
+  step 225490 · loss 2.7995 ·    21,756 tok/s · 74.0 GB/卡 · 已看 44.33B · new_zh/new_zh · gnorm 0.40
+  step 225500 · loss 2.7615 ·    21,757 tok/s · 74.0 GB/卡 · 已看 44.34B · replay_en/replay_en · gnorm 0.41
+  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  step 225510 · loss 2.2330 ·    21,744 tok/s · 74.0 GB/卡 · 已看 44.34B · new_encyclopedia/new_encyclopedia · gnorm 0.51
+  step 225520 · loss 2.3987 ·    21,744 tok/s · 74.0 GB/卡 · 已看 44.34B · replay_code/replay_code · gnorm 0.41
+  step 225530 · loss 2.3851 ·    21,745 tok/s · 74.0 GB/卡 · 已看 44.34B · new_encyclopedia/new_encyclopedia · gnorm 0.40
+  step 225540 · loss 2.6719 ·    21,746 tok/s · 74.0 GB/卡 · 已看 44.34B · new_foreign_en/new_foreign_en · gnorm 0.41
+  step 225550 · loss 2.4857 ·    21,746 tok/s · 74.0 GB/卡 · 已看 44.34B · new_encyclopedia/new_encyclopedia · gnorm 0.41
+  step 225560 · loss 2.2936 ·    21,746 tok/s · 74.0 GB/卡 · 已看 44.35B · new_zh/new_zh · gnorm 0.39
+  step 225570 · loss 2.0983 ·    21,747 tok/s · 74.0 GB/卡 · 已看 44.35B · new_foreign_en/new_foreign_en · gnorm 0.43
+  step 225580 · loss 2.3020 ·    21,748 tok/s · 74.0 GB/卡 · 已看 44.35B · new_zh/new_zh · gnorm 0.44
+  step 225590 · loss 3.1221 ·    21,748 tok/s · 74.0 GB/卡 · 已看 44.35B · misc_cn_edu/misc_cn_edu · gnorm 0.40
+  step 225600 · loss 2.4155 ·    21,749 tok/s · 74.0 GB/卡 · 已看 44.35B · new_encyclopedia/new_encyclopedia · gnorm 0.46
+  step 225610 · loss 1.7015 ·    21,750 tok/s · 74.0 GB/卡 · 已看 44.36B · extra_multilang_code/extra_multilang_code · gnorm 0.38
+  step 225620 · loss 2.2427 ·    21,751 tok/s · 74.0 GB/卡 · 已看 44.36B · new_zh/new_zh · gnorm 0.41
+  step 225630 · loss 2.0783 ·    21,752 tok/s · 74.0 GB/卡 · 已看 44.36B · new_encyclopedia/new_encyclopedia · gnorm 0.40
+  step 225640 · loss 2.5891 ·    21,753 tok/s · 74.0 GB/卡 · 已看 44.36B · new_zh/new_zh · gnorm 0.43
+  step 225650 · loss 2.2177 ·    21,754 tok/s · 74.0 GB/卡 · 已看 44.36B · new_zh/new_zh · gnorm 0.89
+  step 225660 · loss 2.3368 ·    21,754 tok/s · 74.0 GB/卡 · 已看 44.37B · new_encyclopedia/new_encyclopedia · gnorm 0.49
+  step 225670 · loss 2.7125 ·    21,755 tok/s · 74.0 GB/卡 · 已看 44.37B · new_zh_mnbvc/new_zh_mnbvc · gnorm 0.44
+  step 225680 · loss 1.6176 ·    21,756 tok/s · 74.0 GB/卡 · 已看 44.37B · code_pairs/code_pairs · gnorm 0.41
+  step 225690 · loss 2.1499 ·    21,757 tok/s · 74.0 GB/卡 · 已看 44.37B · new_zh/new_zh · gnorm 0.46
