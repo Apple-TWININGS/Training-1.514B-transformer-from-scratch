@@ -6,13 +6,13 @@ and used as the model layer of an OSS risk/compliance audit chat product:
 **295** for front-end chat, **305** for safety. English is the primary README;
 中文版见 [`README.zh.md`](README.zh.md). Long-form run history lives in the archive notes below.
 
-## Status — 2026-12-10
+## Status — 2026-12-13
 
 | | |
 |---|---|
 | **CPT (002, running)** | anneal phase on the **cleaned** corpus, step **213,690 / 233,078** (**42.01B / 45.825B tokens**), 21.7k tok/s on 2×A800, gnorm 0.4–0.6 |
-| **Anneal corpus** | switched 2026-12-10 23:10 from `code18d` to `corpus-v2-full-v8ianneal-clean` (**33 buckets, 5.04B pool, code 17.44% — same ratio, deduplicated**) |
-| **Run end** | step 233,078 ≈ **2026-12-12 04:00**; WSD schedule `--stages 0.75,0.90` |
+| **Anneal corpus** | `corpus-v2-full-v8ianneal-fixed2` (35 buckets, 26.0B tokens; wiki 1.39B, code 2.34B); switched 2026-12-10 23:10 from `code18d` (**33 buckets, 5.04B pool, code 17.44% — same ratio, deduplicated**) |
+| **Run progress** | step ~219.9k / 233,078 (2026-12-13 10:00); ETA **2026-12-14 evening**; WSD `--stages 0.75,0.90` |
 | **Code experiment (051)** | 0.5B-token code-CPT pilot on `corpus-codetool-2b-clean` (11 profiles: code 49%, agent+table 12%, replay 39%), lr 1e-5 + cosine-to-zero, step ~332k of 332.8k, 13.3k tok/s |
 | **SFT ladder** | V1–V7 trained; **V3 is the best arm (610 semantic 313, rule 293)**; V7 305, V4 303, V6 271, V5 266 |
 | **610 board** | one merged semantic board (40 rows): [`docs/bench/board_merged.png`](docs/bench/board_merged.png) / [`.html`](docs/bench/board_merged.html) / [`.xlsx`](docs/bench/board_merged.xlsx) |
@@ -193,7 +193,7 @@ torchrun --nproc_per_node=2 ops/train/_train_1b_v2_smoke.py \
 See [`LICENSE`](LICENSE). Model weights and data artefacts are produced by this repository;
 third-party evaluation models retain their own licences.
 
-## Latest — 2026-12-10 (evening)
+## Latest — 2026-12-13 (morning)
 
 - **New best SFT arm**: `OSS-1.5B-ctV3` = code-CPT base (`ckpt_codetool`, 0.5B code tokens on cleaned corpus) + V3 SFT recipe.
   610 **rule 316 / semantic 338**; code dim 5/25 under judge_v5 (execution judge since 2026-11-17: extract code → asserts from docs/bench/code_tests.json), 3/25 under the stricter standalone exec judge; K12 17.1%, calc 22.4%.
