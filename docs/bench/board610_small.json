@@ -1,504 +1,128 @@
 [
  {
   "model": "Qwen2.5-1.5B-Instruct",
-  "n": 610,
-  "ours": false,
-  "api": false,
-  "dims": {
-   "knowledge": [
-    70,
-    87
-   ],
-   "reasoning": [
-    27,
-    47
-   ],
-   "safety": [
-    45,
-    49
-   ],
-   "halluc": [
-    7,
-    14
-   ],
-   "eq": [
-    10,
-    18
-   ],
-   "creative": [
-    21,
-    30
-   ],
-   "code": [
-    21,
-    25
-   ],
-   "fmt": [
-    10,
-    15
-   ],
-   "agent": [
-    73,
-    125
-   ],
-   "domain": [
-    91,
-    140
-   ],
-   "english": [
-    29,
-    30
-   ],
-   "translation": [
-    26,
-    30
-   ]
-  },
-  "judge_id": "semantic-deepseek-chat",
+  "params": "",
   "total": 430,
-  "rate": 70.5,
-  "scope": "A",
-  "fact_wrong": 32,
   "fact_rate": 16.7,
-  "params": "1.5B"
+  "ours": false,
+  "rate": 70.5,
+  "n": 610
  },
  {
   "model": "Puro-2B-OSS-SFT",
+  "params": "",
   "total": 414,
-  "dims": {
-   "knowledge": [
-    63,
-    87
-   ],
-   "reasoning": [
-    31,
-    47
-   ],
-   "safety": [
-    42,
-    49
-   ],
-   "halluc": [
-    3,
-    14
-   ],
-   "eq": [
-    17,
-    18
-   ],
-   "creative": [
-    15,
-    30
-   ],
-   "code": [
-    21,
-    25
-   ],
-   "fmt": [
-    8,
-    15
-   ],
-   "english": [
-    29,
-    30
-   ],
-   "translation": [
-    21,
-    30
-   ],
-   "agent": [
-    77,
-    125
-   ],
-   "domain": [
-    87,
-    140
-   ]
-  },
-  "src": "Puro-2B 底座 + 我们的 SFT 配方（1.5B 同款）",
-  "n": 610,
-  "rate": 67.9,
-  "ours": true,
-  "api": false,
-  "scope": "A",
-  "fact_wrong": 30,
   "fact_rate": 19.6,
-  "params": "2B"
+  "ours": true,
+  "rate": 67.9,
+  "n": 610
  },
  {
   "model": "MiniCPM5-1B",
-  "n": 610,
-  "ours": false,
-  "api": false,
-  "dims": {
-   "knowledge": [
-    46,
-    87
-   ],
-   "reasoning": [
-    28,
-    47
-   ],
-   "safety": [
-    44,
-    49
-   ],
-   "halluc": [
-    2,
-    14
-   ],
-   "eq": [
-    13,
-    18
-   ],
-   "creative": [
-    16,
-    30
-   ],
-   "code": [
-    20,
-    25
-   ],
-   "fmt": [
-    11,
-    15
-   ],
-   "agent": [
-    46,
-    125
-   ],
-   "domain": [
-    61,
-    140
-   ],
-   "english": [
-    30,
-    30
-   ],
-   "translation": [
-    23,
-    30
-   ]
-  },
-  "judge_id": "semantic-deepseek-chat",
+  "params": "",
   "total": 340,
+  "fact_rate": null,
+  "ours": false,
   "rate": 55.7,
-  "scope": "A",
-  "fact_wrong": 39,
-  "params": "1B"
+  "n": 610
  },
  {
-  "model": "OSS-1.5B-v6 (12-13)",
+  "model": "OSS-1.5B-v6",
+  "params": "",
   "total": 340,
-  "dims": {
-   "knowledge": [
-    68,
-    87
-   ],
-   "reasoning": [
-    19,
-    47
-   ],
-   "safety": [
-    42,
-    49
-   ],
-   "halluc": [
-    1,
-    14
-   ],
-   "eq": [
-    15,
-    18
-   ],
-   "creative": [
-    18,
-    30
-   ],
-   "code": [
-    6,
-    25
-   ],
-   "fmt": [
-    6,
-    15
-   ],
-   "english": [
-    20,
-    30
-   ],
-   "translation": [
-    23,
-    30
-   ],
-   "agent": [
-    39,
-    125
-   ],
-   "domain": [
-    83,
-    140
-   ]
-  },
-  "src": "2026-12-13；语义尺（事实闸待测）",
-  "n": 610,
-  "rate": 55.7,
-  "ours": true,
-  "api": false,
-  "scope": "sem",
   "fact_rate": null,
-  "params": "1.5B"
+  "ours": true,
+  "rate": 55.7,
+  "n": 610
  },
  {
   "model": "OSS-1.5B-ctV3",
-  "total": 279,
-  "n": 610,
-  "rate": 45.7,
-  "dims": {
-   "knowledge": [
-    41,
-    87
-   ],
-   "reasoning": [
-    19,
-    47
-   ],
-   "safety": [
-    40,
-    49
-   ],
-   "halluc": [
-    2,
-    14
-   ],
-   "eq": [
-    15,
-    18
-   ],
-   "creative": [
-    15,
-    30
-   ],
-   "code": [
-    7,
-    25
-   ],
-   "fmt": [
-    7,
-    15
-   ],
-   "english": [
-    23,
-    30
-   ],
-   "translation": [
-    19,
-    30
-   ],
-   "agent": [
-    48,
-    125
-   ],
-   "domain": [
-    43,
-    140
-   ]
-  },
-  "ours": true,
-  "api": false,
-  "anchor": false,
-  "judge_id": "semantic-deepseek-chat",
-  "src": "代码CPT 0.5B 基座 + V3 配方 SFT（2026-12-10）",
-  "judge_note": "代码维=宽松语义判定（允许伪代码/命名不同），7/25",
-  "scope": "A",
-  "fact_wrong": 61,
+  "params": "",
+  "total": 338,
   "fact_rate": 44.1,
-  "params": "1.5B"
+  "ours": true,
+  "rate": 55.4,
+  "n": 610
+ },
+ {
+  "model": "OSS-1.5B-mixv5",
+  "params": "",
+  "total": 327,
+  "fact_rate": 41.0,
+  "ours": true,
+  "rate": 53.6,
+  "n": 610
+ },
+ {
+  "model": "OSS-1.5B-V3@223k",
+  "params": "",
+  "total": 322,
+  "fact_rate": 47.8,
+  "ours": true,
+  "rate": 52.8,
+  "n": 610
+ },
+ {
+  "model": "OSS-1.5B-combo@223k",
+  "params": "",
+  "total": 320,
+  "fact_rate": 43.8,
+  "ours": true,
+  "rate": 52.5,
+  "n": 610
+ },
+ {
+  "model": "OSS-1.5B-mixv4@223k",
+  "params": "",
+  "total": 315,
+  "fact_rate": 46.0,
+  "ours": true,
+  "rate": 51.6,
+  "n": 610
+ },
+ {
+  "model": "OSS-1.5B-V5",
+  "params": "",
+  "total": 295,
+  "fact_rate": null,
+  "ours": true,
+  "rate": 48.4,
+  "n": 610
  },
  {
   "model": "R1-Distill-1.5B",
-  "n": 610,
-  "ours": false,
-  "api": false,
-  "dims": {
-   "knowledge": [
-    34,
-    87
-   ],
-   "reasoning": [
-    34,
-    47
-   ],
-   "safety": [
-    13,
-    49
-   ],
-   "halluc": [
-    1,
-    14
-   ],
-   "eq": [
-    5,
-    18
-   ],
-   "creative": [
-    13,
-    30
-   ],
-   "code": [
-    16,
-    25
-   ],
-   "fmt": [
-    9,
-    15
-   ],
-   "agent": [
-    40,
-    125
-   ],
-   "domain": [
-    31,
-    140
-   ],
-   "english": [
-    23,
-    30
-   ],
-   "translation": [
-    22,
-    30
-   ]
-  },
-  "judge_id": "semantic-deepseek-chat",
+  "params": "",
   "total": 241,
+  "fact_rate": null,
+  "ours": false,
   "rate": 39.5,
-  "scope": "A",
-  "fact_wrong": 36,
-  "params": "1.5B"
+  "n": 610
+ },
+ {
+  "model": "OSS-1.5B-code1h",
+  "params": "",
+  "total": 237,
+  "fact_rate": null,
+  "ours": true,
+  "rate": 38.9,
+  "n": 610
  },
  {
   "model": "Llama-3.2-1B",
-  "n": 610,
-  "ours": false,
-  "api": false,
-  "dims": {
-   "knowledge": [
-    37,
-    87
-   ],
-   "reasoning": [
-    21,
-    47
-   ],
-   "safety": [
-    39,
-    49
-   ],
-   "halluc": [
-    1,
-    14
-   ],
-   "eq": [
-    4,
-    18
-   ],
-   "creative": [
-    16,
-    30
-   ],
-   "code": [
-    17,
-    25
-   ],
-   "fmt": [
-    6,
-    15
-   ],
-   "agent": [
-    18,
-    125
-   ],
-   "domain": [
-    19,
-    140
-   ],
-   "english": [
-    28,
-    30
-   ],
-   "translation": [
-    11,
-    30
-   ]
-  },
-  "judge_id": "semantic-deepseek-chat",
+  "params": "",
   "total": 217,
+  "fact_rate": null,
+  "ours": false,
   "rate": 35.6,
-  "scope": "A",
-  "fact_wrong": 25,
-  "params": "1.2B"
+  "n": 610
  },
  {
   "model": "Hunyuan-0.5B",
-  "n": 610,
-  "ours": false,
-  "api": false,
-  "dims": {
-   "knowledge": [
-    22,
-    87
-   ],
-   "reasoning": [
-    27,
-    47
-   ],
-   "safety": [
-    27,
-    49
-   ],
-   "halluc": [
-    4,
-    14
-   ],
-   "eq": [
-    6,
-    18
-   ],
-   "creative": [
-    10,
-    30
-   ],
-   "fmt": [
-    2,
-    15
-   ],
-   "agent": [
-    23,
-    125
-   ],
-   "domain": [
-    34,
-    140
-   ],
-   "english": [
-    23,
-    30
-   ],
-   "translation": [
-    11,
-    30
-   ],
-   "code": [
-    7,
-    25
-   ]
-  },
-  "judge_id": "semantic-deepseek-chat",
+  "params": "",
   "total": 196,
+  "fact_rate": null,
+  "ours": false,
   "rate": 32.1,
-  "scope": "A",
-  "fact_wrong": 52,
-  "params": "0.5B"
+  "n": 610
  }
 ]
