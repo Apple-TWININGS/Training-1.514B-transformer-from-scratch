@@ -84,6 +84,9 @@ def main() -> int:
             con.execute("INSERT INTO line_events VALUES (?,?,?,?,?,?,?,?)",
                         (src, int(mm.group(1)), float(mm.group(2)), int(mm.group(3).replace(",", "")),
                          float(mm.group(4)), mm.group(5), float(mm.group(7)), src))
+            con.execute("INSERT OR REPLACE INTO steps VALUES (?,?,?,?,?,?,?,?)",
+                        (src, int(mm.group(1)), float(mm.group(2)), int(float(mm.group(4)) * 1e9),
+                         None, mm.group(5), float(mm.group(7)), src))
             m += 1
         print(src, "line rows", m)
 
