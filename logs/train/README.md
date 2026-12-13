@@ -4,7 +4,7 @@
 
 | 文件 | 大小 | 内容 |
 |---|---:|---|
-| `codetool_208k-233k.log` | 31.3 KB | codetool 续训（208k→233,078）原始 stdout |
+| `codetool_208k_ongoing.log` | 31.3 KB | codetool 续训原始 stdout（从 208k 起，当前仍在写；文件名 ongoing = 未到终点，到 233,078 后会改名为 codetool_208k-233078.log） |
 | `fixed6_223k-226k.log` | 31.1 KB | fixed6（223k 线）原始 stdout（已停） |
 | `fixed3_200k-222k.log` | 274.3 KB | fixed3（fixed2 语料）原始 stdout |
 | `codetool_monitor.log` | 1.4 KB | 每 30 分钟监控行 |
