@@ -986,6 +986,67 @@
   "fact_wrong": 39
  },
  {
+  "model": "OSS-1.5B-v6 (12-13)",
+  "total": 340,
+  "dims": {
+   "knowledge": [
+    68,
+    87
+   ],
+   "reasoning": [
+    19,
+    47
+   ],
+   "safety": [
+    42,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    15,
+    18
+   ],
+   "creative": [
+    18,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    6,
+    15
+   ],
+   "english": [
+    20,
+    30
+   ],
+   "translation": [
+    23,
+    30
+   ],
+   "agent": [
+    39,
+    125
+   ],
+   "domain": [
+    83,
+    140
+   ]
+  },
+  "src": "2026-12-13；语义尺（事实闸待测）",
+  "n": 610,
+  "rate": 55.7,
+  "ours": true,
+  "api": false,
+  "scope": "sem",
+  "fact_rate": null
+ },
+ {
   "model": "OSS-1.5B-ctV3",
   "total": 279,
   "n": 610,
@@ -1049,70 +1110,6 @@
   "scope": "A",
   "fact_wrong": 61,
   "fact_rate": 44.1
- },
- {
-  "model": "OSS-1.5B-mixv5-tool (12-12)",
-  "total": 268,
-  "dims": {
-   "knowledge": [
-    69,
-    87
-   ],
-   "reasoning": [
-    19,
-    47
-   ],
-   "safety": [
-    40,
-    49
-   ],
-   "halluc": [
-    1,
-    14
-   ],
-   "eq": [
-    14,
-    18
-   ],
-   "creative": [
-    17,
-    30
-   ],
-   "code": [
-    4,
-    25
-   ],
-   "fmt": [
-    4,
-    15
-   ],
-   "english": [
-    23,
-    30
-   ],
-   "translation": [
-    20,
-    30
-   ],
-   "agent": [
-    34,
-    125
-   ],
-   "domain": [
-    82,
-    140
-   ]
-  },
-  "src": "2026-12-12；规则+语义+事实闸(knowledge/domain)",
-  "n": 610,
-  "rate": 43.9,
-  "ours": true,
-  "api": false,
-  "scope": "A",
-  "fact_wrong": 59,
-  "note": "223k + mix_v5 1500步",
-  "sem_raw": 327,
-  "fact_rate": 41.0
  },
  {
   "model": "R1-Distill-1.5B",
