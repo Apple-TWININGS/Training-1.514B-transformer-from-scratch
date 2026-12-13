@@ -41,6 +41,26 @@ duplicates/license/boilerplate/short docs removed and `replay_math` math-filtere
 happened at the 211,750 save with **zero step loss**; per-bucket loss re-baselined (replay_code
 2.13→2.36, replay_math 2.34→2.04, ALL 2.27→2.29 — a distribution reset, not a regression).
 
+## 2026-12-13: long-answer rework + fact gate
+
+| item | result |
+|---|---|
+| **v6 arm** (223k old base + mix_v6, 1,500 steps) | **610 rule 327 / semantic 340** (new best) |
+| Median answer length | **82 chars** (was 50-58, +60%) |
+| Dims | knowledge 68 · safety 42 · domain 83 · translation 23 · agent 39 · code 6 |
+| SFT data cleaning | 39,458 factual rows fully checked; wrong ones rewritten and re-verified |
+| Fact gate | **full-population error rate must be <=1% before training** (samples do not count) |
+| **610-long v1** | 364 items rewritten to structured long answers; tool_125 stays short |
+| New base | 219.5k (fixed3 corpus) ready; v6b will retrain on it |
+
+- Model card: [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md)
+- 610-long set: [`docs/bench/610-long-v1/`](docs/bench/610-long-v1/)
+- 12/14 runbook: [`docs/train/12-14-runbook.md`](docs/train/12-14-runbook.md)
+- Fact pipeline: `ops/sft/_audit_sft_facts.py` / `_filter_sft_facts.py` / `_full_gate.py` / `_gen_long_answers.py`
+
+> Note: 223k is the **old anneal base** (old corpus); 219.5k is the fixed3 base. v6 validates
+> the long-answer direction; v6b is the official arm on the new base.
+
 ## SFT ladder on the live CPT base (V1–V7)
 
 | arm | base | mix | steps / lr | 610 rule | 610 semantic | K12-200 | calc-210 | workflow (strict) |
