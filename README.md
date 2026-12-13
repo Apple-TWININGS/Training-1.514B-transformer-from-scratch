@@ -61,6 +61,12 @@ happened at the 211,750 save with **zero step loss**; per-bucket loss re-baselin
 > Note: 223k is the **old anneal base** (old corpus); 219.5k is the fixed3 base. v6 validates
 > the long-answer direction; v6b is the official arm on the new base.
 
+
+> **Naming note (2026-12-14)**: the "1b" in `ops/train/_train_1b_v2_smoke.py` is a legacy name from the early 1B prototype;
+> the actual model is **1,513,627,776 params (1.5B)**, defined by `config-1_5b.yaml` (d=2304, L=28, H=16, KV=4, hidden=5120, vocab=65536).
+> Similar legacy names: `ckpt_v7_full` ("v7" is an experiment id, not 7B), `corpus-v20/v21` (corpus revisions), `ckpt_a3` (anneal experiment id).
+> Old scripts are not renamed while training is live; new code uses `train_1p5b_*.py`.
+
 ## 2026-12-14: base switch (codetool) + fixed6 mix + unified fact metric
 
 ### Current run
