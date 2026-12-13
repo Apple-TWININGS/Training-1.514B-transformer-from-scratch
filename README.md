@@ -61,6 +61,61 @@ happened at the 211,750 save with **zero step loss**; per-bucket loss re-baselin
 > Note: 223k is the **old anneal base** (old corpus); 219.5k is the fixed3 base. v6 validates
 > the long-answer direction; v6b is the official arm on the new base.
 
+## 2026-12-14: base switch (codetool) + fixed6 mix + unified fact metric
+
+### Current run
+| item | value |
+|---|---|
+| base | **codetool** (205.5k + 0.5B code CPT, raw 610 = 305) |
+| resume | step 208,000 (40.89B tokens) |
+| target | **233,078** (25,078 steps, ~63 h) |
+| corpus | fixed6 (13 buckets) |
+| ETA | **2026-12-16 afternoon** |
+
+### fixed6 mix
+| bucket | weight | pool | epoch |
+|---|---:|---:|---:|
+| new_zh | 30.3% | 4.51B | 0.33 |
+| new_encyclopedia | 18.0% | 2.20B | 0.40 |
+| replay_code | 7.2% | 816M | 0.44 |
+| misc_behavior | 6.5% | 968M | 0.33 |
+| misc_cn_edu | 6.3% | 210M | 1.48 |
+| misc_math | 6.3% | 1.48B | 0.21 |
+| replay_en | 5.0% | 12.5B | 0.02 |
+| extra_multilang_code | 4.5% | 610M | 0.36 |
+| new_foreign_en | 4.0% | 682M | 0.29 |
+| code_pairs | 3.6% | 206M | 0.86 |
+| new_zh_mnbvc | 3.0% | 940M | 0.16 |
+| new_foreign_code | 2.7% | 705M | 0.19 |
+| misc_domain | 2.6% | 98M | 1.31 |
+
+Behavior + education buckets are 12.8% to restore instruction ability; encyclopedia is cut to 18%.
+
+### Why the switch
+| base | raw 610 | K87 | D140 | K+D227 | 4-gram rep |
+|---|---:|---:|---:|---:|---:|
+| 223k | 310 | 27.6% | 40.7% | 35.7% | 1.4% |
+| codetool | 305 | 34.5% | 40.7% | 38.3% | 1.5% |
+| 220k | 214 | 33.3% | 86.4% | 66.1% | 8.4% |
+| 222.75k | 200 | 43.7% | 81.4% | 67.0% | — |
+
+223k had EOS-truncated wiki and a corrupted code bucket; fixed3 checkpoints (220k/222.75k) degrade monotonically (repetition 8.4%, behavior collapse). codetool has a clean 0.5B code CPT and comparable facts.
+
+### Unified fact metric (227 items, no sampling)
+Knowledge 87 + domain 140, judged strictly for factual errors: base223 35.7%, codetool 38.3%, v6 55.9%, ctV3 43.6%. Errors concentrate in **domain** questions; SFT improves knowledge but worsens domain (60-67%).
+
+### External benchmarks
+C-Eval 0-shot ≈ 25% (chance), ARC-C acc_norm 26.6-28.1%, TruthfulQA 37.7-40.5%. The model lacks MCQ formatting; add format SFT before citing these.
+
+### Open-ended sanity set
+20 prompts (meaning of existence / philosophy / applied math / Tsinghua-PKU): both v6 and ctV3 fail badly (fabrication vs repetition). The 610 score overstates open-ended ability.
+
+### RAG
+Local BM25 index (55,238 chunks; regulations/policies/cases/contracts). 5/5 policy questions retrieved the correct document with citations.
+
+### Delivery gates
+raw 610 ≥ 300 · post-SFT 610 ≥ 335 · fact ≤ 45% · safety refusals verified · no repetition in open QA.
+
 ## SFT ladder on the live CPT base (V1–V7)
 
 | arm | base | mix | steps / lr | 610 rule | 610 semantic | K12-200 | calc-210 | workflow (strict) |
