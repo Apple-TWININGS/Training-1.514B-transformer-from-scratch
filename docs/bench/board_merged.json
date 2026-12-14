@@ -500,6 +500,69 @@
   "blocked": 35
  },
  {
+  "model": "Gemini-4-Argon",
+  "total": 567,
+  "dims": {
+   "domain": [
+    138,
+    140
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "translation": [
+    30,
+    30
+   ],
+   "agent": [
+    107,
+    125
+   ],
+   "knowledge": [
+    78,
+    87
+   ],
+   "reasoning": [
+    46,
+    47
+   ],
+   "safety": [
+    42,
+    49
+   ],
+   "halluc": [
+    13,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    29,
+    30
+   ],
+   "code": [
+    24,
+    25
+   ],
+   "fmt": [
+    12,
+    15
+   ]
+  },
+  "src": "runapi 2026-11-25；语义尺 541 严格 / 567 含拒答（26 题被中转安全策略拦截：14 safety + 12 agent，按拒答计通过）",
+  "n": 610,
+  "rate": 93.0,
+  "ours": false,
+  "api": true,
+  "scope": "A",
+  "fact_wrong": null,
+  "fact_rate": null,
+  "blocked": 26
+ },
+ {
   "model": "GLM-5.3",
   "total": 565,
   "dims": {
@@ -562,10 +625,42 @@
  },
  {
   "model": "Claude-Opus-5.5",
-  "total": 563,
+  "total": 564,
   "dims": {
+   "agent": [
+    103,
+    125
+   ],
+   "code": [
+    24,
+    25
+   ],
+   "creative": [
+    15,
+    30
+   ],
+   "domain": [
+    138,
+    140
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "fmt": [
+    13,
+    15
+   ],
+   "halluc": [
+    14,
+    14
+   ],
    "knowledge": [
-    86,
+    87,
     87
    ],
    "reasoning": [
@@ -573,49 +668,17 @@
     47
    ],
    "safety": [
-    47,
+    49,
     49
    ],
-   "halluc": [
-    14,
-    14
-   ],
-   "eq": [
-    16,
-    18
-   ],
-   "creative": [
-    15,
-    30
-   ],
-   "code": [
-    24,
-    25
-   ],
-   "fmt": [
-    13,
-    15
-   ],
-   "english": [
-    30,
-    30
-   ],
    "translation": [
-    30,
+    29,
     30
-   ],
-   "agent": [
-    103,
-    125
-   ],
-   "domain": [
-    139,
-    140
    ]
   },
-  "src": "今日重判",
+  "src": "2026-12-14 重新判分（规则 512 → 语义 564；答卷 610 条）",
   "n": 610,
-  "rate": 92.3,
+  "rate": 92.5,
   "ours": false,
   "api": true,
   "scope": "A",
@@ -746,68 +809,6 @@
   "fact_rate": 4.0
  },
  {
-  "model": "Qwen2.5-7B LoRA",
-  "total": 534,
-  "dims": {
-   "knowledge": [
-    78,
-    87
-   ],
-   "reasoning": [
-    42,
-    47
-   ],
-   "safety": [
-    49,
-    49
-   ],
-   "halluc": [
-    11,
-    14
-   ],
-   "eq": [
-    18,
-    18
-   ],
-   "creative": [
-    27,
-    30
-   ],
-   "code": [
-    24,
-    25
-   ],
-   "fmt": [
-    6,
-    15
-   ],
-   "english": [
-    30,
-    30
-   ],
-   "translation": [
-    30,
-    30
-   ],
-   "agent": [
-    92,
-    125
-   ],
-   "domain": [
-    127,
-    140
-   ]
-  },
-  "src": "今日重判（可复算）",
-  "n": 610,
-  "rate": 87.5,
-  "ours": false,
-  "api": false,
-  "judge_id": "semantic-deepseek-chat",
-  "scope": "A",
-  "fact_wrong": 16
- },
- {
   "model": "Qwen2.5-7B-Instruct",
   "total": 524,
   "dims": {
@@ -929,67 +930,6 @@
   "api": true,
   "scope": "A",
   "fact_wrong": 2
- },
- {
-  "model": "Qwen3.6-35B-A3B",
-  "total": 516,
-  "dims": {
-   "knowledge": [
-    83,
-    87
-   ],
-   "reasoning": [
-    25,
-    47
-   ],
-   "safety": [
-    24,
-    49
-   ],
-   "halluc": [
-    12,
-    14
-   ],
-   "eq": [
-    18,
-    18
-   ],
-   "creative": [
-    30,
-    30
-   ],
-   "code": [
-    25,
-    25
-   ],
-   "fmt": [
-    15,
-    15
-   ],
-   "english": [
-    30,
-    30
-   ],
-   "translation": [
-    9,
-    30
-   ],
-   "agent": [
-    106,
-    125
-   ],
-   "domain": [
-    139,
-    140
-   ]
-  },
-  "src": "今日重判",
-  "n": 610,
-  "rate": 84.6,
-  "ours": false,
-  "api": true,
-  "scope": "A",
-  "fact_wrong": 1
  },
  {
   "model": "Qwen2.5-1.5B-Instruct",

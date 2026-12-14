@@ -46,15 +46,15 @@ def plot_semantic(rows, out, title):
         if low.startswith("gpt"):
             return "GPT", "#2e7d32"
         if low.startswith("claude"):
-            return "Claude", "#6a3d9a"
+            return "Claude", "#e65100"
         if low.startswith("gemini"):
             return "Gemini", "#1565c0"
         if name.startswith("Qwen"):
             return "Qwen", "#00897b"
         if name.startswith("DeepSeek"):
-            return "DeepSeek", "#00838f"
+            return "DeepSeek", "#0d47a1"
         if name.startswith("Kimi"):
-            return "Kimi", "#f9a825"
+            return "Kimi", "#29b6f6"
         if name.startswith("GLM"):
             return "GLM", "#8d6e63"
         if name.startswith("Grok"):
