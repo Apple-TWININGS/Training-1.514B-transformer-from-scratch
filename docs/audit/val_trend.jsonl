@@ -4,3 +4,4 @@
 {"step": 212000, "val_ce": 2.603, "val_ppl": 13.5, "note": "manual"}
 {"step": 212250, "val_ce": 2.6033, "val_ppl": 13.5084}
 {"step": 212750, "val_ce": 2.6013, "val_ppl": 13.4807}
+{"step": 215250, "val_ce": 2.5927, "val_ppl": 13.3656}
