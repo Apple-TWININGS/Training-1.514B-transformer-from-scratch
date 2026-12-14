@@ -33,9 +33,6 @@ for name, fact in (("Qwen2.5-1.5B-Instruct", 16.7), ("Puro-2B-OSS-SFT", 19.6),
 rows.append(mk("OSS-1.5B-v6", [68, 19, 42, 1, 15, 18, 6, 6, 20, 23, 39, 83], True))
 rows.append(mk("OSS-1.5B-ctV3", [63, 19, 39, 2, 15, 15, 5, 7, 23, 19, 48, 83], True, 44.1))
 rows.append(mk("OSS-1.5B-mixv5", [69, 19, 40, 1, 14, 17, 4, 4, 23, 20, 34, 82], True, 41.0))
-rows.append(mk("OSS-1.5B-V3@223k", [66, 18, 41, 1, 14, 17, 2, 6, 21, 21, 36, 79], True, 47.8))
-rows.append(mk("OSS-1.5B-combo@223k", [63, 16, 37, 3, 16, 16, 3, 5, 20, 19, 37, 85], True, 43.8))
-rows.append(mk("OSS-1.5B-mixv4@223k", [62, 20, 41, 1, 12, 14, 2, 6, 22, 22, 31, 82], True, 46.0))
 
 rows.sort(key=lambda r: -(r.get("total") or 0))
 bld.plot_board_twopanel(rows, ROOT / "docs/bench/board610_small.png",
