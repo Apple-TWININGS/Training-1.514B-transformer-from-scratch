@@ -1,0 +1,5 @@
+{"step": 208000, "val_ce": 2.458, "val_ppl": 11.68, "note": "codetool base"}
+{"step": 209750, "val_ce": 2.5013, "val_ppl": 12.2, "note": "anneal start"}
+{"step": 210250, "val_ce": 2.4936, "val_ppl": 12.11, "note": "early anneal"}
+{"step": 212000, "val_ce": 2.603, "val_ppl": 13.5, "note": "manual"}
+{"step": 212250, "val_ce": 2.6033, "val_ppl": 13.5084}
