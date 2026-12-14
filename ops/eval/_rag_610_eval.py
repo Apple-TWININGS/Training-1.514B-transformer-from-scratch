@@ -38,7 +38,7 @@ def main() -> int:
     ap.add_argument("--index", default="/root/rag/index.json")
     ap.add_argument("--topk", type=int, default=3)
     ap.add_argument("--gate", type=int, default=1)
-    ap.add_argument("--min-score", type=float, default=40.0)
+    ap.add_argument("--min-score", type=float, default=25.0)
     ap.add_argument("--min-cov", type=float, default=0.20)
     ap.add_argument("--soft-prompt", action="store_true")
     a = ap.parse_args()

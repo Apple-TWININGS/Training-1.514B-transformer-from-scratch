@@ -76,7 +76,7 @@ QK-norm、tied embedding、4096 上下文），在两台 A800 上从零训练，
 | **最好 SFT 臂** | **mix_v7 @ 冻结件 216.5k**：610 语义 **343** / 规则 310；事实 227 题 **59.0%**；raw 216.5k = 313、v6 = 340、ctV3 = 338 |
 | **610 榜** | 合并语义榜（22 行）：[`board_merged.png`](docs/bench/board_merged.png) / [`.html`](docs/bench/board_merged.html) / [`.xlsx`](docs/bench/board_merged.xlsx)；小模型榜（≤2B，10 行，code 宽判）：[`board610_small.png`](docs/bench/board610_small.png) / [`.html`](docs/bench/board610_small.html) / [`.xlsx`](docs/bench/board610_small.xlsx) —— OSS 臂：v6 **355**、V7 **354**、ctV3 **347**、mixv5 **342** |
 | **RAG / 安全** | 全量 RAG 会掉分（v6 301 / ctV3 295）；现改为「领域/法律意图 + 检索置信度」门控（`ops/eval/_rag_610_eval.py`）；中台 L1–L3 闸门拦 38/49 安全题、非安全题误拦 0/561 |
-| **运维（12-15）** | 守夜人 v5 修好 gnorm 尖峰状态读取；快照 watcher 改盯 `_a3_codetool.log`（220k 里程碑）；049 冷备从 step 217,500 快照补起（rsync 进行中） |
+| **运维（12-15）** | 守夜人 v5 修好 gnorm 尖峰状态读取；快照 watcher 改盯 `_a3_codetool.log`（220k 里程碑）；049 冷备已补到 step 217,500 快照（md5 校验通过） |
 
 ### 语料清洗（2026-12-09 → 12-10）
 
@@ -212,10 +212,11 @@ C-Eval ≈ 随机（25%）：模型缺乏多选题格式能力，评测前需先
 | mix_v7 数据 | `mix_v6.factdouble` 精确去重（193,359 行）+ `open_chat` 4k；长答×1、领域/法律×0.3、safety_reason/refusal×2、open_chat×3；加权行占比：开放 10.1%、长答 7.7%、领域 6.2%、安全 13.7% |
 | 事实教训 | 两个 SFT 臂在 216.5k 上都约 59% 事实错误（raw 47.1%）→ 主因是基座未退火（lr 9e-5），216.5k 只能做配方实验，不能作交付基座 |
 | 全量 RAG | v6 301（raw 340）、ctV3 295（raw 338）：「按资料作答+引用」套全 610 会把安全打崩（v6 规则 41→11）及 code/creative/translation；领域互有胜负（语义 v6 83→90、ctV3 82→74） |
-| RAG 修复 | 只在「领域/法律意图 + BM25 顶分/idf 覆盖率够」时挂资料，其余题用裸提示词；离线混合估计领域 v6 83→85、ctV3 82→86，其他维不变；GPU 重跑待 019 可用 |
+| RAG 修复（019 实跑验证） | 只在「领域意图 + BM25 顶分 ≥25 + idf 覆盖率 ≥0.20」时挂资料（按 019 索引校准；**32/610** 题用了 RAG），其余题用裸提示词；语义领域 **v6 83→88（+5）、ctV3 82→89（+7）**；安全不再崩（v6 43、ctV3 40，全量 RAG 时是 11/13）；规则总分 321/315；非领域题答案未变（剩余差异为语义判分批次噪声） |
+| GRPO 准备 | P1 候选池 **14,916** 题 + 通过率冒烟（40 混合题 × 8 采样 → 7 题合格 0.2≤p≤0.8；数学/算术多为 p=0）；P2 `ops/train/_grpo.py`（无 critic GRPO）+ `ops/train/_rl_reward.py`；CPU 微型模型单步已验证；1.5B 实跑待终态基座 |
 | 安全闸门（`D:\My Works\oss_compliance_hub`） | L1 危机（`safety_gate.py`）→ L2 风控（`risk_moderator.py`，`risk_clf_v3.pkl`）→ L3 输出兜底；49 道安全题拦 **38/49**、非安全 561 题误拦 **0**；安全通过（加闸门）：v6 46、ctV3 45、raw216.5k 45、V7 47 |
 | 小模型榜 | code 维改宽判（可解析+函数名 或 语义通过，记 `code_judge`/`code_strict`）；OSS 保留 4 臂（v6 355 / V7 354 / ctV3 347 / mixv5 342）；删 3 个 223k 旧臂；图收窄为 1972×850 供 PPT |
-| 12-15 03:00 审计运维 | 守夜人 v5 修 gnorm 状态读取；watcher 改盯 `_a3_codetool.log`；049 冷备从 step 217,500 快照补起（rsync 进行中）；杀掉 11 天的 datasets 挂起进程 |
+| 12-15 03:00 审计运维 | 守夜人 v5 修 gnorm 状态读取；watcher 改盯 `_a3_codetool.log`；049 冷备已补到 step 217,500 快照（md5 `6c2cf7b6…`）；杀掉 11 天的 datasets 挂起进程 |
 
 ## SFT 阶梯（V1–V7，都基于当时的 CPT 基座）
 

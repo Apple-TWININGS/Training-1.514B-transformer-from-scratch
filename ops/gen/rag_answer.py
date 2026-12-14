@@ -35,7 +35,7 @@ def idf_coverage(q: str, hits, bm: "BM25") -> float:
 
 
 def should_use_rag(q: str, hits, bm: "BM25", *, dim: str | None = None,
-                   min_score: float = 40.0, min_cov: float = 0.20):
+                   min_score: float = 25.0, min_cov: float = 0.20):
     """检索门控：返回 (是否走 RAG, s1, coverage)。
 
     两个条件同时满足才走 RAG：
@@ -120,7 +120,7 @@ def main() -> int:
     ap.add_argument("--topk", type=int, default=5)
     ap.add_argument("--max-new", type=int, default=300)
     ap.add_argument("--gate", type=int, default=1, help="1=只在领域意图+检索置信度够时走 RAG；0=全量 RAG")
-    ap.add_argument("--min-score", type=float, default=40.0)
+    ap.add_argument("--min-score", type=float, default=25.0)
     ap.add_argument("--min-cov", type=float, default=0.20)
     ap.add_argument("--soft-prompt", action="store_true", help="用温和提示词（资料无关可忽略）")
     a = ap.parse_args()
