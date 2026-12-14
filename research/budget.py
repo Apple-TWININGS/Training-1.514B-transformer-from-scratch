@@ -70,7 +70,11 @@ STAGE_FILES = ["pilot-s.yaml", "pilot-m.yaml", "pilot-l.yaml",
 # ⚠️ 2026-10-12：`README.md` → `docs/running.md`。README 拆成「门面 + docs/」之后，
 # 成本表随「怎么跑」那一节搬进了 `docs/running.md`，生成块必须跟着搬 ——
 # 块不在文档里就等于「以为在自动同步、其实根本没接上」，而那比数字过期更糟。
-DOC_FILES = ["docs/running.md", "docs/runbook-pilot.md", "docs/research-plan.md"]
+DOC_FILES = [
+    "docs/running.md",
+    # 2026-11-23 文档清爽化：runbook-pilot 归档进 _archive-20261123（生成块随文移动）。
+    "docs/_archive-20261123/runbook-pilot.md",
+]
 
 WALL_CARDS = (1, 4)
 
