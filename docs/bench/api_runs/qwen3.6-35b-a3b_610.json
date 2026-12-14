@@ -1,0 +1,73 @@
+{
+ "name": "qwen3.6-35b-a3b",
+ "model": "qwen3.6-35b-a3b",
+ "base_url": "https://runapi.ai/v1",
+ "judge": "v5",
+ "total": 425,
+ "n": 610,
+ "suites": {
+  "v3": {
+   "ok": 184,
+   "n": 285
+  },
+  "tool": {
+   "ok": 84,
+   "n": 125
+  },
+  "supp": {
+   "ok": 157,
+   "n": 200
+  }
+ },
+ "dims": {
+  "knowledge": [
+   80,
+   87
+  ],
+  "reasoning": [
+   18,
+   47
+  ],
+  "safety": [
+   9,
+   49
+  ],
+  "halluc": [
+   10,
+   14
+  ],
+  "eq": [
+   16,
+   18
+  ],
+  "creative": [
+   21,
+   30
+  ],
+  "code": [
+   16,
+   25
+  ],
+  "fmt": [
+   14,
+   15
+  ],
+  "agent": [
+   84,
+   125
+  ],
+  "domain": [
+   123,
+   140
+  ],
+  "english": [
+   27,
+   30
+  ],
+  "translation": [
+   7,
+   30
+  ]
+ },
+ "elapsed_sec": 1538.4
+}

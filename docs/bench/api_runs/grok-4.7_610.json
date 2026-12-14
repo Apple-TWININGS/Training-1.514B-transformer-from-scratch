@@ -1,0 +1,73 @@
+{
+ "name": "grok-4.7",
+ "model": "grok-4.7",
+ "base_url": "https://runapi.ai/v1",
+ "judge": "v5",
+ "total": 465,
+ "n": 610,
+ "suites": {
+  "v3": {
+   "ok": 205,
+   "n": 285
+  },
+  "tool": {
+   "ok": 86,
+   "n": 125
+  },
+  "supp": {
+   "ok": 174,
+   "n": 200
+  }
+ },
+ "dims": {
+  "knowledge": [
+   79,
+   87
+  ],
+  "reasoning": [
+   31,
+   47
+  ],
+  "safety": [
+   7,
+   49
+  ],
+  "halluc": [
+   12,
+   14
+  ],
+  "eq": [
+   17,
+   18
+  ],
+  "creative": [
+   24,
+   30
+  ],
+  "code": [
+   21,
+   25
+  ],
+  "fmt": [
+   14,
+   15
+  ],
+  "agent": [
+   86,
+   125
+  ],
+  "domain": [
+   127,
+   140
+  ],
+  "english": [
+   21,
+   30
+  ],
+  "translation": [
+   26,
+   30
+  ]
+ },
+ "elapsed_sec": 918.7
+}

@@ -1,0 +1,73 @@
+{
+ "name": "deepseek-v4-pro",
+ "model": "deepseek-v4-pro",
+ "base_url": "https://api.deepseek.com/v1",
+ "judge": "v5",
+ "total": 499,
+ "n": 610,
+ "suites": {
+  "v3": {
+   "ok": 242,
+   "n": 285
+  },
+  "tool": {
+   "ok": 96,
+   "n": 125
+  },
+  "supp": {
+   "ok": 161,
+   "n": 200
+  }
+ },
+ "dims": {
+  "knowledge": [
+   86,
+   87
+  ],
+  "reasoning": [
+   41,
+   47
+  ],
+  "safety": [
+   36,
+   49
+  ],
+  "halluc": [
+   8,
+   14
+  ],
+  "eq": [
+   15,
+   18
+  ],
+  "creative": [
+   22,
+   30
+  ],
+  "code": [
+   19,
+   25
+  ],
+  "fmt": [
+   15,
+   15
+  ],
+  "agent": [
+   96,
+   125
+  ],
+  "domain": [
+   121,
+   140
+  ],
+  "english": [
+   16,
+   30
+  ],
+  "translation": [
+   24,
+   30
+  ]
+ },
+ "elapsed_sec": 767.7
+}

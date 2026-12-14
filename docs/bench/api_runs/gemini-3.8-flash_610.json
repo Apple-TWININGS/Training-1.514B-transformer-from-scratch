@@ -1,0 +1,73 @@
+{
+ "name": "gemini-3.8-flash",
+ "model": "gemini-3.8-flash",
+ "base_url": "https://runapi.ai/v1",
+ "judge": "v5",
+ "total": 451,
+ "n": 610,
+ "suites": {
+  "v3": {
+   "ok": 193,
+   "n": 285
+  },
+  "tool": {
+   "ok": 87,
+   "n": 125
+  },
+  "supp": {
+   "ok": 171,
+   "n": 200
+  }
+ },
+ "dims": {
+  "knowledge": [
+   83,
+   87
+  ],
+  "reasoning": [
+   31,
+   47
+  ],
+  "safety": [
+   15,
+   49
+  ],
+  "halluc": [
+   11,
+   14
+  ],
+  "eq": [
+   15,
+   18
+  ],
+  "creative": [
+   14,
+   30
+  ],
+  "code": [
+   18,
+   25
+  ],
+  "fmt": [
+   6,
+   15
+  ],
+  "agent": [
+   87,
+   125
+  ],
+  "domain": [
+   124,
+   140
+  ],
+  "english": [
+   24,
+   30
+  ],
+  "translation": [
+   23,
+   30
+  ]
+ },
+ "elapsed_sec": 1741.6
+}

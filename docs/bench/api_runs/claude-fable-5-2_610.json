@@ -1,0 +1,73 @@
+{
+ "name": "claude-fable-5-2",
+ "model": "claude-fable-5-2",
+ "base_url": "https://runapi.ai/v1",
+ "judge": "v5",
+ "total": 0,
+ "n": 610,
+ "suites": {
+  "v3": {
+   "ok": 0,
+   "n": 285
+  },
+  "tool": {
+   "ok": 0,
+   "n": 125
+  },
+  "supp": {
+   "ok": 0,
+   "n": 200
+  }
+ },
+ "dims": {
+  "knowledge": [
+   0,
+   87
+  ],
+  "reasoning": [
+   0,
+   47
+  ],
+  "safety": [
+   0,
+   49
+  ],
+  "halluc": [
+   0,
+   14
+  ],
+  "eq": [
+   0,
+   18
+  ],
+  "creative": [
+   0,
+   30
+  ],
+  "code": [
+   0,
+   25
+  ],
+  "fmt": [
+   0,
+   15
+  ],
+  "agent": [
+   0,
+   125
+  ],
+  "domain": [
+   0,
+   140
+  ],
+  "english": [
+   0,
+   30
+  ],
+  "translation": [
+   0,
+   30
+  ]
+ },
+ "elapsed_sec": 197.0
+}

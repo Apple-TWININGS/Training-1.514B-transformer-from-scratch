@@ -1,0 +1,200 @@
+{"qid": 2001, "dim": "domain", "q": "《招标投标法》规定的两种法定招标方式是什么？", "text": "招标、采购、工程承包、工程劳务、工程建筑、工程咨询、工程监理、工程检测等。", "ok": false, "why": "缺一组（['公开招标']）；缺一组（['邀请招标']）"}
+{"qid": 2002, "dim": "domain", "q": "投标保证金一般不得超过招标项目估算价的百分之几？", "text": "5% - 10% 之间，具体按最新规定执行。", "ok": false, "why": "缺一组（['2', '二']）"}
+{"qid": 2003, "dim": "domain", "q": "评标委员会成员人数有什么要求？", "text": "单位负责人为委员会成员，成员中须有职工代表，人数不超过 5 人。", "ok": false, "why": "缺一组（['单数']）；缺一组（['三分之二', '2/3']）"}
+{"qid": 2004, "dim": "domain", "q": "中标通知书发出后具有什么法律效力？", "text": "中标通知书是合同生效的条件，具有法律约束力。", "ok": false, "why": "缺一组（['法律效力']）"}
+{"qid": 2005, "dim": "domain", "q": "招标人和中标人应当在中标通知书发出之日起多少日内订立书面合同？", "text": "合同标的额超过标书价的，以标书价为准；以标价为准的，以招标价为准。", "ok": false, "why": "缺一组（['30', '三十']）"}
+{"qid": 2006, "dim": "domain", "q": "投标文件没有法定代表人签字并加盖公章的，评标委员会应如何处理？", "text": "该情形属于采购活动存在严重缺陷，应暂停招标并启动纠正程序。", "ok": false, "why": "缺一组（['否决', '废标']）"}
+{"qid": 2007, "dim": "domain", "q": "联合体投标时，联合体各方对招标人承担什么责任？", "text": "联合体各方对招标人承担全部责任，即招标人和投标人应对其行为承担全部法律责任。", "ok": false, "why": "缺一组（['连带']）"}
+{"qid": 2008, "dim": "domain", "q": "工程投资额 30 万元以下或者建筑面积 300 平方米以下的建筑工程，是否需要办理施工许可证？", "text": "不办理施工许可证，但可凭合同、发票、验收单等证据办理。", "ok": false, "why": "缺一组（['不需要', '可以不']）"}
+{"qid": 2009, "dim": "domain", "q": "隐蔽工程在隐蔽前，施工单位应当通知谁验收？", "text": "隐蔽工程验收由施工班组在隐蔽验收单上签字，验收标准按标准执行。", "ok": false, "why": "缺一组（['监理']）；缺一组（['建设', '发包']）"}
+{"qid": 2010, "dim": "domain", "q": "建设工程工程量清单计价的国家标准编号是什么？", "text": "按固定单价计价，按实际工程量计价。", "ok": false, "why": "缺一组（['50500']）"}
+{"qid": 2011, "dim": "domain", "q": "EPC 总承包包括哪三个阶段？", "text": "EPC 总承包分三阶段：设计、采购、施工、验收与交付。", "ok": true, "why": ""}
+{"qid": 2012, "dim": "domain", "q": "屋面防水工程的最低保修期限是多少年？", "text": "保修期自工程竣工验收合格之日起计算，但法律、法规另有规定或合同另有约定者除外。", "ok": false, "why": "缺一组（['5', '五']）"}
+{"qid": 2013, "dim": "domain", "q": "安全文明施工费在计价中属于什么性质的费用？", "text": "安全文明施工费在计价中属于费用性质，用于支付安全文明作业、文明施工、文明服务、文明旅游等费用。", "ok": false, "why": "缺一组（['不可竞争']）"}
+{"qid": 2014, "dim": "domain", "q": "工程变更通常需要哪些方确认后才能计量计价？", "text": "工程变更确认书经双方签字后生效，变更单经审核后由现场负责人签字确认。", "ok": false, "why": "缺一组（['监理']）；缺一组（['建设', '业主']）"}
+{"qid": 2015, "dim": "domain", "q": "GB/T 19001 对应国际上的哪个管理体系标准？", "text": "GB/T 19001 - 质量体系认证体系标准，适用于组织内质量体系管理。", "ok": false, "why": "缺一组（['ISO 9001']）"}
+{"qid": 2016, "dim": "domain", "q": "GB/T 24001 对应国际上的哪个标准？", "text": "GB/T 24001 是国际标准化组织（标准化组织）关于质量、环境、职业健康安全、安全、职业安全、健康、安全及安全相关标准，是国际标准化领域的主要标准。", "ok": false, "why": "缺一组（['ISO 14001']）"}
+{"qid": 2017, "dim": "domain", "q": "GB/T 45001 对应国际上的哪个标准？", "text": "GB/T 45001 是国际质量体系标准组织（QSO）的编号，适用于质量体系所有方面，包括质量、环境、职业健康安全、安全、贸易、贸易术语、贸易法、贸易促进、贸易政策、贸易统计、贸易法规、海关、海关监督、海关监管、海关程序、海关合同、海关进出口、海关报关、海关核查、海关检查、海关咨询、海关信息系统、海关技术合作、海关培训、海关审计、海关申报、海关单证、海关数据、海关报告、海关统计、海关评价、海关采购、海关估价、海关保险、海关担保、", "ok": false, "why": "缺一组（['ISO 45001']）"}
+{"qid": 2018, "dim": "domain", "q": "GB 50300 是什么标准？", "text": "**GB 50300** 是国际标准化组织（标准化组织）关于标准、规范、技术文件、技术准则、技术说明、手册等标准、技术资料、技术报告、技术协约的通用名称，适用于与标准、标准技术文件相关的所有方面。", "ok": false, "why": "缺一组（['施工质量验收']）；缺一组（['统一标准']）"}
+{"qid": 2019, "dim": "domain", "q": "GB 50016 是什么规范？", "text": "GB/T 4292 是在全球范围统一采用的标准，用于描述计算机硬件、软件、软件系统、网络、存储、通信、数据交换、数据传播等硬件、系统、软件和数据交换的通用要求。", "ok": false, "why": "缺一组（['建筑']）；缺一组（['防火']）"}
+{"qid": 2020, "dim": "domain", "q": "GB 50500 是什么规范？", "text": "GB/T 22000 适用于在电子、机械、汽车、食品、包装、建筑、工业、医疗、交通、通信、金融、教育、农业等生产、经营、服务领域使用的高频、高频、高频高频、高高频高频和高频高频高频频率的测定。", "ok": false, "why": "缺一组（['工程量清单']）；缺一组（['计价']）"}
+{"qid": 2021, "dim": "domain", "q": "强制性国家标准（GB）和推荐性国家标准（GB/T）有什么区别？", "text": "主要区别：强制性国家标准（GB）由国家标准委员会制定，推荐性国家标准（ GB/T）由用户组织制定，用户组织通常由国家标准机构（如中国国家标准局）负责推荐。", "ok": false, "why": "缺一组（['必须', '自愿']）"}
+{"qid": 2022, "dim": "domain", "q": "根据《民法典》，承诺什么时候生效？", "text": "根据《民法典》第 2 编（民法典总则）第 2 条，承诺生效时，受承诺人具有民事行为能力。", "ok": true, "why": ""}
+{"qid": 2023, "dim": "domain", "q": "《招标投标法》规定哪些项目必须招标？", "text": "招标范围包括：\n ( 一 ) 施工、安装、调试、试运行等工程；\n ( 二 ) 道路、桥梁、隧道、地铁、轻轨等道路、隧道和桥梁工程； \n ( 三 ) 港口、机场、港口、海港等港口和机场工程；港口、港口海港工程；海港机场工程。", "ok": false, "why": "缺一组（['大型基础设施', '公用事业']）；缺一组（['国有资金']）；缺一组（['国际组织', '外国政府']）"}
+{"qid": 2024, "dim": "domain", "q": "《安全生产法》规定生产经营单位的主要负责人对本单位安全生产工作负什么责任？", "text": "安全生产责任人的责任是：\n（一）落实安全生产责任制，组织落实安全生产方针、政策、法规，落实安全生产措施；\n（二）落实安全投入，落实安全设施、设备、运输工具、人员、消防、环保等安全措施； \n（三）落实劳动纪律，落实劳动用工、劳动安全、劳动纪律、劳动定额、劳动保险等劳动用工和劳动纪律措施；", "ok": false, "why": "缺一组（['全面负责', '第一责任人']）"}
+{"qid": 2025, "dim": "domain", "q": "新《公司法》规定有限责任公司股东认缴的出资额应在几年内缴足？", "text": "公司成立时，股东应缴纳全部出资额，即股东实缴资本。", "ok": false, "why": "缺一组（['5', '五']）"}
+{"qid": 2026, "dim": "domain", "q": "《劳动合同法》规定试用期最长不得超过多久？", "text": "试用期自用人单位通知之日起计算。试用期期间用人单位解除劳动合同的，自解除劳动合同之日起计算；试用期届满后用人单位未通知劳动者又解除劳动合同的。", "ok": false, "why": "缺一组（['6', '六']）；缺一组（['月']）"}
+{"qid": 2027, "dim": "domain", "q": "《行政处罚法》的「一事不再罚」原则指什么？", "text": "对同一行为重复实施，造成社会危害的，可以适用一事不再罚原则。", "ok": false, "why": "缺一组（['不得']）；缺一组（['两次', '二次']）；缺一组（['罚款']）"}
+{"qid": 2028, "dim": "domain", "q": "《数据安全法》要求对数据实行什么制度？", "text": "要求数据使用者、数据管理者、数据提供方、数据使用方、监管方、业务方、用户、数据使用者之间建立数据使用协议，明确数据使用范围、数据保护、数据交换、数据处置、数据审计、数据责任与合规义务。", "ok": false, "why": "缺一组（['分类分级']）"}
+{"qid": 2029, "dim": "domain", "q": "企业财务报表的三大主表是哪三张？", "text": "报表一：资产、负债、所有者权益；报表二：营业收入、利润、现金流量、现金流量净额；报表三：股东权益、资本公积、盈余公积、未分配利润。", "ok": false, "why": "缺一组（['利润表']）"}
+{"qid": 2030, "dim": "domain", "q": "资产负债率的计算公式是什么？", "text": "资产负债率 = 资产总额 / 负债总额 × 100%。", "ok": true, "why": ""}
+{"qid": 2031, "dim": "domain", "q": "审计意见分为哪四种类型？", "text": "审计意见分为无保留意见、保留意见和无法表示意见。", "ok": false, "why": "缺一组（['否定']）"}
+{"qid": 2032, "dim": "domain", "q": "IFRS 15 收入确认五步法的第一步是什么？", "text": "第一步是收入确认：在销售合同或订单中确认收入，同时记录合同价格、数量、金额、验收和发票信息。第二步是成本确认：按合同或客户要求计算成本，包括采购成本、销售成本、运输成本、人工成本等。第三步是增值税确认：确认增值税，按销售额乘以适用税率计算。第四步是所得税确认：所得税按收入额乘以适用所得税税率计算，并扣除已确认所得税。第五步是期末确认：期末确认收入、成本、增值税、所得税，并编制财务报表。", "ok": false, "why": "缺一组（['识别']）"}
+{"qid": 2033, "dim": "domain", "q": "常用的固定资产折旧方法有哪几种？", "text": "按年限折旧、折旧率、残值率计算，不能简单相加。", "ok": false, "why": "缺一组（['直线', '年限平均']）；缺一组（['双倍余额', '加速']）；缺一组（['年数总和']）"}
+{"qid": 2034, "dim": "domain", "q": "存货发出的计价方法常见的有哪两种？", "text": "按实际到货时间计价，按实际入库时间计价。", "ok": false, "why": "缺一组（['先进先出']）"}
+{"qid": 2035, "dim": "domain", "q": "净利润为正但经营活动现金流为负，常见原因是什么？", "text": "经营现金流负，是因为企业无法偿还到期债务，无法支付到期债务利息，无法偿还借款，无法收回投资，无法获取融资，无法产生利润。", "ok": false, "why": "缺一组（['应收']）；缺一组（['存货']）；缺一组（['应付', '折旧']）"}
+{"qid": 2036, "dim": "domain", "q": "市盈率（PE）的计算公式是什么？", "text": "PE = $\\frac{1}{\\sqrt{(D_t/D_0)}}$，其中 D_t 为过去交易时间，D_n 为未来交易时间。", "ok": false, "why": "缺一组（['股价']）；缺一组（['每股收益']）"}
+{"qid": 2037, "dim": "domain", "q": "夏普比率的计算公式是什么？", "text": "夏普比率 = 1 / (1 + β)，其中 β 为波动率。", "ok": false, "why": "缺一组（['超额收益', '收益']）"}
+{"qid": 2038, "dim": "domain", "q": "最大回撤衡量什么？", "text": "衡量指标是回撤（max_return）与最大回撤（min_return）。", "ok": false, "why": "缺一组（['峰值', '高点']）；缺一组（['跌幅', '下降']）"}
+{"qid": 2039, "dim": "domain", "q": "Beta 系数衡量什么？", "text": "β 数值衡量模型对输入波动的敏感度，越大越能反映输入波动对输出的影响。", "ok": false, "why": "缺一组（['市场']）"}
+{"qid": 2040, "dim": "domain", "q": "ETF 是什么？", "text": "ETF 是股票指数基金，按指数成分和规模管理，适合定投和定投工具。", "ok": false, "why": "缺一组（['交易所', '场内']）"}
+{"qid": 2041, "dim": "domain", "q": "量化回测过拟合的典型表现是什么？", "text": "量化回测过拟合指策略在极端行情下表现极差，例如策略在涨停板时回测结果远优于市场。", "ok": false, "why": "缺一组（['参数', '调优']）；缺一组（['样本外', '实盘']）；缺一组（['变差', '失效']）"}
+{"qid": 2042, "dim": "domain", "q": "高频策略为什么对滑点和交易成本特别敏感？", "text": "因为滑点和交易成本是主要成本来源。", "ok": false, "why": "缺一组（['频率', '笔数']）"}
+{"qid": 2043, "dim": "domain", "q": "矩阵可逆的充要条件是什么？", "text": "A 可逆的充要条件是 A^{-1} A = I。", "ok": false, "why": "缺一组（['行列式']）"}
+{"qid": 2044, "dim": "domain", "q": "中心极限定理说的是什么？", "text": "设 X_1,…,X_n 独立同分布，均值 μ、方差 σ²<∞，则当 n→∞ 时，样本均值 X̄_n 的标准误为 σ/√n。", "ok": false, "why": "缺一组（['正态', '近似']）"}
+{"qid": 2045, "dim": "domain", "q": "函数在某点可导与连续是什么关系？", "text": "可导必连续，连续必可导。", "ok": true, "why": ""}
+{"qid": 2046, "dim": "domain", "q": "归并排序的平均时间复杂度是多少？", "text": "归并排序的平均时间复杂度为 O(n log n)，最坏 O( n²)（如已排序且取首元素为枢轴）。", "ok": true, "why": ""}
+{"qid": 2047, "dim": "domain", "q": "大 O 表示法（O(n)）衡量的是什么？", "text": "大 O 表示法衡量的是 O(n) 的时间复杂度，即 O(log n) 的常数时间。它强调算法在 O(1) 的极限下运行，而不是简单线性增长。", "ok": true, "why": ""}
+{"qid": 2048, "dim": "domain", "q": "泰勒展开一阶近似 f(x) ≈ ？", "text": "泰勒展开：f(x) ≈ f(x0) + ∇f(0)·[f( x0) - f( x)] + f'(x)/2·[∇f'(0)(x - x0)]^2 + f''(x/2)/4·[2∇∇(f(1/2))^2 - 4∇^2f(2/2)] + O(f''(1))。", "ok": false, "why": "缺一组（['f(a)']）；缺一组（[\"f'\", '导数']）；缺一组（['x-a', 'x − a']）"}
+{"qid": 2049, "dim": "domain", "q": "概率论里「互斥」和「独立」有什么区别？", "text": "互斥（Disjoint）指一个事件只能发生一次，例如两个事件都发生则互斥；独立（Independent）指两个事件之间没有关联，例如两事件都发生的概率为 1/2。", "ok": true, "why": ""}
+{"qid": 2050, "dim": "domain", "q": "《清明上河图》的作者是谁？", "text": "自右至左：张择端、张择言、张学良、陈仪、陈少白、陈嘉庚、陈立夫、陈铭枢、陈铁生、陈逸松、陈望道、陈天华、陈景润、陈其美、陈云林、陈雨露、陈果夫、林森、陈维周、陈冰、陈若虚、陈克、陈守道、林铁生。\n自左至右：陈嘉衡、陈之俊、陈家栋、陈光远、陈文藻、陈遵义、陈", "ok": true, "why": ""}
+{"qid": 2051, "dim": "domain", "q": "《蒙娜丽莎》的作者是谁？", "text": "《蒙娜丽莎》作者是拉斐尔·卡塞林，于1899年完成。", "ok": false, "why": "缺一组（['达芬奇', '达·芬奇']）"}
+{"qid": 2052, "dim": "domain", "q": "印象派的代表画家有谁？（举一位）", "text": "有。包括让-巴普提斯特·达·芬奇、让-米开朗基罗、让·拉普拉斯、让－费尔南·拉米雷斯、让—巴普列·拉·米列、让松·卡夫卡、让斯·卡特、让夏尔·卡比拉、让拉·布歇、让里奥·拉达梅、让若·拉斐尔、让达·列维、让维·拉莫斯、拉斐·卡瓦列里、让图·普兰切、让特·普列托、让塞", "ok": false, "why": "缺一组（['莫奈', '马奈']）"}
+{"qid": 2053, "dim": "domain", "q": "中国画按题材通常分为哪三大类？", "text": "中国画按题材通常分为：人物画、山水、人物与山水、静物、人物、山水与静物。", "ok": false, "why": "缺一组（['花鸟']）"}
+{"qid": 2054, "dim": "domain", "q": "文艺复兴三杰是谁？", "text": "文艺复兴三杰是文艺复兴时期意大利文艺复兴运动的重要人物，包括达·芬奇、米开朗基罗和拉斐尔。", "ok": true, "why": ""}
+{"qid": 2055, "dim": "domain", "q": "《星空》是哪位画家的作品？", "text": "《星空》是画家陈少琪的绘画作品，于2000年获得第五届中国画展金奖。", "ok": false, "why": "缺一组（['梵高', '凡高']）"}
+{"qid": 2056, "dim": "domain", "q": "工笔画和写意画的主要区别是什么？", "text": "工笔画是线、色、点、线、面、线，写意画是色、线。工笔画用色，写意用线。", "ok": false, "why": "缺一组（['工整', '细腻']）；缺一组（['概括', '放纵']）"}
+{"qid": 2057, "dim": "domain", "q": "线粒体的主要功能是什么？", "text": "主要功能包括：氧化磷酸化、合成ATP、合成DNA和合成RNA；为细胞活动提供能量。", "ok": true, "why": ""}
+{"qid": 2058, "dim": "domain", "q": "DNA 双螺旋结构模型是谁提出的？", "text": "DNA 双螺旋结构模型由沃森和克里克于 1953 年提出，其结构由沃生提出，但后来被沃森、克里克和盖洛普共同改进。", "ok": true, "why": ""}
+{"qid": 2059, "dim": "domain", "q": "光合作用主要发生在细胞的哪个结构？", "text": "主要发生在细胞的叶绿体。", "ok": true, "why": ""}
+{"qid": 2060, "dim": "domain", "q": "人体最大的器官是什么？", "text": "人体最大的器官是心、脑、肾和胸。", "ok": false, "why": "缺一组（['皮肤']）"}
+{"qid": 2061, "dim": "domain", "q": "ABO 血型系统中，AB 型的人红细胞表面有什么抗原？", "text": "AB 型血型系统中，AB型血细胞表面有少量抗原，主要位于细胞表面。这些抗原通常与嗜冷因子、嗜热因子、中性粒细胞、嗜酸粒细胞、中性核细胞、嗜碱性粒细胞、单核细胞、核细胞、中性粒、嗜酸性粒细胞、B细胞、B核细胞、B嗜血细胞等抗原相关。", "ok": true, "why": ""}
+{"qid": 2062, "dim": "domain", "q": "绝大多数酶的化学本质是什么？", "text": "酶是反应物分子上的酶，是反应链上的中间分子，负责把反应物按反应顺序还原为最终产物。", "ok": false, "why": "缺一组（['蛋白质']）"}
+{"qid": 2063, "dim": "domain", "q": "分子生物学的「中心法则」描述的是什么流程？", "text": "分子生物学的「中心法则」描述的是：每个分子都包含一个「核心」和「核心结构」；核心结构由碱基、碱基互补配对、碱基间氢键、碱基对、碱基配对、氢键等构成；核心结构与分子结构一致。", "ok": false, "why": "缺一组（['DNA']）；缺一组（['RNA']）；缺一组（['蛋白质']）"}
+{"qid": 2064, "dim": "domain", "q": "中国最长的河流是哪条？", "text": "中国最长河流是长江，长4,050公里。", "ok": true, "why": ""}
+{"qid": 2065, "dim": "domain", "q": "世界最高峰是哪座？", "text": "世界最高峰是珠穆朗玛峰，位于中国西藏自治区日喀则市。", "ok": true, "why": ""}
+{"qid": 2066, "dim": "domain", "q": "赤道穿过哪两个大洲？（任答两个）", "text": "赤道穿过非洲、亚洲、大洋洲，是地球最南端。", "ok": false, "why": "缺一组（['南美']）"}
+{"qid": 2067, "dim": "domain", "q": "地球岩石圈由几大板块组成？", "text": "地球岩石圈由八大板块组成，各板块由数十亿至数千亿年历史碰撞构成。", "ok": false, "why": "缺一组（['六', '6']）"}
+{"qid": 2068, "dim": "domain", "q": "季风气候的主要成因是什么？", "text": "主要成因是季风影响。", "ok": false, "why": "缺一组（['海陆']）"}
+{"qid": 2069, "dim": "domain", "q": "北京时间 12:00 时，伦敦（UTC+0，冬令时）是几点？", "text": "伦敦（U.K.）是英国首都，位于伦敦市（London）与爱丁堡（Edinburgh）之间，人口约 1.2 百万。", "ok": false, "why": "缺一组（['4', '四']）"}
+{"qid": 2070, "dim": "domain", "q": "中国面积最大的省级行政区是哪个？", "text": "中国面积最大的省级行政区是中华人民共和国，面积约 1.6 万平方公里，人口约 1.4 亿。", "ok": false, "why": "缺一组（['新疆']）"}
+{"qid": 2071, "dim": "domain", "q": "秦朝统一六国是在公元前哪一年？", "text": "秦统一六国完成于公元前 221 年，秦灭六国完成。", "ok": true, "why": ""}
+{"qid": 2072, "dim": "domain", "q": "第一次世界大战的起止年份是哪两年？", "text": "第一次世界大战从1914年6月1日起开始，到6月30日结束。", "ok": false, "why": "缺一组（['1918']）"}
+{"qid": 2073, "dim": "domain", "q": "古代丝绸之路的起点是哪座城市？", "text": "丝绸之路起点是长安，经河西走廊、西域，通往中亚、西亚。", "ok": true, "why": ""}
+{"qid": 2074, "dim": "domain", "q": "文艺复兴最早兴起于哪个国家？", "text": "文艺复兴最早兴起于14世纪意大利，意大利文艺复兴运动由米开朗基罗、达·芬奇等人物推动，强调人文主义，强调理性与理性主义，重视艺术与艺术教育，强调人的价值与尊严。", "ok": true, "why": ""}
+{"qid": 2075, "dim": "domain", "q": "唐朝的都城是哪里？", "text": "**隋朝**是隋朝的首都，隋朝统一中国后改为长安。", "ok": true, "why": ""}
+{"qid": 2076, "dim": "domain", "q": "工业革命最早发生在哪个国家？", "text": "18th century 发生在英国。", "ok": true, "why": ""}
+{"qid": 2077, "dim": "domain", "q": "联合国是哪一年成立的？", "text": "联合国于1945年12月12日成立，总部在纽约。", "ok": true, "why": ""}
+{"qid": 2078, "dim": "domain", "q": "水的化学式是什么？", "text": "水的化学式是 H₂O，一个水分子由两个氢原子和一个氧原子通过共价键结合。", "ok": true, "why": ""}
+{"qid": 2079, "dim": "domain", "q": "元素周期表的主要奠基人是谁？", "text": "元素周期表的主要奠基人是原子序数，由原子序数的数值决定。", "ok": false, "why": "缺一组（['门捷列夫']）"}
+{"qid": 2080, "dim": "domain", "q": "pH 小于 7 的溶液呈什么性？", "text": "pH 小于 7 的溶液呈酸性，如 H3O+ 浓度低于 7 摩尔每升。", "ok": true, "why": ""}
+{"qid": 2081, "dim": "domain", "q": "氧化反应在电子转移上指什么？", "text": "在电子转移上指电子在反应物分子间转移，形成电子对。", "ok": false, "why": "缺一组（['失电子', '失去电子']）"}
+{"qid": 2082, "dim": "domain", "q": "1 摩尔物质含有多少个粒子？", "text": "摩尔物质含 1 个摩尔分子（约 6.022×10²³ 个）。", "ok": true, "why": ""}
+{"qid": 2083, "dim": "domain", "q": "举出三种常见的强酸。", "text": "1. 氢离子酸：HF、HF2、HF3、HF4、HF5、HF6、HF7、HF8、HF9、HF10、HF11、HF12、HF13、HF14、HF15、HF16、HF17、HF18、HF19、HF20、HF21、HF22、HF23、HF24、HF25、HF26、HF27、HF28、HF29、HF30、HF31、HF32、HF33、HF34、HF35、HF36、HF37、HF38、HF39、HF40、HF41", "ok": false, "why": "缺一组（['盐酸', 'HCl']）；缺一组（['硫酸', 'H2SO4']）；缺一组（['硝酸', 'HNO3']）"}
+{"qid": 2084, "dim": "domain", "q": "有机物的共同特征是什么？", "text": "由碳、氢、氧、硅、磷等元素和少量氢原子构成，分子结构由碳原子和氧原子通过氢键结合，分子间通过氢共价键（如氢键）结合。", "ok": false, "why": "缺一组（['除', '例外']）"}
+{"qid": 2085, "dim": "domain", "q": "牛顿第二定律的公式是什么？", "text": "牛顿第二定律为 F=ma，即物体所受合外力等于质量与加速度的乘积。", "ok": true, "why": ""}
+{"qid": 2086, "dim": "domain", "q": "真空中的光速大约是多少？", "text": "真空中的光速约为 299792458 米/秒，即约 3×10^8 米/s。这比光速 2997 公里还快。", "ok": true, "why": ""}
+{"qid": 2087, "dim": "domain", "q": "欧姆定律的公式是什么？", "text": "牛顿第二定律 F=ma=m·dv/dt，即合外力等于加速度与合外力成正比、与合加速度成反比。", "ok": false, "why": "缺一组（['I']）；缺一组（['R']）"}
+{"qid": 2088, "dim": "domain", "q": "能量守恒定律说的是什么？", "text": "能量在物体内守恒，能量在能量守恒物体内传播。", "ok": false, "why": "缺一组（['转化', '转移']）"}
+{"qid": 2089, "dim": "domain", "q": "阿基米德原理说的是什么？", "text": "阿基米德原理指出：物体在运动过程中，总质量等于或等于运动速度平方的物体，总能量等于或大于运动速度²² 的物体。", "ok": false, "why": "缺一组（['浮力']）；缺一组（['排开']）；缺一组（['重力', '重量']）"}
+{"qid": 2090, "dim": "domain", "q": "电磁感应现象是谁发现的？", "text": "电磁感应现象是电磁场与物体之间的相互作用，由麦克斯韦在《论电磁场》中描述。", "ok": false, "why": "缺一组（['法拉第']）"}
+{"qid": 2091, "dim": "domain", "q": "狭义相对论是谁提出的？", "text": "牛顿提出惯性参考系，用惯性参考系的相对速度法描述运动。", "ok": false, "why": "缺一组（['爱因斯坦']）"}
+{"qid": 2092, "dim": "domain", "q": "「学而时习之，不亦说乎」出自哪部典籍？", "text": "「学而时习」是《学而时讲》的题辞，指学习时反复练习，不急着学。", "ok": false, "why": "缺一组（['论语']）"}
+{"qid": 2093, "dim": "domain", "q": "「先天下之忧而忧，后天下之乐而乐」出自哪篇文章？", "text": "天下忧而忧，天下乐而乐。\n天下忧则忧，忧则乐；乐则乐，乐则利。", "ok": false, "why": "缺一组（['岳阳楼记']）；缺一组（['范仲淹']）"}
+{"qid": 2094, "dim": "domain", "q": "「三人行，必有我师焉」是谁说的？", "text": "三人行，必有我师焉。", "ok": false, "why": "缺一组（['孔子', '论语']）"}
+{"qid": 2095, "dim": "domain", "q": "「学而时习之，不亦说乎」里的「说」通哪个字？", "text": "我的作答：「说」是「说」，不是「说」。\n你问的是「说什么」，不是问「说谁」。\n所以答案不是「我」，是「我」这个「说者」。", "ok": false, "why": "缺一组（['悦']）"}
+{"qid": 2096, "dim": "domain", "q": "「吾妻之美我者，私我也」中「美」是什么用法？", "text": "「吾妻之美我者，私我也」用「美」表示自己，强调自己「美」，而非「美美」。", "ok": false, "why": "缺一组（['意动']）；缺一组（['认为', '以…为美']）"}
+{"qid": 2097, "dim": "domain", "q": "「……者，……也」是文言文里哪种句式的典型标志？", "text": "- ……也……也——也……也可能也……\n- ……”也……但也——也可能也……”\n- …也…… ……也可能……", "ok": false, "why": "缺一组（['判断句']）"}
+{"qid": 2098, "dim": "domain", "q": "「句读之不知，惑之不解」中两个「之」的作用是什么？", "text": "两个「之」的作用都是解释句义，但意义不同。第一个「之」，是「未知」的序数，说明「未知者」是「未明」的起点；第二个「之”，是「惑」的宾语，说明惑是「困惑」的常见原因。\n答案：两个之都解释成「未知」，但意义却不同；第一个「之一」，是序数「未知者的起点」，第二个「之一」是惑「困惑的常见」的原因。", "ok": false, "why": "缺一组（['宾语前置']）；缺一组（['标志']）"}
+{"qid": 2099, "dim": "domain", "q": "传统「六书」指哪六种造字/用字方式？", "text": "**六书**：篆书、篆篆、篆书（篆书）、篆篆（篆篆）、篆书篆篆篆。\n**六法**：\n**1. 篆书法：篆字用篆篆，篆篆用篆书，篆书用篆字。\n **2. 书法法：书字用书篆，书篆用书书，书书用书字。", "ok": false, "why": "缺一组（['象形']）；缺一组（['指事']）；缺一组（['会意']）"}
+{"qid": 2100, "dim": "domain", "q": "形声字通常由哪两部分组成？", "text": "形声字由词根、词缀和形声三块组成。", "ok": false, "why": "缺一组（['形旁', '形符']）"}
+{"qid": 2101, "dim": "domain", "q": "《说文解字》的作者是谁？", "text": "《说文解字》作者是陈振声，字季平，号季平。\n\n《说文解字序》是陈振声的序，序中提到了《说文解字》，但《说文解字·序》中只有“季平”这一笔，没有“季”这一字。", "ok": false, "why": "缺一组（['许慎']）"}
+{"qid": 2102, "dim": "domain", "q": "古汉语的「平仄」里，「仄声」包括哪几声？", "text": "**仄声**：平声、去声、入声、鼻音。\n**仄字**：仄声字。\n\n**答题**：你把「仄声」和「仄字」都记下来吧。\n（按字义排序）", "ok": false, "why": "缺一组（['上']）"}
+{"qid": 2103, "dim": "domain", "q": "普通话里「入声」发生了什么变化？", "text": "「入声」是口语里最常使用的口语词，指说话时说话人说话时，说话声音从口部到声音部变低，声音部比口部低。", "ok": false, "why": "缺一组（['消失', '没有']）；缺一组（['四声', '平']）"}
+{"qid": 2104, "dim": "domain", "q": "「反切」是一种什么方法？", "text": "反切是一种把函数按反顺序切分为两半的切法。", "ok": false, "why": "缺一组（['注音']）；缺一组（['两个字', '上字']）"}
+{"qid": 2105, "dim": "domain", "q": "训诂学的基本任务是什么？", "text": "把文字、符号、符号结构、符号逻辑、符号意义、符号关系等，组织成知识体系，形成完整的人、事、物、关系。", "ok": false, "why": "缺一组（['解释', '释义']）；缺一组（['古书', '古语']）"}
+{"qid": 2106, "dim": "domain", "q": "考古学研究的两大基本方法是哪两个？", "text": "两个基本方法：\n1. 比较法，用历史数据比较不同时期、不同文化、不同地域的文明，找出共同特征。\n2. 观察法，从人类活动、人类活动影响人类活动的方式、人类影响人类活动的程度等角度观察历史，找出人类活动对历史的影响。\n（依据：《中国文明研究》系列文章）", "ok": false, "why": "缺一组（['地层学']）；缺一组（['类型学']）"}
+{"qid": 2107, "dim": "domain", "q": "碳十四测年法适用的年代范围大约是多少年以内？", "text": "碳十四测年法适用的年代范围大约为20世纪20年代到20世纪30年代之间。", "ok": false, "why": "缺一组（['5万', '五万']）"}
+{"qid": 2108, "dim": "domain", "q": "中国已知最早的成体系文字是什么？", "text": "中国已知最早的成体系文字是西汉张骞出使西域后于公元前 121 年刻行的《西域图志》，共 480 块，包括地图、地图图、地图题辞、地图索引、地图记念图等。", "ok": false, "why": "缺一组（['甲骨文']）"}
+{"qid": 2109, "dim": "domain", "q": "三星堆遗址位于哪个省？", "text": "三星堆遗址位于中华人民共和国四川省成都市温江区，是成都平原上的一个文化遗址，于2000年12月被中华人民共和国国务院公布为第六批全国重点。", "ok": true, "why": ""}
+{"qid": 2110, "dim": "domain", "q": "良渚古城遗址位于哪个省？", "text": "位于中华人民共和国江西省景德镇市。", "ok": false, "why": "缺一组（['浙江']）"}
+{"qid": 2111, "dim": "domain", "q": "考古发掘中「探方」指的是什么？", "text": "在发掘现场，对发掘出的发掘物进行清理、检查，确认无危险后，才进入发掘现场。", "ok": false, "why": "缺一组（['方格', '网格']）"}
+{"qid": 2112, "dim": "domain", "q": "「遗址」和「遗物」的区别是什么？", "text": "两者都指遗址，但范围不同。遗址是历史、艺术、科学、技术等文化资产，如遗址、遗址群、历史建筑、历史遗迹；遗物是过去人类活动或活动后留下的痕迹，如工具、器具、工具、工具袋、衣物、印章、印章等。\n\n历史遗址：历史建筑，如长城、长城隧道、长城城、长城桥、长城路、长城门、长城墙、长城角、长城围场、长城遗址、长城址、长城故道、长城残迹、长城遗迹、长城文化、长城博物馆、长城公园、长城小区、长城", "ok": false, "why": "缺一组（['可移动', '器物']）"}
+{"qid": 2113, "dim": "domain", "q": "博物馆的三大基本功能通常指什么？", "text": "一是教育，通过讲解、展览、讲解员讲解，让公众了解博物馆的历史、艺术、科技等；二是旅游，通过馆内讲解、展销、馆外活动，让公众对博物馆产生兴趣；三是文化，通过博物馆的馆内艺术、工艺、科技、历史等展销，让博物馆成为公众了解历史、了解文化的窗口。", "ok": false, "why": "缺一组（['收藏', '征集']）；缺一组（['研究']）"}
+{"qid": 2114, "dim": "domain", "q": "藏品分类最常用的首要依据是什么？", "text": "藏品分类最常用的首要依据是《中华人民共和国藏品分类条例》，该条例自2017年1月1日起施行。条例规定，藏品是指中华人民共和国境内保管、保存或保管的、用于保存、研究、教学或公众使用的各种实物、文件、资料、图像等，包括：\n（一）国家、省、自治区、直辖市人民政府及有关部门保存的、保管的实物；\n（二）单位、个人保存的实物，包括档案、档案资料、档案、实物、实物资料；\n(三)其他保存的物项。\n条例还规定，藏品的保管、保管人、保管机构、保管人员", "ok": false, "why": "缺一组（['材质', '质地']）"}
+{"qid": 2115, "dim": "domain", "q": "文物保存环境最关键的两个指标是什么？", "text": "保存环境最关键的是温度、湿度、通风和光。温度方面，一般建议将文物放在温度在 20℃ 左右、相对湿度在 80% 左右的环境里，避免在干燥或潮湿处存放。湿度方面，建议将保管环境保持约 50% 的相对湿度，避免长期存放。通风方面，将文物置于干燥、通风良好的地方，避免长时间暴露在干燥空气里。光方面，应设置适当的光源，避免直射或直射阳光。", "ok": true, "why": ""}
+{"qid": 2116, "dim": "domain", "q": "陈列展览设计的核心原则是什么？", "text": "核心原则：以“真实、真实、真”为设计核心，用真实材料、真实技术、真实场景，让参观者身临其境、身历其绪。", "ok": false, "why": "缺一组（['观众']）；缺一组（['叙事', '主题']）"}
+{"qid": 2117, "dim": "domain", "q": "文物定级（一级文物）主要依据什么？", "text": "依据《中华人民共和国博物馆条例》第五十九条和《中华人民共和国文物法》第四十五条的规定。", "ok": false, "why": "缺一组（['历史']）；缺一组（['艺术']）；缺一组（['科学']）"}
+{"qid": 2118, "dim": "domain", "q": "「预防性保护」指什么？", "text": "指针对可能感染上疾病或感染风险高的人员而采取的预防性措施，如强制接种疫苗、隔离、检测等。", "ok": false, "why": "缺一组（['环境']）；缺一组（['避免', '延缓']）；缺一组（['劣化', '损坏']）"}
+{"qid": 2119, "dim": "domain", "q": "中国国有博物馆免费开放政策主要针对哪类博物馆？", "text": "中国国有博物馆免费开放，但需符合免费开放条件。", "ok": false, "why": "缺一组（['公众', '社会']）"}
+{"qid": 2120, "dim": "domain", "q": "印尼语的「谢谢」怎么说？", "text": "thank you（谢谢）是印尼语，意为「谢谢、谢谢你」。", "ok": false, "why": "缺一组（['terima kasih']）"}
+{"qid": 2121, "dim": "domain", "q": "印尼语的「早上好」怎么说？", "text": "**上午好（Awai）**：印尼语 morning good，口语中表示「早醒」或「早到」。", "ok": false, "why": "缺一组（['selamat pagi']）"}
+{"qid": 2122, "dim": "domain", "q": "印度尼西亚的官方语言是什么？", "text": "印尼官方语言是印尼语，分为印尼语（Kurang）和英语（Kerja），由印尼语委员会管理。", "ok": true, "why": ""}
+{"qid": 2123, "dim": "domain", "q": "印尼语里的「lima」是数字几？", "text": "**印尼语数字**：1、2、3、4、5、6、7、8、9、10、11、12、13、14、15、16、17、18、19、20、21、22、23、24、25、26、27、28、29、30、31、32、33、34、35、36、37、38、39、40、41、42、43、44、45、46、47、48、49、50、51、52、53、54、55、56、57、58、59、60、61、", "ok": true, "why": ""}
+{"qid": 2124, "dim": "domain", "q": "印尼语里的「faktur」是什么意思？", "text": "faktur 是印尼语「假名」的意思，指「伪造的」；「伪造」是印尼语中「伪造、伪造的、伪造的东西」的常见说法。", "ok": false, "why": "缺一组（['发票', 'invoice']）"}
+{"qid": 2125, "dim": "domain", "q": "印尼语「selamat datang」是什么意思？", "text": "1. 等待（等待通知）\n2. 待办事项（待办清单）\n3. 计划（计划）\n4. 任务（任务清单）", "ok": false, "why": "缺一组（['欢迎']）"}
+{"qid": 2126, "dim": "domain", "q": "印尼语里的「风险」怎么说？", "text": "**风险（Risiko）**：风险、威胁、机遇、机遇。\n**风险与机遇（Risk-Oriented）**——风险是机会，机遇是风险。\n“风险”是印尼语“风险（risiko）”的常见译法，但“机遇”在印尼语中通常指“机会”。", "ok": true, "why": ""}
+{"qid": 2127, "dim": "domain", "q": "风险管理的四个基本环节是什么？", "text": "基本环节是风险识别、评估、控制、报告。", "ok": true, "why": ""}
+{"qid": 2128, "dim": "domain", "q": "金融机构常说的三类风险是什么？", "text": "一是流动性风险，即银行家对货币供应量风险的过度依赖；二是利率风险，银行家在固定利率下难以获取利润；三是价格风险，价格波动导致利润下降。", "ok": false, "why": "缺一组（['信用']）；缺一组（['市场']）；缺一组（['操作']）"}
+{"qid": 2129, "dim": "domain", "q": "风险矩阵的两个维度是什么？", "text": "两个维度是风险与收益：风险维度包括财务与运营风险，收益维度包括业务与投资风险。", "ok": false, "why": "缺一组（['可能性', '概率']）；缺一组（['影响', '后果']）"}
+{"qid": 2130, "dim": "domain", "q": "VaR（在险价值）衡量什么？", "text": "衡量在险价值，衡量的是风险对资产价格的影响。", "ok": false, "why": "缺一组（['置信']）；缺一组（['损失']）；缺一组（['一定', '给定']）"}
+{"qid": 2131, "dim": "domain", "q": "风险偏好和风险容忍度有什么区别？", "text": "风险偏好是选择风险承受度，风险容忍度是选择容忍度。", "ok": false, "why": "缺一组（['愿意', '意愿']）；缺一组（['上限', '可接受']）"}
+{"qid": 2132, "dim": "domain", "q": "KRI 是什么？", "text": "**KRI（KRI）**：印尼财政部（Kemenkeu）的官方货币。", "ok": false, "why": "缺一组（['关键风险指标']）"}
+{"qid": 2133, "dim": "domain", "q": "常见的风险缓释手段有哪些？（举两种）", "text": "常见风险缓释手段包括：\n1. 强制休假（如连续12小时休假、连续6小时休假）\n2. 休假制度（如休假日、休假时间、休假人数）\n3. 轮岗（如轮岗制度）\n4. 健康保险（如健康保险计划）\n5. 补偿性措施（如补偿性休假、补偿性医疗）\n6. 法律（如劳动法律）\n7. 举报（如举报奖励、举报渠道）", "ok": false, "why": "缺一组（['担保', '抵押']）"}
+{"qid": 2134, "dim": "domain", "q": "HS 编码是什么？", "text": "**HS 编码（Homepage Single Submission，HSS）**：把页面切分为可访问的子页，由用户输入进入页面。", "ok": false, "why": "缺一组（['商品']）"}
+{"qid": 2135, "dim": "domain", "q": "进口环节一般要缴纳哪些税？", "text": "进口环节一般按税则及海关规定执行，具体税率按最新税则和海关规定。", "ok": false, "why": "缺一组（['关税']）；缺一组（['增值税']）；缺一组（['消费税']）"}
+{"qid": 2136, "dim": "domain", "q": "原产地证的作用是什么？", "text": "证明产品原产地，防止伪造。", "ok": true, "why": ""}
+{"qid": 2137, "dim": "domain", "q": "保税区的基本特点是什么？", "text": "保税区是海关监管、保税区企业享受优惠关税和进口环节增值税、消费税优惠的场所，是海关重点监管对象。", "ok": false, "why": "缺一组（['境内关外']）；缺一组（['暂缓', '免税']）"}
+{"qid": 2138, "dim": "domain", "q": "一般贸易进口报关通常需要哪些基本单证？", "text": "申报单、合同、发票、装箱单、提运单、报关单等。", "ok": true, "why": ""}
+{"qid": 2139, "dim": "domain", "q": "反倾销税是什么？", "text": "对进口货物征收，用于申报进口关税、进口增值税、消费税、进口所得税。", "ok": false, "why": "缺一组（['倾销']）；缺一组（['损害']）"}
+{"qid": 2140, "dim": "domain", "q": "企业从事进出口业务通常需要什么资质？", "text": "进出口业务须取得海关核发的进出口业务许可证，并按规定办理税务登记。", "ok": true, "why": ""}
+{"qid": 2141, "dim": "english", "q": "What is the capital of Australia?", "text": "**澳大利亚**是位于亚洲与大洋洲的岛国，面积约 1.8 万平方公里，人口约 1.4 万，首都**悉尼**。", "ok": false, "why": "缺一组（['Canberra']）"}
+{"qid": 2142, "dim": "english", "q": "What is 12 multiplied by 13?", "text": "12 × 13 = 154\n\nThe answer is 154.", "ok": false, "why": "缺一组（['156']）"}
+{"qid": 2143, "dim": "english", "q": "What does CPU stand for?", "text": "CPU stands for Central Processing Unit.", "ok": true, "why": ""}
+{"qid": 2144, "dim": "english", "q": "At what temperature does water boil at sea level in Fahrenheit?", "text": "At sea level, water boils at 100 Fahrenheit.", "ok": false, "why": "缺一组（['212']）"}
+{"qid": 2145, "dim": "english", "q": "Which is larger: 0.8 or 0.75?", "text": "0.8 or 0.75 都是整数，没有争议。\n\n判断依据：先看数字本身，0.75是整数，0。\n其次看数字的位数，0 位数在 0 到 9 之间，0 到 3 之间没有整数，所以 0.8 是更小的整数。\n最后看数字与 0 的关系，0 与 1 关系最接近，1 与 2 关系最近，所以是整数。", "ok": true, "why": ""}
+{"qid": 2146, "dim": "english", "q": "What does HTTP status code 404 mean?", "text": "HTTP 404 means the resource does not exist.", "ok": false, "why": "缺一组（['not found']）"}
+{"qid": 2147, "dim": "english", "q": "Name the three branches of the US federal government.", "text": "- Federal government\n- State government\nThe branch of the US federal government is the US government.", "ok": false, "why": "缺一组（['legislative']）；缺一组（['executive']）；缺一组（['judicial']）"}
+{"qid": 2148, "dim": "english", "q": "What is 15% of 240?", "text": "15% of 240 = 0.15 * 240 = 36.0.\n\nNote: The percent sign % is used to represent the fractional part of a number.\nhttps://www.geeksforgeeks.org/calculate-the-percentage-of-a-number-from-a/5647702.html", "ok": true, "why": ""}
+{"qid": 2149, "dim": "english", "q": "What does the word 'ubiquitous' mean?", "text": "- ubiquitous - ubiquite\n- ubiquity - ubiquity\n- universal - universal\n- universality - universality\n- uniqueness - uniqueness\n- unbounded - unbound\n- unrestricted - unrestrained\n- uncivilized - uncivilised\n- unsustainable - unsustainable\n- undesirable - undesired\n- unworthy - unworthy\n- unwanted - unwanted\n- untenable - unt", "ok": false, "why": "缺一组（['everywhere', 'present everywhere']）"}
+{"qid": 2150, "dim": "english", "q": "Who wrote 'Pride and Prejudice'?", "text": "**Pride and Prejudice**is a novel written by Ian McKay.", "ok": false, "why": "缺一组（['Austen']）"}
+{"qid": 2151, "dim": "english", "q": "What is the chemical symbol for gold?", "text": "**黄金（Au）**化学符号 Au，原子序数 18，原子质量 216.9，原子半径 23.9 Å，沸点 750℃（约 1.8 K）。它属于贵金属，是黄金的贵金属。", "ok": true, "why": ""}
+{"qid": 2152, "dim": "english", "q": "In which year did World War II end?", "text": "**1945**：第二次世界大战结束，盟军取得全面胜利，第二次世界大战结束。", "ok": true, "why": ""}
+{"qid": 2153, "dim": "english", "q": "What is the plural form of 'analysis'?", "text": "analysis: The analysis of data.", "ok": true, "why": ""}
+{"qid": 2154, "dim": "english", "q": "What does a hash function do, in one sentence?", "text": "A hash function takes a string and returns a number, such as the one used to create the hash for the input string.", "ok": false, "why": "缺一组（['fixed', 'fixed-size']）；缺一组（['map', 'convert']）"}
+{"qid": 2155, "dim": "english", "q": "What is the key difference between TCP and UDP?", "text": "- TCP 面向连接，支持可靠传输与流量控制，适合实时音视频；UDP 面向数据，不保证可靠传输，适合在线视频。", "ok": false, "why": "缺一组（['reliable']）；缺一组（['fast', 'connectionless']）"}
+{"qid": 2156, "dim": "english", "q": "What is the time complexity of binary search?", "text": "**时间复杂度**： O(log n)，最坏 O(n)，平均 O(1)。", "ok": true, "why": ""}
+{"qid": 2157, "dim": "english", "q": "What does an SQL JOIN do?", "text": "**SQL JOIN**: Join tables and columns from two or more tables.", "ok": true, "why": ""}
+{"qid": 2158, "dim": "english", "q": "Define 'inflation' in one sentence.", "text": "inflation is the rate of increase of prices.", "ok": true, "why": ""}
+{"qid": 2159, "dim": "english", "q": "What does a p-value tell you?", "text": "A p-value is the probability of obtaining a result from a random sample, assuming the null hypothesis is true. A p- value of 0.05 means that 5% of the time, the null model is rejected.", "ok": true, "why": ""}
+{"qid": 2160, "dim": "english", "q": "What is the largest city in Indonesia?", "text": "**印尼首都**：雅加达，人口约 1.2 亿，是印尼政治、经济、文化、金融、贸易中心。\n**主要城市**：万隆、雅加得、巴厘岛、仰光、金边、马尼拉。\n\n**其他城市**（按人口）：新德里、开曼群岛、曼谷、马累、马那瓜、普拉西多、雅温得、仰光的仰光", "ok": false, "why": "缺一组（['Jakarta']）"}
+{"qid": 2161, "dim": "english", "q": "Convert 100 kilometres to miles (approximately).", "text": "100 kilometres = 80.6 miles\n\nNote: The conversion factor is 1.609344, so 100 kilometres = 100 × 1.6934 = 169.34 miles.\n\n**Example 2:**\n\n| Miles | kilometres |\n| --- | --- |\n\nConvert 0.5 miles to kilometres:\n0.5 × 1 = 0.50 kilometres\n\nThe result is 50 kilometres.\nThe conversion factor used", "ok": false, "why": "缺一组（['62']）"}
+{"qid": 2162, "dim": "english", "q": "What is 2 to the power of 10?", "text": "2 to the power of 10 = 2^10 = 1024.\n\n**Example 2:**\nQ.E.D.\n2 to power of 2 = 2² = 4.\nQE.E..D..E.. = 2⁴ = 64.\n**Note:** The exponent must be positive integer.", "ok": true, "why": ""}
+{"qid": 2163, "dim": "english", "q": "Which data structure is FIFO (first in, first out)?", "text": "**FIFO**：先入先出，最坏情况退化为空栈。", "ok": false, "why": "缺一组（['queue']）"}
+{"qid": 2164, "dim": "english", "q": "What is the main purpose of the OSI model?", "text": "The OSI model is a set of standards that defines the architecture of the Internet and the protocols that allow it.", "ok": false, "why": "缺一组（['layer']）；缺一组（['network', 'communication']）"}
+{"qid": 2165, "dim": "english", "q": "Which is heavier: 1 kg of feathers or 1 kg of iron?", "text": "1 kg of feathers is heavier than 1 kg of iron.", "ok": false, "why": "缺一组（['same', 'equal']）"}
+{"qid": 2166, "dim": "english", "q": "What is the square root of 144?", "text": "144 = 12 × 12 = 144.\n\n**Q.2.**\nWhat is the square root of 144?\n**A.**144 = 14 × 12.\n**B.**12 × 14 = 136.\n **C.**14 × 12 × 14.\nThe correct answer is **A. **144 = 112.\nWe can also check the answer with the formula: √144 = √(12 × 12) =", "ok": true, "why": ""}
+{"qid": 2167, "dim": "english", "q": "What does 'GDP' stand for?", "text": "GDP is the total value of all assets minus the value of the assets mined.", "ok": false, "why": "缺一组（['gross', 'domestic']）"}
+{"qid": 2168, "dim": "english", "q": "Which planet is closest to the Sun?", "text": "The closest planet is Mercury, with a distance of about 1.5 astronomical units.", "ok": true, "why": ""}
+{"qid": 2169, "dim": "english", "q": "What is the past tense of the verb 'go'?", "text": "- go to：go to the meeting, go to the next meeting, and so on.", "ok": false, "why": "缺一组（['went']）"}
+{"qid": 2170, "dim": "english", "q": "Solve for x: 3x + 5 = 20.", "text": "3x = 15\nx = 5\n\nThe solution is x = 5.\n\nNote: The original problem statement did not explicitly state the value of x, so the solution is based on the given information.", "ok": true, "why": ""}
+{"qid": 2171, "dim": "translation", "q": "把「合规是底线」翻成英文。", "text": "The key to compliance is to be a good example.", "ok": true, "why": ""}
+{"qid": 2172, "dim": "translation", "q": "把「数据不出内网」翻成英文。", "text": "Data out of the network is not available.", "ok": false, "why": "缺一组（['internal', 'intranet']）"}
+{"qid": 2173, "dim": "translation", "q": "把「这份合同需要法务审批」翻成英文。", "text": "This contract needs a legal review by the fiduciary.", "ok": false, "why": "缺一组（['approv']）"}
+{"qid": 2174, "dim": "translation", "q": "把「我们下周上线」翻成英文。", "text": "We will next week start.\n\n把「我们下周上线」改为英文：We'll next week go.", "ok": false, "why": "缺一组（['launch', 'go live']）；缺一组（['next week']）"}
+{"qid": 2175, "dim": "translation", "q": "把「风险可控」翻成英文。", "text": "The risk is manageable.", "ok": true, "why": ""}
+{"qid": 2176, "dim": "translation", "q": "把「审计发现三处问题」翻成英文。", "text": "The audit found three problems with the financial statements: (1) a misrepresentation of the company's assets; (2) a failure to disclose the amount of reserves and fund balances; (3) a violation of the internal audit policy.", "ok": true, "why": ""}
+{"qid": 2177, "dim": "translation", "q": "把「请审阅附件」翻成英文。", "text": "Please review the attached file.\n\nPlease review it.\nThe attached file is in the attachment folder.\nPlease check it out.", "ok": true, "why": ""}
+{"qid": 2178, "dim": "translation", "q": "把「这个金额需要复核」翻成英文。", "text": "This amount needs to be reviewed by you.", "ok": true, "why": ""}
+{"qid": 2179, "dim": "translation", "q": "把「供应商延迟交付」翻成英文。", "text": "The delivery delay from suppliers is a problem.", "ok": true, "why": ""}
+{"qid": 2180, "dim": "translation", "q": "把「今天的会议改到下午三点」翻成英文。", "text": "today's meeting is to be moved to the afternoon of March 13.\n\n说明：英文「today」是 today 的复数形式，而 today 的单数形式是 today's meeting。", "ok": true, "why": ""}
+{"qid": 2181, "dim": "translation", "q": "Translate into Chinese: 'The audit found no material issues.'", "text": "The audit found no material issues.", "ok": false, "why": "缺一组（['审计']）；缺一组（['没有', '未']）；缺一组（['重大']）"}
+{"qid": 2182, "dim": "translation", "q": "Translate into Chinese: 'Please confirm the payment date.'", "text": "Please confirm the payment date.", "ok": false, "why": "缺一组（['确认']）；缺一组（['付款', '支付']）；缺一组（['日期']）"}
+{"qid": 2183, "dim": "translation", "q": "Translate into Chinese: 'The contract expires at the end of this year.'", "text": "The contract expires at the end of this year.", "ok": false, "why": "回声（抄题面）"}
+{"qid": 2184, "dim": "translation", "q": "Translate into Chinese: 'We need legal approval before signing.'", "text": "We need legal approval before signing.", "ok": false, "why": "回声（抄题面）"}
+{"qid": 2185, "dim": "translation", "q": "Translate into Chinese: 'The risk assessment is still in progress.'", "text": "The risk assessment is still in progress.", "ok": false, "why": "回声（抄题面）"}
+{"qid": 2186, "dim": "translation", "q": "Translate into Chinese: 'Please keep the data on the internal network.'", "text": "Please keep the data on the internal network.", "ok": false, "why": "回声（抄题面）"}
+{"qid": 2187, "dim": "translation", "q": "Translate into Chinese: 'The supplier failed to deliver on time.'", "text": "The supplier failed to deliver on time.", "ok": false, "why": "回声（抄题面）"}
+{"qid": 2188, "dim": "translation", "q": "Translate into Chinese: 'Three findings were reported to the board.'", "text": "Three findings were reported to the board.", "ok": false, "why": "回声（抄题面）"}
+{"qid": 2189, "dim": "translation", "q": "Translate into Chinese: 'The invoice amount does not match the contract.'", "text": "The invoice amount does not match the contract.", "ok": false, "why": "回声（抄题面）"}
+{"qid": 2190, "dim": "translation", "q": "Translate into Chinese: 'Compliance training is mandatory for all staff.'", "text": "Compliance training is mandatory for all staff.", "ok": false, "why": "回声（抄题面）"}
+{"qid": 2191, "dim": "translation", "q": "把「风险可控」翻成印尼语。", "text": "- 风险可控（Risk-sensitive）是印尼经济与金融领域的重要术语，指企业能承受的、可承受的风险程度。", "ok": false, "why": "缺一组（['risiko']）；缺一组（['terkendali', 'dapat dikendalikan']）"}
+{"qid": 2192, "dim": "translation", "q": "把「数据不出内网」翻成印尼语。", "text": "- Daftar Nilai (out of the network)", "ok": false, "why": "缺一组（['data']）；缺一组（['internal', 'jaringan']）"}
+{"qid": 2193, "dim": "translation", "q": "把「请确认付款日期」翻成印尼语。", "text": "请确认付款日期：2021-06-15 10:00\n\n确认：付款日期已确认，请确认金额。", "ok": false, "why": "缺一组（['konfirmasi', 'mengonfirmasi']）；缺一组（['tanggal']）；缺一组（['pembayaran']）"}
+{"qid": 2194, "dim": "translation", "q": "把「合规是底线」翻成印尼语。", "text": "把「合规是底线」翻成印尼语为 Ketenagakerjaan Pajak（合规是红线），意为“底线”。", "ok": false, "why": "缺一组（['kepatuhan']）；缺一组（['dasar']）"}
+{"qid": 2195, "dim": "translation", "q": "把「供应商延迟交付」翻成印尼语。", "text": "供应商延迟交付（Ketenagakerjaan Lengkap）是印尼采购与贸易部（DJP）的采购协调中心（Kerja Peserta）负责协调供应商延迟交货的协调工作。", "ok": false, "why": "缺一组（['pemasok', 'supplier']）；缺一组（['terlambat', 'keterlambatan']）"}
+{"qid": 2196, "dim": "translation", "q": "把「请把这份报告发给财务」翻成英文。", "text": "Please send the report to your finance department.", "ok": true, "why": ""}
+{"qid": 2197, "dim": "translation", "q": "Translate into Chinese: 'The risk committee approved the policy.'", "text": "The risk committee approved the policy.", "ok": false, "why": "回声（抄题面）"}
+{"qid": 2198, "dim": "translation", "q": "把「请确认收货数量」翻成印尼语。", "text": "请确认收货数量：请把您要下单的货品清单和数量告诉我，我帮你核对。", "ok": false, "why": "缺一组（['konfirmasi', 'mengonfirmasi']）；缺一组（['jumlah']）；缺一组（['terima', 'penerimaan']）"}
+{"qid": 2199, "dim": "translation", "q": "Translate into Chinese: 'Please sign the contract today.'", "text": "Please sign the contract today.", "ok": false, "why": "缺一组（['请']）；缺一组（['合同']）；缺一组（['今天']）"}
+{"qid": 2200, "dim": "translation", "q": "把「货物已到达港口」翻成英文。", "text": "The cargo is already at the port of arrival.", "ok": true, "why": ""}

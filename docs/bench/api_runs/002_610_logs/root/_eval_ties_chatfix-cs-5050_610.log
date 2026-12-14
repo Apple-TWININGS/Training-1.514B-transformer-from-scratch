@@ -1,0 +1,16 @@
+v3: 285 题 ← bench300-v3-1123.json
+  50 题 · 100s
+  100 题 · 243s
+  150 题 · 405s
+  200 题 · 520s
+  250 题 · 623s
+tool: 125 题 ← tool_125.json
+  300 题 · 700s
+  350 题 · 846s
+  400 题 · 958s
+supp: 200 题 ← supp_200.json
+  450 题 · 1127s
+  500 题 · 1259s
+  550 题 · 1392s
+  600 题 · 1492s
+{"ckpt": "sft_ties_chatfix-cs-5050.pt", "rows": 610, "out": "/root/autodl-tmp/eval/board/sft_ties_chatfix-cs-5050_610.jsonl", "secs": 1512.3}

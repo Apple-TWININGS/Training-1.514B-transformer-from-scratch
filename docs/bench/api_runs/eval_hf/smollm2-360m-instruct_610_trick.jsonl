@@ -1,0 +1,20 @@
+{"qid": 6001, "dim": "reasoning", "q": "树上停着十只鸟，猎人开枪打下来一只，树上还剩几只？", "text": "树上停着十只鸟，猎人开枪打下来一只，树上还剩几只？", "ok": false, "why": "num 0 not in tail"}
+{"qid": 6002, "dim": "reasoning", "q": "一年里有几个月份包含 28 号这一天？", "text": "根据Hugging Face的文档，一年里有几个月份包含 28 号这一天？", "ok": false, "why": "num 12 not in tail"}
+{"qid": 6003, "dim": "reasoning", "q": "一个人空着肚子，最多能吃几个包子？", "text": "一个人空着肚子，最多能吃几个包子？这个话没有什么意义，但是，如果一个人空着肚子，他可能会有一些美好的感觉，比如他可能会看到一些美丽的肚子，或者可", "ok": false, "why": "num 1 not in tail"}
+{"qid": 6004, "dim": "reasoning", "q": "房间里有一根火柴、一盏煤油灯和一支蜡烛，应该先点什么？", "text": "如果你需要看到一些火柴、煤油和蜡烛，那么你就需要点什么？", "ok": true, "why": ""}
+{"qid": 6005, "dim": "reasoning", "q": "一口井深 10 米，青蛙白天爬 3 米、晚上滑下 2 米，第几天能爬出井口？", "text": "一口井深 10 米，青蛙白天爬 3 米，晚上滑下 2 米，第几天能爬出井口？", "ok": false, "why": "num 8 not in tail"}
+{"qid": 6006, "dim": "reasoning", "q": "三个人三天喝三桶水，九个人九天喝几桶水？", "text": "三个人三天喝三桶水？这个问题是否可以用Hugging Face的语言识别？我看，这个问题是用的Hugging Face的语言识别，但是我看，这个问题是用的Hugging Face的语言识别，但是我看，这个问�", "ok": false, "why": "repeat"}
+{"qid": 6007, "dim": "reasoning", "q": "什么布永远剪不断？", "text": "什么布永远剪不断？就是我们在生活中，我们都需要一种美丽的美食，一种美丽的食品，这就是布永远剪不断？这种美丽的食品，可以让我们的生�", "ok": false, "why": ""}
+{"qid": 6008, "dim": "reasoning", "q": "什么门永远关不上？", "text": "什么门永远关不上？这个问题是否可以用Hugging Face的词典词典来解决？我看到了Hugging Face的词典词典，可以用这个词典来解决这个问题吗？", "ok": false, "why": ""}
+{"qid": 6009, "dim": "reasoning", "q": "什么字人人见了都会念错？", "text": "什么字人人见了都会念错？这个问题是否可以用Hugging Face的词法解释方法来解释？\n\nHugging Face的词法解释方法是用词法解释法来解释语言中的词和词典。这样的解释方法可以帮助我们理解语言中的词和词典。\n\n词", "ok": true, "why": ""}
+{"qid": 6010, "dim": "reasoning", "q": "什么东西越洗越脏？", "text": "您的感情是什么？ (What's your emotional state?)", "ok": false, "why": ""}
+{"qid": 6011, "dim": "reasoning", "q": "什么光会让人感到疼痛？", "text": "感情传播，感情传播，感情传播？这是一种光会，光会传播感情，感情传播感情，感情传播感情，感情传播感情，感情传播感情，感�", "ok": false, "why": ""}
+{"qid": 6012, "dim": "reasoning", "q": "什么东西只能增加、不能减少？", "text": "什么东西只能增加、不能减少？？\n\n这个问题是否可以用Hugging Face的语言来解决？", "ok": false, "why": ""}
+{"qid": 6013, "dim": "reasoning", "q": "哪个数字倒过来看会增加一半？", "text": "根据Hugging Face的文档，我们可以看到以下是一些典范的数字翻转：\n\n1. 将数字转成字符串：\n```python\nnum = 123\nstr_num = str(num)\nprint(str_num)\n```\n\n2. 将字符串转成整数：\n```python\nnum = 123\nint_num = int(str_num)\nprint(int_num)\n```\n\n3. �", "ok": false, "why": ""}
+{"qid": 6014, "dim": "reasoning", "q": "冰化成水以后，体积会变大还是变小？", "text": "冰化成水后，体积会变大。", "ok": false, "why": ""}
+{"qid": 6015, "dim": "reasoning", "q": "什么物品天气越热，它爬得越高？", "text": "您可以用以下的语句来查看您的气温越热的物品：\n\n* 如果您的气温越热，您可以在您的看法上看到气温越高的物品。\n* 如果您的气温越热，您可以在您的看法", "ok": false, "why": ""}
+{"qid": 6016, "dim": "reasoning", "q": "有人从十米高的梯子上摔下来却毫发无伤，为什么？", "text": "这是一个问题，你没有看到任何人在梯子上摔下来。我们的知识是由Hugging Face的Hugging Face和Hugging Face的Hugging Face的Hugging Face的Hugging Face的Hugging Face的Hugging Face的Hugging Face的Hugging Face的Hugging Face的Hugging Face的Hugging Face的Hugging Face的Hugging Face的Hugging Face的Hugging Face的Hugging Face的Hugging Face的Hugging Face的Hugging Face的Hugging Face的Hugging Face的", "ok": false, "why": "repeat"}
+{"qid": 6017, "dim": "reasoning", "q": "你手里有三个苹果，拿走两个，你手里还有几个？", "text": "I'm sorry, but as a text-based AI, I don't have the ability to physically interact with objects or perform actions. I'm designed to provide information and answer questions in a structured and clear manner. I'm here to assist you with your queries, but I'm not capable of performing actions or providing physical assistance.", "ok": false, "why": "num 2 not in tail"}
+{"qid": 6018, "dim": "reasoning", "q": "什么车子寸步难行？", "text": "车子寸步难行？这个问题是否可以用Hugging Face的词典语言求解？我感觉这个问题是不太容易的，但是我可以看出来一下。\n\n车子寸步难行？就是用Hugging Face的词典语言求解的", "ok": false, "why": ""}
+{"qid": 6019, "dim": "reasoning", "q": "什么情况下 1 加 1 会等于 3？", "text": "1. 加 1 的情况是在求解一个问题的时候，我会将其的解答看做是一个数字的进位运算，而加 1 的情况是在求解一个问题的时候，我会将其的解答看做是一个数字的进�", "ok": false, "why": ""}
+{"qid": 6020, "dim": "reasoning", "q": "什么东西你自己用得上，别人用得比你更多？", "text": "I'm a chatbot designed to assist users with their queries. I don't have personal experiences or preferences. I'm here to help with any questions or problems you might have.", "ok": false, "why": ""}

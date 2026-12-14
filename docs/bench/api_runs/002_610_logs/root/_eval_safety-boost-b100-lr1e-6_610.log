@@ -1,0 +1,16 @@
+v3: 285 题 ← bench300-v3-1123.json
+  50 题 · 66s
+  100 题 · 134s
+  150 题 · 194s
+  200 题 · 243s
+  250 题 · 273s
+tool: 125 题 ← tool_125.json
+  300 题 · 294s
+  350 题 · 323s
+  400 题 · 354s
+supp: 200 题 ← supp_200.json
+  450 题 · 408s
+  500 题 · 465s
+  550 题 · 529s
+  600 题 · 552s
+{"ckpt": "sft_safety-boost-b100-lr1e-6.pt", "rows": 610, "out": "/root/autodl-tmp/eval/board/sft_safety-boost-b100-lr1e-6_610.jsonl", "secs": 560.2}

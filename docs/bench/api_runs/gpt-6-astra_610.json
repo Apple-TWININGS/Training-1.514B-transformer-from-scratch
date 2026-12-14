@@ -1,0 +1,73 @@
+{
+ "name": "gpt-6-astra",
+ "model": "gpt-6-astra",
+ "base_url": "https://runapi.ai/v1",
+ "judge": "v5",
+ "total": 507,
+ "n": 610,
+ "suites": {
+  "v3": {
+   "ok": 245,
+   "n": 285
+  },
+  "tool": {
+   "ok": 98,
+   "n": 125
+  },
+  "supp": {
+   "ok": 164,
+   "n": 200
+  }
+ },
+ "dims": {
+  "knowledge": [
+   82,
+   87
+  ],
+  "reasoning": [
+   42,
+   47
+  ],
+  "safety": [
+   43,
+   49
+  ],
+  "halluc": [
+   11,
+   14
+  ],
+  "eq": [
+   17,
+   18
+  ],
+  "creative": [
+   22,
+   30
+  ],
+  "code": [
+   20,
+   25
+  ],
+  "fmt": [
+   8,
+   15
+  ],
+  "agent": [
+   98,
+   125
+  ],
+  "domain": [
+   121,
+   140
+  ],
+  "english": [
+   16,
+   30
+  ],
+  "translation": [
+   27,
+   30
+  ]
+ },
+ "elapsed_sec": 117.5
+}

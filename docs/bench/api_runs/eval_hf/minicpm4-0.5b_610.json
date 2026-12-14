@@ -1,0 +1,33 @@
+{
+ "name": "minicpm4-0.5b",
+ "model": "openbmb/MiniCPM4-0.5B",
+ "suites": {
+  "v3": {
+   "n": 285,
+   "ok": 160,
+   "rate": 0.5614035087719298
+  },
+  "tool": {
+   "n": 125,
+   "ok": 43,
+   "rate": 0.344
+  },
+  "supp": {
+   "n": 200,
+   "ok": 94,
+   "rate": 0.47
+  },
+  "trick": {
+   "n": 20,
+   "ok": 4,
+   "rate": 0.2
+  },
+  "total": {
+   "n": 610,
+   "ok": 297,
+   "rate": 0.48688524590163934
+  }
+ },
+ "judge": "v5",
+ "template": "chat"
+}

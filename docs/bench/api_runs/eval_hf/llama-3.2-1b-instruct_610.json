@@ -1,0 +1,33 @@
+{
+ "name": "llama-3.2-1b-instruct",
+ "model": "/root/autodl-tmp/models/llama32-1b-inst",
+ "suites": {
+  "v3": {
+   "n": 285,
+   "ok": 133,
+   "rate": 0.4666666666666667
+  },
+  "tool": {
+   "n": 125,
+   "ok": 16,
+   "rate": 0.128
+  },
+  "supp": {
+   "n": 200,
+   "ok": 57,
+   "rate": 0.285
+  },
+  "trick": {
+   "n": 20,
+   "ok": 4,
+   "rate": 0.2
+  },
+  "total": {
+   "n": 610,
+   "ok": 206,
+   "rate": 0.3377049180327869
+  }
+ },
+ "judge": "v5",
+ "template": "chat"
+}

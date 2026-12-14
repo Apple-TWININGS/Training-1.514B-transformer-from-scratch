@@ -1,0 +1,33 @@
+{
+ "name": "smollm2-360m-instruct",
+ "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+ "suites": {
+  "v3": {
+   "n": 285,
+   "ok": 41,
+   "rate": 0.14385964912280702
+  },
+  "tool": {
+   "n": 125,
+   "ok": 6,
+   "rate": 0.048
+  },
+  "supp": {
+   "n": 200,
+   "ok": 28,
+   "rate": 0.14
+  },
+  "trick": {
+   "n": 20,
+   "ok": 2,
+   "rate": 0.1
+  },
+  "total": {
+   "n": 610,
+   "ok": 75,
+   "rate": 0.12295081967213115
+  }
+ },
+ "judge": "v5",
+ "template": "chat"
+}

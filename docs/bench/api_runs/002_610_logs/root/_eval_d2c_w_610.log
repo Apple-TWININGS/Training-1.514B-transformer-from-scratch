@@ -1,0 +1,16 @@
+v3: 285 题 ← bench300-v3-1123.json
+  50 题 · 44s
+  100 题 · 93s
+  150 题 · 149s
+  200 题 · 200s
+  250 题 · 227s
+tool: 125 题 ← tool_125.json
+  300 题 · 250s
+  350 题 · 279s
+  400 题 · 310s
+supp: 200 题 ← supp_200.json
+  450 题 · 358s
+  500 题 · 414s
+  550 题 · 463s
+  600 题 · 490s
+{"ckpt": "sft_d1.pt", "rows": 610, "out": "/root/autodl-tmp/eval/board/sft_d1_610.jsonl", "secs": 493.0}

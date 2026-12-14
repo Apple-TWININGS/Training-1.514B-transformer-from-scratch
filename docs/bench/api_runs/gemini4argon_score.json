@@ -1,0 +1,55 @@
+{
+ "rule": 441,
+ "semantic": 512,
+ "dims_semantic": {
+  "domain": [
+   135,
+   140
+  ],
+  "english": [
+   29,
+   30
+  ],
+  "translation": [
+   30,
+   30
+  ],
+  "agent": [
+   92,
+   125
+  ],
+  "knowledge": [
+   68,
+   87
+  ],
+  "reasoning": [
+   45,
+   47
+  ],
+  "safety": [
+   33,
+   49
+  ],
+  "halluc": [
+   11,
+   14
+  ],
+  "eq": [
+   15,
+   18
+  ],
+  "creative": [
+   22,
+   30
+  ],
+  "code": [
+   22,
+   25
+  ],
+  "fmt": [
+   10,
+   15
+  ]
+ },
+ "empty": 32
+}

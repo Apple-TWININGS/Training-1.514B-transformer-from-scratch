@@ -1,0 +1,16 @@
+v3: 285 题 ← bench300-v3-1123.json
+  50 题 · 51s
+  100 题 · 109s
+  150 题 · 176s
+  200 题 · 238s
+  250 题 · 268s
+tool: 125 题 ← tool_125.json
+  300 题 · 293s
+  350 题 · 330s
+  400 题 · 365s
+supp: 200 题 ← supp_200.json
+  450 题 · 419s
+  500 题 · 484s
+  550 题 · 548s
+  600 题 · 575s
+{"ckpt": "sft_soup_bal-tool-safety7030.pt", "rows": 610, "out": "/root/autodl-tmp/eval/board/sft_soup_bal-tool-safety7030_610.jsonl", "secs": 580.5}

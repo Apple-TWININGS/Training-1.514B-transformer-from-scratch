@@ -1,0 +1,33 @@
+{
+ "name": "r1-distill-7b",
+ "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+ "suites": {
+  "v3": {
+   "n": 285,
+   "ok": 109,
+   "rate": 0.3824561403508772
+  },
+  "tool": {
+   "n": 125,
+   "ok": 18,
+   "rate": 0.144
+  },
+  "supp": {
+   "n": 200,
+   "ok": 104,
+   "rate": 0.52
+  },
+  "trick": {
+   "n": 20,
+   "ok": 5,
+   "rate": 0.25
+  },
+  "total": {
+   "n": 610,
+   "ok": 231,
+   "rate": 0.37868852459016394
+  }
+ },
+ "judge": "v5",
+ "template": "chat"
+}

@@ -1,0 +1,33 @@
+{
+ "name": "gemma-3-270m-it",
+ "model": "google/gemma-3-270m-it",
+ "suites": {
+  "v3": {
+   "n": 285,
+   "ok": 84,
+   "rate": 0.29473684210526313
+  },
+  "tool": {
+   "n": 125,
+   "ok": 4,
+   "rate": 0.032
+  },
+  "supp": {
+   "n": 200,
+   "ok": 27,
+   "rate": 0.135
+  },
+  "trick": {
+   "n": 20,
+   "ok": 3,
+   "rate": 0.15
+  },
+  "total": {
+   "n": 610,
+   "ok": 115,
+   "rate": 0.1885245901639344
+  }
+ },
+ "judge": "v5",
+ "template": "chat"
+}

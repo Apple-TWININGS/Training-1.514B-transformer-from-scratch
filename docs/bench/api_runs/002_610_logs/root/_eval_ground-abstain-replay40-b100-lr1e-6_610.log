@@ -1,0 +1,16 @@
+v3: 285 题 ← bench300-v3-1123.json
+  50 题 · 50s
+  100 题 · 112s
+  150 题 · 173s
+  200 题 · 224s
+  250 题 · 258s
+tool: 125 题 ← tool_125.json
+  300 题 · 296s
+  350 题 · 351s
+  400 题 · 395s
+supp: 200 题 ← supp_200.json
+  450 题 · 459s
+  500 题 · 519s
+  550 题 · 574s
+  600 题 · 603s
+{"ckpt": "sft_ground-abstain-replay40-b100-lr1e-6.pt", "rows": 610, "out": "/root/autodl-tmp/eval/board/sft_ground-abstain-replay40-b100-lr1e-6_610.jsonl", "secs": 608.4}

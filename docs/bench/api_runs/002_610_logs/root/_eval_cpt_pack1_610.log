@@ -1,0 +1,16 @@
+v3: 285 题 ← bench300-v3-1123.json
+  50 题 · 111s
+  100 题 · 268s
+  150 题 · 432s
+  200 题 · 524s
+  250 题 · 597s
+tool: 125 题 ← tool_125.json
+  300 题 · 661s
+  350 题 · 776s
+  400 题 · 864s
+supp: 200 题 ← supp_200.json
+  450 题 · 995s
+  500 题 · 1104s
+  550 题 · 1223s
+  600 题 · 1314s
+{"ckpt": "cpt_pack1_knowledge-b100-lr1e-5.pt", "rows": 610, "out": "/root/autodl-tmp/eval/board/cpt_pack1_610.jsonl", "secs": 1331.3}

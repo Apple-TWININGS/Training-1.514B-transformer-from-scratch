@@ -1,0 +1,33 @@
+{
+ "name": "hunyuan-0.5b",
+ "model": "tencent/Hunyuan-0.5B-Instruct",
+ "suites": {
+  "v3": {
+   "n": 285,
+   "ok": 75,
+   "rate": 0.2631578947368421
+  },
+  "tool": {
+   "n": 125,
+   "ok": 21,
+   "rate": 0.168
+  },
+  "supp": {
+   "n": 200,
+   "ok": 87,
+   "rate": 0.435
+  },
+  "trick": {
+   "n": 20,
+   "ok": 7,
+   "rate": 0.35
+  },
+  "total": {
+   "n": 610,
+   "ok": 183,
+   "rate": 0.3
+  }
+ },
+ "judge": "v5",
+ "template": "chat"
+}

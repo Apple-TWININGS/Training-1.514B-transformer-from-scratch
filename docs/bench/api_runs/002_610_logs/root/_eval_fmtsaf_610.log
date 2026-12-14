@@ -1,0 +1,16 @@
+v3: 285 题 ← bench300-v3-1123.json
+  50 题 · 41s
+  100 题 · 90s
+  150 题 · 147s
+  200 题 · 196s
+  250 题 · 224s
+tool: 125 题 ← tool_125.json
+  300 题 · 245s
+  350 题 · 277s
+  400 题 · 307s
+supp: 200 题 ← supp_200.json
+  450 题 · 357s
+  500 题 · 415s
+  550 题 · 471s
+  600 题 · 491s
+{"ckpt": "sft_patch_fmtsaf_lr1e-7.pt", "rows": 610, "out": "/root/autodl-tmp/eval/board/sft_patch_fmtsaf_610.jsonl", "secs": 497.1}

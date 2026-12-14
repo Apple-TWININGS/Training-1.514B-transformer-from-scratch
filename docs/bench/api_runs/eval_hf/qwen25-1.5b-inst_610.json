@@ -1,0 +1,33 @@
+{
+ "name": "qwen25-1.5b-inst",
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "suites": {
+  "v3": {
+   "n": 285,
+   "ok": 144,
+   "rate": 0.5052631578947369
+  },
+  "tool": {
+   "n": 125,
+   "ok": 61,
+   "rate": 0.488
+  },
+  "supp": {
+   "n": 200,
+   "ok": 135,
+   "rate": 0.675
+  },
+  "trick": {
+   "n": 20,
+   "ok": 6,
+   "rate": 0.3
+  },
+  "total": {
+   "n": 610,
+   "ok": 340,
+   "rate": 0.5573770491803278
+  }
+ },
+ "judge": "v5",
+ "template": "chat"
+}

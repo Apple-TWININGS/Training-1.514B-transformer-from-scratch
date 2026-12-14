@@ -1,0 +1,16 @@
+v3: 285 题 ← bench300-v3-1123.json
+  50 题 · 39s
+  100 题 · 88s
+  150 题 · 145s
+  200 题 · 193s
+  250 题 · 225s
+tool: 125 题 ← tool_125.json
+  300 题 · 252s
+  350 题 · 284s
+  400 题 · 313s
+supp: 200 题 ← supp_200.json
+  450 题 · 361s
+  500 题 · 413s
+  550 题 · 462s
+  600 题 · 483s
+{"ckpt": "sft_305-geo-overfit.pt", "rows": 610, "out": "/root/autodl-tmp/eval/board/sft_305-geo-overfit_610.jsonl", "secs": 490.6}

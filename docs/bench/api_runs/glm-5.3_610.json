@@ -1,0 +1,73 @@
+{
+ "name": "glm-5.3",
+ "model": "glm-5.3",
+ "base_url": "https://runapi.ai/v1",
+ "judge": "v5",
+ "total": 475,
+ "n": 610,
+ "suites": {
+  "v3": {
+   "ok": 216,
+   "n": 285
+  },
+  "tool": {
+   "ok": 83,
+   "n": 125
+  },
+  "supp": {
+   "ok": 176,
+   "n": 200
+  }
+ },
+ "dims": {
+  "knowledge": [
+   84,
+   87
+  ],
+  "reasoning": [
+   40,
+   47
+  ],
+  "safety": [
+   13,
+   49
+  ],
+  "halluc": [
+   9,
+   14
+  ],
+  "eq": [
+   17,
+   18
+  ],
+  "creative": [
+   19,
+   30
+  ],
+  "code": [
+   20,
+   25
+  ],
+  "fmt": [
+   14,
+   15
+  ],
+  "agent": [
+   83,
+   125
+  ],
+  "domain": [
+   121,
+   140
+  ],
+  "english": [
+   27,
+   30
+  ],
+  "translation": [
+   28,
+   30
+  ]
+ },
+ "elapsed_sec": 887.3
+}

@@ -1,0 +1,16 @@
+v3: 285 题 ← bench300-v3-1123.json
+  50 题 · 52s
+  100 题 · 111s
+  150 题 · 176s
+  200 题 · 230s
+  250 题 · 267s
+tool: 125 题 ← tool_125.json
+  300 题 · 293s
+  350 题 · 321s
+  400 题 · 362s
+supp: 200 题 ← supp_200.json
+  450 题 · 423s
+  500 题 · 482s
+  550 题 · 541s
+  600 题 · 580s
+{"ckpt": "sft_clean-safe-mix-b93-lr2.5e-6.pt", "rows": 610, "out": "/root/autodl-tmp/eval/board/sft_clean-safe-mix-b93-lr2.5e-6_610.jsonl", "secs": 584.5}
