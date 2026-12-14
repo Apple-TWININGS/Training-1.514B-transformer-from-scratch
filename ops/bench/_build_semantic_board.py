@@ -39,15 +39,39 @@ def plot_semantic(rows, out, title):
     ax = fig.add_subplot(gs[0]); axh = fig.add_subplot(gs[1])
     names = [r["model"] if len(r["model"]) <= 26 else r["model"][:25] + "…" for r in rows][::-1]
     vals = [r["total"] for r in rows][::-1]
+    def _family(name):
+        low = name.lower()
+        if name.startswith("OSS-1.5B"):
+            return "OSS 自研", "#c94f37"
+        if low.startswith("gpt"):
+            return "GPT", "#2e7d32"
+        if low.startswith("claude"):
+            return "Claude", "#6a3d9a"
+        if low.startswith("gemini"):
+            return "Gemini", "#1565c0"
+        if name.startswith("Qwen"):
+            return "Qwen", "#00897b"
+        if name.startswith("DeepSeek"):
+            return "DeepSeek", "#00838f"
+        if name.startswith("Kimi"):
+            return "Kimi", "#f9a825"
+        if name.startswith("GLM"):
+            return "GLM", "#8d6e63"
+        if name.startswith("Grok"):
+            return "Grok", "#455a64"
+        return "其它", "#7d8899"
+
     colors = []
+    seen = {}
     for r in rows[::-1]:
-        if r.get("model") in ("Qwen4-MAX","DeepSeek-Flash","Gemini-4-Argon") or not r.get("dims"):
-            colors.append("#aaaaaa")
-        elif r.get("ours"):
-            colors.append("#c94f37")
-        else:
-            colors.append("#7d8899")
+        fam, col = _family(r["model"])
+        if not r.get("dims"):
+            col = "#aaaaaa"
+        colors.append(col)
+        seen.setdefault(fam, col)
     ax.barh(names, vals, color=colors)
+    ax.legend(handles=[Patch(facecolor=c, label=l) for l, c in seen.items()],
+              loc="lower right", fontsize=6.5, frameon=False, ncol=2)
     for y, v in enumerate(vals):
         ax.text(v + 4, y, str(v), va="center", fontsize=7.5)
     ax.set_xlim(0, max(vals) * 1.13); ax.set_xlabel("610", fontsize=8)
