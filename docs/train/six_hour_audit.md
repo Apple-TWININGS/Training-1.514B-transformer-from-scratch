@@ -41,3 +41,8 @@
 4. 指标：PPL 变化 ±x%，复读率 y%，val loss z
 5. 需处理：…（无则写"无"）
 ```
+
+## G. 每桶 PPL + 高 PPL 抽检（2026-12-14 起）
+17. **每桶 PPL**：对 14 桶各抽首分片 3×256 token，CPU 算 CE/PPL（当前基线：misc_behavior 1.24 / misc_math 2.19 / code 系列 4–5 / misc_domain 14.1 / new_foreign_en 16.4 / mnbvc 31.2 / encyclopedia 33.4 / replay_en 38.1 / new_zh 38.3 / k12 47.1，均值 17.7）。记录并对比上次；均值上升 >10% 告警。
+18. **PPL>30 的桶各抽 50 段×200 token**：统计 CJK 占比、标记字符率、4-gram 唯一率、中位字符数；告警线：CJK<50% 且主题不符 / 4-gram 唯一率<80% / 标记字符>3%。
+19. 抽样解码出现 `�` 属 token 切片的 UTF-8 半字符，**不是**语料损坏。
