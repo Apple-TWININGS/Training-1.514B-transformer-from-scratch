@@ -747,6 +747,8 @@ def _rotate_ckpt(out_dir: pathlib.Path, tag: str, latest_p: pathlib.Path,
 
 
 def main() -> int:
+    from console_utf8 import enable_utf8_output
+    enable_utf8_output()
     ap = argparse.ArgumentParser()
     ap.add_argument("--arch", choices=["modern", "legacy"], required=True)
     ap.add_argument("--opt", choices=["muon", "adamw"], required=True)

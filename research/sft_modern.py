@@ -101,6 +101,8 @@ def make_batches(samples: list[dict], bundle, seq: int, batch: int, steps: int, 
 
 
 def main() -> int:
+    from console_utf8 import enable_utf8_output
+    enable_utf8_output()
     ap = argparse.ArgumentParser()
     ap.add_argument("--init", required=True)
     ap.add_argument("--sft", required=True)
