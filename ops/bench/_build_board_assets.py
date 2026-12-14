@@ -269,7 +269,8 @@ def main() -> int:
 
 # ─────────────────── 图（原版双面板：左边总分条 + 右边 12 维热力）───────────────────
 def plot_board_twopanel(rows: list[dict], out: pathlib.Path, title: str, top: int = 26, note_scope: bool = True,
-                         mark_repro: bool = False, max_ours: int | None = None) -> None:
+                         mark_repro: bool = False, max_ours: int | None = None,
+                         fig_w: float = 16.5, footer: str | None = None) -> None:
     #: 图上只保留我们最好的 N 个 SFT 臂（外部锚点/可下载权重全保留）
     if max_ours is not None:
         ours = sorted([r for r in rows if r.get("ours")], key=lambda r: -(r.get("total") or 0))
@@ -279,8 +280,12 @@ def plot_board_twopanel(rows: list[dict], out: pathlib.Path, title: str, top: in
     dims = [(k, cn, max(dim_pairs(r).get(k, (0, 0))[1] for r in rows)) for k, cn in DIM_CN]
     n = len(rows)
     fig_h = max(5.0, 0.33 * n + 2.0)
-    fig = plt.figure(figsize=(16.5, fig_h))
+    fig = plt.figure(figsize=(fig_w, fig_h))
     gs = fig.add_gridspec(1, 2, width_ratios=[2.55, 5.6], wspace=0.03)
+    #: 窄版（PPT 用）：给左侧模型名留更多边距，字号略降
+    compact = fig_w < 13
+    y_fs = 8.0 if compact else 8.5
+    t_fs = 10.0 if compact else 11.0
     axb = fig.add_subplot(gs[0, 0])
     axh = fig.add_subplot(gs[0, 1])
 
@@ -328,12 +333,12 @@ def plot_board_twopanel(rows: list[dict], out: pathlib.Path, title: str, top: in
     for i, (tot, rate) in enumerate(zip(totals, rates)):
         axb.text(tot + 6, i, f"{tot}  ({rate:.0f}%)", va="center", fontsize=8, color="#222")
     axb.set_yticks(y)
-    axb.set_yticklabels(names, fontsize=8.5)
+    axb.set_yticklabels(names, fontsize=y_fs)
     for lbl, c in zip(axb.get_yticklabels(), colors):
         lbl.set_color(c)
     axb.set_xlim(0, 700)
     axb.set_ylim(-0.7, n - 0.3)
-    axb.set_title(title, fontsize=11, loc="left")
+    axb.set_title(title, fontsize=t_fs, loc="left")
     axb.set_xlabel("610 items", fontsize=8)
     axb.grid(axis="x", alpha=0.25); axb.set_axisbelow(True)
     for sp in ("top", "right"):
@@ -364,10 +369,17 @@ def plot_board_twopanel(rows: list[dict], out: pathlib.Path, title: str, top: in
     cb = fig.colorbar(im, ax=axh, fraction=0.018, pad=0.012)
     cb.ax.tick_params(labelsize=7)
     cb.set_label("维度通过率", fontsize=7)
-    fig.text(0.005, 0.002,
-             "bars (5 groups): knowledge+domain (blue) · safety+halluc+fmt (orange) · reasoning+tool+code (green) · eq+creative (purple) · english+translation (red) · name colour: red = ours · purple = external · blank row = no per-dim answer sheet · score = scope A (semantic + fact gate) · per-dim cells = semantic only · code = execution judge · † = reproduced rubric",
-             fontsize=6.8, color="#666")
-    fig.subplots_adjust(left=0.13, right=0.93, top=0.95, bottom=0.05)
+    if footer is None:
+        footer = ("bars (5 groups): knowledge+domain (blue) · safety+halluc+fmt (orange) · "
+                  "reasoning+tool+code (green) · eq+creative (purple) · english+translation (red) · "
+                  "name colour: red = ours · purple = external · blank row = no per-dim answer sheet · "
+                  "score = scope A (semantic + fact gate) · per-dim cells = semantic only · "
+                  "code = execution judge · † = reproduced rubric")
+    if footer:
+        fig.text(0.005, 0.002, footer, fontsize=6.4 if compact else 6.8, color="#666")
+    fig.subplots_adjust(left=0.17 if compact else 0.13, right=0.955 if compact else 0.93,
+                        top=0.94 if compact else 0.95,
+                        bottom=0.05 if not footer else (0.085 if compact else 0.05))
     fig.savefig(out, dpi=170)
     plt.close(fig)
     print("saved", out.name)

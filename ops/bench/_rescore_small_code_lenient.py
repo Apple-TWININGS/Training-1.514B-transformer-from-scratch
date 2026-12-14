@@ -114,7 +114,9 @@ def main() -> int:
     bld = importlib.util.module_from_spec(spec2)
     spec2.loader.exec_module(bld)
     title = "610 小模型榜（≤2B；语义尺；code 宽判=可解析+函数名∨语义通过；红=自研）"
-    bld.plot_board_twopanel(rows, ROOT / "docs/bench/board610_small.png", title, top=14, note_scope=False)
+    bld.plot_board_twopanel(rows, ROOT / "docs/bench/board610_small.png", title, top=14, note_scope=False,
+                            fig_w=11.6,
+                            footer="红=自研 · 灰=外部开源 · 610 语义尺 · code 宽判=可解析+函数名∨语义通过")
     bld.write_html(rows, ROOT / "docs/bench/board610_small.html", "610 小模型榜（≤2B，语义尺，code 宽判）", "board610_small.png")
     bld.write_xlsx(rows, ROOT / "docs/bench/board610_small.xlsx", "610 小模型榜（≤2B，语义尺，code 宽判）")
     print("rebuilt board610_small.{png,html,xlsx}")

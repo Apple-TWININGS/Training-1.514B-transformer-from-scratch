@@ -36,7 +36,8 @@ rows.append(mk("OSS-1.5B-mixv5", [69, 19, 40, 1, 14, 17, 4, 4, 23, 20, 34, 82], 
 
 rows.sort(key=lambda r: -(r.get("total") or 0))
 bld.plot_board_twopanel(rows, ROOT / "docs/bench/board610_small.png",
-                        "610 小模型榜（≤2B；语义尺；红=自研）", top=14, note_scope=False)
+                        "610 小模型榜（≤2B；语义尺；红=自研）", top=14, note_scope=False,
+                        fig_w=11.6, footer="红=自研 · 灰=外部开源 · 610 语义尺")
 bld.write_html(rows, ROOT / "docs/bench/board610_small.html", "610 小模型榜（≤2B，语义尺）", "board610_small.png")
 bld.write_xlsx(rows, ROOT / "docs/bench/board610_small.xlsx", "610 小模型榜（≤2B，语义尺）")
 (ROOT / "docs/bench/board610_small.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
