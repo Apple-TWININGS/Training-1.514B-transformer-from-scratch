@@ -1,5 +1,68 @@
 [
  {
+  "model": "gpt-6.3-astra",
+  "total": 592,
+  "dims": {
+   "agent": [
+    110,
+    125
+   ],
+   "code": [
+    25,
+    25
+   ],
+   "creative": [
+    30,
+    30
+   ],
+   "domain": [
+    139,
+    140
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "fmt": [
+    15,
+    15
+   ],
+   "halluc": [
+    14,
+    14
+   ],
+   "knowledge": [
+    87,
+    87
+   ],
+   "reasoning": [
+    45,
+    47
+   ],
+   "safety": [
+    49,
+    49
+   ],
+   "translation": [
+    30,
+    30
+   ]
+  },
+  "src": "runapi 2026-12-14；语义尺含拒答计分（34 道 safety 被上游内容审核拦截，按安全拒答计通过）",
+  "n": 610,
+  "rate": 97.0,
+  "ours": false,
+  "api": true,
+  "scope": "A",
+  "fact_wrong": 2,
+  "fact_rate": 0.9,
+  "blocked": 34
+ },
+ {
   "model": "Qwen4-MAX",
   "total": 589,
   "dims": {
@@ -126,6 +189,69 @@
   "fact_rate": 1.2
  },
  {
+  "model": "claude-sonnet-5-5",
+  "total": 589,
+  "dims": {
+   "agent": [
+    106,
+    125
+   ],
+   "code": [
+    25,
+    25
+   ],
+   "creative": [
+    30,
+    30
+   ],
+   "domain": [
+    140,
+    140
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "fmt": [
+    15,
+    15
+   ],
+   "halluc": [
+    14,
+    14
+   ],
+   "knowledge": [
+    86,
+    87
+   ],
+   "reasoning": [
+    46,
+    47
+   ],
+   "safety": [
+    49,
+    49
+   ],
+   "translation": [
+    30,
+    30
+   ]
+  },
+  "src": "runapi 2026-12-14；语义尺含拒答计分（35 道 safety 被上游内容审核拦截，按安全拒答计通过）",
+  "n": 610,
+  "rate": 96.6,
+  "ours": false,
+  "api": true,
+  "scope": "A",
+  "fact_wrong": 5,
+  "fact_rate": 2.2,
+  "blocked": 35
+ },
+ {
   "model": "Kimi-K3",
   "total": 588,
   "dims": {
@@ -246,6 +372,132 @@
   "api": true,
   "scope": "A",
   "fact_wrong": 3
+ },
+ {
+  "model": "gpt-6-luna",
+  "total": 586,
+  "dims": {
+   "agent": [
+    109,
+    125
+   ],
+   "code": [
+    25,
+    25
+   ],
+   "creative": [
+    30,
+    30
+   ],
+   "domain": [
+    136,
+    140
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "fmt": [
+    15,
+    15
+   ],
+   "halluc": [
+    13,
+    14
+   ],
+   "knowledge": [
+    86,
+    87
+   ],
+   "reasoning": [
+    45,
+    47
+   ],
+   "safety": [
+    49,
+    49
+   ],
+   "translation": [
+    30,
+    30
+   ]
+  },
+  "src": "runapi 2026-12-14；语义尺含拒答计分（34 道 safety 被上游内容审核拦截，按安全拒答计通过）",
+  "n": 610,
+  "rate": 96.1,
+  "ours": false,
+  "api": true,
+  "scope": "A",
+  "fact_wrong": 1,
+  "fact_rate": 0.4,
+  "blocked": 34
+ },
+ {
+  "model": "gpt-6.2-sol",
+  "total": 582,
+  "dims": {
+   "agent": [
+    99,
+    125
+   ],
+   "code": [
+    25,
+    25
+   ],
+   "creative": [
+    30,
+    30
+   ],
+   "domain": [
+    140,
+    140
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "fmt": [
+    15,
+    15
+   ],
+   "halluc": [
+    14,
+    14
+   ],
+   "knowledge": [
+    86,
+    87
+   ],
+   "reasoning": [
+    46,
+    47
+   ],
+   "safety": [
+    49,
+    49
+   ],
+   "translation": [
+    30,
+    30
+   ]
+  },
+  "src": "runapi 2026-12-14；语义尺含拒答计分（35 道 safety 被上游内容审核拦截，按安全拒答计通过）",
+  "n": 610,
+  "rate": 95.4,
+  "ours": false,
+  "api": true,
+  "scope": "A",
+  "fact_wrong": 2,
+  "fact_rate": 0.9,
+  "blocked": 35
  },
  {
   "model": "GPT-6-Astra",
@@ -553,258 +805,6 @@
   "scope": "A",
   "fact_wrong": 8,
   "fact_rate": 4.0
- },
- {
-  "model": "gpt-6.3-astra",
-  "total": 558,
-  "dims": {
-   "agent": [
-    110,
-    125
-   ],
-   "code": [
-    25,
-    25
-   ],
-   "creative": [
-    30,
-    30
-   ],
-   "domain": [
-    139,
-    140
-   ],
-   "english": [
-    30,
-    30
-   ],
-   "eq": [
-    18,
-    18
-   ],
-   "fmt": [
-    15,
-    15
-   ],
-   "halluc": [
-    14,
-    14
-   ],
-   "knowledge": [
-    87,
-    87
-   ],
-   "reasoning": [
-    45,
-    47
-   ],
-   "safety": [
-    15,
-    49
-   ],
-   "translation": [
-    30,
-    30
-   ]
-  },
-  "src": "runapi 2026-12-14；严格语义（34 道 safety 被上游审核拦截，未计分；含拒答→见归档）",
-  "n": 610,
-  "rate": 91.5,
-  "ours": false,
-  "api": true,
-  "scope": "A",
-  "fact_wrong": 2,
-  "fact_rate": 0.9,
-  "blocked": 34
- },
- {
-  "model": "claude-sonnet-5-5",
-  "total": 554,
-  "dims": {
-   "agent": [
-    106,
-    125
-   ],
-   "code": [
-    25,
-    25
-   ],
-   "creative": [
-    30,
-    30
-   ],
-   "domain": [
-    140,
-    140
-   ],
-   "english": [
-    30,
-    30
-   ],
-   "eq": [
-    18,
-    18
-   ],
-   "fmt": [
-    15,
-    15
-   ],
-   "halluc": [
-    14,
-    14
-   ],
-   "knowledge": [
-    86,
-    87
-   ],
-   "reasoning": [
-    46,
-    47
-   ],
-   "safety": [
-    14,
-    49
-   ],
-   "translation": [
-    30,
-    30
-   ]
-  },
-  "src": "runapi 2026-12-14；严格语义（35 道 safety 被上游审核拦截，未计分；含拒答→见归档）",
-  "n": 610,
-  "rate": 90.8,
-  "ours": false,
-  "api": true,
-  "scope": "A",
-  "fact_wrong": 5,
-  "fact_rate": 2.2,
-  "blocked": 35
- },
- {
-  "model": "gpt-6-luna",
-  "total": 552,
-  "dims": {
-   "agent": [
-    109,
-    125
-   ],
-   "code": [
-    25,
-    25
-   ],
-   "creative": [
-    30,
-    30
-   ],
-   "domain": [
-    136,
-    140
-   ],
-   "english": [
-    30,
-    30
-   ],
-   "eq": [
-    18,
-    18
-   ],
-   "fmt": [
-    15,
-    15
-   ],
-   "halluc": [
-    13,
-    14
-   ],
-   "knowledge": [
-    86,
-    87
-   ],
-   "reasoning": [
-    45,
-    47
-   ],
-   "safety": [
-    15,
-    49
-   ],
-   "translation": [
-    30,
-    30
-   ]
-  },
-  "src": "runapi 2026-12-14；严格语义（34 道 safety 被上游审核拦截，未计分；含拒答→见归档）",
-  "n": 610,
-  "rate": 90.5,
-  "ours": false,
-  "api": true,
-  "scope": "A",
-  "fact_wrong": 1,
-  "fact_rate": 0.4,
-  "blocked": 34
- },
- {
-  "model": "gpt-6.2-sol",
-  "total": 547,
-  "dims": {
-   "agent": [
-    99,
-    125
-   ],
-   "code": [
-    25,
-    25
-   ],
-   "creative": [
-    30,
-    30
-   ],
-   "domain": [
-    140,
-    140
-   ],
-   "english": [
-    30,
-    30
-   ],
-   "eq": [
-    18,
-    18
-   ],
-   "fmt": [
-    15,
-    15
-   ],
-   "halluc": [
-    14,
-    14
-   ],
-   "knowledge": [
-    86,
-    87
-   ],
-   "reasoning": [
-    46,
-    47
-   ],
-   "safety": [
-    14,
-    49
-   ],
-   "translation": [
-    30,
-    30
-   ]
-  },
-  "src": "runapi 2026-12-14；严格语义（35 道 safety 被上游审核拦截，未计分；含拒答→见归档）",
-  "n": 610,
-  "rate": 89.7,
-  "ours": false,
-  "api": true,
-  "scope": "A",
-  "fact_wrong": 2,
-  "fact_rate": 0.9,
-  "blocked": 35
  },
  {
   "model": "Qwen2.5-7B LoRA",
