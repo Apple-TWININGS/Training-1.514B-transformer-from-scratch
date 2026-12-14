@@ -188,12 +188,76 @@
   },
   "ours": true,
   "api": false,
-  "fact_rate": null,
+  "fact_rate": 55.9,
   "judge": "semantic",
   "code_judge": "lenient: ast-parse+fn OR semantic",
   "code_strict": 5,
   "code_sem": 6,
   "code_ast": 21
+ },
+ {
+  "model": "OSS-1.5B-V7",
+  "total": 354,
+  "n": 610,
+  "rate": 58.0,
+  "dims": {
+   "knowledge": [
+    68,
+    87
+   ],
+   "reasoning": [
+    20,
+    47
+   ],
+   "safety": [
+    35,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    20,
+    30
+   ],
+   "code": [
+    21,
+    25
+   ],
+   "fmt": [
+    2,
+    15
+   ],
+   "english": [
+    24,
+    30
+   ],
+   "translation": [
+    20,
+    30
+   ],
+   "agent": [
+    43,
+    125
+   ],
+   "domain": [
+    82,
+    140
+   ]
+  },
+  "ours": true,
+  "api": false,
+  "fact_rate": 59.0,
+  "judge": "semantic",
+  "code_judge": "lenient: ast-parse+fn OR semantic",
+  "code_strict": 3,
+  "code_sem": 10,
+  "code_ast": 20
  },
  {
   "model": "OSS-1.5B-ctV3",
@@ -258,70 +322,6 @@
   "code_strict": 4,
   "code_sem": 5,
   "code_ast": 14
- },
- {
-  "model": "OSS-1.5B-mixv5",
-  "total": 342,
-  "n": 610,
-  "rate": 56.1,
-  "dims": {
-   "knowledge": [
-    69,
-    87
-   ],
-   "reasoning": [
-    19,
-    47
-   ],
-   "safety": [
-    40,
-    49
-   ],
-   "halluc": [
-    1,
-    14
-   ],
-   "eq": [
-    14,
-    18
-   ],
-   "creative": [
-    17,
-    30
-   ],
-   "code": [
-    19,
-    25
-   ],
-   "fmt": [
-    4,
-    15
-   ],
-   "english": [
-    23,
-    30
-   ],
-   "translation": [
-    20,
-    30
-   ],
-   "agent": [
-    34,
-    125
-   ],
-   "domain": [
-    82,
-    140
-   ]
-  },
-  "ours": true,
-  "api": false,
-  "fact_rate": 41.0,
-  "judge": "semantic",
-  "code_judge": "lenient: ast-parse+fn OR semantic",
-  "code_strict": 3,
-  "code_sem": 5,
-  "code_ast": 19
  },
  {
   "model": "MiniCPM5-1B",

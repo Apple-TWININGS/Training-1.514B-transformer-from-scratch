@@ -31,10 +31,7 @@ MAP = [
     ("Hunyuan-0.5B", "ext_rejudge/hunyuan-0.5b_610.jsonl", "sem_ext_re_hunyuan-0.5b.json"),
     ("OSS-1.5B-v6", "v6_610.jsonl", "sem_v6.json"),
     ("OSS-1.5B-ctV3", "ctv3repro_610.jsonl", "sem_ctv3repro.json"),
-    ("OSS-1.5B-mixv5", "mixv5_610.jsonl", "sem_mixv5.json"),
-    ("OSS-1.5B-V3@223k", "base223_v3_1500_610.jsonl", "sem_base223_1500.json"),
-    ("OSS-1.5B-combo@223k", "223combo_610.jsonl", "sem_v223combo.json"),
-    ("OSS-1.5B-mixv4@223k", "v4_223_610.jsonl", "sem_v4_223.json"),
+    ("OSS-1.5B-V7", "sft216500_v7_610.jsonl", "sem_sft216500_v7.json"),
 ]
 
 

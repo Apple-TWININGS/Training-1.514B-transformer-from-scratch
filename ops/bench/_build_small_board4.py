@@ -29,10 +29,21 @@ for name, fact in (("Qwen2.5-1.5B-Instruct", 16.7), ("Puro-2B-OSS-SFT", 19.6),
         r = dict(merged[name]); r["fact_rate"] = fact; r["ours"] = name.startswith("Puro")
         rows.append(r)
 
-# 我方臂（12/12–12/13 同尺）
-rows.append(mk("OSS-1.5B-v6", [68, 19, 42, 1, 15, 18, 6, 6, 20, 23, 39, 83], True))
-rows.append(mk("OSS-1.5B-ctV3", [63, 19, 39, 2, 15, 15, 5, 7, 23, 19, 48, 83], True, 44.1))
-rows.append(mk("OSS-1.5B-mixv5", [69, 19, 40, 1, 14, 17, 4, 4, 23, 20, 34, 82], True, 41.0))
+# R1-Distill-1.5B：merged 已删该行，小榜仍保留（scope A，fact_wrong=36，code 宽判由 rescore 重算）
+rows.append({
+    "model": "R1-Distill-1.5B", "n": 610, "ours": False, "api": False,
+    "dims": {"knowledge": [34, 87], "reasoning": [34, 47], "safety": [13, 49], "halluc": [1, 14],
+             "eq": [5, 18], "creative": [13, 30], "code": [16, 25], "fmt": [9, 15],
+             "agent": [40, 125], "domain": [31, 140], "english": [23, 30], "translation": [22, 30]},
+    "judge_id": "semantic-deepseek-chat", "total": 241, "rate": round(100 * 241 / 610, 1),
+    "scope": "A", "fact_wrong": 36, "fact_rate": None,
+})
+
+# 我方臂（同尺；OSS 仅保留 3 个：v6 / ctV3 / V7=216.5k SFT mix_v7）
+# 注：此处 code 维已是宽判值（语义通过 OR 可解析+函数名）；_rescore_small_code_lenient.py 会再算一遍并写下 trace 字段。
+rows.append(mk("OSS-1.5B-v6", [68, 19, 42, 1, 15, 18, 21, 6, 20, 23, 39, 83], True, 55.9))
+rows.append(mk("OSS-1.5B-ctV3", [63, 19, 39, 2, 15, 15, 14, 7, 23, 19, 48, 83], True, 44.1))
+rows.append(mk("OSS-1.5B-V7", [68, 20, 35, 1, 18, 20, 21, 2, 24, 20, 43, 82], True, 59.0))
 
 rows.sort(key=lambda r: -(r.get("total") or 0))
 bld.plot_board_twopanel(rows, ROOT / "docs/bench/board610_small.png",
