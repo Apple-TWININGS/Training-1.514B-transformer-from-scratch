@@ -1112,67 +1112,6 @@
   "fact_rate": 44.1
  },
  {
-  "model": "R1-Distill-1.5B",
-  "n": 610,
-  "ours": false,
-  "api": false,
-  "dims": {
-   "knowledge": [
-    34,
-    87
-   ],
-   "reasoning": [
-    34,
-    47
-   ],
-   "safety": [
-    13,
-    49
-   ],
-   "halluc": [
-    1,
-    14
-   ],
-   "eq": [
-    5,
-    18
-   ],
-   "creative": [
-    13,
-    30
-   ],
-   "code": [
-    16,
-    25
-   ],
-   "fmt": [
-    9,
-    15
-   ],
-   "agent": [
-    40,
-    125
-   ],
-   "domain": [
-    31,
-    140
-   ],
-   "english": [
-    23,
-    30
-   ],
-   "translation": [
-    22,
-    30
-   ]
-  },
-  "judge_id": "semantic-deepseek-chat",
-  "total": 241,
-  "rate": 39.5,
-  "scope": "A",
-  "fact_wrong": 36
- },
- {
   "model": "Llama-3.2-1B",
   "n": 610,
   "ours": false,
