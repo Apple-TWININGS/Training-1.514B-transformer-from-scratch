@@ -31,7 +31,7 @@ CANONICAL = pathlib.Path("research") / "fertility_guard.py"
 
 #: 与 `tests/test_comment_policy.py` 同一套约定：草稿/临时文件不是「实现」，
 #: 扫它们只会让守卫在别人的临时工作区上误报。
-SKIP_DIRS = (".git/", "corpus/", "__pycache__/", ".pytest_tmp/", ".venv/")
+SKIP_DIRS = (".git/", "corpus/", "__pycache__/", ".pytest_tmp/", ".venv/", ".cache/")
 DIRTY_PREFIXES = ("_scratch", "_smoke")
 
 

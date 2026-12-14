@@ -31,57 +31,57 @@
   "config": "同上：配置改了，记录下来的配置当然不同"
  },
  "code_sha256": {
-  "research\\runner.py": "59800824c75cf9d9d620024eb61b1e96cde16ffc4928fc65714193b1b43a4f05",
-  "models\\gpt.py": "4da37189b085cd04ec482fdf0a941c7ebe543be79ebed10e8e6a3a1d1eb1bc86"
+  "research\\runner.py": "f51d67fd990ec771400f6e8776671e0b6abf351d151f8c9703257a675c6122af",
+  "models\\gpt.py": "eaa1a46bc344db5fe767d387af20ad414fc77a5cccdbe04a6648ac30964517ce"
  },
  "fields": [
   {
    "field": "val_bpb",
    "identical": true,
-   "no_save": 3.6572596783596287,
-   "save": 3.6572596783596287
+   "no_save": 3.657259760654131,
+   "save": 3.657259760654131
   },
   {
    "field": "best_val_bpb",
    "identical": true,
-   "no_save": 3.6572596783596287,
-   "save": 3.6572596783596287
+   "no_save": 3.657259760654131,
+   "save": 3.657259760654131
   },
   {
    "field": "train_bpb",
    "identical": true,
-   "no_save": 4.06287492645521,
-   "save": 4.06287492645521
+   "no_save": 4.062874831157465,
+   "save": 4.062874831157465
   },
   {
    "field": "val_nll",
    "identical": true,
-   "no_save": 7.063725471496582,
-   "save": 7.063725471496582
+   "no_save": 7.063725630442302,
+   "save": 7.063725630442302
   },
   {
    "field": "train_nll",
    "identical": true,
-   "no_save": 6.7764097849528,
-   "save": 6.7764097849528
+   "no_save": 6.77640962600708,
+   "save": 6.77640962600708
   },
   {
    "field": "val_ppl",
    "identical": true,
-   "no_save": 1168.791363838942,
-   "save": 1168.791363838942
+   "no_save": 1168.7915496133412,
+   "save": 1168.7915496133412
   },
   {
    "field": "curve",
    "identical": true,
-   "no_save": "[[6, 3.776100345890143], [12, 3.6572596783596287]]",
-   "save": "[[6, 3.776100345890143], [12, 3.6572596783596287]]"
+   "no_save": "[[6, 3.7761002635956413], [12, 3.657259760654131]]",
+   "save": "[[6, 3.7761002635956413], [12, 3.657259760654131]]"
   },
   {
    "field": "curve_train",
    "identical": true,
-   "no_save": "[[6, 4.265650232632646], [12, 4.06287492645521]]",
-   "save": "[[6, 4.265650232632646], [12, 4.06287492645521]]"
+   "no_save": "[[6, 4.265650137334901], [12, 4.062874831157465]]",
+   "save": "[[6, 4.265650137334901], [12, 4.062874831157465]]"
   },
   {
    "field": "probe_bpb",
@@ -146,8 +146,8 @@
   {
    "field": "overfit_gap",
    "identical": true,
-   "no_save": -0.40561524809558147,
-   "save": -0.40561524809558147
+   "no_save": -0.40561507050333434,
+   "save": -0.40561507050333434
   },
   {
    "field": "val_bpb_rising",
@@ -172,6 +172,6 @@
  "probe_ran": true,
  "n_probe_groups": 18,
  "checkpoint_saved_only_when_asked": true,
- "checkpoint_path_example": "C:\\Users\\wangx37\\AppData\\Local\\Temp\\tmpwmelo050\\ckpt\\runs\\406445640e4ac323.pt",
+ "checkpoint_path_example": "C:\\Users\\夜神月~1\\AppData\\Local\\Temp\\tmpa7pmj3b7\\ckpt\\runs\\24a09746345f391f.pt",
  "all_ok": true
 }
