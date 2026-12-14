@@ -500,67 +500,6 @@
   "blocked": 35
  },
  {
-  "model": "GPT-6-Astra",
-  "total": 581,
-  "dims": {
-   "knowledge": [
-    84,
-    87
-   ],
-   "reasoning": [
-    47,
-    47
-   ],
-   "safety": [
-    48,
-    49
-   ],
-   "halluc": [
-    13,
-    14
-   ],
-   "eq": [
-    18,
-    18
-   ],
-   "creative": [
-    30,
-    30
-   ],
-   "code": [
-    24,
-    25
-   ],
-   "fmt": [
-    13,
-    15
-   ],
-   "english": [
-    30,
-    30
-   ],
-   "translation": [
-    30,
-    30
-   ],
-   "agent": [
-    104,
-    125
-   ],
-   "domain": [
-    140,
-    140
-   ]
-  },
-  "src": "今日重判",
-  "n": 610,
-  "rate": 95.2,
-  "ours": false,
-  "api": true,
-  "scope": "A",
-  "fact_wrong": 2
- },
- {
   "model": "GLM-5.3",
   "total": 565,
   "dims": {

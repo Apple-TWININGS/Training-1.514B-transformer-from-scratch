@@ -70,6 +70,7 @@ def plot_semantic(rows, out, title):
         colors.append(col)
         seen.setdefault(fam, col)
     ax.barh(names, vals, color=colors)
+    ax.set_ylim(-0.5, n - 0.5)   # 与热力图行严格对齐（默认 margin 会让两者错位）
     ax.legend(handles=[Patch(facecolor=c, label=l) for l, c in seen.items()],
               loc="lower right", fontsize=6.5, frameon=False, ncol=2)
     for y, v in enumerate(vals):
