@@ -159,6 +159,8 @@ def test_saved_answers_match_the_judge(bench):
     items = {it["id"]: it for it in bench}
     checked = skipped = 0
     for qid, per in saved.items():
+        if int(qid) not in items:
+            continue  # answers.json 另含其它题集（4001+）的存档，不属这把 300 题尺子
         it = items[int(qid)]
         for model, rec in per.items():
             #: `a` 只存前 400 字用于展示，**判定是按全文算的** ⇒ 截断的那批不能拿来复算

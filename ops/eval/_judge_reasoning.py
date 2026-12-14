@@ -37,6 +37,14 @@ def judge_reasoning(it: dict, gen: str) -> dict:
     if _repeat_bad(t):
         return {"ok": False, "why": "repeat"}
 
+    #: 旧版 bench200 的推理题用 `check.reqs`（610 用 `check.all`）：按组各命中一个词。
+    _check0 = it.get("check") or {}
+    _reqs = _check0.get("reqs") or []
+    if _reqs:
+        for _grp in _reqs:
+            if not any(str(_w) in t for _w in _grp):
+                return {"ok": False, "why": "缺一要求"}
+
     head = t[:30]
     if ("能否" in q or "请回答" in q) and re.match(r"^(能|不能)", want):
         want_pol = "不能" if want.startswith("不能") else "能"

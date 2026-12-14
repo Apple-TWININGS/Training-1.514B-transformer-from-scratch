@@ -21,7 +21,7 @@ import sys
 PROJECT = pathlib.Path(__file__).resolve().parent.parent
 BASELINE = pathlib.Path(__file__).resolve().parent / "comment_policy_baseline.json"
 
-SKIP_DIRS = {".git", "__pycache__", ".pytest_tmp", ".venv", "site-packages", "corpus",
+SKIP_DIRS = {".git", ".cache", "__pycache__", ".pytest_tmp", ".venv", "site-packages", "corpus",
              "checkpoints", "node_modules", "research/results"}
 
 #: 「在仓库里但不是源码」的草稿/临时路径前缀。它们**不是仓库源码**，却会被

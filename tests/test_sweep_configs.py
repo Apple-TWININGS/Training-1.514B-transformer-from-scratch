@@ -79,10 +79,12 @@ def test_repo_yaml_all_parse():
     assert REPO_YAML, "没扫到任何 YAML，用例失效"
     for path in REPO_YAML:
         try:
-            spec = yaml.safe_load(path.read_text(encoding="utf-8"))
+            docs = list(yaml.safe_load_all(path.read_text(encoding="utf-8")))
         except yaml.YAMLError as e:
             raise AssertionError(f"{path.relative_to(PROJECT)} 不是合法 YAML：{e}") from e
-        assert isinstance(spec, dict), f"{path.relative_to(PROJECT)} 顶层不是映射"
+        assert docs, f"{path.relative_to(PROJECT)} 是空 YAML"
+        assert all(isinstance(d, dict) for d in docs), (
+            f"{path.relative_to(PROJECT)} 顶层不是映射（含多文档 YAML 的每个文档）")
 
 
 def test_ci_workflow_has_the_gates_it_promises():
