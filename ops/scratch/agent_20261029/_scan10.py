@@ -1,4 +1,4 @@
-﻿import json,pathlib,re
+import json,pathlib,re
 out=[]
 p=pathlib.Path('research/results/notes-probe-eval.json')
 out.append(f'notes-probe-eval exists={p.exists()}')

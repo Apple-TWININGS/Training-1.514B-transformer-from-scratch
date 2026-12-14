@@ -1,4 +1,4 @@
-﻿import pathlib, re, json
+import pathlib, re, json
 base=pathlib.Path(".cache/play")
 for fn in ["陈深的家.html","陈深的故事第二部.html"]:
     t=(base/fn).read_text(encoding="utf-8",errors="ignore")

@@ -1,4 +1,4 @@
-﻿import pathlib,json,ast,re
+import pathlib,json,ast,re
 root=pathlib.Path('.')
 out=[]
 # 1) test function counts for a few files

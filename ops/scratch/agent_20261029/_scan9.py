@@ -1,4 +1,4 @@
-﻿import json,pathlib,collections
+import json,pathlib,collections
 g=json.loads(pathlib.Path('docs/bench/golden_labels.json').read_text(encoding='utf-8'))
 out=[]
 out.append('top keys: '+str(list(g.keys())))

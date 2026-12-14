@@ -1,4 +1,4 @@
-﻿#!/bin/bash
+#!/bin/bash
 echo "== backup021 子目录 =="; du -sh /root/autodl-tmp/backup021/* 2>/dev/null | sort -h
 echo "== from021 子目录 =="; du -sh /root/autodl-tmp/from021/* 2>/dev/null | sort -h
 echo "== ours =="; ls -lh /root/autodl-tmp/ours/ 2>/dev/null

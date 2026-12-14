@@ -1,4 +1,4 @@
-﻿#: 本机 OCR 启动器（由计划任务调用，脱离 pwsh 会话的 job object，不会被连带杀掉）
+#: 本机 OCR 启动器（由计划任务调用，脱离 pwsh 会话的 job object，不会被连带杀掉）
 $ErrorActionPreference = 'Continue'
 $py = 'C:\Users\wangx37\AppData\Local\Python\bin\python.exe'
 $repo = 'D:\my_projects\Training-a-transformer-from-scratch'

@@ -1,4 +1,4 @@
-﻿import pathlib, re, collections
+import pathlib, re, collections
 t=pathlib.Path(".cache/play/陈深的家.html").read_text(encoding="utf-8",errors="ignore")
 pairs=re.findall(r"name:'([^']{1,20})'[^{}]{0,200}?desc:'([^']{1,160})'", t)
 seen=set(); rows=[]

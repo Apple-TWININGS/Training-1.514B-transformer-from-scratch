@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """HF 外部模型 PPL / BPB（同一 held-out 文本，模型各自 tokenizer）。"""
 from __future__ import annotations
 

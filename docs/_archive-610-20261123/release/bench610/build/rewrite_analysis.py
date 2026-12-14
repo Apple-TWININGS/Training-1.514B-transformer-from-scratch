@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """定位 304 道题在 q / gold / check 三处与 v3、v5 SFT 的 8-gram 交集。
 
 输出 build/rewrite_hits.json：

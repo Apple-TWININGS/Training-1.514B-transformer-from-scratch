@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """数学补量（019 上跑，无卡 1.6 核）：NuminaMath-CoT + open-web-math 切片 → bin
 
 为什么不用 `datasets.load_dataset`：

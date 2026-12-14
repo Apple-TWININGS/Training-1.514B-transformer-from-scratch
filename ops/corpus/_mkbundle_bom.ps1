@@ -1,4 +1,4 @@
-﻿#: 把选中的 725 本 PDF 打成一个 tar（保留相对路径），供上传到 019
+#: 把选中的 725 本 PDF 打成一个 tar（保留相对路径），供上传到 019
 $root = 'E:\BaiduNetdiskDownload\_语料_20261027'
 $list = 'D:\my_projects\_dsh_gpu\_ocr_upload.txt'
 $tar = 'D:\_ocr_bundle.tar'

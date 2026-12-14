@@ -1,4 +1,4 @@
-﻿import pathlib, json, re
+import pathlib, json, re
 from docx import Document
 base=pathlib.Path(".cache/play")
 for fn in ["10个结局.docx","霸总考研实录.docx","陈远之：我是大模型转世.docx"]:

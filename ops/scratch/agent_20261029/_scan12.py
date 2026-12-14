@@ -1,4 +1,4 @@
-﻿import json,pathlib,ast,re
+import json,pathlib,ast,re
 root=pathlib.Path('.')
 out=[]
 b=json.loads(pathlib.Path('docs/bench/bench200.json').read_text(encoding='utf-8'))

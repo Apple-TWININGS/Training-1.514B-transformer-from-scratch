@@ -1,4 +1,4 @@
-﻿# 退火语料修复（B 方案）：全量池软链 + QA/格式桶移出 CPT + 权重重标定（2026-12-11）
+# 退火语料修复（B 方案）：全量池软链 + QA/格式桶移出 CPT + 权重重标定（2026-12-11）
 
 > 机器：002（`autodl-container-304c4b8481-b1c13239`，`/root/autodl-tmp`）
 > 产物：`/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed/`（`manifest.json` + 33 个桶目录软链接 + `_VERIFY.json` + `_ACCEPT.json` + `_READY`）

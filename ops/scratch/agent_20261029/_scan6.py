@@ -1,4 +1,4 @@
-﻿import pathlib,re
+import pathlib,re
 out=[]
 sp=pathlib.Path('research/scales.py'); out.append(f'scales.py exists={sp.exists()}')
 if sp.exists():

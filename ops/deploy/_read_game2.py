@@ -1,4 +1,4 @@
-﻿import pathlib, re, json
+import pathlib, re, json
 p=pathlib.Path(".cache/play/陈深的故事第二部.html")
 t=p.read_text(encoding="utf-8",errors="ignore")
 def grab(name):

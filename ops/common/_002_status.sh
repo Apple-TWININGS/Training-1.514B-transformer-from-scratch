@@ -1,4 +1,4 @@
-﻿#!/bin/bash
+#!/bin/bash
 # 002 当前占用速查：owners / GPU / 进程 / 日志
 echo "===== 002 status $(date '+%F %T') ====="
 echo "-- owner marker:"; cat /root/_002_OWNER 2>/dev/null || echo "(未登记)"

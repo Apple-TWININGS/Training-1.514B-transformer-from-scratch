@@ -1,4 +1,4 @@
-﻿import pathlib, re, json
+import pathlib, re, json
 t=pathlib.Path(".cache/play/陈深的家.html").read_text(encoding="utf-8",errors="ignore")
 # 提取 ROOMS 对象键名与中文名
 i=t.find("const ROOMS")

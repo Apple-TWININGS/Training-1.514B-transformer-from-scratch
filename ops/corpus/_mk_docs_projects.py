@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """扫用户自有项目 → 三个 profile 的 jsonl.gz（零版权，风格源）
 
   camel_astro   D:\\my_projects\\camel\\**            （天体物理，补物理）

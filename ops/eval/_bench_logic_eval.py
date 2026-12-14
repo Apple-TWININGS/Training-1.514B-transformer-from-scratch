@@ -28,9 +28,7 @@ import re
 import time
 import urllib.request
 
-BENCH = pathlib.Path("/root/repo/docs/bench/bench_logic.json")
-if not BENCH.is_file():
-    BENCH = pathlib.Path(__file__).resolve().parents[2] / "docs" / "bench" / "bench_logic.json"
+BENCH = pathlib.Path(__file__).resolve().parents[2] / "docs" / "bench" / "bench_logic.json"
 
 
 def _has(t: str, *words: str) -> bool:

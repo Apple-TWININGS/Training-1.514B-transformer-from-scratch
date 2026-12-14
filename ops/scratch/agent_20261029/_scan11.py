@@ -1,4 +1,4 @@
-﻿import pathlib,io,tokenize,ast,re
+import pathlib,io,tokenize,ast,re
 root=pathlib.Path('.')
 files=sorted(list(root.glob('models/*.py'))+list(root.glob('tests/*.py'))+[root/'conftest.py',root/'console_utf8.py'])
 skip={'tests/test_config_1b.py','tests/test_draft_claims.py'}

@@ -1,4 +1,4 @@
-﻿import pathlib,re
+import pathlib,re
 out=[]
 p=pathlib.Path('docs/research-plan.md')
 t=p.read_text(encoding='utf-8')

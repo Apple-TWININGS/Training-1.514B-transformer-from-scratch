@@ -1,4 +1,4 @@
-﻿# 尝试用 LibreOffice 若存在则转 PDF/PNG；否则用 python 检查越界与重叠
+# 尝试用 LibreOffice 若存在则转 PDF/PNG；否则用 python 检查越界与重叠
 import pathlib, shutil
 from pptx import Presentation
 from pptx.util import Emu

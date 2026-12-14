@@ -1,4 +1,4 @@
-﻿import pathlib, re, html
+import pathlib, re, html
 p=pathlib.Path(".cache/play/陈深的家.html")
 t=p.read_text(encoding="utf-8",errors="ignore")
 # 去掉脚本样式，取正文

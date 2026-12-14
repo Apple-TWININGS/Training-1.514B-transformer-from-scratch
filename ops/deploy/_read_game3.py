@@ -1,4 +1,4 @@
-﻿import pathlib, re
+import pathlib, re
 p=pathlib.Path(".cache/play/陈深的故事第二部.html")
 t=p.read_text(encoding="utf-8",errors="ignore")
 print("== 章节 ==")

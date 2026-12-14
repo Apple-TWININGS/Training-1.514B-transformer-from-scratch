@@ -1,4 +1,4 @@
-﻿import pathlib,re,json
+import pathlib,re,json
 root=pathlib.Path('.')
 out=[]
 def show(pat,path,label):

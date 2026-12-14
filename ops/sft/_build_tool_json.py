@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python -u
+#!/usr/bin/env python -u
 # -*- coding: utf-8 -*-
 """造「工具调用」SFT 数据：严格按 610 工具卷的格式（2026-11-16）
 

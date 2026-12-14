@@ -1,4 +1,4 @@
-﻿#!/bin/bash
+#!/bin/bash
 echo "== 磁盘 =="
 df -h / /root/autodl-tmp 2>/dev/null | tail -3
 echo "== autodl-tmp 顶层 =="

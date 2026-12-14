@@ -1,4 +1,4 @@
-﻿import ast, pathlib, sys
+import ast, pathlib, sys
 root = pathlib.Path(".")
 skip = {"tests/test_config_1b.py","tests/test_draft_claims.py"}
 files = sorted(list((root/"models").glob("*.py")) + list((root/"tests").glob("*.py")) + [root/"conftest.py", root/"console_utf8.py"])

@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python -u
+#!/usr/bin/env python -u
 # -*- coding: utf-8 -*-
 """测 1.5B 在本机 CPU 上的载入与生成速度，并给出可选的加速档（2026-11-17）
 

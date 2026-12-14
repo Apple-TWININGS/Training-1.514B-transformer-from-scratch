@@ -1,4 +1,4 @@
-﻿import re, pathlib, io, tokenize
+import re, pathlib, io, tokenize
 root = pathlib.Path(".").resolve()
 skip = {"tests/test_config_1b.py","tests/test_draft_claims.py"}
 files = sorted(list((root/"models").glob("*.py")) + list((root/"tests").glob("*.py")) + [root/"conftest.py", root/"console_utf8.py"])

@@ -1,4 +1,4 @@
-﻿import pathlib
+import pathlib
 from pptx import Presentation
 p=pathlib.Path(r"C:\Users\夜神月GSK\Desktop\风控合规审计一体化中台与自研1.5B大模型_路演版_终版_填P23.pptx")
 prs=Presentation(str(p))

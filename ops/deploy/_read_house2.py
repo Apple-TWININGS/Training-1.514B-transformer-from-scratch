@@ -1,4 +1,4 @@
-﻿import pathlib, re
+import pathlib, re
 t=pathlib.Path(".cache/play/陈深的家.html").read_text(encoding="utf-8",errors="ignore")
 # 房间名
 print("== 房间 ==")
