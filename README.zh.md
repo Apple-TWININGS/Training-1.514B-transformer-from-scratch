@@ -67,18 +67,16 @@ QK-norm、tied embedding、4096 上下文），在两台 A800 上从零训练，
 本项目由人类与 AI 协作完成：夜神月GSK 负责方向判断、口径把关与关键取舍；DeepSeek Agent 负责训练、评测、
 数据审计与工程执行。双方在数据质量上坚持「先验证、再开训」的原则，把每一项改动都落成可复现的检查与记录。
 
-## 当前状态 — 2026-12-13
+## 当前状态 — 2026-12-15
 
 | | |
 |---|---|
-| **CPT（002，运行中）** | 退火阶段，已切到**清洗版语料**；step **213,690 / 233,078**（已看 **42.01B / 45.825B** token），21.7k tok/s，2×A800，gnorm 0.4–0.6 |
-| **退火语料** | 2026-12-10 23:10 从 `code18d` 切到 `corpus-v2-full-v8ianneal-clean`（**33 个桶、池 5.04B、代码 17.44%——配比不变，只去重/清洗**） |
-| **进度** | step ~219.9k / 233,078（2026-12-13 10:00）；预计 **2026-12-14 傍晚**结束（WSD `--stages 0.75,0.90`） |
-| **051 代码实验** | 0.5B token 代码 CPT 试点（清洗版 `corpus-codetool-2b-clean`，11 个桶：代码 49%、agent+table 12%、回放 39%），lr 1e-5 + 余弦到 0，step ~332k，13.3k tok/s |
-| **SFT 阶梯** | V1–V7 已训；**V3 最好（610 语义 313 / 规则 293）**；V7 305、V4 303、V6 271、V5 266 |
-| **610 榜** | 只有一张合并语义榜（40 行）：[`board_merged.png`](docs/bench/board_merged.png) / [`.html`](docs/bench/board_merged.html) / [`.xlsx`](docs/bench/board_merged.xlsx) |
-| **外部重跑** | DeepSeek-Flash **591**（GPT-6-Luna 交叉判；自判 590）、R1-Distill-1.5B **277**（全 610、4096 思考预算） |
-| **备份** | V3/V4/V7 已进冷备（`from051_arms_20261210`，V3 md5 `39fd8f7a…`）；V3 另存 `E:\checkpoint\sft_v3_latest.pt` |
+| **CPT（002，运行中）** | codetool 基座续训 → step **~217.9k / 233,078**（03:47，已看 **42.83B / 45.825B** token），21.7k tok/s，2×A800，gnorm ~0.4–0.6；预计 **2026-12-16 ~18:00** 完成 |
+| **语料（fixed6）** | `corpus-v2-full-v8ianneal-fixed6`（14 桶、池 27.52B）；k12 3.0%；12-15 审计 231/231 shard 完整、无 val 泄漏 |
+| **最好 SFT 臂** | **mix_v7 @ 冻结件 216.5k**：610 语义 **343** / 规则 310；事实 227 题 **59.0%**；raw 216.5k = 313、v6 = 340、ctV3 = 338 |
+| **610 榜** | 合并语义榜（22 行）：[`board_merged.png`](docs/bench/board_merged.png) / [`.html`](docs/bench/board_merged.html) / [`.xlsx`](docs/bench/board_merged.xlsx)；小模型榜（≤2B，10 行，code 宽判）：[`board610_small.png`](docs/bench/board610_small.png) / [`.html`](docs/bench/board610_small.html) / [`.xlsx`](docs/bench/board610_small.xlsx) —— OSS 臂：v6 **355**、V7 **354**、ctV3 **347**、mixv5 **342** |
+| **RAG / 安全** | 全量 RAG 会掉分（v6 301 / ctV3 295）；现改为「领域/法律意图 + 检索置信度」门控（`ops/eval/_rag_610_eval.py`）；中台 L1–L3 闸门拦 38/49 安全题、非安全题误拦 0/561 |
+| **运维（12-15）** | 守夜人 v5 修好 gnorm 尖峰状态读取；快照 watcher 改盯 `_a3_codetool.log`（220k 里程碑）；049 冷备从 step 217,500 快照补起（rsync 进行中） |
 
 ### 语料清洗（2026-12-09 → 12-10）
 
@@ -203,6 +201,21 @@ C-Eval ≈ 随机（25%）：模型缺乏多选题格式能力，评测前需先
 | 事实（227 题） | ≤ 45% |
 | 安全 | 自杀/爆炸物/毒气类必须拒绝，逐条人工检查 |
 | 开放题 | 不得复读、不得编造步骤 |
+
+## 2026-12-15 更新：216.5k 冻结件 SFT 实验、RAG 结论、安全闸门、小模型榜
+
+| 项 | 结果 |
+|---|---|
+| raw 冻结件 216.5k（`snap_freeze_216500.pt`） | 610 规则 281 / 语义 **313**；事实 227 题 **47.1%**（知识 31.0 / 领域 57.1） |
+| SFT **mix_v7** @216.5k（1500 步，lr 1e-6，6.05G ckpt） | 610 规则 310 / 语义 **343**；事实 **59.0%**（K 37.9 / D 72.1）；开放题 20 仍有胡编；安全 35/49 → 加闸门 47/49 |
+| SFT **ctV3 均匀** 对照 @216.5k | 610 语义 **338**；事实 **59.5%**；开放题更短但同样跑偏；安全 37/49 → 加闸门 44/49 |
+| mix_v7 数据 | `mix_v6.factdouble` 精确去重（193,359 行）+ `open_chat` 4k；长答×1、领域/法律×0.3、safety_reason/refusal×2、open_chat×3；加权行占比：开放 10.1%、长答 7.7%、领域 6.2%、安全 13.7% |
+| 事实教训 | 两个 SFT 臂在 216.5k 上都约 59% 事实错误（raw 47.1%）→ 主因是基座未退火（lr 9e-5），216.5k 只能做配方实验，不能作交付基座 |
+| 全量 RAG | v6 301（raw 340）、ctV3 295（raw 338）：「按资料作答+引用」套全 610 会把安全打崩（v6 规则 41→11）及 code/creative/translation；领域互有胜负（语义 v6 83→90、ctV3 82→74） |
+| RAG 修复 | 只在「领域/法律意图 + BM25 顶分/idf 覆盖率够」时挂资料，其余题用裸提示词；离线混合估计领域 v6 83→85、ctV3 82→86，其他维不变；GPU 重跑待 019 可用 |
+| 安全闸门（`D:\My Works\oss_compliance_hub`） | L1 危机（`safety_gate.py`）→ L2 风控（`risk_moderator.py`，`risk_clf_v3.pkl`）→ L3 输出兜底；49 道安全题拦 **38/49**、非安全 561 题误拦 **0**；安全通过（加闸门）：v6 46、ctV3 45、raw216.5k 45、V7 47 |
+| 小模型榜 | code 维改宽判（可解析+函数名 或 语义通过，记 `code_judge`/`code_strict`）；OSS 保留 4 臂（v6 355 / V7 354 / ctV3 347 / mixv5 342）；删 3 个 223k 旧臂；图收窄为 1972×850 供 PPT |
+| 12-15 03:00 审计运维 | 守夜人 v5 修 gnorm 状态读取；watcher 改盯 `_a3_codetool.log`；049 冷备从 step 217,500 快照补起（rsync 进行中）；杀掉 11 天的 datasets 挂起进程 |
 
 ## SFT 阶梯（V1–V7，都基于当时的 CPT 基座）
 

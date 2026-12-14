@@ -43,6 +43,7 @@ rows.append({
 # 注：此处 code 维已是宽判值（语义通过 OR 可解析+函数名）；_rescore_small_code_lenient.py 会再算一遍并写下 trace 字段。
 rows.append(mk("OSS-1.5B-v6", [68, 19, 42, 1, 15, 18, 21, 6, 20, 23, 39, 83], True, 55.9))
 rows.append(mk("OSS-1.5B-ctV3", [63, 19, 39, 2, 15, 15, 14, 7, 23, 19, 48, 83], True, 44.1))
+rows.append(mk("OSS-1.5B-mixv5", [69, 19, 40, 1, 14, 17, 4, 4, 23, 20, 34, 82], True, 41.0))
 rows.append(mk("OSS-1.5B-V7", [68, 20, 35, 1, 18, 20, 21, 2, 24, 20, 43, 82], True, 59.0))
 
 rows.sort(key=lambda r: -(r.get("total") or 0))

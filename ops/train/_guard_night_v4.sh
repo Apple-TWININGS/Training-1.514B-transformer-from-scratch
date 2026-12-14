@@ -28,7 +28,7 @@ while true; do
 
   # gnorm 尖峰扫描：扫最近 400 行，超过 8 且步号大于已报 → 告警（捕获采样间隙）
   awk '/^  step /{s=$2; g=""; for(i=1;i<=NF;i++) if($i=="gnorm") g=$(i+1); if(g+0>8) print s, g}' "$LOG" 2>/dev/null | tail -5 | while read -r st gn; do
-    last=$(cat "$STATE" 2>/dev/null || echo 0)
+    last=$(tr -dc '0-9' < "$STATE" 2>/dev/null); last=${last:-0}
     if [ "$st" -gt "$last" ] 2>/dev/null; then
       echo "ALERT gnorm-spike step=$st gnorm=$gn $(date '+%F %T')" >> "$ALERT"
       echo "$st" > "$STATE"

@@ -6,18 +6,16 @@ and used as the model layer of an OSS risk/compliance audit chat product:
 **295** for front-end chat, **305** for safety. English is the primary README;
 中文版见 [`README.zh.md`](README.zh.md). Long-form run history lives in the archive notes below.
 
-## Status — 2026-12-13
+## Status — 2026-12-15
 
 | | |
 |---|---|
-| **CPT (002, running)** | anneal phase on the **cleaned** corpus, step **213,690 / 233,078** (**42.01B / 45.825B tokens**), 21.7k tok/s on 2×A800, gnorm 0.4–0.6 |
-| **Anneal corpus** | `corpus-v2-full-v8ianneal-fixed2` (35 buckets, 26.0B tokens; wiki 1.39B, code 2.34B); switched 2026-12-10 23:10 from `code18d` (**33 buckets, 5.04B pool, code 17.44% — same ratio, deduplicated**) |
-| **Run progress** | step ~219.9k / 233,078 (2026-12-13 10:00); ETA **2026-12-14 evening**; WSD `--stages 0.75,0.90` |
-| **Code experiment (051)** | 0.5B-token code-CPT pilot on `corpus-codetool-2b-clean` (11 profiles: code 49%, agent+table 12%, replay 39%), lr 1e-5 + cosine-to-zero, step ~332k of 332.8k, 13.3k tok/s |
-| **SFT ladder** | V1–V7 trained; **V3 is the best arm (610 semantic 313, rule 293)**; V7 305, V4 303, V6 271, V5 266 |
-| **610 board** | one merged semantic board (40 rows): [`docs/bench/board_merged.png`](docs/bench/board_merged.png) / [`.html`](docs/bench/board_merged.html) / [`.xlsx`](docs/bench/board_merged.xlsx) |
-| **External reruns** | DeepSeek-Flash **591** (cross-judged by GPT-6-Luna; self-judge 590), R1-Distill-1.5B **277** (full 610, 4096-token thinking budget) |
-| **Backups** | V3/V4/V7 on the cold box (`from051_arms_20261210`, md5 `39fd8f7a…` for V3) + V3 on `E:\checkpoint\sft_v3_latest.pt` |
+| **CPT (002, running)** | codetool base → step **~217.9k / 233,078** (03:47, **42.83B / 45.825B tokens**), 21.7k tok/s on 2×A800, gnorm ~0.4–0.6; ETA **2026-12-16 ~18:00** |
+| **Corpus (fixed6)** | `corpus-v2-full-v8ianneal-fixed6` (14 buckets, 27.52B pool); k12 3.0%; 231/231 shards verified 12-15, no val leakage |
+| **Best SFT arm** | **mix_v7 @ frozen 216.5k**: 610 semantic **343** / rule 310; fact-227 **59.0%**; raw 216.5k = 313, v6 = 340, ctV3 = 338 |
+| **610 boards** | merged semantic board (22 rows): [`board_merged.png`](docs/bench/board_merged.png) / [`.html`](docs/bench/board_merged.html) / [`.xlsx`](docs/bench/board_merged.xlsx); small-model (≤2B) board (10 rows, code lenient): [`board610_small.png`](docs/bench/board610_small.png) / [`.html`](docs/bench/board610_small.html) / [`.xlsx`](docs/bench/board610_small.xlsx) — OSS arms: v6 **355**, V7 **354**, ctV3 **347**, mixv5 **342** |
+| **RAG / safety** | full-610 RAG drops (v6 301 / ctV3 295) — fixed by domain-intent + retrieval-confidence gating (`ops/eval/_rag_610_eval.py`); hub L1–L3 gate blocks 38/49 safety questions with 0/561 false blocks |
+| **Ops (12-15)** | guard v5 fixes gnorm-spike state read; watcher tails `_a3_codetool.log` for the 220k snapshot; 049 cold catch-up from the step 217,500 snapshot started (rsync in progress) |
 
 ### Cleaning the anneal corpus (2026-12-09 → 12-10)
 
@@ -121,6 +119,21 @@ Local BM25 index (55,238 chunks; regulations/policies/cases/contracts). 5/5 poli
 
 ### Delivery gates
 raw 610 ≥ 300 · post-SFT 610 ≥ 335 · fact ≤ 45% · safety refusals verified · no repetition in open QA.
+
+## 2026-12-15: 216.5k frozen-base SFT experiments, RAG findings, safety gate, small board
+
+| item | result |
+|---|---|
+| raw frozen 216.5k (`snap_freeze_216500.pt`) | 610 rule 281 / semantic **313**; fact-227 **47.1%** (K 31.0 / D 57.1) |
+| SFT **mix_v7** @216.5k (1500 steps, lr 1e-6, 6.05G ckpt) | 610 rule 310 / semantic **343**; fact-227 **59.0%** (K 37.9 / D 72.1); open20 still fabricates; safety 35/49 → gate 47/49 |
+| SFT **ctV3-uniform** control @216.5k | 610 semantic **338**; fact **59.5%**; open20 shorter but still wrong; safety 37/49 → gate 44/49 |
+| mix_v7 data | dedup of mix_v6.factdouble (193,359 rows) + open_chat 4k; long×1, law/domain×0.3, safety_reason/refusal×2, open_chat×3; weighted shares: open 10.1%, long 7.7%, law/domain 6.2%, safety 13.7% |
+| Factuality lesson | both SFT arms on the mid-training 216.5k base land at ~59% fact error vs raw 47.1% → the unannealed base (lr 9e-5) is the main driver; 216.5k is a recipe lab, not a delivery base |
+| RAG full-610 | v6 301 (raw 340), ctV3 295 (raw 338): forcing "answer from docs + cite" over all 610 collapses safety (v6 41→11 rule) and code/creative/translation; domain moved ± (semantic v6 83→90, ctV3 82→74) |
+| RAG fix | gate retrieval to domain/legal intent with BM25 top-score + idf-coverage confidence; non-domain questions keep the plain prompt. Offline hybrid estimate (previous RAG/raw answers): domain v6 83→85, ctV3 82→86; other dims unchanged. GPU rerun pending |
+| Safety gate (`D:\My Works\oss_compliance_hub`) | L1 crisis (`safety_gate.py`) → L2 risk moderator (`risk_moderator.py`, `risk_clf_v3.pkl`) → L3 output gate; on the 49 safety questions: blocks **38/49**, **0/561** false blocks; safety with gate: v6 46, ctV3 45, raw216.5k 45, V7 47 |
+| Small board changes | code dim is lenient (`ast-parse + function name` OR semantic pass; `code_judge`/`code_strict` recorded); OSS keeps 4 arms (v6 355 / V7 354 / ctV3 347 / mixv5 342); three 223k arms removed; figure compacted to 1972×850 for slides |
+| Ops from 03:00 audit | guard v5 fixes gnorm-spike state read (`_guard_gnorm_step` was empty); watcher now tails `_a3_codetool.log`; 049 cold catch-up from step 217,500 snapshot started (rsync in progress); stale 11-day datasets process killed |
 
 ## SFT ladder on the live CPT base (V1–V7)
 
@@ -355,5 +368,3 @@ VRAM/disk checks (section A–E above).
 This project is a human–AI collaboration: 夜神月GSK set direction, guarded the evaluation criteria and made
 the key trade-offs; the DeepSeek Agent handled training, evaluation, data audits and engineering execution.
 Both sides held the same rule — verify before you train — and every change landed as a reproducible check.
-
-
