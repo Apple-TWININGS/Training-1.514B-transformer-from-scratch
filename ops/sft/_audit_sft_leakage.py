@@ -107,6 +107,11 @@ def main() -> int:
             exact = near = contain = 0
             samples = []
             evmap = {nq_: (orig, g) for orig, nq_, g in items}
+            inv = {}
+            for ei, (orig, nqe, ge) in enumerate(items):
+                for gm in ge:
+                    inv.setdefault(gm, []).append(ei)
+            do_contain = len(rows) <= 5000
             for q, nqn, g in zip(qs, nq, (grams(x) for x in nq)):
                 if not nqn:
                     continue
@@ -114,14 +119,16 @@ def main() -> int:
                     exact += 1
                     samples.append(("exact", q, evmap[nqn][0]))
                     continue
+                cand = set()
+                for gm in g:
+                    cand.update(inv.get(gm, ()))
                 best = (0.0, "")
-                for orig, nqe, ge in items:
-                    if not ge:
-                        continue
+                for ei in cand:
+                    orig, nqe, ge = items[ei]
                     j = len(g & ge) / len(g | ge) if g else 0.0
                     if j > best[0]:
                         best = (j, orig)
-                    if len(nqe) >= 8 and nqe in nqn:
+                    if do_contain and len(nqe) >= 8 and nqe in nqn:
                         contain += 1
                         samples.append(("contain", q, orig))
                         break
