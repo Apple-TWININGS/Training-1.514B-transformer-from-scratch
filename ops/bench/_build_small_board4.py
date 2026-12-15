@@ -39,12 +39,14 @@ rows.append({
     "scope": "A", "fact_wrong": 36, "fact_rate": None,
 })
 
-# 我方臂（同尺；OSS 仅保留 3 个：v6 / ctV3 / V7=216.5k SFT mix_v7）
+# 我方臂（同尺；OSS 5 个：v6 / ctV3 / mixv5 / V7=216.5k / SFT224.5k）
 # 注：此处 code 维已是宽判值（语义通过 OR 可解析+函数名）；_rescore_small_code_lenient.py 会再算一遍并写下 trace 字段。
 rows.append(mk("OSS-1.5B-v6", [68, 19, 42, 1, 15, 18, 21, 6, 20, 23, 39, 83], True, 55.9))
 rows.append(mk("OSS-1.5B-ctV3", [63, 19, 39, 2, 15, 15, 14, 7, 23, 19, 48, 83], True, 44.1))
 rows.append(mk("OSS-1.5B-mixv5", [69, 19, 40, 1, 14, 17, 4, 4, 23, 20, 34, 82], True, 41.0))
 rows.append(mk("OSS-1.5B-V7", [68, 20, 35, 1, 18, 20, 21, 2, 24, 20, 43, 82], True, 59.0))
+# SFT224.5k：语义 dims 暂填，code 由 _rescore_small_code_lenient.py 按宽判覆盖
+rows.append(mk("OSS-1.5B-SFT224.5k", [63, 18, 37, 1, 16, 15, 8, 3, 21, 22, 42, 93], True, 52.4))
 
 rows.sort(key=lambda r: -(r.get("total") or 0))
 bld.plot_board_twopanel(rows, ROOT / "docs/bench/board610_small.png",

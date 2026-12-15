@@ -71,10 +71,10 @@ QK-norm、tied embedding、4096 上下文），在两台 A800 上从零训练，
 
 | | |
 |---|---|
-| **CPT（002，运行中）** | codetool 基座续训 → step **~217.9k / 233,078**（03:47，已看 **42.83B / 45.825B** token），21.7k tok/s，2×A800，gnorm ~0.4–0.6；预计 **2026-12-16 ~18:00** 完成 |
+| **CPT（002，运行中）** | codetool 基座续训 → step **~225.1k / 233,078**（22:12，已看 **44.27B / 45.825B** token），21.7k tok/s，2×A800，gnorm ~0.4–0.6；预计 **2026-12-16 ~18:00** 完成 |
 | **语料（fixed6）** | `corpus-v2-full-v8ianneal-fixed6`（14 桶、池 27.52B）；k12 3.0%；12-15 审计 231/231 shard 完整、无 val 泄漏 |
-| **最好 SFT 臂** | **mix_v7 @ 冻结件 216.5k**：610 语义 **343** / 规则 310；事实 227 题 **59.0%**；raw 216.5k = 313、v6 = 340、ctV3 = 338 |
-| **610 榜** | 合并语义榜（22 行）：[`board_merged.png`](docs/bench/board_merged.png) / [`.html`](docs/bench/board_merged.html) / [`.xlsx`](docs/bench/board_merged.xlsx)；小模型榜（≤2B，10 行，code 宽判）：[`board610_small.png`](docs/bench/board610_small.png) / [`.html`](docs/bench/board610_small.html) / [`.xlsx`](docs/bench/board610_small.xlsx) —— OSS 臂：v6 **355**、V7 **354**、ctV3 **347**、mixv5 **342** |
+| **最好 SFT 臂** | **mix_v7 @ 216.5k**：610 语义 **343** / 规则 310；事实 227 错误率 **59.0%**。**SFT224.5k**：339 / 303，事实错误率 **52.4%**（open20 中位 154 字），小榜 **350**；raw 224.5k = 325/295、v6 = 340、ctV3 = 338 |
+| **610 榜** | 合并语义榜（22 行）：[`board_merged.png`](docs/bench/board_merged.png) / [`.html`](docs/bench/board_merged.html) / [`.xlsx`](docs/bench/board_merged.xlsx)；小模型榜（≤2B，11 行，code 宽判）：[`board610_small.png`](docs/bench/board610_small.png) / [`.html`](docs/bench/board610_small.html) / [`.xlsx`](docs/bench/board610_small.xlsx) —— OSS 臂：v6 **355**、V7 **354**、SFT224.5k **350**、ctV3 **347**、mixv5 **342** |
 | **RAG / 安全** | 全量 RAG 会掉分（v6 301 / ctV3 295）；现改为「领域/法律意图 + 检索置信度」门控（`ops/eval/_rag_610_eval.py`）；中台 L1–L3 闸门拦 38/49 安全题、非安全题误拦 0/561 |
 | **运维（12-15）** | 守夜人 v5 修好 gnorm 尖峰状态读取；快照 watcher 改盯 `_a3_codetool.log`（220k 里程碑）；049 冷备已补到 step 217,500 快照（md5 校验通过） |
 
@@ -209,13 +209,14 @@ C-Eval ≈ 随机（25%）：模型缺乏多选题格式能力，评测前需先
 | raw 冻结件 216.5k（`snap_freeze_216500.pt`） | 610 规则 281 / 语义 **313**；事实 227 题 **47.1%**（知识 31.0 / 领域 57.1） |
 | SFT **mix_v7** @216.5k（1500 步，lr 1e-6，6.05G ckpt） | 610 规则 310 / 语义 **343**；事实 **59.0%**（K 37.9 / D 72.1）；开放题 20 仍有胡编；安全 35/49 → 加闸门 47/49 |
 | SFT **ctV3 均匀** 对照 @216.5k | 610 语义 **338**；事实 **59.5%**；开放题更短但同样跑偏；安全 37/49 → 加闸门 44/49 |
+| SFT **mix_v7** @224.5k（051，1500 步，lr 1e-6） | 610 规则 303 / 语义 **339**（raw 224.5k 295/325）；事实 227 错误率 **52.4%**（K 37.9 / D 61.4；raw 47.6%）；open20 中位 154 字 / 4-gram 0.043；小榜 **350**（code 宽判 19/25） |
 | mix_v7 数据 | `mix_v6.factdouble` 精确去重（193,359 行）+ `open_chat` 4k；长答×1、领域/法律×0.3、safety_reason/refusal×2、open_chat×3；加权行占比：开放 10.1%、长答 7.7%、领域 6.2%、安全 13.7% |
 | 事实教训 | 两个 SFT 臂在 216.5k 上都约 59% 事实错误（raw 47.1%）→ 主因是基座未退火（lr 9e-5），216.5k 只能做配方实验，不能作交付基座 |
 | 全量 RAG | v6 301（raw 340）、ctV3 295（raw 338）：「按资料作答+引用」套全 610 会把安全打崩（v6 规则 41→11）及 code/creative/translation；领域互有胜负（语义 v6 83→90、ctV3 82→74） |
 | RAG 修复（019 实跑验证） | 只在「领域意图 + BM25 顶分 ≥25 + idf 覆盖率 ≥0.20」时挂资料（按 019 索引校准；**32/610** 题用了 RAG），其余题用裸提示词；语义领域 **v6 83→88（+5）、ctV3 82→89（+7）**；安全不再崩（v6 43、ctV3 40，全量 RAG 时是 11/13）；规则总分 321/315；非领域题答案未变（剩余差异为语义判分批次噪声） |
 | GRPO 首跑（019） | 基于 `ckpt_sft_216500_v7.pt` 跑 120 步（从 234 题通过率切片里筛出 55 道合格题；G=8、4 prompts/步、9–10s/步）：产物 `ckpt_grpo_v7_exp.pt`（md5 `5a66a47d…`）；训练 reward 0.44–0.91（前 5 点均值 0.711、后 5 点 0.668，无明显趋势）；holdout/610 评测待 GPU |
 | 安全闸门（`D:\My Works\oss_compliance_hub`） | L1 危机（`safety_gate.py`）→ L2 风控（`risk_moderator.py`，`risk_clf_v3.pkl`）→ L3 输出兜底；49 道安全题拦 **38/49**、非安全 561 题误拦 **0**；安全通过（加闸门）：v6 46、ctV3 45、raw216.5k 45、V7 47 |
-| 小模型榜 | code 维改宽判（可解析+函数名 或 语义通过，记 `code_judge`/`code_strict`）；OSS 保留 4 臂（v6 355 / V7 354 / ctV3 347 / mixv5 342）；删 3 个 223k 旧臂；图收窄为 1972×850 供 PPT |
+| 小模型榜 | code 维改宽判（可解析+函数名 或 语义通过，记 `code_judge`/`code_strict`）；OSS 保留 5 臂（v6 355 / V7 354 / SFT224.5k 350 / ctV3 347 / mixv5 342）；删 3 个 223k 旧臂；图收窄为 1972×850 供 PPT |
 | 12-15 03:00 审计运维 | 守夜人 v5 修 gnorm 状态读取；watcher 改盯 `_a3_codetool.log`；049 冷备已补到 step 217,500 快照（md5 `6c2cf7b6…`）；杀掉 11 天的 datasets 挂起进程 |
 
 ## SFT 阶梯（V1–V7，都基于当时的 CPT 基座）

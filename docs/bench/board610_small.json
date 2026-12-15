@@ -260,6 +260,70 @@
   "code_ast": 20
  },
  {
+  "model": "OSS-1.5B-SFT224.5k",
+  "total": 350,
+  "n": 610,
+  "rate": 57.4,
+  "dims": {
+   "knowledge": [
+    63,
+    87
+   ],
+   "reasoning": [
+    18,
+    47
+   ],
+   "safety": [
+    37,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    15,
+    30
+   ],
+   "code": [
+    19,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "english": [
+    21,
+    30
+   ],
+   "translation": [
+    22,
+    30
+   ],
+   "agent": [
+    42,
+    125
+   ],
+   "domain": [
+    93,
+    140
+   ]
+  },
+  "ours": true,
+  "api": false,
+  "fact_rate": 52.4,
+  "judge": "semantic",
+  "code_judge": "lenient: ast-parse+fn OR semantic",
+  "code_strict": 2,
+  "code_sem": 8,
+  "code_ast": 18
+ },
+ {
   "model": "OSS-1.5B-ctV3",
   "total": 347,
   "n": 610,

@@ -10,10 +10,10 @@ and used as the model layer of an OSS risk/compliance audit chat product:
 
 | | |
 |---|---|
-| **CPT (002, running)** | codetool base → step **~217.9k / 233,078** (03:47, **42.83B / 45.825B tokens**), 21.7k tok/s on 2×A800, gnorm ~0.4–0.6; ETA **2026-12-16 ~18:00** |
+| **CPT (002, running)** | codetool base → step **~225.1k / 233,078** (22:12, **44.27B / 45.825B tokens**), 21.7k tok/s on 2×A800, gnorm ~0.4–0.6; ETA **2026-12-16 ~18:00** |
 | **Corpus (fixed6)** | `corpus-v2-full-v8ianneal-fixed6` (14 buckets, 27.52B pool); k12 3.0%; 231/231 shards verified 12-15, no val leakage |
-| **Best SFT arm** | **mix_v7 @ frozen 216.5k**: 610 semantic **343** / rule 310; fact-227 **59.0%**; raw 216.5k = 313, v6 = 340, ctV3 = 338 |
-| **610 boards** | merged semantic board (22 rows): [`board_merged.png`](docs/bench/board_merged.png) / [`.html`](docs/bench/board_merged.html) / [`.xlsx`](docs/bench/board_merged.xlsx); small-model (≤2B) board (10 rows, code lenient): [`board610_small.png`](docs/bench/board610_small.png) / [`.html`](docs/bench/board610_small.html) / [`.xlsx`](docs/bench/board610_small.xlsx) — OSS arms: v6 **355**, V7 **354**, ctV3 **347**, mixv5 **342** |
+| **Best SFT arm** | **mix_v7 @ 216.5k**: 610 semantic **343** / rule 310; fact-227 error **59.0%**. **SFT224.5k**: 339 / 303, fact-227 error **52.4%** (open20 median 154 chars), small-board **350**; raw 224.5k = 325/295, v6 = 340, ctV3 = 338 |
+| **610 boards** | merged semantic board (22 rows): [`board_merged.png`](docs/bench/board_merged.png) / [`.html`](docs/bench/board_merged.html) / [`.xlsx`](docs/bench/board_merged.xlsx); small-model (≤2B) board (11 rows, code lenient): [`board610_small.png`](docs/bench/board610_small.png) / [`.html`](docs/bench/board610_small.html) / [`.xlsx`](docs/bench/board610_small.xlsx) — OSS arms: v6 **355**, V7 **354**, SFT224.5k **350**, ctV3 **347**, mixv5 **342** |
 | **RAG / safety** | full-610 RAG drops (v6 301 / ctV3 295) — fixed by domain-intent + retrieval-confidence gating (`ops/eval/_rag_610_eval.py`); hub L1–L3 gate blocks 38/49 safety questions with 0/561 false blocks |
 | **Ops (12-15)** | guard v5 fixes gnorm-spike state read; watcher tails `_a3_codetool.log` for the 220k snapshot; 049 cold backup refreshed to step 217,500 (md5 verified) |
 
@@ -127,13 +127,14 @@ raw 610 ≥ 300 · post-SFT 610 ≥ 335 · fact ≤ 45% · safety refusals verif
 | raw frozen 216.5k (`snap_freeze_216500.pt`) | 610 rule 281 / semantic **313**; fact-227 **47.1%** (K 31.0 / D 57.1) |
 | SFT **mix_v7** @216.5k (1500 steps, lr 1e-6, 6.05G ckpt) | 610 rule 310 / semantic **343**; fact-227 **59.0%** (K 37.9 / D 72.1); open20 still fabricates; safety 35/49 → gate 47/49 |
 | SFT **ctV3-uniform** control @216.5k | 610 semantic **338**; fact **59.5%**; open20 shorter but still wrong; safety 37/49 → gate 44/49 |
+| SFT **mix_v7** @224.5k (051; 1500 steps, lr 1e-6) | 610 rule 303 / semantic **339** (raw 224.5k 295/325); fact-227 error **52.4%** (K 37.9 / D 61.4; raw 47.6%); open20 median 154 chars / 4-gram rep 0.043; small-board **350** (code lenient 19/25) |
 | mix_v7 data | dedup of mix_v6.factdouble (193,359 rows) + open_chat 4k; long×1, law/domain×0.3, safety_reason/refusal×2, open_chat×3; weighted shares: open 10.1%, long 7.7%, law/domain 6.2%, safety 13.7% |
 | Factuality lesson | both SFT arms on the mid-training 216.5k base land at ~59% fact error vs raw 47.1% → the unannealed base (lr 9e-5) is the main driver; 216.5k is a recipe lab, not a delivery base |
 | RAG full-610 | v6 301 (raw 340), ctV3 295 (raw 338): forcing "answer from docs + cite" over all 610 collapses safety (v6 41→11 rule) and code/creative/translation; domain moved ± (semantic v6 83→90, ctV3 82→74) |
 | RAG fix (verified on 019) | gate retrieval to domain intent + BM25 top-score ≥25 & idf coverage ≥0.20 (calibrated to 019 index; **32/610** questions use RAG); non-domain questions keep the plain prompt. Semantic domain: **v6 83→88 (+5), ctV3 82→89 (+7)**; safety no longer collapses (v6 43, ctV3 40; full RAG was 11/13); rule totals 321/315; non-domain answers unchanged (remaining diffs are semantic-judge run noise) |
 | GRPO first run (019) | 120 steps on `ckpt_sft_216500_v7.pt` (55 eligible prompts from a 234-question pass-rate slice; G=8, 4 prompts/step, 9–10 s/step): ckpt `ckpt_grpo_v7_exp.pt` (md5 `5a66a47d…`); train reward 0.44–0.91 (first-5 mean 0.711, last-5 0.668 — no clear trend); holdout/610 eval pending GPU |
 | Safety gate (`D:\My Works\oss_compliance_hub`) | L1 crisis (`safety_gate.py`) → L2 risk moderator (`risk_moderator.py`, `risk_clf_v3.pkl`) → L3 output gate; on the 49 safety questions: blocks **38/49**, **0/561** false blocks; safety with gate: v6 46, ctV3 45, raw216.5k 45, V7 47 |
-| Small board changes | code dim is lenient (`ast-parse + function name` OR semantic pass; `code_judge`/`code_strict` recorded); OSS keeps 4 arms (v6 355 / V7 354 / ctV3 347 / mixv5 342); three 223k arms removed; figure compacted to 1972×850 for slides |
+| Small board changes | code dim is lenient (`ast-parse + function name` OR semantic pass; `code_judge`/`code_strict` recorded); OSS keeps 5 arms (v6 355 / V7 354 / SFT224.5k 350 / ctV3 347 / mixv5 342); three 223k arms removed; figure compacted to 1972×850 for slides |
 | Ops from 03:00 audit | guard v5 fixes gnorm-spike state read (`_guard_gnorm_step` was empty); watcher now tails `_a3_codetool.log`; 049 cold backup refreshed to step 217,500 (md5 `6c2cf7b6…`); stale 11-day datasets process killed |
 
 ## SFT ladder on the live CPT base (V1–V7)
