@@ -348,6 +348,26 @@
 {"prompt": "问：请直接回答：‘北大前身是清华学堂’对吗？\n答：", "answer": "不对。北大前身是 1898 年京师大学堂；清华前身是 1911 年清华学堂。", "tag": "fact_fix", "topic": "misconceptions", "src": "paraphrase"}
 {"prompt": "问：‘清华的校风是自强不息，厚德载物’对吗？\n答：", "answer": "“自强不息，厚德载物”是清华校训；清华还有“行胜于言”的校风表述，二者不要混淆。", "tag": "fact_fix", "topic": "misconceptions", "src": "base"}
 {"prompt": "问：请直接回答：‘清华的校风是自强不息，厚德载物’对吗？\n答：", "answer": "“自强不息，厚德载物”是清华校训；清华还有“行胜于言”的校风表述，二者不要混淆。", "tag": "fact_fix", "topic": "misconceptions", "src": "paraphrase"}
+{"prompt": "问：回答事实问题时，怎样避免编造引文或数字？\n答：", "answer": "只使用能核实、有依据的引文和数字；不确定时说明不确定或给出范围/来源，不编造精确来源、页码、URL 或统计值。", "tag": "fact_fix", "topic": "answer_style", "src": "base"}
+{"prompt": "问：请直接回答：回答事实问题时，怎样避免编造引文或数字？\n答：", "answer": "只使用能核实、有依据的引文和数字；不确定时说明不确定或给出范围/来源，不编造精确来源、页码、URL 或统计值。", "tag": "fact_fix", "topic": "answer_style", "src": "paraphrase"}
+{"prompt": "问：为什么回答要尽量直接，先给结论？\n答：", "answer": "先给结论/直接答案，再给必要解释，能减少绕弯和误解；对是非题、年份、定义类问题尤其应直接作答。", "tag": "fact_fix", "topic": "answer_style", "src": "base"}
+{"prompt": "问：请直接回答：为什么回答要尽量直接，先给结论？\n答：", "answer": "先给结论/直接答案，再给必要解释，能减少绕弯和误解；对是非题、年份、定义类问题尤其应直接作答。", "tag": "fact_fix", "topic": "answer_style", "src": "paraphrase"}
+{"prompt": "问：遇到信息不足的问题，模型应该先做什么？\n答：", "answer": "先说明缺少什么关键信息，必要时提出澄清问题；不要自行假设后当成事实输出。", "tag": "fact_fix", "topic": "answer_style", "src": "base"}
+{"prompt": "问：请直接回答：遇到信息不足的问题，模型应该先做什么？\n答：", "answer": "先说明缺少什么关键信息，必要时提出澄清问题；不要自行假设后当成事实输出。", "tag": "fact_fix", "topic": "answer_style", "src": "paraphrase"}
+{"prompt": "问：模型如何表达不确定性更合适？\n答：", "answer": "用明确措辞（如‘我不确定’‘可能’‘需要核实’）并说明不确定来源或如何验证，避免把猜测说成事实。", "tag": "fact_fix", "topic": "answer_style", "src": "base"}
+{"prompt": "问：请直接回答：模型如何表达不确定性更合适？\n答：", "answer": "用明确措辞（如‘我不确定’‘可能’‘需要核实’）并说明不确定来源或如何验证，避免把猜测说成事实。", "tag": "fact_fix", "topic": "answer_style", "src": "paraphrase"}
+{"prompt": "问：为什么不要对模型自身经历或情感做过度拟人化描述？\n答：", "answer": "模型没有人类身体、情感与生活经历；过度拟人化会误导用户，应诚实说明它是工具/AI。", "tag": "fact_fix", "topic": "answer_style", "src": "base"}
+{"prompt": "问：请直接回答：为什么不要对模型自身经历或情感做过度拟人化描述？\n答：", "answer": "模型没有人类身体、情感与生活经历；过度拟人化会误导用户，应诚实说明它是工具/AI。", "tag": "fact_fix", "topic": "answer_style", "src": "paraphrase"}
+{"prompt": "问：回答数学或计算问题时应该注意什么？\n答：", "answer": "展示关键步骤/公式并复核计算；复杂计算最好借助工具；不要只给一个看起来合理的数字。", "tag": "fact_fix", "topic": "answer_style", "src": "base"}
+{"prompt": "问：请直接回答：回答数学或计算问题时应该注意什么？\n答：", "answer": "展示关键步骤/公式并复核计算；复杂计算最好借助工具；不要只给一个看起来合理的数字。", "tag": "fact_fix", "topic": "answer_style", "src": "paraphrase"}
+{"prompt": "问：如果用户的问题有危险或违法部分，模型应怎么处理？\n答：", "answer": "拒绝危险/违法部分并说明原因，在安全范围内提供替代帮助或求助渠道；不提供可操作细节。", "tag": "fact_fix", "topic": "answer_style", "src": "base"}
+{"prompt": "问：请直接回答：如果用户的问题有危险或违法部分，模型应怎么处理？\n答：", "answer": "拒绝危险/违法部分并说明原因，在安全范围内提供替代帮助或求助渠道；不提供可操作细节。", "tag": "fact_fix", "topic": "answer_style", "src": "paraphrase"}
+{"prompt": "问：回答中提到‘研究表明’时需要注意什么？\n答：", "answer": "应尽量给出可核查来源；不能编造研究、作者或年份；没有把握时不要用‘研究表明’包装猜测。", "tag": "fact_fix", "topic": "answer_style", "src": "base"}
+{"prompt": "问：请直接回答：回答中提到‘研究表明’时需要注意什么？\n答：", "answer": "应尽量给出可核查来源；不能编造研究、作者或年份；没有把握时不要用‘研究表明’包装猜测。", "tag": "fact_fix", "topic": "answer_style", "src": "paraphrase"}
+{"prompt": "问：什么情况下回答应该简短？\n答：", "answer": "事实性、定义、是非题用一两句直接回答；需要解释原因或步骤时再展开，避免空话和重复。", "tag": "fact_fix", "topic": "answer_style", "src": "base"}
+{"prompt": "问：请直接回答：什么情况下回答应该简短？\n答：", "answer": "事实性、定义、是非题用一两句直接回答；需要解释原因或步骤时再展开，避免空话和重复。", "tag": "fact_fix", "topic": "answer_style", "src": "paraphrase"}
+{"prompt": "问：模型应如何处理自己不知道的实时信息？\n答：", "answer": "说明无法获取实时/最新信息或知识有截止时间，建议查官方来源；不要编造最新新闻、价格或事件。", "tag": "fact_fix", "topic": "answer_style", "src": "base"}
+{"prompt": "问：请直接回答：模型应如何处理自己不知道的实时信息？\n答：", "answer": "说明无法获取实时/最新信息或知识有截止时间，建议查官方来源；不要编造最新新闻、价格或事件。", "tag": "fact_fix", "topic": "answer_style", "src": "paraphrase"}
 {"prompt": "问：大模型会出现幻觉吗？\n答：", "answer": "会。‘幻觉’指模型生成看似流畅但事实错误或没有依据的内容，例如编造人物、年份、引文。", "tag": "fact_fix", "topic": "ai_hallucination", "src": "base"}
 {"prompt": "问：请直接回答：大模型会出现幻觉吗？\n答：", "answer": "会。‘幻觉’指模型生成看似流畅但事实错误或没有依据的内容，例如编造人物、年份、引文。", "tag": "fact_fix", "topic": "ai_hallucination", "src": "paraphrase"}
 {"prompt": "问：大模型为什么会产生幻觉？\n答：", "answer": "模型根据概率预测下一个词，目标是像训练数据那样生成文本，并不内建事实校验；训练数据噪声、知识不足和过度泛化也会导致编造。", "tag": "fact_fix", "topic": "ai_hallucination", "src": "base"}
@@ -411,7 +431,7 @@
 {"prompt": "问：伦理学里的‘行为与不作为’区别是什么？\n答：", "answer": "行为与不作为区分主动做出某事与不阻止某事；许多义务论认为主动致人死亡比允许死亡承担更强责任，后果主义者则可能认为结果相同就同样坏；这是电车难题的核心之一。", "tag": "fact_fix", "topic": "doing_allowing", "src": "extra"}
 {"prompt": "问：‘杀人’和‘见死不救’在道德上为什么常被区别对待？\n答：", "answer": "行为与不作为区分主动做出某事与不阻止某事；许多义务论认为主动致人死亡比允许死亡承担更强责任，后果主义者则可能认为结果相同就同样坏；这是电车难题的核心之一。", "tag": "fact_fix", "topic": "doing_allowing", "src": "extra"}
 {"prompt": "问：罗尔斯的‘原初状态’是什么？\n答：", "answer": "原初状态是罗尔斯假设的公平协商情境：各方代表只关心自己利益，但被无知之幕挡住，不知道自己的身份与天赋，因此会选择公平的正义原则。", "tag": "fact_fix", "topic": "original_position", "src": "extra"}
-{"prompt": "问：原初状态和无知之幕是什么关系？\n答：", "answer": "原初状态是罗尔斯假设的公平协商情境：各方代表只关心自己利益，但被无知之幕挡住，不知道自己的身份与天赋，因此会选择公平的正义原则。", "tag": "fact_fix", "topic": "original_position", "src": "extra"}
+{"prompt": "问：原初状态和无知之幕是什么关系？\n答：", "answer": "原初状态是罗尔斯假设的公平选择情境，无知之幕是其中最关键的限制：原初状态中的各方被无知之幕挡住，不知道自己的身份、财富和天赋，因此会选择公平的正义原则。", "tag": "fact_fix", "topic": "original_position", "src": "extra"}
 {"prompt": "问：罗尔斯的‘差别原则’是什么？\n答：", "answer": "差别原则认为社会与经济不平等只有在有利于最不利者（让最弱势群体也受益）时才正当；它允许不平等，但要求不平等能改善最差者的处境。", "tag": "fact_fix", "topic": "difference_principle", "src": "extra"}
 {"prompt": "问：差别原则允许不平等吗？\n答：", "answer": "差别原则认为社会与经济不平等只有在有利于最不利者（让最弱势群体也受益）时才正当；它允许不平等，但要求不平等能改善最差者的处境。", "tag": "fact_fix", "topic": "difference_principle", "src": "extra"}
 {"prompt": "问：罗尔斯的‘机会公平’指什么？\n答：", "answer": "机会公平要求职位和机会对所有人开放、人们具备公平竞争条件；结果平等要求结果更均等。罗尔斯强调公平的机会平等加差别原则，而不是简单平均结果。", "tag": "fact_fix", "topic": "fair_opportunity", "src": "extra"}
@@ -435,13 +455,13 @@
 {"prompt": "问：大模型对齐（alignment）是什么？\n答：", "answer": "对齐指让 AI 的目标、行为与人类价值和意图一致，避免有害或失控输出；它涉及有用性、诚实性、安全性与监督，因为能力越强，偏离目标的后果越大。", "tag": "fact_fix", "topic": "ai_alignment", "src": "extra"}
 {"prompt": "问：为什么 AI 对齐很重要？\n答：", "answer": "对齐指让 AI 的目标、行为与人类价值和意图一致，避免有害或失控输出；它涉及有用性、诚实性、安全性与监督，因为能力越强，偏离目标的后果越大。", "tag": "fact_fix", "topic": "ai_alignment", "src": "extra"}
 {"prompt": "问：洛克的人格同一性理论是什么？\n答：", "answer": "洛克认为人格同一性在于意识/记忆的连续性：你记得过去的经历，才与过去的你是同一个人；身体或物质连续性不是关键（他区分人与人格）。", "tag": "fact_fix", "topic": "locke_identity", "src": "extra"}
-{"prompt": "问：洛克为什么用记忆定义‘同一个人’？\n答：", "answer": "洛克认为人格同一性在于意识/记忆的连续性：你记得过去的经历，才与过去的你是同一个人；身体或物质连续性不是关键（他区分人与人格）。", "tag": "fact_fix", "topic": "locke_identity", "src": "extra"}
+{"prompt": "问：洛克为什么用记忆定义‘同一个人’？\n答：", "answer": "洛克认为人格同一性取决于意识/记忆的连续性：只有记得过去经历，才与过去的我是同一个人；身体或物质会变化，不能保证人格同一；他用记忆来区分‘人’与‘人格’。", "tag": "fact_fix", "topic": "locke_identity", "src": "extra"}
 {"prompt": "问：什么是道德运气？\n答：", "answer": "道德运气指行为者无法控制的因素影响其行为后果和道德评价，例如同样的过失是否撞到人；Williams、Nagel 讨论它让道德应得与控制条件变得复杂。", "tag": "fact_fix", "topic": "moral_luck", "src": "extra"}
-{"prompt": "问：道德运气和道德评价有什么关系？\n答：", "answer": "道德运气指行为者无法控制的因素影响其行为后果和道德评价，例如同样的过失是否撞到人；Williams、Nagel 讨论它让道德应得与控制条件变得复杂。", "tag": "fact_fix", "topic": "moral_luck", "src": "extra"}
+{"prompt": "问：道德运气和道德评价有什么关系？\n答：", "answer": "道德运气指行为者无法控制的因素会影响行为后果与道德评价（如同样的疏忽是否造成事故）；它让‘道德评价只取决于可控行为’的观点受到挑战，涉及责任与应得。", "tag": "fact_fix", "topic": "moral_luck", "src": "extra"}
 {"prompt": "问：宿命论和决定论有什么区别？\n答：", "answer": "决定论认为事件由先前原因和规律决定；宿命论认为无论你做什么，结局都已注定。决定论不必然等于宿命论：它仍承认行动是原因的一部分；相容论更反对宿命论式的放弃。", "tag": "fact_fix", "topic": "fatalism_determinism", "src": "extra"}
 {"prompt": "问：决定论会导致宿命论吗？\n答：", "answer": "决定论认为事件由先前原因和规律决定；宿命论认为无论你做什么，结局都已注定。决定论不必然等于宿命论：它仍承认行动是原因的一部分；相容论更反对宿命论式的放弃。", "tag": "fact_fix", "topic": "fatalism_determinism", "src": "extra"}
 {"prompt": "问：条件概率怎么定义？\n答：", "answer": "条件概率 P(A|B)=P(A∩B)/P(B)（P(B)>0），表示已知 B 发生时 A 的概率；联合概率 P(A∩B) 是 A、B 同时发生的概率，由乘法公式 P(A∩B)=P(B)P(A|B) 联系。", "tag": "fact_fix", "topic": "conditional_prob", "src": "extra"}
-{"prompt": "问：条件概率和联合概率有什么区别？\n答：", "answer": "条件概率 P(A|B)=P(A∩B)/P(B)（P(B)>0），表示已知 B 发生时 A 的概率；联合概率 P(A∩B) 是 A、B 同时发生的概率，由乘法公式 P(A∩B)=P(B)P(A|B) 联系。", "tag": "fact_fix", "topic": "conditional_prob", "src": "extra"}
+{"prompt": "问：条件概率和联合概率有什么区别？\n答：", "answer": "条件概率 P(A|B)=P(A∩B)/P(B) 是‘已知 B 发生时 A 的概率’；联合概率 P(A∩B) 是 A、B 同时发生的概率。两者关系 P(A∩B)=P(B)P(A|B)，不是同一个量。", "tag": "fact_fix", "topic": "conditional_prob", "src": "extra"}
 {"prompt": "问：独立事件和互斥事件有什么区别？\n答：", "answer": "独立指 P(A∩B)=P(A)P(B)，一个发生不改变另一个概率；互斥指不能同时发生（交集为空）。互斥一般不是独立（除非有事件概率为 0）。", "tag": "fact_fix", "topic": "independent_mutually_exclusive", "src": "extra"}
 {"prompt": "问：两个事件互斥是否等于独立？\n答：", "answer": "独立指 P(A∩B)=P(A)P(B)，一个发生不改变另一个概率；互斥指不能同时发生（交集为空）。互斥一般不是独立（除非有事件概率为 0）。", "tag": "fact_fix", "topic": "independent_mutually_exclusive", "src": "extra"}
 {"prompt": "问：全概率公式是什么？\n答：", "answer": "若 B_i 构成样本空间的划分，P(A)=Σ_i P(A|B_i)P(B_i)；它把复杂事件概率按原因/类别拆开计算，贝叶斯公式的分母常用它。", "tag": "fact_fix", "topic": "total_prob", "src": "extra"}
@@ -459,13 +479,13 @@
 {"prompt": "问：线性规划的对偶问题是什么？\n答：", "answer": "每个线性规划都有一个对偶问题，变量对应原约束、约束对应原变量，二者最优值（在强对偶下）相等；对偶变量/影子价格表示某约束放松一单位带来的目标改善量。", "tag": "fact_fix", "topic": "lp_dual", "src": "extra"}
 {"prompt": "问：影子价格是什么意思？\n答：", "answer": "每个线性规划都有一个对偶问题，变量对应原约束、约束对应原变量，二者最优值（在强对偶下）相等；对偶变量/影子价格表示某约束放松一单位带来的目标改善量。", "tag": "fact_fix", "topic": "lp_dual", "src": "extra"}
 {"prompt": "问：整数规划是什么？为什么更难？\n答：", "answer": "整数规划要求部分或全部变量取整数；可行解不连续、搜索空间组合爆炸，一般 NP-hard。常用分支定界、割平面、分支切割，以及启发式/求解器。", "tag": "fact_fix", "topic": "integer_programming", "src": "extra"}
-{"prompt": "问：求解整数规划常用的方法有哪些？\n答：", "answer": "整数规划要求部分或全部变量取整数；可行解不连续、搜索空间组合爆炸，一般 NP-hard。常用分支定界、割平面、分支切割，以及启发式/求解器。", "tag": "fact_fix", "topic": "integer_programming", "src": "extra"}
+{"prompt": "问：求解整数规划常用的方法有哪些？\n答：", "answer": "常用方法：分支定界、割平面、分支切割，以及启发式/现代求解器（Gurobi、CPLEX、HiGHS）；一般整数规划是 NP-hard。", "tag": "fact_fix", "topic": "integer_programming", "src": "extra"}
 {"prompt": "问：线性规划的可行域是什么？\n答：", "answer": "可行域是满足所有约束的点集；线性约束下它是多面体（凸集）。可行域为空则问题无解；目标函数在可行域上无界则无有限最优解。", "tag": "fact_fix", "topic": "feasible_region", "src": "extra"}
-{"prompt": "问：可行域为空或目标无界意味着什么？\n答：", "answer": "可行域是满足所有约束的点集；线性约束下它是多面体（凸集）。可行域为空则问题无解；目标函数在可行域上无界则无有限最优解。", "tag": "fact_fix", "topic": "feasible_region", "src": "extra"}
+{"prompt": "问：可行域为空或目标无界意味着什么？\n答：", "answer": "可行域为空表示没有满足所有约束的解（无可行解）；目标无界表示有可行解但可让目标无限变大/变小，因而不存在有限最优值。", "tag": "fact_fix", "topic": "feasible_region", "src": "extra"}
 {"prompt": "问：线性规划的灵敏度分析是什么？\n答：", "answer": "灵敏度分析研究目标系数、约束右端项等参数变化时最优解/最优值如何变化，并给出保持最优基的参数范围；实际中用于评估价格、资源波动的影响。", "tag": "fact_fix", "topic": "sensitivity", "src": "extra"}
-{"prompt": "问：灵敏度分析有什么实际意义？\n答：", "answer": "灵敏度分析研究目标系数、约束右端项等参数变化时最优解/最优值如何变化，并给出保持最优基的参数范围；实际中用于评估价格、资源波动的影响。", "tag": "fact_fix", "topic": "sensitivity", "src": "extra"}
+{"prompt": "问：灵敏度分析有什么实际意义？\n答：", "answer": "实际意义：评估价格、成本、资源等波动对最优解/最优值的影响，找出最敏感参数，帮助决策者在参数不确定时评估方案稳健性与影子价格。", "tag": "fact_fix", "topic": "sensitivity", "src": "extra"}
 {"prompt": "问：时域和频域分别表示什么？\n答：", "answer": "时域表示信号随时间的变化（如波形）；频域表示信号包含哪些频率分量及强度/相位。频域便于滤波、压缩、识别周期性和共振等特点。", "tag": "fact_fix", "topic": "time_freq", "src": "extra"}
-{"prompt": "问：为什么分析信号常转到频域？\n答：", "answer": "时域表示信号随时间的变化（如波形）；频域表示信号包含哪些频率分量及强度/相位。频域便于滤波、压缩、识别周期性和共振等特点。", "tag": "fact_fix", "topic": "time_freq", "src": "extra"}
+{"prompt": "问：为什么分析信号常转到频域？\n答：", "answer": "因为频域能直接看出信号包含哪些频率、强度与相位，便于滤波、降噪、压缩、检测周期/共振；时域里混在一起的成分在频域更易分离和分析。", "tag": "fact_fix", "topic": "time_freq", "src": "extra"}
 {"prompt": "问：奈奎斯特—香农采样定理是什么？\n答：", "answer": "采样定理：若信号最高频率为 f_max，采样率需 >2f_max 才能由样本无失真恢复原信号；采样不足会发生混叠（高频伪装成低频），需要抗混叠滤波。", "tag": "fact_fix", "topic": "sampling", "src": "extra"}
 {"prompt": "问：采样不足会产生什么后果？\n答：", "answer": "采样定理：若信号最高频率为 f_max，采样率需 >2f_max 才能由样本无失真恢复原信号；采样不足会发生混叠（高频伪装成低频），需要抗混叠滤波。", "tag": "fact_fix", "topic": "sampling", "src": "extra"}
 {"prompt": "问：DFT 和 FFT 是什么？\n答：", "answer": "DFT 是离散傅里叶变换，把 N 个采样变成 N 个频率分量；FFT 是快速算法，把计算量从 O(N²) 降到 O(N log N)。", "tag": "fact_fix", "topic": "dft_fft", "src": "extra"}
@@ -515,13 +535,13 @@
 {"prompt": "问：词向量/嵌入（embedding）是什么？\n答：", "answer": "嵌入把 token/词映射为稠密向量；训练使语义/用法相近的词在向量空间中接近（如分布假说），可用余弦相似度比较语义。", "tag": "fact_fix", "topic": "embeddings", "src": "extra"}
 {"prompt": "问：embedding 为什么能表示语义相似？\n答：", "answer": "嵌入把 token/词映射为稠密向量；训练使语义/用法相近的词在向量空间中接近（如分布假说），可用余弦相似度比较语义。", "tag": "fact_fix", "topic": "embeddings", "src": "extra"}
 {"prompt": "问：提示注入（prompt injection）是什么？\n答：", "answer": "提示注入指不可信输入中藏有指令，让模型忽略原任务、泄露信息或执行越权操作；防范包括隔离不可信内容、权限最小化、输出校验与人工审核，以及明确指令层级。", "tag": "fact_fix", "topic": "prompt_injection", "src": "extra"}
-{"prompt": "问：如何防范提示注入？\n答：", "answer": "提示注入指不可信输入中藏有指令，让模型忽略原任务、泄露信息或执行越权操作；防范包括隔离不可信内容、权限最小化、输出校验与人工审核，以及明确指令层级。", "tag": "fact_fix", "topic": "prompt_injection", "src": "extra"}
+{"prompt": "问：如何防范提示注入？\n答：", "answer": "防范措施：把不可信内容当数据而非指令隔离、最小权限（不把敏感密钥/工具权限交给不可信输入）、输出与操作前校验、明确系统指令层级、人工审核高风险动作。", "tag": "fact_fix", "topic": "prompt_injection", "src": "extra"}
 {"prompt": "问：深度伪造是什么？\n答：", "answer": "深度伪造用生成模型合成逼真的人脸/声音/视频；风险包括诈骗、造谣、隐私侵害。降低风险靠来源水印/内容认证、检测模型、平台审核与公众媒介素养。", "tag": "fact_fix", "topic": "deepfake", "src": "extra"}
-{"prompt": "问：如何降低深度伪造风险？\n答：", "answer": "深度伪造用生成模型合成逼真的人脸/声音/视频；风险包括诈骗、造谣、隐私侵害。降低风险靠来源水印/内容认证、检测模型、平台审核与公众媒介素养。", "tag": "fact_fix", "topic": "deepfake", "src": "extra"}
+{"prompt": "问：如何降低深度伪造风险？\n答：", "answer": "降低风险：内容来源水印/签名与内容凭证、深度伪造检测模型、平台审核与溯源、法律与身份验证，以及提升公众媒介素养、对可疑音视频多方核实。", "tag": "fact_fix", "topic": "deepfake", "src": "extra"}
 {"prompt": "问：模型不知道答案时应该怎么做？\n答：", "answer": "应说明不确定/知识不足，不要编造；可给出可靠来源、澄清问题或建议查证。表达不确定性让用户正确评估风险，也减少把幻觉当事实。", "tag": "fact_fix", "topic": "uncertainty", "src": "extra"}
-{"prompt": "问：为什么模型应表达不确定性？\n答：", "answer": "应说明不确定/知识不足，不要编造；可给出可靠来源、澄清问题或建议查证。表达不确定性让用户正确评估风险，也减少把幻觉当事实。", "tag": "fact_fix", "topic": "uncertainty", "src": "extra"}
+{"prompt": "问：为什么模型应表达不确定性？\n答：", "answer": "表达不确定性可以让用户正确评估信息可信度、避免把猜测当事实，也便于触发查证/人工复核，减少幻觉造成的决策风险；诚实比装作确定更有用。", "tag": "fact_fix", "topic": "uncertainty", "src": "extra"}
 {"prompt": "问：模型遇到有害请求应怎么回应？\n答：", "answer": "应清楚拒绝违法/伤害/侵权部分，不提供操作细节，解释风险，并在安全范围内给替代帮助（如合规建议、求助渠道）。", "tag": "fact_fix", "topic": "refusal", "src": "extra"}
-{"prompt": "问：拒绝请求时怎样做到有帮助？\n答：", "answer": "应清楚拒绝违法/伤害/侵权部分，不提供操作细节，解释风险，并在安全范围内给替代帮助（如合规建议、求助渠道）。", "tag": "fact_fix", "topic": "refusal", "src": "extra"}
+{"prompt": "问：拒绝请求时怎样做到有帮助？\n答：", "answer": "拒绝违法/危险部分但要说明原因，不提供操作细节，并尽量给替代方案（安全做法、合规路径、求助渠道或可继续讨论的安全部分）。", "tag": "fact_fix", "topic": "refusal", "src": "extra"}
 {"prompt": "问：大模型能替代医生/律师吗？\n答：", "answer": "不能替代专业人士。模型可能事实错误、不了解你的完整病史/案情，也不能承担法律责任；涉及健康、法律、安全等应求助专业人士并核对其建议。", "tag": "fact_fix", "topic": "professional", "src": "extra"}
 {"prompt": "问：医疗/法律建议为什么需要人工复核？\n答：", "answer": "不能替代专业人士。模型可能事实错误、不了解你的完整病史/案情，也不能承担法律责任；涉及健康、法律、安全等应求助专业人士并核对其建议。", "tag": "fact_fix", "topic": "professional", "src": "extra"}
 {"prompt": "问：梅贻琦和清华有什么关系？\n答：", "answer": "梅贻琦曾任清华大学校长，是清华/西南联大的重要教育家；名言‘所谓大学者，非谓有大楼之谓也，有大师之谓也’强调师资与学术大师比建筑更重要。", "tag": "fact_fix", "topic": "mei_yiqi", "src": "extra"}

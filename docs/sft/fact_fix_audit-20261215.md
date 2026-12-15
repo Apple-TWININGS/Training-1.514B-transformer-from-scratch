@@ -1,11 +1,11 @@
 # SFT 纠偏语料审计（2026-12-15）
 
 - 文件：`docs/sft/fact_fix-20261215.jsonl`
-- 行数：**552**；唯一问题：**552**；空/格式错：0；乱码：0
-- tag：{'fact_fix': 552}；src：{'base': 201, 'paraphrase': 201, 'extra': 150}
-- 答案长度：均值 57.4 字，中位 54，最短 7，最长 163
-- 覆盖主题：**98** 个；最大的 8 个：[('tsinghua_history', 24), ('misconceptions', 24), ('markov', 22), ('peking_history', 22), ('trolley', 20), ('veil_of_ignorance', 20), ('free_will_determinism', 20), ('linear_programming', 20)]
-- 答案重复组（同答案多问法，属预期）：267 组（最大 4 次）
+- 行数：**572**；唯一问题：**572**；空/格式错：0；乱码：0
+- tag：{'fact_fix': 572}；src：{'base': 211, 'paraphrase': 211, 'extra': 150}
+- 答案长度：均值 56.9 字，中位 53，最短 7，最长 163
+- 覆盖主题：**99** 个；最大的 8 个：[('tsinghua_history', 24), ('misconceptions', 24), ('markov', 22), ('peking_history', 22), ('trolley', 20), ('veil_of_ignorance', 20), ('free_will_determinism', 20), ('linear_programming', 20)]
+- 答案重复组（同答案多问法，属预期）：265 组（最大 4 次）
 
 ## 泄漏与重复检查
 - 与 open20 完全相同的问句：**0**
@@ -14,7 +14,7 @@
 - 超短答案（<10 字）：2 [(7, '清华学堂哪一年改名清华学校？'), (7, '请直接回答：清华学堂哪一年改名清华学校？')]
 
 ## LLM 逐条复核（事实 + 切题）
-- 判定 OK：**552/552**（100.0%）；异常/失败：0；判官失败：0
+- 判定 OK：**572/572**（100.0%）；异常/失败：0；判官失败：0
 
 ## 问题汇总
 - 无硬性问题
