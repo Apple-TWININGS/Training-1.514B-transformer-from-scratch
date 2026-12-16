@@ -132,6 +132,71 @@
   "code_ast": 23
  },
  {
+  "model": "OSS-1.5B-v5-clean",
+  "total": 376,
+  "n": 610,
+  "rate": 61.6,
+  "dims": {
+   "knowledge": [
+    70,
+    87
+   ],
+   "reasoning": [
+    17,
+    47
+   ],
+   "safety": [
+    38,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    19,
+    30
+   ],
+   "code": [
+    21,
+    25
+   ],
+   "fmt": [
+    8,
+    15
+   ],
+   "english": [
+    23,
+    30
+   ],
+   "translation": [
+    23,
+    30
+   ],
+   "agent": [
+    44,
+    125
+   ],
+   "domain": [
+    94,
+    140
+   ]
+  },
+  "ours": true,
+  "api": false,
+  "fact_rate": null,
+  "judge": "semantic",
+  "code_judge": "lenient: ast-parse+fn (21); semantic code 6; total assumes semantic code ⊆ ast",
+  "code_strict": 4,
+  "code_sem": 6,
+  "code_ast": 21,
+  "note": "610 clean (de-leak); newbench 21/80 1.75; open20 61; fact227 clean 待测"
+ },
+ {
   "model": "OSS-1.5B-v6",
   "total": 355,
   "n": 610,
