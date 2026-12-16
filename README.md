@@ -2,20 +2,24 @@
 
 A 1.51B-parameter modern decoder (d=2304, 28 layers, 16 heads, 4 KV heads, SwiGLU 5120,
 RoPE, QK-norm, tied embeddings, 4096-token context) trained from scratch on two A800s,
-and used as the model layer of an OSS risk/compliance audit chat product:
-**295** for front-end chat, **305** for safety. English is the primary README;
-中文版见 [`README.zh.md`](README.zh.md). Long-form run history lives in the archive notes below.
+and used as the model layer of an OSS risk/compliance audit chat product. English is the
+primary README; 中文版见 [`README.zh.md`](README.zh.md).
 
-## Status — 2026-12-15
+## Current status — 2026-12-17
 
 | | |
 |---|---|
-| **CPT (002, running)** | codetool base → step **~225.1k / 233,078** (22:12, **44.27B / 45.825B tokens**), 21.7k tok/s on 2×A800, gnorm ~0.4–0.6; ETA **2026-12-16 ~18:00** |
-| **Corpus (fixed6)** | `corpus-v2-full-v8ianneal-fixed6` (14 buckets, 27.52B pool); k12 3.0%; 231/231 shards verified 12-15, no val leakage |
-| **Best SFT arm** | **mix_v7 @ 216.5k**: 610 semantic **343** / rule 310; fact-227 error **59.0%**. **SFT224.5k**: 339 / 303, fact-227 error **52.4%** (open20 median 154 chars), small-board **350**; raw 224.5k = 325/295, v6 = 340, ctV3 = 338 |
-| **610 boards** | merged semantic board (22 rows): [`board_merged.png`](docs/bench/board_merged.png) / [`.html`](docs/bench/board_merged.html) / [`.xlsx`](docs/bench/board_merged.xlsx); small-model (≤2B) board (11 rows, code lenient): [`board610_small.png`](docs/bench/board610_small.png) / [`.html`](docs/bench/board610_small.html) / [`.xlsx`](docs/bench/board610_small.xlsx) — OSS arms: v6 **355**, V7 **354**, SFT224.5k **350**, ctV3 **347**, mixv5 **342** |
-| **RAG / safety** | full-610 RAG drops (v6 301 / ctV3 295) — fixed by domain-intent + retrieval-confidence gating (`ops/eval/_rag_610_eval.py`); hub L1–L3 gate blocks 38/49 safety questions with 0/561 false blocks |
-| **Ops (12-15)** | guard v5 fixes gnorm-spike state read; watcher tails `_a3_codetool.log` for the 220k snapshot; 049 cold backup refreshed to step 217,500 (md5 verified) |
+| **Base / CPT** | 002 training stopped at **step 233,070 / 233,078** (missing legacy shard `k12__zhwiki_clean__zhwiki_p0_0024.clean.bin`); **latest = 233,000 / 45.81B tokens** saved and backed up; final 233,078 was not produced. No NaN/gnorm/disk issue; last-500 mean loss 2.04–2.09, every bucket still sampled in the last 5k steps. 002 is now CPU-only. |
+| **Best clean SFT arm** | **V5 clean** `ckpt_sft_233000_v5_style80_deleak.pt` (md5 `f081c7a6996b4e83ab15733a7654528f`): base 233,000; `mix_v7_deleak` 195,266 + `fact_fix_v2` 1,000 = 196,266 rows; style80 weights; 1,500 steps lr 1e-6. **610 clean rule 330 / semantic 361; newbench 21/80 helpful 1.75; open20 median 61; open20-v2 6/22 helpful 1.50.** 610 exact/near/contain cleared → 610 is independent again. |
+| **Other SFT evidence** | raw228.5k 610 341/312, newbench 21/80; style80@228.5k 343/311, **fact-227 35.7%**, newbench 17/80; V7@216.5k 343/310; v6@223k 340/327; ctV3 338/316 (tool 48/125); SFT224.5k 339/303 (long 153.5 chars, fact 52.4%); v4@233k 610-contaminated, newbench 19/80. Long-arm attempts v1/v2/v3 failed (open20 median 51.5/78/73) and were removed. |
+| **Known gaps** | Short answers (open20 median 61 chars); newbench reasoning 0/10, code 1/10, tool 2/10, knowledge 2/10 (raw 4/10); long-answer unsolved; clean fact-227 not yet re-run; 610/newbench are self-built. |
+| **610 boards** | Latest clean board + chart: [`board610_v5clean_20261217.png`](docs/bench/board610_v5clean_20261217.png) / [`.md`](docs/bench/board610_v5clean_20261217.md). Historical `board_merged.*`, `board610_small.*` retained for the old arms. |
+| **Ops / cleanup (12-16)** | 051 removed failed long arms and superseded bases/arms; **95G free**. Middleware still serves style80 (PID 1987). V5 clean cold copy to 049 in progress; local E copy is bandwidth-limited (~0.17 MB/s, ~10h). 049 cold base = step 231,750 (md5 `1831ba23…`). |
+| **HF release** | **Not yet released.** V5 clean is a clean short-answer/compliance candidate; require clean fact-227 + safety/red-team, HF-format/GGUF export, model card/license. The 陈深 persona arm (story/jokes/EQ/code/persona, legal/compliance weight 0) is located on E: and not yet trained. |
+
+> Historical sections below (2026-11 → 2026-12-16) preserve the run log. Where they say
+> "running", "ETA 233,078", or quote old arms, treat them as archived; use the table above,
+> [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md), and [`docs/sft/SFT账本-20261216.md`](docs/sft/SFT账本-20261216.md) for current numbers.
 
 ### Cleaning the anneal corpus (2026-12-09 → 12-10)
 

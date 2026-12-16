@@ -34,3 +34,12 @@
 4. open20-v2 上 v2 比 raw 略好（6 vs 5/22，helpful 1.59 vs 1.41），与旧臂水平相当；但 open20-v2 不再是主验收。
 5. 610 已回训练，**不再作独立评测**；后续优化应以新题集 + 更多新知识题为准。提升方向：增加知识/推理/代码的高质量新题训练与多 seed 对照，而非继续在 610 上刷分。
 6. 评测限制：n=80、单一泛化判官，code/tool/creative 的 `fact_ok` 与要点匹配偏严；以上只作方向判断，不宜当精确分数。
+
+
+## 四、2026-12-16 晚 V5 clean 更新（clean）
+- 模型：`ckpt_sft_233000_v5_style80_deleak.pt`（基座 233,000；去泄漏 mix_v7 + fact_fix_v2 = 196,266；style80 权重；1500 步）
+- **21/80，helpful 1.75**（本批 SFT 最高；与 raw 21/80 1.74 持平；高于 style80 17/80 1.65、v2 19/80 1.75、v3 20/80 1.69、v4 19/80 1.73）
+- 分维：creative 6/10、safety 8/10、knowledge 2/10、code 1/10、reasoning 0/10、tool 2/10、domain 1/10、english 1/10。
+- 610 clean：规则 330 / 旧 rubric 语义 361（610 已去泄漏；旧榜仅历史参考）。
+- open20 中位 61 字；open20_v2 6/22 helpful 1.50。
+- 结论更新：V5 clean 总算在新题集追平 raw（21/80），但 reasoning/code/tool 仍弱、知识仍低于 raw；长答/人格未解决。
