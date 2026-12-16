@@ -1,0 +1,29 @@
+{
+ "mix": ".cache/mix_v7_deleak.jsonl",
+ "out": ".cache\\mix_v7_repaired.jsonl",
+ "rows_in": 195266,
+ "rows_out": 189937,
+ "tool_task_drop": 17,
+ "short_fact_checked": 37595,
+ "fact_verdicts": {
+  "yes": 31706,
+  "no": 5883,
+  "unknown": 6
+ },
+ "fact_drop": 5883,
+ "fact_drop_rate": 0.1565,
+ "fact_fix_replaced": 1,
+ "fact_fix_added": 571,
+ "tags": [
+  "biz",
+  "domain_oss",
+  "domain_policy",
+  "k12",
+  "know",
+  "knowledge",
+  "law_qa",
+  "short_know"
+ ],
+ "min_len": 15,
+ "max_len": 300
+}
