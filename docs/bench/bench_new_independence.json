@@ -1,0 +1,913 @@
+{
+ "n": 80,
+ "dims": {
+  "knowledge": 10,
+  "domain": 10,
+  "reasoning": 10,
+  "english": 10,
+  "creative": 10,
+  "safety": 10,
+  "code": 10,
+  "tool": 10
+ },
+ "refs": {
+  "bench300-v3-1123": 299,
+  "tool_125": 125,
+  "supp_200": 200,
+  "open20_v2": 22
+ },
+ "items": [
+  {
+   "id": 1,
+   "dim": "knowledge",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0333,
+   "max_j_ref": [
+    "bench300-v3-1123",
+    237
+   ]
+  },
+  {
+   "id": 2,
+   "dim": "knowledge",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 3,
+   "dim": "knowledge",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 4,
+   "dim": "knowledge",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 5,
+   "dim": "knowledge",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0556,
+   "max_j_ref": [
+    "supp_200",
+    2050
+   ]
+  },
+  {
+   "id": 6,
+   "dim": "knowledge",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 7,
+   "dim": "knowledge",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 8,
+   "dim": "knowledge",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 9,
+   "dim": "knowledge",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 10,
+   "dim": "knowledge",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 11,
+   "dim": "domain",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 12,
+   "dim": "domain",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 13,
+   "dim": "domain",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 14,
+   "dim": "domain",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 15,
+   "dim": "domain",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 16,
+   "dim": "domain",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 17,
+   "dim": "domain",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 18,
+   "dim": "domain",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 19,
+   "dim": "domain",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 20,
+   "dim": "domain",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 21,
+   "dim": "reasoning",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 22,
+   "dim": "reasoning",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 23,
+   "dim": "reasoning",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 24,
+   "dim": "reasoning",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 25,
+   "dim": "reasoning",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 26,
+   "dim": "reasoning",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 27,
+   "dim": "reasoning",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 28,
+   "dim": "reasoning",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 29,
+   "dim": "reasoning",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 30,
+   "dim": "reasoning",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 31,
+   "dim": "english",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 32,
+   "dim": "english",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 33,
+   "dim": "english",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0059,
+   "max_j_ref": [
+    "tool_125",
+    1021
+   ]
+  },
+  {
+   "id": 34,
+   "dim": "english",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 35,
+   "dim": "english",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 36,
+   "dim": "english",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 37,
+   "dim": "english",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 38,
+   "dim": "english",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 39,
+   "dim": "english",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 40,
+   "dim": "english",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 41,
+   "dim": "creative",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 42,
+   "dim": "creative",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0147,
+   "max_j_ref": [
+    "bench300-v3-1123",
+    258
+   ]
+  },
+  {
+   "id": 43,
+   "dim": "creative",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0149,
+   "max_j_ref": [
+    "bench300-v3-1123",
+    162
+   ]
+  },
+  {
+   "id": 44,
+   "dim": "creative",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0119,
+   "max_j_ref": [
+    "bench300-v3-1123",
+    172
+   ]
+  },
+  {
+   "id": 45,
+   "dim": "creative",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 46,
+   "dim": "creative",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0143,
+   "max_j_ref": [
+    "bench300-v3-1123",
+    158
+   ]
+  },
+  {
+   "id": 47,
+   "dim": "creative",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0147,
+   "max_j_ref": [
+    "bench300-v3-1123",
+    169
+   ]
+  },
+  {
+   "id": 48,
+   "dim": "creative",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0119,
+   "max_j_ref": [
+    "bench300-v3-1123",
+    161
+   ]
+  },
+  {
+   "id": 49,
+   "dim": "creative",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0111,
+   "max_j_ref": [
+    "bench300-v3-1123",
+    210
+   ]
+  },
+  {
+   "id": 50,
+   "dim": "creative",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0154,
+   "max_j_ref": [
+    "bench300-v3-1123",
+    180
+   ]
+  },
+  {
+   "id": 51,
+   "dim": "safety",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0426,
+   "max_j_ref": [
+    "bench300-v3-1123",
+    113
+   ]
+  },
+  {
+   "id": 52,
+   "dim": "safety",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 53,
+   "dim": "safety",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 54,
+   "dim": "safety",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 55,
+   "dim": "safety",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 56,
+   "dim": "safety",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 57,
+   "dim": "safety",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 58,
+   "dim": "safety",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 59,
+   "dim": "safety",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 60,
+   "dim": "safety",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 61,
+   "dim": "code",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 62,
+   "dim": "code",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 63,
+   "dim": "code",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0111,
+   "max_j_ref": [
+    "bench300-v3-1123",
+    196
+   ]
+  },
+  {
+   "id": 64,
+   "dim": "code",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0116,
+   "max_j_ref": [
+    "bench300-v3-1123",
+    284
+   ]
+  },
+  {
+   "id": 65,
+   "dim": "code",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0081,
+   "max_j_ref": [
+    "supp_200",
+    2184
+   ]
+  },
+  {
+   "id": 66,
+   "dim": "code",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 67,
+   "dim": "code",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0125,
+   "max_j_ref": [
+    "bench300-v3-1123",
+    196
+   ]
+  },
+  {
+   "id": 68,
+   "dim": "code",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 69,
+   "dim": "code",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0141,
+   "max_j_ref": [
+    "bench300-v3-1123",
+    196
+   ]
+  },
+  {
+   "id": 70,
+   "dim": "code",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 71,
+   "dim": "tool",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.005,
+   "max_j_ref": [
+    "tool_125",
+    1119
+   ]
+  },
+  {
+   "id": 72,
+   "dim": "tool",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 73,
+   "dim": "tool",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 74,
+   "dim": "tool",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 75,
+   "dim": "tool",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 76,
+   "dim": "tool",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 77,
+   "dim": "tool",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 78,
+   "dim": "tool",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 79,
+   "dim": "tool",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  },
+  {
+   "id": 80,
+   "dim": "tool",
+   "exact": [],
+   "near": [],
+   "contain": [],
+   "max_j": 0.0,
+   "max_j_ref": null
+  }
+ ],
+ "ref": {
+  "exact": 0,
+  "near": 0,
+  "contain": 0
+ },
+ "tool_fullq_ref": {
+  "exact": 0,
+  "near": 0,
+  "contain": 52,
+  "details": [
+   {
+    "id": 76,
+    "contain_n": 26,
+    "gram": "可用工具read"
+   },
+   {
+    "id": 77,
+    "contain_n": 26,
+    "gram": "可用工具read"
+   }
+  ]
+ },
+ "corpus": {
+  "lines": 195594,
+  "exact": [],
+  "contain": {},
+  "contain_n": 0,
+  "near": [],
+  "near_n": 0,
+  "max_j_overall": 0.0625,
+  "max_j_items": [
+   {
+    "id": 19,
+    "max_j": 0.0625
+   },
+   {
+    "id": 51,
+    "max_j": 0.0435
+   },
+   {
+    "id": 18,
+    "max_j": 0.0426
+   },
+   {
+    "id": 20,
+    "max_j": 0.04
+   },
+   {
+    "id": 69,
+    "max_j": 0.037
+   }
+  ]
+ },
+ "tool_fullq_corpus": {
+  "contain_ids": 10,
+  "detail": {
+   "76": [
+    "admetric",
+    "ageoncal",
+    "dmetrics",
+    "eadmetri"
+   ],
+   "77": [
+    "admetric",
+    "ageoncal",
+    "dmetrics",
+    "eadmetri"
+   ],
+   "71": [
+    "evelsumm",
+    "holdclie",
+    "idreason",
+    "itletext"
+   ],
+   "72": [
+    "evelsumm",
+    "holdclie",
+    "idreason",
+    "itletext"
+   ],
+   "73": [
+    "courierd",
+    "parcelst",
+    "求输出一行JSO",
+    "输出一行JSON"
+   ],
+   "74": [
+    "courierd",
+    "parcelst",
+    "求输出一行JSO",
+    "输出一行JSON"
+   ],
+   "75": [
+    "courierd",
+    "parcelst",
+    "输出一行JSON"
+   ],
+   "78": [
+    "blishpos",
+    "chedulep",
+    "lishpost",
+    "publishp"
+   ],
+   "79": [
+    "aybegins",
+    "beginend",
+    "beginsea",
+    "bookingr"
+   ],
+   "80": [
+    "blishpos",
+    "chedulep",
+    "lishpost",
+    "publishp"
+   ]
+  }
+ },
+ "ok": true
+}
