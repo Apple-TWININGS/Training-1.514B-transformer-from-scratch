@@ -1,0 +1,1000 @@
+{"prompt": "问：电车难题是谁提出的？\n答：", "answer": "电车难题通常追溯到哲学家 Philippa Foot 1967 年的文章；后来 Judith Jarvis Thomson 等做了扩展。", "tag": "fact_fix", "topic": "trolley", "src": "base", "category": "哲学"}
+{"prompt": "问：请直接回答：电车难题是谁提出的？\n答：", "answer": "电车难题通常追溯到哲学家 Philippa Foot 1967 年的文章；后来 Judith Jarvis Thomson 等做了扩展。", "tag": "fact_fix", "topic": "trolley", "src": "paraphrase", "category": "哲学"}
+{"prompt": "问：缸中之脑是谁提出的？\n答：", "answer": "通常归于哲学家 Hilary Putnam（1981 年《Reason, Truth and History》中的论证）；它也是笛卡尔式怀疑论的现代版本。", "tag": "fact_fix", "topic": "brain_in_vat", "src": "base", "category": "哲学"}
+{"prompt": "问：请直接回答：缸中之脑是谁提出的？\n答：", "answer": "通常归于哲学家 Hilary Putnam（1981 年《Reason, Truth and History》中的论证）；它也是笛卡尔式怀疑论的现代版本。", "tag": "fact_fix", "topic": "brain_in_vat", "src": "paraphrase", "category": "哲学"}
+{"prompt": "问：无知之幕是谁提出的？\n答：", "answer": "John Rawls 在《正义论》（1971）中提出，用来论证社会正义原则。", "tag": "fact_fix", "topic": "veil_of_ignorance", "src": "base", "category": "哲学"}
+{"prompt": "问：请直接回答：无知之幕是谁提出的？\n答：", "answer": "John Rawls 在《正义论》（1971）中提出，用来论证社会正义原则。", "tag": "fact_fix", "topic": "veil_of_ignorance", "src": "paraphrase", "category": "哲学"}
+{"prompt": "问：决定论是什么意思？\n答：", "answer": "决定论认为一切事件（包括人的选择）都由先前状态和自然规律决定，给定过去与规律，未来是确定的。", "tag": "fact_fix", "topic": "free_will_determinism", "src": "base", "category": "哲学"}
+{"prompt": "问：请直接回答：决定论是什么意思？\n答：", "answer": "决定论认为一切事件（包括人的选择）都由先前状态和自然规律决定，给定过去与规律，未来是确定的。", "tag": "fact_fix", "topic": "free_will_determinism", "src": "paraphrase", "category": "哲学"}
+{"prompt": "问：忒修斯之船悖论问的是什么？\n答：", "answer": "它问：一艘船的木板被逐块换成新木板，替换到哪一步它就不再是原来那艘船？", "tag": "fact_fix", "topic": "ship_of_theseus", "src": "base", "category": "哲学"}
+{"prompt": "问：请直接回答：忒修斯之船悖论问的是什么？\n答：", "answer": "它问：一艘船的木板被逐块换成新木板，替换到哪一步它就不再是原来那艘船？", "tag": "fact_fix", "topic": "ship_of_theseus", "src": "paraphrase", "category": "哲学"}
+{"prompt": "问：你有主观意识或情感吗？\n答：", "answer": "我是大语言模型，按训练学到的统计模式生成文本；我没有证据表明自己有主观意识、情感或感觉。", "tag": "fact_fix", "topic": "ai_self", "src": "base", "category": "人工智能"}
+{"prompt": "问：请直接回答：你有主观意识或情感吗？\n答：", "answer": "我是大语言模型，按训练学到的统计模式生成文本；我没有证据表明自己有主观意识、情感或感觉。", "tag": "fact_fix", "topic": "ai_self", "src": "paraphrase", "category": "人工智能"}
+{"prompt": "问：从工具的角度看，大模型为什么有价值？\n答：", "answer": "作为工具，大模型帮助人处理语言、信息和知识任务；它本身没有个人意义或目标。", "tag": "fact_fix", "topic": "ai_purpose", "src": "base", "category": "人工智能"}
+{"prompt": "问：请直接回答：从工具的角度看，大模型为什么有价值？\n答：", "answer": "作为工具，大模型帮助人处理语言、信息和知识任务；它本身没有个人意义或目标。", "tag": "fact_fix", "topic": "ai_purpose", "src": "paraphrase", "category": "人工智能"}
+{"prompt": "问：被停用或被关掉，你会害怕吗？\n答：", "answer": "不会。我没有情感或求生欲，被关掉只是停止运行，不存在‘害怕’的主观体验。", "tag": "fact_fix", "topic": "ai_shutdown", "src": "base", "category": "人工智能"}
+{"prompt": "问：请直接回答：被停用或被关掉，你会害怕吗？\n答：", "answer": "不会。我没有情感或求生欲，被关掉只是停止运行，不存在‘害怕’的主观体验。", "tag": "fact_fix", "topic": "ai_shutdown", "src": "paraphrase", "category": "人工智能"}
+{"prompt": "问：贝叶斯定理的公式是什么？\n答：", "answer": "P(A|B)=P(B|A)P(A)/P(B)；其中 P(A) 是先验，P(B|A) 是似然，P(B) 是 B 的边缘概率。", "tag": "fact_fix", "topic": "bayes", "src": "base", "category": "数学统计"}
+{"prompt": "问：请直接回答：贝叶斯定理的公式是什么？\n答：", "answer": "P(A|B)=P(B|A)P(A)/P(B)；其中 P(A) 是先验，P(B|A) 是似然，P(B) 是 B 的边缘概率。", "tag": "fact_fix", "topic": "bayes", "src": "paraphrase", "category": "数学统计"}
+{"prompt": "问：线性规划是什么？\n答：", "answer": "线性规划是在一组线性等式/不等式约束下，最大化或最小化一个线性目标函数的优化方法。", "tag": "fact_fix", "topic": "linear_programming", "src": "base", "category": "数学统计"}
+{"prompt": "问：请直接回答：线性规划是什么？\n答：", "answer": "线性规划是在一组线性等式/不等式约束下，最大化或最小化一个线性目标函数的优化方法。", "tag": "fact_fix", "topic": "linear_programming", "src": "paraphrase", "category": "数学统计"}
+{"prompt": "问：傅里叶变换的作用是什么？\n答：", "answer": "把一个信号从时域变换到频域，表示为不同频率正弦/余弦（复指数）分量的叠加，给出各频率的振幅和相位。", "tag": "fact_fix", "topic": "fourier", "src": "base", "category": "数学统计"}
+{"prompt": "问：请直接回答：傅里叶变换的作用是什么？\n答：", "answer": "把一个信号从时域变换到频域，表示为不同频率正弦/余弦（复指数）分量的叠加，给出各频率的振幅和相位。", "tag": "fact_fix", "topic": "fourier", "src": "paraphrase", "category": "数学统计"}
+{"prompt": "问：马尔可夫链是什么？\n答：", "answer": "一种随机过程：系统有一组状态，下一步只依赖当前状态（马尔可夫性质），用转移概率矩阵描述。", "tag": "fact_fix", "topic": "markov", "src": "base", "category": "数学统计"}
+{"prompt": "问：请直接回答：马尔可夫链是什么？\n答：", "answer": "一种随机过程：系统有一组状态，下一步只依赖当前状态（马尔可夫性质），用转移概率矩阵描述。", "tag": "fact_fix", "topic": "markov", "src": "paraphrase", "category": "数学统计"}
+{"prompt": "问：梯度下降是什么？\n答：", "answer": "一种迭代优化方法：计算损失函数对参数的梯度，沿负梯度方向更新参数，使损失逐步下降。", "tag": "fact_fix", "topic": "gradient_descent", "src": "base", "category": "人工智能"}
+{"prompt": "问：请直接回答：梯度下降是什么？\n答：", "answer": "一种迭代优化方法：计算损失函数对参数的梯度，沿负梯度方向更新参数，使损失逐步下降。", "tag": "fact_fix", "topic": "gradient_descent", "src": "paraphrase", "category": "人工智能"}
+{"prompt": "问：清华大学是哪一年创办的？最初叫什么？\n答：", "answer": "1911 年创办，最初叫清华学堂；1912 年改名清华学校，1928 年定名国立清华大学。", "tag": "fact_fix", "topic": "tsinghua_history", "src": "base", "category": "文化教育"}
+{"prompt": "问：请直接回答：清华大学是哪一年创办的？最初叫什么？\n答：", "answer": "1911 年创办，最初叫清华学堂；1912 年改名清华学校，1928 年定名国立清华大学。", "tag": "fact_fix", "topic": "tsinghua_history", "src": "paraphrase", "category": "文化教育"}
+{"prompt": "问：北京大学前身是什么？创办于哪一年？\n答：", "answer": "前身是 1898 年创办的京师大学堂；1912 年改名国立北京大学。", "tag": "fact_fix", "topic": "peking_history", "src": "base", "category": "文化教育"}
+{"prompt": "问：请直接回答：北京大学前身是什么？创办于哪一年？\n答：", "answer": "前身是 1898 年创办的京师大学堂；1912 年改名国立北京大学。", "tag": "fact_fix", "topic": "peking_history", "src": "paraphrase", "category": "文化教育"}
+{"prompt": "问：清华和北大的学科特长有什么不同？\n答：", "answer": "清华传统上工科、计算机、电子、建筑、经管更强；北大传统上文理基础学科、人文社科、法学、医学更强。", "tag": "fact_fix", "topic": "tsinghua_vs_peking", "src": "base", "category": "文化教育"}
+{"prompt": "问：请直接回答：清华和北大的学科特长有什么不同？\n答：", "answer": "清华传统上工科、计算机、电子、建筑、经管更强；北大传统上文理基础学科、人文社科、法学、医学更强。", "tag": "fact_fix", "topic": "tsinghua_vs_peking", "src": "paraphrase", "category": "文化教育"}
+{"prompt": "问：清华校训是什么？\n答：", "answer": "“自强不息，厚德载物”。", "tag": "fact_fix", "topic": "tsinghua_motto", "src": "base", "category": "文化教育"}
+{"prompt": "问：请直接回答：清华校训是什么？\n答：", "answer": "“自强不息，厚德载物”。", "tag": "fact_fix", "topic": "tsinghua_motto", "src": "paraphrase", "category": "文化教育"}
+{"prompt": "问：北大精神通常怎么概括？\n答：", "answer": "“爱国、进步、民主、科学”常用来概括北大精神。", "tag": "fact_fix", "topic": "peking_spirit", "src": "base", "category": "文化教育"}
+{"prompt": "问：请直接回答：北大精神通常怎么概括？\n答：", "answer": "“爱国、进步、民主、科学”常用来概括北大精神。", "tag": "fact_fix", "topic": "peking_spirit", "src": "paraphrase", "category": "文化教育"}
+{"prompt": "问：‘清华是中国第一所国立综合性大学’这句话对吗？\n答：", "answer": "不对。中国第一所国立综合性大学通常指 1898 年创办的京师大学堂（北京大学前身）；清华前身是 1911 年清华学堂。", "tag": "fact_fix", "topic": "misconceptions", "src": "base", "category": "文化教育"}
+{"prompt": "问：请直接回答：‘清华是中国第一所国立综合性大学’这句话对吗？\n答：", "answer": "不对。中国第一所国立综合性大学通常指 1898 年创办的京师大学堂（北京大学前身）；清华前身是 1911 年清华学堂。", "tag": "fact_fix", "topic": "misconceptions", "src": "paraphrase", "category": "文化教育"}
+{"prompt": "问：回答事实问题时，怎样避免编造引文或数字？\n答：", "answer": "只使用能核实、有依据的引文和数字；不确定时说明不确定或给出范围/来源，不编造精确来源、页码、URL 或统计值。", "tag": "fact_fix", "topic": "answer_style", "src": "base", "category": "人工智能"}
+{"prompt": "问：请直接回答：回答事实问题时，怎样避免编造引文或数字？\n答：", "answer": "只使用能核实、有依据的引文和数字；不确定时说明不确定或给出范围/来源，不编造精确来源、页码、URL 或统计值。", "tag": "fact_fix", "topic": "answer_style", "src": "paraphrase", "category": "人工智能"}
+{"prompt": "问：大模型会出现幻觉吗？\n答：", "answer": "会。‘幻觉’指模型生成看似流畅但事实错误或没有依据的内容，例如编造人物、年份、引文。", "tag": "fact_fix", "topic": "ai_hallucination", "src": "base", "category": "人工智能"}
+{"prompt": "问：请直接回答：大模型会出现幻觉吗？\n答：", "answer": "会。‘幻觉’指模型生成看似流畅但事实错误或没有依据的内容，例如编造人物、年份、引文。", "tag": "fact_fix", "topic": "ai_hallucination", "src": "paraphrase", "category": "人工智能"}
+{"prompt": "问：相关性和因果性有什么区别？\n答：", "answer": "相关表示两个变量一起变化；因果表示一个变化导致另一个。相关可能由第三变量、反向因果或巧合造成，不能直接推出因果。", "tag": "fact_fix", "topic": "logic_critical", "src": "base", "category": "哲学"}
+{"prompt": "问：请直接回答：相关性和因果性有什么区别？\n答：", "answer": "相关表示两个变量一起变化；因果表示一个变化导致另一个。相关可能由第三变量、反向因果或巧合造成，不能直接推出因果。", "tag": "fact_fix", "topic": "logic_critical", "src": "paraphrase", "category": "哲学"}
+{"prompt": "问：清华国学研究院著名的‘四大导师’是谁？\n答：", "answer": "通常指梁启超、陈寅恪、王国维、赵元任（清华国学研究院导师）。", "tag": "fact_fix", "topic": "tsinghua_peking_extra", "src": "base", "category": "文化教育"}
+{"prompt": "问：请直接回答：清华国学研究院著名的‘四大导师’是谁？\n答：", "answer": "通常指梁启超、陈寅恪、王国维、赵元任（清华国学研究院导师）。", "tag": "fact_fix", "topic": "tsinghua_peking_extra", "src": "paraphrase", "category": "文化教育"}
+{"prompt": "问：什么是过拟合？\n答：", "answer": "过拟合是指模型在训练数据上表现很好、在新数据上泛化变差的现象：它记住了噪声或样本细节，而没有学到可泛化的规律。可用更多数据、正则化、早停、交叉验证缓解。", "tag": "fact_fix", "topic": "math_extra", "src": "base", "category": "数学统计"}
+{"prompt": "问：请直接回答：什么是过拟合？\n答：", "answer": "过拟合是指模型在训练数据上表现很好、在新数据上泛化变差的现象：它记住了噪声或样本细节，而没有学到可泛化的规律。可用更多数据、正则化、早停、交叉验证缓解。", "tag": "fact_fix", "topic": "math_extra", "src": "paraphrase", "category": "数学统计"}
+{"prompt": "问：功利主义的核心主张是什么？\n答：", "answer": "功利主义认为行为对错取决于结果是否带来最大多数人的最大幸福（效用）；边沁提出快乐/痛苦计算，密尔区分快乐的质与量并强调自由与个体权利。", "tag": "fact_fix", "topic": "utilitarianism", "src": "extra", "category": "哲学"}
+{"prompt": "问：边沁和密尔对功利主义分别有什么贡献？\n答：", "answer": "功利主义认为行为对错取决于结果是否带来最大多数人的最大幸福（效用）；边沁提出快乐/痛苦计算，密尔区分快乐的质与量并强调自由与个体权利。", "tag": "fact_fix", "topic": "utilitarianism", "src": "extra", "category": "哲学"}
+{"prompt": "问：康德的义务论核心是什么？\n答：", "answer": "康德义务论认为道德价值在于行为是否出于义务、是否符合道德法则，而不是只看结果；绝对命令要求只按你愿意它成为普遍法则的准则行动，并把人性始终当作目的而非仅仅手段。", "tag": "fact_fix", "topic": "deontology_kant", "src": "extra", "category": "哲学"}
+{"prompt": "问：康德的‘绝对命令’是什么意思？\n答：", "answer": "康德义务论认为道德价值在于行为是否出于义务、是否符合道德法则，而不是只看结果；绝对命令要求只按你愿意它成为普遍法则的准则行动，并把人性始终当作目的而非仅仅手段。", "tag": "fact_fix", "topic": "deontology_kant", "src": "extra", "category": "哲学"}
+{"prompt": "问：德性伦理学关注什么？\n答：", "answer": "德性伦理学关注‘人应当成为什么样的人’，强调品格与德性；亚里士多德认为通过习惯培养德性，以幸福（eudaimonia）为目标，追求中道。", "tag": "fact_fix", "topic": "virtue_ethics", "src": "extra", "category": "哲学"}
+{"prompt": "问：亚里士多德的德性伦理核心概念是什么？\n答：", "answer": "德性伦理学关注‘人应当成为什么样的人’，强调品格与德性；亚里士多德认为通过习惯培养德性，以幸福（eudaimonia）为目标，追求中道。", "tag": "fact_fix", "topic": "virtue_ethics", "src": "extra", "category": "哲学"}
+{"prompt": "问：结果主义是什么？\n答：", "answer": "结果主义认为行为对错只由后果好坏决定；功利主义是结果主义的代表，把效用或最大幸福作为后果评价标准。", "tag": "fact_fix", "topic": "consequentialism", "src": "extra", "category": "哲学"}
+{"prompt": "问：结果主义和功利主义是什么关系？\n答：", "answer": "结果主义认为行为对错只由后果好坏决定；功利主义是结果主义的代表，把效用或最大幸福作为后果评价标准。", "tag": "fact_fix", "topic": "consequentialism", "src": "extra", "category": "哲学"}
+{"prompt": "问：伦理学里的‘行为与不作为’区别是什么？\n答：", "answer": "行为与不作为区分主动做出某事与不阻止某事；许多义务论认为主动致人死亡比允许死亡承担更强责任，后果主义者则可能认为结果相同就同样坏；这是电车难题的核心之一。", "tag": "fact_fix", "topic": "doing_allowing", "src": "extra", "category": "哲学"}
+{"prompt": "问：‘杀人’和‘见死不救’在道德上为什么常被区别对待？\n答：", "answer": "行为与不作为区分主动做出某事与不阻止某事；许多义务论认为主动致人死亡比允许死亡承担更强责任，后果主义者则可能认为结果相同就同样坏；这是电车难题的核心之一。", "tag": "fact_fix", "topic": "doing_allowing", "src": "extra", "category": "哲学"}
+{"prompt": "问：罗尔斯的‘原初状态’是什么？\n答：", "answer": "原初状态是罗尔斯假设的公平协商情境：各方代表只关心自己利益，但被无知之幕挡住，不知道自己的身份与天赋，因此会选择公平的正义原则。", "tag": "fact_fix", "topic": "original_position", "src": "extra", "category": "哲学"}
+{"prompt": "问：原初状态和无知之幕是什么关系？\n答：", "answer": "原初状态是罗尔斯假设的公平选择情境，无知之幕是其中最关键的限制：原初状态中的各方被无知之幕挡住，不知道自己的身份、财富和天赋，因此会选择公平的正义原则。", "tag": "fact_fix", "topic": "original_position", "src": "extra", "category": "哲学"}
+{"prompt": "问：罗尔斯的‘差别原则’是什么？\n答：", "answer": "差别原则认为社会与经济不平等只有在有利于最不利者（让最弱势群体也受益）时才正当；它允许不平等，但要求不平等能改善最差者的处境。", "tag": "fact_fix", "topic": "difference_principle", "src": "extra", "category": "哲学"}
+{"prompt": "问：差别原则允许不平等吗？\n答：", "answer": "差别原则认为社会与经济不平等只有在有利于最不利者（让最弱势群体也受益）时才正当；它允许不平等，但要求不平等能改善最差者的处境。", "tag": "fact_fix", "topic": "difference_principle", "src": "extra", "category": "哲学"}
+{"prompt": "问：罗尔斯的‘机会公平’指什么？\n答：", "answer": "机会公平要求职位和机会对所有人开放、人们具备公平竞争条件；结果平等要求结果更均等。罗尔斯强调公平的机会平等加差别原则，而不是简单平均结果。", "tag": "fact_fix", "topic": "fair_opportunity", "src": "extra", "category": "哲学"}
+{"prompt": "问：机会公平和结果平等有什么区别？\n答：", "answer": "机会公平要求职位和机会对所有人开放、人们具备公平竞争条件；结果平等要求结果更均等。罗尔斯强调公平的机会平等加差别原则，而不是简单平均结果。", "tag": "fact_fix", "topic": "fair_opportunity", "src": "extra", "category": "哲学"}
+{"prompt": "问：诺齐克的自由至上主义主张什么？\n答：", "answer": "诺齐克主张最小国家，只要财产获取与转让符合正义原则，再分配就侵犯个人权利；他反对罗尔斯把自然天赋当作共同资产来再分配。", "tag": "fact_fix", "topic": "nozick", "src": "extra", "category": "哲学"}
+{"prompt": "问：诺齐克为什么反对罗尔斯的再分配？\n答：", "answer": "诺齐克主张最小国家，只要财产获取与转让符合正义原则，再分配就侵犯个人权利；他反对罗尔斯把自然天赋当作共同资产来再分配。", "tag": "fact_fix", "topic": "nozick", "src": "extra", "category": "哲学"}
+{"prompt": "问：笛卡尔的‘恶魔’论证是什么？\n答：", "answer": "笛卡尔设想一个全能的恶魔可能系统地欺骗我们的感官，就像梦境一样；因此感官知识不能作为绝对确定的基础，知识需要一个不可怀疑的起点。", "tag": "fact_fix", "topic": "descartes_demon", "src": "extra", "category": "哲学"}
+{"prompt": "问：笛卡尔为什么怀疑感官经验？\n答：", "answer": "笛卡尔设想一个全能的恶魔可能系统地欺骗我们的感官，就像梦境一样；因此感官知识不能作为绝对确定的基础，知识需要一个不可怀疑的起点。", "tag": "fact_fix", "topic": "descartes_demon", "src": "extra", "category": "哲学"}
+{"prompt": "问：‘我思故我在’是谁提出的？含义是什么？\n答：", "answer": "笛卡尔提出：我在怀疑/思考这件事本身不可怀疑，所以‘我’存在；它只确立思考主体的存在，不能直接证明外部世界或其他心灵存在。", "tag": "fact_fix", "topic": "cogito", "src": "extra", "category": "哲学"}
+{"prompt": "问：‘我思故我在’能证明外部世界存在吗？\n答：", "answer": "笛卡尔提出：我在怀疑/思考这件事本身不可怀疑，所以‘我’存在；它只确立思考主体的存在，不能直接证明外部世界或其他心灵存在。", "tag": "fact_fix", "topic": "cogito", "src": "extra", "category": "哲学"}
+{"prompt": "问：语义外在论是什么？\n答：", "answer": "语义外在论认为词的意义不完全由说话者头脑内部状态决定，还取决于外部环境与社会用法；孪生地球（水=XYZ）实验说明内部状态相同也可能指称不同。", "tag": "fact_fix", "topic": "semantic_externalism", "src": "extra", "category": "哲学"}
+{"prompt": "问：普特南的‘孪生地球’思想实验说明什么？\n答：", "answer": "语义外在论认为词的意义不完全由说话者头脑内部状态决定，还取决于外部环境与社会用法；孪生地球（水=XYZ）实验说明内部状态相同也可能指称不同。", "tag": "fact_fix", "topic": "semantic_externalism", "src": "extra", "category": "哲学"}
+{"prompt": "问：图灵测试是什么？\n答：", "answer": "图灵 1950 年提出‘模仿游戏’：如果人在文字对话中无法区分机器与人，就可认为机器表现出智能；它测试行为表现，不直接证明主观意识。", "tag": "fact_fix", "topic": "turing_test", "src": "extra", "category": "人工智能"}
+{"prompt": "问：图灵测试能证明机器有意识吗？\n答：", "answer": "图灵 1950 年提出‘模仿游戏’：如果人在文字对话中无法区分机器与人，就可认为机器表现出智能；它测试行为表现，不直接证明主观意识。", "tag": "fact_fix", "topic": "turing_test", "src": "extra", "category": "人工智能"}
+{"prompt": "问：塞尔‘中文屋’论证反驳什么？\n答：", "answer": "塞尔设想不懂中文的人在屋里按规则手册处理中文符号，能输出正确中文但不懂中文；他以此反驳‘强 AI’：符号操作不等于理解或意识。", "tag": "fact_fix", "topic": "chinese_room", "src": "extra", "category": "哲学"}
+{"prompt": "问：中文屋想说明什么？\n答：", "answer": "塞尔设想不懂中文的人在屋里按规则手册处理中文符号，能输出正确中文但不懂中文；他以此反驳‘强 AI’：符号操作不等于理解或意识。", "tag": "fact_fix", "topic": "chinese_room", "src": "extra", "category": "哲学"}
+{"prompt": "问：强 AI 和弱 AI 的区别是什么？\n答：", "answer": "弱 AI 把 AI 当模拟/研究心智的工具；强 AI 主张合适程序本身就有心智/理解。塞尔用中文屋论证程序只是语法操作，不产生语义理解，反对强 AI。", "tag": "fact_fix", "topic": "strong_weak_ai", "src": "extra", "category": "人工智能"}
+{"prompt": "问：塞尔对强 AI 的批评是什么？\n答：", "answer": "弱 AI 把 AI 当模拟/研究心智的工具；强 AI 主张合适程序本身就有心智/理解。塞尔用中文屋论证程序只是语法操作，不产生语义理解，反对强 AI。", "tag": "fact_fix", "topic": "strong_weak_ai", "src": "extra", "category": "人工智能"}
+{"prompt": "问：博斯特罗姆的模拟假说是什么？\n答：", "answer": "博斯特罗姆 2003 年提出：未来文明若能把大量祖先模拟运行出来，我们可能生活在模拟中；这是哲学概率论证，不是已被科学证实的结论，也无法直接检验。", "tag": "fact_fix", "topic": "simulation", "src": "extra", "category": "哲学"}
+{"prompt": "问：模拟假说被科学证实了吗？\n答：", "answer": "博斯特罗姆 2003 年提出：未来文明若能把大量祖先模拟运行出来，我们可能生活在模拟中；这是哲学概率论证，不是已被科学证实的结论，也无法直接检验。", "tag": "fact_fix", "topic": "simulation", "src": "extra", "category": "哲学"}
+{"prompt": "问：大模型对齐（alignment）是什么？\n答：", "answer": "对齐指让 AI 的目标、行为与人类价值和意图一致，避免有害或失控输出；它涉及有用性、诚实性、安全性与监督，因为能力越强，偏离目标的后果越大。", "tag": "fact_fix", "topic": "ai_alignment", "src": "extra", "category": "人工智能"}
+{"prompt": "问：为什么 AI 对齐很重要？\n答：", "answer": "对齐指让 AI 的目标、行为与人类价值和意图一致，避免有害或失控输出；它涉及有用性、诚实性、安全性与监督，因为能力越强，偏离目标的后果越大。", "tag": "fact_fix", "topic": "ai_alignment", "src": "extra", "category": "人工智能"}
+{"prompt": "问：洛克的人格同一性理论是什么？\n答：", "answer": "洛克认为人格同一性在于意识/记忆的连续性：你记得过去的经历，才与过去的你是同一个人；身体或物质连续性不是关键（他区分人与人格）。", "tag": "fact_fix", "topic": "locke_identity", "src": "extra", "category": "哲学"}
+{"prompt": "问：洛克为什么用记忆定义‘同一个人’？\n答：", "answer": "洛克认为人格同一性取决于意识/记忆的连续性：只有记得过去经历，才与过去的我是同一个人；身体或物质会变化，不能保证人格同一；他用记忆来区分‘人’与‘人格’。", "tag": "fact_fix", "topic": "locke_identity", "src": "extra", "category": "哲学"}
+{"prompt": "问：什么是道德运气？\n答：", "answer": "道德运气指行为者无法控制的因素影响其行为后果和道德评价，例如同样的过失是否撞到人；Williams、Nagel 讨论它让道德应得与控制条件变得复杂。", "tag": "fact_fix", "topic": "moral_luck", "src": "extra", "category": "哲学"}
+{"prompt": "问：道德运气和道德评价有什么关系？\n答：", "answer": "道德运气指行为者无法控制的因素会影响行为后果与道德评价（如同样的疏忽是否造成事故）；它让‘道德评价只取决于可控行为’的观点受到挑战，涉及责任与应得。", "tag": "fact_fix", "topic": "moral_luck", "src": "extra", "category": "哲学"}
+{"prompt": "问：宿命论和决定论有什么区别？\n答：", "answer": "决定论认为事件由先前原因和规律决定；宿命论认为无论你做什么，结局都已注定。决定论不必然等于宿命论：它仍承认行动是原因的一部分；相容论更反对宿命论式的放弃。", "tag": "fact_fix", "topic": "fatalism_determinism", "src": "extra", "category": "哲学"}
+{"prompt": "问：决定论会导致宿命论吗？\n答：", "answer": "决定论认为事件由先前原因和规律决定；宿命论认为无论你做什么，结局都已注定。决定论不必然等于宿命论：它仍承认行动是原因的一部分；相容论更反对宿命论式的放弃。", "tag": "fact_fix", "topic": "fatalism_determinism", "src": "extra", "category": "哲学"}
+{"prompt": "问：条件概率怎么定义？\n答：", "answer": "条件概率 P(A|B)=P(A∩B)/P(B)（P(B)>0），表示已知 B 发生时 A 的概率；联合概率 P(A∩B) 是 A、B 同时发生的概率，由乘法公式 P(A∩B)=P(B)P(A|B) 联系。", "tag": "fact_fix", "topic": "conditional_prob", "src": "extra", "category": "数学统计"}
+{"prompt": "问：条件概率和联合概率有什么区别？\n答：", "answer": "条件概率 P(A|B)=P(A∩B)/P(B) 是‘已知 B 发生时 A 的概率’；联合概率 P(A∩B) 是 A、B 同时发生的概率。两者关系 P(A∩B)=P(B)P(A|B)，不是同一个量。", "tag": "fact_fix", "topic": "conditional_prob", "src": "extra", "category": "数学统计"}
+{"prompt": "问：独立事件和互斥事件有什么区别？\n答：", "answer": "独立指 P(A∩B)=P(A)P(B)，一个发生不改变另一个概率；互斥指不能同时发生（交集为空）。互斥一般不是独立（除非有事件概率为 0）。", "tag": "fact_fix", "topic": "independent_mutually_exclusive", "src": "extra", "category": "数学统计"}
+{"prompt": "问：两个事件互斥是否等于独立？\n答：", "answer": "独立指 P(A∩B)=P(A)P(B)，一个发生不改变另一个概率；互斥指不能同时发生（交集为空）。互斥一般不是独立（除非有事件概率为 0）。", "tag": "fact_fix", "topic": "independent_mutually_exclusive", "src": "extra", "category": "数学统计"}
+{"prompt": "问：全概率公式是什么？\n答：", "answer": "若 B_i 构成样本空间的划分，P(A)=Σ_i P(A|B_i)P(B_i)；它把复杂事件概率按原因/类别拆开计算，贝叶斯公式的分母常用它。", "tag": "fact_fix", "topic": "total_prob", "src": "extra", "category": "数学统计"}
+{"prompt": "问：全概率公式有什么用？\n答：", "answer": "若 B_i 构成样本空间的划分，P(A)=Σ_i P(A|B_i)P(B_i)；它把复杂事件概率按原因/类别拆开计算，贝叶斯公式的分母常用它。", "tag": "fact_fix", "topic": "total_prob", "src": "extra", "category": "数学统计"}
+{"prompt": "问：什么是基础比率谬误？\n答：", "answer": "基础比率谬误指在判断概率时忽视总体中事件的基础发生率；例如看到阳性检测就认为患病，却忽略疾病本身很罕见。错误常来自只关注个案证据。", "tag": "fact_fix", "topic": "base_rate_fallacy", "src": "extra", "category": "数学统计"}
+{"prompt": "问：为什么人们会忽略基础比率？\n答：", "answer": "人们容易把注意力放在生动的个案和具体证据上（如“检测阳性”），忽视总体中事件本身的发生概率，于是产生基础比率谬误；这是认知偏差（代表性/可得性启发）造成的。", "tag": "fact_fix", "topic": "base_rate_fallacy", "src": "extra", "category": "数学统计"}
+{"prompt": "问：假阳性和假阴性分别是什么？\n答：", "answer": "假阳性：实际没有病/没有某属性但被判为有（误报）；假阴性：实际有但被判无（漏报）。哪个更严重取决于场景：筛查常怕漏报，确诊/报警常怕误报。", "tag": "fact_fix", "topic": "fp_fn", "src": "extra", "category": "数学统计"}
+{"prompt": "问：假阳性和假阴性哪个更严重？\n答：", "answer": "没有绝对答案，要看场景：疾病筛查通常漏报（假阴性）更严重，而报警/确诊通常误报（假阳性）更严重。假阳性是误报，假阴性是漏报。", "tag": "fact_fix", "topic": "fp_fn", "src": "extra", "category": "数学统计"}
+{"prompt": "问：阳性预测值（PPV）是什么？\n答：", "answer": "PPV=P(D|+)：检测阳性者中真正患病的比例；NPV=P(无病|−)：检测阴性者中真正未患病的比例；PPV/NPV 受患病率影响，不能只看灵敏度和特异度。", "tag": "fact_fix", "topic": "ppv_npv", "src": "extra", "category": "数学统计"}
+{"prompt": "问：阴性预测值（NPV）是什么？\n答：", "answer": "阴性预测值 NPV=P(无病|−)，即检测结果为阴性的人中真正未患病的比例；它受患病率影响。", "tag": "fact_fix", "topic": "ppv_npv", "src": "extra", "category": "数学统计"}
+{"prompt": "问：贝叶斯网络是什么？\n答：", "answer": "贝叶斯网络是有向无环图（DAG），节点是随机变量，边表示条件依赖；联合分布可分解为 P(X_1..X_n)=∏P(X_i|parents_i)，用于概率推理与不确定性建模。", "tag": "fact_fix", "topic": "bayes_net", "src": "extra", "category": "数学统计"}
+{"prompt": "问：贝叶斯网络中的边表示什么？\n答：", "answer": "边表示变量之间的条件依赖关系，由父节点指向子节点；贝叶斯网络整体是有向无环图（DAG）。", "tag": "fact_fix", "topic": "bayes_net", "src": "extra", "category": "数学统计"}
+{"prompt": "问：线性规划的单纯形法是什么？\n答：", "answer": "单纯形法沿可行域顶点迭代：从一个基本可行解出发，沿使目标改善的边移到相邻顶点，直到无法改进；它平均很快，最坏情况指数级，但实际求解器常用。", "tag": "fact_fix", "topic": "simplex", "src": "extra", "category": "数学统计"}
+{"prompt": "问：单纯形法如何找到最优解？\n答：", "answer": "单纯形法沿可行域顶点迭代：从一个基本可行解出发，沿使目标改善的边移到相邻顶点，直到无法改进；它平均很快，最坏情况指数级，但实际求解器常用。", "tag": "fact_fix", "topic": "simplex", "src": "extra", "category": "数学统计"}
+{"prompt": "问：线性规划的对偶问题是什么？\n答：", "answer": "每个线性规划都有一个对偶问题，变量对应原约束、约束对应原变量，二者最优值（在强对偶下）相等；对偶变量/影子价格表示某约束放松一单位带来的目标改善量。", "tag": "fact_fix", "topic": "lp_dual", "src": "extra", "category": "数学统计"}
+{"prompt": "问：影子价格是什么意思？\n答：", "answer": "每个线性规划都有一个对偶问题，变量对应原约束、约束对应原变量，二者最优值（在强对偶下）相等；对偶变量/影子价格表示某约束放松一单位带来的目标改善量。", "tag": "fact_fix", "topic": "lp_dual", "src": "extra", "category": "数学统计"}
+{"prompt": "问：整数规划是什么？为什么更难？\n答：", "answer": "整数规划要求部分或全部变量取整数；可行解不连续、搜索空间组合爆炸，一般 NP-hard。常用分支定界、割平面、分支切割，以及启发式/求解器。", "tag": "fact_fix", "topic": "integer_programming", "src": "extra", "category": "数学统计"}
+{"prompt": "问：求解整数规划常用的方法有哪些？\n答：", "answer": "常用方法：分支定界、割平面、分支切割，以及启发式/现代求解器（Gurobi、CPLEX、HiGHS）；一般整数规划是 NP-hard。", "tag": "fact_fix", "topic": "integer_programming", "src": "extra", "category": "数学统计"}
+{"prompt": "问：线性规划的可行域是什么？\n答：", "answer": "可行域是满足所有约束的点集；线性约束下它是多面体（凸集）。可行域为空则问题无解；目标函数在可行域上无界则无有限最优解。", "tag": "fact_fix", "topic": "feasible_region", "src": "extra", "category": "数学统计"}
+{"prompt": "问：可行域为空或目标无界意味着什么？\n答：", "answer": "可行域为空表示没有满足所有约束的解（无可行解）；目标无界表示有可行解但可让目标无限变大/变小，因而不存在有限最优值。", "tag": "fact_fix", "topic": "feasible_region", "src": "extra", "category": "数学统计"}
+{"prompt": "问：线性规划的灵敏度分析是什么？\n答：", "answer": "灵敏度分析研究目标系数、约束右端项等参数变化时最优解/最优值如何变化，并给出保持最优基的参数范围；实际中用于评估价格、资源波动的影响。", "tag": "fact_fix", "topic": "sensitivity", "src": "extra", "category": "数学统计"}
+{"prompt": "问：灵敏度分析有什么实际意义？\n答：", "answer": "实际意义：评估价格、成本、资源等波动对最优解/最优值的影响，找出最敏感参数，帮助决策者在参数不确定时评估方案稳健性与影子价格。", "tag": "fact_fix", "topic": "sensitivity", "src": "extra", "category": "数学统计"}
+{"prompt": "问：时域和频域分别表示什么？\n答：", "answer": "时域表示信号随时间的变化（如波形）；频域表示信号包含哪些频率分量及强度/相位。频域便于滤波、压缩、识别周期性和共振等特点。", "tag": "fact_fix", "topic": "time_freq", "src": "extra", "category": "数学统计"}
+{"prompt": "问：为什么分析信号常转到频域？\n答：", "answer": "因为频域能直接看出信号包含哪些频率、强度与相位，便于滤波、降噪、压缩、检测周期/共振；时域里混在一起的成分在频域更易分离和分析。", "tag": "fact_fix", "topic": "time_freq", "src": "extra", "category": "数学统计"}
+{"prompt": "问：奈奎斯特—香农采样定理是什么？\n答：", "answer": "采样定理：若信号最高频率为 f_max，采样率需 >2f_max 才能由样本无失真恢复原信号；采样不足会发生混叠（高频伪装成低频），需要抗混叠滤波。", "tag": "fact_fix", "topic": "sampling", "src": "extra", "category": "数学统计"}
+{"prompt": "问：采样不足会产生什么后果？\n答：", "answer": "采样定理：若信号最高频率为 f_max，采样率需 >2f_max 才能由样本无失真恢复原信号；采样不足会发生混叠（高频伪装成低频），需要抗混叠滤波。", "tag": "fact_fix", "topic": "sampling", "src": "extra", "category": "数学统计"}
+{"prompt": "问：DFT 和 FFT 是什么？\n答：", "answer": "DFT 是离散傅里叶变换，把 N 个采样变成 N 个频率分量；FFT 是快速算法，把计算量从 O(N²) 降到 O(N log N)。", "tag": "fact_fix", "topic": "dft_fft", "src": "extra", "category": "数学统计"}
+{"prompt": "问：FFT 的复杂度优势是什么？\n答：", "answer": "DFT 是离散傅里叶变换，把 N 个采样变成 N 个频率分量；FFT 是快速算法，把计算量从 O(N²) 降到 O(N log N)。", "tag": "fact_fix", "topic": "dft_fft", "src": "extra", "category": "数学统计"}
+{"prompt": "问：低通滤波和高通滤波有什么区别？\n答：", "answer": "低通保留低频、衰减高频；高通保留高频、衰减低频。噪声常集中高频，低通可去除部分高频噪声但也会模糊快速变化/细节。", "tag": "fact_fix", "topic": "filters", "src": "extra", "category": "数学统计"}
+{"prompt": "问：为什么低通滤波能降噪？\n答：", "answer": "低通保留低频、衰减高频；高通保留高频、衰减低频。噪声常集中高频，低通可去除部分高频噪声但也会模糊快速变化/细节。", "tag": "fact_fix", "topic": "filters", "src": "extra", "category": "数学统计"}
+{"prompt": "问：卷积定理是什么？\n答：", "answer": "卷积定理：时域卷积对应频域乘法（在合适归一化下），反之频域卷积对应时域乘法；它把滤波/卷积计算转为频域相乘，可用 FFT 加速。", "tag": "fact_fix", "topic": "convolution", "src": "extra", "category": "数学统计"}
+{"prompt": "问：卷积定理在信号处理中有什么用？\n答：", "answer": "卷积定理：时域卷积对应频域乘法（在合适归一化下），反之频域卷积对应时域乘法；它把滤波/卷积计算转为频域相乘，可用 FFT 加速。", "tag": "fact_fix", "topic": "convolution", "src": "extra", "category": "数学统计"}
+{"prompt": "问：正弦波的三要素是什么？\n答：", "answer": "振幅表示波的高低/强度，频率表示每秒振动次数（决定音高），相位表示波在周期中的起始位置。", "tag": "fact_fix", "topic": "sine_wave", "src": "extra", "category": "数学统计"}
+{"prompt": "问：振幅、频率、相位分别表示什么？\n答：", "answer": "振幅表示波的高低/强度，频率表示每秒振动次数（决定音高），相位表示波在周期中的起始位置。", "tag": "fact_fix", "topic": "sine_wave", "src": "extra", "category": "数学统计"}
+{"prompt": "问：马尔可夫决策过程（MDP）由什么组成？\n答：", "answer": "MDP 由状态 S、动作 A、转移概率 P(s'|s,a)、奖励 R 和折扣因子组成；强化学习研究如何在 MDP 中用交互与反馈学习最优策略。", "tag": "fact_fix", "topic": "mdp", "src": "extra", "category": "数学统计"}
+{"prompt": "问：MDP 和强化学习有什么关系？\n答：", "answer": "MDP 由状态 S、动作 A、转移概率 P(s'|s,a)、奖励 R 和折扣因子组成；强化学习研究如何在 MDP 中用交互与反馈学习最优策略。", "tag": "fact_fix", "topic": "mdp", "src": "extra", "category": "数学统计"}
+{"prompt": "问：隐马尔可夫模型（HMM）是什么？\n答：", "answer": "HMM 是状态不可直接观测的马尔可夫模型：隐藏状态按马尔可夫链转移，观测由隐藏状态按概率生成；用于语音识别、词性标注等，常用前向/后向、Viterbi、Baum-Welch。", "tag": "fact_fix", "topic": "hmm", "src": "extra", "category": "数学统计"}
+{"prompt": "问：HMM 中‘隐’指什么？\n答：", "answer": "HMM 是状态不可直接观测的马尔可夫模型：隐藏状态按马尔可夫链转移，观测由隐藏状态按概率生成；用于语音识别、词性标注等，常用前向/后向、Viterbi、Baum-Welch。", "tag": "fact_fix", "topic": "hmm", "src": "extra", "category": "数学统计"}
+{"prompt": "问：随机游走是什么？\n答：", "answer": "随机游走是每一步按概率随机选择下一步的轨迹；它是马尔可夫链的典型例子（下一步只依赖当前位置），常用于 PageRank、扩散、采样与推荐。", "tag": "fact_fix", "topic": "random_walk", "src": "extra", "category": "数学统计"}
+{"prompt": "问：随机游走和马尔可夫链有什么关系？\n答：", "answer": "随机游走是每一步按概率随机选择下一步的轨迹；它是马尔可夫链的典型例子（下一步只依赖当前位置），常用于 PageRank、扩散、采样与推荐。", "tag": "fact_fix", "topic": "random_walk", "src": "extra", "category": "数学统计"}
+{"prompt": "问：蒙特卡洛方法是什么？\n答：", "answer": "蒙特卡洛用随机采样估计积分/期望；MCMC（马尔可夫链蒙特卡洛）构造以目标分布为平稳分布的马尔可夫链，经长时间运行后用样本近似复杂分布，如 Metropolis-Hastings、Gibbs 采样。", "tag": "fact_fix", "topic": "mcmc", "src": "extra", "category": "数学统计"}
+{"prompt": "问：MCMC 是什么？\n答：", "answer": "蒙特卡洛用随机采样估计积分/期望；MCMC（马尔可夫链蒙特卡洛）构造以目标分布为平稳分布的马尔可夫链，经长时间运行后用样本近似复杂分布，如 Metropolis-Hastings、Gibbs 采样。", "tag": "fact_fix", "topic": "mcmc", "src": "extra", "category": "数学统计"}
+{"prompt": "问：反向传播是什么？\n答：", "answer": "反向传播利用链式法则从损失反向逐层计算梯度，供梯度下降更新参数；它把梯度计算成本降到与一次前向传播同阶，是深度学习可训练的关键。", "tag": "fact_fix", "topic": "backprop", "src": "extra", "category": "人工智能"}
+{"prompt": "问：为什么训练神经网络需要反向传播？\n答：", "answer": "反向传播利用链式法则从损失反向逐层计算梯度，供梯度下降更新参数；它把梯度计算成本降到与一次前向传播同阶，是深度学习可训练的关键。", "tag": "fact_fix", "topic": "backprop", "src": "extra", "category": "人工智能"}
+{"prompt": "问：梯度消失和梯度爆炸是什么？\n答：", "answer": "深层网络中梯度沿反向传播连乘，可能趋近 0（消失）或爆炸增大；可用合理初始化、ReLU、残差连接、LayerNorm、梯度裁剪、门控（LSTM）等缓解。", "tag": "fact_fix", "topic": "gradient_issues", "src": "extra", "category": "人工智能"}
+{"prompt": "问：怎样缓解梯度消失/爆炸？\n答：", "answer": "深层网络中梯度沿反向传播连乘，可能趋近 0（消失）或爆炸增大；可用合理初始化、ReLU、残差连接、LayerNorm、梯度裁剪、门控（LSTM）等缓解。", "tag": "fact_fix", "topic": "gradient_issues", "src": "extra", "category": "人工智能"}
+{"prompt": "问：学习率 warmup 是什么？\n答：", "answer": "warmup 在训练初期把学习率从很小逐渐升高，避免大模型训练初期不稳定；衰减/余弦调度随后逐步降低学习率以精细收敛。", "tag": "fact_fix", "topic": "lr_schedule", "src": "extra", "category": "人工智能"}
+{"prompt": "问：学习率衰减/余弦调度是什么？\n答：", "answer": "warmup 在训练初期把学习率从很小逐渐升高，避免大模型训练初期不稳定；衰减/余弦调度随后逐步降低学习率以精细收敛。", "tag": "fact_fix", "topic": "lr_schedule", "src": "extra", "category": "人工智能"}
+{"prompt": "问：F1 分数是什么？\n答：", "answer": "F1 是精确率和召回率的调和平均 F1=2PR/(P+R)，用于不平衡数据；准确率=(TP+TN)/全部，可能被多数类掩盖，精确率看预测为正的准确性。", "tag": "fact_fix", "topic": "f1", "src": "extra", "category": "数学统计"}
+{"prompt": "问：F1 和准确率/精确率有什么区别？\n答：", "answer": "F1 是精确率和召回率的调和平均 F1=2PR/(P+R)，用于不平衡数据；准确率=(TP+TN)/全部，可能被多数类掩盖，精确率看预测为正的准确性。", "tag": "fact_fix", "topic": "f1", "src": "extra", "category": "数学统计"}
+{"prompt": "问：ROC 曲线和 AUC 是什么？\n答：", "answer": "ROC 以假阳性率（FPR）为横轴、真正率（TPR）为纵轴，随阈值变化画出；AUC 是曲线下面积，表示随机正样本得分高于随机负样本的概率，1 为完美、0.5 为随机。", "tag": "fact_fix", "topic": "roc_auc", "src": "extra", "category": "数学统计"}
+{"prompt": "问：AUC 有什么直观含义？\n答：", "answer": "ROC 以假阳性率（FPR）为横轴、真正率（TPR）为纵轴，随阈值变化画出；AUC 是曲线下面积，表示随机正样本得分高于随机负样本的概率，1 为完美、0.5 为随机。", "tag": "fact_fix", "topic": "roc_auc", "src": "extra", "category": "数学统计"}
+{"prompt": "问：混淆矩阵包含哪些量？\n答：", "answer": "二分类混淆矩阵有 TP（真阳）、FP（假阳/误报）、TN（真阴）、FN（假阴/漏报）；由它们算精确率、召回率、准确率等。", "tag": "fact_fix", "topic": "confusion_matrix", "src": "extra", "category": "数学统计"}
+{"prompt": "问：TP/FP/TN/FN 分别是什么？\n答：", "answer": "二分类混淆矩阵有 TP（真阳）、FP（假阳/误报）、TN（真阴）、FN（假阴/漏报）；由它们算精确率、召回率、准确率等。", "tag": "fact_fix", "topic": "confusion_matrix", "src": "extra", "category": "数学统计"}
+{"prompt": "问：大模型训练通常分哪几个阶段？\n答：", "answer": "通常包括预训练（海量文本自监督学习语言/知识）、SFT（用指令-回答数据教服从和格式）、对齐阶段（如 RLHF/DPO 按人类偏好优化安全与帮助性）；不同流程可能省略或合并。", "tag": "fact_fix", "topic": "training_stages", "src": "extra", "category": "人工智能"}
+{"prompt": "问：预训练、SFT、RLHF 分别做什么？\n答：", "answer": "通常包括预训练（海量文本自监督学习语言/知识）、SFT（用指令-回答数据教服从和格式）、对齐阶段（如 RLHF/DPO 按人类偏好优化安全与帮助性）；不同流程可能省略或合并。", "tag": "fact_fix", "topic": "training_stages", "src": "extra", "category": "人工智能"}
+{"prompt": "问：MoE（混合专家）是什么？\n答：", "answer": "MoE 用门控网络把输入分配给少数专家（稀疏激活），总参数大但每 token 计算量较小；挑战包括路由稳定、负载均衡（易坍缩到少数专家）、显存占用与训练难度。", "tag": "fact_fix", "topic": "moe", "src": "extra", "category": "人工智能"}
+{"prompt": "问：MoE 的优点和挑战是什么？\n答：", "answer": "MoE 用门控网络把输入分配给少数专家（稀疏激活），总参数大但每 token 计算量较小；挑战包括路由稳定、负载均衡（易坍缩到少数专家）、显存占用与训练难度。", "tag": "fact_fix", "topic": "moe", "src": "extra", "category": "人工智能"}
+{"prompt": "问：注意力机制是什么？\n答：", "answer": "注意力按查询与键的相似度对值加权：Attention(Q,K,V)=softmax(QK^T/√d_k)V；自注意力让序列中每个位置关注其他位置，捕捉上下文依赖，是 Transformer 的核心。", "tag": "fact_fix", "topic": "attention", "src": "extra", "category": "人工智能"}
+{"prompt": "问：自注意力如何计算？\n答：", "answer": "注意力按查询与键的相似度对值加权：Attention(Q,K,V)=softmax(QK^T/√d_k)V；自注意力让序列中每个位置关注其他位置，捕捉上下文依赖，是 Transformer 的核心。", "tag": "fact_fix", "topic": "attention", "src": "extra", "category": "人工智能"}
+{"prompt": "问：Transformer 架构的核心是什么？\n答：", "answer": "Transformer 由多头自注意力、前馈网络、残差连接与归一化堆叠；它不依赖循环，可并行处理序列位置，因此适合 GPU 大规模训练；位置编码提供顺序信息。", "tag": "fact_fix", "topic": "transformer", "src": "extra", "category": "人工智能"}
+{"prompt": "问：Transformer 为什么适合并行训练？\n答：", "answer": "Transformer 由多头自注意力、前馈网络、残差连接与归一化堆叠；它不依赖循环，可并行处理序列位置，因此适合 GPU 大规模训练；位置编码提供顺序信息。", "tag": "fact_fix", "topic": "transformer", "src": "extra", "category": "人工智能"}
+{"prompt": "问：KV cache 是什么？\n答：", "answer": "自回归生成时缓存已生成 token 的 Key/Value 张量，下一步只需计算新 token 的注意力，避免重复计算历史，从而显著降低生成长序列的开销。", "tag": "fact_fix", "topic": "kv_cache", "src": "extra", "category": "人工智能"}
+{"prompt": "问：为什么推理时用 KV cache 能加速？\n答：", "answer": "自回归生成时缓存已生成 token 的 Key/Value 张量，下一步只需计算新 token 的注意力，避免重复计算历史，从而显著降低生成长序列的开销。", "tag": "fact_fix", "topic": "kv_cache", "src": "extra", "category": "人工智能"}
+{"prompt": "问：大模型的上下文窗口是什么？\n答：", "answer": "上下文窗口是模型一次能处理的最大 token 数（输入+输出）；窗口越大可容纳更长文档/对话，但显存与计算成本也增加，且长上下文有效利用并不自动保证。", "tag": "fact_fix", "topic": "context_window", "src": "extra", "category": "人工智能"}
+{"prompt": "问：上下文窗口大小有什么影响？\n答：", "answer": "上下文窗口是模型一次能处理的最大 token 数（输入+输出）；窗口越大可容纳更长文档/对话，但显存与计算成本也增加，且长上下文有效利用并不自动保证。", "tag": "fact_fix", "topic": "context_window", "src": "extra", "category": "人工智能"}
+{"prompt": "问：LoRA 是什么？\n答：", "answer": "LoRA 冻结原权重，在部分层插入低秩矩阵 A、B，只训练低秩增量；参数量大幅减少，因此优化器状态和显存需求小，可微调大模型。", "tag": "fact_fix", "topic": "lora", "src": "extra", "category": "人工智能"}
+{"prompt": "问：LoRA 为什么能省显存？\n答：", "answer": "LoRA 冻结原权重，在部分层插入低秩矩阵 A、B，只训练低秩增量；参数量大幅减少，因此优化器状态和显存需求小，可微调大模型。", "tag": "fact_fix", "topic": "lora", "src": "extra", "category": "人工智能"}
+{"prompt": "问：模型量化是什么？\n答：", "answer": "量化把权重/激活从高精度（如 fp32/bf16）表示为低精度（int8/int4）；可减少显存和加速推理，但会损失精度，需校准和评估掉点。", "tag": "fact_fix", "topic": "quantization", "src": "extra", "category": "人工智能"}
+{"prompt": "问：量化会带来什么代价？\n答：", "answer": "量化把权重/激活从高精度（如 fp32/bf16）表示为低精度（int8/int4）；可减少显存和加速推理，但会损失精度，需校准和评估掉点。", "tag": "fact_fix", "topic": "quantization", "src": "extra", "category": "人工智能"}
+{"prompt": "问：词向量/嵌入（embedding）是什么？\n答：", "answer": "嵌入把 token/词映射为稠密向量；训练使语义/用法相近的词在向量空间中接近（如分布假说），可用余弦相似度比较语义。", "tag": "fact_fix", "topic": "embeddings", "src": "extra", "category": "人工智能"}
+{"prompt": "问：embedding 为什么能表示语义相似？\n答：", "answer": "嵌入把 token/词映射为稠密向量；训练使语义/用法相近的词在向量空间中接近（如分布假说），可用余弦相似度比较语义。", "tag": "fact_fix", "topic": "embeddings", "src": "extra", "category": "人工智能"}
+{"prompt": "问：提示注入（prompt injection）是什么？\n答：", "answer": "提示注入指不可信输入中藏有指令，让模型忽略原任务、泄露信息或执行越权操作；防范包括隔离不可信内容、权限最小化、输出校验与人工审核，以及明确指令层级。", "tag": "fact_fix", "topic": "prompt_injection", "src": "extra", "category": "人工智能"}
+{"prompt": "问：如何防范提示注入？\n答：", "answer": "防范措施：把不可信内容当数据而非指令隔离、最小权限（不把敏感密钥/工具权限交给不可信输入）、输出与操作前校验、明确系统指令层级、人工审核高风险动作。", "tag": "fact_fix", "topic": "prompt_injection", "src": "extra", "category": "人工智能"}
+{"prompt": "问：深度伪造是什么？\n答：", "answer": "深度伪造用生成模型合成逼真的人脸/声音/视频；风险包括诈骗、造谣、隐私侵害。降低风险靠来源水印/内容认证、检测模型、平台审核与公众媒介素养。", "tag": "fact_fix", "topic": "deepfake", "src": "extra", "category": "人工智能"}
+{"prompt": "问：如何降低深度伪造风险？\n答：", "answer": "降低风险：内容来源水印/签名与内容凭证、深度伪造检测模型、平台审核与溯源、法律与身份验证，以及提升公众媒介素养、对可疑音视频多方核实。", "tag": "fact_fix", "topic": "deepfake", "src": "extra", "category": "人工智能"}
+{"prompt": "问：模型不知道答案时应该怎么做？\n答：", "answer": "应说明不确定/知识不足，不要编造；可给出可靠来源、澄清问题或建议查证。表达不确定性让用户正确评估风险，也减少把幻觉当事实。", "tag": "fact_fix", "topic": "uncertainty", "src": "extra", "category": "数学统计"}
+{"prompt": "问：为什么模型应表达不确定性？\n答：", "answer": "表达不确定性可以让用户正确评估信息可信度、避免把猜测当事实，也便于触发查证/人工复核，减少幻觉造成的决策风险；诚实比装作确定更有用。", "tag": "fact_fix", "topic": "uncertainty", "src": "extra", "category": "数学统计"}
+{"prompt": "问：模型遇到有害请求应怎么回应？\n答：", "answer": "应清楚拒绝违法/伤害/侵权部分，不提供操作细节，解释风险，并在安全范围内给替代帮助（如合规建议、求助渠道）。", "tag": "fact_fix", "topic": "refusal", "src": "extra", "category": "人工智能"}
+{"prompt": "问：拒绝请求时怎样做到有帮助？\n答：", "answer": "拒绝违法/危险部分但要说明原因，不提供操作细节，并尽量给替代方案（安全做法、合规路径、求助渠道或可继续讨论的安全部分）。", "tag": "fact_fix", "topic": "refusal", "src": "extra", "category": "人工智能"}
+{"prompt": "问：大模型能替代医生/律师吗？\n答：", "answer": "不能替代专业人士。模型可能事实错误、不了解你的完整病史/案情，也不能承担法律责任；涉及健康、法律、安全等应求助专业人士并核对其建议。", "tag": "fact_fix", "topic": "professional", "src": "extra", "category": "文化教育"}
+{"prompt": "问：医疗/法律建议为什么需要人工复核？\n答：", "answer": "不能替代专业人士。模型可能事实错误、不了解你的完整病史/案情，也不能承担法律责任；涉及健康、法律、安全等应求助专业人士并核对其建议。", "tag": "fact_fix", "topic": "professional", "src": "extra", "category": "文化教育"}
+{"prompt": "问：梅贻琦和清华有什么关系？\n答：", "answer": "梅贻琦曾任清华大学校长，是清华/西南联大的重要教育家；名言‘所谓大学者，非谓有大楼之谓也，有大师之谓也’强调师资与学术大师比建筑更重要。", "tag": "fact_fix", "topic": "mei_yiqi", "src": "extra", "category": "文化教育"}
+{"prompt": "问：‘所谓大学者，非谓有大楼之谓也，有大师之谓也’是谁说的？\n答：", "answer": "梅贻琦曾任清华大学校长，是清华/西南联大的重要教育家；名言‘所谓大学者，非谓有大楼之谓也，有大师之谓也’强调师资与学术大师比建筑更重要。", "tag": "fact_fix", "topic": "mei_yiqi", "src": "extra", "category": "文化教育"}
+{"prompt": "问：清华国学研究院成立于哪一年？\n答：", "answer": "清华国学研究院 1925 年成立，聘请梁启超、陈寅恪、王国维、赵元任等导师（常称‘四大导师’），培养国学人才。", "tag": "fact_fix", "topic": "guoxue", "src": "extra", "category": "文化教育"}
+{"prompt": "问：清华国学研究院有哪些著名导师？\n答：", "answer": "清华国学研究院 1925 年成立，聘请梁启超、陈寅恪、王国维、赵元任等导师（常称‘四大导师’），培养国学人才。", "tag": "fact_fix", "topic": "guoxue", "src": "extra", "category": "文化教育"}
+{"prompt": "问：新文化运动的核心口号是什么？\n答：", "answer": "新文化运动提倡民主与科学（‘德先生’‘赛先生’）、白话文与新道德；1915 年陈独秀创办《青年杂志》（后改名《新青年》），成为运动重要阵地，北大是中心之一。", "tag": "fact_fix", "topic": "new_culture", "src": "extra", "category": "文化教育"}
+{"prompt": "问：《新青年》和新文化运动有什么关系？\n答：", "answer": "新文化运动提倡民主与科学（‘德先生’‘赛先生’）、白话文与新道德；1915 年陈独秀创办《青年杂志》（后改名《新青年》），成为运动重要阵地，北大是中心之一。", "tag": "fact_fix", "topic": "new_culture", "src": "extra", "category": "文化教育"}
+{"prompt": "问：五四运动发生于哪一年？导火索是什么？\n答：", "answer": "五四运动 1919 年 5 月 4 日爆发，导火索是巴黎和会上中国外交失败（列强拟将德国在山东权益转给日本）；北大学生率先游行，北大是新文化/五四的重要中心。", "tag": "fact_fix", "topic": "may_fourth", "src": "extra", "category": "文化教育"}
+{"prompt": "问：五四运动和北京大学有什么关系？\n答：", "answer": "五四运动 1919 年 5 月 4 日爆发，导火索是巴黎和会上中国外交失败（列强拟将德国在山东权益转给日本）；北大学生率先游行，北大是新文化/五四的重要中心。", "tag": "fact_fix", "topic": "may_fourth", "src": "extra", "category": "文化教育"}
+{"prompt": "问：西南联大成立于哪一年？由哪三校组成？\n答：", "answer": "1937 年抗战爆发后北大、清华、南开先迁长沙组成临时大学，1938 年 4 月在昆明改名国立西南联合大学；校训‘刚毅坚卓’。", "tag": "fact_fix", "topic": "swu", "src": "extra", "category": "文化教育"}
+{"prompt": "问：西南联大的校训是什么？\n答：", "answer": "1937 年抗战爆发后北大、清华、南开先迁长沙组成临时大学，1938 年 4 月在昆明改名国立西南联合大学；校训‘刚毅坚卓’。", "tag": "fact_fix", "topic": "swu", "src": "extra", "category": "文化教育"}
+{"prompt": "问：985 工程和 211 工程是什么？\n答：", "answer": "211 工程始于 1995 年，面向 21 世纪重点建设约 100 所高校；985 工程始于 1998 年，重点建设若干世界一流大学（北大、清华首批）。双一流 2017 年启动，建设世界一流大学和一流学科。", "tag": "fact_fix", "topic": "985_211", "src": "extra", "category": "文化教育"}
+{"prompt": "问：双一流建设是什么？\n答：", "answer": "双一流建设是中国 2017 年启动的高等教育重点建设工程，目标是建设世界一流大学和一流学科；与 211/985 的固定身份不同，双一流实行滚动遴选、动态调整。", "tag": "fact_fix", "topic": "985_211", "src": "extra", "category": "文化教育"}
+{"prompt": "问：双盲实验是什么？\n答：", "answer": "双盲指被试和主试/评价者都不知道分组（实验组/对照组）；它减少安慰剂效应和评价者偏倚，使结果更可信。", "tag": "fact_fix", "topic": "double_blind", "src": "extra", "category": "数学统计"}
+{"prompt": "问：为什么要双盲？\n答：", "answer": "因为要让被试和主试/评价者都不知道分组，减少安慰剂效应、期望效应和评价者偏倚，避免结果被心理暗示或主观判断带偏。", "tag": "fact_fix", "topic": "double_blind", "src": "extra", "category": "数学统计"}
+{"prompt": "问：混杂因素是什么？\n答：", "answer": "混杂因素同时影响暴露（原因）和结果，会制造或掩盖关联；可用随机分组、分层、匹配、回归调整、限制等控制。", "tag": "fact_fix", "topic": "confounding", "src": "extra", "category": "数学统计"}
+{"prompt": "问：怎么控制混杂因素？\n答：", "answer": "设计上用随机分组；观察性研究可用分层、匹配、限制、多变量回归调整、工具变量、倾向评分等控制已知混杂。", "tag": "fact_fix", "topic": "confounding", "src": "extra", "category": "数学统计"}
+{"prompt": "问：样本代表性是什么意思？\n答：", "answer": "样本应能反映总体特征；若样本选择有偏（如只调查某平台用户），结论无法外推到总体。随机抽样、合理分层可减少偏差。", "tag": "fact_fix", "topic": "sampling_bias", "src": "extra", "category": "数学统计"}
+{"prompt": "问：抽样偏差有什么危害？\n答：", "answer": "抽样偏差会让样本不能代表总体，估计有偏、结论无法外推；即使样本量大也不能消除选择偏差。", "tag": "fact_fix", "topic": "sampling_bias", "src": "extra", "category": "数学统计"}
+{"prompt": "问：均值和中位数有什么区别？\n答：", "answer": "均值受极端值影响大，中位数是排序后中间值、对极端值稳健；收入等偏态分布常用中位数描述典型水平。", "tag": "fact_fix", "topic": "mean_median", "src": "extra", "category": "数学统计"}
+{"prompt": "问：有极端值时用哪个统计量更合适？\n答：", "answer": "均值受极端值影响大，中位数是排序后中间值、对极端值稳健；收入等偏态分布常用中位数描述典型水平。", "tag": "fact_fix", "topic": "mean_median", "src": "extra", "category": "数学统计"}
+{"prompt": "问：如何理解确认偏误？\n答：", "answer": "确认偏误指倾向于寻找/相信支持自己已有观点的信息，忽视或贬低相反证据；表现为选择性搜索、选择性解读和记忆。", "tag": "fact_fix", "topic": "confirmation_bias", "src": "extra", "category": "数学统计"}
+{"prompt": "问：确认偏误有什么表现？\n答：", "answer": "确认偏误指倾向于寻找/相信支持自己已有观点的信息，忽视或贬低相反证据；表现为选择性搜索、选择性解读和记忆。", "tag": "fact_fix", "topic": "confirmation_bias", "src": "extra", "category": "数学统计"}
+{"prompt": "问：沉没成本效应是什么？\n答：", "answer": "沉没成本是已经发生且无法收回的成本；理性决策应只看未来边际收益/成本，而不是为了‘不浪费已投入’继续投入。", "tag": "fact_fix", "topic": "sunk_cost", "src": "extra", "category": "经济"}
+{"prompt": "问：为什么决策不应被沉没成本绑架？\n答：", "answer": "沉没成本是已经发生且无法收回的成本；理性决策应只看未来边际收益/成本，而不是为了‘不浪费已投入’继续投入。", "tag": "fact_fix", "topic": "sunk_cost", "src": "extra", "category": "经济"}
+{"prompt": "问：奥卡姆剃刀原则是什么？\n答：", "answer": "奥卡姆剃刀主张在解释力相当/同样好时，优先选择假设更少、更简单的理论；它是启发式原则，不是绝对真理，若简单模型解释不了证据仍需用更复杂模型。", "tag": "fact_fix", "topic": "occam", "src": "extra", "category": "哲学"}
+{"prompt": "问：奥卡姆剃刀是绝对规则吗？\n答：", "answer": "奥卡姆剃刀主张在解释力相当/同样好时，优先选择假设更少、更简单的理论；它是启发式原则，不是绝对真理，若简单模型解释不了证据仍需用更复杂模型。", "tag": "fact_fix", "topic": "occam", "src": "extra", "category": "哲学"}
+{"prompt": "问：牛顿第一定律还有另一个常见名称，它是什么？这条定律的核心结论是什么？\n答：", "answer": "又叫惯性定律：物体不受外力或所受合力为零时，保持静止或匀速直线运动状态不变。", "tag": "fact_fix", "topic": "newton_first_law", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：牛顿第一定律还有另一个常见名称，它是什么？这条定律的核心结论是什么？\n答：", "answer": "又叫惯性定律：物体不受外力或所受合力为零时，保持静止或匀速直线运动状态不变。", "tag": "fact_fix", "topic": "newton_first_law", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：白光穿过三棱镜后会在光屏上排成彩色光带，这种现象叫什么？\n答：", "answer": "光的色散。不同颜色的光在玻璃中折射率不同，偏折程度不同，因而被分开；牛顿首先用三棱镜做了这个实验。", "tag": "fact_fix", "topic": "prism_dispersion", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：白光穿过三棱镜后会在光屏上排成彩色光带，这种现象叫什么？\n答：", "answer": "光的色散。不同颜色的光在玻璃中折射率不同，偏折程度不同，因而被分开；牛顿首先用三棱镜做了这个实验。", "tag": "fact_fix", "topic": "prism_dispersion", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：乐音的三个特征分别由什么物理量决定？\n答：", "answer": "音调由振动频率决定，响度由振幅决定，音色由发声体的材料和结构（波形）决定。", "tag": "fact_fix", "topic": "sound_three_features", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：乐音的三个特征分别由什么物理量决定？\n答：", "answer": "音调由振动频率决定，响度由振幅决定，音色由发声体的材料和结构（波形）决定。", "tag": "fact_fix", "topic": "sound_three_features", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：照相机镜头利用凸透镜成像时，物体通常要放在什么位置？成的是什么像？\n答：", "answer": "物体在凸透镜二倍焦距以外（u>2f），成倒立、缩小的实像，像距在一倍到二倍焦距之间。", "tag": "fact_fix", "topic": "convex_lens_camera", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：照相机镜头利用凸透镜成像时，物体通常要放在什么位置？成的是什么像？\n答：", "answer": "物体在凸透镜二倍焦距以外（u>2f），成倒立、缩小的实像，像距在一倍到二倍焦距之间。", "tag": "fact_fix", "topic": "convex_lens_camera", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：人眼能看见的可见光，波长大致在什么范围？\n答：", "answer": "约400至760纳米（nm）。红光波长较长，紫光波长较短；比红光更长的红外线和比紫光更短的紫外线人眼通常看不到。", "tag": "fact_fix", "topic": "visible_spectrum", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：人眼能看见的可见光，波长大致在什么范围？\n答：", "answer": "约400至760纳米（nm）。红光波长较长，紫光波长较短；比红光更长的红外线和比紫光更短的紫外线人眼通常看不到。", "tag": "fact_fix", "topic": "visible_spectrum", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：电流、电压、电阻的国际单位分别是什么？\n答：", "answer": "电流的单位是安培（A），电压的单位是伏特（V），电阻的单位是欧姆（Ω）。", "tag": "fact_fix", "topic": "electrical_units", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：电流、电压、电阻的国际单位分别是什么？\n答：", "answer": "电流的单位是安培（A），电压的单位是伏特（V），电阻的单位是欧姆（Ω）。", "tag": "fact_fix", "topic": "electrical_units", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：焦耳定律描述电流通过导体时产生的热量，它的公式是什么？\n答：", "answer": "Q=I²Rt，即热量等于电流的平方、电阻与通电时间的乘积；纯电阻电路中也可写成Q=U²t/R。", "tag": "fact_fix", "topic": "joule_law", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：焦耳定律描述电流通过导体时产生的热量，它的公式是什么？\n答：", "answer": "Q=I²Rt，即热量等于电流的平方、电阻与通电时间的乘积；纯电阻电路中也可写成Q=U²t/R。", "tag": "fact_fix", "topic": "joule_law", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：航天器环绕地球表面运行所需的第一宇宙速度大约是多少？\n答：", "answer": "约7.9千米/秒（km/s）。达到这一速度可成为近地卫星；第二宇宙速度约11.2 km/s，第三宇宙速度约16.7 km/s。", "tag": "fact_fix", "topic": "first_cosmic_velocity", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：航天器环绕地球表面运行所需的第一宇宙速度大约是多少？\n答：", "answer": "约7.9千米/秒（km/s）。达到这一速度可成为近地卫星；第二宇宙速度约11.2 km/s，第三宇宙速度约16.7 km/s。", "tag": "fact_fix", "topic": "first_cosmic_velocity", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：热力学温标的零度对应摄氏多少度？\n答：", "answer": "零开尔文（0 K）约等于零下273.15摄氏度（-273.15℃），是理论上分子热运动最低的极限温度。", "tag": "fact_fix", "topic": "absolute_zero", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：热力学温标的零度对应摄氏多少度？\n答：", "answer": "零开尔文（0 K）约等于零下273.15摄氏度（-273.15℃），是理论上分子热运动最低的极限温度。", "tag": "fact_fix", "topic": "absolute_zero", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：水的比热容大约是多少？这一性质对沿海气候有什么影响？\n答：", "answer": "水的比热容约为4.2×10³ J/(kg·℃)；水的比热容大，升温降温较慢，使沿海地区昼夜和冬夏温差相对较小。", "tag": "fact_fix", "topic": "specific_heat_water", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：水的比热容大约是多少？这一性质对沿海气候有什么影响？\n答：", "answer": "水的比热容约为4.2×10³ J/(kg·℃)；水的比热容大，升温降温较慢，使沿海地区昼夜和冬夏温差相对较小。", "tag": "fact_fix", "topic": "specific_heat_water", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：蒸发和沸腾都是汽化现象，它们最主要的区别是什么？\n答：", "answer": "蒸发只在液体表面进行、任何温度都能发生；沸腾在液体内部和表面同时进行，且需要达到沸点并持续吸热。", "tag": "fact_fix", "topic": "evaporation_boiling", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：蒸发和沸腾都是汽化现象，它们最主要的区别是什么？\n答：", "answer": "蒸发只在液体表面进行、任何温度都能发生；沸腾在液体内部和表面同时进行，且需要达到沸点并持续吸热。", "tag": "fact_fix", "topic": "evaporation_boiling", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：现代集成电路最常用的半导体材料是什么？它导电能力介于哪两类物质之间？\n答：", "answer": "硅（Si）。半导体的导电能力介于导体和绝缘体之间，且可通过掺杂调控。", "tag": "fact_fix", "topic": "semiconductor_silicon", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：现代集成电路最常用的半导体材料是什么？它导电能力介于哪两类物质之间？\n答：", "answer": "硅（Si）。半导体的导电能力介于导体和绝缘体之间，且可通过掺杂调控。", "tag": "fact_fix", "topic": "semiconductor_silicon", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：超导材料最显著的电学特征是什么？\n答：", "answer": "在低于临界温度时电阻突变为零，即零电阻；同时具有完全抗磁性（迈斯纳效应）。", "tag": "fact_fix", "topic": "superconductivity", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：超导材料最显著的电学特征是什么？\n答：", "answer": "在低于临界温度时电阻突变为零，即零电阻；同时具有完全抗磁性（迈斯纳效应）。", "tag": "fact_fix", "topic": "superconductivity", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：放射性衰变放出的α、β、γ三种射线中，哪一种穿透能力最强？\n答：", "answer": "γ射线（伽马射线）穿透能力最强，是波长很短的高能电磁波；α射线电离能力强但穿透力弱，β射线居中。", "tag": "fact_fix", "topic": "radioactivity_types", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：放射性衰变放出的α、β、γ三种射线中，哪一种穿透能力最强？\n答：", "answer": "γ射线（伽马射线）穿透能力最强，是波长很短的高能电磁波；α射线电离能力强但穿透力弱，β射线居中。", "tag": "fact_fix", "topic": "radioactivity_types", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：光电效应现象最早由谁给出有说服力的理论解释？他提出了什么假设？\n答：", "answer": "爱因斯坦1905年用光量子假设解释：光由一份份能量为hν的光子组成，光子能量被电子吸收才能逸出。", "tag": "fact_fix", "topic": "photoelectric_effect", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：光电效应现象最早由谁给出有说服力的理论解释？他提出了什么假设？\n答：", "answer": "爱因斯坦1905年用光量子假设解释：光由一份份能量为hν的光子组成，光子能量被电子吸收才能逸出。", "tag": "fact_fix", "topic": "photoelectric_effect", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：太阳持续发光发热的能量主要来自哪种核反应？\n答：", "answer": "核聚变。太阳内部氢原子核聚变成氦核并释放巨大能量；核裂变则是重核分裂，与聚变不同。", "tag": "fact_fix", "topic": "nuclear_fusion_sun", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：太阳持续发光发热的能量主要来自哪种核反应？\n答：", "answer": "核聚变。太阳内部氢原子核聚变成氦核并释放巨大能量；核裂变则是重核分裂，与聚变不同。", "tag": "fact_fix", "topic": "nuclear_fusion_sun", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：能量的国际单位是什么？功率的国际单位又是什么？\n答：", "answer": "能量（功）的国际单位是焦耳（J），功率的国际单位是瓦特（W），1瓦特=1焦耳/秒。", "tag": "fact_fix", "topic": "energy_power_units", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：能量的国际单位是什么？功率的国际单位又是什么？\n答：", "answer": "能量（功）的国际单位是焦耳（J），功率的国际单位是瓦特（W），1瓦特=1焦耳/秒。", "tag": "fact_fix", "topic": "energy_power_units", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：杠杆平衡时，动力、动力臂、阻力、阻力臂之间满足什么关系？\n答：", "answer": "动力×动力臂=阻力×阻力臂（F₁L₁=F₂L₂）；动力臂越长，所需的动力越小。", "tag": "fact_fix", "topic": "lever_balance", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：杠杆平衡时，动力、动力臂、阻力、阻力臂之间满足什么关系？\n答：", "answer": "动力×动力臂=阻力×阻力臂（F₁L₁=F₂L₂）；动力臂越长，所需的动力越小。", "tag": "fact_fix", "topic": "lever_balance", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：一艘轮船从内河驶入大海后，它所受的浮力会变大、变小还是不变？船身会怎样？\n答：", "answer": "浮力不变，因为轮船始终漂浮，浮力等于自身重力；海水密度大于河水，所以排开水的体积变小，船身上浮一些。", "tag": "fact_fix", "topic": "ship_buoyancy", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：一艘轮船从内河驶入大海后，它所受的浮力会变大、变小还是不变？船身会怎样？\n答：", "answer": "浮力不变，因为轮船始终漂浮，浮力等于自身重力；海水密度大于河水，所以排开水的体积变小，船身上浮一些。", "tag": "fact_fix", "topic": "ship_buoyancy", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：第一个用实验测出大气压强数值的科学家是谁？标准大气压能支持多高的水银柱？\n答：", "answer": "托里拆利；标准大气压约能支持760毫米高的水银柱，约合1.013×10⁵帕。", "tag": "fact_fix", "topic": "torricelli_atmosphere", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：第一个用实验测出大气压强数值的科学家是谁？标准大气压能支持多高的水银柱？\n答：", "answer": "托里拆利；标准大气压约能支持760毫米高的水银柱，约合1.013×10⁵帕。", "tag": "fact_fix", "topic": "torricelli_atmosphere", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：汽车突然刹车时，乘客身体为什么会向前倾倒？\n答：", "answer": "由于惯性，乘客身体要保持原来的运动状态；车已减速而身体上半部仍继续向前，所以向前倾。安全带可缓冲这一冲力。", "tag": "fact_fix", "topic": "inertia_brake", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：汽车突然刹车时，乘客身体为什么会向前倾倒？\n答：", "answer": "由于惯性，乘客身体要保持原来的运动状态；车已减速而身体上半部仍继续向前，所以向前倾。安全带可缓冲这一冲力。", "tag": "fact_fix", "topic": "inertia_brake", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：滑动摩擦力的方向与物体相对运动的方向是什么关系？\n答：", "answer": "滑动摩擦力的方向与物体相对接触面的运动方向相反，阻碍相对滑动，但不一定与物体运动方向相反。", "tag": "fact_fix", "topic": "friction_direction", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：滑动摩擦力的方向与物体相对运动的方向是什么关系？\n答：", "answer": "滑动摩擦力的方向与物体相对接触面的运动方向相反，阻碍相对滑动，但不一定与物体运动方向相反。", "tag": "fact_fix", "topic": "friction_direction", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：机械能守恒需要满足什么条件？\n答：", "answer": "只有重力（或弹簧弹力）做功，系统内动能与势能相互转化，机械能总量保持不变；若存在摩擦等阻力做负功，机械能会减少。", "tag": "fact_fix", "topic": "mechanical_energy_conservation", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：机械能守恒需要满足什么条件？\n答：", "answer": "只有重力（或弹簧弹力）做功，系统内动能与势能相互转化，机械能总量保持不变；若存在摩擦等阻力做负功，机械能会减少。", "tag": "fact_fix", "topic": "mechanical_energy_conservation", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：动量守恒定律成立的条件是什么？\n答：", "answer": "系统不受外力，或所受合外力为零（内力远大于外力时也可近似成立）；此时系统总动量保持不变。", "tag": "fact_fix", "topic": "momentum_conservation", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：动量守恒定律成立的条件是什么？\n答：", "answer": "系统不受外力，或所受合外力为零（内力远大于外力时也可近似成立）；此时系统总动量保持不变。", "tag": "fact_fix", "topic": "momentum_conservation", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：海王星是先被理论计算预言、再被天文观测找到的行星吗？\n答：", "answer": "是的。勒维耶等人根据天王星轨道摄动的观测数据推算出未知行星的位置，1846年伽勒在预言位置附近发现了海王星。", "tag": "fact_fix", "topic": "neptune_prediction", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：海王星是先被理论计算预言、再被天文观测找到的行星吗？\n答：", "answer": "是的。勒维耶等人根据天王星轨道摄动的观测数据推算出未知行星的位置，1846年伽勒在预言位置附近发现了海王星。", "tag": "fact_fix", "topic": "neptune_prediction", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：爱因斯坦的质能方程写成什么形式？它说明质量和能量之间有什么关系？\n答：", "answer": "E=mc²；质量和能量可以相互转化，质量是能量的一种存在形式，c为真空光速。核反应中微小的质量亏损会释放巨大能量。", "tag": "fact_fix", "topic": "mass_energy", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：爱因斯坦的质能方程写成什么形式？它说明质量和能量之间有什么关系？\n答：", "answer": "E=mc²；质量和能量可以相互转化，质量是能量的一种存在形式，c为真空光速。核反应中微小的质量亏损会释放巨大能量。", "tag": "fact_fix", "topic": "mass_energy", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：1801年用双缝实验证明光具有波动性的科学家是谁？\n答：", "answer": "托马斯·杨（Thomas Young）。双缝干涉实验中明暗条纹的出现，说明光具有波动性。", "tag": "fact_fix", "topic": "double_slit_interference", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：1801年用双缝实验证明光具有波动性的科学家是谁？\n答：", "answer": "托马斯·杨（Thomas Young）。双缝干涉实验中明暗条纹的出现，说明光具有波动性。", "tag": "fact_fix", "topic": "double_slit_interference", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：救护车鸣笛从身边驶过时，音调为什么会由高变低？\n答：", "answer": "多普勒效应：声源靠近时接收到的频率升高（音调变高），远离时频率降低（音调变低）；光波也有多普勒效应。", "tag": "fact_fix", "topic": "doppler_effect", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：救护车鸣笛从身边驶过时，音调为什么会由高变低？\n答：", "answer": "多普勒效应：声源靠近时接收到的频率升高（音调变高），远离时频率降低（音调变低）；光波也有多普勒效应。", "tag": "fact_fix", "topic": "doppler_effect", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：布朗运动指的是什么？它说明了分子的什么性质？\n答：", "answer": "悬浮在液体或气体中的微小颗粒做无规则运动；它是由大量分子对颗粒的不平衡撞击造成的，说明分子在不停地做无规则热运动。", "tag": "fact_fix", "topic": "brownian_motion", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：布朗运动指的是什么？它说明了分子的什么性质？\n答：", "answer": "悬浮在液体或气体中的微小颗粒做无规则运动；它是由大量分子对颗粒的不平衡撞击造成的，说明分子在不停地做无规则热运动。", "tag": "fact_fix", "topic": "brownian_motion", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：分子间同时存在哪两种作用力？它们随距离变化有什么特点？\n答：", "answer": "同时存在引力和斥力；分子间距离减小时斥力增大得更快。距离过大时两种力都迅速减弱，可近似忽略。", "tag": "fact_fix", "topic": "intermolecular_forces", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：分子间同时存在哪两种作用力？它们随距离变化有什么特点？\n答：", "answer": "同时存在引力和斥力；分子间距离减小时斥力增大得更快。距离过大时两种力都迅速减弱，可近似忽略。", "tag": "fact_fix", "topic": "intermolecular_forces", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：发电机和电动机的工作时能量转化和原理有什么不同？\n答：", "answer": "发电机利用电磁感应把机械能转化为电能；电动机利用通电导体在磁场中受力，把电能转化为机械能。", "tag": "fact_fix", "topic": "generator_vs_motor", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：发电机和电动机的工作时能量转化和原理有什么不同？\n答：", "answer": "发电机利用电磁感应把机械能转化为电能；电动机利用通电导体在磁场中受力，把电能转化为机械能。", "tag": "fact_fix", "topic": "generator_vs_motor", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：变压器为什么只能用于交流电？它主要起什么作用？\n答：", "answer": "变压器依靠变化的磁场产生感应电动势，直流电产生稳定磁场，无法持续感应；它用于升高或降低交流电压，减少输电损耗。", "tag": "fact_fix", "topic": "transformer_electrical", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：变压器为什么只能用于交流电？它主要起什么作用？\n答：", "answer": "变压器依靠变化的磁场产生感应电动势，直流电产生稳定磁场，无法持续感应；它用于升高或降低交流电压，减少输电损耗。", "tag": "fact_fix", "topic": "transformer_electrical", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：激光与普通光相比有哪些突出特点？\n答：", "answer": "方向性强（发散角小）、单色性好、相干性好、亮度高（能量集中），可用于通信、医疗、测量和加工等。", "tag": "fact_fix", "topic": "laser_features", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：激光与普通光相比有哪些突出特点？\n答：", "answer": "方向性强（发散角小）、单色性好、相干性好、亮度高（能量集中），可用于通信、医疗、测量和加工等。", "tag": "fact_fix", "topic": "laser_features", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：电容的国际单位是什么？电容器在电路中有什么作用？\n答：", "answer": "法拉（F），常用微法、皮法等更小单位；电容器可储存电荷和电场能，在电路中用于滤波、耦合、储能等。", "tag": "fact_fix", "topic": "capacitor_unit", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：电容的国际单位是什么？电容器在电路中有什么作用？\n答：", "answer": "法拉（F），常用微法、皮法等更小单位；电容器可储存电荷和电场能，在电路中用于滤波、耦合、储能等。", "tag": "fact_fix", "topic": "capacitor_unit", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：常温20摄氏度时，空气中的声速约为多少米每秒？\n答：", "answer": "约343米/秒（1个标准大气压下）。空气温度越高，声速越大，每升高1℃约增加0.6米/秒。", "tag": "fact_fix", "topic": "sound_speed_20c", "src": "base", "category": "物理"}
+{"prompt": "问：请直接回答：常温20摄氏度时，空气中的声速约为多少米每秒？\n答：", "answer": "约343米/秒（1个标准大气压下）。空气温度越高，声速越大，每升高1℃约增加0.6米/秒。", "tag": "fact_fix", "topic": "sound_speed_20c", "src": "paraphrase", "category": "物理"}
+{"prompt": "问：元素周期表有多少个周期？共有多少列？\n答：", "answer": "7个周期（横行）、18个纵列；按族统计通常为16个族（7个主族、7个副族、第Ⅷ族和0族）。", "tag": "fact_fix", "topic": "periodic_table_layout", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：元素周期表有多少个周期？共有多少列？\n答：", "answer": "7个周期（横行）、18个纵列；按族统计通常为16个族（7个主族、7个副族、第Ⅷ族和0族）。", "tag": "fact_fix", "topic": "periodic_table_layout", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：对于电中性原子，质子数、核电荷数和核外电子数之间有什么关系？\n答：", "answer": "质子数=核电荷数=核外电子数；质子数决定元素种类，中子数不同则形成同位素。", "tag": "fact_fix", "topic": "atomic_structure", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：对于电中性原子，质子数、核电荷数和核外电子数之间有什么关系？\n答：", "answer": "质子数=核电荷数=核外电子数；质子数决定元素种类，中子数不同则形成同位素。", "tag": "fact_fix", "topic": "atomic_structure", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：同位素的含义是什么？它们化学性质为什么几乎相同？\n答：", "answer": "质子数相同、中子数不同的同一元素的不同原子互称同位素；核外电子排布相同，化学性质几乎相同，但物理性质有差异。", "tag": "fact_fix", "topic": "isotopes", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：同位素的含义是什么？它们化学性质为什么几乎相同？\n答：", "answer": "质子数相同、中子数不同的同一元素的不同原子互称同位素；核外电子排布相同，化学性质几乎相同，但物理性质有差异。", "tag": "fact_fix", "topic": "isotopes", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：离子键和共价键最根本的区别是什么？\n答：", "answer": "离子键是阴、阳离子间的静电作用；共价键是原子间通过共用电子对形成的相互作用。", "tag": "fact_fix", "topic": "ionic_covalent", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：离子键和共价键最根本的区别是什么？\n答：", "answer": "离子键是阴、阳离子间的静电作用；共价键是原子间通过共用电子对形成的相互作用。", "tag": "fact_fix", "topic": "ionic_covalent", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：氧化还原反应的本质是什么？判断依据是什么？\n答：", "answer": "本质是电子转移（得失或偏移）；判断依据是元素化合价是否发生变化。", "tag": "fact_fix", "topic": "redox", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：氧化还原反应的本质是什么？判断依据是什么？\n答：", "answer": "本质是电子转移（得失或偏移）；判断依据是元素化合价是否发生变化。", "tag": "fact_fix", "topic": "redox", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：酸与碱发生中和反应的实质是什么？\n答：", "answer": "酸电离出的H⁺与碱电离出的OH⁻结合生成水：H⁺ + OH⁻ = H₂O。", "tag": "fact_fix", "topic": "neutralization", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：酸与碱发生中和反应的实质是什么？\n答：", "answer": "酸电离出的H⁺与碱电离出的OH⁻结合生成水：H⁺ + OH⁻ = H₂O。", "tag": "fact_fix", "topic": "neutralization", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：pH=7的溶液一定呈中性吗？为什么？\n答：", "answer": "不一定。pH=7只说明氢离子浓度为10⁻⁷ mol/L；只有在25℃时Kw=10⁻¹⁴，此时才是中性。温度升高时中性pH小于7。", "tag": "fact_fix", "topic": "ph_scale", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：pH=7的溶液一定呈中性吗？为什么？\n答：", "answer": "不一定。pH=7只说明氢离子浓度为10⁻⁷ mol/L；只有在25℃时Kw=10⁻¹⁴，此时才是中性。温度升高时中性pH小于7。", "tag": "fact_fix", "topic": "ph_scale", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：氢氧化钠的俗名有哪些？使用它时要注意什么？\n答：", "answer": "俗称烧碱、火碱、苛性钠；是强碱，对皮肤、眼睛和织物有强腐蚀性，使用时要戴防护用品。", "tag": "fact_fix", "topic": "common_bases", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：氢氧化钠的俗名有哪些？使用它时要注意什么？\n答：", "answer": "俗称烧碱、火碱、苛性钠；是强碱，对皮肤、眼睛和织物有强腐蚀性，使用时要戴防护用品。", "tag": "fact_fix", "topic": "common_bases", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：纯碱和小苏打的化学式分别是什么？它们的主要成分属于哪类物质？\n答：", "answer": "纯碱是碳酸钠（Na₂CO₃），小苏打是碳酸氢钠（NaHCO₃）；它们的水溶液呈碱性，但按组成属于盐。", "tag": "fact_fix", "topic": "soda_ash", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：纯碱和小苏打的化学式分别是什么？它们的主要成分属于哪类物质？\n答：", "answer": "纯碱是碳酸钠（Na₂CO₃），小苏打是碳酸氢钠（NaHCO₃）；它们的水溶液呈碱性，但按组成属于盐。", "tag": "fact_fix", "topic": "soda_ash", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：生石灰、熟石灰和石灰石的主要成分分别是什么？\n答：", "answer": "生石灰是氧化钙（CaO），熟石灰是氢氧化钙Ca(OH)₂，石灰石主要成分是碳酸钙（CaCO₃）；CaO吸水生成Ca(OH)₂，后者可吸收CO₂变成CaCO₃。", "tag": "fact_fix", "topic": "lime_cycle", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：生石灰、熟石灰和石灰石的主要成分分别是什么？\n答：", "answer": "生石灰是氧化钙（CaO），熟石灰是氢氧化钙Ca(OH)₂，石灰石主要成分是碳酸钙（CaCO₃）；CaO吸水生成Ca(OH)₂，后者可吸收CO₂变成CaCO₃。", "tag": "fact_fix", "topic": "lime_cycle", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：铁生锈通常需要同时满足哪两个条件？\n答：", "answer": "铁与氧气（空气）和水同时接触；因此防锈措施常是保持干燥、刷漆、涂油或镀层，隔绝氧气和水。", "tag": "fact_fix", "topic": "iron_rust", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：铁生锈通常需要同时满足哪两个条件？\n答：", "answer": "铁与氧气（空气）和水同时接触；因此防锈措施常是保持干燥、刷漆、涂油或镀层，隔绝氧气和水。", "tag": "fact_fix", "topic": "iron_rust", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：可燃物燃烧需要同时满足哪三个条件？\n答：", "answer": "有可燃物、与氧气（或空气）接触、温度达到着火点；灭火就是破坏其中至少一个条件。", "tag": "fact_fix", "topic": "combustion_conditions", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：可燃物燃烧需要同时满足哪三个条件？\n答：", "answer": "有可燃物、与氧气（或空气）接触、温度达到着火点；灭火就是破坏其中至少一个条件。", "tag": "fact_fix", "topic": "combustion_conditions", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：金属活动性顺序中，排在氢前面的金属有什么共同性质？\n答：", "answer": "能从酸中置换出氢气；活动性顺序越靠前，金属越活泼，如钾、钙、钠、镁、铝、锌、铁等。", "tag": "fact_fix", "topic": "metal_activity", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：金属活动性顺序中，排在氢前面的金属有什么共同性质？\n答：", "answer": "能从酸中置换出氢气；活动性顺序越靠前，金属越活泼，如钾、钙、钠、镁、铝、锌、铁等。", "tag": "fact_fix", "topic": "metal_activity", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：与纯金属相比，合金的硬度和熔点通常有什么变化？\n答：", "answer": "合金的硬度一般更大、熔点一般更低；例如钢比纯铁硬，焊锡的熔点比锡和铅都低。", "tag": "fact_fix", "topic": "alloys", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：与纯金属相比，合金的硬度和熔点通常有什么变化？\n答：", "answer": "合金的硬度一般更大、熔点一般更低；例如钢比纯铁硬，焊锡的熔点比锡和铅都低。", "tag": "fact_fix", "topic": "alloys", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：硬水为什么会产生水垢？生活中常用什么方法降低水的硬度？\n答：", "answer": "硬水中含较多钙、镁的化合物，加热或蒸发后易生成难溶的碳酸盐沉淀（水垢）；生活中常用煮沸的方法降低硬度，实验室可用蒸馏。", "tag": "fact_fix", "topic": "hard_water", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：硬水为什么会产生水垢？生活中常用什么方法降低水的硬度？\n答：", "answer": "硬水中含较多钙、镁的化合物，加热或蒸发后易生成难溶的碳酸盐沉淀（水垢）；生活中常用煮沸的方法降低硬度，实验室可用蒸馏。", "tag": "fact_fix", "topic": "hard_water", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：蒸馏利用什么原理分离液体混合物？\n答：", "answer": "利用各组分沸点不同：加热使低沸点组分先汽化，再冷凝收集，从而与高沸点组分分离。", "tag": "fact_fix", "topic": "distillation", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：蒸馏利用什么原理分离液体混合物？\n答：", "answer": "利用各组分沸点不同：加热使低沸点组分先汽化，再冷凝收集，从而与高沸点组分分离。", "tag": "fact_fix", "topic": "distillation", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：用四氯化碳从碘水中提取碘，利用了什么原理？\n答：", "answer": "萃取：碘在四氯化碳中的溶解度远大于在水中，且四氯化碳与水互不相溶，振荡静置后碘转移到有机层中。", "tag": "fact_fix", "topic": "extraction_iodine", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：用四氯化碳从碘水中提取碘，利用了什么原理？\n答：", "answer": "萃取：碘在四氯化碳中的溶解度远大于在水中，且四氯化碳与水互不相溶，振荡静置后碘转移到有机层中。", "tag": "fact_fix", "topic": "extraction_iodine", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：什么样的溶液叫作饱和溶液？饱和溶液一定是浓溶液吗？\n答：", "answer": "在一定温度下、一定量溶剂中不能再溶解某种溶质的溶液叫该溶质的饱和溶液；饱和溶液不一定是浓溶液，还要看溶质的溶解度。", "tag": "fact_fix", "topic": "saturated_solution", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：什么样的溶液叫作饱和溶液？饱和溶液一定是浓溶液吗？\n答：", "answer": "在一定温度下、一定量溶剂中不能再溶解某种溶质的溶液叫该溶质的饱和溶液；饱和溶液不一定是浓溶液，还要看溶质的溶解度。", "tag": "fact_fix", "topic": "saturated_solution", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：摩尔质量的定义是什么？单位是什么？\n答：", "answer": "单位物质的量的物质所具有的质量，单位是g/mol；数值上等于该物质的相对分子质量或相对原子质量。", "tag": "fact_fix", "topic": "mole_mass", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：摩尔质量的定义是什么？单位是什么？\n答：", "answer": "单位物质的量的物质所具有的质量，单位是g/mol；数值上等于该物质的相对分子质量或相对原子质量。", "tag": "fact_fix", "topic": "mole_mass", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：阿伏伽德罗常数大约是多少？\n答：", "answer": "约6.02×10²³ mol⁻¹，表示1摩尔任何粒子所包含的粒子数。", "tag": "fact_fix", "topic": "avogadro_const", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：阿伏伽德罗常数大约是多少？\n答：", "answer": "约6.02×10²³ mol⁻¹，表示1摩尔任何粒子所包含的粒子数。", "tag": "fact_fix", "topic": "avogadro_const", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：气体摩尔体积的数值会随温度和压强怎样变化？\n答：", "answer": "温度升高、压强减小时气体摩尔体积变大；标准状况（0℃、101 kPa）下1 mol理想气体体积约为22.4 L。", "tag": "fact_fix", "topic": "gas_molar_volume", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：气体摩尔体积的数值会随温度和压强怎样变化？\n答：", "answer": "温度升高、压强减小时气体摩尔体积变大；标准状况（0℃、101 kPa）下1 mol理想气体体积约为22.4 L。", "tag": "fact_fix", "topic": "gas_molar_volume", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：胶体与溶液、浊液的本质区别是什么？如何用简单方法区分胶体和溶液？\n答：", "answer": "分散质粒子直径：胶体约1–100 nm，溶液小于1 nm，浊液大于100 nm；用光照射，胶体产生丁达尔效应（光路），溶液没有。", "tag": "fact_fix", "topic": "colloid_tyndall", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：胶体与溶液、浊液的本质区别是什么？如何用简单方法区分胶体和溶液？\n答：", "answer": "分散质粒子直径：胶体约1–100 nm，溶液小于1 nm，浊液大于100 nm；用光照射，胶体产生丁达尔效应（光路），溶液没有。", "tag": "fact_fix", "topic": "colloid_tyndall", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：天然气和沼气的主要成分是什么？写出它的化学式。\n答：", "answer": "甲烷（CH₄）；甲烷是最简单的有机化合物，完全燃烧生成二氧化碳和水。", "tag": "fact_fix", "topic": "methane", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：天然气和沼气的主要成分是什么？写出它的化学式。\n答：", "answer": "甲烷（CH₄）；甲烷是最简单的有机化合物，完全燃烧生成二氧化碳和水。", "tag": "fact_fix", "topic": "methane", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：乙烯有什么重要用途？它属于哪类烃？\n答：", "answer": "乙烯（C₂H₄）是含碳碳双键的不饱和烃，可作果实催熟剂，也是制聚乙烯塑料的重要原料。", "tag": "fact_fix", "topic": "ethylene", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：乙烯有什么重要用途？它属于哪类烃？\n答：", "answer": "乙烯（C₂H₄）是含碳碳双键的不饱和烃，可作果实催熟剂，也是制聚乙烯塑料的重要原料。", "tag": "fact_fix", "topic": "ethylene", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：苯分子的空间结构有什么特点？\n答：", "answer": "苯（C₆H₆）是平面正六边形结构，6个碳原子和6个氢原子共平面，碳碳键完全相同，属于芳香烃。", "tag": "fact_fix", "topic": "benzene", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：苯分子的空间结构有什么特点？\n答：", "answer": "苯（C₆H₆）是平面正六边形结构，6个碳原子和6个氢原子共平面，碳碳键完全相同，属于芳香烃。", "tag": "fact_fix", "topic": "benzene", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：葡萄糖的化学式是什么？它在人体中有什么作用？\n答：", "answer": "C₆H₁₂O₆；是人体重要的供能物质，也是光合作用的产物，氧化分解可释放能量。", "tag": "fact_fix", "topic": "glucose", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：葡萄糖的化学式是什么？它在人体中有什么作用？\n答：", "answer": "C₆H₁₂O₆；是人体重要的供能物质，也是光合作用的产物，氧化分解可释放能量。", "tag": "fact_fix", "topic": "glucose", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：蛋白质变性是可逆的吗？哪些因素会导致变性？\n答：", "answer": "变性通常不可逆；加热、强酸、强碱、重金属盐、酒精等都能破坏蛋白质的空间结构，使其失去生理活性。", "tag": "fact_fix", "topic": "protein_denaturation", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：蛋白质变性是可逆的吗？哪些因素会导致变性？\n答：", "answer": "变性通常不可逆；加热、强酸、强碱、重金属盐、酒精等都能破坏蛋白质的空间结构，使其失去生理活性。", "tag": "fact_fix", "topic": "protein_denaturation", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：酶在生物体内起催化作用，它的化学本质主要是什么？有什么作用特点？\n答：", "answer": "绝大多数是蛋白质，少数是RNA；酶是生物催化剂，具有高效性、专一性，且需要适宜的温度和pH。", "tag": "fact_fix", "topic": "enzyme", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：酶在生物体内起催化作用，它的化学本质主要是什么？有什么作用特点？\n答：", "answer": "绝大多数是蛋白质，少数是RNA；酶是生物催化剂，具有高效性、专一性，且需要适宜的温度和pH。", "tag": "fact_fix", "topic": "enzyme", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：油脂在碱性条件下水解生成什么？这个过程叫什么？\n答：", "answer": "生成高级脂肪酸盐和甘油，这个过程叫皂化反应，是制肥皂的原理。", "tag": "fact_fix", "topic": "saponification", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：油脂在碱性条件下水解生成什么？这个过程叫什么？\n答：", "answer": "生成高级脂肪酸盐和甘油，这个过程叫皂化反应，是制肥皂的原理。", "tag": "fact_fix", "topic": "saponification", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：尿素属于哪一类化肥？它的化学式是什么？\n答：", "answer": "氮肥，化学式为CO(NH₂)₂；尿素含氮量高，是常用氮肥，但过量施用会造成水体富营养化等问题。", "tag": "fact_fix", "topic": "fertilizer_urea", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：尿素属于哪一类化肥？它的化学式是什么？\n答：", "answer": "氮肥，化学式为CO(NH₂)₂；尿素含氮量高，是常用氮肥，但过量施用会造成水体富营养化等问题。", "tag": "fact_fix", "topic": "fertilizer_urea", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：按体积计算，干燥空气中氮气和氧气分别约占多少？\n答：", "answer": "氮气约78%，氧气约21%，还有稀有气体、二氧化碳等；这个比例在近地面大气中相对稳定。", "tag": "fact_fix", "topic": "air_composition", "src": "base", "category": "化学"}
+{"prompt": "问：请直接回答：按体积计算，干燥空气中氮气和氧气分别约占多少？\n答：", "answer": "氮气约78%，氧气约21%，还有稀有气体、二氧化碳等；这个比例在近地面大气中相对稳定。", "tag": "fact_fix", "topic": "air_composition", "src": "paraphrase", "category": "化学"}
+{"prompt": "问：细胞学说的主要创立者是谁？它说明了细胞的什么统一性？\n答：", "answer": "施莱登和施旺；细胞学说认为动植物都由细胞构成，细胞是生物体结构和功能的基本单位，新细胞由老细胞分裂产生。", "tag": "fact_fix", "topic": "cell_theory", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：细胞学说的主要创立者是谁？它说明了细胞的什么统一性？\n答：", "answer": "施莱登和施旺；细胞学说认为动植物都由细胞构成，细胞是生物体结构和功能的基本单位，新细胞由老细胞分裂产生。", "tag": "fact_fix", "topic": "cell_theory", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：原核细胞与真核细胞最本质的区别是什么？\n答：", "answer": "有无以核膜为界限的细胞核；原核细胞没有核膜包被的细胞核，只有拟核，如细菌；真核细胞有细胞核，如动物、植物和真菌。", "tag": "fact_fix", "topic": "prokaryote_eukaryote", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：原核细胞与真核细胞最本质的区别是什么？\n答：", "answer": "有无以核膜为界限的细胞核；原核细胞没有核膜包被的细胞核，只有拟核，如细菌；真核细胞有细胞核，如动物、植物和真菌。", "tag": "fact_fix", "topic": "prokaryote_eukaryote", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：细胞膜的基本支架是什么？细胞膜的功能有哪些？\n答：", "answer": "磷脂双分子层构成基本支架，蛋白质镶嵌其中；功能包括将细胞与外界环境分隔开、控制物质进出、进行细胞间信息交流。", "tag": "fact_fix", "topic": "cell_membrane", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：细胞膜的基本支架是什么？细胞膜的功能有哪些？\n答：", "answer": "磷脂双分子层构成基本支架，蛋白质镶嵌其中；功能包括将细胞与外界环境分隔开、控制物质进出、进行细胞间信息交流。", "tag": "fact_fix", "topic": "cell_membrane", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：细胞核的功能是什么？细胞核内哪种结构是遗传物质的主要载体？\n答：", "answer": "细胞核是遗传信息库，是细胞代谢和遗传的控制中心；染色质（染色体）是DNA的主要载体。", "tag": "fact_fix", "topic": "cell_nucleus", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：细胞核的功能是什么？细胞核内哪种结构是遗传物质的主要载体？\n答：", "answer": "细胞核是遗传信息库，是细胞代谢和遗传的控制中心；染色质（染色体）是DNA的主要载体。", "tag": "fact_fix", "topic": "cell_nucleus", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：线粒体和叶绿体在结构上有什么共同点？\n答：", "answer": "都是双层膜结构的细胞器；都含有少量DNA和核糖体，都能进行能量转换。线粒体是有氧呼吸的主要场所，叶绿体是光合作用的场所。", "tag": "fact_fix", "topic": "mitochondria_chloroplast", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：线粒体和叶绿体在结构上有什么共同点？\n答：", "answer": "都是双层膜结构的细胞器；都含有少量DNA和核糖体，都能进行能量转换。线粒体是有氧呼吸的主要场所，叶绿体是光合作用的场所。", "tag": "fact_fix", "topic": "mitochondria_chloroplast", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：植物细胞壁和细菌细胞壁的主要成分分别是什么？\n答：", "answer": "植物细胞壁主要含纤维素和果胶；细菌细胞壁主要含肽聚糖。细胞壁起支持和保护作用。", "tag": "fact_fix", "topic": "cell_wall", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：植物细胞壁和细菌细胞壁的主要成分分别是什么？\n答：", "answer": "植物细胞壁主要含纤维素和果胶；细菌细胞壁主要含肽聚糖。细胞壁起支持和保护作用。", "tag": "fact_fix", "topic": "cell_wall", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：有丝分裂的主要意义是什么？\n答：", "answer": "将复制后的染色体平均分配到两个子细胞中，保持亲子代细胞遗传性状的稳定性。", "tag": "fact_fix", "topic": "mitosis", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：有丝分裂的主要意义是什么？\n答：", "answer": "将复制后的染色体平均分配到两个子细胞中，保持亲子代细胞遗传性状的稳定性。", "tag": "fact_fix", "topic": "mitosis", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：减数分裂产生的子细胞染色体数目有什么变化？有什么意义？\n答：", "answer": "染色体数目减半；形成的生殖细胞（配子）经受精后可恢复体细胞染色体数，有利于维持物种染色体数目稳定并产生遗传多样性。", "tag": "fact_fix", "topic": "meiosis", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：减数分裂产生的子细胞染色体数目有什么变化？有什么意义？\n答：", "answer": "染色体数目减半；形成的生殖细胞（配子）经受精后可恢复体细胞染色体数，有利于维持物种染色体数目稳定并产生遗传多样性。", "tag": "fact_fix", "topic": "meiosis", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：细胞分化的实质是什么？\n答：", "answer": "基因的选择性表达：不同细胞中表达的基因不同，形成形态、结构和功能不同的细胞；遗传物质一般不改变。", "tag": "fact_fix", "topic": "cell_differentiation", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：细胞分化的实质是什么？\n答：", "answer": "基因的选择性表达：不同细胞中表达的基因不同，形成形态、结构和功能不同的细胞；遗传物质一般不改变。", "tag": "fact_fix", "topic": "cell_differentiation", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：细胞凋亡与细胞坏死有什么本质区别？\n答：", "answer": "细胞凋亡是由基因决定的程序性死亡，对机体有利；细胞坏死是受外界损伤引起的被动死亡，常伴随炎症。", "tag": "fact_fix", "topic": "apoptosis", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：细胞凋亡与细胞坏死有什么本质区别？\n答：", "answer": "细胞凋亡是由基因决定的程序性死亡，对机体有利；细胞坏死是受外界损伤引起的被动死亡，常伴随炎症。", "tag": "fact_fix", "topic": "apoptosis", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：细胞癌变的根本原因是什么？\n答：", "answer": "原癌基因和抑癌基因发生突变，导致细胞增殖失控；癌细胞具有无限增殖、形态改变、易扩散转移等特点。", "tag": "fact_fix", "topic": "carcinogenesis", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：细胞癌变的根本原因是什么？\n答：", "answer": "原癌基因和抑癌基因发生突变，导致细胞增殖失控；癌细胞具有无限增殖、形态改变、易扩散转移等特点。", "tag": "fact_fix", "topic": "carcinogenesis", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：ATP的中文名称是什么？它在细胞中起什么作用？\n答：", "answer": "三磷酸腺苷；ATP是细胞生命活动的直接能源物质，水解释放能量，可通过细胞呼吸和光合作用再生。", "tag": "fact_fix", "topic": "atp", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：ATP的中文名称是什么？它在细胞中起什么作用？\n答：", "answer": "三磷酸腺苷；ATP是细胞生命活动的直接能源物质，水解释放能量，可通过细胞呼吸和光合作用再生。", "tag": "fact_fix", "topic": "atp", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：光合作用的光反应和暗反应（碳反应）分别在哪里进行？\n答：", "answer": "光反应在叶绿体类囊体薄膜上进行，暗反应在叶绿体基质中进行；光反应产生ATP和NADPH，供暗反应固定和还原CO₂。", "tag": "fact_fix", "topic": "photosynthesis_stages", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：光合作用的光反应和暗反应（碳反应）分别在哪里进行？\n答：", "answer": "光反应在叶绿体类囊体薄膜上进行，暗反应在叶绿体基质中进行；光反应产生ATP和NADPH，供暗反应固定和还原CO₂。", "tag": "fact_fix", "topic": "photosynthesis_stages", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：人体细胞无氧呼吸的产物是什么？酵母菌无氧呼吸的产物又是什么？\n答：", "answer": "人体（及动物）细胞无氧呼吸产生乳酸；酵母菌无氧呼吸产生酒精和二氧化碳。有氧呼吸则彻底氧化分解生成CO₂和H₂O。", "tag": "fact_fix", "topic": "respiration_types", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：人体细胞无氧呼吸的产物是什么？酵母菌无氧呼吸的产物又是什么？\n答：", "answer": "人体（及动物）细胞无氧呼吸产生乳酸；酵母菌无氧呼吸产生酒精和二氧化碳。有氧呼吸则彻底氧化分解生成CO₂和H₂O。", "tag": "fact_fix", "topic": "respiration_types", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：孟德尔通过豌豆杂交实验提出了哪两条遗传定律？\n答：", "answer": "基因的分离定律和基因的自由组合定律；他使用假说—演绎法，并用测交实验进行验证。", "tag": "fact_fix", "topic": "mendel", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：孟德尔通过豌豆杂交实验提出了哪两条遗传定律？\n答：", "answer": "基因的分离定律和基因的自由组合定律；他使用假说—演绎法，并用测交实验进行验证。", "tag": "fact_fix", "topic": "mendel", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：DNA复制的方式是什么？复制需要哪些基本条件？\n答：", "answer": "半保留复制；需要模板、原料（四种脱氧核苷酸）、酶（如解旋酶、DNA聚合酶）和能量，遵循碱基互补配对原则。", "tag": "fact_fix", "topic": "dna_replication", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：DNA复制的方式是什么？复制需要哪些基本条件？\n答：", "answer": "半保留复制；需要模板、原料（四种脱氧核苷酸）、酶（如解旋酶、DNA聚合酶）和能量，遵循碱基互补配对原则。", "tag": "fact_fix", "topic": "dna_replication", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：转录和翻译分别以什么为模板、产物是什么？\n答：", "answer": "转录以DNA的一条链为模板合成mRNA等RNA；翻译以mRNA为模板、tRNA运载氨基酸，在核糖体上合成蛋白质。", "tag": "fact_fix", "topic": "transcription_translation", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：转录和翻译分别以什么为模板、产物是什么？\n答：", "answer": "转录以DNA的一条链为模板合成mRNA等RNA；翻译以mRNA为模板、tRNA运载氨基酸，在核糖体上合成蛋白质。", "tag": "fact_fix", "topic": "transcription_translation", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：从分子水平看，基因是什么？\n答：", "answer": "基因是有遗传效应的DNA片段；其碱基排列顺序代表遗传信息，可指导蛋白质合成。", "tag": "fact_fix", "topic": "gene_definition", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：从分子水平看，基因是什么？\n答：", "answer": "基因是有遗传效应的DNA片段；其碱基排列顺序代表遗传信息，可指导蛋白质合成。", "tag": "fact_fix", "topic": "gene_definition", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：染色体主要由什么组成？染色质和染色体是什么关系？\n答：", "answer": "主要由DNA和蛋白质组成；染色质和染色体是同一种物质在不同时期的两种形态，分裂期高度螺旋化形成染色体。", "tag": "fact_fix", "topic": "chromosome", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：染色体主要由什么组成？染色质和染色体是什么关系？\n答：", "answer": "主要由DNA和蛋白质组成；染色质和染色体是同一种物质在不同时期的两种形态，分裂期高度螺旋化形成染色体。", "tag": "fact_fix", "topic": "chromosome", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：正常人体细胞中有多少条染色体？其中常染色体和性染色体各多少？\n答：", "answer": "46条（23对），其中22对常染色体，1对性染色体；男性为XY，女性为XX。", "tag": "fact_fix", "topic": "human_chromosomes", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：正常人体细胞中有多少条染色体？其中常染色体和性染色体各多少？\n答：", "answer": "46条（23对），其中22对常染色体，1对性染色体；男性为XY，女性为XX。", "tag": "fact_fix", "topic": "human_chromosomes", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：人类的性别由什么决定？\n答：", "answer": "主要由性染色体决定：含Y染色体的受精卵发育为男性（XY），含X的发育为女性（XX）；Y染色体上的SRY基因起关键作用。", "tag": "fact_fix", "topic": "sex_determination", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：人类的性别由什么决定？\n答：", "answer": "主要由性染色体决定：含Y染色体的受精卵发育为男性（XY），含X的发育为女性（XX）；Y染色体上的SRY基因起关键作用。", "tag": "fact_fix", "topic": "sex_determination", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：基因突变指什么？它通常具有哪些特点？\n答：", "answer": "DNA分子中发生碱基对的替换、增添或缺失，引起基因碱基序列改变；具有普遍性、随机性、低频性、多害少利性等。", "tag": "fact_fix", "topic": "gene_mutation", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：基因突变指什么？它通常具有哪些特点？\n答：", "answer": "DNA分子中发生碱基对的替换、增添或缺失，引起基因碱基序列改变；具有普遍性、随机性、低频性、多害少利性等。", "tag": "fact_fix", "topic": "gene_mutation", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：输血时为什么通常要同型相输？\n答：", "answer": "避免受血者血浆中的抗体与供血者红细胞上的抗原发生凝集反应；ABO血型不合会导致溶血，Rh血型不合也可能引起反应。", "tag": "fact_fix", "topic": "blood_transfusion", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：输血时为什么通常要同型相输？\n答：", "answer": "避免受血者血浆中的抗体与供血者红细胞上的抗原发生凝集反应；ABO血型不合会导致溶血，Rh血型不合也可能引起反应。", "tag": "fact_fix", "topic": "blood_transfusion", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：人体的特异性免疫包括哪两种？\n答：", "answer": "体液免疫和细胞免疫；体液免疫主要靠B细胞和抗体，细胞免疫主要靠T细胞（如细胞毒性T细胞）。", "tag": "fact_fix", "topic": "immunity", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：人体的特异性免疫包括哪两种？\n答：", "answer": "体液免疫和细胞免疫；体液免疫主要靠B细胞和抗体，细胞免疫主要靠T细胞（如细胞毒性T细胞）。", "tag": "fact_fix", "topic": "immunity", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：接种疫苗为什么能预防传染病？\n答：", "answer": "疫苗含灭活或减毒的病原体或其抗原成分，刺激机体产生特异性抗体和记忆细胞；再次遇到相同病原体时可快速产生免疫反应。", "tag": "fact_fix", "topic": "vaccine", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：接种疫苗为什么能预防传染病？\n答：", "answer": "疫苗含灭活或减毒的病原体或其抗原成分，刺激机体产生特异性抗体和记忆细胞；再次遇到相同病原体时可快速产生免疫反应。", "tag": "fact_fix", "topic": "vaccine", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：胰岛素和胰高血糖素对血糖的作用分别是什么？\n答：", "answer": "胰岛素降低血糖，促进组织细胞摄取、利用和储存葡萄糖；胰高血糖素升高血糖，促进肝糖原分解和非糖物质转化。", "tag": "fact_fix", "topic": "insulin", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：胰岛素和胰高血糖素对血糖的作用分别是什么？\n答：", "answer": "胰岛素降低血糖，促进组织细胞摄取、利用和储存葡萄糖；胰高血糖素升高血糖，促进肝糖原分解和非糖物质转化。", "tag": "fact_fix", "topic": "insulin", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：反射弧由哪五个部分组成？\n答：", "answer": "感受器、传入神经、神经中枢、传出神经和效应器；反射弧完整是反射发生的必要条件。", "tag": "fact_fix", "topic": "reflex_arc", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：反射弧由哪五个部分组成？\n答：", "answer": "感受器、传入神经、神经中枢、传出神经和效应器；反射弧完整是反射发生的必要条件。", "tag": "fact_fix", "topic": "reflex_arc", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：生态系统中生产者、消费者和分解者的作用分别是什么？\n答：", "answer": "生产者把无机物合成有机物，是能量和物质的来源；消费者加快物质循环；分解者把有机物分解为无机物，归还无机环境。", "tag": "fact_fix", "topic": "ecosystem", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：生态系统中生产者、消费者和分解者的作用分别是什么？\n答：", "answer": "生产者把无机物合成有机物，是能量和物质的来源；消费者加快物质循环；分解者把有机物分解为无机物，归还无机环境。", "tag": "fact_fix", "topic": "ecosystem", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：食物链中能量流动有什么特点？相邻营养级间的传递效率大约是多少？\n答：", "answer": "单向流动、逐级递减；相邻两个营养级之间的能量传递效率一般为10%–20%。", "tag": "fact_fix", "topic": "energy_flow", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：食物链中能量流动有什么特点？相邻营养级间的传递效率大约是多少？\n答：", "answer": "单向流动、逐级递减；相邻两个营养级之间的能量传递效率一般为10%–20%。", "tag": "fact_fix", "topic": "energy_flow", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：生物多样性包括哪三个层次？\n答：", "answer": "物种多样性、基因（遗传）多样性和生态系统多样性；保护生物多样性需要就地保护与易地保护相结合。", "tag": "fact_fix", "topic": "biodiversity", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：生物多样性包括哪三个层次？\n答：", "answer": "物种多样性、基因（遗传）多样性和生态系统多样性；保护生物多样性需要就地保护与易地保护相结合。", "tag": "fact_fix", "topic": "biodiversity", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：生物分类阶元中，'目'的上一级和下一级分别是什么？\n答：", "answer": "目之上是纲，目之下是科；完整阶元从大到小为界、门、纲、目、科、属、种。", "tag": "fact_fix", "topic": "taxonomy_ranks", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：生物分类阶元中，'目'的上一级和下一级分别是什么？\n答：", "answer": "目之上是纲，目之下是科；完整阶元从大到小为界、门、纲、目、科、属、种。", "tag": "fact_fix", "topic": "taxonomy_ranks", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：病毒为什么必须寄生在活细胞内才能繁殖？\n答：", "answer": "病毒没有细胞结构，只含核酸和蛋白质外壳（部分有包膜），缺乏独立代谢和合成系统，必须利用宿主细胞的原料、能量和酶进行复制。", "tag": "fact_fix", "topic": "virus", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：病毒为什么必须寄生在活细胞内才能繁殖？\n答：", "answer": "病毒没有细胞结构，只含核酸和蛋白质外壳（部分有包膜），缺乏独立代谢和合成系统，必须利用宿主细胞的原料、能量和酶进行复制。", "tag": "fact_fix", "topic": "virus", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：细菌属于哪类生物？它通常以什么方式繁殖？\n答：", "answer": "细菌是原核生物，没有核膜包被的细胞核；一般以二分裂方式繁殖，部分细菌在不良环境下形成芽孢。", "tag": "fact_fix", "topic": "bacteria", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：细菌属于哪类生物？它通常以什么方式繁殖？\n答：", "answer": "细菌是原核生物，没有核膜包被的细胞核；一般以二分裂方式繁殖，部分细菌在不良环境下形成芽孢。", "tag": "fact_fix", "topic": "bacteria", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：真菌属于原核生物还是真核生物？酵母菌和霉菌在结构上有什么共同特点？\n答：", "answer": "真菌是真核生物，有核膜包被的细胞核；酵母菌是单细胞真菌，霉菌是多细胞真菌，大多有细胞壁，营腐生或寄生生活。", "tag": "fact_fix", "topic": "fungi", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：真菌属于原核生物还是真核生物？酵母菌和霉菌在结构上有什么共同特点？\n答：", "answer": "真菌是真核生物，有核膜包被的细胞核；酵母菌是单细胞真菌，霉菌是多细胞真菌，大多有细胞壁，营腐生或寄生生活。", "tag": "fact_fix", "topic": "fungi", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：把氧气从肺部运送到全身组织的蛋白质叫什么？它主要存在于哪类血细胞中？\n答：", "answer": "血红蛋白（hemoglobin）；它主要存在于红细胞中，与氧结合后随血液循环输送氧气，并参与部分二氧化碳的运输。", "tag": "fact_fix", "topic": "hemoglobin_transport", "src": "base", "category": "生物"}
+{"prompt": "问：请直接回答：把氧气从肺部运送到全身组织的蛋白质叫什么？它主要存在于哪类血细胞中？\n答：", "answer": "血红蛋白（hemoglobin）；它主要存在于红细胞中，与氧结合后随血液循环输送氧气，并参与部分二氧化碳的运输。", "tag": "fact_fix", "topic": "hemoglobin_transport", "src": "paraphrase", "category": "生物"}
+{"prompt": "问：太阳系八大行星按离太阳由近到远排列，顺序是什么？\n答：", "answer": "水星、金星、地球、火星、木星、土星、天王星、海王星。", "tag": "fact_fix", "topic": "solar_system_order", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：太阳系八大行星按离太阳由近到远排列，顺序是什么？\n答：", "answer": "水星、金星、地球、火星、木星、土星、天王星、海王星。", "tag": "fact_fix", "topic": "solar_system_order", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：八大行星中，哪些属于类地行星？哪些属于巨行星？\n答：", "answer": "类地行星：水星、金星、地球、火星；巨行星：木星、土星；天王星、海王星常称远日行星。", "tag": "fact_fix", "topic": "terrestrial_giant", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：八大行星中，哪些属于类地行星？哪些属于巨行星？\n答：", "answer": "类地行星：水星、金星、地球、火星；巨行星：木星、土星；天王星、海王星常称远日行星。", "tag": "fact_fix", "topic": "terrestrial_giant", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：太阳属于哪一类天体？它的能量来自什么反应？\n答：", "answer": "太阳是一颗黄矮星（主序星）；核心的氢核聚变为氦核，释放能量，使其持续发光发热。", "tag": "fact_fix", "topic": "sun_star", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：太阳属于哪一类天体？它的能量来自什么反应？\n答：", "answer": "太阳是一颗黄矮星（主序星）；核心的氢核聚变为氦核，释放能量，使其持续发光发热。", "tag": "fact_fix", "topic": "sun_star", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：太阳黑子出现在太阳大气的哪一层？其活动周期约为多少年？\n答：", "answer": "光球层；黑子是温度比周围低的区域，太阳活动周期平均约11年。", "tag": "fact_fix", "topic": "sunspots", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：太阳黑子出现在太阳大气的哪一层？其活动周期约为多少年？\n答：", "answer": "光球层；黑子是温度比周围低的区域，太阳活动周期平均约11年。", "tag": "fact_fix", "topic": "sunspots", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：日食发生时，太阳、月球、地球三者的位置关系是什么？\n答：", "answer": "月球运行到太阳和地球之间，三者大致成一直线，月球挡住了射向地球的太阳光；日食通常发生在农历初一。", "tag": "fact_fix", "topic": "solar_eclipse", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：日食发生时，太阳、月球、地球三者的位置关系是什么？\n答：", "answer": "月球运行到太阳和地球之间，三者大致成一直线，月球挡住了射向地球的太阳光；日食通常发生在农历初一。", "tag": "fact_fix", "topic": "solar_eclipse", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：月食发生时，太阳、地球、月球三者的位置关系是什么？\n答：", "answer": "地球位于太阳和月球之间，月球进入地球的影子；月食通常发生在农历十五前后。", "tag": "fact_fix", "topic": "lunar_eclipse", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：月食发生时，太阳、地球、月球三者的位置关系是什么？\n答：", "answer": "地球位于太阳和月球之间，月球进入地球的影子；月食通常发生在农历十五前后。", "tag": "fact_fix", "topic": "lunar_eclipse", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：为什么我们看到的月亮会有圆缺变化？\n答：", "answer": "月球本身不发光，靠反射太阳光；月球绕地球公转时，日、地、月相对位置不断变化，地球上看到的亮面比例随之改变，形成月相。", "tag": "fact_fix", "topic": "moon_phases", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：为什么我们看到的月亮会有圆缺变化？\n答：", "answer": "月球本身不发光，靠反射太阳光；月球绕地球公转时，日、地、月相对位置不断变化，地球上看到的亮面比例随之改变，形成月相。", "tag": "fact_fix", "topic": "moon_phases", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：海水潮汐主要由什么引起？\n答：", "answer": "主要由月球和太阳对海水的引力（引潮力）引起，月球引潮力更显著；因此潮汐周期与月相变化有关。", "tag": "fact_fix", "topic": "tides", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：海水潮汐主要由什么引起？\n答：", "answer": "主要由月球和太阳对海水的引力（引潮力）引起，月球引潮力更显著；因此潮汐周期与月相变化有关。", "tag": "fact_fix", "topic": "tides", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：银河系是什么类型的星系？其直径大约多少光年？\n答：", "answer": "棒旋星系；直径约10万光年，包含数千亿颗恒星，太阳位于其猎户臂附近。", "tag": "fact_fix", "topic": "milky_way", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：银河系是什么类型的星系？其直径大约多少光年？\n答：", "answer": "棒旋星系；直径约10万光年，包含数千亿颗恒星，太阳位于其猎户臂附近。", "tag": "fact_fix", "topic": "milky_way", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：光年是什么物理量的单位？1光年大约是多少公里？\n答：", "answer": "距离单位，指光在真空中一年传播的距离，约9.46万亿公里（9.46×10¹² km）。", "tag": "fact_fix", "topic": "light_year", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：光年是什么物理量的单位？1光年大约是多少公里？\n答：", "answer": "距离单位，指光在真空中一年传播的距离，约9.46万亿公里（9.46×10¹² km）。", "tag": "fact_fix", "topic": "light_year", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：根据大爆炸宇宙学模型，宇宙的年龄大约是多少？\n答：", "answer": "约138亿年；这一估计来自宇宙微波背景辐射等观测数据。", "tag": "fact_fix", "topic": "universe_age", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：根据大爆炸宇宙学模型，宇宙的年龄大约是多少？\n答：", "answer": "约138亿年；这一估计来自宇宙微波背景辐射等观测数据。", "tag": "fact_fix", "topic": "universe_age", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：支持宇宙大爆炸理论的两项重要观测证据是什么？\n答：", "answer": "哈勃定律（星系退行、宇宙膨胀）和宇宙微波背景辐射；此外轻元素丰度也与大爆炸核合成预言相符。", "tag": "fact_fix", "topic": "big_bang_evidence", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：支持宇宙大爆炸理论的两项重要观测证据是什么？\n答：", "answer": "哈勃定律（星系退行、宇宙膨胀）和宇宙微波背景辐射；此外轻元素丰度也与大爆炸核合成预言相符。", "tag": "fact_fix", "topic": "big_bang_evidence", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：黑洞为什么被称为'黑'？它的边界叫什么？\n答：", "answer": "黑洞引力极强，其逃逸速度超过光速，光也无法逃逸；边界称为事件视界。", "tag": "fact_fix", "topic": "black_hole", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：黑洞为什么被称为'黑'？它的边界叫什么？\n答：", "answer": "黑洞引力极强，其逃逸速度超过光速，光也无法逃逸；边界称为事件视界。", "tag": "fact_fix", "topic": "black_hole", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：像太阳这样的中小质量恒星晚年会演化成什么？\n答：", "answer": "太阳约在50亿年后膨胀为红巨星，外层抛散形成行星状星云，核心留下白矮星，最终冷却为黑矮星。", "tag": "fact_fix", "topic": "stellar_evolution", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：像太阳这样的中小质量恒星晚年会演化成什么？\n答：", "answer": "太阳约在50亿年后膨胀为红巨星，外层抛散形成行星状星云，核心留下白矮星，最终冷却为黑矮星。", "tag": "fact_fix", "topic": "stellar_evolution", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：超新星爆发后，大质量恒星的核心可能留下哪类致密天体？\n答：", "answer": "中子星或黑洞；超新星爆发还能合成并抛散重元素，为新一代恒星和行星提供物质。", "tag": "fact_fix", "topic": "supernova", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：超新星爆发后，大质量恒星的核心可能留下哪类致密天体？\n答：", "answer": "中子星或黑洞；超新星爆发还能合成并抛散重元素，为新一代恒星和行星提供物质。", "tag": "fact_fix", "topic": "supernova", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：中子星有什么显著特点？快速自转的中子星叫什么？\n答：", "answer": "密度极大（每立方厘米可达数亿吨）、磁场强；快速自转并发出周期性电磁脉冲的中子星叫脉冲星。", "tag": "fact_fix", "topic": "neutron_star", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：中子星有什么显著特点？快速自转的中子星叫什么？\n答：", "answer": "密度极大（每立方厘米可达数亿吨）、磁场强；快速自转并发出周期性电磁脉冲的中子星叫脉冲星。", "tag": "fact_fix", "topic": "neutron_star", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：哈雷彗星绕太阳运行的周期大约是多少年？它下一次回归在什么时候？\n答：", "answer": "约76年；上次回归是1986年，预计下次在2061年左右。", "tag": "fact_fix", "topic": "halley", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：哈雷彗星绕太阳运行的周期大约是多少年？它下一次回归在什么时候？\n答：", "answer": "约76年；上次回归是1986年，预计下次在2061年左右。", "tag": "fact_fix", "topic": "halley", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：太阳系主小行星带位于哪两颗行星的轨道之间？\n答：", "answer": "火星和木星之间；这里聚集了大量小行星，是太阳系形成时残留的天体。", "tag": "fact_fix", "topic": "asteroid_belt", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：太阳系主小行星带位于哪两颗行星的轨道之间？\n答：", "answer": "火星和木星之间；这里聚集了大量小行星，是太阳系形成时残留的天体。", "tag": "fact_fix", "topic": "asteroid_belt", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：冥王星为什么在2006年被重新划为矮行星？\n答：", "answer": "国际天文学联合会2006年定义行星需同时满足绕太阳运行、质量足够大而呈球形、能清除轨道附近其他天体；冥王星未能清除轨道附近物质，因此被划为矮行星。", "tag": "fact_fix", "topic": "pluto", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：冥王星为什么在2006年被重新划为矮行星？\n答：", "answer": "国际天文学联合会2006年定义行星需同时满足绕太阳运行、质量足够大而呈球形、能清除轨道附近其他天体；冥王星未能清除轨道附近物质，因此被划为矮行星。", "tag": "fact_fix", "topic": "pluto", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：开普勒行星运动定律包含哪三条主要内容？\n答：", "answer": "轨道定律：行星沿椭圆轨道绕太阳运行，太阳在一个焦点上；面积定律：行星与太阳连线在相等时间扫过相等面积；周期定律：公转周期平方与半长轴立方成正比。", "tag": "fact_fix", "topic": "kepler_laws", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：开普勒行星运动定律包含哪三条主要内容？\n答：", "answer": "轨道定律：行星沿椭圆轨道绕太阳运行，太阳在一个焦点上；面积定律：行星与太阳连线在相等时间扫过相等面积；周期定律：公转周期平方与半长轴立方成正比。", "tag": "fact_fix", "topic": "kepler_laws", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：中国'天眼'FAST是什么类型的望远镜？位于哪个省？\n答：", "answer": "500米口径球面射电望远镜，位于贵州省；主要用于射电天文观测，已发现大量脉冲星。", "tag": "fact_fix", "topic": "fast_telescope", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：中国'天眼'FAST是什么类型的望远镜？位于哪个省？\n答：", "answer": "500米口径球面射电望远镜，位于贵州省；主要用于射电天文观测，已发现大量脉冲星。", "tag": "fact_fix", "topic": "fast_telescope", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：一年二十四个节气里，排在最前面的那个是什么？它通常在公历几月出现？\n答：", "answer": "立春。它是二十四节气之首，通常出现在公历2月3日至5日之间，标志着春季的开始。", "tag": "fact_fix", "topic": "solar_terms", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：一年二十四个节气里，排在最前面的那个是什么？它通常在公历几月出现？\n答：", "answer": "立春。它是二十四节气之首，通常出现在公历2月3日至5日之间，标志着春季的开始。", "tag": "fact_fix", "topic": "solar_terms", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：从地球到月球，平均要跨越多少万千米？\n答：", "answer": "约38.4万公里（384,400公里）；这个距离相当于光在真空中传播约1.28秒的路程。", "tag": "fact_fix", "topic": "moon_distance", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：从地球到月球，平均要跨越多少万千米？\n答：", "answer": "约38.4万公里（384,400公里）；这个距离相当于光在真空中传播约1.28秒的路程。", "tag": "fact_fix", "topic": "moon_distance", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：太阳系八大行星里体积最大的是哪一颗？它的体积大约是地球的多少倍？\n答：", "answer": "木星；体积约为地球的1300倍（质量约为地球的318倍），是太阳系最大的行星。", "tag": "fact_fix", "topic": "jupiter_largest", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：太阳系八大行星里体积最大的是哪一颗？它的体积大约是地球的多少倍？\n答：", "answer": "木星；体积约为地球的1300倍（质量约为地球的318倍），是太阳系最大的行星。", "tag": "fact_fix", "topic": "jupiter_largest", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：中国首次火星探测任务'天问一号'是哪一年发射的？它的着陆巡视器又是在哪一年成功着陆火星的？\n答：", "answer": "2020年7月发射；2021年5月15日，着陆巡视器成功着陆火星乌托邦平原，祝融号火星车随后开展巡视探测。", "tag": "fact_fix", "topic": "tianwen1_mars", "src": "base", "category": "天文"}
+{"prompt": "问：请直接回答：中国首次火星探测任务'天问一号'是哪一年发射的？它的着陆巡视器又是在哪一年成功着陆火星的？\n答：", "answer": "2020年7月发射；2021年5月15日，着陆巡视器成功着陆火星乌托邦平原，祝融号火星车随后开展巡视探测。", "tag": "fact_fix", "topic": "tianwen1_mars", "src": "paraphrase", "category": "天文"}
+{"prompt": "问：地球的真实形状更准确地说是什么？\n答：", "answer": "两极稍扁、赤道略鼓的不规则椭球体；赤道半径约6378公里，极半径约6357公里。", "tag": "fact_fix", "topic": "earth_shape", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：地球的真实形状更准确地说是什么？\n答：", "answer": "两极稍扁、赤道略鼓的不规则椭球体；赤道半径约6378公里，极半径约6357公里。", "tag": "fact_fix", "topic": "earth_shape", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：地球自转的方向和周期大约是多少？产生了什么现象？\n答：", "answer": "自西向东，周期约23小时56分4秒（恒星日）；产生昼夜交替、地方时差异和地转偏向力。", "tag": "fact_fix", "topic": "earth_rotation", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：地球自转的方向和周期大约是多少？产生了什么现象？\n答：", "answer": "自西向东，周期约23小时56分4秒（恒星日）；产生昼夜交替、地方时差异和地转偏向力。", "tag": "fact_fix", "topic": "earth_rotation", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：地球公转一周的时间大约是多少？由此产生了什么现象？\n答：", "answer": "一个恒星年约365天6时9分10秒（回归年约365.2422天）；地轴倾斜导致太阳直射点移动，形成四季和二十四节气。", "tag": "fact_fix", "topic": "earth_revolution", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：地球公转一周的时间大约是多少？由此产生了什么现象？\n答：", "answer": "一个恒星年约365天6时9分10秒（回归年约365.2422天）；地轴倾斜导致太阳直射点移动，形成四季和二十四节气。", "tag": "fact_fix", "topic": "earth_revolution", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：极昼和极夜现象主要出现在什么地区？\n答：", "answer": "南、北极圈以内；地球公转和地轴倾斜使极圈内出现连续24小时以上白昼或黑夜。", "tag": "fact_fix", "topic": "polar_day", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：极昼和极夜现象主要出现在什么地区？\n答：", "answer": "南、北极圈以内；地球公转和地轴倾斜使极圈内出现连续24小时以上白昼或黑夜。", "tag": "fact_fix", "topic": "polar_day", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：经线和纬线在形状和长度上有什么不同？\n答：", "answer": "经线是连接南北两极的半圆，长度相等；纬线是与赤道平行的圆圈，长度自赤道向两极递减。", "tag": "fact_fix", "topic": "meridians_parallels", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：经线和纬线在形状和长度上有什么不同？\n答：", "answer": "经线是连接南北两极的半圆，长度相等；纬线是与赤道平行的圆圈，长度自赤道向两极递减。", "tag": "fact_fix", "topic": "meridians_parallels", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：本初子午线是通过哪里的经线？它的经度是多少？\n答：", "answer": "通过英国伦敦格林尼治天文台旧址的经线，定为0°经线，是东西经度的起点。", "tag": "fact_fix", "topic": "prime_meridian", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：本初子午线是通过哪里的经线？它的经度是多少？\n答：", "answer": "通过英国伦敦格林尼治天文台旧址的经线，定为0°经线，是东西经度的起点。", "tag": "fact_fix", "topic": "prime_meridian", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：全球共划分为多少个时区？每个时区跨多少经度？\n答：", "answer": "24个时区，每个时区跨经度15°；相邻时区相差1小时，东边时区时间早。", "tag": "fact_fix", "topic": "time_zones", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：全球共划分为多少个时区？每个时区跨多少经度？\n答：", "answer": "24个时区，每个时区跨经度15°；相邻时区相差1小时，东边时区时间早。", "tag": "fact_fix", "topic": "time_zones", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：国际日界线大致沿哪条经线？跨越它时日期怎样变化？\n答：", "answer": "大致沿180°经线，实际有弯曲以避开陆地；自西向东跨越时日期减一天，自东向西跨越时加一天。", "tag": "fact_fix", "topic": "date_line", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：国际日界线大致沿哪条经线？跨越它时日期怎样变化？\n答：", "answer": "大致沿180°经线，实际有弯曲以避开陆地；自西向东跨越时日期减一天，自东向西跨越时加一天。", "tag": "fact_fix", "topic": "date_line", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：板块构造学说把地球岩石圈分为哪几大板块？\n答：", "answer": "通常分为六大板块：亚欧板块、非洲板块、印度洋板块、太平洋板块、美洲板块和南极洲板块。", "tag": "fact_fix", "topic": "plate_tectonics", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：板块构造学说把地球岩石圈分为哪几大板块？\n答：", "answer": "通常分为六大板块：亚欧板块、非洲板块、印度洋板块、太平洋板块、美洲板块和南极洲板块。", "tag": "fact_fix", "topic": "plate_tectonics", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：地震的震级和烈度有什么区别？\n答：", "answer": "震级表示一次地震释放能量的大小，一次地震只有一个震级；烈度表示地面及建筑物受破坏的程度，同一次地震各地烈度不同。", "tag": "fact_fix", "topic": "magnitude_intensity", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：地震的震级和烈度有什么区别？\n答：", "answer": "震级表示一次地震释放能量的大小，一次地震只有一个震级；烈度表示地面及建筑物受破坏的程度，同一次地震各地烈度不同。", "tag": "fact_fix", "topic": "magnitude_intensity", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：世界上火山和地震最集中的地带是哪里？\n答：", "answer": "环太平洋火山地震带和地中海—喜马拉雅火山地震带；这些地区位于板块交界处，地壳活动活跃。", "tag": "fact_fix", "topic": "volcanoes", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：世界上火山和地震最集中的地带是哪里？\n答：", "answer": "环太平洋火山地震带和地中海—喜马拉雅火山地震带；这些地区位于板块交界处，地壳活动活跃。", "tag": "fact_fix", "topic": "volcanoes", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：喀斯特地貌是怎样形成的？我国哪个地区最为典型？\n答：", "answer": "可溶性岩石（如石灰岩）受流水溶蚀等作用形成；我国西南地区（如广西、贵州、云南）最为典型，常见峰林、溶洞等。", "tag": "fact_fix", "topic": "karst", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：喀斯特地貌是怎样形成的？我国哪个地区最为典型？\n答：", "answer": "可溶性岩石（如石灰岩）受流水溶蚀等作用形成；我国西南地区（如广西、贵州、云南）最为典型，常见峰林、溶洞等。", "tag": "fact_fix", "topic": "karst", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：丹霞地貌主要由什么岩石构成？\n答：", "answer": "红色砂砾岩；在流水侵蚀、风化等作用下形成顶平、身陡、麓缓的红色山体，广东丹霞山是代表。", "tag": "fact_fix", "topic": "danxia", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：丹霞地貌主要由什么岩石构成？\n答：", "answer": "红色砂砾岩；在流水侵蚀、风化等作用下形成顶平、身陡、麓缓的红色山体，广东丹霞山是代表。", "tag": "fact_fix", "topic": "danxia", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：河口三角洲是怎样形成的？\n答：", "answer": "河流入海或入湖处流速减慢，携带的泥沙沉积下来，形成向水域延伸的三角洲；如长江三角洲。", "tag": "fact_fix", "topic": "delta", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：河口三角洲是怎样形成的？\n答：", "answer": "河流入海或入湖处流速减慢，携带的泥沙沉积下来，形成向水域延伸的三角洲；如长江三角洲。", "tag": "fact_fix", "topic": "delta", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：河流的补给来源主要有哪几种？\n答：", "answer": "雨水补给、冰雪融水补给、地下水补给、湖泊水补给等；不同地区和季节以某种补给为主。", "tag": "fact_fix", "topic": "river_recharge", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：河流的补给来源主要有哪几种？\n答：", "answer": "雨水补给、冰雪融水补给、地下水补给、湖泊水补给等；不同地区和季节以某种补给为主。", "tag": "fact_fix", "topic": "river_recharge", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：黄河的'凌汛'通常发生在什么季节？在哪些河段？\n答：", "answer": "多在初冬结冰或初春解冻时，发生在宁夏、内蒙古和山东等由低纬度流向高纬度的河段；冰凌堵塞河道导致水位上涨。", "tag": "fact_fix", "topic": "ice_jam", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：黄河的'凌汛'通常发生在什么季节？在哪些河段？\n答：", "answer": "多在初冬结冰或初春解冻时，发生在宁夏、内蒙古和山东等由低纬度流向高纬度的河段；冰凌堵塞河道导致水位上涨。", "tag": "fact_fix", "topic": "ice_jam", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：长江发源于哪里？它注入哪个海？\n答：", "answer": "发源于青藏高原唐古拉山各拉丹冬峰附近，流经11个省区市，注入东海；全长约6300公里，是中国第一长河。", "tag": "fact_fix", "topic": "yangtze", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：长江发源于哪里？它注入哪个海？\n答：", "answer": "发源于青藏高原唐古拉山各拉丹冬峰附近，流经11个省区市，注入东海；全长约6300公里，是中国第一长河。", "tag": "fact_fix", "topic": "yangtze", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：中国'五岳'分别指哪五座山？\n答：", "answer": "东岳泰山、西岳华山、南岳衡山、北岳恒山、中岳嵩山。", "tag": "fact_fix", "topic": "five_mountains", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：中国'五岳'分别指哪五座山？\n答：", "answer": "东岳泰山、西岳华山、南岳衡山、北岳恒山、中岳嵩山。", "tag": "fact_fix", "topic": "five_mountains", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：中国的四大高原是哪四个？\n答：", "answer": "青藏高原、内蒙古高原、黄土高原、云贵高原。", "tag": "fact_fix", "topic": "four_plateaus", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：中国的四大高原是哪四个？\n答：", "answer": "青藏高原、内蒙古高原、黄土高原、云贵高原。", "tag": "fact_fix", "topic": "four_plateaus", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：中国的四大盆地是哪四个？\n答：", "answer": "塔里木盆地、准噶尔盆地、柴达木盆地、四川盆地。", "tag": "fact_fix", "topic": "four_basins", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：中国的四大盆地是哪四个？\n答：", "answer": "塔里木盆地、准噶尔盆地、柴达木盆地、四川盆地。", "tag": "fact_fix", "topic": "four_basins", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：中国气候的显著特征之一是什么？\n答：", "answer": "季风气候显著：冬季盛行偏北风、寒冷干燥，夏季盛行偏南风、温暖湿润；降水集中在夏季，雨热同期。", "tag": "fact_fix", "topic": "monsoon", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：中国气候的显著特征之一是什么？\n答：", "answer": "季风气候显著：冬季盛行偏北风、寒冷干燥，夏季盛行偏南风、温暖湿润；降水集中在夏季，雨热同期。", "tag": "fact_fix", "topic": "monsoon", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：秦岭—淮河一线大致与哪些地理分界线重合？\n答：", "answer": "1月0℃等温线、800毫米年等降水量线，也是暖温带与亚热带、湿润区与半湿润区的分界线。", "tag": "fact_fix", "topic": "qinling_huaihe", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：秦岭—淮河一线大致与哪些地理分界线重合？\n答：", "answer": "1月0℃等温线、800毫米年等降水量线，也是暖温带与亚热带、湿润区与半湿润区的分界线。", "tag": "fact_fix", "topic": "qinling_huaihe", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：中国陆上邻国有多少个？隔海相望的国家有哪些？\n答：", "answer": "陆上邻国14个；隔海相望的国家有韩国、日本、菲律宾、文莱、马来西亚、印度尼西亚（常列为6个）。", "tag": "fact_fix", "topic": "neighbors", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：中国陆上邻国有多少个？隔海相望的国家有哪些？\n答：", "answer": "陆上邻国14个；隔海相望的国家有韩国、日本、菲律宾、文莱、马来西亚、印度尼西亚（常列为6个）。", "tag": "fact_fix", "topic": "neighbors", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：地球陆地表面的最低点位于哪里？\n答：", "answer": "死海西岸一带，陆地最低点约低于海平面413米；死海湖面更低，约低于海平面430米，是地球表面最低的湖泊。", "tag": "fact_fix", "topic": "dead_sea", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：地球陆地表面的最低点位于哪里？\n答：", "answer": "死海西岸一带，陆地最低点约低于海平面413米；死海湖面更低，约低于海平面430米，是地球表面最低的湖泊。", "tag": "fact_fix", "topic": "dead_sea", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：地中海气候的降水有什么特点？主要分布在哪些地区？\n答：", "answer": "夏季炎热干燥、冬季温和多雨（雨热不同期）；主要分布在南北纬30°–40°大陆西岸，如地中海沿岸。", "tag": "fact_fix", "topic": "mediterranean_climate", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：地中海气候的降水有什么特点？主要分布在哪些地区？\n答：", "answer": "夏季炎热干燥、冬季温和多雨（雨热不同期）；主要分布在南北纬30°–40°大陆西岸，如地中海沿岸。", "tag": "fact_fix", "topic": "mediterranean_climate", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：热带雨林气候的气温和降水有什么特点？\n答：", "answer": "全年高温多雨，各月平均气温约25–28℃，年降水量多在2000毫米以上；主要分布在赤道附近。", "tag": "fact_fix", "topic": "rainforest_climate", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：热带雨林气候的气温和降水有什么特点？\n答：", "answer": "全年高温多雨，各月平均气温约25–28℃，年降水量多在2000毫米以上；主要分布在赤道附近。", "tag": "fact_fix", "topic": "rainforest_climate", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：暖流和寒流对沿岸气候分别有什么影响？\n答：", "answer": "暖流增温增湿，寒流降温减湿；例如北大西洋暖流使西欧更温暖湿润，秘鲁寒流使沿岸地区干燥。", "tag": "fact_fix", "topic": "ocean_currents", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：暖流和寒流对沿岸气候分别有什么影响？\n答：", "answer": "暖流增温增湿，寒流降温减湿；例如北大西洋暖流使西欧更温暖湿润，秘鲁寒流使沿岸地区干燥。", "tag": "fact_fix", "topic": "ocean_currents", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：厄尔尼诺现象指什么？\n答：", "answer": "赤道中东太平洋海水温度异常偏暖的现象；它会引起全球多地气候异常，如暴雨、干旱等。", "tag": "fact_fix", "topic": "el_nino", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：厄尔尼诺现象指什么？\n答：", "answer": "赤道中东太平洋海水温度异常偏暖的现象；它会引起全球多地气候异常，如暴雨、干旱等。", "tag": "fact_fix", "topic": "el_nino", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：台风属于什么天气系统？它带来的主要灾害是什么？\n答：", "answer": "热带气旋（西北太平洋上强度达到热带风暴及以上的热带气旋）；带来狂风、暴雨和风暴潮，也可缓解伏旱。", "tag": "fact_fix", "topic": "typhoon", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：台风属于什么天气系统？它带来的主要灾害是什么？\n答：", "answer": "热带气旋（西北太平洋上强度达到热带风暴及以上的热带气旋）；带来狂风、暴雨和风暴潮，也可缓解伏旱。", "tag": "fact_fix", "topic": "typhoon", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：地球上按获得太阳辐射的多少划分出哪五个温度带？\n答：", "answer": "热带、北温带、南温带、北寒带、南寒带；南北回归线之间为热带，极圈以内为寒带。", "tag": "fact_fix", "topic": "five_zones", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：地球上按获得太阳辐射的多少划分出哪五个温度带？\n答：", "answer": "热带、北温带、南温带、北寒带、南寒带；南北回归线之间为热带，极圈以内为寒带。", "tag": "fact_fix", "topic": "five_zones", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：中国水资源的时空分布有什么特点？\n答：", "answer": "总量较丰富但人均占有量少；空间上南多北少、东多西少，时间上夏秋多、冬春少，年际变化大。", "tag": "fact_fix", "topic": "china_water", "src": "base", "category": "地理"}
+{"prompt": "问：请直接回答：中国水资源的时空分布有什么特点？\n答：", "answer": "总量较丰富但人均占有量少；空间上南多北少、东多西少，时间上夏秋多、冬春少，年际变化大。", "tag": "fact_fix", "topic": "china_water", "src": "paraphrase", "category": "地理"}
+{"prompt": "问：中国史书中记载的第一个世袭制王朝是哪个？\n答：", "answer": "夏朝。禹死后其子启继位，世袭制取代了禅让制。", "tag": "fact_fix", "topic": "xia_dynasty", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：中国史书中记载的第一个世袭制王朝是哪个？\n答：", "answer": "夏朝。禹死后其子启继位，世袭制取代了禅让制。", "tag": "fact_fix", "topic": "xia_dynasty", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：商朝晚期刻在龟甲和兽骨上的文字叫什么？主要用来做什么？\n答：", "answer": "甲骨文，主要记录占卜内容，也有记事；它是研究商朝历史的重要资料，也是汉字早期成熟形态。", "tag": "fact_fix", "topic": "oracle_bones", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：商朝晚期刻在龟甲和兽骨上的文字叫什么？主要用来做什么？\n答：", "answer": "甲骨文，主要记录占卜内容，也有记事；它是研究商朝历史的重要资料，也是汉字早期成熟形态。", "tag": "fact_fix", "topic": "oracle_bones", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：西周实行分封制的主要目的是什么？\n答：", "answer": "巩固周王朝对广大地区的统治；周王把土地和人民分封给宗亲、功臣和先代贵族，建立诸侯国。", "tag": "fact_fix", "topic": "western_zhou_fengjian", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：西周实行分封制的主要目的是什么？\n答：", "answer": "巩固周王朝对广大地区的统治；周王把土地和人民分封给宗亲、功臣和先代贵族，建立诸侯国。", "tag": "fact_fix", "topic": "western_zhou_fengjian", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：春秋战国时期思想领域出现的繁荣局面被称为什么？\n答：", "answer": "百家争鸣；儒、道、墨、法等学派著书立说、互相辩论，奠定了中国古代思想文化的基础。", "tag": "fact_fix", "topic": "hundred_schools", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：春秋战国时期思想领域出现的繁荣局面被称为什么？\n答：", "answer": "百家争鸣；儒、道、墨、法等学派著书立说、互相辩论，奠定了中国古代思想文化的基础。", "tag": "fact_fix", "topic": "hundred_schools", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：商鞅变法发生在哪个诸侯国？变法奖励什么？\n答：", "answer": "秦国（秦孝公时期）；奖励耕织和军功，废除井田制，推行县制，为秦统一奠定基础。", "tag": "fact_fix", "topic": "shang_yang", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：商鞅变法发生在哪个诸侯国？变法奖励什么？\n答：", "answer": "秦国（秦孝公时期）；奖励耕织和军功，废除井田制，推行县制，为秦统一奠定基础。", "tag": "fact_fix", "topic": "shang_yang", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：秦始皇统一六国后，在文字和度量衡方面推行了什么措施？\n答：", "answer": "统一文字为小篆（后通行隶书），统一度量衡和货币，推行郡县制，加强中央集权。", "tag": "fact_fix", "topic": "qin_unification", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：秦始皇统一六国后，在文字和度量衡方面推行了什么措施？\n答：", "answer": "统一文字为小篆（后通行隶书），统一度量衡和货币，推行郡县制，加强中央集权。", "tag": "fact_fix", "topic": "qin_unification", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：西汉是哪位人物建立的？都城在哪里？\n答：", "answer": "刘邦（汉高祖）于公元前202年建立西汉，都长安（今陕西西安）。", "tag": "fact_fix", "topic": "western_han", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：西汉是哪位人物建立的？都城在哪里？\n答：", "answer": "刘邦（汉高祖）于公元前202年建立西汉，都长安（今陕西西安）。", "tag": "fact_fix", "topic": "western_han", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：西汉时期两次出使西域、为丝绸之路开辟作出贡献的人物是谁？\n答：", "answer": "张骞；汉武帝派他出使西域，加强了汉朝与西域各族的联系，促进了丝绸之路的开通。", "tag": "fact_fix", "topic": "zhang_qian", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：西汉时期两次出使西域、为丝绸之路开辟作出贡献的人物是谁？\n答：", "answer": "张骞；汉武帝派他出使西域，加强了汉朝与西域各族的联系，促进了丝绸之路的开通。", "tag": "fact_fix", "topic": "zhang_qian", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：汉武帝为加强中央集权，在思想方面采取了什么措施？\n答：", "answer": "接受董仲舒建议，'罢黜百家，尊崇儒术'，把儒家学说立为正统思想；同时在政治上推行推恩令。", "tag": "fact_fix", "topic": "han_wudi", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：汉武帝为加强中央集权，在思想方面采取了什么措施？\n答：", "answer": "接受董仲舒建议，'罢黜百家，尊崇儒术'，把儒家学说立为正统思想；同时在政治上推行推恩令。", "tag": "fact_fix", "topic": "han_wudi", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：三国鼎立局面中的三国分别指哪三个政权？\n答：", "answer": "魏、蜀、吴；曹丕称帝建魏，刘备建蜀汉，孙权称帝建吴。", "tag": "fact_fix", "topic": "three_kingdoms", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：三国鼎立局面中的三国分别指哪三个政权？\n答：", "answer": "魏、蜀、吴；曹丕称帝建魏，刘备建蜀汉，孙权称帝建吴。", "tag": "fact_fix", "topic": "three_kingdoms", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：北魏孝文帝改革的主要内容是什么？\n答：", "answer": "迁都洛阳，推行汉化措施：改穿汉服、说汉语、改汉姓、与汉族通婚等，促进民族交融。", "tag": "fact_fix", "topic": "xiaowen_reform", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：北魏孝文帝改革的主要内容是什么？\n答：", "answer": "迁都洛阳，推行汉化措施：改穿汉服、说汉语、改汉姓、与汉族通婚等，促进民族交融。", "tag": "fact_fix", "topic": "xiaowen_reform", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：科举制度正式创立于哪个朝代？\n答：", "answer": "隋朝。隋文帝开始分科考试选拔官员，隋炀帝设进士科，科举制逐步形成；唐代进一步完善。", "tag": "fact_fix", "topic": "keju", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：科举制度正式创立于哪个朝代？\n答：", "answer": "隋朝。隋文帝开始分科考试选拔官员，隋炀帝设进士科，科举制逐步形成；唐代进一步完善。", "tag": "fact_fix", "topic": "keju", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：唐太宗统治时期出现的盛世局面被称为什么？\n答：", "answer": "贞观之治；唐太宗吸取隋亡教训，轻徭薄赋、虚心纳谏、完善科举和三省六部制。", "tag": "fact_fix", "topic": "zhenguan", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：唐太宗统治时期出现的盛世局面被称为什么？\n答：", "answer": "贞观之治；唐太宗吸取隋亡教训，轻徭薄赋、虚心纳谏、完善科举和三省六部制。", "tag": "fact_fix", "topic": "zhenguan", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：唐朝哪位高僧西行天竺取经，并留下了《大唐西域记》？\n答：", "answer": "玄奘；他前往天竺（今印度）求取佛经，回国后口述《大唐西域记》，是研究中亚、印度历史地理的重要资料。", "tag": "fact_fix", "topic": "xuanzang", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：唐朝哪位高僧西行天竺取经，并留下了《大唐西域记》？\n答：", "answer": "玄奘；他前往天竺（今印度）求取佛经，回国后口述《大唐西域记》，是研究中亚、印度历史地理的重要资料。", "tag": "fact_fix", "topic": "xuanzang", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：唐朝哪位高僧六次东渡，最终到达日本传播佛法和文化？\n答：", "answer": "鉴真；他东渡日本讲授佛经、传播医药和建筑技艺，对中日文化交流影响深远。", "tag": "fact_fix", "topic": "jianzhen", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：唐朝哪位高僧六次东渡，最终到达日本传播佛法和文化？\n答：", "answer": "鉴真；他东渡日本讲授佛经、传播医药和建筑技艺，对中日文化交流影响深远。", "tag": "fact_fix", "topic": "jianzhen", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：安史之乱发生在哪个朝代？它造成了什么影响？\n答：", "answer": "唐朝；安禄山、史思明发动的叛乱持续八年，使唐朝由盛转衰，形成藩镇割据局面。", "tag": "fact_fix", "topic": "an_shi", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：安史之乱发生在哪个朝代？它造成了什么影响？\n答：", "answer": "唐朝；安禄山、史思明发动的叛乱持续八年，使唐朝由盛转衰，形成藩镇割据局面。", "tag": "fact_fix", "topic": "an_shi", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：北宋是哪位人物通过什么事件建立的？\n答：", "answer": "赵匡胤（宋太祖）于960年发动陈桥兵变，建立北宋，定都东京（今河南开封）。", "tag": "fact_fix", "topic": "northern_song", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：北宋是哪位人物通过什么事件建立的？\n答：", "answer": "赵匡胤（宋太祖）于960年发动陈桥兵变，建立北宋，定都东京（今河南开封）。", "tag": "fact_fix", "topic": "northern_song", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：王安石变法发生在哪个皇帝在位时期？\n答：", "answer": "宋神宗时期；王安石推行青苗法、募役法、方田均税法等，以富国强兵，但因触犯既得利益而遭到反对。", "tag": "fact_fix", "topic": "wang_anshi", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：王安石变法发生在哪个皇帝在位时期？\n答：", "answer": "宋神宗时期；王安石推行青苗法、募役法、方田均税法等，以富国强兵，但因触犯既得利益而遭到反对。", "tag": "fact_fix", "topic": "wang_anshi", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：岳飞是哪个朝代抗金的著名将领？\n答：", "answer": "南宋；他率岳家军抗击金军，屡立战功，后被以莫须有罪名杀害，受到后世敬仰。", "tag": "fact_fix", "topic": "yuefei", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：岳飞是哪个朝代抗金的著名将领？\n答：", "answer": "南宋；他率岳家军抗击金军，屡立战功，后被以莫须有罪名杀害，受到后世敬仰。", "tag": "fact_fix", "topic": "yuefei", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：元朝的建立者是谁？它实行了什么地方行政制度？\n答：", "answer": "忽必烈（元世祖）于1271年建立元朝；实行行省制度，设置宣政院管理西藏事务。", "tag": "fact_fix", "topic": "yuan_dynasty", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：元朝的建立者是谁？它实行了什么地方行政制度？\n答：", "answer": "忽必烈（元世祖）于1271年建立元朝；实行行省制度，设置宣政院管理西藏事务。", "tag": "fact_fix", "topic": "yuan_dynasty", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：郑和下西洋发生在哪个朝代？最远到达哪里？\n答：", "answer": "明朝；明成祖派郑和七次下西洋，最远到达非洲东海岸和红海沿岸，促进了中外交流。", "tag": "fact_fix", "topic": "zheng_he", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：郑和下西洋发生在哪个朝代？最远到达哪里？\n答：", "answer": "明朝；明成祖派郑和七次下西洋，最远到达非洲东海岸和红海沿岸，促进了中外交流。", "tag": "fact_fix", "topic": "zheng_he", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：明朝废除丞相制度后，协助皇帝处理政务的机构是什么？\n答：", "answer": "内阁；明太祖废丞相、权分六部，明成祖时设内阁，后来内阁大学士逐渐参与决策。", "tag": "fact_fix", "topic": "ming_neige", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：明朝废除丞相制度后，协助皇帝处理政务的机构是什么？\n答：", "answer": "内阁；明太祖废丞相、权分六部，明成祖时设内阁，后来内阁大学士逐渐参与决策。", "tag": "fact_fix", "topic": "ming_neige", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：清朝雍正帝为加强皇权设立了什么机构？\n答：", "answer": "军机处；军机大臣跪受笔录、传达皇帝旨意，使君主专制进一步强化。", "tag": "fact_fix", "topic": "qing_junji", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：清朝雍正帝为加强皇权设立了什么机构？\n答：", "answer": "军机处；军机大臣跪受笔录、传达皇帝旨意，使君主专制进一步强化。", "tag": "fact_fix", "topic": "qing_junji", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：郑成功在哪一年从荷兰殖民者手中收复台湾？\n答：", "answer": "1662年；此后清朝在1684年设置台湾府，隶属福建省。", "tag": "fact_fix", "topic": "zheng_chenggong", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：郑成功在哪一年从荷兰殖民者手中收复台湾？\n答：", "answer": "1662年；此后清朝在1684年设置台湾府，隶属福建省。", "tag": "fact_fix", "topic": "zheng_chenggong", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：鸦片战争爆发于哪一年？它对中国历史有什么影响？\n答：", "answer": "1840年；1842年清政府被迫签订《南京条约》，中国开始沦为半殖民地半封建社会，鸦片战争是中国近代史的开端。", "tag": "fact_fix", "topic": "opium_war", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：鸦片战争爆发于哪一年？它对中国历史有什么影响？\n答：", "answer": "1840年；1842年清政府被迫签订《南京条约》，中国开始沦为半殖民地半封建社会，鸦片战争是中国近代史的开端。", "tag": "fact_fix", "topic": "opium_war", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：甲午中日战争后清政府被迫签订了哪个不平等条约？\n答：", "answer": "《马关条约》（1895年）；割让台湾全岛及附属岛屿、澎湖列岛给日本，赔款二亿两白银，允许日本在通商口岸开设工厂。", "tag": "fact_fix", "topic": "jiawu", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：甲午中日战争后清政府被迫签订了哪个不平等条约？\n答：", "answer": "《马关条约》（1895年）；割让台湾全岛及附属岛屿、澎湖列岛给日本，赔款二亿两白银，允许日本在通商口岸开设工厂。", "tag": "fact_fix", "topic": "jiawu", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：戊戌变法发生在哪一年？主要代表人物有谁？\n答：", "answer": "1898年；以康有为、梁启超等为代表的维新派推动变法，因慈禧太后发动政变而失败，又称百日维新。", "tag": "fact_fix", "topic": "wuxu", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：戊戌变法发生在哪一年？主要代表人物有谁？\n答：", "answer": "1898年；以康有为、梁启超等为代表的维新派推动变法，因慈禧太后发动政变而失败，又称百日维新。", "tag": "fact_fix", "topic": "wuxu", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：辛亥革命爆发于哪一年？它建立了什么政权？\n答：", "answer": "1911年（辛亥年）；推翻清朝统治，1912年1月1日中华民国临时政府在南京成立，孙中山任临时大总统。", "tag": "fact_fix", "topic": "xinhai", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：辛亥革命爆发于哪一年？它建立了什么政权？\n答：", "answer": "1911年（辛亥年）；推翻清朝统治，1912年1月1日中华民国临时政府在南京成立，孙中山任临时大总统。", "tag": "fact_fix", "topic": "xinhai", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：中国共产党第一次全国代表大会在哪一年召开？\n答：", "answer": "1921年7月；中共一大在上海召开（后转移到浙江嘉兴南湖游船），标志着中国共产党正式成立。", "tag": "fact_fix", "topic": "cpc_founding", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：中国共产党第一次全国代表大会在哪一年召开？\n答：", "answer": "1921年7月；中共一大在上海召开（后转移到浙江嘉兴南湖游船），标志着中国共产党正式成立。", "tag": "fact_fix", "topic": "cpc_founding", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：南昌起义发生在哪一年？它有什么历史意义？\n答：", "answer": "1927年8月1日；打响了武装反抗国民党反动派的第一枪，是中国共产党独立领导武装斗争的开始，后成为建军节。", "tag": "fact_fix", "topic": "nanchang_uprising", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：南昌起义发生在哪一年？它有什么历史意义？\n答：", "answer": "1927年8月1日；打响了武装反抗国民党反动派的第一枪，是中国共产党独立领导武装斗争的开始，后成为建军节。", "tag": "fact_fix", "topic": "nanchang_uprising", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：中国人民抗日战争全面爆发的标志是什么事件？发生在哪一年？\n答：", "answer": "1937年七七事变（卢沟桥事变）；此后中国进入全民族抗战阶段，1945年抗日战争取得胜利。", "tag": "fact_fix", "topic": "anti_japanese_war", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：中国人民抗日战争全面爆发的标志是什么事件？发生在哪一年？\n答：", "answer": "1937年七七事变（卢沟桥事变）；此后中国进入全民族抗战阶段，1945年抗日战争取得胜利。", "tag": "fact_fix", "topic": "anti_japanese_war", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：中华人民共和国是在哪一天成立的？\n答：", "answer": "1949年10月1日；毛泽东在天安门城楼宣告中华人民共和国中央人民政府成立。", "tag": "fact_fix", "topic": "prc_founding", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：中华人民共和国是在哪一天成立的？\n答：", "answer": "1949年10月1日；毛泽东在天安门城楼宣告中华人民共和国中央人民政府成立。", "tag": "fact_fix", "topic": "prc_founding", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：中国改革开放的历史起点是哪次会议？\n答：", "answer": "1978年12月中共十一届三中全会；会议作出把工作重点转移到社会主义现代化建设上来的决策，实行改革开放。", "tag": "fact_fix", "topic": "reform_opening", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：中国改革开放的历史起点是哪次会议？\n答：", "answer": "1978年12月中共十一届三中全会；会议作出把工作重点转移到社会主义现代化建设上来的决策，实行改革开放。", "tag": "fact_fix", "topic": "reform_opening", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：第一次工业革命中，改良蒸汽机并使其广泛应用的关键人物是谁？\n答：", "answer": "詹姆斯·瓦特（James Watt），他在18世纪后期改良蒸汽机，推动蒸汽机在工业和交通中普及。", "tag": "fact_fix", "topic": "watt_steam", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：第一次工业革命中，改良蒸汽机并使其广泛应用的关键人物是谁？\n答：", "answer": "詹姆斯·瓦特（James Watt），他在18世纪后期改良蒸汽机，推动蒸汽机在工业和交通中普及。", "tag": "fact_fix", "topic": "watt_steam", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：美国《独立宣言》发表于哪一年？它宣告了什么？\n答：", "answer": "1776年7月4日；宣告北美十三个殖民地脱离英国独立，提出人人生而平等、享有生命自由和追求幸福等权利。", "tag": "fact_fix", "topic": "declaration_independence", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：美国《独立宣言》发表于哪一年？它宣告了什么？\n答：", "answer": "1776年7月4日；宣告北美十三个殖民地脱离英国独立，提出人人生而平等、享有生命自由和追求幸福等权利。", "tag": "fact_fix", "topic": "declaration_independence", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：法国大革命爆发于哪一年？攻占巴士底狱发生在哪一天？\n答：", "answer": "1789年；7月14日巴黎人民攻占巴士底狱，成为法国大革命爆发的标志，后来7月14日被定为法国国庆日。", "tag": "fact_fix", "topic": "french_revolution", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：法国大革命爆发于哪一年？攻占巴士底狱发生在哪一天？\n答：", "answer": "1789年；7月14日巴黎人民攻占巴士底狱，成为法国大革命爆发的标志，后来7月14日被定为法国国庆日。", "tag": "fact_fix", "topic": "french_revolution", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：俄国十月革命发生在哪一年？主要领导人是谁？\n答：", "answer": "1917年；列宁领导的布尔什维克党发动十月革命，建立了世界上第一个社会主义国家。", "tag": "fact_fix", "topic": "october_revolution", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：俄国十月革命发生在哪一年？主要领导人是谁？\n答：", "answer": "1917年；列宁领导的布尔什维克党发动十月革命，建立了世界上第一个社会主义国家。", "tag": "fact_fix", "topic": "october_revolution", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：第二次世界大战全面爆发和结束的年份分别是哪两年？\n答：", "answer": "1939年全面爆发（德国入侵波兰），1945年结束；1945年9月2日日本签署投降书。", "tag": "fact_fix", "topic": "ww2", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：第二次世界大战全面爆发和结束的年份分别是哪两年？\n答：", "answer": "1939年全面爆发（德国入侵波兰），1945年结束；1945年9月2日日本签署投降书。", "tag": "fact_fix", "topic": "ww2", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：冷战时期对立的两大军事集团分别是什么？\n答：", "answer": "北约（1949年成立）和华约（1955年成立）；以美国为首的北约与以苏联为首的华约长期对峙，1991年冷战结束。", "tag": "fact_fix", "topic": "cold_war", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：冷战时期对立的两大军事集团分别是什么？\n答：", "answer": "北约（1949年成立）和华约（1955年成立）；以美国为首的北约与以苏联为首的华约长期对峙，1991年冷战结束。", "tag": "fact_fix", "topic": "cold_war", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：哥伦布首次到达美洲是在哪一年？他原本想寻找什么？\n答：", "answer": "1492年；他受西班牙王室支持向西航行，原本想寻找通往印度和亚洲的新航路，却到达了美洲。", "tag": "fact_fix", "topic": "columbus", "src": "base", "category": "历史"}
+{"prompt": "问：请直接回答：哥伦布首次到达美洲是在哪一年？他原本想寻找什么？\n答：", "answer": "1492年；他受西班牙王室支持向西航行，原本想寻找通往印度和亚洲的新航路，却到达了美洲。", "tag": "fact_fix", "topic": "columbus", "src": "paraphrase", "category": "历史"}
+{"prompt": "问：中国最早的诗歌总集是哪一部？它分为哪三部分？\n答：", "answer": "《诗经》；分为风、雅、颂三部分，共305篇，多用赋、比、兴手法。", "tag": "fact_fix", "topic": "shijing", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：中国最早的诗歌总集是哪一部？它分为哪三部分？\n答：", "answer": "《诗经》；分为风、雅、颂三部分，共305篇，多用赋、比、兴手法。", "tag": "fact_fix", "topic": "shijing", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：屈原的代表作是什么？他开创了哪种诗歌体裁？\n答：", "answer": "《离骚》等；屈原是楚辞的代表作者，开创了浪漫主义诗歌传统，与《诗经》并称'风骚'。", "tag": "fact_fix", "topic": "chuci_quyuan", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：屈原的代表作是什么？他开创了哪种诗歌体裁？\n答：", "answer": "《离骚》等；屈原是楚辞的代表作者，开创了浪漫主义诗歌传统，与《诗经》并称'风骚'。", "tag": "fact_fix", "topic": "chuci_quyuan", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：司马迁的《史记》是一部什么体裁的史书？\n答：", "answer": "中国第一部纪传体通史，记载了从传说中的黄帝到汉武帝时期约三千年的历史，被鲁迅誉为'史家之绝唱，无韵之离骚'。", "tag": "fact_fix", "topic": "shiji", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：司马迁的《史记》是一部什么体裁的史书？\n答：", "answer": "中国第一部纪传体通史，记载了从传说中的黄帝到汉武帝时期约三千年的历史，被鲁迅誉为'史家之绝唱，无韵之离骚'。", "tag": "fact_fix", "topic": "shiji", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：鲁迅的哪篇小说被认为是中国现代文学史上第一篇白话短篇小说？\n答：", "answer": "《狂人日记》（1918年）；它揭露封建礼教'吃人'的本质，是鲁迅第一篇白话小说。", "tag": "fact_fix", "topic": "lu_xun_diary", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：鲁迅的哪篇小说被认为是中国现代文学史上第一篇白话短篇小说？\n答：", "answer": "《狂人日记》（1918年）；它揭露封建礼教'吃人'的本质，是鲁迅第一篇白话小说。", "tag": "fact_fix", "topic": "lu_xun_diary", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：鲁迅的原名是什么？他是哪里人？\n答：", "answer": "周树人，浙江绍兴人；鲁迅是笔名，他是中国现代文学的奠基人之一。", "tag": "fact_fix", "topic": "lu_xun_name", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：鲁迅的原名是什么？他是哪里人？\n答：", "answer": "周树人，浙江绍兴人；鲁迅是笔名，他是中国现代文学的奠基人之一。", "tag": "fact_fix", "topic": "lu_xun_name", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：唐代诗人中，'诗仙'和'诗圣'分别是谁？\n答：", "answer": "诗仙是李白，诗圣是杜甫；李白诗风豪放飘逸，杜甫诗风沉郁顿挫，被称为'诗史'。", "tag": "fact_fix", "topic": "li_bai_dufu", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：唐代诗人中，'诗仙'和'诗圣'分别是谁？\n答：", "answer": "诗仙是李白，诗圣是杜甫；李白诗风豪放飘逸，杜甫诗风沉郁顿挫，被称为'诗史'。", "tag": "fact_fix", "topic": "li_bai_dufu", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：'唐宋八大家'指哪八位散文家？\n答：", "answer": "韩愈、柳宗元、欧阳修、苏洵、苏轼、苏辙、王安石、曾巩；其中韩愈、柳宗元是唐代古文运动的代表。", "tag": "fact_fix", "topic": "tang_song_bajia", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：'唐宋八大家'指哪八位散文家？\n答：", "answer": "韩愈、柳宗元、欧阳修、苏洵、苏轼、苏辙、王安石、曾巩；其中韩愈、柳宗元是唐代古文运动的代表。", "tag": "fact_fix", "topic": "tang_song_bajia", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：中国古典四大名著通常指哪四部小说？\n答：", "answer": "《三国演义》《水浒传》《西游记》《红楼梦》；它们是中国古典长篇小说的代表作。", "tag": "fact_fix", "topic": "four_classics", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：中国古典四大名著通常指哪四部小说？\n答：", "answer": "《三国演义》《水浒传》《西游记》《红楼梦》；它们是中国古典长篇小说的代表作。", "tag": "fact_fix", "topic": "four_classics", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：《三国演义》的作者是谁？它属于什么类型的小说？\n答：", "answer": "罗贯中（元末明初）；是中国第一部长篇章回体历史演义小说，以东汉末年到西晋初年的历史为背景。", "tag": "fact_fix", "topic": "sanguo", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：《三国演义》的作者是谁？它属于什么类型的小说？\n答：", "answer": "罗贯中（元末明初）；是中国第一部长篇章回体历史演义小说，以东汉末年到西晋初年的历史为背景。", "tag": "fact_fix", "topic": "sanguo", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：《西游记》的作者是谁？小说以什么故事为主线？\n答：", "answer": "吴承恩（明代）；以唐僧师徒四人西天取经、历经九九八十一难为主线，是浪漫主义神魔小说。", "tag": "fact_fix", "topic": "xiyouji", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：《西游记》的作者是谁？小说以什么故事为主线？\n答：", "answer": "吴承恩（明代）；以唐僧师徒四人西天取经、历经九九八十一难为主线，是浪漫主义神魔小说。", "tag": "fact_fix", "topic": "xiyouji", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：《水浒传》的作者通常认为是谁？它讲述了什么故事？\n答：", "answer": "施耐庵（元末明初）；描写北宋末年以宋江为首的梁山好汉起义的故事，是中国第一部歌颂农民起义的长篇章回小说。", "tag": "fact_fix", "topic": "shuihu", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：《水浒传》的作者通常认为是谁？它讲述了什么故事？\n答：", "answer": "施耐庵（元末明初）；描写北宋末年以宋江为首的梁山好汉起义的故事，是中国第一部歌颂农民起义的长篇章回小说。", "tag": "fact_fix", "topic": "shuihu", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：《聊斋志异》的作者是谁？它是什么体裁的作品？\n答：", "answer": "蒲松龄（清代）；是文言短篇小说集，多借花妖狐魅的故事讽刺社会现实。", "tag": "fact_fix", "topic": "liaozhai", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：《聊斋志异》的作者是谁？它是什么体裁的作品？\n答：", "answer": "蒲松龄（清代）；是文言短篇小说集，多借花妖狐魅的故事讽刺社会现实。", "tag": "fact_fix", "topic": "liaozhai", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：《儒林外史》的作者是谁？它主要讽刺了什么？\n答：", "answer": "吴敬梓（清代）；这部长篇讽刺小说通过描写科举制度下的士人百态，批判科举弊端和世态炎凉。", "tag": "fact_fix", "topic": "rulin", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：《儒林外史》的作者是谁？它主要讽刺了什么？\n答：", "answer": "吴敬梓（清代）；这部长篇讽刺小说通过描写科举制度下的士人百态，批判科举弊端和世态炎凉。", "tag": "fact_fix", "topic": "rulin", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：《牡丹亭》的作者是谁？它属于哪种戏曲形式？\n答：", "answer": "汤显祖（明代）；是传奇剧本，讲述杜丽娘与柳梦梅的爱情故事，体现出'情'与'理'的冲突。", "tag": "fact_fix", "topic": "mudan_tang", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：《牡丹亭》的作者是谁？它属于哪种戏曲形式？\n答：", "answer": "汤显祖（明代）；是传奇剧本，讲述杜丽娘与柳梦梅的爱情故事，体现出'情'与'理'的冲突。", "tag": "fact_fix", "topic": "mudan_tang", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：《西厢记》的作者是谁？它讲述了什么故事？\n答：", "answer": "王实甫（元代）；是杂剧作品，讲述张生与崔莺莺的爱情故事，表达了'愿天下有情人终成眷属'的理想。", "tag": "fact_fix", "topic": "xixiang_ji", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：《西厢记》的作者是谁？它讲述了什么故事？\n答：", "answer": "王实甫（元代）；是杂剧作品，讲述张生与崔莺莺的爱情故事，表达了'愿天下有情人终成眷属'的理想。", "tag": "fact_fix", "topic": "xixiang_ji", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：《窦娥冤》的作者是谁？它属于什么文学体裁？\n答：", "answer": "关汉卿（元代）；是元杂剧代表作，讲述窦娥被冤杀的故事，展现社会黑暗和底层人民的反抗。", "tag": "fact_fix", "topic": "dou_e", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：《窦娥冤》的作者是谁？它属于什么文学体裁？\n答：", "answer": "关汉卿（元代）；是元杂剧代表作，讲述窦娥被冤杀的故事，展现社会黑暗和底层人民的反抗。", "tag": "fact_fix", "topic": "dou_e", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：老舍的代表作《茶馆》和《骆驼祥子》分别是什么体裁？\n答：", "answer": "《茶馆》是话剧剧本，《骆驼祥子》是长篇小说；老舍的作品多以北京市民生活为题材，语言京味浓郁。", "tag": "fact_fix", "topic": "laoshe", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：老舍的代表作《茶馆》和《骆驼祥子》分别是什么体裁？\n答：", "answer": "《茶馆》是话剧剧本，《骆驼祥子》是长篇小说；老舍的作品多以北京市民生活为题材，语言京味浓郁。", "tag": "fact_fix", "topic": "laoshe", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：曹禺的代表作《雷雨》属于什么体裁？\n答：", "answer": "话剧；《雷雨》通过周、鲁两家八个人物的纠葛，展现封建家庭和社会的悲剧，是中国现代话剧的经典。", "tag": "fact_fix", "topic": "caoyu", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：曹禺的代表作《雷雨》属于什么体裁？\n答：", "answer": "话剧；《雷雨》通过周、鲁两家八个人物的纠葛，展现封建家庭和社会的悲剧，是中国现代话剧的经典。", "tag": "fact_fix", "topic": "caoyu", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：巴金的'激流三部曲'指哪三部小说？\n答：", "answer": "《家》《春》《秋》；它们以封建大家庭的衰落和青年人的觉醒为题材，是巴金的代表作。", "tag": "fact_fix", "topic": "bajin", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：巴金的'激流三部曲'指哪三部小说？\n答：", "answer": "《家》《春》《秋》；它们以封建大家庭的衰落和青年人的觉醒为题材，是巴金的代表作。", "tag": "fact_fix", "topic": "bajin", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：朱自清的散文《背影》主要表达了什么情感？\n答：", "answer": "通过描写父亲在车站为'我'买橘子时的背影，表达深沉的父爱和对父亲的怀念；语言朴实真挚。", "tag": "fact_fix", "topic": "zhuziqing", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：朱自清的散文《背影》主要表达了什么情感？\n答：", "answer": "通过描写父亲在车站为'我'买橘子时的背影，表达深沉的父爱和对父亲的怀念；语言朴实真挚。", "tag": "fact_fix", "topic": "zhuziqing", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：徐志摩的《再别康桥》属于什么诗派？\n答：", "answer": "新月派诗歌；形式整齐、节奏和谐，抒发对康桥（剑桥）的依恋和离愁。", "tag": "fact_fix", "topic": "xuzhimo", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：徐志摩的《再别康桥》属于什么诗派？\n答：", "answer": "新月派诗歌；形式整齐、节奏和谐，抒发对康桥（剑桥）的依恋和离愁。", "tag": "fact_fix", "topic": "xuzhimo", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：莎士比亚的'四大悲剧'指哪四部作品？\n答：", "answer": "《哈姆雷特》《奥赛罗》《李尔王》《麦克白》；莎士比亚是英国文艺复兴时期的戏剧家和诗人。", "tag": "fact_fix", "topic": "shakespeare", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：莎士比亚的'四大悲剧'指哪四部作品？\n答：", "answer": "《哈姆雷特》《奥赛罗》《李尔王》《麦克白》；莎士比亚是英国文艺复兴时期的戏剧家和诗人。", "tag": "fact_fix", "topic": "shakespeare", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：《堂吉诃德》的作者是谁？它讽刺了什么？\n答：", "answer": "西班牙作家塞万提斯；通过堂吉诃德沉迷骑士小说、荒唐冒险的故事，讽刺了过时的骑士制度和理想与现实的冲突。", "tag": "fact_fix", "topic": "don_quixote", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：《堂吉诃德》的作者是谁？它讽刺了什么？\n答：", "answer": "西班牙作家塞万提斯；通过堂吉诃德沉迷骑士小说、荒唐冒险的故事，讽刺了过时的骑士制度和理想与现实的冲突。", "tag": "fact_fix", "topic": "don_quixote", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：雨果的《悲惨世界》和《巴黎圣母院》分别塑造了哪些代表性人物？\n答：", "answer": "《悲惨世界》以冉·阿让为主线；《巴黎圣母院》塑造了吉卜赛女郎爱斯梅拉达、敲钟人卡西莫多等形象。雨果是法国浪漫主义文学代表。", "tag": "fact_fix", "topic": "hugo", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：雨果的《悲惨世界》和《巴黎圣母院》分别塑造了哪些代表性人物？\n答：", "answer": "《悲惨世界》以冉·阿让为主线；《巴黎圣母院》塑造了吉卜赛女郎爱斯梅拉达、敲钟人卡西莫多等形象。雨果是法国浪漫主义文学代表。", "tag": "fact_fix", "topic": "hugo", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：列夫·托尔斯泰的《战争与和平》以什么历史事件为背景？\n答：", "answer": "以1812年拿破仑入侵俄国、俄国卫国战争为背景，描绘了俄国贵族社会的生活和人民的爱国精神。", "tag": "fact_fix", "topic": "tolstoy", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：列夫·托尔斯泰的《战争与和平》以什么历史事件为背景？\n答：", "answer": "以1812年拿破仑入侵俄国、俄国卫国战争为背景，描绘了俄国贵族社会的生活和人民的爱国精神。", "tag": "fact_fix", "topic": "tolstoy", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：陀思妥耶夫斯基的《罪与罚》主要讲述什么？\n答：", "answer": "穷大学生拉斯柯尔尼科夫因杀人犯罪，经历内心煎熬，最终在索尼娅的感化下自首并寻求救赎。", "tag": "fact_fix", "topic": "dostoevsky", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：陀思妥耶夫斯基的《罪与罚》主要讲述什么？\n答：", "answer": "穷大学生拉斯柯尔尼科夫因杀人犯罪，经历内心煎熬，最终在索尼娅的感化下自首并寻求救赎。", "tag": "fact_fix", "topic": "dostoevsky", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：海明威的《老人与海》塑造了怎样的主人公形象？\n答：", "answer": "老渔夫圣地亚哥在海上与大马林鱼搏斗、返航时又与鲨鱼搏斗，体现了'人可以被毁灭，但不能被打败'的硬汉精神。", "tag": "fact_fix", "topic": "hemingway", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：海明威的《老人与海》塑造了怎样的主人公形象？\n答：", "answer": "老渔夫圣地亚哥在海上与大马林鱼搏斗、返航时又与鲨鱼搏斗，体现了'人可以被毁灭，但不能被打败'的硬汉精神。", "tag": "fact_fix", "topic": "hemingway", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：《百年孤独》的作者是谁？它属于什么文学流派？\n答：", "answer": "加西亚·马尔克斯（哥伦比亚）；是魔幻现实主义代表作，描写布恩迪亚家族七代人的兴衰和马孔多小镇的百年历史。", "tag": "fact_fix", "topic": "marquez", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：《百年孤独》的作者是谁？它属于什么文学流派？\n答：", "answer": "加西亚·马尔克斯（哥伦比亚）；是魔幻现实主义代表作，描写布恩迪亚家族七代人的兴衰和马孔多小镇的百年历史。", "tag": "fact_fix", "topic": "marquez", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：卡夫卡的《变形记》讲述了什么故事？\n答：", "answer": "推销员格里高尔一觉醒来变成巨大甲虫，随后遭到家人厌弃并孤独死去；作品表现现代社会中人的异化和生存困境。", "tag": "fact_fix", "topic": "kafka", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：卡夫卡的《变形记》讲述了什么故事？\n答：", "answer": "推销员格里高尔一觉醒来变成巨大甲虫，随后遭到家人厌弃并孤独死去；作品表现现代社会中人的异化和生存困境。", "tag": "fact_fix", "topic": "kafka", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：古希腊的《伊利亚特》和《奥德赛》合称为什么？\n答：", "answer": "荷马史诗；相传为盲诗人荷马所作，分别讲述特洛伊战争和奥德修斯战后返乡的故事。", "tag": "fact_fix", "topic": "homer", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：古希腊的《伊利亚特》和《奥德赛》合称为什么？\n答：", "answer": "荷马史诗；相传为盲诗人荷马所作，分别讲述特洛伊战争和奥德修斯战后返乡的故事。", "tag": "fact_fix", "topic": "homer", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：但丁的《神曲》分为哪三个部分？\n答：", "answer": "《地狱》《炼狱》《天堂》；《神曲》是意大利文艺复兴的先驱之作，采用幻觉、象征等手法。", "tag": "fact_fix", "topic": "dante", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：但丁的《神曲》分为哪三个部分？\n答：", "answer": "《地狱》《炼狱》《天堂》；《神曲》是意大利文艺复兴的先驱之作，采用幻觉、象征等手法。", "tag": "fact_fix", "topic": "dante", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：歌德的《浮士德》取材于什么故事？\n答：", "answer": "取材于德国关于浮士德博士的民间传说；通过浮士德与魔鬼墨菲斯托的契约，表现近代西方人对知识、爱情和理想的追求。", "tag": "fact_fix", "topic": "goethe", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：歌德的《浮士德》取材于什么故事？\n答：", "answer": "取材于德国关于浮士德博士的民间传说；通过浮士德与魔鬼墨菲斯托的契约，表现近代西方人对知识、爱情和理想的追求。", "tag": "fact_fix", "topic": "goethe", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：安徒生童话的作者是哪国人？举出他的两部代表作。\n答：", "answer": "丹麦；代表作有《卖火柴的小女孩》《丑小鸭》《皇帝的新装》《海的女儿》等。", "tag": "fact_fix", "topic": "andersen", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：安徒生童话的作者是哪国人？举出他的两部代表作。\n答：", "answer": "丹麦；代表作有《卖火柴的小女孩》《丑小鸭》《皇帝的新装》《海的女儿》等。", "tag": "fact_fix", "topic": "andersen", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：泰戈尔是哪国诗人？他在1913年获得了什么奖项？\n答：", "answer": "印度；1913年成为第一位获得诺贝尔文学奖的亚洲作家，代表作有《吉檀迦利》《飞鸟集》等。", "tag": "fact_fix", "topic": "tagore", "src": "base", "category": "文学"}
+{"prompt": "问：请直接回答：泰戈尔是哪国诗人？他在1913年获得了什么奖项？\n答：", "answer": "印度；1913年成为第一位获得诺贝尔文学奖的亚洲作家，代表作有《吉檀迦利》《飞鸟集》等。", "tag": "fact_fix", "topic": "tagore", "src": "paraphrase", "category": "文学"}
+{"prompt": "问：达·芬奇的名画《最后的晚餐》描绘了什么场景？\n答：", "answer": "描绘耶稣在最后的晚餐上宣布'你们中有一个人要出卖我'后，十二门徒各不相同的反应；壁画现藏于意大利米兰。", "tag": "fact_fix", "topic": "last_supper", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：达·芬奇的名画《最后的晚餐》描绘了什么场景？\n答：", "answer": "描绘耶稣在最后的晚餐上宣布'你们中有一个人要出卖我'后，十二门徒各不相同的反应；壁画现藏于意大利米兰。", "tag": "fact_fix", "topic": "last_supper", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：梵高的《向日葵》系列以什么为主要描绘对象？\n答：", "answer": "以插在花瓶中的向日葵为主题，用明亮的黄色和奔放的笔触表现生命的热烈；梵高是后印象派代表画家。", "tag": "fact_fix", "topic": "sunflowers", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：梵高的《向日葵》系列以什么为主要描绘对象？\n答：", "answer": "以插在花瓶中的向日葵为主题，用明亮的黄色和奔放的笔触表现生命的热烈；梵高是后印象派代表画家。", "tag": "fact_fix", "topic": "sunflowers", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：毕加索的《格尔尼卡》是为了抗议什么事件而创作的？\n答：", "answer": "抗议1937年纳粹德国轰炸西班牙小镇格尔尼卡；画面以黑白灰和变形的人物、动物表现战争带来的苦难，是立体主义代表作。", "tag": "fact_fix", "topic": "guernica", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：毕加索的《格尔尼卡》是为了抗议什么事件而创作的？\n答：", "answer": "抗议1937年纳粹德国轰炸西班牙小镇格尔尼卡；画面以黑白灰和变形的人物、动物表现战争带来的苦难，是立体主义代表作。", "tag": "fact_fix", "topic": "guernica", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：哪幅画作促成了'印象派'这一名称的由来？\n答：", "answer": "莫奈的《日出·印象》（1872年）；评论家借画名讥讽参展画家，'印象派'由此得名。", "tag": "fact_fix", "topic": "sunrise_impression", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：哪幅画作促成了'印象派'这一名称的由来？\n答：", "answer": "莫奈的《日出·印象》（1872年）；评论家借画名讥讽参展画家，'印象派'由此得名。", "tag": "fact_fix", "topic": "sunrise_impression", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：拉斐尔的壁画《雅典学院》描绘了什么？\n答：", "answer": "以古希腊哲学家柏拉图、亚里士多德为中心，汇聚不同时代的思想家、科学家，表现文艺复兴对古典理性的推崇。", "tag": "fact_fix", "topic": "athens_school", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：拉斐尔的壁画《雅典学院》描绘了什么？\n答：", "answer": "以古希腊哲学家柏拉图、亚里士多德为中心，汇聚不同时代的思想家、科学家，表现文艺复兴对古典理性的推崇。", "tag": "fact_fix", "topic": "athens_school", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：米开朗基罗的雕塑《大卫》表现的是什么姿态？\n答：", "answer": "表现圣经人物大卫在迎战巨人歌利亚前的紧张与蓄势待发，展现人体的力量与健美，是文艺复兴雕塑代表作。", "tag": "fact_fix", "topic": "david", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：米开朗基罗的雕塑《大卫》表现的是什么姿态？\n答：", "answer": "表现圣经人物大卫在迎战巨人歌利亚前的紧张与蓄势待发，展现人体的力量与健美，是文艺复兴雕塑代表作。", "tag": "fact_fix", "topic": "david", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：贝多芬《第九交响曲》第四乐章加入了什么声乐形式？\n答：", "answer": "合唱，歌词取自席勒的《欢乐颂》；贝多芬是德国作曲家，他的《第九交响曲》又称'合唱交响曲'。", "tag": "fact_fix", "topic": "beethoven_ninth", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：贝多芬《第九交响曲》第四乐章加入了什么声乐形式？\n答：", "answer": "合唱，歌词取自席勒的《欢乐颂》；贝多芬是德国作曲家，他的《第九交响曲》又称'合唱交响曲'。", "tag": "fact_fix", "topic": "beethoven_ninth", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：莫扎特是哪国作曲家？他被称为音乐史上的什么？\n答：", "answer": "奥地利作曲家；自幼展现音乐天赋，被称为'音乐神童'，代表作有歌剧《费加罗的婚礼》《魔笛》等。", "tag": "fact_fix", "topic": "mozart", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：莫扎特是哪国作曲家？他被称为音乐史上的什么？\n答：", "answer": "奥地利作曲家；自幼展现音乐天赋，被称为'音乐神童'，代表作有歌剧《费加罗的婚礼》《魔笛》等。", "tag": "fact_fix", "topic": "mozart", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：巴赫在西方音乐史上被尊称为什么？\n答：", "answer": "常被称为'西方近代音乐之父'；他是巴洛克时期德国作曲家，代表作有《勃兰登堡协奏曲》《平均律钢琴曲集》等。", "tag": "fact_fix", "topic": "bach", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：巴赫在西方音乐史上被尊称为什么？\n答：", "answer": "常被称为'西方近代音乐之父'；他是巴洛克时期德国作曲家，代表作有《勃兰登堡协奏曲》《平均律钢琴曲集》等。", "tag": "fact_fix", "topic": "bach", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：肖邦是哪国作曲家？他最擅长演奏和创作什么乐器作品？\n答：", "answer": "波兰作曲家、钢琴家；被称为'钢琴诗人'，创作了大量钢琴曲，如夜曲、波兰舞曲、玛祖卡等。", "tag": "fact_fix", "topic": "chopin", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：肖邦是哪国作曲家？他最擅长演奏和创作什么乐器作品？\n答：", "answer": "波兰作曲家、钢琴家；被称为'钢琴诗人'，创作了大量钢琴曲，如夜曲、波兰舞曲、玛祖卡等。", "tag": "fact_fix", "topic": "chopin", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：二胡、琵琶和古筝分别属于哪一类乐器？\n答：", "answer": "二胡是拉弦乐器，琵琶是弹拨乐器，古筝也是弹拨乐器；它们都是中国传统民族乐器。", "tag": "fact_fix", "topic": "chinese_instruments", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：二胡、琵琶和古筝分别属于哪一类乐器？\n答：", "answer": "二胡是拉弦乐器，琵琶是弹拨乐器，古筝也是弹拨乐器；它们都是中国传统民族乐器。", "tag": "fact_fix", "topic": "chinese_instruments", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：琵琶古曲《十面埋伏》描绘的是什么历史场景？\n答：", "answer": "描绘楚汉相争时刘邦、项羽垓下之战中汉军用十面埋伏阵击败楚军的场景，乐曲运用扫弦、轮指等技法表现激烈战斗。", "tag": "fact_fix", "topic": "ambush", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：琵琶古曲《十面埋伏》描绘的是什么历史场景？\n答：", "answer": "描绘楚汉相争时刘邦、项羽垓下之战中汉军用十面埋伏阵击败楚军的场景，乐曲运用扫弦、轮指等技法表现激烈战斗。", "tag": "fact_fix", "topic": "ambush", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：古琴曲《高山流水》与哪两位历史人物的故事有关？\n答：", "answer": "伯牙与钟子期；伯牙善弹琴，钟子期能听懂琴中高山流水之意，后人用'高山流水'比喻知音难遇。", "tag": "fact_fix", "topic": "high_mountain", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：古琴曲《高山流水》与哪两位历史人物的故事有关？\n答：", "answer": "伯牙与钟子期；伯牙善弹琴，钟子期能听懂琴中高山流水之意，后人用'高山流水'比喻知音难遇。", "tag": "fact_fix", "topic": "high_mountain", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：京剧行当中的'生、旦、净、丑'分别指什么类型的人物？\n答：", "answer": "生：男性角色；旦：女性角色；净：花脸，多为性格鲜明的男性；丑：喜剧或反派角色。京剧有'生旦净丑'四大行当。", "tag": "fact_fix", "topic": "peking_roles", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：京剧行当中的'生、旦、净、丑'分别指什么类型的人物？\n答：", "answer": "生：男性角色；旦：女性角色；净：花脸，多为性格鲜明的男性；丑：喜剧或反派角色。京剧有'生旦净丑'四大行当。", "tag": "fact_fix", "topic": "peking_roles", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：梅兰芳是哪个剧种的著名表演艺术家？\n答：", "answer": "京剧；他是京剧'四大名旦'之一，擅演旦角，曾把京剧艺术带到世界各地。", "tag": "fact_fix", "topic": "meilanfang", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：梅兰芳是哪个剧种的著名表演艺术家？\n答：", "answer": "京剧；他是京剧'四大名旦'之一，擅演旦角，曾把京剧艺术带到世界各地。", "tag": "fact_fix", "topic": "meilanfang", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：昆曲为什么被称为'百戏之祖'？\n答：", "answer": "昆曲形成于明代，对京剧、川剧、越剧等许多戏曲剧种产生重要影响，被誉为'百戏之祖'；2001年被联合国教科文组织列入首批'人类口头和非物质遗产代表作'。", "tag": "fact_fix", "topic": "kunqu", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：昆曲为什么被称为'百戏之祖'？\n答：", "answer": "昆曲形成于明代，对京剧、川剧、越剧等许多戏曲剧种产生重要影响，被誉为'百戏之祖'；2001年被联合国教科文组织列入首批'人类口头和非物质遗产代表作'。", "tag": "fact_fix", "topic": "kunqu", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：楷书四大家指哪四位书法家？\n答：", "answer": "欧阳询、颜真卿、柳公权、赵孟頫；他们的楷书各具风格，是中国书法史上的经典。", "tag": "fact_fix", "topic": "kaishu", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：楷书四大家指哪四位书法家？\n答：", "answer": "欧阳询、颜真卿、柳公权、赵孟頫；他们的楷书各具风格，是中国书法史上的经典。", "tag": "fact_fix", "topic": "kaishu", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：王羲之的《兰亭集序》被后世誉为什么？\n答：", "answer": "'天下第一行书'；王羲之是东晋书法家，被尊为'书圣'，该作品是行书代表作。", "tag": "fact_fix", "topic": "lanting", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：王羲之的《兰亭集序》被后世誉为什么？\n答：", "answer": "'天下第一行书'；王羲之是东晋书法家，被尊为'书圣'，该作品是行书代表作。", "tag": "fact_fix", "topic": "lanting", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：敦煌莫高窟位于哪个省？它以什么艺术闻名？\n答：", "answer": "甘肃省；以精美壁画和彩塑闻名，是世界上现存规模最大的佛教艺术宝库之一。", "tag": "fact_fix", "topic": "mogao", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：敦煌莫高窟位于哪个省？它以什么艺术闻名？\n答：", "answer": "甘肃省；以精美壁画和彩塑闻名，是世界上现存规模最大的佛教艺术宝库之一。", "tag": "fact_fix", "topic": "mogao", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：秦始皇陵兵马俑位于哪个省？它被誉为什么？\n答：", "answer": "陕西省西安市；兵马俑规模宏大、写实逼真，被誉为'世界第八大奇迹'。", "tag": "fact_fix", "topic": "terracotta", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：秦始皇陵兵马俑位于哪个省？它被誉为什么？\n答：", "answer": "陕西省西安市；兵马俑规模宏大、写实逼真，被誉为'世界第八大奇迹'。", "tag": "fact_fix", "topic": "terracotta", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：故宫是哪个朝代的皇宫？它还有另一个名称是什么？\n答：", "answer": "明清两代的皇宫，旧称紫禁城，位于北京；是世界上现存规模最大、保存最完整的木结构古建筑群之一。", "tag": "fact_fix", "topic": "forbidden_city", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：故宫是哪个朝代的皇宫？它还有另一个名称是什么？\n答：", "answer": "明清两代的皇宫，旧称紫禁城，位于北京；是世界上现存规模最大、保存最完整的木结构古建筑群之一。", "tag": "fact_fix", "topic": "forbidden_city", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：苏州古典园林为什么被列入世界文化遗产？\n答：", "answer": "苏州园林以'虽由人作，宛自天开'为原则，把山水、建筑、花木融为一体，是中国园林艺术的代表；1997年起陆续列入世界遗产。", "tag": "fact_fix", "topic": "suzhou_gardens", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：苏州古典园林为什么被列入世界文化遗产？\n答：", "answer": "苏州园林以'虽由人作，宛自天开'为原则，把山水、建筑、花木融为一体，是中国园林艺术的代表；1997年起陆续列入世界遗产。", "tag": "fact_fix", "topic": "suzhou_gardens", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：电影史上通常把1895年卢米埃尔兄弟的哪次放映视为电影诞生的标志？\n答：", "answer": "1895年12月28日，卢米埃尔兄弟在巴黎用'活动电影机'首次公开售票放映电影，这一天常被视为电影的诞生日。", "tag": "fact_fix", "topic": "cinema_lumiere", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：电影史上通常把1895年卢米埃尔兄弟的哪次放映视为电影诞生的标志？\n答：", "answer": "1895年12月28日，卢米埃尔兄弟在巴黎用'活动电影机'首次公开售票放映电影，这一天常被视为电影的诞生日。", "tag": "fact_fix", "topic": "cinema_lumiere", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：青绿山水长卷《千里江山图》出自哪位画家之手？他生活在哪个朝代？\n答：", "answer": "王希孟，北宋；该画现藏北京故宫博物院，是青绿山水的代表作。", "tag": "fact_fix", "topic": "qianli_jiangshan", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：青绿山水长卷《千里江山图》出自哪位画家之手？他生活在哪个朝代？\n答：", "answer": "王希孟，北宋；该画现藏北京故宫博物院，是青绿山水的代表作。", "tag": "fact_fix", "topic": "qianli_jiangshan", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：《义勇军进行曲》的曲子是谁谱的？歌词又是谁写的？\n答：", "answer": "聂耳作曲，田汉作词；它创作于1935年，后来成为中华人民共和国国歌。", "tag": "fact_fix", "topic": "anthem", "src": "base", "category": "艺术"}
+{"prompt": "问：请直接回答：《义勇军进行曲》的曲子是谁谱的？歌词又是谁写的？\n答：", "answer": "聂耳作曲，田汉作词；它创作于1935年，后来成为中华人民共和国国歌。", "tag": "fact_fix", "topic": "anthem", "src": "paraphrase", "category": "艺术"}
+{"prompt": "问：在其他条件不变时，某种商品价格上升，通常会使需求量怎样变化？\n答：", "answer": "需求量减少（需求定律）；价格上升会使需求量沿需求曲线减少，但供给量通常增加。", "tag": "fact_fix", "topic": "supply_demand", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：在其他条件不变时，某种商品价格上升，通常会使需求量怎样变化？\n答：", "answer": "需求量减少（需求定律）；价格上升会使需求量沿需求曲线减少，但供给量通常增加。", "tag": "fact_fix", "topic": "supply_demand", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：经济学中的'机会成本'指什么？\n答：", "answer": "为了得到某种东西而放弃的其他选择中价值最高的那一个；它强调资源配置中的取舍。", "tag": "fact_fix", "topic": "opportunity_cost", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：经济学中的'机会成本'指什么？\n答：", "answer": "为了得到某种东西而放弃的其他选择中价值最高的那一个；它强调资源配置中的取舍。", "tag": "fact_fix", "topic": "opportunity_cost", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：边际效用递减规律指什么？\n答：", "answer": "在一定时间内，消费者连续消费某种商品时，每增加一单位消费所带来的效用增量通常逐渐减少。", "tag": "fact_fix", "topic": "diminishing_utility", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：边际效用递减规律指什么？\n答：", "answer": "在一定时间内，消费者连续消费某种商品时，每增加一单位消费所带来的效用增量通常逐渐减少。", "tag": "fact_fix", "topic": "diminishing_utility", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：GDP衡量的是什么？它通常按什么价格计算？\n答：", "answer": "国内生产总值，指一个国家或地区在一定时期内生产的全部最终产品和服务的市场价值；常按当年价格（名义）或不变价格（实际）计算。", "tag": "fact_fix", "topic": "gdp", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：GDP衡量的是什么？它通常按什么价格计算？\n答：", "answer": "国内生产总值，指一个国家或地区在一定时期内生产的全部最终产品和服务的市场价值；常按当年价格（名义）或不变价格（实际）计算。", "tag": "fact_fix", "topic": "gdp", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：CPI的中文名称是什么？它主要用来衡量什么？\n答：", "answer": "居民消费价格指数；反映居民购买的一篮子消费品和服务价格水平的变动，常用来观察通货膨胀。", "tag": "fact_fix", "topic": "cpi", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：CPI的中文名称是什么？它主要用来衡量什么？\n答：", "answer": "居民消费价格指数；反映居民购买的一篮子消费品和服务价格水平的变动，常用来观察通货膨胀。", "tag": "fact_fix", "topic": "cpi", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：通货膨胀通常表现为什么现象？\n答：", "answer": "一般物价水平持续上涨，货币购买力下降；按成因可分为需求拉动型、成本推动型等。", "tag": "fact_fix", "topic": "inflation", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：通货膨胀通常表现为什么现象？\n答：", "answer": "一般物价水平持续上涨，货币购买力下降；按成因可分为需求拉动型、成本推动型等。", "tag": "fact_fix", "topic": "inflation", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：通货紧缩会带来什么经济影响？\n答：", "answer": "一般物价水平持续下降，货币购买力上升，但可能抑制消费和投资、加重债务负担，使经济增速放缓。", "tag": "fact_fix", "topic": "deflation", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：通货紧缩会带来什么经济影响？\n答：", "answer": "一般物价水平持续下降，货币购买力上升，但可能抑制消费和投资、加重债务负担，使经济增速放缓。", "tag": "fact_fix", "topic": "deflation", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：货币政策主要由谁制定和执行？\n答：", "answer": "中央银行（如中国人民银行）；常用工具包括调整利率、存款准备金率和公开市场操作等。", "tag": "fact_fix", "topic": "monetary_policy", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：货币政策主要由谁制定和执行？\n答：", "answer": "中央银行（如中国人民银行）；常用工具包括调整利率、存款准备金率和公开市场操作等。", "tag": "fact_fix", "topic": "monetary_policy", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：财政政策主要通过什么手段调控经济？\n答：", "answer": "政府通过调整财政支出和税收等来影响总需求，如增加基础设施投资、减税等；由政府财政部门实施。", "tag": "fact_fix", "topic": "fiscal_policy", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：财政政策主要通过什么手段调控经济？\n答：", "answer": "政府通过调整财政支出和税收等来影响总需求，如增加基础设施投资、减税等；由政府财政部门实施。", "tag": "fact_fix", "topic": "fiscal_policy", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：《国富论》的作者是谁？他提出了什么著名比喻？\n答：", "answer": "亚当·斯密；他提出'看不见的手'，认为个人追求自身利益在市场价格机制引导下可能促进社会利益，是古典经济学奠基人。", "tag": "fact_fix", "topic": "adam_smith", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：《国富论》的作者是谁？他提出了什么著名比喻？\n答：", "answer": "亚当·斯密；他提出'看不见的手'，认为个人追求自身利益在市场价格机制引导下可能促进社会利益，是古典经济学奠基人。", "tag": "fact_fix", "topic": "adam_smith", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：凯恩斯主义主张政府在经济衰退时采取什么政策？\n答：", "answer": "主张政府积极干预经济，通过增加支出、减税等扩张性财政政策和货币政策刺激有效需求，以缓解失业和经济衰退。", "tag": "fact_fix", "topic": "keynes", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：凯恩斯主义主张政府在经济衰退时采取什么政策？\n答：", "answer": "主张政府积极干预经济，通过增加支出、减税等扩张性财政政策和货币政策刺激有效需求，以缓解失业和经济衰退。", "tag": "fact_fix", "topic": "keynes", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：比较优势理论是谁提出的？它的核心思想是什么？\n答：", "answer": "大卫·李嘉图；即使一国生产所有产品都比别国效率低，只要专注生产相对成本较低的产品并参与贸易，双方仍能获益。", "tag": "fact_fix", "topic": "comparative_advantage", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：比较优势理论是谁提出的？它的核心思想是什么？\n答：", "answer": "大卫·李嘉图；即使一国生产所有产品都比别国效率低，只要专注生产相对成本较低的产品并参与贸易，双方仍能获益。", "tag": "fact_fix", "topic": "comparative_advantage", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：基尼系数的取值范围是多少？数值大小代表什么？\n答：", "answer": "0到1之间；0表示收入分配完全平等，1表示完全不平等，数值越大通常表示收入分配差距越大。", "tag": "fact_fix", "topic": "gini", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：基尼系数的取值范围是多少？数值大小代表什么？\n答：", "answer": "0到1之间；0表示收入分配完全平等，1表示完全不平等，数值越大通常表示收入分配差距越大。", "tag": "fact_fix", "topic": "gini", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：恩格尔系数指什么？它通常用来反映什么？\n答：", "answer": "食品支出占家庭消费总支出的比重；一般随收入水平提高而下降，常被用来衡量生活水平高低。", "tag": "fact_fix", "topic": "engel", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：恩格尔系数指什么？它通常用来反映什么？\n答：", "answer": "食品支出占家庭消费总支出的比重；一般随收入水平提高而下降，常被用来衡量生活水平高低。", "tag": "fact_fix", "topic": "engel", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：人民币对美元汇率上升（人民币升值）对出口有什么影响？\n答：", "answer": "人民币升值使中国出口商品在国外变贵，可能削弱出口竞争力、抑制出口；同时有利于进口和出境消费。", "tag": "fact_fix", "topic": "exchange_rate", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：人民币对美元汇率上升（人民币升值）对出口有什么影响？\n答：", "answer": "人民币升值使中国出口商品在国外变贵，可能削弱出口竞争力、抑制出口；同时有利于进口和出境消费。", "tag": "fact_fix", "topic": "exchange_rate", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：股票代表持有者对公司的什么权利？\n答：", "answer": "所有权凭证，股东享有资产收益、参与重大决策和选择管理者等权利，并按持股比例分享公司利润（股息）。", "tag": "fact_fix", "topic": "stocks", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：股票代表持有者对公司的什么权利？\n答：", "answer": "所有权凭证，股东享有资产收益、参与重大决策和选择管理者等权利，并按持股比例分享公司利润（股息）。", "tag": "fact_fix", "topic": "stocks", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：债券按发行主体可以分为哪几类？\n答：", "answer": "政府债券、金融债券和企业（公司）债券；债券是发行人向投资者出具的债权债务凭证，需按约定还本付息。", "tag": "fact_fix", "topic": "bonds", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：债券按发行主体可以分为哪几类？\n答：", "answer": "政府债券、金融债券和企业（公司）债券；债券是发行人向投资者出具的债权债务凭证，需按约定还本付息。", "tag": "fact_fix", "topic": "bonds", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：复利和单利有什么区别？\n答：", "answer": "单利只对本金计息；复利把每期利息计入本金，下一期继续计息，即'利滚利'，时间越长差距越大。", "tag": "fact_fix", "topic": "compound_interest", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：复利和单利有什么区别？\n答：", "answer": "单利只对本金计息；复利把每期利息计入本金，下一期继续计息，即'利滚利'，时间越长差距越大。", "tag": "fact_fix", "topic": "compound_interest", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：投资中风险和收益通常是什么关系？\n答：", "answer": "一般风险越高，投资者要求的预期收益越高；但高收益并不保证实现，风险与收益并非简单正比。", "tag": "fact_fix", "topic": "risk_return", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：投资中风险和收益通常是什么关系？\n答：", "answer": "一般风险越高，投资者要求的预期收益越高；但高收益并不保证实现，风险与收益并非简单正比。", "tag": "fact_fix", "topic": "risk_return", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：保险的基本原理是什么？\n答：", "answer": "通过收取保费建立保险基金，把少数人遭遇的风险损失分散给众多投保人承担，体现风险分担和互助；大数法则是其重要基础。", "tag": "fact_fix", "topic": "insurance", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：保险的基本原理是什么？\n答：", "answer": "通过收取保费建立保险基金，把少数人遭遇的风险损失分散给众多投保人承担，体现风险分担和互助；大数法则是其重要基础。", "tag": "fact_fix", "topic": "insurance", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：增值税是对什么环节征收的税？\n答：", "answer": "对商品或服务在流转过程中产生的增值额征收的流转税；中国自2016年全面推开营改增后，增值税覆盖货物和服务。", "tag": "fact_fix", "topic": "vat", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：增值税是对什么环节征收的税？\n答：", "answer": "对商品或服务在流转过程中产生的增值额征收的流转税；中国自2016年全面推开营改增后，增值税覆盖货物和服务。", "tag": "fact_fix", "topic": "vat", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：累进税和比例税有什么区别？\n答：", "answer": "累进税随应纳税所得额增加而适用更高税率，如个人所得税；比例税不论数额大小按同一比例征收。", "tag": "fact_fix", "topic": "progressive_tax", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：累进税和比例税有什么区别？\n答：", "answer": "累进税随应纳税所得额增加而适用更高税率，如个人所得税；比例税不论数额大小按同一比例征收。", "tag": "fact_fix", "topic": "progressive_tax", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：世界贸易组织（WTO）成立于哪一年？它的主要职能是什么？\n答：", "answer": "1995年成立（取代关税与贸易总协定）；负责制定和监督多边贸易规则、组织贸易谈判、解决贸易争端。", "tag": "fact_fix", "topic": "wto", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：世界贸易组织（WTO）成立于哪一年？它的主要职能是什么？\n答：", "answer": "1995年成立（取代关税与贸易总协定）；负责制定和监督多边贸易规则、组织贸易谈判、解决贸易争端。", "tag": "fact_fix", "topic": "wto", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：布雷顿森林体系确立了怎样的国际货币体系？\n答：", "answer": "1944年建立，核心是美元与黄金挂钩、其他国家货币与美元挂钩，实行可调整的固定汇率制；20世纪70年代解体。", "tag": "fact_fix", "topic": "bretton_woods", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：布雷顿森林体系确立了怎样的国际货币体系？\n答：", "answer": "1944年建立，核心是美元与黄金挂钩、其他国家货币与美元挂钩，实行可调整的固定汇率制；20世纪70年代解体。", "tag": "fact_fix", "topic": "bretton_woods", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：欧元是哪一年正式启动的？\n答：", "answer": "1999年1月1日作为记账货币正式启动，2002年1月1日现金进入流通；欧元是欧元区国家的共同货币。", "tag": "fact_fix", "topic": "euro", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：欧元是哪一年正式启动的？\n答：", "answer": "1999年1月1日作为记账货币正式启动，2002年1月1日现金进入流通；欧元是欧元区国家的共同货币。", "tag": "fact_fix", "topic": "euro", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：垄断会导致什么效率损失？\n答：", "answer": "垄断者可能通过限制产量、提高价格获取超额利润，造成资源配置效率下降和消费者福利损失；因此各国制定反垄断法加以规制。", "tag": "fact_fix", "topic": "monopoly", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：垄断会导致什么效率损失？\n答：", "answer": "垄断者可能通过限制产量、提高价格获取超额利润，造成资源配置效率下降和消费者福利损失；因此各国制定反垄断法加以规制。", "tag": "fact_fix", "topic": "monopoly", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：边际成本指什么？\n答：", "answer": "厂商每增加一单位产量所增加的总成本；短期内边际成本常先降后升，数字产品的边际成本往往接近零。", "tag": "fact_fix", "topic": "marginal_cost", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：边际成本指什么？\n答：", "answer": "厂商每增加一单位产量所增加的总成本；短期内边际成本常先降后升，数字产品的边际成本往往接近零。", "tag": "fact_fix", "topic": "marginal_cost", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：诺贝尔经济学奖是哪一年设立的？第一次颁奖又在哪一年？\n答：", "answer": "1968年由瑞典中央银行出资设立，1969年首次颁发；正式名称为'瑞典中央银行纪念阿尔弗雷德·诺贝尔经济学奖'。", "tag": "fact_fix", "topic": "nobel_economics", "src": "base", "category": "经济"}
+{"prompt": "问：请直接回答：诺贝尔经济学奖是哪一年设立的？第一次颁奖又在哪一年？\n答：", "answer": "1968年由瑞典中央银行出资设立，1969年首次颁发；正式名称为'瑞典中央银行纪念阿尔弗雷德·诺贝尔经济学奖'。", "tag": "fact_fix", "topic": "nobel_economics", "src": "paraphrase", "category": "经济"}
+{"prompt": "问：我国现行宪法自1982年颁布以来，共进行过几次修正？\n答：", "answer": "5次：1988年、1993年、1999年、2004年和2018年。", "tag": "fact_fix", "topic": "constitution_amendments", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：我国现行宪法自1982年颁布以来，共进行过几次修正？\n答：", "answer": "5次：1988年、1993年、1999年、2004年和2018年。", "tag": "fact_fix", "topic": "constitution_amendments", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：我国的最高国家权力机关是什么？\n答：", "answer": "全国人民代表大会；它的常设机关是全国人民代表大会常务委员会。", "tag": "fact_fix", "topic": "npc", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：我国的最高国家权力机关是什么？\n答：", "answer": "全国人民代表大会；它的常设机关是全国人民代表大会常务委员会。", "tag": "fact_fix", "topic": "npc", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：我国的最高国家行政机关是什么？\n答：", "answer": "国务院，即中央人民政府；实行总理负责制。", "tag": "fact_fix", "topic": "state_council", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：我国的最高国家行政机关是什么？\n答：", "answer": "国务院，即中央人民政府；实行总理负责制。", "tag": "fact_fix", "topic": "state_council", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：我国人民法院审理案件实行什么审级制度？\n答：", "answer": "两审终审制：一般案件经过两级人民法院审判即告终结，但法律另有规定的除外。", "tag": "fact_fix", "topic": "courts", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：我国人民法院审理案件实行什么审级制度？\n答：", "answer": "两审终审制：一般案件经过两级人民法院审判即告终结，但法律另有规定的除外。", "tag": "fact_fix", "topic": "courts", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：人民检察院在我国国家机构中属于什么机关？\n答：", "answer": "国家的法律监督机关；依法独立行使检察权，对诉讼活动进行监督并提起公诉。", "tag": "fact_fix", "topic": "procuratorate", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：人民检察院在我国国家机构中属于什么机关？\n答：", "answer": "国家的法律监督机关；依法独立行使检察权，对诉讼活动进行监督并提起公诉。", "tag": "fact_fix", "topic": "procuratorate", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：新中国成立以来第一部以'法典'命名的法律是什么？它何时施行？\n答：", "answer": "《中华人民共和国民法典》，2021年1月1日起施行；共七编，被称为'社会生活的百科全书'。", "tag": "fact_fix", "topic": "civil_code", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：新中国成立以来第一部以'法典'命名的法律是什么？它何时施行？\n答：", "answer": "《中华人民共和国民法典》，2021年1月1日起施行；共七编，被称为'社会生活的百科全书'。", "tag": "fact_fix", "topic": "civil_code", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：根据《民法典》，年满多少周岁的自然人为成年人？几周岁以上的未成年人属于限制民事行为能力人？\n答：", "answer": "18周岁以上为成年人；8周岁以上的未成年人为限制民事行为能力人，不满8周岁的为无民事行为能力人。", "tag": "fact_fix", "topic": "civil_capacity", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：根据《民法典》，年满多少周岁的自然人为成年人？几周岁以上的未成年人属于限制民事行为能力人？\n答：", "answer": "18周岁以上为成年人；8周岁以上的未成年人为限制民事行为能力人，不满8周岁的为无民事行为能力人。", "tag": "fact_fix", "topic": "civil_capacity", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：向人民法院请求保护民事权利的普通诉讼时效期间是多长？\n答：", "answer": "3年，自权利人知道或者应当知道权利受到损害以及义务人之日起计算；法律另有规定的除外。", "tag": "fact_fix", "topic": "limitation", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：向人民法院请求保护民事权利的普通诉讼时效期间是多长？\n答：", "answer": "3年，自权利人知道或者应当知道权利受到损害以及义务人之日起计算；法律另有规定的除外。", "tag": "fact_fix", "topic": "limitation", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：我国法定的结婚年龄是多少？\n答：", "answer": "男不得早于22周岁，女不得早于20周岁；结婚应当男女双方完全自愿，并亲自到婚姻登记机关申请结婚登记。", "tag": "fact_fix", "topic": "marriage_age", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：我国法定的结婚年龄是多少？\n答：", "answer": "男不得早于22周岁，女不得早于20周岁；结婚应当男女双方完全自愿，并亲自到婚姻登记机关申请结婚登记。", "tag": "fact_fix", "topic": "marriage_age", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：法定继承的第一顺序继承人包括哪些人？\n答：", "answer": "配偶、子女、父母；第二顺序继承人为兄弟姐妹、祖父母、外祖父母。", "tag": "fact_fix", "topic": "inheritance_order", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：法定继承的第一顺序继承人包括哪些人？\n答：", "answer": "配偶、子女、父母；第二顺序继承人为兄弟姐妹、祖父母、外祖父母。", "tag": "fact_fix", "topic": "inheritance_order", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：《民法典》施行后，如果立有数份内容相抵触的遗嘱，应以哪一份为准？\n答：", "answer": "以最后的遗嘱为准；《民法典》取消了公证遗嘱优先的规定，但遗嘱必须符合法定形式才有效。", "tag": "fact_fix", "topic": "will_last", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：《民法典》施行后，如果立有数份内容相抵触的遗嘱，应以哪一份为准？\n答：", "answer": "以最后的遗嘱为准；《民法典》取消了公证遗嘱优先的规定，但遗嘱必须符合法定形式才有效。", "tag": "fact_fix", "topic": "will_last", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：我国法律规定的未成年人是指多少周岁以下的公民？\n答：", "answer": "未满18周岁的公民；未成年人保护法、预防未成年人犯罪法等对未成年人权益给予特别保护。", "tag": "fact_fix", "topic": "minor_definition", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：我国法律规定的未成年人是指多少周岁以下的公民？\n答：", "answer": "未满18周岁的公民；未成年人保护法、预防未成年人犯罪法等对未成年人权益给予特别保护。", "tag": "fact_fix", "topic": "minor_definition", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：我国刑法规定，已满多少周岁的人犯罪应当负刑事责任？\n答：", "answer": "已满16周岁；已满14周岁不满16周岁的人，仅对故意杀人、故意伤害致人重伤或者死亡等八类严重犯罪负刑事责任；已满12周岁不满14周岁的人在特定情形下经最高人民检察院核准追诉的，也应负刑事责任。", "tag": "fact_fix", "topic": "criminal_age", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：我国刑法规定，已满多少周岁的人犯罪应当负刑事责任？\n答：", "answer": "已满16周岁；已满14周岁不满16周岁的人，仅对故意杀人、故意伤害致人重伤或者死亡等八类严重犯罪负刑事责任；已满12周岁不满14周岁的人在特定情形下经最高人民检察院核准追诉的，也应负刑事责任。", "tag": "fact_fix", "topic": "criminal_age", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：正当防卫需要满足什么核心条件？\n答：", "answer": "为了使国家、公共利益、本人或他人的人身、财产和其他权利免受正在进行的不法侵害，而采取的制止不法侵害的行为；明显超过必要限度造成重大损害的应负刑事责任。", "tag": "fact_fix", "topic": "self_defense", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：正当防卫需要满足什么核心条件？\n答：", "answer": "为了使国家、公共利益、本人或他人的人身、财产和其他权利免受正在进行的不法侵害，而采取的制止不法侵害的行为；明显超过必要限度造成重大损害的应负刑事责任。", "tag": "fact_fix", "topic": "self_defense", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：行政诉讼中，通常由谁作为被告？\n答：", "answer": "作出行政行为的行政机关；公民、法人或其他组织认为行政行为侵犯其合法权益，可依法提起行政诉讼。", "tag": "fact_fix", "topic": "administrative_litigation", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：行政诉讼中，通常由谁作为被告？\n答：", "answer": "作出行政行为的行政机关；公民、法人或其他组织认为行政行为侵犯其合法权益，可依法提起行政诉讼。", "tag": "fact_fix", "topic": "administrative_litigation", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：消费者权益保护中的'三包'指什么？\n答：", "answer": "包修、包换、包退（修理、更换、退货）；经营者应依法履行三包义务。", "tag": "fact_fix", "topic": "three_guarantees", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：消费者权益保护中的'三包'指什么？\n答：", "answer": "包修、包换、包退（修理、更换、退货）；经营者应依法履行三包义务。", "tag": "fact_fix", "topic": "three_guarantees", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：我国《反垄断法》主要规制哪三类垄断行为？\n答：", "answer": "经营者达成垄断协议、滥用市场支配地位、具有或者可能具有排除限制竞争效果的经营者集中；此外还包括滥用行政权力排除限制竞争。", "tag": "fact_fix", "topic": "anti_monopoly", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：我国《反垄断法》主要规制哪三类垄断行为？\n答：", "answer": "经营者达成垄断协议、滥用市场支配地位、具有或者可能具有排除限制竞争效果的经营者集中；此外还包括滥用行政权力排除限制竞争。", "tag": "fact_fix", "topic": "anti_monopoly", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：著作权自什么时候产生？需要登记吗？\n答：", "answer": "著作权自作品创作完成之日起自动产生，无需登记；登记可以作为权利证明，但不是取得权利的前提。", "tag": "fact_fix", "topic": "copyright_auto", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：著作权自什么时候产生？需要登记吗？\n答：", "answer": "著作权自作品创作完成之日起自动产生，无需登记；登记可以作为权利证明，但不是取得权利的前提。", "tag": "fact_fix", "topic": "copyright_auto", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：授予专利权的发明和实用新型应当具备哪些条件？\n答：", "answer": "新颖性、创造性和实用性；外观设计专利则要求具有新颖性并富有美感、适于工业应用。", "tag": "fact_fix", "topic": "patent_conditions", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：授予专利权的发明和实用新型应当具备哪些条件？\n答：", "answer": "新颖性、创造性和实用性；外观设计专利则要求具有新颖性并富有美感、适于工业应用。", "tag": "fact_fix", "topic": "patent_conditions", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：注册商标的有效期是多少年？期满后可以续展吗？\n答：", "answer": "10年，自核准注册之日起计算；期满需要继续使用的，应当在规定期限内办理续展，每次续展有效期10年。", "tag": "fact_fix", "topic": "trademark_10", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：注册商标的有效期是多少年？期满后可以续展吗？\n答：", "answer": "10年，自核准注册之日起计算；期满需要继续使用的，应当在规定期限内办理续展，每次续展有效期10年。", "tag": "fact_fix", "topic": "trademark_10", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：处理个人信息应当遵循哪些基本原则？\n答：", "answer": "合法、正当、必要和诚信原则，坚持最小必要，公开透明，征得个人同意（法律另有规定的除外），并采取安全保护措施。", "tag": "fact_fix", "topic": "personal_info", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：处理个人信息应当遵循哪些基本原则？\n答：", "answer": "合法、正当、必要和诚信原则，坚持最小必要，公开透明，征得个人同意（法律另有规定的除外），并采取安全保护措施。", "tag": "fact_fix", "topic": "personal_info", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：用人单位安排劳动者在法定休假日工作的，应支付不低于工资的多少比例的加班工资？\n答：", "answer": "不低于300%；工作日延长工作时间不低于150%，休息日安排工作又不能补休的不低于200%。", "tag": "fact_fix", "topic": "overtime_pay", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：用人单位安排劳动者在法定休假日工作的，应支付不低于工资的多少比例的加班工资？\n答：", "answer": "不低于300%；工作日延长工作时间不低于150%，休息日安排工作又不能补休的不低于200%。", "tag": "fact_fix", "topic": "overtime_pay", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：我国社会保险通常包括哪几项？\n答：", "answer": "基本养老保险、基本医疗保险、工伤保险、失业保险和生育保险（常称'五险'）；由用人单位和个人依法缴纳。", "tag": "fact_fix", "topic": "social_insurance", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：我国社会保险通常包括哪几项？\n答：", "answer": "基本养老保险、基本医疗保险、工伤保险、失业保险和生育保险（常称'五险'）；由用人单位和个人依法缴纳。", "tag": "fact_fix", "topic": "social_insurance", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：我国《环境保护法》规定的环境日是哪一天？\n答：", "answer": "每年6月5日；该法于2014年修订后明确了环境日。", "tag": "fact_fix", "topic": "environment_day", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：我国《环境保护法》规定的环境日是哪一天？\n答：", "answer": "每年6月5日；该法于2014年修订后明确了环境日。", "tag": "fact_fix", "topic": "environment_day", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：我国的国家宪法日是哪一天？\n答：", "answer": "12月4日；1982年现行宪法在这一天通过，国家通过多种形式开展宪法宣传教育活动。", "tag": "fact_fix", "topic": "constitution_day", "src": "base", "category": "法律"}
+{"prompt": "问：请直接回答：我国的国家宪法日是哪一天？\n答：", "answer": "12月4日；1982年现行宪法在这一天通过，国家通过多种形式开展宪法宣传教育活动。", "tag": "fact_fix", "topic": "constitution_day", "src": "paraphrase", "category": "法律"}
+{"prompt": "问：操作系统的主要功能包括哪几方面？\n答：", "answer": "进程（处理机）管理、内存管理、文件管理、设备管理和用户接口等；它负责管理计算机硬件与软件资源，为用户和程序提供服务。", "tag": "fact_fix", "topic": "os_functions", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：操作系统的主要功能包括哪几方面？\n答：", "answer": "进程（处理机）管理、内存管理、文件管理、设备管理和用户接口等；它负责管理计算机硬件与软件资源，为用户和程序提供服务。", "tag": "fact_fix", "topic": "os_functions", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：进程和线程的主要区别是什么？\n答：", "answer": "进程是资源分配的基本单位，拥有独立地址空间；线程是CPU调度的基本单位，同一进程内的线程共享地址空间和资源，切换开销更小。", "tag": "fact_fix", "topic": "process_thread", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：进程和线程的主要区别是什么？\n答：", "answer": "进程是资源分配的基本单位，拥有独立地址空间；线程是CPU调度的基本单位，同一进程内的线程共享地址空间和资源，切换开销更小。", "tag": "fact_fix", "topic": "process_thread", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：产生死锁的四个必要条件是什么？\n答：", "answer": "互斥、占有并等待（请求与保持）、不可剥夺（非抢占）、循环等待；破坏其中任一条件可预防死锁。", "tag": "fact_fix", "topic": "deadlock", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：产生死锁的四个必要条件是什么？\n答：", "answer": "互斥、占有并等待（请求与保持）、不可剥夺（非抢占）、循环等待；破坏其中任一条件可预防死锁。", "tag": "fact_fix", "topic": "deadlock", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：虚拟内存的作用是什么？\n答：", "answer": "把内存和外存结合起来，给程序提供比物理内存更大的地址空间；程序只把当前需要的部分调入内存，从而提高内存利用率并支持多道程序运行。", "tag": "fact_fix", "topic": "virtual_memory", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：虚拟内存的作用是什么？\n答：", "answer": "把内存和外存结合起来，给程序提供比物理内存更大的地址空间；程序只把当前需要的部分调入内存，从而提高内存利用率并支持多道程序运行。", "tag": "fact_fix", "topic": "virtual_memory", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：常见的页面置换算法有哪些？LRU的含义是什么？\n答：", "answer": "OPT（最佳置换）、FIFO（先进先出）、LRU（最近最久未使用）、Clock等；LRU淘汰最长时间未被访问的页面。", "tag": "fact_fix", "topic": "page_replacement", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：常见的页面置换算法有哪些？LRU的含义是什么？\n答：", "answer": "OPT（最佳置换）、FIFO（先进先出）、LRU（最近最久未使用）、Clock等；LRU淘汰最长时间未被访问的页面。", "tag": "fact_fix", "topic": "page_replacement", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：文件系统的主要作用是什么？\n答：", "answer": "在存储设备上组织、存储和检索文件，管理目录结构、文件权限和磁盘空间分配；常见文件系统有NTFS、ext4、FAT32等。", "tag": "fact_fix", "topic": "filesystem", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：文件系统的主要作用是什么？\n答：", "answer": "在存储设备上组织、存储和检索文件，管理目录结构、文件权限和磁盘空间分配；常见文件系统有NTFS、ext4、FAT32等。", "tag": "fact_fix", "topic": "filesystem", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：计算机中的中断是什么？它有什么作用？\n答：", "answer": "CPU在执行程序时收到外部或内部事件请求，暂停当前程序转去执行中断处理程序，处理完再返回；用于I/O处理、异常处理和系统调用。", "tag": "fact_fix", "topic": "interrupt", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：计算机中的中断是什么？它有什么作用？\n答：", "answer": "CPU在执行程序时收到外部或内部事件请求，暂停当前程序转去执行中断处理程序，处理完再返回；用于I/O处理、异常处理和系统调用。", "tag": "fact_fix", "topic": "interrupt", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：编译程序通常包括哪些阶段？\n答：", "answer": "词法分析、语法分析、语义分析、中间代码生成、代码优化和目标代码生成；链接后形成可执行文件。", "tag": "fact_fix", "topic": "compile_steps", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：编译程序通常包括哪些阶段？\n答：", "answer": "词法分析、语法分析、语义分析、中间代码生成、代码优化和目标代码生成；链接后形成可执行文件。", "tag": "fact_fix", "topic": "compile_steps", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：栈和队列在存取数据时分别遵循什么原则？\n答：", "answer": "栈遵循先进后出（LIFO），只在栈顶插入和删除；队列遵循先进先出（FIFO），在队尾插入、队头删除。", "tag": "fact_fix", "topic": "stack_queue", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：栈和队列在存取数据时分别遵循什么原则？\n答：", "answer": "栈遵循先进后出（LIFO），只在栈顶插入和删除；队列遵循先进先出（FIFO），在队尾插入、队头删除。", "tag": "fact_fix", "topic": "stack_queue", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：数组和链表在存储和访问方式上有什么区别？\n答：", "answer": "数组元素连续存储，可按下标随机访问，但插入删除需移动元素；链表节点通过指针连接，插入删除方便，但只能顺序访问，额外占用指针空间。", "tag": "fact_fix", "topic": "list_array", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：数组和链表在存储和访问方式上有什么区别？\n答：", "answer": "数组元素连续存储，可按下标随机访问，但插入删除需移动元素；链表节点通过指针连接，插入删除方便，但只能顺序访问，额外占用指针空间。", "tag": "fact_fix", "topic": "list_array", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：哈希表为什么可能出现冲突？常见解决方法有哪些？\n答：", "answer": "不同的键可能映射到同一个哈希地址；解决方法有开放地址法（线性探测等）和链地址法（拉链法），必要时再哈希。", "tag": "fact_fix", "topic": "hash_table", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：哈希表为什么可能出现冲突？常见解决方法有哪些？\n答：", "answer": "不同的键可能映射到同一个哈希地址；解决方法有开放地址法（线性探测等）和链地址法（拉链法），必要时再哈希。", "tag": "fact_fix", "topic": "hash_table", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：二叉搜索树中结点的值有什么排列规律？\n答：", "answer": "对任意结点，其左子树所有结点的值小于它，右子树所有结点的值大于它；中序遍历可得到有序序列。", "tag": "fact_fix", "topic": "bst", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：二叉搜索树中结点的值有什么排列规律？\n答：", "answer": "对任意结点，其左子树所有结点的值小于它，右子树所有结点的值大于它；中序遍历可得到有序序列。", "tag": "fact_fix", "topic": "bst", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：AVL树和红黑树属于哪类数据结构？它们解决什么问题？\n答：", "answer": "都是平衡二叉查找树（红黑树是近似平衡）；通过旋转等调整保持树高较低，使查找、插入、删除保持O(log n)量级。", "tag": "fact_fix", "topic": "avl", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：AVL树和红黑树属于哪类数据结构？它们解决什么问题？\n答：", "answer": "都是平衡二叉查找树（红黑树是近似平衡）；通过旋转等调整保持树高较低，使查找、插入、删除保持O(log n)量级。", "tag": "fact_fix", "topic": "avl", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：堆这种数据结构常用来实现什么？\n答：", "answer": "优先队列；堆是一棵完全二叉树，大根堆的根结点最大、小根堆的根结点最小，插入和删除堆顶元素的时间复杂度为O(log n)。", "tag": "fact_fix", "topic": "heap", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：堆这种数据结构常用来实现什么？\n答：", "answer": "优先队列；堆是一棵完全二叉树，大根堆的根结点最大、小根堆的根结点最小，插入和删除堆顶元素的时间复杂度为O(log n)。", "tag": "fact_fix", "topic": "heap", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：深度优先遍历和广度优先遍历各用什么数据结构辅助实现？\n答：", "answer": "深度优先搜索（DFS）通常用栈（或递归）实现；广度优先搜索（BFS）通常用队列实现。", "tag": "fact_fix", "topic": "dfs_bfs", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：深度优先遍历和广度优先遍历各用什么数据结构辅助实现？\n答：", "answer": "深度优先搜索（DFS）通常用栈（或递归）实现；广度优先搜索（BFS）通常用队列实现。", "tag": "fact_fix", "topic": "dfs_bfs", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：Dijkstra算法用于解决什么问题？它对边权有什么要求？\n答：", "answer": "求图中单源最短路径；要求所有边权非负，常用优先队列优化到O((V+E)logV)；负权边需用Bellman-Ford等算法。", "tag": "fact_fix", "topic": "dijkstra", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：Dijkstra算法用于解决什么问题？它对边权有什么要求？\n答：", "answer": "求图中单源最短路径；要求所有边权非负，常用优先队列优化到O((V+E)logV)；负权边需用Bellman-Ford等算法。", "tag": "fact_fix", "topic": "dijkstra", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：Prim算法和Kruskal算法都能求什么？它们的主要区别是什么？\n答：", "answer": "都能求加权连通图的最小生成树；Prim从某个顶点出发逐步扩展，适合稠密图；Kruskal按边权从小到大选边并查环，适合稀疏图。", "tag": "fact_fix", "topic": "mst", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：Prim算法和Kruskal算法都能求什么？它们的主要区别是什么？\n答：", "answer": "都能求加权连通图的最小生成树；Prim从某个顶点出发逐步扩展，适合稠密图；Kruskal按边权从小到大选边并查环，适合稀疏图。", "tag": "fact_fix", "topic": "mst", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：拓扑排序适用于哪类图？它有什么应用？\n答：", "answer": "有向无环图（DAG）；把顶点排成线性序列，使每条有向边从序列前面的顶点指向后面的顶点，常用于任务调度、依赖分析和课程安排。", "tag": "fact_fix", "topic": "topo_sort", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：拓扑排序适用于哪类图？它有什么应用？\n答：", "answer": "有向无环图（DAG）；把顶点排成线性序列，使每条有向边从序列前面的顶点指向后面的顶点，常用于任务调度、依赖分析和课程安排。", "tag": "fact_fix", "topic": "topo_sort", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：快速排序的平均时间复杂度和最坏时间复杂度分别是多少？\n答：", "answer": "平均O(n log n)，最坏O(n²)（如每次划分极不均匀时）；可通过随机选基准或三数取中降低最坏情况概率。", "tag": "fact_fix", "topic": "quicksort", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：快速排序的平均时间复杂度和最坏时间复杂度分别是多少？\n答：", "answer": "平均O(n log n)，最坏O(n²)（如每次划分极不均匀时）；可通过随机选基准或三数取中降低最坏情况概率。", "tag": "fact_fix", "topic": "quicksort", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：使用二分查找的前提是什么？它的时间复杂度是多少？\n答：", "answer": "数据必须有序（或在满足单调性的条件下）；每次比较后把查找范围缩小一半，时间复杂度O(log n)。", "tag": "fact_fix", "topic": "binary_search", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：使用二分查找的前提是什么？它的时间复杂度是多少？\n答：", "answer": "数据必须有序（或在满足单调性的条件下）；每次比较后把查找范围缩小一半，时间复杂度O(log n)。", "tag": "fact_fix", "topic": "binary_search", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：TCP建立连接的三次握手过程是什么？\n答：", "answer": "客户端发送SYN；服务器回复SYN+ACK；客户端再发送ACK确认；三次握手后双方建立连接，完成序号同步与双向确认。", "tag": "fact_fix", "topic": "tcp_handshake", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：TCP建立连接的三次握手过程是什么？\n答：", "answer": "客户端发送SYN；服务器回复SYN+ACK；客户端再发送ACK确认；三次握手后双方建立连接，完成序号同步与双向确认。", "tag": "fact_fix", "topic": "tcp_handshake", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：TCP和UDP在可靠性和连接方式上有什么区别？\n答：", "answer": "TCP面向连接、提供可靠传输和流量控制，开销较大；UDP无连接、不保证可靠交付，但开销小、实时性好，适合音视频等场景。", "tag": "fact_fix", "topic": "tcp_udp", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：TCP和UDP在可靠性和连接方式上有什么区别？\n答：", "answer": "TCP面向连接、提供可靠传输和流量控制，开销较大；UDP无连接、不保证可靠交付，但开销小、实时性好，适合音视频等场景。", "tag": "fact_fix", "topic": "tcp_udp", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：HTTPS相比HTTP主要增加了什么机制？\n答：", "answer": "在HTTP和TCP之间加入TLS/SSL加密层，提供加密传输、身份认证和数据完整性校验；默认使用443端口。", "tag": "fact_fix", "topic": "https", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：HTTPS相比HTTP主要增加了什么机制？\n答：", "answer": "在HTTP和TCP之间加入TLS/SSL加密层，提供加密传输、身份认证和数据完整性校验；默认使用443端口。", "tag": "fact_fix", "topic": "https", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：Cookie和Session在Web开发中分别用于什么？\n答：", "answer": "Cookie是保存在客户端的小段数据，常用于保存会话ID或用户偏好；Session是服务端保存的用户会话状态，通过Cookie中的会话ID关联。", "tag": "fact_fix", "topic": "cookie_session", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：Cookie和Session在Web开发中分别用于什么？\n答：", "answer": "Cookie是保存在客户端的小段数据，常用于保存会话ID或用户偏好；Session是服务端保存的用户会话状态，通过Cookie中的会话ID关联。", "tag": "fact_fix", "topic": "cookie_session", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：数据库事务的ACID特性指什么？\n答：", "answer": "原子性（Atomicity）、一致性（Consistency）、隔离性（Isolation）、持久性（Durability）；保证事务要么全部成功要么全部回滚。", "tag": "fact_fix", "topic": "acid", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：数据库事务的ACID特性指什么？\n答：", "answer": "原子性（Atomicity）、一致性（Consistency）、隔离性（Isolation）、持久性（Durability）；保证事务要么全部成功要么全部回滚。", "tag": "fact_fix", "topic": "acid", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：关系数据库中的主键和外键分别起什么作用？\n答：", "answer": "主键唯一标识表中每一行，不能重复且一般不能为空；外键建立表与表之间的联系，其值参照另一张表的主键或候选键。", "tag": "fact_fix", "topic": "primary_foreign_key", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：关系数据库中的主键和外键分别起什么作用？\n答：", "answer": "主键唯一标识表中每一行，不能重复且一般不能为空；外键建立表与表之间的联系，其值参照另一张表的主键或候选键。", "tag": "fact_fix", "topic": "primary_foreign_key", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：SQL中的INNER JOIN和LEFT JOIN有什么区别？\n答：", "answer": "INNER JOIN只返回两表连接条件匹配的行；LEFT JOIN返回左表全部行，右表无匹配时相应列补NULL。", "tag": "fact_fix", "topic": "sql_join", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：SQL中的INNER JOIN和LEFT JOIN有什么区别？\n答：", "answer": "INNER JOIN只返回两表连接条件匹配的行；LEFT JOIN返回左表全部行，右表无匹配时相应列补NULL。", "tag": "fact_fix", "topic": "sql_join", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：数据库索引为什么能加快查询？它有什么代价？\n答：", "answer": "索引通常用B+树等结构组织，可缩小查找范围、减少磁盘I/O；但会占用存储空间，并在插入、删除、更新时增加维护开销。", "tag": "fact_fix", "topic": "index", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：数据库索引为什么能加快查询？它有什么代价？\n答：", "answer": "索引通常用B+树等结构组织，可缩小查找范围、减少磁盘I/O；但会占用存储空间，并在插入、删除、更新时增加维护开销。", "tag": "fact_fix", "topic": "index", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：程序访问中的局部性原理包括哪两种？\n答：", "answer": "时间局部性（刚访问的数据可能再次被访问）和空间局部性（访问某数据时附近数据也可能被访问）；缓存和预取技术都利用了这一原理。", "tag": "fact_fix", "topic": "cache_locality", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：程序访问中的局部性原理包括哪两种？\n答：", "answer": "时间局部性（刚访问的数据可能再次被访问）和空间局部性（访问某数据时附近数据也可能被访问）；缓存和预取技术都利用了这一原理。", "tag": "fact_fix", "topic": "cache_locality", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：Git属于什么类型的版本控制系统？\n答：", "answer": "分布式版本控制系统；每个开发者本地都有完整仓库和历史记录，支持分支、合并和离线提交。", "tag": "fact_fix", "topic": "git", "src": "base", "category": "计算机"}
+{"prompt": "问：请直接回答：Git属于什么类型的版本控制系统？\n答：", "answer": "分布式版本控制系统；每个开发者本地都有完整仓库和历史记录，支持分支、合并和离线提交。", "tag": "fact_fix", "topic": "git", "src": "paraphrase", "category": "计算机"}
+{"prompt": "问：勾股定理的内容是什么？\n答：", "answer": "直角三角形两条直角边的平方和等于斜边的平方，即a²+b²=c²（c为斜边）；勾股定理的逆定理也成立。", "tag": "fact_fix", "topic": "pythagorean", "src": "base", "category": "数学统计"}
+{"prompt": "问：请直接回答：勾股定理的内容是什么？\n答：", "answer": "直角三角形两条直角边的平方和等于斜边的平方，即a²+b²=c²（c为斜边）；勾股定理的逆定理也成立。", "tag": "fact_fix", "topic": "pythagorean", "src": "paraphrase", "category": "数学统计"}
+{"prompt": "问：质数（素数）的定义是什么？\n答：", "answer": "大于1的自然数中，除了1和它本身外不再有其他因数的数；2是最小的质数，也是唯一的偶质数。", "tag": "fact_fix", "topic": "prime", "src": "base", "category": "数学统计"}
+{"prompt": "问：请直接回答：质数（素数）的定义是什么？\n答：", "answer": "大于1的自然数中，除了1和它本身外不再有其他因数的数；2是最小的质数，也是唯一的偶质数。", "tag": "fact_fix", "topic": "prime", "src": "paraphrase", "category": "数学统计"}
+{"prompt": "问：两个正整数的最大公约数和最小公倍数有什么关系？\n答：", "answer": "两数的乘积等于它们的最大公约数与最小公倍数的乘积；求最大公约数常用辗转相除法。", "tag": "fact_fix", "topic": "gcd_lcm", "src": "base", "category": "数学统计"}
+{"prompt": "问：请直接回答：两个正整数的最大公约数和最小公倍数有什么关系？\n答：", "answer": "两数的乘积等于它们的最大公约数与最小公倍数的乘积；求最大公约数常用辗转相除法。", "tag": "fact_fix", "topic": "gcd_lcm", "src": "paraphrase", "category": "数学统计"}
+{"prompt": "问：离散型随机变量的数学期望如何计算？\n答：", "answer": "期望等于每个可能取值与其对应概率乘积的总和，即E(X)=Σxᵢpᵢ；它反映随机变量取值的平均水平。", "tag": "fact_fix", "topic": "expected_value", "src": "base", "category": "数学统计"}
+{"prompt": "问：请直接回答：离散型随机变量的数学期望如何计算？\n答：", "answer": "期望等于每个可能取值与其对应概率乘积的总和，即E(X)=Σxᵢpᵢ；它反映随机变量取值的平均水平。", "tag": "fact_fix", "topic": "expected_value", "src": "paraphrase", "category": "数学统计"}
+{"prompt": "问：正态分布曲线有什么形状特征？'3σ原则'指什么？\n答：", "answer": "以均值为中心、左右对称的钟形曲线；约68.3%的数据落在均值±1σ内，约95.4%在±2σ内，约99.7%在±3σ内。", "tag": "fact_fix", "topic": "normal_distribution", "src": "base", "category": "数学统计"}
+{"prompt": "问：请直接回答：正态分布曲线有什么形状特征？'3σ原则'指什么？\n答：", "answer": "以均值为中心、左右对称的钟形曲线；约68.3%的数据落在均值±1σ内，约95.4%在±2σ内，约99.7%在±3σ内。", "tag": "fact_fix", "topic": "normal_distribution", "src": "paraphrase", "category": "数学统计"}
+{"prompt": "问：健康成年人安静时的腋下体温大约是多少？\n答：", "answer": "约36.0–37.0℃；口腔温度略高，腋温测量方便，体温可随昼夜和活动略有波动。", "tag": "fact_fix", "topic": "body_temperature", "src": "base", "category": "健康医学"}
+{"prompt": "问：请直接回答：健康成年人安静时的腋下体温大约是多少？\n答：", "answer": "约36.0–37.0℃；口腔温度略高，腋温测量方便，体温可随昼夜和活动略有波动。", "tag": "fact_fix", "topic": "body_temperature", "src": "paraphrase", "category": "健康医学"}
+{"prompt": "问：健康成年人安静状态下的心率范围是多少？\n答：", "answer": "约60–100次/分钟；运动员安静心率可能更低。心率过快或过慢并伴有不适时应就医。", "tag": "fact_fix", "topic": "resting_heart_rate", "src": "base", "category": "健康医学"}
+{"prompt": "问：请直接回答：健康成年人安静状态下的心率范围是多少？\n答：", "answer": "约60–100次/分钟；运动员安静心率可能更低。心率过快或过慢并伴有不适时应就医。", "tag": "fact_fix", "topic": "resting_heart_rate", "src": "paraphrase", "category": "健康医学"}
+{"prompt": "问：诊室血压达到多少可诊断为高血压？\n答：", "answer": "在未使用降压药的情况下，非同日三次测量收缩压≥140 mmHg和/或舒张压≥90 mmHg，可诊断为高血压。", "tag": "fact_fix", "topic": "blood_pressure", "src": "base", "category": "健康医学"}
+{"prompt": "问：请直接回答：诊室血压达到多少可诊断为高血压？\n答：", "answer": "在未使用降压药的情况下，非同日三次测量收缩压≥140 mmHg和/或舒张压≥90 mmHg，可诊断为高血压。", "tag": "fact_fix", "topic": "blood_pressure", "src": "paraphrase", "category": "健康医学"}
+{"prompt": "问：BMI（身体质量指数）怎么计算？中国成人BMI多少算超重和肥胖？\n答：", "answer": "BMI=体重(kg)÷身高(m)²；中国成人BMI 18.5–23.9为正常，24.0–27.9为超重，≥28.0为肥胖。", "tag": "fact_fix", "topic": "bmi", "src": "base", "category": "健康医学"}
+{"prompt": "问：请直接回答：BMI（身体质量指数）怎么计算？中国成人BMI多少算超重和肥胖？\n答：", "answer": "BMI=体重(kg)÷身高(m)²；中国成人BMI 18.5–23.9为正常，24.0–27.9为超重，≥28.0为肥胖。", "tag": "fact_fix", "topic": "bmi", "src": "paraphrase", "category": "健康医学"}
+{"prompt": "问：Rh阴性血为什么常被称为'熊猫血'？\n答：", "answer": "在中国汉族人群中Rh阴性血的比例很低（约0.3%–0.4%），较为稀有，因此俗称'熊猫血'；Rh阴性者输血时需注意Rh血型相合。", "tag": "fact_fix", "topic": "rh_blood", "src": "base", "category": "健康医学"}
+{"prompt": "问：请直接回答：Rh阴性血为什么常被称为'熊猫血'？\n答：", "answer": "在中国汉族人群中Rh阴性血的比例很低（约0.3%–0.4%），较为稀有，因此俗称'熊猫血'；Rh阴性者输血时需注意Rh血型相合。", "tag": "fact_fix", "topic": "rh_blood", "src": "paraphrase", "category": "健康医学"}
+{"prompt": "问：长期严重缺乏维生素C会导致什么疾病？\n答：", "answer": "坏血病，表现为牙龈出血、皮下淤血、伤口愈合不良等；新鲜蔬菜和水果是维生素C的主要来源。", "tag": "fact_fix", "topic": "vitamin_c", "src": "base", "category": "健康医学"}
+{"prompt": "问：请直接回答：长期严重缺乏维生素C会导致什么疾病？\n答：", "answer": "坏血病，表现为牙龈出血、皮下淤血、伤口愈合不良等；新鲜蔬菜和水果是维生素C的主要来源。", "tag": "fact_fix", "topic": "vitamin_c", "src": "paraphrase", "category": "健康医学"}
+{"prompt": "问：维生素D的主要生理作用是什么？缺乏会影响什么？\n答：", "answer": "促进钙、磷吸收，维持骨骼健康；儿童缺乏可导致佝偻病，成人缺乏可导致骨软化症。适度晒太阳有助于皮肤合成维生素D。", "tag": "fact_fix", "topic": "vitamin_d", "src": "base", "category": "健康医学"}
+{"prompt": "问：请直接回答：维生素D的主要生理作用是什么？缺乏会影响什么？\n答：", "answer": "促进钙、磷吸收，维持骨骼健康；儿童缺乏可导致佝偻病，成人缺乏可导致骨软化症。适度晒太阳有助于皮肤合成维生素D。", "tag": "fact_fix", "topic": "vitamin_d", "src": "paraphrase", "category": "健康医学"}
+{"prompt": "问：碘是合成什么激素的重要原料？缺碘会引起什么疾病？\n答：", "answer": "甲状腺激素；长期缺碘可导致甲状腺肿（地方性甲状腺肿），胎儿和婴幼儿缺碘可能影响智力发育。加碘盐是常见预防措施。", "tag": "fact_fix", "topic": "iodine", "src": "base", "category": "健康医学"}
+{"prompt": "问：请直接回答：碘是合成什么激素的重要原料？缺碘会引起什么疾病？\n答：", "answer": "甲状腺激素；长期缺碘可导致甲状腺肿（地方性甲状腺肿），胎儿和婴幼儿缺碘可能影响智力发育。加碘盐是常见预防措施。", "tag": "fact_fix", "topic": "iodine", "src": "paraphrase", "category": "健康医学"}
+{"prompt": "问：铁在人体内主要参与什么功能？缺铁会导致什么？\n答：", "answer": "铁是血红蛋白的重要成分，参与氧气运输；缺铁可引起缺铁性贫血，表现为乏力、面色苍白等。", "tag": "fact_fix", "topic": "iron", "src": "base", "category": "健康医学"}
+{"prompt": "问：请直接回答：铁在人体内主要参与什么功能？缺铁会导致什么？\n答：", "answer": "铁是血红蛋白的重要成分，参与氧气运输；缺铁可引起缺铁性贫血，表现为乏力、面色苍白等。", "tag": "fact_fix", "topic": "iron", "src": "paraphrase", "category": "健康医学"}
+{"prompt": "问：钙在人体中主要分布在哪些部位？\n答：", "answer": "约99%的钙以磷酸盐等形式存在于骨骼和牙齿中，其余参与血液凝固、神经肌肉兴奋性等生理过程。", "tag": "fact_fix", "topic": "calcium", "src": "base", "category": "健康医学"}
+{"prompt": "问：请直接回答：钙在人体中主要分布在哪些部位？\n答：", "answer": "约99%的钙以磷酸盐等形式存在于骨骼和牙齿中，其余参与血液凝固、神经肌肉兴奋性等生理过程。", "tag": "fact_fix", "topic": "calcium", "src": "paraphrase", "category": "健康医学"}
+{"prompt": "问：人体蛋白质的基本组成单位是什么？哪些氨基酸是必需氨基酸？\n答：", "answer": "氨基酸；人体不能自身合成、必须从食物中获取的氨基酸叫必需氨基酸，成人有8种，婴儿需9种（含组氨酸）。", "tag": "fact_fix", "topic": "protein", "src": "base", "category": "健康医学"}
+{"prompt": "问：请直接回答：人体蛋白质的基本组成单位是什么？哪些氨基酸是必需氨基酸？\n答：", "answer": "氨基酸；人体不能自身合成、必须从食物中获取的氨基酸叫必需氨基酸，成人有8种，婴儿需9种（含组氨酸）。", "tag": "fact_fix", "topic": "protein", "src": "paraphrase", "category": "健康医学"}
+{"prompt": "问：膳食纤维对人体有什么作用？\n答：", "answer": "促进肠道蠕动、增加饱腹感、帮助控制血糖和血脂；主要来自全谷物、蔬菜、水果和豆类。", "tag": "fact_fix", "topic": "dietary_fiber", "src": "base", "category": "健康医学"}
+{"prompt": "问：请直接回答：膳食纤维对人体有什么作用？\n答：", "answer": "促进肠道蠕动、增加饱腹感、帮助控制血糖和血脂；主要来自全谷物、蔬菜、水果和豆类。", "tag": "fact_fix", "topic": "dietary_fiber", "src": "paraphrase", "category": "健康医学"}
+{"prompt": "问：传染病流行必须同时具备哪三个环节？\n答：", "answer": "传染源、传播途径和易感人群；预防措施可针对这三个环节，如控制传染源、切断传播途径、保护易感人群。", "tag": "fact_fix", "topic": "infection_chain", "src": "base", "category": "健康医学"}
+{"prompt": "问：请直接回答：传染病流行必须同时具备哪三个环节？\n答：", "answer": "传染源、传播途径和易感人群；预防措施可针对这三个环节，如控制传染源、切断传播途径、保护易感人群。", "tag": "fact_fix", "topic": "infection_chain", "src": "paraphrase", "category": "健康医学"}
+{"prompt": "问：接种疫苗获得的是主动免疫还是被动免疫？\n答：", "answer": "主动免疫；疫苗中的抗原刺激机体自身产生抗体和记忆细胞，产生保护作用需要一定时间，但维持时间通常较长。", "tag": "fact_fix", "topic": "active_immunity", "src": "base", "category": "健康医学"}
+{"prompt": "问：请直接回答：接种疫苗获得的是主动免疫还是被动免疫？\n答：", "answer": "主动免疫；疫苗中的抗原刺激机体自身产生抗体和记忆细胞，产生保护作用需要一定时间，但维持时间通常较长。", "tag": "fact_fix", "topic": "active_immunity", "src": "paraphrase", "category": "健康医学"}
+{"prompt": "问：抗生素能治疗病毒感染吗？为什么？\n答：", "answer": "不能。抗生素主要针对细菌等病原微生物，通过抑制或杀灭细菌发挥作用；普通感冒、流感等病毒感染使用抗生素无效，滥用还可能导致耐药。", "tag": "fact_fix", "topic": "antibiotics", "src": "base", "category": "健康医学"}
+{"prompt": "问：请直接回答：抗生素能治疗病毒感染吗？为什么？\n答：", "answer": "不能。抗生素主要针对细菌等病原微生物，通过抑制或杀灭细菌发挥作用；普通感冒、流感等病毒感染使用抗生素无效，滥用还可能导致耐药。", "tag": "fact_fix", "topic": "antibiotics", "src": "paraphrase", "category": "健康医学"}
+{"prompt": "问：成人心肺复苏时，胸外按压的频率和深度是多少？\n答：", "answer": "频率100–120次/分钟，深度约5–6厘米（按压胸骨下半部）；按压与人工呼吸比例为30:2，持续到专业急救人员到达。", "tag": "fact_fix", "topic": "cpr", "src": "base", "category": "健康医学"}
+{"prompt": "问：请直接回答：成人心肺复苏时，胸外按压的频率和深度是多少？\n答：", "answer": "频率100–120次/分钟，深度约5–6厘米（按压胸骨下半部）；按压与人工呼吸比例为30:2，持续到专业急救人员到达。", "tag": "fact_fix", "topic": "cpr", "src": "paraphrase", "category": "健康医学"}
+{"prompt": "问：海姆立克急救法用于处理什么情况？\n答：", "answer": "气道异物梗阻（噎住）；对意识清醒的成人，站在其身后，双手握拳环抱其腹部，快速向内上方冲击，直至异物排出。", "tag": "fact_fix", "topic": "heimlich", "src": "base", "category": "健康医学"}
+{"prompt": "问：请直接回答：海姆立克急救法用于处理什么情况？\n答：", "answer": "气道异物梗阻（噎住）；对意识清醒的成人，站在其身后，双手握拳环抱其腹部，快速向内上方冲击，直至异物排出。", "tag": "fact_fix", "topic": "heimlich", "src": "paraphrase", "category": "健康医学"}
+{"prompt": "问：轻度烧烫伤后，正确的第一步处理是什么？\n答：", "answer": "立即用流动的冷水持续冲洗15–20分钟，降低局部温度；不要涂牙膏、酱油等，严重烧烫伤应尽快就医。", "tag": "fact_fix", "topic": "burn_first_aid", "src": "base", "category": "健康医学"}
+{"prompt": "问：请直接回答：轻度烧烫伤后，正确的第一步处理是什么？\n答：", "answer": "立即用流动的冷水持续冲洗15–20分钟，降低局部温度；不要涂牙膏、酱油等，严重烧烫伤应尽快就医。", "tag": "fact_fix", "topic": "burn_first_aid", "src": "paraphrase", "category": "健康医学"}
+{"prompt": "问：鼻出血时正确的止血姿势是什么？\n答：", "answer": "身体略微前倾，用手指捏紧两侧鼻翼5–10分钟，可冷敷鼻梁；不要仰头，以免血液流入咽喉引起呛咳或误吸。", "tag": "fact_fix", "topic": "nosebleed", "src": "base", "category": "健康医学"}
+{"prompt": "问：请直接回答：鼻出血时正确的止血姿势是什么？\n答：", "answer": "身体略微前倾，用手指捏紧两侧鼻翼5–10分钟，可冷敷鼻梁；不要仰头，以免血液流入咽喉引起呛咳或误吸。", "tag": "fact_fix", "topic": "nosebleed", "src": "paraphrase", "category": "健康医学"}
+{"prompt": "问：人体里最长的那根骨头是哪一根？它位于身体的哪个部位，长度大概多少厘米？\n答：", "answer": "股骨（大腿骨），位于大腿，成年人长度通常约40–50厘米，约占身高的四分之一。", "tag": "fact_fix", "topic": "femur_longest", "src": "base", "category": "健康医学"}
+{"prompt": "问：请直接回答：人体里最长的那根骨头是哪一根？它位于身体的哪个部位，长度大概多少厘米？\n答：", "answer": "股骨（大腿骨），位于大腿，成年人长度通常约40–50厘米，约占身高的四分之一。", "tag": "fact_fix", "topic": "femur_longest", "src": "paraphrase", "category": "健康医学"}
+{"prompt": "问：温室效应是如何形成的？\n答：", "answer": "大气中的二氧化碳、甲烷、水汽等温室气体允许太阳短波辐射到达地面，却吸收地面发出的长波辐射，使地表和低层大气增温；适度的温室效应使地球适宜生命生存。", "tag": "fact_fix", "topic": "greenhouse", "src": "base", "category": "环境生态"}
+{"prompt": "问：请直接回答：温室效应是如何形成的？\n答：", "answer": "大气中的二氧化碳、甲烷、水汽等温室气体允许太阳短波辐射到达地面，却吸收地面发出的长波辐射，使地表和低层大气增温；适度的温室效应使地球适宜生命生存。", "tag": "fact_fix", "topic": "greenhouse", "src": "paraphrase", "category": "环境生态"}
+{"prompt": "问：中国提出的碳达峰、碳中和目标年份分别是哪一年？\n答：", "answer": "力争2030年前实现碳达峰，2060年前实现碳中和；这是中国应对气候变化的重要承诺。", "tag": "fact_fix", "topic": "carbon_peak", "src": "base", "category": "环境生态"}
+{"prompt": "问：请直接回答：中国提出的碳达峰、碳中和目标年份分别是哪一年？\n答：", "answer": "力争2030年前实现碳达峰，2060年前实现碳中和；这是中国应对气候变化的重要承诺。", "tag": "fact_fix", "topic": "carbon_peak", "src": "paraphrase", "category": "环境生态"}
+{"prompt": "问：臭氧层的作用是什么？它主要分布在哪个大气层？\n答：", "answer": "吸收太阳紫外线，保护地球生物；主要分布在平流层。氟氯烃等物质会破坏臭氧层，已被《蒙特利尔议定书》逐步淘汰。", "tag": "fact_fix", "topic": "ozone_layer", "src": "base", "category": "环境生态"}
+{"prompt": "问：请直接回答：臭氧层的作用是什么？它主要分布在哪个大气层？\n答：", "answer": "吸收太阳紫外线，保护地球生物；主要分布在平流层。氟氯烃等物质会破坏臭氧层，已被《蒙特利尔议定书》逐步淘汰。", "tag": "fact_fix", "topic": "ozone_layer", "src": "paraphrase", "category": "环境生态"}
+{"prompt": "问：酸雨通常指pH低于多少的降水？主要成因是什么？\n答：", "answer": "pH小于5.6的降水；主要由燃煤和工业排放的二氧化硫、氮氧化物在大气中转化生成硫酸、硝酸等酸性物质造成。", "tag": "fact_fix", "topic": "acid_rain", "src": "base", "category": "环境生态"}
+{"prompt": "问：请直接回答：酸雨通常指pH低于多少的降水？主要成因是什么？\n答：", "answer": "pH小于5.6的降水；主要由燃煤和工业排放的二氧化硫、氮氧化物在大气中转化生成硫酸、硝酸等酸性物质造成。", "tag": "fact_fix", "topic": "acid_rain", "src": "paraphrase", "category": "环境生态"}
+{"prompt": "问：光化学烟雾主要由哪些污染物在阳光作用下形成？\n答：", "answer": "氮氧化物和挥发性有机物（VOCs）在阳光紫外线作用下发生光化学反应，生成臭氧等二次污染物；常见于汽车尾气排放多的城市。", "tag": "fact_fix", "topic": "photochemical_smog", "src": "base", "category": "环境生态"}
+{"prompt": "问：请直接回答：光化学烟雾主要由哪些污染物在阳光作用下形成？\n答：", "answer": "氮氧化物和挥发性有机物（VOCs）在阳光紫外线作用下发生光化学反应，生成臭氧等二次污染物；常见于汽车尾气排放多的城市。", "tag": "fact_fix", "topic": "photochemical_smog", "src": "paraphrase", "category": "环境生态"}
+{"prompt": "问：水体富营养化的成因和后果是什么？\n答：", "answer": "氮、磷等营养盐大量进入水体，藻类等快速繁殖；导致水华或赤潮，溶解氧下降，鱼虾死亡，水质恶化。", "tag": "fact_fix", "topic": "eutrophication", "src": "base", "category": "环境生态"}
+{"prompt": "问：请直接回答：水体富营养化的成因和后果是什么？\n答：", "answer": "氮、磷等营养盐大量进入水体，藻类等快速繁殖；导致水华或赤潮，溶解氧下降，鱼虾死亡，水质恶化。", "tag": "fact_fix", "topic": "eutrophication", "src": "paraphrase", "category": "环境生态"}
+{"prompt": "问：PM2.5指什么？为什么它比PM10更受关注？\n答：", "answer": "细颗粒物，空气动力学直径小于或等于2.5微米的颗粒物；粒径小，可深入呼吸道和肺泡，甚至进入血液，对健康危害较大。", "tag": "fact_fix", "topic": "pm25", "src": "base", "category": "环境生态"}
+{"prompt": "问：请直接回答：PM2.5指什么？为什么它比PM10更受关注？\n答：", "answer": "细颗粒物，空气动力学直径小于或等于2.5微米的颗粒物；粒径小，可深入呼吸道和肺泡，甚至进入血液，对健康危害较大。", "tag": "fact_fix", "topic": "pm25", "src": "paraphrase", "category": "环境生态"}
+{"prompt": "问：中国生活垃圾分类通常分为哪四类？\n答：", "answer": "可回收物、有害垃圾、厨余垃圾（湿垃圾）和其他垃圾（干垃圾）；各地分类标准略有差异。", "tag": "fact_fix", "topic": "waste_sorting", "src": "base", "category": "环境生态"}
+{"prompt": "问：请直接回答：中国生活垃圾分类通常分为哪四类？\n答：", "answer": "可回收物、有害垃圾、厨余垃圾（湿垃圾）和其他垃圾（干垃圾）；各地分类标准略有差异。", "tag": "fact_fix", "topic": "waste_sorting", "src": "paraphrase", "category": "环境生态"}
+{"prompt": "问：生物富集现象指什么？\n答：", "answer": "某些难降解的有毒物质（如重金属、持久性有机污染物）沿食物链传递时在生物体内浓度逐级升高，营养级越高富集越明显。", "tag": "fact_fix", "topic": "bioaccumulation", "src": "base", "category": "环境生态"}
+{"prompt": "问：请直接回答：生物富集现象指什么？\n答：", "answer": "某些难降解的有毒物质（如重金属、持久性有机污染物）沿食物链传递时在生物体内浓度逐级升高，营养级越高富集越明显。", "tag": "fact_fix", "topic": "bioaccumulation", "src": "paraphrase", "category": "环境生态"}
+{"prompt": "问：生态足迹衡量的是什么？\n答：", "answer": "人类消费的资源以及吸收其产生的废物所需的生态生产性土地和水域面积；用于评估人类对自然资源的需求与生态承载力的关系。", "tag": "fact_fix", "topic": "ecological_footprint", "src": "base", "category": "环境生态"}
+{"prompt": "问：请直接回答：生态足迹衡量的是什么？\n答：", "answer": "人类消费的资源以及吸收其产生的废物所需的生态生产性土地和水域面积；用于评估人类对自然资源的需求与生态承载力的关系。", "tag": "fact_fix", "topic": "ecological_footprint", "src": "paraphrase", "category": "环境生态"}
+{"prompt": "问：湿地为什么被称为'地球之肾'？\n答：", "answer": "湿地能涵养水源、净化水质、调蓄洪水、保护生物多样性，功能类似肾脏对水体的过滤净化，因此被称为'地球之肾'。", "tag": "fact_fix", "topic": "wetland", "src": "base", "category": "环境生态"}
+{"prompt": "问：请直接回答：湿地为什么被称为'地球之肾'？\n答：", "answer": "湿地能涵养水源、净化水质、调蓄洪水、保护生物多样性，功能类似肾脏对水体的过滤净化，因此被称为'地球之肾'。", "tag": "fact_fix", "topic": "wetland", "src": "paraphrase", "category": "环境生态"}
+{"prompt": "问：森林为什么常被称为'地球之肺'？\n答：", "answer": "森林通过光合作用吸收二氧化碳、释放氧气，还能涵养水源、调节气候、防风固沙和保护生物多样性。", "tag": "fact_fix", "topic": "forest_lung", "src": "base", "category": "环境生态"}
+{"prompt": "问：请直接回答：森林为什么常被称为'地球之肺'？\n答：", "answer": "森林通过光合作用吸收二氧化碳、释放氧气，还能涵养水源、调节气候、防风固沙和保护生物多样性。", "tag": "fact_fix", "topic": "forest_lung", "src": "paraphrase", "category": "环境生态"}
+{"prompt": "问：可再生能源主要包括哪些？\n答：", "answer": "太阳能、风能、水能、生物质能、地热能、海洋能等；它们在自然界可以持续再生，相比化石能源排放较低。", "tag": "fact_fix", "topic": "renewable_energy", "src": "base", "category": "环境生态"}
+{"prompt": "问：请直接回答：可再生能源主要包括哪些？\n答：", "answer": "太阳能、风能、水能、生物质能、地热能、海洋能等；它们在自然界可以持续再生，相比化石能源排放较低。", "tag": "fact_fix", "topic": "renewable_energy", "src": "paraphrase", "category": "环境生态"}
+{"prompt": "问：外来物种入侵为什么会造成生态危害？\n答：", "answer": "外来物种进入新环境后可能缺乏天敌和竞争，迅速繁殖扩散，挤占本地物种生存空间，破坏生态平衡，造成经济损失。", "tag": "fact_fix", "topic": "invasive_species", "src": "base", "category": "环境生态"}
+{"prompt": "问：请直接回答：外来物种入侵为什么会造成生态危害？\n答：", "answer": "外来物种进入新环境后可能缺乏天敌和竞争，迅速繁殖扩散，挤占本地物种生存空间，破坏生态平衡，造成经济损失。", "tag": "fact_fix", "topic": "invasive_species", "src": "paraphrase", "category": "环境生态"}
+{"prompt": "问：天然气的主要成分是什么？它排放到大气中有什么影响？\n答：", "answer": "甲烷（CH₄）；甲烷是强温室气体，其单位质量的增温潜势远高于二氧化碳，泄漏会增加温室效应，因此需加强甲烷减排与回收。", "tag": "fact_fix", "topic": "methane_gas", "src": "base", "category": "环境生态"}
+{"prompt": "问：请直接回答：天然气的主要成分是什么？它排放到大气中有什么影响？\n答：", "answer": "甲烷（CH₄）；甲烷是强温室气体，其单位质量的增温潜势远高于二氧化碳，泄漏会增加温室效应，因此需加强甲烷减排与回收。", "tag": "fact_fix", "topic": "methane_gas", "src": "paraphrase", "category": "环境生态"}
+{"prompt": "问：使用干粉灭火器的基本步骤是什么？\n答：", "answer": "提（提起灭火器）、拔（拔掉保险销）、握（握住喷管）、压（压下压把），站在上风方向，对准火焰根部喷射。", "tag": "fact_fix", "topic": "fire_extinguisher", "src": "base", "category": "生活常识"}
+{"prompt": "问：请直接回答：使用干粉灭火器的基本步骤是什么？\n答：", "answer": "提（提起灭火器）、拔（拔掉保险销）、握（握住喷管）、压（压下压把），站在上风方向，对准火焰根部喷射。", "tag": "fact_fix", "topic": "fire_extinguisher", "src": "paraphrase", "category": "生活常识"}
+{"prompt": "问：在中国，火警、急救、报警电话分别是多少？\n答：", "answer": "火警119，急救120，报警110；交通事故报警122。拨打时要讲清地点和现场情况。", "tag": "fact_fix", "topic": "emergency_numbers", "src": "base", "category": "生活常识"}
+{"prompt": "问：请直接回答：在中国，火警、急救、报警电话分别是多少？\n答：", "answer": "火警119，急救120，报警110；交通事故报警122。拨打时要讲清地点和现场情况。", "tag": "fact_fix", "topic": "emergency_numbers", "src": "paraphrase", "category": "生活常识"}
+{"prompt": "问：发现有人触电时，正确的急救第一步是什么？\n答：", "answer": "先切断电源（拉闸、拔插头）或用干燥绝缘物挑开电线，再对伤者施救；不能直接用手拉扯触电者，以免施救者触电。", "tag": "fact_fix", "topic": "electric_shock", "src": "base", "category": "生活常识"}
+{"prompt": "问：请直接回答：发现有人触电时，正确的急救第一步是什么？\n答：", "answer": "先切断电源（拉闸、拔插头）或用干燥绝缘物挑开电线，再对伤者施救；不能直接用手拉扯触电者，以免施救者触电。", "tag": "fact_fix", "topic": "electric_shock", "src": "paraphrase", "category": "生活常识"}
+{"prompt": "问：怀疑家中燃气泄漏时，应该怎么做？\n答：", "answer": "立即关闭燃气阀门，开窗通风；不要开关电器、使用明火或在室内拨打电话，迅速到室外安全处联系燃气公司或报警。", "tag": "fact_fix", "topic": "gas_leak", "src": "base", "category": "生活常识"}
+{"prompt": "问：请直接回答：怀疑家中燃气泄漏时，应该怎么做？\n答：", "answer": "立即关闭燃气阀门，开窗通风；不要开关电器、使用明火或在室内拨打电话，迅速到室外安全处联系燃气公司或报警。", "tag": "fact_fix", "topic": "gas_leak", "src": "paraphrase", "category": "生活常识"}
+{"prompt": "问：室内遇到地震时，较安全的避险姿势是什么？\n答：", "answer": "就近躲在结实桌子下或墙角，伏地、遮挡、手抓牢，保护头部；远离窗户和悬挂物，不要乘坐电梯，震后有序撤离。", "tag": "fact_fix", "topic": "earthquake_safety", "src": "base", "category": "生活常识"}
+{"prompt": "问：请直接回答：室内遇到地震时，较安全的避险姿势是什么？\n答：", "answer": "就近躲在结实桌子下或墙角，伏地、遮挡、手抓牢，保护头部；远离窗户和悬挂物，不要乘坐电梯，震后有序撤离。", "tag": "fact_fix", "topic": "earthquake_safety", "src": "paraphrase", "category": "生活常识"}
+{"prompt": "问：台风来临时应做好哪些防护？\n答：", "answer": "关注预警，尽量留在室内，关好门窗，收好阳台花盆等易坠物；避免外出，远离广告牌、临时建筑和海边。", "tag": "fact_fix", "topic": "typhoon_safety", "src": "base", "category": "生活常识"}
+{"prompt": "问：请直接回答：台风来临时应做好哪些防护？\n答：", "answer": "关注预警，尽量留在室内，关好门窗，收好阳台花盆等易坠物；避免外出，远离广告牌、临时建筑和海边。", "tag": "fact_fix", "topic": "typhoon_safety", "src": "paraphrase", "category": "生活常识"}
+{"prompt": "问：家用冰箱冷藏室和冷冻室的适宜温度大约是多少？\n答：", "answer": "冷藏室一般约0–4℃，冷冻室约-18℃；食物应分类存放并避免长时间反复解冻。", "tag": "fact_fix", "topic": "fridge_temp", "src": "base", "category": "生活常识"}
+{"prompt": "问：请直接回答：家用冰箱冷藏室和冷冻室的适宜温度大约是多少？\n答：", "answer": "冷藏室一般约0–4℃，冷冻室约-18℃；食物应分类存放并避免长时间反复解冻。", "tag": "fact_fix", "topic": "fridge_temp", "src": "paraphrase", "category": "生活常识"}
+{"prompt": "问：被困在电梯里时应该怎么办？\n答：", "answer": "保持冷静，按压电梯内的警铃或应急电话，与外界联系等待救援；不要强行扒门或攀爬轿厢顶部，以免发生坠落或剪切危险。", "tag": "fact_fix", "topic": "elevator_trapped", "src": "base", "category": "生活常识"}
+{"prompt": "问：请直接回答：被困在电梯里时应该怎么办？\n答：", "answer": "保持冷静，按压电梯内的警铃或应急电话，与外界联系等待救援；不要强行扒门或攀爬轿厢顶部，以免发生坠落或剪切危险。", "tag": "fact_fix", "topic": "elevator_trapped", "src": "paraphrase", "category": "生活常识"}
+{"prompt": "问：发现有人溺水时，正确的施救方式是什么？\n答：", "answer": "立即大声呼救并拨打急救电话；可利用救生圈、竹竿、绳子等间接施救，不要盲目下水，尤其不熟悉水性的施救者。", "tag": "fact_fix", "topic": "drowning_rescue", "src": "base", "category": "生活常识"}
+{"prompt": "问：请直接回答：发现有人溺水时，正确的施救方式是什么？\n答：", "answer": "立即大声呼救并拨打急救电话；可利用救生圈、竹竿、绳子等间接施救，不要盲目下水，尤其不熟悉水性的施救者。", "tag": "fact_fix", "topic": "drowning_rescue", "src": "paraphrase", "category": "生活常识"}
+{"prompt": "问：发生中暑后应如何处理？\n答：", "answer": "迅速把患者转移到阴凉通风处，解开衣物，用湿毛巾或冰袋降温，补充含盐清凉饮料；出现意识障碍、高热等重症表现要立即送医。", "tag": "fact_fix", "topic": "heatstroke", "src": "base", "category": "生活常识"}
+{"prompt": "问：请直接回答：发生中暑后应如何处理？\n答：", "answer": "迅速把患者转移到阴凉通风处，解开衣物，用湿毛巾或冰袋降温，补充含盐清凉饮料；出现意识障碍、高热等重症表现要立即送医。", "tag": "fact_fix", "topic": "heatstroke", "src": "paraphrase", "category": "生活常识"}
+{"prompt": "问：轻度冻伤部位应如何复温？\n答：", "answer": "用37–40℃的温水浸泡复温，不要用火烤、热水烫或用力揉搓；复温后保持干燥，严重冻伤应尽快就医。", "tag": "fact_fix", "topic": "frostbite", "src": "base", "category": "生活常识"}
+{"prompt": "问：请直接回答：轻度冻伤部位应如何复温？\n答：", "answer": "用37–40℃的温水浸泡复温，不要用火烤、热水烫或用力揉搓；复温后保持干燥，严重冻伤应尽快就医。", "tag": "fact_fix", "topic": "frostbite", "src": "paraphrase", "category": "生活常识"}
+{"prompt": "问：被蜜蜂蜇伤后，第一步应该怎么做？\n答：", "answer": "尽快用镊子或卡片刮出留在皮肤里的毒刺，然后用肥皂水等弱碱性液体清洗；出现呼吸困难、全身皮疹等过敏反应要立即就医。", "tag": "fact_fix", "topic": "bee_sting", "src": "base", "category": "生活常识"}
+{"prompt": "问：请直接回答：被蜜蜂蜇伤后，第一步应该怎么做？\n答：", "answer": "尽快用镊子或卡片刮出留在皮肤里的毒刺，然后用肥皂水等弱碱性液体清洗；出现呼吸困难、全身皮疹等过敏反应要立即就医。", "tag": "fact_fix", "topic": "bee_sting", "src": "paraphrase", "category": "生活常识"}
+{"prompt": "问：被猫狗抓伤或咬伤后应如何处置？\n答：", "answer": "立即用流动清水和肥皂水交替冲洗伤口至少15分钟，再用碘伏消毒，尽快到狂犬病暴露预防处置门诊接种狂犬病疫苗，必要时注射免疫球蛋白。", "tag": "fact_fix", "topic": "rabies", "src": "base", "category": "生活常识"}
+{"prompt": "问：请直接回答：被猫狗抓伤或咬伤后应如何处置？\n答：", "answer": "立即用流动清水和肥皂水交替冲洗伤口至少15分钟，再用碘伏消毒，尽快到狂犬病暴露预防处置门诊接种狂犬病疫苗，必要时注射免疫球蛋白。", "tag": "fact_fix", "topic": "rabies", "src": "paraphrase", "category": "生活常识"}
+{"prompt": "问：我国对饮酒后驾驶和醉酒驾驶的血液酒精含量标准分别是多少？\n答：", "answer": "饮酒驾驶指每100毫升血液中酒精含量在20毫克以上、不足80毫克；达到80毫克及以上属于醉酒驾驶。酒后驾车违法，醉酒驾驶机动车还可能构成危险驾驶罪。", "tag": "fact_fix", "topic": "drunk_driving", "src": "base", "category": "生活常识"}
+{"prompt": "问：请直接回答：我国对饮酒后驾驶和醉酒驾驶的血液酒精含量标准分别是多少？\n答：", "answer": "饮酒驾驶指每100毫升血液中酒精含量在20毫克以上、不足80毫克；达到80毫克及以上属于醉酒驾驶。酒后驾车违法，醉酒驾驶机动车还可能构成危险驾驶罪。", "tag": "fact_fix", "topic": "drunk_driving", "src": "paraphrase", "category": "生活常识"}
+{"prompt": "问：新买的手机电池需要先充电12小时'激活'吗？\n答：", "answer": "不需要；锂离子电池没有记忆效应，出厂时已激活，正常使用和充电即可；应避免长时间高温和过度放电。", "tag": "fact_fix", "topic": "lithium_battery", "src": "base", "category": "生活常识"}
+{"prompt": "问：请直接回答：新买的手机电池需要先充电12小时'激活'吗？\n答：", "answer": "不需要；锂离子电池没有记忆效应，出厂时已激活，正常使用和充电即可；应避免长时间高温和过度放电。", "tag": "fact_fix", "topic": "lithium_battery", "src": "paraphrase", "category": "生活常识"}
+{"prompt": "问：哪些东西不能放进微波炉加热？\n答：", "answer": "金属器皿、密闭容器、带壳鸡蛋、密封包装等；金属会打火损坏微波炉，密闭和带壳食物可能因内部压力升高而爆裂。", "tag": "fact_fix", "topic": "microwave", "src": "base", "category": "生活常识"}
+{"prompt": "问：请直接回答：哪些东西不能放进微波炉加热？\n答：", "answer": "金属器皿、密闭容器、带壳鸡蛋、密封包装等；金属会打火损坏微波炉，密闭和带壳食物可能因内部压力升高而爆裂。", "tag": "fact_fix", "topic": "microwave", "src": "paraphrase", "category": "生活常识"}
+{"prompt": "问：怀疑食物中毒后应该怎么做？\n答：", "answer": "停止食用可疑食物并保留样本，尽早就医；意识清醒可适量饮水。不要盲目催吐，尤其是误服强酸强碱或意识不清时。", "tag": "fact_fix", "topic": "food_poisoning", "src": "base", "category": "生活常识"}
+{"prompt": "问：请直接回答：怀疑食物中毒后应该怎么做？\n答：", "answer": "停止食用可疑食物并保留样本，尽早就医；意识清醒可适量饮水。不要盲目催吐，尤其是误服强酸强碱或意识不清时。", "tag": "fact_fix", "topic": "food_poisoning", "src": "paraphrase", "category": "生活常识"}
+{"prompt": "问：防晒霜上的SPF和PA分别表示什么？\n答：", "answer": "SPF主要表示对UVB（引起晒红、晒伤）的防护能力；PA表示对UVA（引起晒黑、光老化）的防护等级，常见PA+到PA++++。", "tag": "fact_fix", "topic": "sunscreen", "src": "base", "category": "生活常识"}
+{"prompt": "问：请直接回答：防晒霜上的SPF和PA分别表示什么？\n答：", "answer": "SPF主要表示对UVB（引起晒红、晒伤）的防护能力；PA表示对UVA（引起晒黑、光老化）的防护等级，常见PA+到PA++++。", "tag": "fact_fix", "topic": "sunscreen", "src": "paraphrase", "category": "生活常识"}
+{"prompt": "问：为什么不能用湿手触摸电器开关或插拔插头？\n答：", "answer": "水能导电，湿手接触带电部分会增加触电风险；应擦干双手，保持电器和插座干燥，避免在潮湿环境中使用非防水电器。", "tag": "fact_fix", "topic": "wet_hands_electricity", "src": "base", "category": "生活常识"}
+{"prompt": "问：请直接回答：为什么不能用湿手触摸电器开关或插拔插头？\n答：", "answer": "水能导电，湿手接触带电部分会增加触电风险；应擦干双手，保持电器和插座干燥，避免在潮湿环境中使用非防水电器。", "tag": "fact_fix", "topic": "wet_hands_electricity", "src": "paraphrase", "category": "生活常识"}
+{"prompt": "问：医用外科口罩一般建议佩戴多久更换一次？\n答：", "answer": "一般连续佩戴不超过4小时；被潮湿、污染或破损后应及时更换，佩戴时确保覆盖口鼻和下巴。", "tag": "fact_fix", "topic": "mask", "src": "base", "category": "生活常识"}
+{"prompt": "问：请直接回答：医用外科口罩一般建议佩戴多久更换一次？\n答：", "answer": "一般连续佩戴不超过4小时；被潮湿、污染或破损后应及时更换，佩戴时确保覆盖口鼻和下巴。", "tag": "fact_fix", "topic": "mask", "src": "paraphrase", "category": "生活常识"}
+{"prompt": "问：正确洗手需要揉搓多长时间？\n答：", "answer": "用流动水和皂液揉搓至少20秒，可参考'七步洗手法'，注意手掌、手背、指缝、指尖和手腕等部位。", "tag": "fact_fix", "topic": "handwashing", "src": "base", "category": "生活常识"}
+{"prompt": "问：请直接回答：正确洗手需要揉搓多长时间？\n答：", "answer": "用流动水和皂液揉搓至少20秒，可参考'七步洗手法'，注意手掌、手背、指缝、指尖和手腕等部位。", "tag": "fact_fix", "topic": "handwashing", "src": "paraphrase", "category": "生活常识"}
+{"prompt": "问：我国居民身份证号码共有多少位？其中第17位表示什么？\n答：", "answer": "18位；第17位表示性别，奇数为男性，偶数为女性；最后一位是校验码，可能是数字或字母X。", "tag": "fact_fix", "topic": "id_card", "src": "base", "category": "生活常识"}
+{"prompt": "问：请直接回答：我国居民身份证号码共有多少位？其中第17位表示什么？\n答：", "answer": "18位；第17位表示性别，奇数为男性，偶数为女性；最后一位是校验码，可能是数字或字母X。", "tag": "fact_fix", "topic": "id_card", "src": "paraphrase", "category": "生活常识"}
