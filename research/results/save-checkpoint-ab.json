@@ -31,8 +31,8 @@
   "config": "同上：配置改了，记录下来的配置当然不同"
  },
  "code_sha256": {
-  "research\\runner.py": "f51d67fd990ec771400f6e8776671e0b6abf351d151f8c9703257a675c6122af",
-  "models\\gpt.py": "eaa1a46bc344db5fe767d387af20ad414fc77a5cccdbe04a6648ac30964517ce"
+  "research/runner.py": "f51d67fd990ec771400f6e8776671e0b6abf351d151f8c9703257a675c6122af",
+  "models/gpt.py": "eaa1a46bc344db5fe767d387af20ad414fc77a5cccdbe04a6648ac30964517ce"
  },
  "fields": [
   {

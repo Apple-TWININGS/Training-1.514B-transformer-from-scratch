@@ -16,7 +16,7 @@ pytest>=7.0
 
 # --- 研究级：分词（P0-3 已完成，见 docs/engineering-roadmap.md §7）---
 # tokenizers 是 Rust 后端，多家族多词表，并提供 BPB 所需的逐 token 字节表。
-tokenizers>=0.22
+tokenizers==0.22.2
 
 # --- 下一步：语料管线（P0-4）---
 # datasets>=2.18          # 语料加载（Ultra-FineWeb-zh）

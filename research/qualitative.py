@@ -171,8 +171,11 @@ def resolve_checkpoint(recorded, extra_dir: pathlib.Path | None = None) -> pathl
         而不是静默跳过）。
     """
     p = pathlib.Path(str(recorded))
-    if p.is_file():
-        return p
+    try:
+        if p.is_file():
+            return p
+    except OSError:
+        pass
     cands = [
         PROJECT / "checkpoints" / p.parent.name / p.name,
         PROJECT / "checkpoints" / "runs" / p.name,

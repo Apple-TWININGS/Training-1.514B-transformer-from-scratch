@@ -81,7 +81,7 @@ def test_disk_bytes_are_not_char_counts(tmp_path):
     """
     text = ("甲乙丙丁\n" * 5) + "戊己庚辛"
     p = tmp_path / "shard.txt"
-    p.write_text(text, encoding="utf-8")
+    p.write_text(text, encoding="utf-8", newline="\r\n")
     lf_bytes = len(text.encode("utf-8"))
     n_newlines = text.count("\n")
     assert p.stat().st_size - lf_bytes == n_newlines, "磁盘字节与文本字节的差额应等于换行数"

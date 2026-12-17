@@ -913,7 +913,7 @@ def _html_to_text(raw: str) -> str:
             tag.decompose()
         return re.sub(r"\n{3,}", "\n\n", soup.get_text("\n")).strip()
     except ImportError:
-        raw = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", raw)
+        raw = re.sub(r"(?is)<(script|style|nav|footer|header)[^>]*>.*?</\1>", " ", raw)
         raw = re.sub(r"<[^>]+>", "\n", raw)
         return re.sub(r"\n{3,}", "\n\n", htmlmod.unescape(raw)).strip()
 
