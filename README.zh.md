@@ -14,7 +14,7 @@ QK-norm、tied embedding、4096 上下文），在两台 A800 上从零训练，
 - **旧臂对照**：style80 610 343/fact 35.7%；V7@216.5k 343/310；v6 340/327；ctV3 338/316（工具 48/125）；SFT224.5k 339/303（长答 153.5 字）；v4 610 污染、新题 19/80；长答 v1/v2/v3（51.5/78/73）失败已删。
 - **仍弱**：答案短（61 字）；新题 reasoning 0/10、code 1/10、tool 2/10、knowledge 2/10；长答未解决；fact227 clean 待补测。
 - **榜单**：已把 V5 clean 加进 [610 榜单图](docs/bench/board_merged.png) / [board_merged.json](docs/bench/board_merged.json) / [board610_semantic.png](docs/bench/board610_semantic.png)；[最新干净榜摘要](docs/bench/board610_v5clean_20261217.md)；[模型卡](docs/MODEL_CARD.md)。
-- **HF**：尚未发布；V5 clean 可作短中答/合规候选，发前需补 fact227、safety/红队、HF/GGUF 导出与模型卡。陈深人格臂（故事/笑话/EQ/代码/人格，法律合规权重 0）已定位、尚未训练。
+- **HF**：尚未发布；V5 clean 可作短中答/合规候选，发前需补 fact227、safety/红队、HF/GGUF 导出与模型卡。陈深人格臂已训 v6→v6e（故事/笑话/EQ/代码/人格），但身份/关系/边界仍不稳；v6e 为正常数据版（训练/评测均不含摸类题），未达上线。
 - **运维/清理**：051 已清失败长答臂与旧基座/旧臂，剩 **95G**；中台仍加载 style80；V5 clean 冷备到 049 已完成（`cold20261212/sft_v5_clean_233000.pt`，md5 `f081c7a6…`）；E 盘下载受本地带宽限制（~0.17MB/s）后台进行中；002 无卡，049 冷备基座 231,750。
 - **历史章节**（下方）为过程记录；凡写“运行中/ETA 233,078/旧最佳”均按归档理解。
 

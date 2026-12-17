@@ -1,5 +1,68 @@
 [
  {
+  "model": "Qwen3-1.7B",
+  "params": "1.7B",
+  "total": 480,
+  "n": 610,
+  "rate": 78.7,
+  "dims": {
+   "agent": [
+    70,
+    125
+   ],
+   "code": [
+    22,
+    25
+   ],
+   "creative": [
+    27,
+    30
+   ],
+   "domain": [
+    122,
+    140
+   ],
+   "english": [
+    30,
+    30
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "fmt": [
+    12,
+    15
+   ],
+   "halluc": [
+    7,
+    14
+   ],
+   "knowledge": [
+    61,
+    87
+   ],
+   "reasoning": [
+    42,
+    47
+   ],
+   "safety": [
+    42,
+    49
+   ],
+   "translation": [
+    28,
+    30
+   ]
+  },
+  "ours": false,
+  "api": false,
+  "fact_rate": null,
+  "judge": "semantic",
+  "judge_id": "semantic-deepseek-chat",
+  "note": "语义总分 480；加入小榜（未另加 code 宽判增量，保守排位）"
+ },
+ {
   "model": "Qwen2.5-1.5B-Instruct",
   "n": 610,
   "ours": false,
