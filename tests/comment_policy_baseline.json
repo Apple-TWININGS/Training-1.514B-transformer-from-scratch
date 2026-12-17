@@ -1,5 +1,5 @@
 {
- "total": 374,
+ "total": 367,
  "per_file": {
   "_archive/legacy_trainers/_train_1b_stream.py": 1,
   "_release_pack/Laniakea-1.5B-review-20261210/eval/judge_v5/_bench_judge_impl.py": 1,
@@ -14,9 +14,6 @@
   "data/sources.py": 4,
   "data/subchar.py": 5,
   "data/tokenizers.py": 4,
-  "dist/judge_v5/_bench_judge_impl.py": 1,
-  "docs/_archive-610-20261123/dist/20261122/live002/_masked_sampler.py": 2,
-  "docs/_archive-610-20261123/dist/20261122/live002/_train_1b_v2.py": 4,
   "docs/_archive-610-20261123/release/bench610/build/assemble.py": 1,
   "docs/_archive-610-20261123/release/bench610/build/make_judge.py": 1,
   "docs/_archive-610-20261123/release/bench610/judge.py": 3,

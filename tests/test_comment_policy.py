@@ -16,6 +16,7 @@ import ast
 import json
 import pathlib
 import re
+import subprocess
 import sys
 
 PROJECT = pathlib.Path(__file__).resolve().parent.parent
@@ -48,7 +49,15 @@ def is_dirty_path(rel: str) -> bool:
 
 
 def iter_py(root: pathlib.Path = PROJECT):
-    for p in sorted(root.rglob("*.py")):
+    """只扫描 git 跟踪的 .py；CI 里不存在本地 ignored 的 dist/ 草稿。"""
+    try:
+        r = subprocess.run(["git", "ls-files", "*.py"], cwd=str(root), capture_output=True,
+                           text=True, encoding="utf-8", errors="replace", timeout=30)
+        files = [root / x for x in r.stdout.splitlines() if x.strip()] if r.returncode == 0 \
+            else sorted(root.rglob("*.py"))
+    except (OSError, subprocess.SubprocessError):
+        files = sorted(root.rglob("*.py"))
+    for p in sorted(files):
         rel = p.relative_to(root).as_posix()
         if any(part in rel for part in SKIP_DIRS) or is_dirty_path(rel):
             continue
