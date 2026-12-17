@@ -55,5 +55,5 @@
 - 数据：`mix_v7_v5_clean.jsonl`（051 `/root/autodl-tmp/`）
 - 训练：`ops/train/_sft_from_ckpt_051.py`，`_mix_v8_style80.json`
 - 评测：`ops/eval/_board610_run.py` + `_board610_score.py`（规则）+ `.cache/sem610.py`（旧 rubric 语义）；`_judge_open.py`（新题集/open20-v2）
-- 冷备：049 `/root/autodl-tmp/cold20261212/sft_v5_clean_233000.pt`（2026-12-17 00:47:36 完成，md5 `f081c7a6996b4e83ab15733a7654528f`）；E 盘目标 `E:\checkpoint\oss-v5-clean\`（本地下载带宽限制 ~0.17MB/s）
+- 冷备：049 `/root/autodl-tmp/cold20261212/sft_v5_clean_233000.pt`（2026-12-17 00:47:36 完成，md5 `f081c7a6996b4e83ab15733a7654528f`；E 盘同 md5 已校验）；E 盘目标 `E:\checkpoint\oss-v5-clean\`（本地下载带宽限制 ~0.17MB/s）
 - 历史：V6 340/355（fact 55.9%）、V7@216.5k 343/354（fact 59.0%）、ctV3 338/347（tool 48/125）、SFT224.5k 339/350（long 153.5，fact 52.4%）、style80 343/350（fact 35.7%）
