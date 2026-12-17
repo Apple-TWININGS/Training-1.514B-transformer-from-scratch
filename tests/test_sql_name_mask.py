@@ -6,11 +6,14 @@
 import os
 import sys
 
+import pytest
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from ops.sql.name_mask import (SchemaNames, allowed_prefixes,     # noqa: E402
                                current_word, in_identifier_position, post_check)
 
 DB = r"D:\My Works\oss_compliance_hub\data\hub.db"
+pytestmark = pytest.mark.skipif(not os.path.exists(DB), reason="本机没有 hub.db（外部仓库数据），跳过 SQL 名称掩码测试")
 
 
 def test_position_and_word():

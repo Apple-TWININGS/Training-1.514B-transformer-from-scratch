@@ -359,18 +359,13 @@ def test_all_tokenizers_report_the_same_byte_total(corpus):
         f"  BPB 的分母就是它 —— 对不上说明某个分词器漏掉或多算了文本。"
     )
     # 与原始分片文件的实际字节数对账（第三者视角，不信分词产物自己的账本）
+    # 分片文件在 Windows 上是 CRLF，比较前统一成 LF；账本按 UTF-8 文本计字节。
     raw = sum(
-        (corpus / "raw" / n).stat().st_size
-        for n in (p.name for p in (corpus / "raw").iterdir())
-    )
-    # 分片文件里文档之间还有分隔符，故 raw >= 账本；差额应恰为分隔符数 × 2
-    n_docs = sum(
-        (corpus / "raw" / p.name).read_text(encoding="utf-8").count("\n\n") + 1
+        (corpus / "raw" / p.name).read_bytes().replace(b"\r\n", b"\n").__len__()
         for p in (corpus / "raw").iterdir()
     )
-    n_shards = len(list((corpus / "raw").iterdir()))
-    assert raw - next(iter(totals.values())) == (n_docs - n_shards) * 2, (
-        "字节账本与分片文件对不上（差额应恰为分片内分隔符数 × 2 字节）"
+    assert raw == next(iter(totals.values())), (
+        f"字节账本与分片文件对不上：raw={raw} totals={totals}"
     )
 
 
