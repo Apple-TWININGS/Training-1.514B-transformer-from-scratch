@@ -12,7 +12,7 @@
 | **故事** | **V7d**：故事 judge **1.20/5**（故事臂最佳）。 |
 | **CMMLU 全量** | **V16 = 3,197 / 11,582（27.60%）**；V14 2,916（25.18%）、V15 2,934（25.33%）。40% 目标进行中。 |
 | **小模型 pilot 50** | V5 24/50、V11 27/50、V7d 23/50；CMMLU-335：91/90/90；GSM8K-100：15% / 12% / 19%。 |
-| **知识 CPT 数据** | `002:/root/autodl-tmp/corpus-knowledge-cpt/cpt800m_round2`：两轮清洗后 **2.151B unique tokens**；800M 采样权重：wiki 480M（60%）、mnbvc 200M（25%）、code 120M（15%）；EOS 已验。 |
+| **知识 CPT 数据** | `002:/root/autodl-tmp/corpus-knowledge-cpt/cpt800m_round2`：两轮清洗后 **2.149B unique tokens**；800M 采样权重：wiki 480M（60%）、mnbvc 200M（25%）、code 120M（15%）；EOS 已验。 |
 | **发布** | 尚未 HF release；V5 clean 是 clean 短答/合规候选。 |
 
 ## 主要能力
@@ -30,7 +30,7 @@
 - **HardBench / tool / code**：见 [`v11-hardbench-20261217.md`](docs/bench/v11-hardbench-20261217.md)。
 
 ## 知识 CPT 数据
-`cpt800m_round2`：wiki 701.4M tokens / 787,581 篇；mnbvc 827.5M / 1,426,253 篇；code 622.5M / 619,548 篇 → **2.151B unique tokens**。两轮独立审计清掉了判决/PII、拼接代码、表格/题解、广告和危险网页；wiki 重洗了尾段、markup、繁简与去重。0.8B 预算：wiki 480M / mnbvc 200M / code 120M，均 <1 遍。
+`cpt800m_round2`：wiki 701.4M tokens / 787,581 篇；mnbvc 827.5M / 1,426,253 篇；code 619.7M / 615,352 篇 → **2.149B unique tokens**。两轮独立审计清掉了判决/PII、拼接代码、表格/题解、广告和危险网页；wiki 重洗了尾段、markup、繁简与去重。0.8B 预算：wiki 480M / mnbvc 200M / code 120M，均 <1 遍。
 
 ## 文档
 - 榜单：[`board_merged.png`](docs/bench/board_merged.png)、[`V5 clean 610`](docs/bench/board610_v5clean_20261217.md)

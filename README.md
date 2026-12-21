@@ -14,7 +14,7 @@ RoPE, QK-norm, tied embeddings, 4096-token context), trained from scratch on 2×
 | **Story arm** | **V7d**: story judge **1.20/5** (best story arm). |
 | **CMMLU full test** | **V16 = 3,197 / 11,582 (27.60%)** — V14 2,916 (25.18%), V15 2,934 (25.33%). Target 40% is in progress. |
 | **Small-model pilot 50** | V5 clean 24/50; V11 27/50; V7d 23/50. CMMLU-335: 91/90/90; GSM8K-100: 15% / 12% / 19%. |
-| **Knowledge CPT data** | `002:/root/autodl-tmp/corpus-knowledge-cpt/cpt800m_round2` — **2.151B unique tokens** after two cleaning passes; 800M sample weights: wiki 480M (60%), mnbvc 200M (25%), code 120M (15%); EOS verified. |
+| **Knowledge CPT data** | `002:/root/autodl-tmp/corpus-knowledge-cpt/cpt800m_round2` — **2.149B unique tokens** after two cleaning passes; 800M sample weights: wiki 480M (60%), mnbvc 200M (25%), code 120M (15%); EOS verified. |
 | **Release** | No HF release yet. V5 clean is the clean short-answer/compliance candidate. |
 
 > 2026-12-21 updates: CMMLU switched to the official full test-set 0-shot protocol (11,582 questions);
@@ -36,7 +36,7 @@ RoPE, QK-norm, tied embeddings, 4096-token context), trained from scratch on 2×
 - **HardBench / HardBench-tool / HardBench-code** — V11 results in [`docs/bench/v11-hardbench-20261217.md`](docs/bench/v11-hardbench-20261217.md).
 
 ## Knowledge CPT data (2026-12-21)
-- `cpt800m_round2` on 002: **wiki 701.4M tokens / 787,581 docs; mnbvc 827.5M / 1,426,253 docs; code 622.5M / 619,548 docs** → **2.151B unique tokens**.
+- `cpt800m_round2` on 002: **wiki 701.4M tokens / 787,581 docs; mnbvc 827.5M / 1,426,253 docs; code 619.7M / 615,352 docs** → **2.149B unique tokens**.
 - 800M training budget: wiki 480M (60%) / mnbvc 200M (25%) / code 120M (15%); all <1 pass.
 - Two independent audit rounds removed legal/PII books, stitched code, table/exam fragments, ads and unsafe web pages; wiki was rebuilt with extended reference-tail truncation, markup cleaning, t2s and dedup.
 - Reports: [`cpt800m-clean-20261221.md`](docs/data/cpt800m-clean-20261221.md) and [`cpt800m-round2-wiki-clean-20261221.md`](docs/data/cpt800m-round2-wiki-clean-20261221.md).
