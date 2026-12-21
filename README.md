@@ -28,6 +28,18 @@ RoPE, QK-norm, tied embeddings, 4096-token context), trained from scratch on 2×
 - **CMMLU** — V16 27.60% on the official full test; ongoing knowledge-CPT work targets 40%.
 - **Instruction following / JSON / product tasks** — pilot 50 product dimension 6–8/10 across arms.
 
+## Selected technical findings (conference notes)
+
+These are the highest-signal findings from the 2026-12 run; the full historical run log is in the archive.
+
+1. **The evaluation ruler is part of the result.** For the same V14 checkpoint, a 335-question CMMLU subset gave 29.0%, while the official 11,582-question zero-shot test gave **25.18%** — a 3.8-point gap. We now treat the full official protocol as the reference and use subsets only as smoke tests.
+2. **Prompt-format alignment helps CMMLU; knowledge CPT is still needed for 40%.** V14 → V15 (10k generated MCQ SFT): 25.18% → 25.33% (+0.15pp). V15 → V16 (same MCQ re-formatted to the official zero-shot template, 1,200 steps): **25.33% → 27.60% (+2.27pp, +263 questions)**. Format mattered more than raw MCQ volume; the remaining gap to 40% is a knowledge problem.
+3. **EOS integrity is necessary but not sufficient.** After the first cleanup pass, every shard ended in EOS and there were no empty docs — yet `subject` still had **85.4% of documents hard-cut at 1,000–1,024 tokens** and 54% English-dominant. Round 2 dropped that bucket. The data contract now checks semantic completion and language mix, not only EOS/format.
+4. **Two-pass corpus auditing changes the mixture.** Knowledge CPT unique pool: **3.226B → 2.149B (66.6% kept)**, after removing the legal/PII-heavy books sub-corpus, stitched code, table/exam fragments and unsafe web pages; wiki was rebuilt with extended reference-tail truncation, markup cleaning, t2s and dedup. The result still supports 0.8B training with every profile <1 pass (0.68 / 0.24 / 0.19).
+5. **Evaluation independence is a first-class gate.** Exact/near/contain de-leak is now required: an earlier SFT mix contained 11 exact 610 rows and 1 fact-227 row, which were removed before the clean board was used. We also added a 50-item, 5-dimension pilot (knowledge / reasoning / safety / writing / product) to reveal failure modes that a single aggregate score hides.
+
+Evidence: [`V16 CMMLU`](docs/bench/v16-cmmlu-20261221.md), [`round-2 wiki clean`](docs/data/cpt800m-round2-wiki-clean-20261221.md), [`clean/round-2 audit`](docs/data/cpt800m-clean-audit-knowledge-20261221.md).
+
 ## Evaluation suites
 - **610 clean** — internal regression board (rules + semantic judge); current best V5 clean 330/361.
 - **Small-model pilot 50** — 5 categories ×10: knowledge, reasoning, safety, writing, product; deterministic + rubric.
