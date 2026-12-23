@@ -10,7 +10,7 @@ RoPE, QK-norm, tied embeddings, 4096-token context), trained from scratch on 2×
 |---|---|
 | **Base / CPT** | raw 233k base `ckpt_a3/latest.pt`; **V19 2.5B knowledge CPT completed** on 002 (final step **245,716**, 48.31B tokens seen, 2×A800). Base CMMLU full **24.97%**. |
 | **Best CMMLU** | **V19 SFT-2 = 3,229 / 11,582 (27.88%)**; V16 = 3,197 (27.60%), V15 2,934 (25.33%), V14 2,916 (25.18%). Base → SFT-2 +2.91pp; target 40% not reached. |
-| **SFT-3 (running)** | CMMLU continuation from V19 SFT-2: 2,400 steps, lr 2e-7, warmup 100; result pending. |
+| **SFT-3** | CMMLU continuation from V19 SFT-2: 2,400 steps, lr 2e-7; completed but CMMLU-335 fell to **87/335 (25.97%)** from SFT-2's 94/335 (28.06%), so it did not improve on the smoke test. |
 | **Best clean SFT** | **V5 clean**: 610 clean **rule 330 / semantic 361**; small-model pilot **24/50**; GSM8K-100 **15%**; newbench 21/80. |
 | **Code / tool arm** | **V11 HardBench**: HardBench v1 **37/90**; tool arith **22/30**, table **10/10**; code correct 8/30, execution 30/30; 610 317/348. |
 | **Story arm** | **V7d**: story judge **1.20/5** (best story arm). |

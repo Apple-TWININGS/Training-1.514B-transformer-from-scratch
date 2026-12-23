@@ -100,7 +100,8 @@ then official-format MCQ 12{,}977 rows) raises this to \textbf{3,229/11,582 (27.
 over the base but only +0.28pp / +32 questions over V16 (27.60\%) --- a small, not yet reliable
 gain.  The 40\% target (4{,}633) is still 1{,}404 questions / 12.12pp away, and GSM8K-100 stays at
 9/100 before and after SFT.  Knowledge CPT alone did not close the gap; a further CMMLU
-continuation (SFT-3, 2{,}400 steps at $2\times10^{-7}$) is running at the time of writing.
+continuation (SFT-3, 2{,}400 steps at $2\times10^{-7}$) completed but did not improve the
+335-question smoke subset (87/335 vs 94/335 for SFT-2).
 
 \end{abstract}
 
@@ -2016,8 +2017,9 @@ should be treated as a tie within the accuracy of this comparison rather than a 
 art.  The 335-question smoke subset shows the same ordering (base 79/335, SFT-1 82/335, SFT-2
 94/335) but is not used as the headline.  GSM8K-100 is 9/100 at the base and 9/100 after SFT-2,
 so the improvement is CMMLU-specific and not a general reasoning gain.  The remaining distance to
-40\% is \textbf{1{,}404 questions / 12.12pp}; SFT-3 continues the official-MCQ mixture for
-2{,}400 steps at $2\times10^{-7}$ and is running.  We therefore treat the present result as a
+40\% is \textbf{1{,}404 questions / 12.12pp}; SFT-3 continued the official-MCQ mixture for
+2{,}400 steps at $2\times10^{-7}$ but its CMMLU-335 smoke score fell to 87/335 (25.97\%), below
+SFT-2's 94/335, so the extra steps were not adopted.  We therefore treat the present result as a
 clean, audited baseline for future knowledge-CPT tests, not as a solution to the 40\% target.
 
 \subsection{External diagnostic profile}
@@ -2043,9 +2045,10 @@ the figures below describe the v1 run, not the 45.8B continuation.
 \paragraph{December 23 knowledge CPT and SFT.}  V19 2.5B knowledge CPT completed at step
 245{,}716 (48{,}309{,}878{,}784 tokens seen); its base CMMLU full score is 24.97\%.  SFT-1
 (1{,}500 steps, lr $10^{-6}$) and SFT-2 (1{,}200 steps, lr $4\times10^{-7}$) are complete;
-SFT-2 scores 3{,}229/11{,}582 (27.88\%).  V20 SFT data are frozen at 201{,}257 (stage 1),
-12{,}977 (stage 2) and 212{,}954 (unified) rows.  SFT-3, a 2{,}400-step CMMLU continuation at
-$2\times10^{-7}$, is running; no result is claimed for it here.  The 40\% target is still open.
+SFT-2 scores 3{,}229/11{,}582 (27.88\%) and 311/610 on the v5.6 clean ruler (V5 clean: 330/361;
+V11: 317/348).  V20 SFT data are frozen at 201{,}257 (stage 1), 12{,}977 (stage 2) and 212{,}954
+(unified) rows.  SFT-3, a 2{,}400-step CMMLU continuation at $2\times10^{-7}$, completed with
+CMMLU-335 87/335 (below SFT-2's 94/335) and was not adopted.  The 40\% target is still open.
 
 \paragraph{Corpus versions.} \texttt{corpus-v20} holds \textbf{33{,}026{,}524{,}661} tokens over
 78 profiles in 128 shards, with a ledger that reconciles against the disk shard by shard (net
