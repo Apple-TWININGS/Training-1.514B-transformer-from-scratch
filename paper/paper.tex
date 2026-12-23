@@ -89,6 +89,19 @@ part-epoch maintenance.  We also correct a judge-side measurement error: a last-
 all 117 tool-calling arithmetic/table answers wrong, while executing the emitted expressions shows
 28 were correct --- moving our expression-planning arm from 11/50 to 21/50 with no weight change.
 
+\textbf{December 2026 knowledge CPT and benchmark-aligned SFT.}  A fresh 2.5B-token knowledge
+continuation (V19) was trained from the raw 233k-step base on two A800s: the new pool supplies
+1.664B tokens (reasoning 699M, English 468M, filtered Chinese encyclopedia 497M) and the clean
+old core supplies 0.836B; every bucket stays below one pass.  CWT2.0-HQ (0.25B) was dropped after
+content QA exposed real court-document PII, and old mnbvc was dropped after a second filter still
+left soft advertisements in a fresh sample.  The SFT-free V19 base scores \textbf{2,892/11,582
+(24.97\%)} on the official CMMLU full test.  A two-stage SFT recovery (general 201{,}257 rows,
+then official-format MCQ 12{,}977 rows) raises this to \textbf{3,229/11,582 (27.88\%)}, +2.91pp
+over the base but only +0.28pp / +32 questions over V16 (27.60\%) --- a small, not yet reliable
+gain.  The 40\% target (4{,}633) is still 1{,}404 questions / 12.12pp away, and GSM8K-100 stays at
+9/100 before and after SFT.  Knowledge CPT alone did not close the gap; a further CMMLU
+continuation (SFT-3, 2{,}400 steps at $2\times10^{-7}$) is running at the time of writing.
+
 \end{abstract}
 
 \vspace{-0.4em}
@@ -1938,6 +1951,85 @@ suite, the judge specification and the corpus ledger are published under \texttt
 \texttt{docs/data}, and the launch-time checklist (data contract, robustness, signal validation, rollback,
 reproducibility) is recorded in the repository README.
 
+\section{Beyond the base: a 2.5B-token knowledge CPT, benchmark-aligned SFT, and two-pass data hygiene (December 2026)}\label{sec:v19}
+
+The 45.8B-token run and the earlier SFT arms leave two separate questions.  Can a modest, heavily
+audited knowledge continuation change a 1.5B model's factual coverage, and how much of the CMMLU
+score is a prompt-format effect rather than knowledge?  V19 addresses the first with a 2.5B-token
+knowledge CPT; the SFT recovery addresses the second.  The short answer is negative for the
+ambitious claim and positive only for a small gain: the official CMMLU full-test score moves from
+\textbf{24.97\%} at the SFT-free base to \textbf{27.88\%} after SFT, versus 27.60\% for V16, while
+GSM8K-100 does not move.  The 40\% target is not reached.
+
+\subsection{Towards a 2.5B knowledge mixture}
+The base for V19 is the raw 233k-step checkpoint, not an SFT checkpoint.  New sources were selected
+to add reasoning, tool-relevant text, encyclopedia and English without recycling old residual data.
+\texttt{OpenMathReasoning} (\texttt{cot} shards; 62{,}824 unique problems after problem-hash and
+adversarial deduplication) contributes \textbf{698.8M} tokens of English problem--solution text;
+a fresh \texttt{FineWeb-Edu} shard contributes \textbf{467.8M} tokens after full and 128-token-prefix
+deduplication; a new Chinese encyclopedia mixture contributes \textbf{497.4M} tokens: 422.4M from
+\texttt{chinese-fineweb-edu-v2} after filtering 653 exam/template/personal-summary documents, and
+79.1M genuinely new tokens from the 2026-12-01 zhwiki dump.  The zhwiki number is small because
+87.45\% of its eligible articles are unchanged from the November wiki; we report the new part
+rather than duplicate the old pool.  In total the new half is \textbf{1.664B} tokens (66.6\%) and
+the clean old core is \textbf{0.836B} (33.4\%).
+
+\paragraph{What the audit removed.}  CWT2.0-HQ contributed 0.25B apparently new tokens, but a
+20-document sample contained a real civil-court judgment with names, birth dates and home
+addresses; the whole source was removed rather than accepted with a title filter.  Old mnbvc was
+filtered by six strong advertisement phrases (5.7\% of documents) and still showed roughly 30\%
+soft-advertorial residue in a fresh 20-document sample (tutoring, site statistics, property and
+SaaS promotions), so it was dropped from V19 as well.  Old core code had license and
+password/secret lines replaced by \texttt{<MASKED>} in 75{,}174 of 615{,}352 documents
+(0.35\% fewer tokens); a 20-document re-sample found no remaining license/password hit.  The
+remaining buckets passed a 20-document per-bucket full-document check except for documented broad
+hits (URLs, ordinary words such as ``license'' in English prose).  Every V19 profile is below one
+pass; small buckets for core code, math, English and multicode are sampled at 0.07--0.13 epochs.
+
+\subsection{Training and the SFT recovery}
+V19 ran from step 233{,}000 to \textbf{245{,}716} (+12{,}716 steps) at 196{,}608 tokens per step:
+learning rate $2\times10^{-5}$, 200-step warmup from $5\times10^{-6}$ via a relative-warmup rule,
+and a linear decay over the last 10\% to $10^{-6}$.  Throughput was stable at about
+\textbf{18.46k tokens/s} on two A800s.  The sampler self-test matched the manifest weights and a
+20{,}000-draw offline calibration reproduced the small-bucket shares (core code 3.34\% and 3.15\%
+against a 3.20\% target, for example).  The final checkpoint was saved at step 245{,}716 after a
+short resume from the last periodic save at 245{,}500; the sampler was fast-forwarded to preserve
+the uninterrupted data order.
+
+\paragraph{SFT data.}  Stage 1 (\texttt{stage1\_general}, \textbf{201{,}257} rows after exact prompt
+deduplication) combines the V5 clean mixture, V11 HardBench, V20 additions and an
+instruction-following set.  The latter now has \textbf{1{,}010} explicitly constrained prompts
+(297 existing + 713 new; 713/713 independently verified, no overlap).  The V20 additions add
+\textbf{500} function-signature Python tasks, each with a visible name/signature and
+500/500 independently executed tests, and \textbf{4{,}800} ToolACE samples (4{,}200 calls + 600
+no-call; schema failures zero, BFCL v3 simple prompt/function-name overlap zero).  Stage 2
+(\texttt{stage2\_cmmlu\_official}, \textbf{12{,}977} rows) uses the official zero-shot template:
+9{,}642 generated questions, 335 dev questions and 3{,}000 replay rows.  The unified alternative
+has 212{,}954 rows.  SFT-1 uses 1{,}500 steps at $10^{-6}$; SFT-2 uses 1{,}200 steps at
+$4\times10^{-7}$, batch 4 and sequence 2{,}048.
+
+\paragraph{Result.}  On the full 11{,}582-question official CMMLU test, the V19 base answers
+2{,}892 correctly (24.97\%).  After SFT-2 the score is \textbf{3{,}229/11{,}582 = 27.88\%}
+(V16: 3{,}197/11{,}582 = 27.60\%; V15: 25.33\%; V14: 25.18\%).  The gain over the base is
+\textbf{+337 questions / +2.91pp}; over V16 it is only \textbf{+32 questions / +0.28pp}, which
+should be treated as a tie within the accuracy of this comparison rather than a new state of the
+art.  The 335-question smoke subset shows the same ordering (base 79/335, SFT-1 82/335, SFT-2
+94/335) but is not used as the headline.  GSM8K-100 is 9/100 at the base and 9/100 after SFT-2,
+so the improvement is CMMLU-specific and not a general reasoning gain.  The remaining distance to
+40\% is \textbf{1{,}404 questions / 12.12pp}; SFT-3 continues the official-MCQ mixture for
+2{,}400 steps at $2\times10^{-7}$ and is running.  We therefore treat the present result as a
+clean, audited baseline for future knowledge-CPT tests, not as a solution to the 40\% target.
+
+\subsection{External diagnostic profile}
+Across the whole V5--V16 family we have also measured C-Eval val 0-shot (V16:
+349/1{,}346 = 25.93\%), GSM8K full (V15: 180/1{,}319 = 13.65\%), MATH-500 (V15: 20/500 = 4.00\%),
+MBPP sanitized (V11: 5/427 = 1.17\%), BFCL v3 simple (V11: 246/400 = 61.50\%), IFEval strict
+(V16: 49/541 = 9.06\%) and a fixed 540-item BBH subset (V15: 129/540 = 23.89\%).  These are
+different arms with different prompts and must be read as a diagnostic profile of the family,
+not as a single checkpoint's scorecard.  They reinforce the same pattern: format-aligned MCQ and
+simple tool calls are the relative strengths; open-ended instruction following, code synthesis
+from weak prompts and multi-step reasoning remain weak.
+
 \section{Status and artefacts}
 \label{sec:status}
 
@@ -1947,6 +2039,13 @@ of writing so that a reader can tell a result from a running experiment.
 \paragraph{December 2026 update.} The v1 run described in this section was stopped at its 93\%
 snapshot (step 169{,}500, 33.325B tokens) to start the v7 continuation (Section~\ref{sec:v7});
 the figures below describe the v1 run, not the 45.8B continuation.
+
+\paragraph{December 23 knowledge CPT and SFT.}  V19 2.5B knowledge CPT completed at step
+245{,}716 (48{,}309{,}878{,}784 tokens seen); its base CMMLU full score is 24.97\%.  SFT-1
+(1{,}500 steps, lr $10^{-6}$) and SFT-2 (1{,}200 steps, lr $4\times10^{-7}$) are complete;
+SFT-2 scores 3{,}229/11{,}582 (27.88\%).  V20 SFT data are frozen at 201{,}257 (stage 1),
+12{,}977 (stage 2) and 212{,}954 (unified) rows.  SFT-3, a 2{,}400-step CMMLU continuation at
+$2\times10^{-7}$, is running; no result is claimed for it here.  The 40\% target is still open.
 
 \paragraph{Corpus versions.} \texttt{corpus-v20} holds \textbf{33{,}026{,}524{,}661} tokens over
 78 profiles in 128 shards, with a ledger that reconciles against the disk shard by shard (net
