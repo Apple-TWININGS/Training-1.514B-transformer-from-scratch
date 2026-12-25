@@ -1,6 +1,31 @@
 # 一个 1.5B 参数中英印尼三语模型：从零训练的技术报告
 
 
+## 2026-12-25 更新：SFT-10 同口径复核、定向修复与全量重训（610 新高 334）
+
+> 本节最新，优先于下文历史版本。完整论文（英文）见 [`paper/paper.tex`](../paper/paper.tex)，审计见 [`sft10-1-sft10-2-20261225.md`](audit/sft10-1-sft10-2-20261225.md)。
+
+**先校正尺子。** V5 clean 的旧语义分是 361，但拿缓存的 V5 clean 答卷过同一 `judge_v5` 规则打分是 **330/610**。因此最早的 SFT-10 final 的 327/610 只落后 3 题（paired exact McNemar **p=0.85**），不是落后 34 题。下面 610 全部是同一 `judge_v5` 规则口径；CMMLU-335/GSM8K-100 是快测子集，不是 CMMLU 官方全量 11,582 或 GSM8K 全量。
+
+**SFT-10 第一版。** raw 233k 起，235,264 行，11,025 步（batch 2×2048、lr 1e-6、pack+block mask、no replacement）；final 610=327、CMMLU-335=89、GSM8K-100=12；step8000 最优中间点 328/89/14。分维相对 V5 clean：reasoning 21/47 vs 14/47，但 safety 30/49 vs 37/49、creative 12/30 vs 18/30。
+
+**SFT-10.1 定向修复。** 从 step8000 起，62,648 行、2,357 步、lr 3e-7。新补 E API 之前未收的 7 个 safety/EQ/crisis 桶共 24,652 条：`eq_action`、`eq_action2`、`eq_second_person`、`eq`、`eq_crisis`、`safety`、`danger_refuse2`；加 6,000 条 `e_creative` 和 32,000 条清洗后 replay；清掉约 1,050 条 persona/名字串味与旧劣质 safety/empathy 桶。新料 56 条抽样 LLM 审计 55/56 过，与 610 exact 和 4-gram≥0.80 近似重叠为 0。step1200 最好 610=331、CMMLU-335=86、GSM8K-100=14；final 328/87/13。EQ 修到 18/18、agent 最高 47，但 quick eval 没有恢复，未采用。
+
+**SFT-10.2 全量重训（新 610 最高）。** 回到 raw 233k；307,680 行（248,182 个 unique prompt；52.38M token）、6,000 步（batch 2×2048、lr 1e-6、末 loss 1.9589）。配比：清洗后的 SFT-10 全量 223,530 行 + 24,652 条 safety/EQ ×3 + 10,194 条 `e_creative` ×2；去除名字/人格串味，并删掉 2 条已知 replay 近似题。未使用坏答案 SFT、纠错对 SFT 或 DPO。
+
+| checkpoint | 610 | CMMLU-335 | GSM8K-100 |
+|---|---:|---:|---:|
+| V5 clean | 330 | 91 | 15 |
+| SFT-10 final | 327 | 89 | 12 |
+| SFT-10.1 best (step1200) | 331 | 86 | 14 |
+| SFT-10.2 step1000 | 326 | **97** | **17** |
+| SFT-10.2 step3000 | 334 | 87 | 11 |
+| SFT-10.2 step4000 | 333 | 92 | 10 |
+| SFT-10.2 step5000 | 333 | 92 | 11 |
+| **SFT-10.2 final (step6000)** | **334** | **91** | 12 |
+
+**读法。** final 的 610=334 比 V5 clean 的 330 高 4 题，但配对 54 胜 / 50 负、exact McNemar **p=0.769**；CMMLU-335 91 打平（35/35，p=1.0），GSM8K-100 12 vs 15（8/11，p=0.648）。相对 V5 clean 分维：agent +7、reasoning +3、translation +2、halluc/fmt/english 各 +1；creative −5、code −2、safety −2、knowledge −2，EQ/domain 打平。**这是新的 610 点估计和候选，不是统计上稳赢或全维提升；V5 clean 仍保留更好的语义/合规与 creative/code。**
+
 ## 2026-12-03 更新：v2 CPT 1B pilot、doc-aligned/EOS 数据、故事续写路线
 
 **v2 文本 CPT 已进入 pilot 阶段**，不再是“计划”：002（2×A800）上用 002 的 `_train_1b_v2.py` + `V2Sampler` 跑 **1B token**，起点 `resume93`（33.325B），单卡 13.1k tok/s，2 卡约 1B/10–11h。

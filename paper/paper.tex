@@ -103,6 +103,21 @@ gain.  The 40\% target (4{,}633) is still 1{,}404 questions / 12.12pp away, and 
 continuation (SFT-3, 2{,}400 steps at $2\times10^{-7}$) completed but did not improve the
 335-question smoke subset (87/335 vs 94/335 for SFT-2).
 
+\textbf{December 2026 SFT-10: a same-ruler audit, a targeted repair and a full retrain.}
+Re-scoring the cached V5 clean answer sheets under the single rule judge \texttt{judge\_v5} moves
+its 610 score from the older semantic 361 to \textbf{330}; the first SFT-10 final therefore sits
+only three items behind (327 vs 330; paired exact McNemar $p=0.85$), not 34 behind. A targeted
+62{,}648-row repair from step 8000 (SFT-10.1) added the 24{,}652 unique safety/EQ/crisis rows
+that the first SFT-10 mixture never saw and removed persona-contaminated replay; it peaks at
+331/610 but gives up ground on the quick CMMLU-335 and GSM8K-100 checks. A full retrain from raw
+233k on a cleaned 307{,}680-row mixture (SFT-10.2; 3$\times$ safety/EQ, 2$\times$ creative,
+no name/persona leakage) reaches \textbf{334/610} on the same rule judge, with CMMLU-335
+91/335 (tied with V5 clean) and GSM8K-100 12/100 (vs 15). The four-item 610 edge is not
+statistically decisive (paired exact McNemar $p=0.769$: 54 SFT-only vs 50 V5-only), and the
+profile trades higher agent, reasoning and translation scores for lower creative, code, safety
+and knowledge. We report SFT-10.2 final as a new 610 point estimate, not a broad capability win;
+no bad-answer SFT, correction-pair SFT or DPO was used.
+
 \end{abstract}
 
 \vspace{-0.4em}
@@ -2032,6 +2047,90 @@ not as a single checkpoint's scorecard.  They reinforce the same pattern: format
 simple tool calls are the relative strengths; open-ended instruction following, code synthesis
 from weak prompts and multi-step reasoning remain weak.
 
+\section{SFT-10: a same-ruler audit, targeted repair and full retrain (December 2026)}\label{sec:sft10}
+
+The V19 section left two different 610 readings for V5 clean: 330 on the rule judge and 361 on the
+older semantic judge. The first SFT-10 final scores 327 under \texttt{judge\_v5}; read against the
+wrong column it looks 34 points behind. Re-judging the archived V5 clean answers with
+\texttt{judge\_v5} resolves the discrepancy: \textbf{V5 clean = 330/610}, only three items ahead of
+the first SFT-10 final. The paired discordance is 59 V5-only versus 56 SFT-10-only wins (exact
+McNemar $p=0.85$). This is the same ruler-discipline lesson as the CMMLU subset/full gap earlier:
+a score difference across rubrics is not evidence about the model.
+
+\paragraph{The first SFT-10 and its checkpoint sweep.} SFT-10 starts from the raw 233k checkpoint
+and trains on 235{,}264 audited rows for one packed pass (11{,}025 steps, batch $2\times$2048,
+lr $10^{-6}$, ``no replacement''). The mixture combines a cleaned v5 replay, E API subject and
+reasoning data (86{,}371 rows), 9{,}356 tool rows, 1{,}510 chat-fix rows, 712 IFEval rows and 144
+length-rewritten replay rows. The final checkpoint scores 327/610, CMMLU-335 89/335 and GSM8K-100
+12/100. A sweep of six saved intermediate checkpoints finds step 8000 at 328/610, CMMLU-335
+89/335 and GSM8K-100 14/100; no checkpoint reaches V5 clean's 330 on the same ruler.
+Relative to V5 clean, the final already shows the recurring pattern: reasoning rises
+(21/47 vs 14/47), while safety falls (30/49 vs 37/49) and creative falls (12/30 vs 18/30).
+
+\paragraph{SFT-10.1: targeted repair from step 8000.} Direct inspection of the failures identified
+two concrete data defects rather than a capacity ceiling. First, the E API contains seven
+safety/EQ/crisis files (24{,}652 unique rows: \texttt{eq\_action}, \texttt{eq\_action2},
+\texttt{eq\_second\_person}, \texttt{eq}, \texttt{eq\_crisis}, \texttt{safety},
+\texttt{danger\_refuse2}) that SFT-10 never included. Second, persona/role-play replay can fire on
+unrelated prompts: a creative or tool prompt occasionally receives an unprompted
+``I am Chen Shen'' answer. SFT-10.1 starts from step 8000 and trains for 2{,}357 steps
+($\text{lr}=3\times10^{-7}$) on 62{,}648 rows: all 24{,}652 missing safety/EQ rows, 6{,}000
+\texttt{e\_creative} rows, and 32{,}000 stratified replay rows from a cleaned SFT-10 pool; the old
+low-quality safety/empathy buckets and about 1{,}050 persona/name rows are removed. A 56-row
+sample of the new material passes an external LLM audit 55/56, and the new safety/EQ material has
+zero exact or 4-gram $\geq0.80$ overlap with the 610 prompts. The best checkpoint is step 1200:
+\textbf{331/610} (CMMLU-335 86/335, GSM8K-100 14/100); the final is 328/610 (87, 13). EQ reaches
+18/18 and agent 47/125 at the best/final checkpoints, but rapid quick-eval regression means the
+repair is not adopted as the new model.
+
+\paragraph{SFT-10.2: full retrain with the missing data and a cleaned mixture.} The repair
+experiment shows that a narrow fine-tune can change safety/creative behaviour but cannot simply
+stack the changes on top of the broad SFT-10 model without losing other abilities. SFT-10.2
+therefore returns to the raw 233k checkpoint and retrains for 6{,}000 packed steps
+(batch $2\times$2048, lr $10^{-6}$; final loss 1.9589) on 307{,}680 rows (248{,}182 unique
+prompts, 52.38M tokens). The mixture is the cleaned SFT-10 pool (223{,}530 rows) plus all 24{,}652
+safety/EQ rows repeated three times and all 10{,}194 \texttt{e\_creative} rows repeated twice;
+name/persona-tagged rows are removed and two known near-paraphrase replay prompts are dropped.
+The resulting answer-token shares are 42.1\% v5 replay, 13.0\% math/physics/CS, 10.9\%
+creative, about 9.7\% safety/EQ, and the rest across knowledge, code/hardware, CoT and tools.
+No bad-answer SFT, correction-pair SFT or DPO is used.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrr}
+\toprule
+arm / checkpoint & 610 & CMMLU-335 & GSM8K-100 \\
+\midrule
+V5 clean (same \texttt{judge\_v5} rule) & 330 & 91 & 15 \\
+SFT-10 final (step 11025) & 327 & 89 & 12 \\
+SFT-10.1 best (step 1200) & 331 & 86 & 14 \\
+\midrule
+SFT-10.2 step 1000 & 326 & \textbf{97} & \textbf{17} \\
+SFT-10.2 step 2000 & 331 & 83 & 11 \\
+SFT-10.2 step 3000 & 334 & 87 & 11 \\
+SFT-10.2 step 4000 & 333 & 92 & 10 \\
+SFT-10.2 step 5000 & 333 & 92 & 11 \\
+\textbf{SFT-10.2 final (step 6000)} & \textbf{334} & \textbf{91} & 12 \\
+\bottomrule
+\end{tabular}
+\caption{SFT-10.1/10.2 quick comparisons. The 610 column is the deterministic
+\texttt{judge\_v5} rule score on the full 610 clean suite; CMMLU-335 and GSM8K-100 are
+rapid diagnostic subsets, not the official 11{,}582-question CMMLU full test or full GSM8K.
+V5 clean's older semantic 361 is a different ruler and is not compared here.}
+\label{tab:sft10}
+\end{table}
+
+The final SFT-10.2 checkpoint is the new 610 point estimate: \textbf{334/610 (54.8\%)}, four
+items above V5 clean's 330. Paired exact McNemar gives 54 SFT-only versus 50 V5-only wins,
+$p=0.769$; CMMLU-335 is tied at 35 wins each ($p=1.0$) and GSM8K-100 is 8 SFT-only versus 11
+V5-only ($p=0.648$). The per-dimension comparison against V5 clean is the clearest summary of
+what the mixture bought: agent 48/125 vs 41/125 (+7), reasoning 17/47 vs 14/47 (+3), translation
+22/30 vs 20/30 (+2), and hallucination/format/English each +1; creative 13/30 vs 18/30 (-5),
+code 2/25 vs 4/25 (-2), safety 35/49 vs 37/49 (-2), knowledge 67/87 vs 69/87 (-2), with EQ
+(16/18) and domain (84/140) tied. The early step-1000 checkpoint has the best quick profile
+(CMMLU 97, GSM8K 17) but only 326/610, so it is not a free trade. SFT-10.2 is a new 610
+candidate, not a replacement for every V5 clean strength; the gain is within the noise of a
+610-item suite and must not be written as a statistically secured or all-dimension win.
+
 \section{Status and artefacts}
 \label{sec:status}
 
@@ -2049,6 +2148,18 @@ SFT-2 scores 3{,}229/11{,}582 (27.88\%) and 311/610 on the v5.6 clean ruler (V5 
 V11: 317/348).  V20 SFT data are frozen at 201{,}257 (stage 1), 12{,}977 (stage 2) and 212{,}954
 (unified) rows.  SFT-3, a 2{,}400-step CMMLU continuation at $2\times10^{-7}$, completed with
 CMMLU-335 87/335 (below SFT-2's 94/335) and was not adopted.  The 40\% target is still open.
+
+\paragraph{December 25 SFT-10 and same-ruler audit.}  Re-judging cached V5 clean answers under
+\texttt{judge\_v5} gives \textbf{330/610} (the older semantic 361 is a different ruler), so the
+first SFT-10 final is only three items behind at 327/610.  SFT-10.1 (step8000, 62{,}648 rows
+including 24{,}652 previously missing E safety/EQ rows) peaks at 331/610 but loses on quick eval;
+SFT-10.2 (raw 233k, 307{,}680 rows, 6{,}000 steps) reaches \textbf{334/610} with CMMLU-335
+91/335 tied to V5 clean and GSM8K-100 12/100 (V5 clean 15/100).  Paired exact McNemar for the
+610 difference is $p=0.769$ (54 vs 50); the gain is not statistically decisive and trades lower
+creative/code/safety/knowledge for higher agent/reasoning/translation.  Full audit:
+\texttt{docs/audit/sft10-1-sft10-2-20261225.md}; local logs are in
+\texttt{logs/sft101-20261225/} and \texttt{logs/sft102-20261225/}.  V19 SFT-2 retains the
+official-full CMMLU best (27.88\%); no HF release has been cut.
 
 \paragraph{Corpus versions.} \texttt{corpus-v20} holds \textbf{33{,}026{,}524{,}661} tokens over
 78 profiles in 128 shards, with a ledger that reconciles against the disk shard by shard (net
@@ -2347,6 +2458,16 @@ order} the tokens are spent --- a staged mixture, OCR for the 0.2\% books block,
 closing the measured 0.00\% gap in Chinese history and geography --- rather than into
 more tokens of the kind we already have. What we cannot yet report is the payoff of that
 plan: the staged recipe is implemented and free, and unmeasured.
+
+A fourth, smaller measurement closes the December run with a caution rather than a headline.
+The 34-point gap between V5 clean's semantic 361 and the first SFT-10 final's rule 327 was mostly
+a ruler mismatch: re-scoring both cached answer sheets under \texttt{judge\_v5} gives 330 and
+327 ($p=0.85$). Adding the safety/EQ/crisis buckets that SFT-10 had omitted, removing
+persona-contaminated replay and retraining from raw 233k raises the same-rule 610 point estimate
+to 334, with CMMLU-335 tied at 91 but GSM8K-100 lower (12 vs 15) and creative/code lower; the
+pairwise difference remains non-significant ($p=0.77$). The defensible statement is therefore
+not that SFT-10.2 is broadly better, but that a single 1.5B SFT mixture moves capability between
+dimensions, and that same-ruler re-scoring must precede claims about how large a gap is.
 
 \begin{thebibliography}{99}\small
 
