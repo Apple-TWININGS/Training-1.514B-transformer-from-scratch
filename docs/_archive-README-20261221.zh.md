@@ -66,7 +66,7 @@ QK-norm、tied embedding、4096 上下文），在两台 A800 上从零训练，
 ### E. 交付与复现
 | 项 | 内容 |
 |---|---|
-| 启动命令 | `--tokens 45.825e9 --stages 0.75,0.90 --lr 1e-4 --micro 3 --seq 4096 --accum 8`，`V2_CORP=/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed2` |
+| 启动命令 | `--tokens 45.825e9 --stages 0.75,0.90 --lr 1e-4 --micro 3 --seq 4096 --accum 8`，`V2_CORP=<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed2` |
 | 语料版本 | `v8ianneal-fixed2-20261211`（manifest sha 见 A） |
 | 评测节点 | 新增单卡 A800 节点（端口 41577）专用于 610/探针评测，不占训练卡 |
 | 报告 | `docs/data/{pretrain-fact-density,anneal-corpus-fix,bucket-audit,code-clean,wiki-k12-clean,multilang-code,code-pairs,f code-meta-search,quality-text,quality-code,fix-verify-corpus,fix-verify-run}-20261211.md` |
