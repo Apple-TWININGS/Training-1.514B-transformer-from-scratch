@@ -9,11 +9,11 @@ import time
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from ops.chat.spec_decode import build_draft, greedy, load_ckpt, spec   # noqa: E402
 from ops.tok.unified import get                                       # noqa: E402
 
-CKPT = "/root/autodl-tmp/ckpt_31b_v2/latest.pt"
+CKPT = "<CKPT_DIR>/ckpt_31b_v2/latest.pt"
 PROMPTS = ["请用一句话说明什么是内部控制。", "写一句关于合同违约责任的说明。"]
 N_NEW = 16
 

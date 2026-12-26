@@ -13,8 +13,8 @@
     4. 存成评测器能读的格式：`{"model", "head", "meta": {"arch": "modern", "arch_cfg": {...}}}`。
 
 用法：
-    python -m research.sft_modern --init /root/autodl-tmp/n336/N336.latest.pt \
-        --sft /root/autodl-tmp/_lesson9/n336_sft.json --out /root/autodl-tmp/n336/N336S.pt \
+    python -m research.sft_modern --init <CKPT_DIR>/n336/N336.latest.pt \
+        --sft <CKPT_DIR>/_lesson9/n336_sft.json --out <CKPT_DIR>/n336/N336S.pt \
         --steps 3000 --lr 2e-5
 """
 from __future__ import annotations

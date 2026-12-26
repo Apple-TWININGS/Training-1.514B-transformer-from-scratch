@@ -21,5 +21,5 @@
  "frac_shingle_overlap": 0.002372,
  "frac_answer_prefix_in_prompt": 0.002226,
  "shingle_n": 12,
- "data": "/root/autodl-tmp/sft-bulk/sft-bulk-data.json"
+ "data": "<CKPT_DIR>/sft-bulk/sft-bulk-data.json"
 }

@@ -6,7 +6,7 @@
   · 答案只取前 1–2 句，硬截断到 100 字符（bench 期望 33 字，100 已足够）
   · 去掉「百科式」开场（"本词条…"、"是指"前后冗余）
   · prompt 用 title / instruction（已是问句）
-产物：D:\\from-laptop\\_bundle_baike_medical.jsonl.gz
+产物：<LOCAL_DATA>\\_bundle_baike_medical.jsonl.gz
 """
 import glob
 import gzip
@@ -17,7 +17,7 @@ import re
 
 MED = r"D:\corpus_local\_e_sft\医疗问答数据集一共135万条\数据集\alpaca_zh_demo.json"
 BAIKE = r"D:\corpus_local\_e_sft\百科问答-150万\百科类问答json版\baike_qa_train.json"
-OUT = r"D:\from-laptop\_bundle_baike_medical.jsonl.gz"
+OUT = r"<LOCAL_DATA>\_bundle_baike_medical.jsonl.gz"
 N_BAIKE, N_MED = 200_000, 100_000
 CUT = 600                      #: 用户要求「百科式长句、要详细」，所以保留正文到 600 字
 

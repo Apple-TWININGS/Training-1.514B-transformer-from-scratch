@@ -1,8 +1,8 @@
 #!/bin/bash
 set -u
-/root/miniconda3/bin/python - <<'PY'
+${HOME}/miniconda3/bin/python - <<'PY'
 import json, pathlib
-p = pathlib.Path('/root/qscore_pilot')
+p = pathlib.Path('${HOME}/qscore_pilot')
 rows = [json.loads(l) for l in (p/'samples.jsonl').read_text(encoding='utf-8').splitlines() if l.strip()]
 print('=== 原始一行 ===')
 print(json.dumps(rows[0], ensure_ascii=False)[:600])

@@ -2,7 +2,7 @@
 
 回答的问题只有一个：**30B 这 30.02B token，按现在的语料能不能真的凑出来、配比能不能兑现。**
 
-    python _quota_audit.py --out /root/repo/docs/_quota_audit.json
+    python _quota_audit.py --out <HOME>/repo/docs/_quota_audit.json
 """
 from __future__ import annotations
 
@@ -13,13 +13,13 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from ops.corpus._masked_sampler import NEW, V20, _load_mask  # noqa: E402
 
 EOS = 1
 MIN_LEN = 64
-QUOTA = pathlib.Path("/root/v21/v21_quota_30B.json")
-PROF = pathlib.Path("/root/v21/v21_profiles.json")
+QUOTA = pathlib.Path("<HOME>/v21/v21_quota_30B.json")
+PROF = pathlib.Path("<HOME>/v21/v21_profiles.json")
 EXTRA = {"ind": ["ind"], "stem_text": ["stem_text"], "instr_seed": ["instr_seed"]}
 
 
@@ -51,7 +51,7 @@ def masked_tokens(shard: pathlib.Path, prof: str) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="/root/repo/docs/_quota_audit.json")
+    ap.add_argument("--out", default="<HOME>/repo/docs/_quota_audit.json")
     a = ap.parse_args()
 
     q = json.loads(QUOTA.read_text())

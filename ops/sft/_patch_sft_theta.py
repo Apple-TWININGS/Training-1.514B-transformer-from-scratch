@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import pathlib
 
-P = pathlib.Path("/root/repo/ops/train/_sft_from_ckpt_051.py")
+P = pathlib.Path("<HOME>/repo/ops/train/_sft_from_ckpt_051.py")
 
 OLD = '    log(f"架构（从权重反推）: {cfg}")\n    model = GPT500('
 NEW = ('    theta = float(meta.get("rope_theta") or 10000.0)\n'

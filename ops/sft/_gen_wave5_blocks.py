@@ -8,7 +8,7 @@
   4. reason2  逻辑/算术短推理（带"答案："收束）—— 当前 14/47；
   5. honest2  不知道就承认（虚构实体/未验证事实）—— 当前 2/14。
 
-输出：/root/autodl-tmp/wave5_blocks/<tag>.jsonl，每行 {"prompt","answer","tag"}
+输出：<CKPT_DIR>/wave5_blocks/<tag>.jsonl，每行 {"prompt","answer","tag"}
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ import json
 import pathlib
 import random
 
-OUT = pathlib.Path("/root/autodl-tmp/wave5_blocks")
+OUT = pathlib.Path("<CKPT_DIR>/wave5_blocks")
 rnd = random.Random(20261126)
 
 

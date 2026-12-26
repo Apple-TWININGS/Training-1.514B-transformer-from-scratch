@@ -6,9 +6,9 @@
 import json, os, time
 import numpy as np
 
-WK = "/root/autodl-tmp/_v9work"
-ROOT = "/root/autodl-tmp/corpus-v9"
-SRC = "/root/autodl-tmp/corpus-v8"
+WK = "<CKPT_DIR>/_v9work"
+ROOT = "<CKPT_DIR>/corpus-v9"
+SRC = "<CKPT_DIR>/corpus-v8"
 
 build = json.load(open(os.path.join(WK, "v9_build.json")))
 srcman = json.load(open(os.path.join(SRC, "manifest.json")))

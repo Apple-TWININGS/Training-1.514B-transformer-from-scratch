@@ -25,8 +25,8 @@ import re
 import shutil
 import time
 
-TARGETS = ["/root/autodl-tmp/sft/sft_pro_v3.json", "/root/autodl-tmp/sft/sft_general_v3.json"]
-SRC_DIR = "/root/autodl-tmp/sft"
+TARGETS = ["<CKPT_DIR>/sft/sft_pro_v3.json", "<CKPT_DIR>/sft/sft_general_v3.json"]
+SRC_DIR = "<CKPT_DIR>/sft"
 FILES = [
     "logic_cot_zh.jsonl", "shape_anchor.jsonl", "cot_zh_business_v1.jsonl",
     "longform_v2.jsonl", "novel_cont_docx.jsonl", "psych.jsonl",

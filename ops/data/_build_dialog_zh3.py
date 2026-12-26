@@ -7,12 +7,12 @@
 这就是 v8.9 会背台词（"谢谢你哦"、"小兽你是不是嫌我太早"）的机制。
 
 来源（按用户要求：LCCC 完整版 + Belle 多轮都要进）：
-  · /root/autodl-tmp/_dl/lccc_large.jsonl.gz   580MB（每行是 list[str]，空格分词）
-  · /root/autodl-tmp/_dl/multiturn_chat_0.8M.json 945MB（Belle 多轮）
+  · <CKPT_DIR>/_dl/lccc_large.jsonl.gz   580MB（每行是 list[str]，空格分词）
+  · <CKPT_DIR>/_dl/multiturn_chat_0.8M.json 945MB（Belle 多轮）
   · corpus-v21/dialog_zh   19.19M token（原来没进桶）
   · corpus-v21/dialog_zh2  4.43M token（已清洗过的 LCCC 切片，别浪费）
 
-产出：/root/autodl-tmp/corpus-v21/dialog_zh3/
+产出：<CKPT_DIR>/corpus-v21/dialog_zh3/
   · dialog_zh3-000.bin（新文本，每条以 EOS=1 结尾）
   · dialog_zh3-001.bin / -002.bin（直接搬过来的旧 bin，保留原 EOS）
   · state.json（**只写实测 token，不再写计划值**）
@@ -31,10 +31,10 @@ import shutil
 import numpy as np
 from tokenizers import Tokenizer
 
-DL = pathlib.Path("/root/autodl-tmp/_dl")
-OUT = pathlib.Path("/root/autodl-tmp/corpus-v21/dialog_zh3")
-V21 = pathlib.Path("/root/autodl-tmp/corpus-v21")
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+DL = pathlib.Path("<CKPT_DIR>/_dl")
+OUT = pathlib.Path("<CKPT_DIR>/corpus-v21/dialog_zh3")
+V21 = pathlib.Path("<CKPT_DIR>/corpus-v21")
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 EOS = 1
 CAP = 140_000_000            # 目标上限（token）
 TARGET_NEW = 120_000_000     # 新文本目标（留 20M 给搬过来的旧池）

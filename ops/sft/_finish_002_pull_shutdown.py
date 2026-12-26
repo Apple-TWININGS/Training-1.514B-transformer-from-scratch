@@ -7,9 +7,9 @@ import time
 
 import paramiko
 
-HOST = "connect.nma1.seetacloud.com"
+HOST = "<TRAIN_HOST>"
 PORT = 20639
-KEY = r"D:\from-laptop\.ssh\a800"
+KEY = r"<LOCAL_DATA>\<SSH_KEY>"
 OUT = pathlib.Path(".cache/repair_evals")
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -25,7 +25,7 @@ def conn():
 c = conn()
 try:
     for i in range(80):
-        _, o, _ = c.exec_command("ls /root/_repair_evals.done 2>/dev/null; tail -2 /root/_gsm_repair.log 2>/dev/null", timeout=60)
+        _, o, _ = c.exec_command("ls <HOME>/_repair_evals.done 2>/dev/null; tail -2 <HOME>/_gsm_repair.log 2>/dev/null", timeout=60)
         s = o.read().decode("utf-8", "replace")
         print(time.strftime("%H:%M:%S"), s.replace("\n", " | ")[:160], flush=True)
         if "_repair_evals.done" in s:
@@ -33,11 +33,11 @@ try:
         time.sleep(20)
     sftp = c.open_sftp()
     for f in [
-        "/root/autodl-tmp/eval/needle_tool_safety_repair.json",
-        "/root/autodl-tmp/eval/gsm8k_tool_safety_repair.json",
-        "/root/_needle_repair.log",
-        "/root/_gsm_repair.log",
-        "/root/_repair_evals_stdout.log",
+        "<CKPT_DIR>/eval/needle_tool_safety_repair.json",
+        "<CKPT_DIR>/eval/gsm8k_tool_safety_repair.json",
+        "<HOME>/_needle_repair.log",
+        "<HOME>/_gsm_repair.log",
+        "<HOME>/_repair_evals_stdout.log",
     ]:
         try:
             sftp.get(f, str(OUT / pathlib.Path(f).name))

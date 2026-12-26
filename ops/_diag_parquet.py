@@ -26,7 +26,7 @@ for repo, prefix in CASES:
         print(f"{repo}: 没 parquet")
         continue
     f = files[0]
-    dst = pathlib.Path("/root/autodl-tmp/_pq/_diag.parquet")
+    dst = pathlib.Path("<CKPT_DIR>/_pq/_diag.parquet")
     dst.parent.mkdir(parents=True, exist_ok=True)
     url = f"{ENDPOINT}/datasets/{repo}/resolve/main/{f['path']}"
     print(f"\n{repo} · {f['path']} · 声明 {f['size']/1e6:.1f} MB")

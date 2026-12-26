@@ -3,7 +3,7 @@
 
 用法：
   python ops/sft/_gate_loop.py --sft mix_v6.factdouble.jsonl --n 300 --max-rate 0.01 \
-      --report /root/_gate_v6.json
+      --report <HOME>/_gate_v6.json
 """
 from __future__ import annotations
 import argparse, json, os, pathlib, random, re, sys, urllib.request
@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 if not KEY:
-    kp = pathlib.Path("/root/.ds_key")
+    kp = pathlib.Path("<HOME>/.ds_key")
     if kp.exists():
         KEY = kp.read_text(encoding="utf-8").strip()
 URL = "https://api.deepseek.com/chat/completions"
@@ -71,7 +71,7 @@ def main() -> int:
     ap.add_argument("--n", type=int, default=300)
     ap.add_argument("--max-rate", type=float, default=0.01)
     ap.add_argument("--rounds", type=int, default=3)
-    ap.add_argument("--report", default="/root/_gate_report.json")
+    ap.add_argument("--report", default="<HOME>/_gate_report.json")
     a = ap.parse_args()
 
     path = pathlib.Path(a.sft)

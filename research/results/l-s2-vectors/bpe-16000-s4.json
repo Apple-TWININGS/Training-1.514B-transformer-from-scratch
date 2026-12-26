@@ -1661,7 +1661,7 @@
  },
  "checkpoints": {
   "L_bpe16000_s4": {
-   "path": "/root/autodl-tmp/Training-a-transformer-from-scratch/checkpoints/runs/b15a4d5fd9837816.pt",
+   "path": "<CKPT_DIR>/Training-a-transformer-from-scratch/checkpoints/runs/b15a4d5fd9837816.pt",
    "tokenizer": "bpe",
    "params": 110418432,
    "block_size": 1024,
@@ -1687,7 +1687,7 @@
   "variant": "bpe-16000",
   "seed": 4,
   "run_id": "b15a4d5fd9837816",
-  "checkpoint": "/root/autodl-tmp/Training-a-transformer-from-scratch/checkpoints/runs/b15a4d5fd9837816.pt",
+  "checkpoint": "<CKPT_DIR>/Training-a-transformer-from-scratch/checkpoints/runs/b15a4d5fd9837816.pt",
   "checkpoint_sha256": "dee643a63803820c71414458e0efd91d84cfd2c04d73f5a6e32a64e04a9fb431",
   "produced": "2026-10-06 23:23:02",
   "wall_s": 10.5

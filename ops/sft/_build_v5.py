@@ -25,12 +25,12 @@ import os
 import random
 import re
 
-V3 = {"pro": "/root/autodl-tmp/sft/sft_pro_v3.json",
-      "gen": "/root/autodl-tmp/sft/sft_general_v3.json"}
-OUT = {"pro": "/root/autodl-tmp/sft/sft_pro_v5.json",
-       "gen": "/root/autodl-tmp/sft/sft_general_v5.json"}
-API_DIR = "/root/autodl-tmp/sft/api_gen"
-MAN = "/root/autodl-tmp/sft/sft_v5_manifest.json"
+V3 = {"pro": "<CKPT_DIR>/sft/sft_pro_v3.json",
+      "gen": "<CKPT_DIR>/sft/sft_general_v3.json"}
+OUT = {"pro": "<CKPT_DIR>/sft/sft_pro_v5.json",
+       "gen": "<CKPT_DIR>/sft/sft_general_v5.json"}
+API_DIR = "<CKPT_DIR>/sft/api_gen"
+MAN = "<CKPT_DIR>/sft/sft_v5_manifest.json"
 TARGET = 750_000
 
 MED_TAGS = ("medical", "medical_qa", "kb_med")

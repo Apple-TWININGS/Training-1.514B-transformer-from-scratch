@@ -14,12 +14,12 @@ import sys
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.bench_judge import judge_item  # noqa: E402
 
-MODEL = "/root/autodl-tmp/models/Hunyuan-0.5B-Instruct"
-BENCH = "/root/repo/docs/bench/bench300-v3-1123.json"
-OUT = "/root/autodl-tmp/eval/hunyuan_code_rejudge.jsonl"
+MODEL = "<CKPT_DIR>/models/Hunyuan-0.5B-Instruct"
+BENCH = "<HOME>/repo/docs/bench/bench300-v3-1123.json"
+OUT = "<CKPT_DIR>/eval/hunyuan_code_rejudge.jsonl"
 
 
 def extract_answer(text: str) -> str:

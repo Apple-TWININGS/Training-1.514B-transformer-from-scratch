@@ -4,7 +4,7 @@
 从现有数据里采样、去重、卡长度，输出一份 jsonl + 清单。
 
 用法：
-  python ops/sft/_build_sft_v1_200k.py --total 200000 --out /root/autodl-tmp/sft/v1_200k.jsonl
+  python ops/sft/_build_sft_v1_200k.py --total 200000 --out <CKPT_DIR>/sft/v1_200k.jsonl
   python ops/sft/_build_sft_v1_200k.py --total 20000  --out /tmp/smoke20k.jsonl   # 冒烟
 
 缺失的桶（多轮 / 法律）会自动跳过并把配额按比例分摊到已有桶，同时在清单里写清楚。
@@ -18,7 +18,7 @@ import json
 import pathlib
 import random
 
-ROOT = pathlib.Path("/root/autodl-tmp/sft")
+ROOT = pathlib.Path("<CKPT_DIR>/sft")
 
 #: 桶 → (目标行数, 数据源文件列表)
 PLAN: dict[str, tuple[int, list[str]]] = {

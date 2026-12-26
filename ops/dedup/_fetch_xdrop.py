@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 cmd = [sys.executable, r"D:\my_projects\_dsh_gpu\ssh_run.py", "--env",
-       r"D:\my_projects\_dsh_gpu\gpu.env.b1b", "cat /root/xdedup/xdrop.json"]
+       r"D:\my_projects\_dsh_gpu\gpu.env.b1b", "cat <HOME>/xdedup/xdrop.json"]
 r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8-sig",
                    errors="replace", cwd=r"D:\my_projects\_dsh_gpu")
 txt = (r.stdout or "").strip()

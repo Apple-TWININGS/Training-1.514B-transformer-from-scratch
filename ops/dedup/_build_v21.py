@@ -16,12 +16,12 @@ manifest 里照样按分片记账；只有新增的 profile 真占空间（英�
 ----
     # 先干跑，只看新 profile 的真实 token / 篇数，不建目录
     python ops/dedup/_build_v21.py --dry-run \
-        --add enwiki_physchem=/root/enwiki_bins/enwiki_physchem \
-        --add zhwiki_sci=/root/zhwiki_bins/zhwiki_sci
+        --add enwiki_physchem=<HOME>/enwiki_bins/enwiki_physchem \
+        --add zhwiki_sci=<HOME>/zhwiki_bins/zhwiki_sci
 
     # 真正落盘（manifest 已存在就拒绝，避免覆盖）
     python ops/dedup/_build_v21.py \
-        --add enwiki_physchem=/root/enwiki_bins/enwiki_physchem ...
+        --add enwiki_physchem=<HOME>/enwiki_bins/enwiki_physchem ...
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ import time
 
 import numpy as np
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 V20 = T / "corpus-v20"
 V21 = T / "corpus-v21"
 EOS = 1

@@ -28,7 +28,7 @@ print(f"找到 {len(dirs)} 个分词器目录")
 ok = fail = 0
 for d in dirs:
     rel = d.relative_to(REPO).as_posix()          # corpus/k12-mix/tokenized-.../xxx/tokenizer
-    remote_dir = f"D:/from-laptop/repo/{rel}/"
+    remote_dir = f"<LOCAL_DATA>/repo/{rel}/"
     #: 目标目录先建
     r = subprocess.run(SSH + [f"New-Item -ItemType Directory -Force -Path '{remote_dir}' | Out-Null; 'ok'"],
                        capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=SSH_CWD)
@@ -48,7 +48,7 @@ print(f"上传完成：成功 {ok} 个文件 · 失败 {fail}")
 #: 65k 的「新栈」入口
 tok65 = REPO / "docs" / "doc-index" / "_tok65k.json"
 if tok65.is_file():
-    r = subprocess.run(SSH + ["put", str(tok65), "D:/from-laptop/repo/docs/doc-index/_tok65k.json"],
+    r = subprocess.run(SSH + ["put", str(tok65), "<LOCAL_DATA>/repo/docs/doc-index/_tok65k.json"],
                        capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=SSH_CWD)
     print(f"65k 分词器：{'✅ 已传' if r.returncode == 0 else '❌ ' + (r.stderr or '')[:100]}"
           f"（{tok65.stat().st_size/1e6:.1f} MB）")

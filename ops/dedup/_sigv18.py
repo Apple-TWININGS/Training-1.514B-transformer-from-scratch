@@ -19,12 +19,12 @@ import time
 import numpy as np
 from multiprocessing import Pool
 
-sys.path.insert(0, "/root/autodl-tmp")
+sys.path.insert(0, "<CKPT_DIR>")
 import _dedup5 as D  # noqa: E402
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 V18 = T / "corpus-v18"
-WORK = pathlib.Path("/root/dedup5")
+WORK = pathlib.Path("<HOME>/dedup5")
 
 
 def list_v18():

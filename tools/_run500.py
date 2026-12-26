@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """在本地 CPU 上跑 500M 权重（S12/S16）做对比：不依赖 021 的 GPU。（2026-11-24）
 
-权重：E:/checkpoints/m500l/M500L_S12.pt（1.9G，fp32）
-用法：python tools/_run500.py --ckpt E:/checkpoints/m500l/M500L_S12.pt
+权重：<ARCHIVE>/m500l/M500L_S12.pt（1.9G，fp32）
+用法：python tools/_run500.py --ckpt <ARCHIVE>/m500l/M500L_S12.pt
 """
 from __future__ import annotations
 
@@ -81,7 +81,7 @@ def generate(model, tok, prompt: str, n: int = 160, temp: float = 0.7, rp: float
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ckpt", default=r"E:\checkpoints\m500l\M500L_S12.pt")
+    ap.add_argument("--ckpt", default=r"<ARCHIVE>\m500l\M500L_S12.pt")
     ap.add_argument("--n", type=int, default=160)
     ap.add_argument("--temp", type=float, default=0.7)
     a = ap.parse_args()

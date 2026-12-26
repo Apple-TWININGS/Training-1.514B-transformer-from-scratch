@@ -1,9 +1,9 @@
 # cpt_new/english — 新英文 FineWeb-Edu 审计+去重+清洗 — 2026-12-21
 
 > 机器：002（112 核 / 1TB 内存）。
-> 源（只读）：`/root/autodl-tmp/new_src/fineweb_edu/000_00000.parquet`（HF `HuggingFaceFW/fineweb-edu`，config `sample/100BT`，hf-mirror 下载；2,153,444,469 B）。
-> 输出：`/root/autodl-tmp/corpus-knowledge-cpt/cpt_new/english/`（5 shards + manifest + stats + QA）。
-> tokenizer：`/root/autodl-tmp/tokenizer65k/tokenizer.json`（vocab 65,536，EOS=1，uint16）。**不训练、不 commit。**
+> 源（只读）：`<CKPT_DIR>/new_src/fineweb_edu/000_00000.parquet`（HF `HuggingFaceFW/fineweb-edu`，config `sample/100BT`，hf-mirror 下载；2,153,444,469 B）。
+> 输出：`<CKPT_DIR>/corpus-knowledge-cpt/cpt_new/english/`（5 shards + manifest + stats + QA）。
+> tokenizer：`<CKPT_DIR>/tokenizer65k/tokenizer.json`（vocab 65,536，EOS=1，uint16）。**不训练、不 commit。**
 > 用户调整：中文 CWT 降到 ≤0.3–0.5B 后，优先做**新英文/百科**；本报告为新英文（FineWeb-Edu）；CWT 见 `docs/data/cpt-new-cwt-20261221.md`。
 
 ## 0. 一句话结论
@@ -14,7 +14,7 @@
 ## 1. 交付物
 
 ```
-002:/root/autodl-tmp/corpus-knowledge-cpt/cpt_new/english/
+002:<CKPT_DIR>/corpus-knowledge-cpt/cpt_new/english/
 ├── manifest.json / manifest.english.json   (1709 B)
 ├── _english_stats.json                     (pass1+pass2+规则)
 ├── _english_qa20.json                      (独立校验+抽检)
@@ -26,8 +26,8 @@
 ```
 - **合计 467,762,870 token（含 EOS）/ 226,836 docs / 467,536,034 content token / 935,525,740 B（≈892 MiB）**。
 - token 口径：`tokens`=uint16 个数含每篇 EOS=1；`content_tokens=tokens−docs`。
-- 脚本/索引：`002:/root/autodl-tmp/corpus-knowledge-cpt/_cwt_build/`（`fw_audit.py`、`fw_pass1.py`、`fw_pass2.py`、`fw_manifest_qa.py`、`fw_overlap_prof.py`；旧料索引 `old_index/` 与 CWT 共用）；本地缓存 `.cache/cwt/fw/`、`.cache/cwt/result_en/`。
-- 源只保留完整的一个 shard：`/root/autodl-tmp/new_src/fineweb_edu/000_00000.parquet`（2,153,444,469 B）。另外下过 `000_00001.parquet`、`000_00002.parquet`（hf-mirror）以留余量，但在本 shard 已达 0.468B（目标 0.4–0.8B）且时间优先时**停止并删除其 .tmp 残片**，未纳入 manifest；若需扩到 ~0.8B，按同管线再处理 1 个 shard 即可（见 §8）。
+- 脚本/索引：`002:<CKPT_DIR>/corpus-knowledge-cpt/_cwt_build/`（`fw_audit.py`、`fw_pass1.py`、`fw_pass2.py`、`fw_manifest_qa.py`、`fw_overlap_prof.py`；旧料索引 `old_index/` 与 CWT 共用）；本地缓存 `.cache/cwt/fw/`、`.cache/cwt/result_en/`。
+- 源只保留完整的一个 shard：`<CKPT_DIR>/new_src/fineweb_edu/000_00000.parquet`（2,153,444,469 B）。另外下过 `000_00001.parquet`、`000_00002.parquet`（hf-mirror）以留余量，但在本 shard 已达 0.468B（目标 0.4–0.8B）且时间优先时**停止并删除其 .tmp 残片**，未纳入 manifest；若需扩到 ~0.8B，按同管线再处理 1 个 shard 即可（见 §8）。
 
 ## 2. 源与抽样审计（FineWeb-Edu 000_00000）
 
@@ -121,10 +121,10 @@
 ## 9. 复现
 
 ```bash
-cd /root/autodl-tmp/corpus-knowledge-cpt/_cwt_build
-/root/miniconda3/bin/python -W ignore fw_audit.py                    # 抽样审计/overlap估计
-/root/miniconda3/bin/python -W ignore fw_pass1.py --workers 12       # 295.8s
-/root/miniconda3/bin/python -W ignore fw_pass2.py                    # 15.2s
-/root/miniconda3/bin/python -W ignore fw_manifest_qa.py              # manifest + QA
+cd <CKPT_DIR>/corpus-knowledge-cpt/_cwt_build
+<HOME>/miniconda3/bin/python -W ignore fw_audit.py                    # 抽样审计/overlap估计
+<HOME>/miniconda3/bin/python -W ignore fw_pass1.py --workers 12       # 295.8s
+<HOME>/miniconda3/bin/python -W ignore fw_pass2.py                    # 15.2s
+<HOME>/miniconda3/bin/python -W ignore fw_manifest_qa.py              # manifest + QA
 ```
 （旧料 hash 索引：`cwt_old_index.py`；归因：`fw_overlap_prof.py`。）

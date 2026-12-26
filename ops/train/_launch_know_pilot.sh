@@ -2,8 +2,8 @@
 # 知识 CPT pilot 启动器（task-3，A' 方案）
 #
 # ⚠️ 分支声明：③（0.8B 知识 CPT）从 **step 220,250 的退火基座**起跑，**不继承 pilot 结束后的权重**。
-#    pilot 与 ③ 是两条独立分支。本脚本的输出只写 `/root/autodl-tmp/ckpt_know_pilot$ARM`，
-#    **绝不回写 `/root/autodl-tmp/ckpt_v7_full/latest.pt`**（base 目录只读）。
+#    pilot 与 ③ 是两条独立分支。本脚本的输出只写 `${CKPT_DIR}/ckpt_know_pilot$ARM`，
+#    **绝不回写 `${CKPT_DIR}/ckpt_v7_full/latest.pt`**（base 目录只读）。
 #
 # 配方与 lead 定的 ③ 一致（1,525 步 = 299.8M token，是 ③ 800M 的 37.5%）：
 #   · ckpt 保留绝对 step=220,250（EXPECT_STEP0=220250 硬断言；所以 --tokens 43.6027392e9
@@ -23,14 +23,14 @@ set -euo pipefail
 
 MODE=${1:?init|smoke|train|all}
 ARM=${2:?A|B}
-BASE=/root/autodl-tmp/ckpt_v7_full/latest.pt
-REPO=/root/repo
+BASE=${CKPT_DIR}/ckpt_v7_full/latest.pt
+REPO=${HOME}/repo
 TRAINER=$REPO/ops/train/_train_1b_v2_smoke.py
 case "$ARM" in
-  A) CASE=/root/autodl-tmp/corpus-knowledge-cpt/pilotA
-     OUT=/root/autodl-tmp/ckpt_know_pilotA; LOG=/root/_know_pilotA.log; PORT=29640 ;;
-  B) CASE=/root/autodl-tmp/corpus-knowledge-cpt/pilotB
-     OUT=/root/autodl-tmp/ckpt_know_pilotB; LOG=/root/_know_pilotB.log; PORT=29642 ;;
+  A) CASE=${CKPT_DIR}/corpus-knowledge-cpt/pilotA
+     OUT=${CKPT_DIR}/ckpt_know_pilotA; LOG=${HOME}/_know_pilotA.log; PORT=29640 ;;
+  B) CASE=${CKPT_DIR}/corpus-knowledge-cpt/pilotB
+     OUT=${CKPT_DIR}/ckpt_know_pilotB; LOG=${HOME}/_know_pilotB.log; PORT=29642 ;;
   *) echo "bad arm: $ARM"; exit 2 ;;
 esac
 
@@ -49,7 +49,7 @@ check_trainer() {
 
 do_init() {
   cd "$REPO"
-  /root/miniconda3/bin/python ops/train/_make_pilot_init.py --base "$BASE" --out "$OUT/latest.pt"
+  ${HOME}/miniconda3/bin/python ops/train/_make_pilot_init.py --base "$BASE" --out "$OUT/latest.pt"
 }
 
 do_train() {
@@ -64,7 +64,7 @@ do_train() {
   env TRAIN_COMPILE=1 SAMPLER_FF=0 SAMPLER_SELFTEST=1 V2_CORP="$CASE" \
       RELWARM=1 WARM_STEP0=220251 WARM_FLOOR=0.25 EXPECT_STEP0=220250 \
       NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 PREFETCH_DEPTH=16 \
-      /root/miniconda3/bin/torchrun --nproc_per_node=2 --master_port="$PORT" \
+      ${HOME}/miniconda3/bin/torchrun --nproc_per_node=2 --master_port="$PORT" \
       "$TRAINER" --config config-1_5b.yaml \
       --micro 3 --seq 4096 --accum 8 --out "$OUT" \
       --tokens 43.6027392e9 --stages 0.0,0.99931 --mix '{}' \
@@ -73,7 +73,7 @@ do_train() {
 
 do_smoke() {
   check_trainer
-  local SOUT=/root/autodl-tmp/ckpt_know_smoke_$ARM
+  local SOUT=${CKPT_DIR}/ckpt_know_smoke_$ARM
   if gpu_busy; then echo "!! GPU 忙，拒绝冒烟"; exit 3; fi
   mkdir -p "$SOUT"
   [ -f "$SOUT/latest.pt" ] || ln "$OUT/latest.pt" "$SOUT/latest.pt"
@@ -81,7 +81,7 @@ do_smoke() {
   env TRAIN_COMPILE=1 SAMPLER_FF=0 SAMPLER_SELFTEST=1 V2_CORP="$CASE" \
       RELWARM=1 WARM_STEP0=220251 WARM_FLOOR=0.25 EXPECT_STEP0=220250 \
       NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 PREFETCH_DEPTH=16 \
-      /root/miniconda3/bin/torchrun --nproc_per_node=2 --master_port=$((PORT+1)) \
+      ${HOME}/miniconda3/bin/torchrun --nproc_per_node=2 --master_port=$((PORT+1)) \
       "$TRAINER" --config config-1_5b.yaml \
       --micro 3 --seq 4096 --accum 8 --out "$SOUT" \
       --tokens 43.6027392e9 --stages 0.0,0.99931 --mix '{}' \

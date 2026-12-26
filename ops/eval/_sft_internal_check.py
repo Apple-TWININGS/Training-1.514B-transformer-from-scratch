@@ -5,7 +5,7 @@ import pathlib
 import re
 from collections import Counter
 
-SFT = "/root/autodl-tmp/sft/pair_v9.json"
+SFT = "<CKPT_DIR>/sft/pair_v9.json"
 AUDIT = re.compile(r"审计发现|审计问题|审计意见|整改|内控缺陷|舞弊|违规|问责|通报批评|招投标|审计报告")
 SENS = re.compile(r"象屿|OSS|不锈钢|印尼")
 

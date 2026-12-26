@@ -13,12 +13,12 @@ import time
 
 import torch
 
-REPO = pathlib.Path("/root/repo")
+REPO = pathlib.Path("<HOME>/repo")
 sys.path.insert(0, str(REPO))
 from research.pretrain500 import GPT500          # noqa: E402
 from tokenizers import Tokenizer                 # noqa: E402
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 EOS = 1
 
 
@@ -71,9 +71,9 @@ def gen(model, tk, prompt: str, max_new: int, ban: int = 3):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("arms", nargs="+")
-    ap.add_argument("--ckpt-dir", default="/root/autodl-tmp/ckpt_arms500")
-    ap.add_argument("--bench", default="/root/repo/docs/bench/bench200.json")
-    ap.add_argument("--out-dir", default="/root/board_out")
+    ap.add_argument("--ckpt-dir", default="<CKPT_DIR>/ckpt_arms500")
+    ap.add_argument("--bench", default="<HOME>/repo/docs/bench/bench200.json")
+    ap.add_argument("--out-dir", default="<HOME>/board_out")
     ap.add_argument("--n", type=int, default=256)
     a = ap.parse_args()
 

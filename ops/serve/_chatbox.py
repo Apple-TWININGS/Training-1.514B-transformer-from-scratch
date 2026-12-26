@@ -5,7 +5,7 @@
 只用标准库 + torch，不装任何新依赖；显存只留 1 个模型（切换时先释放）。
 
 用法（021）：
-    nohup python -u ops/serve/_chatbox.py --port 8899 > /root/_chatbox.log 2>&1 &
+    nohup python -u ops/serve/_chatbox.py --port 8899 > <HOME>/_chatbox.log 2>&1 &
 """
 from __future__ import annotations
 
@@ -23,12 +23,12 @@ from tokenizers import Tokenizer
 
 import sys
 
-ROOT = pathlib.Path("/root/repo")
+ROOT = pathlib.Path("<HOME>/repo")
 sys.path.insert(0, str(ROOT))
 from research.pretrain500 import GPT500  # noqa: E402
 
-TOKP = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-DIRS = [pathlib.Path("/root/autodl-tmp/ckpt1p5")]
+TOKP = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+DIRS = [pathlib.Path("<CKPT_DIR>/ckpt1p5")]
 LOCK = threading.Lock()
 STATE: dict = {"name": None, "model": None, "tok": None}
 

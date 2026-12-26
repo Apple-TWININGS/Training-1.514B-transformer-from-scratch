@@ -13,8 +13,8 @@
 
 用法（002，GPU 空闲的 10 分钟窗口里跑）：
   python ops/eval/_val_ckpt_delta.py \
-      --a /root/autodl-tmp/ckpt_31b_v2/resume93/resume93_latest.pt \
-      --b /root/autodl-tmp/ckpt_100p/base100p.pt \
+      --a <CKPT_DIR>/ckpt_31b_v2/resume93/resume93_latest.pt \
+      --b <CKPT_DIR>/ckpt_100p/base100p.pt \
       --bins books_zh,ultrafine_zh --tokens-per-bucket 1000000
 """
 from __future__ import annotations
@@ -29,11 +29,11 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500  # noqa: E402
 
 STRIP = ("module.", "_orig_mod.")
-ROOT = pathlib.Path("/root/autodl-tmp/corpus-v21")
+ROOT = pathlib.Path("<CKPT_DIR>/corpus-v21")
 
 
 def strip(k: str) -> str:
@@ -95,7 +95,7 @@ def main() -> int:
     ap.add_argument("--seq", type=int, default=2048)
     ap.add_argument("--boot", type=int, default=10000)
     ap.add_argument("--seed", type=int, default=20261126)
-    ap.add_argument("--out", default="/root/autodl-tmp/eval/val_ckpt_delta.json")
+    ap.add_argument("--out", default="<CKPT_DIR>/eval/val_ckpt_delta.json")
     a = ap.parse_args()
     rng = np.random.default_rng(a.seed)
     ma, meta_a = load_model(a.a, a.seq)

@@ -1,6 +1,6 @@
 # corpus-v2-full-v8e 复查报告（独立只读审计，2026-12-05）
 
-> 对象：`/root/autodl-tmp/corpus-v2-full-v8e`（002）；运行中的训练：`/root/_v7_full9.log`（05:26:34 启动）。
+> 对象：`<CKPT_DIR>/corpus-v2-full-v8e`（002）；运行中的训练：`<HOME>/_v7_full9.log`（05:26:34 启动）。
 > 方式：**只读**。对 `new_foreign_en`/`new_foreign_code` 做了**全量文档级 join**（不是抽样），对 code/math 做了整文件 md5，其余桶做抽样复检。未改语料、未动训练、未 commit。
 > 本报告是本次唯一写入仓库的文件；脚本/结果在远端 `/tmp/v8e_en_overlap.py`、`/tmp/v8e_code_overlap.py`、`/tmp/v8e_fast.py`、`/tmp/v8e_audit.json` 等。
 
@@ -23,7 +23,7 @@
 
 | 项 | 值 |
 |---|---|
-| 语料 | `/root/autodl-tmp/corpus-v2-full-v8e`，15 profiles，**310 分片**，manifest token **41,073,452,383**，权重合计 **12.5B** |
+| 语料 | `<CKPT_DIR>/corpus-v2-full-v8e`，15 profiles，**310 分片**，manifest token **41,073,452,383**，权重合计 **12.5B** |
 | manifest 与文件 | 15/15 profile 的 manifest `tokens` 与文件实际大小**逐分片完全一致**（合计 41,073,452,383 对 41,073,452,383） |
 | 与 v8 的差异 | 只有 3 处：`new_foreign_en` 32→4 片（换成 100BT 新桶）；`new_foreign_code` 56→49 片（删 batch1 的 7 片）；`replay_math` 22→19 片（删 cot_math_0004–0006）；权重变化 `new_zh` +0.012B、`new_behavior` 0.05→0.038B |
 | 全量扫描 1 | `new_foreign_en` 4 个 bin（815,636,651 token）→ 全部 1,760,536 篇的文档哈希 + 质量 |
@@ -41,8 +41,8 @@
 
 ### 2.1 构建与来源
 
-- 来源：`/root/autodl-tmp/new_en_raw/sample/100BT/000_00000..000_00003.parquet`（HF `HuggingFaceFW/fineweb-edu`，`sample/100BT`）。
-- 过滤（`/root/_build_new_en_100bt.py` + `_tok_more2.py`）：字符长 300–4000；ASCII 字母占比 ≥0.55；CJK 占比 ≤0.02；`https?://|www\.` URL 剔除；`sha1(text[:1500])` 去重（part-000 内部去重；parts 1–3 先把 part-000 的文档哈希载入 `seen` 再续，**跨分片去重做了**）；tokenize 后 `<20 token` 丢弃，末尾**手工追加 1 个 EOS**。
+- 来源：`<CKPT_DIR>/new_en_raw/sample/100BT/000_00000..000_00003.parquet`（HF `HuggingFaceFW/fineweb-edu`，`sample/100BT`）。
+- 过滤（`<HOME>/_build_new_en_100bt.py` + `_tok_more2.py`）：字符长 300–4000；ASCII 字母占比 ≥0.55；CJK 占比 ≤0.02；`https?://|www\.` URL 剔除；`sha1(text[:1500])` 去重（part-000 内部去重；parts 1–3 先把 part-000 的文档哈希载入 `seen` 再续，**跨分片去重做了**）；tokenize 后 `<20 token` 丢弃，末尾**手工追加 1 个 EOS**。
 - 规模：4 个 parquet 共扫描 2,907,000 篇 → 保留 **1,760,536 篇 / 815,636,651 token**（保留率 60.6%）。主要 drop：长度 1,014,911（34.9%）、URL 115,464（4.0%）、重复 14,866（0.51%）、CJK 1,072、letters 151。
 - 文件：part-000 204,821,647 token / 441,593 篇；001 204,431,193 / 441,283；002 204,398,257 / 441,881；003 201,985,554 / 435,779。4 个 bin **md5 全不同**，且与 manifest 一致。
 
@@ -179,10 +179,10 @@
 
 ## 7. 训练状态（只读观察）
 
-- 命令（log 头）：`V2_CORP=/root/autodl-tmp/corpus-v2-full-v8e`，`torchrun --nproc_per_node=2 … --tokens 45.825e9 --stages 0.75,0.90 --lr 1e-4 --save-every 250 --log-every 10`，05:26:34 启动，log `/root/_v7_full9.log`。
-- 恢复正确：`续训：ckpt step 169500 · 已看 33.33B token`、`总 233,078 步` → 本段 12.5B；`V2Sampler: 15 profiles @ /root/autodl-tmp/corpus-v2-full-v8e`；SAMPLER_SELFTEST 两次分别 new_zh 57.6%/57.3%、new_foreign_en 6.2%/6.1%、new_foreign_code 3.7%/4.0%（与权重吻合）。
+- 命令（log 头）：`V2_CORP=<CKPT_DIR>/corpus-v2-full-v8e`，`torchrun --nproc_per_node=2 … --tokens 45.825e9 --stages 0.75,0.90 --lr 1e-4 --save-every 250 --log-every 10`，05:26:34 启动，log `<HOME>/_v7_full9.log`。
+- 恢复正确：`续训：ckpt step 169500 · 已看 33.33B token`、`总 233,078 步` → 本段 12.5B；`V2Sampler: 15 profiles @ <CKPT_DIR>/corpus-v2-full-v8e`；SAMPLER_SELFTEST 两次分别 new_zh 57.6%/57.3%、new_foreign_en 6.2%/6.1%、new_foreign_code 3.7%/4.0%（与权重吻合）。
 - 健康度（截至 05:41，8 条 step log）：last **step 169,580**，loss **2.38–3.12**，**gnorm 0.33–1.23**（告警阈值 5/8，未触发），**无 NaN**，tok/s **20.4–20.7k**（与 v7 watch log 的 21.6k 同档），GPU 74GB/卡。
-- 资源：`/root/autodl-tmp` 已用 550G / 可用 **50G（92%）**；`ckpt_v7_full/latest.pt` 18.16 GB，mtime 05:26（= 从 resume93 复制来的起点，step 169,500）。重启成本：目前训练进度 = 80 步 ≈ 15.7M token ≈ 本段 **0.13%**（~15 分钟）。
+- 资源：`<CKPT_DIR>` 已用 550G / 可用 **50G（92%）**；`ckpt_v7_full/latest.pt` 18.16 GB，mtime 05:26（= 从 resume93 复制来的起点，step 169,500）。重启成本：目前训练进度 = 80 步 ≈ 15.7M token ≈ 本段 **0.13%**（~15 分钟）。
 - 审计期间（05:31–05:41）我们读了约 57GB，训练 tok/s 仍在 20.4–20.7k 正常区间，未观察到影响。
 
 ---
@@ -215,5 +215,5 @@
 ## 10. 复现
 
 - 远端脚本：`/tmp/v8e_en_overlap.py`（en vs replay_en 全量 join + 质量）、`/tmp/v8e_code_overlap.py`（code vs replay_code 全量 join）、`/tmp/v8e_fast.py`（math md5/64KB 前缀/训练健康）、`/tmp/probe_replay_dup.py`（replay_en 内部重复定位）、`/tmp/v8_audit.py`（抽样矩阵，`V8_CORP=…v8e V8_OUT=/tmp/v8e_audit.json`）。
-- 运行：`OMP_NUM_THREADS=2 nice -n 10 ionice -c3 /root/miniconda3/bin/python -u <script>`；哈希 = blake2b(8B) of doc token bytes（与全文 sha1 等价）；EOS=1。
+- 运行：`OMP_NUM_THREADS=2 nice -n 10 ionice -c3 <HOME>/miniconda3/bin/python -u <script>`；哈希 = blake2b(8B) of doc token bytes（与全文 sha1 等价）；EOS=1。
 - 结果：`/tmp/v8e_en_overlap.json`、`/tmp/v8e_code_overlap.json`、`/tmp/v8e_audit.json`、`/tmp/v8e_*.log`；本机临时目录有副本（不在仓库）。

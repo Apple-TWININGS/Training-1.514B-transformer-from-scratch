@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Generate 20 original 剧本杀 (murder mystery) scripts: 背景+角色本+线索+复盘+DM手册."""
 from __future__ import annotations
+import os
 
 import concurrent.futures as cf
 import json
@@ -9,7 +10,7 @@ import random
 import re
 import urllib.request
 
-KEY = "sk-21975494a88f451e89b281a75cfba219"
+KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 URL = "https://api.deepseek.com/v1/chat/completions"
 OUT = pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\.cache\murdermystery20b")
 RND = random.Random(20261208)

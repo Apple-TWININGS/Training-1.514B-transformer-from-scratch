@@ -41,7 +41,7 @@ FMT = ('只输出一个 JSON 调用，形如 {"tool": "工具名", "args": {参�
 CITIES = ["上海", "北京", "深圳", "杭州", "成都", "广州", "南京", "武汉", "西安", "重庆"]
 PEOPLE = ["李雷", "韩梅梅", "张三", "李四", "王五", "赵六", "陈晨", "周涛"]
 LANGS = [("英文", "en"), ("日文", "ja"), ("法文", "fr"), ("西班牙文", "es"), ("韩文", "ko")]
-DIRS = ["/data", "/var/log", "/home/user", "/tmp", "/etc", "/root/backup", "/srv/static"]
+DIRS = ["/data", "/var/log", "/home/user", "/tmp", "/etc", "<HOME>/backup", "/srv/static"]
 TOPICS = ["季度预算", "项目进度", "周报", "请假申请", "复盘", "上线通知"]
 
 

@@ -7,12 +7,12 @@
   d4c = d3c + 安全 3,000 + 逻辑 CoT 2,000 + 通识 6,000                 → 清洗
   d5c = d4c + 抗幻觉 3,000 + 科学机制 1,500                            → 清洗
 
-输入（本脚本同目录上传到 002 的 /root/ladder_in/）：
+输入（本脚本同目录上传到 002 的 <HOME>/ladder_in/）：
   domain2k.jsonl, tool2k_new.jsonl, trans2k.jsonl, letter_slotfix.jsonl,
   safe_add4k.jsonl(safety+cot), gen_know6k.jsonl, halluc_add5c.jsonl(halluc+knowledge)
 
 用法（在 002）：
-  /root/miniconda3/bin/python /root/_build_ladder_002.py
+  <HOME>/miniconda3/bin/python <HOME>/_build_ladder_002.py
 """
 from __future__ import annotations
 
@@ -22,11 +22,11 @@ import shutil
 import subprocess
 import sys
 
-ROOT = pathlib.Path("/root")
+ROOT = pathlib.Path("<HOME>")
 IN = ROOT / "ladder_in"
-OUT = pathlib.Path("/root/autodl-tmp")
+OUT = pathlib.Path("<CKPT_DIR>")
 CLEAN = ROOT / "repo/ops/sft/_clean_delivery.py"
-PY = "/root/miniconda3/bin/python"
+PY = "<HOME>/miniconda3/bin/python"
 
 
 def load(p: pathlib.Path) -> list[dict]:

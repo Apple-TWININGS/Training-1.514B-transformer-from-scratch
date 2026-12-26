@@ -1,8 +1,8 @@
 #!/bin/bash
 set -u
-export SSHPASS='9DiP7xBF7jVv'
-R() { sshpass -e ssh -o StrictHostKeyChecking=no -p 56236 root@connect.nma1.seetacloud.com "$@"; }
-B=/root/autodl-tmp/from-051
+export SSHPASS="${SSHPASS:?set SSHPASS env var}"
+R() { sshpass -e ssh -o StrictHostKeyChecking=no -p 56236 root@<TRAIN_HOST> "$@"; }
+B=${CKPT_DIR}/from-051
 echo '=== _lesson9 全部非 .pt 文件 ==='
 R "find $B/_lesson9 -maxdepth 1 -type f ! -name '*.pt' -printf '%10s %f\n' | sort -k2"
 echo '=== _lesson9 的 report.json 内容 ==='

@@ -33,7 +33,7 @@ import time
 
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 REPO = "opencsg/chinese-fineweb-edu-v2"
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 OUT = T / "fwedu"                 # 产出的正文（.txt.zst）
 CACHE = T / "_hfdl"               # HF 缓存（处理完就清）
 STATS = T / "fwedu" / "_stats.jsonl"

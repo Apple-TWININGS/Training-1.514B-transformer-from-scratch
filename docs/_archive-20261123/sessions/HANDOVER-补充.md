@@ -13,7 +13,7 @@
 Training-a-transformer-from-scratch\session-log-2026-10-26.json   2.3 MB
 ```
 
-来源：`C:\Users\wangx37\.dsh\storages\session_projcache\sessions\session-6202ea97-8fe1-4aa0-b353-bb51d659c17e.json`
+来源：`<USER_HOME>\.dsh\storages\session_projcache\sessions\session-6202ea97-8fe1-4aa0-b353-bb51d659c17e.json`
 
 **里面是这一整天的完整对话**（JSON，含所有工具调用和输出）。
 **如果要查「当时那个数字是怎么来的」，翻这个而不是问我。**
@@ -75,7 +75,7 @@ Training-a-transformer-from-scratch\session-log-2026-10-26.json   2.3 MB
 cd D:\projects\_dsh_gpu
 
 # b1b（训练机，只读语料）
-& C:\Users\wangx37\AppData\Local\Python\bin\python.exe -u ssh_run.py --env gpu.env.b1b '<命令>'
+& <USER_HOME>\AppData\Local\Python\bin\python.exe -u ssh_run.py --env gpu.env.b1b '<命令>'
 
 # 019（14 核处理站）
 & ... ssh_run.py --env gpu.env.nma1b '<命令>'
@@ -177,9 +177,9 @@ python3 _real_cpu_check.py
 
 ```bash
 # 在 b1b 上
-cd /root/autodl-tmp
+cd <CKPT_DIR>
 python -u _continue_train_ddp.py \
-    --corp /root/autodl-tmp/corpus-current \      # ← 指向最终版
+    --corp <CKPT_DIR>/corpus-current \      # ← 指向最终版
     --arch 1b \                                    # ← 新架构，需要改脚本
     --seq 4096 \
     --save-every-tokens 1000000000 \
@@ -209,7 +209,7 @@ hidden 3456           → 5120
 ## 六、如果明天要问我的三件事
 
 1. **传输完了吗？** → `_xfer019.out` 里找 `ALL DONE`
-2. **019 空间够吗？** → `df -h /root/autodl-tmp`，自动删除完应该有 34.5 GB
+2. **019 空间够吗？** → `df -h <CKPT_DIR>`，自动删除完应该有 34.5 GB
 3. **数学补到几成了？** → 看 `_math_topup_report.md`（如果还没生成，去 019 上看 `data/out/` 里有没有新的 math profile）
 
 ---

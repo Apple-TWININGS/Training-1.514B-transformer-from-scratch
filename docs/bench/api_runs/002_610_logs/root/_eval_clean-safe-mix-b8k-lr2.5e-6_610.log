@@ -13,4 +13,4 @@ supp: 200 题 ← supp_200.json
   500 题 · 418s
   550 题 · 470s
   600 题 · 498s
-{"ckpt": "sft_clean-safe-mix-b8k-lr2.5e-6.pt", "rows": 610, "out": "/root/autodl-tmp/eval/board/sft_clean-safe-mix-b8k-lr2.5e-6_610.jsonl", "secs": 503.3}
+{"ckpt": "sft_clean-safe-mix-b8k-lr2.5e-6.pt", "rows": 610, "out": "<CKPT_DIR>/eval/board/sft_clean-safe-mix-b8k-lr2.5e-6_610.jsonl", "secs": 503.3}

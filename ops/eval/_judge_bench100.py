@@ -94,7 +94,7 @@ def call(key: str, prompt: str, model: str, retries: int = 3) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--answers", required=True)
-    ap.add_argument("--bench", default="/root/repo/docs/bench/bench_100_v1.json")
+    ap.add_argument("--bench", default="<HOME>/repo/docs/bench/bench_100_v1.json")
     ap.add_argument("--out", default="")
     ap.add_argument("--model", default="unknown")
     ap.add_argument("--judge", default="deepseek-chat")

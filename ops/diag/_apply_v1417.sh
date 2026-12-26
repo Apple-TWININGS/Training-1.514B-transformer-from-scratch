@@ -1,10 +1,10 @@
 #!/bin/bash
 # v14.17 落位：权重表 + config 版本号（**不启动训练**）
 set -u
-PY=/root/miniconda3/bin/python
-V21=/root/v21
-cd /root/repo || exit 1
-LOG=/root/_v1417_apply.log
+PY=${HOME}/miniconda3/bin/python
+V21=${HOME}/v21
+cd ${HOME}/repo || exit 1
+LOG=${HOME}/_v1417_apply.log
 exec > >(tee -a "$LOG") 2>&1
 echo "########## v14.17 落位 $(date '+%F %T') ##########"
 
@@ -38,7 +38,7 @@ cp -a config-1_5b.yaml config-1_5b.yaml.v1416
 import pathlib
 import yaml
 
-p = pathlib.Path("/root/repo/config-1_5b.yaml")
+p = pathlib.Path("${HOME}/repo/config-1_5b.yaml")
 d = yaml.safe_load(p.read_text(encoding="utf-8"))
 assert d["meta"]["quota"] == "v14.16", d["meta"]["quota"]
 s = p.read_text(encoding="utf-8")

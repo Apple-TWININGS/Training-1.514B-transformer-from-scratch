@@ -4472,7 +4472,7 @@
   },
   "r14b": {
    "source": "exam16.json",
-   "ckpt": "/root/autodl-tmp/sft250m/sft250m-r14b.pt",
+   "ckpt": "<CKPT_DIR>/sft250m/sft250m-r14b.pt",
    "val_bpb": 1.133768431616937,
    "summary": {
     "n": 300,
@@ -4966,7 +4966,7 @@
   },
   "r15b": {
    "source": "exam20.json",
-   "ckpt": "/root/autodl-tmp/sft250m/sft250m-r15b.pt",
+   "ckpt": "<CKPT_DIR>/sft250m/sft250m-r15b.pt",
    "val_bpb": 1.133768431616937,
    "summary": {
     "n": 300,
@@ -5460,7 +5460,7 @@
   },
   "r16a": {
    "source": "exam16.json",
-   "ckpt": "/root/autodl-tmp/sft250m/sft250m-r16a.pt",
+   "ckpt": "<CKPT_DIR>/sft250m/sft250m-r16a.pt",
    "val_bpb": 1.133768431616937,
    "summary": {
     "n": 300,
@@ -5954,7 +5954,7 @@
   },
   "r16b": {
    "source": "exam25.json",
-   "ckpt": "/root/autodl-tmp/sft250m/sft250m-r16b.pt",
+   "ckpt": "<CKPT_DIR>/sft250m/sft250m-r16b.pt",
    "val_bpb": 1.133768431616937,
    "summary": {
     "n": 300,
@@ -6448,7 +6448,7 @@
   },
   "r17a": {
    "source": "exam17.json",
-   "ckpt": "/root/autodl-tmp/sft250m/sft250m-r17a.pt",
+   "ckpt": "<CKPT_DIR>/sft250m/sft250m-r17a.pt",
    "val_bpb": 1.133768431616937,
    "summary": {
     "n": 300,
@@ -6942,7 +6942,7 @@
   },
   "r17b": {
    "source": "exam19.json",
-   "ckpt": "/root/autodl-tmp/sft250m/sft250m-r17b.pt",
+   "ckpt": "<CKPT_DIR>/sft250m/sft250m-r17b.pt",
    "val_bpb": 1.133768431616937,
    "summary": {
     "n": 300,
@@ -7436,7 +7436,7 @@
   },
   "r18a": {
    "source": "exam18.json",
-   "ckpt": "/root/autodl-tmp/sft250m/sft250m-r18a.pt",
+   "ckpt": "<CKPT_DIR>/sft250m/sft250m-r18a.pt",
    "val_bpb": 1.133768431616937,
    "summary": {
     "n": 300,
@@ -7930,7 +7930,7 @@
   },
   "r18b": {
    "source": "exam20.json",
-   "ckpt": "/root/autodl-tmp/sft250m/sft250m-r18b.pt",
+   "ckpt": "<CKPT_DIR>/sft250m/sft250m-r18b.pt",
    "val_bpb": 1.133768431616937,
    "summary": {
     "n": 300,
@@ -8424,7 +8424,7 @@
   },
   "r19b": {
    "source": "exam21.json",
-   "ckpt": "/root/autodl-tmp/sft250m/sft250m-r19b.pt",
+   "ckpt": "<CKPT_DIR>/sft250m/sft250m-r19b.pt",
    "val_bpb": 1.133768431616937,
    "summary": {
     "n": 300,
@@ -8918,7 +8918,7 @@
   },
   "r20b": {
    "source": "exam21.json",
-   "ckpt": "/root/autodl-tmp/sft250m/sft250m-r20b.pt",
+   "ckpt": "<CKPT_DIR>/sft250m/sft250m-r20b.pt",
    "val_bpb": 1.133768431616937,
    "summary": {
     "n": 300,
@@ -9412,7 +9412,7 @@
   },
   "r21b": {
    "source": "exam27.json",
-   "ckpt": "/root/autodl-tmp/sft250m/sft250m-r21b.pt",
+   "ckpt": "<CKPT_DIR>/sft250m/sft250m-r21b.pt",
    "val_bpb": 1.133768431616937,
    "summary": {
     "n": 300,
@@ -9906,7 +9906,7 @@
   },
   "r22L": {
    "source": "exam28.json",
-   "ckpt": "/root/autodl-tmp/sft250m/sft250m-r22L.pt",
+   "ckpt": "<CKPT_DIR>/sft250m/sft250m-r22L.pt",
    "val_bpb": 1.133768431616937,
    "summary": {
     "n": 300,
@@ -10400,7 +10400,7 @@
   },
   "r23b": {
    "source": "exam24.json",
-   "ckpt": "/root/autodl-tmp/sft250m/sft250m-r23b.pt",
+   "ckpt": "<CKPT_DIR>/sft250m/sft250m-r23b.pt",
    "val_bpb": 1.133768431616937,
    "summary": {
     "n": 300,
@@ -10894,7 +10894,7 @@
   },
   "r24b": {
    "source": "exam-xl-v2.json",
-   "ckpt": "/root/autodl-tmp/sft250m/sft250m-r24b.pt",
+   "ckpt": "<CKPT_DIR>/sft250m/sft250m-r24b.pt",
    "val_bpb": 1.133768431616937,
    "summary": {
     "n": 300,
@@ -11388,7 +11388,7 @@
   },
   "r25b": {
    "source": "exam27.json",
-   "ckpt": "/root/autodl-tmp/sft250m/sft250m-r25b.pt",
+   "ckpt": "<CKPT_DIR>/sft250m/sft250m-r25b.pt",
    "val_bpb": 1.133768431616937,
    "summary": {
     "n": 300,
@@ -11882,7 +11882,7 @@
   },
   "r26b": {
    "source": "exam30.json",
-   "ckpt": "/root/autodl-tmp/sft250m/sft250m-r26b.pt",
+   "ckpt": "<CKPT_DIR>/sft250m/sft250m-r26b.pt",
    "val_bpb": 1.133768431616937,
    "summary": {
     "n": 300,
@@ -12376,7 +12376,7 @@
   },
   "r27b": {
    "source": "exam29.json",
-   "ckpt": "/root/autodl-tmp/sft250m/sft250m-r27b.pt",
+   "ckpt": "<CKPT_DIR>/sft250m/sft250m-r27b.pt",
    "val_bpb": 1.133768431616937,
    "summary": {
     "n": 300,
@@ -12870,7 +12870,7 @@
   },
   "r28b": {
    "source": "exam31.json",
-   "ckpt": "/root/autodl-tmp/sft250m/sft250m-r28b.pt",
+   "ckpt": "<CKPT_DIR>/sft250m/sft250m-r28b.pt",
    "val_bpb": 1.133768431616937,
    "summary": {
     "n": 300,
@@ -13364,7 +13364,7 @@
   },
   "r29b": {
    "source": "exam31.json",
-   "ckpt": "/root/autodl-tmp/sft250m/sft250m-r29b.pt",
+   "ckpt": "<CKPT_DIR>/sft250m/sft250m-r29b.pt",
    "val_bpb": 1.133768431616937,
    "summary": {
     "n": 300,
@@ -13858,7 +13858,7 @@
   },
   "r30b": {
    "source": "exam31.json",
-   "ckpt": "/root/autodl-tmp/sft250m/sft250m-r30b.pt",
+   "ckpt": "<CKPT_DIR>/sft250m/sft250m-r30b.pt",
    "val_bpb": 1.133768431616937,
    "summary": {
     "n": 300,
@@ -14352,7 +14352,7 @@
   },
   "r31b": {
    "source": "exam31.json",
-   "ckpt": "/root/autodl-tmp/sft250m/sft250m-r31b.pt",
+   "ckpt": "<CKPT_DIR>/sft250m/sft250m-r31b.pt",
    "val_bpb": 1.133768431616937,
    "summary": {
     "n": 300,
@@ -15340,7 +15340,7 @@
   },
   "xlv0": {
    "source": "exam-xl-v2.json",
-   "ckpt": "/root/autodl-tmp/sft250m/sftXL-v0-r24corpus.pt",
+   "ckpt": "<CKPT_DIR>/sft250m/sftXL-v0-r24corpus.pt",
    "val_bpb": 1.0490678607022197,
    "summary": {
     "n": 300,
@@ -15834,7 +15834,7 @@
   },
   "xlv1lr": {
    "source": "exam-xl-v2.json",
-   "ckpt": "/root/autodl-tmp/sft250m/sftXL-v1lr.pt",
+   "ckpt": "<CKPT_DIR>/sft250m/sftXL-v1lr.pt",
    "val_bpb": 1.0490678607022197,
    "summary": {
     "n": 300,
@@ -16328,7 +16328,7 @@
   },
   "xlv2": {
    "source": "exam-xl-v2.json",
-   "ckpt": "/root/autodl-tmp/sft250m/sftXL-v2.pt",
+   "ckpt": "<CKPT_DIR>/sft250m/sftXL-v2.pt",
    "val_bpb": 1.0490678607022197,
    "summary": {
     "n": 300,

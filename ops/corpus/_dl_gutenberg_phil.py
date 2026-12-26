@@ -14,7 +14,7 @@ import pathlib
 import re
 import urllib.request
 
-OUT = pathlib.Path("/root/autodl-tmp/dl/philosophy")
+OUT = pathlib.Path("<CKPT_DIR>/dl/philosophy")
 OUT.mkdir(parents=True, exist_ok=True)
 
 SHELVES = {

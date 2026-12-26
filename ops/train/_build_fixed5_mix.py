@@ -2,9 +2,9 @@
 """在 002 构建 fixed5（全谱系回归）：fixed2 软链 + 全部小桶，权重精确 100%。"""
 import json, os, pathlib, shutil
 
-BASE = pathlib.Path("/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed2")
-SRC = pathlib.Path("/root/autodl-tmp/corpus-v2-full-v8ianneal-code18d")
-OUT = pathlib.Path("/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed5")
+BASE = pathlib.Path("<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed2")
+SRC = pathlib.Path("<CKPT_DIR>/corpus-v2-full-v8ianneal-code18d")
+OUT = pathlib.Path("<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed5")
 REM_TOK = 10078 * 196608  # 剩余训练 token 数（约 1.98B）
 
 W = {

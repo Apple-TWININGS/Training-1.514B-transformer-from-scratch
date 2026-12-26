@@ -5,10 +5,10 @@ import hashlib
 import json
 import pathlib
 
-BASE = pathlib.Path("/root/autodl-tmp/sft/v8_16c.jsonl")
-EXTRA = pathlib.Path("/root/autodl-tmp/sft/extra_20261122/v10补课-20261123.jsonl")
-EXTRA2 = pathlib.Path("/root/autodl-tmp/sft/extra_20261122/v10共情-20261123.jsonl")
-OUT = pathlib.Path("/root/autodl-tmp/sft/v10.jsonl")
+BASE = pathlib.Path("<CKPT_DIR>/sft/v8_16c.jsonl")
+EXTRA = pathlib.Path("<CKPT_DIR>/sft/extra_20261122/v10补课-20261123.jsonl")
+EXTRA2 = pathlib.Path("<CKPT_DIR>/sft/extra_20261122/v10共情-20261123.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/v10.jsonl")
 
 rows = []
 seen = set()

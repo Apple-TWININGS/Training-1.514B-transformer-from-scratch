@@ -13,8 +13,8 @@ import json
 import pathlib
 import random
 
-SRC = pathlib.Path("/root/autodl-tmp/sft/v8_1.jsonl")
-OUT = pathlib.Path("/root/autodl-tmp/sft/v8_2.jsonl")
+SRC = pathlib.Path("<CKPT_DIR>/sft/v8_1.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/v8_2.jsonl")
 TOTAL = 400_000
 
 TARGET = {

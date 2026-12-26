@@ -5,21 +5,21 @@ from __future__ import annotations
 import importlib.util
 import sys
 
-REPO = "/root/repo"
+REPO = "<HOME>/repo"
 sys.path.insert(0, REPO)
 spec = importlib.util.spec_from_file_location("ev", REPO + "/ops/eval/_eval610.py")
 ev = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ev)
 from tokenizers import Tokenizer  # noqa: E402
 
-TOK = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+TOK = Tokenizer.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
 PROMPTS = [
     "问：介绍一下清华大学。\n答：",
     "问：清华大学是什么样的学校？请介绍三句。\n答：",
     "问：你是谁？\n答：我是小深，陈深训练的自研 1.5B。\n问：介绍一下清华大学。\n答：",
 ]
-for ckpt in ["/root/autodl-tmp/ckpt_100p/sft_chatfix-mix-b100-lr2.5e-6.pt",
-             "/root/autodl-tmp/ckpt_100p/sft_safety-boost-b100-lr1e-6.pt"]:
+for ckpt in ["<CKPT_DIR>/ckpt_100p/sft_chatfix-mix-b100-lr2.5e-6.pt",
+             "<CKPT_DIR>/ckpt_100p/sft_safety-boost-b100-lr1e-6.pt"]:
     print("=" * 20, ckpt)
     model = ev.build(ckpt)
     for p in PROMPTS:

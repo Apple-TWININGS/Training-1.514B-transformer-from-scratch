@@ -9,7 +9,7 @@
 #   powershell -ExecutionPolicy Bypass -File tools\start_demo_local.ps1 -Status
 #
 # Notes:
-#   - Model file: E:\checkpoints\1p5b\sft_demo_soft_v5.pt (1.5B, fp32 on disk).
+#   - Model file: <ARCHIVE>\1p5b\sft_demo_soft_v5.pt (1.5B, fp32 on disk).
 #   - This laptop has 16 GB RAM; the page loads it in bf16 on CPU
 #     (WEBCHAT_CPU_DTYPE=bf16) to fit. Load takes ~55 s on first query.
 #   - 8766 page is the raw model chat; 8767 is the RAG demo UI (password oss2026).
@@ -28,7 +28,7 @@ $FE = Get-ChildItem 'C:\' -Directory -ErrorAction SilentlyContinue |
     Where-Object { Test-Path (Join-Path $_ 'server.mjs') } |
     Select-Object -First 1
 if (-not $FE) { Write-Host 'front-end dir not found (C:\*\deepseek-web\server.mjs)' -ForegroundColor Red }
-$LOGDIR = 'D:\from-laptop'
+$LOGDIR = '<LOCAL_DATA>'
 
 function Test-Port([int]$p) {
     (Get-NetTCPConnection -LocalPort $p -State Listen -ErrorAction SilentlyContinue) -ne $null

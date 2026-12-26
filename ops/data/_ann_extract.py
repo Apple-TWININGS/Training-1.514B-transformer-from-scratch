@@ -19,9 +19,9 @@ import time
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-SRC = "/root/autodl-tmp/dl/mnbvc2"
-DST = "/root/autodl-tmp/mnbvc_ann_bins"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+SRC = "<CKPT_DIR>/dl/mnbvc2"
+DST = "<CKPT_DIR>/mnbvc_ann_bins"
 EOS = 1
 OUT_TOKENS = 120_000_000
 CJK = re.compile(r"[\u4e00-\u9fff]")

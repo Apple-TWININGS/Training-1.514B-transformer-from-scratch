@@ -9,7 +9,7 @@
 import json, os
 import numpy as np
 
-W = "/root/_v8work"
+W = "<HOME>/_v8work"
 FP7 = W + "/fp64"
 FP8 = W + "/fp64v8"
 rows = [json.loads(l) for l in open(W + "/p2_pairs.jsonl") if l.strip()]
@@ -23,7 +23,7 @@ for r in rows:
 p7 = json.load(open(W + "/p7_recheck.json"))
 ST = json.load(open(W + "/p1_stats.json"))
 tokens7 = {k: v["tokens"] for k, v in ST.items()}
-build = json.load(open("/root/autodl-tmp/corpus-v8/_build.json"))
+build = json.load(open("<CKPT_DIR>/corpus-v8/_build.json"))
 tokens8 = {n: build[n]["tokens_out"] for n in build}
 changed = set(json.load(open(W + "/touched.json")))
 

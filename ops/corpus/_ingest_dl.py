@@ -7,8 +7,8 @@
 
 每个数据集有 token 上限（`--cap`），按缺口给，不把盘撑爆。
 
-    python _ingest_dl.py --root /root/autodl-tmp/dl --tok .../tokenizer.json \
-        --out /root/autodl-tmp/corpus-v21 --report /root/repo/docs/_ingest_dl.md
+    python _ingest_dl.py --root <CKPT_DIR>/dl --tok .../tokenizer.json \
+        --out <CKPT_DIR>/corpus-v21 --report <HOME>/repo/docs/_ingest_dl.md
 """
 from __future__ import annotations
 
@@ -101,10 +101,10 @@ def iter_texts(path: str, fields: tuple[str, ...]):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default="/root/autodl-tmp/dl")
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
-    ap.add_argument("--out", default="/root/autodl-tmp/corpus-v21")
-    ap.add_argument("--report", default="/root/repo/docs/_ingest_dl.md")
+    ap.add_argument("--root", default="<CKPT_DIR>/dl")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
+    ap.add_argument("--out", default="<CKPT_DIR>/corpus-v21")
+    ap.add_argument("--report", default="<HOME>/repo/docs/_ingest_dl.md")
     a = ap.parse_args()
 
     tk = Tokenizer.from_file(a.tok)

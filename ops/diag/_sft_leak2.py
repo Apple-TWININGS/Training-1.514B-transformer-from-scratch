@@ -5,11 +5,11 @@ import pathlib
 from collections import Counter, defaultdict
 
 N, GATE = 5, 0.30
-BENCH = ["/root/repo/docs/bench/bench300-v3.json",
-         "/root/repo/docs/bench/bench_final.json",
-         "/root/repo/docs/bench/bench_100_v1.json",
-         "/root/repo/docs/bench/bench_logic.json"]
-SFT = "/root/autodl-tmp/sft/pair_v9.json"
+BENCH = ["<HOME>/repo/docs/bench/bench300-v3.json",
+         "<HOME>/repo/docs/bench/bench_final.json",
+         "<HOME>/repo/docs/bench/bench_100_v1.json",
+         "<HOME>/repo/docs/bench/bench_logic.json"]
+SFT = "<CKPT_DIR>/sft/pair_v9.json"
 
 
 def norm(s):
@@ -97,6 +97,6 @@ for x in real[:20]:
     print("  %.0f%% [%s %s] %s  ← SFT #%d (%s)"
           % (100 * x["ratio"], x["src"].split("/")[0], x["qid"], x["q"][:44],
              x["sft_idx"], x["tag"]))
-pathlib.Path("/root/_sft_leak_detail.json").write_text(
+pathlib.Path("<HOME>/_sft_leak_detail.json").write_text(
     json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
-print("\n明细写出 /root/_sft_leak_detail.json")
+print("\n明细写出 <HOME>/_sft_leak_detail.json")

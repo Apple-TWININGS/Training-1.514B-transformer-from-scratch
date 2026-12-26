@@ -14,8 +14,8 @@ v20 的代码只过了 R1（精确）+ R3（模板）+ R4（退化），唯独�
 
 产出
 ----
-/root/dedup_code/minhash.npz      每篇 minhash（5.08M × 32 × uint32 ≈ 650 MB）
-/root/dedup_code/r2_report.json   候选对 / est 分布 / 预计删量
+<HOME>/dedup_code/minhash.npz      每篇 minhash（5.08M × 32 × uint32 ≈ 650 MB）
+<HOME>/dedup_code/r2_report.json   候选对 / est 分布 / 预计删量
 """
 from __future__ import annotations
 
@@ -27,12 +27,12 @@ from multiprocessing import Pool
 
 import numpy as np
 
-sys.path.insert(0, "/root/autodl-tmp")
+sys.path.insert(0, "<CKPT_DIR>")
 import _dedup5 as D  # noqa: E402
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 NEW = T / "code-v20"
-WORK = pathlib.Path("/root/dedup_code")
+WORK = pathlib.Path("<HOME>/dedup_code")
 EOS = 1
 CHUNK = 32 << 20
 BANDS, ROWS, KMIN = D.BANDS, D.ROWS, D.KMIN

@@ -1,17 +1,17 @@
 #!/bin/bash
 # 051：用**新卷 bench300-v3 + 期末卷 118**双尺跑基线（S11/S10/REPAIR/S16/arm6/arm7）
 set -u
-PY=/root/miniconda3/bin/python
-LOG=/root/autodl-tmp/baseline_v3.log
+PY=${HOME}/miniconda3/bin/python
+LOG=${CKPT_DIR}/baseline_v3.log
 : > "$LOG"
-cd /root/repo || exit 1
-export PYTHONPATH=/root/repo
-OUT=/root/autodl-tmp/v3_runs
-FIN=/root/autodl-tmp/final_runs2
+cd ${HOME}/repo || exit 1
+export PYTHONPATH=${HOME}/repo
+OUT=${CKPT_DIR}/v3_runs
+FIN=${CKPT_DIR}/final_runs2
 mkdir -p "$OUT" "$FIN"
 
 echo "[$(date +%H:%M:%S)] 起点" >> "$LOG"
-ls -l /root/autodl-tmp/ckpt_base/*.pt 2>/dev/null | awk '{printf "  %12d %s\n", $5, $9}' >> "$LOG"
+ls -l ${CKPT_DIR}/ckpt_base/*.pt 2>/dev/null | awk '{printf "  %12d %s\n", $5, $9}' >> "$LOG"
 
 run_one() {
   ck="$1"; name="$2"
@@ -27,18 +27,18 @@ run_one() {
     --out "$FIN/$name.jsonl" --device cuda >> "$LOG" 2>&1
 }
 
-run_one /root/autodl-tmp/ckpt_base/M500L_S11.pt    M500L_S11
-run_one /root/autodl-tmp/ckpt_base/M500L_S10.pt    M500L_S10
-run_one /root/autodl-tmp/ckpt_base/M500L_REPAIR.pt M500L_REPAIR
-run_one /root/autodl-tmp/ckpt_base/M500L_S16.pt    M500L_S16
-run_one /root/autodl-tmp/ckpt_arms/s16_arm6.pt     s16_arm6
-run_one /root/autodl-tmp/ckpt_arms/s16_arm7.pt     s16_arm7
-run_one /root/autodl-tmp/ckpt_base/N336_S10.pt     N336_S10
+run_one ${CKPT_DIR}/ckpt_base/M500L_S11.pt    M500L_S11
+run_one ${CKPT_DIR}/ckpt_base/M500L_S10.pt    M500L_S10
+run_one ${CKPT_DIR}/ckpt_base/M500L_REPAIR.pt M500L_REPAIR
+run_one ${CKPT_DIR}/ckpt_base/M500L_S16.pt    M500L_S16
+run_one ${CKPT_DIR}/ckpt_arms/s16_arm6.pt     s16_arm6
+run_one ${CKPT_DIR}/ckpt_arms/s16_arm7.pt     s16_arm7
+run_one ${CKPT_DIR}/ckpt_base/N336_S10.pt     N336_S10
 
 echo "[$(date +%H:%M:%S)] 汇总（新卷）" >> "$LOG"
 $PY -u ops/_bench_report.py "$OUT"/*.jsonl --bench docs/bench/bench300-v3.json \
-  --md /root/autodl-tmp/v3_summary.md >> "$LOG" 2>&1
+  --md ${CKPT_DIR}/v3_summary.md >> "$LOG" 2>&1
 echo "[$(date +%H:%M:%S)] 汇总（期末卷）" >> "$LOG"
 $PY -u ops/_bench_report.py "$FIN"/*.jsonl --bench docs/bench/bench_final.json \
-  --md /root/autodl-tmp/final_summary2.md >> "$LOG" 2>&1
+  --md ${CKPT_DIR}/final_summary2.md >> "$LOG" 2>&1
 echo "[$(date +%H:%M:%S)] 全部结束" >> "$LOG"

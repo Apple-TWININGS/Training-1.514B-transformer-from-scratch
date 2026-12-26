@@ -19,10 +19,10 @@
 #  评测一律走 GPU1：GPU0 上 v8 正在训练（占 ~33 GiB），
 #  `wait_gpu 0 70000` 那种闸会把评测卡到 v8 结束 —— 没必要，GPU1 还有 46 GiB 空着。
 set -u
-T=/root/autodl-tmp
+T=${CKPT_DIR}
 D=$T/sftnb
 O=$T/evalxl
-PY=/root/miniconda3-py311/bin/python
+PY=${HOME}/miniconda3-py311/bin/python
 mkdir -p "$O"
 export PYTHONUNBUFFERED=1
 echo $$ > "$O/_dedupchain.pid"

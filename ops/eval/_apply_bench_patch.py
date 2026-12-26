@@ -11,7 +11,7 @@ import json
 import pathlib
 import sys
 
-ROOT = pathlib.Path("/root/repo")
+ROOT = pathlib.Path("<HOME>/repo")
 PATCH = ROOT / "ops/eval/bench_patch_v1.json"
 BENCH = ROOT / "docs/bench"
 DRY = "--dry" in sys.argv

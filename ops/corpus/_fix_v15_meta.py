@@ -13,7 +13,7 @@ import json
 import os
 import pathlib
 
-P = pathlib.Path("/root/autodl-tmp/corpus-v15/manifest.json")
+P = pathlib.Path("<CKPT_DIR>/corpus-v15/manifest.json")
 m = json.loads(P.read_text(encoding="utf-8"))
 
 before = dict(

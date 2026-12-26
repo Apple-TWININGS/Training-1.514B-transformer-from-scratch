@@ -12,8 +12,8 @@ import pathlib
 import re
 from collections import Counter, defaultdict
 
-BENCH = "/root/repo/docs/bench/bench_100_v1.json"
-SFT = "/root/autodl-tmp/sft/pair_v9.json"
+BENCH = "<HOME>/repo/docs/bench/bench_100_v1.json"
+SFT = "<CKPT_DIR>/sft/pair_v9.json"
 N = 5
 
 
@@ -77,6 +77,6 @@ print("\n合计需从 SFT 留出 %d 条 / %d 条 id_regs（%.1f%%）"
 hold = sorted({i for rg in used for i in by_reg.get(rg, [])})
 out = {"regulations": list(used), "holdout_idx": hold,
        "n_holdout": len(hold), "n_id_regs": len(regs)}
-pathlib.Path("/root/_id_regs_holdout.json").write_text(
+pathlib.Path("<HOME>/_id_regs_holdout.json").write_text(
     json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-print("清单写出 /root/_id_regs_holdout.json")
+print("清单写出 <HOME>/_id_regs_holdout.json")

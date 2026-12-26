@@ -1,12 +1,12 @@
 #!/bin/bash
 # 看 v9 / v10 的 manifest 关键字段，并决定 corpus-current 指哪个
 set -u
-T=/root/autodl-tmp
-PY=/root/miniconda3/bin/python
+T=${CKPT_DIR}
+PY=${HOME}/miniconda3/bin/python
 
 $PY - <<'PY'
 import json, pathlib
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("${CKPT_DIR}")
 for v in ("v8", "v9", "v10"):
     p = T / f"corpus-{v}" / "manifest.json"
     if not p.is_file():

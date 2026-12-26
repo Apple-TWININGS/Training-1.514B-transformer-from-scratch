@@ -18,13 +18,13 @@ import urllib.request
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-OUT = pathlib.Path("/root/autodl-tmp/corpus-v21/dialog_zh2")
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+OUT = pathlib.Path("<CKPT_DIR>/corpus-v21/dialog_zh2")
 EOS = 1
 TARGET = 100_000_000
 URL = ("https://hf-mirror.com/datasets/icyguard/LCCC/resolve/main/"
        "lccc_base_train.jsonl.gz")
-NAT = "/root/autodl-tmp/chat_multi/naturalconv.jsonl"
+NAT = "<CKPT_DIR>/chat_multi/naturalconv.jsonl"
 rnd = random.Random(20261122)
 
 

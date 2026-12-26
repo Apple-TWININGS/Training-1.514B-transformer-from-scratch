@@ -6,8 +6,8 @@
 生成用同一套提示词与贪心解码，判分交给 `dist/judge_v5/judge.py`，避免两处口径漂移。
 
 用法：
-  python ops/eval/_board610_run.py --ckpt /root/autodl-tmp/ckpt1p5/sft_v10.pt \
-      --out /root/autodl-tmp/eval/board/v10_610.jsonl
+  python ops/eval/_board610_run.py --ckpt <CKPT_DIR>/ckpt1p5/sft_v10.pt \
+      --out <CKPT_DIR>/eval/board/v10_610.jsonl
 """
 from __future__ import annotations
 

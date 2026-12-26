@@ -14,13 +14,13 @@ import time
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500, Shards, ce_loss  # noqa: E402
 
 ARCH = dict(vocab=65536, d=2304, n_layer=28, n_head=16, n_kv=4, hidden=5120,
             max_seq=4096, modern=True, tie=True)
-CKPT = "/root/autodl-tmp/resume93_latest.pt"
-CORP = "/root/autodl-tmp/corpus-v2-46b"
+CKPT = "<CKPT_DIR>/resume93_latest.pt"
+CORP = "<CKPT_DIR>/corpus-v2-46b"
 BATCH, SEQ, ACCUM = 3, 4096, 8
 TOKENS_PER_STEP = BATCH * SEQ * ACCUM * 2  # 2 ranks
 

@@ -26,7 +26,7 @@
   <out>/trend.csv               追加一行：step,进度,distinct3,rep_span,max_repeat,zlib,eos_early,cross
 
 用法
-  python ops/eval/rep_check.py --ckpt /root/autodl-tmp/ckpt_31b_v2/latest.pt
+  python ops/eval/rep_check.py --ckpt <CKPT_DIR>/ckpt_31b_v2/latest.pt
   python ops/eval/rep_check.py --n 6 --max-new 32 --out /tmp/rep_smoke   # 冒烟
 """
 import argparse
@@ -41,7 +41,7 @@ import zlib
 import numpy as np
 import torch
 
-sys.path.insert(0, "/root/repo")     #: 脚本在 ops/eval/ 下，sys.path[0] 不是 /root/repo
+sys.path.insert(0, "<HOME>/repo")     #: 脚本在 ops/eval/ 下，sys.path[0] 不是 <HOME>/repo
 EOS = 1
 TOTAL_STEPS = 1_261_393
 
@@ -51,7 +51,7 @@ CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 HW_AFTER_CJK = re.compile(r"[\u4e00-\u9fff][,.;:!?()]")
 DIGIT_RUN = re.compile(r"\d{3}，\d{3}")          # 年报/表格里的千分位串
 JUNK_RE = re.compile(r"[〇□■]|\?{4,}")
-TOK = "/root/autodl-tmp/tok65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tok65k/tokenizer.json"
 
 #: ── 固定题库：6 类 × 5 条，中 / 英 / 印尼混排 ──
 PROMPTS = [
@@ -254,7 +254,7 @@ def grams8(a: np.ndarray) -> set:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ckpt", default="/root/autodl-tmp/ckpt_31b_v2/latest.pt")
+    ap.add_argument("--ckpt", default="<CKPT_DIR>/ckpt_31b_v2/latest.pt")
     ap.add_argument("--n", type=int, default=len(PROMPTS), help="题量（冒烟时用小数）")
     ap.add_argument("--max-new", type=int, default=64)
     ap.add_argument("--temp", default="0,0.7", help="逗号分隔的温度")
@@ -267,7 +267,7 @@ def main() -> int:
                     help="min-p 截断（MiniCPM5 明确说 min_p>0 会加剧复读，官方建议 0）")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--cap-gb", type=float, default=10.0)
-    ap.add_argument("--out", default="/root/monitor/rep")
+    ap.add_argument("--out", default="<HOME>/monitor/rep")
     ap.add_argument("--tag", default="")
     a = ap.parse_args()
 

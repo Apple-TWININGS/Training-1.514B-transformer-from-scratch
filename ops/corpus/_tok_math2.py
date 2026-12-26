@@ -29,7 +29,7 @@ import numpy as np
 import pyarrow.parquet as pq
 from tokenizers import Tokenizer
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 EOS = 1
 tok = Tokenizer.from_file(str(T / "tokenizer65k" / "tokenizer.json"))
 MARKS = ("Step", "step", "Solution", "solution", "\\boxed", "所以", "因此",

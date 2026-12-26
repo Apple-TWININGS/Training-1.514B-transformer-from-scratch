@@ -19,8 +19,8 @@ Qwen3 的结构 = RoPE + GQA + q_norm/k_norm + SwiGLU + RMSNorm + 可选 tied，
   <out>/export_report.json       （键映射统计 + 与源模型的 logits 一致性）
 
 用法：
-  python ops/infer/export_llama_hf.py --ckpt /root/autodl-tmp/sft_v11v2.pt \
-      --tok /root/autodl-tmp/tokenizer65k/tokenizer.json --out /root/autodl-tmp/hf_export/v11v2
+  python ops/infer/export_llama_hf.py --ckpt <CKPT_DIR>/sft_v11v2.pt \
+      --tok <CKPT_DIR>/tokenizer65k/tokenizer.json --out <CKPT_DIR>/hf_export/v11v2
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ import sys
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from ops.eval._eval610 import build  # noqa: E402
 
 
@@ -83,7 +83,7 @@ def convert(src: dict[str, torch.Tensor]) -> tuple[dict[str, torch.Tensor], dict
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True)
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     out = pathlib.Path(a.out)

@@ -11,10 +11,10 @@ import time
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500  # noqa: E402
 
-CKPT = "/root/autodl-tmp/ckpt_31b_v2/latest.pt"
+CKPT = "<CKPT_DIR>/ckpt_31b_v2/latest.pt"
 
 
 def build():

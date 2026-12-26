@@ -1,7 +1,7 @@
 {
  "eos": 1,
  "vocab_size": 65536,
- "tokenizer": "/root/autodl-tmp/tokenizer65k/tokenizer.json",
+ "tokenizer": "<CKPT_DIR>/tokenizer65k/tokenizer.json",
  "corpus_version": "v19",
  "derived_from": "corpus-v18（硬链）+ corpus-add-1026 经五轮闸与 v18 交叉比对后的余量",
  "profiles": {
@@ -1039,7 +1039,7 @@
  },
  "total_train_tokens": 22982800104,
  "total_bytes": 45965600208,
- "note": "R2 估计量已按 B 审计修正（bottom-k 集合交集）；短文档门槛 64→47；R4 只对新 profile 做。残余率 1/64 抽样见 /root/dedup5/residual.json。**内容清洗（HTML/mojibake/JSON）仍未做**。",
+ "note": "R2 估计量已按 B 审计修正（bottom-k 集合交集）；短文档门槛 64→47；R4 只对新 profile 做。残余率 1/64 抽样见 <HOME>/dedup5/residual.json。**内容清洗（HTML/mojibake/JSON）仍未做**。",
  "dedup_checked": true,
  "dedup_checked_evidence": {
   "gate": "R1 精确 / R2 MinHash-LSH / R3 模板 / R4 退化（_dedup5.py rounds）",

@@ -1,4 +1,4 @@
-[2026-11-14 12:50:55] 等权重 /root/autodl-tmp/ckpt_arms500/armB_S16_B200k_ms8.pt
+[2026-11-14 12:50:55] 等权重 <CKPT_DIR>/ckpt_arms500/armB_S16_B200k_ms8.pt
 [2026-11-14 13:31:54] 权重已出现
 [2026-11-14 13:31:54] 开始评 LC Easy 10
 [ms8] TwoSum              0/2  TypeError: twoSum() missing 1 required positional argument: '

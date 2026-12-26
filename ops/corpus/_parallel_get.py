@@ -37,7 +37,7 @@ from concurrent.futures import ThreadPoolExecutor
 G = pathlib.Path(r"D:\my_projects\_dsh_gpu")
 PY = sys.executable
 DST = pathlib.Path(r"E:\模型权重备份\from-box-20261022")
-REMOTE = "/root/autodl-tmp/pretrain500"
+REMOTE = "<CKPT_DIR>/pretrain500"
 
 FILES = [
     "M500L2_S2.pt", "M500L2_S3.pt", "M500L2_S4.pt",

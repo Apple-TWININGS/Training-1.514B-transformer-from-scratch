@@ -7,9 +7,9 @@ dtype 转换 / 加载路径 / 评测代码差异掉 0.01–0.03。这个脚本�
 交叉熵，差值超过 0.03 就报警。
 
 用法（051，投影层训练前后各跑一次）：
-  python ops/vlm/_text_val_check.py --ckpt /root/base100p.pt --tag before
-  python ops/vlm/_text_val_check.py --ckpt /root/base100p.pt --tag after \
-      --json /root/autodl-tmp/vlm_data/projector_align100_1126.pt
+  python ops/vlm/_text_val_check.py --ckpt <HOME>/base100p.pt --tag before
+  python ops/vlm/_text_val_check.py --ckpt <HOME>/base100p.pt --tag after \
+      --json <CKPT_DIR>/vlm_data/projector_align100_1126.pt
 """
 from __future__ import annotations
 
@@ -22,12 +22,12 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500  # noqa: E402
 
-VAL_BINS = ["/root/autodl-tmp/corpus-v23/books_zh2_eos/val.bin",
-            "/root/autodl-tmp/corpus-v23/ultrafine_clean_eos/val.bin",
-            "/root/autodl-tmp/corpus-v21/books_zh/*.bin"]
+VAL_BINS = ["<CKPT_DIR>/corpus-v23/books_zh2_eos/val.bin",
+            "<CKPT_DIR>/corpus-v23/ultrafine_clean_eos/val.bin",
+            "<CKPT_DIR>/corpus-v21/books_zh/*.bin"]
 STRIP = ("module.", "_orig_mod.")
 
 
@@ -83,7 +83,7 @@ def main() -> int:
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--tag", required=True)
     ap.add_argument("--json", default="")
-    ap.add_argument("--out", default="/root/autodl-tmp/eval/text_val_check.json")
+    ap.add_argument("--out", default="<CKPT_DIR>/eval/text_val_check.json")
     a = ap.parse_args()
     model = load_model(a.ckpt)
     val = load_val()

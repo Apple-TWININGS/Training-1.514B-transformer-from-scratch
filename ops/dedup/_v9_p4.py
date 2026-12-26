@@ -6,7 +6,7 @@
   ratio = cov/tot        （tot==0 的短文档无法评估，一律保留并单独报告）
 
 产出：
-  /root/autodl-tmp/_v9work/doc/<name>.npz   每文档 doclen / tot / cov
+  <CKPT_DIR>/_v9work/doc/<name>.npz   每文档 doclen / tot / cov
   p4_curve.json                             阈值 -> 删除 token / 篇数
   p4_hist.json                              ratio 分箱（token 加权 + 篇数加权）
   p4_pos.json                               被覆盖窗口在文档内的相对位置分布（模板特征）
@@ -14,11 +14,11 @@
 import json, os, sys, time
 import numpy as np
 
-sys.path.insert(0, "/root/autodl-tmp/_v9work/code")
+sys.path.insert(0, "<CKPT_DIR>/_v9work/code")
 import v9lib as L
 
-FP = "/root/autodl-tmp/_v9work/fp"
-OUT = "/root/autodl-tmp/_v9work"
+FP = "<CKPT_DIR>/_v9work/fp"
+OUT = "<CKPT_DIR>/_v9work"
 DOCDIR = os.path.join(OUT, "doc")
 os.makedirs(DOCDIR, exist_ok=True)
 

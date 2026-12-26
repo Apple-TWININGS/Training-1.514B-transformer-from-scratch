@@ -20,7 +20,7 @@ C. 每 profile 的 loss 分布（验证 ①）。
   python _doc_continuity.py                 # 跑到日志里最大的 step
   python _doc_continuity.py 20000           # 指定步数
   python _doc_continuity.py --bucket-loss   # 附带每 profile 的 loss 与 EMA
-产物：/root/_doc_continuity.json
+产物：<HOME>/_doc_continuity.json
 """
 import bisect
 import json
@@ -32,17 +32,17 @@ from collections import Counter, defaultdict
 
 import numpy as np
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 os.environ.setdefault("RANK", "0")
 
 from ops.corpus._block_sampler import BlockSampler  # noqa: E402
 
-QUOTA_F = pathlib.Path("/root/v21/v21_quota_ACTIVE.json")
-PROF_F = pathlib.Path("/root/v21/v21_profiles_v3.json")
-VAL_F = pathlib.Path("/root/autodl-tmp/val/v21b/val_index_clean.json")
-SRC = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py")
-LOGJ = pathlib.Path("/root/autodl-tmp/ckpt_31b_v2/log.jsonl")
-OUT = pathlib.Path("/root/_doc_continuity.json")
+QUOTA_F = pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json")
+PROF_F = pathlib.Path("<HOME>/v21/v21_profiles_v3.json")
+VAL_F = pathlib.Path("<CKPT_DIR>/val/v21b/val_index_clean.json")
+SRC = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py")
+LOGJ = pathlib.Path("<CKPT_DIR>/ckpt_31b_v2/log.jsonl")
+OUT = pathlib.Path("<HOME>/_doc_continuity.json")
 
 MICRO, SEQ = 3, 4096
 NEED = MICRO * SEQ

@@ -12,9 +12,9 @@ N = 40
 BATCH = 10
 
 bench = {it["id"]: it for it in json.loads(
-    pathlib.Path("/root/repo/docs/bench/bench300-v3-1123.json").read_text(encoding="utf-8"))}
+    pathlib.Path("<HOME>/repo/docs/bench/bench300-v3-1123.json").read_text(encoding="utf-8"))}
 rows = []
-for line in pathlib.Path("/root/autodl-tmp/eval/v9_610_v3.jsonl").read_text(encoding="utf-8").splitlines():
+for line in pathlib.Path("<CKPT_DIR>/eval/v9_610_v3.jsonl").read_text(encoding="utf-8").splitlines():
     if line.strip():
         rows.append(json.loads(line))
 rows = [r for r in rows if int(r.get("qid") or 0) in bench][:N]

@@ -8,9 +8,9 @@
       `--score logprob` 对每个选项算 logprob 取最大（无位置偏置，推荐对外报这个）。
 
 用法（051，GPU）：
-  python ops/eval/_eval_pttb.py --ckpt /root/autodl-tmp/sft_v4.pt \
-      --data /root/autodl-tmp/pttb/PTTB600_reproducibility_package/question_bank/pttb600_question_bank_full_with_answers.jsonl \
-      --score logprob --out /root/autodl-tmp/pttb/sft_v4_logprob.json
+  python ops/eval/_eval_pttb.py --ckpt <CKPT_DIR>/sft_v4.pt \
+      --data <CKPT_DIR>/pttb/PTTB600_reproducibility_package/question_bank/pttb600_question_bank_full_with_answers.jsonl \
+      --score logprob --out <CKPT_DIR>/pttb/sft_v4_logprob.json
 """
 from __future__ import annotations
 

@@ -15,7 +15,7 @@ import re
 import sys
 import zipfile
 
-SRC = pathlib.Path("/root/autodl-tmp/corpus-v21/books_zh_src")
+SRC = pathlib.Path("<CKPT_DIR>/corpus-v21/books_zh_src")
 ZIP = SRC / "corpus_train (2).zip"
 OUT = SRC / "unpacked"
 

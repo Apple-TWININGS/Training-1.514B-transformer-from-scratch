@@ -11,7 +11,7 @@ import pathlib
 import sys
 import time
 
-R = pathlib.Path("/root/autodl-tmp/rf")
+R = pathlib.Path("<CKPT_DIR>/rf")
 sys.path.insert(0, str(R))
 
 

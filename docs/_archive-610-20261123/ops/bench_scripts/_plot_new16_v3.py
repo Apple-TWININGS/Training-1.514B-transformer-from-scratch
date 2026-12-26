@@ -3,7 +3,7 @@
 
 数据源：
   · 外部 9 + arm8/arm11/L6：`C:\\my_projects\\hf_cache\\_capbench\\total610.json`（权威成绩单）
-  · 4 个新臂：`D:\\from-laptop\\_021_eval\\*_610_{v3,tool,supp}.jsonl` + 题库映射
+  · 4 个新臂：`<LOCAL_DATA>\\_021_eval\\*_610_{v3,tool,supp}.jsonl` + 题库映射
 图：左 总排名与构成 / 右 19 项能力热力图（v3 八维 + 工具/14 + 工具八子类 + 领域/英文/翻译）
 """
 from __future__ import annotations
@@ -27,7 +27,7 @@ for _f in ("Microsoft YaHei", "SimHei", "Noto Sans CJK SC"):
 matplotlib.rcParams["axes.unicode_minus"] = False
 
 CAP = pathlib.Path(r"C:\my_projects\hf_cache\_capbench")
-EVAL = pathlib.Path(r"D:\from-laptop\_021_eval")
+EVAL = pathlib.Path(r"<LOCAL_DATA>\_021_eval")
 OUT = pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\docs\bench\20261113\总排名-新16-b.png")
 
 DROP = {"M500L_S11", "M500L_REPAIR", "M500L_S12", "M500L_S16"}

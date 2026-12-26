@@ -32,8 +32,8 @@ import numpy as np
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-CORPUS = pathlib.Path("/root/autodl-tmp/corpus-current")
-TOK = pathlib.Path("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+CORPUS = pathlib.Path("<CKPT_DIR>/corpus-current")
+TOK = pathlib.Path("<CKPT_DIR>/tokenizer65k/tokenizer.json")
 EOS = 1
 DEFAULT_PROFILES = ["zh_extra", "novel", "code_plus", "md_news",
                     "math_plus", "arxiv_ml", "md_wiki"]

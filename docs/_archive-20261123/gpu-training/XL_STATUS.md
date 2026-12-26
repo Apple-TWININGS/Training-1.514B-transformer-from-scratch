@@ -5,7 +5,7 @@
 分完 chain 会自动起 XL。**所有后续步骤都已自动化，不依赖我在线。**
 
 ## 选型依据（实测，非估算）
-`/root/autodl-tmp/sft250m/bpe-probe.json`（04:01 出数）：
+`<CKPT_DIR>/sft250m/bpe-probe.json`（04:01 出数）：
 
 | 词表 | tok/字符 | 字节/token | 语料 token | epoch |
 |---|---|---|---|---|
@@ -34,14 +34,14 @@
 ## 进程清单（远端）
 | 脚本 | 作用 | 状态 |
 |---|---|---|
-| `/root/autodl-tmp/tok32k.sh` | bpe-32000 重新分词 | 运行中（04:23 起） |
-| `/root/autodl-tmp/chain_xl.sh` | 等分词收工 → 起 XL，**先验目录非空** | 待命 pid 61582 |
-| `/root/autodl-tmp/tok32k_watch.sh` | RSS > 112 GB 提前杀（防脏 OOM） | 在岗 pid 62095 |
-| `/root/autodl-tmp/tok32k_retry.sh` | 若被杀则从 1e8 降档重来 | 待命 pid 62417 |
-| `/root/autodl-tmp/patrol_loop.sh` | 每小时落盘一条巡检记录 | 在岗 pid 60960 |
+| `<CKPT_DIR>/tok32k.sh` | bpe-32000 重新分词 | 运行中（04:23 起） |
+| `<CKPT_DIR>/chain_xl.sh` | 等分词收工 → 起 XL，**先验目录非空** | 待命 pid 61582 |
+| `<CKPT_DIR>/tok32k_watch.sh` | RSS > 112 GB 提前杀（防脏 OOM） | 在岗 pid 62095 |
+| `<CKPT_DIR>/tok32k_retry.sh` | 若被杀则从 1e8 降档重来 | 待命 pid 62417 |
+| `<CKPT_DIR>/patrol_loop.sh` | 每小时落盘一条巡检记录 | 在岗 pid 60960 |
 
-巡检时间线：`/root/autodl-tmp/patrol.log`
-RSS 逐分钟：`/root/autodl-tmp/watchdog.log`
+巡检时间线：`<CKPT_DIR>/patrol.log`
+RSS 逐分钟：`<CKPT_DIR>/watchdog.log`
 
 4. **守卫判据太粗（第二处同类错误）** — chain 和 retry 原本都用「目录非空」
    判定分词成功，但**写了一半也是非空**：进程半途死掉时，chain 会在残缺语料上
@@ -71,7 +71,7 @@ RSS 逐分钟：`/root/autodl-tmp/watchdog.log`
 **用户未签字前不删任何东西。**
 
 ## 用户醒后要看的三件事
-1. XL 有没有真的起来（`tail /root/autodl-tmp/xl336m.log`）
+1. XL 有没有真的起来（`tail <CKPT_DIR>/xl336m.log`）
 2. 首条 loss / s-per-step / tok/s，反推真实耗时与花费
 3. 磁盘 free 还剩多少
 
@@ -127,7 +127,7 @@ GPU 全程 0%、1711 MiB，属正常，不是卡死。
 - `train_ids` 是 **int64**（`runner.py:426`，`dtype=torch.long`）→ 2.64e9 token × 8 B
   = **21 GB**。RSS 28.4 GB ≈ 21 GB token + 7.4 GB 正文（UCS-2），对得上。
   改 int32 可省 10 GB；不影响本次，记着。
-- `py-spy` 已装（`/root/miniconda3/bin/py-spy`）。**这是以后判断「卡死 vs 慢」
+- `py-spy` 已装（`<HOME>/miniconda3/bin/py-spy`）。**这是以后判断「卡死 vs 慢」
   的第一手段**，比读日志可靠。
 
 ## 进程清单（07:35 实况）
@@ -2346,7 +2346,7 @@ X是谁         35    2256      1%
 
 另外 `pgrep -f "<字面量>"` 的自匹配今天又踩了两次，其中一次是**守卫静默空转**
 （`_do_swap.sh` 用裸模式判「守候是否已在跑」，**它自己的 `bash -c` 包裹进程就含那个字面量**
-⇒ 误判「已在跑」⇒ 走 else ⇒ **什么都没做**）。**修法统一用锚定模式** `^bash /root/.../x.sh$`。
+⇒ 误判「已在跑」⇒ 走 else ⇒ **什么都没做**）。**修法统一用锚定模式** `^bash <HOME>/.../x.sh$`。
 
 ## 十一、当前状态（19:20）
 
@@ -2457,7 +2457,7 @@ letterto_40.txt   新题面 40   纯重复 0   ❌一题两答 0
 XL       step 154000/205156（75%），1.67 步/秒 → 剩 51,156 步 ≈ 8.5 小时 → 明早约 05:20
          val_bpb 1.1062（146000 那一步从 1.2572 跳到 1.0810，之后稳在 1.09~1.11，像是前期那段 val 有毛刺）
 链       4 环全部在跑：wait_xl_then_r29 / wait29_then_r30 / wait30_then_r31 / wait31_then_xl
-磁盘     /root/autodl-tmp 77G/92G（83%），剩 16G
+磁盘     <CKPT_DIR> 77G/92G（83%），剩 16G
 网页     http://127.0.0.1:8765/ 活着（8 个臂，长度选择器已加）
 新批     letterto_40.txt 已交付、已独立校验、已过碰撞闸，**待 XL-SFT 那一轮合并**
 ```
@@ -2620,7 +2620,7 @@ _eval_sft250m.py      a7633cb1a23ea611b9992bcb5c1abdea
 ```
 XL       step 156000/205156（76%）  val_bpb 1.0536  train_bpb 1.0689  lr 1.16e-04
 链       4 环全在：wait_xl_then_r29 / wait29_then_r30 / wait30_then_r31 / wait31_then_xl
-磁盘     /root/autodl-tmp 77G/92G（83%），剩 16G   （r29/r30/r31 三个臂还要 3.1G，够）
+磁盘     <CKPT_DIR> 77G/92G（83%），剩 16G   （r29/r30/r31 三个臂还要 3.1G，够）
 盒上文件 r31 语料 md5 = b0a18118e61192d4ca8191ce235a5c09（与本地 out/frozen/ 的备份一致）
 待办     ① r29 判决（约 06:00）② XL 跑完用**最终 last.pt** 起 XL-SFT
 ```
@@ -2758,13 +2758,13 @@ XL       step 156000/205156（76%）  val_bpb 1.0536
 ## 二、bug 本体
 
 `wait30_then_r31.sh` 是四个守候里**唯一一个没有 `cd`** 的（开头只有 `set -u`），
-而它被以 **cwd=`/root`** 启动，脚本里起 ladder 用的却是**相对路径**：
+而它被以 **cwd=`<HOME>`** 启动，脚本里起 ladder 用的却是**相对路径**：
 
 ```bash
 nohup bash ladder31.sh > $D/ladder31.log 2>&1 &
 ```
 
-⇒ r30 收工时会去 `/root/ladder31.sh` 找 —— **不存在**（真身在 repo 下）。
+⇒ r30 收工时会去 `<HOME>/ladder31.sh` 找 —— **不存在**（真身在 repo 下）。
 ⇒ **r31 永远不会起，250M 梯子静默停在 r30。**
 
 **最阴的地方在于它看起来一切正常**：
@@ -2783,10 +2783,10 @@ wait31_then_xl 会照常按时把 XL 预训练拉回来   ✓
 |---|---|---|---|
 | `wait_xl_then_r29.sh` | `…/Training-a-transformer-from-scratch` | `ladder29.sh` | ✓ |
 | `wait29_then_r30.sh` | `…/Training-a-transformer-from-scratch` | `ladder30.sh` | ✓ |
-| **`wait30_then_r31.sh`** | **`/root`** | `ladder31.sh` | **✗✗✗ 会空转** |
+| **`wait30_then_r31.sh`** | **`<HOME>`** | `ladder31.sh` | **✗✗✗ 会空转** |
 | `wait31_then_xl.sh` | `…/Training-a-transformer-from-scratch` | `research.sweep`（要 repo 作 cwd） | ✓ |
 
-**根因**：另外三个脚本里都有 `cd /root/autodl-tmp/Training-a-transformer-from-scratch`，
+**根因**：另外三个脚本里都有 `cd <CKPT_DIR>/Training-a-transformer-from-scratch`，
 **只有这一个漏了**。（本地 `_wait30_then_r31.sh` 同样漏了 —— 盒子那份就是从本地生成的，
 所以是**同一个错**，不是上传时丢的。）
 
@@ -2797,7 +2797,7 @@ wait31_then_xl 会照常按时把 XL 预训练拉回来   ✓
 
 ```
 1) cp 备份 → wait30_then_r31.sh.bak-<ts>
-2) 补 `R=/root/...` + `cd $R || exit 1`，
+2) 补 `R=<HOME>/...` + `cd $R || exit 1`，
    并把 `nohup bash ladder31.sh` 改成 `nohup bash $R/ladder31.sh`（**双保险**）
 3) bash -n
 4) kill 旧 pid 398788，确认退出
@@ -2809,7 +2809,7 @@ wait31_then_xl 会照常按时把 XL 预训练拉回来   ✓
 
 ```
 新守候 pid = 405701
-cwd        = /root/autodl-tmp/Training-a-transformer-from-scratch
+cwd        = <CKPT_DIR>/Training-a-transformer-from-scratch
 脚本第 5/6/50 行：R=… / cd $R || exit 1 / nohup bash $R/ladder31.sh
 [w30r31] start 2026-10-11T21:08:58+08:00  pid=405701
 ```
@@ -2836,7 +2836,7 @@ cwd        = /root/autodl-tmp/Training-a-transformer-from-scratch
 
 ## 五、顺手确认的其它事
 
-- 三个 ladder 脚本的真身在 `…/Training-a-transformer-from-scratch/` 下（不在 `/root/autodl-tmp`）：
+- 三个 ladder 脚本的真身在 `…/Training-a-transformer-from-scratch/` 下（不在 `<CKPT_DIR>`）：
   `ladder29.sh`(19:13) / `ladder30.sh`(19:22) / `ladder31.sh`(19:56)
 - `DONE29` / `DONE30` / `DONE31` 都还没出现（正常，一格都没跑到）
 - 四个守候的 `bash -n` 全过
@@ -2949,7 +2949,7 @@ XL     进程数 1，step 160000，未受影响
 | 环 | 病 | 后果 | 修法 |
 |---|---|---|---|
 | 第 1 环 `wait_xl_then_r29` | **语义**：拿「进程在不在」当「跑完没有」 | XL 一崩就起 r29，XL 停在半截 | 加 step 判定 + 自动重启 |
-| 第 3 环 `wait30_then_r31` | **环境**：没有 `cd`，却以 cwd=/root 启动，用相对路径调 ladder | r31 永远不起，250M 停在 r30 | 补 `cd` + 换绝对路径 |
+| 第 3 环 `wait30_then_r31` | **环境**：没有 `cd`，却以 cwd=<HOME> 启动，用相对路径调 ladder | r31 永远不起，250M 停在 r30 | 补 `cd` + 换绝对路径 |
 
 **两处都是「守候看起来完全正常，而它不会干活」。**
 第一环更隐蔽：它连日志都在老老实实打印「等 XL… step 160000/205156」。

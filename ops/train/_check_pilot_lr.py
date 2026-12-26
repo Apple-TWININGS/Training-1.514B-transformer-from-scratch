@@ -14,7 +14,7 @@
 
 用法：
     python ops/train/_check_pilot_lr.py --simulate
-    python ops/train/_check_pilot_lr.py --log /root/autodl-tmp/ckpt_know_pilotA/log.jsonl
+    python ops/train/_check_pilot_lr.py --log <CKPT_DIR>/ckpt_know_pilotA/log.jsonl
     python ops/train/_check_pilot_lr.py --simulate --log ...      # 两件事都做
 """
 from __future__ import annotations

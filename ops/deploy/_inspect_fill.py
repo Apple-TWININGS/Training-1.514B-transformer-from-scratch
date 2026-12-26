@@ -1,6 +1,6 @@
 from pptx import Presentation
 from pptx.util import Emu
-p=r"C:\Users\夜神月GSK\Desktop\风控合规审计一体化中台与自研1.5B大模型_路演版_终版_填P23.pptx"
+p=r"<USER_HOME>\Desktop\风控合规审计一体化中台与自研1.5B大模型_路演版_终版_填P23.pptx"
 prs=Presentation(p)
 for idx,ids in [(18,[7,8,31,32]),(23,[3,7,11]),(19,[3])]:
     s=prs.slides[idx-1]

@@ -14,8 +14,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve()
 PKG = HERE.parents[1]
-V3 = Path(r"D:\from-laptop\_v3_195k.jsonl")
-V5 = Path(r"D:\from-laptop\_v5_200k.jsonl")
+V3 = Path(r"<LOCAL_DATA>\_v3_195k.jsonl")
+V5 = Path(r"<LOCAL_DATA>\_v5_200k.jsonl")
 
 
 def norm(t: str) -> str:

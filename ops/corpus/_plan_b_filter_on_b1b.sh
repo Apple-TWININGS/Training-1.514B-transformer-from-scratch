@@ -8,8 +8,8 @@
 #
 # 并行策略：先跑小 profile（净腾空间），再跑大的。
 set -u
-T=/root/autodl-tmp
-PY=/root/miniconda3/bin/python
+T=${CKPT_DIR}
+PY=${HOME}/miniconda3/bin/python
 LOG=$T/_filter_b1b.log
 
 say() { echo "[$(date '+%H:%M:%S')] $*" | tee -a "$LOG"; }
@@ -35,8 +35,8 @@ echo "════ ② 准备过滤脚本 ════"
 cat > $T/_filter_b1b.sh <<'EOS'
 #!/bin/bash
 set -u
-T=/root/autodl-tmp
-PY=/root/miniconda3/bin/python
+T=${CKPT_DIR}
+PY=${HOME}/miniconda3/bin/python
 SRC=$T/corpus-65k
 OUT=$T/corpus-clean
 LOG=$T/_filter_b1b.log

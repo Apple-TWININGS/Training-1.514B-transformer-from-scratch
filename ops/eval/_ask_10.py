@@ -8,11 +8,11 @@ import torch
 import torch.nn.functional as F
 from tokenizers import Tokenizer
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500  # noqa: E402
 
-CKPT = "/root/autodl-tmp/latest_84500.pt"
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+CKPT = "<CKPT_DIR>/latest_84500.pt"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 STRIP = "module._orig_mod."
 
 QUESTIONS = [

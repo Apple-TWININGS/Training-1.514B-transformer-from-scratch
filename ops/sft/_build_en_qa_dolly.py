@@ -6,9 +6,9 @@ import os
 import pathlib
 import random
 
-SRC = pathlib.Path(os.environ.get("DOLLY", "/root/autodl-tmp/sft/dolly15k_full.jsonl"))
-OUT = pathlib.Path("/root/autodl-tmp/sft/english_qa_dolly.jsonl")
-V7 = pathlib.Path("/root/autodl-tmp/sft/v7.jsonl")
+SRC = pathlib.Path(os.environ.get("DOLLY", "<CKPT_DIR>/sft/dolly15k_full.jsonl"))
+OUT = pathlib.Path("<CKPT_DIR>/sft/english_qa_dolly.jsonl")
+V7 = pathlib.Path("<CKPT_DIR>/sft/v7.jsonl")
 
 # ① 看现有 english_qa 用什么格式
 shown = 0

@@ -1,6 +1,6 @@
 Write-Output '=== 页面状态 ==='
 $a = & curl.exe -s --max-time 12 http://127.0.0.1:8765/arms
-if (-not $a) { Write-Output '  无响应'; Get-Content 'D:\from-laptop\_chat.err' -Tail 8 -ErrorAction SilentlyContinue; exit }
+if (-not $a) { Write-Output '  无响应'; Get-Content '<LOCAL_DATA>\_chat.err' -Tail 8 -ErrorAction SilentlyContinue; exit }
 $j = $a | ConvertFrom-Json
 Write-Output ("  臂数 = " + $j.arms.Count)
 Write-Output '  250m 相关：'

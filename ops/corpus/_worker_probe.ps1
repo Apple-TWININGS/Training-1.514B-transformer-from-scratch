@@ -5,9 +5,9 @@ Write-Output "== cpu/ram =="
 (Get-CimInstance Win32_ComputerSystem).NumberOfLogicalProcessors
 [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory/1GB,1)
 Write-Output "== python =="
-$cands = @('C:\Users\YAGAMIGSK\AppData\Local\Python\bin\python.exe',
+$cands = @('<USER_HOME>\AppData\Local\Python\bin\python.exe',
            'C:\ProgramData\miniconda3\python.exe',
-           'C:\Users\YAGAMIGSK\miniconda3\python.exe',
+           '<USER_HOME>\miniconda3\python.exe',
            'python')
 foreach ($p in $cands) {
   $cmd = Get-Command $p -ErrorAction SilentlyContinue

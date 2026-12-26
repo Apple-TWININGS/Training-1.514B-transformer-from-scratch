@@ -1,6 +1,6 @@
 """v9 p1: 28 个 za/zn 分片 —— 从 corpus-v8 实测指纹 + 文档结构 + 每窗口文档归属。
 
-输出 /root/autodl-tmp/_v9work/ :
+输出 <CKPT_DIR>/_v9work/ :
   h_<name>.npy    uint64  抽样窗口哈希，**流序（含重复）**，与 d_<name>.npy 一一对应
   d_<name>.npy    int32   该窗口起点所属文档号
   u_<name>.npy    uint64  sorted unique 哈希（= 该分片的 1/64 内容定址指纹）
@@ -10,11 +10,11 @@
 import json, os, sys, time
 import numpy as np
 
-sys.path.insert(0, "/root/autodl-tmp/_v9work/code")
+sys.path.insert(0, "<CKPT_DIR>/_v9work/code")
 import v9lib as L
 
-ROOT = "/root/autodl-tmp/corpus-v8"
-OUT = "/root/autodl-tmp/_v9work/fp"
+ROOT = "<CKPT_DIR>/corpus-v8"
+OUT = "<CKPT_DIR>/_v9work/fp"
 SMASK = 63
 os.makedirs(OUT, exist_ok=True)
 

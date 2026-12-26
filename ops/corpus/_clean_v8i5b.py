@@ -122,7 +122,7 @@ def main():
     ap.add_argument("--corp", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--buckets", default="new_behavior,table_rag")
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
     a = ap.parse_args()
     tok = None
     try:

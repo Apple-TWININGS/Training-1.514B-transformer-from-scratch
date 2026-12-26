@@ -53,8 +53,8 @@ python ops/bench/_judge610_codeexec.py --answers answers.jsonl:myarm --out code.
 ## 仓库与权重
 
 - 主仓库：`https://github.com/Apple-TWININGS/Training-1.514B-transformer-from-scratch`
-- 权重冷备：`cold:/root/autodl-tmp/from051_arms_20261210/`（V3/V4/V7/ctV3，含 md5）
-- 本机备份：`E:\checkpoint\{sft_v3_latest.pt, sft_ct_v3.pt}`
+- 权重冷备：`cold:<CKPT_DIR>/from051_arms_20261210/`（V3/V4/V7/ctV3，含 md5）
+- 本机备份：`<ARCHIVE>\{sft_v3_latest.pt, sft_ct_v3.pt}`
 - 完整历史 README：`docs/_archive-README-20261204.md`
 
 ## 包内结构

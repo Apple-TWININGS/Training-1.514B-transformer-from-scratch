@@ -40,9 +40,9 @@ def lcs(a, b, cap=400):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", default="/root/autodl-tmp/sft/pair_v9_clean.json")
-    ap.add_argument("--add", default="/root/autodl-tmp/sft/internal_v3_376.jsonl")
-    ap.add_argument("--out", default="/root/autodl-tmp/sft/pair_v9_clean2.json")
+    ap.add_argument("--base", default="<CKPT_DIR>/sft/pair_v9_clean.json")
+    ap.add_argument("--add", default="<CKPT_DIR>/sft/internal_v3_376.jsonl")
+    ap.add_argument("--out", default="<CKPT_DIR>/sft/pair_v9_clean2.json")
     a = ap.parse_args()
 
     base = json.loads(pathlib.Path(a.base).read_text(encoding="utf-8"))

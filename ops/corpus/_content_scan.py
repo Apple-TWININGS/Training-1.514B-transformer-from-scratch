@@ -25,7 +25,7 @@ from multiprocessing import Pool
 
 import numpy as np
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 SRC = T / "v19_add"
 OUT = T / "v19_add" / "_scan.json"
 TOK = T / "tokenizer65k" / "tokenizer.json"

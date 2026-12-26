@@ -2,8 +2,8 @@
 """视觉冒烟：SigLIP + 投影器 + 图文对齐（ALLaVA 版）（2026-11-13）
 
 COCO 那份 parquet 只有 image/objects、没有 caption，所以改用 ALLaVA：
-  json: /root/autodl-tmp/vlm/allava/ALLaVA-Caption-LAION-4V.json（含 conversations）
-  zip : /root/autodl-tmp/vlm/allava/images_0.zip（images/<id>.jpeg）
+  json: <CKPT_DIR>/vlm/allava/ALLaVA-Caption-LAION-4V.json（含 conversations）
+  zip : <CKPT_DIR>/vlm/allava/images_0.zip（images/<id>.jpeg）
 验证的唯一假设：**投影器输出尺度必须与词嵌入对齐**（旧坑 1800× 失衡）。
 """
 from __future__ import annotations
@@ -19,7 +19,7 @@ import torch
 import torch.nn as nn
 
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
-ROOT = "/root/autodl-tmp"
+ROOT = "<CKPT_DIR>"
 SIGLIP = f"{ROOT}/models/siglip-base-patch16-224"
 ALLAVA_JSON = f"{ROOT}/vlm/allava/ALLaVA-Caption-LAION-4V.json"
 ALLAVA_ZIP = f"{ROOT}/vlm/allava/images_0.zip"

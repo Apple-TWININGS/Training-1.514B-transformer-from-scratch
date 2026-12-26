@@ -11,17 +11,17 @@ import time
 import numpy as np
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from ops.eval.rep_check import load_model  # noqa: E402
 
-VAL_BIN = "/root/autodl-tmp/val/v21b/val.bin"
-VAL_INDEX = "/root/autodl-tmp/val/v21b/val_index_clean.json"
+VAL_BIN = "<CKPT_DIR>/val/v21b/val.bin"
+VAL_INDEX = "<CKPT_DIR>/val/v21b/val_index_clean.json"
 SEQ = 512
 WINDOWS = 20
 BUCKETS = ["zh_web", "books_zh", "en_other", "code", "math", "novel"]
 CKPTS = [
-    ("500k", "/root/autodl-tmp/ckpt_31b_v2/vault/resume_000500400.pt"),
-    ("563k", "/root/autodl-tmp/ckpt_31b_v2/latest.pt"),
+    ("500k", "<CKPT_DIR>/ckpt_31b_v2/vault/resume_000500400.pt"),
+    ("563k", "<CKPT_DIR>/ckpt_31b_v2/latest.pt"),
 ]
 
 
@@ -74,7 +74,7 @@ def main():
         print("\n=== 563k − 500k ===")
         for k in a:
             print(f"  {k:<12}{a[k]:.3f} → {b[k]:.3f}  （{b[k]-a[k]:+.3f}）")
-    json.dump(out, open("/root/_val_bucket_563k.json", "w"), indent=1)
+    json.dump(out, open("<HOME>/_val_bucket_563k.json", "w"), indent=1)
 
 
 if __name__ == "__main__":

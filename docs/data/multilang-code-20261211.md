@@ -1,9 +1,9 @@
 # 多语言代码补充（C++ / Java / Go / Rust）— 2026-12-11
 
-> 机器：002（`autodl-container-304c4b8481-b1c13239`，112 核 / 1TB 内存，`/root/autodl-tmp` 124G 可用）。
-> 输出：`/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed2/extra_multilang_code/{cpp,java,go,rust}/clean__part-000.bin`
-> 统计：`/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed2/_multilang_stats.json`（78,413 B，含每语言 20 条样本）
-> tokenizer：`/root/autodl-tmp/tokenizer65k/tokenizer.json`，EOS=1（`<|eos|>`），PAD=0（`<|pad|>`），vocab 65,536，uint16。
+> 机器：002（`<CONTAINER>`，112 核 / 1TB 内存，`<CKPT_DIR>` 124G 可用）。
+> 输出：`<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed2/extra_multilang_code/{cpp,java,go,rust}/clean__part-000.bin`
+> 统计：`<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed2/_multilang_stats.json`（78,413 B，含每语言 20 条样本）
+> tokenizer：`<CKPT_DIR>/tokenizer65k/tokenizer.json`，EOS=1（`<|eos|>`），PAD=0（`<|pad|>`），vocab 65,536，uint16。
 > **未改动** `ckpt_v7_full` 及任何训练进程；**未 commit**；未触碰其他桶。
 
 ## 0. 一句话结论
@@ -28,7 +28,7 @@
 | 项 | 值 |
 |---|---|
 | 数据集 | `AI-ModelScope/starcoderdata`（`bigcode/starcoderdata` 的镜像 = The Stack v1.2 去重版） |
-| 下载通道 | `hf-mirror.com`（HF_ENDPOINT），共下 10 个 parquet / **3.2 GB** 到 `/root/autodl-tmp/_ml/pq/` |
+| 下载通道 | `hf-mirror.com`（HF_ENDPOINT），共下 10 个 parquet / **3.2 GB** 到 `<CKPT_DIR>/_ml/pq/` |
 | 实际取用 | 每语言**仅用 shard-00 一个分片**（1.3× 目标已够，`ml_build.py` 自动停止拉取后续分片） |
 | license 依据 | 上游 StarCoderData 已做 opt-out + permissive-license 过滤（BigCode 侧完成） |
 | **license 可复核性** | ⚠️ **本地 parquet 无 license 列**（schema 只有 `content / id / max_stars_repo_name / max_stars_repo_path / max_stars_count`），**无法逐文件复核** license 字段；本地只做 license 头文本剥离（规则 1） |
@@ -222,7 +222,7 @@ corpus-v2-full-v8ianneal-fixed2/
     └── _stats/{cpp,java,go,rust}.json        每语言完整过滤账 + 随机 20 样本
 ```
 
-002 上的脚本：`/root/autodl-tmp/_ml/` — `ml_dl.sh`（下载）、`ml_build.py`（清洗+编码，已修 bug）、`validate_ml.py`（独立校验）、`aggregate_ml.py`（汇总）。
+002 上的脚本：`<CKPT_DIR>/_ml/` — `ml_dl.sh`（下载）、`ml_build.py`（清洗+编码，已修 bug）、`validate_ml.py`（独立校验）、`aggregate_ml.py`（汇总）。
 
 ```bash
 # 复现（002）

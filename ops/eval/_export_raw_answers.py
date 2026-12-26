@@ -9,7 +9,7 @@ SYS = ("你是严格事实审核员。逐条判断答案是否存在明显事实
 BENCH = {"v3": pathlib.Path("docs/bench/bench300-v3.json"),
          "supp": pathlib.Path("docs/bench/supp_200.json"),
          "tool": pathlib.Path("docs/bench/tool_125.json")}
-OUT = pathlib.Path(r"E:\checkpoint\oss-audit-20261213")
+OUT = pathlib.Path(r"<ARCHIVE>\oss-audit-20261213")
 
 
 def items():

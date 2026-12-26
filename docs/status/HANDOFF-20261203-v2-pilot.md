@@ -5,7 +5,7 @@
 ## 1. TL;DR
 
 - **v2 text CPT is running**, not planned: 002 (2×A800), 1B-token pilot **from `resume93_latest.pt`**.
-- ⚠️ **2026-12-03 10:51 修正**：09:23 启动的那次实际是**从零初始化**（`latest.pt` 不存在，trainer 没有加载 ckpt；日志无「续训」、进度 0%、loss 10.9→5.2）。10:51 停掉，恢复 `latest.pt -> resume93_latest.pt` 软链，10:52 重开。旧日志 `/root/_v2_pilot1b3.log` 只留档，**不要引用它的指标**。
+- ⚠️ **2026-12-03 10:51 修正**：09:23 启动的那次实际是**从零初始化**（`latest.pt` 不存在，trainer 没有加载 ckpt；日志无「续训」、进度 0%、loss 10.9→5.2）。10:51 停掉，恢复 `latest.pt -> resume93_latest.pt` 软链，10:52 重开。旧日志 `<HOME>/_v2_pilot1b3.log` 只留档，**不要引用它的指标**。
 - Live at 2026-12-03 11:00 CST: step **169,5xx**（= resume93 的 169,500 + 已跑 ~60 步；pilot 目标 5,086 步 / 1B token），**~20.8k tok/s**，loss **2.2–3.2**（resume93 在新 mix 上的正常水平），68 GB/card，gnorm 0.5–1.2。
 - Baseline held-out val（新 10B，seq 4096）：**3.9506**；pilot 硬闸：1B 后 val ≤ **3.9006**（−0.05）且 NaN=0，见 `v2-data-plan-20261203.md` §4。
 - Data is **doc-aligned, EOS-safe**; no mid-document truncation. 1B pilot corpus: `999,982,186` tokens.
@@ -20,11 +20,11 @@
 |---|---|
 | machine | 002, 2×A800-80GB, 2026-12-03 |
 | start | from `resume93_latest.pt` (33.325B tokens)，通过 `ckpt_v2_pilot1b3/latest.pt` 软链加载 |
-| trainer | `/root/repo/ops/train/_train_1b_v2_smoke.py` (copy of 002-era `_train_1b_v2.py` + V2Sampler + save-at-smoke-stop) |
-| sampler | `/root/repo/ops/train/_v2_sampler.py` (`V2Sampler`, sequential memmap, 4 profiles) |
-| data | `/root/autodl-tmp/corpus-v2-pilot1b3` |
-| output | `/root/autodl-tmp/ckpt_v2_pilot1b3/latest.pt` |
-| log | `/root/_v2_pilot1b3_resume.log`（旧 `/root/_v2_pilot1b3.log` 是从零跑，留档勿用） |
+| trainer | `<HOME>/repo/ops/train/_train_1b_v2_smoke.py` (copy of 002-era `_train_1b_v2.py` + V2Sampler + save-at-smoke-stop) |
+| sampler | `<HOME>/repo/ops/train/_v2_sampler.py` (`V2Sampler`, sequential memmap, 4 profiles) |
+| data | `<CKPT_DIR>/corpus-v2-pilot1b3` |
+| output | `<CKPT_DIR>/ckpt_v2_pilot1b3/latest.pt` |
+| log | `<HOME>/_v2_pilot1b3_resume.log`（旧 `<HOME>/_v2_pilot1b3.log` 是从零跑，留档勿用） |
 | command | see §2.1 |
 | checkpoint | every 1000 steps；原子 tmp+replace；只留一个 latest，不累积；首次在 step 170,000 |
 | monitor | `.cache/pilot_monitor.py` 2h loop → `docs/bench/pilot1b-resume-monitor.jsonl`；val 脚本 `ops/train/_val_loss_smoke.py`（bf16 + CE 分块，训练中可跑，~36s），val bin `corpus-v2-pilot1b3/val/val.bin`（2M tokens） |
@@ -34,18 +34,18 @@
 **重启前必须确认 checkpoint 存在**（trainer 只自动读 `<out>/latest.pt`，没有 `--resume` 参数）：
 
 ```bash
-ln -sf /root/autodl-tmp/resume93_latest.pt /root/autodl-tmp/ckpt_v2_pilot1b3/latest.pt
+ln -sf <CKPT_DIR>/resume93_latest.pt <CKPT_DIR>/ckpt_v2_pilot1b3/latest.pt
 # 启动后日志必须出现：续训：ckpt step 169500 · 已看 33.33B token
 # 且「进入 base 阶段（进度 73%）」；若进度 0% / 无「续训」= 从零，立刻停
 ```
 
 ```bash
-cd /root/repo && TRAIN_COMPILE=1 SAMPLER_FF=0 \
-  V2_CORP=/root/autodl-tmp/corpus-v2-pilot1b3 \
+cd <HOME>/repo && TRAIN_COMPILE=1 SAMPLER_FF=0 \
+  V2_CORP=<CKPT_DIR>/corpus-v2-pilot1b3 \
   NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 PREFETCH_DEPTH=16 \
   torchrun --nproc_per_node=2 --master_port=29611 \
   ops/train/_train_1b_v2_smoke.py --config config-1_5b.yaml \
-  --micro 3 --seq 4096 --accum 8 --out /root/autodl-tmp/ckpt_v2_pilot1b3 \
+  --micro 3 --seq 4096 --accum 8 --out <CKPT_DIR>/ckpt_v2_pilot1b3 \
   --tokens 45.825e9 --stages 0.75,0.93 --smoke 5086 \
   --save-every 1000 --log-every 10
 ```
@@ -57,7 +57,7 @@ Notes:
 
 ## 3. 1B pilot corpus
 
-Path: `/root/autodl-tmp/corpus-v2-pilot1b3`, manifest there. All profiles **end on token id 1 (EOS)**; slices are whole EOS-terminated docs; no mid-doc cut.
+Path: `<CKPT_DIR>/corpus-v2-pilot1b3`, manifest there. All profiles **end on token id 1 (EOS)**; slices are whole EOS-terminated docs; no mid-doc cut.
 
 | profile | tokens | EOS | EOS/M | provenance |
 |---|---:|---:|---:|---|
@@ -89,7 +89,7 @@ Builders:
 
 1. **Watch 1B pilot** to 5,086 steps（10:52 起，ETA ~23:40 CST）。硬闸见 `v2-data-plan-20261203.md` §4：
    val ≤ 3.9006、NaN=0、gnorm p99<5；任一不过就不开 10B。
-2. **Agent + table/RAG 桶**：pilot 版已落盘（各 ~30M token，`/root/autodl-tmp/corpus-v2-buckets/`，
+2. **Agent + table/RAG 桶**：pilot 版已落盘（各 ~30M token，`<CKPT_DIR>/corpus-v2-buckets/`，
    构建器 `ops/corpus/_build_v2_buckets.py`）。全量 10B 前需补真实数据：
    - Agent：重下 xlam/API-Bank/ToolACE（raw 数据当时被删，~600MB）→ 真实轨迹 + 合成补足 300M；
    - 表格/RAG：合成可扩，但真实中文表格源只有年报节选 ~24M，需再找 1–2 个源（财务/统计年鉴）。
@@ -121,9 +121,9 @@ Builders:
 
 ## 8. Infra
 
-- 002: `ssh -p 20639 root@connect.nma1.seetacloud.com`, key `D:\from-laptop\.ssh\a800`; 2 GPUs; disk ~91G free.
+- 002: `ssh -p 20639 root@<TRAIN_HOST>`, key `<LOCAL_DATA>\<SSH_KEY>`; 2 GPUs; disk ~91G free.
 - 021: shut down (was 2×A800); data copied to 002.
-- 019: storage, no GPU; `/root/autodl-tmp/from002_unused/from021/` holds old 021 archives.
+- 019: storage, no GPU; `<CKPT_DIR>/from002_unused/from021/` holds old 021 archives.
 - 002 balance was low on 2026-12-02; user said will recharge. Check balance before launching multi-day full 10B.
 
 ## 9. Artifacts / commits
@@ -139,7 +139,7 @@ Builders:
 ## 10. Don'ts
 
 - **不要在 `<out>/latest.pt` 不存在时启动**：trainer 没有 `--resume`，只会静默从零初始化；启动后必须看到「续训：ckpt step 169500 · 已看 33.33B」和「进度 73%」。
-- 不要引用旧 `/root/_v2_pilot1b3.log` 的 loss（那是从零初始化的一次误跑，10:51 已停）。
+- 不要引用旧 `<HOME>/_v2_pilot1b3.log` 的 loss（那是从零初始化的一次误跑，10:51 已停）。
 - Do not resume training from the pilot's checkpoint into a 12B schedule (LR would jump decay→mid).
 - Do not use `corpus-v21` MNBVC/books/wiki as “new” zh data; they are seen.
 - Do not launch a multi-day full run without a 2h monitor and checkpoint/val plan.

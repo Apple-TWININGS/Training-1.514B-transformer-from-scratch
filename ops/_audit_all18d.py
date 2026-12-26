@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read-only full-bucket audit of anneal corpus code18d on 002.
 
-Outputs /root/_audit_all18d.json
+Outputs <HOME>/_audit_all18d.json
 Phases:
   1. stat all shards (size/2 = actual tokens), symlink targets
   2. full-file EOS count (streaming) -> exact doc count + EOS density + trailing EOS
@@ -13,8 +13,8 @@ import os, sys, json, time, hashlib, random, statistics, zlib
 import numpy as np
 from tokenizers import Tokenizer
 
-BASE = '/root/autodl-tmp/corpus-v2-full-v8ianneal-code18d'
-OUT = '/root/_audit_all18d.json'
+BASE = '<CKPT_DIR>/corpus-v2-full-v8ianneal-code18d'
+OUT = '<HOME>/_audit_all18d.json'
 HEAD_TOK = 4_000_000
 TAIL_TOK = 1_000_000
 DEDUPE_DOCS = 300

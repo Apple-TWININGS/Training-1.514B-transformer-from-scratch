@@ -1,8 +1,8 @@
-[08:09:50] start · autodl-container-ec234bbd2e-6f9f214f
+[08:09:50] start · <CONTAINER>
 [08:09:50] ① 拉取 v18_hash_*.npz
-Warning: Permanently added '[connect.nma1.seetacloud.com]:20639,[36.137.238.251]:20639' (ECDSA) to the list of known hosts.
+Warning: Permanently added '[<TRAIN_HOST>]:20639,[<HOST_IP>]:20639' (ECDSA) to the list of known hosts.
 [08:10:10] ② 拉取 v18_sample.npz + meta
-Warning: Permanently added '[connect.nma1.seetacloud.com]:20639,[36.137.238.251]:20639' (ECDSA) to the list of known hosts.
+Warning: Permanently added '[<TRAIN_HOST>]:20639,[<HOST_IP>]:20639' (ECDSA) to the list of known hosts.
 [08:10:13] 拉到 83 个分片 · 1.7G
 [08:10:13] ③ 拼装
 [08:10:16] 拼装 83 分片 → docs=64,774,637 tok=21,651,729,799

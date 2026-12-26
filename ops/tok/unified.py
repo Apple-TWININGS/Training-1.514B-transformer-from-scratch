@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import pathlib
 
-TOK65K = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK65K = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 EOS65K = 1
 STOP_CHARS = "。！？…；\n"
 

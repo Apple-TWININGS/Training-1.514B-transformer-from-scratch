@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """合并 021 的 grounding 样本 + 我们的 unknown QA，生成抗干扰拒答训练块。
 
-来源（本地 .cache/grounding，来自 021 /root/autodl-tmp/）：
+来源（本地 .cache/grounding，来自 021 <CKPT_DIR>/）：
   grounding_sft_1102x379.jsonl  (pos 1102 / neg 400 / chunk 569)
   grounding_sft_v2.jsonl        (pos 1320 / neg 800 / chunk 1398)
 本地：

@@ -5,7 +5,7 @@
 格式硬要求（与 letter30 判据一致）：
   称谓 + 正文（分点或分段）+ 结尾祝语（此致/敬礼 或 祝…）+ 落款 + 日期；
   200 字以内；不用「作为/首先/其次/总之」；不解释，直接给信。
-产物：/root/autodl-tmp/sft/extra_20261124/letter_sft.jsonl
+产物：<CKPT_DIR>/sft/extra_20261124/letter_sft.jsonl
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ import urllib.request
 API = "https://api.deepseek.com/chat/completions"
 KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 MODEL = "deepseek-chat"
-OUT = pathlib.Path("/root/autodl-tmp/sft/extra_20261124/letter_sft.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/extra_20261124/letter_sft.jsonl")
 
 SYS = (
     "你在为一个小模型造「中文书信」SFT 数据。规则：\n"

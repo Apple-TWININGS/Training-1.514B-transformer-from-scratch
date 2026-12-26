@@ -342,8 +342,8 @@ python D:\projects\_dsh_gpu\measure_fertility.py --repo . \
     --wiki-corpus corpus/wiki-330m \
     --wiki-tokenized corpus/wiki-330m/tokenized-3b93269852cf \
     --corpus notes-bili=corpus/notes-bili --corpus notes-code=corpus/notes-code \
-    --out /root/autodl-tmp/notes-task/fertility.json
-python D:\projects\_dsh_gpu\render_fertility.py /root/autodl-tmp/notes-task/fertility.json
+    --out <CKPT_DIR>/notes-task/fertility.json
+python D:\projects\_dsh_gpu\render_fertility.py <CKPT_DIR>/notes-task/fertility.json
 ```
 
 产物（B/token，越大 = 粒度越粗；数字**全部来自生成器**，`fertility.json` 是唯一来源）：
@@ -914,7 +914,7 @@ python -m research.qualitative \
 **没有一个可用**：同一变体内 val_bpb 跨 **1.33 ~ 8.63**，且 train 与 val **一起炸**
 （`byte` seed=1：train 8.38 / val 8.63），即**权重发散**，不是过拟合。
 对照同配置的 wiki L 档在 A800 上 18/18 全部正常（val_bpb 全落在 1.3687 ~ 1.7929）。
-证据留在 5090 的 `/root/autodl-tmp/pilot-l-md-abort-20261005/`。
+证据留在 5090 的 `<CKPT_DIR>/pilot-l-md-abort-20261005/`。
 
 **根因定位**：同一份 checkpoint（sha256 `e12ed05a…`，A800 上训出来的 `char` L 档）、
 逐位相同的 8192 个 token、**逐位相同的代码**（`models/gpt.py`、`data/tokenizers.py`
@@ -964,10 +964,10 @@ python -m research.qualitative \
 ### 上机时新增的六条（都是「不炸但出错」的类型）
 
 - **非登录 shell 里没有 conda。** 用 paramiko / `ssh` 跑 `bash -c` 时**不 source
-  `/etc/profile`**，而这台机器的解释器只在 `/root/miniconda3/bin/` ——
+  `/etc/profile`**，而这台机器的解释器只在 `<HOME>/miniconda3/bin/` ——
   `/usr/bin` 下连 `python3` 都没有。队列脚本若先 `while sleep` 等几小时、之后才调
   `python`，会在几小时后才炸出 `command not found`，一整夜白烧。
-  **队列脚本一律先 `export PATH=/root/miniconda3/bin:$PATH`，并且在等待之前就
+  **队列脚本一律先 `export PATH=<HOME>/miniconda3/bin:$PATH`，并且在等待之前就
   `command -v python` 断言**，不要等到真正用它的时候才发现。
 - **哨兵字符串会被上一次失败留下来。** 用 `grep "全部结束"` 判断上游完成时，若日志
   里已经有上一次留下的那一行，重启后会**瞬间误判上游已完成**并带着残缺产物往下跑。
@@ -1024,7 +1024,7 @@ python -m research.qualitative \
 
 1. **A800 同一时刻只允许一个 GPU 任务。** 起之前先看
    `nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader`，
-   并**在 `/root/autodl-tmp/GPU_OWNER` 里写明 pid + 任务名 + 预计结束时间**；
+   并**在 `<CKPT_DIR>/GPU_OWNER` 里写明 pid + 任务名 + 预计结束时间**；
    任务结束或被停掉时**清空该文件**。任何新任务发现该文件非空且其中的 pid 还活着
    （`kill -0 <pid>`），**就不许起**。
    ⚠️ **但基于「约定文件」的守卫是空的，除非同时按实际状态判。** 实测 2026-10-05：
@@ -1618,7 +1618,7 @@ TLS 握手在带 `github.com` 的 SNI 时被切掉。反差最大的一点是 **
 | 后训练面板重跑（修 `mc_accuracy`） | wiki val | — | ✅ 四档已重评（**只评测、未重训**，§7.4） |
 | CPT（古典 + 故事） | `classics-mix` | — | ✅ **已跑完**：376 步 = 2.00 epoch（§7）；`first_loss` 实测 **4.4669** |
 
-> ⚠️ **机器口径别搞混**：`wiki-330m` 语料与全套 tokenizer 产物在 **A800（`nma1`）** 那台；
+> ⚠️ **机器口径别搞混**：`wiki-330m` 语料与全套 tokenizer 产物在 **A800（`<TRAIN_HOST>`）** 那台；
 > **4×RTX 5090（`bjb2`）** 那台**只有 md-mix**。把 `pilot-l-md` 指到 wiki 语料上会直接
 > 找不到产物。
 

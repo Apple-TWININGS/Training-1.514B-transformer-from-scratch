@@ -25,13 +25,13 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 
 CJK = re.compile(r"[\u4e00-\u9fff]")
 WS = re.compile(r"\s+")
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-ROOTS = ("/root/autodl-tmp/corpus-v21", "/root/autodl-tmp/corpus-v20")
-OUTROOT = "/root/autodl-tmp/corpus-v22"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+ROOTS = ("<CKPT_DIR>/corpus-v21", "<CKPT_DIR>/corpus-v20")
+OUTROOT = "<CKPT_DIR>/corpus-v22"
 
 
 def fingerprint(para: str):

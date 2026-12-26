@@ -9,6 +9,7 @@
   python tools/_tunnel_021.py --local 18815
 """
 from __future__ import annotations
+import os
 
 import argparse
 import select
@@ -17,10 +18,10 @@ import threading
 
 import paramiko
 
-HOST = "connect.nma1.seetacloud.com"
+HOST = "<TRAIN_HOST>"
 PORT = 13597
 USER = "root"
-PASS = "xM75ObpxcftH"
+PASS = os.environ.get("SSH_PASSWORD", "")
 REMOTE_HOST = "127.0.0.1"
 
 

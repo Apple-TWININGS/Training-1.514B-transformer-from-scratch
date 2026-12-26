@@ -2,7 +2,7 @@
 """对话语料扩充（2026-11-22）：LCCC + Belle 多轮 + Firefly + MOSS-003 → 去重/清洗/切片 → 编码成 dialog_zh2 桶。
 
 目标：~120M token 唯一中文对话，让 mid/decay 里"对话"只跑 ~1 遍。
-产物：/root/autodl-tmp/corpus-v21/dialog_zh2/dialog_zh2-000.bin（uint16 + EOS）
+产物：<CKPT_DIR>/corpus-v21/dialog_zh2/dialog_zh2-000.bin（uint16 + EOS）
 """
 from __future__ import annotations
 
@@ -19,9 +19,9 @@ import numpy as np
 from tokenizers import Tokenizer
 
 MIRROR = "https://hf-mirror.com/datasets"
-DL = pathlib.Path("/root/autodl-tmp/_dl")
-OUT = pathlib.Path("/root/autodl-tmp/corpus-v21/dialog_zh2")
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+DL = pathlib.Path("<CKPT_DIR>/_dl")
+OUT = pathlib.Path("<CKPT_DIR>/corpus-v21/dialog_zh2")
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 TARGET = 120_000_000
 EOS = 1
 CJK = re.compile(r"[\u4e00-\u9fff]")

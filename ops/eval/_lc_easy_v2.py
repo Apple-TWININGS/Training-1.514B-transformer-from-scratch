@@ -18,11 +18,11 @@ import sys
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500          # noqa: E402
 from tokenizers import Tokenizer                 # noqa: E402
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 EOS = 1
 
 PROBLEMS = [
@@ -185,7 +185,7 @@ def main():
         rows.append({"name": name, "ok": ok, "how": how, "raw": out, "code": code})
         print(f"[{a.tag}] {name:<20}{'✅' if ok else '❌'} {how}", flush=True)
     print(f"\n=== {a.tag} easy-v2：{full}/20 通过（三约定取最优）===")
-    json.dump(rows, open(f"/root/_lcE2_{a.tag}.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(rows, open(f"<HOME>/_lcE2_{a.tag}.json", "w"), ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":

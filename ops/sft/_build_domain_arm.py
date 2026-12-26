@@ -12,7 +12,7 @@
   company_policy     4,000   公司制度合同
   customs_trade      1,000   关务贸易（生成中，有多少拿多少）
   nickel_smelting    2,000   镍铁冶炼（业务相关）
-输出：/root/autodl-tmp/sft/domain_arm_pro.json（{"sft": [...]}）
+输出：<CKPT_DIR>/sft/domain_arm_pro.json（{"sft": [...]}）
 """
 from __future__ import annotations
 
@@ -22,8 +22,8 @@ import json
 import os
 import random
 
-API = "/root/autodl-tmp/sft/api_gen"
-OUT = "/root/autodl-tmp/sft/domain_arm_pro.json"
+API = "<CKPT_DIR>/sft/api_gen"
+OUT = "<CKPT_DIR>/sft/domain_arm_pro.json"
 CAPS = {
     "id_regs": 6000,
     "ind_lang": 4000,

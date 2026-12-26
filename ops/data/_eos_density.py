@@ -5,7 +5,7 @@ import random
 
 import numpy as np
 
-ROOT = pathlib.Path("/root/autodl-tmp/corpus-v21")
+ROOT = pathlib.Path("<CKPT_DIR>/corpus-v21")
 PROFILES = ["zh_web", "books_zh", "novel", "dialog", "qa_v2", "wiki_zh", "instr_seed2",
             "instr_seed3", "ultrafine_zh", "code_sc", "math_web", "annual_report", "judgement_zh"]
 N = 3_000_000

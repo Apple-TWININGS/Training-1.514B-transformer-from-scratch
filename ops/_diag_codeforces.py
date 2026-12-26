@@ -1,10 +1,11 @@
+import os
 import json
 import subprocess
 
 import pyarrow.parquet as pq
 
 ENDPOINT = "https://hf-mirror.com"
-TOKEN = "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"
+TOKEN = os.environ.get("HF_TOKEN", "")
 AUTH = {"Authorization": f"Bearer {TOKEN}"}
 REPO = "open-r1/codeforces-cots"
 PREFIX = "solutions"

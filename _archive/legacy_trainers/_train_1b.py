@@ -36,7 +36,7 @@ import torch.distributed as dist
 import torch.nn.functional as F
 from torch.nn.parallel import DistributedDataParallel as DDP
 
-REPO = pathlib.Path(r"/root/autodl-tmp/evrepo")
+REPO = pathlib.Path(r"<CKPT_DIR>/evrepo")
 sys.path.insert(0, str(REPO))
 from research.pretrain500 import GPT500, Muon  # noqa: E402
 
@@ -44,7 +44,7 @@ VOCAB = 65536
 EOS = 1
 ARCH = dict(d=1536, n_layer=32, n_head=12, n_kv=2, hidden=5120, max_seq=2048,
             modern=True, tie=True)
-CORPUS = pathlib.Path("/root/autodl-tmp/corpus-v19")
+CORPUS = pathlib.Path("<CKPT_DIR>/corpus-v19")
 
 
 def rank0():
@@ -116,8 +116,8 @@ def main():
     ap.add_argument("--ckpt", action="store_true", help="开梯度检查点（慢 9 percent，省 40 GB）")
     ap.add_argument("--no-compile", action="store_true")
     ap.add_argument("--smoke", type=int, default=0, help=">0 时只跑这么多步并打印，不落 ckpt")
-    ap.add_argument("--out", default="/root/ckpt_1b")
-    ap.add_argument("--log", default="/root/train_1b.jsonl")
+    ap.add_argument("--out", default="<HOME>/ckpt_1b")
+    ap.add_argument("--log", default="<HOME>/train_1b.jsonl")
     a = ap.parse_args()
 
     dist.init_process_group("nccl")

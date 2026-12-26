@@ -12,8 +12,8 @@ import json
 import pathlib
 from collections import Counter, defaultdict
 
-SRC = pathlib.Path("/root/autodl-tmp/sft/pair_v9_clean3.json")
-OUT = pathlib.Path("/root/autodl-tmp/sft/pair_v9_clean4.json")
+SRC = pathlib.Path("<CKPT_DIR>/sft/pair_v9_clean3.json")
+OUT = pathlib.Path("<CKPT_DIR>/sft/pair_v9_clean4.json")
 TARGETS = ("kb_facts", "law_qa")
 MIN_LEN = 60
 

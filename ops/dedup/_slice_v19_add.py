@@ -8,8 +8,8 @@ v19 = v18(41 GB, 在 002) + 新料(2.66 GB)。硬链必须与 v18 同一文件�
 
 产出
 ----
-/root/autodl-tmp/v19_add/<源名>.bin      10 个分片，切好即带四断言
-/root/autodl-tmp/v19_add/_slice.json     每个分片的篇数/字节/断言结果
+<CKPT_DIR>/v19_add/<源名>.bin      10 个分片，切好即带四断言
+<CKPT_DIR>/v19_add/_slice.json     每个分片的篇数/字节/断言结果
 """
 from __future__ import annotations
 
@@ -21,8 +21,8 @@ import time
 
 import numpy as np
 
-T = pathlib.Path("/root/autodl-tmp")
-WORK = pathlib.Path("/root/dedup5")
+T = pathlib.Path("<CKPT_DIR>")
+WORK = pathlib.Path("<HOME>/dedup5")
 OUT = T / "v19_add"
 EOS = 1
 

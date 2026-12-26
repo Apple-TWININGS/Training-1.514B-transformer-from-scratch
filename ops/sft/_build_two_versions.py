@@ -11,9 +11,9 @@
   通用版 = 底座 + 代码（唯一集全部）+ 法律合规 40,000
 
 产物：
-  /root/autodl-tmp/sft/sft_pro_v1.json        （专业版）
-  /root/autodl-tmp/sft/sft_general_v1.json    （通用版）
-  /root/autodl-tmp/sft/sft_two_versions_manifest.json
+  <CKPT_DIR>/sft/sft_pro_v1.json        （专业版）
+  <CKPT_DIR>/sft/sft_general_v1.json    （通用版）
+  <CKPT_DIR>/sft/sft_two_versions_manifest.json
 """
 from __future__ import annotations
 
@@ -25,12 +25,12 @@ import os
 import random
 import re
 
-IND = "/root/autodl-tmp/sft/pair_industrial_fmt_rules_c50k.json"   #: 原始（含全部 212,994 法条）
-COD = "/root/autodl-tmp/sft/pair_code_fmt.json"
-ADDON = ["/root/autodl-tmp/sft/format_5k.json", "/root/autodl-tmp/sft/honest_6k.json"]
-OUT_PRO = "/root/autodl-tmp/sft/sft_pro_v1.json"
-OUT_GEN = "/root/autodl-tmp/sft/sft_general_v1.json"
-OUT_MAN = "/root/autodl-tmp/sft/sft_two_versions_manifest.json"
+IND = "<CKPT_DIR>/sft/pair_industrial_fmt_rules_c50k.json"   #: 原始（含全部 212,994 法条）
+COD = "<CKPT_DIR>/sft/pair_code_fmt.json"
+ADDON = ["<CKPT_DIR>/sft/format_5k.json", "<CKPT_DIR>/sft/honest_6k.json"]
+OUT_PRO = "<CKPT_DIR>/sft/sft_pro_v1.json"
+OUT_GEN = "<CKPT_DIR>/sft/sft_general_v1.json"
+OUT_MAN = "<CKPT_DIR>/sft/sft_two_versions_manifest.json"
 
 CAPS = {"cot_math": 60_000, "medical": 20_000}
 LAW_PRO, LAW_GEN = 80_000, 55_000

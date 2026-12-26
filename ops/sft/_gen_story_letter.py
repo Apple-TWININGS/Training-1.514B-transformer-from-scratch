@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Generate short stories (小故事) and letters (书信) for CPT/SFT creative buckets."""
 from __future__ import annotations
+import os
 
 import concurrent.futures as cf
 import json
@@ -9,7 +10,7 @@ import random
 import re
 import urllib.request
 
-KEY = "sk-21975494a88f451e89b281a75cfba219"
+KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 URL = "https://api.deepseek.com/v1/chat/completions"
 OUT = pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\.cache\story_letter")
 RND = random.Random(20261208)

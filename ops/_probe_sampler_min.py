@@ -4,14 +4,14 @@ import json
 import pathlib
 import sys
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 trainer = pathlib.Path("ops/train/_train_1b_v2.py").read_text(encoding="utf-8")
 i = trainer.index("BUCKETS: dict[str, list[str]] = {")
 j = trainer.index("\n}", i) + 2
 ns = {}
 exec(trainer[i:j], ns)  # noqa: S102
 BUCKETS = ns["BUCKETS"]
-quota = json.loads(pathlib.Path("/root/v21/v21_quota_ACTIVE.json")
+quota = json.loads(pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json")
                    .read_text(encoding="utf-8"))["by_bucket"]
 
 from ops.corpus._block_sampler import BlockSampler  # noqa: PLC0415
@@ -36,7 +36,7 @@ for b in sorted(set(c) | set(quota), key=lambda x: -c.get(x, 0)):
 print("\n=== 单桶首片可读量 ===")
 for b in ("wiki", "books_zh", "novel", "en_edu", "code"):
     for p in BUCKETS.get(b, [])[:2]:
-        bins = [x for x in (pathlib.Path("/root/autodl-tmp/corpus-v21") / p).glob("*.bin")
+        bins = [x for x in (pathlib.Path("<CKPT_DIR>/corpus-v21") / p).glob("*.bin")
                 if x.stat().st_size > 1 << 20]
         if not bins:
             print(f"  {b:<12}{p:<18}无分片")

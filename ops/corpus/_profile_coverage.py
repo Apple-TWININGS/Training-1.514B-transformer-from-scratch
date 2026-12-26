@@ -1,14 +1,14 @@
 """逐 profile 覆盖率表（权威口径：扫真实 bin + 真实掩码）。
 
 数据源优先级：
-  `/root/v21/v21_profile_tokens.json`  ← `_profile_audit.py` 实扫得到，**权威**
-  `/root/v21/v21_profiles.json`        ← 旧 kept_tokens，只在没有权威文件时兜底
+  `<HOME>/v21/v21_profile_tokens.json`  ← `_profile_audit.py` 实扫得到，**权威**
+  `<HOME>/v21/v21_profiles.json`        ← 旧 kept_tokens，只在没有权威文件时兜底
 
 为什么必须用实扫值：profiles.json 的 kept_tokens 与现在的掩码对不上，
 code 差一倍（旧 11.5B / 实 6.4B），news 旧说 331M、实际 0。
 采样器桶内权重按这个字段加权，用旧的等于给 code 多派一倍。
 
-    python _profile_coverage.py --out /root/repo/docs/_profile_coverage.md
+    python _profile_coverage.py --out <HOME>/repo/docs/_profile_coverage.md
 """
 from __future__ import annotations
 
@@ -16,14 +16,14 @@ import argparse
 import json
 import pathlib
 
-QUOTA = pathlib.Path("/root/v21/v21_quota_30B.json")
-PROF = pathlib.Path("/root/v21/v21_profiles.json")
-AUTH = pathlib.Path("/root/v21/v21_profile_tokens.json")
+QUOTA = pathlib.Path("<HOME>/v21/v21_quota_30B.json")
+PROF = pathlib.Path("<HOME>/v21/v21_profiles.json")
+AUTH = pathlib.Path("<HOME>/v21/v21_profile_tokens.json")
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="/root/repo/docs/_profile_coverage.md")
+    ap.add_argument("--out", default="<HOME>/repo/docs/_profile_coverage.md")
     a = ap.parse_args()
 
     q = json.loads(QUOTA.read_text())["by_bucket"]

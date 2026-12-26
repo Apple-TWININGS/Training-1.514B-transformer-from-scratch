@@ -2,7 +2,7 @@
 """看 ALLaVA-LAION caption 文件里到底有什么：语言、图片路径前缀、能对上哪几个 zip。
 
 用法（051）：
-    python ops/vlm/_inspect_allava.py /root/autodl-tmp/vlm_data/raw/ALLaVA-Caption-LAION-4V.json
+    python ops/vlm/_inspect_allava.py <CKPT_DIR>/vlm_data/raw/ALLaVA-Caption-LAION-4V.json
 """
 import collections
 import json

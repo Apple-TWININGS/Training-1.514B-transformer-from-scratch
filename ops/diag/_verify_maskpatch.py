@@ -7,17 +7,17 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 os_env = __import__("os")
 os_env.environ.setdefault("RANK", "0")
 
 from ops.corpus._masked_sampler import (MASKS, NEW, V20, MaskedSampler,
                                         _load_mask)  # noqa: E402
 
-SRC = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py")
-q = json.loads(pathlib.Path("/root/v21/v21_quota_ACTIVE.json").read_text(encoding="utf-8"))["by_bucket"]
+SRC = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py")
+q = json.loads(pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json").read_text(encoding="utf-8"))["by_bucket"]
 pw = {k: float(v.get("masked_tokens") or v.get("kept_tokens") or 1)
-      for k, v in json.loads(pathlib.Path("/root/v21/v21_profiles_v3.json").read_text(encoding="utf-8")).items()}
+      for k, v in json.loads(pathlib.Path("<HOME>/v21/v21_profiles_v3.json").read_text(encoding="utf-8")).items()}
 BUCKETS = None
 for n in ast.parse(SRC.read_text(encoding="utf-8")).body:
     if isinstance(n, ast.AnnAssign) and getattr(n.target, "id", "") == "BUCKETS":
@@ -25,7 +25,7 @@ for n in ast.parse(SRC.read_text(encoding="utf-8")).body:
         break
 
 excl = {}
-val = pathlib.Path("/root/autodl-tmp/val/v21b/val_index_clean.json")
+val = pathlib.Path("<CKPT_DIR>/val/v21b/val_index_clean.json")
 if val.is_file():
     for r in json.loads(val.read_text(encoding="utf-8")):
         excl.setdefault(str(r["shard"]), set()).add(int(r["off"]))

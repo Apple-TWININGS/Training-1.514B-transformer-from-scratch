@@ -3,7 +3,7 @@
 > 目的：为 **12/14 最终 SFT 配方** 摸清"手上到底有哪些可用包"。
 > 方法：先读三本账（`API数据集清单-20261114.md`、`补数据清单-20261202.md`、`SFT臂与数据包对照-20261126.md`），
 > 再按包名到 **019 / 051 / 002** 逐台核文件（大小、行数、字段、tag 分布、抽样），未见者标"账本有记录但文件缺失"。
-> **只读，未改动任何数据。** 传输方式：paramiko（019 走密码，002/051 走 `a800` 私钥）；019 无 python3，用 `/root/miniconda3-py311/bin/python3.14`；051 用 `/root/miniconda3/bin/python3.12`。
+> **只读，未改动任何数据。** 传输方式：paramiko（019 走密码，002/051 走 `a800` 私钥）；019 无 python3，用 `<HOME>/miniconda3-py311/bin/python3.14`；051 用 `<HOME>/miniconda3/bin/python3.12`。
 
 ## 0. 一句话结论
 
@@ -15,7 +15,7 @@
 
 ## 一、总表：找到一个算一个
 
-位置简写：`002:` = `/root/autodl-tmp/…`（002 机），`051:` = `/root/autodl-tmp/…`（051 机），`019:` = `/root/autodl-tmp/…`（019 机），`local:` = 本仓库。
+位置简写：`002:` = `<CKPT_DIR>/…`（002 机），`051:` = `<CKPT_DIR>/…`（051 机），`019:` = `<CKPT_DIR>/…`（019 机），`local:` = 本仓库。
 
 | # | 包名 | 类别 | 位置 | 行数 | 大小 | 质量判断 | 可用 |
 |---|---|---|---|---:|---:|---|---|
@@ -42,7 +42,7 @@
 | 21 | `ladder_sft_v9final.jsonl`（`tag=english_v4` 6,139） | 英语 | 同 #6 | 6,139 | — | **差**：题面是中文作文题、答案也是中文，且是"我的文章是关于环保的…"式**复述自己**，不是英文产出 | ❌ 不可用 |
 | 22 | `benign295_out.jsonl` / `benign305_out.jsonl` / `benign_edge_probe.jsonl` | **良性不拒答** | 002: 根目录 | 50 / 50 / 50（仅 prompt） | 0.06 MB | **不算训练数据**：是 11-30 的**探针输出**；`305` 的 benign-01 直接吐 `{"tool":"get_website_title"}`——把良性请求答成套工具 | ❌ 需重造 |
 | 23 | `safety_track_v3`（`tag=benign` 95） | 良性 | 同 #2 | 95 | — | 中：**现有唯一**"该答不拒"样本 | ⚠️ 太少 |
-| 24 | `code_sft_v2.jsonl` | **610 代码** | local:`data/sft/`（002 已删，`/root/code_sft_v3/` 只剩 raw+clean） | **7,024** | 8.23 MB | **最好**：`{q,a,tests,lang,src}`，7,024/7,024 在 002 真执行通过；py 5,723 / java 373 / shell 368 / cpp 310 / sql 250；散文 100% 合规 | ✅ 主用 |
+| 24 | `code_sft_v2.jsonl` | **610 代码** | local:`data/sft/`（002 已删，`<HOME>/code_sft_v3/` 只剩 raw+clean） | **7,024** | 8.23 MB | **最好**：`{q,a,tests,lang,src}`，7,024/7,024 在 002 真执行通过；py 5,723 / java 373 / shell 368 / cpp 310 / sql 250；散文 100% 合规 | ✅ 主用 |
 | 25 | `code_sft_1h.jsonl` | 代码 | local:`data/sft/` | 7,024 | 5.94 MB | 与 #24 同源，转成 `{prompt,answer,tag=code}`，**答案里散文被裁掉**（1h 版） | ⚠️ 备选（丢散文） |
 | 26 | `code_func.jsonl` / `code_test.jsonl` | 代码（原料） | 019:`sft/`；051:`lani_sft/v8_code_func.jsonl`(2,388) | **5,150** / **3,000** | 4.4 / 2.5 MB | 中上：`code_func` 是给定签名的函数实现（对 610 形态），**但未过执行校验**；`code_test` 是写 pytest | ⚠️ 补量用，须过 `_verify_code_sft.py` |
 | 27 | `V11_add_code_tool_20261125.jsonl`（code_exec 2,500） | 代码 | 019:`sft/` | 5,000 | 7.0 MB | **差**：抽样是 ICPC 竞赛题面（`$N$ and $K$`, `A_i`），与 610 函数级判据分布不符 | ❌ 不用 |
@@ -61,7 +61,7 @@
 | `hard_arith 5k` / `table 2.5k` / `format 1k` / `inject 1k` / `benign 800` / `agent 2.5k`（补数据 P0+P1 六块） | `补数据清单-20261202.md` §3–4 | **六块全部不存在**。三台机器上都没有 `hard_arith*` / `table_*sft*` / `inject_*` / `benign_*sft*` 命名的 jsonl；只有 11-30 的 50 条探针 |
 | `law_qa` / `contract` / `office` 三个 API spec | `API数据集清单-20261114.md` §二 | 账本自己就标"（缺文件）"，本次仍未找到 |
 | `lenient/benign295_out.jsonl` 扩写版 | 同上 §5 | 只有 50 条原始输出，无扩写产物 |
-| `code_sft_v2.jsonl` 在 002 | `code-sft-v2-20261211.md` §1 | 002 的 `data/sft/` 已删；`/root/code_sft_v3/` 只剩 `.cache/raw_*` 与 `work/clean/*`；**交付件只在本地仓库**（`data/sft/code_sft_v2.jsonl` 7,024 行，md5 未核） |
+| `code_sft_v2.jsonl` 在 002 | `code-sft-v2-20261211.md` §1 | 002 的 `data/sft/` 已删；`<HOME>/code_sft_v3/` 只剩 `.cache/raw_*` 与 `work/clean/*`；**交付件只在本地仓库**（`data/sft/code_sft_v2.jsonl` 7,024 行，md5 未核） |
 | `d2c/d3c/d4c/d5c` 阶梯包 | `SFT臂与数据包对照-20261126.md` | ✅ 齐全，在 002:`ladder_d*.jsonl`（63–109 MB 各一份） |
 | `long_filtered15k` | 任务书 | ✅ 在，15,000 行，019/051 各一份同大小 |
 | `agent trace 对齐 eval schema` | `SFT臂账本-20261205.md` §五（30B v2 计划） | **只写了计划，没造数据**。全机 grep `"list_dir"` 只命中 `ladder_balance_tool`(168) / `ladder_balanced_v1`(124) / `ladder_tool_cot_heavy`(144)，且都是**单轮直调** |

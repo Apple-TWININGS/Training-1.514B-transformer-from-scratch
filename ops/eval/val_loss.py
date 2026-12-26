@@ -5,14 +5,14 @@
 所以「训练 loss 降、验证 loss 升」这个最经典的过拟合信号我们看不到。
 
 做法：
-  · 验证 token 流在 `/root/autodl-tmp/val/v21b/val.bin`（约 97M token，与训练同分布、已剔除重叠）
+  · 验证 token 流在 `<CKPT_DIR>/val/v21b/val.bin`（约 97M token，与训练同分布、已剔除重叠）
   · 从里面随机抽 N 个 window 算交叉熵
   · 模型载入复用 `ops/eval/rep_check.py` 的 `load_model`（fp32 + 显存上限，能和训练并存）
 
 用法：
     python ops/eval/val_loss.py --ckpt .../latest.pt --n-batches 40 --batch 8 --seq 2048
     python ops/eval/val_loss.py --ckpt .../latest.pt --per-bucket   # 按桶报（读 val_index）
-输出：stdout 一行摘要 + 追加到 /root/monitor/val/val_trend.csv
+输出：stdout 一行摘要 + 追加到 <HOME>/monitor/val/val_trend.csv
 """
 from __future__ import annotations
 
@@ -29,12 +29,12 @@ import time
 import numpy as np
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from ops.eval.rep_check import load_model          # noqa: E402
 
-VAL_BIN = "/root/autodl-tmp/val/v21b/val.bin"
-VAL_INDEX = "/root/autodl-tmp/val/v21b/val_index_clean.json"
-OUTDIR = pathlib.Path("/root/monitor/val")
+VAL_BIN = "<CKPT_DIR>/val/v21b/val.bin"
+VAL_INDEX = "<CKPT_DIR>/val/v21b/val_index_clean.json"
+OUTDIR = pathlib.Path("<HOME>/monitor/val")
 
 
 def load_val(bin_path):
@@ -80,7 +80,7 @@ def eval_batches(model, chunks, device, use_bf16=True):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ckpt", default="/root/autodl-tmp/ckpt_31b_v2/latest.pt")
+    ap.add_argument("--ckpt", default="<CKPT_DIR>/ckpt_31b_v2/latest.pt")
     ap.add_argument("--val", default=VAL_BIN)
     ap.add_argument("--n-batches", type=int, default=64)
     ap.add_argument("--batch", type=int, default=1)

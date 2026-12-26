@@ -7,22 +7,22 @@
      里那一段的上下文也解出来 —— 直接对照「同一段正文」还是「同一段导航/版权」。
   4) 统计：被覆盖窗口在文档内的相对位置、以及单篇文档里被覆盖窗口的连续性。
 
-输出 /root/autodl-tmp/_v9work/p5_segments.json + p5_segments.txt
+输出 <CKPT_DIR>/_v9work/p5_segments.json + p5_segments.txt
 """
 import json, os, sys, time
 import numpy as np
 
-sys.path.insert(0, "/root/autodl-tmp/_v9work/code")
+sys.path.insert(0, "<CKPT_DIR>/_v9work/code")
 import v9lib as L
 from tokenizers import Tokenizer
 
-FP = "/root/autodl-tmp/_v9work/fp"
-DOC = "/root/autodl-tmp/_v9work/doc"
-OUT = "/root/autodl-tmp/_v9work"
-ROOT = "/root/autodl-tmp/corpus-v8"
+FP = "<CKPT_DIR>/_v9work/fp"
+DOC = "<CKPT_DIR>/_v9work/doc"
+OUT = "<CKPT_DIR>/_v9work"
+ROOT = "<CKPT_DIR>/corpus-v8"
 st = json.load(open(os.path.join(FP, "p1_stats28.json")))
 SHARDS = sorted(st)
-TOK = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+TOK = Tokenizer.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
 MULTI = np.load(os.path.join(OUT, "multi.npy"))
 UA = {n: np.load(os.path.join(FP, "u_" + n + ".npy"), mmap_mode="r") for n in SHARDS}
 

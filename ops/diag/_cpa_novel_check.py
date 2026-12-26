@@ -5,7 +5,7 @@ import io
 import json
 import re
 
-SFT = "/root/autodl-tmp/sft/sft_pro_v5.json"
+SFT = "<CKPT_DIR>/sft/sft_pro_v5.json"
 rows = json.load(io.open(SFT, encoding="utf-8"))["sft"]
 print(f"{SFT.split('/')[-1]}: {len(rows):,} 条\n")
 

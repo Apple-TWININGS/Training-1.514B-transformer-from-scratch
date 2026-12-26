@@ -45,7 +45,7 @@ from research.sample import resolve_tokenizer  # noqa: E402
 LETTERS = "ABCD"
 #: HF 官方域名在大陆机器上不通，镜像通。写死在这里而不是靠调用者记得 export。
 HF_ENDPOINT = "https://hf-mirror.com"
-DEFAULT_CACHE = pathlib.Path("/root/autodl-tmp/std-bench-cache")
+DEFAULT_CACHE = pathlib.Path("<CKPT_DIR>/std-bench-cache")
 SUITES = {
     "ceval": {"repo": "ceval/ceval-exam", "main": "val", "shots": "dev", "kind": "parquet"},
     "cmmlu": {"repo": "haonan-li/cmmlu", "main": "test", "shots": "dev", "kind": "zip"},

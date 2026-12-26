@@ -2,11 +2,11 @@
 """构建 d6c：d5c + 复用历史 SFT 数据（2026-11-26 晚，按用户要求从旧 SFT 里找数据）。
 
 新增五块（全部来自已有数据，不新造模板）：
-  fmt2     ← /root/autodl-tmp/sft/format_5k.json（messages 转 prompt/answer）取 2000
-  honest2  ← /root/autodl-tmp/sft/honest_6k.json 取 1500
+  fmt2     ← <CKPT_DIR>/sft/format_5k.json（messages 转 prompt/answer）取 2000
+  honest2  ← <CKPT_DIR>/sft/honest_6k.json 取 1500
   tool2step← tool_sft_v1.jsonl + tool_gaps_600.jsonl（全量 ~1780）
   reason2  ← logic_cot_zh.jsonl 取 1500
-  letter2  ← /root/autodl-tmp/sft/letter_sft_20261124.jsonl（939，全量）
+  letter2  ← <CKPT_DIR>/sft/letter_sft_20261124.jsonl（939，全量）
 """
 from __future__ import annotations
 
@@ -15,9 +15,9 @@ import hashlib
 import json
 import pathlib
 
-BASE = pathlib.Path("/root/autodl-tmp/ladder_d5c.jsonl")
-SFT = pathlib.Path("/root/autodl-tmp/sft")
-OUT = pathlib.Path("/root/autodl-tmp/ladder_d6c.jsonl")
+BASE = pathlib.Path("<CKPT_DIR>/ladder_d5c.jsonl")
+SFT = pathlib.Path("<CKPT_DIR>/sft")
+OUT = pathlib.Path("<CKPT_DIR>/ladder_d6c.jsonl")
 
 
 def key(p: str, a: str) -> str:

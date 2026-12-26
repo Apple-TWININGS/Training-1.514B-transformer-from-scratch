@@ -12,10 +12,10 @@
   同时对 SFT 自身去重（prompt 前 120 字 + answer 前 120 字）。
 
 产物：
-  /root/autodl-tmp/sft/arms500/arm_dom.json    专业域（印尼/招投标/内控/关务/镍铁/制度）
-  /root/autodl-tmp/sft/arms500/arm_core.json   通识行为（工具/格式/诚实/共情/创作/知识）
-  /root/autodl-tmp/sft/arms500/arm_code.json   代码工具（代码/工具/格式/调试）
-  /root/autodl-tmp/sft/arms500/manifest.json   每臂条数、tag 分布、剔除的泄漏条数
+  <CKPT_DIR>/sft/arms500/arm_dom.json    专业域（印尼/招投标/内控/关务/镍铁/制度）
+  <CKPT_DIR>/sft/arms500/arm_core.json   通识行为（工具/格式/诚实/共情/创作/知识）
+  <CKPT_DIR>/sft/arms500/arm_code.json   代码工具（代码/工具/格式/调试）
+  <CKPT_DIR>/sft/arms500/manifest.json   每臂条数、tag 分布、剔除的泄漏条数
 """
 from __future__ import annotations
 
@@ -27,12 +27,12 @@ import os
 import random
 import re
 
-SRC = "/root/autodl-tmp/sft/sft_pro_v5.json"
-OUTDIR = "/root/autodl-tmp/sft/arms500"
+SRC = "<CKPT_DIR>/sft/sft_pro_v5.json"
+OUTDIR = "<CKPT_DIR>/sft/arms500"
 TESTS = [
-    "/root/repo/docs/bench/bench300-v3.json",
-    "/root/autodl-tmp/bench/supp_200.json",
-    "/root/autodl-tmp/bench/tool_100.json",
+    "<HOME>/repo/docs/bench/bench300-v3.json",
+    "<CKPT_DIR>/bench/supp_200.json",
+    "<CKPT_DIR>/bench/tool_100.json",
 ]
 
 ARM_TAGS = {

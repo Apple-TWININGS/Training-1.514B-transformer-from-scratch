@@ -1,8 +1,8 @@
 #!/bin/bash
 set -u
-export SSHPASS='9DiP7xBF7jVv'
-T=/root/autodl-tmp
-R() { sshpass -e ssh -o StrictHostKeyChecking=no -p 56236 root@connect.nma1.seetacloud.com "$@"; }
+export SSHPASS="${SSHPASS:?set SSHPASS env var}"
+T=${CKPT_DIR}
+R() { sshpass -e ssh -o StrictHostKeyChecking=no -p 56236 root@<TRAIN_HOST> "$@"; }
 echo '=== 仓库对比（051 vs 010 顶层副本）==='
 A=$(cd $T/Training-a-transformer-from-scratch 2>/dev/null && find . -type f | sort)
 B=$(R "cd $T/Training-a-transformer-from-scratch 2>/dev/null && find . -type f | sort")

@@ -16,7 +16,7 @@
 
 用法：
   python ops/sft/_build_demo_from_docs.py --src "D:\\My Works\\OSS制度" \
-      --out D:\\from-laptop\\demo_knowledge.jsonl --n 200
+      --out <LOCAL_DATA>\\demo_knowledge.jsonl --n 200
 """
 from __future__ import annotations
 

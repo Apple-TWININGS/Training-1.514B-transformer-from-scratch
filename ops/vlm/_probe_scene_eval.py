@@ -12,12 +12,12 @@ import sys
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500          # noqa: E402
 from ops.vlm.projector import VisionProjector    # noqa: E402
 
 STRIP = ("module.", "_orig_mod.")
-IMG_DIR = pathlib.Path("/root/autodl-tmp/vlm_probe")
+IMG_DIR = pathlib.Path("<CKPT_DIR>/vlm_probe")
 
 
 def strip(k: str) -> str:
@@ -89,8 +89,8 @@ def describe(model, proj, enc, proc, tok, img, prompt_ids, max_new=32, rp=1.3, b
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ckpt", default="/root/autodl-tmp/ckpt_100p/base100p.pt")
-    ap.add_argument("--proj", default="/root/autodl-tmp/vlm_data/projector_align100_1126.pt")
+    ap.add_argument("--ckpt", default="<CKPT_DIR>/ckpt_100p/base100p.pt")
+    ap.add_argument("--proj", default="<CKPT_DIR>/vlm_data/projector_align100_1126.pt")
     ap.add_argument("--siglip", default="google/siglip-so400m-patch14-384")
     ap.add_argument("--prompt", default="请用一句话描述这张图片。")
     ap.add_argument("--max-new", type=int, default=32)
@@ -102,7 +102,7 @@ def main() -> int:
     from tokenizers import Tokenizer
     from transformers import AutoImageProcessor, SiglipModel
 
-    tok = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    tok = Tokenizer.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     dtype = torch.bfloat16 if dev == "cuda" else torch.float32
     model, arch = load_backbone(a.ckpt, dev, dtype)
@@ -125,7 +125,7 @@ def main() -> int:
         txt = describe(model, proj, enc, proc, tok, Image.open(p).convert("RGB"), pid, a.max_new)
         lines.append(f"{p.name}\t{txt}")
         print(f"  {p.name}: {txt[:120]}", flush=True)
-    out = pathlib.Path("/root/autodl-tmp/eval/vlm_scene_probe.txt")
+    out = pathlib.Path("<CKPT_DIR>/eval/vlm_scene_probe.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines), encoding="utf-8")
     print("写出", out)

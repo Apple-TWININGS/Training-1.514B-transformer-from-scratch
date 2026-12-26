@@ -2,7 +2,7 @@
 """补代码语料：从 codeparrot/github-code 流式抓 Python/JS/TS/Java/C++
 
 目标：约 3–5 亿 token（1.2–2 GB 文本），过滤掉 minified / 超短 / 无函数体的文件。
-输出 /root/autodl-tmp/_stage_code/code_extra.jsonl.gz
+输出 <CKPT_DIR>/_stage_code/code_extra.jsonl.gz
 """
 import gzip
 import json
@@ -13,7 +13,7 @@ import sys
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 from datasets import load_dataset  # noqa: E402
 
-OUT = pathlib.Path("/root/autodl-tmp/_stage_code")
+OUT = pathlib.Path("<CKPT_DIR>/_stage_code")
 OUT.mkdir(parents=True, exist_ok=True)
 LANGS = ["Python", "JavaScript", "TypeScript", "Java", "C++"]
 TARGET_CHARS = int(sys.argv[1]) if len(sys.argv) > 1 else 1_500_000_000

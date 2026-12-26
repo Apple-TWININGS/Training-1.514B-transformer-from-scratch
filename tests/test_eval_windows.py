@@ -180,7 +180,7 @@ def test_tokenizer_dir_name_recovers_from_a_mismatched_artifact(tmp_path):
 def test_resolve_checkpoint_finds_the_local_copy(tmp_path, monkeypatch):
     """训练在云上、分析在本地时，必须按**文件名**把 checkpoint 找回来。
 
-    ⚠️ 实测踩过：结果行里存的是 `/root/autodl-tmp/.../runs/<id>.pt`，在 Windows 上
+    ⚠️ 实测踩过：结果行里存的是 `<CKPT_DIR>/.../runs/<id>.pt`，在 Windows 上
     解析成 `\\root\\autodl-tmp\\...`，`is_file()` 为假 —— 于是本地跑 qualitative，
     六个臂全被判「缺失」，而它照样吐出一份看起来正常的报告。
     """
@@ -191,7 +191,7 @@ def test_resolve_checkpoint_finds_the_local_copy(tmp_path, monkeypatch):
     fake_ckpt.write_bytes(b"x")
     monkeypatch.setattr(Q, "PROJECT", tmp_path, raising=False)
 
-    remote_style = "/root/autodl-tmp/Training-a-transformer-from-scratch/checkpoints/runs/abc123.pt"
+    remote_style = "<CKPT_DIR>/Training-a-transformer-from-scratch/checkpoints/runs/abc123.pt"
     assert resolve_checkpoint(remote_style) == fake_ckpt
     # 原路径真的存在时行为不变（同机分析）
     assert resolve_checkpoint(str(fake_ckpt)) == fake_ckpt

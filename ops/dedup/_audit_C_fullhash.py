@@ -23,7 +23,7 @@ profile，抽样有概率漏掉 —— 但全量精确哈希**不会漏**。
      - 两两 profile 之间的**共享文档数**与占比
      - manifest 记的 token 数与实际字节数是否一致（账目）
 
-产出：`/root/autodl-tmp/_audit_C.json` + 控制台报告
+产出：`<CKPT_DIR>/_audit_C.json` + 控制台报告
 **只读，不修改任何文件。**
 """
 from __future__ import annotations
@@ -37,7 +37,7 @@ from collections import defaultdict
 
 import numpy as np
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 
 
 def doc_hashes(bin_path: pathlib.Path) -> list[tuple[int, int]]:

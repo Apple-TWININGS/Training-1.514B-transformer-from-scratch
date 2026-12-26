@@ -32,7 +32,7 @@
 
 用法：
     # 生产（GPU，vLLM，生成带理由）
-    python _edu_score.py --backend vllm --model /root/autodl-tmp/models/Qwen2.5-7B-Instruct \\
+    python _edu_score.py --backend vllm --model <CKPT_DIR>/models/Qwen2.5-7B-Instruct \\
         --sample sample.jsonl --mode gen --out runs/q7
 
     # 生产（GPU，最便宜，只要分数）

@@ -2,7 +2,7 @@
 
 语料
 ----
-`/root/autodl-tmp/dl/parallel2/`
+`<CKPT_DIR>/dl/parallel2/`
   · `en-zh_train-0000*-of-00010.parquet`  UN Parallel Corpus（联合国文件）
   · `nc_en-zh_train-00000-of-00001.parquet`  News Commentary
 
@@ -38,9 +38,9 @@ import numpy as np
 import pyarrow.parquet as pq
 from tokenizers import Tokenizer
 
-SRC = pathlib.Path("/root/autodl-tmp/dl/parallel2")
-OUT = pathlib.Path("/root/autodl-tmp/parallel_bins")
-TOK = pathlib.Path("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+SRC = pathlib.Path("<CKPT_DIR>/dl/parallel2")
+OUT = pathlib.Path("<CKPT_DIR>/parallel_bins")
+TOK = pathlib.Path("<CKPT_DIR>/tokenizer65k/tokenizer.json")
 EOS = 1
 
 

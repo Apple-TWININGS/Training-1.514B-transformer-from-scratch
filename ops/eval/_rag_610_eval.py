@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
 """610 RAG 评测（带门控）：只在「领域/法律意图 + 检索置信度够」时走 RAG，其余题走裸模型。
 
-相对 2026-12-15 的 `/root/_rag_610_eval.py`（全量套 RAG 提示词）：
+相对 2026-12-15 的 `<HOME>/_rag_610_eval.py`（全量套 RAG 提示词）：
   · 全量 RAG 会把 safety/code/creative/translation 等维拖垮（v6 340→301、ctV3 338→295）；
   · 这里改用 `should_use_rag()`：dim=='domain'（或生产用意图正则）且 BM25 顶分≥min-score、
     idf 覆盖率≥min-cov 才挂资料；资料题用 `build_prompt(..., soft=...)`，其余题用
     `问：{q}\\n答：`（与 `_board610_run.py` 完全一致，保证可比）。
 用法：
-  python ops/eval/_rag_610_eval.py --ckpt /root/autodl-tmp/ckpt_sft_v6.pt --name v6 \
-      --out /root/autodl-tmp/eval/board/v6_rag_gated_610.jsonl
+  python ops/eval/_rag_610_eval.py --ckpt <CKPT_DIR>/ckpt_sft_v6.pt --name v6 \
+      --out <CKPT_DIR>/eval/board/v6_rag_gated_610.jsonl
 """
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ def main() -> int:
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--name", default="")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--index", default="/root/rag/index.json")
+    ap.add_argument("--index", default="<HOME>/rag/index.json")
     ap.add_argument("--topk", type=int, default=3)
     ap.add_argument("--gate", type=int, default=1)
     ap.add_argument("--min-score", type=float, default=25.0)

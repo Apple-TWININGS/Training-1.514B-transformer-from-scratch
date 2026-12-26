@@ -11,7 +11,7 @@ v8.9 → v8.10 的三处差异（一次只改这三项，改完就能归因）�
      「你好 / 在吗 / 谢谢」最需要的样本。全部保留。
 
 保留：文书块上采样到 ~4%（书信 30 需要）、北京扩展 ×7、美食 ×3。
-输出：/root/autodl-tmp/sft/v8_10.jsonl
+输出：<CKPT_DIR>/sft/v8_10.jsonl
 """
 from __future__ import annotations
 
@@ -20,10 +20,10 @@ import pathlib
 import random
 import re
 
-SRC = pathlib.Path("/root/autodl-tmp/sft/v8_8.jsonl")
-EXTRA_BJ = pathlib.Path("/root/autodl-tmp/sft/beijing_extra2.jsonl")
-FOOD = pathlib.Path("/root/autodl-tmp/sft/food_extra.jsonl")
-OUT = pathlib.Path("/root/autodl-tmp/sft/v8_10.jsonl")
+SRC = pathlib.Path("<CKPT_DIR>/sft/v8_8.jsonl")
+EXTRA_BJ = pathlib.Path("<CKPT_DIR>/sft/beijing_extra2.jsonl")
+FOOD = pathlib.Path("<CKPT_DIR>/sft/food_extra.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/v8_10.jsonl")
 DOC_TARGET_SHARE = 0.04
 SENT = re.compile(r"[^。！？!?]+[。！？!?]?")
 

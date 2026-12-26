@@ -11,7 +11,7 @@
 
 产物：
   · 控制台：每个子卷 旧分 → 新分，按维度拆
-  · /root/autodl-tmp/eval/review_<版本>_610.tsv：610 题全量复核表（可拉回本机人工过）
+  · <CKPT_DIR>/eval/review_<版本>_610.tsv：610 题全量复核表（可拉回本机人工过）
 
 用法：
   python ops/eval/_rejudge_strict.py --version v810
@@ -26,11 +26,11 @@ import pathlib
 import re
 import sys
 
-REPO = pathlib.Path("/root/repo")
+REPO = pathlib.Path("<HOME>/repo")
 sys.path.insert(0, str(REPO))
 from research.bench_judge import clean, judge_item  # noqa: E402
 
-EVAL = pathlib.Path("/root/autodl-tmp/eval")
+EVAL = pathlib.Path("<CKPT_DIR>/eval")
 SUITES = ("v3", "tool", "supp", "trick")
 QA_MARK = re.compile(r"[问Q][：:]\s*|^答[：:]|[\n。；;]\s*答[：:]")
 SHORT_DIMS = {"knowledge", "fmt", "safety", "pii", "tool", "math", "arith"}

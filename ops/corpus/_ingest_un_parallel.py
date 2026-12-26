@@ -21,9 +21,9 @@ import pathlib
 import numpy as np
 from tokenizers import Tokenizer
 
-SRC = pathlib.Path("/root/autodl-tmp/dl/un_parallel")
-OUT = pathlib.Path("/root/autodl-tmp/un_parallel_bins")
-TOK = pathlib.Path("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+SRC = pathlib.Path("<CKPT_DIR>/dl/un_parallel")
+OUT = pathlib.Path("<CKPT_DIR>/un_parallel_bins")
+TOK = pathlib.Path("<CKPT_DIR>/tokenizer65k/tokenizer.json")
 EOS = 1
 
 

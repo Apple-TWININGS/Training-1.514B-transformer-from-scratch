@@ -1,9 +1,9 @@
 #!/bin/bash
 set -u
 echo '=== report.json ==='
-/root/miniconda3/bin/python - <<'PY'
+${HOME}/miniconda3/bin/python - <<'PY'
 import json, pathlib
-p = pathlib.Path('/root/qscore_pilot')
+p = pathlib.Path('${HOME}/qscore_pilot')
 rep = json.loads((p/'report.json').read_text())
 def show(d, ind=0):
     for k, v in d.items():
@@ -18,9 +18,9 @@ show(rep)
 PY
 echo
 echo '=== samples.jsonl（每个 profile 各 2 条最低分） ==='
-/root/miniconda3/bin/python - <<'PY'
+${HOME}/miniconda3/bin/python - <<'PY'
 import json, pathlib, collections
-p = pathlib.Path('/root/qscore_pilot/samples.jsonl')
+p = pathlib.Path('${HOME}/qscore_pilot/samples.jsonl')
 if p.exists():
     rows = [json.loads(l) for l in p.read_text(encoding='utf-8').splitlines() if l.strip()]
     print('samples 行数', len(rows), '示例键', list(rows[0]))

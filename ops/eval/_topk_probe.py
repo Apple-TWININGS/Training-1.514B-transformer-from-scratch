@@ -10,7 +10,7 @@
   这个脚本一次前向就能分辨 A 和 B，成本可以忽略。
 
 用法：
-  python _topk_probe.py --ckpt /root/autodl-tmp/ckpt1p5/base80p.pt --out /root/autodl-tmp/eval/topk_base80p.json
+  python _topk_probe.py --ckpt <CKPT_DIR>/ckpt1p5/base80p.pt --out <CKPT_DIR>/eval/topk_base80p.json
 """
 from __future__ import annotations
 
@@ -22,14 +22,14 @@ import sys
 import torch
 from tokenizers import Tokenizer
 
-ROOT = pathlib.Path("/root/repo")
+ROOT = pathlib.Path("<HOME>/repo")
 if not (ROOT / "research").is_dir():
     ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "ops" / "eval"))
 from _sanity30_run import build  # noqa: E402  复用它的前缀剥离/结构推断
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 
 PROMPTS = [
     ("你好", "寒暄"),

@@ -1,5 +1,5 @@
-$py = 'C:\Users\夜神月GSK\AppData\Local\Programs\Python\Python312\python.exe'
-$dir = 'C:\Users\夜神月GSK\.cache\huggingface'
+$py = '<USER_HOME>\AppData\Local\Programs\Python\Python312\python.exe'
+$dir = '<USER_HOME>\.cache\huggingface'
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 
 #: 把 002 上的 HF token 写到 worker（同一账号，只是本地化）

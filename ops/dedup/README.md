@@ -106,7 +106,7 @@ ops/
 | **内存** | **cgroup v1，2 GiB**（`memory.limit_in_bytes`，`memory.max` 不存在） | 6 进程并行会 OOM kill |
 | **解码速度** | ≈ 385 ktok/s（单进程） | 全量解码 8.9B = **4 小时** |
 | **指纹速度** | **37.6 M tok/s**（只算哈希不解码） | 比解码快 **100 倍** |
-| **磁盘** | 186 G，已用 135 G | 临时文件放 `/root/autodl-tmp/`，**别放 `/root`**（overlay 只有 30 GB，被挤爆过两次） |
+| **磁盘** | 186 G，已用 135 G | 临时文件放 `<CKPT_DIR>/`，**别放 `<HOME>`**（overlay 只有 30 GB，被挤爆过两次） |
 
 **`np.asarray(arr, dtype=np.int64)` 会把 2 GB 的 bin 变成 8 GB** —— 一律保持 `uint16`。
 **memmap 的页缓存算进 RSS，峰值 ≈ 文件大小** —— 用 `open().read(CH)` 分块，或每块 `posix_fadvise(DONTNEED)`。
@@ -129,7 +129,7 @@ ops/
 **另附一条四断言之外的机械校验（每次建库后跑）：**
 
 ```bash
-find /root/autodl-tmp/corpus-v14 -type l | wc -l    # 应等于 0（全硬链）
+find <CKPT_DIR>/corpus-v14 -type l | wc -l    # 应等于 0（全硬链）
 ```
 
 **⇒ 必须额外加一条「与已知真值对账」：**
@@ -183,7 +183,7 @@ curl -L /<repo>/resolve/main/<file> -o <file>
 sha256sum <file>   # 必须与 HF 页面上的 LFS sha256 一致
 ```
 
-**⚠️ HF_HOME 必须指向 /root/autodl-tmp/**（不是 /root）——
-/root 的 overlay 只有 30 GB，**2026-10-25 因为 hf_cache 放在 /root 占了 15 GB，
-把 overlay 撑到 96%（剩 1.3 GB），所有写 /root 的操作都开始失败。**
+**⚠️ HF_HOME 必须指向 <CKPT_DIR>/**（不是 <HOME>）——
+<HOME> 的 overlay 只有 30 GB，**2026-10-25 因为 hf_cache 放在 <HOME> 占了 15 GB，
+把 overlay 撑到 96%（剩 1.3 GB），所有写 <HOME> 的操作都开始失败。**
 

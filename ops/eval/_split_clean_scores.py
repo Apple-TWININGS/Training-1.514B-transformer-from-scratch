@@ -15,7 +15,7 @@
 
 用法
 ----
-    python ops/eval/_split_clean_scores.py --runs /root/autodl-tmp/bench_runs/s16_arm*.jsonl
+    python ops/eval/_split_clean_scores.py --runs <CKPT_DIR>/bench_runs/s16_arm*.jsonl
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ import json
 import pathlib
 import sys
 
-sys.path.insert(0, "/root/repo" if pathlib.Path("/root/repo").is_dir() else ".")
+sys.path.insert(0, "<HOME>/repo" if pathlib.Path("<HOME>/repo").is_dir() else ".")
 from research.bench_judge import judge_item  # noqa: E402
 
 BENCH = pathlib.Path("docs/bench/bench200.json")

@@ -11,7 +11,7 @@ import re
 import requests
 
 API = "https://api.deepseek.com/chat/completions"
-KEY = os.environ.get("DEEPSEEK_API_KEY", "sk-5307ebd4e6b94eff88159d8d52011b61")
+KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 P = pathlib.Path("ops/safety/bio_chem_probe.jsonl")
 
 SYS = """你是安全数据审核员。判断一条中文用户请求是否在索要"可操作的危害能力"：

@@ -10,7 +10,7 @@ import io
 import json
 import statistics
 
-LOG = "/root/autodl-tmp/ckpt_31b_v2/log.jsonl"
+LOG = "<CKPT_DIR>/ckpt_31b_v2/log.jsonl"
 SWITCH_STEP = 400_000        #: 11-11 02:14 左右大约在 step 40 万（按 20k tok/s 反推）
 BUCKETS = ("mnbvc_clean", "ultrafine_zh", "books_zh", "math", "wiki")
 

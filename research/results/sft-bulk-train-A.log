@@ -342,10 +342,10 @@
     sft step 17000/17128 loss 0.9500
     sft step 17050/17128 loss 0.9303
     sft step 17100/17128 loss 0.9528
-/root/autodl-tmp/Training-a-transformer-from-scratch/research/posttrain.py:387: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+<CKPT_DIR>/Training-a-transformer-from-scratch/research/posttrain.py:387: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
 Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
   scores.append(float(_seq_logp(model, pr + cids, len(pr), device, amp))
-  已存 /root/autodl-tmp/sft-bulk/sft-A.pt
+  已存 <CKPT_DIR>/sft-bulk/sft-A.pt
   评价面板：100 条填空 …
   {"n_items": 100, "format_raw": 0.04, "repeated_raw": 0.27, "cloze_exact_raw": 0.0, "cloze_prefix4_raw": 0.0, "format_instruct": 0.09, "repeated_instruct": 0.21, "cloze_exact_instruct": 0.0, "cloze_prefix4_instruct": 0.01, "mc_n": 100, "mc_acc": 0.74, "mc_rank": 1.4, "mc_mrr": 0.8508333333333333, "val_bpb": 3.102236991187145}
-  指标 → /root/autodl-tmp/sft-bulk/1-sft-A.report.json
+  指标 → <CKPT_DIR>/sft-bulk/1-sft-A.report.json

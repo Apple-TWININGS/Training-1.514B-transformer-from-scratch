@@ -5,8 +5,8 @@
 本脚本跑在 021（A800 80GB），只用一个 ckpt、贪心 + 硬禁 3-gram。
 
 用法：
-    python ops/eval/_eval500.py --ckpt /root/autodl-tmp/ckpt_arms500/armB_pro.pt \
-        --out /root/autodl-tmp/eval/armB_pro.json
+    python ops/eval/_eval500.py --ckpt <CKPT_DIR>/ckpt_arms500/armB_pro.pt \
+        --out <CKPT_DIR>/eval/armB_pro.json
 """
 from __future__ import annotations
 
@@ -20,16 +20,16 @@ import time
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500          # noqa: E402
 from research.bench_judge import judge_item      # noqa: E402
 from tokenizers import Tokenizer                 # noqa: E402
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 SUITES = {
-    "v3": "/root/repo/docs/bench/bench300-v3.json",
-    "supp": "/root/autodl-tmp/bench/supp_200.json",
-    "tool": "/root/autodl-tmp/bench/tool_100.json",
+    "v3": "<HOME>/repo/docs/bench/bench300-v3.json",
+    "supp": "<CKPT_DIR>/bench/supp_200.json",
+    "tool": "<CKPT_DIR>/bench/tool_100.json",
 }
 EOS = 1
 

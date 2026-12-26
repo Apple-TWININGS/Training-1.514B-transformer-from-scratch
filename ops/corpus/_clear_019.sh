@@ -1,8 +1,8 @@
 #!/bin/bash
 # 019 清盘：删「002 上有副本」或「可重新下载」的东西。
-# 已核对：019 独有的 217 个文件（pretrain500 / _archived_evidence）已于 2026-10-30 搬到 010:/root/autodl-tmp/from-019/（两端 192 文件、4.8G+163M 一致）。
+# 已核对：019 独有的 217 个文件（pretrain500 / _archived_evidence）已于 2026-10-30 搬到 010:${CKPT_DIR}/from-019/（两端 192 文件、4.8G+163M 一致）。
 set -u
-T=/root/autodl-tmp
+T=${CKPT_DIR}
 echo '=== 删前 df ==='
 df -h $T | tail -1
 BEFORE=$(df --output=used -BG $T | tail -1 | tr -dc '0-9')

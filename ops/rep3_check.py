@@ -14,9 +14,9 @@
 
 用法：
     # 单次检查（退出码 2 = 触发报警，方便 CI/守护脚本接）
-    python ops/rep3_check.py --ckpt /root/.../M500L.latest.pt --n 64
+    python ops/rep3_check.py --ckpt <HOME>/.../M500L.latest.pt --n 64
     # 批量体检一组权重，写 jsonl
-    python ops/rep3_check.py --ckpt A.pt --ckpt B.pt --json-out /root/.../rep3.jsonl
+    python ops/rep3_check.py --ckpt A.pt --ckpt B.pt --json-out <HOME>/.../rep3.jsonl
 """
 from __future__ import annotations
 

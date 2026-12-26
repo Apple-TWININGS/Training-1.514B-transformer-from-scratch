@@ -14,9 +14,9 @@
   · 两版共用同一份"通识底座"，所以通识能力天然一致
 
 产物：
-  /root/autodl-tmp/sft/sft_pro_v2.json
-  /root/autodl-tmp/sft/sft_general_v2.json
-  /root/autodl-tmp/sft/sft_two_versions_manifest_v2.json
+  <CKPT_DIR>/sft/sft_pro_v2.json
+  <CKPT_DIR>/sft/sft_general_v2.json
+  <CKPT_DIR>/sft/sft_two_versions_manifest_v2.json
 """
 from __future__ import annotations
 
@@ -28,12 +28,12 @@ import os
 import random
 import re
 
-IND = "/root/autodl-tmp/sft/pair_industrial_fmt_rules_c50k.json"
-COD = "/root/autodl-tmp/sft/pair_code_fmt.json"
-ADDON = ["/root/autodl-tmp/sft/format_5k.json", "/root/autodl-tmp/sft/honest_6k.json"]
-OUT_PRO = "/root/autodl-tmp/sft/sft_pro_v2.json"
-OUT_GEN = "/root/autodl-tmp/sft/sft_general_v2.json"
-OUT_MAN = "/root/autodl-tmp/sft/sft_two_versions_manifest_v2.json"
+IND = "<CKPT_DIR>/sft/pair_industrial_fmt_rules_c50k.json"
+COD = "<CKPT_DIR>/sft/pair_code_fmt.json"
+ADDON = ["<CKPT_DIR>/sft/format_5k.json", "<CKPT_DIR>/sft/honest_6k.json"]
+OUT_PRO = "<CKPT_DIR>/sft/sft_pro_v2.json"
+OUT_GEN = "<CKPT_DIR>/sft/sft_general_v2.json"
+OUT_MAN = "<CKPT_DIR>/sft/sft_two_versions_manifest_v2.json"
 
 CAPS = {"cot_math": 60_000, "medical": 20_000}
 LAW_PRO, LAW_GEN = 80_000, 45_000

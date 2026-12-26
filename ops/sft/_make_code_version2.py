@@ -20,9 +20,9 @@ import pathlib
 import random
 from collections import Counter, defaultdict
 
-BASE = pathlib.Path("/root/autodl-tmp/sft/pair_v9_clean5.json")
-GAPS = pathlib.Path("/root/autodl-tmp/sft/code_gaps.jsonl")
-OUT = pathlib.Path("/root/autodl-tmp/sft/pair_code_v2.json")
+BASE = pathlib.Path("<CKPT_DIR>/sft/pair_v9_clean5.json")
+GAPS = pathlib.Path("<CKPT_DIR>/sft/code_gaps.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/pair_code_v2.json")
 
 CODE_TAGS = ("code_impl", "code", "code_zh", "debug")
 NEW_CODE_TAGS = ("code_ml", "code_explain", "code_refactor", "code_algo")

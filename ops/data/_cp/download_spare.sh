@@ -1,6 +1,6 @@
 #!/bin/bash
 set -u
-DL=/root/autodl-tmp/_dl/codeparrot
+DL=${CKPT_DIR}/_dl/codeparrot
 BASE="https://hf-mirror.com/datasets/codeparrot/codeparrot-clean/resolve/main"
 for i in 17 18 19 20; do
   n=$(printf "%012d" "$i")

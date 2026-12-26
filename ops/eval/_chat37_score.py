@@ -65,4 +65,4 @@ def main(pattern: str) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "/root/autodl-tmp/eval/chat37_*.json")
+    main(sys.argv[1] if len(sys.argv) > 1 else "<CKPT_DIR>/eval/chat37_*.json")

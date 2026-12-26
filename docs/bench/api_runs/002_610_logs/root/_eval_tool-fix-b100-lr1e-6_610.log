@@ -13,4 +13,4 @@ supp: 200 题 ← supp_200.json
   500 题 · 416s
   550 题 · 475s
   600 题 · 497s
-{"ckpt": "sft_tool-fix-b100-lr1e-6.pt", "rows": 610, "out": "/root/autodl-tmp/eval/board/sft_tool-fix-b100-lr1e-6_610.jsonl", "secs": 502.4}
+{"ckpt": "sft_tool-fix-b100-lr1e-6.pt", "rows": 610, "out": "<CKPT_DIR>/eval/board/sft_tool-fix-b100-lr1e-6_610.jsonl", "secs": 502.4}

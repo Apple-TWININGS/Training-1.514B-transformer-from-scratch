@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""把 002 上的训练日志同步到本地 SQLite（E:\\checkpoint\\oss-metrics.db）。
+"""把 002 上的训练日志同步到本地 SQLite（<ARCHIVE>\\oss-metrics.db）。
 
 用法：python ops/metrics/ingest_logs.py [--db PATH]
 """
@@ -7,15 +7,15 @@ from __future__ import annotations
 import argparse, json, pathlib, sqlite3, time, re
 import paramiko
 
-HOST = "connect.nma1.seetacloud.com"
+HOST = "<TRAIN_HOST>"
 PORT = 20639
-KEY = r"D:\from-laptop\.ssh\a800"
+KEY = r"<LOCAL_DATA>\<SSH_KEY>"
 REMOTE = {
-    "log_jsonl": "/root/autodl-tmp/ckpt_a3/log.jsonl",
-    "codetool_log": "/root/_a3_codetool.log",
-    "fixed6_log": "/root/_a3_fixed6.log",
-    "fixed3_log": "/root/_a3_fixed3.log",
-    "guard_log": "/root/_ct_monitor.log",
+    "log_jsonl": "<CKPT_DIR>/ckpt_a3/log.jsonl",
+    "codetool_log": "<HOME>/_a3_codetool.log",
+    "fixed6_log": "<HOME>/_a3_fixed6.log",
+    "fixed3_log": "<HOME>/_a3_fixed3.log",
+    "guard_log": "<HOME>/_ct_monitor.log",
 }
 LINE = re.compile(r"step (\d+) .*?loss ([\d.]+) .*?([\d,]+) tok/s .*?([\d.]+)B .*?(\S+)/(\S+) .*?gnorm ([\d.]+)")
 
@@ -41,7 +41,7 @@ def fetch_remote():
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--db", default=r"E:\checkpoint\oss-metrics.db")
+    ap.add_argument("--db", default=r"<ARCHIVE>\oss-metrics.db")
     a = ap.parse_args()
     db = pathlib.Path(a.db)
     db.parent.mkdir(parents=True, exist_ok=True)

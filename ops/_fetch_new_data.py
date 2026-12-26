@@ -20,7 +20,7 @@ import json
 import pathlib
 import time
 
-RAW = pathlib.Path("/root/autodl-tmp/raw")
+RAW = pathlib.Path("<CKPT_DIR>/raw")
 #: 字符/token 的粗估（只用于"够没够"的进度判断，精确值由 tokenizer 决定）
 CPT = {"en": 4.0, "code": 3.0, "math": 3.0, "tool": 2.5}
 

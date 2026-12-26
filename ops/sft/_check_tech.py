@@ -6,7 +6,7 @@ import json
 import re
 import sys
 
-SFT = sys.argv[1] if len(sys.argv) > 1 else "/root/autodl-tmp/sft/sft_pro_v5.json"
+SFT = sys.argv[1] if len(sys.argv) > 1 else "<CKPT_DIR>/sft/sft_pro_v5.json"
 rows = json.load(io.open(SFT, encoding="utf-8"))["sft"]
 tags = collections.Counter(r.get("tag", "?") for r in rows)
 print(f"{SFT.split('/')[-1]}: {len(rows):,} 条\n")

@@ -19,11 +19,11 @@
 8. 去重：前 300 字 sha1 相同只留第一次
 
 用法（盒子，边跑边写新分片，最后手工换名）：
-  python ops/corpus/_clean_bins.py --src /root/.../novel/novel.bin \
-      --dst /root/.../novel_clean/novel-clean-000.bin --stats
+  python ops/corpus/_clean_bins.py --src <HOME>/.../novel/novel.bin \
+      --dst <HOME>/.../novel_clean/novel-clean-000.bin --stats
   # 对多分片目录：
-  python ops/corpus/_clean_bins.py --src-dir /root/.../mnbvc_clean \
-      --dst-dir /root/.../mnbvc_clean_new --prefix mnbvc-clean
+  python ops/corpus/_clean_bins.py --src-dir <HOME>/.../mnbvc_clean \
+      --dst-dir <HOME>/.../mnbvc_clean_new --prefix mnbvc-clean
 """
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ import time
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 EOS = 1
 PHONE = re.compile(r"1[3-9]\d{9}")
 IDC = re.compile(r"\b\d{17}[\dXx]\b")

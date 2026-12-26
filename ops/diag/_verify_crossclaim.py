@@ -4,7 +4,7 @@ import json
 import pathlib
 import statistics as st
 
-DIR = pathlib.Path("/root/monitor/rep")
+DIR = pathlib.Path("<HOME>/monitor/rep")
 CUT = 0.10
 
 print("=== 硬循环率：贪心样本里 distinct3 < %.2f 的占比 ===" % CUT)
@@ -24,7 +24,7 @@ for f in sorted(DIR.glob("pct_*.json"),
         print("           硬循环类别：%s" % cats)
 
 print("\n=== loss 抖动（每 5000 步取一个点，与子智能体同口径）===")
-logj = pathlib.Path("/root/autodl-tmp/ckpt_31b_v2/log.jsonl")
+logj = pathlib.Path("<CKPT_DIR>/ckpt_31b_v2/log.jsonl")
 rows = []
 for line in logj.read_text(encoding="utf-8").splitlines():
     if line.strip():
@@ -39,7 +39,7 @@ low = [(s, l) for s, l in rows if l < 1.0]
 print("  loss < 1.0 的点：%s" % (low or "无"))
 
 print("\n=== 训练器是否记录梯度范数 ===")
-src = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py").read_text(encoding="utf-8")
+src = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py").read_text(encoding="utf-8")
 n_dev = src.count("clip_grad_norm_")
 print("  clip_grad_norm_ 出现 %d 次；返回值是否被接收：%s"
       % (n_dev, "是" if "= torch.nn.utils.clip_grad_norm_" in src

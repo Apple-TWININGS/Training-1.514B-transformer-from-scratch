@@ -21,7 +21,7 @@ from PIL import Image
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
-OUT = pathlib.Path("/root/autodl-tmp/vlm_scene/landmark")
+OUT = pathlib.Path("<CKPT_DIR>/vlm_scene/landmark")
 KEYWORDS = ["故宫", "长城", "天安门", "鸟巢", "水立方", "东方明珠", "外滩", "西湖",
             "黄山", "泰山", "布达拉宫", "兵马俑", "敦煌莫高窟", "乐山大佛", "二校门",
             "清华园", "未名湖", "黄鹤楼", "岳阳楼", "大理三塔"]

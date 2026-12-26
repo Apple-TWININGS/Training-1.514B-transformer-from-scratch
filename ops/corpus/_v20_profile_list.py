@@ -1,7 +1,7 @@
 import json
 from collections import Counter
 
-m = json.load(open("/root/autodl-tmp/corpus-v20/manifest.json"))
+m = json.load(open("<CKPT_DIR>/corpus-v20/manifest.json"))
 rows = sorted(((v["tokens_manifest"], k) for k, v in m["profiles"].items()), reverse=True)
 print(f"{'profile':28s}{'B token':>10s}")
 for t, k in rows:

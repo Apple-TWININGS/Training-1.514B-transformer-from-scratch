@@ -19,18 +19,18 @@ import time
 import numpy as np
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from ops.eval.rep_check import load_model  # noqa: E402
 
-VAL_BIN = "/root/autodl-tmp/val/v21b/val.bin"
-VAL_INDEX = "/root/autodl-tmp/val/v21b/val_index_clean.json"
-MNBVC_DIR = "/root/autodl-tmp/corpus-v21/mnbvc_clean"
+VAL_BIN = "<CKPT_DIR>/val/v21b/val.bin"
+VAL_INDEX = "<CKPT_DIR>/val/v21b/val_index_clean.json"
+MNBVC_DIR = "<CKPT_DIR>/corpus-v21/mnbvc_clean"
 SEQ = 256
 WINDOWS = 12
 CKPTS = [
-    ("348k_换桶前", "/root/autodl-tmp/ckpt_31b_v2/latest_pre_mixchange_step348k.pt"),
-    ("500k_清洗后", "/root/autodl-tmp/ckpt_31b_v2/vault/resume_000500400.pt"),
-    ("当前", "/root/autodl-tmp/ckpt_31b_v2/latest.pt"),
+    ("348k_换桶前", "<CKPT_DIR>/ckpt_31b_v2/latest_pre_mixchange_step348k.pt"),
+    ("500k_清洗后", "<CKPT_DIR>/ckpt_31b_v2/vault/resume_000500400.pt"),
+    ("当前", "<CKPT_DIR>/ckpt_31b_v2/latest.pt"),
 ]
 
 
@@ -114,7 +114,7 @@ def main():
         d = row[2] - row[1]
         v = "仍在学 ✅" if d < -0.01 else ("平台 🟡" if d <= 0.03 else "退化 ⚠️")
         print(f"{b:<14}{row[0]:>9.3f}{row[1]:>9.3f}{row[2]:>9.3f}{d:>+11.3f}  {v}")
-    json.dump(out, open("/root/_val_bucket4.json", "w", encoding="utf-8"),
+    json.dump(out, open("<HOME>/_val_bucket4.json", "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
 
 

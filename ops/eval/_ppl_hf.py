@@ -11,8 +11,8 @@ import time
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-BENCH = pathlib.Path("/root/ppl_bench_text.txt")
-PROSE = pathlib.Path("/root/repo/ops/eval/_ppl_prose.txt")
+BENCH = pathlib.Path("<HOME>/ppl_bench_text.txt")
+PROSE = pathlib.Path("<HOME>/repo/ops/eval/_ppl_prose.txt")
 
 
 @torch.inference_mode()

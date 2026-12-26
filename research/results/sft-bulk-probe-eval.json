@@ -4950,7 +4950,7 @@
    "steps": null
   },
   "sft_bulk_A": {
-   "path": "/root/autodl-tmp/sft-bulk/sft-A.pt",
+   "path": "<CKPT_DIR>/sft-bulk/sft-A.pt",
    "tokenizer": "char",
    "params": 110418432,
    "block_size": 1024,
@@ -4959,7 +4959,7 @@
    "steps": null
   },
   "sft_bulk_B": {
-   "path": "/root/autodl-tmp/sft-bulk/sft-B.pt",
+   "path": "<CKPT_DIR>/sft-bulk/sft-B.pt",
    "tokenizer": "char",
    "params": 110418432,
    "block_size": 1024,

@@ -15,19 +15,19 @@ def sh(cmd: str, limit: int = 2000) -> str:
         return f"ERR {ex}"
 
 
-print("== /root/_analyze_v83.py ==")
-print(sh("head -50 /root/_analyze_v83.py"))
+print("== <HOME>/_analyze_v83.py ==")
+print(sh("head -50 <HOME>/_analyze_v83.py"))
 print("== grep 工具补课 ==")
-print(sh("grep -ril '工具补课' /root 2>/dev/null | head -5"))
+print(sh("grep -ril '工具补课' <HOME> 2>/dev/null | head -5"))
 print("== sft 目录 tool/patch 候选 ==")
-print(sh("ls -lh /root/autodl-tmp/sft/ | grep -iE 'tool|patch|v83|v8_3' | head -25"))
+print(sh("ls -lh <CKPT_DIR>/sft/ | grep -iE 'tool|patch|v83|v8_3' | head -25"))
 print("== 全盘候选 ==")
-print(sh("find /root/autodl-tmp -maxdepth 3 -iname '*tool*' | head -30"))
+print(sh("find <CKPT_DIR> -maxdepth 3 -iname '*tool*' | head -30"))
 print("== 按大小找 ~14k 行文件（11-14/15 前后） ==")
-for p in sorted(pathlib.Path("/root/autodl-tmp").rglob("*.jsonl"))[:0]:
+for p in sorted(pathlib.Path("<CKPT_DIR>").rglob("*.jsonl"))[:0]:
     pass
 cands = []
-for p in pathlib.Path("/root/autodl-tmp").rglob("*.jsonl"):
+for p in pathlib.Path("<CKPT_DIR>").rglob("*.jsonl"):
     try:
         st = p.stat()
     except Exception:

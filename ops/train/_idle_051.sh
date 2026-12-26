@@ -6,4 +6,4 @@ nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader
 echo '== 训练进程 =='
 ps -eo pid,etimes,cmd | grep -E 'python .*(train|smoke)' | grep -v grep || echo '  (无)'
 echo '== 盘 =='
-df -BG /root/autodl-tmp | tail -1
+df -BG ${CKPT_DIR} | tail -1

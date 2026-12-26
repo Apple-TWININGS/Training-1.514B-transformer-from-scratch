@@ -24,7 +24,7 @@ import time
 import urllib.parse
 import urllib.request
 
-RAW = pathlib.Path("/root/autodl-tmp/raw")
+RAW = pathlib.Path("<CKPT_DIR>/raw")
 API = "https://modelscope.cn/api/v1/datasets/{repo}/repo/tree?Revision=master&Path={path}&PageSize=200"
 FILE = "https://modelscope.cn/api/v1/datasets/{repo}/repo?Revision=master&FilePath={fp}"
 

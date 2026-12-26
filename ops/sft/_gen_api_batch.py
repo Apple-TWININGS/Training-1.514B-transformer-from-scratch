@@ -13,7 +13,7 @@
 用法（盒子）：
   DS_API_KEY=sk-xxx python ops/sft/_gen_api_batch.py --spec tsinghua,knowledge
   DS_API_KEY=sk-xxx python ops/sft/_gen_api_batch.py --all
-输出：/root/autodl-tmp/sft/api_gen/<spec>.jsonl（可断点续跑）
+输出：<CKPT_DIR>/sft/api_gen/<spec>.jsonl（可断点续跑）
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ import re
 import time
 import urllib.request
 
-OUTDIR = "/root/autodl-tmp/sft/api_gen"
+OUTDIR = "<CKPT_DIR>/sft/api_gen"
 API = "https://api.deepseek.com/chat/completions"
 MODEL = "deepseek-chat"
 SYS = ("你是高质量中文训练数据生成器。**每行输出一个 JSON 对象**，不要数组、不要代码块、不要解释。"

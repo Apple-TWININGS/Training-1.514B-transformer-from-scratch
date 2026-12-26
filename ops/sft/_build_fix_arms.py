@@ -14,8 +14,8 @@ import pathlib
 import random
 
 RND = random.Random(20261128)
-V5 = "/root/autodl-tmp/sft/sft_pro_v5.json"
-D4C = "/root/autodl-tmp/ladder_d4c.jsonl"
+V5 = "<CKPT_DIR>/sft/sft_pro_v5.json"
+D4C = "<CKPT_DIR>/ladder_d4c.jsonl"
 
 
 def load_v5():
@@ -157,11 +157,11 @@ def main() -> int:
     tool = build_tool(by)
     honest = build_honest(by)
     for name, rows in (("ladder_tool_fix.jsonl", tool), ("ladder_honest_fix.jsonl", honest)):
-        p = pathlib.Path("/root/autodl-tmp") / name
+        p = pathlib.Path("<CKPT_DIR>") / name
         p.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows), encoding="utf-8")
         steps = max(60, len(rows) * 257 // 8192)
         print(f"{name}: {len(rows)} rows · steps={steps}")
-        pathlib.Path("/root/_" + name.replace("ladder_", "").replace(".jsonl", "") + "_steps.txt").write_text(str(steps), encoding="utf-8")
+        pathlib.Path("<HOME>/_" + name.replace("ladder_", "").replace(".jsonl", "") + "_steps.txt").write_text(str(steps), encoding="utf-8")
     return 0
 
 

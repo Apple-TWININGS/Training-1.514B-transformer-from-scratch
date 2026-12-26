@@ -1,6 +1,6 @@
 # v8i4 分桶 loss 记录（2026-12-06）
 
-> 对象：002 上 `corpus-v2-full-v8i4` 续训，日志 `/root/_v7_full16.log`
+> 对象：002 上 `corpus-v2-full-v8i4` 续训，日志 `<HOME>/_v7_full16.log`
 > 窗口：2026-12-05 18:11 → 2026-12-06 05:33（step 172,510 → 176,910）
 > 规模：441 条记录（每 10 步一条），约 0.87B token，已看 34.78B / 45.83B
 > 训练状态：2×A800，21.2k tok/s，68 GB/卡，gnorm 正常，无 nan/inf
@@ -90,12 +90,12 @@
 远端解析（只读）：
 
 ```bash
-ssh -p 20639 -i D:\from-laptop\.ssh\a800 root@connect.nma1.seetacloud.com
+ssh -p 20639 -i <LOCAL_DATA>\<SSH_KEY> root@<TRAIN_HOST>
 python3 - <<'PY'
 import re, statistics, collections
 pat = re.compile(r"step\s+(\d+)\s+·\s+loss\s+([0-9.]+)\s+·\s+([\d,]+) tok/s.*?·\s+([a-z0-9_]+)/[a-z0-9_]+\s+·\s+gnorm\s+([0-9.]+)")
 rows = []
-for line in open('/root/_v7_full16.log', errors='ignore'):
+for line in open('<HOME>/_v7_full16.log', errors='ignore'):
     m = pat.search(line)
     if m:
         rows.append((int(m.group(1)), float(m.group(2)), m.group(4), float(m.group(5))))

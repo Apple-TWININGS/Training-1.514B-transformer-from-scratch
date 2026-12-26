@@ -6,8 +6,8 @@ import json
 import pathlib
 import shutil
 
-QUOTA = pathlib.Path("/root/v21/v21_quota_ACTIVE.json")
-TRAINER = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py")
+QUOTA = pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json")
+TRAINER = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py")
 
 BY = {
     "zh_web": 2_870_000_000,

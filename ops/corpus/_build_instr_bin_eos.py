@@ -5,9 +5,9 @@ import numpy as np
 import pyarrow.parquet as pq
 from tokenizers import Tokenizer
 
-TOK = Tokenizer.from_file('/root/autodl-tmp/tokenizer65k/tokenizer.json')
-FILES = sorted(glob.glob('/root/autodl-tmp/instr_data/ultrachat/data/train_sft-*'))
-OUT = pathlib.Path('/root/autodl-tmp/corpus-v2-pilot1b2/instr')
+TOK = Tokenizer.from_file('<CKPT_DIR>/tokenizer65k/tokenizer.json')
+FILES = sorted(glob.glob('<CKPT_DIR>/instr_data/ultrachat/data/train_sft-*'))
+OUT = pathlib.Path('<CKPT_DIR>/corpus-v2-pilot1b2/instr')
 OUT.mkdir(parents=True, exist_ok=True)
 TARGET = 200_000_000
 EOS = np.asarray([1], dtype=np.uint16)

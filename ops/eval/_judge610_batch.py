@@ -9,8 +9,8 @@
 
 用法（021 或本地都行，纯 API）：
   DEEPSEEK_API_KEY=sk-... python ops/eval/_judge610_batch.py \
-      --answers /root/autodl-tmp/eval/v10_610.jsonl --name v10 \
-      --out-dir /root/autodl-tmp/eval/bin610 --batch 25
+      --answers <CKPT_DIR>/eval/v10_610.jsonl --name v10 \
+      --out-dir <CKPT_DIR>/eval/bin610 --batch 25
   # 校准（可选，推荐每次判卷前跑）
   ... --calibrate 30
 """
@@ -85,7 +85,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--answers", required=True, help="610 答案 jsonl（qid/dim/suite/q/text）")
     ap.add_argument("--name", required=True)
-    ap.add_argument("--out-dir", default="/root/autodl-tmp/eval/bin610")
+    ap.add_argument("--out-dir", default="<CKPT_DIR>/eval/bin610")
     ap.add_argument("--root", default=".", help="题目文件所在仓库根")
     ap.add_argument("--batch", type=int, default=25)
     ap.add_argument("--workers", type=int, default=4)

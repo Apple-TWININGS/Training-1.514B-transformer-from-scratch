@@ -16,8 +16,8 @@
 
 产物
 ----
-`/root/v21/masks/<profile>/dedup_keep.npy` · `keep.npy`
-`/root/repo/docs/_qc_rounds.md`
+`<HOME>/v21/masks/<profile>/dedup_keep.npy` · `keep.npy`
+`<HOME>/repo/docs/_qc_rounds.md`
 
     python _qc_rounds.py --profiles dl_code dl_math dl_wiki_zh dl_en dl_ref books_v5 --workers 32
 """
@@ -32,9 +32,9 @@ import time
 
 import numpy as np
 
-NEW = pathlib.Path("/root/autodl-tmp/corpus-v21")
-OLD = pathlib.Path("/root/autodl-tmp/corpus-v20")
-MASKS = pathlib.Path("/root/v21/masks")
+NEW = pathlib.Path("<CKPT_DIR>/corpus-v21")
+OLD = pathlib.Path("<CKPT_DIR>/corpus-v20")
+MASKS = pathlib.Path("<HOME>/v21/masks")
 EOS = 1
 MIN_LEN = 32
 SIG = 24
@@ -216,7 +216,7 @@ def main() -> int:
     ap.add_argument("--profiles", nargs="+",
                     default=["dl_code", "dl_math", "dl_wiki_zh", "dl_en", "dl_ref", "books_v5"])
     ap.add_argument("--workers", type=int, default=32)
-    ap.add_argument("--report", default="/root/repo/docs/_qc_rounds.md")
+    ap.add_argument("--report", default="<HOME>/repo/docs/_qc_rounds.md")
     a = ap.parse_args()
 
     print(f"== 四轮清洗：{len(a.profiles)} 个 profile · {a.workers} 进程 ==", flush=True)

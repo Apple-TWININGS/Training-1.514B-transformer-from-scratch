@@ -12,9 +12,9 @@ import pathlib
 import random
 
 RND = random.Random(20261128)
-V5 = "/root/autodl-tmp/sft/sft_pro_v5.json"
-D4C = "/root/autodl-tmp/ladder_d4c.jsonl"
-OUT = pathlib.Path("/root/autodl-tmp/xiangyu_oss_pack")
+V5 = "<CKPT_DIR>/sft/sft_pro_v5.json"
+D4C = "<CKPT_DIR>/ladder_d4c.jsonl"
+OUT = pathlib.Path("<CKPT_DIR>/xiangyu_oss_pack")
 CAPS = {
     "xiangyu": 5481,
     "ind_lang": 5000,

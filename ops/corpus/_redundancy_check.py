@@ -2,7 +2,7 @@
 
 方法
 ----
-v18 的 64,774,637 篇 doc_hash 已经在 `/root/dedup5/v18_hash.npz` 里。
+v18 的 64,774,637 篇 doc_hash 已经在 `<HOME>/dedup5/v18_hash.npz` 里。
 对一个候选目录：按 EOS 切篇、每篇算同样的 blake2b-64，查它是否在 v18 里。
 抽样 2 万篇/目录就足够定案 —— 如果 99.9% 以上命中，说明这个目录的语料已经在 v18 里，
 删掉不影响语料（原始材料另有来源）。
@@ -20,8 +20,8 @@ import time
 
 import numpy as np
 
-WORK = pathlib.Path("/root/dedup5")
-T = pathlib.Path("/root/autodl-tmp")
+WORK = pathlib.Path("<HOME>/dedup5")
+T = pathlib.Path("<CKPT_DIR>")
 EOS = 1
 PER_DIR = 20000
 CANDS = ["corpus-clean", "zh-65k", "zh-new-65k", "mnbvc-65k", "corpus-new",

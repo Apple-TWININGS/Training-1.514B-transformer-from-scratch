@@ -33,9 +33,9 @@ def find_tokenizer(hint: str | None = None) -> pathlib.Path:
     cands = []
     if hint:
         cands.append(pathlib.Path(hint))
-    cands += [pathlib.Path("/root/autodl-tmp/tokenizer65k/tokenizer.json"),
-              pathlib.Path("/root/autodl-tmp/tok65k/tokenizer.json")]
-    for corpus in ("/root/autodl-tmp/corpus-65k", "corpus-65k"):
+    cands += [pathlib.Path("<CKPT_DIR>/tokenizer65k/tokenizer.json"),
+              pathlib.Path("<CKPT_DIR>/tok65k/tokenizer.json")]
+    for corpus in ("<CKPT_DIR>/corpus-65k", "corpus-65k"):
         man = pathlib.Path(corpus) / "manifest.json"
         if man.is_file():
             try:
@@ -45,7 +45,7 @@ def find_tokenizer(hint: str | None = None) -> pathlib.Path:
     for p in cands:
         if p.is_file():
             return p
-    raise SystemExit("✗ 找不到 65k 分词器：需要在盒子上放 /root/autodl-tmp/tokenizer65k/tokenizer.json"
+    raise SystemExit("✗ 找不到 65k 分词器：需要在盒子上放 <CKPT_DIR>/tokenizer65k/tokenizer.json"
                      "（md5 d35c190f4e43d3ce8c15b1fb470ddb77）")
 
 

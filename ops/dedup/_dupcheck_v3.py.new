@@ -67,7 +67,7 @@ def main() -> int:
     from tokenizers import Tokenizer
     import numpy as np
 
-    T = pathlib.Path("/root/autodl-tmp")
+    T = pathlib.Path("<CKPT_DIR>")
     root = T / "corpus-v3"
     tok = Tokenizer.from_file(str(T / "tokenizer65k" / "tokenizer.json"))
     man = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
@@ -158,12 +158,12 @@ def main() -> int:
     else:
         print("  ✅ 没有超过 10% 的近重复对 —— 语料是干净的")
 
-    pathlib.Path("/root/autodl-tmp/_dupcheck_v3.json").write_text(
+    pathlib.Path("<CKPT_DIR>/_dupcheck_v3.json").write_text(
         json.dumps({"pairs": [{"a": A, "b": B, "fa": fa, "fb": fb}
                               for m, A, B, fa, fb in pairs],
                     "n_profiles": len(profs)}, ensure_ascii=False, indent=1),
         encoding="utf-8")
-    print("\n→ /root/autodl-tmp/_dupcheck_v3.json")
+    print("\n→ <CKPT_DIR>/_dupcheck_v3.json")
     return 0
 
 

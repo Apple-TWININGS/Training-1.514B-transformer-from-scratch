@@ -14,8 +14,8 @@ import sys
 
 import numpy as np
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-ROOT = "/root/autodl-tmp"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+ROOT = "<CKPT_DIR>"
 PROFILES = [
     "corpus-v21/mnbvc_clean", "corpus-v21/dl_wiki_zh", "corpus-v21/dl_en",
     "corpus-v21/annual_report", "corpus-v21/novel", "corpus-v21/books_v5",

@@ -11,7 +11,7 @@
 
 远程只读：只做 SFTP `stat` + `open(...,'rb').read()`，不 exec、不写远端文件。
 密码只从环境变量 `BENCH_SSH_PASSWORD` 取；没有就退回本地镜像
-`D:/from-laptop/_v3_195k.jsonl`（与远端同 size，脚本会核对）。
+`<LOCAL_DATA>/_v3_195k.jsonl`（与远端同 size，脚本会核对）。
 
 用法：
   python build/contamination.py --sft remote
@@ -34,9 +34,9 @@ PKG = HERE.parents[1]
 sys.path.insert(0, str(PKG))
 import judge  # noqa: E402
 
-REMOTE = {"host": "connect.nma1.seetacloud.com", "port": 41695, "user": "root",
-          "path": "/root/autodl-tmp/sft/v3_195k.jsonl"}
-LOCAL_SFT = Path(r"D:\from-laptop\_v3_195k.jsonl")
+REMOTE = {"host": "<TRAIN_HOST>", "port": 41695, "user": "root",
+          "path": "<CKPT_DIR>/sft/v3_195k.jsonl"}
+LOCAL_SFT = Path(r"<LOCAL_DATA>\_v3_195k.jsonl")
 
 
 def norm(t: str) -> str:
@@ -279,14 +279,14 @@ def write_md(self_ov, sft, path: Path, sft_mode: str):
         L.append("已在 `DESENSITIZE.md` §4 改写，所以同维 >0.8 为 0。")
         L.append("")
     L.append("## 2. 与 SFT 训练集的重叠\n")
-    L.append("目标文件：`/root/autodl-tmp/sft/v3_195k.jsonl`（016 机，只读 SFTP；不 exec、不写远端）。\n")
+    L.append("目标文件：`<CKPT_DIR>/sft/v3_195k.jsonl`（016 机，只读 SFTP；不 exec、不写远端）。\n")
     r = sft.get("remote") or {}
     L.append(f"- 读取方式：**{sft.get('source') or sft_mode}**")
     if r:
         L.append(f"- 文件指纹：size **{r.get('size')}**，lines **{r.get('lines')}**，"
                  f"sha256 `{str(r.get('sha256'))[:16]}…`（完整值见 `contamination.json`）")
         L.append("- 说明：016 远端已用只读 SFTP 核对过同一 sha；本地镜像 "
-                 "`D:/from-laptop/_v3_195k.jsonl` 与该 sha 相同，最终重叠在本地镜像上算。")
+                 "`<LOCAL_DATA>/_v3_195k.jsonl` 与该 sha 相同，最终重叠在本地镜像上算。")
     L.append(f"- SFT prompt 数：**{sft['sft_prompts']}**；其中含任一 benchmark 8-gram 的 prompt："
              f"**{sft['sft_prompts_with_bench_8gram']}**")
     L.append(f"- benchmark 题：**{sft['bench_items']}**（另有 8 题题面不足 8 字，无法计算 8-gram）；"
@@ -359,7 +359,7 @@ def main() -> int:
         print("  prompts:", sft["sft_prompts"], " with-hit:", sft["sft_prompts_with_bench_8gram"],
               " items>0.8:", sft["items_gt_0.8"])
         sft["source"] = ("remote SFTP (read-only)" if args.sft == "remote"
-                         else "local mirror D:/from-laptop/_v3_195k.jsonl")
+                         else "local mirror <LOCAL_DATA>/_v3_195k.jsonl")
     out = {"definition": {"n": 8, "overlap": "|A∩B|/min(|A|,|B|)",
                           "preprocess": "lower+strip non-word; strip tool template"},
            "self": so, "sft": sft}

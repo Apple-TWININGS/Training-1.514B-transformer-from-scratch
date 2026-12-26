@@ -13,7 +13,7 @@ import io
 import json
 import re
 
-PATH = "/root/autodl-tmp/sft/sft_pro_v5.json"
+PATH = "<CKPT_DIR>/sft/sft_pro_v5.json"
 EXCLUDE_TAGS = ("honesty", "refusal", "tool_", "loop_", "format", "eq", "shape_anchor")
 
 DOMAINS = {

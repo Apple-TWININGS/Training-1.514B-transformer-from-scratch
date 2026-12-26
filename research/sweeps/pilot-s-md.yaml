@@ -36,7 +36,7 @@
 #       --out research/results/pilot-s-md.md --pilot
 #
 # 语料构建：
-#   python -m data.mnbvc build --src /root/autodl-tmp/corpus-md --out corpus/md-mix \
+#   python -m data.mnbvc build --src <CKPT_DIR>/corpus-md --out corpus/md-mix \
 #       --target-tokens 4e8 \
 #       --per-domain-chars 4e7 \
 #       --domains book,code,finance,gov,law,news,paper,wiki

@@ -7,8 +7,8 @@
 见 `docs/v21-配额与掩码-30B.md`：v21 是**视图**，不是新目录。物理拷贝 30B token = 60 GB，
 002 只剩 63 GB 空，拷一份就把盘吃满，而且 v20 是唯一底本，删了就没法复现淘汰结论。
 所以只落两份东西：
-    /root/v21/v21_quota.json                   每个 profile 取多少 token
-    /root/v21/masks/<profile>/keep.npy         逐篇 bool（True=留）
+    <HOME>/v21/v21_quota.json                   每个 profile 取多少 token
+    <HOME>/v21/masks/<profile>/keep.npy         逐篇 bool（True=留）
 训练端按 quota 抽片、按 mask 跳篇，源分片一个字节都不动。
 
 `keep.npy` 的口径
@@ -19,8 +19,8 @@
 
 用法
 ----
-    python ops/corpus/_v21_masks.py --root /root/qfull --out /root/v21            # 全量
-    python ops/corpus/_v21_masks.py --root /root/qfull --out /root/v21 --partial  # 缺的跳过并报出来
+    python ops/corpus/_v21_masks.py --root <HOME>/qfull --out <HOME>/v21            # 全量
+    python ops/corpus/_v21_masks.py --root <HOME>/qfull --out <HOME>/v21 --partial  # 缺的跳过并报出来
 """
 from __future__ import annotations
 
@@ -89,8 +89,8 @@ def bucket(name: str) -> str | None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="合成 v21 配额 + 逐篇掩码")
-    ap.add_argument("--root", default="/root/qfull")
-    ap.add_argument("--out", default="/root/v21")
+    ap.add_argument("--root", default="<HOME>/qfull")
+    ap.add_argument("--out", default="<HOME>/v21")
     ap.add_argument("--partial", action="store_true", help="缺 report 的 profile 跳过而不是报错")
     args = ap.parse_args()
 
@@ -134,7 +134,7 @@ def main() -> int:
         per[name] = rec
 
     # 没被质量闸扫过的 profile（代码/数学/百科/小说…）按「全留」计入对账
-    v20 = pathlib.Path("/root/autodl-tmp/corpus-v20/manifest.json")
+    v20 = pathlib.Path("<CKPT_DIR>/corpus-v20/manifest.json")
     if v20.is_file():
         man = json.loads(v20.read_text(encoding="utf-8"))
         for name, info in man.get("profiles", {}).items():

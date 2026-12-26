@@ -11,8 +11,8 @@
   · 判分：把「最终答案」交回 judge_v5（code 维走执行判据）。
 
 用法（051）：
-  python ops/eval/_eval610_r1_thinking.py --model /root/autodl-tmp/models/r1-1p5b \
-      --name r1-1.5b-think --dims code,reasoning --out /root/autodl-tmp/eval/r1_1p5b_think.jsonl
+  python ops/eval/_eval610_r1_thinking.py --model <CKPT_DIR>/models/r1-1p5b \
+      --name r1-1.5b-think --dims code,reasoning --out <CKPT_DIR>/eval/r1_1p5b_think.jsonl
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ import time
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-ROOT = pathlib.Path("/root/repo")
+ROOT = pathlib.Path("<HOME>/repo")
 BENCH = [("v3", ROOT / "docs/bench/bench300-v3-1123.json"),
          ("tool", ROOT / "docs/_archive-610-20261123/dist/20261122/bench/tool_125.json"),
          ("supp", ROOT / "docs/_archive-610-20261123/dist/20261122/bench/supp_200.json")]

@@ -79,7 +79,7 @@ def main() -> int:
         print(f"!! domain 不是 140：{len(dom)}")
         return 1
     # 原始 supp（只读）；拿不到就退化成「无原始稿」
-    src_path = Path(r"D:\from-laptop\_bench_supp_200.json")
+    src_path = Path(r"<LOCAL_DATA>\_bench_supp_200.json")
     if not src_path.exists():
         src_path = PKG.parents[1] / "docs/bench/20261113/supp_200.json"
     orig = {x["id"]: x for x in load(src_path) if x.get("dim") == "domain"}
@@ -128,7 +128,7 @@ def main() -> int:
     L.append("> 内部系统名、内部制度名或非公开数据。** 因此本次没有「编造原题再改写」，")
     L.append("> 而是逐题留痕：保留原题，补可复现 gold，并把黑名单扫描做成脚本。\n")
     L.append("## 1. 输入与证据\n")
-    L.append("- 输入：`D:/from-laptop/_bench_supp_200.json`（200 题，domain 140）。")
+    L.append("- 输入：`<LOCAL_DATA>/_bench_supp_200.json`（200 题，domain 140）。")
     L.append("- 该文件与仓库内 `docs/bench/20261113/supp_200.json` **sha256 前 16 位相同**（`60545445f0419e47`），")
     L.append("  说明拿到的是同一份公开副本，不是内部稿。")
     L.append("- 逐题扫描 `q + want + gold`，严格黑名单命中 **%d** 条（domain）。" % len(strict_dom))

@@ -20,7 +20,7 @@ import time
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500                    # noqa: E402
 
 STRIP = ("module.", "_orig_mod.")

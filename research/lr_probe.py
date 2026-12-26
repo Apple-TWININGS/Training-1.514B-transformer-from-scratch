@@ -22,7 +22,7 @@ loss **先冲高再回落**           学习率过高（暂态），回落能到
 用法::
 
     python -m research.lr_probe run --init checkpoints/runs/e1e04d0216beee28.pt \\
-        --data /root/autodl-tmp/sft-bulk/sft-bulk-data.json --out-json research/results/lr-probe.json
+        --data <CKPT_DIR>/sft-bulk/sft-bulk-data.json --out-json research/results/lr-probe.json
     python -m research.lr_probe from-log --log lrprobe.txt --meta probe-meta.json \\
         --out-json research/results/lr-probe.json
 """

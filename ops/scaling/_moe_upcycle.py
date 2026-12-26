@@ -15,7 +15,7 @@
 · 单卡能跑的最小可信版本：小模型 + 3M token 级预算，趋势能看出来即可。
 
 用法（14655 / A800 80G）：
-  python ops/scaling/_moe_upcycle.py --steps 400 --out /root/autodl-tmp/eval/moe_upcycle.json
+  python ops/scaling/_moe_upcycle.py --steps 400 --out <CKPT_DIR>/eval/moe_upcycle.json
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500, MLP  # noqa: E402
 
 
@@ -154,10 +154,10 @@ def train(model, tokens, steps: int, lr: float, tag: str, bs=8, seq=1024,
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tokens", default="/root/autodl-tmp/wt103_train.bin")
+    ap.add_argument("--tokens", default="<CKPT_DIR>/wt103_train.bin")
     ap.add_argument("--val", default=None)
     ap.add_argument("--steps", type=int, default=400)
-    ap.add_argument("--out", default="/root/autodl-tmp/eval/moe_upcycle.json")
+    ap.add_argument("--out", default="<CKPT_DIR>/eval/moe_upcycle.json")
     ap.add_argument("--experts", type=int, default=4)
     ap.add_argument("--topk", type=int, default=2)
     a = ap.parse_args()
@@ -179,7 +179,7 @@ def main() -> int:
     print(f"稠密起点 val loss: {r['dense_val_after']:.4f}", flush=True)
     torch.save({"model": dense.state_dict(),
                 "cfg": cfg, "tag": "dense_moe_demo"},
-               "/root/autodl-tmp/moe_dense_small.pt")
+               "<CKPT_DIR>/moe_dense_small.pt")
 
     # 2) 稠密对照腿：继续训 steps 步
     dense2 = GPT500(**cfg).cuda()

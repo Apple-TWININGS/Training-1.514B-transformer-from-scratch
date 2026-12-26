@@ -17,9 +17,9 @@ import random
 import numpy as np
 from numpy.lib.stride_tricks import sliding_window_view
 
-NEW = pathlib.Path("/root/autodl-tmp/corpus-v21")
-V20 = pathlib.Path("/root/autodl-tmp/corpus-v20")
-SRC = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py")
+NEW = pathlib.Path("<CKPT_DIR>/corpus-v21")
+V20 = pathlib.Path("<CKPT_DIR>/corpus-v20")
+SRC = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py")
 WIN, NB, SEED = 4096, 60, 20261106
 
 BUCKETS = None

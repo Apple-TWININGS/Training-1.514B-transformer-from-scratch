@@ -7,8 +7,8 @@
 另报「按 token 归一」的版本（长句天然 logprob 更低，先看未归一是因为 ZhoBLiMP 的标准做法是成对比较）。
 
 用法（051，GPU）：
-  python ops/eval/_eval_zhoblimp.py --data /root/autodl-tmp/zhoblimp \
-      --ckpt /root/autodl-tmp/sft_v4.pt --batch 16 --out /root/autodl-tmp/zhoblimp/sft_v4.json
+  python ops/eval/_eval_zhoblimp.py --data <CKPT_DIR>/zhoblimp \
+      --ckpt <CKPT_DIR>/sft_v4.pt --batch 16 --out <CKPT_DIR>/zhoblimp/sft_v4.json
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ import torch  # noqa: E402
 from tokenizers import Tokenizer  # noqa: E402
 from research.pretrain500 import GPT500  # noqa: E402
 
-TOK_PATH = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK_PATH = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 EOS = 1
 
 

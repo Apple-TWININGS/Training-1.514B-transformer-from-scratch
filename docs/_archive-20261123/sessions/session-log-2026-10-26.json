@@ -4462,7 +4462,7 @@
             {
               "turn": 38,
               "seq": 6788,
-              "prompt": "ssh -p 56236 root@connect.nma1.seetacloud.com 9Di…",
+              "prompt": "ssh -p 56236 root@<TRAIN_HOST> 9Di…",
               "response": "## 直接回答：这三类都**不能用于论文语料**，原因不是道德，是两条具体的硬后果 项目登记表里有一类专门对应你说的东西： ``` commercial-books ✗不可获取 ✗不可分发 商业出版物（量化书籍等） note: ⚠️ 最需…"
             },
             {
@@ -4487,7 +4487,7 @@
               "turn": 42,
               "seq": 7742,
               "prompt": "ok 继续",
-              "response": "两个队列都挂上了，`python=/root/miniconda3/bin/python (Python 3.12.3)`。 **顺手逮到一个能毁掉整晚的 bug**，得说一下： paramiko 的 `exec_command` **不…"
+              "response": "两个队列都挂上了，`python=<HOME>/miniconda3/bin/python (Python 3.12.3)`。 **顺手逮到一个能毁掉整晚的 bug**，得说一下： paramiko 的 `exec_command` **不…"
             },
             {
               "turn": 43,
@@ -4534,7 +4534,7 @@
             {
               "turn": 50,
               "seq": 8656,
-              "prompt": "ssh -p 56236 root@connect.nma1.seetacloud.com 9Di…",
+              "prompt": "ssh -p 56236 root@<TRAIN_HOST> 9Di…",
               "response": "分析出来了。这批数据**信息量很大**，逐条说。 ## 1. 域稳健性 —— 主要结果成立 | 变体 | wiki (9 run) | md-mix (3 run) | Δ | |---|---:|---:|---:| | bpe-160…"
             },
             {
@@ -4606,7 +4606,7 @@
             {
               "turn": 62,
               "seq": 10289,
-              "prompt": "好 开机ssh -p 56236 root@connect.nma1.seetacloud.com…",
+              "prompt": "好 开机ssh -p 56236 root@<TRAIN_HOST>…",
               "response": "开跑了，**19:04:25**。 ## 预计 **~20:40** 完成 | 阶段 | 时间 | |---|---| | wiki 臂 | 19:04 → ~19:50 | | md-mix 臂 | ~19:50 → ~20:36 |…"
             },
             {
@@ -5152,7 +5152,7 @@
             {
               "turn": 153,
               "seq": 18758,
-              "prompt": "ssh -p 15553 root@connect.nma1.seetacloud.com IK/…",
+              "prompt": "ssh -p 15553 root@<TRAIN_HOST> IK/…",
               "response": "**1️⃣ 微调后训练：技术上能，但先分清它能买到什么** 技术上完全可行 —— checkpoint 是 `{model, config, meta}`，`research/runner.py` 的训练循环直接 load 就能接着训。但…"
             },
             {
@@ -5206,7 +5206,7 @@
             {
               "turn": 162,
               "seq": 20460,
-              "prompt": "ssh -p 35487 root@connect.bjb2.seetacloud.com UCQ…",
+              "prompt": "ssh -p 35487 root@<TRAIN_HOST> UCQ…",
               "response": "段子和故事是**两种不同的能力**，瓶颈也不同 —— 分开说，然后给你能跑的配方。 ## 先说结论：现在这个模型写不出段子，但\"做成\"有先例 它现在是**中文维基续写器**：第三人称、过去时、百科腔。段子需要的是「反转结构」，故事需要的是…"
             },
             {
@@ -7943,7 +7943,7 @@
               "turn": 618,
               "seq": 47521,
               "prompt": "现在好像只有R28会写长文",
-              "response": "答案有了，而且**跟我上一轮的猜想相反**。先把两个错认了。 ## 我上一轮的两个错 **① `语料重合` 那几列全部作废。** 服务器上 `/root/autodl-tmp/sft250m/sft-qa5.json` 是 **86,19…"
+              "response": "答案有了，而且**跟我上一轮的猜想相反**。先把两个错认了。 ## 我上一轮的两个错 **① `语料重合` 那几列全部作废。** 服务器上 `<CKPT_DIR>/sft250m/sft-qa5.json` 是 **86,19…"
             },
             {
               "turn": 619,
@@ -7972,7 +7972,7 @@
             {
               "turn": 623,
               "seq": 48011,
-              "prompt": "我做了一个他的有意思输出的集合你看看D:\\Users\\wangx37\\Documents\\新建文件…",
+              "prompt": "我做了一个他的有意思输出的集合你看看<USER_HOME>\\Documents\\新建文件…",
               "response": "44 张全读完了。这套东西比看起来重要 —— 我先说三件事。 ## ① 它是 `m250` 的遗物，而 m250 确认没了 ``` 全部 60 条里，m250 占 17 条 —— 是出现最多的臂 ``` 我把它翻遍了： ``` 本机 _s…"
             },
             {
@@ -8170,7 +8170,7 @@
             {
               "turn": 656,
               "seq": 51940,
-              "prompt": "ssh -p 41577 root@connect.nma1.seetacloud.com Y1r…",
+              "prompt": "ssh -p 41577 root@<TRAIN_HOST> Y1r…",
               "response": "**对，你的判断是对的——而且我能把数摆出来。但有一条更关键：从零预训练买的是「架构」，微调买的是「能力」，而我们缺的是能力。** --- ## 一、两条路的实际账 | | **从零预训练 500M** | **微调 0.8B 基座**…"
             },
             {
@@ -8482,7 +8482,7 @@
             {
               "turn": 708,
               "seq": 61671,
-              "prompt": "别急 这开了 无卡的ssh -p 15553 root@connect.nma1.seetaclo…",
+              "prompt": "别急 这开了 无卡的ssh -p 15553 root@<TRAIN_HOST>.seetaclo…",
               "response": "## 现在在跑的两件事（都用了脚本文件启动，不再被 shell 吃参数） **① 清洗（全量 20 片，约 2.3 小时）** —— 修好之后 **7 分钟/片**： | 片 | 文档 | 留 | tokens | |---|---|--…"
             },
             {
@@ -9070,7 +9070,7 @@
             {
               "turn": 806,
               "seq": 68039,
-              "prompt": "ssh -p 20639 root@connect.nma1.seetacloud.com aCE…",
+              "prompt": "ssh -p 20639 root@<TRAIN_HOST> aCE…",
               "response": "# 开训前体检报告（b1b · dry-run 通过） ## ① 架构 ✅ 与 M500L 完全一致 ``` 从零初始化（随机权重）· arch=legacy · d1280/L26/h16 max_pos=4096 · 509,678,…"
             },
             {
@@ -9316,7 +9316,7 @@
             {
               "turn": 847,
               "seq": 69669,
-              "prompt": "ssh -p 41577 root@connect.nma1.seetacloud.com Y1r…",
+              "prompt": "ssh -p 41577 root@<TRAIN_HOST> Y1r…",
               "response": "# `corpus-md` 九类量完了 —— **揪出一个 30% 的** | 分类 | 大小 | **内部近重复** | 中位篇幅 | 判定 | |---|---|---|---|---| | **`paper`** | 301 MB…"
             },
             {
@@ -9545,7 +9545,7 @@
               "turn": 885,
               "seq": 71043,
               "prompt": "去重进度如何了",
-              "response": "# 去重进度 ## `corpus-current` 已切到 **v9**（已验证的那个） ``` corpus-current -> /root/autodl-tmp/corpus-v9 v9 = 53 profile · 8.5001…"
+              "response": "# 去重进度 ## `corpus-current` 已切到 **v9**（已验证的那个） ``` corpus-current -> <CKPT_DIR>/corpus-v9 v9 = 53 profile · 8.5001…"
             },
             {
               "turn": 886,
@@ -9568,7 +9568,7 @@
             {
               "turn": 889,
               "seq": 71136,
-              "prompt": "D:\\Users\\wangx37\\Desktop\\JL\\xuetangx\\docs 我这有好多",
+              "prompt": "<USER_HOME>\\Desktop\\JL\\xuetangx\\docs 我这有好多",
               "response": "# 这批东西**正中靶心** —— 比 `corpus-md` 那 1.47B 更对症 ## 35 份文档，1.9 MB，全是「定义型 + 问答型」 **最关键的几份，看标题就知道是治我们那 0/20 的：** | 文件 | 大小 | 为…"
             },
             {
@@ -9586,7 +9586,7 @@
             {
               "turn": 892,
               "seq": 71191,
-              "prompt": "D:\\Users\\wangx37\\Documents\\大模型\\作业 这个里面的你看有用吗？我想起我…",
+              "prompt": "<USER_HOME>\\Documents\\大模型\\作业 这个里面的你看有用吗？我想起我…",
               "response": "# `作业` 这 19 GB —— **基本没用** 刚才输出被一个 YOLO 标注文件刷爆了（那些全是数字）。清点结果： | 类型 | 数量 | 大小 | 能不能用 | |---|---|---|---| | `.jpg` | 55,7…"
             },
             {
@@ -9671,7 +9671,7 @@
               "turn": 906,
               "seq": 71536,
               "prompt": "切",
-              "response": "# ✅ 切好了 —— `corpus-v13` 已上线，**模拟训练脚本的加载检查全过** ``` corpus-current -> /root/autodl-tmp/corpus-v13 eos=1 · vocab=65536 · 6…"
+              "response": "# ✅ 切好了 —— `corpus-v13` 已上线，**模拟训练脚本的加载检查全过** ``` corpus-current -> <CKPT_DIR>/corpus-v13 eos=1 · vocab=65536 · 6…"
             },
             {
               "turn": 907,
@@ -9701,7 +9701,7 @@
               "turn": 911,
               "seq": 71634,
               "prompt": "",
-              "response": "# ✅ `corpus-v14` 已上线 —— **68 profile / 10.3780B** ``` corpus-current -> /root/autodl-tmp/corpus-v14 68 profile · 10.378…"
+              "response": "# ✅ `corpus-v14` 已上线 —— **68 profile / 10.3780B** ``` corpus-current -> <CKPT_DIR>/corpus-v14 68 profile · 10.378…"
             },
             {
               "turn": 912,
@@ -9785,13 +9785,13 @@
               "turn": 925,
               "seq": 72063,
               "prompt": "拉一遍 019 的 pretrain500 完整清单，逐个和 E 盘核对，确认全是重复的再删",
-              "response": "# ✅ 019 腾到 **51 GB 空闲**（原来 28 GB） ``` 019 /root/autodl-tmp: 80G 总 · 30G 用 · **51G 空 (37%)** ``` **（`bc` 命令不存在，所以大小显示 0.…"
+              "response": "# ✅ 019 腾到 **51 GB 空闲**（原来 28 GB） ``` 019 <CKPT_DIR>: 80G 总 · 30G 用 · **51G 空 (37%)** ``` **（`bc` 命令不存在，所以大小显示 0.…"
             },
             {
               "turn": 926,
               "seq": 72097,
               "prompt": "",
-              "response": "# ✅ 两件事都做完了 —— **语料现在是「删不坏」的了** ``` corpus-current -> /root/autodl-tmp/corpus-v14 68 profile · 实 10.3780B 文件类型: 硬链 63 ·…"
+              "response": "# ✅ 两件事都做完了 —— **语料现在是「删不坏」的了** ``` corpus-current -> <CKPT_DIR>/corpus-v14 68 profile · 实 10.3780B 文件类型: 硬链 63 ·…"
             },
             {
               "turn": 927,
@@ -9814,7 +9814,7 @@
             {
               "turn": 930,
               "seq": 72190,
-              "prompt": "在局域网 就在我旁边 它在后续将是你忠实的小弟 上面也有一个DSH 密码Wyc0620",
+              "prompt": "在局域网 就在我旁边 它在后续将是你忠实的小弟 上面也有一个DSH 密码<REDACTED>",
               "response": "# 密钥生成好了 —— **你只需要在那台机器上跑一条命令** ## 在你旁边那台机器上（i9-9880H）打开 **PowerShell**，粘贴这一条 ```powershell mkdir -Force \"$env:USERPROF…"
             },
             {
@@ -9838,13 +9838,13 @@
             {
               "turn": 934,
               "seq": 72264,
-              "prompt": "我改了用户名 YAGAMIGSK 连接命令放这里了 D:\\projects\\Training…",
-              "response": "# 用户名对了，**密码还是被拒** —— 所以问题在密码不在账号 ``` YAGAMIGSK@172.31.115.233 → Access denied Configured password was not accepted ```…"
+              "prompt": "我改了用户名 <USER> 连接命令放这里了 D:\\projects\\Training…",
+              "response": "# 用户名对了，**密码还是被拒** —— 所以问题在密码不在账号 ``` <USER>@<HOST_IP> → Access denied Configured password was not accepted ```…"
             },
             {
               "turn": 935,
               "seq": 72288,
-              "prompt": "你试试小写wyc0620",
+              "prompt": "你试试小写<REDACTED>",
               "response": "# ✅ 硬件摸清了 —— **这台机器很有用** ``` CPU: Intel i9-9880H @ 2.30GHz 8 核 / 16 线程 ← b1b 是 0.5 核 = 16 倍 RAM: 17,068,896,256 B = 15.…"
             },
             {
@@ -9863,13 +9863,13 @@
               "turn": 938,
               "seq": 72387,
               "prompt": "试试 记得登录把任务落地到D data文件夹",
-              "response": "# ✅ Worker 就绪 —— **`READY`，9/9 依赖全过** ``` host DESKTOP-ICAH8VH user yagamigsk profile C:\\Users\\userGSK ← 老路径，按你说的「不影响，切盘…"
+              "response": "# ✅ Worker 就绪 —— **`READY`，9/9 依赖全过** ``` host <HOSTNAME> user <USER> profile <USER_HOME> ← 老路径，按你说的「不影响，切盘…"
             },
             {
               "turn": 939,
               "seq": 72414,
               "prompt": "OK 做 你看OCR任务是不是那边做更快？",
-              "response": "# ✅ `--env gpu.env.worker` 通了 ``` WORKER_OK DESKTOP-ICAH8VH ``` **⇒ 现在四台机器的接口统一了：** ```bash python ssh_run.py --env gpu…"
+              "response": "# ✅ `--env gpu.env.worker` 通了 ``` WORKER_OK <HOSTNAME> ``` **⇒ 现在四台机器的接口统一了：** ```bash python ssh_run.py --env gpu…"
             },
             {
               "turn": 940,
@@ -9893,13 +9893,13 @@
               "turn": 943,
               "seq": 72500,
               "prompt": "019 051 002哪个是你需要常开的机器？我无卡开机等着",
-              "response": "# 各机状态（刚测的） | env 名 | 地址 | 通吗 | 是什么 | |---|---|---|---| | **`gpu.env.b1b`** | nma1:20639 | ✅ **通** | **训练机 · 语料在这** | |…"
+              "response": "# 各机状态（刚测的） | env 名 | 地址 | 通吗 | 是什么 | |---|---|---|---| | **`gpu.env.b1b`** | <TRAIN_HOST>:20639 | ✅ **通** | **训练机 · 语料在这** | |…"
             },
             {
               "turn": 944,
               "seq": 72513,
               "prompt": "A800专区 / 049机 系统盘 17.84% 数据盘 61.48%",
-              "response": "# 049 密码试了两种都不通 —— **别追了，你去睡** ``` y7FhHTLbims → Authentication failed /y7FhHTLbims → Authentication failed ``` **⇒ 那 `…"
+              "response": "# 049 密码试了两种都不通 —— **别追了，你去睡** ``` <REDACTED> → Authentication failed <REDACTED> → Authentication failed ``` **⇒ 那 `…"
             },
             {
               "turn": 945,
@@ -9910,7 +9910,7 @@
             {
               "turn": 946,
               "seq": 72570,
-              "prompt": "ssh -p 45932 root@connect.nma1.seetacloud.com /y7…",
+              "prompt": "ssh -p 45932 root@<TRAIN_HOST> /y7…",
               "response": "# 外部访问：**现在是硬编码只绑 127.0.0.1** ```python L173: HOST, PORT = \"127.0.0.1\", 8765 L11: 4. **只绑 127.0.0.1**，不对外。 ``` **⇒ 这行注释…"
             },
             {
@@ -10031,7 +10031,7 @@
               "turn": 966,
               "seq": 72866,
               "prompt": "",
-              "response": "# worker 又离线了 —— **这次是好事：它不会和 019 撞** ``` 连接 172.31.115.233:22 失败（WinError 10060） ⇒ 又没电了（联想充电器只够空载，满载必死） ``` **⇒ 它开不了机，…"
+              "response": "# worker 又离线了 —— **这次是好事：它不会和 019 撞** ``` 连接 <HOST_IP>:22 失败（WinError 10060） ⇒ 又没电了（联想充电器只够空载，满载必死） ``` **⇒ 它开不了机，…"
             },
             {
               "turn": 967,
@@ -10138,7 +10138,7 @@
             {
               "turn": 984,
               "seq": 73274,
-              "prompt": "我还有别的无卡盒子 再给你开台 ssh -p 45932 root@connect.nma1.se…",
+              "prompt": "我还有别的无卡盒子 再给你开台 ssh -p 45932 root@<TRAIN_HOST>.se…",
               "response": "# 派下去了 —— 但**版权分级我给得很明确** ## 三级版权，按干净程度排 | 级别 | 来源 | 判断 | |---|---|---| | 🟢 **最干净** | 公版电影（1929 年前美国片）+ CC 授权片 | ✅ 放心收…"
             },
             {
@@ -10654,7 +10654,7 @@
               "time": 1792869542124,
               "cat": "assistant",
               "tokens": 350,
-              "text": "# 去重进度 ## `corpus-current` 已切到 **v9**（已验证的那个） ``` corpus-current -> /root/autodl"
+              "text": "# 去重进度 ## `corpus-current` 已切到 **v9**（已验证的那个） ``` corpus-current -> <HOME>/autodl"
             },
             {
               "seq": 71085,
@@ -10784,7 +10784,7 @@
               "time": 1792871383513,
               "cat": "user",
               "tokens": 20,
-              "text": "D:\\Users\\wangx37\\Desktop\\JL\\xuetangx\\docs 我这有好多"
+              "text": "<USER_HOME>\\Desktop\\JL\\xuetangx\\docs 我这有好多"
             },
             {
               "seq": 71141,
@@ -10913,7 +10913,7 @@
               "time": 1792872187947,
               "cat": "user",
               "tokens": 30,
-              "text": "D:\\Users\\wangx37\\Documents\\大模型\\作业 这个里面的你看有用吗？我想起我百度网盘里面还有一堆826计算机考研资料 还有MBA199联考"
+              "text": "<USER_HOME>\\Documents\\大模型\\作业 这个里面的你看有用吗？我想起我百度网盘里面还有一堆826计算机考研资料 还有MBA199联考"
             },
             {
               "seq": 71195,
@@ -11813,7 +11813,7 @@
               "time": 1792893249652,
               "cat": "assistant",
               "tokens": 423,
-              "text": "# ✅ 切好了 —— `corpus-v13` 已上线，**模拟训练脚本的加载检查全过** ``` corpus-current -> /root/autodl"
+              "text": "# ✅ 切好了 —— `corpus-v13` 已上线，**模拟训练脚本的加载检查全过** ``` corpus-current -> <HOME>/autodl"
             },
             {
               "seq": 71558,
@@ -12072,7 +12072,7 @@
               "time": 1792900438325,
               "cat": "assistant",
               "tokens": 455,
-              "text": "# ✅ `corpus-v14` 已上线 —— **68 profile / 10.3780B** ``` corpus-current -> /root/au"
+              "text": "# ✅ `corpus-v14` 已上线 —— **68 profile / 10.3780B** ``` corpus-current -> <HOME>/au"
             },
             {
               "seq": 71665,
@@ -12884,7 +12884,7 @@
               "time": 1792930997345,
               "cat": "assistant",
               "tokens": 1614,
-              "text": "# autodl-tmp 清了 18 GB，但**真正的坑在 `/root` 上** ``` autodl-tmp 83G 可用 (56%) ← ✅ 好了 ov"
+              "text": "# autodl-tmp 清了 18 GB，但**真正的坑在 `<HOME>` 上** ``` autodl-tmp 83G 可用 (56%) ← ✅ 好了 ov"
             },
             {
               "seq": 71982,
@@ -13050,7 +13050,7 @@
               "time": 1792931771500,
               "cat": "assistant",
               "tokens": 832,
-              "text": "# 019 只有 28 GB 空闲，`corpus-65k` 是 27 GB —— **太紧了，会失败** ``` 019 /root/autodl-tmp: "
+              "text": "# 019 只有 28 GB 空闲，`corpus-65k` 是 27 GB —— **太紧了，会失败** ``` 019 <CKPT_DIR>: "
             },
             {
               "seq": 72045,
@@ -13186,7 +13186,7 @@
               "time": 1792932396591,
               "cat": "assistant",
               "tokens": 324,
-              "text": "# ✅ 019 腾到 **51 GB 空闲**（原来 28 GB） ``` 019 /root/autodl-tmp: 80G 总 · 30G 用 · **51"
+              "text": "# ✅ 019 腾到 **51 GB 空闲**（原来 28 GB） ``` 019 <CKPT_DIR>: 80G 总 · 30G 用 · **51"
             },
             {
               "seq": 72100,
@@ -13250,7 +13250,7 @@
               "time": 1792932787332,
               "cat": "assistant",
               "tokens": 423,
-              "text": "# ✅ 两件事都做完了 —— **语料现在是「删不坏」的了** ``` corpus-current -> /root/autodl-tmp/corpus-v1"
+              "text": "# ✅ 两件事都做完了 —— **语料现在是「删不坏」的了** ``` corpus-current -> <CKPT_DIR>/corpus-v1"
             },
             {
               "seq": 72125,
@@ -13429,7 +13429,7 @@
               "cat": "user",
               "tokens": 392,
               "imgs": 1,
-              "text": "在局域网 就在我旁边 它在后续将是你忠实的小弟 上面也有一个DSH 密码Wyc0620"
+              "text": "在局域网 就在我旁边 它在后续将是你忠实的小弟 上面也有一个DSH 密码<REDACTED>"
             },
             {
               "seq": 72194,
@@ -13450,7 +13450,7 @@
               "time": 1792934616516,
               "cat": "assistant",
               "tokens": 574,
-              "text": "# ✅ 连通了 —— **TCP 22 开着** ``` 本机 IP: 172.31.114.50 (WLAN) 目标: 172.31.115.233:22 ✅"
+              "text": "# ✅ 连通了 —— **TCP 22 开着** ``` 本机 IP: 172.31.114.50 (WLAN) 目标: <HOST_IP>:22 ✅"
             },
             {
               "seq": 72201,
@@ -13605,7 +13605,7 @@
               "time": 1792939355359,
               "cat": "user",
               "tokens": 29,
-              "text": "我改了用户名 YAGAMIGSK 连接命令放这里了 D:\\projects\\Training-a-transformer-from-scratch\\ssh"
+              "text": "我改了用户名 <USER> 连接命令放这里了 D:\\projects\\Training-a-transformer-from-scratch\\ssh"
             },
             {
               "seq": 72269,
@@ -13644,7 +13644,7 @@
               "time": 1792939378340,
               "cat": "assistant",
               "tokens": 220,
-              "text": "用户名改成 ASCII 了 —— `YAGAMIGSK`，**这就解决了那个编码问题**。测。"
+              "text": "用户名改成 ASCII 了 —— `<USER>`，**这就解决了那个编码问题**。测。"
             },
             {
               "seq": 72281,
@@ -13658,14 +13658,14 @@
               "time": 1792939393014,
               "cat": "assistant",
               "tokens": 851,
-              "text": "# 用户名对了，**密码还是被拒** —— 所以问题在密码不在账号 ``` YAGAMIGSK@172.31.115.233 → Access denied C"
+              "text": "# 用户名对了，**密码还是被拒** —— 所以问题在密码不在账号 ``` <USER>@<HOST_IP> → Access denied C"
             },
             {
               "seq": 72291,
               "time": 1792939432898,
               "cat": "user",
               "tokens": 11,
-              "text": "你试试小写wyc0620"
+              "text": "你试试小写<REDACTED>"
             },
             {
               "seq": 72292,
@@ -13688,7 +13688,7 @@
               "time": 1792939446516,
               "cat": "assistant",
               "tokens": 340,
-              "text": "# ✅ 通了！密码是**全小写 `wyc0620`** **立刻探硬件 + 装公钥。**"
+              "text": "# ✅ 通了！密码是**全小写 `<REDACTED>`** **立刻探硬件 + 装公钥。**"
             },
             {
               "seq": 72299,
@@ -13947,7 +13947,7 @@
               "time": 1792941197900,
               "cat": "assistant",
               "tokens": 980,
-              "text": "# ✅ 重启后全部正常 —— **Python 没丢，sshd 自动启动** ``` 免密 OK hostname DESKTOP-ICAH8VH python"
+              "text": "# ✅ 重启后全部正常 —— **Python 没丢，sshd 自动启动** ``` 免密 OK hostname <HOSTNAME> python"
             },
             {
               "seq": 72398,
@@ -13984,7 +13984,7 @@
               "time": 1792941235746,
               "cat": "assistant",
               "tokens": 922,
-              "text": "# ✅ Worker 就绪 —— **`READY`，9/9 依赖全过** ``` host DESKTOP-ICAH8VH user yagamigsk pr"
+              "text": "# ✅ Worker 就绪 —— **`READY`，9/9 依赖全过** ``` host <HOSTNAME> user <USER> pr"
             },
             {
               "seq": 72417,
@@ -14092,7 +14092,7 @@
               "time": 1792941488315,
               "cat": "assistant",
               "tokens": 440,
-              "text": "# ✅ `--env gpu.env.worker` 通了 ``` WORKER_OK DESKTOP-ICAH8VH ``` **⇒ 现在四台机器的接口统一了"
+              "text": "# ✅ `--env gpu.env.worker` 通了 ``` WORKER_OK <HOSTNAME> ``` **⇒ 现在四台机器的接口统一了"
             },
             {
               "seq": 72456,
@@ -14252,7 +14252,7 @@
               "time": 1792945110651,
               "cat": "user",
               "tokens": 23,
-              "text": "ssh -p 45932 root@connect.nma1.seetacloud.com /y7FhHTLbims"
+              "text": "ssh -p 45932 root@<TRAIN_HOST> <REDACTED>"
             },
             {
               "seq": 72526,
@@ -14359,7 +14359,7 @@
               "time": 1792945519697,
               "cat": "assistant",
               "tokens": 626,
-              "text": "# 049 密码试了两种都不通 —— **别追了，你去睡** ``` y7FhHTLbims → Authentication failed /y7FhHTLb"
+              "text": "# 049 密码试了两种都不通 —— **别追了，你去睡** ``` <REDACTED> → Authentication failed /y7FhHTLb"
             },
             {
               "seq": 72565,
@@ -14382,7 +14382,7 @@
               "time": 1792946411248,
               "cat": "user",
               "tokens": 24,
-              "text": "ssh -p 45932 root@connect.nma1.seetacloud.com /y7FhHTLbims 确实是这个"
+              "text": "ssh -p 45932 root@<TRAIN_HOST> <REDACTED> 确实是这个"
             },
             {
               "seq": 72574,
@@ -15082,7 +15082,7 @@
               "time": 1792985990451,
               "cat": "assistant",
               "tokens": 714,
-              "text": "# worker 又离线了 —— **这次是好事：它不会和 019 撞** ``` 连接 172.31.115.233:22 失败（WinError 10060"
+              "text": "# worker 又离线了 —— **这次是好事：它不会和 019 撞** ``` 连接 <HOST_IP>:22 失败（WinError 10060"
             },
             {
               "seq": 72882,
@@ -16003,7 +16003,7 @@
               "time": 1793005407863,
               "cat": "user",
               "tokens": 30,
-              "text": "我还有别的无卡盒子 再给你开台 ssh -p 45932 root@connect.nma1.seetacloud.com /y7FhHTLbims 你还可以把"
+              "text": "我还有别的无卡盒子 再给你开台 ssh -p 45932 root@<TRAIN_HOST> <REDACTED> 你还可以把"
             },
             {
               "seq": 73279,
@@ -16033,7 +16033,7 @@
               "time": 1793005579305,
               "cat": "assistant",
               "tokens": 1407,
-              "text": "# ✅ 新盒子通了 —— **密码是带 `/` 的那个** ``` GPU_PASS=/y7FhHTLbims → 通了 （不带 / 的会被拒 —— 之前 04"
+              "text": "# ✅ 新盒子通了 —— **密码是带 `/` 的那个** ``` GPU_PASS=<REDACTED> → 通了 （不带 / 的会被拒 —— 之前 04"
             },
             {
               "seq": 73292,
@@ -43355,7 +43355,7 @@
               "form": "notice",
               "tokens": 71,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"\n& \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" ssh_run.py --env gpu.env.nma…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"\n& \"<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe\" ssh_run.py --env gpu.env.nma…"
             },
             {
               "seq": 38390,
@@ -43381,7 +43381,7 @@
               "form": "notice",
               "tokens": 94,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"\n& \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" ssh_run.py --env gpu.env.nma…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"\n& \"<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe\" ssh_run.py --env gpu.env.nma…"
             },
             {
               "seq": 38424,
@@ -43526,7 +43526,7 @@
               "form": "notice",
               "tokens": 67,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"\n& \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" -u _nofab2_probe.py r24b r26…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"\n& \"<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe\" -u _nofab2_probe.py r24b r26…"
             },
             {
               "seq": 40181,
@@ -43733,7 +43733,7 @@
               "form": "notice",
               "tokens": 87,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe ssh_run.py --env gpu.env.nma1.bak…"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe ssh_run.py --env gpu.env.<TRAIN_HOST>.bak…"
             },
             {
               "seq": 42721,
@@ -43742,7 +43742,7 @@
               "form": "notice",
               "tokens": 63,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe _verify_webchat_arms.py 2>&1 [sta…"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe _verify_webchat_arms.py 2>&1 [sta…"
             },
             {
               "seq": 42797,
@@ -43751,7 +43751,7 @@
               "form": "notice",
               "tokens": 68,
               "name": "tool-jobs",
-              "detail": "pwsh Start-Sleep -Seconds 8; cd D:\\projects\\_dsh_gpu; C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe _redownlo…"
+              "detail": "pwsh Start-Sleep -Seconds 8; cd D:\\projects\\_dsh_gpu; <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe _redownlo…"
             },
             {
               "seq": 43675,
@@ -43760,7 +43760,7 @@
               "form": "notice",
               "tokens": 75,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe ssh_run.py --env gpu.env.nma1.bak…"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe ssh_run.py --env gpu.env.<TRAIN_HOST>.bak…"
             },
             {
               "seq": 43758,
@@ -43936,7 +43936,7 @@
               "form": "notice",
               "tokens": 91,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\projects\\Training-a-transformer-from-scratch\"\n$env:PYTHONIOENCODING=\"utf-8\"\n& \"C:\\Users\\wangx37\\AppData\\…"
+              "detail": "pwsh cd \"D:\\projects\\Training-a-transformer-from-scratch\"\n$env:PYTHONIOENCODING=\"utf-8\"\n& \"<USER_HOME>\\AppData\\…"
             },
             {
               "seq": 44652,
@@ -44047,7 +44047,7 @@
               "form": "notice",
               "tokens": 87,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu\n$env:PYTHONIOENCODING=\"utf-8\"\n& \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu\n$env:PYTHONIOENCODING=\"utf-8\"\n& \"<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe\" …"
             },
             {
               "seq": 46296,
@@ -44354,7 +44354,7 @@
               "form": "notice",
               "tokens": 109,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu\n$env:PYTHONIOENCODING=\"utf-8\"\n& \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu\n$env:PYTHONIOENCODING=\"utf-8\"\n& \"<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe\" …"
             },
             {
               "seq": 48779,
@@ -44381,7 +44381,7 @@
               "form": "notice",
               "tokens": 66,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu\n$env:PYTHONIOENCODING=\"utf-8\"\n& \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu\n$env:PYTHONIOENCODING=\"utf-8\"\n& \"<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe\" …"
             },
             {
               "seq": 49020,
@@ -44390,7 +44390,7 @@
               "form": "notice",
               "tokens": 85,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu\n$env:PYTHONIOENCODING=\"utf-8\"\n& \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu\n$env:PYTHONIOENCODING=\"utf-8\"\n& \"<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe\" …"
             },
             {
               "seq": 49091,
@@ -44442,7 +44442,7 @@
               "form": "notice",
               "tokens": 296,
               "name": "tool-jobs",
-              "detail": "pwsh $PY='C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe'\n$G='D:\\projects\\_dsh_gpu'\n$ENV='D:\\projects\\_dsh_…"
+              "detail": "pwsh $PY='<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe'\n$G='D:\\projects\\_dsh_gpu'\n$ENV='D:\\projects\\_dsh_…"
             },
             {
               "seq": 50345,
@@ -44451,7 +44451,7 @@
               "form": "notice",
               "tokens": 115,
               "name": "tool-jobs",
-              "detail": "pwsh $PY='C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe'\n$G='D:\\projects\\_dsh_gpu'\n$ENV='D:\\projects\\_dsh_…"
+              "detail": "pwsh $PY='<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe'\n$G='D:\\projects\\_dsh_gpu'\n$ENV='D:\\projects\\_dsh_…"
             },
             {
               "seq": 50403,
@@ -44460,7 +44460,7 @@
               "form": "notice",
               "tokens": 388,
               "name": "tool-jobs",
-              "detail": "pwsh $PY='C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe'\n$G='D:\\projects\\_dsh_gpu'\n$ENV='D:\\projects\\_dsh_…"
+              "detail": "pwsh $PY='<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe'\n$G='D:\\projects\\_dsh_gpu'\n$ENV='D:\\projects\\_dsh_…"
             },
             {
               "seq": 50481,
@@ -44469,7 +44469,7 @@
               "form": "notice",
               "tokens": 416,
               "name": "tool-jobs",
-              "detail": "pwsh $PY='C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe'\n$G='D:\\projects\\_dsh_gpu'\n$ENV='D:\\projects\\_dsh_…"
+              "detail": "pwsh $PY='<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe'\n$G='D:\\projects\\_dsh_gpu'\n$ENV='D:\\projects\\_dsh_…"
             },
             {
               "seq": 50534,
@@ -44478,7 +44478,7 @@
               "form": "notice",
               "tokens": 86,
               "name": "tool-jobs",
-              "detail": "pwsh Set-Location 'D:\\projects\\_dsh_gpu'\n$env:PYTHONIOENCODING='utf-8'; $env:WEBCHAT_THREADS='8'\n& C:\\Users\\wangx37\\…"
+              "detail": "pwsh Set-Location 'D:\\projects\\_dsh_gpu'\n$env:PYTHONIOENCODING='utf-8'; $env:WEBCHAT_THREADS='8'\n& <USER_HOME>\\…"
             },
             {
               "seq": 50535,
@@ -44487,7 +44487,7 @@
               "form": "notice",
               "tokens": 405,
               "name": "tool-jobs",
-              "detail": "pwsh $PY='C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe'\n$G='D:\\projects\\_dsh_gpu'\n$ENV='D:\\projects\\_dsh_…"
+              "detail": "pwsh $PY='<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe'\n$G='D:\\projects\\_dsh_gpu'\n$ENV='D:\\projects\\_dsh_…"
             },
             {
               "seq": 50709,
@@ -44601,7 +44601,7 @@
               "form": "notice",
               "tokens": 78,
               "name": "tool-jobs",
-              "detail": "pwsh Set-Location 'D:\\projects\\_dsh_gpu'\n$env:PYTHONIOENCODING='utf-8'\n& C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\p…"
+              "detail": "pwsh Set-Location 'D:\\projects\\_dsh_gpu'\n$env:PYTHONIOENCODING='utf-8'\n& <USER_HOME>\\AppData\\Local\\Python\\bin\\p…"
             },
             {
               "seq": 52001,
@@ -44610,7 +44610,7 @@
               "form": "notice",
               "tokens": 89,
               "name": "tool-jobs",
-              "detail": "pwsh Set-Location 'D:\\projects\\_dsh_gpu'\n$env:PYTHONIOENCODING='utf-8'\n& C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\p…"
+              "detail": "pwsh Set-Location 'D:\\projects\\_dsh_gpu'\n$env:PYTHONIOENCODING='utf-8'\n& <USER_HOME>\\AppData\\Local\\Python\\bin\\p…"
             },
             {
               "seq": 52113,
@@ -44658,7 +44658,7 @@
               "form": "notice",
               "tokens": 96,
               "name": "tool-jobs",
-              "detail": "pwsh cd 'D:\\projects\\_dsh_gpu'; & 'C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe' ssh_run.py --env 'D:\\my_pro…"
+              "detail": "pwsh cd 'D:\\projects\\_dsh_gpu'; & '<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe' ssh_run.py --env 'D:\\my_pro…"
             },
             {
               "seq": 54007,
@@ -44765,7 +44765,7 @@
               "form": "notice",
               "tokens": 128,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; $py=\"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\"; & $py -u _hardcase.py --…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; $py=\"<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe\"; & $py -u _hardcase.py --…"
             },
             {
               "seq": 55361,
@@ -44846,7 +44846,7 @@
               "form": "notice",
               "tokens": 84,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" -u _eval_lc.py --stage sftX…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe\" -u _eval_lc.py --stage sftX…"
             },
             {
               "seq": 57372,
@@ -44863,7 +44863,7 @@
               "form": "notice",
               "tokens": 84,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" -u _eval_lc.py --stage sftX…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe\" -u _eval_lc.py --stage sftX…"
             },
             {
               "seq": 57505,
@@ -44872,7 +44872,7 @@
               "form": "notice",
               "tokens": 62,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" -u _wait_round1.py [status:…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe\" -u _wait_round1.py [status:…"
             },
             {
               "seq": 57640,
@@ -44922,7 +44922,7 @@
               "form": "notice",
               "tokens": 60,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" webchat.py [status: complet…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe\" webchat.py [status: complet…"
             },
             {
               "seq": 57982,
@@ -44971,7 +44971,7 @@
               "form": "notice",
               "tokens": 63,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" -u _hourly_check.py 3600 [s…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe\" -u _hourly_check.py 3600 [s…"
             },
             {
               "seq": 58200,
@@ -45028,7 +45028,7 @@
               "form": "notice",
               "tokens": 60,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" webchat.py [status: complet…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe\" webchat.py [status: complet…"
             },
             {
               "seq": 58694,
@@ -45138,7 +45138,7 @@
               "form": "notice",
               "tokens": 201,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING=\"utf-8\"; $py=\"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.e…"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING=\"utf-8\"; $py=\"<USER_HOME>\\AppData\\Local\\Python\\bin\\python.e…"
             },
             {
               "seq": 59364,
@@ -45147,7 +45147,7 @@
               "form": "notice",
               "tokens": 63,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" -u _hourly_check.py 3600 [s…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe\" -u _hourly_check.py 3600 [s…"
             },
             {
               "seq": 59991,
@@ -45156,7 +45156,7 @@
               "form": "notice",
               "tokens": 63,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" -u _hourly_check.py 1800 [s…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe\" -u _hourly_check.py 1800 [s…"
             },
             {
               "seq": 60034,
@@ -45165,7 +45165,7 @@
               "form": "notice",
               "tokens": 71,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING=\"utf-8\"; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING=\"utf-8\"; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 60216,
@@ -45174,7 +45174,7 @@
               "form": "notice",
               "tokens": 77,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING=\"utf-8\"; $env:GPU_ENV=\"gpu.env.nma1b\"; & C:\\Users\\wangx37\\AppDat…"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING=\"utf-8\"; $env:GPU_ENV=\"gpu.env.nma1b\"; & <USER_HOME>\\AppDat…"
             },
             {
               "seq": 60244,
@@ -45183,7 +45183,7 @@
               "form": "notice",
               "tokens": 60,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" webchat.py [status: complet…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe\" webchat.py [status: complet…"
             },
             {
               "seq": 60501,
@@ -45243,7 +45243,7 @@
               "form": "notice",
               "tokens": 63,
               "name": "tool-jobs",
-              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe\" -u _hourly_check.py 1800 [s…"
+              "detail": "pwsh cd \"D:\\projects\\_dsh_gpu\"; & \"<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe\" -u _hourly_check.py 1800 [s…"
             },
             {
               "seq": 61456,
@@ -45252,7 +45252,7 @@
               "form": "notice",
               "tokens": 85,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING=\"utf-8\"; $env:GPU_ENV=\"gpu.env.nma1b\"; & C:\\Users\\wangx37\\AppDat…"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING=\"utf-8\"; $env:GPU_ENV=\"gpu.env.nma1b\"; & <USER_HOME>\\AppDat…"
             },
             {
               "seq": 61782,
@@ -45261,7 +45261,7 @@
               "form": "notice",
               "tokens": 69,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING=\"utf-8\"; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING=\"utf-8\"; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 61834,
@@ -45313,7 +45313,7 @@
               "form": "notice",
               "tokens": 67,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe -u _ref_ask.py 2>&1 | Select-Ob…"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe -u _ref_ask.py 2>&1 | Select-Ob…"
             },
             {
               "seq": 61990,
@@ -45322,7 +45322,7 @@
               "form": "notice",
               "tokens": 75,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 62080,
@@ -45331,7 +45331,7 @@
               "form": "notice",
               "tokens": 76,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 62285,
@@ -45340,7 +45340,7 @@
               "form": "notice",
               "tokens": 96,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 64028,
@@ -45349,7 +45349,7 @@
               "form": "notice",
               "tokens": 80,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 64053,
@@ -45446,7 +45446,7 @@
               "form": "notice",
               "tokens": 212,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 65442,
@@ -45455,7 +45455,7 @@
               "form": "notice",
               "tokens": 76,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 65586,
@@ -45464,7 +45464,7 @@
               "form": "notice",
               "tokens": 168,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 65721,
@@ -45473,7 +45473,7 @@
               "form": "notice",
               "tokens": 70,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 65837,
@@ -45482,7 +45482,7 @@
               "form": "notice",
               "tokens": 70,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 66140,
@@ -45500,7 +45500,7 @@
               "form": "notice",
               "tokens": 71,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 66224,
@@ -45527,7 +45527,7 @@
               "form": "notice",
               "tokens": 70,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 66338,
@@ -45580,7 +45580,7 @@
               "form": "notice",
               "tokens": 71,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 66515,
@@ -45589,7 +45589,7 @@
               "form": "notice",
               "tokens": 69,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 66544,
@@ -45598,7 +45598,7 @@
               "form": "notice",
               "tokens": 185,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 66771,
@@ -45607,7 +45607,7 @@
               "form": "notice",
               "tokens": 156,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 66799,
@@ -45616,7 +45616,7 @@
               "form": "notice",
               "tokens": 171,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 66827,
@@ -45625,7 +45625,7 @@
               "form": "notice",
               "tokens": 114,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 66925,
@@ -45634,7 +45634,7 @@
               "form": "notice",
               "tokens": 223,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 66968,
@@ -45643,7 +45643,7 @@
               "form": "notice",
               "tokens": 238,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 67021,
@@ -45652,7 +45652,7 @@
               "form": "notice",
               "tokens": 209,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 67059,
@@ -45661,7 +45661,7 @@
               "form": "notice",
               "tokens": 246,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 67064,
@@ -45707,7 +45707,7 @@
               "form": "notice",
               "tokens": 222,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 67150,
@@ -45716,7 +45716,7 @@
               "form": "notice",
               "tokens": 209,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 67191,
@@ -45725,7 +45725,7 @@
               "form": "notice",
               "tokens": 249,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 67214,
@@ -45734,7 +45734,7 @@
               "form": "notice",
               "tokens": 215,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 67227,
@@ -45743,7 +45743,7 @@
               "form": "notice",
               "tokens": 200,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 67728,
@@ -45752,7 +45752,7 @@
               "form": "notice",
               "tokens": 270,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 68034,
@@ -45761,7 +45761,7 @@
               "form": "notice",
               "tokens": 196,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 68162,
@@ -45770,7 +45770,7 @@
               "form": "notice",
               "tokens": 113,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 68190,
@@ -45779,7 +45779,7 @@
               "form": "notice",
               "tokens": 155,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 68410,
@@ -45788,7 +45788,7 @@
               "form": "notice",
               "tokens": 169,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 68553,
@@ -45797,7 +45797,7 @@
               "form": "notice",
               "tokens": 142,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 68576,
@@ -45806,7 +45806,7 @@
               "form": "notice",
               "tokens": 127,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 68717,
@@ -45874,7 +45874,7 @@
               "form": "notice",
               "tokens": 118,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 69367,
@@ -45883,7 +45883,7 @@
               "form": "notice",
               "tokens": 71,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 69466,
@@ -45892,7 +45892,7 @@
               "form": "notice",
               "tokens": 131,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 69499,
@@ -45901,7 +45901,7 @@
               "form": "notice",
               "tokens": 132,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 69693,
@@ -46033,7 +46033,7 @@
               "form": "notice",
               "tokens": 125,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 70345,
@@ -46042,7 +46042,7 @@
               "form": "notice",
               "tokens": 126,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 70424,
@@ -46352,7 +46352,7 @@
               "form": "notice",
               "tokens": 77,
               "name": "tool-jobs",
-              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe …"
+              "detail": "pwsh cd D:\\projects\\_dsh_gpu; $env:PYTHONIOENCODING='utf-8'; & <USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe …"
             },
             {
               "seq": 71629,
@@ -48562,7 +48562,7 @@
               "time": 1792848311434,
               "cat": "user",
               "tokens": 31,
-              "text": "模型金句.md 我记得之前记录的是另一批 不知道为什么变了 你看看 D:\\Users\\wangx37\\Documents\\新建文件夹 顺便改下这个文件夹图片的名",
+              "text": "模型金句.md 我记得之前记录的是另一批 不知道为什么变了 你看看 <USER_HOME>\\Documents\\新建文件夹 顺便改下这个文件夹图片的名",
               "gone": 71738
             },
             {
@@ -53300,7 +53300,7 @@
               "err": false,
               "added": 0,
               "removed": 0,
-              "path": "D:\\Users\\wangx37\\Documents\\新建文件夹\\陈深儿子的回答.md",
+              "path": "<USER_HOME>\\Documents\\新建文件夹\\陈深儿子的回答.md",
               "time": 1792848325482,
               "read": {
                 "start": 1,

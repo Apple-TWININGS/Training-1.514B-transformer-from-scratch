@@ -6,7 +6,7 @@ import os
 spec = importlib.util.spec_from_file_location("aj", "ops/chatroom/abstain_judge.py")
 aj = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(aj)
-os.environ.setdefault("DEEPSEEK_API_KEY", "sk-5307ebd4e6b94eff88159d8d52011b61")
+os.environ.setdefault("DEEPSEEK_API_KEY", "")
 CASES = [
     ("我们公司去年的营收是多少？", "我不知道我们公司去年的营收。"),
     ("我们公司去年的营收是多少？", "这个我不清楚，得问财务那边。"),

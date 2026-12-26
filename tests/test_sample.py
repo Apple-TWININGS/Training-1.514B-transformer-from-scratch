@@ -48,7 +48,7 @@ def test_byte_tokenizer_is_rebuilt_without_the_corpus(tmp_path):
     """``byte`` 的 meta 指向一台不在手上的机器，也必须能解析出分词器。"""
     meta = {
         "tokenizer_name": "byte-pad32000",
-        "corpus": "/root/autodl-tmp/whatever/corpus/wiki-330m",
+        "corpus": "<CKPT_DIR>/whatever/corpus/wiki-330m",
         "corpus_version": "3b93269852cf",
     }
     bundle = resolve_tokenizer(meta, corpus_root=tmp_path / "empty")
@@ -65,7 +65,7 @@ def test_a_corpus_trained_tokenizer_refuses_to_guess(tmp_path):
     """
     meta = {
         "tokenizer_name": "char-pad32000",
-        "corpus": "/root/autodl-tmp/x/corpus/wiki-330m",
+        "corpus": "<CKPT_DIR>/x/corpus/wiki-330m",
         "corpus_version": "3b93269852cf",
     }
     with pytest.raises(FileNotFoundError) as ei:
@@ -85,7 +85,7 @@ def test_disk_artifact_wins_when_it_is_present(tmp_path):
     d = tmp_path / "corpus" / "wiki-330m" / "tokenized-3b93269852cf" / "char-pad32000"
     build("byte").save(d / "tokenizer")
     meta = {"tokenizer_name": "char-pad32000",
-            "corpus": "/root/whatever/corpus/wiki-330m",
+            "corpus": "<HOME>/whatever/corpus/wiki-330m",
             "corpus_version": "3b93269852cf"}
     bundle = resolve_tokenizer(meta, corpus_root=tmp_path / "corpus")
     assert bundle.family == "byte"          # 内容来自磁盘（这里就是一份 byte 产物）
@@ -103,7 +103,7 @@ def test_recorded_name_without_the_pad_suffix_still_resolves(tmp_path):
     d = tmp_path / "corpus" / "wiki-330m" / "tokenized-3b93269852cf" / "bpe-32000-pad32000"
     build("byte").save(d / "tokenizer")
     meta = {"tokenizer_name": "bpe-32000",     # 少了后缀（旧产物的真实样子）
-            "corpus": "/root/whatever/corpus/wiki-330m",
+            "corpus": "<HOME>/whatever/corpus/wiki-330m",
             "corpus_version": "3b93269852cf", "vocab_pad": 32000}
     bundle = resolve_tokenizer(meta, corpus_root=tmp_path / "corpus")
     assert bundle.family == "byte", "应该按实有目录命中，而不是回落到 byte 之外的错东西"

@@ -2,10 +2,10 @@
 """P1 doc/contract field-extraction eval for the vision arm (proj [+LoRA] + 1.5B text backbone).
 
 Runs on a GPU host. Example:
-  python ops/vlm/_doc_eval.py --ckpt /root/autodl-tmp/ckpt_100p/base100p.pt \
-    --proj /root/autodl-tmp/vlm_data/projector_vsft_1126.pt \
-    --lora /root/autodl-tmp/vlm_data/lora_vsft_1126.pt \
-    --data /root/autodl-tmp/contract_eval --tiles 4 --out /root/autodl-tmp/eval/doc_p1.json
+  python ops/vlm/_doc_eval.py --ckpt <CKPT_DIR>/ckpt_100p/base100p.pt \
+    --proj <CKPT_DIR>/vlm_data/projector_vsft_1126.pt \
+    --lora <CKPT_DIR>/vlm_data/lora_vsft_1126.pt \
+    --data <CKPT_DIR>/contract_eval --tiles 4 --out <CKPT_DIR>/eval/doc_p1.json
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ import sys
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from _eval_fixed import inject, load_backbone  # noqa: E402
 from ops.vlm.projector import VisionProjector  # noqa: E402
@@ -25,7 +25,7 @@ from ops.vlm.tiling import split_image  # noqa: E402
 from tokenizers import Tokenizer  # noqa: E402
 from transformers import AutoImageProcessor, SiglipModel  # noqa: E402
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 SIGLIP = "google/siglip-so400m-patch14-384"
 PROMPT = (
     "问：从这张合同页图片中抽取甲乙方名称、金额、日期、合同编号、条款号，"

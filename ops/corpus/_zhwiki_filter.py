@@ -9,7 +9,7 @@ deepcat 把「历史/地理/考古」的标题捞出来（子智能体已做）�
 
 用法
 ----
-    python _zhwiki_filter.py --titles /root/titles.txt --out /root/zhwiki_bins --name zhwiki_histgeo
+    python _zhwiki_filter.py --titles <HOME>/titles.txt --out <HOME>/zhwiki_bins --name zhwiki_histgeo
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ from array import array
 
 import numpy as np
 
-WORK = pathlib.Path("/root/zhwiki")
+WORK = pathlib.Path("<HOME>/zhwiki")
 SHARD_TOKENS = 500_000_000
 FLUSH_TOKENS = 8_000_000
 
@@ -34,9 +34,9 @@ def say(m):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--titles", required=True)
-    ap.add_argument("--out", default="/root/zhwiki_bins")
+    ap.add_argument("--out", default="<HOME>/zhwiki_bins")
     ap.add_argument("--name", default="zhwiki_histgeo")
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
     ap.add_argument("--min-chars", type=int, default=200)
     a = ap.parse_args()
 

@@ -10,9 +10,9 @@ import pathlib
 import statistics as st
 from collections import defaultdict
 
-LOGJ = pathlib.Path("/root/autodl-tmp/ckpt_31b_v2/log.jsonl")
-QUOTA = pathlib.Path("/root/v21/v21_quota_ACTIVE.json")
-PROF = pathlib.Path("/root/v21/v21_profiles_v3.json")
+LOGJ = pathlib.Path("<CKPT_DIR>/ckpt_31b_v2/log.jsonl")
+QUOTA = pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json")
+PROF = pathlib.Path("<HOME>/v21/v21_profiles_v3.json")
 TOKENS = 31_000_000_000
 
 byp = defaultdict(list)

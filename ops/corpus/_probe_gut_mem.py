@@ -1,6 +1,6 @@
 """定位 Gutenberg 分词在 002 上被 Killed 的真实原因：逐步骤打印 RSS 与 cgroup 计数。
 
-跑法：/root/miniconda3/bin/python -u /root/_probe_gut_mem.py
+跑法：<HOME>/miniconda3/bin/python -u <HOME>/_probe_gut_mem.py
 """
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ say(f"limits: max={cg(rel, 'memory.max')} high={cg(rel, 'memory.high')} "
     f"current={cg(rel, 'memory.current')} events={cg(rel, 'memory.events')}")
 say(f"nproc={os.cpu_count()}")
 
-f = sorted(glob.glob("/root/gutenberg_hf/**/*.parquet", recursive=True))[0]
+f = sorted(glob.glob("<HOME>/gutenberg_hf/**/*.parquet", recursive=True))[0]
 say(f"file={f} {os.path.getsize(f)/1e6:.1f}MB")
 
 import pyarrow.parquet as pq  # noqa: E402
@@ -56,7 +56,7 @@ say(f"first text len={len(text):,} head={text[:80]!r}")
 
 from tokenizers import Tokenizer  # noqa: E402
 
-tk = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+tk = Tokenizer.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
 say("tokenizer loaded")
 ids = tk.encode(text).ids
 say(f"encoded 1 doc → {len(ids):,} ids")

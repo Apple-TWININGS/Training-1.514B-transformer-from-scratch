@@ -4,7 +4,7 @@ import glob
 import numpy as np
 
 #: corpus-65k 是**按 profile 分目录**的（每目录一个 train-00000.bin）
-files = sorted(glob.glob("/root/autodl-tmp/corpus-65k/*/train-00000.bin"))
+files = sorted(glob.glob("<CKPT_DIR>/corpus-65k/*/train-00000.bin"))
 print("profile 数:", len(files))
 
 rows = []

@@ -1,7 +1,7 @@
 #!/bin/bash
 # 查 java_residual 的残余：哪些副本还在
 set -u
-T=/root/autodl-tmp
+T=${CKPT_DIR}
 
 echo "════ ① 原始版（_recover_java.py 产出，0.1964B）════"
 ls -lh $T/corpus-clean/java_residual.bin 2>/dev/null || echo "  ✗ 不在 corpus-clean"

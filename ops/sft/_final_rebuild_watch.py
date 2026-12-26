@@ -6,9 +6,9 @@
   1. _build_ab_a.py  --apply      （A 版：v3 + 医疗 20k + API）
   2. _build_v5.py    --apply      （B 版：精选 75 万 + API）
   3. _finalize_versions.py --apply（小说去重/上限、通用版剔印尼、并入本地素材）
-  4. _export_versions_stats.py    （tag 统计 → /root/_sft_versions_stats.json）
-  5. _export_domain_fast.py       （领域盘点 → /root/_sft_domain_matrix.json）
-完成后写 /root/_sft_final_ready.txt（含四版条数与时间），供本地拉取。
+  4. _export_versions_stats.py    （tag 统计 → <HOME>/_sft_versions_stats.json）
+  5. _export_domain_fast.py       （领域盘点 → <HOME>/_sft_domain_matrix.json）
+完成后写 <HOME>/_sft_final_ready.txt（含四版条数与时间），供本地拉取。
 """
 from __future__ import annotations
 
@@ -16,10 +16,10 @@ import pathlib
 import subprocess
 import time
 
-PY = "/root/miniconda3/bin/python"
-REPO = "/root/repo"
-MARK = pathlib.Path("/root/_sft_final_ready.txt")
-WAIT_FILE = pathlib.Path("/root/_sft_final_watch.log")
+PY = "<HOME>/miniconda3/bin/python"
+REPO = "<HOME>/repo"
+MARK = pathlib.Path("<HOME>/_sft_final_ready.txt")
+WAIT_FILE = pathlib.Path("<HOME>/_sft_final_watch.log")
 
 
 def gen_count() -> int:
@@ -73,7 +73,7 @@ def main() -> None:
 
     sizes = {}
     for p in ["sft_pro_A.json", "sft_general_A.json", "sft_pro_v5.json", "sft_general_v5.json"]:
-        f = pathlib.Path("/root/autodl-tmp/sft") / p
+        f = pathlib.Path("<CKPT_DIR>/sft") / p
         if f.is_file():
             sizes[p] = f"{f.stat().st_size / 1e9:.2f}GB"
     MARK.write_text(

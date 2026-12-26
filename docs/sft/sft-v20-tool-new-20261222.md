@@ -14,7 +14,7 @@
 | 审计 JSON | [`tool_new_audit.json`](../../.cache/sft_v20_extra/tool_new_audit.json)（SHA-256 `bf5b5ba27fc9913ec6803632da587b64435005828b36529647b0860f0fc6def5`） |
 | 抽样 20 条 | [`tool_new_sample20.jsonl`](../../.cache/sft_v20_extra/tool_new_sample20.jsonl)（5 multi + 5 single + 5 clarify + 5 not_applicable；SHA-256 `874d4120dc9cf7cc85d1b68e1d9eef42b60c1866a98326107a5fb675ce6dcf57`） |
 | 构建脚本 | [`build_tool_new.py`](../../.cache/sft_v20_extra/build_tool_new.py)（seed=20261222，可复现） |
-| 002 上传 | `/root/autodl-tmp/sft_v20_extra/tool_new.jsonl` — 已上传并核验 4,800 行、SHA-256 相同；`tool_new_audit.json`、`tool_new_sample20.jsonl` 同目录 |
+| 002 上传 | `<CKPT_DIR>/sft_v20_extra/tool_new.jsonl` — 已上传并核验 4,800 行、SHA-256 相同；`tool_new_audit.json`、`tool_new_sample20.jsonl` 同目录 |
 | 未做 | 训练、git commit、checkpoint 修改 |
 
 目标 2,000–5,000：取 **4,800**，其中多工具调用占调用类 69%（2,900/4,200），不调用占 12.5%（600/4,800）。
@@ -292,5 +292,5 @@ python -X utf8 .cache/sft_v20_extra/build_tool_new.py
 ```
 
 - 本报告所用数字全部来自 `build_tool_new.py` 写出的 [`tool_new_audit.json`](../../.cache/sft_v20_extra/tool_new_audit.json)（含漏斗、分层、长度、overlap、sample20 元数据）；另用独立 PowerShell/Python 复算过行数、SHA-256、每行 JSON 解析、prompt 唯一性、答案按行解析并对 schema 复验（错误 0）、最终敏感复扫（0）。
-- 002 上传：`scp -P 20639 -i D:/from-laptop/.ssh/a800 ... root@connect.nma1.seetacloud.com:/root/autodl-tmp/sft_v20_extra/`；远端 `wc -l` = 4800、`sha256sum` = `f7baea...`、远端 Python 读回 = `remote_rows 4800 tags ['tool_new'] key_sets [('answer','prompt','tag')]`。同一目录同时有 `tool_new_audit.json`、`tool_new_sample20.jsonl`。
+- 002 上传：`scp -P 20639 -i <LOCAL_DATA>/<SSH_KEY> ... root@<TRAIN_HOST>:<CKPT_DIR>/sft_v20_extra/`；远端 `wc -l` = 4800、`sha256sum` = `f7baea...`、远端 Python 读回 = `remote_rows 4800 tags ['tool_new'] key_sets [('answer','prompt','tag')]`。同一目录同时有 `tool_new_audit.json`、`tool_new_sample20.jsonl`。
 - 未提交 git（仓库其它 untracked/modified 文件与本任务无关，未动）；未启动训练、未改 checkpoint。

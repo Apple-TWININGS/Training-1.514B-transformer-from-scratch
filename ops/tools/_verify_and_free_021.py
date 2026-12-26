@@ -16,9 +16,9 @@ EXTRA = ["Laniakea-1.5B-q8-test.gguf"]
 
 def size_021(p):
     c = paramiko.SSHClient(); c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-    c.connect("connect.nma1.seetacloud.com", port=13597, username="root",
-              password="xM75ObpxcftH", timeout=30, banner_timeout=30)
-    i, o, e = c.exec_command(f"du -sb /root/autodl-tmp/{p} 2>/dev/null | cut -f1", timeout=120)
+    c.connect("<TRAIN_HOST>", port=13597, username="root",
+              password="<REDACTED>", timeout=30, banner_timeout=30)
+    i, o, e = c.exec_command(f"du -sb <CKPT_DIR>/{p} 2>/dev/null | cut -f1", timeout=120)
     v = o.read().decode().strip()
     c.close()
     return int(v) if v.isdigit() else 0
@@ -26,9 +26,9 @@ def size_021(p):
 
 def dirsize_019(p):
     c = paramiko.SSHClient(); c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-    c.connect("connect.nma1.seetacloud.com", port=41577, username="root",
-              password="Y1rJaanWr/k+", timeout=30, banner_timeout=30)
-    i, o, e = c.exec_command(f"du -sb /root/autodl-tmp/from021/{p} 2>/dev/null | cut -f1", timeout=300)
+    c.connect("<TRAIN_HOST>", port=41577, username="root",
+              password="<REDACTED>", timeout=30, banner_timeout=30)
+    i, o, e = c.exec_command(f"du -sb <CKPT_DIR>/from021/{p} 2>/dev/null | cut -f1", timeout=300)
     v = o.read().decode().strip()
     c.close()
     return int(v) if v.isdigit() else 0
@@ -36,8 +36,8 @@ def dirsize_019(p):
 
 def main() -> None:
     c = paramiko.SSHClient(); c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-    c.connect("connect.nma1.seetacloud.com", port=13597, username="root",
-              password="xM75ObpxcftH", timeout=40, banner_timeout=40)
+    c.connect("<TRAIN_HOST>", port=13597, username="root",
+              password="<REDACTED>", timeout=40, banner_timeout=40)
     freed = 0
     for p in FILES:
         remote = size_021(p)
@@ -45,7 +45,7 @@ def main() -> None:
         ok = remote and local and abs(remote - local) < 1024
         print(f"{p:<42} 021={remote/1e9:6.2f}G 019={local/1e9:6.2f}G → {'删' if ok else '跳过'}")
         if ok:
-            c.exec_command(f"rm -f /root/autodl-tmp/{p}", timeout=120)[1].read()
+            c.exec_command(f"rm -f <CKPT_DIR>/{p}", timeout=120)[1].read()
             freed += remote
     for p in DIRS:
         remote = size_021(p)
@@ -53,7 +53,7 @@ def main() -> None:
         ok = remote and local and abs(remote - local) / max(1, remote) < 0.02
         print(f"{p:<42} 021={remote/1e9:6.2f}G 019={local/1e9:6.2f}G → {'删' if ok else '跳过'}")
         if ok:
-            c.exec_command(f"rm -rf /root/autodl-tmp/{p}", timeout=300)[1].read()
+            c.exec_command(f"rm -rf <CKPT_DIR>/{p}", timeout=300)[1].read()
             freed += remote
     for p in EXTRA:
         remote = size_021(p)
@@ -61,9 +61,9 @@ def main() -> None:
         ok = remote and local and abs(remote - local) < 1024
         print(f"{p:<42} 021={remote/1e9:6.2f}G 019={local/1e9:6.2f}G → {'删' if ok else '跳过'}")
         if ok:
-            c.exec_command(f"rm -f /root/autodl-tmp/{p}", timeout=120)[1].read()
+            c.exec_command(f"rm -f <CKPT_DIR>/{p}", timeout=120)[1].read()
             freed += remote
-    i, o, e = c.exec_command("df -h /root/autodl-tmp | tail -1", timeout=60)
+    i, o, e = c.exec_command("df -h <CKPT_DIR> | tail -1", timeout=60)
     print(f"\n021 共释放 {freed/1e9:.1f} GB · {o.read().decode().strip()}")
     c.close()
 

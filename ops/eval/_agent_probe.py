@@ -9,11 +9,11 @@ Models:
   ours : Laniakea GPT500 ckpt (loaded via ops/eval/_eval610.py build/gen)
   hf   : plain transformers AutoModelForCausalLM + chat template (Qwen / MiniCPM)
 
-Usage (on a GPU box with /root/repo):
-  python ops/eval/_agent_probe.py --out /root/agent_report.json \
-    --model ours295:/root/autodl-tmp/agent_models/sft_chatfix-mix-b100-lr2.5e-6.pt:ours \
-    --model qwen25:/root/autodl-tmp/agent_models/qwen25-1.5b:hf \
-    --model cpm5:/root/autodl-tmp/minicpm5-1b:hf
+Usage (on a GPU box with <HOME>/repo):
+  python ops/eval/_agent_probe.py --out <HOME>/agent_report.json \
+    --model ours295:<CKPT_DIR>/agent_models/sft_chatfix-mix-b100-lr2.5e-6.pt:ours \
+    --model qwen25:<CKPT_DIR>/agent_models/qwen25-1.5b:hf \
+    --model cpm5:<CKPT_DIR>/minicpm5-1b:hf
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ import traceback
 
 import torch
 
-REPO = pathlib.Path("/root/repo")
+REPO = pathlib.Path("<HOME>/repo")
 sys.path.insert(0, str(REPO))
 
 SYS = """你是一个会使用工具的助手。可用工具：
@@ -333,7 +333,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", action="append", default=[], help="name:path:kind")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--ws-root", default="/root/agent_ws")
+    ap.add_argument("--ws-root", default="<HOME>/agent_ws")
     ap.add_argument("--tasks", default=",".join(TASKS))
     a = ap.parse_args()
     ws_root = pathlib.Path(a.ws_root)

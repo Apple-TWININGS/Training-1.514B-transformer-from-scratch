@@ -4,7 +4,7 @@
  "seed": 20261007,
  "stages": {
   "base": {
-   "checkpoint": "/root/autodl-tmp/Training-a-transformer-from-scratch/checkpoints/runs/e1e04d0216beee28.pt",
+   "checkpoint": "<CKPT_DIR>/Training-a-transformer-from-scratch/checkpoints/runs/e1e04d0216beee28.pt",
    "seeded": [
     [
      {
@@ -9097,7 +9097,7 @@
    ]
   },
   "sft_cont": {
-   "checkpoint": "/root/autodl-tmp/sft-lr15/sft-cont.pt",
+   "checkpoint": "<CKPT_DIR>/sft-lr15/sft-cont.pt",
    "seeded": [
     [
      {
@@ -18190,7 +18190,7 @@
    ]
   },
   "sft_cont_eos": {
-   "checkpoint": "/root/autodl-tmp/sft-eos/sft-cont-eos.pt",
+   "checkpoint": "<CKPT_DIR>/sft-eos/sft-cont-eos.pt",
    "seeded": [
     [
      {

@@ -7,8 +7,8 @@ Buckets handled:
   - instr: report language mix only (weight handled in trainer mix, not data)
 
 Usage (on 002, read-only on v8i4; writes to a new dir):
-  python ops/corpus/_clean_v8i5.py --v8i4 /root/autodl-tmp/corpus-v2-full-v8i4 \
-      --out /root/autodl-tmp/corpus-v2-full-v8i5 --buckets project_code,agent_traj,new_behavior
+  python ops/corpus/_clean_v8i5.py --v8i4 <CKPT_DIR>/corpus-v2-full-v8i4 \
+      --out <CKPT_DIR>/corpus-v2-full-v8i5 --buckets project_code,agent_traj,new_behavior
   python ops/corpus/_clean_v8i5.py --v8i4 ... --out ... --buckets instr --report-only
 """
 from __future__ import annotations
@@ -187,7 +187,7 @@ def main():
     ap.add_argument("--v8i4", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--buckets", default="project_code,agent_traj,new_behavior")
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
     ap.add_argument("--report-only", action="store_true")
     a = ap.parse_args()
     root = pathlib.Path(a.v8i4)

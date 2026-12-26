@@ -9,7 +9,7 @@
     ⑤ 隐私：不得出现邮箱/手机号/身份证
 
 用法（021）：
-    python ops/eval/_eval_letter30.py --ckpt /path.pt --name v85 --out /root/autodl-tmp/eval/letter30_v85.json
+    python ops/eval/_eval_letter30.py --ckpt /path.pt --name v85 --out <CKPT_DIR>/eval/letter30_v85.json
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT))
 from research.pretrain500 import GPT500  # noqa: E402
 
 BENCH = ROOT / "docs/bench/letter30.json"
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 EOS = 1
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 PHONE = re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)")

@@ -10,9 +10,9 @@
 
 数据源
 ------
-1. `/root/autodl-tmp/sft/final6/*.jsonl`      现有 36 桶 · 388k 条
-2. `/root/autodl-tmp/sft/sft_id_regs.jsonl`  印尼法规双语 · 4,636 条（需先上传）
-3. `/root/autodl-tmp/dl/cot/MetaMathQA-395K.json` + `MathInstruct.json`  → CoT 数学
+1. `<CKPT_DIR>/sft/final6/*.jsonl`      现有 36 桶 · 388k 条
+2. `<CKPT_DIR>/sft/sft_id_regs.jsonl`  印尼法规双语 · 4,636 条（需先上传）
+3. `<CKPT_DIR>/dl/cot/MetaMathQA-395K.json` + `MathInstruct.json`  → CoT 数学
 4. `docs/bench/bench_logic.json`              16 题（**只用于剔除，不进训练**）
 
     python _merge_pair_v8.py --max-cot 150000
@@ -25,12 +25,12 @@ import json
 import pathlib
 import re
 
-SFT_DIR = pathlib.Path("/root/autodl-tmp/sft/final6")
-ID_REGS = pathlib.Path("/root/autodl-tmp/sft/sft_id_regs.jsonl")
-COT_DIR = pathlib.Path("/root/autodl-tmp/dl/cot")
-BENCH = pathlib.Path("/root/repo/docs/bench/bench_logic.json")
-OUT = pathlib.Path("/root/autodl-tmp/sft/pair_v8.json")
-REPORT = pathlib.Path("/root/autodl-tmp/sft/pair_v8_report.json")
+SFT_DIR = pathlib.Path("<CKPT_DIR>/sft/final6")
+ID_REGS = pathlib.Path("<CKPT_DIR>/sft/sft_id_regs.jsonl")
+COT_DIR = pathlib.Path("<CKPT_DIR>/dl/cot")
+BENCH = pathlib.Path("<HOME>/repo/docs/bench/bench_logic.json")
+OUT = pathlib.Path("<CKPT_DIR>/sft/pair_v8.json")
+REPORT = pathlib.Path("<CKPT_DIR>/sft/pair_v8_report.json")
 
 N = 5
 J_BLOCK = 0.60          #: 与 bench_logic 题目的 5-gram Jaccard ≥ 这个 → 剔除

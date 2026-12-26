@@ -20,6 +20,7 @@
     docs/sft/tech_debug.log         进度
 """
 from __future__ import annotations
+import os
 
 import argparse
 import hashlib
@@ -30,7 +31,7 @@ import threading
 import time
 import urllib.request
 
-KEY = "sk-097bed55f7f941a2a419a9b694418c73"
+KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 URL = "https://api.deepseek.com/chat/completions"
 MODEL = "deepseek-chat"  #: ⚠️ deepseek-flash 先花 reasoning token，结构化 JSON 常给空 content（实测）
 OUT = pathlib.Path("docs/sft/tech_debug.jsonl")

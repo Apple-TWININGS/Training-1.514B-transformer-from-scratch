@@ -7,7 +7,7 @@
 
 产出
 ----
-* `shard` 里每篇文档的 keep 掩码：`/root/v21/masks/<profile>/dedup_keep.npy`（bool）
+* `shard` 里每篇文档的 keep 掩码：`<HOME>/v21/masks/<profile>/dedup_keep.npy`（bool）
 * 统计：删掉多少篇、占多少 token、聚类数
 说明
 ----
@@ -21,7 +21,7 @@ import pathlib
 import numpy as np
 import torch
 
-ROOT = pathlib.Path("/root/autodl-tmp/corpus-v20")
+ROOT = pathlib.Path("<CKPT_DIR>/corpus-v20")
 MASK = (1 << 31) - 1
 PERM = 32
 BAND, ROW = 16, 2          #: 16 band × 2 row，recall 更高（去重宁可多杀）
@@ -116,7 +116,7 @@ def main() -> int:
         best = idx[np.argmax(lens[idx])]
         keep[idx] = False
         keep[best] = True
-    out = pathlib.Path(f"/root/v21/masks/{a.profile}")
+    out = pathlib.Path(f"<HOME>/v21/masks/{a.profile}")
     out.mkdir(parents=True, exist_ok=True)
     np.save(out / "dedup_keep.npy", keep)
     kept_tok = int(lens[keep].sum())

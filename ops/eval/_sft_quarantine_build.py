@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """按隔离清单生成干净的 SFT 集（原文件不动）。
 
-输入：/root/_sft_internal_amounts.json（70 条：处罚金额 30 + 招标门槛 36 + 津贴 4）
-输出：/root/autodl-tmp/sft/pair_v9_clean.json
-      /root/_sft_clean_report.txt
+输入：<HOME>/_sft_internal_amounts.json（70 条：处罚金额 30 + 招标门槛 36 + 津贴 4）
+输出：<CKPT_DIR>/sft/pair_v9_clean.json
+      <HOME>/_sft_clean_report.txt
 
 为什么删：这些是公司内部制度里的**具体金额**——
   ① 会随制度修订变动，模型答出去就是过期数字；
@@ -14,9 +14,9 @@ import json
 import pathlib
 from collections import Counter
 
-SFT = pathlib.Path("/root/autodl-tmp/sft/pair_v9.json")
-Q = pathlib.Path("/root/_sft_internal_amounts.json")
-OUT = pathlib.Path("/root/autodl-tmp/sft/pair_v9_clean.json")
+SFT = pathlib.Path("<CKPT_DIR>/sft/pair_v9.json")
+Q = pathlib.Path("<HOME>/_sft_internal_amounts.json")
+OUT = pathlib.Path("<CKPT_DIR>/sft/pair_v9_clean.json")
 
 q = json.loads(Q.read_text(encoding="utf-8"))
 drop = {x["idx"] for x in q["quarantine"]}
@@ -43,7 +43,7 @@ lines += ["  %-16s %d" % (t, c)
 
 OUT.write_text(json.dumps({"sft": kept}, ensure_ascii=False), encoding="utf-8")
 txt = "\n".join(lines)
-pathlib.Path("/root/_sft_clean_report.txt").write_text(txt, encoding="utf-8")
+pathlib.Path("<HOME>/_sft_clean_report.txt").write_text(txt, encoding="utf-8")
 print()
 print(txt)
 print("\n写出 %s（%d MB）" % (OUT, OUT.stat().st_size // (1024 * 1024)))

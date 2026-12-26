@@ -5,9 +5,9 @@ import pathlib
 
 import numpy as np
 
-MASKS = pathlib.Path("/root/v21/masks")
-NEW = pathlib.Path("/root/autodl-tmp/corpus-v21")
-V20 = pathlib.Path("/root/autodl-tmp/corpus-v20")
+MASKS = pathlib.Path("<HOME>/v21/masks")
+NEW = pathlib.Path("<CKPT_DIR>/corpus-v21")
+V20 = pathlib.Path("<CKPT_DIR>/corpus-v20")
 
 
 def shards(p):

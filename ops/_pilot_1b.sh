@@ -5,7 +5,7 @@
 #   ① 峰值显存 ② 真实吞吐 ③ Muon 在 1B 是否仍领先 AdamW ④ 数据管线是否正常
 # 所以这里只跑 0.3B token 一支臂（约 6–7 小时），两支臂并行 = 同一晚上拿到对照。
 #
-# 用法（在训练机 /root/autodl-tmp/rf 下）：
+# 用法（在训练机 ${CKPT_DIR}/rf 下）：
 #   bash ops/_pilot_1b.sh --gpu 0 --arm muon  --tokens 0.3e9
 #   bash ops/_pilot_1b.sh --gpu 1 --arm adamw --tokens 0.3e9
 #
@@ -18,8 +18,8 @@ set -eu
 GPU=0
 ARM=muon
 TOKENS=0.3e9
-DATA=/root/autodl-tmp/corpus-65k
-OUT=/root/autodl-tmp/pilot1b
+DATA=${CKPT_DIR}/corpus-65k
+OUT=${CKPT_DIR}/pilot1b
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -32,8 +32,8 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-PY=/root/miniconda3/bin/python
-[ -x "$PY" ] || PY=/root/miniconda3-py311/bin/python
+PY=${HOME}/miniconda3/bin/python
+[ -x "$PY" ] || PY=${HOME}/miniconda3-py311/bin/python
 TAG="P1B-${ARM}"
 mkdir -p "$OUT"
 
@@ -76,6 +76,6 @@ fi
 echo "== pilot 1B · arm=$ARM · gpu=$GPU · tokens=$TOKENS =="
 echo "   out=$OUT/$TAG.*  （显存/吞吐看 $OUT/$TAG.jsonl）"
 nvidia-smi --query-gpu=index,memory.used,memory.total --format=csv,noheader
-cd /root/autodl-tmp/rf
-PYTHONPATH=/root/autodl-tmp/rf PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+cd ${CKPT_DIR}/rf
+PYTHONPATH=${CKPT_DIR}/rf PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
   "$PY" -u -m research.pretrain500 "${COMMON[@]}"

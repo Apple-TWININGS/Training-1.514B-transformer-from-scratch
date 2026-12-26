@@ -8,8 +8,8 @@ import json
 import pathlib
 from collections import Counter, defaultdict
 
-P = pathlib.Path("/root/autodl-tmp/sft/pair_v9_clean3.json")
-OUT = pathlib.Path("/root/_sft_dup_audit.md")
+P = pathlib.Path("<CKPT_DIR>/sft/pair_v9_clean3.json")
+OUT = pathlib.Path("<HOME>/_sft_dup_audit.md")
 
 d = json.loads(P.read_text(encoding="utf-8"))
 it = d["sft"] if isinstance(d, dict) else d

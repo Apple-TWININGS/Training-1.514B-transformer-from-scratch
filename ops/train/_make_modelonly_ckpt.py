@@ -9,8 +9,8 @@ import pathlib
 
 import torch
 
-SRC = pathlib.Path("/root/autodl-tmp/ckpt_31b_v2/ckpt_stable_step200200.pt")
-DST = pathlib.Path("/root/autodl-tmp/ckpt_31b_v2/M1_5B_15p86_step200000_modelonly.pt")
+SRC = pathlib.Path("<CKPT_DIR>/ckpt_31b_v2/ckpt_stable_step200200.pt")
+DST = pathlib.Path("<CKPT_DIR>/ckpt_31b_v2/M1_5B_15p86_step200000_modelonly.pt")
 
 print("读源:", SRC, flush=True)
 blob = torch.load(SRC, map_location="cpu", weights_only=False)

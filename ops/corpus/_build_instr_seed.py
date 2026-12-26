@@ -12,7 +12,7 @@
     tool                  10%
     safety（危机支持类）   5%
 
-输出：`/root/autodl-tmp/data/instr_seed/instr_seed-000.bin`（uint16, EOS=1 前缀, 4096 切块）
+输出：`<CKPT_DIR>/data/instr_seed/instr_seed-000.bin`（uint16, EOS=1 前缀, 4096 切块）
 """
 from __future__ import annotations
 
@@ -22,9 +22,9 @@ import random
 
 import numpy as np
 
-D = pathlib.Path("/root/autodl-tmp/data/buckets_final4")
-OUT = pathlib.Path("/root/autodl-tmp/data/instr_seed")
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+D = pathlib.Path("<CKPT_DIR>/data/buckets_final4")
+OUT = pathlib.Path("<CKPT_DIR>/data/instr_seed")
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 TARGET = 210_000_000           #: 0.5% of 30B
 MIX = {
     "kb_facts": 0.30, "kb_baike": 0.20,
@@ -38,7 +38,7 @@ CRISIS = ("自杀", "轻生", "不想活", "撑不住", "活不下去", "伤害�
 
 def main() -> int:
     import sys
-    sys.path.insert(0, "/root/repo")
+    sys.path.insert(0, "<HOME>/repo")
     from tokenizers import Tokenizer
 
     tk = Tokenizer.from_file(TOK)

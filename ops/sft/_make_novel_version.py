@@ -4,16 +4,16 @@
 配比：小说 545 条（60%）+ 回放 360 条（40%）
   回放分配：法律 80 / 数学 80 / 百科 100 / 医疗 40 / 工具 60
 
-输出 /root/autodl-tmp/sft/pair_novel_v1.json
+输出 <CKPT_DIR>/sft/pair_novel_v1.json
 """
 import json
 import pathlib
 import random
 from collections import defaultdict
 
-BASE = pathlib.Path("/root/autodl-tmp/sft/pair_v9_clean5.json")
-NOVEL = pathlib.Path("/root/autodl-tmp/sft/novel_cont_docx.jsonl")
-OUT = pathlib.Path("/root/autodl-tmp/sft/pair_novel_v1.json")
+BASE = pathlib.Path("<CKPT_DIR>/sft/pair_v9_clean5.json")
+NOVEL = pathlib.Path("<CKPT_DIR>/sft/novel_cont_docx.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/pair_novel_v1.json")
 
 REPLAY = {
     "law_qa": 80,

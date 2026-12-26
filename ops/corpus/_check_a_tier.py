@@ -9,7 +9,7 @@ import csv
 import pathlib
 import re
 
-BOOKS = pathlib.Path(r"D:\from-laptop\books")
+BOOKS = pathlib.Path(r"<LOCAL_DATA>\books")
 
 
 def norm(s: str) -> str:

@@ -37,8 +37,8 @@ import numpy as np
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 REPO = "wikimedia/wikipedia"
 CONFIG = "20231101.en"
-WORK = pathlib.Path("/root/enwiki")
-OUTROOT = pathlib.Path("/root/enwiki_bins")
+WORK = pathlib.Path("<HOME>/enwiki")
+OUTROOT = pathlib.Path("<HOME>/enwiki_bins")
 FLUSH_TOKENS = 4_000_000
 SHARD_TOKENS = 400_000_000
 
@@ -82,7 +82,7 @@ def main():
     ap.add_argument("--min-hits", type=int, default=12)
     ap.add_argument("--min-chars", type=int, default=1500)
     ap.add_argument("--batch", type=int, default=1000)
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
     a = ap.parse_args()
 
     download()

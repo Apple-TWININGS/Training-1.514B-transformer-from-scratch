@@ -5,14 +5,14 @@ import time
 
 import torch
 
-sys.path.insert(0, "/root/autodl-tmp/Training-a-transformer-from-scratch")
-sys.path.insert(0, "/root/autodl-tmp/Training-a-transformer-from-scratch/research")
+sys.path.insert(0, "<CKPT_DIR>/Training-a-transformer-from-scratch")
+sys.path.insert(0, "<CKPT_DIR>/Training-a-transformer-from-scratch/research")
 from pretrain500 import GPT500  # noqa: E402
 from tokenizers import Tokenizer  # noqa: E402
 
 ARCH = dict(vocab=65536, d=2304, n_layer=28, n_head=16, n_kv=4, hidden=5120,
             max_seq=4096, modern=True, tie=True)
-CKPT = "/root/autodl-tmp/ours/sft_v7b.pt"
+CKPT = "<CKPT_DIR>/ours/sft_v7b.pt"
 
 sd = torch.load(CKPT, map_location="cpu")
 sd = sd.get("model") or sd.get("state_dict") or sd
@@ -20,7 +20,7 @@ sd = {k.replace("module.", "", 1): v for k, v in sd.items()}
 model = GPT500(**ARCH)
 model.load_state_dict(sd, strict=False)
 model = model.to("cuda:0", torch.bfloat16).eval()
-tok = Tokenizer.from_file("/root/autodl-tmp/Training-a-transformer-from-scratch/tokenizer65k/tokenizer.json")
+tok = Tokenizer.from_file("<CKPT_DIR>/Training-a-transformer-from-scratch/tokenizer65k/tokenizer.json")
 
 
 @torch.no_grad()

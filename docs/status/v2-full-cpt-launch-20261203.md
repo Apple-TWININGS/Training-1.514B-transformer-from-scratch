@@ -6,7 +6,7 @@
 
 - 16:27 起，002（2×A800）从 **resume93（step 169,500 / 33.33B token）** 继续训 **12.5B token**，
   直到预算 **45.825B**：`总步数 233,078`，剩余约 **63,578 步**。
-- 日志：`/root/_v2_full.log`；输出：`/root/autodl-tmp/ckpt_v2_full/latest.pt`（每 1000 步原子写，约 2.5h 一次）。
+- 日志：`<HOME>/_v2_full.log`；输出：`<CKPT_DIR>/ckpt_v2_full/latest.pt`（每 1000 步原子写，约 2.5h 一次）。
 - 启动即 `续训 step 169500 · 进度 73%（base 阶段）`；首步 loss 3.1–3.5，gnorm 0.5–1.4，19.6k tok/s 爬坡中（稳态 ~21.7k）。
 - 按 21.7k tok/s 估算：**ETA ≈ 6.7 天**（12.5B tokens；2026-12-10 前后）。
 - 2h 巡检：`.cache/pilot_monitor.py` → `docs/bench/v2-full-monitor.jsonl`（loss/tok/s/gnorm/val/ckpt/磁盘）。
@@ -17,12 +17,12 @@
 - pilot 硬闸：1B 后 val ≤ **3.9006**（baseline 3.9506 − 0.05）、NaN=0、gnorm p99<5。
 - 实际在 **step 171,200（≈0.33B）** 时 val = **3.8840（−0.0666）**，NaN=0、gnorm 0.5–1.4，已提前过闸；
   剩余 0.67B 的边际验证收益低，而 GPU 停一天=全量晚一天。
-- 因此 16:26 停 pilot（checkpoint 保留在 `/root/autodl-tmp/ckpt_v2_pilot1b3/latest.pt`，step 171,000），
+- 因此 16:26 停 pilot（checkpoint 保留在 `<CKPT_DIR>/ckpt_v2_pilot1b3/latest.pt`，step 171,000），
   16:27 起全量；pilot 的 4-profile 语料不动（留作对照/复跑）。
 
 ## 3. 全量语料 `corpus-v2-full`（15.73B，11 profiles）
 
-目录：`/root/autodl-tmp/corpus-v2-full`（全部 symlink，不额外占盘）。采样按 profile 文件大小加权
+目录：`<CKPT_DIR>/corpus-v2-full`（全部 symlink，不额外占盘）。采样按 profile 文件大小加权
 （`V2Sampler` 原有逻辑），训 12.5B ≈ 接近一遍过 15.73B，实际消耗约：
 
 | profile | 语料 | 预计训练 tokens（按比例） |
@@ -47,12 +47,12 @@
 ## 4. 启动命令（可复现）
 
 ```bash
-cd /root/repo && TRAIN_COMPILE=1 SAMPLER_FF=0 \
-  V2_CORP=/root/autodl-tmp/corpus-v2-full \
+cd <HOME>/repo && TRAIN_COMPILE=1 SAMPLER_FF=0 \
+  V2_CORP=<CKPT_DIR>/corpus-v2-full \
   NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 PREFETCH_DEPTH=16 \
   torchrun --nproc_per_node=2 --master_port=29612 \
   ops/train/_train_1b_v2_smoke.py --config config-1_5b.yaml \
-  --micro 3 --seq 4096 --accum 8 --out /root/autodl-tmp/ckpt_v2_full \
+  --micro 3 --seq 4096 --accum 8 --out <CKPT_DIR>/ckpt_v2_full \
   --tokens 45.825e9 --stages 0.75,0.93 --save-every 1000 --log-every 10
 ```
 

@@ -10,7 +10,7 @@
     4. 分词器 md5 与本地 `tokenizer65k/tokenizer.json` 是否一致
 
 用法（在装 manifest 的机器上跑；本机跑就 --manifest 指向下载下来的那份）：
-    python ops/check_corpus65k.py --manifest /root/autodl-tmp/corpus-65k/manifest.json --root /root/autodl-tmp/corpus-65k
+    python ops/check_corpus65k.py --manifest <CKPT_DIR>/corpus-65k/manifest.json --root <CKPT_DIR>/corpus-65k
     python ops/check_corpus65k.py --manifest D:\\my_projects\\_dsh_gpu\\_manifest_65k.json   # 只核数和口径
 """
 from __future__ import annotations

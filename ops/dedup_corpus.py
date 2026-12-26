@@ -10,8 +10,8 @@ v1 的教训：`np.fromfile` 把整个 profile 读进内存 —— `code` 是 17
     · 内存峰值 = 一块(64 MB) + 一篇的哈希(<40 KB) + 输出缓冲(200 MB)。
 
 用法：
-    python ops/dedup_corpus.py --root /root/autodl-tmp/corpus-65k \
-        --out /root/autodl-tmp/corpus-65k-v2 --threshold 0.10 [--dry-run]
+    python ops/dedup_corpus.py --root <CKPT_DIR>/corpus-65k \
+        --out <CKPT_DIR>/corpus-65k-v2 --threshold 0.10 [--dry-run]
 """
 from __future__ import annotations
 
@@ -161,8 +161,8 @@ def process(name: str, src: pathlib.Path, dst: pathlib.Path, thr: float, dry: bo
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default="/root/autodl-tmp/corpus-65k")
-    ap.add_argument("--out", default="/root/autodl-tmp/corpus-65k-v2")
+    ap.add_argument("--root", default="<CKPT_DIR>/corpus-65k")
+    ap.add_argument("--out", default="<CKPT_DIR>/corpus-65k-v2")
     ap.add_argument("--threshold", type=float, default=0.10)
     ap.add_argument("--profiles", default=",".join(DIRTY))
     ap.add_argument("--only", help="只跑指定 profile（逗号分隔），便于先小规模验证")

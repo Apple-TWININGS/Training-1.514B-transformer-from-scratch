@@ -11,7 +11,7 @@
 ------------------------------------------------------
 1. 打包下载（``_dsh_gpu/ssh_run.py``，只读）::
 
-       python ssh_run.py --env gpu.env.nma1.bak get /tmp/cs-reports.tgz ./cs-reports.tgz
+       python ssh_run.py --env gpu.env.<TRAIN_HOST>.bak get /tmp/cs-reports.tgz ./cs-reports.tgz
        tar -xzf cs-reports.tgz -C <SRC>
 
 2. 归位 + 生成清单::
@@ -32,7 +32,7 @@ PROJECT = pathlib.Path(__file__).resolve().parents[1]
 OUT = PROJECT / "research" / "results"
 MANIFEST = OUT / "posttrain-reports-manifest.json"
 
-#: 远程目录 → 本仓库文件名。左边是 ``/root/autodl-tmp/`` 下的相对路径，
+#: 远程目录 → 本仓库文件名。左边是 ``<CKPT_DIR>/`` 下的相对路径，
 #: 右边是入库名：**保留远程的序号前缀**（``0-`` ``1-`` ``2-`` ``3-``），
 #: 因为那正是「谁是基座、谁是 CPT」的信息，改名会把它抹掉。
 MAPPING: list[tuple[str, str]] = [
@@ -50,12 +50,12 @@ MAPPING: list[tuple[str, str]] = [
     ("posttrain-sft-notes/2-sft-wiki.report.json", "sft-notes-report-2-sft-wiki.json"),
 ]
 
-MACHINE = ("NVIDIA A800 80GB PCIe (AutoDL connect.nma1); torch 2.11.0+cu128; "
+MACHINE = ("NVIDIA A800 80GB PCIe (AutoDL <TRAIN_HOST>); torch 2.11.0+cu128; "
            "cuda 12.8; device cuda:0")
 PRODUCER = "research/posttrain.py（--report 参数写出；每个阶段一份）"
-FETCH = ("python ssh_run.py --env gpu.env.nma1.bak get /tmp/cs-reports.tgz ./cs-reports.tgz "
+FETCH = ("python ssh_run.py --env gpu.env.<TRAIN_HOST>.bak get /tmp/cs-reports.tgz ./cs-reports.tgz "
          "&& tar -xzf cs-reports.tgz -C <SRC> && python -m research.assemble_posttrain_reports --src <SRC>")
-REMOTE_ROOT = "/root/autodl-tmp"
+REMOTE_ROOT = "<CKPT_DIR>"
 
 
 def _digests(path: pathlib.Path) -> tuple[str, str, int]:

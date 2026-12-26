@@ -20,7 +20,7 @@ import json
 import pathlib
 import re
 
-SRC = pathlib.Path(r"D:\Users\wangx37\Documents\新建文件夹\陈深儿子的回答.md")
+SRC = pathlib.Path(r"<USER_HOME>\Documents\新建文件夹\陈深儿子的回答.md")
 OUT = pathlib.Path("docs/evidence-20261030/shen_qa.json")
 
 

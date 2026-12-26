@@ -30,7 +30,7 @@ import sys
 import time
 
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 ROOT = T / "corpus-raw"           #: 产出的正文（与分词器无关，先攒着）
 CACHE = T / "_hfdl"
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")

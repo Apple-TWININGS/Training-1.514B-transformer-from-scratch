@@ -2,15 +2,15 @@
 """给 _eval610.py 加「常识陷阱 20 题」独立 suite（不改 610 口径）2026-11-15 05:50"""
 import io
 
-P = "/root/repo/ops/eval/_eval610.py"
+P = "<HOME>/repo/ops/eval/_eval610.py"
 s = io.open(P, encoding="utf-8").read()
 
 if "trick" in s:
     print("已有 trick suite")
 else:
-    s = s.replace('    "supp": "/root/autodl-tmp/bench/supp_200.json",\n}',
-                  '    "supp": "/root/autodl-tmp/bench/supp_200.json",\n'
-                  '    "trick": "/root/autodl-tmp/bench/trick_20.json",\n}', 1)
+    s = s.replace('    "supp": "<CKPT_DIR>/bench/supp_200.json",\n}',
+                  '    "supp": "<CKPT_DIR>/bench/supp_200.json",\n'
+                  '    "trick": "<CKPT_DIR>/bench/trick_20.json",\n}', 1)
 
     #: 把 trick 加进 plan，但合计只算前三个（保持 610）
     s = s.replace(

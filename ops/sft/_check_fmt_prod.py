@@ -69,8 +69,8 @@ def run(path, name):
 
 if __name__ == "__main__":
     out = {}
-    for p, nm in [("/root/autodl-tmp/sft/pair_industrial_fmt_rules_c50k.json", "industrial"),
-                  ("/root/autodl-tmp/sft/pair_code_fmt.json", "code")]:
+    for p, nm in [("<CKPT_DIR>/sft/pair_industrial_fmt_rules_c50k.json", "industrial"),
+                  ("<CKPT_DIR>/sft/pair_code_fmt.json", "code")]:
         out[nm] = run(p, nm)
         sys.stdout.flush()
     json.dump(out, open("/tmp/sft_audit/fmt_check.json", "w", encoding="utf-8"),

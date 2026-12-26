@@ -6,7 +6,7 @@
 
 ## 1. 输入与证据
 
-- 输入：`D:/from-laptop/_bench_supp_200.json`（200 题，domain 140）。
+- 输入：`<LOCAL_DATA>/_bench_supp_200.json`（200 题，domain 140）。
 - 该文件与仓库内 `docs/bench/20261113/supp_200.json` **sha256 前 16 位相同**（`60545445f0419e47`），
   说明拿到的是同一份公开副本，不是内部稿。
 - 逐题扫描 `q + want + gold`，严格黑名单命中 **0** 条（domain）。

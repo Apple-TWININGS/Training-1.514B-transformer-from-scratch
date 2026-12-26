@@ -45,7 +45,7 @@ def score(item, ans):
 
 def main():
     model_dir, out = sys.argv[1], sys.argv[2]
-    items = [json.loads(l) for l in open("/root/autodl-tmp/eval_k12_200.jsonl", encoding="utf-8")]
+    items = [json.loads(l) for l in open("<CKPT_DIR>/eval_k12_200.jsonl", encoding="utf-8")]
     tok = AutoTokenizer.from_pretrained(model_dir, trust_remote_code=True)
     model = AutoModelForCausalLM.from_pretrained(model_dir, torch_dtype=torch.bfloat16,
                                                  device_map="cuda", trust_remote_code=True)

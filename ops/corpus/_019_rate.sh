@@ -1,6 +1,6 @@
 #!/bin/bash
 #: 测 019 上 tar 的上传速率（60 秒采样）
-f=/root/_ocr_bundle.tar
+f=${HOME}/_ocr_bundle.tar
 [ -f "$f" ] || { echo "  文件还没出现"; exit 0; }
 s1=$(stat -c %s "$f")
 sleep 60

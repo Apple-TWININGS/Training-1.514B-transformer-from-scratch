@@ -10,7 +10,7 @@ import json
 import pathlib
 import re
 
-BASE = pathlib.Path(r"C:\Users\wangx37\.dsh\attachments\v1\files")
+BASE = pathlib.Path(r"<USER_HOME>\.dsh\attachments\v1\files")
 FILES = {
     "风控量化卡片": "6c/6cd285ecf86bf8c408e191ef1a46afeb37c8af8408fa1382339ed0ac8f5ef43b/风控量化卡片.html",
     "工程师卡片": "64/64b25fd99fdb2f5ae60cc6d7412809bd063b35284fa8250eb314fae6ccd48345/工程师卡片.html",

@@ -10,7 +10,7 @@ import json
 import pathlib
 from collections import Counter
 
-P = pathlib.Path("/root/autodl-tmp/sft/pair_v9_clean2.json")
+P = pathlib.Path("<CKPT_DIR>/sft/pair_v9_clean2.json")
 MAX_REP = 4.0
 TOTAL = 200_000          #: 目标 SFT 条数（原 583k 太大，且 law/math 占比过高）
 

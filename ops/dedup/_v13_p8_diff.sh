@@ -1,11 +1,11 @@
 set -u
-PY=/root/miniconda3/bin/python
+PY=${HOME}/miniconda3/bin/python
 $PY - <<'PY'
 import json, os
-S='/root/autodl-tmp/corpus-v13'
+S='${CKPT_DIR}/corpus-v13'
 man=json.load(open(S+'/manifest.json'))['profiles']
-s1=json.load(open('/root/autodl-tmp/_v13work/fp/stats.json'))['profiles']
-s2=json.load(open('/root/autodl-tmp/_v13work/fp2/stats.json'))['profiles']
+s1=json.load(open('${CKPT_DIR}/_v13work/fp/stats.json'))['profiles']
+s2=json.load(open('${CKPT_DIR}/_v13work/fp2/stats.json'))['profiles']
 print('%-14s %14s %14s %12s'%('profile','tok_run1','tok_run2','delta'))
 bad=[]
 for n in sorted(man):
@@ -29,4 +29,4 @@ for n,t1,t2,d in bad:
 PY
 echo
 echo "=== 顶层 corpus-* 目录与时间戳 ==="
-ls -ld /root/autodl-tmp/corpus-* 2>/dev/null
+ls -ld ${CKPT_DIR}/corpus-* 2>/dev/null

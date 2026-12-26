@@ -6,10 +6,10 @@
 用法
 ----
     # 1) 记录 SFT 前的基线（模型生成 → 执行 → 判分）
-    python _code_eval40.py --model /root/ckpt_30b/latest.pt --out baseline.json
+    python _code_eval40.py --model <HOME>/ckpt_30b/latest.pt --out baseline.json
 
     # 2) SFT 后再跑一次，自动对比
-    python _code_eval40.py --model /root/ckpt_sft/latest.pt --out after.json --baseline baseline.json
+    python _code_eval40.py --model <HOME>/ckpt_sft/latest.pt --out after.json --baseline baseline.json
 
 题库
 ----

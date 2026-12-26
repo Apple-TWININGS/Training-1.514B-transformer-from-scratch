@@ -5,7 +5,7 @@ held-out 文本 = 610 题库（v3 285 + 工具 125 + 知识/英语/翻译 200）
 这些题面与训练数据零重合（见 README 判据章节），因此可当作 OOD 文本。
 
 用法（002）：
-  /root/miniconda3/bin/python ops/eval/_ppl.py --ckpt <ckpt.pt> --name v11v2 --out /root/autodl-tmp/eval/ppl_<name>.json
+  <HOME>/miniconda3/bin/python ops/eval/_ppl.py --ckpt <ckpt.pt> --name v11v2 --out <CKPT_DIR>/eval/ppl_<name>.json
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ import time
 import torch
 from tokenizers import Tokenizer
 
-EV = "/root/repo/ops/eval/_eval610.py"
+EV = "<HOME>/repo/ops/eval/_eval610.py"
 
 
 def load_ev():
@@ -63,7 +63,7 @@ def main() -> int:
     ap.add_argument("--corpus", default="both", choices=["bench", "prose", "both"])
     a = ap.parse_args()
     ev = load_ev()
-    root = pathlib.Path("/root/repo")
+    root = pathlib.Path("<HOME>/repo")
     tok = Tokenizer.from_file(ev.TOK)
     text = bench_text(root)
     model = ev.build(a.ckpt)

@@ -1,13 +1,13 @@
 #!/bin/bash
 set -u
 echo '=== docs.jsonl 一行 ==='
-head -1 /root/qscore_pilot/docs.jsonl
+head -1 ${HOME}/qscore_pilot/docs.jsonl
 echo '=== 行数 ==='
-wc -l /root/qscore_pilot/docs.jsonl
+wc -l ${HOME}/qscore_pilot/docs.jsonl
 echo '=== 按分数阈值的累计 token 占比（全 pilot 池） ==='
-/root/miniconda3/bin/python - <<'PY'
+${HOME}/miniconda3/bin/python - <<'PY'
 import json, pathlib
-rows = [json.loads(l) for l in pathlib.Path('/root/qscore_pilot/docs.jsonl').read_text(encoding='utf-8').splitlines() if l.strip()]
+rows = [json.loads(l) for l in pathlib.Path('${HOME}/qscore_pilot/docs.jsonl').read_text(encoding='utf-8').splitlines() if l.strip()]
 print('字段', list(rows[0]))
 tot = sum(r.get('n', r.get('n_tokens', 0)) or 0 for r in rows)
 print(f'总 token {tot:,} · 文档 {len(rows):,}')

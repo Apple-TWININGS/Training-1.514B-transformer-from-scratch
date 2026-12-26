@@ -8,7 +8,7 @@ import sys
 
 import numpy as np
 
-ROOT = pathlib.Path("/root/autodl-tmp/corpus-v2-full-v8i12")
+ROOT = pathlib.Path("<CKPT_DIR>/corpus-v2-full-v8i12")
 MAX_TOK = 4_000_000
 MAX_DOCS = 3000
 SH, K, BANDS, JAC = 8, 64, 16, 0.80
@@ -130,7 +130,7 @@ def main():
             hit += int(dup)
         cross[f"{a}~{b}"] = round(100 * hit / max(1, len(sigs[a])), 1)
         print("CROSS", a, "~", b, cross[f"{a}~{b}"], "%", flush=True)
-    pathlib.Path("/root/_audit_v8i12.json").write_text(
+    pathlib.Path("<HOME>/_audit_v8i12.json").write_text(
         json.dumps({"stats": stats, "cross_pct": cross}, ensure_ascii=False, indent=1), encoding="utf-8")
 
 

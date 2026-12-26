@@ -26,9 +26,9 @@ sys.path.insert(0, str(R))
 sys.path.insert(0, str(G))
 
 BASE = "http://127.0.0.1:8765"
-PY = r"C:\Users\wangx37\AppData\Local\Python\bin\python.exe"
-REMOTE = {"L6": "/root/autodl-tmp/_lesson/L6.pt", "L5": "/root/autodl-tmp/_lesson/L5.pt",
-          "L4": "/root/autodl-tmp/_lesson/L4.pt", "L3": "/root/autodl-tmp/_lesson/L3.pt"}
+PY = r"<USER_HOME>\AppData\Local\Python\bin\python.exe"
+REMOTE = {"L6": "<CKPT_DIR>/_lesson/L6.pt", "L5": "<CKPT_DIR>/_lesson/L5.pt",
+          "L4": "<CKPT_DIR>/_lesson/L4.pt", "L3": "<CKPT_DIR>/_lesson/L3.pt"}
 
 
 def post(**kw) -> None:
@@ -55,12 +55,12 @@ def remote_answer(arm: str, prompt: str) -> str:
     f = pathlib.Path(tempfile.gettempdir()) / f"_ws_{arm}.txt"
     f.write_text(prompt, encoding="utf-8")
     subprocess.run([PY, "ssh_run.py", "--env", "gpu.env.oldbox", "put", str(f),
-                    "/root/autodl-tmp/_lesson/_wall_prompt.txt"],
+                    "<CKPT_DIR>/_lesson/_wall_prompt.txt"],
                    cwd=str(G), capture_output=True, timeout=180)
     sh = G / "_ws_run.sh"
-    sh.write_text("cd /root/autodl-tmp && PYTHONPATH=/root/autodl-tmp/rf "
-                  f"/root/miniconda3/bin/python -u /root/autodl-tmp/_answer_once.py "
-                  f"{REMOTE[arm]} /root/autodl-tmp/_lesson/_wall_prompt.txt 2>/dev/null\n",
+    sh.write_text("cd <CKPT_DIR> && PYTHONPATH=<CKPT_DIR>/rf "
+                  f"<HOME>/miniconda3/bin/python -u <CKPT_DIR>/_answer_once.py "
+                  f"{REMOTE[arm]} <CKPT_DIR>/_lesson/_wall_prompt.txt 2>/dev/null\n",
                   encoding="ascii")
     out = subprocess.run([PY, "ssh_run.py", "--env", "gpu.env.oldbox", "-f", str(sh)],
                          cwd=str(G), capture_output=True, timeout=600)

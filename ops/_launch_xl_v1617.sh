@@ -15,10 +15,10 @@
 #  两臂**并行**（卡现在全空）：每臂 65,870 步 × 16,384 tok/step = 1.079e9 token。
 #  当时"~2.4 小时"是和 A1 挤卡时的数，现在独占一张卡，应当更快。
 set -u
-T=/root/autodl-tmp
+T=${CKPT_DIR}
 D=$T/sftnb
 REPO=$T/Training-a-transformer-from-scratch
-PY=/root/miniconda3-py311/bin/python
+PY=${HOME}/miniconda3-py311/bin/python
 cd "$REPO" || exit 1
 date '+%m-%d %H:%M:%S'
 
@@ -57,7 +57,7 @@ echo "########## 2) 核对语料（行数 / md5）—— EXPECT_N 是脚本自�
 $PY - <<'PY'
 import hashlib, json, pathlib
 for v, exp in (("v18", 87194), ("v19", 92187)):
-    p = pathlib.Path(f"/root/autodl-tmp/sft-qa5-{v}.json")
+    p = pathlib.Path(f"${CKPT_DIR}/sft-qa5-{v}.json")
     if not p.is_file():
         print(f"  ✗ {p} 不在"); continue
     raw = p.read_bytes()
@@ -80,11 +80,11 @@ echo
 echo "########## 4) 写边车（名字←→语料的真实对应，别让它只活在聊天记录里）##########"
 $PY - <<'PY'
 import json, pathlib
-D = pathlib.Path("/root/autodl-tmp/sftnb")
+D = pathlib.Path("${CKPT_DIR}/sftnb")
 info = {
-    "xlv16": {"corpus": "/root/autodl-tmp/sft-qa5-v18.json", "corpus_rows": 87194,
+    "xlv16": {"corpus": "${CKPT_DIR}/sft-qa5-v18.json", "corpus_rows": 87194,
               "note": "臂名按用户要求沿用 xlv16；语料其实是 v18。旧的坏臂已移到 archive/"},
-    "xlv17": {"corpus": "/root/autodl-tmp/sft-qa5-v19.json", "corpus_rows": 92187,
+    "xlv17": {"corpus": "${CKPT_DIR}/sft-qa5-v19.json", "corpus_rows": 92187,
               "note": "臂名按用户要求沿用 xlv17；语料其实是 v19（含算术批 2,367 行）。旧坏臂已移 archive/"},
 }
 for tag, d in info.items():

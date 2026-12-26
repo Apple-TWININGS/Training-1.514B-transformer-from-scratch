@@ -24,17 +24,17 @@ import urllib.request
 
 import numpy as np
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 EOS = 1
-CANDS = [pathlib.Path("/root/autodl-tmp/corpus-v21/law_zh2"),
-         pathlib.Path("/root/autodl-tmp/corpus-v20/law_gov"),
-         pathlib.Path("/root/autodl-tmp/corpus-v21/law_gov"),
-         pathlib.Path("/root/autodl-tmp/corpus-v20/law_zh2")]
+CANDS = [pathlib.Path("<CKPT_DIR>/corpus-v21/law_zh2"),
+         pathlib.Path("<CKPT_DIR>/corpus-v20/law_gov"),
+         pathlib.Path("<CKPT_DIR>/corpus-v21/law_gov"),
+         pathlib.Path("<CKPT_DIR>/corpus-v20/law_zh2")]
 CITE = re.compile(r"《([^》]{2,40})》\s*第\s*([0-9一二三四五六七八九十百千零〇]+)\s*条")
-OUT = pathlib.Path("/root/autodl-tmp/sft/law_long_trial.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/law_long_trial.jsonl")
 API = "https://api.deepseek.com/v1/chat/completions"
 MODEL = "deepseek-flash"
 

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """把 2026-11-18 的离线重判结果写回榜单与答卷库
 
-输入：`D:\from-laptop\_rejudge\<tag>\<tag>_rejudged_{v3,tool,supp,trick}.jsonl`
+输入：`<LOCAL_DATA>\_rejudge\<tag>\<tag>_rejudged_{v3,tool,supp,trick}.jsonl`
       （由 `ops/eval/_rejudge_610.py` 用当前判据 research/bench_judge.py 生成）
 输出：① `docs/bench/answers/<tag>/` 存重判后的答卷（可复核）
       ② `docs/bench/board610.json` 对应行改成本次重判的总分/逐维/judge=v5.6，
@@ -17,7 +17,7 @@ import shutil
 REPO = pathlib.Path(__file__).resolve().parents[2]
 BOARD = REPO / "docs/bench/board610.json"
 ANS = REPO / "docs/bench/answers"
-SRC = pathlib.Path(r"D:\from-laptop\_rejudge")
+SRC = pathlib.Path(r"<LOCAL_DATA>\_rejudge")
 
 #: tag → 榜单里的 model 名（None = 不上榜，只归档答卷）
 MAP = {

@@ -2,11 +2,11 @@
 """v2 全量数据审计：跨语料 13-gram 重叠 / 源内去重 / 噪声与质量 / 长度分布。
 
 在 002 上跑（只读，不占 GPU）：
-  /root/miniconda3/bin/python ops/corpus/_audit_data_quality.py \
-      --new /root/autodl-tmp/ladder_10b_final \
-      --old /root/autodl-tmp/corpus-v21 \
-      --out-json /root/autodl-tmp/_v2_data_audit.json \
-      --out-md /root/autodl-tmp/_v2_data_audit.md \
+  <HOME>/miniconda3/bin/python ops/corpus/_audit_data_quality.py \
+      --new <CKPT_DIR>/ladder_10b_final \
+      --old <CKPT_DIR>/corpus-v21 \
+      --out-json <CKPT_DIR>/_v2_data_audit.json \
+      --out-md <CKPT_DIR>/_v2_data_audit.md \
       --old-tokens 60000000 --new-tokens 15000000
 
 13-gram 用 token 级（两边同一 tokenizer），doc 边界用 EOS=1。
@@ -134,15 +134,15 @@ def new_docs(root: str, max_docs: int, max_tokens: int):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--new", default="/root/autodl-tmp/ladder_10b_final")
-    ap.add_argument("--old", default="/root/autodl-tmp/corpus-v21")
+    ap.add_argument("--new", default="<CKPT_DIR>/ladder_10b_final")
+    ap.add_argument("--old", default="<CKPT_DIR>/corpus-v21")
     ap.add_argument("--ngram", type=int, default=DEFAULT_N)
     ap.add_argument("--old-tokens", type=int, default=60_000_000)
     ap.add_argument("--new-tokens", type=int, default=15_000_000)
     ap.add_argument("--max-docs", type=int, default=30000)
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
-    ap.add_argument("--out-json", default="/root/autodl-tmp/_v2_data_audit.json")
-    ap.add_argument("--out-md", default="/root/autodl-tmp/_v2_data_audit.md")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
+    ap.add_argument("--out-json", default="<CKPT_DIR>/_v2_data_audit.json")
+    ap.add_argument("--out-md", default="<CKPT_DIR>/_v2_data_audit.md")
     a = ap.parse_args()
     t0 = time.time()
 

@@ -7,8 +7,8 @@ import urllib.request
 KEY = os.environ["API_KEY"]
 BASE = os.environ.get("API_BASE", "https://api.deepseek.com/v1")
 MODEL = os.environ.get("API_MODEL", "deepseek-chat")
-TASKS = "/root/gk_expand_tasks.jsonl"
-OUT = "/root/gk_expand_done.jsonl"
+TASKS = "<HOME>/gk_expand_tasks.jsonl"
+OUT = "<HOME>/gk_expand_done.jsonl"
 
 SYS = ("你是中文技术编辑。任务：把给定的「短答案」扩写成 200-300 字、3-5 句的完整介绍。"
        "硬性要求：①保留原答案里的全部事实（名称、数字、年份、型号）不得改动；"

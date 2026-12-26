@@ -223,13 +223,13 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True, choices=["cfe", "zhwiki", "mnbvc"])
     ap.add_argument("--out", required=True, help="输出 bin 目录")
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
     ap.add_argument("--shard-tokens", type=int, default=50_000_000)
     ap.add_argument("--limit-tokens", type=int, default=0, help="0 = 不限")
     ap.add_argument("--proc", default="", help="a/b：第 a 组共 b 组（多进程）")
     a = ap.parse_args()
 
-    src_dir = pathlib.Path("/root/autodl-tmp/dl") / a.src
+    src_dir = pathlib.Path("<CKPT_DIR>/dl") / a.src
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     tk = Tokenizer.from_file(a.tok)

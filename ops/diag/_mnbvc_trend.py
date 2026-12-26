@@ -8,7 +8,7 @@ import statistics
 
 def load():
     rows = []
-    for line in io.open("/root/autodl-tmp/ckpt_31b_v2/log.jsonl", encoding="utf-8"):
+    for line in io.open("<CKPT_DIR>/ckpt_31b_v2/log.jsonl", encoding="utf-8"):
         line = line.strip()
         if not line:
             continue

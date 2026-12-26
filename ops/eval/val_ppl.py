@@ -9,19 +9,19 @@ import json, pathlib, re
 
 import paramiko
 
-HOST = "connect.nma1.seetacloud.com"
-KEY = r"D:\from-laptop\.ssh\a800"
-REMOTE_PATH = "/root/_val_trend.py"
+HOST = "<TRAIN_HOST>"
+KEY = r"<LOCAL_DATA>\<SSH_KEY>"
+REMOTE_PATH = "<HOME>/_val_trend.py"
 REMOTE_CODE = r'''import sys, math, numpy as np, torch, torch.nn.functional as F
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500
-ck = "/root/autodl-tmp/ckpt_a3/latest.pt"
+ck = "<CKPT_DIR>/ckpt_a3/latest.pt"
 d = torch.load(ck, map_location="cpu", mmap=False, weights_only=False)
 sd = {k.replace("module._orig_mod.", "").replace("module.", ""): v for k, v in d["model"].items()}
 m = GPT500(vocab=65536, d=2304, n_layer=28, n_head=16, n_kv=4, hidden=5120,
            max_seq=4096, modern=True, tie=True)
 m.load_state_dict(sd, strict=False); m.eval()
-val = np.fromfile("/root/autodl-tmp/val/v21b/val.bin", dtype=np.uint16)
+val = np.fromfile("<CKPT_DIR>/val/v21b/val.bin", dtype=np.uint16)
 rng = np.random.RandomState(20261111)
 SEQ, N = 512, 64
 starts = rng.randint(0, val.size - SEQ - 1, size=N)
@@ -45,7 +45,7 @@ def main() -> int:
     with sftp.open(REMOTE_PATH, "w") as f:
         f.write(REMOTE_CODE)
     sftp.close()
-    _i, o, e = c.exec_command(f"/root/miniconda3/bin/python {REMOTE_PATH} 2>&1 | tail -3", timeout=3600)
+    _i, o, e = c.exec_command(f"<HOME>/miniconda3/bin/python {REMOTE_PATH} 2>&1 | tail -3", timeout=3600)
     text = (o.read() + e.read()).decode("utf-8", "ignore")
     c.close()
     m = re.search(r"VAL step=(\d+) ce=([\d.]+) ppl=([\d.]+)", text)

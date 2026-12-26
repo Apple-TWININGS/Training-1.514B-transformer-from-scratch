@@ -15,17 +15,17 @@
 
 ```bash
 # ① 单次检测（退出码 2 = 触发报警，可直接被 CI / 守护脚本接）
-python ops/rep3_check.py --ckpt /root/autodl-tmp/pretrain500/M500L.latest.pt --n 64
+python ops/rep3_check.py --ckpt <CKPT_DIR>/pretrain500/M500L.latest.pt --n 64
 
 # ② 批量体检一组权重，结果追加到 jsonl
-python ops/rep3_check.py --ckpt A.pt --ckpt B.pt --json-out /root/.../rep3.jsonl
+python ops/rep3_check.py --ckpt A.pt --ckpt B.pt --json-out <HOME>/.../rep3.jsonl
 
 # ③ 挂到训练上（零侵入：权重文件一变就测，等价于"每 N 步测一次"）
 nohup python -u ops/rep3_watch.py \
-    --dir /root/autodl-tmp/pretrain500 --pattern 'M500*.pt' \
-    --out /root/autodl-tmp/_lesson9/rep3.jsonl \
-    --alert /root/autodl-tmp/_lesson9/rep3.alert.json \
-    --interval 600 > /root/autodl-tmp/_lesson9/rep3_watch.log 2>&1 &
+    --dir <CKPT_DIR>/pretrain500 --pattern 'M500*.pt' \
+    --out <CKPT_DIR>/_lesson9/rep3.jsonl \
+    --alert <CKPT_DIR>/_lesson9/rep3.alert.json \
+    --interval 600 > <CKPT_DIR>/_lesson9/rep3_watch.log 2>&1 &
 ```
 
 报警会被 **`ops/watch_alerts.py`** 一起读走（它的 ④ 段读 `rep3*.alert.json`），

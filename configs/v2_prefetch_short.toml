@@ -4,14 +4,14 @@
 name = "v2-smoke-200m"
 tag = "v2_prefetch_short"
 seed = 20261202
-out_dir = "/root/autodl-tmp/ckpt_v2_prefetch_short"
+out_dir = "<CKPT_DIR>/ckpt_v2_prefetch_short"
 
 [model]
-init = "/root/autodl-tmp/resume93_latest.pt"
+init = "<CKPT_DIR>/resume93_latest.pt"
 max_seq = 4096
 
 [data]
-corp = "/root/autodl-tmp/corpus-v2-46b"
+corp = "<CKPT_DIR>/corpus-v2-46b"
 max_epochs = 1.5
 prefetch = true
 prefetch_depth = 16

@@ -8,8 +8,8 @@
 产物：`_lesson9/persona_story.json`（去重后的样本 + 统计），供 SFT 阶段按倍数重复。
 
 用法（在盒子上跑）：
-    python3 ops/_extract_persona.py --src /root/autodl-tmp/sft250m/sft-qa5-v4xl.json \
-        --out /root/autodl-tmp/_lesson9/persona_story.json
+    python3 ops/_extract_persona.py --src <CKPT_DIR>/sft250m/sft-qa5-v4xl.json \
+        --out <CKPT_DIR>/_lesson9/persona_story.json
 """
 from __future__ import annotations
 
@@ -24,8 +24,8 @@ NAMES = ("陈深", "月神", "夜神月", "老姚", "陈晨", "老板")
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default="/root/autodl-tmp/sft250m/sft-qa5-v4xl.json")
-    ap.add_argument("--out", default="/root/autodl-tmp/_lesson9/persona_story.json")
+    ap.add_argument("--src", default="<CKPT_DIR>/sft250m/sft-qa5-v4xl.json")
+    ap.add_argument("--out", default="<CKPT_DIR>/_lesson9/persona_story.json")
     ap.add_argument("--max-chars", type=int, default=1200,
                     help="超长的单条截断到这么多字符（防个别长文把配比吃掉）")
     a = ap.parse_args()

@@ -6,11 +6,11 @@ while true; do
     echo "[$(date '+%F %T')] 发现 d8 训练进程，按计划取消"
     pkill -f "sft_d8.pt"
     sleep 5
-    touch /root/_sft_d8.done
+    touch ${HOME}/_sft_d8.done
     echo "[$(date '+%F %T')] 已取消 d8 并写入 done 标记"
     break
   fi
-  if [ -f /root/_sft_matrix.done ]; then
+  if [ -f ${HOME}/_sft_matrix.done ]; then
     echo "[$(date '+%F %T')] 矩阵已结束，d8 无需取消"
     break
   fi

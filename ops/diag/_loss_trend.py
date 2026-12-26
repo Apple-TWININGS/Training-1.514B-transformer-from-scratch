@@ -12,7 +12,7 @@ import json
 import statistics
 import sys
 
-LOG = sys.argv[1] if len(sys.argv) > 1 else "/root/autodl-tmp/ckpt_31b_v2/log.jsonl"
+LOG = sys.argv[1] if len(sys.argv) > 1 else "<CKPT_DIR>/ckpt_31b_v2/log.jsonl"
 WINDOW = 50_000
 
 rows = []

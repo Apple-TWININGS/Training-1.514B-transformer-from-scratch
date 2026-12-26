@@ -7,7 +7,7 @@
   ③ 候选对按 est 分档统计，est ≥ 0.8 的**回读原文精确核**（受限数量）
   ④ 报告：intra / cross 残余率 + 抽样功效（(n/N)² 口径）
 
-输出 /root/dedup5/residual.json
+输出 <HOME>/dedup5/residual.json
 """
 import json
 import os
@@ -15,8 +15,8 @@ import pathlib
 
 import numpy as np
 
-WORK = pathlib.Path("/root/dedup5")
-T = pathlib.Path("/root/autodl-tmp")
+WORK = pathlib.Path("<HOME>/dedup5")
+T = pathlib.Path("<CKPT_DIR>")
 CORPUS = os.environ.get("DEDUP_CORPUS", "corpus-v17")
 KMIN, BANDS, ROWS = 32, 8, 4
 SAMPLE = 64          # 1/64

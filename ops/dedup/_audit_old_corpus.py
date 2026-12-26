@@ -19,14 +19,14 @@ import time
 
 import numpy as np
 
-OUT = pathlib.Path("/root/audit_old.json")
+OUT = pathlib.Path("<HOME>/audit_old.json")
 WIN = 2000
 WINS = 6
 SEED = 20261028
 TARGETS = [
-    ("旧 corpus-65k", pathlib.Path("/root/autodl-tmp/corpus-65k")),
-    ("旧 corpus-clean", pathlib.Path("/root/autodl-tmp/corpus-clean")),
-    ("旧 skypile_worker", pathlib.Path("/root/autodl-tmp/skypile_worker")),
+    ("旧 corpus-65k", pathlib.Path("<CKPT_DIR>/corpus-65k")),
+    ("旧 corpus-clean", pathlib.Path("<CKPT_DIR>/corpus-clean")),
+    ("旧 skypile_worker", pathlib.Path("<CKPT_DIR>/skypile_worker")),
 ]
 
 
@@ -76,7 +76,7 @@ def main():
                 f"唯一8g {r['uniq8']:.4f} → 复读率 {r['rep_rate_pct']:.1f}%")
     #: v20 的数字（上一轮审计结果）
     try:
-        v20 = json.load(open("/root/audit_v20.json"))
+        v20 = json.load(open("<HOME>/audit_v20.json"))
         out["v20（新）"] = {"uniq8": v20["cross_prof_uniq8"],
                             "rep_rate_pct": round((1 - v20["cross_prof_uniq8"]) * 100, 2)}
         say(f"  {'v20（新）':18s} 唯一8g {v20['cross_prof_uniq8']:.4f} → "

@@ -2,7 +2,7 @@
 
 > 执行人：audit-knowledge；机器：002。只读审计：**不训练、不清洗、不改任何 002 原始数据、不 commit**。
 > 审计对象：用户指定的 002 旧料候选（new4/mnbvc_clean、new4/zhwiki、new4/annual_report_clean、new4/reasoning_bins、fixed2/new_foreign_math、corpus-v21/dl_code、new4/megamath_bins、corpus-v21/megamath，及可选 dl_math/toolcall/webnovel）；同时重建历史训练消费账本并与实际用过的 profile 做 token 指纹比对。
-> 本地脚本/样本：`.cache/cpt-unseen-audit/`；远端只读采样与 hash 索引临时目录：`/root/autodl-tmp/_unseen_audit/`（未动任何源 bin）。
+> 本地脚本/样本：`.cache/cpt-unseen-audit/`；远端只读采样与 hash 索引临时目录：`<CKPT_DIR>/_unseen_audit/`（未动任何源 bin）。
 
 ---
 
@@ -32,7 +32,7 @@
 ### 1.1 依据的账本/文件（只读）
 
 - 本地：`docs/data/10B-语料计划-20261130.md`（“v21/v22 基本吃光；new4 多数重打包/已用子集”）、`docs/data/anneal-corpus-fix-20261211.md`、`docs/data/anneal-code18d-audit-20261209.md`、`docs/data/code-fix-20261211.md`、`docs/data/code-clean-20261211.md`、`docs/data/text-fix-20261211.md`、`docs/data/MNBVC入库与全桶清洗-20261111.md`、`docs/data/pretrain-mix-ledger-20261210.md`、`docs/data/v8i-series-corpus-log-20261208.md`、`docs/data/v8i3-corpus-ledger-20261205.md`、`docs/train/36B-配方与审计-20261115.md`、`docs/train/002-20261113/quality_report.md`、`docs/HANDOFF-20261214.md`、`docs/sft/SFT账本-20261212.md`、`docs/status/v7-preflight-20261204.md`、`docs/status/v7-launch-20261204.md`。
-- 002：`/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed6/manifest.json`（v8ianneal-fixed6-grouped-20261213，14 profiles，`total_train_tokens=27,520,476,185`，`sum sample_weight=6,356,495,232`）；`.../fixed2/manifest.json`（v8ianneal-fixed3-20261211，35 profiles，sumw 6,356,495,232）；`.../code18d/manifest.json`（sumw 11,313,133,557.81）；`corpus-v2-full-v7`、`v8h`、`v8i`、`v8i2`…`v8i17` manifest；`corpus-v21/manifest.json` 与 `_manifest_v1.txt`；`/root/_build_v21.py`；`/root/_build_replay_math_clean.py`；`/root/_v7_full*.log`、`_a3_fixed3.log`、`_a3_fixed5.log`、`_a3_fixed6.log`、`_a3_codetool.log`。
+- 002：`<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed6/manifest.json`（v8ianneal-fixed6-grouped-20261213，14 profiles，`total_train_tokens=27,520,476,185`，`sum sample_weight=6,356,495,232`）；`.../fixed2/manifest.json`（v8ianneal-fixed3-20261211，35 profiles，sumw 6,356,495,232）；`.../code18d/manifest.json`（sumw 11,313,133,557.81）；`corpus-v2-full-v7`、`v8h`、`v8i`、`v8i2`…`v8i17` manifest；`corpus-v21/manifest.json` 与 `_manifest_v1.txt`；`<HOME>/_build_v21.py`；`<HOME>/_build_replay_math_clean.py`；`<HOME>/_v7_full*.log`、`_a3_fixed3.log`、`_a3_fixed5.log`、`_a3_fixed6.log`、`_a3_codetool.log`。
 - 002 原始 `.bin` 只读；未运行训练、未写源目录。
 
 ### 1.2 Run 时间线（可复核）
@@ -163,6 +163,6 @@
 - 指纹是 **token 级全文/前缀精确 hash**；能识别“同一 token 流 / 同前缀的 cleaned 派生”，不能识别完全重写/不同 tokenizer 的语义近重复；`annual_report` 的重分段改用 64-token substring 检查（30/30），并可用原始文档/源包进一步确认。
 - 已为 used profiles 建全量 hash 索引（不是抽样外推）；对候选只抽 600 篇（没有全量扫候选，除 census 外）。`new4/mnbvc_clean` 用全量 v21 index 对比；`new4/zhwiki` 用全量 zhwiki_clean/wiki2/wiki_k12 index 对比；`reasoning_bins` 用全量 v8i4 index 对比；`dl_code` 用全量 code18d/fixed6 replay_code index 对比；`megamath` 用全量 v21 index 对比。所有 used index 均 100% flow 覆盖（非抽样）。
 - 未对全部 SFT JSONL 做 hash 去重（非本任务）；未验证数学答案正确性。本审计不改任何源文件、不训练、不 commit。
-- 本地可执行脚本与数据（全部在 `.cache/cpt-unseen-audit/`）：`remote_sample_candidates.py`（census+600 篇抽样+hash）、`remote_build_compare.py`（used 全量 hash 索引+比对）、`remote_canonical_exposure.py`（run/权重 token 账本估算）、`remote_v7_v8_ledger.py`、`remote_annual_check.py`、`remote_mnbvc_residual.py`、`remote_reason_share.py`；输出 `candidate_census.json`、`hash_compare.json`、`canonical_exposure.log`、`canonical_exposure.json`、各 `samples_*.jsonl` 与原始 log。远端只读产物 `/root/autodl-tmp/_unseen_audit/`（候选 samples、hash index 日志、compare JSON）；没有写入 `/root/autodl-tmp/new4`、`corpus-v21`、`corpus-v22`、`corpus-v2-full-*` 或任何 bin。
+- 本地可执行脚本与数据（全部在 `.cache/cpt-unseen-audit/`）：`remote_sample_candidates.py`（census+600 篇抽样+hash）、`remote_build_compare.py`（used 全量 hash 索引+比对）、`remote_canonical_exposure.py`（run/权重 token 账本估算）、`remote_v7_v8_ledger.py`、`remote_annual_check.py`、`remote_mnbvc_residual.py`、`remote_reason_share.py`；输出 `candidate_census.json`、`hash_compare.json`、`canonical_exposure.log`、`canonical_exposure.json`、各 `samples_*.jsonl` 与原始 log。远端只读产物 `<CKPT_DIR>/_unseen_audit/`（候选 samples、hash index 日志、compare JSON）；没有写入 `<CKPT_DIR>/new4`、`corpus-v21`、`corpus-v22`、`corpus-v2-full-*` 或任何 bin。
 
 *报告完成：2026-12-21（Asia/Bangkok）。*

@@ -22,8 +22,8 @@ import time
 
 import numpy as np
 
-SRC = pathlib.Path("/root/autodl-tmp/corpus-v21/megamath")
-DST = pathlib.Path("/root/autodl-tmp/corpus-v21/megamath_f")
+SRC = pathlib.Path("<CKPT_DIR>/corpus-v21/megamath")
+DST = pathlib.Path("<CKPT_DIR>/corpus-v21/megamath_f")
 K = 64          #: 哈希窗口 = 最短删除跨度（token）
 W = 4           #: 每 4 个 token 打包成 1 个 uint64 字
 KW = K // W     #: 16 个字窗口

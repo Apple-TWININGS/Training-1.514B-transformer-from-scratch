@@ -11,8 +11,8 @@
 
 用法（021）：
   DEEPSEEK_API_KEY=sk-... python ops/sft/_revise_sft.py \
-      --src /root/autodl-tmp/sft/extra_20261124/patch_set2.jsonl \
-      --out /root/autodl-tmp/sft/extra_20261124/patch_set2_rev.jsonl \
+      --src <CKPT_DIR>/sft/extra_20261124/patch_set2.jsonl \
+      --out <CKPT_DIR>/sft/extra_20261124/patch_set2_rev.jsonl \
       --tags intro_fact core_fact persona
 """
 from __future__ import annotations

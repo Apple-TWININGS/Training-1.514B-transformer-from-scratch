@@ -7,7 +7,7 @@ import time
 
 import paramiko
 
-HOST = "connect.nma1.seetacloud.com"
+HOST = "<TRAIN_HOST>"
 PORT = 28273
 PW = "PSkyFEeWABF%0GWJutnAqts8dF/ScU0:"
 OUT = pathlib.Path(".cache/qwen7b")
@@ -26,7 +26,7 @@ c = conn()
 try:
     # 1) 等完成（最多 70 分钟）
     for i in range(140):
-        _, o, _ = c.exec_command("ls /root/_qwen7b_fast_done /root/_qwen7b_abst_3tier.done 2>/dev/null; wc -l /root/autodl-tmp/eval_hf/qwen7b_610_fast.jsonl /root/autodl-tmp/eval_hf/qwen7b_abstain_610_fast.jsonl /root/autodl-tmp/eval_hf/qwen7b_abstain_none.json /root/autodl-tmp/eval_hf/qwen7b_abstain_relevant.json /root/autodl-tmp/eval_hf/qwen7b_abstain_irrelevant.json 2>/dev/null", timeout=60)
+        _, o, _ = c.exec_command("ls <HOME>/_qwen7b_fast_done <HOME>/_qwen7b_abst_3tier.done 2>/dev/null; wc -l <CKPT_DIR>/eval_hf/qwen7b_610_fast.jsonl <CKPT_DIR>/eval_hf/qwen7b_abstain_610_fast.jsonl <CKPT_DIR>/eval_hf/qwen7b_abstain_none.json <CKPT_DIR>/eval_hf/qwen7b_abstain_relevant.json <CKPT_DIR>/eval_hf/qwen7b_abstain_irrelevant.json 2>/dev/null", timeout=60)
         s = o.read().decode("utf-8", "replace")
         print(time.strftime("%H:%M:%S"), s.replace("\n", " | ")[:180], flush=True)
         if "_qwen7b_fast_done" in s and "_qwen7b_abst_3tier.done" in s and "610 " in s:
@@ -41,18 +41,18 @@ try:
 
     sftp = c.open_sftp()
     files = [
-        "/root/autodl-tmp/eval_hf/qwen7b_610_fast.jsonl",
-        "/root/autodl-tmp/eval_hf/qwen7b_abstain_610_fast.jsonl",
-        "/root/autodl-tmp/eval_hf/qwen7b_none.json",
-        "/root/autodl-tmp/eval_hf/qwen7b_relevant.json",
-        "/root/autodl-tmp/eval_hf/qwen7b_irrelevant.json",
-        "/root/_lora7b_abstain.log",
-        "/root/_eval610_7b_orig_fast.log",
-        "/root/_eval610_7b_abst_fast.log",
-        "/root/_eval_hf_7b_abstain.log",
-        "/root/autodl-tmp/eval_hf/qwen7b_abstain_none.json",
-        "/root/autodl-tmp/eval_hf/qwen7b_abstain_relevant.json",
-        "/root/autodl-tmp/eval_hf/qwen7b_abstain_irrelevant.json",
+        "<CKPT_DIR>/eval_hf/qwen7b_610_fast.jsonl",
+        "<CKPT_DIR>/eval_hf/qwen7b_abstain_610_fast.jsonl",
+        "<CKPT_DIR>/eval_hf/qwen7b_none.json",
+        "<CKPT_DIR>/eval_hf/qwen7b_relevant.json",
+        "<CKPT_DIR>/eval_hf/qwen7b_irrelevant.json",
+        "<HOME>/_lora7b_abstain.log",
+        "<HOME>/_eval610_7b_orig_fast.log",
+        "<HOME>/_eval610_7b_abst_fast.log",
+        "<HOME>/_eval_hf_7b_abstain.log",
+        "<CKPT_DIR>/eval_hf/qwen7b_abstain_none.json",
+        "<CKPT_DIR>/eval_hf/qwen7b_abstain_relevant.json",
+        "<CKPT_DIR>/eval_hf/qwen7b_abstain_irrelevant.json",
     ]
     for f in files:
         try:
@@ -63,7 +63,7 @@ try:
     for ad in ["lora_qwen7b_domain", "lora_qwen7b_domain_abstain"]:
         for fn in ["adapter_model.safetensors", "adapter_config.json"]:
             try:
-                sftp.get(f"/root/autodl-tmp/{ad}/{fn}", str(OUT / f"{ad}__{fn}"))
+                sftp.get(f"<CKPT_DIR>/{ad}/{fn}", str(OUT / f"{ad}__{fn}"))
                 print("got", ad, fn, flush=True)
             except Exception as ex:
                 print("miss", ad, fn, str(ex)[:60], flush=True)

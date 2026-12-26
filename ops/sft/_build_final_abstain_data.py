@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """构建最终 abstain 臂数据：grounding + 多模板负例 + 40% 三类等权 replay。
 
-输出 /root/autodl-tmp/ground_abstain_final_v1.jsonl
+输出 <CKPT_DIR>/ground_abstain_final_v1.jsonl
 """
 from __future__ import annotations
 
@@ -47,7 +47,7 @@ def variant(text: str, idx: int) -> str:
 
 
 def main() -> None:
-    root = pathlib.Path("/root/autodl-tmp")
+    root = pathlib.Path("<CKPT_DIR>")
     ground = read(str(root / "grounding_sft_v2.jsonl"))
     abst = read(str(root / "abstain_block_v2.jsonl"))
     chat = read(str(root / "ladder_chatfix_b100.jsonl"))

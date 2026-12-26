@@ -5,7 +5,7 @@
 
 只做下载，不解析。磁盘：单集有上限，总量有上限，下满换下一个。
 
-    nohup bash _fetch_missing.sh > /root/_fetch_missing.log 2>&1 &
+    nohup bash _fetch_missing.sh > <HOME>/_fetch_missing.log 2>&1 &
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ import sys
 import time
 
 MIRROR = "https://hf-mirror.com"
-ROOT = pathlib.Path("/root/autodl-tmp/dl")
+ROOT = pathlib.Path("<CKPT_DIR>/dl")
 ROOT.mkdir(parents=True, exist_ok=True)
 MANIFEST = ROOT / "_manifest.jsonl"
 TOTAL_CAP = 55 * (1 << 30)      #: 总量上限 55 GB（盘上留 25 GB）

@@ -10,7 +10,7 @@ Dims:
 
 Models: ours (GPT500 ckpt via _eval610) and HF causal LMs (Qwen / MiniCPM ...).
 Usage:
-  python ops/eval/_hardbench.py --out /root/hardbench_report.json \
+  python ops/eval/_hardbench.py --out <HOME>/hardbench_report.json \
     --model ours295:...pt:ours --model qwen25:...:hf --model cpm5:...:hf
 """
 from __future__ import annotations
@@ -160,7 +160,7 @@ def main() -> int:
     ap.add_argument("--model", action="append", required=True, help="name:path:ours|hf")
     ap.add_argument("--out", required=True)
     ap.add_argument("--dims", default=",".join(DIMS))
-    ap.add_argument("--ws-root", default="/root/hardbench_ws")
+    ap.add_argument("--ws-root", default="<HOME>/hardbench_ws")
     ap.add_argument("--data-dir", default=str(REPO / "docs" / "bench" / "hardbench"))
     a = ap.parse_args()
     dims = [x for x in a.dims.split(",") if x]

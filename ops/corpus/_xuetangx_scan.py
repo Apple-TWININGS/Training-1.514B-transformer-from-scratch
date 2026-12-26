@@ -4,9 +4,9 @@ from __future__ import annotations
 import pathlib
 import re
 
-D = pathlib.Path(r"D:\Users\wangx37\Desktop\JL\xuetangx\docs")
+D = pathlib.Path(r"<USER_HOME>\Desktop\JL\xuetangx\docs")
 if not D.exists():
-    D = pathlib.Path(r"C:\Users\wangx37\Desktop\JL\xuetangx\docs")
+    D = pathlib.Path(r"<USER_HOME>\Desktop\JL\xuetangx\docs")
 
 files = sorted(D.glob("*.md"))
 print(f"{len(files)} 个 md\n")

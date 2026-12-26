@@ -8,7 +8,7 @@
   · 其它：抽答案里**最后一个数字**，与期望值比对（容差 1e-6）
 
 用法：
-  python ops/eval/_grade_arith.py --ckpt a.pt --holdout /root/autodl-tmp/sft/arith_holdout_200.jsonl
+  python ops/eval/_grade_arith.py --ckpt a.pt --holdout <CKPT_DIR>/sft/arith_holdout_200.jsonl
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ import torch
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from research.pretrain500 import GPT500  # noqa: E402
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 NUM = re.compile(r"-?\d+(?:\.\d+)?")
 
 
@@ -87,8 +87,8 @@ def grade(ans: str, want: str) -> bool:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", action="append", required=True)
-    ap.add_argument("--holdout", default="/root/autodl-tmp/sft/arith_holdout_200.jsonl")
-    ap.add_argument("--out", default="/root/autodl-tmp/eval/arith_grade.json")
+    ap.add_argument("--holdout", default="<CKPT_DIR>/sft/arith_holdout_200.jsonl")
+    ap.add_argument("--out", default="<CKPT_DIR>/eval/arith_grade.json")
     args = ap.parse_args()
 
     items = [json.loads(x) for x in open(args.holdout, encoding="utf-8") if x.strip()]

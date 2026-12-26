@@ -2,7 +2,7 @@
 """证明 checkpoint 里到底存了什么：能不能真续训由它决定。"""
 import torch
 
-P = "/root/autodl-tmp/ckpt_31b_v2/latest.pt"
+P = "<CKPT_DIR>/ckpt_31b_v2/latest.pt"
 ck = torch.load(P, map_location="cpu", weights_only=False, mmap=True)
 print("keys        =", list(ck.keys()))
 print("step        =", ck.get("step"))

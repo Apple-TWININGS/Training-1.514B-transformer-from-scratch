@@ -42,7 +42,7 @@ def wait_for_upload(timeout_min: int = 150) -> bool:
     size = (R / "checkpoints/n336/N336S.pt").stat().st_size
     t0 = time.time()
     while time.time() - t0 < timeout_min * 60:
-        out = ssh("stat -c%s /root/autodl-tmp/n336/N336S.pt 2>/dev/null")
+        out = ssh("stat -c%s <CKPT_DIR>/n336/N336S.pt 2>/dev/null")
         try:
             n = int(out.strip().splitlines()[0])
         except Exception:                       # noqa: BLE001

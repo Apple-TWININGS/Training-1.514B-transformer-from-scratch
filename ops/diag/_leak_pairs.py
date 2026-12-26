@@ -9,8 +9,8 @@
 import json
 import pathlib
 
-detail = json.loads(pathlib.Path("/root/_sft_leak_detail.json").read_text(encoding="utf-8"))
-d = json.loads(pathlib.Path("/root/autodl-tmp/sft/pair_v9.json").read_text(encoding="utf-8"))
+detail = json.loads(pathlib.Path("<HOME>/_sft_leak_detail.json").read_text(encoding="utf-8"))
+d = json.loads(pathlib.Path("<CKPT_DIR>/sft/pair_v9.json").read_text(encoding="utf-8"))
 items = d["sft"]
 
 #: 挑代表性的几条：完全重复、工具模板、事实题、安全题

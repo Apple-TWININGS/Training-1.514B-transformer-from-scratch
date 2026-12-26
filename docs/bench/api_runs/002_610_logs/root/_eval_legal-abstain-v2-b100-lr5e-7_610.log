@@ -13,4 +13,4 @@ supp: 200 题 ← supp_200.json
   500 题 · 390s
   550 题 · 445s
   600 题 · 466s
-{"ckpt": "sft_legal-abstain-v2-b100-lr5e-7.pt", "rows": 610, "out": "/root/autodl-tmp/eval/board/sft_legal-abstain-v2-b100-lr5e-7_610.jsonl", "secs": 471.6}
+{"ckpt": "sft_legal-abstain-v2-b100-lr5e-7.pt", "rows": 610, "out": "<CKPT_DIR>/eval/board/sft_legal-abstain-v2-b100-lr5e-7_610.jsonl", "secs": 471.6}

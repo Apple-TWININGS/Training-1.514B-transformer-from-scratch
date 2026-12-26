@@ -15,8 +15,8 @@ import json
 import pathlib
 import re
 
-BENCH = pathlib.Path("/root/repo/docs/bench/bench300-v3.json")
-EVAL = pathlib.Path("/root/autodl-tmp/eval")
+BENCH = pathlib.Path("<HOME>/repo/docs/bench/bench300-v3.json")
+EVAL = pathlib.Path("<CKPT_DIR>/eval")
 
 NUM = re.compile(r"-?\d+(?:\.\d+)?")
 ORD = "①②③④⑤⑥"

@@ -5,9 +5,9 @@
 这里用「5-shot 提示 + 生成一个字母」来对齐，判据只看模型吐出的第一个 A–D（对不上再退回选项文本匹配）。
 
 用法（021，GPU）：
-  python ops/eval/_eval_mcq.py --ckpt /root/autodl-tmp/ckpt1p5/sft_v4.pt \
-      --data /root/autodl-tmp/mcq --bench cmmlu --subjects 8 --limit 30 --batch 4 \
-      --out /root/autodl-tmp/mcq/sft_v4_cmmlu.json
+  python ops/eval/_eval_mcq.py --ckpt <CKPT_DIR>/ckpt1p5/sft_v4.pt \
+      --data <CKPT_DIR>/mcq --bench cmmlu --subjects 8 --limit 30 --batch 4 \
+      --out <CKPT_DIR>/mcq/sft_v4_cmmlu.json
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ import torch  # noqa: E402
 from research.pretrain500 import GPT500  # noqa: E402
 from tokenizers import Tokenizer  # noqa: E402
 
-TOK_PATH = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK_PATH = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 
 EOS = 1
 LETTERS = "ABCD"

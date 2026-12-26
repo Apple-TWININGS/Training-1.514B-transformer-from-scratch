@@ -13,16 +13,16 @@
 降到 60% 几乎无损，同时把腾出的份额给代码，代码份额从 2.7% 提到约 12-15%。
 
 输出：
-  /root/autodl-tmp/sft/pair_universal.json   通用桶
-  /root/autodl-tmp/sft/pair_industrial_v1.json
-  /root/autodl-tmp/sft/pair_code_v3.json
+  <CKPT_DIR>/sft/pair_universal.json   通用桶
+  <CKPT_DIR>/sft/pair_industrial_v1.json
+  <CKPT_DIR>/sft/pair_code_v3.json
 """
 import json
 import pathlib
 import random
 from collections import Counter, defaultdict
 
-SFT = pathlib.Path("/root/autodl-tmp/sft")
+SFT = pathlib.Path("<CKPT_DIR>/sft")
 BASE = SFT / "pair_v9_clean5.json"
 CODEGAP = SFT / "code_gaps.jsonl"
 OFFICE = [SFT / "office_doc_polish_revise.jsonl", SFT / "office_contract_summary_translate_retrieval.jsonl",

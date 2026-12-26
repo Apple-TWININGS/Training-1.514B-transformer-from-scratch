@@ -7,8 +7,8 @@
 本脚本把这套设置原样搬出来，好让 500M 臂与 1.5B 臂在同一口径下比。
 
 用法：
-    python ops/eval/_chat_page_cmp.py --device cpu  --ckpts S12=E:\\checkpoints\\m500l\\M500L_S12.pt ...
-    python ops/eval/_chat_page_cmp.py --device cuda --ckpts v4=/root/autodl-tmp/ckpt1p5/sft_v4.pt ...
+    python ops/eval/_chat_page_cmp.py --device cpu  --ckpts S12=<ARCHIVE>\\m500l\\M500L_S12.pt ...
+    python ops/eval/_chat_page_cmp.py --device cuda --ckpts v4=<CKPT_DIR>/ckpt1p5/sft_v4.pt ...
 """
 from __future__ import annotations
 
@@ -23,9 +23,9 @@ from tokenizers import Tokenizer
 
 _HERE = pathlib.Path(__file__).resolve()
 ROOT = _HERE.parents[2] if len(_HERE.parents) > 2 else _HERE.parent
-CAND_REPO = [pathlib.Path("/root/cmp"),
-             pathlib.Path("/root/repo"),
-             pathlib.Path("/root/autodl-tmp/Training-a-transformer-from-scratch"),
+CAND_REPO = [pathlib.Path("<HOME>/cmp"),
+             pathlib.Path("<HOME>/repo"),
+             pathlib.Path("<CKPT_DIR>/Training-a-transformer-from-scratch"),
              ROOT]
 for c in CAND_REPO:
     if (c / "research" / "pretrain500.py").exists():
@@ -34,9 +34,9 @@ for c in CAND_REPO:
 from research.pretrain500 import GPT500  # noqa: E402
 
 TOK_CANDIDATES = [
-    r"E:\checkpoints\tokenizer65k\tokenizer.json",
-    "/root/autodl-tmp/tokenizer65k/tokenizer.json",
-    "/root/repo/tokenizer65k/tokenizer.json",
+    r"<ARCHIVE>\tokenizer65k\tokenizer.json",
+    "<CKPT_DIR>/tokenizer65k/tokenizer.json",
+    "<HOME>/repo/tokenizer65k/tokenizer.json",
 ]
 EOS = 1
 ENDERS = "。！？…"

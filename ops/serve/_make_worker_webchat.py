@@ -2,15 +2,15 @@
 
 改的是
 ------
-    REPO          → D:\\from-laptop\\repo          （models / research / tokenizer 镜像在这里）
-    SFT250        → D:\\from-laptop\\checkpoints     （worker 上 250M 那批在这）
+    REPO          → <LOCAL_DATA>\\repo          （models / research / tokenizer 镜像在这里）
+    SFT250        → <LOCAL_DATA>\\checkpoints     （worker 上 250M 那批在这）
     ARCHIVE_ROOTS → 前置 worker 的两个目录         （D: 优先，E: 那些留给本机用，worker 上不存在也不报错）
-    HF08          → D:\\from-laptop\\checkpoints\\hf
+    HF08          → <LOCAL_DATA>\\checkpoints\\hf
 
 新功能：把「这轮问答」存成 SFT 样本
 -----------------------------------
 不经手页面原有逻辑，只做两件事：
-  ① 服务端起一个 `/save`：把 {model, prompt, reply} 追加到 D:\\from-laptop\\dialogues.jsonl
+  ① 服务端起一个 `/save`：把 {model, prompt, reply} 追加到 <LOCAL_DATA>\\dialogues.jsonl
   ② 页面末尾注入一段独立脚本：**钩住 `window.fetch`** 捕获最近一次 `/ask` 的请求与响应，
      再挂一个浮动按钮「存这轮」。页面内部结构怎么改都不影响它。
 """
@@ -27,15 +27,15 @@ s = SRC.read_text(encoding="utf-8", errors="surrogateescape")
 # ── ① 路径常量 ────────────────────────────────────────────────
 path_pairs = [
     ('REPO = pathlib.Path(r"D:\\my_projects\\Training-a-transformer-from-scratch")',
-     'REPO = pathlib.Path(r"D:\\from-laptop\\repo")'),
+     'REPO = pathlib.Path(r"<LOCAL_DATA>\\repo")'),
     ('SFT250 = pathlib.Path(\n    r"D:\\my_projects\\Training-a-transformer-from-scratch\\checkpoints\\_sft250m")',
-     'SFT250 = pathlib.Path(r"D:\\from-laptop\\checkpoints")'),
+     'SFT250 = pathlib.Path(r"<LOCAL_DATA>\\checkpoints")'),
     ('ARCHIVE_ROOTS = [\n',
      'ARCHIVE_ROOTS = [\n'
-     '    pathlib.Path(r"D:\\from-laptop\\checkpoints"),\n'
-     '    pathlib.Path(r"D:\\from-laptop\\checkpoints\\weights"),\n'),
+     '    pathlib.Path(r"<LOCAL_DATA>\\checkpoints"),\n'
+     '    pathlib.Path(r"<LOCAL_DATA>\\checkpoints\\weights"),\n'),
     ('HF08 = pathlib.Path(r"D:\\my_projects\\Training-a-transformer-from-scratch\\hf")',
-     'HF08 = pathlib.Path(r"D:\\from-laptop\\checkpoints\\hf")'),
+     'HF08 = pathlib.Path(r"<LOCAL_DATA>\\checkpoints\\hf")'),
 ]
 
 for old, new in path_pairs:
@@ -65,7 +65,7 @@ save_method = '''
                                        ensure_ascii=False).encode("utf-8"),
                        "application/json; charset=utf-8")
             return
-        path = pathlib.Path(r"D:\\from-laptop\\dialogues.jsonl")
+        path = pathlib.Path(r"<LOCAL_DATA>\\dialogues.jsonl")
         path.parent.mkdir(parents=True, exist_ok=True)
         #: 关键：这里的 `答` 是**小模型自己**的回答，质量弱 —— 它只能当 DPO 的 rejected，
         #: 不能直接当 SFT 的 target。`答_teacher` 留给 DeepSeek 那边的好答案（chosen）。

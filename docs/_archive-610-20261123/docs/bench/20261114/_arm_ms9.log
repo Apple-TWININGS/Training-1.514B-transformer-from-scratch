@@ -4,13 +4,13 @@
 [14:08:50] 模型 509,678,080 参数 · arch=legacy d=1280 L=26
 [14:10:28] 可用样本 199,772 / 200,000
 Traceback (most recent call last):
-  File "/root/repo/ops/train/_sft_from_ckpt_051.py", line 193, in <module>
+  File "<HOME>/repo/ops/train/_sft_from_ckpt_051.py", line 193, in <module>
     raise SystemExit(main())
                      ^^^^^^
-  File "/root/repo/ops/train/_sft_from_ckpt_051.py", line 170, in main
+  File "<HOME>/repo/ops/train/_sft_from_ckpt_051.py", line 170, in main
     loss = F.cross_entropy(logits.view(-1, logits.size(-1)).float(),
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/miniconda3/lib/python3.12/site-packages/torch/nn/functional.py", line 3462, in cross_entropy
+  File "<HOME>/miniconda3/lib/python3.12/site-packages/torch/nn/functional.py", line 3462, in cross_entropy
     return torch._C._nn.cross_entropy_loss(
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.00 GiB. GPU 0 has a total capacity of 79.25 GiB of which 840.75 MiB is free. Process 41446 has 15.33 GiB memory in use. Including non-PyTorch memory, this process has 25.62 GiB memory in use. Process 42062 has 37.46 GiB memory in use. Of the allocated memory 24.99 GiB is allocated by PyTorch, and 138.83 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
@@ -51,4 +51,4 @@ torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.00 GiB. GPU 0 ha
 [15:47:53]   step 6000/6250 loss 1.8992 · lr 7.89e-08 · 12,210 答案token/s · 显存 39.5G
 [15:49:01]   step 6200/6250 loss 2.2030 · lr 3.16e-09 · 12,256 答案token/s · 显存 39.5G
 [15:49:17]   step 6250/6250 loss 2.3486 · lr 0.00e+00 · 12,270 答案token/s · 显存 39.5G
-[15:49:20] 已存 /root/autodl-tmp/ckpt_arms500/armB_S16_B200k_ms9.pt（2.04 GB）
+[15:49:20] 已存 <CKPT_DIR>/ckpt_arms500/armB_S16_B200k_ms9.pt（2.04 GB）

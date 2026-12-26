@@ -2,7 +2,7 @@
 # ① 先检查：models 里到底有什么、待删项是否安全
 # ② 再删
 set -u
-T=/root/autodl-tmp
+T=${CKPT_DIR}
 
 echo "════════ ① models（33G）清单 ════════"
 for d in $T/models/*/; do
@@ -32,21 +32,21 @@ grep -c 'corpus-65k-v2' $T/corpus-v13/manifest.json 2>/dev/null || echo "    ✅
 echo
 echo "── raw_cpp / raw_extra（打算删）──"
 du -sh $T/raw_cpp $T/raw_extra 2>/dev/null | sed 's/^/    /'
-echo "    ⚠️ 只在 /root/autodl-tmp 根下，corpus-v13 不引用它们"
+echo "    ⚠️ 只在 ${CKPT_DIR} 根下，corpus-v13 不引用它们"
 
 echo
 echo "════════ ③ v13 实际引用的物理路径（白名单）════════"
 #: 把 v13 所有软链解析成真实路径，取前两层目录，得到「绝对不能删」的清单
 python3 - <<'PY' 2>/dev/null | sort -u | sed 's/^/  ✔ /'
 import pathlib, collections
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("${CKPT_DIR}")
 tops = collections.Counter()
 for d in (T/"corpus-v13").iterdir():
     if not d.is_dir(): continue
     for f in d.glob("*.bin"):
         if f.exists():
             real = pathlib.Path(f.resolve())
-            #: 取 /root/autodl-tmp/<第一层>/<第二层>
+            #: 取 ${CKPT_DIR}/<第一层>/<第二层>
             parts = real.parts
             try:
                 i = parts.index("autodl-tmp")

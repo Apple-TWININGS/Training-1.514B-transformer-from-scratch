@@ -13,7 +13,7 @@ import pathlib
 import sys
 import time
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 MP = T / os.environ.get("STAMP_CORPUS", "corpus-v15") / "manifest.json"
 RP = T / os.environ.get("STAMP_CORPUS", "corpus-v15") / "_joint_gate_report.json"
 

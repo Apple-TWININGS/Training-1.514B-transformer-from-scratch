@@ -12,7 +12,7 @@ worker 的 state.json 记了 open_shard.tokens = 793,983,755；盘上那份 1,04
 import pathlib
 import numpy as np
 
-p = pathlib.Path("/root/autodl-tmp/skypile_worker/train-00003.bin")
+p = pathlib.Path("<CKPT_DIR>/skypile_worker/train-00003.bin")
 STATE_TOKENS = 793_983_755
 target_bytes = STATE_TOKENS * 2
 

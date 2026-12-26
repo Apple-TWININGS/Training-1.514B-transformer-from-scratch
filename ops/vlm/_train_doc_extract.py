@@ -2,8 +2,8 @@
 """P2: train projector + LoRA for contract-page field extraction (4-tile pages, t2r backbone).
 
 Usage (on 051):
-  python ops/vlm/_train_doc_extract.py --ckpt /root/autodl-tmp/ckpt_sft_long/t2r_basefmt.pt \
-    --data /root/autodl-tmp/doc_train --steps 600 --batch 2 --out-proj ... --out-lora ...
+  python ops/vlm/_train_doc_extract.py --ckpt <CKPT_DIR>/ckpt_sft_long/t2r_basefmt.pt \
+    --data <CKPT_DIR>/doc_train --steps 600 --batch 2 --out-proj ... --out-lora ...
 """
 from __future__ import annotations
 
@@ -19,14 +19,14 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500  # noqa: E402
 from ops.vlm.projector import VisionProjector, LoRALinear  # noqa: E402
 from ops.vlm.tiling import split_image  # noqa: E402
 from tokenizers import Tokenizer  # noqa: E402
 from transformers import AutoImageProcessor, SiglipModel  # noqa: E402
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 SIGLIP = "google/siglip-so400m-patch14-384"
 STRIP = ("module.", "_orig_mod.", "module._orig_mod.")
 IGNORE = -100
@@ -102,10 +102,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--data", required=True)
-    ap.add_argument("--proj-init", default="/root/autodl-tmp/vlm_data/projector_vsft_1126.pt")
-    ap.add_argument("--lora-init", default="/root/autodl-tmp/vlm_data/lora_vsft_1126.pt")
-    ap.add_argument("--out-proj", default="/root/autodl-tmp/vlm_data/doc_proj.pt")
-    ap.add_argument("--out-lora", default="/root/autodl-tmp/vlm_data/doc_lora.pt")
+    ap.add_argument("--proj-init", default="<CKPT_DIR>/vlm_data/projector_vsft_1126.pt")
+    ap.add_argument("--lora-init", default="<CKPT_DIR>/vlm_data/lora_vsft_1126.pt")
+    ap.add_argument("--out-proj", default="<CKPT_DIR>/vlm_data/doc_proj.pt")
+    ap.add_argument("--out-lora", default="<CKPT_DIR>/vlm_data/doc_lora.pt")
     ap.add_argument("--steps", type=int, default=600)
     ap.add_argument("--batch", type=int, default=2)
     ap.add_argument("--lr-proj", type=float, default=2e-4)

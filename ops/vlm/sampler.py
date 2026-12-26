@@ -98,7 +98,7 @@ class MixSampler:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default="/root/autodl-tmp/vlm_data/mix")
+    ap.add_argument("--root", default="<CKPT_DIR>/vlm_data/mix")
     ap.add_argument("--mix", default=os.path.join(os.path.dirname(__file__), "mix.json"))
     ap.add_argument("--stage", default="stage1_alignment")
     ap.add_argument("--n", type=int, default=1000)

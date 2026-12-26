@@ -4,7 +4,7 @@ import json
 import pathlib
 from collections import Counter
 
-d = json.loads(pathlib.Path("/root/_replay_map.json").read_text(encoding="utf-8"))
+d = json.loads(pathlib.Path("<HOME>/_replay_map.json").read_text(encoding="utf-8"))
 m = {s: p for s, p, _ in d["per_step"]}
 print("重放覆盖到 step %d\n" % d["target"])
 print("  %-8s %-16s %-18s %s" % ("step", "该步 profile", "±325 主导", "备选"))

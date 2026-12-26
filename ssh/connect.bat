@@ -1,9 +1,9 @@
 @echo off
-title SSH to DESKTOP-ICAH8VH (YAGAMIGSK)
-echo Connecting to 172.31.115.233 ...
+title SSH to <HOSTNAME> (<USER>)
+echo Connecting to <HOST_IP> ...
 echo Password = that machine's Windows login password
 echo.
-ssh YAGAMIGSK@172.31.115.233
+ssh <USER>@<HOST_IP>
 echo.
 echo --- disconnected ---
 pause

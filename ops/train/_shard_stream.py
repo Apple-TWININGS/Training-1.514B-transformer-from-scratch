@@ -83,7 +83,7 @@ class StreamingShards:
             t0 = time.time()
             #: 走 002 的 ssh（019 上已有 id_ed25519 授权）
             cmd = ["rsync", "-a", "--timeout=180",
-                   "-e", "ssh -p 20639 -i /root/.ssh/id_ed25519 "
+                   "-e", "ssh -p 20639 -i <HOME>/.ssh/id_ed25519 "
                          "-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null "
                          "-o BatchMode=yes",
                    f"{self.peer}:{remote}", str(tmp)]

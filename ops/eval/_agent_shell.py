@@ -171,13 +171,13 @@ def main() -> int:
         print("需要 --ckpt 或 --selftest")
         return 2
 
-    sys.path.insert(0, "/root/repo" if pathlib.Path("/root/repo").is_dir() else ".")
+    sys.path.insert(0, "<HOME>/repo" if pathlib.Path("<HOME>/repo").is_dir() else ".")
     from ops.train._chat_probe_051 import build  # noqa: PLC0415
     from tokenizers import Tokenizer  # noqa: PLC0415
 
     import torch
-    tk_path = ("/root/autodl-tmp/tokenizer65k/tokenizer.json"
-               if pathlib.Path("/root/autodl-tmp/tokenizer65k/tokenizer.json").is_file()
+    tk_path = ("<CKPT_DIR>/tokenizer65k/tokenizer.json"
+               if pathlib.Path("<CKPT_DIR>/tokenizer65k/tokenizer.json").is_file()
                else "checkpoints/_sft250m/n336/tokenizer65k/tokenizer.json")
     tk = Tokenizer.from_file(tk_path)
     model = build(pathlib.Path(args.ckpt)).eval()
@@ -219,7 +219,7 @@ def main() -> int:
                     "trace": trace})
         print(f"  [{t['id']}] {'PASS' if good else 'FAIL'} {why[:90]}")
     print(f"\n端到端：{passed}/{len(tasks)} 通过")
-    pathlib.Path("/root/autodl-tmp/agent_shell_runs.json").write_text(
+    pathlib.Path("<CKPT_DIR>/agent_shell_runs.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
 

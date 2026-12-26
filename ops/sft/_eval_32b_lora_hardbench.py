@@ -15,7 +15,7 @@ import time
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-REPO = pathlib.Path("/root/repo")
+REPO = pathlib.Path("<HOME>/repo")
 sys.path.insert(0, str(REPO / "ops" / "eval"))
 import _hardbench as HB  # noqa: E402
 
@@ -52,11 +52,11 @@ class ChatAdapter:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", default="/root/autodl-tmp/qwen3-32b")
-    ap.add_argument("--adapter", default="/root/autodl-tmp/lora_qwen3_32b_ddp")
+    ap.add_argument("--base", default="<CKPT_DIR>/qwen3-32b")
+    ap.add_argument("--adapter", default="<CKPT_DIR>/lora_qwen3_32b_ddp")
     ap.add_argument("--data-dir", default=str(REPO / "docs" / "bench" / "hardbench_v1"))
-    ap.add_argument("--out", default="/root/eval32b/hardbench_lora.json")
-    ap.add_argument("--ws-root", default="/root/hardbench_ws32b")
+    ap.add_argument("--out", default="<HOME>/eval32b/hardbench_lora.json")
+    ap.add_argument("--ws-root", default="<HOME>/hardbench_ws32b")
     a = ap.parse_args()
     data_dir = pathlib.Path(a.data_dir)
     dims = ["arith", "table", "inject", "benign", "agent"]

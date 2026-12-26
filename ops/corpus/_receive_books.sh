@@ -2,10 +2,10 @@
 # 051：守着上传目录，**来一个包就校验/解包一个**，慢传也不阻塞。
 # 用法：bash _receive_books.sh <目录> [起始包号]
 set -u
-DIR="${1:-/root/autodl-tmp/uploads}"
+DIR="${1:-${CKPT_DIR}/uploads}"
 FROM="${2:-7}"
-LOG=/root/autodl-tmp/receive_books.log
-mkdir -p "$DIR" /root/autodl-tmp/books
+LOG=${CKPT_DIR}/receive_books.log
+mkdir -p "$DIR" ${CKPT_DIR}/books
 : >> "$LOG"
 echo "[$(date +%H:%M:%S)] worker 启动 · 监视 $DIR · 从 part$FROM 起" >> "$LOG"
 
@@ -21,9 +21,9 @@ for i in $(seq "$FROM" 99); do
     sleep 30
   done
   echo "[$(date +%H:%M:%S)] 收到 books_part$i.zip · $((cur/1024/1024)) MB" >> "$LOG"
-  out="/root/autodl-tmp/books/part$i"
+  out="${CKPT_DIR}/books/part$i"
   mkdir -p "$out"
-  if /root/miniconda3/bin/python - "$z" "$out" >> "$LOG" 2>&1 <<'EOF'
+  if ${HOME}/miniconda3/bin/python - "$z" "$out" >> "$LOG" 2>&1 <<'EOF'
 import sys, zipfile, pathlib
 z, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 with zipfile.ZipFile(z) as f:

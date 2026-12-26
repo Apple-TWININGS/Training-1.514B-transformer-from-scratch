@@ -31,8 +31,8 @@
 #   · 清洗用 `--max-doc-rep 12`（篇内重复闸），这是今天用 3000 步训练换来的参数
 # ═══════════════════════════════════════════════════════════════════════════
 set -u
-T=/root/autodl-tmp
-PY=/root/miniconda3-py311/bin/python
+T=${CKPT_DIR}
+PY=${HOME}/miniconda3-py311/bin/python
 OUT=$T/zh-more-65k          # 新补的 bin 都进这里
 LOG=$T/_fill10b.log
 START=${START:-20}          # 从第几片开始（0–19 和 200–207 已有）

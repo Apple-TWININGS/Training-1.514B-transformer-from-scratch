@@ -12,9 +12,9 @@ import re
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tok65k/tokenizer.json"
-NEW = pathlib.Path("/root/autodl-tmp/corpus-v21")
-V20 = pathlib.Path("/root/autodl-tmp/corpus-v20")
+TOK = "<CKPT_DIR>/tok65k/tokenizer.json"
+NEW = pathlib.Path("<CKPT_DIR>/corpus-v21")
+V20 = pathlib.Path("<CKPT_DIR>/corpus-v20")
 PROFS = ["ind", "annual_report", "code_plus", "md_code", "code_sc",
          "judgement_zh", "cot_math", "ultrafine_zh"]
 NB, BLOCK, SEED = 300, 1024, 20261107

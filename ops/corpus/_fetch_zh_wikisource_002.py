@@ -23,9 +23,9 @@ import re
 import urllib.request
 
 URL = "https://dumps.wikimedia.org/zhwikisource/latest/zhwikisource-latest-pages-articles.xml.bz2"
-OUT = pathlib.Path("/root/autodl-tmp/corpus-v21/books_zh_src")
-BIN = pathlib.Path("/root/autodl-tmp/corpus-v21/books_zh")
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+OUT = pathlib.Path("<CKPT_DIR>/corpus-v21/books_zh_src")
+BIN = pathlib.Path("<CKPT_DIR>/corpus-v21/books_zh")
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 UA = {"User-Agent": "corpus-research/1.0"}
 
 

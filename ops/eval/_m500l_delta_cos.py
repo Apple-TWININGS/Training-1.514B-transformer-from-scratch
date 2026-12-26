@@ -21,7 +21,7 @@ import torch
 
 ROOTS = [r"C:\my_projects\checkpoints\m500l", r"C:\my_projects\checkpoints\S16_arms"]
 REF = "M500L_S11.pt"
-OUT = r"D:\from-laptop\_m500l_delta_cos.json"
+OUT = r"<LOCAL_DATA>\_m500l_delta_cos.json"
 K = 4096
 
 

@@ -13,7 +13,7 @@ torch.compile：开（首次 forward 会编译 1–3 分钟）
 桶内权重：100 个 profile
 验证集排除：183,854 篇 / 122 片（val_index_clean.json）
 SAMPLER_SELFTEST new_encyclopedia:38.2%, replay_code:7.8%, new_foreign_code:3.0%, code_pairs:4.1%, extra_multilang_code:4.0%, new_k12:0.2%, new_zh:29.0%, new_subject:0.5%, new_edu_zh:1.8%, extra_zh_story:0.9%, replay_en:5.4%, new_foreign_en:4.5%, new_zh_mnbvc:0.6%, replay_zh:0.0%, agent_traj:0.0%, table_rag:0.0%, instr:0.0%, new_instr_zh:0.0%, new_behavior:0.0%, new_project_code:0.0%, new_user_dialogue:0.0%, new_foreign_math:0.0%, replay_math:0.0%, new_math_zh:0.0%, new_reason_zh:0.0%, new_dialogue_zh:0.0%, new_story_zh:0.0%, new_law_zh:0.0%, new_oss_zh:0.0%, new_zh_tech:0.0%, new_bio_zh:0.0%, new_api_know:0.0%, new_letter:0.0%, new_letter_zh:0.0%, new_fiction_zh:0.0%
-V2Sampler: 35 profiles @ /root/autodl-tmp/corpus-v2-full-v8ianneal-fixed2
+V2Sampler: 35 profiles @ <CKPT_DIR>/corpus-v2-full-v8ianneal-fixed2
 [warn] SAMPLER_FF=0：续训将从数据流起点重放，已训数据会被再读一遍
 I/O：顺序读 16.0M token 块 + 后台预取（深度 16）
 2 卡 · {'d': 2304, 'n_layer': 28, 'n_head': 16, 'n_kv': 4, 'hidden': 5120, 'max_seq': 4096} · micro 3 × seq 4096 × accum 8 → 196,608 token/步 · 总 233,078 步 · 目标 45.8B
@@ -44,7 +44,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 200980 · loss 1.9609 ·    21,600 tok/s · 74.0 GB/卡 · 已看 39.51B · new_zh/new_zh · gnorm 0.46
   step 200990 · loss 2.0337 ·    21,613 tok/s · 74.0 GB/卡 · 已看 39.52B · replay_code/replay_code · gnorm 0.84
   step 201000 · loss 2.7918 ·    21,625 tok/s · 74.0 GB/卡 · 已看 39.52B · new_zh/new_zh · gnorm 0.94
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 201010 · loss 2.4415 ·    21,448 tok/s · 74.0 GB/卡 · 已看 39.52B · new_encyclopedia/new_encyclopedia · gnorm 0.51
   step 201020 · loss 2.6090 ·    21,467 tok/s · 74.0 GB/卡 · 已看 39.52B · new_zh/new_zh · gnorm 0.43
   step 201030 · loss 2.8216 ·    21,482 tok/s · 74.0 GB/卡 · 已看 39.52B · new_zh/new_zh · gnorm 0.39
@@ -70,7 +70,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 201230 · loss 2.6290 ·    21,658 tok/s · 74.0 GB/卡 · 已看 39.56B · extra_multilang_code/extra_multilang_code · gnorm 0.53
   step 201240 · loss 2.3426 ·    21,664 tok/s · 74.0 GB/卡 · 已看 39.57B · new_zh/new_zh · gnorm 0.36
   step 201250 · loss 2.5541 ·    21,668 tok/s · 74.0 GB/卡 · 已看 39.57B · new_encyclopedia/new_encyclopedia · gnorm 0.47
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 201260 · loss 2.5162 ·    21,577 tok/s · 74.0 GB/卡 · 已看 39.57B · new_encyclopedia/new_encyclopedia · gnorm 0.43
   step 201270 · loss 2.6229 ·    21,583 tok/s · 74.0 GB/卡 · 已看 39.57B · new_encyclopedia/new_encyclopedia · gnorm 0.59
   step 201280 · loss 2.7705 ·    21,586 tok/s · 74.0 GB/卡 · 已看 39.57B · new_zh/new_zh · gnorm 0.44
@@ -96,7 +96,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 201480 · loss 2.2489 ·    21,676 tok/s · 74.0 GB/卡 · 已看 39.61B · new_encyclopedia/new_encyclopedia · gnorm 0.69
   step 201490 · loss 2.3545 ·    21,679 tok/s · 74.0 GB/卡 · 已看 39.61B · new_zh/new_zh · gnorm 0.40
   step 201500 · loss 2.5568 ·    21,682 tok/s · 74.0 GB/卡 · 已看 39.62B · replay_code/replay_code · gnorm 0.40
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 201510 · loss 2.1012 ·    21,616 tok/s · 74.0 GB/卡 · 已看 39.62B · new_zh/new_zh · gnorm 0.41
   step 201520 · loss 2.2401 ·    21,621 tok/s · 74.0 GB/卡 · 已看 39.62B · new_zh/new_zh · gnorm 0.57
   step 201530 · loss 2.3013 ·    21,624 tok/s · 74.0 GB/卡 · 已看 39.62B · replay_code/replay_code · gnorm 0.53
@@ -122,7 +122,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 201730 · loss 2.1835 ·    21,668 tok/s · 74.0 GB/卡 · 已看 39.66B · new_zh/new_zh · gnorm 0.45
   step 201740 · loss 2.5350 ·    21,669 tok/s · 74.0 GB/卡 · 已看 39.66B · replay_code/replay_code · gnorm 0.41
   step 201750 · loss 2.5435 ·    21,671 tok/s · 74.0 GB/卡 · 已看 39.67B · new_encyclopedia/new_encyclopedia · gnorm 0.43
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 201760 · loss 2.4473 ·    21,621 tok/s · 74.0 GB/卡 · 已看 39.67B · new_encyclopedia/new_encyclopedia · gnorm 0.43
   step 201770 · loss 2.2957 ·    21,623 tok/s · 74.0 GB/卡 · 已看 39.67B · code_pairs/code_pairs · gnorm 0.74
   step 201780 · loss 2.0716 ·    21,625 tok/s · 74.0 GB/卡 · 已看 39.67B · replay_en/replay_en · gnorm 0.62
@@ -148,7 +148,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 201980 · loss 2.6913 ·    21,660 tok/s · 74.0 GB/卡 · 已看 39.71B · new_zh/new_zh · gnorm 0.61
   step 201990 · loss 1.9001 ·    21,661 tok/s · 74.0 GB/卡 · 已看 39.71B · new_encyclopedia/new_encyclopedia · gnorm 0.46
   step 202000 · loss 2.0015 ·    21,662 tok/s · 74.0 GB/卡 · 已看 39.71B · new_edu_zh/new_edu_zh · gnorm 0.47
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 202010 · loss 3.0395 ·    21,622 tok/s · 74.0 GB/卡 · 已看 39.72B · new_encyclopedia/new_encyclopedia · gnorm 0.46
   step 202020 · loss 2.6609 ·    21,624 tok/s · 74.0 GB/卡 · 已看 39.72B · new_zh/new_zh · gnorm 0.41
   step 202030 · loss 2.5696 ·    21,625 tok/s · 74.0 GB/卡 · 已看 39.72B · replay_code/replay_code · gnorm 0.83
@@ -174,7 +174,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 202230 · loss 2.6790 ·    21,654 tok/s · 74.0 GB/卡 · 已看 39.76B · new_encyclopedia/new_encyclopedia · gnorm 0.47
   step 202240 · loss 2.2817 ·    21,656 tok/s · 74.0 GB/卡 · 已看 39.76B · new_zh/new_zh · gnorm 0.42
   step 202250 · loss 2.4428 ·    21,657 tok/s · 74.0 GB/卡 · 已看 39.76B · code_pairs/code_pairs · gnorm 0.45
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 202260 · loss 2.2123 ·    21,626 tok/s · 74.0 GB/卡 · 已看 39.77B · code_pairs/code_pairs · gnorm 0.76
   step 202270 · loss 2.3470 ·    21,628 tok/s · 74.0 GB/卡 · 已看 39.77B · new_encyclopedia/new_encyclopedia · gnorm 0.57
   step 202280 · loss 2.3172 ·    21,629 tok/s · 74.0 GB/卡 · 已看 39.77B · new_encyclopedia/new_encyclopedia · gnorm 0.74
@@ -200,7 +200,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 202480 · loss 2.1613 ·    21,654 tok/s · 74.0 GB/卡 · 已看 39.81B · new_encyclopedia/new_encyclopedia · gnorm 0.53
   step 202490 · loss 2.3241 ·    21,655 tok/s · 74.0 GB/卡 · 已看 39.81B · new_zh/new_zh · gnorm 0.49
   step 202500 · loss 2.1422 ·    21,657 tok/s · 74.0 GB/卡 · 已看 39.81B · new_zh/new_zh · gnorm 0.39
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 202510 · loss 2.3579 ·    21,628 tok/s · 74.0 GB/卡 · 已看 39.82B · new_foreign_code/new_foreign_code · gnorm 0.46
   step 202520 · loss 2.1477 ·    21,630 tok/s · 74.0 GB/卡 · 已看 39.82B · extra_multilang_code/extra_multilang_code · gnorm 0.37
   step 202530 · loss 2.6825 ·    21,631 tok/s · 74.0 GB/卡 · 已看 39.82B · new_encyclopedia/new_encyclopedia · gnorm 0.44
@@ -226,7 +226,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 202730 · loss 2.1514 ·    21,652 tok/s · 74.0 GB/卡 · 已看 39.86B · code_pairs/code_pairs · gnorm 0.36
   step 202740 · loss 1.9828 ·    21,653 tok/s · 74.0 GB/卡 · 已看 39.86B · new_foreign_code/new_foreign_code · gnorm 0.42
   step 202750 · loss 2.0029 ·    21,654 tok/s · 74.0 GB/卡 · 已看 39.86B · new_encyclopedia/new_encyclopedia · gnorm 0.70
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 202760 · loss 2.3790 ·    21,632 tok/s · 74.0 GB/卡 · 已看 39.86B · new_encyclopedia/new_encyclopedia · gnorm 0.69
   step 202770 · loss 2.7511 ·    21,633 tok/s · 74.0 GB/卡 · 已看 39.87B · new_subject/new_subject · gnorm 0.51
   step 202780 · loss 2.0928 ·    21,634 tok/s · 74.0 GB/卡 · 已看 39.87B · new_zh/new_zh · gnorm 0.48
@@ -252,7 +252,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 202980 · loss 2.3889 ·    21,653 tok/s · 74.0 GB/卡 · 已看 39.91B · new_zh/new_zh · gnorm 0.42
   step 202990 · loss 2.5351 ·    21,654 tok/s · 74.0 GB/卡 · 已看 39.91B · new_zh/new_zh · gnorm 0.38
   step 203000 · loss 2.1546 ·    21,655 tok/s · 74.0 GB/卡 · 已看 39.91B · new_encyclopedia/new_encyclopedia · gnorm 0.56
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 203010 · loss 2.2438 ·    21,634 tok/s · 74.0 GB/卡 · 已看 39.91B · new_encyclopedia/new_encyclopedia · gnorm 0.42
   step 203020 · loss 2.7426 ·    21,635 tok/s · 74.0 GB/卡 · 已看 39.92B · new_zh/new_zh · gnorm 0.40
   step 203030 · loss 1.6609 ·    21,636 tok/s · 74.0 GB/卡 · 已看 39.92B · new_encyclopedia/new_encyclopedia · gnorm 0.37
@@ -278,7 +278,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 203230 · loss 1.8693 ·    21,653 tok/s · 74.0 GB/卡 · 已看 39.96B · replay_code/replay_code · gnorm 0.51
   step 203240 · loss 2.3383 ·    21,654 tok/s · 74.0 GB/卡 · 已看 39.96B · new_encyclopedia/new_encyclopedia · gnorm 0.56
   step 203250 · loss 2.5360 ·    21,655 tok/s · 74.0 GB/卡 · 已看 39.96B · code_pairs/code_pairs · gnorm 0.58
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 203260 · loss 2.2663 ·    21,637 tok/s · 74.0 GB/卡 · 已看 39.96B · replay_en/replay_en · gnorm 0.61
   step 203270 · loss 2.3074 ·    21,638 tok/s · 74.0 GB/卡 · 已看 39.96B · new_encyclopedia/new_encyclopedia · gnorm 0.97
   step 203280 · loss 2.5640 ·    21,638 tok/s · 74.0 GB/卡 · 已看 39.97B · new_subject/new_subject · gnorm 0.40
@@ -304,7 +304,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 203480 · loss 2.5213 ·    21,654 tok/s · 74.0 GB/卡 · 已看 40.01B · new_encyclopedia/new_encyclopedia · gnorm 0.42
   step 203490 · loss 1.8146 ·    21,655 tok/s · 74.0 GB/卡 · 已看 40.01B · extra_multilang_code/extra_multilang_code · gnorm 0.44
   step 203500 · loss 2.9542 ·    21,655 tok/s · 74.0 GB/卡 · 已看 40.01B · new_zh/new_zh · gnorm 0.62
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 203510 · loss 2.2755 ·    21,639 tok/s · 74.0 GB/卡 · 已看 40.01B · new_zh/new_zh · gnorm 0.42
   step 203520 · loss 2.0466 ·    21,640 tok/s · 74.0 GB/卡 · 已看 40.01B · replay_en/replay_en · gnorm 0.46
   step 203530 · loss 2.5016 ·    21,640 tok/s · 74.0 GB/卡 · 已看 40.02B · new_encyclopedia/new_encyclopedia · gnorm 0.40
@@ -330,7 +330,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 203730 · loss 2.1855 ·    21,655 tok/s · 74.0 GB/卡 · 已看 40.05B · new_encyclopedia/new_encyclopedia · gnorm 0.39
   step 203740 · loss 2.4007 ·    21,655 tok/s · 74.0 GB/卡 · 已看 40.06B · new_encyclopedia/new_encyclopedia · gnorm 0.42
   step 203750 · loss 2.2031 ·    21,656 tok/s · 74.0 GB/卡 · 已看 40.06B · new_foreign_code/new_foreign_code · gnorm 0.36
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 203760 · loss 2.7531 ·    21,641 tok/s · 74.0 GB/卡 · 已看 40.06B · new_zh/new_zh · gnorm 0.39
   step 203770 · loss 2.2623 ·    21,642 tok/s · 74.0 GB/卡 · 已看 40.06B · new_zh/new_zh · gnorm 0.39
   step 203780 · loss 2.0757 ·    21,642 tok/s · 74.0 GB/卡 · 已看 40.06B · replay_en/replay_en · gnorm 0.38
@@ -356,7 +356,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 203980 · loss 2.3351 ·    21,655 tok/s · 74.0 GB/卡 · 已看 40.10B · code_pairs/code_pairs · gnorm 0.45
   step 203990 · loss 2.7791 ·    21,656 tok/s · 74.0 GB/卡 · 已看 40.11B · new_encyclopedia/new_encyclopedia · gnorm 0.65
   step 204000 · loss 2.3590 ·    21,657 tok/s · 74.0 GB/卡 · 已看 40.11B · new_zh/new_zh · gnorm 0.52
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 204010 · loss 2.6176 ·    21,643 tok/s · 74.0 GB/卡 · 已看 40.11B · extra_zh_story/extra_zh_story · gnorm 0.69
   step 204020 · loss 2.3184 ·    21,644 tok/s · 74.0 GB/卡 · 已看 40.11B · new_encyclopedia/new_encyclopedia · gnorm 0.55
   step 204030 · loss 2.2085 ·    21,645 tok/s · 74.0 GB/卡 · 已看 40.11B · extra_zh_story/extra_zh_story · gnorm 0.40
@@ -382,7 +382,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 204230 · loss 1.7153 ·    21,656 tok/s · 74.0 GB/卡 · 已看 40.15B · new_encyclopedia/new_encyclopedia · gnorm 0.36
   step 204240 · loss 1.8620 ·    21,657 tok/s · 74.0 GB/卡 · 已看 40.16B · new_encyclopedia/new_encyclopedia · gnorm 0.42
   step 204250 · loss 1.9196 ·    21,658 tok/s · 74.0 GB/卡 · 已看 40.16B · new_encyclopedia/new_encyclopedia · gnorm 0.38
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 204260 · loss 2.4382 ·    21,644 tok/s · 74.0 GB/卡 · 已看 40.16B · replay_en/replay_en · gnorm 0.65
   step 204270 · loss 2.3927 ·    21,644 tok/s · 74.0 GB/卡 · 已看 40.16B · new_zh/new_zh · gnorm 0.43
   step 204280 · loss 2.3123 ·    21,645 tok/s · 74.0 GB/卡 · 已看 40.16B · new_encyclopedia/new_encyclopedia · gnorm 0.45
@@ -408,7 +408,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 204480 · loss 1.7551 ·    21,656 tok/s · 74.0 GB/卡 · 已看 40.20B · new_zh/new_zh · gnorm 0.48
   step 204490 · loss 2.8569 ·    21,657 tok/s · 74.0 GB/卡 · 已看 40.20B · code_pairs/code_pairs · gnorm 0.39
   step 204500 · loss 2.3778 ·    21,657 tok/s · 74.0 GB/卡 · 已看 40.21B · new_zh/new_zh · gnorm 0.36
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 204510 · loss 2.4650 ·    21,649 tok/s · 74.0 GB/卡 · 已看 40.21B · new_zh/new_zh · gnorm 0.42
   step 204520 · loss 1.9599 ·    21,650 tok/s · 74.0 GB/卡 · 已看 40.21B · replay_code/replay_code · gnorm 0.37
   step 204530 · loss 2.3223 ·    21,651 tok/s · 74.0 GB/卡 · 已看 40.21B · new_encyclopedia/new_encyclopedia · gnorm 0.46
@@ -434,7 +434,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 204730 · loss 2.2275 ·    21,658 tok/s · 74.0 GB/卡 · 已看 40.25B · code_pairs/code_pairs · gnorm 0.49
   step 204740 · loss 2.2387 ·    21,659 tok/s · 74.0 GB/卡 · 已看 40.25B · replay_code/replay_code · gnorm 0.46
   step 204750 · loss 2.3468 ·    21,659 tok/s · 74.0 GB/卡 · 已看 40.26B · replay_code/replay_code · gnorm 0.54
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 204760 · loss 2.4137 ·    21,651 tok/s · 74.0 GB/卡 · 已看 40.26B · new_zh/new_zh · gnorm 0.92
   step 204770 · loss 2.0671 ·    21,652 tok/s · 74.0 GB/卡 · 已看 40.26B · extra_multilang_code/extra_multilang_code · gnorm 0.60
   step 204780 · loss 2.4023 ·    21,652 tok/s · 74.0 GB/卡 · 已看 40.26B · new_encyclopedia/new_encyclopedia · gnorm 0.53
@@ -460,7 +460,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 204980 · loss 2.6917 ·    21,660 tok/s · 74.0 GB/卡 · 已看 40.30B · new_zh/new_zh · gnorm 0.39
   step 204990 · loss 2.2293 ·    21,660 tok/s · 74.0 GB/卡 · 已看 40.30B · new_encyclopedia/new_encyclopedia · gnorm 0.40
   step 205000 · loss 2.1522 ·    21,661 tok/s · 74.0 GB/卡 · 已看 40.30B · new_zh/new_zh · gnorm 0.37
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 205010 · loss 2.4004 ·    21,654 tok/s · 74.0 GB/卡 · 已看 40.31B · replay_en/replay_en · gnorm 0.52
   step 205020 · loss 2.6799 ·    21,654 tok/s · 74.0 GB/卡 · 已看 40.31B · new_encyclopedia/new_encyclopedia · gnorm 0.39
   step 205030 · loss 2.3911 ·    21,655 tok/s · 74.0 GB/卡 · 已看 40.31B · new_encyclopedia/new_encyclopedia · gnorm 0.54
@@ -486,7 +486,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 205230 · loss 2.3010 ·    21,664 tok/s · 74.0 GB/卡 · 已看 40.35B · replay_en/replay_en · gnorm 0.50
   step 205240 · loss 2.2720 ·    21,664 tok/s · 74.0 GB/卡 · 已看 40.35B · new_encyclopedia/new_encyclopedia · gnorm 0.38
   step 205250 · loss 2.1260 ·    21,664 tok/s · 74.0 GB/卡 · 已看 40.35B · new_encyclopedia/new_encyclopedia · gnorm 0.44
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 205260 · loss 2.2841 ·    21,658 tok/s · 74.0 GB/卡 · 已看 40.36B · new_zh/new_zh · gnorm 0.64
   step 205270 · loss 2.7447 ·    21,658 tok/s · 74.0 GB/卡 · 已看 40.36B · new_encyclopedia/new_encyclopedia · gnorm 0.57
   step 205280 · loss 1.8304 ·    21,659 tok/s · 74.0 GB/卡 · 已看 40.36B · new_zh/new_zh · gnorm 0.49
@@ -512,7 +512,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 205480 · loss 2.4096 ·    21,667 tok/s · 74.0 GB/卡 · 已看 40.40B · new_encyclopedia/new_encyclopedia · gnorm 0.40
   step 205490 · loss 1.8866 ·    21,667 tok/s · 74.0 GB/卡 · 已看 40.40B · new_zh/new_zh · gnorm 0.71
   step 205500 · loss 1.8427 ·    21,668 tok/s · 74.0 GB/卡 · 已看 40.40B · extra_multilang_code/extra_multilang_code · gnorm 0.52
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 205510 · loss 1.9921 ·    21,661 tok/s · 74.0 GB/卡 · 已看 40.40B · new_encyclopedia/new_encyclopedia · gnorm 0.38
   step 205520 · loss 2.4376 ·    21,662 tok/s · 74.0 GB/卡 · 已看 40.41B · new_foreign_en/new_foreign_en · gnorm 0.36
   step 205530 · loss 2.3216 ·    21,662 tok/s · 74.0 GB/卡 · 已看 40.41B · new_zh/new_zh · gnorm 0.42
@@ -538,7 +538,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 205730 · loss 2.2988 ·    21,670 tok/s · 74.0 GB/卡 · 已看 40.45B · new_foreign_code/new_foreign_code · gnorm 0.73
   step 205740 · loss 2.4784 ·    21,671 tok/s · 74.0 GB/卡 · 已看 40.45B · new_encyclopedia/new_encyclopedia · gnorm 0.43
   step 205750 · loss 2.5009 ·    21,671 tok/s · 74.0 GB/卡 · 已看 40.45B · new_subject/new_subject · gnorm 0.43
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 205760 · loss 2.6583 ·    21,665 tok/s · 74.0 GB/卡 · 已看 40.45B · new_zh/new_zh · gnorm 0.63
   step 205770 · loss 1.3438 ·    21,665 tok/s · 74.0 GB/卡 · 已看 40.46B · new_encyclopedia/new_encyclopedia · gnorm 0.43
   step 205780 · loss 2.0903 ·    21,666 tok/s · 74.0 GB/卡 · 已看 40.46B · new_encyclopedia/new_encyclopedia · gnorm 0.38
@@ -564,7 +564,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 205980 · loss 2.4535 ·    21,673 tok/s · 74.0 GB/卡 · 已看 40.50B · extra_multilang_code/extra_multilang_code · gnorm 0.65
   step 205990 · loss 2.5834 ·    21,674 tok/s · 74.0 GB/卡 · 已看 40.50B · new_zh/new_zh · gnorm 0.45
   step 206000 · loss 2.3799 ·    21,674 tok/s · 74.0 GB/卡 · 已看 40.50B · extra_multilang_code/extra_multilang_code · gnorm 0.67
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 206010 · loss 2.3493 ·    21,669 tok/s · 74.0 GB/卡 · 已看 40.50B · replay_en/replay_en · gnorm 0.41
   step 206020 · loss 1.9296 ·    21,669 tok/s · 74.0 GB/卡 · 已看 40.51B · code_pairs/code_pairs · gnorm 0.43
   step 206030 · loss 2.7069 ·    21,670 tok/s · 74.0 GB/卡 · 已看 40.51B · new_zh/new_zh · gnorm 0.39
@@ -590,7 +590,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 206230 · loss 2.4361 ·    21,678 tok/s · 74.0 GB/卡 · 已看 40.55B · new_encyclopedia/new_encyclopedia · gnorm 0.51
   step 206240 · loss 2.2751 ·    21,678 tok/s · 74.0 GB/卡 · 已看 40.55B · new_encyclopedia/new_encyclopedia · gnorm 0.51
   step 206250 · loss 2.6909 ·    21,678 tok/s · 74.0 GB/卡 · 已看 40.55B · new_zh_mnbvc/new_zh_mnbvc · gnorm 0.62
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 206260 · loss 2.3254 ·    21,673 tok/s · 74.0 GB/卡 · 已看 40.55B · new_encyclopedia/new_encyclopedia · gnorm 0.58
   step 206270 · loss 2.7076 ·    21,673 tok/s · 74.0 GB/卡 · 已看 40.55B · new_encyclopedia/new_encyclopedia · gnorm 0.75
   step 206280 · loss 2.7821 ·    21,673 tok/s · 74.0 GB/卡 · 已看 40.56B · new_zh/new_zh · gnorm 0.61
@@ -616,7 +616,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 206480 · loss 2.6459 ·    21,680 tok/s · 74.0 GB/卡 · 已看 40.60B · new_encyclopedia/new_encyclopedia · gnorm 0.44
   step 206490 · loss 2.5169 ·    21,681 tok/s · 74.0 GB/卡 · 已看 40.60B · new_zh/new_zh · gnorm 0.44
   step 206500 · loss 2.5819 ·    21,681 tok/s · 74.0 GB/卡 · 已看 40.60B · new_foreign_en/new_foreign_en · gnorm 0.41
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 206510 · loss 2.4767 ·    21,675 tok/s · 74.0 GB/卡 · 已看 40.60B · new_zh/new_zh · gnorm 0.45
   step 206520 · loss 2.5219 ·    21,676 tok/s · 74.0 GB/卡 · 已看 40.60B · new_foreign_en/new_foreign_en · gnorm 0.68
   step 206530 · loss 2.3547 ·    21,676 tok/s · 74.0 GB/卡 · 已看 40.61B · new_encyclopedia/new_encyclopedia · gnorm 0.65
@@ -642,7 +642,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 206730 · loss 2.1644 ·    21,683 tok/s · 74.0 GB/卡 · 已看 40.64B · new_edu_zh/new_edu_zh · gnorm 0.39
   step 206740 · loss 2.7698 ·    21,683 tok/s · 74.0 GB/卡 · 已看 40.65B · new_zh/new_zh · gnorm 0.41
   step 206750 · loss 2.4605 ·    21,683 tok/s · 74.0 GB/卡 · 已看 40.65B · new_zh/new_zh · gnorm 0.49
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 206760 · loss 2.4062 ·    21,678 tok/s · 74.0 GB/卡 · 已看 40.65B · new_zh/new_zh · gnorm 0.58
   step 206770 · loss 1.8858 ·    21,678 tok/s · 74.0 GB/卡 · 已看 40.65B · new_zh/new_zh · gnorm 0.45
   step 206780 · loss 2.2536 ·    21,679 tok/s · 74.0 GB/卡 · 已看 40.65B · new_zh/new_zh · gnorm 0.52
@@ -668,7 +668,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 206980 · loss 2.6257 ·    21,685 tok/s · 74.0 GB/卡 · 已看 40.69B · new_encyclopedia/new_encyclopedia · gnorm 0.46
   step 206990 · loss 2.5324 ·    21,685 tok/s · 74.0 GB/卡 · 已看 40.70B · new_zh/new_zh · gnorm 0.60
   step 207000 · loss 1.9800 ·    21,686 tok/s · 74.0 GB/卡 · 已看 40.70B · new_encyclopedia/new_encyclopedia · gnorm 0.37
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 207010 · loss 2.2543 ·    21,681 tok/s · 74.0 GB/卡 · 已看 40.70B · new_encyclopedia/new_encyclopedia · gnorm 0.43
   step 207020 · loss 1.9772 ·    21,681 tok/s · 74.0 GB/卡 · 已看 40.70B · new_foreign_code/new_foreign_code · gnorm 0.39
   step 207030 · loss 2.9070 ·    21,681 tok/s · 74.0 GB/卡 · 已看 40.70B · new_encyclopedia/new_encyclopedia · gnorm 0.47
@@ -694,7 +694,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 207230 · loss 2.2836 ·    21,688 tok/s · 74.0 GB/卡 · 已看 40.74B · new_zh/new_zh · gnorm 0.52
   step 207240 · loss 2.2504 ·    21,688 tok/s · 74.0 GB/卡 · 已看 40.75B · new_encyclopedia/new_encyclopedia · gnorm 0.46
   step 207250 · loss 2.2640 ·    21,688 tok/s · 74.0 GB/卡 · 已看 40.75B · new_foreign_code/new_foreign_code · gnorm 0.38
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 207260 · loss 2.5575 ·    21,683 tok/s · 74.0 GB/卡 · 已看 40.75B · new_zh/new_zh · gnorm 1.88
   step 207270 · loss 2.3436 ·    21,684 tok/s · 74.0 GB/卡 · 已看 40.75B · new_encyclopedia/new_encyclopedia · gnorm 0.41
   step 207280 · loss 2.5176 ·    21,684 tok/s · 74.0 GB/卡 · 已看 40.75B · new_zh/new_zh · gnorm 0.52
@@ -720,7 +720,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 207480 · loss 2.7863 ·    21,690 tok/s · 74.0 GB/卡 · 已看 40.79B · new_edu_zh/new_edu_zh · gnorm 0.65
   step 207490 · loss 2.0363 ·    21,690 tok/s · 74.0 GB/卡 · 已看 40.79B · new_subject/new_subject · gnorm 0.39
   step 207500 · loss 1.9836 ·    21,691 tok/s · 74.0 GB/卡 · 已看 40.80B · new_encyclopedia/new_encyclopedia · gnorm 0.38
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 207510 · loss 1.6069 ·    21,686 tok/s · 74.0 GB/卡 · 已看 40.80B · new_encyclopedia/new_encyclopedia · gnorm 0.37
   step 207520 · loss 2.4637 ·    21,687 tok/s · 74.0 GB/卡 · 已看 40.80B · new_foreign_en/new_foreign_en · gnorm 0.50
   step 207530 · loss 2.5500 ·    21,687 tok/s · 74.0 GB/卡 · 已看 40.80B · new_zh/new_zh · gnorm 0.42
@@ -746,7 +746,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 207730 · loss 2.1346 ·    21,692 tok/s · 74.0 GB/卡 · 已看 40.84B · new_encyclopedia/new_encyclopedia · gnorm 0.47
   step 207740 · loss 2.1759 ·    21,692 tok/s · 74.0 GB/卡 · 已看 40.84B · replay_code/replay_code · gnorm 0.60
   step 207750 · loss 1.7587 ·    21,693 tok/s · 74.0 GB/卡 · 已看 40.85B · new_encyclopedia/new_encyclopedia · gnorm 0.37
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 207760 · loss 2.4048 ·    21,689 tok/s · 74.0 GB/卡 · 已看 40.85B · new_zh/new_zh · gnorm 0.73
   step 207770 · loss 2.4119 ·    21,689 tok/s · 74.0 GB/卡 · 已看 40.85B · extra_multilang_code/extra_multilang_code · gnorm 0.79
   step 207780 · loss 2.3563 ·    21,689 tok/s · 74.0 GB/卡 · 已看 40.85B · new_encyclopedia/new_encyclopedia · gnorm 0.39
@@ -772,7 +772,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 207980 · loss 2.6918 ·    21,694 tok/s · 74.0 GB/卡 · 已看 40.89B · extra_zh_story/extra_zh_story · gnorm 0.63
   step 207990 · loss 2.4706 ·    21,695 tok/s · 74.0 GB/卡 · 已看 40.89B · new_zh/new_zh · gnorm 0.44
   step 208000 · loss 2.8438 ·    21,695 tok/s · 74.0 GB/卡 · 已看 40.89B · new_encyclopedia/new_encyclopedia · gnorm 0.39
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 208010 · loss 2.1105 ·    21,691 tok/s · 74.0 GB/卡 · 已看 40.90B · replay_en/replay_en · gnorm 0.48
   step 208020 · loss 2.0973 ·    21,691 tok/s · 74.0 GB/卡 · 已看 40.90B · new_foreign_code/new_foreign_code · gnorm 0.53
   step 208030 · loss 2.7260 ·    21,691 tok/s · 74.0 GB/卡 · 已看 40.90B · extra_zh_story/extra_zh_story · gnorm 0.51
@@ -798,7 +798,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 208230 · loss 2.4884 ·    21,696 tok/s · 74.0 GB/卡 · 已看 40.94B · new_encyclopedia/new_encyclopedia · gnorm 0.76
   step 208240 · loss 2.0888 ·    21,697 tok/s · 74.0 GB/卡 · 已看 40.94B · new_zh/new_zh · gnorm 0.47
   step 208250 · loss 1.9833 ·    21,697 tok/s · 74.0 GB/卡 · 已看 40.94B · code_pairs/code_pairs · gnorm 0.39
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 208260 · loss 1.7669 ·    21,693 tok/s · 74.0 GB/卡 · 已看 40.95B · replay_code/replay_code · gnorm 0.34
   step 208270 · loss 2.3512 ·    21,693 tok/s · 74.0 GB/卡 · 已看 40.95B · replay_code/replay_code · gnorm 0.42
   step 208280 · loss 1.9841 ·    21,693 tok/s · 74.0 GB/卡 · 已看 40.95B · new_encyclopedia/new_encyclopedia · gnorm 0.51
@@ -824,7 +824,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 208480 · loss 1.9698 ·    21,698 tok/s · 74.0 GB/卡 · 已看 40.99B · extra_multilang_code/extra_multilang_code · gnorm 0.48
   step 208490 · loss 2.4208 ·    21,699 tok/s · 74.0 GB/卡 · 已看 40.99B · new_foreign_en/new_foreign_en · gnorm 0.40
   step 208500 · loss 2.6303 ·    21,699 tok/s · 74.0 GB/卡 · 已看 40.99B · new_encyclopedia/new_encyclopedia · gnorm 0.44
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 208510 · loss 1.8915 ·    21,695 tok/s · 74.0 GB/卡 · 已看 40.99B · new_encyclopedia/new_encyclopedia · gnorm 0.40
   step 208520 · loss 2.0961 ·    21,695 tok/s · 74.0 GB/卡 · 已看 41.00B · replay_code/replay_code · gnorm 0.51
   step 208530 · loss 2.4139 ·    21,696 tok/s · 74.0 GB/卡 · 已看 41.00B · new_zh/new_zh · gnorm 0.50
@@ -850,7 +850,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 208730 · loss 2.7522 ·    21,700 tok/s · 74.0 GB/卡 · 已看 41.04B · replay_en/replay_en · gnorm 0.48
   step 208740 · loss 2.2615 ·    21,701 tok/s · 74.0 GB/卡 · 已看 41.04B · new_encyclopedia/new_encyclopedia · gnorm 0.42
   step 208750 · loss 2.5013 ·    21,701 tok/s · 74.0 GB/卡 · 已看 41.04B · new_encyclopedia/new_encyclopedia · gnorm 0.66
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 208760 · loss 2.7906 ·    21,697 tok/s · 74.0 GB/卡 · 已看 41.04B · new_encyclopedia/new_encyclopedia · gnorm 0.45
   step 208770 · loss 2.9534 ·    21,697 tok/s · 74.0 GB/卡 · 已看 41.05B · new_encyclopedia/new_encyclopedia · gnorm 0.64
   step 208780 · loss 2.2636 ·    21,698 tok/s · 74.0 GB/卡 · 已看 41.05B · new_zh/new_zh · gnorm 0.60
@@ -876,7 +876,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 208980 · loss 2.4742 ·    21,702 tok/s · 74.0 GB/卡 · 已看 41.09B · new_zh/new_zh · gnorm 0.74
   step 208990 · loss 1.7154 ·    21,703 tok/s · 74.0 GB/卡 · 已看 41.09B · replay_code/replay_code · gnorm 0.33
   step 209000 · loss 2.1501 ·    21,703 tok/s · 74.0 GB/卡 · 已看 41.09B · new_encyclopedia/new_encyclopedia · gnorm 0.46
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 209010 · loss 2.3387 ·    21,699 tok/s · 74.0 GB/卡 · 已看 41.09B · replay_code/replay_code · gnorm 0.67
   step 209020 · loss 2.3856 ·    21,699 tok/s · 74.0 GB/卡 · 已看 41.10B · new_zh/new_zh · gnorm 0.55
   step 209030 · loss 2.2002 ·    21,700 tok/s · 74.0 GB/卡 · 已看 41.10B · new_encyclopedia/new_encyclopedia · gnorm 0.41
@@ -902,7 +902,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 209230 · loss 2.4569 ·    21,704 tok/s · 74.0 GB/卡 · 已看 41.14B · new_encyclopedia/new_encyclopedia · gnorm 0.46
   step 209240 · loss 2.4500 ·    21,704 tok/s · 74.0 GB/卡 · 已看 41.14B · new_zh/new_zh · gnorm 0.42
   step 209250 · loss 2.7090 ·    21,704 tok/s · 74.0 GB/卡 · 已看 41.14B · replay_en/replay_en · gnorm 0.38
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 209260 · loss 1.9095 ·    21,700 tok/s · 74.0 GB/卡 · 已看 41.14B · replay_code/replay_code · gnorm 0.41
   step 209270 · loss 2.0875 ·    21,701 tok/s · 74.0 GB/卡 · 已看 41.14B · new_zh/new_zh · gnorm 0.37
   step 209280 · loss 2.4185 ·    21,701 tok/s · 74.0 GB/卡 · 已看 41.15B · new_encyclopedia/new_encyclopedia · gnorm 0.49
@@ -928,7 +928,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 209480 · loss 2.1103 ·    21,705 tok/s · 74.0 GB/卡 · 已看 41.19B · replay_code/replay_code · gnorm 0.56
   step 209490 · loss 2.0139 ·    21,705 tok/s · 74.0 GB/卡 · 已看 41.19B · new_encyclopedia/new_encyclopedia · gnorm 0.50
   step 209500 · loss 2.3922 ·    21,705 tok/s · 74.0 GB/卡 · 已看 41.19B · new_zh/new_zh · gnorm 0.61
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 209510 · loss 2.1516 ·    21,701 tok/s · 74.0 GB/卡 · 已看 41.19B · new_zh/new_zh · gnorm 0.46
   step 209520 · loss 2.3377 ·    21,702 tok/s · 74.0 GB/卡 · 已看 41.19B · new_zh/new_zh · gnorm 0.44
   step 209530 · loss 2.1486 ·    21,702 tok/s · 74.0 GB/卡 · 已看 41.20B · new_encyclopedia/new_encyclopedia · gnorm 0.43
@@ -954,7 +954,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 209730 · loss 2.8087 ·    21,706 tok/s · 74.0 GB/卡 · 已看 41.23B · replay_en/replay_en · gnorm 0.52
   step 209740 · loss 2.5479 ·    21,706 tok/s · 74.0 GB/卡 · 已看 41.24B · replay_en/replay_en · gnorm 1.61
   step 209750 · loss 2.3610 ·    21,706 tok/s · 74.0 GB/卡 · 已看 41.24B · new_zh/new_zh · gnorm 1.07
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 209760 · loss 2.0873 ·    21,703 tok/s · 74.0 GB/卡 · 已看 41.24B · new_encyclopedia/new_encyclopedia · gnorm 0.46
   step 209770 · loss 2.6520 ·    21,703 tok/s · 74.0 GB/卡 · 已看 41.24B · new_encyclopedia/new_encyclopedia · gnorm 0.46
 ══ 进入 decay 阶段（进度 90%）· 配比乘数 {}
@@ -981,7 +981,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 209980 · loss 2.2685 ·    21,707 tok/s · 74.0 GB/卡 · 已看 41.28B · new_encyclopedia/new_encyclopedia · gnorm 0.84
   step 209990 · loss 2.8168 ·    21,708 tok/s · 74.0 GB/卡 · 已看 41.29B · new_zh/new_zh · gnorm 0.44
   step 210000 · loss 2.3001 ·    21,708 tok/s · 74.0 GB/卡 · 已看 41.29B · new_encyclopedia/new_encyclopedia · gnorm 0.54
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 210010 · loss 2.0153 ·    21,704 tok/s · 74.0 GB/卡 · 已看 41.29B · new_foreign_en/new_foreign_en · gnorm 0.50
   step 210020 · loss 2.6921 ·    21,705 tok/s · 74.0 GB/卡 · 已看 41.29B · replay_code/replay_code · gnorm 0.43
   step 210030 · loss 2.4320 ·    21,705 tok/s · 74.0 GB/卡 · 已看 41.29B · new_zh/new_zh · gnorm 0.53
@@ -1007,7 +1007,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 210230 · loss 2.1187 ·    21,708 tok/s · 74.0 GB/卡 · 已看 41.33B · new_zh/new_zh · gnorm 0.40
   step 210240 · loss 2.3229 ·    21,709 tok/s · 74.0 GB/卡 · 已看 41.33B · replay_code/replay_code · gnorm 1.42
   step 210250 · loss 2.5136 ·    21,709 tok/s · 74.0 GB/卡 · 已看 41.34B · new_zh/new_zh · gnorm 0.55
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 210260 · loss 2.0148 ·    21,705 tok/s · 74.0 GB/卡 · 已看 41.34B · replay_code/replay_code · gnorm 0.46
   step 210270 · loss 2.3999 ·    21,706 tok/s · 74.0 GB/卡 · 已看 41.34B · new_encyclopedia/new_encyclopedia · gnorm 0.44
   step 210280 · loss 2.3059 ·    21,706 tok/s · 74.0 GB/卡 · 已看 41.34B · new_zh/new_zh · gnorm 0.66
@@ -1033,7 +1033,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 210480 · loss 2.1716 ·    21,710 tok/s · 74.0 GB/卡 · 已看 41.38B · new_encyclopedia/new_encyclopedia · gnorm 0.37
   step 210490 · loss 2.5389 ·    21,710 tok/s · 74.0 GB/卡 · 已看 41.38B · new_encyclopedia/new_encyclopedia · gnorm 0.46
   step 210500 · loss 2.3056 ·    21,710 tok/s · 74.0 GB/卡 · 已看 41.39B · new_encyclopedia/new_encyclopedia · gnorm 0.41
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 210510 · loss 2.7654 ·    21,707 tok/s · 74.0 GB/卡 · 已看 41.39B · new_zh/new_zh · gnorm 0.67
   step 210520 · loss 2.2812 ·    21,707 tok/s · 74.0 GB/卡 · 已看 41.39B · new_zh/new_zh · gnorm 0.67
   step 210530 · loss 2.1377 ·    21,708 tok/s · 74.0 GB/卡 · 已看 41.39B · new_encyclopedia/new_encyclopedia · gnorm 0.62
@@ -1059,7 +1059,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 210730 · loss 2.0834 ·    21,712 tok/s · 74.0 GB/卡 · 已看 41.43B · extra_multilang_code/extra_multilang_code · gnorm 0.41
   step 210740 · loss 2.5591 ·    21,712 tok/s · 74.0 GB/卡 · 已看 41.43B · new_zh/new_zh · gnorm 0.44
   step 210750 · loss 2.1696 ·    21,712 tok/s · 74.0 GB/卡 · 已看 41.44B · new_encyclopedia/new_encyclopedia · gnorm 0.40
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 210760 · loss 2.6319 ·    21,709 tok/s · 74.0 GB/卡 · 已看 41.44B · new_zh/new_zh · gnorm 0.38
   step 210770 · loss 1.9400 ·    21,709 tok/s · 74.0 GB/卡 · 已看 41.44B · new_foreign_en/new_foreign_en · gnorm 0.49
   step 210780 · loss 2.0413 ·    21,709 tok/s · 74.0 GB/卡 · 已看 41.44B · new_encyclopedia/new_encyclopedia · gnorm 0.56
@@ -1085,7 +1085,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 210980 · loss 2.3393 ·    21,713 tok/s · 74.0 GB/卡 · 已看 41.48B · code_pairs/code_pairs · gnorm 0.41
   step 210990 · loss 2.5989 ·    21,713 tok/s · 74.0 GB/卡 · 已看 41.48B · new_encyclopedia/new_encyclopedia · gnorm 0.58
   step 211000 · loss 2.6822 ·    21,713 tok/s · 74.0 GB/卡 · 已看 41.48B · new_encyclopedia/new_encyclopedia · gnorm 0.55
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 211010 · loss 2.5408 ·    21,710 tok/s · 74.0 GB/卡 · 已看 41.49B · new_zh/new_zh · gnorm 0.48
   step 211020 · loss 2.1226 ·    21,710 tok/s · 74.0 GB/卡 · 已看 41.49B · new_encyclopedia/new_encyclopedia · gnorm 0.46
   step 211030 · loss 2.2239 ·    21,710 tok/s · 74.0 GB/卡 · 已看 41.49B · replay_code/replay_code · gnorm 0.39
@@ -1111,7 +1111,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 211230 · loss 1.8187 ·    21,714 tok/s · 74.0 GB/卡 · 已看 41.53B · new_encyclopedia/new_encyclopedia · gnorm 0.43
   step 211240 · loss 2.2029 ·    21,714 tok/s · 74.0 GB/卡 · 已看 41.53B · new_encyclopedia/new_encyclopedia · gnorm 0.57
   step 211250 · loss 2.5100 ·    21,714 tok/s · 74.0 GB/卡 · 已看 41.53B · new_zh/new_zh · gnorm 0.39
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 211260 · loss 2.0657 ·    21,711 tok/s · 74.0 GB/卡 · 已看 41.54B · new_foreign_code/new_foreign_code · gnorm 0.66
   step 211270 · loss 2.1263 ·    21,711 tok/s · 74.0 GB/卡 · 已看 41.54B · new_zh/new_zh · gnorm 0.47
   step 211280 · loss 1.9338 ·    21,711 tok/s · 74.0 GB/卡 · 已看 41.54B · new_zh/new_zh · gnorm 1.40
@@ -1137,7 +1137,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 211480 · loss 2.0975 ·    21,715 tok/s · 74.0 GB/卡 · 已看 41.58B · new_encyclopedia/new_encyclopedia · gnorm 0.38
   step 211490 · loss 1.7392 ·    21,715 tok/s · 74.0 GB/卡 · 已看 41.58B · extra_multilang_code/extra_multilang_code · gnorm 0.43
   step 211500 · loss 1.9066 ·    21,715 tok/s · 74.0 GB/卡 · 已看 41.58B · replay_code/replay_code · gnorm 0.35
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 211510 · loss 2.2808 ·    21,712 tok/s · 74.0 GB/卡 · 已看 41.58B · new_zh/new_zh · gnorm 0.54
   step 211520 · loss 1.8901 ·    21,712 tok/s · 74.0 GB/卡 · 已看 41.59B · new_encyclopedia/new_encyclopedia · gnorm 0.49
   step 211530 · loss 2.2308 ·    21,712 tok/s · 74.0 GB/卡 · 已看 41.59B · new_zh/new_zh · gnorm 0.51
@@ -1163,7 +1163,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 211730 · loss 2.2715 ·    21,715 tok/s · 74.0 GB/卡 · 已看 41.63B · new_zh/new_zh · gnorm 0.45
   step 211740 · loss 1.9335 ·    21,715 tok/s · 74.0 GB/卡 · 已看 41.63B · extra_multilang_code/extra_multilang_code · gnorm 0.44
   step 211750 · loss 2.6365 ·    21,715 tok/s · 74.0 GB/卡 · 已看 41.63B · new_encyclopedia/new_encyclopedia · gnorm 0.70
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 211760 · loss 2.3659 ·    21,712 tok/s · 74.0 GB/卡 · 已看 41.63B · new_encyclopedia/new_encyclopedia · gnorm 0.44
   step 211770 · loss 2.1092 ·    21,713 tok/s · 74.0 GB/卡 · 已看 41.64B · new_encyclopedia/new_encyclopedia · gnorm 0.45
   step 211780 · loss 2.1681 ·    21,713 tok/s · 74.0 GB/卡 · 已看 41.64B · new_zh/new_zh · gnorm 0.38
@@ -1189,7 +1189,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 211980 · loss 2.5281 ·    21,716 tok/s · 74.0 GB/卡 · 已看 41.68B · new_encyclopedia/new_encyclopedia · gnorm 0.44
   step 211990 · loss 2.2500 ·    21,717 tok/s · 74.0 GB/卡 · 已看 41.68B · new_encyclopedia/new_encyclopedia · gnorm 0.49
   step 212000 · loss 2.7309 ·    21,717 tok/s · 74.0 GB/卡 · 已看 41.68B · new_encyclopedia/new_encyclopedia · gnorm 0.62
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 212010 · loss 2.3722 ·    21,714 tok/s · 74.0 GB/卡 · 已看 41.68B · new_encyclopedia/new_encyclopedia · gnorm 0.56
   step 212020 · loss 1.8103 ·    21,714 tok/s · 74.0 GB/卡 · 已看 41.68B · new_encyclopedia/new_encyclopedia · gnorm 0.39
   step 212030 · loss 1.7441 ·    21,714 tok/s · 74.0 GB/卡 · 已看 41.69B · new_edu_zh/new_edu_zh · gnorm 0.36
@@ -1215,7 +1215,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 212230 · loss 2.3260 ·    21,717 tok/s · 74.0 GB/卡 · 已看 41.73B · new_zh/new_zh · gnorm 0.68
   step 212240 · loss 2.5075 ·    21,717 tok/s · 74.0 GB/卡 · 已看 41.73B · new_zh/new_zh · gnorm 0.40
   step 212250 · loss 2.6354 ·    21,717 tok/s · 74.0 GB/卡 · 已看 41.73B · new_zh/new_zh · gnorm 0.61
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 212260 · loss 1.9122 ·    21,714 tok/s · 74.0 GB/卡 · 已看 41.73B · replay_code/replay_code · gnorm 0.43
   step 212270 · loss 1.7840 ·    21,715 tok/s · 74.0 GB/卡 · 已看 41.73B · new_encyclopedia/new_encyclopedia · gnorm 0.39
   step 212280 · loss 2.7743 ·    21,715 tok/s · 74.0 GB/卡 · 已看 41.74B · new_zh/new_zh · gnorm 0.50
@@ -1241,7 +1241,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 212480 · loss 2.5248 ·    21,718 tok/s · 74.0 GB/卡 · 已看 41.78B · code_pairs/code_pairs · gnorm 0.99
   step 212490 · loss 2.1045 ·    21,718 tok/s · 74.0 GB/卡 · 已看 41.78B · new_encyclopedia/new_encyclopedia · gnorm 0.41
   step 212500 · loss 2.1732 ·    21,718 tok/s · 74.0 GB/卡 · 已看 41.78B · new_foreign_code/new_foreign_code · gnorm 0.38
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 212510 · loss 2.0683 ·    21,716 tok/s · 74.0 GB/卡 · 已看 41.78B · new_encyclopedia/new_encyclopedia · gnorm 3.11
   step 212520 · loss 2.5528 ·    21,716 tok/s · 74.0 GB/卡 · 已看 41.78B · new_encyclopedia/new_encyclopedia · gnorm 0.71
   step 212530 · loss 2.3941 ·    21,716 tok/s · 74.0 GB/卡 · 已看 41.79B · new_encyclopedia/new_encyclopedia · gnorm 0.40
@@ -1267,7 +1267,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 212730 · loss 2.4557 ·    21,718 tok/s · 74.0 GB/卡 · 已看 41.82B · new_zh/new_zh · gnorm 0.36
   step 212740 · loss 2.0328 ·    21,718 tok/s · 74.0 GB/卡 · 已看 41.83B · new_zh/new_zh · gnorm 0.40
   step 212750 · loss 2.4977 ·    21,718 tok/s · 74.0 GB/卡 · 已看 41.83B · new_encyclopedia/new_encyclopedia · gnorm 0.37
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 212760 · loss 2.6243 ·    21,716 tok/s · 74.0 GB/卡 · 已看 41.83B · new_encyclopedia/new_encyclopedia · gnorm 0.47
   step 212770 · loss 2.6919 ·    21,716 tok/s · 74.0 GB/卡 · 已看 41.83B · replay_en/replay_en · gnorm 0.49
   step 212780 · loss 2.5503 ·    21,716 tok/s · 74.0 GB/卡 · 已看 41.83B · new_foreign_en/new_foreign_en · gnorm 0.53
@@ -1293,7 +1293,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 212980 · loss 2.1377 ·    21,719 tok/s · 74.0 GB/卡 · 已看 41.87B · new_encyclopedia/new_encyclopedia · gnorm 0.46
   step 212990 · loss 2.0215 ·    21,719 tok/s · 74.0 GB/卡 · 已看 41.88B · new_zh/new_zh · gnorm 0.40
   step 213000 · loss 1.8511 ·    21,719 tok/s · 74.0 GB/卡 · 已看 41.88B · new_encyclopedia/new_encyclopedia · gnorm 0.41
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 213010 · loss 2.0013 ·    21,717 tok/s · 74.0 GB/卡 · 已看 41.88B · extra_multilang_code/extra_multilang_code · gnorm 0.39
   step 213020 · loss 1.7317 ·    21,717 tok/s · 74.0 GB/卡 · 已看 41.88B · new_foreign_code/new_foreign_code · gnorm 0.39
   step 213030 · loss 2.2127 ·    21,717 tok/s · 74.0 GB/卡 · 已看 41.88B · new_encyclopedia/new_encyclopedia · gnorm 0.74
@@ -1319,7 +1319,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 213230 · loss 2.4604 ·    21,719 tok/s · 74.0 GB/卡 · 已看 41.92B · new_encyclopedia/new_encyclopedia · gnorm 0.53
   step 213240 · loss 2.1912 ·    21,719 tok/s · 74.0 GB/卡 · 已看 41.92B · new_foreign_code/new_foreign_code · gnorm 0.39
   step 213250 · loss 2.4659 ·    21,719 tok/s · 74.0 GB/卡 · 已看 41.93B · extra_multilang_code/extra_multilang_code · gnorm 0.45
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 213260 · loss 2.6023 ·    21,717 tok/s · 74.0 GB/卡 · 已看 41.93B · replay_en/replay_en · gnorm 0.37
   step 213270 · loss 2.2785 ·    21,717 tok/s · 74.0 GB/卡 · 已看 41.93B · new_encyclopedia/new_encyclopedia · gnorm 0.37
   step 213280 · loss 1.7737 ·    21,717 tok/s · 74.0 GB/卡 · 已看 41.93B · replay_code/replay_code · gnorm 0.68
@@ -1345,7 +1345,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 213480 · loss 2.0445 ·    21,719 tok/s · 74.0 GB/卡 · 已看 41.97B · new_zh/new_zh · gnorm 0.40
   step 213490 · loss 2.1228 ·    21,719 tok/s · 74.0 GB/卡 · 已看 41.97B · new_encyclopedia/new_encyclopedia · gnorm 0.38
   step 213500 · loss 1.8605 ·    21,719 tok/s · 74.0 GB/卡 · 已看 41.98B · replay_code/replay_code · gnorm 0.37
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 213510 · loss 1.7859 ·    21,717 tok/s · 74.0 GB/卡 · 已看 41.98B · replay_code/replay_code · gnorm 36.70
   step 213520 · loss 2.5893 ·    21,717 tok/s · 74.0 GB/卡 · 已看 41.98B · new_encyclopedia/new_encyclopedia · gnorm 0.45
   step 213530 · loss 2.4412 ·    21,717 tok/s · 74.0 GB/卡 · 已看 41.98B · replay_en/replay_en · gnorm 0.52
@@ -1371,7 +1371,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 213730 · loss 2.2110 ·    21,720 tok/s · 74.0 GB/卡 · 已看 42.02B · new_encyclopedia/new_encyclopedia · gnorm 0.46
   step 213740 · loss 2.3788 ·    21,720 tok/s · 74.0 GB/卡 · 已看 42.02B · extra_multilang_code/extra_multilang_code · gnorm 0.49
   step 213750 · loss 2.1516 ·    21,720 tok/s · 74.0 GB/卡 · 已看 42.02B · new_zh/new_zh · gnorm 0.41
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 213760 · loss 2.1746 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.03B · new_encyclopedia/new_encyclopedia · gnorm 0.39
   step 213770 · loss 2.3302 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.03B · new_encyclopedia/new_encyclopedia · gnorm 0.41
   step 213780 · loss 2.1114 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.03B · replay_code/replay_code · gnorm 0.49
@@ -1397,7 +1397,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 213980 · loss 2.1818 ·    21,721 tok/s · 74.0 GB/卡 · 已看 42.07B · code_pairs/code_pairs · gnorm 0.80
   step 213990 · loss 2.7427 ·    21,721 tok/s · 74.0 GB/卡 · 已看 42.07B · replay_en/replay_en · gnorm 0.44
   step 214000 · loss 2.0862 ·    21,721 tok/s · 74.0 GB/卡 · 已看 42.07B · new_encyclopedia/new_encyclopedia · gnorm 0.42
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 214010 · loss 2.4917 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.08B · replay_code/replay_code · gnorm 0.58
   step 214020 · loss 2.0148 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.08B · new_encyclopedia/new_encyclopedia · gnorm 0.74
   step 214030 · loss 2.2526 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.08B · new_encyclopedia/new_encyclopedia · gnorm 0.52
@@ -1423,7 +1423,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 214230 · loss 2.2004 ·    21,720 tok/s · 74.0 GB/卡 · 已看 42.12B · new_zh/new_zh · gnorm 0.51
   step 214240 · loss 2.7441 ·    21,720 tok/s · 74.0 GB/卡 · 已看 42.12B · replay_en/replay_en · gnorm 0.59
   step 214250 · loss 2.3841 ·    21,721 tok/s · 74.0 GB/卡 · 已看 42.12B · new_encyclopedia/new_encyclopedia · gnorm 0.44
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 214260 · loss 2.1764 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.13B · new_encyclopedia/new_encyclopedia · gnorm 0.45
   step 214270 · loss 2.4442 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.13B · new_encyclopedia/new_encyclopedia · gnorm 0.37
   step 214280 · loss 2.2067 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.13B · new_encyclopedia/new_encyclopedia · gnorm 0.37
@@ -1449,7 +1449,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 214480 · loss 2.3685 ·    21,720 tok/s · 74.0 GB/卡 · 已看 42.17B · new_zh/new_zh · gnorm 0.45
   step 214490 · loss 1.6841 ·    21,721 tok/s · 74.0 GB/卡 · 已看 42.17B · new_encyclopedia/new_encyclopedia · gnorm 0.47
   step 214500 · loss 2.7493 ·    21,721 tok/s · 74.0 GB/卡 · 已看 42.17B · new_encyclopedia/new_encyclopedia · gnorm 0.74
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 214510 · loss 2.6183 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.17B · replay_en/replay_en · gnorm 0.55
   step 214520 · loss 2.4839 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.18B · new_foreign_en/new_foreign_en · gnorm 0.39
   step 214530 · loss 2.3441 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.18B · new_encyclopedia/new_encyclopedia · gnorm 0.67
@@ -1475,7 +1475,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 214730 · loss 2.3353 ·    21,720 tok/s · 74.0 GB/卡 · 已看 42.22B · new_encyclopedia/new_encyclopedia · gnorm 0.40
   step 214740 · loss 2.0349 ·    21,720 tok/s · 74.0 GB/卡 · 已看 42.22B · new_zh/new_zh · gnorm 0.45
   step 214750 · loss 2.5978 ·    21,720 tok/s · 74.0 GB/卡 · 已看 42.22B · new_zh/new_zh · gnorm 0.43
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 214760 · loss 2.5806 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.22B · new_zh/new_zh · gnorm 0.43
   step 214770 · loss 2.5917 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.23B · new_edu_zh/new_edu_zh · gnorm 0.39
   step 214780 · loss 2.3387 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.23B · new_encyclopedia/new_encyclopedia · gnorm 0.41
@@ -1501,7 +1501,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 214980 · loss 2.7488 ·    21,720 tok/s · 74.0 GB/卡 · 已看 42.27B · new_zh/new_zh · gnorm 0.54
   step 214990 · loss 2.8715 ·    21,720 tok/s · 74.0 GB/卡 · 已看 42.27B · new_zh/new_zh · gnorm 0.46
   step 215000 · loss 2.0482 ·    21,720 tok/s · 74.0 GB/卡 · 已看 42.27B · new_encyclopedia/new_encyclopedia · gnorm 0.45
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 215010 · loss 1.9526 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.27B · replay_code/replay_code · gnorm 0.79
   step 215020 · loss 2.0442 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.27B · new_edu_zh/new_edu_zh · gnorm 0.65
   step 215030 · loss 2.6628 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.28B · new_zh/new_zh · gnorm 0.48
@@ -1527,7 +1527,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 215230 · loss 1.4359 ·    21,720 tok/s · 74.0 GB/卡 · 已看 42.32B · extra_multilang_code/extra_multilang_code · gnorm 0.35
   step 215240 · loss 2.5562 ·    21,720 tok/s · 74.0 GB/卡 · 已看 42.32B · new_zh/new_zh · gnorm 0.43
   step 215250 · loss 2.2807 ·    21,720 tok/s · 74.0 GB/卡 · 已看 42.32B · replay_code/replay_code · gnorm 0.37
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 215260 · loss 1.6252 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.32B · new_encyclopedia/new_encyclopedia · gnorm 0.40
   step 215270 · loss 2.6403 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.32B · new_encyclopedia/new_encyclopedia · gnorm 0.70
   step 215280 · loss 2.4612 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.33B · new_encyclopedia/new_encyclopedia · gnorm 0.51
@@ -1553,7 +1553,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 215480 · loss 2.1195 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.37B · new_zh/new_zh · gnorm 0.37
   step 215490 · loss 2.3234 ·    21,720 tok/s · 74.0 GB/卡 · 已看 42.37B · replay_code/replay_code · gnorm 0.41
   step 215500 · loss 2.0687 ·    21,720 tok/s · 74.0 GB/卡 · 已看 42.37B · extra_multilang_code/extra_multilang_code · gnorm 0.67
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 215510 · loss 2.3072 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.37B · replay_en/replay_en · gnorm 0.52
   step 215520 · loss 2.1206 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.37B · new_zh/new_zh · gnorm 0.38
   step 215530 · loss 2.3530 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.37B · new_zh/new_zh · gnorm 0.45
@@ -1579,7 +1579,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 215730 · loss 2.6796 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.41B · replay_code/replay_code · gnorm 0.74
   step 215740 · loss 2.3853 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.42B · code_pairs/code_pairs · gnorm 0.85
   step 215750 · loss 2.1237 ·    21,720 tok/s · 74.0 GB/卡 · 已看 42.42B · new_zh_mnbvc/new_zh_mnbvc · gnorm 0.45
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 215760 · loss 1.7211 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.42B · new_encyclopedia/new_encyclopedia · gnorm 0.37
   step 215770 · loss 1.6072 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.42B · code_pairs/code_pairs · gnorm 0.37
   step 215780 · loss 1.7799 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.42B · new_zh/new_zh · gnorm 0.37
@@ -1605,7 +1605,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 215980 · loss 2.9639 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.46B · new_zh/new_zh · gnorm 0.42
   step 215990 · loss 2.8151 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.47B · new_encyclopedia/new_encyclopedia · gnorm 0.58
   step 216000 · loss 2.0510 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.47B · new_foreign_en/new_foreign_en · gnorm 0.42
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 216010 · loss 2.0228 ·    21,717 tok/s · 74.0 GB/卡 · 已看 42.47B · new_encyclopedia/new_encyclopedia · gnorm 0.39
   step 216020 · loss 2.4741 ·    21,717 tok/s · 74.0 GB/卡 · 已看 42.47B · new_zh/new_zh · gnorm 0.44
   step 216030 · loss 2.1317 ·    21,717 tok/s · 74.0 GB/卡 · 已看 42.47B · replay_code/replay_code · gnorm 0.39
@@ -1631,7 +1631,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 216230 · loss 2.1923 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.51B · code_pairs/code_pairs · gnorm 0.51
   step 216240 · loss 1.8413 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.51B · new_encyclopedia/new_encyclopedia · gnorm 0.40
   step 216250 · loss 2.2217 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.52B · extra_multilang_code/extra_multilang_code · gnorm 0.42
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 216260 · loss 2.5106 ·    21,717 tok/s · 74.0 GB/卡 · 已看 42.52B · new_encyclopedia/new_encyclopedia · gnorm 0.41
   step 216270 · loss 2.8024 ·    21,717 tok/s · 74.0 GB/卡 · 已看 42.52B · new_encyclopedia/new_encyclopedia · gnorm 0.65
   step 216280 · loss 2.5664 ·    21,717 tok/s · 74.0 GB/卡 · 已看 42.52B · new_zh/new_zh · gnorm 0.49
@@ -1657,7 +1657,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 216480 · loss 2.2192 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.56B · new_encyclopedia/new_encyclopedia · gnorm 0.45
   step 216490 · loss 1.7085 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.56B · new_encyclopedia/new_encyclopedia · gnorm 0.41
   step 216500 · loss 2.8499 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.57B · new_zh/new_zh · gnorm 0.38
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 216510 · loss 1.9475 ·    21,717 tok/s · 74.0 GB/卡 · 已看 42.57B · new_encyclopedia/new_encyclopedia · gnorm 0.41
   step 216520 · loss 1.8100 ·    21,717 tok/s · 74.0 GB/卡 · 已看 42.57B · replay_code/replay_code · gnorm 0.40
   step 216530 · loss 2.2649 ·    21,717 tok/s · 74.0 GB/卡 · 已看 42.57B · new_zh/new_zh · gnorm 0.39
@@ -1683,7 +1683,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 216730 · loss 2.2292 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.61B · new_zh_mnbvc/new_zh_mnbvc · gnorm 0.38
   step 216740 · loss 1.9591 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.61B · replay_code/replay_code · gnorm 0.39
   step 216750 · loss 2.0984 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.61B · new_zh/new_zh · gnorm 0.36
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 216760 · loss 2.1846 ·    21,717 tok/s · 74.0 GB/卡 · 已看 42.62B · replay_en/replay_en · gnorm 0.43
   step 216770 · loss 1.6090 ·    21,717 tok/s · 74.0 GB/卡 · 已看 42.62B · new_encyclopedia/new_encyclopedia · gnorm 0.37
   step 216780 · loss 2.0523 ·    21,717 tok/s · 74.0 GB/卡 · 已看 42.62B · code_pairs/code_pairs · gnorm 0.75
@@ -1709,7 +1709,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 216980 · loss 1.9947 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.66B · new_encyclopedia/new_encyclopedia · gnorm 0.39
   step 216990 · loss 1.9614 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.66B · replay_en/replay_en · gnorm 0.36
   step 217000 · loss 1.7511 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.66B · code_pairs/code_pairs · gnorm 0.38
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 217010 · loss 2.2268 ·    21,717 tok/s · 74.0 GB/卡 · 已看 42.67B · new_edu_zh/new_edu_zh · gnorm 0.43
   step 217020 · loss 2.6335 ·    21,717 tok/s · 74.0 GB/卡 · 已看 42.67B · new_zh/new_zh · gnorm 0.49
   step 217030 · loss 1.8599 ·    21,717 tok/s · 74.0 GB/卡 · 已看 42.67B · replay_code/replay_code · gnorm 0.42
@@ -1735,7 +1735,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 217230 · loss 2.3444 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.71B · replay_code/replay_code · gnorm 0.46
   step 217240 · loss 1.9138 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.71B · new_encyclopedia/new_encyclopedia · gnorm 0.45
   step 217250 · loss 2.2134 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.71B · new_encyclopedia/new_encyclopedia · gnorm 0.37
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 217260 · loss 2.2394 ·    21,717 tok/s · 74.0 GB/卡 · 已看 42.72B · new_encyclopedia/new_encyclopedia · gnorm 0.49
   step 217270 · loss 2.2703 ·    21,717 tok/s · 74.0 GB/卡 · 已看 42.72B · new_foreign_code/new_foreign_code · gnorm 0.44
   step 217280 · loss 2.3440 ·    21,717 tok/s · 74.0 GB/卡 · 已看 42.72B · new_zh/new_zh · gnorm 0.39
@@ -1761,7 +1761,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 217480 · loss 1.7230 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.76B · new_encyclopedia/new_encyclopedia · gnorm 0.39
   step 217490 · loss 1.9202 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.76B · new_foreign_en/new_foreign_en · gnorm 0.36
   step 217500 · loss 2.2808 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.76B · new_zh/new_zh · gnorm 0.47
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 217510 · loss 1.8856 ·    21,717 tok/s · 74.0 GB/卡 · 已看 42.76B · new_encyclopedia/new_encyclopedia · gnorm 0.49
   step 217520 · loss 2.4609 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.77B · new_encyclopedia/new_encyclopedia · gnorm 0.44
   step 217530 · loss 2.2075 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.77B · replay_code/replay_code · gnorm 0.41
@@ -1787,7 +1787,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 217730 · loss 1.7766 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.81B · new_encyclopedia/new_encyclopedia · gnorm 0.37
   step 217740 · loss 2.2479 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.81B · new_zh/new_zh · gnorm 0.36
   step 217750 · loss 1.7820 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.81B · code_pairs/code_pairs · gnorm 0.43
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 217760 · loss 2.1706 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.81B · new_encyclopedia/new_encyclopedia · gnorm 0.41
   step 217770 · loss 2.6222 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.82B · new_foreign_en/new_foreign_en · gnorm 0.40
   step 217780 · loss 2.8205 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.82B · new_zh/new_zh · gnorm 0.39
@@ -1813,7 +1813,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 217980 · loss 2.9628 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.86B · new_zh/new_zh · gnorm 0.41
   step 217990 · loss 2.1197 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.86B · new_encyclopedia/new_encyclopedia · gnorm 0.38
   step 218000 · loss 2.2970 ·    21,719 tok/s · 74.0 GB/卡 · 已看 42.86B · new_encyclopedia/new_encyclopedia · gnorm 0.42
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 218010 · loss 1.6814 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.86B · new_encyclopedia/new_encyclopedia · gnorm 0.38
   step 218020 · loss 2.8595 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.86B · new_zh/new_zh · gnorm 0.44
   step 218030 · loss 2.0912 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.87B · new_foreign_en/new_foreign_en · gnorm 0.56
@@ -1839,7 +1839,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 218230 · loss 2.3814 ·    21,720 tok/s · 74.0 GB/卡 · 已看 42.91B · new_encyclopedia/new_encyclopedia · gnorm 0.64
   step 218240 · loss 1.9888 ·    21,720 tok/s · 74.0 GB/卡 · 已看 42.91B · replay_code/replay_code · gnorm 0.47
   step 218250 · loss 2.2618 ·    21,720 tok/s · 74.0 GB/卡 · 已看 42.91B · new_zh/new_zh · gnorm 0.38
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 218260 · loss 2.6031 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.91B · replay_code/replay_code · gnorm 0.43
   step 218270 · loss 1.7317 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.91B · new_foreign_code/new_foreign_code · gnorm 0.40
   step 218280 · loss 2.4724 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.92B · new_encyclopedia/new_encyclopedia · gnorm 0.51
@@ -1865,7 +1865,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 218480 · loss 2.1878 ·    21,720 tok/s · 74.0 GB/卡 · 已看 42.95B · new_encyclopedia/new_encyclopedia · gnorm 0.41
   step 218490 · loss 2.7420 ·    21,720 tok/s · 74.0 GB/卡 · 已看 42.96B · replay_en/replay_en · gnorm 0.40
   step 218500 · loss 2.9426 ·    21,720 tok/s · 74.0 GB/卡 · 已看 42.96B · new_foreign_en/new_foreign_en · gnorm 0.51
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 218510 · loss 2.5647 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.96B · new_encyclopedia/new_encyclopedia · gnorm 0.41
   step 218520 · loss 2.3234 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.96B · new_zh/new_zh · gnorm 0.43
   step 218530 · loss 2.1694 ·    21,718 tok/s · 74.0 GB/卡 · 已看 42.96B · new_zh/new_zh · gnorm 0.60
@@ -1891,7 +1891,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 218730 · loss 2.5833 ·    21,720 tok/s · 74.0 GB/卡 · 已看 43.00B · replay_en/replay_en · gnorm 0.40
   step 218740 · loss 2.4532 ·    21,720 tok/s · 74.0 GB/卡 · 已看 43.01B · new_encyclopedia/new_encyclopedia · gnorm 0.42
   step 218750 · loss 2.0268 ·    21,720 tok/s · 74.0 GB/卡 · 已看 43.01B · replay_code/replay_code · gnorm 0.39
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 218760 · loss 2.0641 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.01B · new_encyclopedia/new_encyclopedia · gnorm 0.56
   step 218770 · loss 1.8282 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.01B · replay_code/replay_code · gnorm 0.49
   step 218780 · loss 2.5729 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.01B · new_zh/new_zh · gnorm 0.41
@@ -1917,7 +1917,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 218980 · loss 2.1838 ·    21,720 tok/s · 74.0 GB/卡 · 已看 43.05B · new_encyclopedia/new_encyclopedia · gnorm 0.39
   step 218990 · loss 2.2726 ·    21,720 tok/s · 74.0 GB/卡 · 已看 43.06B · new_encyclopedia/new_encyclopedia · gnorm 0.41
   step 219000 · loss 1.7921 ·    21,720 tok/s · 74.0 GB/卡 · 已看 43.06B · replay_code/replay_code · gnorm 0.41
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 219010 · loss 2.9517 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.06B · new_zh/new_zh · gnorm 0.46
   step 219020 · loss 1.9052 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.06B · code_pairs/code_pairs · gnorm 0.43
   step 219030 · loss 1.9665 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.06B · new_encyclopedia/new_encyclopedia · gnorm 0.52
@@ -1943,7 +1943,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 219230 · loss 2.2473 ·    21,720 tok/s · 74.0 GB/卡 · 已看 43.10B · new_foreign_code/new_foreign_code · gnorm 0.46
   step 219240 · loss 1.9530 ·    21,720 tok/s · 74.0 GB/卡 · 已看 43.10B · replay_code/replay_code · gnorm 0.43
   step 219250 · loss 2.8193 ·    21,720 tok/s · 74.0 GB/卡 · 已看 43.11B · new_encyclopedia/new_encyclopedia · gnorm 0.48
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 219260 · loss 2.2931 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.11B · new_encyclopedia/new_encyclopedia · gnorm 0.41
   step 219270 · loss 2.4448 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.11B · new_encyclopedia/new_encyclopedia · gnorm 0.39
   step 219280 · loss 2.0333 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.11B · new_zh/new_zh · gnorm 0.39
@@ -1969,7 +1969,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 219480 · loss 2.6369 ·    21,720 tok/s · 74.0 GB/卡 · 已看 43.15B · new_foreign_en/new_foreign_en · gnorm 0.42
   step 219490 · loss 2.0149 ·    21,720 tok/s · 74.0 GB/卡 · 已看 43.15B · extra_multilang_code/extra_multilang_code · gnorm 0.38
   step 219500 · loss 2.6483 ·    21,720 tok/s · 74.0 GB/卡 · 已看 43.16B · new_zh/new_zh · gnorm 0.39
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 219510 · loss 2.5715 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.16B · new_zh/new_zh · gnorm 0.44
   step 219520 · loss 2.5651 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.16B · new_encyclopedia/new_encyclopedia · gnorm 0.44
   step 219530 · loss 2.2608 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.16B · new_zh/new_zh · gnorm 0.44
@@ -1995,7 +1995,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 219730 · loss 2.5373 ·    21,720 tok/s · 74.0 GB/卡 · 已看 43.20B · new_encyclopedia/new_encyclopedia · gnorm 0.45
   step 219740 · loss 2.3156 ·    21,720 tok/s · 74.0 GB/卡 · 已看 43.20B · new_zh/new_zh · gnorm 0.47
   step 219750 · loss 2.7955 ·    21,720 tok/s · 74.0 GB/卡 · 已看 43.20B · new_zh/new_zh · gnorm 0.40
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 219760 · loss 2.0083 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.21B · new_zh/new_zh · gnorm 0.44
   step 219770 · loss 2.3570 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.21B · new_zh/new_zh · gnorm 0.38
   step 219780 · loss 2.3928 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.21B · replay_en/replay_en · gnorm 0.38
@@ -2021,7 +2021,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 219980 · loss 2.2319 ·    21,720 tok/s · 74.0 GB/卡 · 已看 43.25B · new_zh/new_zh · gnorm 0.52
   step 219990 · loss 2.2592 ·    21,720 tok/s · 74.0 GB/卡 · 已看 43.25B · extra_multilang_code/extra_multilang_code · gnorm 0.38
   step 220000 · loss 1.9555 ·    21,720 tok/s · 74.0 GB/卡 · 已看 43.25B · new_encyclopedia/new_encyclopedia · gnorm 0.34
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 220010 · loss 2.3415 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.26B · new_encyclopedia/new_encyclopedia · gnorm 0.40
   step 220020 · loss 2.3523 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.26B · new_zh/new_zh · gnorm 0.50
   step 220030 · loss 2.0468 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.26B · new_encyclopedia/new_encyclopedia · gnorm 0.42
@@ -2047,7 +2047,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 220230 · loss 1.8770 ·    21,720 tok/s · 74.0 GB/卡 · 已看 43.30B · new_foreign_en/new_foreign_en · gnorm 0.38
   step 220240 · loss 2.4561 ·    21,720 tok/s · 74.0 GB/卡 · 已看 43.30B · new_zh/new_zh · gnorm 0.47
   step 220250 · loss 2.8409 ·    21,720 tok/s · 74.0 GB/卡 · 已看 43.30B · new_edu_zh/new_edu_zh · gnorm 0.43
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 220260 · loss 2.4890 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.30B · new_zh/new_zh · gnorm 0.40
   step 220270 · loss 2.3152 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.31B · new_encyclopedia/new_encyclopedia · gnorm 0.40
   step 220280 · loss 1.9996 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.31B · new_encyclopedia/new_encyclopedia · gnorm 0.46
@@ -2073,7 +2073,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 220480 · loss 1.9636 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.35B · extra_multilang_code/extra_multilang_code · gnorm 0.38
   step 220490 · loss 1.8614 ·    21,720 tok/s · 74.0 GB/卡 · 已看 43.35B · new_encyclopedia/new_encyclopedia · gnorm 0.36
   step 220500 · loss 2.1554 ·    21,720 tok/s · 74.0 GB/卡 · 已看 43.35B · new_encyclopedia/new_encyclopedia · gnorm 0.40
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 220510 · loss 1.9097 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.35B · new_encyclopedia/new_encyclopedia · gnorm 0.50
   step 220520 · loss 1.9527 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.36B · new_encyclopedia/new_encyclopedia · gnorm 0.44
   step 220530 · loss 1.5379 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.36B · new_zh/new_zh · gnorm 0.35
@@ -2099,7 +2099,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 220730 · loss 2.9555 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.40B · new_foreign_en/new_foreign_en · gnorm 0.53
   step 220740 · loss 2.0894 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.40B · new_encyclopedia/new_encyclopedia · gnorm 0.41
   step 220750 · loss 1.9943 ·    21,720 tok/s · 74.0 GB/卡 · 已看 43.40B · new_encyclopedia/new_encyclopedia · gnorm 0.37
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 220760 · loss 1.9515 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.40B · new_zh/new_zh · gnorm 0.38
   step 220770 · loss 2.1808 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.41B · new_encyclopedia/new_encyclopedia · gnorm 0.38
   step 220780 · loss 1.9015 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.41B · replay_code/replay_code · gnorm 0.42
@@ -2125,7 +2125,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 220980 · loss 1.6961 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.45B · replay_code/replay_code · gnorm 0.39
   step 220990 · loss 1.9986 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.45B · extra_multilang_code/extra_multilang_code · gnorm 0.45
   step 221000 · loss 2.3892 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.45B · new_encyclopedia/new_encyclopedia · gnorm 0.45
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 221010 · loss 2.0350 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.45B · new_zh/new_zh · gnorm 0.37
   step 221020 · loss 2.6287 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.45B · new_encyclopedia/new_encyclopedia · gnorm 0.39
   step 221030 · loss 1.6149 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.46B · new_subject/new_subject · gnorm 0.37
@@ -2151,7 +2151,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 221230 · loss 2.6112 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.50B · replay_en/replay_en · gnorm 0.40
   step 221240 · loss 1.8080 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.50B · code_pairs/code_pairs · gnorm 0.62
   step 221250 · loss 2.0237 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.50B · new_foreign_code/new_foreign_code · gnorm 0.38
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 221260 · loss 2.3599 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.50B · extra_multilang_code/extra_multilang_code · gnorm 0.41
   step 221270 · loss 2.4339 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.50B · new_zh/new_zh · gnorm 0.39
   step 221280 · loss 2.3675 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.51B · code_pairs/code_pairs · gnorm 0.54
@@ -2177,7 +2177,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 221480 · loss 1.9278 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.54B · replay_en/replay_en · gnorm 0.56
   step 221490 · loss 2.2443 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.55B · new_encyclopedia/new_encyclopedia · gnorm 0.44
   step 221500 · loss 2.5453 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.55B · new_encyclopedia/new_encyclopedia · gnorm 0.39
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 221510 · loss 2.7456 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.55B · new_zh/new_zh · gnorm 0.47
   step 221520 · loss 2.0869 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.55B · new_foreign_en/new_foreign_en · gnorm 0.42
   step 221530 · loss 2.4627 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.55B · new_zh/new_zh · gnorm 0.41
@@ -2203,7 +2203,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 221730 · loss 1.9982 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.59B · new_encyclopedia/new_encyclopedia · gnorm 0.38
   step 221740 · loss 2.4968 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.60B · replay_en/replay_en · gnorm 0.46
   step 221750 · loss 1.9132 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.60B · new_encyclopedia/new_encyclopedia · gnorm 0.39
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 221760 · loss 2.5090 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.60B · replay_code/replay_code · gnorm 0.41
   step 221770 · loss 2.2962 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.60B · new_encyclopedia/new_encyclopedia · gnorm 0.46
   step 221780 · loss 2.4361 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.60B · replay_code/replay_code · gnorm 0.41
@@ -2229,7 +2229,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 221980 · loss 1.8094 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.64B · new_encyclopedia/new_encyclopedia · gnorm 0.50
   step 221990 · loss 2.2739 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.65B · new_encyclopedia/new_encyclopedia · gnorm 0.43
   step 222000 · loss 2.3958 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.65B · new_encyclopedia/new_encyclopedia · gnorm 0.38
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 222010 · loss 2.0876 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.65B · replay_code/replay_code · gnorm 0.46
   step 222020 · loss 1.8295 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.65B · new_encyclopedia/new_encyclopedia · gnorm 0.37
   step 222030 · loss 2.1078 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.65B · new_encyclopedia/new_encyclopedia · gnorm 0.70
@@ -2255,7 +2255,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 222230 · loss 2.7031 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.69B · new_zh/new_zh · gnorm 0.45
   step 222240 · loss 2.4694 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.69B · replay_en/replay_en · gnorm 0.42
   step 222250 · loss 2.6153 ·    21,719 tok/s · 74.0 GB/卡 · 已看 43.70B · new_encyclopedia/new_encyclopedia · gnorm 0.42
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 222260 · loss 2.1487 ·    21,717 tok/s · 74.0 GB/卡 · 已看 43.70B · new_encyclopedia/new_encyclopedia · gnorm 0.45
   step 222270 · loss 2.0913 ·    21,717 tok/s · 74.0 GB/卡 · 已看 43.70B · new_zh/new_zh · gnorm 0.43
   step 222280 · loss 2.0649 ·    21,717 tok/s · 74.0 GB/卡 · 已看 43.70B · extra_multilang_code/extra_multilang_code · gnorm 0.47
@@ -2281,7 +2281,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 222480 · loss 1.2918 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.74B · new_foreign_code/new_foreign_code · gnorm 0.36
   step 222490 · loss 1.9593 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.74B · new_encyclopedia/new_encyclopedia · gnorm 0.37
   step 222500 · loss 1.9992 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.75B · new_zh/new_zh · gnorm 0.41
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 222510 · loss 2.4047 ·    21,717 tok/s · 74.0 GB/卡 · 已看 43.75B · extra_multilang_code/extra_multilang_code · gnorm 0.39
   step 222520 · loss 2.6924 ·    21,717 tok/s · 74.0 GB/卡 · 已看 43.75B · new_zh/new_zh · gnorm 0.40
   step 222530 · loss 1.9359 ·    21,717 tok/s · 74.0 GB/卡 · 已看 43.75B · replay_code/replay_code · gnorm 0.38
@@ -2307,7 +2307,7 @@ SAMPLER_SELFTEST new_encyclopedia:37.9%, replay_code:8.3%, new_foreign_code:3.2%
   step 222730 · loss 2.3641 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.79B · replay_en/replay_en · gnorm 0.52
   step 222740 · loss 2.0965 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.79B · new_foreign_code/new_foreign_code · gnorm 0.37
   step 222750 · loss 2.4300 ·    21,718 tok/s · 74.0 GB/卡 · 已看 43.79B · new_zh/new_zh · gnorm 0.49
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 222760 · loss 2.3079 ·    21,716 tok/s · 74.0 GB/卡 · 已看 43.80B · new_foreign_en/new_foreign_en · gnorm 0.38
   step 222770 · loss 2.0027 ·    21,716 tok/s · 74.0 GB/卡 · 已看 43.80B · new_encyclopedia/new_encyclopedia · gnorm 0.55
   step 222780 · loss 2.2895 ·    21,716 tok/s · 74.0 GB/卡 · 已看 43.80B · new_encyclopedia/new_encyclopedia · gnorm 0.39
@@ -2323,30 +2323,30 @@ W1213 17:19:51.364000 588239 site-packages/torch/distributed/elastic/agent/serve
 W1213 17:19:51.366000 588239 site-packages/torch/distributed/elastic/multiprocessing/api.py:900] Sending process 588312 closing signal SIGTERM
 W1213 17:19:51.367000 588239 site-packages/torch/distributed/elastic/multiprocessing/api.py:900] Sending process 588313 closing signal SIGTERM
 Traceback (most recent call last):
-  File "/root/miniconda3/bin/torchrun", line 8, in <module>
+  File "<HOME>/miniconda3/bin/torchrun", line 8, in <module>
     sys.exit(main())
              ^^^^^^
-  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 357, in wrapper
+  File "<HOME>/miniconda3/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 357, in wrapper
     return f(*args, **kwargs)
            ^^^^^^^^^^^^^^^^^^
-  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/run.py", line 901, in main
+  File "<HOME>/miniconda3/lib/python3.12/site-packages/torch/distributed/run.py", line 901, in main
     run(args)
-  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/run.py", line 892, in run
+  File "<HOME>/miniconda3/lib/python3.12/site-packages/torch/distributed/run.py", line 892, in run
     elastic_launch(
-  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 143, in __call__
+  File "<HOME>/miniconda3/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 143, in __call__
     return launch_agent(self._config, self._entrypoint, list(args))
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 268, in launch_agent
+  File "<HOME>/miniconda3/lib/python3.12/site-packages/torch/distributed/launcher/api.py", line 268, in launch_agent
     result = agent.run()
              ^^^^^^^^^^^
-  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/elastic/metrics/api.py", line 138, in wrapper
+  File "<HOME>/miniconda3/lib/python3.12/site-packages/torch/distributed/elastic/metrics/api.py", line 138, in wrapper
     result = f(*args, **kwargs)
              ^^^^^^^^^^^^^^^^^^
-  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 715, in run
+  File "<HOME>/miniconda3/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 715, in run
     result = self._invoke_run(role)
              ^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 879, in _invoke_run
+  File "<HOME>/miniconda3/lib/python3.12/site-packages/torch/distributed/elastic/agent/server/api.py", line 879, in _invoke_run
     time.sleep(monitor_interval)
-  File "/root/miniconda3/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 84, in _terminate_process_handler
+  File "<HOME>/miniconda3/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 84, in _terminate_process_handler
     raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
 torch.distributed.elastic.multiprocessing.api.SignalException: Process 588239 got signal: 15

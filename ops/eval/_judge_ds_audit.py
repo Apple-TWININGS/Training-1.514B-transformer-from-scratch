@@ -2,8 +2,8 @@
 """抽检用：对指定 API 答卷重判一遍，**存逐题裁决**，并抽样导出 regex 与严判打架的题。
 
 用法：python -u ops/eval/_judge_ds_audit.py kimi-k3 gpt-6-astra
-产出：/root/autodl-tmp/eval/audit_<name>.jsonl（qid, suite, q, ref, a, ok, v）
-      /root/autodl-tmp/eval/audit_sample_<name>.json（20 条抽样，打给人在本地看）
+产出：<CKPT_DIR>/eval/audit_<name>.jsonl（qid, suite, q, ref, a, ok, v）
+      <CKPT_DIR>/eval/audit_sample_<name>.json（20 条抽样，打给人在本地看）
 """
 import json, os, pathlib, sys, urllib.request
 
@@ -11,11 +11,11 @@ KEY = os.environ["DEEPSEEK_API_KEY"]
 BASE = "https://api.deepseek.com/chat/completions"
 MODEL = "deepseek-chat"
 BATCH = 10
-E = pathlib.Path("/root/autodl-tmp/eval")
-A = pathlib.Path("/root/autodl-tmp/api_runs")
-SUITES = {"v3": "/root/repo/docs/bench/bench300-v3-1123.json",
-          "tool": "/root/autodl-tmp/bench/tool_125.json",
-          "supp": "/root/autodl-tmp/bench/supp_200.json"}
+E = pathlib.Path("<CKPT_DIR>/eval")
+A = pathlib.Path("<CKPT_DIR>/api_runs")
+SUITES = {"v3": "<HOME>/repo/docs/bench/bench300-v3-1123.json",
+          "tool": "<CKPT_DIR>/bench/tool_125.json",
+          "supp": "<CKPT_DIR>/bench/supp_200.json"}
 bench = {}
 for s, p in SUITES.items():
     if pathlib.Path(p).is_file():

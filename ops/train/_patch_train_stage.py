@@ -14,8 +14,8 @@ pairs = [
      "from _shard_stream_weight import WeightMixin  # noqa: E402\n"
      "from _stage_schedule import parse_plan  # noqa: E402"),
     #: ② 新增参数
-    ('    ap.add_argument("--log", default="/root/train_1b_stream.jsonl")',
-     '    ap.add_argument("--log", default="/root/train_1b_stream.jsonl")\n'
+    ('    ap.add_argument("--log", default="<HOME>/train_1b_stream.jsonl")',
+     '    ap.add_argument("--log", default="<HOME>/train_1b_stream.jsonl")\n'
      '    #: 分期训练（学 MiniCPM5 的 Base→Mid→Decay）：零额外算力，只改 LR 与配比\n'
      '    ap.add_argument("--stages", default="", help="base=0.75,mid=0.18,decay=0.07")\n'
      '    ap.add_argument("--mix", default="", help="JSON：{阶段: {profile正则: 乘数}}")\n'

@@ -18,7 +18,7 @@ import re
 
 import json5
 
-BASE = pathlib.Path(r"C:\Users\wangx37\.dsh\attachments\v1\files")
+BASE = pathlib.Path(r"<USER_HOME>\.dsh\attachments\v1\files")
 OUT_RAW = pathlib.Path("docs/doc-index/cards.json")
 OUT_SFT = pathlib.Path("docs/doc-index/cards_sft.json")
 FILES = {

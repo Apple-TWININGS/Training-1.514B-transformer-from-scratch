@@ -20,8 +20,8 @@ def key_of(r):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--gen", default="/root/autodl-tmp/sft/sft_general_v2.json")
-    ap.add_argument("--src", default="/root/autodl-tmp/sft/pair_industrial_fmt_rules_c50k.json")
+    ap.add_argument("--gen", default="<CKPT_DIR>/sft/sft_general_v2.json")
+    ap.add_argument("--src", default="<CKPT_DIR>/sft/pair_industrial_fmt_rules_c50k.json")
     ap.add_argument("--target-cot", type=int, default=90_000)
     ap.add_argument("--seed", type=int, default=20261112)
     ap.add_argument("--apply", action="store_true")

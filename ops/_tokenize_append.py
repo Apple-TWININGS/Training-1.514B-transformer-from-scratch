@@ -13,8 +13,8 @@
     corpus-65k/manifest.json                    （追加 profile 条目，旧条目不动）
 
 用法：
-    python ops/_tokenize_append.py --profile en_plus  --raw /root/autodl-tmp/raw/en.jsonl.gz
-    python ops/_tokenize_append.py --profile code_plus --raw /root/autodl-tmp/raw/code.jsonl.gz --field code
+    python ops/_tokenize_append.py --profile en_plus  --raw <CKPT_DIR>/raw/en.jsonl.gz
+    python ops/_tokenize_append.py --profile code_plus --raw <CKPT_DIR>/raw/code.jsonl.gz --field code
 """
 from __future__ import annotations
 
@@ -27,8 +27,8 @@ import pathlib
 
 import numpy as np
 
-CORPUS = pathlib.Path("/root/autodl-tmp/corpus-65k")
-TOK = pathlib.Path("/root/autodl-tmp/tok65k/tokenizer.json")
+CORPUS = pathlib.Path("<CKPT_DIR>/corpus-65k")
+TOK = pathlib.Path("<CKPT_DIR>/tok65k/tokenizer.json")
 SHARD_TOKENS = 50_000_000          #: 每片 1 亿 token（200 MB）；比老语料的 2B 小，便于搬运与轮转
 VAL_TOKENS = 2_000_000
 EOS = 1

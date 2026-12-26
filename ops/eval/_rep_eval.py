@@ -30,10 +30,10 @@ import time
 import numpy as np
 import torch
 
-sys.path.insert(0, "/root/repo")   #: 脚本在 ops/eval/ 下，sys.path[0] 是它自己，不是 /root/repo
+sys.path.insert(0, "<HOME>/repo")   #: 脚本在 ops/eval/ 下，sys.path[0] 是它自己，不是 <HOME>/repo
 
-CKPT = pathlib.Path("/root/autodl-tmp/ckpt_31b_v2/latest.pt")
-OUTDIR = pathlib.Path("/root/_rep_eval")
+CKPT = pathlib.Path("<CKPT_DIR>/ckpt_31b_v2/latest.pt")
+OUTDIR = pathlib.Path("<HOME>/_rep_eval")
 EOS = 1
 
 #: 固定提示词组（**跨检查点不许改**）。覆盖：中文问答/业务/代码/数学/续写/英文
@@ -163,7 +163,7 @@ def main() -> int:
     ap.add_argument("--tag", default="")
     a = ap.parse_args()
 
-    tk = __import__("tokenizers").Tokenizer.from_file("/root/autodl-tmp/tok65k/tokenizer.json")
+    tk = __import__("tokenizers").Tokenizer.from_file("<CKPT_DIR>/tok65k/tokenizer.json")
     m, step, vocab, device = load_model(a.device, a.cap_gb)
 
     OUTDIR.mkdir(parents=True, exist_ok=True)

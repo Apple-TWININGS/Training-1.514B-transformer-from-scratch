@@ -12,12 +12,12 @@
   · biz 43.9k → 38k（泛业务文本压一点）
   · 新增 通识 1.2k + 用资料 3k + 不确定 1k
 
-输出：/root/autodl-tmp/sft/v6_240k.jsonl
+输出：<CKPT_DIR>/sft/v6_240k.jsonl
 
 用法（021）：
-  python ops/sft/_build_sft_v6.py --src /root/autodl-tmp/sft/v5_200k.jsonl \
-      --gk /root/repo/web/demo-chat/gk.json --kb /root/repo/ops/rag/kb_index.json.gz \
-      --out /root/autodl-tmp/sft/v6_240k.jsonl
+  python ops/sft/_build_sft_v6.py --src <CKPT_DIR>/sft/v5_200k.jsonl \
+      --gk <HOME>/repo/web/demo-chat/gk.json --kb <HOME>/repo/ops/rag/kb_index.json.gz \
+      --out <CKPT_DIR>/sft/v6_240k.jsonl
 """
 from __future__ import annotations
 

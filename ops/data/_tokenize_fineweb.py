@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """FineWeb-Edu 10BT → 65k 词表 uint16 bins（2026-11-13）
 
-输入：/root/autodl-tmp/raw/fineweb_edu_10BT/sample/10BT/*.parquet（14 个，28.5 GB，约 10B token）
-输出：/root/autodl-tmp/corpus-v21/en_edu/*.bin（每片约 1B token，uint16）
+输入：<CKPT_DIR>/raw/fineweb_edu_10BT/sample/10BT/*.parquet（14 个，28.5 GB，约 10B token）
+输出：<CKPT_DIR>/corpus-v21/en_edu/*.bin（每片约 1B token，uint16）
 规则：
   · 文档之间插 EOS（id=1），与其它桶一致
   · 多进程：每个 parquet 一个进程，encode_batch 批处理
@@ -20,9 +20,9 @@ from multiprocessing import Process, Queue
 
 import numpy as np
 
-RAW = "/root/autodl-tmp/raw/fineweb_edu_10BT/sample/10BT"
-OUT = "/root/autodl-tmp/corpus-v21/en_edu"
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+RAW = "<CKPT_DIR>/raw/fineweb_edu_10BT/sample/10BT"
+OUT = "<CKPT_DIR>/corpus-v21/en_edu"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 EOS = 1
 MAX_TOK = 1_000_000_000          #: 每片上限
 BATCH = 1000

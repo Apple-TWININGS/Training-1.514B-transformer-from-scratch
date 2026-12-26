@@ -24,13 +24,13 @@ import re
 WS = re.compile(r"\s+")
 FFFD = "\ufffd"
 
-SRC_FINAL6 = pathlib.Path("/root/autodl-tmp/sft/final6")
-SRC_IDREG = pathlib.Path("/root/autodl-tmp/sft/sft_id_regs.jsonl")
-SRC_COT = pathlib.Path("/root/autodl-tmp/cot_bins")          #: 已切好，但 SFT 要原文
-SRC_COT_RAW = pathlib.Path("/root/autodl-tmp/dl/cot")
-BENCH = pathlib.Path("/root/repo/docs/bench/bench_logic.json")
-OUT = pathlib.Path("/root/autodl-tmp/sft/pair_v8_clean.json")
-REPORT = pathlib.Path("/root/autodl-tmp/sft/pair_v8_clean_report.json")
+SRC_FINAL6 = pathlib.Path("<CKPT_DIR>/sft/final6")
+SRC_IDREG = pathlib.Path("<CKPT_DIR>/sft/sft_id_regs.jsonl")
+SRC_COT = pathlib.Path("<CKPT_DIR>/cot_bins")          #: 已切好，但 SFT 要原文
+SRC_COT_RAW = pathlib.Path("<CKPT_DIR>/dl/cot")
+BENCH = pathlib.Path("<HOME>/repo/docs/bench/bench_logic.json")
+OUT = pathlib.Path("<CKPT_DIR>/sft/pair_v8_clean.json")
+REPORT = pathlib.Path("<CKPT_DIR>/sft/pair_v8_clean_report.json")
 
 NGRAM = 5
 J_BLOCK = 0.60

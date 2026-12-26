@@ -35,7 +35,7 @@ PROBES = [
     ("逻辑", "小明比小红高，小红比小刚高。三人中谁最矮？"),
 ]
 
-CKPT_DIR = pathlib.Path("/root/autodl-tmp/pretrain500")
+CKPT_DIR = pathlib.Path("<CKPT_DIR>/pretrain500")
 
 
 def load(name: str):
@@ -99,7 +99,7 @@ def main() -> int:
             print(f"  {tag:<6} len={len(text):>3} {stop:<4} 重复率={rep:.2f} "
                   f"{'复读窗口 '+str(win)+' 字' if win else ''}  | {text[:60]!r}")
 
-    out = pathlib.Path("/root/autodl-tmp/_lesson9/repeat_probe.json")
+    out = pathlib.Path("<CKPT_DIR>/_lesson9/repeat_probe.json")
     out.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     print("\n-> " + str(out))
     return 0

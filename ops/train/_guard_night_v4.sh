@@ -1,11 +1,11 @@
 #!/bin/bash
 # 守夜人 v4：非阻塞冷备 + gnorm 尖峰扫描（每 30 分钟）
-LOG=/root/_a3_codetool.log
-MON=/root/_ct_monitor.log
-ALERT=/root/_ct_ALERT
-SNAPDIR=/root/autodl-tmp/ckpt_a3
-PY=/root/miniconda3/bin/python
-STATE=/root/_guard_gnorm_step
+LOG=${HOME}/_a3_codetool.log
+MON=${HOME}/_ct_monitor.log
+ALERT=${HOME}/_ct_ALERT
+SNAPDIR=${CKPT_DIR}/ckpt_a3
+PY=${HOME}/miniconda3/bin/python
+STATE=${HOME}/_guard_gnorm_step
 touch "$MON" "$ALERT" "$STATE" 2>/dev/null
 prev=0; idle=0; tick=0; day=0
 set +e
@@ -17,7 +17,7 @@ while true; do
   [ -z "$STEP" ] && STEP=0
   LOSS=$(echo "$LINE" | grep -o 'loss [0-9.]*' | head -1 | awk '{print $2}')
   GN=$(echo "$LINE" | grep -o 'gnorm [0-9.]*' | head -1 | awk '{print $2}')
-  DISK=$(df -BG /root/autodl-tmp 2>/dev/null | tail -1 | awk '{print $4}' | tr -d 'G')
+  DISK=$(df -BG ${CKPT_DIR} 2>/dev/null | tail -1 | awk '{print $4}' | tr -d 'G')
   [ -z "$DISK" ] && DISK=999
 
   if [ "$STEP" -le "$prev" ]; then idle=$((idle+1)); else idle=0; fi
@@ -36,7 +36,7 @@ while true; do
   done
 
   if [ $((tick % 12)) -eq 0 ]; then
-    $PY -c 'import torch;d=torch.load("/root/autodl-tmp/ckpt_a3/latest.pt",map_location="cpu",mmap=True,weights_only=False);print("CHECK ok step",d.get("step"),"keys",len(d["model"]))' >> "$MON" 2>> "$ALERT"
+    $PY -c 'import torch;d=torch.load("${CKPT_DIR}/ckpt_a3/latest.pt",map_location="cpu",mmap=True,weights_only=False);print("CHECK ok step",d.get("step"),"keys",len(d["model"]))' >> "$MON" 2>> "$ALERT"
     ls -t "$SNAPDIR"/snap_ct_*.pt 2>/dev/null | tail -n +2 | while read -r f; do rm -f "$f"; done
     [ -f "$SNAPDIR/latest.pt" ] && { cp "$SNAPDIR/latest.pt" "$SNAPDIR/snap_ct_${STEP}.pt" 2>/dev/null && md5sum "$SNAPDIR/snap_ct_${STEP}.pt" >> "$MON" 2>/dev/null; }
     [ -f "$SNAPDIR/snap_anneal_start_209750.pt" ] || true
@@ -44,7 +44,7 @@ while true; do
 
   # 冷备：仅当没有 rsync 在跑，且不在训练高峰；非阻塞（后台）
   if [ $((tick % 24)) -eq 0 ] && [ "$STEP" -gt 0 ] && ! pgrep -f 'rsync.*ct_latest' >/dev/null 2>&1; then
-    setsid nohup bash -c "sshpass -p '/y7FhHTLbims' rsync -a --inplace --partial -e 'ssh -p 45932 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null' /root/autodl-tmp/ckpt_a3/latest.pt root@connect.nma1.seetacloud.com:/root/autodl-tmp/cold20261212/ct_latest.pt >> /root/_cold_rsync.log 2>&1; echo COLD_DONE \$(date '+%F %T') >> /root/_cold_rsync.log" >/dev/null 2>&1 </dev/null &
+    setsid nohup bash -c "sshpass -p '<REDACTED>' rsync -a --inplace --partial -e 'ssh -p 45932 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null' ${CKPT_DIR}/ckpt_a3/latest.pt root@<TRAIN_HOST>:${CKPT_DIR}/cold20261212/ct_latest.pt >> ${HOME}/_cold_rsync.log 2>&1; echo COLD_DONE \$(date '+%F %T') >> ${HOME}/_cold_rsync.log" >/dev/null 2>&1 </dev/null &
     echo "COLD_STARTED step=$STEP $(date '+%F %T')" >> "$MON"
   fi
 

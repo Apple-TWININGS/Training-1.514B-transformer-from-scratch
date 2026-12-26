@@ -6,12 +6,12 @@
 import json, os, sys, time
 import numpy as np
 
-sys.path.insert(0, "/root/autodl-tmp/_v9work/code")
+sys.path.insert(0, "<CKPT_DIR>/_v9work/code")
 import v9lib as L
 
-WK = "/root/autodl-tmp/_v9work"
+WK = "<CKPT_DIR>/_v9work"
 FP = os.path.join(WK, "fp9")
-ROOT = "/root/autodl-tmp/corpus-v9"
+ROOT = "<CKPT_DIR>/corpus-v9"
 man = json.load(open(os.path.join(ROOT, "manifest.json")))
 J = "java_residual"
 

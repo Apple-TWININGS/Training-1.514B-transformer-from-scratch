@@ -14,7 +14,7 @@
   陈深的故事*.html/docx、穿越/兄弟/牛马/…docx → novel_cont
   红烧肉/菜肴 txt → kb_food
   清华大学大模型班笔记.docx、机器学习与分布式系统.docx → notes_tech
-输出：D:\\from-laptop\\_local_sources_bundle.jsonl
+输出：<LOCAL_DATA>\\_local_sources_bundle.jsonl
 """
 import collections
 import glob
@@ -24,7 +24,7 @@ import os
 import re
 
 D = r"D:\corpus_local\小模型语料"
-OUT = r"D:\from-laptop\_local_sources_bundle.jsonl"
+OUT = r"<LOCAL_DATA>\_local_sources_bundle.jsonl"
 MAX_CHUNK = 1200          #: 长文切块大小（字符）
 
 

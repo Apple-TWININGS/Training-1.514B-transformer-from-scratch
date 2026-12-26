@@ -11,7 +11,7 @@
     ④ 不能是单文件 100% 注释；不能含 `TODO: 补作业` 这类课堂痕迹。
 
 用法：
-    python ops/_filter_cpp_ajibawa.py --src /root/autodl-tmp/raw_cpp --out /root/autodl-tmp/raw/cpp_plus.jsonl.gz
+    python ops/_filter_cpp_ajibawa.py --src <CKPT_DIR>/raw_cpp --out <CKPT_DIR>/raw/cpp_plus.jsonl.gz
 """
 from __future__ import annotations
 
@@ -26,8 +26,8 @@ JUNK = ("TODO: 补", "老师你看", "请勿抄袭", "上课", "作业要求", "
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default="/root/autodl-tmp/raw_cpp")
-    ap.add_argument("--out", default="/root/autodl-tmp/raw/cpp_plus.jsonl.gz")
+    ap.add_argument("--src", default="<CKPT_DIR>/raw_cpp")
+    ap.add_argument("--out", default="<CKPT_DIR>/raw/cpp_plus.jsonl.gz")
     ap.add_argument("--min-len", type=int, default=600)
     a = ap.parse_args()
 

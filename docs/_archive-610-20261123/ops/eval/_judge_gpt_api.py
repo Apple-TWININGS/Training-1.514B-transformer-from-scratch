@@ -6,7 +6,7 @@
 用另一个家族（GPT）把 API 这一半再判一遍，才能真正说明"谁强"。
 
 成本：每模型 61 次调用 ≈ ¥2。
-产出：/root/autodl-tmp/eval/gpt_api/<name>.jsonl（逐题）+ gpt_judge_api.json（汇总）
+产出：<CKPT_DIR>/eval/gpt_api/<name>.jsonl（逐题）+ gpt_judge_api.json（汇总）
 """
 import json, os, pathlib, sys, urllib.request
 
@@ -14,14 +14,14 @@ KEY = os.environ["RUNAPI_KEY"]
 BASE = "https://runapi.ai/v1/chat/completions"
 MODEL = "gpt-6-astra"
 BATCH = 10
-E = pathlib.Path("/root/autodl-tmp/eval")
-A = pathlib.Path("/root/autodl-tmp/api_runs")
+E = pathlib.Path("<CKPT_DIR>/eval")
+A = pathlib.Path("<CKPT_DIR>/api_runs")
 OUTD = E / "gpt_api"
 OUTD.mkdir(exist_ok=True)
 SUMMARY = E / "gpt_judge_api.json"
-SUITES = {"v3": "/root/repo/docs/bench/bench300-v3-1123.json",
-          "tool": "/root/autodl-tmp/bench/tool_125.json",
-          "supp": "/root/autodl-tmp/bench/supp_200.json"}
+SUITES = {"v3": "<HOME>/repo/docs/bench/bench300-v3-1123.json",
+          "tool": "<CKPT_DIR>/bench/tool_125.json",
+          "supp": "<CKPT_DIR>/bench/supp_200.json"}
 bench = {}
 for s, p in SUITES.items():
     if pathlib.Path(p).is_file():

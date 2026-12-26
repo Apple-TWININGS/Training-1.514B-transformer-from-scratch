@@ -150,7 +150,7 @@ def resolve_checkpoint(recorded, extra_dir: pathlib.Path | None = None) -> pathl
     """结果行里记的 checkpoint 路径 → **本机上真实存在**的那一个。
 
     为什么需要它：结果行里存的是**训练时那台机器**的绝对路径
-    （``/root/autodl-tmp/.../checkpoints/runs/<id>.pt``）。分析常常在另一台机器上做
+    （``<CKPT_DIR>/.../checkpoints/runs/<id>.pt``）。分析常常在另一台机器上做
     （云上训练、本地分析是最常见的组合），于是那个路径在本地会解析成
     ``\\root\\autodl-tmp\\...`` —— 不是报错，而是 `is_file()` 为假，
     整套分析安静地输出「checkpoint 缺失」，六个变体一个都不出结果。

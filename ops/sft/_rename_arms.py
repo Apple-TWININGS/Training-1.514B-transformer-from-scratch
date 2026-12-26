@@ -11,9 +11,9 @@ import pathlib
 
 MAP = {"d1": "d2c_w", "d2": "d2c", "d3": "d3c_w", "d4": "d3c",
        "d5": "d4c_w", "d6": "d4c", "d7": "d5c_w", "d8": "d5c"}
-CKPT = pathlib.Path("/root/autodl-tmp/ckpt_100p")
-EVAL = pathlib.Path("/root/autodl-tmp/eval")
-ROOT = pathlib.Path("/root")
+CKPT = pathlib.Path("<CKPT_DIR>/ckpt_100p")
+EVAL = pathlib.Path("<CKPT_DIR>/eval")
+ROOT = pathlib.Path("<HOME>")
 
 
 def mv(src: pathlib.Path, dst: pathlib.Path):

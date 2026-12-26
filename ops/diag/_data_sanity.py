@@ -19,15 +19,15 @@ import os
 
 import numpy as np
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 BUCKETS = {
-    "mnbvc_clean": "/root/autodl-tmp/corpus-v21/mnbvc_clean",
-    "ultrafine_zh": "/root/autodl-tmp/corpus-v21/ultrafine_zh",
-    "books_zh": "/root/autodl-tmp/corpus-v21/books_zh",
-    "zh_web": "/root/autodl-tmp/corpus-v21/zh_web",
-    "code": "/root/autodl-tmp/corpus-v21/code",
+    "mnbvc_clean": "<CKPT_DIR>/corpus-v21/mnbvc_clean",
+    "ultrafine_zh": "<CKPT_DIR>/corpus-v21/ultrafine_zh",
+    "books_zh": "<CKPT_DIR>/corpus-v21/books_zh",
+    "zh_web": "<CKPT_DIR>/corpus-v21/zh_web",
+    "code": "<CKPT_DIR>/corpus-v21/code",
 }
-PRE = "/root/autodl-tmp/corpus-v21/_pre_clean_backup"
+PRE = "<CKPT_DIR>/corpus-v21/_pre_clean_backup"
 
 
 def describe(path, tok, n=3, span=2000):

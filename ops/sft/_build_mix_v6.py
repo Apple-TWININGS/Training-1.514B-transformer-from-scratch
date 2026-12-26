@@ -8,7 +8,7 @@
 from __future__ import annotations
 import json, pathlib, collections
 
-S = pathlib.Path("/root/autodl-tmp/sft")
+S = pathlib.Path("<CKPT_DIR>/sft")
 FACT_TAGS = {"knowledge", "know", "wikidata", "k12", "domain_oss", "domain_policy"}
 rows = []
 for line in (S / "mix_v5.factfix.jsonl").read_text(encoding="utf-8", errors="ignore").splitlines():

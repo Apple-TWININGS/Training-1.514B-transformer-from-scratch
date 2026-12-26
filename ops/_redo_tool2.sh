@@ -1,12 +1,12 @@
 #!/bin/bash
 set -u
-T=/root/autodl-tmp
-PY=/root/miniconda3-py311/bin/python
+T=${CKPT_DIR}
+PY=${HOME}/miniconda3-py311/bin/python
 
 echo "===== ① 撤掉结构坏掉的 tool2（目录 + manifest 条目）====="
 $PY - <<'PY'
 import json, pathlib, shutil
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("${CKPT_DIR}")
 d = T / "corpus-65k" / "tool2"
 if d.is_dir():
     n = sum(f.stat().st_size for f in d.glob("*.bin"))
@@ -33,7 +33,7 @@ echo
 echo "===== ③ 抽查 4 条 + 全量结构自检 ====="
 $PY - <<'PY'
 import pathlib, re, zstandard as zstd
-p = pathlib.Path("/root/autodl-tmp/corpus-raw/tool2/part-00000.txt.zst")
+p = pathlib.Path("${CKPT_DIR}/corpus-raw/tool2/part-00000.txt.zst")
 NAME_RE = re.compile(r'"name"\s*:\s*"([^"]{1,60})"')
 docs = []
 with p.open("rb") as f, zstd.ZstdDecompressor().stream_reader(f) as r:
@@ -66,7 +66,7 @@ echo
 echo "===== ⑤ 核对 ====="
 $PY - <<'PY'
 import json, pathlib
-m = json.loads(pathlib.Path("/root/autodl-tmp/corpus-65k/manifest.json").read_text(encoding="utf-8"))
+m = json.loads(pathlib.Path("${CKPT_DIR}/corpus-65k/manifest.json").read_text(encoding="utf-8"))
 P = m["profiles"]
 for k in ("tool", "tool2"):
     v = P.get(k) or {}

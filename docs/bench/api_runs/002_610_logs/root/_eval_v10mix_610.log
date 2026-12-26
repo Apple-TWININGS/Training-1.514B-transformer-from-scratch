@@ -13,4 +13,4 @@ supp: 200 题 ← supp_200.json
   500 题 · 397s
   550 题 · 447s
   600 题 · 469s
-{"ckpt": "sft_v10-mix-b100.pt", "rows": 610, "out": "/root/autodl-tmp/eval/board/sft_v10mix_610.jsonl", "secs": 473.0}
+{"ckpt": "sft_v10-mix-b100.pt", "rows": 610, "out": "<CKPT_DIR>/eval/board/sft_v10mix_610.jsonl", "secs": 473.0}

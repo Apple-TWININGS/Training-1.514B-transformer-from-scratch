@@ -1,6 +1,6 @@
 #!/bin/bash
 set -u
-T=/root/autodl-tmp
+T=${CKPT_DIR}
 
 echo "════ models 各子目录 ════"
 for d in $T/models/*/; do

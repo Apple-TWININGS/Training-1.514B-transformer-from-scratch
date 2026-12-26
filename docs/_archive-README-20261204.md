@@ -373,7 +373,7 @@ sampler sustains **149,892 tok/s**, seven times what training consumes).
 The full recipe, the eight audit findings and the duplicate-rate matrix are in
 docs/train/36B-配方与审计-20261115.md.
 
-**93% snapshot.** `/root/_snapshot93.sh` copies `latest.pt` — plus the quota and mixture it was
+**93% snapshot.** `<HOME>/_snapshot93.sh` copies `latest.pt` — plus the quota and mixture it was
 trained on — into `ckpt_31b_v2/resume93/` at the first checkpoint at or after step 170,000
 (92.8%; the 93% point is 170,288, so the copy is taken before any decay). It lets the run be
 continued for a further **+10B to 20B tokens** without reconstructing the data stream.
@@ -958,16 +958,16 @@ torchrun --nproc_per_node=2 --master_port=29860 ops/train/_train_1b_v2.py \
   --stages 0.75,0.93 --lr 1.6e-4 \
   --mix "$(cat ops/train/_mix_v3_actual.json)" \
   --save-every 500 --log-every 20 \
-  --out /root/autodl-tmp/ckpt_31b_v2
+  --out <CKPT_DIR>/ckpt_31b_v2
 
 # continuation (v2.0): resume from the 93% snapshot (≈step 170,000) for +10-20B
 # note: --lr must be passed explicitly — the code default is 3e-4, but this run has used 1.6e-4 and
 #       the snapshot is taken before any decay, so resuming at 3e-4 would re-heat the model
 # note: the snapshot is written by ops/train/_snapshot93.sh at the first checkpoint ≥ step 170,000
 torchrun --nproc_per_node=2 ops/train/_train_1b_v2.py \
-  --init /root/autodl-tmp/ckpt_31b_v2/resume93/resume93_latest.pt \
+  --init <CKPT_DIR>/ckpt_31b_v2/resume93/resume93_latest.pt \
   --tokens 15000000000 --micro 3 --seq 4096 --lr 1.6e-4 \
-  --out /root/autodl-tmp/ckpt_46b
+  --out <CKPT_DIR>/ckpt_46b
 
 # vision alignment (single card, projector only)
 python ops/vlm/train_align.py --ckpt <sft_I.pt> --steps 3000 --batch 8 --lr 5e-4

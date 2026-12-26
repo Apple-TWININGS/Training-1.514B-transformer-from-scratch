@@ -154,7 +154,7 @@ def main() -> int:
     ap.add_argument("--budget-yuan", type=float, default=300.0)
     ap.add_argument("--concurrency", type=int, default=6)
     ap.add_argument("--model", default="deepseek-chat")
-    ap.add_argument("--out", default="/root/autodl-tmp/sft/logic_cot_zh.jsonl")
+    ap.add_argument("--out", default="<CKPT_DIR>/sft/logic_cot_zh.jsonl")
     a = ap.parse_args()
 
     key = os.environ.get("DEEPSEEK_API_KEY")

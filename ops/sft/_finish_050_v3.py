@@ -7,7 +7,7 @@ import time
 
 import paramiko
 
-HOST = "connect.nma1.seetacloud.com"
+HOST = "<TRAIN_HOST>"
 PORT = 28273
 PW = "PSkyFEeWABF%0GWJutnAqts8dF/ScU0:"
 OUT = pathlib.Path(".cache/qwen7b")
@@ -37,7 +37,7 @@ c = conn()
 try:
     for i in range(120):
         _, o, _ = c.exec_command(
-            "wc -l /root/autodl-tmp/eval_hf/qwen7b_610_fast.jsonl /root/autodl-tmp/eval_hf/qwen7b_abstain_610_fast.jsonl 2>/dev/null", timeout=60)
+            "wc -l <CKPT_DIR>/eval_hf/qwen7b_610_fast.jsonl <CKPT_DIR>/eval_hf/qwen7b_abstain_610_fast.jsonl 2>/dev/null", timeout=60)
         s = o.read().decode("utf-8", "replace")
         a = lines(s, "qwen7b_610_fast.jsonl")
         b = lines(s, "qwen7b_abstain_610_fast.jsonl")
@@ -47,15 +47,15 @@ try:
         time.sleep(30)
     sftp = c.open_sftp()
     for f in [
-        "/root/autodl-tmp/eval_hf/qwen7b_610_fast.jsonl",
-        "/root/autodl-tmp/eval_hf/qwen7b_abstain_610_fast.jsonl",
-        "/root/autodl-tmp/eval_hf/qwen7b_abstain_none.json",
-        "/root/autodl-tmp/eval_hf/qwen7b_abstain_relevant.json",
-        "/root/autodl-tmp/eval_hf/qwen7b_abstain_irrelevant.json",
-        "/root/_lora7b_abstain.log",
-        "/root/_eval610_7b_orig_fast.log",
-        "/root/_eval610_7b_abst_fast.log",
-        "/root/_eval_hf_7b_abstain.log",
+        "<CKPT_DIR>/eval_hf/qwen7b_610_fast.jsonl",
+        "<CKPT_DIR>/eval_hf/qwen7b_abstain_610_fast.jsonl",
+        "<CKPT_DIR>/eval_hf/qwen7b_abstain_none.json",
+        "<CKPT_DIR>/eval_hf/qwen7b_abstain_relevant.json",
+        "<CKPT_DIR>/eval_hf/qwen7b_abstain_irrelevant.json",
+        "<HOME>/_lora7b_abstain.log",
+        "<HOME>/_eval610_7b_orig_fast.log",
+        "<HOME>/_eval610_7b_abst_fast.log",
+        "<HOME>/_eval_hf_7b_abstain.log",
     ]:
         try:
             sftp.get(f, str(OUT / pathlib.Path(f).name))
@@ -65,7 +65,7 @@ try:
     for ad in ["lora_qwen7b_domain", "lora_qwen7b_domain_abstain"]:
         for fn in ["adapter_model.safetensors", "adapter_config.json"]:
             try:
-                sftp.get(f"/root/autodl-tmp/{ad}/{fn}", str(OUT / f"{ad}__{fn}"))
+                sftp.get(f"<CKPT_DIR>/{ad}/{fn}", str(OUT / f"{ad}__{fn}"))
                 print("got", ad, fn, flush=True)
             except Exception as ex:
                 print("miss", ad, fn, str(ex)[:60], flush=True)

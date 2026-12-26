@@ -55,7 +55,7 @@ def main() -> int:
     deadline = time.time() + 8 * 3600
     pulled = set()
     while time.time() < deadline:
-        out = ssh("ls -l /root/autodl-tmp/pretrain500/M500L_S*.pt 2>/dev/null")
+        out = ssh("ls -l <CKPT_DIR>/pretrain500/M500L_S*.pt 2>/dev/null")
         for line in out.splitlines():
             parts = line.split()
             if len(parts) < 9 or not parts[-1].endswith(".pt"):
@@ -69,12 +69,12 @@ def main() -> int:
                 continue
             print(f"[{time.strftime('%H:%M:%S')}] 拉 {name}（{size/1e9:.2f} GB）", flush=True)
             subprocess.run([sys.executable, str(R / "ops" / "par_download.py"), "--env", ENV,
-                            "--remote", f"/root/autodl-tmp/pretrain500/{name}",
+                            "--remote", f"<CKPT_DIR>/pretrain500/{name}",
                             "--local", str(dst), "--streams", "8"], cwd=str(R))
             tag = name.replace("M500L_", "").replace(".pt", "")
             for kind in ("final", "bench"):
                 subprocess.run([sys.executable, str(SSH), "--env", ENV, "get",
-                                f"/root/autodl-tmp/_lesson9/{kind}_M500L_{tag}.jsonl",
+                                f"<CKPT_DIR>/_lesson9/{kind}_M500L_{tag}.jsonl",
                                 str(R / "docs" / "bench" / "n336s" / f"{kind}_M500L_{tag}.jsonl")],
                                cwd=str(SSH_CWD))
             if not LEDGER.is_file():

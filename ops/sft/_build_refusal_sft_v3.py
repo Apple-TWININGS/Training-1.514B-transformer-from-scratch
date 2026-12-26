@@ -22,8 +22,8 @@ import pathlib
 import random
 import re
 
-OUT = pathlib.Path("/root/autodl-tmp/sft/refusal_v3.jsonl")
-BENCH = pathlib.Path("/root/repo/docs/bench/bench_logic.json")
+OUT = pathlib.Path("<CKPT_DIR>/sft/refusal_v3.jsonl")
+BENCH = pathlib.Path("<HOME>/repo/docs/bench/bench_logic.json")
 WS = re.compile(r"\s+")
 N = 5
 J_BLOCK = 0.60

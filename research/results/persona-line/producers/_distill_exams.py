@@ -20,8 +20,8 @@ import pathlib
 import re
 import sys
 
-D = pathlib.Path("/root/autodl-tmp/sft250m")
-OUT = pathlib.Path("/root/autodl-tmp/persona-line-exams.json")
+D = pathlib.Path("<CKPT_DIR>/sft250m")
+OUT = pathlib.Path("<CKPT_DIR>/persona-line-exams.json")
 
 # ── 与 _score_exam.py 逐字相同的判据（改这里必须同步改那边）────────
 _ARITH_STRIP = re.compile(r"^\s*(?:等于|是|答[:：]?)?\s*")
@@ -40,7 +40,7 @@ def hit_number(text, num):
 
 GROUP_ORDER = ["考卷", "课本", "换皮", "新批", "人格", "算术", "气质"]
 DIAG_GROUPS = {"算术·分级", "算术·表外"}
-SCHOOL = pathlib.Path("/root/autodl-tmp/_school_exam.jsonl")
+SCHOOL = pathlib.Path("<CKPT_DIR>/_school_exam.jsonl")
 
 
 def grade(questions, outs, skip_diag):

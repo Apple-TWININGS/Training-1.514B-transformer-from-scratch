@@ -1,5 +1,5 @@
 Write-Output '=== checkpoints 下全部 .pt ==='
-$all = Get-ChildItem 'D:\from-laptop\checkpoints' -Recurse -File -Filter *.pt -ErrorAction SilentlyContinue
+$all = Get-ChildItem '<LOCAL_DATA>\checkpoints' -Recurse -File -Filter *.pt -ErrorAction SilentlyContinue
 $s = 0
 foreach ($x in $all) { $s += $x.Length }
 Write-Output ("合计 {0} 个 / {1:N2} GB" -f $all.Count, ($s / 1GB))

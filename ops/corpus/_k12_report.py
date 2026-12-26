@@ -3,7 +3,7 @@ import json
 import pathlib
 import sys
 
-OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/root/autodl-tmp/k12_out")
+OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "<CKPT_DIR>/k12_out")
 p = OUT / "report.json"
 if not p.is_file():
     print("report.json 还没出")

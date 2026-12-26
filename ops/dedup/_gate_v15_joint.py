@@ -26,8 +26,8 @@ import time
 import numpy as np
 from tokenizers import Tokenizer
 
-T = pathlib.Path("/root/autodl-tmp")
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+T = pathlib.Path("<CKPT_DIR>")
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 EOS = 1
 N_SAMPLE = int(os.environ.get("GATE_N", "500"))
 WINDOW = 16 * 1024 * 1024      # 每篇采样窗口 16 MB

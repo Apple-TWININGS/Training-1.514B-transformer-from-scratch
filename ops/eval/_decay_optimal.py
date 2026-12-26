@@ -11,11 +11,11 @@ import pathlib
 
 import yaml
 
-ROOT = pathlib.Path("/root/repo")
+ROOT = pathlib.Path("<HOME>/repo")
 cfg = yaml.safe_load((ROOT / "config-1_5b.yaml").read_text(encoding="utf-8"))
-q = json.loads(pathlib.Path("/root/v21/v21_quota_ACTIVE.json")
+q = json.loads(pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json")
                .read_text(encoding="utf-8"))["by_bucket"]
-tab = json.loads(pathlib.Path("/root/v21/v21_profiles_v3.json")
+tab = json.loads(pathlib.Path("<HOME>/v21/v21_profiles_v3.json")
                  .read_text(encoding="utf-8"))
 stages = [float(x) for x in str(cfg["train"]["stages"]).split(",")]
 TOTAL_STEPS, PER_STEP = 1_261_393, 24_576

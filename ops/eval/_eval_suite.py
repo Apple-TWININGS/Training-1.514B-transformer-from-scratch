@@ -9,17 +9,17 @@ import sys
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.bench_judge import judge_item   # noqa: E402
 from research.pretrain500 import GPT500       # noqa: E402
 from tokenizers import Tokenizer              # noqa: E402
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 EOS = 1
 SUITES = {
-    "trick": "/root/autodl-tmp/bench/trick_20.json",
-    "supp": "/root/autodl-tmp/bench/supp_200.json",
-    "tool": "/root/autodl-tmp/bench/tool_125.json",
+    "trick": "<CKPT_DIR>/bench/trick_20.json",
+    "supp": "<CKPT_DIR>/bench/supp_200.json",
+    "tool": "<CKPT_DIR>/bench/tool_125.json",
 }
 
 
@@ -89,7 +89,7 @@ def main() -> int:
     if a.show:
         for r in rows[:a.show]:
             print(f"  [{'✅' if r['ok'] else '❌'}] {r['q'][:26]} → {r['text'][:70]}")
-    out = f"/root/autodl-tmp/eval/{name}_{a.suite}.json"
+    out = f"<CKPT_DIR>/eval/{name}_{a.suite}.json"
     os.makedirs(os.path.dirname(out), exist_ok=True)
     json.dump({"model": name, "suite": a.suite, "ok": ok, "n": len(items), "rows": rows},
               open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

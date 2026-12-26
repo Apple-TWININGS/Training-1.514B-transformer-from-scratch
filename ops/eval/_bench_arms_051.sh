@@ -7,16 +7,16 @@
 # 跑分器：ops/_bench_pt_run.py（贪心 temp0·禁 3-gram·EOS 停·上限 256，与网页同口径）
 # 汇总：ops/_bench_report.py
 set -u
-PY=/root/miniconda3/bin/python
-cd /root/repo || exit 1
-export PYTHONPATH=/root/repo
-OUT=/root/autodl-tmp/bench_runs
-LOG=/root/autodl-tmp/bench_arms.log
+PY=${HOME}/miniconda3/bin/python
+cd ${HOME}/repo || exit 1
+export PYTHONPATH=${HOME}/repo
+OUT=${CKPT_DIR}/bench_runs
+LOG=${CKPT_DIR}/bench_arms.log
 mkdir -p "$OUT"
 : > "$LOG"
 
 shopt -s nullglob
-CKPTS=(/root/autodl-tmp/ckpt_arms/best_arm*.pt /root/autodl-tmp/ckpt_arms/s16_arm*.pt)
+CKPTS=(${CKPT_DIR}/ckpt_arms/best_arm*.pt ${CKPT_DIR}/ckpt_arms/s16_arm*.pt)
 if [ ${#CKPTS[@]} -eq 0 ]; then
   echo "还没有训好的臂，退出" >> "$LOG"
   exit 0
@@ -26,14 +26,14 @@ for c in "${CKPTS[@]}"; do
   name=$(basename "$c" .pt)
   [ -f "$OUT/$name.jsonl" ] && { echo "[$(date +%H:%M:%S)] $name 已有跑分，跳过" >> "$LOG"; continue; }
   echo "[$(date +%H:%M:%S)] ==== 跑分 $name ====" >> "$LOG"
-  timeout 5400 $PY -u /root/repo/ops/_bench_pt_run.py \
-    --ckpt "$c" --bench /root/repo/docs/bench/bench200.json \
+  timeout 5400 $PY -u ${HOME}/repo/ops/_bench_pt_run.py \
+    --ckpt "$c" --bench ${HOME}/repo/docs/bench/bench200.json \
     --out "$OUT/$name.jsonl" --device cuda >> "$LOG" 2>&1
   echo "[$(date +%H:%M:%S)] $name 退出码 $? · $(wc -l < "$OUT/$name.jsonl" 2>/dev/null || echo 0) 条" >> "$LOG"
 done
 
 echo "[$(date +%H:%M:%S)] ==== 汇总 ====" >> "$LOG"
-$PY -u /root/repo/ops/_bench_report.py "${OUT}"/*.jsonl \
-  --bench /root/repo/docs/bench/bench200.json \
-  --md /root/autodl-tmp/bench_arms.md >> "$LOG" 2>&1
-echo "[$(date +%H:%M:%S)] 汇总完成：/root/autodl-tmp/bench_arms.md" >> "$LOG"
+$PY -u ${HOME}/repo/ops/_bench_report.py "${OUT}"/*.jsonl \
+  --bench ${HOME}/repo/docs/bench/bench200.json \
+  --md ${CKPT_DIR}/bench_arms.md >> "$LOG" 2>&1
+echo "[$(date +%H:%M:%S)] 汇总完成：${CKPT_DIR}/bench_arms.md" >> "$LOG"

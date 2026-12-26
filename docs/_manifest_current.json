@@ -1,5 +1,5 @@
 {
- "tokenizer": "/root/autodl-tmp/tokenizer65k/tokenizer.json",
+ "tokenizer": "<CKPT_DIR>/tokenizer65k/tokenizer.json",
  "tokenizer_md5": "d35c190f4e43d3ce8c15b1fb470ddb77",
  "vocab_size": 65536,
  "eos": 1,

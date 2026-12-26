@@ -11,9 +11,9 @@ import re
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tok65k/tokenizer.json"
-NEW = pathlib.Path("/root/autodl-tmp/corpus-v21")
-V20 = pathlib.Path("/root/autodl-tmp/corpus-v20")
+TOK = "<CKPT_DIR>/tok65k/tokenizer.json"
+NEW = pathlib.Path("<CKPT_DIR>/corpus-v21")
+V20 = pathlib.Path("<CKPT_DIR>/corpus-v20")
 TARGETS = ["qa_v2", "dialogue", "instr_seed", "cot_math", "math_numina"]
 NBLOCK, BLOCK, SEED = 300, 512, 20261106
 
@@ -103,7 +103,7 @@ for prof in TARGETS:
         print("   [%s @%d] %s" % (nm, off, t))
 
 summary = {p: {k: v for k, v in d.items() if k != "样本"} for p, d in out.items()}
-pathlib.Path("/root/_qa_meta_audit.json").write_text(
+pathlib.Path("<HOME>/_qa_meta_audit.json").write_text(
     json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
 
 print("\n\n=== 汇总 ===")
@@ -112,4 +112,4 @@ for p, d in out.items():
     print("  %-14s %8d %8.1f %9.3f %9.3f"
           % (p, d["抽样块"], 100 * d["含元数据关键词的块占比"],
              100 * d["URL 字符占比"], 100 * d["JSON 键值字符占比"]))
-print("\n写出 /root/_qa_meta_audit.json")
+print("\n写出 <HOME>/_qa_meta_audit.json")

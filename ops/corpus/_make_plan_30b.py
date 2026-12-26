@@ -4,7 +4,7 @@
 官方的 `v21_plan.json` 只有 10 桶（旧口径），会让 ind / stem_text 的 val 篇
 在 train 侧找不到任何可比对象 → 污染率被低估成 0。
 
-    python _make_plan_30b.py --out /root/v21/v21_plan_30b.json
+    python _make_plan_30b.py --out <HOME>/v21/v21_plan_30b.json
 """
 from __future__ import annotations
 
@@ -12,9 +12,9 @@ import argparse
 import json
 import pathlib
 
-QUOTA = pathlib.Path("/root/v21/v21_quota_30B.json")
-PROFILES = pathlib.Path("/root/v21/v21_profiles.json")
-BUCKETS = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py")
+QUOTA = pathlib.Path("<HOME>/v21/v21_quota_30B.json")
+PROFILES = pathlib.Path("<HOME>/v21/v21_profiles.json")
+BUCKETS = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py")
 
 #: BUCKETS 的权威副本在训练器里；这里 import 出来而不是抄一份，抄一份必然漂
 EXTRA = {"ind": ["ind"], "stem_text": ["stem_text"], "instr_seed": ["instr_seed"]}
@@ -30,7 +30,7 @@ def load_buckets() -> dict[str, list[str]]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="/root/v21/v21_plan_30b.json")
+    ap.add_argument("--out", default="<HOME>/v21/v21_plan_30b.json")
     a = ap.parse_args()
 
     q = json.loads(QUOTA.read_text())

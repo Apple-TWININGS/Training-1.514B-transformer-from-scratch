@@ -11,7 +11,7 @@ Get-CimInstance Win32_Process -Filter "Name='python.exe'" -ErrorAction SilentlyC
 }
 Write-Output ''
 Write-Output '=== OCR 产出 ==='
-$t = Get-ChildItem 'D:\from-laptop\books\_txt_ocr' -Filter *.txt -ErrorAction SilentlyContinue
+$t = Get-ChildItem '<LOCAL_DATA>\books\_txt_ocr' -Filter *.txt -ErrorAction SilentlyContinue
 Write-Output ("  txt: " + $t.Count)
 Write-Output ''
 Write-Output '=== 桌面快捷方式 ==='

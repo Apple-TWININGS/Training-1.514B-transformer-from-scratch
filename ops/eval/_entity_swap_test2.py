@@ -64,7 +64,7 @@ def corpus_text() -> str:
             pass
     #: 把桌宠源码也纳入参考（桌宠/pythonw/0.0258 都在里面）
     for extra in (pathlib.Path(r"D:\my_projects\陈深的世界"),
-                  pathlib.Path(r"C:\Users\wangx37\.dsh\attachments\v1\files\1d")):
+                  pathlib.Path(r"<USER_HOME>\.dsh\attachments\v1\files\1d")):
         if extra.exists():
             for p in extra.rglob("*"):
                 if p.is_file() and p.suffix.lower() in (".py", ".js", ".json", ".html", ".md"):

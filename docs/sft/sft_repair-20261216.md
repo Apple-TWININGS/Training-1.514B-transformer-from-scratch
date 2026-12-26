@@ -23,7 +23,7 @@
 
 ## 二、本轮修复（mix_v7_deleak → mix_v7_repaired）
 
-脚本 `ops/sft/_repair_sft.py`，本地产物 `.cache/mix_v7_repaired.jsonl`（并上传 051 `/root/autodl-tmp/mix_v7_repaired.jsonl`）：
+脚本 `ops/sft/_repair_sft.py`，本地产物 `.cache/mix_v7_repaired.jsonl`（并上传 051 `<CKPT_DIR>/mix_v7_repaired.jsonl`）：
 1. **tool 任务正文去泄漏**：对 7,158 条 tool 题剥离工具前缀后与 `tool_125` 比对，删 **17** 条（exact/contain/near≥0.5）；
 2. **短事实逐条事实核查**：tag = short_know / know / knowledge / k12 / domain_oss / domain_policy / law_qa / biz，答案 15–300 字，共 **37,595** 条 → yes 31,706 / **no 5,883（15.65%）** / unknown 6 → 删除 5,883 条；
    - 典型被删：法条/案由答非所问、法律引用过时或与案情矛盾、编造条款等（`law_qa`、`domain_*` 是重灾区）；

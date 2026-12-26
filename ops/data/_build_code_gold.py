@@ -3,8 +3,8 @@
 
 用途：只在 1.5B 的**退火段**（75% 之后）给低权重，当作「代码格式化剂」。
 产物：
-  /root/autodl-tmp/corpus-v21/code_gold/code_gold-000.bin   （uint16）
-  /root/autodl-tmp/corpus-v21/code_gold/state.json
+  <CKPT_DIR>/corpus-v21/code_gold/code_gold-000.bin   （uint16）
+  <CKPT_DIR>/corpus-v21/code_gold/state.json
 配额与 mix 的改动**不自动应用**，另存成 patch 脚本供重启前执行。
 """
 from __future__ import annotations
@@ -16,9 +16,9 @@ import random
 
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-API = pathlib.Path("/root/autodl-tmp/sft/api_gen")
-OUT = pathlib.Path("/root/autodl-tmp/corpus-v21/code_gold")
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+API = pathlib.Path("<CKPT_DIR>/sft/api_gen")
+OUT = pathlib.Path("<CKPT_DIR>/corpus-v21/code_gold")
 TARGET_TOKENS = 200_000_000
 EOS = 1
 

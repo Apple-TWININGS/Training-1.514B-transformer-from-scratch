@@ -9,13 +9,13 @@ import sys
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500          # noqa: E402
 from research.bench_judge import judge_item      # noqa: E402
 from tokenizers import Tokenizer                 # noqa: E402
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-BENCH = "/root/repo/docs/bench/bench300-v3.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+BENCH = "<HOME>/repo/docs/bench/bench300-v3.json"
 EOS = 1
 
 
@@ -70,7 +70,7 @@ def gen(model, tok, prompt, max_new=256, ban=3):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True)
-    ap.add_argument("--out", default="/root/autodl-tmp/eval/eq_only.json")
+    ap.add_argument("--out", default="<CKPT_DIR>/eval/eq_only.json")
     ap.add_argument("--dim", default="eq")
     a = ap.parse_args()
 

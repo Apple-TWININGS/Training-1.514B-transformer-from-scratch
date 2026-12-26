@@ -7,7 +7,7 @@
        不许"差不多"。
 
 用法（在 GPU 机上）：
-    python ops/verify_identity.py --ckpt /root/autodl-tmp/pretrain500/M500L_S14.pt --tag S14
+    python ops/verify_identity.py --ckpt <CKPT_DIR>/pretrain500/M500L_S14.pt --tag S14
 """
 from __future__ import annotations
 
@@ -81,7 +81,7 @@ def main() -> int:
         flag = "✓" if (ok_eos and ok_text) else "✗"
         print(f"  {flag} 问：{q}\n     答（{len(text)} 字 / {stop}）：{text[:110]}"
               + ("" if ok_text else f"\n     ↳ 不符合锚文本「{anchor}」"))
-    out = pathlib.Path(f"/root/autodl-tmp/_lesson9/identity_verify_{a.tag or 'x'}.json")
+    out = pathlib.Path(f"<CKPT_DIR>/_lesson9/identity_verify_{a.tag or 'x'}.json")
     out.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     passed = sum(1 for r in rows if r["eos_ok"] and r["match"])
     print(f"\n通过 {passed}/{len(rows)}（标准：eos 收尾 + 逐字匹配）")

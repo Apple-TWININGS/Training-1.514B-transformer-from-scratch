@@ -3,8 +3,8 @@
 import json
 import pathlib
 
-QUOTA = pathlib.Path("/root/v21/v21_quota_ACTIVE.json")
-PROF = pathlib.Path("/root/v21/v21_profiles_v3.json")
+QUOTA = pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json")
+PROF = pathlib.Path("<HOME>/v21/v21_profiles_v3.json")
 
 q = json.loads(QUOTA.read_text(encoding="utf-8"))
 by_bucket = q["by_bucket"]
@@ -13,7 +13,7 @@ total = sum(by_bucket.values())
 
 #: 桶 → profile 列表（从训练器源码取，避免手抄）
 import ast
-src = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py").read_text(encoding="utf-8")
+src = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py").read_text(encoding="utf-8")
 BUCKETS = None
 for n in ast.parse(src).body:
     if isinstance(n, ast.AnnAssign) and getattr(n.target, "id", "") == "BUCKETS":

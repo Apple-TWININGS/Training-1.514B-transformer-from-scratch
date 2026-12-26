@@ -18,9 +18,9 @@ import sys
 
 import numpy as np
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-NEW = "/root/autodl-tmp/corpus-v21"
-OLD = "/root/autodl-tmp/corpus-v20"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+NEW = "<CKPT_DIR>/corpus-v21"
+OLD = "<CKPT_DIR>/corpus-v20"
 PROFILES = {"zh_web": ["skypile_worker", "zh_extra"]}
 TARGETS = ["zh_web", "ultrafine_zh", "books_zh", "wiki", "zh_pro", "en_other"]
 SAMPLE_TOK = 20_000_000

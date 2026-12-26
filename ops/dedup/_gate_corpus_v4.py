@@ -531,12 +531,12 @@ def adversarial(work: pathlib.Path, keep: bool = False) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default="/root/autodl-tmp/corpus-clean")
-    ap.add_argument("--extra", default="/root/autodl-tmp/corpus-smoke")
-    ap.add_argument("--baseline", default="/root/autodl-tmp/_gate_baseline")
+    ap.add_argument("--src", default="<CKPT_DIR>/corpus-clean")
+    ap.add_argument("--extra", default="<CKPT_DIR>/corpus-smoke")
+    ap.add_argument("--baseline", default="<CKPT_DIR>/_gate_baseline")
     ap.add_argument("--out", default="")
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
-    ap.add_argument("--dropped-list", default="/root/autodl-tmp/_dup_dropped.json")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
+    ap.add_argument("--dropped-list", default="<CKPT_DIR>/_dup_dropped.json")
     ap.add_argument("--allow-dup", type=float, default=0.0)
     ap.add_argument("--check-only", action="store_true")
     ap.add_argument("--prepare-baseline", action="store_true")
@@ -546,7 +546,7 @@ def main() -> int:
                     help="只跑 6 个对抗探针（独立于 selftest 的第二套），6/6 才 exit 0")
     ap.add_argument("--skip-adversarial", action="store_true",
                     help="跳过对抗集（默认每次 build 都跑）")
-    ap.add_argument("--adv-dir", default="/root/autodl-tmp/_adv_probe")
+    ap.add_argument("--adv-dir", default="<CKPT_DIR>/_adv_probe")
     ap.add_argument("--adv-keep", action="store_true", help="保留沙箱便于人工查看")
     ap.add_argument("--no-split-check", action="store_true",
                     help="关掉『拆开投毒』（跨 profile 一半一半）的合计判据")

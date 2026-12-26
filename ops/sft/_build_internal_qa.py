@@ -12,6 +12,7 @@
 4. 二次脱敏（防模型把残留姓名编回去）+ 长度闸（<250 字丢弃）
 """
 from __future__ import annotations
+import os
 
 import json
 import pathlib
@@ -19,7 +20,7 @@ import re
 import time
 import urllib.request
 
-KEY = "sk-097bed55f7f941a2a419a9b694418c73"
+KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 URL = "https://api.deepseek.com/chat/completions"
 SRC = pathlib.Path(r"E:\_oss_rules_txt")
 OUT = pathlib.Path("docs/sft/buckets_final4/sft_internal_qa.jsonl")

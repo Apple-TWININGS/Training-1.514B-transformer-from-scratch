@@ -28,7 +28,7 @@
 
     python -m research.persona_probe \\
         --ckpt base=checkpoints/runs/e1e04d0216beee28.pt \\
-        --ckpt cpt=/root/autodl-tmp/posttrain-classics2/cpt.pt \\
+        --ckpt cpt=<CKPT_DIR>/posttrain-classics2/cpt.pt \\
         --tokenizer-dir corpus/wiki-330m/tokenized-3b93269852cf/char-pad32000/tokenizer \\
         --corpus corpus/classics-mix2 --device cuda:0 \\
         --out research/results/persona-probe.json --md research/results/persona-probe.md

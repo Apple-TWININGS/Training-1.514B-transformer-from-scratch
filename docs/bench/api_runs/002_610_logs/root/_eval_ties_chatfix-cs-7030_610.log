@@ -13,4 +13,4 @@ supp: 200 题 ← supp_200.json
   500 题 · 1255s
   550 题 · 1384s
   600 题 · 1481s
-{"ckpt": "sft_ties_chatfix-cs-7030.pt", "rows": 610, "out": "/root/autodl-tmp/eval/board/sft_ties_chatfix-cs-7030_610.jsonl", "secs": 1501.4}
+{"ckpt": "sft_ties_chatfix-cs-7030.pt", "rows": 610, "out": "<CKPT_DIR>/eval/board/sft_ties_chatfix-cs-7030_610.jsonl", "secs": 1501.4}

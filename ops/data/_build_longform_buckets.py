@@ -9,8 +9,8 @@
       books_zh2 = books_zh(全保留) + books_v5 中文 + guten_books 中文；
       ultrafine_clean = ultrafine_zh 过滤（CJK/ASCII/数字/URL/长度/去重）。
 用法：
-  python ops/data/_build_longform_buckets.py --what books --out /root/autodl-tmp/corpus-v23/books_zh2
-  python ops/data/_build_longform_buckets.py --what ultrafine --out /root/autodl-tmp/corpus-v23/ultrafine_clean
+  python ops/data/_build_longform_buckets.py --what books --out <CKPT_DIR>/corpus-v23/books_zh2
+  python ops/data/_build_longform_buckets.py --what ultrafine --out <CKPT_DIR>/corpus-v23/ultrafine_clean
 """
 from __future__ import annotations
 
@@ -24,9 +24,9 @@ import re
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 EOS = 1
-ROOT = pathlib.Path("/root/autodl-tmp/corpus-v21")
+ROOT = pathlib.Path("<CKPT_DIR>/corpus-v21")
 URL = re.compile(r"https?://|www\.", re.I)
 CODE = re.compile(r"\{\s*$|\}\s*$|\bdef\s+\w+\(|\bimport\s+\w+|\bclass\s+\w+", re.M)
 

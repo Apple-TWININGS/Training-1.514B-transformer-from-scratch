@@ -2,7 +2,7 @@
 """语料去重 5 轮闸 · 第 1 趟：全库文档指纹（token 空间，不解码）
 
 跑在 019（1007 GB 内存，1.6 核），数据从 b1b 用 ssh cat 流过来（实测 68 MB/s）。
-产出 `/root/dedup15/sig.npz`：
+产出 `<HOME>/dedup15/sig.npz`：
     doc_hash  uint64  每篇 token 序列的 blake2b-64（精确重复用）
     minhash   uint32×32  每篇 token 16-gram 的 bottom-32（近似重复用）
     ntok      uint32  每篇 token 数（含 EOS）
@@ -29,9 +29,9 @@ import time
 
 import numpy as np
 
-B1B = "root@connect.nma1.seetacloud.com"
+B1B = "root@<TRAIN_HOST>"
 SSH = ["ssh", "-p", "20639", "-o", "StrictHostKeyChecking=no", "-o", "BatchMode=yes", B1B]
-OUT = pathlib.Path("/root/dedup15")
+OUT = pathlib.Path("<HOME>/dedup15")
 OUT.mkdir(parents=True, exist_ok=True)
 CHUNK = 64 * 1024 * 1024
 NGR = 16      # n-gram 长度
@@ -48,7 +48,7 @@ def say(m):
 
 def list_files():
     """从 b1b 的 manifest 拿 profile→文件清单。"""
-    cmd = SSH + ["bash -c 'cd /root/autodl-tmp && "
+    cmd = SSH + ["bash -c 'cd <CKPT_DIR> && "
                  "python3 - <<PY\n"
                  "import json,glob,os\n"
                  "out=[]\n"
@@ -59,7 +59,7 @@ def list_files():
                  "for d in sorted(glob.glob(\"corpus-add-1026/*\")):\n"
                  "    if not os.path.isdir(d): continue\n"
                  "    for b in sorted(glob.glob(d+\"/*.bin\")):\n"
-                 "        out.append([\"add\",os.path.basename(d),os.path.relpath(b,\"/root/autodl-tmp\")])\n"
+                 "        out.append([\"add\",os.path.basename(d),os.path.relpath(b,\"<CKPT_DIR>\")])\n"
                  "print(json.dumps(out))\n"
                  "PY'"]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
@@ -82,7 +82,7 @@ def grams_hash(tok: np.ndarray) -> np.ndarray:
 
 def read_stream(remote_path):
     """ssh cat 远程文件，按 EOS 切文档，逐篇 yield (tokens, byte_offset, nbytes)。"""
-    p = subprocess.Popen(SSH + [f"cat /root/autodl-tmp/{remote_path}"],
+    p = subprocess.Popen(SSH + [f"cat <CKPT_DIR>/{remote_path}"],
                          stdout=subprocess.PIPE)
     carry = np.zeros(0, dtype=np.uint16)
     carry_off = 0

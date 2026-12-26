@@ -25,7 +25,7 @@ import re
 
 AGENT = pathlib.Path(r"D:\my_projects\Professional Agent")
 #: 用户随消息发来的那份（附件副本），与 logs/chat 下的同族
-EXTRA = [pathlib.Path(r"C:\Users\wangx37\.dsh\attachments\v1\files\a8"
+EXTRA = [pathlib.Path(r"<USER_HOME>\.dsh\attachments\v1\files\a8"
                       r"\a89a9296ccc5d5c2dc0151b944cc10461d7ddf0752fae6effa59a60f8f9e02e8"
                       r"\memory_chat_lao_yao.json")]
 

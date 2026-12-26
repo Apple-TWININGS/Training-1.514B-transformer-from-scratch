@@ -13,8 +13,8 @@ import pathlib
 
 import numpy as np
 
-ROOT = pathlib.Path('/root/autodl-tmp/corpus-v21')
-OUT = pathlib.Path('/root/autodl-tmp/corpus-v2-pilot1b')
+ROOT = pathlib.Path('<CKPT_DIR>/corpus-v21')
+OUT = pathlib.Path('<CKPT_DIR>/corpus-v2-pilot1b')
 
 PROFILES = {
     'zh_high': [
@@ -50,7 +50,7 @@ def files_for(profile: str) -> list[pathlib.Path]:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     manifest = {'eos': 1, 'vocab_size': 65536,
-                'tokenizer': '/root/autodl-tmp/tokenizer65k/tokenizer.json',
+                'tokenizer': '<CKPT_DIR>/tokenizer65k/tokenizer.json',
                 'corpus_version': 'v2-pilot1b-20261203', 'profiles': {}}
     for name, sources in PROFILES.items():
         prof_dir = OUT / name

@@ -1,7 +1,7 @@
 import json
 from collections import Counter
 
-d = json.load(open("/root/_replay_map.json", encoding="utf-8"))
+d = json.load(open("<HOME>/_replay_map.json", encoding="utf-8"))
 m = {s: (p, sh) for s, p, sh in d["per_step"]}
 print("重放到 step", d["target"])
 print()

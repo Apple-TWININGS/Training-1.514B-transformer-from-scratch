@@ -17,7 +17,7 @@ and used as the model layer of an OSS risk/compliance audit chat product:
 | **SFT ladder** | V1–V7 trained; **V3 is the best arm (610 semantic 313, rule 293)**; V7 305, V4 303, V6 271, V5 266 |
 | **610 board** | one merged semantic board (40 rows): [`docs/bench/board_merged.png`](docs/bench/board_merged.png) / [`.html`](docs/bench/board_merged.html) / [`.xlsx`](docs/bench/board_merged.xlsx) |
 | **External reruns** | DeepSeek-Flash **591** (cross-judged by GPT-6-Luna; self-judge 590), R1-Distill-1.5B **277** (full 610, 4096-token thinking budget) |
-| **Backups** | V3/V4/V7 on the cold box (`from051_arms_20261210`, md5 `39fd8f7a…` for V3) + V3 on `E:\checkpoint\sft_v3_latest.pt` |
+| **Backups** | V3/V4/V7 on the cold box (`from051_arms_20261210`, md5 `39fd8f7a…` for V3) + V3 on `<ARCHIVE>\sft_v3_latest.pt` |
 
 ### Cleaning the anneal corpus (2026-12-09 → 12-10)
 
@@ -158,7 +158,7 @@ third-party evaluation models retain their own licences.
 - 051 now also serves a local chat page on **:8766** (`serve_local_ui.py`, loads `sft_ct_v3.pt`), with `/chat`, `/ask`
   and OpenAI-compatible `/v1/chat/completions`; questions are punctuation-normalised because a missing `。` used to
   flip code questions into the safety template.
-- Backups: `sft_ct_v3.pt` on cold box (md5 recorded) and `E:\checkpoint\sft_ct_v3.pt`.
+- Backups: `sft_ct_v3.pt` on cold box (md5 recorded) and `<ARCHIVE>\sft_ct_v3.pt`.
 
 ### Stale code scores in the old ledger (2026-12-10 late check)
 

@@ -1,9 +1,9 @@
 #!/bin/bash
 # 看 corpus-v20 manifest 的结构（决定配额表怎么取「全量 token」）
 set -u
-/root/miniconda3/bin/python - <<'EOF'
+${HOME}/miniconda3/bin/python - <<'EOF'
 import json, pathlib
-m = json.load(open('/root/autodl-tmp/corpus-v20/manifest.json', encoding='utf-8'))
+m = json.load(open('${CKPT_DIR}/corpus-v20/manifest.json', encoding='utf-8'))
 print('顶层键:', list(m)[:12])
 prof = m.get('profiles') or m
 print('profiles 类型:', type(prof).__name__, '数量:', len(prof))

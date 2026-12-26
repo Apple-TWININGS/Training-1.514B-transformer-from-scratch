@@ -19,9 +19,9 @@ import shutil
 
 import numpy as np
 
-VAL_BIN = "/root/autodl-tmp/val/v21b/val.bin"
-VAL_INDEX = "/root/autodl-tmp/val/v21b/val_index_clean.json"
-MNBVC_DIR = "/root/autodl-tmp/corpus-v21/mnbvc_clean"
+VAL_BIN = "<CKPT_DIR>/val/v21b/val.bin"
+VAL_INDEX = "<CKPT_DIR>/val/v21b/val_index_clean.json"
+MNBVC_DIR = "<CKPT_DIR>/corpus-v21/mnbvc_clean"
 N_WINDOWS = 500
 WIN = 1024
 TAIL_FRAC = 0.15

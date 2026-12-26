@@ -11,11 +11,11 @@
 
 用法（在 021 上跑）：
   python ops/sft/_build_v7.py \
-      --base /root/autodl-tmp/sft/v6c.jsonl \
-      --domain /root/autodl-tmp/sft/demo_domain.jsonl \
+      --base <CKPT_DIR>/sft/v6c.jsonl \
+      --domain <CKPT_DIR>/sft/demo_domain.jsonl \
       --gk web/demo-chat/gk.json \
-      --inject /root/autodl-tmp/sft/know_inject.jsonl \
-      --out /root/autodl-tmp/sft/v7.jsonl
+      --inject <CKPT_DIR>/sft/know_inject.jsonl \
+      --out <CKPT_DIR>/sft/v7.jsonl
 """
 from __future__ import annotations
 

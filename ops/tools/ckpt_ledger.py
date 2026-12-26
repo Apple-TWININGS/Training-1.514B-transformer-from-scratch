@@ -2,8 +2,8 @@
 """权重台账：扫描本地 checkpoint，关联 610 分数，给出「留/删」建议（2026-11-21）
 
 用法：
-  python ops/tools/ckpt_ledger.py --root E:\\checkpoints --plan   # 只看不删
-  python ops/tools/ckpt_ledger.py --root E:\\checkpoints --apply  # 按建议删除（危险，先 --plan）
+  python ops/tools/ckpt_ledger.py --root <ARCHIVE> --plan   # 只看不删
+  python ops/tools/ckpt_ledger.py --root <ARCHIVE> --apply  # 按建议删除（危险，先 --plan）
 """
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ def name_score(f: pathlib.Path, smap: dict[str, int]) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default=r"E:\checkpoints")
+    ap.add_argument("--root", default=r"<ARCHIVE>")
     ap.add_argument("--min-mb", type=float, default=100)
     ap.add_argument("--plan", action="store_true")
     ap.add_argument("--apply", action="store_true")

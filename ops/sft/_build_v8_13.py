@@ -26,17 +26,17 @@ import json
 import pathlib
 import re
 
-BASE = pathlib.Path("/root/autodl-tmp/sft/v8_10.jsonl")
-LETTERS = pathlib.Path("/root/autodl-tmp/sft/extra_20261122/书信-20261122.jsonl")
-EQ = pathlib.Path("/root/autodl-tmp/sft/extra_20261122/情商选择-20261122.jsonl")
-EQ2 = pathlib.Path("/root/autodl-tmp/sft/extra_20261122/情商选择2-20261122.jsonl")
-EQ3 = pathlib.Path("/root/autodl-tmp/sft/extra_20261122/情商选择3-20261122.jsonl")
-EQ4 = pathlib.Path("/root/autodl-tmp/sft/extra_20261122/情商选择4-20261122.jsonl")
-GREET = pathlib.Path("/root/autodl-tmp/sft/extra_20261122/寒暄-20261122.jsonl")
-SELFCAP = pathlib.Path("/root/autodl-tmp/sft/extra_20261122/能力自述-20261122.jsonl")
-ERRBOOK = pathlib.Path("/root/autodl-tmp/sft/extra_20261122/错题本-20261122.jsonl")
-V3 = pathlib.Path("/root/autodl-tmp/sft/v3_195k.jsonl")
-OUT = pathlib.Path("/root/autodl-tmp/sft/v8_13.jsonl")
+BASE = pathlib.Path("<CKPT_DIR>/sft/v8_10.jsonl")
+LETTERS = pathlib.Path("<CKPT_DIR>/sft/extra_20261122/书信-20261122.jsonl")
+EQ = pathlib.Path("<CKPT_DIR>/sft/extra_20261122/情商选择-20261122.jsonl")
+EQ2 = pathlib.Path("<CKPT_DIR>/sft/extra_20261122/情商选择2-20261122.jsonl")
+EQ3 = pathlib.Path("<CKPT_DIR>/sft/extra_20261122/情商选择3-20261122.jsonl")
+EQ4 = pathlib.Path("<CKPT_DIR>/sft/extra_20261122/情商选择4-20261122.jsonl")
+GREET = pathlib.Path("<CKPT_DIR>/sft/extra_20261122/寒暄-20261122.jsonl")
+SELFCAP = pathlib.Path("<CKPT_DIR>/sft/extra_20261122/能力自述-20261122.jsonl")
+ERRBOOK = pathlib.Path("<CKPT_DIR>/sft/extra_20261122/错题本-20261122.jsonl")
+V3 = pathlib.Path("<CKPT_DIR>/sft/v3_195k.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/v8_13.jsonl")
 
 LETTER_X = 2
 GB_CAP = 15_000          # api_gb_catalog 上限

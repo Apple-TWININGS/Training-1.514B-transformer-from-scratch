@@ -17,10 +17,10 @@ import sys
 
 import numpy as np
 
-LOG = "/root/autodl-tmp/ckpt_31b_v2/log.jsonl"
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-NEW = "/root/autodl-tmp/corpus-v21"
-OLD = "/root/autodl-tmp/corpus-v20"
+LOG = "<CKPT_DIR>/ckpt_31b_v2/log.jsonl"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+NEW = "<CKPT_DIR>/corpus-v21"
+OLD = "<CKPT_DIR>/corpus-v20"
 LOOKBACK = 200_000
 FOCUS = ("zh_web", "ultrafine_zh")
 PEERS = ("en_other", "books_zh", "wiki", "code")

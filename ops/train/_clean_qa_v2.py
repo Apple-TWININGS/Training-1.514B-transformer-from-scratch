@@ -20,7 +20,7 @@ C. 纯文本问答：`问：...\\n答：...` 已是干净自然语言 -> 只去 
 用法
   python _clean_qa_v2.py --dry --limit 3
   python _clean_qa_v2.py --workers 4
-产物：/root/autodl-tmp/new4/qa_v2_clean/qa_v2c_NNNN.bin + state.json
+产物：<CKPT_DIR>/new4/qa_v2_clean/qa_v2c_NNNN.bin + state.json
 """
 import argparse
 import ast
@@ -32,9 +32,9 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 
 import numpy as np
 
-TOK = "/root/autodl-tmp/tok65k/tokenizer.json"
-SRC = pathlib.Path("/root/autodl-tmp/corpus-v21/qa_v2")
-DST = pathlib.Path("/root/autodl-tmp/new4/qa_v2_clean")
+TOK = "<CKPT_DIR>/tok65k/tokenizer.json"
+SRC = pathlib.Path("<CKPT_DIR>/corpus-v21/qa_v2")
+DST = pathlib.Path("<CKPT_DIR>/new4/qa_v2_clean")
 EOS, MIN_LEN = 1, 64
 MIN_RATIO = 0.5
 

@@ -21,8 +21,8 @@ import pathlib
 import numpy as np
 import torch
 
-ROOT = pathlib.Path("/root/autodl-tmp/corpus-v20")
-OUT = pathlib.Path("/root/autodl-tmp/_dup_report_gpu.json")
+ROOT = pathlib.Path("<CKPT_DIR>/corpus-v20")
+OUT = pathlib.Path("<CKPT_DIR>/_dup_report_gpu.json")
 SAMPLE = 4000
 LEN = 512
 PERM = 32

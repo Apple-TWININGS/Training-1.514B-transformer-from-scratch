@@ -2,7 +2,7 @@
 """在 SFT 文件里查探针：判断各来源是否已经入库。
 
 用法（盒子）：
-  python _probe_in_sft.py /root/autodl-tmp/sft/sft_pro_v3.json /root/_probes.json
+  python _probe_in_sft.py <CKPT_DIR>/sft/sft_pro_v3.json <HOME>/_probes.json
 """
 import collections
 import io

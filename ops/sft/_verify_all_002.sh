@@ -2,7 +2,7 @@
 # 在 002 上把候选池逐文件跑执行验证，产出干净子集。
 # 用法：bash ops/sft/_verify_all_002.sh [jobs]
 set -u
-cd /root/code_sft_v3
+cd ${HOME}/code_sft_v3
 JOBS=${1:-32}
 mkdir -p work/clean work/reports
 shopt -s nullglob

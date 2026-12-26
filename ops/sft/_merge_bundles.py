@@ -5,8 +5,8 @@
 做法：每个来源先算出「与目标文件已有的重复数 / 真正新增数」，报出来再写。
 
 输入（盒子上）：
-  /root/autodl-tmp/sft/_local_sources_bundle.jsonl.gz   （142,216 条：novel_persona/k12/wikidata/city_bj…）
-  /root/autodl-tmp/sft/_bundle_baike_medical_detail.jsonl.gz（300,000 条：baike_qa/medical_qa，详细答案）
+  <CKPT_DIR>/sft/_local_sources_bundle.jsonl.gz   （142,216 条：novel_persona/k12/wikidata/city_bj…）
+  <CKPT_DIR>/sft/_bundle_baike_medical_detail.jsonl.gz（300,000 条：baike_qa/medical_qa，详细答案）
 目标：
   sft_pro_v3.json · sft_general_v3.json → 写回并留 .bak
 """
@@ -22,11 +22,11 @@ import os
 import shutil
 import time
 
-TARGETS = ["/root/autodl-tmp/sft/sft_pro_v3.json",
-           "/root/autodl-tmp/sft/sft_general_v3.json"]
-BUNDLES = ["/root/autodl-tmp/sft/_local_sources_bundle.jsonl.gz",
-           "/root/autodl-tmp/sft/_bundle_baike_medical_detail.jsonl.gz",
-           "/root/autodl-tmp/sft/_bundle_tsinghua.jsonl.gz"]
+TARGETS = ["<CKPT_DIR>/sft/sft_pro_v3.json",
+           "<CKPT_DIR>/sft/sft_general_v3.json"]
+BUNDLES = ["<CKPT_DIR>/sft/_local_sources_bundle.jsonl.gz",
+           "<CKPT_DIR>/sft/_bundle_baike_medical_detail.jsonl.gz",
+           "<CKPT_DIR>/sft/_bundle_tsinghua.jsonl.gz"]
 #: 注意：_bundle_baike_medical.jsonl.gz 是「答案截断到 100 字」的旧版，
 #: 用户要求百科式长句，所以只合并 detail 版，避免同一问题两条不同长度答案。
 

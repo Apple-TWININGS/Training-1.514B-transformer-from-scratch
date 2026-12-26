@@ -1,9 +1,9 @@
 import json
 import pathlib
 
-NEW = pathlib.Path("/root/autodl-tmp/corpus-v21")
-V20 = pathlib.Path("/root/autodl-tmp/corpus-v20")
-P = json.load(open("/root/v21/v21_profiles_v3.json", encoding="utf-8"))
+NEW = pathlib.Path("<CKPT_DIR>/corpus-v21")
+V20 = pathlib.Path("<CKPT_DIR>/corpus-v20")
+P = json.load(open("<HOME>/v21/v21_profiles_v3.json", encoding="utf-8"))
 
 targets = ["zh_extra", "news", "law_extra", "philosophy_zh",
            "skypile_019", "skypile_worker", "md_news", "forum", "ic2_news",
@@ -19,7 +19,7 @@ for k in targets:
         continue
     bins = [b for b in sorted((root / k).glob("*.bin")) if b.stat().st_size > (1 << 20)]
     tb = sum(b.stat().st_size for b in bins) // 2
-    mdir = pathlib.Path("/root/v21/masks") / k
+    mdir = pathlib.Path("<HOME>/v21/masks") / k
     mf = [x.name for x in mdir.glob("*.npy")] if mdir.is_dir() else []
     print("%-16s %10.1fM %8d %9.1fM  %s"
           % (k, (P.get(k) or {}).get("masked_tokens", 0) / 1e6, len(bins), tb / 1e6,

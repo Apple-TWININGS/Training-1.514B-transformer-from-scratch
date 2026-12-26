@@ -7,8 +7,8 @@ MMLU 是四选一。生成式评测要求模型"会写答案"，500M 中文模�
 "正确选项比错误选项更顺"，这是唯一公平的尺子。
 
 ## 用法（在 b1b 上跑，有 A800）
-    python _eval_mmlu.py --data mmlu_test.jsonl --ckpt /root/autodl-tmp/arms/sftXL-xlv5.pt \
-        --out /root/eval/xlv5_mmlu.json [--limit 1000]
+    python _eval_mmlu.py --data mmlu_test.jsonl --ckpt <CKPT_DIR>/arms/sftXL-xlv5.pt \
+        --out <HOME>/eval/xlv5_mmlu.json [--limit 1000]
 
 数据格式（每行）：{"subject": "...", "question": "...", "choices": ["a","b","c","d"], "answer": 0}
 """
@@ -25,7 +25,7 @@ import torch.nn.functional as F
 
 REPO = pathlib.Path(__file__).resolve().parent
 if not (REPO / "research").is_dir():
-    REPO = pathlib.Path("/root/autodl-tmp/evrepo")
+    REPO = pathlib.Path("<CKPT_DIR>/evrepo")
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 

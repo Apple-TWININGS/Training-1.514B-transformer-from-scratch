@@ -1,15 +1,15 @@
 #!/bin/bash
 # 最终：重建 corpus-v3（30 profile + 自有中文）→ 起 10B 训练
 set -u
-T=/root/autodl-tmp
-PY=/root/miniconda3/bin/python
+T=${CKPT_DIR}
+PY=${HOME}/miniconda3/bin/python
 OUT=$T/corpus-v3
 
 echo "════ ① 重建 corpus-v3 ════"
 $PY - <<'PY'
 import json, pathlib
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("${CKPT_DIR}")
 OUT = T / "corpus-v3"
 OUT.mkdir(exist_ok=True)
 
@@ -107,7 +107,7 @@ echo "  预算 $TOKS token · mix ${#MIX} 字符"
 mkdir -p $T/pretrain500/v3 && rm -f $T/_v3.log
 cd $T
 setsid nohup env CUDA_VISIBLE_DEVICES=0 \
-  /root/miniconda3/bin/torchrun --nproc_per_node=1 --master_port=29541 \
+  ${HOME}/miniconda3/bin/torchrun --nproc_per_node=1 --master_port=29541 \
   $T/_continue_train_ddp.py --scratch --corp $OUT --mix "$MIX" \
   --tokens "$TOKS" --lr 3e-4 --warmup 2000 \
   --seq 2048 --batch 4 --accum 2 \

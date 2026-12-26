@@ -27,8 +27,8 @@ SSH = pathlib.Path(r"D:\my_projects\_dsh_gpu\ssh_run.py")
 CWD = pathlib.Path(r"D:\my_projects\_dsh_gpu")
 LOG = R / "docs" / "告警日志.md"
 BOXES = {"gpu.env.nma1b": "A 机(M500)", "gpu.env.oldbox": "336 机", "gpu.env.b1b": "语料机"}
-CHECK = ("set +e; df -P /root/autodl-tmp | tail -1 | awk '{print $4, $5}'; "
-         "for f in /root/autodl-tmp/pretrain500/M500.jsonl; do "
+CHECK = ("set +e; df -P <CKPT_DIR> | tail -1 | awk '{print $4, $5}'; "
+         "for f in <CKPT_DIR>/pretrain500/M500.jsonl; do "
          "[ -f $f ] && tail -1 $f | grep -o '\"step\": [0-9]*'; done")
 
 
@@ -93,7 +93,7 @@ def main() -> int:
                         pass
     #: ④ 复读报警：`ops/rep3_check.py --alert-file` 写下的文件（由 rep3_watch.py 维护）。
     #:    并进同一个告警进程：用户只看一个地方，不用记第二个日志。
-    for rep3 in sorted(pathlib.Path("/root/autodl-tmp/_lesson9").glob("rep3*.alert.json")):
+    for rep3 in sorted(pathlib.Path("<CKPT_DIR>/_lesson9").glob("rep3*.alert.json")):
         try:
             data = json.loads(rep3.read_text(encoding="utf-8"))
         except Exception:                                   # noqa: BLE001

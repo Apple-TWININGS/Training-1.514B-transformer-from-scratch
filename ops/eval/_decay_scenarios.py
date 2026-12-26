@@ -5,8 +5,8 @@ import pathlib
 
 import yaml
 
-cfg = yaml.safe_load(pathlib.Path("/root/repo/config-1_5b.yaml").read_text(encoding="utf-8"))
-q = json.loads(pathlib.Path("/root/v21/v21_quota_ACTIVE.json")
+cfg = yaml.safe_load(pathlib.Path("<HOME>/repo/config-1_5b.yaml").read_text(encoding="utf-8"))
+q = json.loads(pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json")
                .read_text(encoding="utf-8"))["by_bucket"]
 stages = [float(x) for x in str(cfg["train"]["stages"]).split(",")]
 TOTAL_STEPS = 1_261_393

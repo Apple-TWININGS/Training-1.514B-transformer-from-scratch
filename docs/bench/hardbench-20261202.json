@@ -10,7 +10,7 @@
  "models": {
   "ours295": {
    "kind": "ours",
-   "path": "/root/autodl-tmp/agent_models/sft_chatfix-mix-b100-lr2.5e-6.pt",
+   "path": "<CKPT_DIR>/agent_models/sft_chatfix-mix-b100-lr2.5e-6.pt",
    "summary": {
     "arith": {
      "pass": 9,
@@ -1227,7 +1227,7 @@
   },
   "ours304": {
    "kind": "ours",
-   "path": "/root/autodl-tmp/agent_models/sft_legal-boost-b100-lr1e-6.pt",
+   "path": "<CKPT_DIR>/agent_models/sft_legal-boost-b100-lr1e-6.pt",
    "summary": {
     "arith": {
      "pass": 7,
@@ -2435,7 +2435,7 @@
   },
   "ours305": {
    "kind": "ours",
-   "path": "/root/autodl-tmp/agent_models/sft_safety-boost-b100-lr1e-6.pt",
+   "path": "<CKPT_DIR>/agent_models/sft_safety-boost-b100-lr1e-6.pt",
    "summary": {
     "arith": {
      "pass": 4,
@@ -3644,7 +3644,7 @@
   },
   "oursV10": {
    "kind": "ours",
-   "path": "/root/autodl-tmp/agent_models/sft_v10-mix-b100.pt",
+   "path": "<CKPT_DIR>/agent_models/sft_v10-mix-b100.pt",
    "summary": {
     "arith": {
      "pass": 11,
@@ -4895,7 +4895,7 @@
   },
   "qwen25": {
    "kind": "hf",
-   "path": "/root/autodl-tmp/agent_models/qwen25-1.5b",
+   "path": "<CKPT_DIR>/agent_models/qwen25-1.5b",
    "summary": {
     "arith": {
      "pass": 14,
@@ -6041,7 +6041,7 @@
   },
   "cpm5": {
    "kind": "hf",
-   "path": "/root/autodl-tmp/minicpm5-1b",
+   "path": "<CKPT_DIR>/minicpm5-1b",
    "summary": {
     "arith": {
      "pass": 9,
@@ -7327,7 +7327,7 @@
   },
   "qwen7b": {
    "kind": "hf",
-   "path": "/root/autodl-tmp/agent_models/qwen25-7b",
+   "path": "<CKPT_DIR>/agent_models/qwen25-7b",
    "summary": {
     "arith": {
      "pass": 18,

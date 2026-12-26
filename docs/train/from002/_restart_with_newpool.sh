@@ -2,17 +2,17 @@
 # 一次性：验池子 → 改配比 → 改 BUCKETS → 重启 → 用 log.jsonl 的 profile 字段**证明**新池子在用
 # 验收纪律：每一步都要打印"产物数字"，任何一项不达标就 exit，不重启。
 set -u
-cd /root/repo || exit 1
-PY=/root/miniconda3/bin/python
-MIXF=/root/repo/ops/train/_mix_v4_midzh.json
-LOG=/root/_train_v1416_r15.log
-OUT=/root/autodl-tmp/ckpt_31b_v2
-POOL=/root/autodl-tmp/corpus-v21/dialog_zh3
+cd ${HOME}/repo || exit 1
+PY=${HOME}/miniconda3/bin/python
+MIXF=${HOME}/repo/ops/train/_mix_v4_midzh.json
+LOG=${HOME}/_train_v1416_r15.log
+OUT=${CKPT_DIR}/ckpt_31b_v2
+POOL=${CKPT_DIR}/corpus-v21/dialog_zh3
 
 echo "===== [1/7] 池子实测（数字节，不信 state.json）====="
 $PY - <<'PY'
 import pathlib, sys
-d = pathlib.Path('/root/autodl-tmp/corpus-v21/dialog_zh3')
+d = pathlib.Path('${CKPT_DIR}/corpus-v21/dialog_zh3')
 bins = sorted(d.glob('*.bin'))
 if not bins:
     print("❌ 没有 bin，退出"); sys.exit(1)
@@ -28,9 +28,9 @@ PY
 echo "===== [2/7] 篇切分自检（每篇片尾必须是 EOS）====="
 $PY - <<'PY'
 import pathlib, sys, numpy as np
-sys.path.insert(0, '/root/repo')
+sys.path.insert(0, '${HOME}/repo')
 from ops.corpus._masked_sampler import MaskedSampler
-d = pathlib.Path('/root/autodl-tmp/corpus-v21/dialog_zh3')
+d = pathlib.Path('${CKPT_DIR}/corpus-v21/dialog_zh3')
 bins = sorted(d.glob('*.bin'))
 s = MaskedSampler({'dialog': 1.0}, {'dialog': ['dialog_zh3']}, seed=0)
 ok = True
@@ -57,8 +57,8 @@ m['decay']['dialog'] = 1.5
 json.dump(m, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print("  mid.dialog =", m['mid']['dialog'], "| decay.dialog =", m['decay']['dialog'])
 # 遍数核算
-pool = sum(f.stat().st_size for f in pathlib.Path('/root/autodl-tmp/corpus-v21/dialog_zh3').glob('*.bin')) / 2
-MID_REM, DEC = 170288 - int(open('/root/autodl-tmp/ckpt_31b_v2/log.jsonl').read().strip().splitlines()[-1].split('"step": ')[1].split(',')[0]), 183105 - 170288
+pool = sum(f.stat().st_size for f in pathlib.Path('${CKPT_DIR}/corpus-v21/dialog_zh3').glob('*.bin')) / 2
+MID_REM, DEC = 170288 - int(open('${CKPT_DIR}/ckpt_31b_v2/log.jsonl').read().strip().splitlines()[-1].split('"step": ')[1].split(',')[0]), 183105 - 170288
 TPS = 196608
 mw, dw = m['mid'], m['decay']
 ms = mw['dialog'] / sum(mw.values())
@@ -93,7 +93,7 @@ print(json.dumps(m, ensure_ascii=False, separators=(',', ':')))
 PY
 )
 export NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 SAMPLER_FF=1 TRAIN_COMPILE=1
-nohup $PY -u /root/miniconda3/bin/torchrun \
+nohup $PY -u ${HOME}/miniconda3/bin/torchrun \
   --nproc_per_node=2 --master_port=29860 ops/train/_train_1b_v2.py \
   --micro 3 --seq 4096 --accum 8 --tokens 36000000000 \
   --out "$OUT" --stages 0.75,0.93 --lr 1.6e-4 \

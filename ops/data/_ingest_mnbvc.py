@@ -6,7 +6,7 @@
   · 过滤用预编译正则一次扫全段（C 速度），不再 Python 逐字符循环
   · 跳过 wiki.txt.zst：我们已有 wiki 桶（7.44%），MNBVC wiki 与它重叠最大，直接不用
 
-输出：/root/autodl-tmp/new4/mnbvc_bins/mnbvc_{tag}_{NNN}.bin
+输出：<CKPT_DIR>/new4/mnbvc_bins/mnbvc_{tag}_{NNN}.bin
 """
 import argparse
 import hashlib
@@ -18,10 +18,10 @@ import numpy as np
 import zstandard as zstd
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-SRC = "/root/autodl-tmp/new4/mnbvc_clean/out"
-DST = "/root/autodl-tmp/new4/mnbvc_bins"
-BLOOM = "/root/_ref_bloom.npy"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+SRC = "<CKPT_DIR>/new4/mnbvc_clean/out"
+DST = "<CKPT_DIR>/new4/mnbvc_bins"
+BLOOM = "<HOME>/_ref_bloom.npy"
 EOS = 1
 OUT_TOKENS = 120_000_000
 M_BITS = 1 << 28

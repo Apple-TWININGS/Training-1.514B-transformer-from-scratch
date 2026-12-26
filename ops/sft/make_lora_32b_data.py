@@ -14,8 +14,8 @@ SYSTEM = "你是企业风控合规审计助手。回答要严谨、克制、有�
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default="/root/autodl-tmp/sft_data/cleaned.jsonl")
-    ap.add_argument("--out", default="/root/autodl-tmp/sft_data/train_chat.jsonl")
+    ap.add_argument("--src", default="<CKPT_DIR>/sft_data/cleaned.jsonl")
+    ap.add_argument("--out", default="<CKPT_DIR>/sft_data/train_chat.jsonl")
     ap.add_argument("--max-rows", type=int, default=0)
     a = ap.parse_args()
     src = pathlib.Path(a.src)

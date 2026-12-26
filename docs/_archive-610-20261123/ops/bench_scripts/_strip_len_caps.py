@@ -15,9 +15,9 @@ import pathlib
 
 SRC = {
     "bench300-v3": pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\docs\bench\bench300-v3.json"),
-    "tool_125": pathlib.Path(r"D:\from-laptop\_bench_tool_125.json"),
-    "supp_200": pathlib.Path(r"D:\from-laptop\_bench_supp_200.json"),
-    "trick_20": pathlib.Path(r"D:\from-laptop\_bench_trick_20.json"),
+    "tool_125": pathlib.Path(r"<LOCAL_DATA>\_bench_tool_125.json"),
+    "supp_200": pathlib.Path(r"<LOCAL_DATA>\_bench_supp_200.json"),
+    "trick_20": pathlib.Path(r"<LOCAL_DATA>\_bench_trick_20.json"),
 }
 OUT = pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\docs\bench\nolen")
 OUT.mkdir(parents=True, exist_ok=True)
@@ -51,7 +51,7 @@ for name, p in SRC.items():
     "用户要求：模型可以自由展开回答，评测不再用 max_tok / len_max 压制长度。\n\n"
     "| 卷 | 题数 | 去 max_tok | 去 len_max |\n|---|---:|---:|---:|\n"
     + "\n".join(f"| {n} | {t} | {a} | {b} |" for n, t, a, b in report)
-    + "\n\n> 原卷保留在 `docs/bench/` 与 `/root/autodl-tmp/bench/`，旧分数仍可复现。\n"
+    + "\n\n> 原卷保留在 `docs/bench/` 与 `<CKPT_DIR>/bench/`，旧分数仍可复现。\n"
       "> 新版只保留 `len_min=20`，防止「一个字答案」骗过判据。\n",
     encoding="utf-8")
 print("说明已写", OUT / "README.md")

@@ -2,7 +2,7 @@
 """开放对话数据生成（2026-11-21）：目标 4,000 条，用于 SFT（不进预训练）
 
 主题全部避开公司/业务，走生活、情绪、兴趣、常识、幽默、建议。
-输出：/root/open_chat.jsonl  字段 {prompt, answer, tag:"open_chat", topic, style}
+输出：<HOME>/open_chat.jsonl  字段 {prompt, answer, tag:"open_chat", topic, style}
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ import urllib.request
 KEY = os.environ["API_KEY"]
 BASE = os.environ.get("API_BASE", "https://api.deepseek.com/v1")
 MODEL = os.environ.get("API_MODEL", "deepseek-chat")
-OUT = "/root/open_chat.jsonl"
+OUT = "<HOME>/open_chat.jsonl"
 TARGET = int(os.environ.get("TARGET", "4000"))
 
 TOPICS = [

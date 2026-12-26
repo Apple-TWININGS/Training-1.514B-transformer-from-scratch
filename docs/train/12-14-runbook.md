@@ -12,7 +12,7 @@
 
 ## 1. 002：冻结终态基座 + CPT（`ops/train/_post_final_cpt.sh` 已就位）
 ```bash
-nohup setsid bash ops/train/_post_final_cpt.sh > /root/_post_final.log 2>&1 &
+nohup setsid bash ops/train/_post_final_cpt.sh > <HOME>/_post_final.log 2>&1 &
 ```
 - 自动等 step 233,078 → 冻结 `_base_final.pt`
 - **CPT-A**：codetool 配比 0.5B，lr 1e-5（复刻 ctV3 的 338 配方）
@@ -22,13 +22,13 @@ nohup setsid bash ops/train/_post_final_cpt.sh > /root/_post_final.log 2>&1 &
 ## 2. 拷贝到 019
 ```bash
 # 在 019 上
-scp -P 20639 -i ~/.ssh/id_ed25519 root@<002>:/root/autodl-tmp/ckpt_post/oss_final_cptA.pt /root/autodl-tmp/ckpt_final_cpt.pt
+scp -P 20639 -i ~/.ssh/id_ed25519 root@<002>:<CKPT_DIR>/ckpt_post/oss_final_cptA.pt <CKPT_DIR>/ckpt_final_cpt.pt
 ```
 （或先跑 CPT-B，用 `BASE=` 覆盖）
 
 ## 3. 019：事实清洗 → 审计闸门 → SFT（`ops/sft/_chain_1214_sft.sh`）
 ```bash
-nohup setsid bash ops/sft/_chain_1214_sft.sh > /root/_chain1214.log 2>&1 &
+nohup setsid bash ops/sft/_chain_1214_sft.sh > <HOME>/_chain1214.log 2>&1 &
 ```
 链路：
 1. `_filter_sft_facts.py`：对 knowledge/know/wikidata/k12 逐条核查，剔除事实错误行（缓存复用，约 2–3 小时、¥3–5）

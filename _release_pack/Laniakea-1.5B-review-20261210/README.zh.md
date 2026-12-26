@@ -55,7 +55,7 @@ QK-norm、tied embedding、4096 上下文），在两台 A800 上从零训练，
 ### E. 交付与复现
 | 项 | 内容 |
 |---|---|
-| 启动命令 | `--tokens 45.825e9 --stages 0.75,0.90 --lr 1e-4 --micro 3 --seq 4096 --accum 8`，`V2_CORP=/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed2` |
+| 启动命令 | `--tokens 45.825e9 --stages 0.75,0.90 --lr 1e-4 --micro 3 --seq 4096 --accum 8`，`V2_CORP=<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed2` |
 | 语料版本 | `v8ianneal-fixed2-20261211`（manifest sha 见 A） |
 | 评测节点 | 新增单卡 A800 节点（端口 41577）专用于 610/探针评测，不占训练卡 |
 | 报告 | `docs/data/{pretrain-fact-density,anneal-corpus-fix,bucket-audit,code-clean,wiki-k12-clean,multilang-code,code-pairs,f code-meta-search,quality-text,quality-code,fix-verify-corpus,fix-verify-run}-20261211.md` |
@@ -78,7 +78,7 @@ QK-norm、tied embedding、4096 上下文），在两台 A800 上从零训练，
 | **SFT 阶梯** | V1–V7 已训；**V3 最好（610 语义 313 / 规则 293）**；V7 305、V4 303、V6 271、V5 266 |
 | **610 榜** | 只有一张合并语义榜（40 行）：[`board_merged.png`](docs/bench/board_merged.png) / [`.html`](docs/bench/board_merged.html) / [`.xlsx`](docs/bench/board_merged.xlsx) |
 | **外部重跑** | DeepSeek-Flash **591**（GPT-6-Luna 交叉判；自判 590）、R1-Distill-1.5B **277**（全 610、4096 思考预算） |
-| **备份** | V3/V4/V7 已进冷备（`from051_arms_20261210`，V3 md5 `39fd8f7a…`）；V3 另存 `E:\checkpoint\sft_v3_latest.pt` |
+| **备份** | V3/V4/V7 已进冷备（`from051_arms_20261210`，V3 md5 `39fd8f7a…`）；V3 另存 `<ARCHIVE>\sft_v3_latest.pt` |
 
 ### 语料清洗（2026-12-09 → 12-10）
 
@@ -209,7 +209,7 @@ torchrun --nproc_per_node=2 ops/train/_train_1b_v2_smoke.py \
   该维对全场模型都是 0–7/14，没有区分度）。
 - 051 上新增本地对话页 **:8766**（`serve_local_ui.py`，加载 `sft_ct_v3.pt`），提供 `/chat`、`/ask` 和 OpenAI 兼容接口；
   服务端对问题做标点归一化（缺 `。` 会让代码问题误触发安全模板）。
-- 备份：`sft_ct_v3.pt` 已进冷备（含 md5）和 `E:\checkpoint\sft_ct_v3.pt`。
+- 备份：`sft_ct_v3.pt` 已进冷备（含 md5）和 `<ARCHIVE>\sft_ct_v3.pt`。
 
 ### 老账本里的代码高分是旧尺残留（2026-12-10 深夜核查）
 

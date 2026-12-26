@@ -28,9 +28,9 @@ SSH = ROOT.parent / "_dsh_gpu" / "ssh_run.py"
 ENV_A = str(ROOT.parent / "_dsh_gpu" / "gpu.env.nma1b")     #: 500M 那台（2×A800）
 ENV_B = str(ROOT.parent / "_dsh_gpu" / "gpu.env.oldbox")    #: 336M 那台（老 A800）
 ARMS = {
-    "M500": (ENV_A, "/root/autodl-tmp/pretrain500/M500.jsonl", "M500  modern+Muon  500M"),
-    "M500L": (ENV_B if False else ENV_A, "/root/autodl-tmp/pretrain500/M500L.jsonl", "M500L legacy+AdamW 509M"),
-    "N336": (ENV_B, "/root/autodl-tmp/n336/N336.jsonl", "N336  modern+Muon  336M 含代码"),
+    "M500": (ENV_A, "<CKPT_DIR>/pretrain500/M500.jsonl", "M500  modern+Muon  500M"),
+    "M500L": (ENV_B if False else ENV_A, "<CKPT_DIR>/pretrain500/M500L.jsonl", "M500L legacy+AdamW 509M"),
+    "N336": (ENV_B, "<CKPT_DIR>/n336/N336.jsonl", "N336  modern+Muon  336M 含代码"),
 }
 
 

@@ -6,7 +6,7 @@
 """
 import torch
 
-P = "/root/autodl-tmp/ckpt_31b_v2/ckpt_stable_step200200.pt"
+P = "<CKPT_DIR>/ckpt_31b_v2/ckpt_stable_step200200.pt"
 d = torch.load(P, map_location="cpu", mmap=True)
 print("arch :", d.get("arch"))
 print("vocab:", d.get("vocab"))

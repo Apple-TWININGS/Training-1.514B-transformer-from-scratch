@@ -1,5 +1,5 @@
 #: 把每个 .pt 硬链到页面可能查找的所有根目录下（同盘硬链 = 0 字节）
-$root = 'D:\from-laptop\checkpoints'
+$root = '<LOCAL_DATA>\checkpoints'
 $targets = @(
   $root,
   (Join-Path $root '_sft250m'),

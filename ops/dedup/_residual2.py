@@ -10,7 +10,7 @@ import pathlib
 
 import numpy as np
 
-WORK = pathlib.Path("/root/dedup5")
+WORK = pathlib.Path("<HOME>/dedup5")
 KMIN, BANDS, ROWS = 32, 8, 4
 SAMPLE = 64
 EXACT_N = 300

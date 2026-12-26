@@ -11,7 +11,7 @@ import time
 
 import numpy as np
 
-WORK = pathlib.Path("/root/dedup5")
+WORK = pathlib.Path("<HOME>/dedup5")
 
 
 def say(m):

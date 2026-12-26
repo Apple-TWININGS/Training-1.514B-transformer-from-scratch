@@ -4,7 +4,7 @@
 
 用法（002）：
     python _hf_to_bin.py --repo Dusker/chinese-laws-pretrain --profile law_zh \
-        --out /root/autodl-tmp/corpus-v21/law_zh --max-tokens 500000000
+        --out <CKPT_DIR>/corpus-v21/law_zh --max-tokens 500000000
 
 特性
 ----
@@ -80,7 +80,7 @@ def main() -> int:
     import pyarrow.parquet as pq
     from tokenizers import Tokenizer
 
-    tk = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    tk = Tokenizer.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     tmp = pathlib.Path("/tmp/hf_dl")

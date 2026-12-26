@@ -20,9 +20,9 @@ import json
 import pathlib
 import re
 
-SRC = pathlib.Path("/root/repo/docs/sft/_excluded/sft_contract_real_v1_leaky.jsonl")
-OUT = pathlib.Path("/root/autodl-tmp/sft/sft_contract_real_clean.jsonl")
-REPORT = pathlib.Path("/root/autodl-tmp/sft/contract_desens_report.json")
+SRC = pathlib.Path("<HOME>/repo/docs/sft/_excluded/sft_contract_real_v1_leaky.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/sft_contract_real_clean.jsonl")
+REPORT = pathlib.Path("<CKPT_DIR>/sft/contract_desens_report.json")
 
 #: 已确认的泄露实体（来自之前审计的 5 种写法）
 LEAKS = [

@@ -14,8 +14,8 @@
 2. **类的方法**：同上，prompt 里带上类名作为上下文
 3. 太短（<3 行）或太长（>120 行）的丢掉
 
-    python _build_code_sft.py --src /root/autodl-tmp/corpus-v21/dl_code2 \
-        --out /root/autodl-tmp/sft/code_sft.jsonl --max 30000
+    python _build_code_sft.py --src <CKPT_DIR>/corpus-v21/dl_code2 \
+        --out <CKPT_DIR>/sft/code_sft.jsonl --max 30000
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from tokenizers import Tokenizer
 
 EOS = 1
@@ -105,9 +105,9 @@ def extract(text: str, source: str) -> list[dict]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default="/root/autodl-tmp/corpus-v21/dl_code2")
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
-    ap.add_argument("--out", default="/root/autodl-tmp/sft/code_sft.jsonl")
+    ap.add_argument("--src", default="<CKPT_DIR>/corpus-v21/dl_code2")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
+    ap.add_argument("--out", default="<CKPT_DIR>/sft/code_sft.jsonl")
     ap.add_argument("--max", type=int, default=30000)
     ap.add_argument("--docs", type=int, default=120000, help="最多解码多少个代码文件")
     a = ap.parse_args()

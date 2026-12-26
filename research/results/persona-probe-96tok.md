@@ -21,7 +21,7 @@
 
 ## 尺子自检：同一套词表扫 CPT 语料本身
 
-语料 `/root/autodl-tmp/Training-a-transformer-from-scratch/corpus/classics-mix2` 的 train 分片，9,299,601 字。
+语料 `<CKPT_DIR>/Training-a-transformer-from-scratch/corpus/classics-mix2` 的 train 分片，9,299,601 字。
 
 | 类别 | 出现次数 | 每千字 |
 |---|---:|---:|

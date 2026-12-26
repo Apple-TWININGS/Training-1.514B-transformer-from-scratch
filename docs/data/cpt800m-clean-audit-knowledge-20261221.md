@@ -1,7 +1,7 @@
 # cpt800m_clean 第二轮独立审计：wiki / subject / edu / k12（2026-12-21）
 
-> 审计人：audit-knowledge（子智能体）；机器：002（`autodl-container-304c4b8481-b1c13239`，112 核 / 1 TB）。
-> 审计对象：`/root/autodl-tmp/corpus-knowledge-cpt/cpt800m_clean/manifest.json`（`corpus_version=knowledge-cpt-800m-clean-20261221`）的 **wiki / subject / edu / k12** 四个 profile（合计 sample_weight 480M = 60%）。不再包含 books。
+> 审计人：audit-knowledge（子智能体）；机器：002（`<CONTAINER>`，112 核 / 1 TB）。
+> 审计对象：`<CKPT_DIR>/corpus-knowledge-cpt/cpt800m_clean/manifest.json`（`corpus_version=knowledge-cpt-800m-clean-20261221`）的 **wiki / subject / edu / k12** 四个 profile（合计 sample_weight 480M = 60%）。不再包含 books。
 > **只读声明**：全程只对 002 原始 `.bin` 做 `open/seek/read + memmap(mode="r") + tokenizer.decode`；没有修改 002 原始数据或 manifest、没有训练/GPU 操作、没有 git commit。只在本地 `.cache/cpt800m-clean-knowledge/` 写分析脚本与抽样 JSONL，并新增本报告。
 > **边界**：本轮只做第二轮审计、给第二轮规则；**没有执行第二轮清洗**。下文“命中率/预计收益”均为样本估计。
 
@@ -598,7 +598,7 @@ def has_ocr_font(text): return any(ch in OCR_FONT_MAP for ch in text)   # k12 2/
 | `inspect_wiki.py` / `inspect_other.py` / `extra_checks.py` / `classify_extra.py` / `quick_stats2.py` / `*.log` | 人工复核与补充统计（广告候选逐条、OCR 字体块、尾段词分布等） |
 | `make_evidence_clean.py` / `evidence.json` | 61 条短摘录与位置元数据 |
 | `clean_rules_round2.py` | 第二轮规则参考实现（未在 002 上运行；仅本地 smoke test） |
-| `cpt800m-clean-knowledge` 同目录 `ssh_helper.py` | paramiko 只读/上传脚本（host/port/user/key 同任务书；key=`D:/from-laptop/.ssh/a800`，无密码） |
+| `cpt800m-clean-knowledge` 同目录 `ssh_helper.py` | paramiko 只读/上传脚本（host/port/user/key 同任务书；key=`<LOCAL_DATA>/<SSH_KEY>`，无密码） |
 
 **002 上只读临时目录**：`/tmp/knowledge_audit_clean/{census.json,census.log,hist.json,plan.json,remote_sample_clean.py,samples.jsonl,remote_census.py,remote_hist.py}`。**未写 002 原始数据/manifest，未使用 GPU，未训练，未 commit。**
 

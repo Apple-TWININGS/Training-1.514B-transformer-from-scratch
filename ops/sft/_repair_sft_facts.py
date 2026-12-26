@@ -3,9 +3,9 @@
 
 用法（在 021 上，CPU 即可）：
   python3 ops/sft/_repair_sft_facts.py \
-     --sft /root/autodl-tmp/sft/sft_v3_latest.jsonl \
-     --clean /root/autodl-tmp/sft/sft_v3.factclean.jsonl \
-     --out /root/autodl-tmp/sft/sft_v3.factfix.jsonl \
+     --sft <CKPT_DIR>/sft/sft_v3_latest.jsonl \
+     --clean <CKPT_DIR>/sft/sft_v3.factclean.jsonl \
+     --out <CKPT_DIR>/sft/sft_v3.factfix.jsonl \
      --tags knowledge,know,wikidata,k12,domain --gen-workers 8
 """
 from __future__ import annotations
@@ -22,7 +22,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 if not KEY:
-    kp = pathlib.Path("/root/.ds_key")
+    kp = pathlib.Path("<HOME>/.ds_key")
     if kp.exists():
         KEY = kp.read_text(encoding="utf-8").strip()
 URL = "https://api.deepseek.com/chat/completions"
@@ -65,7 +65,7 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--tags", default="knowledge,know,wikidata,k12,domain")
     ap.add_argument("--gen-workers", type=int, default=8)
-    ap.add_argument("--report", default="/root/_repair_report.json")
+    ap.add_argument("--report", default="<HOME>/_repair_report.json")
     a = ap.parse_args()
 
     tags = set(t.strip() for t in a.tags.split(",") if t.strip())

@@ -11,6 +11,7 @@
 产出：docs/sft/s11_creative_eq.jsonl → 再与 S10 数据合成为 n336_s11.json
 """
 from __future__ import annotations
+import os
 
 import argparse
 import json
@@ -21,7 +22,7 @@ import threading
 import time
 import urllib.request
 
-KEY = "sk-097bed55f7f941a2a419a9b694418c73"
+KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 URL = "https://api.deepseek.com/chat/completions"
 MODEL = "deepseek-flash"
 R = pathlib.Path(__file__).resolve().parent.parent

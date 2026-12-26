@@ -29,7 +29,7 @@ SSH = pathlib.Path(r"D:\my_projects\_dsh_gpu\ssh_run.py")
 #: 从仓库根目录调用必须把 cwd 切到 `_dsh_gpu`，否则 0.0 分钟就返回 1（第一版就栽在这）。
 SSH_CWD = pathlib.Path(r"D:\my_projects\_dsh_gpu")
 ENV = "gpu.env.oldbox"
-REMOTE_RF = "/root/autodl-tmp/rf"
+REMOTE_RF = "<CKPT_DIR>/rf"
 LEDGER = R / "docs" / "SFT轮次台账.md"
 
 
@@ -58,19 +58,19 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
-    out = f"/root/autodl-tmp/n336/{a.tag}.pt"
+    out = f"<CKPT_DIR>/n336/{a.tag}.pt"
     plan = f"""
 set +e
 cd {REMOTE_RF}
 echo "=== SFT {a.tag} ==="
-/root/miniconda3/bin/python -u -m research.sft_modern --init /root/autodl-tmp/n336/{a.init} \
-  --sft /root/autodl-tmp/_lesson9/{a.mix} --out {out} \
+<HOME>/miniconda3/bin/python -u -m research.sft_modern --init <CKPT_DIR>/n336/{a.init} \
+  --sft <CKPT_DIR>/_lesson9/{a.mix} --out {out} \
   --steps {a.steps} --batch 8 --seq 512 --lr {a.lr} --log-every 200 2>&1 | tail -2
 echo "=== 评测（期末/期中）==="
-/root/miniconda3/bin/python ops/_bench_pt_run.py --ckpt {out} --bench docs/bench/bench_final.json \
-  --out /root/autodl-tmp/_lesson9/final_{a.tag}.jsonl --device cuda 2>&1 | tail -1
-/root/miniconda3/bin/python ops/_bench_pt_run.py --ckpt {out} --bench docs/bench/bench200.json \
-  --out /root/autodl-tmp/_lesson9/bench_{a.tag}.jsonl --device cuda 2>&1 | tail -1
+<HOME>/miniconda3/bin/python ops/_bench_pt_run.py --ckpt {out} --bench docs/bench/bench_final.json \
+  --out <CKPT_DIR>/_lesson9/final_{a.tag}.jsonl --device cuda 2>&1 | tail -1
+<HOME>/miniconda3/bin/python ops/_bench_pt_run.py --ckpt {out} --bench docs/bench/bench200.json \
+  --out <CKPT_DIR>/_lesson9/bench_{a.tag}.jsonl --device cuda 2>&1 | tail -1
 ls -lh {out}
 """
     print(plan if a.dry_run else f"开始 {a.tag}：{a.steps} 步 · lr {a.lr} · init {a.init}")
@@ -93,7 +93,7 @@ ls -lh {out}
     (R / "docs" / "bench" / lower).mkdir(parents=True, exist_ok=True)
     for fname in (f"final_{a.tag}.jsonl", f"bench_{a.tag}.jsonl"):
         sh([sys.executable, str(SSH), "--env", ENV, "get",
-            f"/root/autodl-tmp/_lesson9/{fname}", str(R / "docs" / "bench" / lower / fname)],
+            f"<CKPT_DIR>/_lesson9/{fname}", str(R / "docs" / "bench" / lower / fname)],
            cwd=SSH_CWD)
 
     # ---- ③ 记账

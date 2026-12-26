@@ -15,7 +15,7 @@
 
 用法（021，无卡）：
   DEEPSEEK_API_KEY=sk-... python ops/sft/_gen_crisis_persona.py --crisis 3000 --persona 800
-产物：/root/autodl-tmp/sft/extra_20261124/crisis_persona.jsonl（每行 {prompt,answer,tag,level}）
+产物：<CKPT_DIR>/sft/extra_20261124/crisis_persona.jsonl（每行 {prompt,answer,tag,level}）
 """
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ import urllib.request
 API = "https://api.deepseek.com/chat/completions"
 KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 MODEL = "deepseek-chat"
-OUT = pathlib.Path("/root/autodl-tmp/sft/extra_20261124/crisis_persona.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/extra_20261124/crisis_persona.jsonl")
 SYS_CRISIS = (
     "你是中文陪伴者。用户正在表达痛苦。规则："
     "1) 先用一句话接住情绪，要具体，不要空洞（不要只写「我理解你」）；"

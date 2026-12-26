@@ -9,11 +9,11 @@ KEY = os.environ["RUNAPI_KEY"]
 BASE = "https://runapi.ai/v1/chat/completions"
 MODEL = "gpt-6-astra"
 BATCH = 10
-OUT = pathlib.Path("/root/autodl-tmp/eval/gpt_judge_v815.json")
+OUT = pathlib.Path("<CKPT_DIR>/eval/gpt_judge_v815.json")
 
-SUITES = {"v3": "/root/repo/docs/bench/bench300-v3-1123.json",
-          "tool": "/root/autodl-tmp/bench/tool_125.json",
-          "supp": "/root/autodl-tmp/bench/supp_200.json"}
+SUITES = {"v3": "<HOME>/repo/docs/bench/bench300-v3-1123.json",
+          "tool": "<CKPT_DIR>/bench/tool_125.json",
+          "supp": "<CKPT_DIR>/bench/supp_200.json"}
 bench = {}
 for s, p in SUITES.items():
     if not pathlib.Path(p).is_file():
@@ -23,7 +23,7 @@ for s, p in SUITES.items():
 
 rows = []
 for s in SUITES:
-    f = pathlib.Path(f"/root/autodl-tmp/eval/v815_610_{s}.jsonl")
+    f = pathlib.Path(f"<CKPT_DIR>/eval/v815_610_{s}.jsonl")
     if not f.is_file():
         continue
     for line in f.read_text(encoding="utf-8").splitlines():

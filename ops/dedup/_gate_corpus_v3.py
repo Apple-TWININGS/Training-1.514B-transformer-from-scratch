@@ -35,7 +35,7 @@ python -u _gate_corpus_v3.py --selftest
 python -u _gate_corpus_v3.py --check-only
 
 # ③ 建库（过闸才写 manifest + 打戳）
-python -u _gate_corpus_v3.py --out /root/autodl-tmp/corpus-v6
+python -u _gate_corpus_v3.py --out <CKPT_DIR>/corpus-v6
 ```
 
 退出码：`0` 过闸 / `2` containment 超阈值 / `3` 隔离名单复活 / `6` 环境 / `7` **selftest 未通过**
@@ -179,11 +179,11 @@ def selftest(src: pathlib.Path) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default="/root/autodl-tmp/corpus-clean")
-    ap.add_argument("--extra", default="/root/autodl-tmp/corpus-smoke")
+    ap.add_argument("--src", default="<CKPT_DIR>/corpus-clean")
+    ap.add_argument("--extra", default="<CKPT_DIR>/corpus-smoke")
     ap.add_argument("--out", default="")
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
-    ap.add_argument("--dropped-list", default="/root/autodl-tmp/_dup_dropped.json")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
+    ap.add_argument("--dropped-list", default="<CKPT_DIR>/_dup_dropped.json")
     ap.add_argument("--allow-dup", type=float, default=0.0)
     ap.add_argument("--check-only", action="store_true")
     ap.add_argument("--selftest", action="store_true")

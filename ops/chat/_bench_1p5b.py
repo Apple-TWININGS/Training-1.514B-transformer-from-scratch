@@ -3,7 +3,7 @@
 """测 1.5B 在本机 CPU 上的载入与生成速度，并给出可选的加速档（2026-11-17）
 
 用法：
-  python ops/chat/_bench_1p5b.py --ckpt E:/checkpoints/1p5b/sft_v1.pt --threads 8
+  python ops/chat/_bench_1p5b.py --ckpt <ARCHIVE>/1p5b/sft_v1.pt --threads 8
   python ops/chat/_bench_1p5b.py --ckpt ... --threads 8 --quantize
 """
 from __future__ import annotations

@@ -19,8 +19,8 @@ import re
 
 import numpy as np
 
-ROOT = pathlib.Path("/root/autodl-tmp/corpus-v20")
-OUT = pathlib.Path("/root/autodl-tmp/_dup_report.json")
+ROOT = pathlib.Path("<CKPT_DIR>/corpus-v20")
+OUT = pathlib.Path("<CKPT_DIR>/_dup_report.json")
 SAMPLE = 2000
 PERM = 32
 BAND, ROW = 8, 4        # 8 * 4 = 32

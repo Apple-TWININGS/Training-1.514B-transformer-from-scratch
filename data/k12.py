@@ -24,8 +24,8 @@
 
 用法::
 
-    python -m data.k12 extract --pdf-root /root/autodl-tmp/k12-task/pdf \\
-        --inventory download_list.json --out /root/autodl-tmp/k12-task
+    python -m data.k12 extract --pdf-root <CKPT_DIR>/k12-task/pdf \\
+        --inventory download_list.json --out <CKPT_DIR>/k12-task
     python -m data.k12 build --src <上面那个 out> --out corpus/k12-mix \\
         --report research/results/k12-mix-corpus.json
 """

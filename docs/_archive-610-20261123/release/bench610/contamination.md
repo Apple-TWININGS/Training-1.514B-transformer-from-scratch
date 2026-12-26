@@ -31,11 +31,11 @@
 
 ## 2. 与 SFT 训练集的重叠
 
-目标文件：`/root/autodl-tmp/sft/v3_195k.jsonl`（016 机，只读 SFTP；不 exec、不写远端）。
+目标文件：`<CKPT_DIR>/sft/v3_195k.jsonl`（016 机，只读 SFTP；不 exec、不写远端）。
 
-- 读取方式：**local mirror D:/from-laptop/_v3_195k.jsonl**
+- 读取方式：**local mirror <LOCAL_DATA>/_v3_195k.jsonl**
 - 文件指纹：size **201348544**，lines **189894**，sha256 `f10a4ae4d9605f89…`（完整值见 `contamination.json`）
-- 说明：016 远端已用只读 SFTP 核对过同一 sha；本地镜像 `D:/from-laptop/_v3_195k.jsonl` 与该 sha 相同，最终重叠在本地镜像上算。
+- 说明：016 远端已用只读 SFTP 核对过同一 sha；本地镜像 `<LOCAL_DATA>/_v3_195k.jsonl` 与该 sha 相同，最终重叠在本地镜像上算。
 - SFT prompt 数：**189894**；其中含任一 benchmark 8-gram 的 prompt：**56570**
 - benchmark 题：**838**（另有 8 题题面不足 8 字，无法计算 8-gram）；至少命中 1 个 8-gram 的题：**304**（36.3%）
 - 逐题 containment：mean=**0.1658**，p50=0.000 p90=0.683 p99=1.000 max=**1.0000**

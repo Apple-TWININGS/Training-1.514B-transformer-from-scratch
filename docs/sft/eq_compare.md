@@ -10,7 +10,7 @@ python ops/eval/_eq_probe.py \
   --ckpt-after  /path/to/armB_S16_ms13b.pt \
   --tokenizer   /path/to/tokenizer65k/tokenizer.json \
   --device cuda \
-  --out /root/autodl-tmp/eval/eq_before_after.json
+  --out <CKPT_DIR>/eval/eq_before_after.json
 ```
 
 The script prints one block per question:
@@ -36,7 +36,7 @@ is possible with eight prompts. Report all eight answers, not only the counts.
 
 ## Current checkpoint caveat
 
-`E:\checkpoints\armB` now contains `armB_S16_ms13b.pt`. The before/after run is
+`<ARCHIVE>\armB` now contains `armB_S16_ms13b.pt`. The before/after run is
 **not** a clean data-cleaning ablation:
 
 - `ms5` is a **200k mixed SFT arm**, not "dirty data". It contains 1,009 EQ

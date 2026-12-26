@@ -9,22 +9,22 @@
 
 数据来源（002 本地现成，不新下载）：
   agent_traj
-    A. /root/autodl-tmp/new4/toolcall_bins2/*.bin   glaive 英文 function-call 轨迹（token 已切，EOS=1）
+    A. <CKPT_DIR>/new4/toolcall_bins2/*.bin   glaive 英文 function-call 轨迹（token 已切，EOS=1）
     B. 合成中文文件任务：read_file / write_file / list_dir / search / finish
        —— 观测值全部由确定性计算得到，可验证；任务形态对齐 HardBench v1 agent 20 题
     C. 合成中文 calc + send_email 多步任务（calc 真算）
   table_rag
     A. 合成表格 QA：CSV 表 + sum/max/min/avg/count/range/filter/qty×price/discount/两表
        —— 形态对齐 HardBench v1 table 20 题
-    B. /root/autodl-tmp/new4/annual_report_clean/*.bin  年报节选 → 事实 QA + 原文引用
+    B. <CKPT_DIR>/new4/annual_report_clean/*.bin  年报节选 → 事实 QA + 原文引用
 
 产物：
-  /root/autodl-tmp/corpus-v2-buckets/<bucket>/{part-*.bin, manifest.json, preview.md}
+  <CKPT_DIR>/corpus-v2-buckets/<bucket>/{part-*.bin, manifest.json, preview.md}
   EOS=1，每篇文档末尾一个 EOS；13-gram 自去重；13-gram bench 泄漏闸（只闸源内容，不闸问句模板）。
 
 用法（002）：
-  /root/miniconda3/bin/python ops/corpus/_build_v2_buckets.py agent     --max-tokens 30000000
-  /root/miniconda3/bin/python ops/corpus/_build_v2_buckets.py table_rag --max-tokens 30000000
+  <HOME>/miniconda3/bin/python ops/corpus/_build_v2_buckets.py agent     --max-tokens 30000000
+  <HOME>/miniconda3/bin/python ops/corpus/_build_v2_buckets.py table_rag --max-tokens 30000000
 """
 from __future__ import annotations
 
@@ -41,7 +41,7 @@ from pathlib import Path
 import numpy as np
 from tokenizers import Tokenizer
 
-ROOT = Path("/root/autodl-tmp")
+ROOT = Path("<CKPT_DIR>")
 TOK_FILE = ROOT / "tokenizer65k" / "tokenizer.json"
 OUT_ROOT = ROOT / "corpus-v2-buckets"
 GATE_FILE = OUT_ROOT / "_gate" / "bench_q.txt"

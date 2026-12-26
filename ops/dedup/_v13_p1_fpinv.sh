@@ -1,13 +1,13 @@
 set -u
-PY=/root/miniconda3/bin/python
+PY=${HOME}/miniconda3/bin/python
 $PY - <<'PY'
 import json,os,hashlib
-S13='/root/autodl-tmp/corpus-v13'
+S13='${CKPT_DIR}/corpus-v13'
 m13=json.load(open(S13+'/manifest.json'))
 P=m13['profiles']
 print('n=',len(P),'total_tokens=',m13['total_train_tokens'])
 # fpv10 inventory
-FP='/root/autodl-tmp/_v10work/fpv10'
+FP='${CKPT_DIR}/_v10work/fpv10'
 fps=sorted(os.listdir(FP))
 print('fpv10 entries:',len(fps))
 print(fps[:5],'...',fps[-3:])
@@ -39,7 +39,7 @@ for n in sorted(P):
 print()
 print('reuse tokens=%.4fB  new tokens=%.4fB  sum=%.4fB'%(tot_reuse/1e9,tot_new/1e9,(tot_reuse+tot_new)/1e9))
 print('sum claimed=%.6fB'%(sum(P[n]['train_tokens'] for n in P)/1e9))
-json.dump(rows,open('/root/autodl-tmp/_v13work_probe.json','w'),indent=1)
+json.dump(rows,open('${CKPT_DIR}/_v13work_probe.json','w'),indent=1)
 # stale check: fp mtime vs bin mtime for reused
 print()
 print('--- stale check (reused ones): bin mtime vs npy mtime ---')
@@ -56,7 +56,7 @@ PY
 echo "=== v13 symlink check: are the 64 dirs all symlinks? ==="
 $PY - <<'PY'
 import os,json
-S='/root/autodl-tmp/corpus-v13'
+S='${CKPT_DIR}/corpus-v13'
 m=json.load(open(S+'/manifest.json'))
 P=m['profiles']
 kinds={}

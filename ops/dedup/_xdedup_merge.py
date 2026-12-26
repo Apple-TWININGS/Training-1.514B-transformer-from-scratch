@@ -11,7 +11,7 @@ from collections import Counter
 
 import numpy as np
 
-W = pathlib.Path("/root/xdedup")
+W = pathlib.Path("<HOME>/xdedup")
 
 
 def main():

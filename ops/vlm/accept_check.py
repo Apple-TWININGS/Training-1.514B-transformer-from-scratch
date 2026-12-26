@@ -11,12 +11,12 @@
 
 用法：
   # 训练前先记录基线（在 SFT 成品上跑一次）
-  python ops/vlm/accept_check.py --ckpt /root/.../sft_I.pt --mode baseline \
-      --out /root/monitor/accept/baseline_I.json
+  python ops/vlm/accept_check.py --ckpt <HOME>/.../sft_I.pt --mode baseline \
+      --out <HOME>/monitor/accept/baseline_I.json
 
   # 训练中/训练后验收
-  python ops/vlm/accept_check.py --ckpt /root/.../sft_I.pt --lora /root/.../lora.pt \
-      --mode candidate --baseline /root/monitor/accept/baseline_I.json
+  python ops/vlm/accept_check.py --ckpt <HOME>/.../sft_I.pt --lora <HOME>/.../lora.pt \
+      --mode candidate --baseline <HOME>/monitor/accept/baseline_I.json
 
 注意：评测必须**暂停训练**（并发跑会让 rep_span 虚高约 3 倍，2026-11-11 已实测）。
 """
@@ -32,9 +32,9 @@ import sys
 import numpy as np
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 
-VAL_BIN = "/root/autodl-tmp/val/v21b/val.bin"
+VAL_BIN = "<CKPT_DIR>/val/v21b/val.bin"
 CJK = re.compile(r"[\u4e00-\u9fff]")
 PROMPTS = [
     "请用一句话说明什么是内部控制。",
@@ -118,7 +118,7 @@ def build_model(ckpt, lora_path=None, device="cuda", dtype=torch.bfloat16):
     return model, ck["vocab"]
 
 
-def load_tok(path="/root/autodl-tmp/tokenizer65k/tokenizer.json"):
+def load_tok(path="<CKPT_DIR>/tokenizer65k/tokenizer.json"):
     from tokenizers import Tokenizer
     return Tokenizer.from_file(path)
 
@@ -184,8 +184,8 @@ def main():
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--lora", default="")
     ap.add_argument("--mode", choices=["baseline", "candidate"], default="candidate")
-    ap.add_argument("--baseline", default="/root/monitor/accept/baseline.json")
-    ap.add_argument("--out", default="/root/monitor/accept/last.json")
+    ap.add_argument("--baseline", default="<HOME>/monitor/accept/baseline.json")
+    ap.add_argument("--out", default="<HOME>/monitor/accept/last.json")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--max-loss-up", type=float, default=3.0, help="val loss 允许涨幅 %")
     ap.add_argument("--max-d3-down", type=float, default=0.01)

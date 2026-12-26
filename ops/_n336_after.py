@@ -15,7 +15,7 @@ N336 的 ETA 是 44 小时，落在半夜/白天不定的时刻；等它一停�
     ④ 评测   —— 寒暄 / 期末 118 / 核心 300 / 200 条正交 pilot，四样都跑，产物带 `N336S` 前缀
 
 用法（在盒子上跑）：
-    nohup python3 ops/_n336_after.py > /root/autodl-tmp/_lesson9/after_n336.nohup 2>&1 &
+    nohup python3 ops/_n336_after.py > <CKPT_DIR>/_lesson9/after_n336.nohup 2>&1 &
 """
 from __future__ import annotations
 
@@ -26,11 +26,11 @@ import subprocess
 import sys
 import time
 
-D = pathlib.Path("/root/autodl-tmp/_lesson9")
-N = pathlib.Path("/root/autodl-tmp/n336")
-L = pathlib.Path("/root/autodl-tmp/_lesson")
-P = pathlib.Path("/root/autodl-tmp/_pilot")
-PY = "/root/miniconda3/bin/python"
+D = pathlib.Path("<CKPT_DIR>/_lesson9")
+N = pathlib.Path("<CKPT_DIR>/n336")
+L = pathlib.Path("<CKPT_DIR>/_lesson")
+P = pathlib.Path("<CKPT_DIR>/_pilot")
+PY = "<HOME>/miniconda3/bin/python"
 LOG = D / "after_n336.log"
 TAG = "N336S"
 SFT_STEPS = 3000
@@ -110,7 +110,7 @@ def build_data() -> pathlib.Path:
     固定倍数会随池子大小漂掉，而这四块的比例正是我们最在意的自变量。
     """
     core = json.loads((D / "lesson9_core.json").read_text(encoding="utf-8"))["sft"]
-    rep = json.loads(pathlib.Path("/root/autodl-tmp/sft250m/sft-qa5-r14.json")
+    rep = json.loads(pathlib.Path("<CKPT_DIR>/sft250m/sft-qa5-r14.json")
                      .read_text(encoding="utf-8"))["sft"]
     sp = D / "safety_pairs.jsonl"
     if not sp.is_file():

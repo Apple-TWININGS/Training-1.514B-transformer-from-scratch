@@ -4,13 +4,13 @@
 用途：GRPO/RFT 前的难度筛选——只保留 0.2 ≤ p ≤ 0.8 的题（组内才有梯度）。
 
 用法（bench 模式）：
-  python ops/eval/_pass_rate.py --ckpt /root/autodl-tmp/ckpt1p5/sft_demo_soft_v5.pt \
-      --samples 8 --limit 40 --out /root/autodl-tmp/eval/passrate_pilot.jsonl
+  python ops/eval/_pass_rate.py --ckpt <CKPT_DIR>/ckpt1p5/sft_demo_soft_v5.pt \
+      --samples 8 --limit 40 --out <CKPT_DIR>/eval/passrate_pilot.jsonl
   # 正式：--limit 0（全部）--suite v3,arith --out ...passrate_full.jsonl
 
 用法（RL pool 模式，2026-12-15）：
   python ops/eval/_pass_rate.py --ckpt <ckpt> --pool .cache/rl_pool_v0.jsonl \
-      --samples 8 --out /root/autodl-tmp/eval/passrate_pool.jsonl
+      --samples 8 --out <CKPT_DIR>/eval/passrate_pool.jsonl
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ import time
 import torch
 from tokenizers import Tokenizer
 
-ROOT = pathlib.Path("/root/repo")
+ROOT = pathlib.Path("<HOME>/repo")
 if not ROOT.exists():
     ROOT = pathlib.Path(__file__).resolve().parents[2]
 EV = str(ROOT / "ops/eval/_eval610.py")

@@ -22,7 +22,7 @@ from __future__ import annotations
 import pathlib
 import re
 
-D = pathlib.Path(r"D:\Users\wangx37\Documents\新建文件夹")
+D = pathlib.Path(r"<USER_HOME>\Documents\新建文件夹")
 SRCS = [pathlib.Path(r"D:\my_projects\_imgs_A.md"),
         pathlib.Path(r"D:\my_projects\_imgs_B.md"),
         pathlib.Path(r"D:\my_projects\_imgs_C.md")]
@@ -76,7 +76,7 @@ entries.sort(key=lambda e: (num_of(e["name"]), e["name"]))
 #: ── ③ 合并写文档 ──
 head = """# 陈深儿子的回答
 
-> **66 张截图的逐字提取。** 原截图在 `D:\\Users\\wangx37\\Documents\\新建文件夹\\`，
+> **66 张截图的逐字提取。** 原截图在 `<USER_HOME>\\Documents\\新建文件夹\\`，
 > 已按内容重命名为 `NN-<问题前缀>.<ext>`。
 >
 > **提取纪律**：错字、复读、半截话、失引号全部原样保留，不改写不补全。

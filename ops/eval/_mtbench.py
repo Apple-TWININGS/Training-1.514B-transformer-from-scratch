@@ -9,9 +9,9 @@
   · 最终报 8 个类别均分与总分（官方总分 = 两轮均分再平均）
 
 用法（在 GPU 机上）：
-  python ops/eval/_mtbench.py --ckpt /root/autodl-tmp/ckpt1p5/sft_v3.pt \
+  python ops/eval/_mtbench.py --ckpt <CKPT_DIR>/ckpt1p5/sft_v3.pt \
       --judge-base https://api.deepseek.com/v1 --judge-model deepseek-v4-pro \
-      --judge-key-env JUDGE_KEY --out /root/autodl-tmp/eval/mtbench_v3.json
+      --judge-key-env JUDGE_KEY --out <CKPT_DIR>/eval/mtbench_v3.json
 """
 from __future__ import annotations
 
@@ -59,7 +59,7 @@ def load_model(ckpt: str):
     from ops.eval._eval610 import build  # noqa: E402
     model = build(ckpt)
     from tokenizers import Tokenizer
-    tok = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    tok = Tokenizer.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
     return model, tok, {}
 
 

@@ -2,9 +2,9 @@
 """fixed6：9 桶（大桶 + 4 个 misc 合并桶），行为/教学上调，百科下调。"""
 import json, os, pathlib, shutil
 
-SRC = pathlib.Path("/root/autodl-tmp/corpus-v2-full-v8ianneal-code18d")
-FIX2 = pathlib.Path("/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed2")
-OUT = pathlib.Path("/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed6")
+SRC = pathlib.Path("<CKPT_DIR>/corpus-v2-full-v8ianneal-code18d")
+FIX2 = pathlib.Path("<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed2")
+OUT = pathlib.Path("<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed6")
 
 BIG = {
     "new_zh": 30.3, "new_encyclopedia": 18.0,

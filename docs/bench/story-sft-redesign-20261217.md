@@ -27,7 +27,7 @@
 
 ## 1. V7d 数据审查（8,440 行）
 
-数据文件：`/root/autodl-tmp/mix_v7d_story_focus.jsonl`（051，17,552,927 bytes，8,440 行；本次只读下载到 `.cache/story_v12/`）。
+数据文件：`<CKPT_DIR>/mix_v7d_story_focus.jsonl`（051，17,552,927 bytes，8,440 行；本次只读下载到 `.cache/story_v12/`）。
 
 ### 1.1 分层与表面统计
 

@@ -51,12 +51,12 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-ROOT = pathlib.Path("/root/repo")
+ROOT = pathlib.Path("<HOME>/repo")
 if ROOT.is_dir():
     sys.path.insert(0, str(ROOT))
-DATA = pathlib.Path("/root/autodl-tmp/data")
-CKPT = pathlib.Path("/root/autodl-tmp/ckpt_arms")
-TOK = pathlib.Path("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+DATA = pathlib.Path("<CKPT_DIR>/data")
+CKPT = pathlib.Path("<CKPT_DIR>/ckpt_arms")
+TOK = pathlib.Path("<CKPT_DIR>/tokenizer65k/tokenizer.json")
 
 #: 60M 模型：d=512 / 12 层 / 8 头。比 336M 轻，5 个臂一晚跑得完。
 ARCH = dict(vocab=65536, d=512, n_layer=12, n_head=8, n_kv=2, hidden=1536,

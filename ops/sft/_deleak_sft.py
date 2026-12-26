@@ -8,8 +8,8 @@
   - contain：non-tool 评测题（≥8 字）是语料问题的子串 → 删；
   - tool 评测题只按 exact 删（工具公共前缀模板不做 near，避免误删）。
 用法：
-  python ops/sft/_deleak_sft.py --corpus /root/autodl-tmp/mix_v7.dedup.jsonl \
-      --out /root/autodl-tmp/mix_v7_deleak.jsonl --report /root/_deleak_report.md
+  python ops/sft/_deleak_sft.py --corpus <CKPT_DIR>/mix_v7.dedup.jsonl \
+      --out <CKPT_DIR>/mix_v7_deleak.jsonl --report <HOME>/_deleak_report.md
 """
 from __future__ import annotations
 

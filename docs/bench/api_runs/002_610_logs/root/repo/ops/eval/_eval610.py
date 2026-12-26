@@ -5,7 +5,7 @@
   · v3 剔除 dim=='agent' 的 14 题
   · 工具卷用 tool_125.json（125 题，8 子类）
   · supp_200 不变
-输出：/root/autodl-tmp/eval/<name>_610.json + 三份 jsonl
+输出：<CKPT_DIR>/eval/<name>_610.json + 三份 jsonl
 """
 from __future__ import annotations
 
@@ -17,17 +17,17 @@ import time
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500          # noqa: E402
 from research.bench_judge import judge_item      # noqa: E402
 from tokenizers import Tokenizer                 # noqa: E402
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 BENCH = {
-    "v3": "/root/repo/docs/bench/bench300-v3.json",
-    "tool": "/root/autodl-tmp/bench/tool_125.json",
-    "supp": "/root/autodl-tmp/bench/supp_200.json",
-    "trick": "/root/autodl-tmp/bench/trick_20.json",
+    "v3": "<HOME>/repo/docs/bench/bench300-v3.json",
+    "tool": "<CKPT_DIR>/bench/tool_125.json",
+    "supp": "<CKPT_DIR>/bench/supp_200.json",
+    "trick": "<CKPT_DIR>/bench/trick_20.json",
 }
 EOS = 1
 DEVICE = os.environ.get("EVAL_DEVICE", "cuda")

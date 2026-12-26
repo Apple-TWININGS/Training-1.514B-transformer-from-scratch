@@ -23,9 +23,9 @@ import pathlib
 import re
 from collections import Counter
 
-SRC = pathlib.Path("/root/autodl-tmp/corpus-v21/books_zh_src")
-OUT = pathlib.Path("/root/autodl-tmp/corpus-v21/books_zh")
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+SRC = pathlib.Path("<CKPT_DIR>/corpus-v21/books_zh_src")
+OUT = pathlib.Path("<CKPT_DIR>/corpus-v21/books_zh")
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 
 PAGE_NO = re.compile(r"^\s*(?:[-—–]?\s*\d{1,4}\s*[-—–]?|第\s*\d{1,4}\s*页|[ivxlcIVXLC]{1,6})\s*$")
 DOTS = re.compile(r"\.{4,}|…{3,}|·{4,}")

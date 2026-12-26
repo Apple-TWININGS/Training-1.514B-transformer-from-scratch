@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """LLM-judge the K12 short-answer responses (semantic correctness vs gold)."""
 from __future__ import annotations
+import os
 
 import concurrent.futures as cf
 import json
@@ -9,7 +10,7 @@ import re
 import sys
 import urllib.request
 
-KEY = "sk-21975494a88f451e89b281a75cfba219"
+KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 URL = "https://api.deepseek.com/v1/chat/completions"
 SYS = ("你是严谨的中学阅卷老师。判断学生回答是否与参考答案在关键事实上一致：允许意译、简略、多余解释；"
        "如果关键事实错误、答非所问、只是复述问题，则判错。只输出两个字：正确 或 错误。")

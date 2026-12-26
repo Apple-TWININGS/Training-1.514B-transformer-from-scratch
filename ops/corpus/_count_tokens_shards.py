@@ -21,7 +21,7 @@ from __future__ import annotations
 import pathlib
 import sys
 
-REPO = pathlib.Path("/root/autodl-tmp/Training-a-transformer-from-scratch")
+REPO = pathlib.Path("<CKPT_DIR>/Training-a-transformer-from-scratch")
 for _s in (sys.stdout, sys.stderr):
     try:
         _s.reconfigure(encoding="utf-8", errors="replace")

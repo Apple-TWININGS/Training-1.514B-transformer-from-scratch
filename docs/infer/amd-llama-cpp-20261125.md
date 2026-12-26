@@ -70,11 +70,11 @@ Qwen3 = RoPE + GQA + q_norm/k_norm + SwiGLU + RMSNorm + 可选 tied embedding，
 
 ```bash
 # 1) 导出（在 14655 等有 GPU 的机器上）
-python ops/infer/export_llama_hf.py --ckpt /root/autodl-tmp/sft_v11v2.pt \
-    --tok /root/autodl-tmp/tokenizer65k/tokenizer.json --out /root/autodl-tmp/hf_export/v11v2
+python ops/infer/export_llama_hf.py --ckpt <CKPT_DIR>/sft_v11v2.pt \
+    --tok <CKPT_DIR>/tokenizer65k/tokenizer.json --out <CKPT_DIR>/hf_export/v11v2
 
 # 2) 转 GGUF（llama.cpp master，需 patch 见 §2）
-python convert_hf_to_gguf.py /root/autodl-tmp/hf_export/v11v2 \
+python convert_hf_to_gguf.py <CKPT_DIR>/hf_export/v11v2 \
     --outfile v11v2-q8_0.gguf --outtype q8_0
 
 # 3) 量化 + 测速（Windows 本地）

@@ -121,7 +121,7 @@ def build(n: int, seed: int = 20261112):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=5000)
-    ap.add_argument("--out", default="/root/repo/ops/sft/out/format_5k.json")
+    ap.add_argument("--out", default="<HOME>/repo/ops/sft/out/format_5k.json")
     a = ap.parse_args()
     rows = build(a.n)
     os.makedirs(os.path.dirname(a.out), exist_ok=True)

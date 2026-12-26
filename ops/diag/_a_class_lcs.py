@@ -7,9 +7,9 @@
 import json
 import pathlib
 
-AUD = json.loads(pathlib.Path("/root/_bench_audit_v1.json").read_text(encoding="utf-8"))
+AUD = json.loads(pathlib.Path("<HOME>/_bench_audit_v1.json").read_text(encoding="utf-8"))
 A = AUD["A_must_swap"]
-d = json.loads(pathlib.Path("/root/autodl-tmp/sft/pair_v9.json").read_text(encoding="utf-8"))
+d = json.loads(pathlib.Path("<CKPT_DIR>/sft/pair_v9.json").read_text(encoding="utf-8"))
 items = d["sft"]
 
 

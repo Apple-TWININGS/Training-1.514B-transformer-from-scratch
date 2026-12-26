@@ -13,13 +13,13 @@ import sys
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500  # noqa: E402
 from tokenizers import Tokenizer            # noqa: E402
 
-TOK = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+TOK = Tokenizer.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
 EOS = 1
-CK = "/root/autodl-tmp/ckpt_arms500"
+CK = "<CKPT_DIR>/ckpt_arms500"
 ARMS = {
     "S16_base": f"{CK}/M500L_S16.pt",
     "ms5": f"{CK}/armB_S16_B200k_ms5.pt",
@@ -116,7 +116,7 @@ def main() -> int:
               f"8gram重复 {agg['rep8']*100:.1f}% · 最长重复 {agg['longest']*100:.1f}%", flush=True)
         del model
         torch.cuda.empty_cache()
-    open("/root/_rep_report.json", "w").write(json.dumps(res, ensure_ascii=False, indent=1))
+    open("<HOME>/_rep_report.json", "w").write(json.dumps(res, ensure_ascii=False, indent=1))
     return 0
 
 

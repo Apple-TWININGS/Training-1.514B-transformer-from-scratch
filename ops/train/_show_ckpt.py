@@ -5,7 +5,7 @@ import json
 import pathlib
 import sys
 
-P = pathlib.Path("/root/autodl-tmp/pretrain500/v3/M500L_V3_s61036.pt.metrics.json")
+P = pathlib.Path("<CKPT_DIR>/pretrain500/v3/M500L_V3_s61036.pt.metrics.json")
 d = json.loads(P.read_text(encoding="utf-8"))
 
 print("=" * 78)

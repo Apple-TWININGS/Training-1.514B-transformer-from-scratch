@@ -3,7 +3,7 @@
 
 ## 数据集选型（实测，不是猜）
 
-- b1b 上的 `/root/autodl-tmp/_raw_physics` 是 **arXiv metadata**：14 列
+- b1b 上的 `<CKPT_DIR>/_raw_physics` 是 **arXiv metadata**：14 列
   （id/title/abstract/categories/…），**没有正文字段**，abstract 只有 600-800 字符
   且全英文。⇒ 不能用作物理语料来源。
 - `togethercomputer/RedPajama-Data-1T` 在本镜像上只剩 `urls/arxiv.txt`（一堆 URL），

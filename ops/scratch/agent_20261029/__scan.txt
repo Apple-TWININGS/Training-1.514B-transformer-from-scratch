@@ -495,7 +495,7 @@
   
   守的是本仓库**已经中过一次**的形状：一个数被文档引用了，却没有任何产物能复现它 ——
   ``classics-mix`` CPT 的 ``first_loss = 4.4669`` 就长期只活在训练机的
-  ``/root/autodl-tmp/posttrain-classics/`` 与聊天记录里。产物现在进库了，
+  ``<CKPT_DIR>/posttrain-classics/`` 与聊天记录里。产物现在进库了，
   这个测试负责让它**不能悄悄变**：清单里的 md5 与磁盘上的字节逐位对账。
   
   清单本身由 ``research/assemble_posttrain_reports.py`` 从字节算出，不是手写的。

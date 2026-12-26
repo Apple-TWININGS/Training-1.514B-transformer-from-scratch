@@ -3,7 +3,7 @@
 """把「自己整理」的 Markdown 笔记/问答集，转成 SFT 问答对。
 
 来源（用户 2026-10-30 指定）
-    D:\\Users\\wangx37\\Desktop\\JL\\xuetangx\\docs      学堂在线课程笔记 + 面试问答集（60 个 md）
+    <USER_HOME>\\Desktop\\JL\\xuetangx\\docs      学堂在线课程笔记 + 面试问答集（60 个 md）
     E:\\B站专栏 自己整理                                  7 个专题笔记（物理/天文/ML/量化/金融数学…）
 
 两种抽取
@@ -27,7 +27,7 @@ ROOTS = [
     #: 2026-10-30 核对：`D:\my_projects\HTML` 与 `E:\B站专栏 自己整理` 的内容**已经进过 v20**
     #: （`my_docs` 5.4M token / `my_code` 6.8M token），且 SFT s10–s17 都用过 ⇒ 不要重复喂。
     #: 只有学堂在线这 60 个 md 是全空的，所以这里只收它。
-    pathlib.Path(r"D:\Users\wangx37\Desktop\JL\xuetangx\docs"),
+    pathlib.Path(r"<USER_HOME>\Desktop\JL\xuetangx\docs"),
 ]
 OUT_J = pathlib.Path("docs/sft/notes_kb.jsonl")
 OUT_M = pathlib.Path("docs/sft/notes_kb.md")

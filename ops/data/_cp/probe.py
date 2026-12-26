@@ -14,8 +14,8 @@ for m in ["tokenizers", "orjson", "numpy"]:
     except Exception as e:
         print(m, "MISSING", e.__class__.__name__)
 
-print("tokenizer exists:", sh("ls -l /root/autodl-tmp/tokenizer65k/tokenizer.json"))
-print("outdir:", sh("ls -d /root/autodl-tmp/corpus-v2-full-v8ianneal-fixed2"))
+print("tokenizer exists:", sh("ls -l <CKPT_DIR>/tokenizer65k/tokenizer.json"))
+print("outdir:", sh("ls -d <CKPT_DIR>/corpus-v2-full-v8ianneal-fixed2"))
 
 out = sh("curl -s --max-time 60 'https://hf-mirror.com/api/datasets/codeparrot/codeparrot-clean'")
 try:
@@ -27,4 +27,4 @@ try:
 except Exception as e:
     print("MIRROR FAIL", e, out[:300])
 
-print("dl dir:", sh("ls -l /root/autodl-tmp/_dl/codeparrot 2>/dev/null | head"))
+print("dl dir:", sh("ls -l <CKPT_DIR>/_dl/codeparrot 2>/dev/null | head"))

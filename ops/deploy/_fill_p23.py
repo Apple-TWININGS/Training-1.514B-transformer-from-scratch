@@ -15,7 +15,7 @@ from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import PP_ALIGN
 from pptx.util import Inches, Pt
 
-SRC = pathlib.Path(r"C:\Users\夜神月GSK\Desktop\风控合规审计一体化中台与自研1.5B大模型_路演版_终版_填P23.pptx")
+SRC = pathlib.Path(r"<USER_HOME>\Desktop\风控合规审计一体化中台与自研1.5B大模型_路演版_终版_填P23.pptx")
 OUT = SRC.with_name(SRC.stem + "_已填.pptx")
 BG = pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\.cache\deck_media\slide19_pic1.png")
 

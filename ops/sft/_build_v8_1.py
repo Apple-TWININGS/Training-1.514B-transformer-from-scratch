@@ -2,11 +2,11 @@
 """v8.1 数据构建（2026-11-21）：补齐 api_gen 未进的部分 + 抽 3,000 条【详答】
 
 输入：
-  /root/autodl-tmp/sft/v8.jsonl                  （321,780 行，基准）
-  /root/autodl-tmp/backup021/api_gen/*.jsonl     （API 生成，41% 已进 v8）
+  <CKPT_DIR>/sft/v8.jsonl                  （321,780 行，基准）
+  <CKPT_DIR>/backup021/api_gen/*.jsonl     （API 生成，41% 已进 v8）
 输出：
-  /root/autodl-tmp/sft/v8_1.jsonl
-  /root/autodl-tmp/sft/v8_1_stats.json
+  <CKPT_DIR>/sft/v8_1.jsonl
+  <CKPT_DIR>/sft/v8_1_stats.json
 规则：
   · 用「prompt 前 120 字去空白」的 sha1 判重
   · 未进的 api_gen 行，tag = "api_<文件名>"，全部并入
@@ -20,10 +20,10 @@ import json
 import pathlib
 import random
 
-V8 = pathlib.Path("/root/autodl-tmp/sft/v8.jsonl")
-API = pathlib.Path("/root/autodl-tmp/backup021/api_gen")
-OUT = pathlib.Path("/root/autodl-tmp/sft/v8_1.jsonl")
-STATS = pathlib.Path("/root/autodl-tmp/sft/v8_1_stats.json")
+V8 = pathlib.Path("<CKPT_DIR>/sft/v8.jsonl")
+API = pathlib.Path("<CKPT_DIR>/backup021/api_gen")
+OUT = pathlib.Path("<CKPT_DIR>/sft/v8_1.jsonl")
+STATS = pathlib.Path("<CKPT_DIR>/sft/v8_1_stats.json")
 VERBOSE_N = 3000
 
 

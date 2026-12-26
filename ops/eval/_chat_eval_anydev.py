@@ -11,7 +11,7 @@ import time
 import torch
 from tokenizers import Tokenizer
 
-ROOT = pathlib.Path("/root/repo")
+ROOT = pathlib.Path("<HOME>/repo")
 if not (ROOT / "research").is_dir():
     ROOT = pathlib.Path(__file__).resolve().parents[2] if len(pathlib.Path(__file__).resolve().parents) > 2 \
         else pathlib.Path(__file__).resolve().parents[1]
@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT))
 from research.pretrain500 import GPT500  # noqa: E402
 
 BENCH = ROOT / "docs/bench/chat_eval_37.json"
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 EOS = 1
 
 

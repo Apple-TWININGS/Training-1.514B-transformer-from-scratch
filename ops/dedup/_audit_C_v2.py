@@ -34,7 +34,7 @@ import time
 
 import numpy as np
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 CACHE = T / "_auditC_cache"
 CACHE.mkdir(exist_ok=True)
 

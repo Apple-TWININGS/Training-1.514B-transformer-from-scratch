@@ -8,8 +8,8 @@ import pathlib
 import re
 import sys
 
-sys.path.insert(0, "/root/repo")
-spec = importlib.util.spec_from_file_location("ev610", "/root/repo/ops/eval/_eval610.py")
+sys.path.insert(0, "<HOME>/repo")
+spec = importlib.util.spec_from_file_location("ev610", "<HOME>/repo/ops/eval/_eval610.py")
 ev = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ev)
 from tokenizers import Tokenizer  # noqa: E402
@@ -52,7 +52,7 @@ def score(item, ans):
 
 def main():
     ckpt, out = sys.argv[1], sys.argv[2]
-    items = [json.loads(l) for l in open("/root/autodl-tmp/eval_k12_200.jsonl", encoding="utf-8")]
+    items = [json.loads(l) for l in open("<CKPT_DIR>/eval_k12_200.jsonl", encoding="utf-8")]
     model = ev.build(ckpt)
     rows = []
     for it in items:

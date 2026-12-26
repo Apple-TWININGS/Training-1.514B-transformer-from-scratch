@@ -25,7 +25,7 @@ def score_of(name: str) -> int:
 
 
 def main() -> None:
-    root = pathlib.Path(r"E:\checkpoints")
+    root = pathlib.Path(r"<ARCHIVE>")
     groups = {}
     for f in root.rglob("*"):
         if f.is_file() and f.suffix in (".pt", ".safetensors") and f.stat().st_size > 100e6:

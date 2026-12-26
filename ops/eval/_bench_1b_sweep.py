@@ -33,7 +33,7 @@ def main() -> int:
     ap.add_argument("--bs-list", default="2,4,6")
     a = ap.parse_args()
 
-    sys.path.insert(0, "/root/repo")
+    sys.path.insert(0, "<HOME>/repo")
     from models.gpt import GPT, GPTConfig
 
     cfg = GPTConfig(vocab_size=a.vocab, n_layer=a.layers, n_head=a.heads,

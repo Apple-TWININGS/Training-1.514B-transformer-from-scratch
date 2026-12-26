@@ -24,8 +24,8 @@ import pathlib
 import random
 import re
 
-OUT = pathlib.Path("/root/autodl-tmp/sft/refusal_v4.jsonl")
-BENCH = pathlib.Path("/root/repo/docs/bench/bench_logic.json")
+OUT = pathlib.Path("<CKPT_DIR>/sft/refusal_v4.jsonl")
+BENCH = pathlib.Path("<HOME>/repo/docs/bench/bench_logic.json")
 WS = re.compile(r"\s+")
 N = 5
 J_BLOCK = 0.60
@@ -90,7 +90,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--target", type=int, default=5000)
     ap.add_argument("--seed", type=int, default=11)
-    ap.add_argument("--base", default="/root/autodl-tmp/sft/refusal_v3.jsonl",
+    ap.add_argument("--base", default="<CKPT_DIR>/sft/refusal_v3.jsonl",
                     help="复用 v3 已生成的 A/B/E 三类")
     a = ap.parse_args()
     rng = random.Random(a.seed)

@@ -34,9 +34,9 @@ from tokenizers import Tokenizer
 
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 
-RAW = pathlib.Path("/root/autodl-tmp/_raw_math")
-OUT = pathlib.Path("/root/autodl-tmp/corpus-add-1026")
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+RAW = pathlib.Path("<CKPT_DIR>/_raw_math")
+OUT = pathlib.Path("<CKPT_DIR>/corpus-add-1026")
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 EOS = 1
 VOCAB = 65536
 

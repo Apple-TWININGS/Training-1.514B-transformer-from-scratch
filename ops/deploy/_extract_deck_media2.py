@@ -1,6 +1,6 @@
 import pathlib
 from pptx import Presentation
-p=pathlib.Path(r"C:\Users\夜神月GSK\Desktop\风控合规审计一体化中台与自研1.5B大模型_路演版_终版_填P23.pptx")
+p=pathlib.Path(r"<USER_HOME>\Desktop\风控合规审计一体化中台与自研1.5B大模型_路演版_终版_填P23.pptx")
 prs=Presentation(str(p))
 out=pathlib.Path(".cache/deck_media"); out.mkdir(parents=True,exist_ok=True)
 for idx in (18,19,20,21,22):

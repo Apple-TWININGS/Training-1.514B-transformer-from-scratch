@@ -5,8 +5,8 @@
 # v11/v12 本身就是「软链 + manifest」，合并只是把三份清单拼起来。
 # **不复制任何字节**，磁盘 15 GB 够用（软链几乎不占空间）。
 set -u
-T=/root/autodl-tmp
-PY=/root/miniconda3/bin/python
+T=${CKPT_DIR}
+PY=${HOME}/miniconda3/bin/python
 OUT=$T/corpus-v13
 
 echo "════ ① 建目录 + 软链 ════"
@@ -16,7 +16,7 @@ mkdir -p $OUT
 $PY - <<'PY'
 import json, pathlib, os
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("${CKPT_DIR}")
 OUT = T / "corpus-v13"
 
 #: 三份源清单
@@ -65,7 +65,7 @@ print(f"  建软链 {made} 个 · 找不到 bin 的 profile: {missing if missing
 tot = sum(v["train_tokens"] for v in man.values())
 payload = {
     "eos": 1, "vocab_size": 65536,
-    "tokenizer": "/root/autodl-tmp/tokenizer65k/tokenizer.json",
+    "tokenizer": "${CKPT_DIR}/tokenizer65k/tokenizer.json",
     "profiles": man,
     "total_train_tokens": tot,
     "total_bytes": tot * 2,
@@ -98,7 +98,7 @@ echo
 echo "════ ② 验收 ════"
 $PY - <<'PY'
 import json, pathlib
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("${CKPT_DIR}")
 OUT = T / "corpus-v13"
 m = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
 bad = dangling = zero = 0

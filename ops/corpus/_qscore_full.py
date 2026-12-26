@@ -14,8 +14,8 @@ C+D（分数 < 0.947）合计 2.36% token，用户已拍板「C+D 一起削」�
 
 产物
 ----
-  /root/qfull/<profile>/{keep.npy, scores.npy, docs.jsonl, samples.jsonl, report.json}
-  /root/qfull/_driver.log
+  <HOME>/qfull/<profile>/{keep.npy, scores.npy, docs.jsonl, samples.jsonl, report.json}
+  <HOME>/qfull/_driver.log
 """
 from __future__ import annotations
 
@@ -25,10 +25,10 @@ import subprocess
 import sys
 import time
 
-ROOT = pathlib.Path("/root/autodl-tmp/corpus-v20")
-OUT = pathlib.Path("/root/qfull")
-SCRIPT = "/root/_quality_score.py"
-PY = "/root/miniconda3/bin/python"
+ROOT = pathlib.Path("<CKPT_DIR>/corpus-v20")
+OUT = pathlib.Path("<HOME>/qfull")
+SCRIPT = "<HOME>/_quality_score.py"
+PY = "<HOME>/miniconda3/bin/python"
 
 # 中文网页的那几支；code/math/novel/wiki 这些不动（它们的质量问题不是这套启发式能判的）
 PREFIXES = ("skypile_", "zh_extra", "news", "md_news", "forum", "ic2_news", "za__", "zn__")

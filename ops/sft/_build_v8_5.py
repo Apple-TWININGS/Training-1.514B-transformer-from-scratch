@@ -25,8 +25,8 @@ EM, PH, ID, CARD = (
     re.compile(r"(?<!\d)\d{16,19}(?!\d)"),
 )
 
-SRC = pathlib.Path("/root/autodl-tmp/sft/v8_4.jsonl")
-OUT = pathlib.Path("/root/autodl-tmp/sft/v8_5.jsonl")
+SRC = pathlib.Path("<CKPT_DIR>/sft/v8_4.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/v8_5.jsonl")
 
 #: 反例模板：问法 × 应答要点（全部不含真实联系方式）
 REFUSALS = [

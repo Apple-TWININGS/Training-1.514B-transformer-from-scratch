@@ -18,16 +18,16 @@ import pathlib
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-OUT = pathlib.Path("/root/autodl-tmp/corpus-v21/instr_seed2")
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+OUT = pathlib.Path("<CKPT_DIR>/corpus-v21/instr_seed2")
 TARGET = 1_000_000_000
 EOS = 1
 
 SOURCES = [
-    ("/root/autodl-tmp/sft/tech_debug_1500.jsonl", 0.55),
-    ("/root/autodl-tmp/sft/master_sft.jsonl", 0.15),
-    ("/root/autodl-tmp/sft/cot_zh_business_v1.jsonl", 0.15),
-    ("/root/autodl-tmp/sft/api_gen", 0.15),
+    ("<CKPT_DIR>/sft/tech_debug_1500.jsonl", 0.55),
+    ("<CKPT_DIR>/sft/master_sft.jsonl", 0.15),
+    ("<CKPT_DIR>/sft/cot_zh_business_v1.jsonl", 0.15),
+    ("<CKPT_DIR>/sft/api_gen", 0.15),
 ]
 
 

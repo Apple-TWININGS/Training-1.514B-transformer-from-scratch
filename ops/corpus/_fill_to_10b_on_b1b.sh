@@ -1,8 +1,8 @@
 #!/bin/bash
 # 补语料到 10B：过滤剩下的 13 个「有营养」profile（跳过 zh 和 code）
 set -u
-T=/root/autodl-tmp
-PY=/root/miniconda3/bin/python
+T=${CKPT_DIR}
+PY=${HOME}/miniconda3/bin/python
 SRC=$T/corpus-65k
 OUT=$T/corpus-clean
 LOG=$T/_filter_fill.log
@@ -55,7 +55,7 @@ echo
 echo "════ ③ 汇总 ════"
 $PY - <<'PY'
 import pathlib
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("${CKPT_DIR}")
 tot = 0
 rows = []
 for f in sorted((T / "corpus-clean").glob("*.bin")):

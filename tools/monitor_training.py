@@ -10,7 +10,7 @@ import paramiko
 
 OUT = pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\.cache\monitor_training.log")
 INTERVAL = 180
-HOST = "connect.nma1.seetacloud.com"
+HOST = "<TRAIN_HOST>"
 
 def conn_pw(port, pw):
     c = paramiko.SSHClient()
@@ -37,8 +37,8 @@ def main():
         alerts = []
         # 051 SFT
         try:
-            c = conn_pw(15553, "IK//UCWl9A3/")
-            txt = run(c, "tail -2 /root/_sft_long_base_v3c.log; echo ==P; pgrep -af 'python.*_sft_from_ckpt' | grep -v pgrep | wc -l; echo ==C; ls /root/autodl-tmp/ckpt_sft_long/ 2>/dev/null | tr '\\n' ' '; echo; echo ==D; df -BG /root/autodl-tmp | tail -1; echo ==F; ls -la /root/autodl-tmp/ckpt_sft_long/long-base-v3c.pt 2>/dev/null")
+            c = conn_pw(15553, "<REDACTED>")
+            txt = run(c, "tail -2 <HOME>/_sft_long_base_v3c.log; echo ==P; pgrep -af 'python.*_sft_from_ckpt' | grep -v pgrep | wc -l; echo ==C; ls <CKPT_DIR>/ckpt_sft_long/ 2>/dev/null | tr '\\n' ' '; echo; echo ==D; df -BG <CKPT_DIR> | tail -1; echo ==F; ls -la <CKPT_DIR>/ckpt_sft_long/long-base-v3c.pt 2>/dev/null")
             c.close()
             m = re.findall(r"step (\d+)/8000 loss ([0-9.]+).*?([\d,]+) .*?token/s", txt)
             step = int(m[-1][0]) if m else -1
@@ -68,8 +68,8 @@ def main():
             lines.append("051 SFT unavailable")
         # 002 CPT
         try:
-            c = conn_key(20639, r"D:\from-laptop\.ssh\a800")
-            txt = run(c, "tail -1 /root/_v7_full16.log; echo ==P; pgrep -fc 'train_1b_v2_smok[e]'; echo ==D; df -BG /root/autodl-tmp | tail -1")
+            c = conn_key(20639, r"<LOCAL_DATA>\<SSH_KEY>")
+            txt = run(c, "tail -1 <HOME>/_v7_full16.log; echo ==P; pgrep -fc 'train_1b_v2_smok[e]'; echo ==D; df -BG <CKPT_DIR> | tail -1")
             c.close()
             m = re.search(r"step (\d+) .*?loss ([0-9.]+)", txt)
             procs = re.search(r"==P\n(\d+)", txt)

@@ -5,7 +5,7 @@ import glob
 
 import pyarrow.parquet as pq
 
-files = sorted(glob.glob("/root/gutenberg_hf/**/*.parquet", recursive=True))
+files = sorted(glob.glob("<HOME>/gutenberg_hf/**/*.parquet", recursive=True))
 print(f"{len(files)} 个文件")
 mx = 0.0
 for f in files:

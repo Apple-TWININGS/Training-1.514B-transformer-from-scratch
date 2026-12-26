@@ -28,7 +28,7 @@ rank0 的采样器 seed = 1234 + RANK = 1234。
 3. 必须复刻「跳过全零/近全零 batch」那段循环 —— 它会额外消耗采样器输出，
    不跳过的话 step↔profile 的对齐会从 judgement_zh 零区开始整体错位。
 
-产物：/root/_replay_map.json  {"per_step": [[step, profile, shard], ...],
+产物：<HOME>/_replay_map.json  {"per_step": [[step, profile, shard], ...],
                                 "refills": [...], "skips": [...]}
 """
 import importlib.util
@@ -38,15 +38,15 @@ import pathlib
 import sys
 import time
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 os.environ.setdefault("RANK", "0")
 
 from ops.corpus._block_sampler import BlockSampler  # noqa: E402
 
-QUOTA_F = pathlib.Path("/root/v21/v21_quota_ACTIVE.json")
-PROF_F = pathlib.Path("/root/v21/v21_profiles_v3.json")
-VAL_F = pathlib.Path("/root/autodl-tmp/val/v21b/val_index_clean.json")
-OUT = pathlib.Path("/root/_replay_map.json")
+QUOTA_F = pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json")
+PROF_F = pathlib.Path("<HOME>/v21/v21_profiles_v3.json")
+VAL_F = pathlib.Path("<CKPT_DIR>/val/v21b/val_index_clean.json")
+OUT = pathlib.Path("<HOME>/_replay_map.json")
 
 MICRO, SEQ = 3, 4096
 NEED = MICRO * SEQ          #: 12,288
@@ -56,7 +56,7 @@ TARGET = int(sys.argv[1]) if len(sys.argv) > 1 else 16400
 
 def load_buckets() -> dict:
     """从训练器源码里取 BUCKETS（导入有副作用，失败就退回 ast 解析）。"""
-    p = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py")
+    p = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py")
     try:
         spec = importlib.util.spec_from_file_location("_t1b", p)
         m = importlib.util.module_from_spec(spec)

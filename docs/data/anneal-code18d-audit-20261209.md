@@ -1,7 +1,7 @@
 # 退火语料 `code18d` 全桶审计（2026-12-09）
 
-> 机器：002（autodl-container-304c4b8481-b1c13239，112 核，训练占用 100% GPU 未受影响）  
-> 语料：`/root/autodl-tmp/corpus-v2-full-v8ianneal-code18d`（`anneal-code18d-20261209`）  
+> 机器：002（<CONTAINER>，112 核，训练占用 100% GPU 未受影响）  
+> 语料：`<CKPT_DIR>/corpus-v2-full-v8ianneal-code18d`（`anneal-code18d-20261209`）  
 > 审计方式：**只读**。全量 EOS 计数扫描 234 个 shard（52.96 GB 顺序读，47 s），每桶最多读 2 个 shard 的头部 400 万 token 解码抽样 20 篇，每桶 300 篇 sha1 跨桶比对。  
 > 原始数据：`docs/data/anneal-code18d-audit-20261209.json`；复现脚本：`ops/_audit_all18d.py`（远端）+ `ops/_report18d.py`（本地）。
 
@@ -25,7 +25,7 @@
 | Σsample_weight | 11,400,000,000 | = total_sample_weight 11,400,000,000（一致） |
 | 文档数（EOS 计数） | 38,142,238 | — |
 | 字节数 | 52,963,953,078（52.96 GB） | — |
-| tokenizer | `/root/autodl-tmp/tokenizer65k/tokenizer.json`，vocab 65536，eos=1 | — |
+| tokenizer | `<CKPT_DIR>/tokenizer65k/tokenizer.json`，vocab 65536，eos=1 | — |
 
 234 个 shard 全部是符号链接（指向 `corpus-v21`/`v8i*` 源目录），**无跨桶共享目标文件**（真实路径两两不同）。
 
@@ -171,9 +171,9 @@ CJK 占比 = 汉字数/非空白字符数（单篇），取 20 篇中位数；�
 ## 8. 复现
 
 ```bash
-# 0) 上传远端审计脚本到 /root/_audit_all18d.py（sftp put），然后运行
-#    只读，约 50 s；输出 /root/_audit_all18d.json 与 /root/_audit_all18d.log
-/root/miniconda3/bin/python -u /root/_audit_all18d.py
+# 0) 上传远端审计脚本到 <HOME>/_audit_all18d.py（sftp put），然后运行
+#    只读，约 50 s；输出 <HOME>/_audit_all18d.json 与 <HOME>/_audit_all18d.log
+<HOME>/miniconda3/bin/python -u <HOME>/_audit_all18d.py
 # 本地后处理：修正桶分类、重算 flags 写回 JSON，再生成报告
 python ops/_report18d.py
 python ops/_mk_report18d.py

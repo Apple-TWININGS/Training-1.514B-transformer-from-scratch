@@ -10,8 +10,8 @@
 
 两个都不改写原文，答案里引用的都是数据自带标注，所以**不会幻觉**。
 
-    python _build_contract_sft.py --dir /root/autodl-tmp/dl/fin \
-        --out /root/autodl-tmp/sft/contract_sft.jsonl --max-cuad 8000 --max-ledgar 40000
+    python _build_contract_sft.py --dir <CKPT_DIR>/dl/fin \
+        --out <CKPT_DIR>/sft/contract_sft.jsonl --max-cuad 8000 --max-ledgar 40000
 """
 from __future__ import annotations
 
@@ -155,8 +155,8 @@ def from_ledgar(path: pathlib.Path, max_n: int) -> list[dict]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dir", default="/root/autodl-tmp/dl/fin")
-    ap.add_argument("--out", default="/root/autodl-tmp/sft/contract_sft.jsonl")
+    ap.add_argument("--dir", default="<CKPT_DIR>/dl/fin")
+    ap.add_argument("--out", default="<CKPT_DIR>/sft/contract_sft.jsonl")
     ap.add_argument("--max-cuad", type=int, default=8000)
     ap.add_argument("--max-ledgar", type=int, default=40000)
     a = ap.parse_args()

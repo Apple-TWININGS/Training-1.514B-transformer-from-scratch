@@ -10,14 +10,14 @@
 这个脚本只做后者 + 把两边拼成一份清单，供训练端 `_shard_stream.py` 读取。
 
 用法（002 上）：
-    /root/miniconda3/bin/python /root/_v21_finalize.py
+    <HOME>/miniconda3/bin/python <HOME>/_v21_finalize.py
 """
 from __future__ import annotations
 
 import json
 import pathlib
 
-ROOT = pathlib.Path("/root/autodl-tmp")
+ROOT = pathlib.Path("<CKPT_DIR>")
 V20 = ROOT / "corpus-v20" / "manifest.json"
 NEW = ROOT / "corpus-v21"
 OUT = NEW / "manifest.json"
@@ -36,7 +36,7 @@ def main() -> int:
         profiles[name] = {
             "origin": "corpus-v20",
             "train_tokens": info.get("train_tokens", 0),
-            "masked_by": "v21_masks" if (pathlib.Path("/root/v21/masks") / name).is_dir() else None,
+            "masked_by": "v21_masks" if (pathlib.Path("<HOME>/v21/masks") / name).is_dir() else None,
         }
 
     added = []
@@ -67,8 +67,8 @@ def main() -> int:
         "eos": v20.get("eos", 1),
         "vocab_size": v20.get("vocab_size"),
         "tokenizer": v20.get("tokenizer"),
-        "quota": json.loads((pathlib.Path("/root/v21/v21_quota.json")).read_text(encoding="utf-8"))
-        if pathlib.Path("/root/v21/v21_quota.json").is_file() else None,
+        "quota": json.loads((pathlib.Path("<HOME>/v21/v21_quota.json")).read_text(encoding="utf-8"))
+        if pathlib.Path("<HOME>/v21/v21_quota.json").is_file() else None,
         "profiles": profiles,
         "total_train_tokens_v20": v20.get("total_train_tokens"),
         "note": "v21 不物理拷贝 v20：按 v21/v21_quota.json 的桶配额 + v21/masks/<profile>/keep.npy "

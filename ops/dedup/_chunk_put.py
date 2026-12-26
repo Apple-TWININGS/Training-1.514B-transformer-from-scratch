@@ -6,7 +6,7 @@
 所以切成小块 + 多条独立 scp 连接，远端 cat 拼回。
 
 用法：
-    python _chunk_put.py gpu.env.b1b <本地文件...> --remote-dir /root/autodl-tmp/x --chunk-mb 100 --conn 24
+    python _chunk_put.py gpu.env.b1b <本地文件...> --remote-dir <CKPT_DIR>/x --chunk-mb 100 --conn 24
 
 校验（不猜）：
   ① 远端 cat 出来的字节数 == 本地文件大小
@@ -66,7 +66,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("env")
     ap.add_argument("srcs", nargs="+")
-    ap.add_argument("--remote-dir", default="/root/autodl-tmp/_incoming")
+    ap.add_argument("--remote-dir", default="<CKPT_DIR>/_incoming")
     ap.add_argument("--chunk-mb", type=int, default=100)
     ap.add_argument("--conn", type=int, default=24)
     ap.add_argument("--retries", type=int, default=3)

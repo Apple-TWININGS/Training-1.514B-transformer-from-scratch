@@ -1,9 +1,9 @@
 # cpt_new/cwt — CWT2.0-HQ 中文网页 新料 审计+去重+清洗 — 2026-12-21
 
 > 机器：002（112 核 / 1 TB 内存，磁盘 127G 起）。
-> 源（只读）：`/root/autodl-tmp/new_src/cwt2hq/part-*.parquet`（`Morton-Li/ChineseWebText2.0-HighQuality` = CASIA-LM ChineseWebText2.0 partial，hf-mirror 下载）。
-> 输出：`/root/autodl-tmp/corpus-knowledge-cpt/cpt_new/cwt/`（4 shards + manifest + stats + QA）。
-> tokenizer：`/root/autodl-tmp/tokenizer65k/tokenizer.json`（vocab 65,536，EOS=1，uint16）。**不训练、不 commit。**
+> 源（只读）：`<CKPT_DIR>/new_src/cwt2hq/part-*.parquet`（`Morton-Li/ChineseWebText2.0-HighQuality` = CASIA-LM ChineseWebText2.0 partial，hf-mirror 下载）。
+> 输出：`<CKPT_DIR>/corpus-knowledge-cpt/cpt_new/cwt/`（4 shards + manifest + stats + QA）。
+> tokenizer：`<CKPT_DIR>/tokenizer65k/tokenizer.json`（vocab 65,536，EOS=1，uint16）。**不训练、不 commit。**
 > 用户调整：CWT 保留为新料但**不超过 0.3–0.5B clean**，优先保证英文新料。本报告为 CWT 交付；英文另见 `docs/data/cpt-new-english-20261221.md`。
 
 ## 0. 一句话结论
@@ -14,7 +14,7 @@
 ## 1. 交付物
 
 ```
-002:/root/autodl-tmp/corpus-knowledge-cpt/cpt_new/cwt/
+002:<CKPT_DIR>/corpus-knowledge-cpt/cpt_new/cwt/
 ├── manifest.json / manifest.cwt.json      (1990 B)
 ├── _cwt_stats.json                        (pass1+pass2+规则)
 ├── _cwt_qa20.json                         (独立校验 + 20 条抽检)
@@ -25,8 +25,8 @@
 ```
 - **合计 249,895,892 token（含 EOS）/ 615,495 docs / 249,280,397 content token / 499,791,784 B（≈476.6 MiB）**。
 - token 口径：`tokens`=uint16 个数（含每篇 EOS=1）；`content_tokens=tokens−docs`。
-- 构建/索引：`002:/root/autodl-tmp/corpus-knowledge-cpt/_cwt_build/`（`cwt_rules.py`、`cwt_pass1.py`、`cwt_pass2.py`、`cwt_old_index.py`、`cwt_manifest_qa.py`、`cwt_overlap_prof.py`、`_unseen_build` 索引、`old_index/`、`pass1/`）；本地缓存 `.cache/cwt/`。
-- 源文件：`/root/autodl-tmp/new_src/cwt2hq/`：`part-000000..000013`（14 个）+ `part-000041..000045`（5 个）= **19 个文件，2,413,334,932 B**；hf-mirror 顺序下载（`CASIA-LM_ChineseWebText2.0_partial-0000NN.parquet`），原计划 1..40 与 41..80 两路并行，拿到 19 个完整文件后按新上限停止下载（`*.tmp` 残片已清）。其余 parquet 未落盘。
+- 构建/索引：`002:<CKPT_DIR>/corpus-knowledge-cpt/_cwt_build/`（`cwt_rules.py`、`cwt_pass1.py`、`cwt_pass2.py`、`cwt_old_index.py`、`cwt_manifest_qa.py`、`cwt_overlap_prof.py`、`_unseen_build` 索引、`old_index/`、`pass1/`）；本地缓存 `.cache/cwt/`。
+- 源文件：`<CKPT_DIR>/new_src/cwt2hq/`：`part-000000..000013`（14 个）+ `part-000041..000045`（5 个）= **19 个文件，2,413,334,932 B**；hf-mirror 顺序下载（`CASIA-LM_ChineseWebText2.0_partial-0000NN.parquet`），原计划 1..40 与 41..80 两路并行，拿到 19 个完整文件后按新上限停止下载（`*.tmp` 残片已清）。其余 parquet 未落盘。
 
 ## 2. 字段 / 质量分布（part-000000 全量 100k 行 + 200 篇人工抽样）
 
@@ -124,9 +124,9 @@
 ## 9. 复现
 
 ```bash
-cd /root/autodl-tmp/corpus-knowledge-cpt/_cwt_build
-/root/miniconda3/bin/python -W ignore cwt_old_index.py            # 旧料 hash 索引 (94s)
-/root/miniconda3/bin/python -W ignore cwt_pass1.py --workers 10   # 规则清洗+tokenize+hash (249s)
-/root/miniconda3/bin/python -W ignore cwt_pass2.py                # 全局去重+旧料 overlap+写 shard (25s)
-/root/miniconda3/bin/python -W ignore cwt_manifest_qa.py          # manifest/_cwt_stats/_cwt_qa20
+cd <CKPT_DIR>/corpus-knowledge-cpt/_cwt_build
+<HOME>/miniconda3/bin/python -W ignore cwt_old_index.py            # 旧料 hash 索引 (94s)
+<HOME>/miniconda3/bin/python -W ignore cwt_pass1.py --workers 10   # 规则清洗+tokenize+hash (249s)
+<HOME>/miniconda3/bin/python -W ignore cwt_pass2.py                # 全局去重+旧料 overlap+写 shard (25s)
+<HOME>/miniconda3/bin/python -W ignore cwt_manifest_qa.py          # manifest/_cwt_stats/_cwt_qa20
 ```

@@ -146,12 +146,12 @@ class Attention(nn.Module):
             self.q_norm = RMSNorm(self.d_head)
             self.k_norm = RMSNorm(self.d_head)
 
-    def forward(self, x, cos, sin):
+    def forward(self, x, cos, sin, attn_mask=None):
         #: 训练 / 评估走这条：不建 cache，`is_causal=True` 与改动前逐位一致。
-        o, _ = self.forward_cached(x, cos, sin)
+        o, _ = self.forward_cached(x, cos, sin, attn_mask=attn_mask)
         return o
 
-    def forward_cached(self, x, cos, sin, past_kv=None, start_pos: int = 0):
+    def forward_cached(self, x, cos, sin, past_kv=None, start_pos: int = 0, attn_mask=None):
         """增量前向：返回 `(输出, (k, v))`，`k/v` 已加过 RoPE、已拼上历史。
 
         - `past_kv is None`：整段 prefill，`is_causal=True`，与 `forward()` 同一路径；
@@ -171,7 +171,10 @@ class Attention(nn.Module):
         #: ⚠️ GQA **不手工 `repeat_interleave`**：`enable_gqa=True` 让内核按
         #:    头数比索引，数值一样、少一次复制（flash 的 GQA 分支也才走得到）。
         gqa = self.n_kv != self.n_head
-        if T == 1:
+        if attn_mask is not None:
+            #: Packed-document training uses a block-diagonal causal mask [B,1,T,T].
+            o = F.scaled_dot_product_attention(q, k, v, attn_mask=attn_mask, enable_gqa=gqa)
+        elif T == 1:
             #: 单 token：所有 key 都可见，不要 mask。
             o = F.scaled_dot_product_attention(q, k, v, enable_gqa=gqa)
         elif past_kv is None:
@@ -214,13 +217,13 @@ class Block(nn.Module):
         self.ln2 = RMSNorm(d) if modern else LayerNorm(d)
         self.mlp = MLP(d, hidden, modern)
 
-    def forward(self, x, cos, sin):
-        x = x + self.attn(self.ln1(x), cos, sin)
+    def forward(self, x, cos, sin, attn_mask=None):
+        x = x + self.attn(self.ln1(x), cos, sin, attn_mask=attn_mask)
         return x + self.mlp(self.ln2(x))
 
-    def forward_cached(self, x, cos, sin, past_kv=None, start_pos: int = 0):
+    def forward_cached(self, x, cos, sin, past_kv=None, start_pos: int = 0, attn_mask=None):
         """与 `forward` 同一套运算，只是把 attn 的 `(k, v)` 交出去给下一步复用。"""
-        o, kv = self.attn.forward_cached(self.ln1(x), cos, sin, past_kv, start_pos)
+        o, kv = self.attn.forward_cached(self.ln1(x), cos, sin, past_kv, start_pos, attn_mask=attn_mask)
         x = x + o
         return x + self.mlp(self.ln2(x)), kv
 
@@ -265,7 +268,7 @@ class GPT500(nn.Module):
         elif isinstance(m, nn.Embedding):
             nn.init.normal_(m.weight, mean=0.0, std=0.02)
 
-    def forward(self, idx, past=None, use_cache: bool = False, inputs_embeds=None):
+    def forward(self, idx, past=None, use_cache: bool = False, inputs_embeds=None, attn_mask=None):
         """前向。默认行为与改动前**完全一致**（只吃 `idx`，返回 logits）。
 
         `past` / `use_cache` 是给**增量解码**用的（2026-10-29 加）：
@@ -303,17 +306,17 @@ class GPT500(nn.Module):
                 raise RuntimeError("grad_ckpt 与 use_cache 不能同时开（训练用不到 cache）")
             for b in self.blocks:
                 #: use_reentrant=False 才能和 AMP/参数共享一起正常工作
-                x = torch.utils.checkpoint.checkpoint(b, x, cos, sin, use_reentrant=False)
+                x = torch.utils.checkpoint.checkpoint(b, x, cos, sin, attn_mask, use_reentrant=False)
             return self.head(self.ln_f(x))
         new_past = [] if use_cache else None
         for i, b in enumerate(self.blocks):
             if use_cache or past is not None:
                 pkv = past[i] if past is not None else None
-                x, kv = b.forward_cached(x, cos, sin, pkv, start_pos)
+                x, kv = b.forward_cached(x, cos, sin, pkv, start_pos, attn_mask=attn_mask)
                 if use_cache:
                     new_past.append(kv)
             else:
-                x = b(x, cos, sin)
+                x = b(x, cos, sin, attn_mask=attn_mask)
         logits = self.head(self.ln_f(x))
         return (logits, new_past) if use_cache else logits
 
@@ -752,10 +755,10 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--arch", choices=["modern", "legacy"], required=True)
     ap.add_argument("--opt", choices=["muon", "adamw"], required=True)
-    ap.add_argument("--data", default="/root/autodl-tmp/corpus-65k")
+    ap.add_argument("--data", default="<CKPT_DIR>/corpus-65k")
     ap.add_argument("--mix", default="",
                     help="显式采样配比，如 `zh:7,en:2,code:1`；空=按存量比例")
-    ap.add_argument("--out-dir", default="/root/autodl-tmp/pretrain500")
+    ap.add_argument("--out-dir", default="<CKPT_DIR>/pretrain500")
     ap.add_argument("--tag", default=None)
     ap.add_argument("--tokens", type=float, default=10e9, help="总 token 预算")
     #: ---- 从权重起跑（2026-10-17 加：为了把 A1/A2 补到满额 5e9）----

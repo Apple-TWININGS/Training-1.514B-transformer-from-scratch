@@ -34,7 +34,7 @@
 `_gate_corpus.json`：每域的三项指标 + 判定 + 建议保留的域组合。
 
 用法：
-    python -u _gate_corpus.py --root /root/autodl-tmp/corpus-clean --docs 1200
+    python -u _gate_corpus.py --root <CKPT_DIR>/corpus-clean --docs 1200
 """
 from __future__ import annotations
 
@@ -144,10 +144,10 @@ def iter_docs(bins: list[pathlib.Path], tok, limit: int = 0):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default="/root/autodl-tmp/corpus-clean")
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    ap.add_argument("--root", default="<CKPT_DIR>/corpus-clean")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
     ap.add_argument("--docs", type=int, default=1200)
-    ap.add_argument("--out", default="/root/autodl-tmp/_gate_corpus.json")
+    ap.add_argument("--out", default="<CKPT_DIR>/_gate_corpus.json")
     a = ap.parse_args()
 
     from tokenizers import Tokenizer

@@ -4,7 +4,7 @@ import json
 import pathlib
 from collections import Counter
 
-P = pathlib.Path("/root/autodl-tmp/sft/pair_v9_clean4.json")
+P = pathlib.Path("<CKPT_DIR>/sft/pair_v9_clean4.json")
 d = json.loads(P.read_text(encoding="utf-8"))
 xs = [x for x in d["sft"] if x.get("tag") == "kb_facts"]
 print("kb_facts %d 条" % len(xs))

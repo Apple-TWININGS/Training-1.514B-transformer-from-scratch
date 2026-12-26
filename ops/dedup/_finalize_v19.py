@@ -2,7 +2,7 @@
 
 分工
 ----
-* 019（有卡、112 核）：按字节切分新料、做四断言 → /root/autodl-tmp/v19_add/
+* 019（有卡、112 核）：按字节切分新料、做四断言 → <CKPT_DIR>/v19_add/
 * 002（0.5 核 / 2 GiB，但 v18 在这）：硬链 v18、核对切片、写 manifest
 
 002 的内存只有 2 GiB，所以这里所有校验都是 32 MB 分块流式，不整文件载入。
@@ -16,7 +16,7 @@ import time
 
 import numpy as np
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 V18 = T / "corpus-v18"
 V19 = T / "corpus-v19"
 ADD = T / "v19_add"

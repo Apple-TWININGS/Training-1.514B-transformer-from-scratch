@@ -9807,7 +9807,7 @@
  },
  "checkpoints": {
   "L_byte": {
-   "path": "/root/autodl-tmp/Training-a-transformer-from-scratch/checkpoints/runs/1bd80d0fcddfc8ba.pt",
+   "path": "<CKPT_DIR>/Training-a-transformer-from-scratch/checkpoints/runs/1bd80d0fcddfc8ba.pt",
    "tokenizer": "byte",
    "params": 110418432,
    "block_size": 1024,
@@ -9816,7 +9816,7 @@
    "steps": null
   },
   "L_char": {
-   "path": "/root/autodl-tmp/Training-a-transformer-from-scratch/checkpoints/runs/e1e04d0216beee28.pt",
+   "path": "<CKPT_DIR>/Training-a-transformer-from-scratch/checkpoints/runs/e1e04d0216beee28.pt",
    "tokenizer": "char",
    "params": 110418432,
    "block_size": 1024,
@@ -9825,7 +9825,7 @@
    "steps": null
   },
   "L_bpe4000": {
-   "path": "/root/autodl-tmp/Training-a-transformer-from-scratch/checkpoints/runs/dd6fa136ec2cca25.pt",
+   "path": "<CKPT_DIR>/Training-a-transformer-from-scratch/checkpoints/runs/dd6fa136ec2cca25.pt",
    "tokenizer": "bpe",
    "params": 110418432,
    "block_size": 1024,
@@ -9834,7 +9834,7 @@
    "steps": null
   },
   "L_bpe8000": {
-   "path": "/root/autodl-tmp/Training-a-transformer-from-scratch/checkpoints/runs/08bc20a44e11af86.pt",
+   "path": "<CKPT_DIR>/Training-a-transformer-from-scratch/checkpoints/runs/08bc20a44e11af86.pt",
    "tokenizer": "bpe",
    "params": 110418432,
    "block_size": 1024,
@@ -9843,7 +9843,7 @@
    "steps": null
   },
   "L_bpe16000": {
-   "path": "/root/autodl-tmp/Training-a-transformer-from-scratch/checkpoints/runs/e33258cc74f3f35b.pt",
+   "path": "<CKPT_DIR>/Training-a-transformer-from-scratch/checkpoints/runs/e33258cc74f3f35b.pt",
    "tokenizer": "bpe",
    "params": 110418432,
    "block_size": 1024,
@@ -9852,7 +9852,7 @@
    "steps": null
   },
   "L_bpe32000": {
-   "path": "/root/autodl-tmp/Training-a-transformer-from-scratch/checkpoints/runs/93c467d35abd0887.pt",
+   "path": "<CKPT_DIR>/Training-a-transformer-from-scratch/checkpoints/runs/93c467d35abd0887.pt",
    "tokenizer": "bpe",
    "params": 110418432,
    "block_size": 1024,

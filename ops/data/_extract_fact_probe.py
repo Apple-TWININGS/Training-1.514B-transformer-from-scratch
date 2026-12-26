@@ -4,7 +4,7 @@
 
 背景（task-3）
 --------------
-pilot 语料 `/root/autodl-tmp/corpus-knowledge-cpt/pilotA|pilotB` 的 wiki 部分来自
+pilot 语料 `<CKPT_DIR>/corpus-knowledge-cpt/pilotA|pilotB` 的 wiki 部分来自
 `corpus-v2-full-v8ianneal-code18d/new_encyclopedia/zhwiki_clean__zhwiki_p0_000[1-4].bin`。
 本脚本只从 **shard 0001** 抽事实 —— 这一片在 A/B 两臂里都有，A 看 ~0.75 遍、B 看 ~3 遍，
 所以同一批题可以同时回答「1/5 全量预算够不够」和「重复够时机理上行不行」。
@@ -32,8 +32,8 @@ import sys
 
 import numpy as np
 
-SRC = pathlib.Path("/root/autodl-tmp/corpus-v2-full-v8ianneal-code18d/new_encyclopedia")
-TOK = pathlib.Path("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+SRC = pathlib.Path("<CKPT_DIR>/corpus-v2-full-v8ianneal-code18d/new_encyclopedia")
+TOK = pathlib.Path("<CKPT_DIR>/tokenizer65k/tokenizer.json")
 EOS = 1
 
 

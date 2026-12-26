@@ -15,11 +15,11 @@ import json
 import pathlib
 import random
 
-BASE = pathlib.Path("/root/autodl-tmp/sft/v8_15.jsonl")
-EXTRA = [pathlib.Path("/root/autodl-tmp/sft/extra_20261122/v10补课-20261123.jsonl"),
-         pathlib.Path("/root/autodl-tmp/sft/extra_20261122/v10共情-20261123.jsonl")]
-TECH = pathlib.Path("/root/autodl-tmp/sft/_tech")
-OUT = pathlib.Path("/root/autodl-tmp/sft/v10.jsonl")
+BASE = pathlib.Path("<CKPT_DIR>/sft/v8_15.jsonl")
+EXTRA = [pathlib.Path("<CKPT_DIR>/sft/extra_20261122/v10补课-20261123.jsonl"),
+         pathlib.Path("<CKPT_DIR>/sft/extra_20261122/v10共情-20261123.jsonl")]
+TECH = pathlib.Path("<CKPT_DIR>/sft/_tech")
+OUT = pathlib.Path("<CKPT_DIR>/sft/v10.jsonl")
 RND = random.Random(20261123)
 
 rows = []

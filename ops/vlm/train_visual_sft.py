@@ -21,7 +21,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500          # noqa: E402
 from ops.vlm.projector import VisionProjector, LoRALinear   # noqa: E402
 
@@ -55,9 +55,21 @@ def inject_lora_attn_mlp(model, r: int = 8, alpha: float = 16.0) -> int:
 
 def load_backbone(path, dev, dtype):
     ck = torch.load(path, map_location="cpu", weights_only=False, mmap=True)
-    arch, vocab, sd = ck["arch"], ck["vocab"], ck["model"]
+    if "arch" in ck:
+        arch, vocab = dict(ck["arch"]), ck["vocab"]
+    else:
+        # SFT checkpoints store the architecture in meta.arch_cfg and have no
+        # top-level arch/vocab.  Accept both formats for VLM retuning.
+        meta = ck.get("meta", {}) or {}
+        cfg = meta.get("arch_cfg", {}) or {}
+        vocab = int(cfg.get("vocab") or meta.get("vocab") or 65536)
+        arch = {k: cfg[k] for k in ("d", "n_layer", "n_head", "n_kv", "hidden",
+                                    "max_seq", "modern", "tie", "rope_theta") if k in cfg}
+    sd = ck["model"]
     sd = {strip(k): v for k, v in sd.items()}
-    m = GPT500(vocab=vocab, modern=arch.get("modern", True), tie=True, **arch)
+    modern = bool(arch.pop("modern", True))
+    tie = bool(arch.pop("tie", True))
+    m = GPT500(vocab=vocab, modern=modern, tie=tie, **arch)
     m.load_state_dict(sd, strict=True)
     m.eval()
     for p in m.parameters():
@@ -83,13 +95,13 @@ def text_ce(model, val: torch.Tensor, seq: int = 2048) -> float:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--generic", default="/root/autodl-tmp/vlm_scene/allava_full_pairs.jsonl")
-    ap.add_argument("--landmark", default="/root/autodl-tmp/vlm_scene/landmark/landmark_pairs.jsonl")
-    ap.add_argument("--ckpt", default="/root/autodl-tmp/ckpt_100p/base100p.pt")
-    ap.add_argument("--init-proj", default="/root/autodl-tmp/vlm_data/projector_scene_1126.pt")
+    ap.add_argument("--generic", default="<CKPT_DIR>/vlm_scene/allava_full_pairs.jsonl")
+    ap.add_argument("--landmark", default="<CKPT_DIR>/vlm_scene/landmark/landmark_pairs.jsonl")
+    ap.add_argument("--ckpt", default="<CKPT_DIR>/ckpt_100p/base100p.pt")
+    ap.add_argument("--init-proj", default="<CKPT_DIR>/vlm_data/projector_scene_1126.pt")
     ap.add_argument("--init-lora", default="")
-    ap.add_argument("--out-proj", default="/root/autodl-tmp/vlm_data/projector_vsft_1126.pt")
-    ap.add_argument("--out-lora", default="/root/autodl-tmp/vlm_data/lora_vsft_1126.pt")
+    ap.add_argument("--out-proj", default="<CKPT_DIR>/vlm_data/projector_vsft_1126.pt")
+    ap.add_argument("--out-lora", default="<CKPT_DIR>/vlm_data/lora_vsft_1126.pt")
     ap.add_argument("--siglip", default="google/siglip-so400m-patch14-384")
     ap.add_argument("--steps", type=int, default=4000)
     ap.add_argument("--batch", type=int, default=4)          # generic:landmark = 1:1 → 各 batch/2
@@ -103,7 +115,7 @@ def main() -> int:
     from tokenizers import Tokenizer
     from transformers import AutoImageProcessor, SiglipModel
 
-    tok = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    tok = Tokenizer.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     dtype = torch.bfloat16 if dev == "cuda" else torch.float32
     model, arch = load_backbone(a.ckpt, dev, dtype)

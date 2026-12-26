@@ -1,8 +1,8 @@
 #!/bin/bash
 # 语料台账：每路 token 数 / 片数 / 占比，以及小说那几路到底是什么
 set -u
-T=/root/autodl-tmp
-PY=/root/miniconda3-py311/bin/python
+T=${CKPT_DIR}
+PY=${HOME}/miniconda3-py311/bin/python
 
 echo "===== corpus-65k manifest ====="
 cat $T/corpus-65k/manifest.json 2>/dev/null | head -60
@@ -10,7 +10,7 @@ echo
 echo "===== 每路 token / 片数 / 盘占 ====="
 $PY - <<'PY'
 import json, pathlib
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("${CKPT_DIR}")
 m = json.loads((T / "corpus-65k" / "manifest.json").read_text(encoding="utf-8"))
 prof = m.get("profiles") or {}
 tot = sum(v.get("train_tokens", 0) for v in prof.values()) or 1

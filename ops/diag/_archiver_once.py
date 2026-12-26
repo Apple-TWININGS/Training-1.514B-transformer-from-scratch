@@ -5,8 +5,8 @@
 每来一次就检查一次当前 step，命中阈值并且目标文件还不存在时才归档。
 
 用法：
-    python /root/_archiver_once.py          # 检查 + 需要就归档
-    python /root/_archiver_once.py --dry    # 只打印判定，不落盘、不写日志
+    python <HOME>/_archiver_once.py          # 检查 + 需要就归档
+    python <HOME>/_archiver_once.py --dry    # 只打印判定，不落盘、不写日志
 
 幂等：目标文件已存在就跳过，训练期间可以反复调用。
 阈值表见 FULL / LITE。
@@ -21,10 +21,10 @@ import pathlib
 import subprocess
 import sys
 
-CK = pathlib.Path("/root/autodl-tmp/ckpt_31b_v2")
+CK = pathlib.Path("<CKPT_DIR>/ckpt_31b_v2")
 ARC = CK / "archive"
-LOG = pathlib.Path("/root/_archiver.log")
-PY = "/root/miniconda3/bin/python"
+LOG = pathlib.Path("<HOME>/_archiver.log")
+PY = "<HOME>/miniconda3/bin/python"
 
 FULL = {25: 315348, 50: 630696, 75: 946045, 93: 1173096}
 LITE = {62: 777483, 87: 1099678}
@@ -63,7 +63,7 @@ def cur_step() -> int:
 
 def free_bytes() -> int:
     import shutil
-    return shutil.disk_usage("/root/autodl-tmp").free
+    return shutil.disk_usage("<CKPT_DIR>").free
 
 
 def full_need(size: int) -> int:
@@ -142,7 +142,7 @@ def main() -> int:
         log(f"step={step} >= {mark}（{pct}%）→ model-only")
         #: 默认保留 module./_orig_mod. 前缀（与 latest.pt 一致，评测脚本照旧能用）。
         #: 想产出对外发布用的干净键名版本，在下面参数里加 "--strip"。
-        r = subprocess.run([PY, "/root/_extract_model.py", str(latest), str(tgt)],
+        r = subprocess.run([PY, "<HOME>/_extract_model.py", str(latest), str(tgt)],
                            capture_output=True, text=True)
         out = ((r.stdout or "") + (r.stderr or "")).strip()
         log("  " + out[:400].replace("\n", "\n  "))

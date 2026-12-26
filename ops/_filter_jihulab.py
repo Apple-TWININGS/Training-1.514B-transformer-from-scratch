@@ -16,8 +16,8 @@ import json
 import pathlib
 import re
 
-SRC = pathlib.Path("/root/autodl-tmp/raw_extra/jihulab.parquet")
-OUTDIR = pathlib.Path("/root/autodl-tmp/raw")
+SRC = pathlib.Path("<CKPT_DIR>/raw_extra/jihulab.parquet")
+OUTDIR = pathlib.Path("<CKPT_DIR>/raw")
 PERMISSIVE = {"mit", "apache-2.0", "bsd-2-clause", "bsd-3-clause", "isc", "mpl-2.0",
               "unlicense", "0bsd", "bsl-1.0", "zlib", "cc0-1.0", "cc-by-4.0", "cc-by-sa-4.0"}
 LANG_MAP = {"java": "java", "go": "go", "c++": "cpp", "c": "c", "cpp": "cpp"}

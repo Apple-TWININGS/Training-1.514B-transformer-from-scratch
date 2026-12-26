@@ -1,5 +1,5 @@
 #: 按页面期望的目录布局给权重建硬链接（同盘硬链零字节，失败才复制）
-$root = 'D:\from-laptop\checkpoints'
+$root = '<LOCAL_DATA>\checkpoints'
 $subs = @{
   'm500l'        = Join-Path $root 'm500l'
   'n336'         = Join-Path $root 'n336'

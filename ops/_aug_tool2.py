@@ -31,7 +31,7 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 import zstandard as zstd  # noqa: E402
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 SRC = T / "corpus-raw" / "tool" / "part-00000.txt.zst"
 DST = T / "corpus-raw" / "tool2" / "part-00000.txt.zst"
 MIN_CHARS = 80

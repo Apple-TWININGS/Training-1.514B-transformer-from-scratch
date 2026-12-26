@@ -1,6 +1,6 @@
 {
  "name": "llama-3.2-1b-instruct",
- "model": "/root/autodl-tmp/models/llama32-1b-inst",
+ "model": "<CKPT_DIR>/models/llama32-1b-inst",
  "suites": {
   "v3": {
    "n": 285,

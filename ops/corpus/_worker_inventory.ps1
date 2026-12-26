@@ -21,7 +21,7 @@ if (Test-Path $bd) {
 }
 Write-Output ''
 Write-Output '=== 其它入库目录 ==='
-foreach ($d in 'D:\amt', 'D:\from-laptop\books\_txt_ocr') {
+foreach ($d in 'D:\amt', '<LOCAL_DATA>\books\_txt_ocr') {
     if (Test-Path $d) {
         $x = Get-ChildItem $d -Recurse -File -ErrorAction SilentlyContinue
         Write-Output ('  {0,-40} {1} 文件 · {2:N2} GB' -f $d, $x.Count, (($x | Measure-Object Length -Sum).Sum / 1GB))

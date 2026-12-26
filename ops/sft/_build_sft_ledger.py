@@ -9,7 +9,7 @@
 
 产出两个位置（同一份内容）：
   docs/sft/SFT版本记账-20261125.xlsx（仓库，权威）
-  C:/Users/夜神月GSK/Desktop/SFT版本阶梯-20261125.xlsx（桌面，方便直接看）
+  <USER_HOME>/Desktop/SFT版本阶梯-20261125.xlsx（桌面，方便直接看）
 
 用法：python ops/sft/_build_sft_ledger.py
 """

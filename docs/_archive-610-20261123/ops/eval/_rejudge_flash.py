@@ -12,8 +12,8 @@
 用法：
   python ops/eval/_rejudge_flash.py \
       --raw "D:/My Works/oss_compliance_hub/data/eval_api_610.raw.jsonl" \
-      --tool D:/from-laptop/_flash_tool_bench.json \
-      --supp D:/from-laptop/_flash_supp_bench.json
+      --tool <LOCAL_DATA>/_flash_tool_bench.json \
+      --supp <LOCAL_DATA>/_flash_supp_bench.json
 """
 from __future__ import annotations
 
@@ -41,8 +41,8 @@ def load_items(paths: list[pathlib.Path]) -> dict[int, dict]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", default=r"D:/My Works/oss_compliance_hub/data/eval_api_610.raw.jsonl")
-    ap.add_argument("--tool", default="D:/from-laptop/_flash_tool_bench.json")
-    ap.add_argument("--supp", default="D:/from-laptop/_flash_supp_bench.json")
+    ap.add_argument("--tool", default="<LOCAL_DATA>/_flash_tool_bench.json")
+    ap.add_argument("--supp", default="<LOCAL_DATA>/_flash_supp_bench.json")
     ap.add_argument("--v3", default=str(REPO / "docs/bench/bench300-v3.json"))
     a = ap.parse_args()
 

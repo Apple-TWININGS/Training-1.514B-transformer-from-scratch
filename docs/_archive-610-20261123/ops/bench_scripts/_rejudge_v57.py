@@ -2,7 +2,7 @@
 """离线重判：拿现有答卷 jsonl 用 v5.7 判据重算（不重跑模型）。
 
 用法（021）：
-    python ops/bench/_rejudge_v57.py --sheets /root/autodl-tmp/eval/v83_610_*.jsonl
+    python ops/bench/_rejudge_v57.py --sheets <CKPT_DIR>/eval/v83_610_*.jsonl
 """
 from __future__ import annotations
 
@@ -19,9 +19,9 @@ from research.bench_judge_v57 import judge as judge_v57  # noqa: E402
 
 BENCH = {
     "v3": ROOT / "docs/bench/bench300-v3.json",
-    "tool": pathlib.Path("/root/autodl-tmp/bench/tool_125.json"),
-    "supp": pathlib.Path("/root/autodl-tmp/bench/supp_200.json"),
-    "trick": pathlib.Path("/root/autodl-tmp/bench/trick_20.json"),
+    "tool": pathlib.Path("<CKPT_DIR>/bench/tool_125.json"),
+    "supp": pathlib.Path("<CKPT_DIR>/bench/supp_200.json"),
+    "trick": pathlib.Path("<CKPT_DIR>/bench/trick_20.json"),
 }
 
 

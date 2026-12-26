@@ -5,8 +5,8 @@ Get-Volume -ErrorAction SilentlyContinue | Where-Object { $_.DriveLetter } | For
     $_.DriveLetter, ($_.Size / 1GB), ($used / 1GB), ($_.SizeRemaining / 1GB))
 }
 Write-Output ''
-Write-Output '=== D:\from-laptop 一级目录（前 12）==='
-Get-ChildItem 'D:\from-laptop' -Directory -ErrorAction SilentlyContinue | ForEach-Object {
+Write-Output '=== <LOCAL_DATA> 一级目录（前 12）==='
+Get-ChildItem '<LOCAL_DATA>' -Directory -ErrorAction SilentlyContinue | ForEach-Object {
   $s = (Get-ChildItem $_.FullName -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum
   [PSCustomObject]@{ GB = [math]::Round($s / 1GB, 1); Name = $_.Name }
 } | Sort-Object GB -Descending | Select-Object -First 12 | ForEach-Object {
@@ -14,8 +14,8 @@ Get-ChildItem 'D:\from-laptop' -Directory -ErrorAction SilentlyContinue | ForEac
 }
 Write-Output ''
 Write-Output '=== 候选可搬去 C 盘的东西（按大小）==='
-foreach ($p in @('D:\from-laptop\books', 'D:\from-laptop\checkpoints', 'D:\from-laptop\corpus',
-                 'D:\from-laptop\corpus_repo', 'D:\from-laptop\sft', 'D:\from-laptop\repo',
+foreach ($p in @('<LOCAL_DATA>\books', '<LOCAL_DATA>\checkpoints', '<LOCAL_DATA>\corpus',
+                 '<LOCAL_DATA>\corpus_repo', '<LOCAL_DATA>\sft', '<LOCAL_DATA>\repo',
                  'D:\amt', 'D:\data')) {
   if (Test-Path $p) {
     $s = (Get-ChildItem $p -Recurse -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum

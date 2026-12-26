@@ -1,7 +1,7 @@
 # cpt800m 知识 CPT 语料独立审计：wiki + encyclopedia（2026-12-21）
 
-> 审计人：audit-knowledge（子智能体）；机器：002（`autodl-container-304c4b8481-b1c13239`，112 核 / 1 TB）。
-> 审计对象：`/root/autodl-tmp/corpus-knowledge-cpt/cpt800m/manifest.json` 的 `wiki` 与 `encyclopedia` 两个 profile（合计占 800M 采样权重 60%）。
+> 审计人：audit-knowledge（子智能体）；机器：002（`<CONTAINER>`，112 核 / 1 TB）。
+> 审计对象：`<CKPT_DIR>/corpus-knowledge-cpt/cpt800m/manifest.json` 的 `wiki` 与 `encyclopedia` 两个 profile（合计占 800M 采样权重 60%）。
 > **只读声明**：全程只对 002 原始 `.bin` 做 `open/seek/read + mmap(mode="r") + tokenizer.decode`；没有改 002 任何原始数据、没有写回 manifest、没有训练/GPU 操作、没有 git commit。只在本地 `.cache/cpt800m-knowledge/` 写分析脚本与抽样 JSONL，并新增本报告。
 > **边界**：本文只做审计与规则建议，**没有清洗任何数据**；下文“建议命中率/收益”是对样本的估计，不代表已执行。
 
@@ -15,7 +15,7 @@
 
 1. **encyclopedia 不是“纯百科”，55.75% 的 token 是 `books_zh2`（扫描书/文书池）**：其中按启发式分类约 **59.5% 是法院判决/裁定/执行文书**（222/373 个 books_train 片段，CI 54.5–64.4%）；这些片段中 **55.5%** 命中姓名/住址/生日/身份证号等 PII（完整姓名 38.9%、住址 35.9%，身份证号 0.5%）。这批法律文书还伴随 OCR 损坏（内部 U+FFFD **11.0%**）、中文字间空格（**29.2%** 的片段有 ≥8 处）、网页 JS/JSON 残留（0.5%）、跨文档拼接（法律分数跳变 **13.9%**）和 EOS 前长句截断（**10.1%** 的 EOS 片段末行是未完结长句）。
 2. **encyclopedia 的训练 profile 里混入了 `books_zh2__val.bin`**（2,000,000 token，20 篇，0.44% profile token，约 0.09% 总采样权重）；它只有 20 个 EOS 文档（中位 87,170 token），**最后一个 EOS 之后还有 40,158 token 未封口**；`books_zh2__train.bin` 末尾也有 **5,951 token 未封口**。这是可立即修的 P0 数据卫生/验证集泄漏问题。
-3. **wiki profile 指向的是未清洗的原始 `zhwiki_clean__zhwiki_p0_0001..0021.bin`，不是 2026-12-11 已产出的 `new_encyclopedia_wiki` 清洗版**（manifest 的 symlink 目标仍是 `/root/autodl-tmp/zhwiki_clean/`）。token 加权抽样下：**8.7%** 的片段来自维基项目/讨论/存废/模板/Lua 等非条目页；**26.0%** 命中 wiki markup 残留；**70.2%** 有标准参考/外链标题、**73.2%** 有参考/外链/分类尾段、**77.7%** 有尾段或 URL；**37.0%** 的片段是列表/表格主导；**9.67%** 有 `（ ）` 空括号残名。
+3. **wiki profile 指向的是未清洗的原始 `zhwiki_clean__zhwiki_p0_0001..0021.bin`，不是 2026-12-11 已产出的 `new_encyclopedia_wiki` 清洗版**（manifest 的 symlink 目标仍是 `<CKPT_DIR>/zhwiki_clean/`）。token 加权抽样下：**8.7%** 的片段来自维基项目/讨论/存废/模板/Lua 等非条目页；**26.0%** 命中 wiki markup 残留；**70.2%** 有标准参考/外链标题、**73.2%** 有参考/外链/分类尾段、**77.7%** 有尾段或 URL；**37.0%** 的片段是列表/表格主导；**9.67%** 有 `（ ）` 空括号残名。
 4. **wiki + enc00 的繁简混排很重**：wiki 中繁体主导 40.5%、简中主导 21.8%、**同一片段内繁简混用 33.8%**（两边各有至少 1 个对应字标记的比例高达 77.0%）；enc00 中繁体主导 45.3%、简中主导 15.7%、**混用 38.1%**。这会把“句中繁简跳变”直接教给模型，应做 OpenCC t2s 归一或按脚本分桶。
 5. **真正“重复/广告/SEO/乱码/非目标语言”没有先前担心的那么严重，但几个自动指标会严重误导**：去掉 markup 行和短行后，wiki 的实质重复行只有 **1.0%（6/600）**、重复句 **1.5%（9/600）**，且几乎都在本就要丢的 meta/talk 页；1,410 个片段人工复核**没有确认到 SEO/站群/博彩替换文**；wiki/enc00 的 U+FFFD **100% 出现在片段首尾（随机 offset 切到多字节字符中间的解码伪影），内部为 0**；所谓 kana_heavy 1.67% 全部是日文片假名作品名/人名表，不是日文正文；wiki `dup_line_flag` 12.17% 主要是 `|-`、`|`、`*` 等表格/空引用行重复，`rep20>0.3` 的 4 个非 meta 片段也全是空引用 `*`、表格 style 行或空行重复。
 
@@ -34,7 +34,7 @@
 
 ### 1.1 manifest 口径（本地读到的实际值）
 
-- `corpus_version = knowledge-cpt-800m-20261221`，`eos = 1`，`vocab_size = 65536`，tokenizer `/root/autodl-tmp/tokenizer65k/tokenizer.json`。
+- `corpus_version = knowledge-cpt-800m-20261221`，`eos = 1`，`vocab_size = 65536`，tokenizer `<CKPT_DIR>/tokenizer65k/tokenizer.json`。
 - `total_train_tokens = 7,310,467,648`，`total_sample_weight = 800,000,000`。
 - 权重：wiki 320M（40%）、encyclopedia 160M（20%）、code 120M（15%）、zh_replay 80M（10%）、mnbvc_clean2 120M（15%）。
 - manifest 的 `wiki.note`：**“中文维基 1.79B 池里的 21 个 shard（≈1.006B）”**；`encyclopedia.note`：**“扫描图书 252M + 百科条目 enc00_000..003”**。
@@ -43,10 +43,10 @@
 
 | profile | shard 组 | 文件数 | uint16 token 数 | 占本 profile | 占总采样权重（近似） | 实际来源（symlink 目标） |
 |---|---|---:|---:|---:|---:|---|
-| wiki | `zhwiki_clean__zhwiki_p0_0001..0021.bin` | 21 | 1,006,789,917 | 100% | 40.00% | `/root/autodl-tmp/zhwiki_clean/`（**未清洗原片**） |
-| encyclopedia | `encyclopedia__enc00_000..003.bin` | 4 | 200,006,605 | 44.25% | 8.85% | `/root/autodl-tmp/new_ext/bins/encyclopedia/` |
-| encyclopedia | `books_zh2__train.bin` | 1 | 249,998,208 | 55.31% | 11.06% | `/root/autodl-tmp/corpus-v23/books_zh2_packed/train.bin` |
-| encyclopedia | `books_zh2__val.bin` | 1 | 2,000,000 | 0.44% | 0.09% | `/root/autodl-tmp/corpus-v23/books_zh2_packed/val.bin` |
+| wiki | `zhwiki_clean__zhwiki_p0_0001..0021.bin` | 21 | 1,006,789,917 | 100% | 40.00% | `<CKPT_DIR>/zhwiki_clean/`（**未清洗原片**） |
+| encyclopedia | `encyclopedia__enc00_000..003.bin` | 4 | 200,006,605 | 44.25% | 8.85% | `<CKPT_DIR>/new_ext/bins/encyclopedia/` |
+| encyclopedia | `books_zh2__train.bin` | 1 | 249,998,208 | 55.31% | 11.06% | `<CKPT_DIR>/corpus-v23/books_zh2_packed/train.bin` |
+| encyclopedia | `books_zh2__val.bin` | 1 | 2,000,000 | 0.44% | 0.09% | `<CKPT_DIR>/corpus-v23/books_zh2_packed/val.bin` |
 
 - wiki 21 片 = 974,054 个 EOS 文档 / 1,006,789,917 token；encyclopedia 6 片 = 348,143 个 EOS 文档 / 452,004,813 token。两者总 token 1,458,794,730，manifest 的 `train_tokens` 三组分项求和精确吻合。
 - **与 2026-12-11 已做清洗的关系**：`docs/data/wiki-k12-clean-20261211.md` 记载的清洗产物是 `.../new_encyclopedia_wiki/clean__part-000..007.bin`（1,207,267 篇 / 1,461,792,039 正文 token）；**本 0.8B 配方的 wiki profile 并没有引用这个产物**，也**没有引用** `text-fix-20261211.md` 的裁尾产物，而是直接软链了原始 `code18d/new_encyclopedia/zhwiki_clean__*`（原始 36 片 1,589,323 篇 / 1,723,610,745 正文 token 中的前 21 片，约 61% 文档 / 58% 正文 token）。因此旧清洗报告里“每 160 文档 markup 起头从 27%→0%”等收益**没有体现在本轮数据中**；本报告的实地证据（Navbox、存废讨论、Lua、`{{Infobox` 参数行等）确认这一点。
@@ -603,16 +603,16 @@ text = re.sub(r"[（(]\s*(?:[，,、；;：:？?]|\s)*\s*[）)]", "", text)
 **复现命令（概要）**：
 ```powershell
 # 本地（Windows）路径 .cache/cpt800m-knowledge
-python ssh_helper.py --get /root/autodl-tmp/corpus-knowledge-cpt/cpt800m/manifest.json manifest.json
-python ssh_helper.py --get /root/autodl-tmp/tokenizer65k/tokenizer.json tokenizer.json
+python ssh_helper.py --get <CKPT_DIR>/corpus-knowledge-cpt/cpt800m/manifest.json manifest.json
+python ssh_helper.py --get <CKPT_DIR>/tokenizer65k/tokenizer.json tokenizer.json
 python make_plan.py
 python ssh_helper.py --put sampling_plan.json /tmp/knowledge_audit/plan.json
 python ssh_helper.py --put remote_sample.py /tmp/knowledge_audit/remote_sample.py
-python ssh_helper.py "/root/miniconda3/bin/python /tmp/knowledge_audit/remote_sample.py"
+python ssh_helper.py "<HOME>/miniconda3/bin/python /tmp/knowledge_audit/remote_sample.py"
 python ssh_helper.py --get /tmp/knowledge_audit/samples.jsonl samples.jsonl
 python decode_samples.py && python analyze.py && python final_stats.py && python make_evidence.py
 ```
-（完整 SSH 参数在 `ssh_helper.py`：host/port/user/key 来自任务书，key 为 `D:/from-laptop/.ssh/a800`，没有用密码。）
+（完整 SSH 参数在 `ssh_helper.py`：host/port/user/key 来自任务书，key 为 `<LOCAL_DATA>/<SSH_KEY>`，没有用密码。）
 
 **局限**：① 片段级 token 加权抽样不等于整篇文档比例；整篇长度只对 EOS 做精确，文档内容分类仍是抽样推断；② books 的“法律/学术/教材”标签是关键词启发式+人工抽读，不是逐篇人工标注，`other-prose` 含少量未识别的法律/学术文；③ 全量 EOS 精确，但全量内容清洗/全量 doc hash 去重本轮**未执行**（只做抽样）；④ `enc00` 上游来源无元数据，与 wiki 的具体重叠比例未做全量 hash；⑤ 广告/SEO/机器翻译腔在 1,410 条中人工确认 0，但无法排除极低比例或长尾；⑥ 没有训练/没有验证下游收益，规则效果仅为样本级估计。
 

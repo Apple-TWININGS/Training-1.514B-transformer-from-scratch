@@ -12,7 +12,7 @@
 import json
 import shutil
 
-P = "/root/v21/v21_quota_ACTIVE.json"
+P = "<HOME>/v21/v21_quota_ACTIVE.json"
 raw = json.load(open(P, encoding="utf-8"))
 q = raw["by_bucket"]
 before_total = sum(q.values())

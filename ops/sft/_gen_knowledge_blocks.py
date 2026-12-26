@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import pathlib
 
-OUT = pathlib.Path("/root/autodl-tmp/know_blocks")
+OUT = pathlib.Path("<CKPT_DIR>/know_blocks")
 OUT.mkdir(parents=True, exist_ok=True)
 
 

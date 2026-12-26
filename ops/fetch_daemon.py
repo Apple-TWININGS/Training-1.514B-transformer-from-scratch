@@ -10,8 +10,8 @@
 用法（数据机上，nohup 起）：
     nohup python -u ops/fetch_daemon.py \
         --repo HuggingFaceTB/smollm-corpus --prefix cosmopedia-v2 \
-        --name cosmopedia --field text --max-gb 4 --workdir /root/autodl-tmp/rf \
-        > /root/autodl-tmp/_tok_logs/daemon_cosmopedia.log 2>&1 &
+        --name cosmopedia --field text --max-gb 4 --workdir <CKPT_DIR>/rf \
+        > <CKPT_DIR>/_tok_logs/daemon_cosmopedia.log 2>&1 &
 
 进度可以随时看：
     python ops/fetch_daemon.py --name cosmopedia --status
@@ -27,7 +27,7 @@ import subprocess
 import sys
 import time
 
-RAW = pathlib.Path("/root/autodl-tmp/raw")
+RAW = pathlib.Path("<CKPT_DIR>/raw")
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 STOP = False
@@ -86,7 +86,7 @@ def main() -> int:
     ap.add_argument("--max-gb", type=float, default=4.0, help="文本 GB 上限（按已落盘 gz 估）")
     ap.add_argument("--max-attempts", type=int, default=6, help="单分片最多重试几次")
     ap.add_argument("--sleep", type=float, default=20.0, help="失败后的基础退避秒数")
-    ap.add_argument("--workdir", default="/root/autodl-tmp/rf")
+    ap.add_argument("--workdir", default="<CKPT_DIR>/rf")
     ap.add_argument("--status", action="store_true")
     a = ap.parse_args()
 

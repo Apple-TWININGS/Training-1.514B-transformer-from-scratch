@@ -9,11 +9,11 @@
 import gc, json, os, sys, time
 import numpy as np
 
-sys.path.insert(0, "/root/autodl-tmp/_v9work/code")
+sys.path.insert(0, "<CKPT_DIR>/_v9work/code")
 import v9lib as L
 
-ROOT = "/root/autodl-tmp/corpus-v9"
-WK = "/root/autodl-tmp/_v9work"
+ROOT = "<CKPT_DIR>/corpus-v9"
+WK = "<CKPT_DIR>/_v9work"
 FP = os.path.join(WK, "fp9")
 os.makedirs(FP, exist_ok=True)
 SMASK = 63

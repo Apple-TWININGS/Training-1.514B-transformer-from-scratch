@@ -12,7 +12,7 @@ torch.compile：开（首次 forward 会编译 1–3 分钟）
 ⚠️ 配额合计 35.71B 与预算 45.83B 偏差 >1%（采样按配比重归一）
 桶内权重：100 个 profile
 验证集排除：183,854 篇 / 122 片（val_index_clean.json）
-V2Sampler: 13 profiles @ /root/autodl-tmp/corpus-v2-full-v8ianneal-fixed6
+V2Sampler: 13 profiles @ <CKPT_DIR>/corpus-v2-full-v8ianneal-fixed6
 ══ 进入 base 阶段（进度 0%）· 配比乘数 {}
 ══ 进入 mid 阶段（进度 75%）· 配比乘数 {}
 ══ 进入 decay 阶段（进度 90%）· 配比乘数 {}
@@ -45,7 +45,7 @@ I/O：顺序读 16.0M token 块 + 后台预取（深度 16）
   step 223480 · loss 2.0082 ·    21,549 tok/s · 74.0 GB/卡 · 已看 43.94B · new_zh_mnbvc/new_zh_mnbvc · gnorm 0.42
   step 223490 · loss 2.4918 ·    21,566 tok/s · 74.0 GB/卡 · 已看 43.94B · new_encyclopedia/new_encyclopedia · gnorm 0.44
   step 223500 · loss 2.7369 ·    21,579 tok/s · 74.0 GB/卡 · 已看 43.94B · new_zh/new_zh · gnorm 0.55
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 223510 · loss 2.2574 ·    21,399 tok/s · 74.0 GB/卡 · 已看 43.94B · new_encyclopedia/new_encyclopedia · gnorm 0.45
   step 223520 · loss 2.9325 ·    21,418 tok/s · 74.0 GB/卡 · 已看 43.95B · new_zh/new_zh · gnorm 0.49
   step 223530 · loss 1.8931 ·    21,436 tok/s · 74.0 GB/卡 · 已看 43.95B · extra_multilang_code/extra_multilang_code · gnorm 0.39
@@ -71,7 +71,7 @@ I/O：顺序读 16.0M token 块 + 后台预取（深度 16）
   step 223730 · loss 1.7654 ·    21,640 tok/s · 74.0 GB/卡 · 已看 43.99B · replay_en/replay_en · gnorm 1.97
   step 223740 · loss 1.5894 ·    21,645 tok/s · 74.0 GB/卡 · 已看 43.99B · misc_behavior/misc_behavior · gnorm 0.44
   step 223750 · loss 1.6353 ·    21,651 tok/s · 74.0 GB/卡 · 已看 43.99B · new_zh/new_zh · gnorm 0.42
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 223760 · loss 2.0591 ·    21,563 tok/s · 74.0 GB/卡 · 已看 43.99B · new_zh/new_zh · gnorm 0.44
   step 223770 · loss 2.2821 ·    21,570 tok/s · 74.0 GB/卡 · 已看 43.99B · new_encyclopedia/new_encyclopedia · gnorm 0.49
   step 223780 · loss 1.8842 ·    21,576 tok/s · 74.0 GB/卡 · 已看 44.00B · replay_en/replay_en · gnorm 0.39
@@ -97,7 +97,7 @@ I/O：顺序读 16.0M token 块 + 后台预取（深度 16）
   step 223980 · loss 2.1111 ·    21,673 tok/s · 74.0 GB/卡 · 已看 44.04B · new_encyclopedia/new_encyclopedia · gnorm 0.37
   step 223990 · loss 2.4198 ·    21,677 tok/s · 74.0 GB/卡 · 已看 44.04B · new_foreign_en/new_foreign_en · gnorm 0.45
   step 224000 · loss 2.8121 ·    21,680 tok/s · 74.0 GB/卡 · 已看 44.04B · new_zh/new_zh · gnorm 0.49
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 224010 · loss 2.0259 ·    21,619 tok/s · 74.0 GB/卡 · 已看 44.04B · replay_code/replay_code · gnorm 0.48
   step 224020 · loss 1.8984 ·    21,623 tok/s · 74.0 GB/卡 · 已看 44.04B · replay_code/replay_code · gnorm 0.45
   step 224030 · loss 2.6275 ·    21,626 tok/s · 74.0 GB/卡 · 已看 44.05B · replay_code/replay_code · gnorm 0.47
@@ -123,7 +123,7 @@ I/O：顺序读 16.0M token 块 + 后台预取（深度 16）
   step 224230 · loss 1.7743 ·    21,688 tok/s · 74.0 GB/卡 · 已看 44.09B · new_encyclopedia/new_encyclopedia · gnorm 0.42
   step 224240 · loss 2.0192 ·    21,691 tok/s · 74.0 GB/卡 · 已看 44.09B · replay_code/replay_code · gnorm 0.39
   step 224250 · loss 2.6462 ·    21,693 tok/s · 74.0 GB/卡 · 已看 44.09B · new_foreign_en/new_foreign_en · gnorm 0.47
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 224260 · loss 1.8238 ·    21,665 tok/s · 74.0 GB/卡 · 已看 44.09B · misc_math/misc_math · gnorm 0.42
   step 224270 · loss 2.4833 ·    21,667 tok/s · 74.0 GB/卡 · 已看 44.09B · new_zh/new_zh · gnorm 0.50
   step 224280 · loss 1.6380 ·    21,670 tok/s · 74.0 GB/卡 · 已看 44.10B · replay_code/replay_code · gnorm 0.40
@@ -149,7 +149,7 @@ I/O：顺序读 16.0M token 块 + 后台预取（深度 16）
   step 224480 · loss 2.1873 ·    21,711 tok/s · 74.0 GB/卡 · 已看 44.13B · new_foreign_en/new_foreign_en · gnorm 0.38
   step 224490 · loss 2.2697 ·    21,714 tok/s · 74.0 GB/卡 · 已看 44.14B · misc_cn_edu/misc_cn_edu · gnorm 0.40
   step 224500 · loss 2.4654 ·    21,716 tok/s · 74.0 GB/卡 · 已看 44.14B · new_zh/new_zh · gnorm 0.41
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 224510 · loss 2.5457 ·    21,691 tok/s · 74.0 GB/卡 · 已看 44.14B · misc_cn_edu/misc_cn_edu · gnorm 0.44
   step 224520 · loss 2.4510 ·    21,692 tok/s · 74.0 GB/卡 · 已看 44.14B · misc_cn_edu/misc_cn_edu · gnorm 0.39
   step 224530 · loss 1.8177 ·    21,695 tok/s · 74.0 GB/卡 · 已看 44.14B · extra_multilang_code/extra_multilang_code · gnorm 0.40
@@ -175,7 +175,7 @@ I/O：顺序读 16.0M token 块 + 后台预取（深度 16）
   step 224730 · loss 1.7129 ·    21,727 tok/s · 74.0 GB/卡 · 已看 44.18B · misc_math/misc_math · gnorm 0.47
   step 224740 · loss 1.7663 ·    21,729 tok/s · 74.0 GB/卡 · 已看 44.19B · code_pairs/code_pairs · gnorm 0.41
   step 224750 · loss 2.1428 ·    21,730 tok/s · 74.0 GB/卡 · 已看 44.19B · new_encyclopedia/new_encyclopedia · gnorm 0.43
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 224760 · loss 1.8779 ·    21,711 tok/s · 74.0 GB/卡 · 已看 44.19B · misc_behavior/misc_behavior · gnorm 0.64
   step 224770 · loss 2.7217 ·    21,712 tok/s · 74.0 GB/卡 · 已看 44.19B · new_zh/new_zh · gnorm 0.43
   step 224780 · loss 2.1766 ·    21,713 tok/s · 74.0 GB/卡 · 已看 44.19B · replay_en/replay_en · gnorm 0.46
@@ -201,7 +201,7 @@ I/O：顺序读 16.0M token 块 + 后台预取（深度 16）
   step 224980 · loss 1.7318 ·    21,739 tok/s · 74.0 GB/卡 · 已看 44.23B · code_pairs/code_pairs · gnorm 0.40
   step 224990 · loss 1.9941 ·    21,740 tok/s · 74.0 GB/卡 · 已看 44.23B · misc_behavior/misc_behavior · gnorm 0.40
   step 225000 · loss 2.4106 ·    21,741 tok/s · 74.0 GB/卡 · 已看 44.24B · new_encyclopedia/new_encyclopedia · gnorm 0.38
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 225010 · loss 1.5237 ·    21,724 tok/s · 74.0 GB/卡 · 已看 44.24B · misc_behavior/misc_behavior · gnorm 0.45
   step 225020 · loss 1.8527 ·    21,725 tok/s · 74.0 GB/卡 · 已看 44.24B · new_encyclopedia/new_encyclopedia · gnorm 0.37
   step 225030 · loss 1.9115 ·    21,726 tok/s · 74.0 GB/卡 · 已看 44.24B · misc_behavior/misc_behavior · gnorm 0.37
@@ -227,7 +227,7 @@ I/O：顺序读 16.0M token 块 + 后台预取（深度 16）
   step 225230 · loss 1.8165 ·    21,750 tok/s · 74.0 GB/卡 · 已看 44.28B · new_zh/new_zh · gnorm 0.43
   step 225240 · loss 2.5839 ·    21,750 tok/s · 74.0 GB/卡 · 已看 44.28B · replay_code/replay_code · gnorm 0.41
   step 225250 · loss 2.1776 ·    21,751 tok/s · 74.0 GB/卡 · 已看 44.29B · new_foreign_en/new_foreign_en · gnorm 0.41
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 225260 · loss 1.6364 ·    21,736 tok/s · 74.0 GB/卡 · 已看 44.29B · new_foreign_en/new_foreign_en · gnorm 0.41
   step 225270 · loss 1.7836 ·    21,737 tok/s · 74.0 GB/卡 · 已看 44.29B · misc_math/misc_math · gnorm 0.37
   step 225280 · loss 2.1871 ·    21,738 tok/s · 74.0 GB/卡 · 已看 44.29B · replay_code/replay_code · gnorm 0.42
@@ -253,7 +253,7 @@ I/O：顺序读 16.0M token 块 + 后台预取（深度 16）
   step 225480 · loss 2.1427 ·    21,755 tok/s · 74.0 GB/卡 · 已看 44.33B · misc_behavior/misc_behavior · gnorm 0.49
   step 225490 · loss 2.7995 ·    21,756 tok/s · 74.0 GB/卡 · 已看 44.33B · new_zh/new_zh · gnorm 0.40
   step 225500 · loss 2.7615 ·    21,757 tok/s · 74.0 GB/卡 · 已看 44.34B · replay_en/replay_en · gnorm 0.41
-  ckpt → /root/autodl-tmp/ckpt_a3/latest.pt
+  ckpt → <CKPT_DIR>/ckpt_a3/latest.pt
   step 225510 · loss 2.2330 ·    21,744 tok/s · 74.0 GB/卡 · 已看 44.34B · new_encyclopedia/new_encyclopedia · gnorm 0.51
   step 225520 · loss 2.3987 ·    21,744 tok/s · 74.0 GB/卡 · 已看 44.34B · replay_code/replay_code · gnorm 0.41
   step 225530 · loss 2.3851 ·    21,745 tok/s · 74.0 GB/卡 · 已看 44.34B · new_encyclopedia/new_encyclopedia · gnorm 0.40

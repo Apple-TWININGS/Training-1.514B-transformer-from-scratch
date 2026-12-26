@@ -2,10 +2,10 @@
 """v8.4 数据装配（2026-11-22）：**去重、不复制**，把口语/多轮从 0.8% 提到 ~20%
 
 输入（都在 021）：
-    /root/autodl-tmp/sft/v8_3.jsonl          320,000（唯一 231,022）
-    /root/autodl-tmp/chat_multi/{lccc,naturalconv,oasst1}.jsonl   新抓的多轮对话
-    /root/autodl-tmp/scratch_vertical.jsonl  竖式 9,783（本机传上去）
-    /root/autodl-tmp/chat_patch.jsonl        短答补课 7,261
+    <CKPT_DIR>/sft/v8_3.jsonl          320,000（唯一 231,022）
+    <CKPT_DIR>/chat_multi/{lccc,naturalconv,oasst1}.jsonl   新抓的多轮对话
+    <CKPT_DIR>/scratch_vertical.jsonl  竖式 9,783（本机传上去）
+    <CKPT_DIR>/chat_patch.jsonl        短答补课 7,261
 
 规则：
     ① 全量 8-gram 指纹去重（v8.3 内部 27.8% 的重复先清掉）
@@ -22,8 +22,8 @@ import json
 import pathlib
 import random
 
-SFT = pathlib.Path("/root/autodl-tmp/sft")
-CHAT = pathlib.Path("/root/autodl-tmp/chat_multi")
+SFT = pathlib.Path("<CKPT_DIR>/sft")
+CHAT = pathlib.Path("<CKPT_DIR>/chat_multi")
 OUT = SFT / "v8_4.jsonl"
 
 QUOTA = {  # 组 → 目标占比
@@ -116,8 +116,8 @@ def main() -> None:
     absorb(load(CHAT / "lccc.jsonl"), "lccc")
     absorb(load(CHAT / "naturalconv.jsonl"), "naturalconv")
     absorb(load(CHAT / "oasst1.jsonl"), "oasst1")
-    absorb(load(pathlib.Path("/root/autodl-tmp/scratch_vertical.jsonl")), "竖式草稿")
-    absorb(load(pathlib.Path("/root/autodl-tmp/chat_patch.jsonl")), "chat_patch")
+    absorb(load(pathlib.Path("<CKPT_DIR>/scratch_vertical.jsonl")), "竖式草稿")
+    absorb(load(pathlib.Path("<CKPT_DIR>/chat_patch.jsonl")), "chat_patch")
 
     total_avail = sum(len(v) for v in buckets.values())
     print(f"\n去重后可用 {total_avail:,} 条；按配额抽到 {a.target:,}：")

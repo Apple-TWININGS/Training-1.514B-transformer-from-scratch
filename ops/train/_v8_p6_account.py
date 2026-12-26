@@ -8,11 +8,11 @@
 """
 import json, os, sys
 import numpy as np
-sys.path.insert(0, "/root/_v8work")
+sys.path.insert(0, "<HOME>/_v8work")
 import v8lib as L
 
-ROOT = "/root/autodl-tmp/corpus-v8"
-V7 = "/root/autodl-tmp/corpus-v7"
+ROOT = "<CKPT_DIR>/corpus-v8"
+V7 = "<CKPT_DIR>/corpus-v7"
 build = json.load(open(os.path.join(ROOT, "_build.json")))
 names = sorted(build)
 
@@ -44,4 +44,4 @@ totb = sum(r["bytes"] for r in rows.values())
 print("TOTAL profiles=%d tokens=%d bytes=%d  nbytes/2=%d" % (len(rows), tot, totb, totb // 2))
 print("FAILS:", fails if fails else "none")
 json.dump(dict(rows=rows, total_tokens=tot, total_bytes=totb, fails=fails),
-          open("/root/_v8work/p6_account.json", "w"), indent=1)
+          open("<HOME>/_v8work/p6_account.json", "w"), indent=1)

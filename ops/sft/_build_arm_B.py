@@ -9,9 +9,9 @@
 判据与 `_build_500m_arms.py` 相同（问句互相包含 / 8-gram 重叠≥0.6 / 答案整句引用题面）。
 
 产物（两条臂，对应专业版与通用版）：
-  /root/autodl-tmp/sft/arms500/arm_B_pro.json    （源 sft_pro_v5.json）
-  /root/autodl-tmp/sft/arms500/arm_B_gen.json    （源 sft_general_v5.json）
-  /root/autodl-tmp/sft/arms500/manifest_B.json
+  <CKPT_DIR>/sft/arms500/arm_B_pro.json    （源 sft_pro_v5.json）
+  <CKPT_DIR>/sft/arms500/arm_B_gen.json    （源 sft_general_v5.json）
+  <CKPT_DIR>/sft/arms500/manifest_B.json
 """
 from __future__ import annotations
 
@@ -24,14 +24,14 @@ import random
 import re
 
 PAIRS = {
-    "arm_B_pro": "/root/autodl-tmp/sft/sft_pro_v5.json",
-    "arm_B_gen": "/root/autodl-tmp/sft/sft_general_v5.json",
+    "arm_B_pro": "<CKPT_DIR>/sft/sft_pro_v5.json",
+    "arm_B_gen": "<CKPT_DIR>/sft/sft_general_v5.json",
 }
-OUTDIR = "/root/autodl-tmp/sft/arms500"
+OUTDIR = "<CKPT_DIR>/sft/arms500"
 TESTS = [
-    "/root/repo/docs/bench/bench300-v3.json",
-    "/root/autodl-tmp/bench/supp_200.json",
-    "/root/autodl-tmp/bench/tool_100.json",
+    "<HOME>/repo/docs/bench/bench300-v3.json",
+    "<CKPT_DIR>/bench/supp_200.json",
+    "<CKPT_DIR>/bench/tool_100.json",
 ]
 CAP = 200_000          #: 500M 用不着 64 万条，20 万已是 0.15B token
 

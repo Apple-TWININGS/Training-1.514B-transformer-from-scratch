@@ -13,11 +13,11 @@ import pathlib
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-OUT = pathlib.Path("/root/autodl-tmp/corpus-v21/dialog_zh")
-SRC = [("/root/autodl-tmp/chat_multi/lccc.jsonl", 1.0),
-       ("/root/autodl-tmp/chat_multi/naturalconv.jsonl", 1.0),
-       ("/root/autodl-tmp/chat_multi/oasst1.jsonl", 3.0)]
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+OUT = pathlib.Path("<CKPT_DIR>/corpus-v21/dialog_zh")
+SRC = [("<CKPT_DIR>/chat_multi/lccc.jsonl", 1.0),
+       ("<CKPT_DIR>/chat_multi/naturalconv.jsonl", 1.0),
+       ("<CKPT_DIR>/chat_multi/oasst1.jsonl", 3.0)]
 EOS = 1
 TARGET = 40_000_000
 

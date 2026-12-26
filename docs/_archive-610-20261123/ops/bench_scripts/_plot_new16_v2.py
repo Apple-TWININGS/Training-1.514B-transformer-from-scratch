@@ -26,7 +26,7 @@ for _f in ("Microsoft YaHei", "SimHei", "Noto Sans CJK SC"):
 matplotlib.rcParams["axes.unicode_minus"] = False
 
 BENCH = pathlib.Path(r"C:\my_projects\hf_cache\_capbench")
-EVAL = pathlib.Path(r"D:\from-laptop\_021_eval")
+EVAL = pathlib.Path(r"<LOCAL_DATA>\_021_eval")
 OUT = pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\docs\bench\20261113\总排名-新16.png")
 
 #: 列：知识 推理 安全 幻觉 情商 创作 代码严 格式 | 选择 参数 2步 3步 不该调 结果 消歧 危险 | 领域 英文 翻译

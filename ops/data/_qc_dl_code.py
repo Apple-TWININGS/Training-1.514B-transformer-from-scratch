@@ -12,8 +12,8 @@ import unicodedata
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-ROOT = pathlib.Path("/root/autodl-tmp/corpus-v21")
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+ROOT = pathlib.Path("<CKPT_DIR>/corpus-v21")
 BUCKETS = ["dl_code", "dl_code2"]
 NWIN, WIN = 150, 2048
 

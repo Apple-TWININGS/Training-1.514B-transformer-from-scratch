@@ -6,8 +6,8 @@ webchat 的 MODELS 里没有新 ckpt，改它要重启服务；而这里只需�
 直接加载权重更省事，也不会和训练抢服务端口。
 
 用法（在 002 上）：
-    python _run_bench_logic_ckpt.py --ckpt /root/autodl-tmp/ckpt_arm_v7b.pt \
-        --out /root/autodl-tmp/answers_arm_v7b.jsonl --n 120 --temp 0.8
+    python _run_bench_logic_ckpt.py --ckpt <CKPT_DIR>/ckpt_arm_v7b.pt \
+        --out <CKPT_DIR>/answers_arm_v7b.jsonl --n 120 --temp 0.8
 """
 from __future__ import annotations
 
@@ -20,11 +20,11 @@ import time
 import torch
 from tokenizers import Tokenizer
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500          # noqa: E402
 
-BENCH = pathlib.Path("/root/repo/docs/bench/bench_logic.json")
-TOK = pathlib.Path("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+BENCH = pathlib.Path("<HOME>/repo/docs/bench/bench_logic.json")
+TOK = pathlib.Path("<CKPT_DIR>/tokenizer65k/tokenizer.json")
 
 
 def build_from_meta(ck: dict):

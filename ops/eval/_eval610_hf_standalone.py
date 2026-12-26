@@ -4,7 +4,7 @@
 
 输出每行 {"suite": "v3"|"tool"|"supp", "qid": int, "q": str, "text": str}
 用法：
-  python _eval610_hf_standalone.py --base /path/base --adapter /path/adapter --out /root/out610.jsonl
+  python _eval610_hf_standalone.py --base /path/base --adapter /path/adapter --out <HOME>/out610.jsonl
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ import time
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-BENCH_DIR = pathlib.Path("/root/autodl-tmp/bench")
+BENCH_DIR = pathlib.Path("<CKPT_DIR>/bench")
 SUITES = [("v3", 285), ("tool", 125), ("supp", 200)]
 
 

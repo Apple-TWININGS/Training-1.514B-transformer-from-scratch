@@ -4,15 +4,15 @@ import json
 import pathlib
 
 BENCH = {
-    "bench300-v3": "/root/repo/docs/bench/bench300-v3.json",
-    "bench_100_v1": "/root/repo/docs/bench/bench_100_v1.json",
-    "bench_final": "/root/repo/docs/bench/bench_final.json",
-    "bench_logic": "/root/repo/docs/bench/bench_logic.json",
+    "bench300-v3": "<HOME>/repo/docs/bench/bench300-v3.json",
+    "bench_100_v1": "<HOME>/repo/docs/bench/bench_100_v1.json",
+    "bench_final": "<HOME>/repo/docs/bench/bench_final.json",
+    "bench_logic": "<HOME>/repo/docs/bench/bench_logic.json",
 }
 SFT = {
-    "pair_v9": "/root/autodl-tmp/sft/pair_v9.json",
-    "pair_v9_base": "/root/autodl-tmp/sft/pair_v9_base.json",
-    "pair_v9_sftlong": "/root/autodl-tmp/sft/pair_v9_sftlong.json",
+    "pair_v9": "<CKPT_DIR>/sft/pair_v9.json",
+    "pair_v9_base": "<CKPT_DIR>/sft/pair_v9_base.json",
+    "pair_v9_sftlong": "<CKPT_DIR>/sft/pair_v9_sftlong.json",
 }
 
 print("=== bench 结构 ===")

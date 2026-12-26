@@ -164,8 +164,8 @@ def build_novel_from_corpus(target: int) -> list[dict]:
     import numpy as np  # noqa: PLC0415
     from tokenizers import Tokenizer  # noqa: PLC0415
 
-    tok = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
-    d = pathlib.Path("/root/autodl-tmp/corpus-v21/novel")
+    tok = Tokenizer.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
+    d = pathlib.Path("<CKPT_DIR>/corpus-v21/novel")
     bins = sorted(x for x in d.glob("*.bin") if x.stat().st_size > 1 << 20)
     rows: list[dict] = []
     for b in bins:

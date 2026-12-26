@@ -2,9 +2,9 @@
 """Pack chat SFT rows into fixed-length token blocks (no padding waste).
 
 Usage:
-  python make_packed_data.py --model /root/autodl-tmp/qwen3-32b \
-     --src /root/autodl-tmp/sft_data/train_chat.jsonl \
-     --out /root/autodl-tmp/sft_data/packed_2048.bin --seq 2048
+  python make_packed_data.py --model <CKPT_DIR>/qwen3-32b \
+     --src <CKPT_DIR>/sft_data/train_chat.jsonl \
+     --out <CKPT_DIR>/sft_data/packed_2048.bin --seq 2048
 Writes uint16 token blocks + sibling .meta.json.
 """
 from __future__ import annotations
@@ -19,9 +19,9 @@ from transformers import AutoTokenizer
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="/root/autodl-tmp/qwen3-32b")
-    ap.add_argument("--src", default="/root/autodl-tmp/sft_data/train_chat.jsonl")
-    ap.add_argument("--out", default="/root/autodl-tmp/sft_data/packed_2048.bin")
+    ap.add_argument("--model", default="<CKPT_DIR>/qwen3-32b")
+    ap.add_argument("--src", default="<CKPT_DIR>/sft_data/train_chat.jsonl")
+    ap.add_argument("--out", default="<CKPT_DIR>/sft_data/packed_2048.bin")
     ap.add_argument("--seq", type=int, default=2048)
     ap.add_argument("--max-rows", type=int, default=0)
     a = ap.parse_args()

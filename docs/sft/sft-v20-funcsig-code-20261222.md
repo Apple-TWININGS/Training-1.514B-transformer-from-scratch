@@ -13,7 +13,7 @@
 | prompt 明确含函数名 + 参数签名 | **100%**（498 条为 `def name(...):` 形式；2 条为 `Signature:\nname(...):` 形式）；逐条用 AST 核对 answer 的参数名/顺序/默认值一致 |
 | 唯一函数名 / 唯一题面 | **500 / 500**（函数名、归一化 prompt 均无重复；近重复 0） |
 | 本地输出 | `.cache/sft_v20_extra/funcsig_code.jsonl`（713,572 bytes，sha256 `f425192c4135636f1b9123910511557ba18769f5dfc9bedd9e36029882aecea4`） |
-| 002 上传 | `/root/autodl-tmp/sft_v20_extra/funcsig_code.jsonl`（500 行，sha256 与本地一致；审计 json 同步上传） |
+| 002 上传 | `<CKPT_DIR>/sft_v20_extra/funcsig_code.jsonl`（500 行，sha256 与本地一致；审计 json 同步上传） |
 
 ## 数据格式
 
@@ -203,8 +203,8 @@ assert merge_sorted_streams([[7, 8]], 0) == []
 
 002 上传（验证：`wc -l` = 500，`sha256sum` = `f425192c4135636f1b9123910511557ba18769f5dfc9bedd9e36029882aecea4`，大小 713,572 bytes，与本地一致）：
 
-- `/root/autodl-tmp/sft_v20_extra/funcsig_code.jsonl`
-- `/root/autodl-tmp/sft_v20_extra/funcsig_code_audit.json`（附带上传）
+- `<CKPT_DIR>/sft_v20_extra/funcsig_code.jsonl`
+- `<CKPT_DIR>/sft_v20_extra/funcsig_code_audit.json`（附带上传）
 
 ## 复现命令
 

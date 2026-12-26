@@ -1,6 +1,6 @@
 # 002 fixed6 退火期「分桶 loss 反弹」复核 + 语料抽检（2026-12-16，只读）
 
-- 目标：002（`autodl-container-304c4b8481-b1c13239`）/ `/root/autodl-tmp/ckpt_a3/log.jsonl` / `corpus-v2-full-v8ianneal-fixed6`。
+- 目标：002（`<CONTAINER>`）/ `<CKPT_DIR>/ckpt_a3/log.jsonl` / `corpus-v2-full-v8ianneal-fixed6`。
 - 快照：本地 `log.jsonl`（06:49 下载，step 228,530）+ 07:0x 新鲜复核（step 228,690，4,617 行 / 2,069 点，无新重复；结论不变）。
 - 只读：未在 002 写/删/改/重启/杀进程；未跑 GPU 推理；未动训练；仅 `ssh/scp` 读文件、只读 memmap 抽检；输出只落本地 `.cache/`。
 - 口径：lead 的窗口 = **early [208,010,212,990] / mid [218,010,222,990] / late [223,500,228,530]**（mid 用 218–223k，late 含 228,500–228,530 的 4 个点；按此复现 lead 数字至 ±0.001）。
@@ -60,10 +60,10 @@
 
 ### 2.1 语料/Tokenizer 核实（只读）
 
-- `/proc/764639/environ`：`V2_CORP=/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed6`；无 `V2_RANDOM_OFFSET`（即默认随机偏移）；训练进程 12-14 02:50 启动，未重启。
+- `/proc/764639/environ`：`V2_CORP=<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed6`；无 `V2_RANDOM_OFFSET`（即默认随机偏移）；训练进程 12-14 02:50 启动，未重启。
 - manifest：当前 md5 `46b55dd5fb6c9e594c77c1b9a6c470c9`（与本地 `raw_20261216_0300/manifest.json` 相同）；14 profiles、231 shards、缺失 0、`size≠2×tokens` 0；`sum(shard tokens)=27,520,476,185==total_train_tokens`；`sum(sample_weight)=6,356,495,232==total_sample_weight`。
 - 与本地 03:16 旧副本对比：14 桶 `sample_weight`、shard 文件集合完全一致；差异仅 `total_train_tokens` 从 25,956,556,659 修正为 27,520,476,185（旧 stale 字段）。manifest mtime 12-14 03:24，进程 02:50 已加载；采样只用 `sample_weight` 与目录 `*.bin`，且实际桶计数与权重吻合（见 1.4），故运行中无配比/子源变化。
-- Tokenizer：`/root/autodl-tmp/tokenizer65k/tokenizer.json`，vocab 65,536；added tokens 仅 4 个：`<|pad|>`=0、`<|eos|>`=1、`<|user|>`=2、`<|assistant|>`=3；EOS=1。
+- Tokenizer：`<CKPT_DIR>/tokenizer65k/tokenizer.json`，vocab 65,536；added tokens 仅 4 个：`<|pad|>`=0、`<|eos|>`=1、`<|user|>`=2、`<|assistant|>`=3；EOS=1。
 - 采样机制：`V2_RANDOM_OFFSET` 默认 1；每块按权重选桶、按 token 大小选 shard、在 shard 内随机偏移取连续窗口；`GUARD_PROFILES={new_zh, replay_en, replay_zh, replay_code, replay_math, extra_style, extra_knowledge, extra_empathy, instr}` 才有低熵窗口过滤，fixed6 实际生效的只有 new_zh/replay_en/replay_code。**每步的 8 个窗口互相独立地随机抽样**；因此语料不存在「早期吃前段、晚期吃后段」的难度漂移，也不能在运行中「加入子源」。
 
 ### 2.2 抽样方法与覆盖

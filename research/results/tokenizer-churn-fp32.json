@@ -1673,7 +1673,7 @@
  },
  "checkpoints": {
   "L_char_fp32": {
-   "path": "/root/autodl-tmp/Training-a-transformer-from-scratch/checkpoints/runs/e1e04d0216beee28.pt",
+   "path": "<CKPT_DIR>/Training-a-transformer-from-scratch/checkpoints/runs/e1e04d0216beee28.pt",
    "tokenizer": "char",
    "params": 110418432,
    "block_size": 1024,

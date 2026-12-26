@@ -9,7 +9,7 @@ from __future__ import annotations
 import sys
 import time
 
-sys.path.insert(0, "/root/cmp")
+sys.path.insert(0, "<HOME>/cmp")
 import torch  # noqa: E402
 from research.pretrain500 import GPT500  # noqa: E402
 

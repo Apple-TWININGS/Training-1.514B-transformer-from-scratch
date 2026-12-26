@@ -13,8 +13,8 @@
 #    ③ 盘低于 FLOOR_GB 就不开始
 # ============================================================================
 set -u
-T=/root/autodl-tmp
-PY=/root/miniconda3-py311/bin/python
+T=${CKPT_DIR}
+PY=${HOME}/miniconda3-py311/bin/python
 LOG=$T/_wave_stepdata.log
 FLOOR_GB=${FLOOR_GB:-6}
 
@@ -47,7 +47,7 @@ for spec in "tool:200000000" "mathwp:200000000"; do
   #: 已经加过就跳过（可反复跑）
   have=$($PY - "$prof" <<'PY'
 import json, pathlib, sys
-m = json.loads(pathlib.Path("/root/autodl-tmp/corpus-65k/manifest.json").read_text(encoding="utf-8"))
+m = json.loads(pathlib.Path("${CKPT_DIR}/corpus-65k/manifest.json").read_text(encoding="utf-8"))
 print(int((m.get("profiles", {}).get(sys.argv[1]) or {}).get("train_tokens", 0)))
 PY
 )
@@ -62,7 +62,7 @@ PY
   #: ---- 闸②：回读 manifest ----
   now=$($PY - "$prof" <<'PY'
 import json, pathlib, sys
-m = json.loads(pathlib.Path("/root/autodl-tmp/corpus-65k/manifest.json").read_text(encoding="utf-8"))
+m = json.loads(pathlib.Path("${CKPT_DIR}/corpus-65k/manifest.json").read_text(encoding="utf-8"))
 print(int((m.get("profiles", {}).get(sys.argv[1]) or {}).get("train_tokens", 0)))
 PY
 )
@@ -71,7 +71,7 @@ PY
     rm -rf "$T/corpus-65k/$prof"
     $PY - "$prof" <<'PY'
 import json, pathlib, sys
-p = pathlib.Path("/root/autodl-tmp/corpus-65k/manifest.json")
+p = pathlib.Path("${CKPT_DIR}/corpus-65k/manifest.json")
 m = json.loads(p.read_text(encoding="utf-8"))
 m.get("profiles", {}).pop(sys.argv[1], None)
 p.write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -86,7 +86,7 @@ done
 say "③ 现在的台账"
 $PY - <<'PY' 2>&1 | tee -a "$LOG"
 import json, pathlib
-T = pathlib.Path("/root/autodl-tmp/corpus-65k")
+T = pathlib.Path("${CKPT_DIR}/corpus-65k")
 m = json.loads((T / "manifest.json").read_text(encoding="utf-8"))
 prof = m.get("profiles") or {}
 tot = sum(v.get("train_tokens", 0) for v in prof.values()) or 1

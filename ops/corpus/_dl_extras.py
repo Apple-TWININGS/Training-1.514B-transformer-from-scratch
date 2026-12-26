@@ -6,7 +6,7 @@ import sys
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 from huggingface_hub import snapshot_download
 
-OUT = "/root/autodl-tmp/extras"
+OUT = "<CKPT_DIR>/extras"
 JOBS = [
     ("wikimedia/wikipedia", ["20231101.zh/*"], "wikipedia_zh"),
     ("wikimedia/wikisource", ["20231201.zh/*"], "wikisource_zh"),

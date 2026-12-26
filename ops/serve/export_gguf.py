@@ -10,7 +10,7 @@
 用法
 ----
   pip install gguf numpy
-  python ops/serve/export_gguf.py --ckpt /root/autodl-tmp/ckpt1p5/sft_v7.pt \
+  python ops/serve/export_gguf.py --ckpt <CKPT_DIR>/ckpt1p5/sft_v7.pt \
       --out Laniakea-1.5B-q8.gguf --quant q8_0
 
   # 只检查结构、不写文件
@@ -146,7 +146,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--out", default="Laniakea-1.5B-q8.gguf")
-    ap.add_argument("--tokenizer", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    ap.add_argument("--tokenizer", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
     ap.add_argument("--quant", default="q8_0", choices=["q8_0", "f16"])
     ap.add_argument("--arch", default="qwen3", choices=["qwen3", "llama"])
     ap.add_argument("--check", action="store_true", help="只打印结构，不写文件")

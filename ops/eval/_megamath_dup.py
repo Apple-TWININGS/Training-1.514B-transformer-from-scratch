@@ -13,9 +13,9 @@ from collections import Counter
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tok65k/tokenizer.json"
-NEW = pathlib.Path("/root/autodl-tmp/corpus-v21")
-V20 = pathlib.Path("/root/autodl-tmp/corpus-v20")
+TOK = "<CKPT_DIR>/tok65k/tokenizer.json"
+NEW = pathlib.Path("<CKPT_DIR>/corpus-v21")
+V20 = pathlib.Path("<CKPT_DIR>/corpus-v20")
 PROF = "megamath"
 NB, BLOCK, SEED = 240, 1024, 20261107
 tk = Tokenizer.from_file(TOK)

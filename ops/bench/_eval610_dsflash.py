@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """DeepSeek-Flash 610 答卷（修正版：跳过 v3 的 agent 题、2048 token、旧协议 system 提示）。"""
+import os
 import concurrent.futures as cf, json, pathlib, time, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-KEY = "sk-097bed55f7f941a2a419a9b694418c73"
+KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 URL = "https://api.deepseek.com/chat/completions"
 MODEL = "deepseek-flash"
 SYS = "你是中文助手。请完整作答：先给结论，再给必要的理由或步骤。"

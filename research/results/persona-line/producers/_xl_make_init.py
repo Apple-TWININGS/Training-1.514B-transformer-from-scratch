@@ -30,7 +30,7 @@ import argparse
 import pathlib
 import sys
 
-REPO = pathlib.Path("/root/autodl-tmp/Training-a-transformer-from-scratch")
+REPO = pathlib.Path("<CKPT_DIR>/Training-a-transformer-from-scratch")
 sys.path.insert(0, str(REPO))
 
 import torch  # noqa: E402

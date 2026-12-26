@@ -32,7 +32,7 @@ SHINGLE = 5
 SIG = 64
 N_DOC = 150
 THRESH = 0.8
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 
 
 def rep(t: str) -> str:

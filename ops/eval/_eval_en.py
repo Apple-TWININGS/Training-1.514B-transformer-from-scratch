@@ -2,7 +2,7 @@
 """英文 150 题评测（2026-11-20）
 
 用法：
-  python ops/eval/_eval_en.py --ckpt /root/autodl-tmp/ckpt1p5/sft_v7.pt --out /root/autodl-tmp/eval/en150_v7.json
+  python ops/eval/_eval_en.py --ckpt <CKPT_DIR>/ckpt1p5/sft_v7.pt --out <CKPT_DIR>/eval/en150_v7.json
   # 外部 HF 模型走 ops/eval/_eval610_hf.py 的 --bench 参数（见 README）
 """
 from __future__ import annotations
@@ -15,12 +15,12 @@ import time
 
 from tokenizers import Tokenizer
 
-EV = "/root/repo/ops/eval/_eval610.py"
+EV = "<HOME>/repo/ops/eval/_eval610.py"
 spec = importlib.util.spec_from_file_location("ev610", EV)
 ev = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ev)
 
-BENCH_EN = "/root/repo/docs/bench/bench_en_150.json"
+BENCH_EN = "<HOME>/repo/docs/bench/bench_en_150.json"
 
 
 def main() -> int:

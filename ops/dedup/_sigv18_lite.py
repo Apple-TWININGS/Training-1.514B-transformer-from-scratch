@@ -10,7 +10,7 @@
 * **每个分片写完就落盘**成 `v18_hash_<NN>.npz`，不跨分片累积
 * MinHash 只做 1/64 抽样，且抽样结果按分片追加、最后一次性落盘
 
-产出（/root/dedup5/）
+产出（<HOME>/dedup5/）
     v18_hash_00.npz … v18_hash_82.npz   doc_hash / ntok / prof / byte_off
     v18_sample.npz                      1/64 抽样的 doc_hash / minhash / …
 
@@ -29,12 +29,12 @@ import time
 
 import numpy as np
 
-sys.path.insert(0, "/root/autodl-tmp")
+sys.path.insert(0, "<CKPT_DIR>")
 import _dedup5 as D  # noqa: E402
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 V18 = T / "corpus-v18"
-WORK = pathlib.Path("/root/dedup5")
+WORK = pathlib.Path("<HOME>/dedup5")
 SAMPLE_EVERY = 64
 CHUNK = 32 * 1024 * 1024          #: 2 GiB 限额下别开 64 MB
 

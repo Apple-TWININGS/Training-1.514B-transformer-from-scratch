@@ -10,7 +10,7 @@
 
 用法（021 上跑）：
     python ops/sft/_build_v8_4.py --dry-run        # 先看账，不写文件
-    python ops/sft/_build_v8_4.py                  # 写 /root/autodl-tmp/sft/v8_4.jsonl
+    python ops/sft/_build_v8_4.py                  # 写 <CKPT_DIR>/sft/v8_4.jsonl
 """
 from __future__ import annotations
 
@@ -21,10 +21,10 @@ import json
 import pathlib
 import random
 
-DEFAULT_SRC = pathlib.Path("/root/autodl-tmp/sft/v8_3.jsonl")
-DEFAULT_SCRATCH = pathlib.Path("/root/repo/docs/sft/scratch_vertical.jsonl")
-DEFAULT_OPEN_EXTRA = pathlib.Path("/root/open_chat2.jsonl")
-DEFAULT_OUT = pathlib.Path("/root/autodl-tmp/sft/v8_4.jsonl")
+DEFAULT_SRC = pathlib.Path("<CKPT_DIR>/sft/v8_3.jsonl")
+DEFAULT_SCRATCH = pathlib.Path("<HOME>/repo/docs/sft/scratch_vertical.jsonl")
+DEFAULT_OPEN_EXTRA = pathlib.Path("<HOME>/open_chat2.jsonl")
+DEFAULT_OUT = pathlib.Path("<CKPT_DIR>/sft/v8_4.jsonl")
 TOTAL = 340_000
 OPEN_SHARE = 0.06
 

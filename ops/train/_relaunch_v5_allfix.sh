@@ -6,11 +6,11 @@
 #   ③ 分片级样板词筛查真正生效（skypile 42% / md_gov 33% 样板词不再进）
 #   ④ 配比：mid dialog 0.25 → 1.0（你说的 ×4）；decay dialog 1.5 → 3.0、novel 3.0 → 1.5
 set -u
-cd /root/repo || exit 1
-PY=/root/miniconda3/bin/python
-MIXF=/root/repo/ops/train/_mix_v4_midzh.json
-LOG=/root/_train_v1416_r15.log
-OUT=/root/autodl-tmp/ckpt_31b_v2
+cd ${HOME}/repo || exit 1
+PY=${HOME}/miniconda3/bin/python
+MIXF=${HOME}/repo/ops/train/_mix_v4_midzh.json
+LOG=${HOME}/_train_v1416_r15.log
+OUT=${CKPT_DIR}/ckpt_31b_v2
 
 echo "===== [1/6] 改配比前 ====="
 $PY - "$MIXF" <<'PY'
@@ -63,7 +63,7 @@ print(json.dumps(m, ensure_ascii=False, separators=(",", ":")))
 PY
 )
 export NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 SAMPLER_FF=1 TRAIN_COMPILE=1
-nohup $PY -u /root/miniconda3/bin/torchrun \
+nohup $PY -u ${HOME}/miniconda3/bin/torchrun \
   --nproc_per_node=2 --master_port=29860 ops/train/_train_1b_v2.py \
   --micro 3 --seq 4096 --accum 8 --tokens 36000000000 \
   --out "$OUT" --stages 0.75,0.93 --lr 1.6e-4 \

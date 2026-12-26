@@ -5,8 +5,8 @@ m = 2^28 bit（33.5 MB），k = 4 → 误判率约 1e-4（1 万段最多错删 1
 """
 import numpy as np
 
-REF = "/root/_ref_paras.bin"
-OUT = "/root/_ref_bloom.npy"
+REF = "<HOME>/_ref_paras.bin"
+OUT = "<HOME>/_ref_bloom.npy"
 M_BITS = 1 << 28
 K = 4
 SALTS = np.array([0x9E3779B97F4A7C15, 0xC2B2AE3D27D4EB4F,

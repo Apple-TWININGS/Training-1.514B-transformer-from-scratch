@@ -22,10 +22,10 @@ import zlib
 
 import numpy as np
 
-BINS = sorted(glob.glob("/root/autodl-tmp/corpus-v21/en_edu/*.bin"))
-REF = sorted(glob.glob("/root/autodl-tmp/corpus-v21/mnbvc_clean/*.bin"))
+BINS = sorted(glob.glob("<CKPT_DIR>/corpus-v21/en_edu/*.bin"))
+REF = sorted(glob.glob("<CKPT_DIR>/corpus-v21/mnbvc_clean/*.bin"))
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 EOS = 1
 READ_TOK = 40_000_000        #: 每片读多少 token 用于抽样
 MAX_DOCS = 6_000             #: 每片最多取多少文档
@@ -167,9 +167,9 @@ def main():
         out["mnbvc_clean（对照）"] = rst
         print("mnbvc:", json.dumps(rst, ensure_ascii=False), flush=True)
 
-    json.dump(out, io.open("/root/_qc_en_edu.json", "w", encoding="utf-8"),
+    json.dump(out, io.open("<HOME>/_qc_en_edu.json", "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
-    print("\n写入 /root/_qc_en_edu.json")
+    print("\n写入 <HOME>/_qc_en_edu.json")
 
     e = out["en_edu"]
     print("\n=== 判定 ===")

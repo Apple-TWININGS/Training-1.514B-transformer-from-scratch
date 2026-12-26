@@ -7,7 +7,7 @@
   · 若 quota 里的权重仍是按清洗前可用量定的，这两个桶的**实际 pass 数**会偏
 
 本脚本：
-  ① 读 /root/v21/v21_quota_ACTIVE.json 的结构（可能是 {bucket: {weight, tokens}}）
+  ① 读 <HOME>/v21/v21_quota_ACTIVE.json 的结构（可能是 {bucket: {weight, tokens}}）
   ② 统计当前每个桶目录里 bin 的真实 token 数（uint16 → 2 字节）
   ③ 用「配额权重 × 目标 31B」算每桶应出多少 token，和「可用量 / 已用量」对比
 """
@@ -16,8 +16,8 @@ import glob
 import json
 import os
 
-QUOTA = "/root/v21/v21_quota_ACTIVE.json"
-CORPUS = "/root/autodl-tmp/corpus-v21"
+QUOTA = "<HOME>/v21/v21_quota_ACTIVE.json"
+CORPUS = "<CKPT_DIR>/corpus-v21"
 TARGET = 31_000_000_000          #: v1.0 预算
 SEEN = 12_810_000_000            #: 当前已看 token（step 521k）
 

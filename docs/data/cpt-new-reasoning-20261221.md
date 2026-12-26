@@ -1,6 +1,6 @@
 # cpt_new/reasoning：OpenMathReasoning CoT 新料（2026-12-21）
 
-> 执行人：audit-knowledge；机器：002。**只读源 + 新目录输出**：下载的新料放在 `/root/autodl-tmp/_new_reasoning/raw/`，清洗产物写 `/root/autodl-tmp/corpus-knowledge-cpt/cpt_new/reasoning/`；没有修改 V17 / cpt_extra / fixed2 / fixed6 / 旧料目录，没有训练，没有 commit。
+> 执行人：audit-knowledge；机器：002。**只读源 + 新目录输出**：下载的新料放在 `<CKPT_DIR>/_new_reasoning/raw/`，清洗产物写 `<CKPT_DIR>/corpus-knowledge-cpt/cpt_new/reasoning/`；没有修改 V17 / cpt_extra / fixed2 / fixed6 / 旧料目录，没有训练，没有 commit。
 > 用户新指示：只加新料；`ultrafine_clean` / `ladder_10b` 都不做。本报告只覆盖新推理/数学源；ultrafine/ladder 的停止与排除另见 `docs/data/cpt-new-ultrafine-20261221.md`（不产任何 bin）。
 
 ---
@@ -35,7 +35,7 @@
   - `nvidia/OpenMathReasoning`：`cot` split 3,201,061 行、解压文本约 71.6GB、144 个 parquet（每个 ~220MB）；字段含 `problem`、`generated_solution`、`problem_type`、`generation_model`、`problem_source`、`expected_answer` 等。前 6 片已足够产出 ~0.7B clean token。
   - `open-r1/OpenR1-Math-220k`：`all` 10 片 ×~214MB（225,129 行，download 4.22GB）；`default` 94k 行，`extended` 131k 行；有 `problem/solution/answer/generations/messages` 等。
 - 本轮选 **OpenMathReasoning cot 前 6 片**（下载快、单行长 CoT 足够、目标 0.5–1.0B 直接满足）；OpenR1-Math 作为备选，本次未下载/未使用。
-- 原始文件：`/root/autodl-tmp/_new_reasoning/raw/cot-00000.parquet` … `cot-00005.parquet`（另有 00006–00008 下载备选，未入统计）。
+- 原始文件：`<CKPT_DIR>/_new_reasoning/raw/cot-00000.parquet` … `cot-00005.parquet`（另有 00006–00008 下载备选，未入统计）。
 - 版本/来源线索：HF `nvidia/OpenMathReasoning`，README 说明 CoT 由 DeepSeek-R1 与 QwQ-32B 生成，问题来自 AoPS 论坛（并含少量 MATH_training_set）。
 
 ### 1.2 审计样本
@@ -133,7 +133,7 @@ Solution: <generated_solution 去掉 think wrapper + 空白归一，保留完整
 
 ### 3.1 输出目录
 
-- `002:/root/autodl-tmp/corpus-knowledge-cpt/cpt_new/reasoning/`
+- `002:<CKPT_DIR>/corpus-knowledge-cpt/cpt_new/reasoning/`
 - `clean__part-000.bin` … `clean__part-007.bin`（8 片，uint16 LE，EOS=1；每片约 87.3M token）
 - `_reasoning_stats.json`、`_reasoning_validation.json`、`_reasoning_sample20.json`、`_reasoning_run.log`
 
@@ -151,7 +151,7 @@ Solution: <generated_solution 去掉 think wrapper + 空白归一，保留完整
 
 ### 3.2 EOS/结构校验（全量，全部通过）
 
-`VALIDATE /root/autodl-tmp/corpus-knowledge-cpt/cpt_new/reasoning shards 8 docs 62824 tokens 698829161 ALL_OK`
+`VALIDATE <CKPT_DIR>/corpus-knowledge-cpt/cpt_new/reasoning shards 8 docs 62824 tokens 698829161 ALL_OK`
 
 - 8/8 shard：文件字节数 == tokens×2；每片末尾 token 为 EOS；首 token 非 EOS；**empty_docs=0**、**无相邻 EOS**、**EOS 数 == docs == 62,824**；末篇完整无尾残。
 - 输出正文 token = 698,829,161 − 62,824 = **698,766,337**。
@@ -214,7 +214,7 @@ Solution: <generated_solution 去掉 think wrapper + 空白归一，保留完整
 - 下载：6 片使用 + 3 片备选；6 片约 1.328GB，hf-mirror 下载约数分钟（两个下载批各约 1–3 分钟；下载不计入清洗时长）。
 - 清洗/去重：48 CPU worker；`POOL_DONE 136.3s`（138 个 row-group task，133,380 行，~1.04B token）；V17 全量 hash 建索引 17.2s；merge/写 8 片/校验/20 篇抽检到 15:34:04；finalize/抽检到 15:34:25。**从启动到 finalize 约 177 秒（≈3 分钟）**；无 GPU。
 - 本地证据（`.cache/cpt-new-reasoning/`）：`_reasoning_stats.json`、`_reasoning_validation.json`、`_reasoning_sample20.json`、`clean.log`、`finalize.log`、`inspect_cot0.log`、`audit_sample.json`、`audit_docs.jsonl`、`audit_frags.jsonl`、`old_problem_meta.json`。清洗脚本在 `.cache/cpt-new-ultrafine/remote_reasoning_clean.py`（同一批执行），审计/下载相关脚本也在该目录（`remote_inspect_math_parquet.py`、`remote_sample_new.py` 等）。
-- 002 原始新料/中间：`/root/autodl-tmp/_new_reasoning/raw/`（6 用 + 3 备选 parquet，约 2.0GB）、`work/`（task bin/meta，~?）、`audit_samples/`；最终只保留 `/root/autodl-tmp/corpus-knowledge-cpt/cpt_new/reasoning/`。未修改任何旧料、V17、cpt_extra、fixed2、fixed6；未训练；未 commit。
+- 002 原始新料/中间：`<CKPT_DIR>/_new_reasoning/raw/`（6 用 + 3 备选 parquet，约 2.0GB）、`work/`（task bin/meta，~?）、`audit_samples/`；最终只保留 `<CKPT_DIR>/corpus-knowledge-cpt/cpt_new/reasoning/`。未修改任何旧料、V17、cpt_extra、fixed2、fixed6；未训练；未 commit。
 - 局限：
   1. 原始 token 数是按 300 行审计样本外推（shard0 原始 7,748.8 token/行；跨 6 片目标格式 7,854.2 token/行；133,380 行 →≈1.03–1.05B），不是逐行 tokenize 全原表；输出 token/文档/EOS 是**全量精确**。
   2. problem 去重只做 normalized problem 文本**精确 hash**，不做语义近重复/Minhash；同一题不同措辞可能残留（源本身 3.2M rows/306k problems，精确 problem 文本已能去掉 19,439 条重复行）。
@@ -238,6 +238,6 @@ Solution: <generated_solution 去掉 think wrapper + 空白归一，保留完整
 本轮收到用户新指示后，**停止 ultrafine 与 ladder_10b，均未清洗、未产任何 bin**。核实记录见 `docs/data/cpt-new-ultrafine-20261221.md`，摘要：
 
 - `corpus-v23/ultrafine_clean`：259 个 8MB bin、2.0GB、1,051,691,017 token、513,521 个 2048-token window（**源无 EOS**，需按 window 重建 EOS）；抽样 300 篇中**农技 183/300（61%）**、医疗/健康 281/300（93.7%，大量中医/养生/药品/疾病内容）、SEO/广告/模板等命中高，FFFD 8/300（2.7%）。更重要的是：**它是旧 `corpus-v22/ultrafine_zh` 的再过滤版**（旧 9 片、1,061,945,662 token、518,525 windows；候选 300/300 的 128-token 前缀都能在旧 raw 里按 token 精确 substring 找到；仅 6/300 全文 window hash 相同因重新切窗）；旧 `ultrafine_zh` 已在 **36B run 的 `ultrafine_zh` 配额 0.89B（≈0.84 遍）** 中消费（`corpus-v21/ultrafine_zh` 直接 symlink 到 `corpus-v22/ultrafine_zh`）。所以不仅用户不要，本身也不是“未入训新料”。
-- `ladder_10b/part-000.bin`：`/root/clean_10b.py` 在 002 用 `cwt2_hq/*.parquet`（CWT2.0-HQ）+ `opencsg_v2/*.parquet`（OpenCSG v2）新建 `ladder_10b` 的首片（500M target，构建在 `_clean_10b.log` 的 cwt part-000011 后中断；299,901,194 token / 793,730 篇，1 个 bin 599,802,388 B，无 manifest）。来源/构建与 `ladder_10b_final`（v7/v8 的 `new_zh` 10B，权重 7.08–7.13B≈0.71 遍；v8i2_zh_clean/fixed2 new_zh 4.511B 为其过滤子集）同源同配方；与 fixed2 `new_zh` 全量 hash 比对：**full 240/300=80.0%，p13 243/300=81.0%，token 重叠 77.89%**（87,844/112,775 sample token）；V17 全部 6 profile 0/300；旧 ultrafine_zh 0/300。剩余 60/300 未匹配多为短新闻/文章（46/60 <500 token），无法证明相对已删除的 `ladder_10b_final` raw 是未用内容，且整体明显属“已用/同源旧 CWT”。因此按用户指示整源剔除，不产 bin，不计入新料预算。
+- `ladder_10b/part-000.bin`：`<HOME>/clean_10b.py` 在 002 用 `cwt2_hq/*.parquet`（CWT2.0-HQ）+ `opencsg_v2/*.parquet`（OpenCSG v2）新建 `ladder_10b` 的首片（500M target，构建在 `_clean_10b.log` 的 cwt part-000011 后中断；299,901,194 token / 793,730 篇，1 个 bin 599,802,388 B，无 manifest）。来源/构建与 `ladder_10b_final`（v7/v8 的 `new_zh` 10B，权重 7.08–7.13B≈0.71 遍；v8i2_zh_clean/fixed2 new_zh 4.511B 为其过滤子集）同源同配方；与 fixed2 `new_zh` 全量 hash 比对：**full 240/300=80.0%，p13 243/300=81.0%，token 重叠 77.89%**（87,844/112,775 sample token）；V17 全部 6 profile 0/300；旧 ultrafine_zh 0/300。剩余 60/300 未匹配多为短新闻/文章（46/60 <500 token），无法证明相对已删除的 `ladder_10b_final` raw 是未用内容，且整体明显属“已用/同源旧 CWT”。因此按用户指示整源剔除，不产 bin，不计入新料预算。
 
 *报告完成：2026-12-21（Asia/Bangkok）。*

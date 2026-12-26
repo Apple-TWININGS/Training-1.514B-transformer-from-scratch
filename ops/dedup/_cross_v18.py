@@ -15,8 +15,8 @@
 
 输出
 ----
-/root/dedup5/cross_keep.npy   bool[n_new]，True = 该篇可以进 v19
-/root/dedup5/cross_report.json 逐 profile 的重复量、重复来自 v18 的哪个 profile
+<HOME>/dedup5/cross_keep.npy   bool[n_new]，True = 该篇可以进 v19
+<HOME>/dedup5/cross_report.json 逐 profile 的重复量、重复来自 v18 的哪个 profile
 """
 from __future__ import annotations
 
@@ -27,10 +27,10 @@ import time
 
 import numpy as np
 
-sys.path.insert(0, "/root/autodl-tmp")
+sys.path.insert(0, "<CKPT_DIR>")
 import _dedup5 as D  # noqa: E402
 
-WORK = pathlib.Path("/root/dedup5")
+WORK = pathlib.Path("<HOME>/dedup5")
 BANDS, ROWS, KMIN = D.BANDS, D.ROWS, D.KMIN
 J_THRESH = D.J_THRESH
 SHORT = D.NGR + D.KMIN - 1          #: 47：草图合法门槛，短于此的文档 minhash 是补零的

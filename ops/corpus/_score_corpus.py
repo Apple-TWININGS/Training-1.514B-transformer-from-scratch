@@ -21,8 +21,8 @@
 
 存储
 ----
-`/root/v21/scores/<profile>/score.npy`（float16，与文档序对齐）
-`/root/v21/scores/<profile>/keep.npy`（bool，同长度）
+`<HOME>/v21/scores/<profile>/score.npy`（float16，与文档序对齐）
+`<HOME>/v21/scores/<profile>/keep.npy`（bool，同长度）
 
     python _score_corpus.py --profiles guten_books law_zh eng_zh
     python _score_corpus.py --profiles guten_books --dry-run   # 只看分布不写盘
@@ -38,11 +38,11 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 
-V20 = pathlib.Path("/root/autodl-tmp/corpus-v20")
-V21 = pathlib.Path("/root/autodl-tmp/corpus-v21")
-SCORES = pathlib.Path("/root/v21/scores")
+V20 = pathlib.Path("<CKPT_DIR>/corpus-v20")
+V21 = pathlib.Path("<CKPT_DIR>/corpus-v21")
+SCORES = pathlib.Path("<HOME>/v21/scores")
 EOS = 1
 
 CJK = re.compile(r"[\u4e00-\u9fff]")
@@ -139,7 +139,7 @@ def main() -> int:
     a = ap.parse_args()
 
     from tokenizers import Tokenizer
-    tk = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    tk = Tokenizer.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
 
     for name in a.profiles:
         d = pathlib.Path(a.dir) if a.dir else load_profile(name)

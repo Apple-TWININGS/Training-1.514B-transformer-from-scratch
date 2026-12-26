@@ -4,7 +4,7 @@
 用法：
     python ops/sft/_filter_sft_facts.py --sft /path/mix.jsonl \
         --out /path/mix.factclean.jsonl \
-        --report /root/_fact_filter_report.json \
+        --report <HOME>/_fact_filter_report.json \
         --tags knowledge,know,wikidata,k12,domain --max-rate 0.30
 
 行为：

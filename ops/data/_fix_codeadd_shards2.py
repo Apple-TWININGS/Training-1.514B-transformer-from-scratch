@@ -10,7 +10,7 @@ import pathlib
 import subprocess
 import sys
 
-D = pathlib.Path("/root/autodl-tmp/corpus-v21/code_add")
+D = pathlib.Path("<CKPT_DIR>/corpus-v21/code_add")
 FULL = D / "code_add_full.bin"
 N = 8
 MIN = 1_000_000_000
@@ -25,8 +25,8 @@ def main() -> int:
         for p in D.glob("*.bin"):
             p.unlink()
         print("→ 重建 code_add …", flush=True)
-        subprocess.run([sys.executable, "-u", "/root/repo/ops/data/_build_code_add2.py"],
-                       check=True, cwd="/root/repo")
+        subprocess.run([sys.executable, "-u", "<HOME>/repo/ops/data/_build_code_add2.py"],
+                       check=True, cwd="<HOME>/repo")
     src = sorted((p for p in D.glob("*.bin") if p.is_file()), key=lambda p: -p.stat().st_size)[0]
     if src.stat().st_size < MIN:
         print("❌ 源文件仍太小")

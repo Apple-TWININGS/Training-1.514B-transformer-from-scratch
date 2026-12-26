@@ -3,12 +3,12 @@
 
 前置：先用同一份 latest.pt 各抽一份 raw 和 strip（在 002 上跑）
 
-    py D:\\_work\\rssh.py 002 --put ops/train/_extract_model.py /root/_extract_model.py
-    py D:\\_work\\rssh.py 002 --put ops/train/_verify_extract_strip.py /root/_verify_strip.py
+    py D:\\_work\\rssh.py 002 --put ops/train/_extract_model.py <HOME>/_extract_model.py
+    py D:\\_work\\rssh.py 002 --put ops/train/_verify_extract_strip.py <HOME>/_verify_strip.py
     # 抽两份（各 6 GB，跑完记得删）
-    py D:\\_work\\rssh.py 002 "cd /root && python _extract_model.py latest.pt archive/_probe_raw.pt"
-    py D:\\_work\\rssh.py 002 "cd /root && python _extract_model.py --strip latest.pt archive/_probe_strip.pt"
-    py D:\\_work\\rssh.py 002 "cd /root/repo && python /root/_verify_strip.py"
+    py D:\\_work\\rssh.py 002 "cd <HOME> && python _extract_model.py latest.pt archive/_probe_raw.pt"
+    py D:\\_work\\rssh.py 002 "cd <HOME> && python _extract_model.py --strip latest.pt archive/_probe_strip.pt"
+    py D:\\_work\\rssh.py 002 "cd <HOME>/repo && python <HOME>/_verify_strip.py"
 
 全程 CPU：map_location="cpu"，不碰显卡，不影响正在跑的 DDP；约 6 GB 内存。
 """
@@ -16,9 +16,9 @@ import sys
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 
-ARC = "/root/autodl-tmp/ckpt_31b_v2/archive/"
+ARC = "<CKPT_DIR>/ckpt_31b_v2/archive/"
 P_RAW, P_STRIP = ARC + "_probe_raw.pt", ARC + "_probe_strip.pt"
 
 raw = torch.load(P_RAW, map_location="cpu", weights_only=False, mmap=True)

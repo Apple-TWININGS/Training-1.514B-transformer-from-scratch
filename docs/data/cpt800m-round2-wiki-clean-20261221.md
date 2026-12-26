@@ -1,6 +1,6 @@
 # cpt800m 第二轮清洗执行记录：wiki（2026-12-21）
 
-> 执行人：audit-knowledge；机器：002；输入只读源 `/root/autodl-tmp/corpus-knowledge-cpt/cpt800m_clean/wiki/clean__part-000..007.bin`；输出新目录 `/root/autodl-tmp/corpus-knowledge-cpt/cpt800m_round2/wiki/`。未修改源目录/manifest、未训练、未 commit；只处理 wiki，未触碰 code/mnbvc/subject/edu/k12。
+> 执行人：audit-knowledge；机器：002；输入只读源 `<CKPT_DIR>/corpus-knowledge-cpt/cpt800m_clean/wiki/clean__part-000..007.bin`；输出新目录 `<CKPT_DIR>/corpus-knowledge-cpt/cpt800m_round2/wiki/`。未修改源目录/manifest、未训练、未 commit；只处理 wiki，未触碰 code/mnbvc/subject/edu/k12。
 
 ## 结果
 

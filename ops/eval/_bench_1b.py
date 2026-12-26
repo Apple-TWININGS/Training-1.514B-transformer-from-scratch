@@ -17,7 +17,7 @@ import time
 
 import torch
 
-sys.path.insert(0, "/root/autodl-tmp/evrepo")
+sys.path.insert(0, "<CKPT_DIR>/evrepo")
 from research.pretrain500 import GPT500  # noqa: E402
 
 VOCAB = 65536
@@ -107,7 +107,7 @@ def main():
           flush=True)
     print(f"20.6B token 单卡 A800：{hours:.1f} 小时 = {hours/24:.1f} 天；"
           f"两卡数据并行 ≈ {hours/2:.1f} 小时", flush=True)
-    p = pathlib.Path("/root/eval/bench_1b.json")
+    p = pathlib.Path("<HOME>/eval/bench_1b.json")
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"写出 {p}", flush=True)
     return 0

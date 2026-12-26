@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Fast per-bucket quality stats: cross-doc near-dup, intra-doc rep, EOS health, language ratio.
 
-Usage: python ops/corpus/_bucket_stats.py --corp /root/autodl-tmp/corpus-v2-full-v8i4 \
-  --buckets agent_traj,instr,new_encyclopedia --max-docs 8000 --out /root/_bucket_stats.json
+Usage: python ops/corpus/_bucket_stats.py --corp <CKPT_DIR>/corpus-v2-full-v8i4 \
+  --buckets agent_traj,instr,new_encyclopedia --max-docs 8000 --out <HOME>/_bucket_stats.json
 """
 from __future__ import annotations
 
@@ -79,7 +79,7 @@ def main():
     ap.add_argument("--corp", required=True)
     ap.add_argument("--buckets", required=True)
     ap.add_argument("--max-docs", type=int, default=8000)
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     corp = pathlib.Path(a.corp)

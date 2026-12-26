@@ -6,7 +6,7 @@
   ② **全量**数 EOS → 篇数（不是抽样），与 manifest 的 docs 对账
   ③ 与 corpus-v15 同名 profile 比 token 变化（= 五轮闸在那类上砍掉多少）
 
-输出 /root/audit_main/audit_main.json + 控制台表格。
+输出 <HOME>/audit_main/audit_main.json + 控制台表格。
 """
 from __future__ import annotations
 
@@ -16,10 +16,10 @@ import time
 
 import numpy as np
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 V16 = T / "corpus-v16"
 V15 = T / "corpus-v15"
-OUT = pathlib.Path("/root/audit_main")
+OUT = pathlib.Path("<HOME>/audit_main")
 OUT.mkdir(exist_ok=True)
 EOS = 1
 CH = 64 * 1024 * 1024

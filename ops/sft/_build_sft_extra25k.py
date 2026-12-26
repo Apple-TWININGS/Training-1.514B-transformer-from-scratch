@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Build ~2,500 mixed SFT samples (math / common sense / emotion+philosophy / boundary)
 to add on top of the t2rb corpus."""
+import os
 import concurrent.futures as cf
 import json
 import math
@@ -9,7 +10,7 @@ import random
 import re
 import urllib.request
 
-KEY = "sk-4e21fe2d20ef44f8827865901eab4857"
+KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 URL = "https://api.deepseek.com/v1/chat/completions"
 OUT = pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\.cache\sft_extra")
 RND = random.Random(20261208)

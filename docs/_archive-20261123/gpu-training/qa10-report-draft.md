@@ -2,7 +2,7 @@
 
 采样：seed=1234 temperature=0.8 top_k=200 top_p=0.95 repeat_penalty=1.15 greedy=False
 问答模板：`'问：{q}\n答：'`；纯续写模板：`'{q}'`
-基座：`/root/autodl-tmp/Training-a-transformer-from-scratch/checkpoints/runs/e1e04d0216beee28.pt`；SFT：`/root/autodl-tmp/posttrain-sft-notes/sft-b.pt`；device=cuda:0
+基座：`<CKPT_DIR>/Training-a-transformer-from-scratch/checkpoints/runs/e1e04d0216beee28.pt`；SFT：`<CKPT_DIR>/posttrain-sft-notes/sft-b.pt`；device=cuda:0
 
 ## 生成长度上限 n=96 token（char 分词器：1 token ≈ 1 字）
 

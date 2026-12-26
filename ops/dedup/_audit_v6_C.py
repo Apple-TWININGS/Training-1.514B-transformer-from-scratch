@@ -37,7 +37,7 @@ import time
 
 import numpy as np
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 CACHE = T / "_auditC2"
 CACHE.mkdir(exist_ok=True)
 CH = 8_000_000          #: 每次读 800 万字节 = 400 万 token

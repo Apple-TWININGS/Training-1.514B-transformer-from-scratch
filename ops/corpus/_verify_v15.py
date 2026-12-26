@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """corpus-v15 验收：软链数 / 逐 profile 对账 / 总数对账 / EOS 抽检（全量 shard）
 
-用法：/root/miniconda3/bin/python /root/autodl-tmp/_verify_v15.py
+用法：<HOME>/miniconda3/bin/python <CKPT_DIR>/_verify_v15.py
 b1b 只有 2 GiB 内存 + 0.5 核 ⇒ 一律分块，不 memmap、不 np.asarray(int64)。
 """
 from __future__ import annotations
@@ -12,7 +12,7 @@ import pathlib
 
 import numpy as np
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 OUT = T / "corpus-v15"
 CH = 64 * 1024 * 1024  # 64 MB = 32M token
 

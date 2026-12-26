@@ -6,10 +6,10 @@
   2. 公式碎片页在切 token **之前**丢（`_quality_gate.page_is_formula_fragment`）；
   3. 产出的计数全部落 `_books_v4.json`，文档里每个数字都能回到这里。
 
-    python _build_books_v4.py --src /root/autodl-tmp/ocr_merged \
-        --tok /root/autodl-tmp/tokenizer65k/tokenizer.json \
-        --out /root/autodl-tmp/corpus-clean-v3/books_zh \
-        --report /root/repo/docs/_books_v4.md
+    python _build_books_v4.py --src <CKPT_DIR>/ocr_merged \
+        --tok <CKPT_DIR>/tokenizer65k/tokenizer.json \
+        --out <CKPT_DIR>/corpus-clean-v3/books_zh \
+        --report <HOME>/repo/docs/_books_v4.md
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from ops.corpus.page_dedupe import jaccard, minhash, strip_headers  # noqa: E402
 from ops.corpus._quality_gate import page_is_formula_fragment      # noqa: E402
 

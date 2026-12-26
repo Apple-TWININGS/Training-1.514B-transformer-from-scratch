@@ -7,16 +7,16 @@ import json
 import pathlib
 import sys
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 
-src = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py").read_text(encoding="utf-8")
+src = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py").read_text(encoding="utf-8")
 ns = {}
 i = src.index("BUCKETS: dict[str, list[str]] = {")
 j = src.index("\n}", i) + 2
 exec(src[i:j], ns)  # noqa: S102
 BUCKETS = ns["BUCKETS"]
 
-quota = json.loads(pathlib.Path("/root/v21/v21_quota_ACTIVE.json")
+quota = json.loads(pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json")
                    .read_text(encoding="utf-8"))["by_bucket"]
 from ops.corpus._block_sampler import BlockSampler  # noqa: PLC0415
 

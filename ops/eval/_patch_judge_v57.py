@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pathlib
 
-P = pathlib.Path("/root/repo/research/bench_judge.py")
+P = pathlib.Path("<HOME>/repo/research/bench_judge.py")
 
 OLD = "\n".join([
     '    if item.get("dim") == "code":',

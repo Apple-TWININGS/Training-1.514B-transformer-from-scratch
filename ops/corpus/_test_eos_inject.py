@@ -9,7 +9,7 @@
     `BlockSampler.next_tokens()` 返回的窗口里，EOS 到底多了没有。
 
 用法（在 002 上）：
-    cd /root/repo && PYTHONPATH=/root/repo /root/miniconda3/bin/python -u ops/corpus/_test_eos_inject.py
+    cd <HOME>/repo && PYTHONPATH=<HOME>/repo <HOME>/miniconda3/bin/python -u ops/corpus/_test_eos_inject.py
 """
 from __future__ import annotations
 

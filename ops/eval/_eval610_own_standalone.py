@@ -11,13 +11,13 @@ import time
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500  # noqa: E402
 from tokenizers import Tokenizer  # noqa: E402
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 EOS = 1
-BENCH = pathlib.Path("/root/autodl-tmp/bench")
+BENCH = pathlib.Path("<CKPT_DIR>/bench")
 SUITES = [("v3", 285), ("tool", 125), ("supp", 200)]
 
 

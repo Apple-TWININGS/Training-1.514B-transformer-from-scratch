@@ -2,8 +2,8 @@
 """610-long v1 答卷生成（结构化长答版；判分仍走 dist/judge_v5）。
 
 用法：
-  python ops/eval/_board610_long_run.py --ckpt /root/autodl-tmp/ckpt_ctv3.pt \
-      --out /root/autodl-tmp/eval/board/ctv3_610long.jsonl
+  python ops/eval/_board610_long_run.py --ckpt <CKPT_DIR>/ckpt_ctv3.pt \
+      --out <CKPT_DIR>/eval/board/ctv3_610long.jsonl
 """
 from __future__ import annotations
 

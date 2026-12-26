@@ -2,8 +2,8 @@
 """Assemble corpus-v2-full-v8i5 from v8i4: cleaned buckets + symlinks for the rest + updated manifest.
 
 Usage:
-  python ops/corpus/_build_v8i5.py --v8i4 /root/autodl-tmp/corpus-v2-full-v8i4 \
-     --cleaned /root/autodl-tmp/corpus-v2-full-v8i5_clean --out /root/autodl-tmp/corpus-v2-full-v8i5
+  python ops/corpus/_build_v8i5.py --v8i4 <CKPT_DIR>/corpus-v2-full-v8i4 \
+     --cleaned <CKPT_DIR>/corpus-v2-full-v8i5_clean --out <CKPT_DIR>/corpus-v2-full-v8i5
 """
 from __future__ import annotations
 

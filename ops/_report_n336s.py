@@ -58,7 +58,7 @@ def fetch() -> None:
         if dst.is_file():
             continue
         subprocess.run([sys.executable, str(SSH), "--env", ENV_B, "get",
-                        f"/root/autodl-tmp/{d}/{fn}", str(dst)],
+                        f"<CKPT_DIR>/{d}/{fn}", str(dst)],
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
 
 

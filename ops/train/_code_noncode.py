@@ -11,10 +11,10 @@ import re
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tok65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tok65k/tokenizer.json"
 PROFILES = {
-    "code_sc": pathlib.Path("/root/autodl-tmp/corpus-v20/code_sc"),
-    "dl_code": pathlib.Path("/root/autodl-tmp/corpus-v21/dl_code"),
+    "code_sc": pathlib.Path("<CKPT_DIR>/corpus-v20/code_sc"),
+    "dl_code": pathlib.Path("<CKPT_DIR>/corpus-v21/dl_code"),
 }
 NBLOCK, BLOCK, SEED = 400, 512, 20261106
 
@@ -99,6 +99,6 @@ print("\n=== 字典行最多的块 ===")
 for name in PROFILES:
     print(" ", name, out[name]["字典行最多 5 块"][:5])
 
-pathlib.Path("/root/_code_compare2.json").write_text(
+pathlib.Path("<HOME>/_code_compare2.json").write_text(
     json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-print("\n写出 /root/_code_compare2.json")
+print("\n写出 <HOME>/_code_compare2.json")

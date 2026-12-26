@@ -1,7 +1,7 @@
 #: worker 一键引导：起 OCR 分片 + 起对话页 + 建桌面快捷方式（可重复执行）
 $ErrorActionPreference = 'Continue'
-$py = 'C:\Users\夜神月GSK\AppData\Local\Programs\Python\Python312\python.exe'
-$repo = 'D:\from-laptop'
+$py = '<USER_HOME>\AppData\Local\Programs\Python\Python312\python.exe'
+$repo = '<LOCAL_DATA>'
 
 Write-Output '=== ① 起 OCR（4 分片，--of 16 与本机对齐）==='
 Get-Process python -ErrorAction SilentlyContinue | ForEach-Object {
@@ -11,7 +11,7 @@ Get-Process python -ErrorAction SilentlyContinue | ForEach-Object {
 Start-Sleep -Seconds 2
 foreach ($k in 0..3) {
   Start-Process -FilePath $py `
-    -ArgumentList 'D:\_ocr_shard2.py', '--root', 'D:\from-laptop\books', '--shard', "$k", '--of', '16' `
+    -ArgumentList 'D:\_ocr_shard2.py', '--root', '<LOCAL_DATA>\books', '--shard', "$k", '--of', '16' `
     -WindowStyle Hidden `
     -RedirectStandardOutput "D:\_ocr$k.out" -RedirectStandardError "D:\_ocr$k.err" | Out-Null
 }

@@ -7,7 +7,7 @@
   3. 同一道题换 6 种问法 → 训练样本；最简单的算子额外 ×3
   4. 跑不通的（类型不匹配等）直接丢
 
-产物：/root/autodl-tmp/sft/api_gen/code_bank300.jsonl
+产物：<CKPT_DIR>/sft/api_gen/code_bank300.jsonl
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ import io
 import json
 import pathlib
 
-OUT = pathlib.Path("/root/autodl-tmp/sft/api_gen/code_bank300.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/api_gen/code_bank300.jsonl")
 
 #: (主名, 参数签名列表, 实现体, 中文描述, 输入样本列表)
 OPS = [

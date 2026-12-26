@@ -13,4 +13,4 @@ supp: 200 题 ← supp_200.json
   500 题 · 519s
   550 题 · 574s
   600 题 · 603s
-{"ckpt": "sft_ground-abstain-replay40-b100-lr1e-6.pt", "rows": 610, "out": "/root/autodl-tmp/eval/board/sft_ground-abstain-replay40-b100-lr1e-6_610.jsonl", "secs": 608.4}
+{"ckpt": "sft_ground-abstain-replay40-b100-lr1e-6.pt", "rows": 610, "out": "<CKPT_DIR>/eval/board/sft_ground-abstain-replay40-b100-lr1e-6_610.jsonl", "secs": 608.4}

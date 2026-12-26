@@ -18,11 +18,11 @@ import json
 import pathlib
 import re
 
-API = pathlib.Path("/root/autodl-tmp/sft/v8_11_api.jsonl")
-V810 = pathlib.Path("/root/autodl-tmp/sft/v8_10.jsonl")
-MONO = pathlib.Path("/root/autodl-tmp/sft/extra_20261122/单语-20261122.jsonl")
-HONEST = pathlib.Path("/root/autodl-tmp/sft/extra_20261122/单语与诚实-20261122.jsonl")
-OUT = pathlib.Path("/root/autodl-tmp/sft/v8_11.jsonl")
+API = pathlib.Path("<CKPT_DIR>/sft/v8_11_api.jsonl")
+V810 = pathlib.Path("<CKPT_DIR>/sft/v8_10.jsonl")
+MONO = pathlib.Path("<CKPT_DIR>/sft/extra_20261122/单语-20261122.jsonl")
+HONEST = pathlib.Path("<CKPT_DIR>/sft/extra_20261122/单语与诚实-20261122.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/v8_11.jsonl")
 
 PERSONA = re.compile(r"陈深|老姚|夜神月|千亿参数|万卡集群|黑框眼镜|恐龙睡衣")
 CHAT_CAP = 40_000

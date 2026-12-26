@@ -33,8 +33,8 @@ from collections import Counter
 
 import zstandard as zstd
 
-RAW = pathlib.Path("/root/autodl-tmp/corpus-raw")
-CLEAN = pathlib.Path("/root/autodl-tmp/corpus-clean")
+RAW = pathlib.Path("<CKPT_DIR>/corpus-raw")
+CLEAN = pathlib.Path("<CKPT_DIR>/corpus-clean")
 BOILER = CLEAN / "_boiler.txt"
 STATS = CLEAN / "_stats.jsonl"
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")

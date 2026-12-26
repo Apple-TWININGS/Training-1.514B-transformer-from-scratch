@@ -7,11 +7,11 @@
   · 从 projector_align100_1126.pt 继续（先 OCR 对齐、再场景描述，避免灾难性遗忘用的 lr 更小）。
 
 用法（051）：
-  python ops/vlm/train_instruct.py --pairs /root/autodl-tmp/vlm_scene/allava_pairs.jsonl \
-      --ckpt /root/autodl-tmp/ckpt_100p/base100p.pt \
-      --init-proj /root/autodl-tmp/vlm_data/projector_align100_1126.pt \
+  python ops/vlm/train_instruct.py --pairs <CKPT_DIR>/vlm_scene/allava_pairs.jsonl \
+      --ckpt <CKPT_DIR>/ckpt_100p/base100p.pt \
+      --init-proj <CKPT_DIR>/vlm_data/projector_align100_1126.pt \
       --steps 3000 --batch 4 --lr 3e-4 \
-      --out /root/autodl-tmp/vlm_data/projector_scene_1126.pt
+      --out <CKPT_DIR>/vlm_data/projector_scene_1126.pt
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ import time
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500          # noqa: E402
 from ops.vlm.projector import VisionProjector    # noqa: E402
 
@@ -58,9 +58,9 @@ def load_backbone(path, dev, dtype):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pairs", required=True)
-    ap.add_argument("--ckpt", default="/root/autodl-tmp/ckpt_100p/base100p.pt")
-    ap.add_argument("--init-proj", default="/root/autodl-tmp/vlm_data/projector_align100_1126.pt")
-    ap.add_argument("--out", default="/root/autodl-tmp/vlm_data/projector_scene_1126.pt")
+    ap.add_argument("--ckpt", default="<CKPT_DIR>/ckpt_100p/base100p.pt")
+    ap.add_argument("--init-proj", default="<CKPT_DIR>/vlm_data/projector_align100_1126.pt")
+    ap.add_argument("--out", default="<CKPT_DIR>/vlm_data/projector_scene_1126.pt")
     ap.add_argument("--siglip", default="google/siglip-so400m-patch14-384")
     ap.add_argument("--steps", type=int, default=3000)
     ap.add_argument("--batch", type=int, default=4)
@@ -74,7 +74,7 @@ def main() -> int:
     from tokenizers import Tokenizer
     from transformers import AutoImageProcessor, SiglipModel
 
-    tok = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    tok = Tokenizer.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     dtype = torch.bfloat16 if dev == "cuda" else torch.float32
     model, arch = load_backbone(a.ckpt, dev, dtype)

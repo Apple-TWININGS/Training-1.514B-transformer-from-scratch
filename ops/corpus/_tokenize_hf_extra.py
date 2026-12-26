@@ -7,9 +7,9 @@ import sys
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+TOK = Tokenizer.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
 EOS = 1
-OUT = pathlib.Path("/root/autodl-tmp/hf_extra/bins")
+OUT = pathlib.Path("<CKPT_DIR>/hf_extra/bins")
 OUT.mkdir(parents=True, exist_ok=True)
 
 
@@ -38,7 +38,7 @@ def write_bin(name, texts, max_tokens=None):
 
 
 def math1m():
-    p = "/root/autodl-tmp/hf_extra/math1m.json"
+    p = "<CKPT_DIR>/hf_extra/math1m.json"
     with open(p, encoding="utf-8", errors="ignore") as f:
         for line in f:
             try:
@@ -54,7 +54,7 @@ def math1m():
 
 def mathinstr():
     import pandas as pd
-    df = pd.read_parquet("/root/autodl-tmp/hf_extra/mathinstr.parquet")
+    df = pd.read_parquet("<CKPT_DIR>/hf_extra/mathinstr.parquet")
     for msgs in df["messages"]:
         try:
             user = next(m["content"] for m in msgs if m.get("role") == "user")
@@ -65,7 +65,7 @@ def mathinstr():
 
 
 def openqa():
-    p = "/root/autodl-tmp/hf_extra/openqa50k.jsonl"
+    p = "<CKPT_DIR>/hf_extra/openqa50k.jsonl"
     with open(p, encoding="utf-8", errors="ignore") as f:
         for line in f:
             try:
@@ -81,7 +81,7 @@ def openqa():
 
 def dialogue():
     import csv
-    p = "/root/autodl-tmp/hf_extra/dialogue.csv"
+    p = "<CKPT_DIR>/hf_extra/dialogue.csv"
     with open(p, encoding="utf-8", errors="ignore", newline="") as f:
         rd = csv.DictReader(f)
         for row in rd:

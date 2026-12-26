@@ -12,7 +12,7 @@
      —— 严格口径会把「以下是代码：…」整题判死，两者都要报
 
 用法：
-  python ops/eval/bench_v3.py --ckpt /root/.../latest.pt --out /root/monitor/bench/v3_460k.json
+  python ops/eval/bench_v3.py --ckpt <HOME>/.../latest.pt --out <HOME>/monitor/bench/v3_460k.json
   python ops/eval/bench_v3.py --ckpt ... --limit 20          # 冒烟
   python ops/eval/bench_v3.py --ckpt ... --no-ban-ngram      # 对照（不推荐）
 """
@@ -28,10 +28,10 @@ import time
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 
-BENCH = "/root/repo/docs/bench/bench300-v3.json"
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+BENCH = "<HOME>/repo/docs/bench/bench300-v3.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 STRIP = ("module.", "_orig_mod.")
 MATH_HINT = re.compile(r"(算|乘|除|加|减|多少|几|求|等于)")
 

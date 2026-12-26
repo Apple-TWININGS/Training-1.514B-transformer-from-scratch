@@ -109,7 +109,7 @@ def build(n, seed=20261112):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=6000)
-    ap.add_argument("--out", default="/root/autodl-tmp/sft/honest_6k.json")
+    ap.add_argument("--out", default="<CKPT_DIR>/sft/honest_6k.json")
     a = ap.parse_args()
     rows = build(a.n)
     os.makedirs(os.path.dirname(a.out), exist_ok=True)

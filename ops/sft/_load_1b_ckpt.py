@@ -15,7 +15,7 @@ state_dict 里会出现两个键（都指向同一份数据），这不是错误
 
 用法：
   from _load_1b_ckpt import load_1b_into
-  meta = load_1b_into(model, "/root/autodl-tmp/ckpt_31b_v2/ckpt_stable_step200200.pt")
+  meta = load_1b_into(model, "<CKPT_DIR>/ckpt_31b_v2/ckpt_stable_step200200.pt")
 
 自检（不真正加载权重，只用 meta 设备比键名）：
   python ops/sft/_load_1b_ckpt.py --ckpt <path>
@@ -133,6 +133,6 @@ def _selfcheck(ckpt: str) -> int:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ckpt", default="/root/autodl-tmp/ckpt_31b_v2/ckpt_stable_step200200.pt")
+    ap.add_argument("--ckpt", default="<CKPT_DIR>/ckpt_31b_v2/ckpt_stable_step200200.pt")
     a = ap.parse_args()
     raise SystemExit(_selfcheck(a.ckpt))

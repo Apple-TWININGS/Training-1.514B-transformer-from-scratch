@@ -17,7 +17,7 @@
 轮数   = 配额 / 可用量；profile 份额 = 桶配额 × pw_p / Σpw_p
 
 用法
-  python ops/monitor/mask_table.py            # 打印 + 写 /root/_mask_table.json
+  python ops/monitor/mask_table.py            # 打印 + 写 <HOME>/_mask_table.json
   python ops/monitor/mask_table.py --jobs 2   # 并行度（默认 2，避免饿死训练的数据预取）
 """
 import argparse
@@ -29,13 +29,13 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 
 import numpy as np
 
-NEW = pathlib.Path("/root/autodl-tmp/corpus-v21")
-V20 = pathlib.Path("/root/autodl-tmp/corpus-v20")
-MASKS = pathlib.Path("/root/v21/masks")
-QUOTA = pathlib.Path("/root/v21/v21_quota_ACTIVE.json")
-PROF_F = pathlib.Path("/root/v21/v21_profiles_v3.json")
-TRAINER = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py")
-OUT = pathlib.Path("/root/_mask_table.json")
+NEW = pathlib.Path("<CKPT_DIR>/corpus-v21")
+V20 = pathlib.Path("<CKPT_DIR>/corpus-v20")
+MASKS = pathlib.Path("<HOME>/v21/masks")
+QUOTA = pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json")
+PROF_F = pathlib.Path("<HOME>/v21/v21_profiles_v3.json")
+TRAINER = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py")
+OUT = pathlib.Path("<HOME>/_mask_table.json")
 MIN_LEN = 64
 
 

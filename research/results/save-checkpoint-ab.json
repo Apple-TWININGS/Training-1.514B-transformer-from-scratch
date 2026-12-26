@@ -172,6 +172,6 @@
  "probe_ran": true,
  "n_probe_groups": 18,
  "checkpoint_saved_only_when_asked": true,
- "checkpoint_path_example": "C:\\Users\\夜神月~1\\AppData\\Local\\Temp\\tmpa7pmj3b7\\ckpt\\runs\\24a09746345f391f.pt",
+ "checkpoint_path_example": "<USER_HOME>\\AppData\\Local\\Temp\\tmpa7pmj3b7\\ckpt\\runs\\24a09746345f391f.pt",
  "all_ok": true
 }

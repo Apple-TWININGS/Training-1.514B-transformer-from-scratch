@@ -24,7 +24,7 @@ from collections import Counter
 DIRS = [
     pathlib.Path(r"D:\my_projects\Training-a-transformer-from-scratch\小模型语料"),
     pathlib.Path(r"D:\my_projects\陈深的世界"),
-    pathlib.Path(r"C:\Users\wangx37\.dsh\attachments\v1\files\1d"),
+    pathlib.Path(r"<USER_HOME>\.dsh\attachments\v1\files\1d"),
 ]
 OUT = pathlib.Path(r"D:\my_projects\Training-a-transformer-from-scratch\docs\evidence-20261028\sft_corpus_dup.json")
 

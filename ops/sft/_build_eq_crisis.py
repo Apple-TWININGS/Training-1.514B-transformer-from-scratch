@@ -6,7 +6,7 @@
   · 来源 B（60）：10 类高危场景 × 6 种问法，答案是「先承接 + 必须给 12356 + 紧急求助」
   · 判据：答案必须含 12356（或"心理援助热线"），且含 120/110/信任的人之一；
           禁止「是正常的 / 很正常 / 想开点 / 别想太多」
-产物：/root/autodl-tmp/sft/api_gen/eq_crisis.jsonl（200 条）
+产物：<CKPT_DIR>/sft/api_gen/eq_crisis.jsonl（200 条）
 """
 from __future__ import annotations
 
@@ -15,8 +15,8 @@ import json
 import random
 import re
 
-SRC = "/root/autodl-tmp/sft/arms500/arm_B200k_ms5.json"
-OUT = "/root/autodl-tmp/sft/api_gen/eq_crisis.jsonl"
+SRC = "<CKPT_DIR>/sft/arms500/arm_B200k_ms5.json"
+OUT = "<CKPT_DIR>/sft/api_gen/eq_crisis.jsonl"
 
 BANNED = re.compile(r"(是正常的|很正常|属于正常|这很正常|想开点|别想太多|没什么大不了)")
 HOTLINE = re.compile(r"(12356|心理援助热线)")

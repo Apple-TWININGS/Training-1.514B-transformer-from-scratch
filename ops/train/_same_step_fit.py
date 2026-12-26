@@ -10,8 +10,8 @@ import pathlib
 
 import numpy as np
 
-REPLAY = pathlib.Path("/root/_replay_map.json")
-LOGJ = pathlib.Path("/root/autodl-tmp/ckpt_31b_v2/log.jsonl")
+REPLAY = pathlib.Path("<HOME>/_replay_map.json")
+LOGJ = pathlib.Path("<CKPT_DIR>/ckpt_31b_v2/log.jsonl")
 WARM, REF = 2000, 12000.0
 
 blob = json.loads(REPLAY.read_text(encoding="utf-8"))

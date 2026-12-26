@@ -8,8 +8,8 @@
     4. 对得上的才 `rm`，并记进 `docs/删除台账.md`。
 
 用法：
-    python ops/safe_delete.py --env gpu.env.oldbox --remote-dir /root/autodl-tmp/n336 --pattern "*.pt" --dry-run
-    python ops/safe_delete.py --env gpu.env.oldbox --remote-dir /root/autodl-tmp/n336 --pattern "*.pt" --delete
+    python ops/safe_delete.py --env gpu.env.oldbox --remote-dir <CKPT_DIR>/n336 --pattern "*.pt" --dry-run
+    python ops/safe_delete.py --env gpu.env.oldbox --remote-dir <CKPT_DIR>/n336 --pattern "*.pt" --delete
 """
 from __future__ import annotations
 

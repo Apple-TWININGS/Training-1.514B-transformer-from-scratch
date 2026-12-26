@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Build a 200-item K12 knowledge + common-sense exam (180 textbook-grounded + 20 trick)."""
 from __future__ import annotations
+import os
 
 import concurrent.futures as cf
 import json
@@ -9,7 +10,7 @@ import random
 import re
 import urllib.request
 
-KEY = "sk-21975494a88f451e89b281a75cfba219"
+KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 URL = "https://api.deepseek.com/v1/chat/completions"
 SRC = pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\.cache\k12_src")
 OUT = pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\.cache\eval_k12_200.jsonl")

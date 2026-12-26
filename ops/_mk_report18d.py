@@ -21,8 +21,8 @@ def fmt_tok(x):
 L = []
 w = L.append
 w("# 退火语料 `code18d` 全桶审计（2026-12-09）\n")
-w("> 机器：002（autodl-container-304c4b8481-b1c13239，112 核，训练占用 100% GPU 未受影响）  ")
-w("> 语料：`/root/autodl-tmp/corpus-v2-full-v8ianneal-code18d`（`anneal-code18d-20261209`）  ")
+w("> 机器：002（<CONTAINER>，112 核，训练占用 100% GPU 未受影响）  ")
+w("> 语料：`<CKPT_DIR>/corpus-v2-full-v8ianneal-code18d`（`anneal-code18d-20261209`）  ")
 w("> 审计方式：**只读**。全量 EOS 计数扫描 234 个 shard（52.96 GB 顺序读，47 s），每桶最多读 2 个 shard 的头部 400 万 token 解码抽样 20 篇，每桶 300 篇 sha1 跨桶比对。  ")
 w("> 原始数据：`docs/data/anneal-code18d-audit-20261209.json`；复现脚本：`ops/_audit_all18d.py`（远端）+ `ops/_report18d.py`（本地）。\n")
 w("## 0. 结论\n")
@@ -123,9 +123,9 @@ w("6. 在退火中段（0.75/0.90 stage）复测这些桶的复读率与 CJK 漂
 
 w("## 8. 复现\n")
 w("```bash")
-w("# 0) 上传远端审计脚本到 /root/_audit_all18d.py（sftp put），然后运行")
-w("#    只读，约 50 s；输出 /root/_audit_all18d.json 与 /root/_audit_all18d.log")
-w("/root/miniconda3/bin/python -u /root/_audit_all18d.py")
+w("# 0) 上传远端审计脚本到 <HOME>/_audit_all18d.py（sftp put），然后运行")
+w("#    只读，约 50 s；输出 <HOME>/_audit_all18d.json 与 <HOME>/_audit_all18d.log")
+w("<HOME>/miniconda3/bin/python -u <HOME>/_audit_all18d.py")
 w("# 本地后处理：修正桶分类、重算 flags 写回 JSON，再生成报告")
 w("python ops/_report18d.py")
 w("python ops/_mk_report18d.py")

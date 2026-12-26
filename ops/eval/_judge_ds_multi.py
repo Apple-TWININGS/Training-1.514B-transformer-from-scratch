@@ -10,11 +10,11 @@ KEY = os.environ["DEEPSEEK_API_KEY"]
 BASE = "https://api.deepseek.com/chat/completions"
 MODEL = "deepseek-chat"
 BATCH = 10
-OUT = pathlib.Path("/root/autodl-tmp/eval/ds_judge_multi.json")
+OUT = pathlib.Path("<CKPT_DIR>/eval/ds_judge_multi.json")
 
-SUITES = {"v3": "/root/repo/docs/bench/bench300-v3-1123.json",
-          "tool": "/root/autodl-tmp/bench/tool_125.json",
-          "supp": "/root/autodl-tmp/bench/supp_200.json"}
+SUITES = {"v3": "<HOME>/repo/docs/bench/bench300-v3-1123.json",
+          "tool": "<CKPT_DIR>/bench/tool_125.json",
+          "supp": "<CKPT_DIR>/bench/supp_200.json"}
 bench = {}
 for s, p in SUITES.items():
     if pathlib.Path(p).is_file():
@@ -22,9 +22,9 @@ for s, p in SUITES.items():
             bench[(s, int(it["id"]))] = it
 
 TARGETS = [
-    ("qwen25-1.5b-inst", "/root/autodl-tmp/eval_hf/qwen25-1.5b-inst_610_{s}.jsonl"),
-    ("llama-3.2-1b-instruct", "/root/autodl-tmp/eval_hf/llama-3.2-1b-instruct_610_{s}.jsonl"),
-    ("qwen3-1.7b", "/root/autodl-tmp/eval_hf/qwen3-1.7b_610_{s}.jsonl"),
+    ("qwen25-1.5b-inst", "<CKPT_DIR>/eval_hf/qwen25-1.5b-inst_610_{s}.jsonl"),
+    ("llama-3.2-1b-instruct", "<CKPT_DIR>/eval_hf/llama-3.2-1b-instruct_610_{s}.jsonl"),
+    ("qwen3-1.7b", "<CKPT_DIR>/eval_hf/qwen3-1.7b_610_{s}.jsonl"),
 ]
 SYS = ("你是严格的阅卷老师。给每题：问题、参考要点、考生答案。"
        "只判事实与要求是否满足，不看长短文采。"

@@ -41,7 +41,7 @@ import time
 import urllib.error
 import urllib.request
 
-OUT = pathlib.Path("/root/autodl-tmp/sft/cot_zh_business_v1.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/cot_zh_business_v1.jsonl")
 API = "https://api.deepseek.com/chat/completions"
 
 #: ── 四类业务场景的种子题（每条会展开成一道具体题）──────────────

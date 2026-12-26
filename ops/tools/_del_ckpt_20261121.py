@@ -8,7 +8,7 @@ import json
 import pathlib
 import shutil
 
-ROOT = pathlib.Path(r"E:\checkpoints")
+ROOT = pathlib.Path(r"<ARCHIVE>")
 TARGETS = [
     "S16_arms/s16_arm6.pt",
     "S16_arms/s16_arm7.pt",

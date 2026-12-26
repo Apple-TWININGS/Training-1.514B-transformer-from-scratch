@@ -6584,7 +6584,7 @@
    "steps": null
   },
   "sft_bulk_A": {
-   "path": "/root/autodl-tmp/sft-bulk/sft-A.pt",
+   "path": "<CKPT_DIR>/sft-bulk/sft-A.pt",
    "tokenizer": "char",
    "params": 110418432,
    "block_size": 1024,
@@ -6593,7 +6593,7 @@
    "steps": null
   },
   "sft_A15": {
-   "path": "/root/autodl-tmp/sft-lr15/sft-A15.pt",
+   "path": "<CKPT_DIR>/sft-lr15/sft-A15.pt",
    "tokenizer": "char",
    "params": 110418432,
    "block_size": 1024,
@@ -6602,7 +6602,7 @@
    "steps": null
   },
   "sft_cont": {
-   "path": "/root/autodl-tmp/sft-lr15/sft-cont.pt",
+   "path": "<CKPT_DIR>/sft-lr15/sft-cont.pt",
    "tokenizer": "char",
    "params": 110418432,
    "block_size": 1024,

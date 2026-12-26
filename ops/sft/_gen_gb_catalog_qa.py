@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """从国标目录生成「标准号 → 要点」问答（2026-11-13）
 
-输入：/root/autodl-tmp/gb_catalog/gb_catalog.jsonl（~8 万条，字段 code/title/nature/state/issue/act）
-输出：/root/autodl-tmp/sft/api_gen/gb_catalog.jsonl（tag=gb_catalog）
+输入：<CKPT_DIR>/gb_catalog/gb_catalog.jsonl（~8 万条，字段 code/title/nature/state/issue/act）
+输出：<CKPT_DIR>/sft/api_gen/gb_catalog.jsonl（tag=gb_catalog）
 
 设计：
   · **只教"现行/即将实施"为主**（约 5 万），废止的抽 3,000 条做"已废止"识别
@@ -19,8 +19,8 @@ import json
 import random
 import re
 
-SRC = "/root/autodl-tmp/gb_catalog/gb_catalog.jsonl"
-OUT = "/root/autodl-tmp/sft/api_gen/gb_catalog.jsonl"
+SRC = "<CKPT_DIR>/gb_catalog/gb_catalog.jsonl"
+OUT = "<CKPT_DIR>/sft/api_gen/gb_catalog.jsonl"
 PICK_CURRENT = 20_000
 PICK_OLD = 3_000
 

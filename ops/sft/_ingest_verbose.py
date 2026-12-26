@@ -9,9 +9,9 @@ import json
 import pathlib
 import re
 
-TASKS = pathlib.Path("/root/autodl-tmp/sft/verbose_tasks_A.jsonl")
-DONE = pathlib.Path("/root/autodl-tmp/sft/verbose_done_A.jsonl")
-OUT = pathlib.Path("/root/autodl-tmp/sft/verbose_A.jsonl")
+TASKS = pathlib.Path("<CKPT_DIR>/sft/verbose_tasks_A.jsonl")
+DONE = pathlib.Path("<CKPT_DIR>/sft/verbose_done_A.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/verbose_A.jsonl")
 
 
 def main() -> int:

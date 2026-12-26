@@ -1,7 +1,7 @@
 # 预训练语料「知识密度与事实一致性」审计（2026-12-11）
 
-> 机器：002（`autodl-container-304c4b8481-b1c13239`），训练进程（step 223,010/233,078）全程未动
-> 语料：`/root/autodl-tmp/corpus-v2-full-v8ianneal-clean/`（`v8ianneal-clean2-20261209`，33 桶 / 69 shard / 10.10 GB / 5.043B token / 10,821,290 篇）
+> 机器：002（`<CONTAINER>`），训练进程（step 223,010/233,078）全程未动
+> 语料：`<CKPT_DIR>/corpus-v2-full-v8ianneal-clean/`（`v8ianneal-clean2-20261209`，33 桶 / 69 shard / 10.10 GB / 5.043B token / 10,821,290 篇）
 > 方式：**只读**。所有脚本经 ssh stdin 管道执行（`python -` / `bash -s`），未在 002 落任何文件；只读命令为 `cat/ls/du/grep/stat/np.fromfile`。
 > 对照：`corpus-v2-full-v8h` / `v8i4` / `v8i17` 的 manifest + `corpus-v2-full-v8ianneal-code18d`（清洗前，26.475B）
 > 错题来源：`.cache/wrong_items_for_audit.json`（12 条）
@@ -11,7 +11,7 @@
 
 ## 0. 摘要（先给结论）
 
-1. **退火语料不是「全量清洗」，而是「每桶头部 200M token 抽样」**。`/root/_clean_corpus_002b.py` 里写死 `LIMIT = 200_000_000`（注释：*"每桶最多清洗 2 亿 token，够 2B 池用"*）。首批 11 个桶里有 8 个被截断，只保留原始 shard 流的开头 200M token：`new_zh` 4.51B→199.9M（**4.4%**）、`replay_en` 12.53B→199.2M（**1.6%**）、`new_encyclopedia` 2.72B→199.2M（**7.3%**）、`replay_code` 1.20B→185.9M（**15.5%**）。已用 head-64 token 逐一比对证实（`new_zh`、`new_encyclopedia` 与 code18d 对应 shard 头部逐 token 相同）。
+1. **退火语料不是「全量清洗」，而是「每桶头部 200M token 抽样」**。`<HOME>/_clean_corpus_002b.py` 里写死 `LIMIT = 200_000_000`（注释：*"每桶最多清洗 2 亿 token，够 2B 池用"*）。首批 11 个桶里有 8 个被截断，只保留原始 shard 流的开头 200M token：`new_zh` 4.51B→199.9M（**4.4%**）、`replay_en` 12.53B→199.2M（**1.6%**）、`new_encyclopedia` 2.72B→199.2M（**7.3%**）、`replay_code` 1.20B→185.9M（**15.5%**）。已用 head-64 token 逐一比对证实（`new_zh`、`new_encyclopedia` 与 code18d 对应 shard 头部逐 token 相同）。
 2. **`new_encyclopedia` 里没有维基百科，只有图书**。code18d 的 encyclopedia 由「`books_zh2`（书）+ `encyclopedia__enc0x` + `zhwiki_clean`（37 个 shard，1.79B token）」按顺序拼接，**中文维基在尾部**；头部 200M 截断后，退火拿到的 100% 是 `books_zh2__train.bin` 的前 200M——**扫描版中文图书库**：以理科教材/专著为主（费曼物理学讲义、大学物理、固体物理、低温超流、粒子物理、数学分析仿射几何、量化投资/高频交易/证券），但也混有历史/文化类图书（全量计数：孔子 1,423 篇、长城 797 篇、科举 575 篇、蔡伦 29 篇）。全量分类：图书 **99.5%**，维基条目 **0.4%**（且多为书里提到"维基百科"）。
 3. **退火实际只消耗 ~4.24B token（21,578 步 × 196,608 tok/step），是权重周期 11.31B 的 37.5%**。后果：`new_zh` 在最后 4.24B 里被重复 **6.5 遍**、`new_encyclopedia` **4.3 遍**，而 `new_k12`（13.4M）、`new_law_zh`（38.8M）、`new_edu_zh`（47.3M）、`new_subject`（116M）各自只有 **0.1–0.8 遍**。日志实测抽样（1,578 次）与 manifest 权重一致（new_zh 31.6%/目标 30.6%，encyclopedia 20.3%/20.0%），**执行没问题，是语料供给和预算的问题**。
 4. **知识密度实测**：中文桶里 KD（数字/年份/书名/专名/定义句密度，分/千汉字）`new_zh_mnbvc` 58.9（判决书数字虚高，不可比）> `new_encyclopedia` 39.5 > `new_zh` 18.6 ≈ `new_law_zh` 17.9 > `new_edu_zh` 16.2；但**定义首句率全场 ≤9%**，中位文档 500–1000 token、34 段（大量 PDF 断行），**截断率 60–98%**——文档普遍被切在句中，不是"标题+首段+段落"的完整条目。
@@ -275,5 +275,5 @@ Qwen2.5-1.5B 的 18T token 语料里，中文百科/教材/问答占比高且**�
 ## 9. 复现与校验
 
 - 远端只读脚本（本机 `%TEMP%\factaudit\`，另存 `C:\Users\Public\factaudit\`）：`s1_manifest.py`（4 版 manifest）、`s2_metrics.py`（EOS 全量计数 + 400 篇/桶指标 + 样例）、`s3_dup.py`（去重）、`s4_trace.py`（错题溯源）、`s5_enc.py`（百科全量分类）、`s6_cov.py`（覆盖率 + head 比对）、`s7_shards.py`（code18d shard 级 wiki 密度）、`s8_head.py`（head-64 比对）、`s9_human.py`（人文实体全量计数）。
-- 全部通过 `Get-Content -Raw script.py | ssh ... "/root/miniconda3/bin/python -"` 执行，**002 上零文件写入**；训练进程（pid 378425/378496/378497）未触碰。
+- 全部通过 `Get-Content -Raw script.py | ssh ... "<HOME>/miniconda3/bin/python -"` 执行，**002 上零文件写入**；训练进程（pid 378425/378496/378497）未触碰。
 - 关键交叉校验：① clean `new_zh-000.bin` 与 code18d `new_zh-000.bin` 前 64 token 相同；② clean `new_encyclopedia-000.bin` 与 code18d `books_zh2__train.bin` 前 40 token 相同；③ manifest `total_train_tokens` 5,043,123,019 = Σshard 字节/2；④ 训练日志 223,010 步 × 196,608 tok/step = 43.85B，与"已看 43.85B"一致；⑤ 45.825B ÷ 196,608 = 233,078 步，与 `--tokens 45.825e9` 一致。

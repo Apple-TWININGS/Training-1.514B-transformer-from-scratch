@@ -18,8 +18,8 @@ import re
 import numpy as np
 from tokenizers import Tokenizer
 
-ROOT = "/root/autodl-tmp/corpus-v21"
-TOK = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+ROOT = "<CKPT_DIR>/corpus-v21"
+TOK = Tokenizer.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
 WIN = 1 << 19          # 每个窗口 512K token
 N_WIN = 4              # 每桶 4 个窗口 ≈ 2M token
 random.seed(20261111)

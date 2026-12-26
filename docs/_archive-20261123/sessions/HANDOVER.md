@@ -35,16 +35,16 @@ context  = 4096 训练 → 8K 继续 → 32K 推理（YaRN factor≈4）
 
 | env 名 | 地址 | 规格 | 角色 | 状态 |
 |---|---|---|---|---|
-| **`gpu.env.b1b`** | nma1:20639 | A800 80G · **CPU 0.5 核** · 2 GiB · 186G 盘 | **训练机 + 语料落点** | ✅ 通 |
-| **`gpu.env.nma1b`（019）** | nma1:41577 | **14 核**（有卡时）· 1007 GB RAM · 80G 盘 | **处理站** | ✅ 通 |
-| **`gpu.env.worker`** | 172.31.115.233 | i9-9880H 8C16T · 15.9 GB · 400 GB | 白天用 · **MacBook 电池撑不住** | ❌ 离线 |
-| **`gpu.env.4932`** | nma1:45932 | **0.5 核** · 1007 GB · 50G 盘（20G 空） | **冷存储** | ✅ 通 |
-| `gpu.env.nma1.bak`（002） | nma1:15553 | — | **用户别的项目（GEVSASA），别碰** | ❌ 不通 |
-| `gpu.env.a800c` | nma1:14655 | A800 | **另一个 Agent 在用（量子论文）** | 🔒 别碰 |
+| **`gpu.env.b1b`** | <TRAIN_HOST>:20639 | A800 80G · **CPU 0.5 核** · 2 GiB · 186G 盘 | **训练机 + 语料落点** | ✅ 通 |
+| **`gpu.env.nma1b`（019）** | <TRAIN_HOST>:41577 | **14 核**（有卡时）· 1007 GB RAM · 80G 盘 | **处理站** | ✅ 通 |
+| **`gpu.env.worker`** | <HOST_IP> | i9-9880H 8C16T · 15.9 GB · 400 GB | 白天用 · **MacBook 电池撑不住** | ❌ 离线 |
+| **`gpu.env.4932`** | <TRAIN_HOST>:45932 | **0.5 核** · 1007 GB · 50G 盘（20G 空） | **冷存储** | ✅ 通 |
+| `gpu.env.<TRAIN_HOST>.bak`（002） | <TRAIN_HOST>:15553 | — | **用户别的项目（GEVSASA），别碰** | ❌ 不通 |
+| `gpu.env.a800c` | <TRAIN_HOST>:14655 | A800 | **另一个 Agent 在用（量子论文）** | 🔒 别碰 |
 
 ### ⚠️ 密码坑
 ```
-gpu.env.4932 的密码是 `/y7FhHTLbims` —— **带前导斜杠**，不带会被拒
+gpu.env.4932 的密码是 `<REDACTED>` —— **带前导斜杠**，不带会被拒
 ```
 
 ### ⚠️ `nproc` 是假的（**今晚最重要的教训**）
@@ -74,9 +74,9 @@ corpus-v14    67 profile · **10,359,300,000 token**（10.3593B）
 ### 在路上的
 | 来源 | token | 位置 | 状态 |
 |---|---|---|---|
-| **019 SkyPile** | **5,748,329,112** | `019:/root/autodl-tmp/data/out/skypile/` | 5 片全闭合 ✅ **正在传 b1b** |
+| **019 SkyPile** | **5,748,329,112** | `019:<CKPT_DIR>/data/out/skypile/` | 5 片全闭合 ✅ **正在传 b1b** |
 | **worker SkyPile** | **5,079,000,000** | `worker:D:\data\out\skypile\`（4.813B 闭合 + 265M 开片） | 离线，**等开机后我指挥它传** |
-| **公版小说** | **14,716,251** | b1b 和 019 各有 `/root/autodl-tmp/public-domain/` | ✅ 完成，25 本 / 2,381 篇 |
+| **公版小说** | **14,716,251** | b1b 和 019 各有 `<CKPT_DIR>/public-domain/` | ✅ 完成，25 本 / 2,381 篇 |
 
 **合并后 ≈ 21.2B（20.5 tok/param，超过 Chinchilla 最优 20.6B）**
 
@@ -108,7 +108,7 @@ Get-Content D:\projects\_dsh_gpu\_xfer019.out -Encoding UTF8 -Tail 20
 Get-Content D:\projects\_dsh_gpu\_autodel.out -Encoding UTF8 -Tail 20
 
 # 019 磁盘 / skypile
-python ssh_run.py --env gpu.env.nma1b 'df -h /root/autodl-tmp | tail -1'
+python ssh_run.py --env gpu.env.nma1b 'df -h <CKPT_DIR> | tail -1'
 python ssh_run.py --env gpu.env.nma1b 'cat /sys/fs/cgroup/cpu.max; nvidia-smi --query-gpu=name,memory.used --format=csv,noheader'
 ```
 
@@ -210,14 +210,14 @@ _math_datasets_report.md        数学数据集
 
 ### 数据
 ```
-b1b:/root/autodl-tmp/
+b1b:<CKPT_DIR>/
   corpus-v14/                   67 profile / 10.3593B（**corpus-current**）
   corpus-clean/                 26 个 profile 的实体 bin
   skypile_from_019/             正在接收
   public-domain/                25 本公版小说
   models/                       Qwen2.5-1.5B / 7B / VL-7B（33 GB）
 
-019:/root/autodl-tmp/
+019:<CKPT_DIR>/
   data/out/skypile/             5.748B（传完就删）
   public-domain/
   qwen/                         18 GB 权重
@@ -256,7 +256,7 @@ worker:D:\data\
 
 | 东西 | 为什么 |
 |---|---|
-| `002`（nma1.bak） | 用户别的项目 GEVSASA |
+| `002`（<TRAIN_HOST>.bak） | 用户别的项目 GEVSASA |
 | `a800c`（049） | 另一个 Agent 在做量子论文实验 |
 | `4932` 上的 `camels_*` / `Nbody` / `Laniakea` / `hf-cache`（28G） | **用户另一个项目（天体物理）** |
 | `pretrain500/*.pt` 那 9 个臂 | 排行榜唯一副本，用户明确不删 |

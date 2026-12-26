@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pathlib
 
-P = pathlib.Path("/root/repo/research/pretrain500.py")
+P = pathlib.Path("<HOME>/repo/research/pretrain500.py")
 
 OLD_SIG = "    def forward(self, idx, past=None, use_cache: bool = False):"
 NEW_SIG = "    def forward(self, idx, past=None, use_cache: bool = False, inputs_embeds=None):"

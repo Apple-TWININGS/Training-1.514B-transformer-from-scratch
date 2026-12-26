@@ -4,17 +4,17 @@
 # 因为答案中位只有 149 字（≈140 token），而 seq=1024、batch=8 → 86% 是 pad。
 # 打包后步数口径：1 遍 = 总token / (batch×seq) ≈ 4,000 步（原来要 ~29,000 步）。
 set -u
-LOG=/root/_v810.log
-PY=/root/miniconda3/bin/python
-D=/root/autodl-tmp/ckpt1p5
-E=/root/autodl-tmp/eval
-DATA=/root/autodl-tmp/sft/v8_10.jsonl
+LOG=${HOME}/_v810.log
+PY=${HOME}/miniconda3/bin/python
+D=${CKPT_DIR}/ckpt1p5
+E=${CKPT_DIR}/eval
+DATA=${CKPT_DIR}/sft/v8_10.jsonl
 BASE="$D/base80p.pt"
 CK="$D/sft_v810.pt"
 EPOCHS="${EPOCHS:-1}"
 
 exec >> "$LOG" 2>&1
-cd /root/repo || exit 1
+cd ${HOME}/repo || exit 1
 echo "[$(date '+%F %T')] ==== v8.10（打包版 · ${EPOCHS} 遍）===="
 echo "[$(date '+%F %T')] 基座 $BASE · 数据 $DATA"
 ls -lh "$BASE" "$DATA"
@@ -38,7 +38,7 @@ $PY -u ops/train/_sft_from_ckpt_051.py --init "$BASE" --sft "$DATA" --out "$CK" 
 echo "[$(date '+%F %T')] 训练 rc=$?"
 
 echo "[$(date '+%F %T')] 说话 37（第一优先）"
-$PY /root/_chat_eval_run.py --ckpt "$CK" --name v810 --out "$E/chat37_v810.json"
+$PY ${HOME}/_chat_eval_run.py --ckpt "$CK" --name v810 --out "$E/chat37_v810.json"
 echo "[$(date '+%F %T')] 书信 30"
 $PY ops/eval/_eval_letter30.py --ckpt "$CK" --name v810 --out "$E/letter30_v810.json"
 echo "[$(date '+%F %T')] 旧 610"
@@ -47,5 +47,5 @@ echo "[$(date '+%F %T')] 新 1,009"
 $PY ops/eval/_eval_twoversion.py --ckpt "$CK" --name v810 --vols common,industrial,cross \
   --template raw --out "$E/v810_1009.json"
 
-touch /root/_v810.done
+touch ${HOME}/_v810.done
 echo "[$(date '+%F %T')] ==== v8.10 全部完成 ===="

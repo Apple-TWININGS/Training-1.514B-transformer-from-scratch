@@ -13,12 +13,12 @@ import pathlib
 
 import numpy as np
 
-MASKS = pathlib.Path("/root/v21/masks")
-NEW = pathlib.Path("/root/autodl-tmp/corpus-v21")
-V20 = pathlib.Path("/root/autodl-tmp/corpus-v20")
+MASKS = pathlib.Path("<HOME>/v21/masks")
+NEW = pathlib.Path("<CKPT_DIR>/corpus-v21")
+V20 = pathlib.Path("<CKPT_DIR>/corpus-v20")
 BUCKETS = {"math": ["arxiv_ml", "md_math", "megamath"],
            "cot_math": ["cot_math", "math_numina"]}
-PROF_F = pathlib.Path("/root/v21/v21_profiles_v3.json")
+PROF_F = pathlib.Path("<HOME>/v21/v21_profiles_v3.json")
 prof_tbl = json.loads(PROF_F.read_text(encoding="utf-8"))
 
 
@@ -103,7 +103,7 @@ for bucket, profs in BUCKETS.items():
         print("   ⇒ 计入桶可用 %.1fM" % (avail / 1e6))
         tot_avail += avail
 
-    q = json.loads(pathlib.Path("/root/v21/v21_quota_ACTIVE.json").read_text(encoding="utf-8"))
+    q = json.loads(pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json").read_text(encoding="utf-8"))
     qt = q["by_bucket"].get(bucket, 0)
     print("\n### 桶 %s 合计可用 %.1fM · 配额 %.1fM ⇒ 轮数 %.2f"
           % (bucket, tot_avail / 1e6, qt / 1e6, qt / tot_avail if tot_avail else float("inf")))

@@ -45,11 +45,11 @@
 
 ```bash
 # ① 审计（只读，不写任何数据）；抽样 + 报告 + 每 profile 的通过率
-python -u _audit_by_genre.py --root /root/autodl-tmp/corpus-b1b --mode audit
+python -u _audit_by_genre.py --root <CKPT_DIR>/corpus-b1b --mode audit
 
 # ② 重构（**产出新的干净 bin 到 --out，绝不改动源目录**）
 python -u _audit_by_genre.py --root ... --mode filter \
-    --out /root/autodl-tmp/corpus-clean --procs 8
+    --out <CKPT_DIR>/corpus-clean --procs 8
 ```
 
 ⚠️ `--mode filter` **只写 `--out`**，源码一行不动；跨 profile 去重按 profile 名字排序，
@@ -295,13 +295,13 @@ def _filter_worker(job: tuple) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default="/root/autodl-tmp/corpus-b1b")
-    ap.add_argument("--out", default="/root/autodl-tmp/corpus-clean")
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    ap.add_argument("--root", default="<CKPT_DIR>/corpus-b1b")
+    ap.add_argument("--out", default="<CKPT_DIR>/corpus-clean")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
     ap.add_argument("--mode", choices=("audit", "filter"), default="audit")
     ap.add_argument("--docs", type=int, default=1200, help="audit 每个 profile 抽几篇")
     ap.add_argument("--procs", type=int, default=8, help="filter 并行进程数")
-    ap.add_argument("--report", default="/root/autodl-tmp/_genre_audit.json")
+    ap.add_argument("--report", default="<CKPT_DIR>/_genre_audit.json")
     a = ap.parse_args()
 
     from tokenizers import Tokenizer

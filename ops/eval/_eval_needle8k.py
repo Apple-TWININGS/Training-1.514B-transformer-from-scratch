@@ -9,8 +9,8 @@
   · 另外记「答非所问」（回答里没有答案且长度<10）与「拒答」。
 
 用法（002/14655）：
-  python ops/eval/_eval_needle8k.py --ckpt /root/autodl-tmp/ckpt_100p/base100p_8k.pt \
-      --name base100p_8k --out /root/autodl-tmp/eval/needle8k_base100p_8k.json
+  python ops/eval/_eval_needle8k.py --ckpt <CKPT_DIR>/ckpt_100p/base100p_8k.pt \
+      --name base100p_8k --out <CKPT_DIR>/eval/needle8k_base100p_8k.json
   python ops/eval/_eval_needle8k.py --ckpt ... --bench contract   # 只跑合同集
 """
 from __future__ import annotations
@@ -24,14 +24,14 @@ import time
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500  # noqa: E402
 from tokenizers import Tokenizer  # noqa: E402
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 BENCH = {
-    "needle": "/root/repo/docs/bench/needle8k.json",
-    "contract": "/root/repo/docs/bench/contract6k.json",
+    "needle": "<HOME>/repo/docs/bench/needle8k.json",
+    "contract": "<HOME>/repo/docs/bench/contract6k.json",
 }
 EOS = 1
 

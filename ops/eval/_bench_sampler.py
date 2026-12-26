@@ -20,13 +20,13 @@ import time
 
 import numpy as np
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from ops.corpus._block_sampler import BlockSampler
 from ops.corpus._masked_sampler import NEW, V20, MaskedSampler
 
-QUOTA = pathlib.Path("/root/v21/v21_quota_30B_v3.json")
-PROF = pathlib.Path("/root/v21/v21_profiles_v2.json")
-BUCKETS_FILE = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py")
+QUOTA = pathlib.Path("<HOME>/v21/v21_quota_30B_v3.json")
+PROF = pathlib.Path("<HOME>/v21/v21_profiles_v2.json")
+BUCKETS_FILE = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py")
 NEED = 6 * 2048
 
 

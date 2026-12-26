@@ -178,7 +178,7 @@ def ok_long(a: str, lo: int) -> tuple[bool, str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="/root/autodl-tmp/sft/shape_anchor.jsonl")
+    ap.add_argument("--out", default="<CKPT_DIR>/sft/shape_anchor.jsonl")
     ap.add_argument("--model", default="deepseek-chat")
     ap.add_argument("--concurrency", type=int, default=6)
     ap.add_argument("--budget-yuan", type=float, default=80.0)

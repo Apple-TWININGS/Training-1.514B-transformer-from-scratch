@@ -13,11 +13,11 @@ import traceback
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500          # noqa: E402
 from tokenizers import Tokenizer                 # noqa: E402
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 EOS = 1
 
 #: (名字, 题面, 函数签名, 测试用例列表[(args, expected)])
@@ -194,7 +194,7 @@ def main():
 
     okp = sum(1 for r in results if r["passed"] == r["total"])
     print(f"\n=== {a.tag}: 完全通过 {okp}/20 · 用例通过 {sum(r['passed'] for r in results)}/{sum(r['total'] for r in results)} ===")
-    json.dump(results, open(f"/root/_lc20_{a.tag}.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(results, open(f"<HOME>/_lc20_{a.tag}.json", "w"), ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":

@@ -1,13 +1,13 @@
 #!/bin/bash
 # 复读率自驱动监控（节奏：前 20% 每 2%，另加 5%；之后每 5%）
-# 每个进度点跑一次 ops/eval/rep_check.py，结果落 /root/monitor/rep/pct_XX.json，标记防重复。
+# 每个进度点跑一次 ops/eval/rep_check.py，结果落 ${HOME}/monitor/rep/pct_XX.json，标记防重复。
 # 注意：本文件必须是 LF + UTF-8 无 BOM。不要用 PowerShell 的 Set-Content 改它
 #      （会加 BOM + CRLF，bash 直接挂；中文还会被写成乱码）。
 set -u
-PY=/root/miniconda3/bin/python
-OUT=/root/autodl-tmp/ckpt_31b_v2
-DIR=/root/monitor/rep
-LOG=/root/_rep_monitor.log
+PY=${HOME}/miniconda3/bin/python
+OUT=${CKPT_DIR}/ckpt_31b_v2
+DIR=${HOME}/monitor/rep
+LOG=${HOME}/_rep_monitor.log
 TOTAL=183105   #: 2026-11-24 修：183,105 步（36B token）计划；旧值 1,261,393 属 31B 计划
 mkdir -p "$DIR"
 
@@ -49,11 +49,11 @@ except Exception: print(0)' 2>/dev/null || echo 0)
       marker="$DIR/done_pct_$pct"
       if [ "$step" -ge "$want" ] && [ ! -f "$marker" ]; then
         say "step=$step >= ${pct}% ($want) -> 跑复读体检"
-        if ( cd /root/repo && "$PY" ops/eval/rep_check.py \
+        if ( cd ${HOME}/repo && "$PY" ops/eval/rep_check.py \
                --out "$DIR" --tag "pct_$pct" --device cpu --n 12 --max-new 32 --samples 3 >> "$LOG" 2>&1 ); then
           date '+%F %T' > "$marker"
           #: 从 pct_*.json 重建 trend.csv（带上 profile 列，便于同 profile 比较）
-          "$PY" /root/repo/ops/eval/_rebuild_trend.py >> "$LOG" 2>&1 || true
+          "$PY" ${HOME}/repo/ops/eval/_rebuild_trend.py >> "$LOG" 2>&1 || true
           say "pct_$pct 完成"
         else
           say "pct_$pct 失败（10 分钟后重试）"

@@ -13,9 +13,9 @@ worker 的 `p0_make_val_masked.py` 用的是 `v21_plan.json`（10 桶 / 28.31B �
 不是按 kept_tokens 加权 → 桶内偏科。这里改成每个 profile 独立设阈值。
 
     python p0_make_val_30b.py \
-        --quota /root/v21/v21_quota_30B.json \
-        --profiles /root/v21/v21_profiles.json \
-        --out /root/autodl-tmp/val/v21b --tokens 100000000 --seed 20261102
+        --quota <HOME>/v21/v21_quota_30B.json \
+        --profiles <HOME>/v21/v21_profiles.json \
+        --out <CKPT_DIR>/val/v21b --tokens 100000000 --seed 20261102
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from ops.corpus._masked_sampler import NEW, V20, _load_mask  # noqa: E402
 
 EOS = 1

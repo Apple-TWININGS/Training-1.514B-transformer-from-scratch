@@ -5,7 +5,7 @@
 610 打分连成曲线，才是「评测在训练回路里」的直接证据。
 
 用法（在 021 上跑，GPU）：
-    /root/miniconda3/bin/python ops/eval/_traj_eval.py --jobs docs/bench/traj_jobs.json
+    <HOME>/miniconda3/bin/python ops/eval/_traj_eval.py --jobs docs/bench/traj_jobs.json
 每个 job：{"label": "...", "ckpt": "/path/x.pt", "kind": "base|sft",
           "tokens_b": 20.4, "step": 103720}
 结果追加到 `docs/bench/traj610.json`（同 label 覆盖，不重复跑）。
@@ -33,7 +33,7 @@ def load() -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", required=True)
-    ap.add_argument("--out-dir", default="/root/autodl-tmp/traj")
+    ap.add_argument("--out-dir", default="<CKPT_DIR>/traj")
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args()
 

@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 from pptx import Presentation
 from pptx.util import Emu
 
-PPTX = pathlib.Path(r"C:\Users\夜神月GSK\Desktop\风控合规审计一体化中台与自研1.5B大模型_路演版_终版_填P23_已填.pptx")
+PPTX = pathlib.Path(r"<USER_HOME>\Desktop\风控合规审计一体化中台与自研1.5B大模型_路演版_终版_填P23_已填.pptx")
 BG = pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\.cache\deck_media\slide19_pic1.png")
 OUT = pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\.cache\deck_render\p23_preview.png")
 FONT_PATH = r"C:\Windows\Fonts\msyh.ttc"

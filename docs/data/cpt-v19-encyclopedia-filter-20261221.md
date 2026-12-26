@@ -7,8 +7,8 @@
 
 | 项 | 数值 |
 |---|---:|
-| 输入 | `/root/autodl-tmp/corpus-knowledge-cpt/cpt_v18_mix/new_encyclopedia`（10 个 shard 符号链接：`zh_edu-000..007` + `zhwiki-20261201-000..001`；实际目标 `cpt_new/encyclopedia/`） |
-| 输出 | `/root/autodl-tmp/corpus-knowledge-cpt/cpt_v19/new_encyclopedia/`（10 个 shard，保留原文件名） |
+| 输入 | `<CKPT_DIR>/corpus-knowledge-cpt/cpt_v18_mix/new_encyclopedia`（10 个 shard 符号链接：`zh_edu-000..007` + `zhwiki-20261201-000..001`；实际目标 `cpt_new/encyclopedia/`） |
+| 输出 | `<CKPT_DIR>/corpus-knowledge-cpt/cpt_v19/new_encyclopedia/`（10 个 shard，保留原文件名） |
 | 源文档 / 源 token（含 EOS） | **423,781 / 501,929,421**（正文 501,505,640；bytes 1,003,858,842） |
 | **丢弃** | **653 篇 / 4,510,935 token（含 EOS，正文 4,510,282）**；丢 token 率 **0.8987%**，丢 doc 率 **0.1541%** |
 | **保留** | **423,128 篇 / 497,418,486 token（含 EOS，正文 496,995,358）**；保留 token 率 **99.1013%** |
@@ -121,7 +121,7 @@
 
 ### 4.1 全量输出 EOS/结构校验（`_encyclopedia_validation.json`）
 
-- `VALIDATE /root/autodl-tmp/corpus-knowledge-cpt/cpt_v19/new_encyclopedia shards 10 docs 423128 tokens 497418486 content 496995358 ALL_OK`
+- `VALIDATE <CKPT_DIR>/corpus-knowledge-cpt/cpt_v19/new_encyclopedia shards 10 docs 423128 tokens 497418486 content 496995358 ALL_OK`
 - 10/10：`bytes == tokens×2`；`last_is_eos=true`；`first_is_eos=false`；`empty_docs=0`；相邻 EOS=0；EOS 数==docs==423,128；无尾残。每片末尾 token 为 EOS；保留文档原 token 序列未变（整篇拼接）。
 - **postcheck 全量重扫输出**（32 workers，8.0s）：`docs=423,128；rule_violations=0`（judicial/template/summary 规则命中 0 篇）；`asd=1,033`；`asd_review_kept=4`；`qa_asd_review=1`。
 - **源只读验证**：源 10 个 shard 过滤前后 `size` 与 `mtime_ns` 全部一致（postcheck `source_mtime_size_mismatch=[]`，source_files_checked=10）；源目录无写入；未触碰其他桶。
@@ -159,15 +159,15 @@
 
 ## 5. 产物、证据、重跑
 
-- 002 输出目录 `/root/autodl-tmp/corpus-knowledge-cpt/cpt_v19/new_encyclopedia/`：
+- 002 输出目录 `<CKPT_DIR>/corpus-knowledge-cpt/cpt_v19/new_encyclopedia/`：
   - 10 个 shard：`zh_edu-000..007.bin`、`zhwiki-20261201-000..001.bin`（uint16 LE，EOS=1；与源同名）
   - `_encyclopedia_filter_stats.json`（源/保留/丢弃/primary/rule hits/每文件 drop/postcheck）
   - `_encyclopedia_validation.json`（10 shard EOS/结构全量结果）
   - `_encyclopedia_sample20.json`
   - `_encyclopedia_postcheck.json`（全量 rule_violations=0、ASD kept=1033、qa_aSD review=1、source mtime mismatch=[]）
   - `_encyclopedia_dropped_docs.jsonl`（653 条被丢文档，含 file/di/tokens/reason/head/flags；可复核，可据此收窄规则重跑）
-- 本地缓存 `.cache/cpt-v19-encyclopedia/`：stats、validation、sample20、dropped、`filter.log`、`census_sample.log`、`audit_sample`（600 篇）、`scan_candidates.jsonl`、`sim_final_rules*.log`、`postcheck_run.log` 等；脚本：`remote_v19_filter.py`、`remote_scan_v19.py`、`remote_census_sample_v19.py`、`remote_v19_postcheck.py`、`gen_tables.py`。002 只读审计目录 `/root/autodl-tmp/_v19_encyclopedia_audit/`（work chunks、日志、dropped 等）。
-- 重跑：`/root/miniconda3/bin/python /tmp/knowledge_audit_clean/remote_v19_filter.py all`（需对应 work 目录；会读源、写 staging→最终 `cpt_v19/new_encyclopedia`；**若最终目录已存在会 abort，重跑前需换目录或人工确认**，勿直接覆盖）。
+- 本地缓存 `.cache/cpt-v19-encyclopedia/`：stats、validation、sample20、dropped、`filter.log`、`census_sample.log`、`audit_sample`（600 篇）、`scan_candidates.jsonl`、`sim_final_rules*.log`、`postcheck_run.log` 等；脚本：`remote_v19_filter.py`、`remote_scan_v19.py`、`remote_census_sample_v19.py`、`remote_v19_postcheck.py`、`gen_tables.py`。002 只读审计目录 `<CKPT_DIR>/_v19_encyclopedia_audit/`（work chunks、日志、dropped 等）。
+- 重跑：`<HOME>/miniconda3/bin/python /tmp/knowledge_audit_clean/remote_v19_filter.py all`（需对应 work 目录；会读源、写 staging→最终 `cpt_v19/new_encyclopedia`；**若最终目录已存在会 abort，重跑前需换目录或人工确认**，勿直接覆盖）。
 - 耗时：32 CPU worker 全量解码/过滤/合并/校验；候选扫描约 11s，postcheck 约 8s；无 GPU；未训练、未 commit。源目录只读（mtime/size 前后一致）。
 
 ## 6. 局限与口径提醒

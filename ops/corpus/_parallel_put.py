@@ -99,9 +99,9 @@ def upload(local: pathlib.Path, remote: str) -> bool:
         " · ".join(f"{p.stat().st_size/2**20:.0f}MB" for p in parts))
 
     #: ⚠️ **每个文件用独立的远端临时目录**。
-    #: 第一版所有任务共用 `/root/autodl-tmp/_up`，而且启动时 `rm -f _up/*` ——
+    #: 第一版所有任务共用 `<CKPT_DIR>/_up`，而且启动时 `rm -f _up/*` ——
     #: 两个文件同时传时**互相把对方的进度删掉**（实测：`_up` 从 1.3 GB 掉回 127 MB）。
-    updir = f"/root/autodl-tmp/_up_{local.name.replace('.', '_')}"
+    updir = f"<CKPT_DIR>/_up_{local.name.replace('.', '_')}"
     rc, out = ssh(f"mkdir -p {updir} && rm -f {updir}/*", 120)
     if rc != 0:
         say(f"  ✗ 远端建目录失败：{out[-120:]}")
@@ -143,7 +143,7 @@ if __name__ == "__main__":
     if not srcs:
         print("用法: _parallel_put.py <env> <本地文件...>")
         sys.exit(2)
-    ssh("mkdir -p /root/autodl-tmp/mnbvc_clean", 120)
+    ssh("mkdir -p <CKPT_DIR>/mnbvc_clean", 120)
     ok = True
     for s in srcs:
         p = pathlib.Path(s)
@@ -151,7 +151,7 @@ if __name__ == "__main__":
             say(f"  ✗ 没有 {s}")
             ok = False
             continue
-        if not upload(p, f"/root/autodl-tmp/mnbvc_clean/{p.name}"):
+        if not upload(p, f"<CKPT_DIR>/mnbvc_clean/{p.name}"):
             ok = False
             break
     say("✅ 全部完成" if ok else "❌ 有失败，停")

@@ -12,7 +12,7 @@ import pathlib
 import subprocess
 import sys
 
-D = pathlib.Path("/root/autodl-tmp/corpus-v21/code_add")
+D = pathlib.Path("<CKPT_DIR>/corpus-v21/code_add")
 N = 8
 MIN = 1_000_000_000
 
@@ -23,8 +23,8 @@ def total_bin() -> int:
 
 def rebuild() -> None:
     print("→ 重建 code_add（单文件）…", flush=True)
-    subprocess.run([sys.executable, "-u", "/root/repo/ops/data/_build_code_add2.py"],
-                   check=True, cwd="/root/repo")
+    subprocess.run([sys.executable, "-u", "<HOME>/repo/ops/data/_build_code_add2.py"],
+                   check=True, cwd="<HOME>/repo")
 
 
 def main() -> int:

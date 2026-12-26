@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""从 D:\\from-laptop\\_local_sources_bundle.jsonl 里切两块：
+"""从 <LOCAL_DATA>\\_local_sources_bundle.jsonl 里切两块：
   · k12_text 8,000 条（K12 教材文本问答，之前从没喂进 SFT）
   · wikidata_qa 3,000 条（冷门事实密度）
 去重（prompt sha1）+ 长度过滤，输出到 docs/sft/。
@@ -11,7 +11,7 @@ import json
 import pathlib
 import random
 
-SRC = pathlib.Path(r"D:\from-laptop\_local_sources_bundle.jsonl")
+SRC = pathlib.Path(r"<LOCAL_DATA>\_local_sources_bundle.jsonl")
 OUT_K12 = pathlib.Path(r"docs\sft\k12切片-20261122.jsonl")
 OUT_WD = pathlib.Path(r"docs\sft\wikidata切片-20261122.jsonl")
 CAP_K12, CAP_WD = 8000, 3000

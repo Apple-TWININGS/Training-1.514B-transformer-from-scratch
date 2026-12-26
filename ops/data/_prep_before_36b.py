@@ -13,11 +13,11 @@ import shutil
 
 import numpy as np
 
-BS = pathlib.Path("/root/repo/ops/corpus/_block_sampler.py")
-TR = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py")
-CORPUS = pathlib.Path("/root/autodl-tmp/corpus-v21/dl_wiki_zh")
-MASKS = pathlib.Path("/root/v21/masks/dl_wiki_zh")
-QUOTA = pathlib.Path("/root/v21/v21_quota_ACTIVE.json")
+BS = pathlib.Path("<HOME>/repo/ops/corpus/_block_sampler.py")
+TR = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py")
+CORPUS = pathlib.Path("<CKPT_DIR>/corpus-v21/dl_wiki_zh")
+MASKS = pathlib.Path("<HOME>/v21/masks/dl_wiki_zh")
+QUOTA = pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json")
 
 
 def patch_prefetch() -> None:

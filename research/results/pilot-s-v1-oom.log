@@ -44,9 +44,9 @@ pilot-s 开始  Thu Oct  1 10:38:46 CST 2026
 [10-01 10:39:24]   启动 bpe-8000 (PID 3243)
 [10-01 10:39:24]   启动 bpe-16000 (PID 3245)
 [10-01 10:39:24]   启动 bpe-32000 (PID 3247)
-/root/autodl-tmp/pilot_s_pipeline.sh: line 86:  3243 Killed                  ( python -m data.pipeline tokenize --corpus corpus/wiki-330m --tokenizer "$tok" --vocab-pad 32000 > "logs/tok-$tok.log" 2>&1 )
-/root/autodl-tmp/pilot_s_pipeline.sh: line 86:  3245 Killed                  ( python -m data.pipeline tokenize --corpus corpus/wiki-330m --tokenizer "$tok" --vocab-pad 32000 > "logs/tok-$tok.log" 2>&1 )
-/root/autodl-tmp/pilot_s_pipeline.sh: line 86:  3247 Killed                  ( python -m data.pipeline tokenize --corpus corpus/wiki-330m --tokenizer "$tok" --vocab-pad 32000 > "logs/tok-$tok.log" 2>&1 )
+<CKPT_DIR>/pilot_s_pipeline.sh: line 86:  3243 Killed                  ( python -m data.pipeline tokenize --corpus corpus/wiki-330m --tokenizer "$tok" --vocab-pad 32000 > "logs/tok-$tok.log" 2>&1 )
+<CKPT_DIR>/pilot_s_pipeline.sh: line 86:  3245 Killed                  ( python -m data.pipeline tokenize --corpus corpus/wiki-330m --tokenizer "$tok" --vocab-pad 32000 > "logs/tok-$tok.log" 2>&1 )
+<CKPT_DIR>/pilot_s_pipeline.sh: line 86:  3247 Killed                  ( python -m data.pipeline tokenize --corpus corpus/wiki-330m --tokenizer "$tok" --vocab-pad 32000 > "logs/tok-$tok.log" 2>&1 )
 [10-01 10:50:58]   ✓ byte 完成
 [10-01 10:50:58]   ✓ char 完成
 [10-01 11:06:13]   ✓ bpe-4000 完成

@@ -16,8 +16,8 @@ import pathlib
 import numpy as np
 from tokenizers import Tokenizer
 
-MAN = pathlib.Path("/root/autodl-tmp/corpus-v20/manifest.json")
-TOK = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+MAN = pathlib.Path("<CKPT_DIR>/corpus-v20/manifest.json")
+TOK = Tokenizer.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
 P = json.loads(MAN.read_text())["profiles"]
 
 PHRASES = {
@@ -48,7 +48,7 @@ def main():
             continue
         parts, got = [], 0
         for sh in v.get("shards") or []:
-            p = pathlib.Path("/root/autodl-tmp/corpus-v20") / name / sh["file"]
+            p = pathlib.Path("<CKPT_DIR>/corpus-v20") / name / sh["file"]
             if not p.is_file():
                 continue
             arr = np.fromfile(p, dtype=np.uint16)

@@ -3,10 +3,10 @@
  "n_unseeded": 5,
  "seed": 20261007,
  "eos_id": null,
- "cont_data": "/root/autodl-tmp/sft-lr15/cont-data.json",
+ "cont_data": "<CKPT_DIR>/sft-lr15/cont-data.json",
  "stages": {
   "sft_bulk_A": {
-   "checkpoint": "/root/autodl-tmp/sft-bulk/sft-A.pt",
+   "checkpoint": "<CKPT_DIR>/sft-bulk/sft-A.pt",
    "seeded": [
     [
      {
@@ -7801,7 +7801,7 @@
    ]
   },
   "sft_A15": {
-   "checkpoint": "/root/autodl-tmp/sft-lr15/sft-A15.pt",
+   "checkpoint": "<CKPT_DIR>/sft-lr15/sft-A15.pt",
    "seeded": [
     [
      {

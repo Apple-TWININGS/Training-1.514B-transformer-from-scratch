@@ -6,7 +6,7 @@ Get-Process python -ErrorAction SilentlyContinue | ForEach-Object {
   elseif ($c -match 'webchat') { Write-Output ("  页面 pid=" + $_.Id) }
 }
 Write-Output '=== 产出 ==='
-$t = Get-ChildItem 'D:\from-laptop\books\_txt_ocr' -Filter *.txt -ErrorAction SilentlyContinue
+$t = Get-ChildItem '<LOCAL_DATA>\books\_txt_ocr' -Filter *.txt -ErrorAction SilentlyContinue
 Write-Output ("  OCR txt: " + $t.Count)
 if (Test-Path 'D:\amt\math_web_state.json') {
   $j = Get-Content 'D:\amt\math_web_state.json' -Raw -Encoding UTF8 | ConvertFrom-Json

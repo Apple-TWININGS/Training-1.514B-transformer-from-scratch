@@ -18,8 +18,8 @@ wenbo（文物博物）恰好是 v20 的结构性缺口（化学 0、文博几�
 
 用法
 ----
-    python ops/dedup/_xdedup_trim.py --out /root/v21_src \
-        --profile zhwiki_sci=/root/zhwiki_bins/zhwiki_sci ... --json /root/xdedup_trim.json
+    python ops/dedup/_xdedup_trim.py --out <HOME>/v21_src \
+        --profile zhwiki_sci=<HOME>/zhwiki_bins/zhwiki_sci ... --json <HOME>/xdedup_trim.json
 """
 from __future__ import annotations
 
@@ -65,7 +65,7 @@ def iter_docs(path: pathlib.Path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--profile", action="append", required=True, help="名字=目录（按保留优先级给）")
-    ap.add_argument("--out", default="/root/v21_src")
+    ap.add_argument("--out", default="<HOME>/v21_src")
     ap.add_argument("--json", default="")
     a = ap.parse_args()
     out_root = pathlib.Path(a.out)

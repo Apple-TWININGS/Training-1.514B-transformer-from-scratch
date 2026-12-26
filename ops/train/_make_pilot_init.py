@@ -20,8 +20,8 @@ Adam 状态重置为空（新阶段重新积累动量，也省 12GB）。
 用法
 ----
     python ops/train/_make_pilot_init.py \
-        --base /root/autodl-tmp/ckpt_v7_full/latest.pt \
-        --out  /root/autodl-tmp/ckpt_know_pilotA/latest.pt
+        --base <CKPT_DIR>/ckpt_v7_full/latest.pt \
+        --out  <CKPT_DIR>/ckpt_know_pilotA/latest.pt
 """
 from __future__ import annotations
 

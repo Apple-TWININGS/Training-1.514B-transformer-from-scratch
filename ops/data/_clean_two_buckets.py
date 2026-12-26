@@ -76,14 +76,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bucket", required=True, choices=["ultrafine_zh", "books_zh"])
     ap.add_argument("--src", default=None, help="默认 corpus-v21/<bucket>")
-    ap.add_argument("--out-root", default="/root/autodl-tmp/corpus-v22")
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    ap.add_argument("--out-root", default="<CKPT_DIR>/corpus-v22")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
     ap.add_argument("--max-bins", type=int, default=0, help="只处理前 N 个分片（调试用）")
     a = ap.parse_args()
     from tokenizers import Tokenizer
     tok = Tokenizer.from_file(a.tok)
 
-    src = a.src or f"/root/autodl-tmp/corpus-v21/{a.bucket}"
+    src = a.src or f"<CKPT_DIR>/corpus-v21/{a.bucket}"
     dst = os.path.join(a.out_root, a.bucket)
     os.makedirs(dst, exist_ok=True)
     bins = [f for f in sorted(os.listdir(src)) if f.endswith(".bin")]

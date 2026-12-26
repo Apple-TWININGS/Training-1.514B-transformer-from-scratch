@@ -4,14 +4,14 @@
 
 输入
 ----
-* `/root/autodl-tmp/corpus-v20/manifest.json`：profile → train_tokens
-* `/root/qfull/<profile>/report.json`：质量扫描的保留统计（取 kept/docs 比例）
-* `/root/v21/masks/<profile>/dedup_keep.npy`：近重去重的保留掩码（只有部分桶有）
-* `/root/autodl-tmp/corpus-v21/<p>/state.json`：新入库的桶（ind/guten/books_zh/stem）
+* `<CKPT_DIR>/corpus-v20/manifest.json`：profile → train_tokens
+* `<HOME>/qfull/<profile>/report.json`：质量扫描的保留统计（取 kept/docs 比例）
+* `<HOME>/v21/masks/<profile>/dedup_keep.npy`：近重去重的保留掩码（只有部分桶有）
+* `<CKPT_DIR>/corpus-v21/<p>/state.json`：新入库的桶（ind/guten/books_zh/stem）
 
 输出
 ----
-* `/root/v21/v21_quota_30B.json`：每桶目标 token
+* `<HOME>/v21/v21_quota_30B.json`：每桶目标 token
 * 终端打印：桶 · 可用量 · 分配量 · 占比 · 瓶颈标记
 """
 from __future__ import annotations
@@ -21,11 +21,11 @@ import pathlib
 
 import numpy as np
 
-V20 = pathlib.Path("/root/autodl-tmp/corpus-v20")
-QFULL = pathlib.Path("/root/qfull")
-MASKS = pathlib.Path("/root/v21/masks")
-NEW = pathlib.Path("/root/autodl-tmp/corpus-v21")
-OUT = pathlib.Path("/root/v21/v21_quota_30B.json")
+V20 = pathlib.Path("<CKPT_DIR>/corpus-v20")
+QFULL = pathlib.Path("<HOME>/qfull")
+MASKS = pathlib.Path("<HOME>/v21/masks")
+NEW = pathlib.Path("<CKPT_DIR>/corpus-v21")
+OUT = pathlib.Path("<HOME>/v21/v21_quota_30B.json")
 TARGET = 30_020_000_000
 
 #: 桶 → profile 列表（与 v21 设计文档一致）

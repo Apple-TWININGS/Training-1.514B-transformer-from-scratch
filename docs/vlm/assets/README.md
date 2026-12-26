@@ -1,6 +1,6 @@
 # 视觉评测素材（DIV2K 有效集 + 超分标准测试集）
 
-来源：`C:\Users\夜神月GSK\Documents\hw7_work\data`（作业 VII：SRGAN 图像超分）。
+来源：`<USER_HOME>\Documents\hw7_work\data`（作业 VII：SRGAN 图像超分）。
 **这些图没有任何文字标注**，所以只作「视觉保真度评测 + demo 展示」，**不作 VLM 训练数据**。
 
 ## 内容
@@ -28,8 +28,8 @@
 VLM 阶段需要**图像-文本对**。本项目已有：
 
 ```
-/root/autodl-tmp/vlm/coco    19 GB   COCO 图文对
-/root/autodl-tmp/vlm/allava  19 GB   ALLaVA 图文问答
+<CKPT_DIR>/vlm/coco    19 GB   COCO 图文对
+<CKPT_DIR>/vlm/allava  19 GB   ALLaVA 图文问答
 ```
 
 38 GB 带标注数据在手，无标注的 DIV2K 加进去只会稀释配比。
@@ -37,7 +37,7 @@ VLM 阶段需要**图像-文本对**。本项目已有：
 ## 重新生成
 
 ```powershell
-python D:\from-laptop\_make_vlm_assets.py
+python <LOCAL_DATA>\_make_vlm_assets.py
 ```
 
 规则：最长边压到 512、JPEG q=85、保留 `manifest.csv`。

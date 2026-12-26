@@ -10,13 +10,13 @@ import glob
 import json
 import os
 
-TRAINER = "/root/repo/ops/train/_train_1b_v2.py"
-QUOTA = "/root/v21/v21_quota_ACTIVE.json"
+TRAINER = "<HOME>/repo/ops/train/_train_1b_v2.py"
+QUOTA = "<HOME>/v21/v21_quota_ACTIVE.json"
 TARGET = 31_000_000_000
-ROOTS = ["/root/autodl-tmp/corpus-v21", "/root/autodl-tmp/corpus-v20",
-         "/root/autodl-tmp/corpus-v22", "/root/autodl-tmp/new4",
-         "/root/autodl-tmp/corpus-clean-v4",
-         "/root/autodl-tmp/skypile_worker"]
+ROOTS = ["<CKPT_DIR>/corpus-v21", "<CKPT_DIR>/corpus-v20",
+         "<CKPT_DIR>/corpus-v22", "<CKPT_DIR>/new4",
+         "<CKPT_DIR>/corpus-clean-v4",
+         "<CKPT_DIR>/skypile_worker"]
 
 
 def load_buckets() -> dict:

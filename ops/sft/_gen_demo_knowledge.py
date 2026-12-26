@@ -19,7 +19,7 @@
    本文件只写公开信息，不写任何未公开的经营数据。
 
 用法：
-  python ops/sft/_gen_demo_knowledge.py --out /root/autodl-tmp/sft/demo_knowledge_200.jsonl
+  python ops/sft/_gen_demo_knowledge.py --out <CKPT_DIR>/sft/demo_knowledge_200.jsonl
 """
 from __future__ import annotations
 

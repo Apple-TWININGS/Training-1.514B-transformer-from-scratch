@@ -7,17 +7,17 @@ import json
 import pathlib
 
 CAND = [
-    "/root/autodl-tmp/sft021/v8_15.jsonl",
-    "/root/autodl-tmp/sft021/v8_15_plus.jsonl",
-    "/root/autodl-tmp/sft/v8_11_api.jsonl",
-    "/root/autodl-tmp/sft/v11_add_tool5k.jsonl",
-    "/root/autodl-tmp/sft/V11_add_code_tool_20261125.jsonl",
+    "<CKPT_DIR>/sft021/v8_15.jsonl",
+    "<CKPT_DIR>/sft021/v8_15_plus.jsonl",
+    "<CKPT_DIR>/sft/v8_11_api.jsonl",
+    "<CKPT_DIR>/sft/v11_add_tool5k.jsonl",
+    "<CKPT_DIR>/sft/V11_add_code_tool_20261125.jsonl",
 ]
 
 
 def main() -> int:
     print("== sft021 dir ==")
-    d = pathlib.Path("/root/autodl-tmp/sft021")
+    d = pathlib.Path("<CKPT_DIR>/sft021")
     if d.exists():
         for p in sorted(d.iterdir()):
             print(f"  {p.stat().st_size/1e6:8.1f} MB  {p.name}")

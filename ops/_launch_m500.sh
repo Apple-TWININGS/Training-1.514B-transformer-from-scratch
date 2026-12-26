@@ -14,8 +14,8 @@
 #    ⑤ 正式起 M500（GPU0）
 # ============================================================================
 set -u
-T=/root/autodl-tmp
-PY=/root/miniconda3-py311/bin/python
+T=${CKPT_DIR}
+PY=${HOME}/miniconda3-py311/bin/python
 R=$T/Training-a-transformer-from-scratch
 OUT=$T/pretrain500
 LOG=$T/_M500.log
@@ -31,7 +31,7 @@ say "===== M500 启动流程 · 盘 $(free_gb)G ====="
 
 #: ---- ① 停旧任务 ----
 say "① 停 A1c/A2c 与队列（改跑新配方）"
-for p in $(pgrep -f '^bash /root/autodl-tmp/_queue_a1c_v2.sh$' || true); do kill "$p" && say "   queue killed $p"; done
+for p in $(pgrep -f '^bash ${CKPT_DIR}/_queue_a1c_v2.sh$' || true); do kill "$p" && say "   queue killed $p"; done
 sleep 2
 for p in $(pgrep -f 'pretrain500 .*--tag A(1|2)c' || true); do kill "$p" && say "   arm killed $p"; done
 sleep 8

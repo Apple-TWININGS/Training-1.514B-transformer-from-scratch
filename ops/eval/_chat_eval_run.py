@@ -5,7 +5,7 @@
   {"name": "...", "n": 37, "records": [{"id": ..., "type": ..., "q": ..., "ans": ...}, ...]}
 
 用法：
-  python ops/eval/_chat_eval_run.py --ckpt /path/sft_d1.pt --name d1 --out /root/autodl-tmp/eval/chat37_d1.json
+  python ops/eval/_chat_eval_run.py --ckpt /path/sft_d1.pt --name d1 --out <CKPT_DIR>/eval/chat37_d1.json
 """
 from __future__ import annotations
 
@@ -17,12 +17,12 @@ import sys
 
 import torch
 
-REPO = pathlib.Path(__file__).resolve().parents[2] if "__file__" in dir() else pathlib.Path("/root/repo")
-sys.path.insert(0, str(pathlib.Path("/root/repo")))
+REPO = pathlib.Path(__file__).resolve().parents[2] if "__file__" in dir() else pathlib.Path("<HOME>/repo")
+sys.path.insert(0, str(pathlib.Path("<HOME>/repo")))
 
 
 def load_ev():
-    spec = importlib.util.spec_from_file_location("ev610", "/root/repo/ops/eval/_eval610.py")
+    spec = importlib.util.spec_from_file_location("ev610", "<HOME>/repo/ops/eval/_eval610.py")
     ev = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(ev)
     return ev
@@ -33,7 +33,7 @@ def main() -> int:
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--name", default="arm")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--bench", default="/root/repo/docs/bench/chat_eval_37.json")
+    ap.add_argument("--bench", default="<HOME>/repo/docs/bench/chat_eval_37.json")
     ap.add_argument("--max-new", type=int, default=200)
     a = ap.parse_args()
     ev = load_ev()

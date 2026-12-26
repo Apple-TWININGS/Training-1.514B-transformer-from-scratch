@@ -2,7 +2,7 @@
 """看 B 版两臂的构成，判断适不适合直接喂 500M（2026-11-13）"""
 import json
 
-M = "/root/autodl-tmp/sft/arms500/manifest_B.json"
+M = "<CKPT_DIR>/sft/arms500/manifest_B.json"
 d = json.load(open(M, encoding="utf-8"))
 BEHAV = ("tool_", "format", "refusal", "honesty", "eq", "creative")
 for arm, info in d["arms"].items():

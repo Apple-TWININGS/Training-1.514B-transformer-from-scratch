@@ -4,7 +4,7 @@
 1) ALLaVA-Caption-LAION-4V：caption JSON（已下）+ image_chunks/images_0|1.zip（各 ~8.8 GB）
 2) WebSight：10 个 train parquet 分片（图片内嵌，每个 ~430 MB）
 
-只下载，不做处理；产物在 /root/autodl-tmp/vlm_data/raw/。
+只下载，不做处理；产物在 <CKPT_DIR>/vlm_data/raw/。
 """
 import os
 import sys
@@ -13,7 +13,7 @@ import time
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 from huggingface_hub import HfApi, hf_hub_download      # noqa: E402
 
-RAW = "/root/autodl-tmp/vlm_data/raw"
+RAW = "<CKPT_DIR>/vlm_data/raw"
 ALLava = "FreedomIntelligence/ALLaVA-4V"
 WEBSIGHT = "HuggingFaceM4/WebSight"
 
@@ -48,7 +48,7 @@ def main():
         print(f"  ✗ 列文件失败: {type(e).__name__}: {str(e)[:120]}", flush=True)
 
     print("== 磁盘 ==", flush=True)
-    os.system("df -h /root/autodl-tmp | tail -1")
+    os.system("df -h <CKPT_DIR> | tail -1")
 
 
 if __name__ == "__main__":

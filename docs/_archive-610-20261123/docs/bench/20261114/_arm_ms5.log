@@ -66,4 +66,4 @@
 [23:26:34]   step 6100/6250 loss 2.1258 · lr 2.84e-08 · 13,971 答案token/s · 显存 39.5G
 [23:27:07]   step 6200/6250 loss 1.7146 · lr 3.16e-09 · 13,981 答案token/s · 显存 39.5G
 [23:27:24]   step 6250/6250 loss 1.6952 · lr 0.00e+00 · 13,986 答案token/s · 显存 39.5G
-[23:27:26] 已存 /root/autodl-tmp/ckpt_arms500/armB_S16_B200k_ms5.pt（2.04 GB）
+[23:27:26] 已存 <CKPT_DIR>/ckpt_arms500/armB_S16_B200k_ms5.pt（2.04 GB）

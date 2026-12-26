@@ -22,8 +22,8 @@
 
 用法
 ----
-    python _crawl_laws.py --lang zh --max 200 --out /root/autodl-tmp/corpus-v21/law_zh_crawl
-    python _crawl_laws.py --lang id --max 200 --out /root/autodl-tmp/corpus-v21/law_id
+    python _crawl_laws.py --lang zh --max 200 --out <CKPT_DIR>/corpus-v21/law_zh_crawl
+    python _crawl_laws.py --lang id --max 200 --out <CKPT_DIR>/corpus-v21/law_id
 """
 from __future__ import annotations
 

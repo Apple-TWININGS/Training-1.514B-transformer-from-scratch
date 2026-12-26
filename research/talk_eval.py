@@ -582,7 +582,7 @@ def main() -> int:
     p.add_argument("--stage", action="append", required=True, help="name=/path/to.pt")
     p.add_argument("--cont-data", required=True, help="训练用的续写数据（算零重叠用）")
     p.add_argument("--notes", required=True, help="笔记目录（留出笔记 + 校准基线）")
-    p.add_argument("--stories", default="/root/autodl-tmp/cpt-task/cpt-mix-raw",
+    p.add_argument("--stories", default="<CKPT_DIR>/cpt-task/cpt-mix-raw",
                    help="叙事语料目录（校准基线的另一半：与训练语料同源）")
     p.add_argument("--eos-id", type=int, default=None,
                    help="给了就遇该 id 即停，并记录停止位置（-1 = 写满预算）")

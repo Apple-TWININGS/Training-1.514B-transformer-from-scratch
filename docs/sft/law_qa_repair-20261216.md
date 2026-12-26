@@ -17,12 +17,12 @@
 
 - 构建：以原始 `mix_v7.dedup.jsonl` **195,594 行全保留**为底（不删 610 exact/near、不删 fact227、不删 tool），替换 5,883 条答案为修复版；并入 `fact_fix_20261215` 572 条（1 条覆盖同一问题，571 条追加）
 - 结果：**196,165 行**；`law_qa` **19,959 条不变**；610 原题保留在训练中（**610 不再作独立评测**）
-- 051：`/root/autodl-tmp/mix_v7_v2.jsonl`，md5 `1fc65cc54475deb8ee51afc5ab04a3be`（158MB）
+- 051：`<CKPT_DIR>/mix_v7_v2.jsonl`，md5 `1fc65cc54475deb8ee51afc5ab04a3be`（158MB）
 - 说明：原 mix 里 1 条 open20-v2 near（sqrt(d_k) 改写题）也保留，因此 open20-v2 后续只作参考；新验收用 `docs/bench/bench_new_20261216.jsonl`（独立性 0/0/0）
 
 ## 三、v2 SFT 臂
 
 - 051，基座 `ckpt_a3_228500.pt`，数据 `mix_v7_v2.jsonl`（196,165 行，可用 195,428），style80 权重（fact_fix 采样 19.9%），1500 步、batch4、seq2048、lr1e-6
 - 训练：11:02:55–11:23:25；末 loss 2.4343；显存 60.1G
-- ckpt：`/root/autodl-tmp/ckpt_sft_228500_v2_allkeep_style80.pt`，md5 `968ef25b5ba4320207faa2a6a76d3df4`（6.05GB）
+- ckpt：`<CKPT_DIR>/ckpt_sft_228500_v2_allkeep_style80.pt`，md5 `968ef25b5ba4320207faa2a6a76d3df4`（6.05GB）
 - 评价：**只看新题集**（见 `docs/bench/bench_new_20261216_results.md`）；610 已进训练，不用于验收

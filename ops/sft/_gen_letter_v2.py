@@ -9,7 +9,7 @@
 格式：称谓 + 正文 + 祝语（此致 敬礼 / 祝 好）+ 落款 + 日期。
 
 用法（021）：DEEPSEEK_API_KEY=sk-... python ops/sft/_gen_letter_v2.py --n 700
-产物：/root/autodl-tmp/sft/extra_20261124/letter_v2.jsonl
+产物：<CKPT_DIR>/sft/extra_20261124/letter_v2.jsonl
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ import urllib.request
 API = "https://api.deepseek.com/chat/completions"
 KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 MODEL = "deepseek-chat"
-OUT = pathlib.Path("/root/autodl-tmp/sft/extra_20261124/letter_v2.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/extra_20261124/letter_v2.jsonl")
 
 SYS = (
     "你在为一个小模型造「中文书信」SFT 数据。每封必须满足：\n"

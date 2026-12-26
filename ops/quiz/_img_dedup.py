@@ -11,7 +11,7 @@ import json
 import pathlib
 from collections import defaultdict
 
-D = pathlib.Path(r"D:\Users\wangx37\Documents\新建文件夹")
+D = pathlib.Path(r"<USER_HOME>\Documents\新建文件夹")
 EXT = {".webp", ".png", ".jpg", ".jpeg"}
 
 files = sorted(p for p in D.iterdir() if p.is_file() and p.suffix.lower() in EXT)

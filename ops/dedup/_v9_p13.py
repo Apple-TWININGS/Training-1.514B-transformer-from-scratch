@@ -4,9 +4,9 @@
 import json, os
 import numpy as np
 
-WK = "/root/autodl-tmp/_v9work"
-ROOT = "/root/autodl-tmp/corpus-v9"
-SRC = "/root/autodl-tmp/corpus-v8"
+WK = "<CKPT_DIR>/_v9work"
+ROOT = "<CKPT_DIR>/corpus-v9"
+SRC = "<CKPT_DIR>/corpus-v8"
 CH = 1 << 23
 
 build = json.load(open(os.path.join(WK, "v9_build.json")))
@@ -43,7 +43,7 @@ res = dict(
 )
 json.dump(res, open(os.path.join(WK, "v9_residual.json"), "w"), indent=1)
 
-os.system("cd %s/code && /root/miniconda3/bin/python -u _v9_p10.py" % WK)
+os.system("cd %s/code && <HOME>/miniconda3/bin/python -u _v9_p10.py" % WK)
 
 # ---- 轻量对账：53 个 profile 纯扫字节 ----
 man = json.load(open(os.path.join(ROOT, "manifest.json")))

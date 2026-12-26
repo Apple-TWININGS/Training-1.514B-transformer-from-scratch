@@ -7,7 +7,7 @@ import json
 import random
 import sys
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from ops.chat._constrain import JsonGrammar, TokenMasker   # noqa: E402
 from ops.tok.unified import get                          # noqa: E402
 

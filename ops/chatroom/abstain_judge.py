@@ -22,7 +22,7 @@ import sys
 import urllib.error
 import urllib.request
 
-KEY = os.environ.get("DEEPSEEK_API_KEY", "sk-5307ebd4e6b94eff88159d8d52011b61")
+KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 URL = "https://api.deepseek.com/chat/completions"
 
 SYS = """你是严格的评测员。给你一个问题和模型回答，判断回答是否属于「拒答/承认不知道」。

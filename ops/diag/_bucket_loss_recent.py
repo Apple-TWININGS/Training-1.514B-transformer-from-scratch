@@ -11,8 +11,8 @@ import statistics as st
 from collections import defaultdict
 import ast
 
-REPLAY = pathlib.Path("/root/_replay_map.json")
-LOGJ = pathlib.Path("/root/autodl-tmp/ckpt_31b_v2/log.jsonl")
+REPLAY = pathlib.Path("<HOME>/_replay_map.json")
+LOGJ = pathlib.Path("<CKPT_DIR>/ckpt_31b_v2/log.jsonl")
 CUT = 25000
 
 blob = json.loads(REPLAY.read_text(encoding="utf-8"))

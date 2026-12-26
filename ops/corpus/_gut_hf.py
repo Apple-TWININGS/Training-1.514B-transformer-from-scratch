@@ -10,7 +10,7 @@
 
 产物
 ----
-/root/guten_bins/gutenberg_en/*.bin + state.json
+<HOME>/guten_bins/gutenberg_en/*.bin + state.json
 """
 from __future__ import annotations
 
@@ -26,8 +26,8 @@ os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 REPO = "sedthh/gutenberg_english"
 #: 2026-10-30：002 系统盘（overlay 30G）满了，原始 parquet 已挪到数据盘，
 #: 所以默认路径跟着改；要复现旧行为可以传 --work / --out。
-WORK = pathlib.Path("/root/autodl-tmp/raw/gutenberg_hf")
-OUT = pathlib.Path("/root/guten_bins/gutenberg_en")
+WORK = pathlib.Path("<CKPT_DIR>/raw/gutenberg_hf")
+OUT = pathlib.Path("<HOME>/guten_bins/gutenberg_en")
 FLUSH = 4_000_000
 SHARD = 400_000_000
 
@@ -42,7 +42,7 @@ def main():
     ap = argparse.ArgumentParser(description="HF gutenberg_english → 65k 分词 bins")
     ap.add_argument("--work", default=str(WORK), help="parquet 所在目录（支持已有文件，不再下载）")
     ap.add_argument("--out", default=str(OUT), help="bins 输出目录")
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
     ap.add_argument("--no-download", action="store_true", help="只用目录里已有的 parquet")
     ap.add_argument("--files", type=int, default=0, help="只处理前 N 个 parquet（0=全部）")
     ap.add_argument("--skip", type=int, default=0, help="跳过前 N 个 parquet（断点续跑）")

@@ -9,8 +9,8 @@
 
 用法（在 GPU 机上）：
     python ops/_tool_ladder_run.py --bench docs/bench/tool_ladder.json \
-        --ckpt /root/.../M500L_S11.pt --tag M500L_S11 --out /root/.../_lesson9/ladder_S11.jsonl
-    python ops/_tool_ladder_run.py --hf /root/_hf_models/qwen08base --tag qwen08base ...
+        --ckpt <HOME>/.../M500L_S11.pt --tag M500L_S11 --out <HOME>/.../_lesson9/ladder_S11.jsonl
+    python ops/_tool_ladder_run.py --hf <HOME>/_hf_models/qwen08base --tag qwen08base ...
 """
 from __future__ import annotations
 

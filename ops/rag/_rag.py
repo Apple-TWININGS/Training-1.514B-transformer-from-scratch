@@ -37,7 +37,7 @@ WORK.mkdir(parents=True, exist_ok=True)
 EVID = REPO / "docs" / "evidence-20261029"
 
 SOURCES = [
-    pathlib.Path(r"D:\Users\wangx37\Desktop\JL\xuetangx\docs"),
+    pathlib.Path(r"<USER_HOME>\Desktop\JL\xuetangx\docs"),
     pathlib.Path(r"E:\BaiduNetdiskDownload\_要转MD\MD"),
     pathlib.Path(r"E:\BaiduNetdiskDownload\_语料_20261027\_txt_ocr"),
 ]

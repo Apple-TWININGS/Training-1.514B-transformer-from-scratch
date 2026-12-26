@@ -11,7 +11,7 @@
   5. 落盘 jsonl
 
 用法：
-  python ops/sft/_build_code_exec.py --n-problems 200 --attempts 6 --model /root/.../ms5.pt
+  python ops/sft/_build_code_exec.py --n-problems 200 --attempts 6 --model <HOME>/.../ms5.pt
 """
 from __future__ import annotations
 
@@ -27,8 +27,8 @@ import time
 
 import pyarrow.parquet as pq
 
-TACO_DIR = pathlib.Path("/root/autodl-tmp/datasets/taco")
-OUT_DIR = pathlib.Path("/root/autodl-tmp/sft/code_exec")
+TACO_DIR = pathlib.Path("<CKPT_DIR>/datasets/taco")
+OUT_DIR = pathlib.Path("<CKPT_DIR>/sft/code_exec")
 
 RUNNER = r"""
 import json, sys, io, contextlib
@@ -169,7 +169,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n-problems", type=int, default=200)
     ap.add_argument("--attempts", type=int, default=6)
-    ap.add_argument("--model", default="/root/autodl-tmp/ckpt_arms500/armB_S16_B200k_ms5.pt")
+    ap.add_argument("--model", default="<CKPT_DIR>/ckpt_arms500/armB_S16_B200k_ms5.pt")
     ap.add_argument("--out", default=str(OUT_DIR / "code_exec_pilot.jsonl"))
     args = ap.parse_args()
 

@@ -1,7 +1,7 @@
 #!/bin/bash
 # 删除前留档：把这 5 项的完整清单打出来（文件名/大小/mtime），再删。
 set -u
-T=/root/autodl-tmp
+T=${CKPT_DIR}
 for d in models n336 hw5 _lesson; do
   echo "=== $d ==="
   du -sh $T/$d 2>/dev/null

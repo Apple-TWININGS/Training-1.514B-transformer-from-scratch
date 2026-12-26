@@ -6,7 +6,7 @@ import pathlib
 import numpy as np
 
 rows = [json.loads(l) for l in
-        pathlib.Path("/root/autodl-tmp/ckpt_31b_v2/log.jsonl")
+        pathlib.Path("<CKPT_DIR>/ckpt_31b_v2/log.jsonl")
         .read_text(encoding="utf-8").splitlines() if l.strip()]
 g = [(r["step"], r["gnorm"], r.get("profile"), r.get("bucket"))
      for r in rows if r.get("gnorm") is not None]

@@ -3,7 +3,7 @@
 
 用法：
   python ops/gen/rag_answer.py --ckpt ... --questions q.jsonl --out a.jsonl \
-      --index /root/rag/index.json --topk 5 [--both /root/rag/kb_index.json]
+      --index <HOME>/rag/index.json --topk 5 [--both <HOME>/rag/kb_index.json]
 """
 from __future__ import annotations
 import argparse, json, math, pathlib, re, sys
@@ -116,7 +116,7 @@ def main() -> int:
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--questions", required=True, help="jsonl: {\"q\": ...}")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--index", default="/root/rag/index.json")
+    ap.add_argument("--index", default="<HOME>/rag/index.json")
     ap.add_argument("--topk", type=int, default=5)
     ap.add_argument("--max-new", type=int, default=300)
     ap.add_argument("--gate", type=int, default=1, help="1=只在领域意图+检索置信度够时走 RAG；0=全量 RAG")

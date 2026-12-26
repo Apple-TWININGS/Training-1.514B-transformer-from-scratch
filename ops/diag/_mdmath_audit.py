@@ -12,9 +12,9 @@ import pathlib
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tok65k/tokenizer.json"
-BIN = pathlib.Path("/root/autodl-tmp/corpus-v20/md_math")
-MASK = pathlib.Path("/root/v21/masks/md_math/dedup_keep.npy")
+TOK = "<CKPT_DIR>/tok65k/tokenizer.json"
+BIN = pathlib.Path("<CKPT_DIR>/corpus-v20/md_math")
+MASK = pathlib.Path("<HOME>/v21/masks/md_math/dedup_keep.npy")
 N_OUT, N_IN, SHOW = 30, 6, 280
 
 tk = Tokenizer.from_file(TOK)

@@ -13,7 +13,7 @@ import io
 import json
 import re
 
-SRC = "/root/autodl-tmp/sft/arms500/arm_B200k_ms5.json"
+SRC = "<CKPT_DIR>/sft/arms500/arm_B200k_ms5.json"
 
 MUST = {   #: tag 前缀 -> 条数
     "eq_action2": 2000, "eq_action": 1200, "eq_second_person": 1000, "eq": 1200,
@@ -74,8 +74,8 @@ def main() -> int:
     tags = collections.Counter(str(r.get("tag", "")) for r in picked)
     print("top tag：", tags.most_common(8))
 
-    for n, out in ((30_000, "/root/autodl-tmp/sft/arms500/ms12_30k.json"),
-                   (15_000, "/root/autodl-tmp/sft/arms500/ms13_15k.json")):
+    for n, out in ((30_000, "<CKPT_DIR>/sft/arms500/ms12_30k.json"),
+                   (15_000, "<CKPT_DIR>/sft/arms500/ms13_15k.json")):
         sub = picked[:n]
         json.dump({"sft": sub}, io.open(out, "w", encoding="utf-8"), ensure_ascii=False)
         print(f"写出 {out} · {len(sub):,} 条 · "

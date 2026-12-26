@@ -9,7 +9,7 @@
 
 壁纸
 ----
-`POST /wallpaper` 传原始字节 → 存成 `D:\\from-laptop\\_wallpaper.<ext>`
+`POST /wallpaper` 传原始字节 → 存成 `<LOCAL_DATA>\\_wallpaper.<ext>`
 `GET  /wallpaper` 返回图片，页面铺成背景，所有面板用 backdrop-filter 毛玻璃。
 路径记在 `_wallpaper.json`，刷新后仍生效。
 
@@ -26,9 +26,9 @@ import sys
 
 import torch
 
-REPO = pathlib.Path(r"D:\from-laptop\repo")
+REPO = pathlib.Path(r"<LOCAL_DATA>\repo")
 sys.path.insert(0, str(REPO))
-WALL_META = pathlib.Path(r"D:\from-laptop\_wallpaper.json")
+WALL_META = pathlib.Path(r"<LOCAL_DATA>\_wallpaper.json")
 WALL_EXT = {".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif", ".mp4"}
 
 ST: dict = {"model": None, "tk": None, "name": None, "kind": None}
@@ -440,7 +440,7 @@ def make_handler(arms, root: pathlib.Path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--weights", default=r"D:\from-laptop\checkpoints")
+    ap.add_argument("--weights", default=r"<LOCAL_DATA>\checkpoints")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--host", default="127.0.0.1")
     a = ap.parse_args()
@@ -451,7 +451,7 @@ def main():
         print("  ", k, flush=True)
     from http.server import ThreadingHTTPServer
     srv = ThreadingHTTPServer((a.host, a.port),
-                              make_handler(arms, pathlib.Path(r"D:\from-laptop")))
+                              make_handler(arms, pathlib.Path(r"<LOCAL_DATA>")))
     print(f"  →  http://{a.host}:{a.port}/", flush=True)
     srv.serve_forever()
 

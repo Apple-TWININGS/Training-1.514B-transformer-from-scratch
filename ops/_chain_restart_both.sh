@@ -15,8 +15,8 @@
 #    ④ 两臂都成功停掉、显存归零
 # ============================================================================
 set -u
-T=/root/autodl-tmp
-PY=/root/miniconda3-py311/bin/python
+T=${CKPT_DIR}
+PY=${HOME}/miniconda3-py311/bin/python
 OUT=$T/pretrain500
 LOG=$T/_chain_restart_both.log
 say() { echo "[$(date +%m-%d\ %H:%M:%S)] $*" | tee -a "$LOG"; }
@@ -26,7 +26,7 @@ arms() { pgrep -fc '^/[^ ]*/bin/python -u -m research\.pretrain500' 2>/dev/null 
 
 say "===== 等代码续拉落地（最多 4 小时）====="
 for i in $(seq 1 240); do
-  N=$(pgrep -fc '^bash /root/autodl-tmp/_code_topup.sh' 2>/dev/null); N=${N:-0}
+  N=$(pgrep -fc '^bash ${CKPT_DIR}/_code_topup.sh' 2>/dev/null); N=${N:-0}
   C=$(code_tok)
   if [ "$N" = 0 ]; then say "  续拉进程已退出 · code=$((C/1000000))M"; break; fi
   [ $((i % 10)) = 0 ] && say "  续拉中 · code=$((C/1000000))M · 盘 $(free_gb)G"

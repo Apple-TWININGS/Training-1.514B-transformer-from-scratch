@@ -6,13 +6,13 @@
 
 `research/results/pilot-l.jsonl` 里每个 run 只有 `probe_bpb` / `probe_curve` / `probe_gaps` 这类**聚合量**，没有逐条命中 —— 而换手量只能从逐条向量算，聚合量算不出来。所以本轮**只推理、不训练**，把 6 个 L 档变体（各一个 seed-0 权重）在笔记探针的 232 条成品多选上逐条打分。
 
-- 机器：NVIDIA A800 80GB PCIe（AutoDL connect.nma1）；torch 2.11.0+cu128 / cuda 12.8；device cuda:0；amp bf16（噪声底对照用 fp32）。
+- 机器：NVIDIA A800 80GB PCIe（AutoDL <TRAIN_HOST>）；torch 2.11.0+cu128 / cuda 12.8；device cuda:0；amp bf16（噪声底对照用 fp32）。
 - 权重：**A800 上训出来的 L 档**（5090 那批已发散、一个都没用）。
 - ⚠️ 每变体**只有一个 seed（seed 0）**的权重被留下来了；`pilot-l.jsonl` 里每个变体有 3 个 run，但另外两个的权重不在盘上。这条限制直接决定了第 5 节的读法。
 
 ```bash
-cd /root/autodl-tmp/Training-a-transformer-from-scratch
-CK=checkpoints/runs; OUT=/root/autodl-tmp/tok-churn
+cd <CKPT_DIR>/Training-a-transformer-from-scratch
+CK=checkpoints/runs; OUT=<CKPT_DIR>/tok-churn
 python -m research.notes_probe_eval run --items research/results/notes-probe.json \
   --stage L_byte=$CK/1bd80d0fcddfc8ba.pt --stage L_char=$CK/e1e04d0216beee28.pt \
   --stage L_bpe4000=$CK/dd6fa136ec2cca25.pt --stage L_bpe8000=$CK/08bc20a44e11af86.pt \

@@ -8,19 +8,19 @@ import re
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-NOVEL_ROOTS = [pathlib.Path("/root/autodl-tmp/corpus-v21/novel"),
-               pathlib.Path("/root/autodl-tmp/corpus-v20/novel"),
-               pathlib.Path("/root/autodl-tmp/corpus-v21/public_domain"),
-               pathlib.Path("/root/autodl-tmp/corpus-v21/books_zh")]
-OUT = pathlib.Path("/root/autodl-tmp/sft/novel_dialog.jsonl")
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+NOVEL_ROOTS = [pathlib.Path("<CKPT_DIR>/corpus-v21/novel"),
+               pathlib.Path("<CKPT_DIR>/corpus-v20/novel"),
+               pathlib.Path("<CKPT_DIR>/corpus-v21/public_domain"),
+               pathlib.Path("<CKPT_DIR>/corpus-v21/books_zh")]
+OUT = pathlib.Path("<CKPT_DIR>/sft/novel_dialog.jsonl")
 QUOTE = re.compile(r"[“「]([^“”「」]{3,60})[”」]")
 CJK = re.compile(r"[\u4e00-\u9fff]")
 rnd = random.Random(20261122)
 tok = Tokenizer.from_file(TOK)
 
 #: ① LCCC 抽样
-lccc = pathlib.Path("/root/autodl-tmp/chat_multi/lccc.jsonl")
+lccc = pathlib.Path("<CKPT_DIR>/chat_multi/lccc.jsonl")
 if lccc.exists():
     rows = [json.loads(x) for x in lccc.read_text(encoding="utf-8").splitlines()[:5] if x.strip()]
     print("LCCC 样例：")

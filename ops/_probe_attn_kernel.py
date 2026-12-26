@@ -8,7 +8,7 @@ import time
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500  # noqa: E402
 
 print("torch", torch.__version__, "· cuda", torch.version.cuda)

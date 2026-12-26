@@ -24,7 +24,7 @@
 
     python -m research.notes_probe_eval run --items research/results/notes-probe.json \\
         --stage base=checkpoints/runs/e1e04d0216beee28.pt \\
-        --stage cpt_new=/root/autodl-tmp/posttrain-classics/cpt.pt \\
+        --stage cpt_new=<CKPT_DIR>/posttrain-classics/cpt.pt \\
         --device cuda:0 --out-json research/results/notes-probe-eval.json
     python -m research.notes_probe_eval report \\
         --eval-json research/results/notes-probe-eval.json \\

@@ -1,6 +1,6 @@
 #!/bin/bash
 set -u
-T=/root/autodl-tmp
+T=${CKPT_DIR}
 echo "===== ① 停第二个臂（M500L，锚定匹配，只停它）====="
 for p in $(pgrep -f 'pretrain500 .*--tag M500L' || true); do kill "$p" && echo "  killed $p"; done
 sleep 8
@@ -22,9 +22,9 @@ tail -6 $T/_supplement5.log | sed 's/^/    /'
 echo "  当前进程：$(pgrep -af '_corpus_src.py|_clean_shards.py|_append_tok65k.py' | cut -c1-110 | tr '\n' ' ')"
 echo
 echo "  现在的语料台账（24 路）："
-/root/miniconda3-py311/bin/python - <<'PY'
+${HOME}/miniconda3-py311/bin/python - <<'PY'
 import json, pathlib
-m = json.loads(pathlib.Path("/root/autodl-tmp/corpus-65k/manifest.json").read_text(encoding="utf-8"))
+m = json.loads(pathlib.Path("${CKPT_DIR}/corpus-65k/manifest.json").read_text(encoding="utf-8"))
 P = m["profiles"]
 print(f"    合计 {sum(v['train_tokens'] for v in P.values())/1e9:.3f}B · {len(P)} 路")
 for k in ("tool", "tool2", "mathwp", "math2", "ic2_tech", "ic2_film", "ic2_code", "ic2_news", "math"):

@@ -1,8 +1,8 @@
 #!/bin/bash
 set -u
-/root/miniconda3/bin/python - <<'PY'
+${HOME}/miniconda3/bin/python - <<'PY'
 import json
-m = json.load(open('/root/autodl-tmp/corpus-v20/manifest.json'))
+m = json.load(open('${CKPT_DIR}/corpus-v20/manifest.json'))
 prof = m.get('profiles') or {}
 rows = []
 for name, p in prof.items():

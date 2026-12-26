@@ -8,12 +8,12 @@
   · unit_test → 代码卷：本脚本只记录、不执行（避免任意代码执行）；单独记为 skipped
 
 用法（外部 HF 模型）：
-  python ops/eval/_eval_twoversion.py --hf /root/.../Qwen2.5-1.5B-Instruct \
-      --name qwen25-1.5b --template chat --limit 0 --out /root/eval/two_qwen.json
+  python ops/eval/_eval_twoversion.py --hf <HOME>/.../Qwen2.5-1.5B-Instruct \
+      --name qwen25-1.5b --template chat --limit 0 --out <HOME>/eval/two_qwen.json
 
 用法（我们自己的权重，在有 GPU 的机器上）：
-  python ops/eval/_eval_twoversion.py --ckpt /root/.../sft_v4.pt --name v4 \
-      --template raw --out /root/eval/two_v4.json
+  python ops/eval/_eval_twoversion.py --ckpt <HOME>/.../sft_v4.pt --name v4 \
+      --template raw --out <HOME>/eval/two_v4.json
 """
 from __future__ import annotations
 
@@ -32,8 +32,8 @@ def _find_repo() -> pathlib.Path:
     here = pathlib.Path(__file__).resolve()
     for cand in (here.parents[2] if len(here.parents) > 2 else None,
                  pathlib.Path(os.environ.get("LANI_REPO", "")),
-                 pathlib.Path("/root/repo"),
-                 pathlib.Path("/root/autodl-tmp/Training-a-transformer-from-scratch")):
+                 pathlib.Path("<HOME>/repo"),
+                 pathlib.Path("<CKPT_DIR>/Training-a-transformer-from-scratch")):
         if cand and (cand / "docs/bench/twoversion").exists():
             return cand
     return here.parents[2] if len(here.parents) > 2 else pathlib.Path(".")

@@ -6,7 +6,7 @@
 
 用法：
     python ops/par_download.py --env gpu.env.oldbox \
-        --remote /root/autodl-tmp/n336/N336.latest.pt \
+        --remote <CKPT_DIR>/n336/N336.latest.pt \
         --local checkpoints/n336/N336.latest.pt --streams 8
 """
 from __future__ import annotations

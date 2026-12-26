@@ -46,7 +46,7 @@
 
 ```bash
 # 1) 生成答卷（1123 题库：v3 去 14 道 agent=285 + tool 125 + supp 200 = 610）
-python ops/eval/_board610_run.py --ckpt <ckpt.pt> --out /root/autodl-tmp/eval/board/<name>_610.jsonl
+python ops/eval/_board610_run.py --ckpt <ckpt.pt> --out <CKPT_DIR>/eval/board/<name>_610.jsonl
 
 # 2) 用榜单同一判据判分（本地、纯规则、0 成本）
 python - <<'PY'
@@ -112,8 +112,8 @@ code 维相差 ~10 分**，加新臂时必须标清用的是哪个：
 ```bash
 # 答案卷一题一行：{"qid":1,"dim":"knowledge","suite":"v3","q":"...","text":"模型回答"}
 DEEPSEEK_API_KEY=sk-... python ops/eval/_judge610_batch.py \
-    --answers /root/autodl-tmp/eval/v11_610.jsonl --name v11 \
-    --out-dir /root/autodl-tmp/eval/bin610 --batch 25 --calibrate 30 --resume
+    --answers <CKPT_DIR>/eval/v11_610.jsonl --name v11 \
+    --out-dir <CKPT_DIR>/eval/bin610 --batch 25 --calibrate 30 --resume
 ```
 
 产出：`<name>.jsonl`（逐题 0/1，可复核）+ `<name>.json`（总分/分卷/分维/调用次数/输出 token）。

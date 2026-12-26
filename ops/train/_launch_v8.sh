@@ -6,7 +6,7 @@
 #  写死过一次就出过事：语料改了、STEPS 没改 ⇒ 剂量律 `round(9N/32)` 被破坏，
 #  而破坏是**不报错**的（只是训练量不对），两轮结果就没法比。
 set -u
-T=/root/autodl-tmp
+T=${CKPT_DIR}
 D=$T/sftnb
 : "${V8_DOSE:=$T/_v8_dose.env}"
 export PYTHONUNBUFFERED=1

@@ -11,4 +11,4 @@
 | `codetool_alert.log` | 0.0 KB | 告警（空=无告警） |
 | `ckpt_log.jsonl` | 389.3 KB | 训练器结构化日志（step/loss/tokens/lr/bucket/gnorm） |
 
-说明：这些是训练器原始输出，未做清洗；结构化分析请用 `E:\checkpoint\oss-metrics.db`（`ops/metrics/ingest_logs.py` 同步）。
+说明：这些是训练器原始输出，未做清洗；结构化分析请用 `<ARCHIVE>\oss-metrics.db`（`ops/metrics/ingest_logs.py` 同步）。

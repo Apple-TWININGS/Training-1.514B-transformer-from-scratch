@@ -4,7 +4,7 @@
 #         _lesson 的 L6/L7/L8 在 E:\模型权重备份\_sft250m\lesson 有；只有 _lesson/smoke.pt 笔记本没有（一次性 smoke 产物）；
 #         models = qwen2.5-vl-7b（HF 可重下）；hw5 = YOLO 作业目录；_oldresults.tar = 旧结果归档。
 set -u
-T=/root/autodl-tmp
+T=${CKPT_DIR}
 echo '=== 删前 ==='
 df -h $T | tail -1
 for d in models n336 hw5 _lesson _oldresults.tar; do

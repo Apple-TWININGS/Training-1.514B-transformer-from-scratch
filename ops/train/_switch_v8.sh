@@ -1,8 +1,8 @@
 #!/bin/bash
 # 把 corpus-current 指向 v8，并验证 manifest 不再有 dedup_checked
 set -u
-T=/root/autodl-tmp
-PY=/root/miniconda3/bin/python
+T=${CKPT_DIR}
+PY=${HOME}/miniconda3/bin/python
 
 ln -sfn $T/corpus-v8 $T/corpus-current
 echo "corpus-current → $(readlink $T/corpus-current)"
@@ -10,7 +10,7 @@ echo
 
 $PY - <<'PY'
 import json, pathlib
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("${CKPT_DIR}")
 m = json.loads((T / "corpus-v8" / "manifest.json").read_text(encoding="utf-8"))
 print("=== corpus-v8 manifest 关键字段 ===")
 for k in ("dedup_checked", "dedup_method", "dedup_report",

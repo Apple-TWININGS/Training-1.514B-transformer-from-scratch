@@ -1,7 +1,7 @@
 # cpt800m 混合组独立审计：code / zh_replay / mnbvc_clean2（2026-12-21）
 
 > 审计人：audit-mixed（子代理，只读审计）
-> 对象：002 `/root/autodl-tmp/corpus-knowledge-cpt/cpt800m/manifest.json` 的 `code`、`zh_replay`、`mnbvc_clean2` 三个 profile（合计采样权重 40%：120M + 80M + 120M）。
+> 对象：002 `<CKPT_DIR>/corpus-knowledge-cpt/cpt800m/manifest.json` 的 `code`、`zh_replay`、`mnbvc_clean2` 三个 profile（合计采样权重 40%：120M + 80M + 120M）。
 > 方式：paramiko SFTP 只读随机读 002 的 `.bin`；本地用 md5 相同的 tokenizer 解码与分析。**未修改 002 任何文件（原始数据、manifest、脚本均未动），未训练，未 git commit。**
 > 本地脚本与原始样本：`.cache/cpt800m_mixed_audit/`；完整样本 JSONL：`decoded_{code,zh_replay,mnbvc_clean2}.jsonl`、`heads_*.jsonl`、`features_*.jsonl`、`summary_all.json`、`refined_summary.json`。
 > 对照：`docs/data/cpt800m-sample-audit-20261221.md`（每 profile 20 条）、`docs/data/anneal-corpus-fix-20261211.md`、`docs/data/fix-verify-run-20261211.md`、`docs/data/code-clean-20261211.md`、`docs/data/quality-code-20261211.md`、`docs/data/MNBVC入库与全桶清洗-20261111.md`。
@@ -26,16 +26,16 @@
 
 ### 1.1 manifest（只读核对）
 
-- 远端 manifest：`/root/autodl-tmp/corpus-knowledge-cpt/cpt800m/manifest.json`
+- 远端 manifest：`<CKPT_DIR>/corpus-knowledge-cpt/cpt800m/manifest.json`
   - md5 `0a7667462d2f2241ff49a6cdb96ef239`，sha256 `cb1a710b89a5070e23795da2325ea1357bc7c256c2e0283e26f775ed8fd7cb42`；`corpus_version=knowledge-cpt-800m-20261221`；`eos=1`、`vocab_size=65536`、`total_train_tokens=7,310,467,648`、`total_sample_weight=800,000,000`。
   - 本地副本：`.cache/cpt800m_mixed_audit/cpt800m_manifest_copy.json`。
-- tokenizer：本地 `.cache/tok/tokenizer.json` 与远端 `/root/autodl-tmp/tokenizer65k/tokenizer.json` md5 均为 `d35c190f4e43d3ce8c15b1fb470ddb77`（一致，本地解码即远端同一 tokenizer）。
+- tokenizer：本地 `.cache/tok/tokenizer.json` 与远端 `<CKPT_DIR>/tokenizer65k/tokenizer.json` md5 均为 `d35c190f4e43d3ce8c15b1fb470ddb77`（一致，本地解码即远端同一 tokenizer）。
 
 | profile | 采样权重（占比） | 池 token | shard 数 | 组成（manifest） |
 |---|---:|---:|---:|---|
 | code | 120M（15%） | 1,500,002,429 | 4 | `replay_code/v8i4_replay_code_clean__part-000.bin` 1,200,001,525 + `new_foreign_code/v8h_new_foreign_code_f__*` 000–002（各 100M） |
 | zh_replay | 80M（10%） | 351,573,423 | 4 | `new_zh/v8i2_zh_clean__new_zh_ladder-000/001`（96.98M+97.51M）+ `replay_zh/v8h_replay_zh_clean__replay_zh_clean-000/001`（100M+57.08M） |
-| mnbvc_clean2 | 120M（15%） | 4,000,097,066 | 46 | `mnbvc_clean2/mnbvc2-0001.bin … 0046.bin`，实体在 `/root/autodl-tmp/corpus-v21/mnbvc_clean2/` |
+| mnbvc_clean2 | 120M（15%） | 4,000,097,066 | 46 | `mnbvc_clean2/mnbvc2-0001.bin … 0046.bin`，实体在 `<CKPT_DIR>/corpus-v21/mnbvc_clean2/` |
 
 > 按 0.8B 预算的遍数：code 0.080、zh_replay 0.228、mnbvc_clean2 0.030。`mnbvc_clean2` 池子是权重需求的 33 倍，**有充足冗余可整篇丢弃**；zh_replay 也有 4.4 倍冗余。
 
@@ -55,7 +55,7 @@
 
 ### 1.3 一个必须先说明的 tokenizer 事实（code）
 
-`/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed2/_code_clean_stats.json` 的 notes 明确写着：**旧 `replay_code` 的 token id 不是 tokenizer65k 的规范 id（BPE merges 不同，但解码文本有效）**；fixed2 clean 的重建流程第 6 步用 tokenizer65k 重新编码。
+`<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed2/_code_clean_stats.json` 的 notes 明确写着：**旧 `replay_code` 的 token id 不是 tokenizer65k 的规范 id（BPE merges 不同，但解码文本有效）**；fixed2 clean 的重建流程第 6 步用 tokenizer65k 重新编码。
 - 我们的验证：整篇解码可读（Python/Russian/中文注释都是有效文本）；但把解码文本用 tokenizer65k 重新编码与源 id 不完全相同（idx 3：7384→7382；idx 10：11039→11036；idx 7：3642→3641；idx 10 有 7599 个位置不同）。
 - 含义：(a) 旧 `replay_code` 的 offset/token 位置是**源 BPE 的 token 位置**，复现请用原始 id；(b) 文本本身可读，**拼接/许可证/测试的结论不是解码伪影**（整文件级切换解出的都是另一种合法 Python）；(c) 训练前最好切到 fixed2 的规范重编码版本，避免旧 id 与新 tokenizer 的 embedding 语义/合并边界不一致。
 
@@ -118,7 +118,7 @@
 
 #### 3.1.2 已有 clean 版却未接入（P0，零清洗成本）
 
-- 002 上 `/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed2/replay_code/clean__part-000..004.bin`（共 1,630,039,636 B ≈ **815.5M token**，`state.json`: 264,161 docs，tokenizer65k）与 `.../new_foreign_code/clean__part-000..003.bin`（≈**704.0M token**，4 shards）**存在**。
+- 002 上 `<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed2/replay_code/clean__part-000..004.bin`（共 1,630,039,636 B ≈ **815.5M token**，`state.json`: 264,161 docs，tokenizer65k）与 `.../new_foreign_code/clean__part-000..003.bin`（≈**704.0M token**，4 shards）**存在**。
 - 其清洗口径（`_code_clean_stats.json`）：① 前 30 行内 license 标记 → 剥顶部 license 块（replay 154,596 篇 / foreign 49,822 篇）；② 前 3 行 test 标记 → 整篇丢弃（replay 35,102 / foreign 67,942 篇）；③ 文件级 sha1 去重；④ <8 非空行或 <200 token 丢弃；⑤ 中段开头（首个非空行以 `)]},;:=+*&|<>?.` 开头 / 续行关键词 / 缩进 / 含 U+FFFD / 括号不平衡）丢弃（replay 72,621 篇 / 260.79M token）；⑥ tokenizer65k 重编码。
 - **cpt800m manifest 没有用它们**：code 仍是旧 `v8i4_replay_code_clean__part-000.bin`（1.2B token，就是 `_code_clean_stats.json` 里 `source.shards` 的那个旧文件）与旧 `v8h_new_foreign_code_f__*` 000–002（100M×3，池子其余 4 片未纳入，属 manifest 设计）。
 - 注意 fixed2 的局限：它的 test 规则只看“前 3 行”→ 对“包内中段夹着 test 文件”的拼接包只能去掉以 test 开头的包；它**没有**做拼接切分（仍继承 EOS=包）。所以换 fixed2 能一次解决 license/test-at-head/重编码/碎片，但拼接问题还在。
@@ -336,10 +336,10 @@
 #### P0 / C0：换源到已存在的 fixed2 clean（首选，零新清洗代码）
 
 - 新 manifest 的 `code` shards 改为：
-  - `/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed2/replay_code/clean__part-000..004.bin`（约 815.5M token，`state.json` 264,161 docs；或仅取前 120M 权重所需即可，但采样器是按 shard 权重随机，建议保留完整池）
-  - `/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed2/new_foreign_code/clean__part-000..003.bin`（约 704.0M token；cpt800m 旧版只取前 3 片，可保留口径取 000–002 或全 4 片）
+  - `<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed2/replay_code/clean__part-000..004.bin`（约 815.5M token，`state.json` 264,161 docs；或仅取前 120M 权重所需即可，但采样器是按 shard 权重随机，建议保留完整池）
+  - `<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed2/new_foreign_code/clean__part-000..003.bin`（约 704.0M token；cpt800m 旧版只取前 3 片，可保留口径取 000–002 或全 4 片）
 - 这会同时解决：license 头（全量 204,418 篇剥除）、头-test 丢弃（103,044 篇）、中段开头丢弃、碎片丢弃、tokenizer65k 规范重编码。**仍需**对 fixed2 抽检“包内中段夹 test / 拼接 / 中文”；预计拼接仍在。
-- 若必须继续用旧 shard：至少完整跑一遍上述 fixed2 脚本（`/root/repo/ops/…` 或 `_code_clean_stats.json` 对应实现），不要只用正则删 license。
+- 若必须继续用旧 shard：至少完整跑一遍上述 fixed2 脚本（`<HOME>/repo/ops/…` 或 `_code_clean_stats.json` 对应实现），不要只用正则删 license。
 
 #### P0 / C1：拼接检测与切分/丢弃（换 fixed2 后仍要做）
 

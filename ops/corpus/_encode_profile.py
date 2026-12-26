@@ -30,7 +30,7 @@ import time
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK_PATH = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK_PATH = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 VOCAB = 65536
 EOS = 1
 

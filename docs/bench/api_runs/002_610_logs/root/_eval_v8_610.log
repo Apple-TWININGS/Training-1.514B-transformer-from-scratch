@@ -13,4 +13,4 @@ supp: 200 题 ← supp_200.json
   500 题 · 451s
   550 题 · 510s
   600 题 · 532s
-{"ckpt": "sft_v8-chat-b100-lr2.5e-6.pt", "rows": 610, "out": "/root/autodl-tmp/eval/board/sft_v8_610.jsonl", "secs": 538.2}
+{"ckpt": "sft_v8-chat-b100-lr2.5e-6.pt", "rows": 610, "out": "<CKPT_DIR>/eval/board/sft_v8_610.jsonl", "secs": 538.2}

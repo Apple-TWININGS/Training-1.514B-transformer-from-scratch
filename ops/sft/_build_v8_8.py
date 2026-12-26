@@ -9,10 +9,10 @@ import json
 import pathlib
 import re
 
-BASE = pathlib.Path("/root/autodl-tmp/sft/v8_7.jsonl")
-OUT = pathlib.Path("/root/autodl-tmp/sft/v8_8.jsonl")
-BLOCKS = [pathlib.Path("/root/autodl-tmp/sft/beijing_extra.jsonl"),
-          pathlib.Path("/root/autodl-tmp/sft/city_company_extra.jsonl")]
+BASE = pathlib.Path("<CKPT_DIR>/sft/v8_7.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/v8_8.jsonl")
+BLOCKS = [pathlib.Path("<CKPT_DIR>/sft/beijing_extra.jsonl"),
+          pathlib.Path("<CKPT_DIR>/sft/city_company_extra.jsonl")]
 TARGET_ADD = 1550  #: 补齐被删的关务条数
 
 

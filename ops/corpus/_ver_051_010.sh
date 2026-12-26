@@ -1,8 +1,8 @@
 #!/bin/bash
 set -u
-export SSHPASS='9DiP7xBF7jVv'
-T=/root/autodl-tmp
-R() { sshpass -e ssh -o StrictHostKeyChecking=no -p 56236 root@connect.nma1.seetacloud.com "$@"; }
+export SSHPASS="${SSHPASS:?set SSHPASS env var}"
+T=${CKPT_DIR}
+R() { sshpass -e ssh -o StrictHostKeyChecking=no -p 56236 root@<TRAIN_HOST> "$@"; }
 echo '=== 逐目录核对（051 vs 010）==='
 printf '%-38s %10s %10s %8s %8s\n' 目录 051字节 010字节 051文件 010文件
 for d in data _lesson9 k12-task _round posttrain-sft-notes posttrain posttrain-classics posttrain-classics2 sft-bulk sft-lr15 sft-eos sft-eos-a15 repeat-cpt baseline-smoke hf fenv tok Training-a-transformer-from-scratch corpus-md; do

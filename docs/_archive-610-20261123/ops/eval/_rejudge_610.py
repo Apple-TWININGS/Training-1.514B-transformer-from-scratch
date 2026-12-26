@@ -26,8 +26,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from research.bench_judge import judge_item  # noqa: E402
 
-_EXT = pathlib.Path(os.environ.get("RJ_BENCH", r"D:\from-laptop"))
-_ALT = pathlib.Path("/root/autodl-tmp/bench")
+_EXT = pathlib.Path(os.environ.get("RJ_BENCH", r"<LOCAL_DATA>"))
+_ALT = pathlib.Path("<CKPT_DIR>/bench")
 def _bench(name: str) -> pathlib.Path:
     for p in (_EXT / f"_bench_{name}.json", _ALT / f"{name}.json"):
         if p.exists():

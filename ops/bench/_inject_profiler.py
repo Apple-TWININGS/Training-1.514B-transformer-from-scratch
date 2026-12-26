@@ -2,12 +2,12 @@
 """给 _train_v2.py 注入可开关的 profiler（2026-12-02）
 
 PROFILE=1 时：训练循环前启动 torch.profiler，跑到第 20 步停，打印 top-15 CUDA kernel
-与总耗时，并导出 chrome trace 到 /root/_v2_trace.json。不设 PROFILE 则行为完全不变。
+与总耗时，并导出 chrome trace 到 <HOME>/_v2_trace.json。不设 PROFILE 则行为完全不变。
 """
 import pathlib
 import shutil
 
-P = pathlib.Path("/root/repo/ops/train/_train_v2.py")
+P = pathlib.Path("<HOME>/repo/ops/train/_train_v2.py")
 BAK = P.with_suffix(".py.bak-prof")
 if not BAK.exists():
     shutil.copy2(P, BAK)
@@ -54,8 +54,8 @@ def _prof_step_if_needed() -> bool:
     print(f"[PROFILE] {_PROF['n']} 步 wall {dt:.1f}s · {dt/_PROF['n']:.2f}s/步", flush=True)
     print(p.key_averages().table(sort_by="cuda_time_total", row_limit=15), flush=True)
     try:
-        p.export_chrome_trace("/root/_v2_trace.json")
-        print("[PROFILE] trace → /root/_v2_trace.json", flush=True)
+        p.export_chrome_trace("<HOME>/_v2_trace.json")
+        print("[PROFILE] trace → <HOME>/_v2_trace.json", flush=True)
     except Exception as ex:
         print("[PROFILE] trace 导出失败", ex, flush=True)
     return True

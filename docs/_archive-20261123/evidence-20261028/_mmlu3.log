@@ -1,4 +1,4 @@
-[07:58:41] start on autodl-container-ec234bbd2e-6f9f214f · 112 cores
+[07:58:41] start on <CONTAINER> · 112 cores
 NVIDIA A800 80GB PCIe, 81920 MiB
 [07:58:41] ==== M500L_S11 开始 ====
 14042 题 · ckpt=M500L_S11.pt · dev=cuda

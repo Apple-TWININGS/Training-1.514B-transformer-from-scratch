@@ -1,5 +1,5 @@
 {
- "ckpt": "/root/autodl-tmp/ckpt1p5/sft_v3.pt",
+ "ckpt": "<CKPT_DIR>/ckpt1p5/sft_v3.pt",
  "judge": "deepseek-v4-pro",
  "n_questions": 80,
  "categories": {

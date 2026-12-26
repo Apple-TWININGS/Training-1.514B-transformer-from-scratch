@@ -11,12 +11,12 @@ import os
 import re
 
 FILES = {
-    "A_pro": "/root/autodl-tmp/sft/sft_pro_A.json",
-    "A_gen": "/root/autodl-tmp/sft/sft_general_A.json",
-    "B_pro": "/root/autodl-tmp/sft/sft_pro_v5.json",
-    "B_gen": "/root/autodl-tmp/sft/sft_general_v5.json",
+    "A_pro": "<CKPT_DIR>/sft/sft_pro_A.json",
+    "A_gen": "<CKPT_DIR>/sft/sft_general_A.json",
+    "B_pro": "<CKPT_DIR>/sft/sft_pro_v5.json",
+    "B_gen": "<CKPT_DIR>/sft/sft_general_v5.json",
 }
-OUT = "/root/_sft_domain_matrix.json"
+OUT = "<HOME>/_sft_domain_matrix.json"
 
 DOMAINS = [
     ("技术笔记", ("notes",), r"(Transformer|注意力机制|反向传播|梯度下降)"),

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Download 16 codeparrot-clean shards from hf-mirror with retries.
 set -u
-DL=/root/autodl-tmp/_dl/codeparrot
+DL=${CKPT_DIR}/_dl/codeparrot
 mkdir -p "$DL"
 BASE="https://hf-mirror.com/datasets/codeparrot/codeparrot-clean/resolve/main"
 

@@ -20,8 +20,8 @@ import re
 import subprocess
 import time
 
-OUT = pathlib.Path("/root/autodl-tmp/corpus-v21/compliance_en")
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+OUT = pathlib.Path("<CKPT_DIR>/corpus-v21/compliance_en")
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 UA = {"User-Agent": "Mozilla/5.0 (corpus research)"}
 
 URLS = [

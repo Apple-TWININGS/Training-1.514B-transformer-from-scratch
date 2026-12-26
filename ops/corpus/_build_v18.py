@@ -16,10 +16,10 @@ import sys
 
 import numpy as np
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 V17 = T / "corpus-v17"
 OUT = T / "corpus-v18"
-WORK = pathlib.Path("/root/dedup5")
+WORK = pathlib.Path("<HOME>/dedup5")
 EOS = 1
 
 
@@ -91,14 +91,14 @@ def main():
 
     payload = {
         "eos": 1, "vocab_size": 65536,
-        "tokenizer": "/root/autodl-tmp/tokenizer65k/tokenizer.json",
+        "tokenizer": "<CKPT_DIR>/tokenizer65k/tokenizer.json",
         "corpus_version": "v18",
         "derived_from": "corpus-v17（五轮闸，R2 估计量已修）",
         "profiles": profiles,
         "total_train_tokens": tot,
         "total_bytes": tot * 2,
         "note": ("R2 估计量已按 B 审计修正（bottom-k 集合交集）；短文档门槛 64→47；"
-                 "R4 只对新 profile 做。残余率 1/64 抽样见 /root/dedup5/residual.json。"
+                 "R4 只对新 profile 做。残余率 1/64 抽样见 <HOME>/dedup5/residual.json。"
                  "**内容清洗（HTML/mojibake/JSON）仍未做**。"),
     }
     (OUT / "manifest.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1),

@@ -18,10 +18,10 @@ import json
 import pathlib
 import re
 
-BASE = pathlib.Path("/root/autodl-tmp/sft/v8_11.jsonl")
-PERSONA = pathlib.Path("/root/autodl-tmp/sft/extra_20261122/故事人设-20261122.jsonl")
-NOVEL = pathlib.Path("/root/autodl-tmp/sft/novel_dialog.jsonl")
-OUT = pathlib.Path("/root/autodl-tmp/sft/v8_12.jsonl")
+BASE = pathlib.Path("<CKPT_DIR>/sft/v8_11.jsonl")
+PERSONA = pathlib.Path("<CKPT_DIR>/sft/extra_20261122/故事人设-20261122.jsonl")
+NOVEL = pathlib.Path("<CKPT_DIR>/sft/novel_dialog.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/v8_12.jsonl")
 
 PERSONA_X = 1          #: 5,932 条人设语料已经是全量，不再复制
 NOVEL_CAP = 5_000

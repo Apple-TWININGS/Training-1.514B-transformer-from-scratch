@@ -1,10 +1,10 @@
-$py = 'C:\Users\夜神月GSK\AppData\Local\Programs\Python\Python312\python.exe'
+$py = '<USER_HOME>\AppData\Local\Programs\Python\Python312\python.exe'
 $script = @'
 import os, time, pathlib, sys
 import urllib.request
 
 FILE = "math_web/0-10/part-00000-of-00100.parquet"
-TOK = pathlib.Path(r"C:\Users\夜神月GSK\.cache\huggingface\token")
+TOK = pathlib.Path(r"<USER_HOME>\.cache\huggingface\token")
 tok = TOK.read_text().strip() if TOK.exists() else None
 
 HOSTS = [

@@ -73,7 +73,7 @@ build):
 
 ```bash
 python -m data.mnbvc build \
-    --src /root/autodl-tmp/corpus-md --out corpus/md-mix \
+    --src <CKPT_DIR>/corpus-md --out corpus/md-mix \
     --target-tokens 4e8 \
     --per-domain-chars 4e7 \
     --domains book,code,finance,gov,law,news,paper,wiki

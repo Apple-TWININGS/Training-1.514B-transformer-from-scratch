@@ -20,7 +20,7 @@ import os
 import pathlib
 import time
 
-RAW = pathlib.Path("/root/autodl-tmp/raw")
+RAW = pathlib.Path("<CKPT_DIR>/raw")
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 
 

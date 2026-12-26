@@ -35,7 +35,7 @@ ROOT = HERE.parent
 SSH = ROOT.parent / "_dsh_gpu" / "ssh_run.py"
 PY = sys.executable
 ENV = str(ROOT.parent / "_dsh_gpu" / "gpu.env.nma1b")
-REMOTE = "/root/autodl-tmp/pretrain500"
+REMOTE = "<CKPT_DIR>/pretrain500"
 DEST = pathlib.Path(r"E:\模型权重备份\500M")
 TAGS = ("M500", "M500L")
 

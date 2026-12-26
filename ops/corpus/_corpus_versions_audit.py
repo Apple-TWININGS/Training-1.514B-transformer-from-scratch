@@ -4,8 +4,8 @@ worker 的报告把"22 个目录 / 422 GB"当作实测；实际 `du -sb` 合计 
 而且大量文件是**硬链接**（corpus-v21 基本是 corpus-v20 的硬链视图）。
 所以"删掉能省多少"不能按目录大小相加，必须排除与保留集共享 inode 的部分。
 
-    python _corpus_versions_audit.py --root /root/autodl-tmp \
-        --json /root/repo/docs/_corpus_versions.json
+    python _corpus_versions_audit.py --root <CKPT_DIR> \
+        --json <HOME>/repo/docs/_corpus_versions.json
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ def walk(d: pathlib.Path):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default="/root/autodl-tmp")
+    ap.add_argument("--root", default="<CKPT_DIR>")
     ap.add_argument("--json", default=None)
     a = ap.parse_args()
 

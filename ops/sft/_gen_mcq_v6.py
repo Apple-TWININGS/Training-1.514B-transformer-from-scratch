@@ -10,9 +10,9 @@
   ② `letter_obey`（3 千条）：纯格式训练——给四个选项 + 「只输出第 N 个选项的字母」，
      答案就是那个字母；不含知识，只教输出空间。
 
-用法（016 上跑，读 /root/autodl-tmp/sft/v5_200k.jsonl）：
-  python ops/sft/_gen_mcq_v6.py --src /root/autodl-tmp/sft/v5_200k.jsonl \
-      --out /root/autodl-tmp/sft/gen_mcq_v6.jsonl --n-mcq 20000 --n-letter 3000
+用法（016 上跑，读 <CKPT_DIR>/sft/v5_200k.jsonl）：
+  python ops/sft/_gen_mcq_v6.py --src <CKPT_DIR>/sft/v5_200k.jsonl \
+      --out <CKPT_DIR>/sft/gen_mcq_v6.jsonl --n-mcq 20000 --n-letter 3000
 """
 from __future__ import annotations
 

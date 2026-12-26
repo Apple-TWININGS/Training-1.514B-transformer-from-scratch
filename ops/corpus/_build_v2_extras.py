@@ -7,8 +7,8 @@
   - 与旧语料/新 10B 的 10-gram 重叠 >10% 的 doc/chunk 丢弃；
   - 去 wiki 标记/引用/模板/URL/广告/公众号/SEO；chunk ≥200 字；CJK 过滤。
 
-输入 : /root/autodl-tmp/extras/{wikipedia_zh,wikisource_zh,zhihu_kol}
-输出 : /root/autodl-tmp/corpus-v2-buckets/extras/{bucket}/*.bin + manifest.json
+输入 : <CKPT_DIR>/extras/{wikipedia_zh,wikisource_zh,zhihu_kol}
+输出 : <CKPT_DIR>/corpus-v2-buckets/extras/{bucket}/*.bin + manifest.json
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ from multiprocessing import Pool
 import numpy as np
 from tokenizers import Tokenizer
 
-ROOT = "/root/autodl-tmp"
+ROOT = "<CKPT_DIR>"
 EXTRA = ROOT + "/extras"
 OUT = ROOT + "/corpus-v2-buckets/extras"
 TOK_PATH = ROOT + "/tokenizer65k/tokenizer.json"

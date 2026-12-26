@@ -1,6 +1,6 @@
 #!/bin/bash
 set -u
-T=/root/autodl-tmp
+T=${CKPT_DIR}
 ln -sfn $T/corpus-v9 $T/corpus-current
 echo "corpus-current -> $(readlink $T/corpus-current)"
 echo "（v10 残余率 PENDING，暂不上线）"

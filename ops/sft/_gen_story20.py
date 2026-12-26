@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
 """5 篇「上辈子/这辈子」+ 15 篇「王大锤语气」冷幽默短篇。"""
 from __future__ import annotations
+import os
 
 import concurrent.futures as cf
 import json
 import pathlib
 import urllib.request
 
-KEY = "sk-21975494a88f451e89b281a75cfba219"
+KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 URL = "https://api.deepseek.com/v1/chat/completions"
 OUT = pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\.cache\story20")
 SYS = ("你是中文短篇作者。王大锤式冷幽默：第一人称、面无表情的内心独白、自嘲、荒诞但真实、"

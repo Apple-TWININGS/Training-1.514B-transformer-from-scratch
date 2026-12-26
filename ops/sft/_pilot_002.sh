@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # 100 条试点：5 种语言 × 20 条，workers=16，产物隔离到 .cache/code_sft_v2/pilot
 set -u
-cd /root/code_sft_v3
+cd ${HOME}/code_sft_v3
 export DEEPSEEK_API_KEY=$(tr -d '\r\n' < .key)
 export CODE_SFT_CONC=16
-export CODE_SFT_OUTDIR=/root/code_sft_v3/.cache/code_sft_v2/pilot
+export CODE_SFT_OUTDIR=${HOME}/code_sft_v3/.cache/code_sft_v2/pilot
 mkdir -p "$CODE_SFT_OUTDIR"
 echo "PILOT start $(date -Is)"
 for k in py_func cpp java sql shell; do

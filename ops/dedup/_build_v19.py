@@ -23,10 +23,10 @@ import time
 
 import numpy as np
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 V18 = T / "corpus-v18"
 V19 = T / "corpus-v19"
-WORK = pathlib.Path("/root/dedup5")
+WORK = pathlib.Path("<HOME>/dedup5")
 EOS = 1
 NEW_PROFILE = "add_1027"
 

@@ -6,7 +6,7 @@
 方便以后核对"本地转写的语料和远端是不是同一份"；③ 不覆盖已存在且大小一致的文件。
 
 用法（在本机跑，需 paramiko）：
-    python ops/_pull_backup.py --env gpu.env.b1b --remote /root/autodl-tmp/corpus-65k --local E:\\backup\\corpus-65k
+    python ops/_pull_backup.py --env gpu.env.b1b --remote <CKPT_DIR>/corpus-65k --local E:\\backup\\corpus-65k
     python ops/_pull_backup.py --env gpu.env.b1b --dry-run
 """
 from __future__ import annotations
@@ -44,7 +44,7 @@ def sha16(p: pathlib.Path) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--env", default="gpu.env.b1b", choices=list(_ENVS))
-    ap.add_argument("--remote", default="/root/autodl-tmp/corpus-65k")
+    ap.add_argument("--remote", default="<CKPT_DIR>/corpus-65k")
     ap.add_argument("--local", default=r"E:\backup\corpus-65k")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()

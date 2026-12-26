@@ -9,7 +9,7 @@
      概率损失、要命点、零容忍、联防联控、数字化风控…）
 
 用法：
-  python ops/sft/_gen_demo_extra.py --out D:\\from-laptop\\demo_extra.jsonl
+  python ops/sft/_gen_demo_extra.py --out <LOCAL_DATA>\\demo_extra.jsonl
 """
 from __future__ import annotations
 

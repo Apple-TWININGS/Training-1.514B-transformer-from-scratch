@@ -8,8 +8,8 @@ first domain arm, then optionally redo bf16 when more GPUs are available.
 
 Launch:
   CUDA_VISIBLE_DEVICES=0 python -u ops/sft/train_lora_32b_qlora.py \
-    --model /root/autodl-tmp/qwen3-32b --data /root/autodl-tmp/sft_data/train_chat.jsonl \
-    --out /root/autodl-tmp/lora_qwen3_32b_qlora
+    --model <CKPT_DIR>/qwen3-32b --data <CKPT_DIR>/sft_data/train_chat.jsonl \
+    --out <CKPT_DIR>/lora_qwen3_32b_qlora
 """
 from __future__ import annotations
 
@@ -26,9 +26,9 @@ from transformers import (AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfi
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="/root/autodl-tmp/qwen3-32b")
-    ap.add_argument("--data", default="/root/autodl-tmp/sft_data/train_chat.jsonl")
-    ap.add_argument("--out", default="/root/autodl-tmp/lora_qwen3_32b_qlora")
+    ap.add_argument("--model", default="<CKPT_DIR>/qwen3-32b")
+    ap.add_argument("--data", default="<CKPT_DIR>/sft_data/train_chat.jsonl")
+    ap.add_argument("--out", default="<CKPT_DIR>/lora_qwen3_32b_qlora")
     ap.add_argument("--max-seq", type=int, default=2048)
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--epochs", type=float, default=1.0)

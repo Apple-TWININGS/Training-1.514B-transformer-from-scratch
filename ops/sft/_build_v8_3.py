@@ -11,10 +11,10 @@ import json
 import pathlib
 import random
 
-SRC = pathlib.Path("/root/autodl-tmp/sft/v8_1.jsonl")
-ARITH = pathlib.Path("/root/repo/docs/sft/arith_drill.jsonl")
-OPEN = pathlib.Path("/root/open_chat.jsonl")
-OUT = pathlib.Path("/root/autodl-tmp/sft/v8_3.jsonl")
+SRC = pathlib.Path("<CKPT_DIR>/sft/v8_1.jsonl")
+ARITH = pathlib.Path("<HOME>/repo/docs/sft/arith_drill.jsonl")
+OPEN = pathlib.Path("<HOME>/open_chat.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/v8_3.jsonl")
 TOTAL = 300_000
 
 QUOTA = {  # 类 → 占比

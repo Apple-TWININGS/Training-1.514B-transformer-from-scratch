@@ -31,7 +31,7 @@ matplotlib.rcParams["axes.unicode_minus"] = False
 
 REPO = pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch")
 CAP = pathlib.Path(r"C:\my_projects\hf_cache\_capbench")
-EVAL = pathlib.Path(r"D:\from-laptop\_021_eval")
+EVAL = pathlib.Path(r"<LOCAL_DATA>\_021_eval")
 OUTA = REPO / "docs/bench/20261113/总排名-新16-A-总表.png"
 OUTB = REPO / "docs/bench/20261113/总排名-新16-B-细分.png"
 

@@ -206,8 +206,8 @@ Q：「借我十块钱」的「借」有歧义吗？      → 我们的臂：答
 python _make_bench100.py
 # 本机跑我们的臂（CPU，一条臂约 4–8 分钟）；盒子跑对照（GPU，一条 1–3 分钟）
 python _bench_run.py --models pt:r22L,pt:r24b --out _bench_local.jsonl --device cpu
-python _bench_run.py --models hf:/root/autodl-tmp/qwen08base \
-    --out /root/autodl-tmp/_bench_box.jsonl --device cuda:1
+python _bench_run.py --models hf:<CKPT_DIR>/qwen08base \
+    --out <CKPT_DIR>/_bench_box.jsonl --device cuda:1
 # 分数与排名 / 缺口分档 / 人工复看
 python _bench_score.py _bench_*.jsonl --md 报表.md
 python _bench_gap.py _bench_*.jsonl --ours r22L,... --ref qwen08base,... --md 缺口.md

@@ -24,12 +24,12 @@ import shutil
 import time
 
 FILES = {
-    "A_pro": "/root/autodl-tmp/sft/sft_pro_A.json",
-    "A_gen": "/root/autodl-tmp/sft/sft_general_A.json",
-    "B_pro": "/root/autodl-tmp/sft/sft_pro_v5.json",
-    "B_gen": "/root/autodl-tmp/sft/sft_general_v5.json",
+    "A_pro": "<CKPT_DIR>/sft/sft_pro_A.json",
+    "A_gen": "<CKPT_DIR>/sft/sft_general_A.json",
+    "B_pro": "<CKPT_DIR>/sft/sft_pro_v5.json",
+    "B_gen": "<CKPT_DIR>/sft/sft_general_v5.json",
 }
-EXTRA = "/root/autodl-tmp/sft/_bundle_extra.jsonl.gz"
+EXTRA = "<CKPT_DIR>/sft/_bundle_extra.jsonl.gz"
 PRO_NOVEL_CAP = 5_000
 GEN_NOVEL_CAP = 60_000
 

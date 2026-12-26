@@ -1,7 +1,7 @@
 #!/bin/bash
 # 安全检查通过后执行删除。只删这三项，全部不在一三依赖链上。
 set -u
-T=/root/autodl-tmp
+T=${CKPT_DIR}
 
 #: ══════════ 删除前最后一道断言 ══════════
 echo "════ 删除前断言 ════"
@@ -28,7 +28,7 @@ echo
 echo "  删除前 v13 状态："
 python3 - <<'PY' 2>/dev/null | sed 's/^/    /'
 import json, pathlib
-m = json.loads((pathlib.Path("/root/autodl-tmp")/"corpus-v13"/"manifest.json").read_text())
+m = json.loads((pathlib.Path("${CKPT_DIR}")/"corpus-v13"/"manifest.json").read_text())
 print(f"{len(m['profiles'])} profile · {m['total_train_tokens']/1e9:.4f}B token")
 PY
 
@@ -54,7 +54,7 @@ echo
 echo "════ 删除后验证 v13 完好 ════"
 python3 - <<'PY' 2>/dev/null | sed 's/^/  /'
 import json, pathlib
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("${CKPT_DIR}")
 m = json.loads((T/"corpus-v13"/"manifest.json").read_text())
 bad = dangling = tot = 0
 for name, info in m["profiles"].items():
@@ -75,4 +75,4 @@ echo
 df -h $T | tail -1
 echo
 echo "════ 剩余大项 ════"
-du -sh $T/* 2>/dev/null | sort -rh | head -8 | sed 's|/root/autodl-tmp/||;s/^/  /'
+du -sh $T/* 2>/dev/null | sort -rh | head -8 | sed 's|${CKPT_DIR}/||;s/^/  /'

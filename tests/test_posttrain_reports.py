@@ -2,7 +2,7 @@
 
 守的是本仓库**已经中过一次**的形状：一个数被文档引用了，却没有任何产物能复现它 ——
 ``classics-mix`` CPT 的 ``first_loss = 4.4669`` 就长期只活在训练机的
-``/root/autodl-tmp/posttrain-classics/`` 与聊天记录里。产物现在进库了，
+``<CKPT_DIR>/posttrain-classics/`` 与聊天记录里。产物现在进库了，
 这个测试负责让它**不能悄悄变**：清单里的 md5 与磁盘上的字节逐位对账。
 
 清单本身由 ``research/assemble_posttrain_reports.py`` 从字节算出，不是手写的。
@@ -54,10 +54,10 @@ def test_the_manifest_states_where_every_number_came_from():
     m = _manifest()
     for key in ("machine", "producer", "fetch"):
         assert m.get(key), f"清单缺 {key}"
-    assert "nma1" in m["machine"] or "A800" in m["machine"], "机器没写清"
+    assert "<TRAIN_HOST>" in m["machine"] or "A800" in m["machine"], "机器没写清"
     assert "posttrain" in m["producer"], "生产者没写清"
     for e in m["files"]:
-        assert e["remote"].startswith("/root/autodl-tmp/"), e
+        assert e["remote"].startswith("<CKPT_DIR>/"), e
 
 
 def test_the_classics_cpt_report_really_carries_the_quoted_first_loss():

@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
 """v2 of the extra SFT data: verify knowledge via API, add curated facts (PKU/Tsinghua etc.)."""
+import os
 import concurrent.futures as cf
 import json
 import pathlib
 import re
 import urllib.request
 
-KEY = "sk-4e21fe2d20ef44f8827865901eab4857"
+KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 URL = "https://api.deepseek.com/v1/chat/completions"
 BASE = pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\.cache\sft_extra")
 SRC = BASE / "sft_extra_25k.jsonl"

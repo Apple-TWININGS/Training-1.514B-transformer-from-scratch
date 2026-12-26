@@ -13,7 +13,7 @@ foreach ($b in $bins) { $bs += $b.Length }
 Write-Output ("  bins: {0} 个 / {1:N2} GB" -f $bins.Count, ($bs / 1GB))
 
 #: ② OCR
-$txt = Get-ChildItem 'D:\from-laptop\books\_txt_ocr' -Filter *.txt -ErrorAction SilentlyContinue
+$txt = Get-ChildItem '<LOCAL_DATA>\books\_txt_ocr' -Filter *.txt -ErrorAction SilentlyContinue
 $ts = 0
 foreach ($t in $txt) { $ts += $t.Length }
 Write-Output ("  OCR: {0} 本 / {1:N1} MB" -f $txt.Count, ($ts / 1MB))
@@ -43,8 +43,8 @@ if ($left) { foreach ($x in $left) { Write-Output ("  仍在跑 pid=" + $x.Id) }
 Write-Output ''
 Write-Output '=== 明天续跑需要的文件都在 ==='
 foreach ($f in 'D:\_amt_get_worker.py', 'D:\amt\math_web_state.json', 'D:\_ocr_shard2.py',
-               'D:\from-laptop\books\_ocr_worklist.csv', 'D:\from-laptop\webchat.py',
-               'D:\from-laptop\_wweb.ps1', 'D:\_amt_start.ps1') {
+               '<LOCAL_DATA>\books\_ocr_worklist.csv', '<LOCAL_DATA>\webchat.py',
+               '<LOCAL_DATA>\_wweb.ps1', 'D:\_amt_start.ps1') {
   Write-Output ("  {0}  {1}" -f (Test-Path $f), $f)
 }
 Write-Output ''

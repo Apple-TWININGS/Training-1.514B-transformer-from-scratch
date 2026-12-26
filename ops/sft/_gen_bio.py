@@ -2,6 +2,7 @@
 """Generate extra encyclopedic / knowledge / philosophy / psychology / history / geography /
 science / common-sense / fund-stock Q&A via DeepSeek API, deduped against existing API gen sets."""
 from __future__ import annotations
+import os
 
 import concurrent.futures as cf
 import hashlib
@@ -11,7 +12,7 @@ import random
 import re
 import urllib.request
 
-KEY = "sk-21975494a88f451e89b281a75cfba219"
+KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 URL = "https://api.deepseek.com/v1/chat/completions"
 EXISTING = pathlib.Path(r"E:\backup_api_gen")
 OUT = pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\.cache\api_extra_bio")

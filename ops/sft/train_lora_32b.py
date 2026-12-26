@@ -3,8 +3,8 @@
 
 Run (2 cards):
   deepspeed --num_gpus 2 ops/sft/train_lora_32b.py \
-    --model /root/autodl-tmp/qwen3-32b --data /root/autodl-tmp/sft_data/train_chat.jsonl \
-    --out /root/autodl-tmp/lora_qwen3_32b --deepspeed ds_zero3.json
+    --model <CKPT_DIR>/qwen3-32b --data <CKPT_DIR>/sft_data/train_chat.jsonl \
+    --out <CKPT_DIR>/lora_qwen3_32b --deepspeed ds_zero3.json
 
 Single-card fallback: same command with --num_gpus 1 (fits 80GB, slower).
 """
@@ -23,9 +23,9 @@ from transformers import (AutoModelForCausalLM, AutoTokenizer, Trainer,
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="/root/autodl-tmp/qwen3-32b")
-    ap.add_argument("--data", default="/root/autodl-tmp/sft_data/train_chat.jsonl")
-    ap.add_argument("--out", default="/root/autodl-tmp/lora_qwen3_32b")
+    ap.add_argument("--model", default="<CKPT_DIR>/qwen3-32b")
+    ap.add_argument("--data", default="<CKPT_DIR>/sft_data/train_chat.jsonl")
+    ap.add_argument("--out", default="<CKPT_DIR>/lora_qwen3_32b")
     ap.add_argument("--max-seq", type=int, default=2048)
     ap.add_argument("--lr", type=float, default=1e-4)
     ap.add_argument("--epochs", type=float, default=1.0)

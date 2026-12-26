@@ -30,9 +30,9 @@ import torch.distributed as dist
 import torch.nn.functional as F
 from torch.nn.parallel import DistributedDataParallel as DDP
 
-REPO = pathlib.Path(r"/root/autodl-tmp/evrepo")
+REPO = pathlib.Path(r"<CKPT_DIR>/evrepo")
 sys.path.insert(0, str(REPO))
-sys.path.insert(0, "/root/autodl-tmp")
+sys.path.insert(0, "<CKPT_DIR>")
 from research.pretrain500 import GPT500, Muon  # noqa: E402
 from _shard_stream import StreamingShards  # noqa: E402
 from _shard_stream_weight import WeightMixin  # noqa: E402
@@ -41,9 +41,9 @@ from _stage_schedule import parse_plan  # noqa: E402
 VOCAB = 65536
 ARCH = dict(d=2048, n_layer=24, n_head=16, n_kv=2, hidden=6912, max_seq=2048,
             modern=True, tie=True)
-PEER = "root@connect.nma1.seetacloud.com"
-REMOTE_ROOT = "/root/autodl-tmp/corpus-v20"
-CACHE = pathlib.Path("/root/autodl-tmp/train_cache")
+PEER = "root@<TRAIN_HOST>"
+REMOTE_ROOT = "<CKPT_DIR>/corpus-v20"
+CACHE = pathlib.Path("<CKPT_DIR>/train_cache")
 
 
 def rank0():
@@ -92,8 +92,8 @@ def main():
     ap.add_argument("--warmup", type=int, default=500)
     ap.add_argument("--keep", type=int, default=3, help="本地常驻分片数")
     ap.add_argument("--smoke", type=int, default=0)
-    ap.add_argument("--out", default="/root/ckpt_1b")
-    ap.add_argument("--log", default="/root/train_1b_stream.jsonl")
+    ap.add_argument("--out", default="<HOME>/ckpt_1b")
+    ap.add_argument("--log", default="<HOME>/train_1b_stream.jsonl")
     #: 分期训练（学 MiniCPM5 的 Base→Mid→Decay）：零额外算力，只改 LR 与配比
     ap.add_argument("--stages", default="", help="base=0.75,mid=0.18,decay=0.07")
     ap.add_argument("--mix", default="", help="JSON：{阶段: {profile正则: 乘数}}")

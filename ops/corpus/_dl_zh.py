@@ -19,9 +19,9 @@
 
 ## 产出
 
-    /root/autodl-tmp/zh-raw/data/*.parquet
-    /root/autodl-tmp/zh-raw/_download.log
-    /root/autodl-tmp/zh-raw/_manifest.json   （记下下到哪些文件、各多少字节）
+    <CKPT_DIR>/zh-raw/data/*.parquet
+    <CKPT_DIR>/zh-raw/_download.log
+    <CKPT_DIR>/zh-raw/_manifest.json   （记下下到哪些文件、各多少字节）
 """
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ def main() -> int:
     ap.add_argument("--repo", default="opencsg/chinese-fineweb-edu-v2")
     ap.add_argument("--files", type=int, default=20)
     ap.add_argument("--start", type=int, default=0, help="从第几片开始（跳过已下的）")
-    ap.add_argument("--out", default="/root/autodl-tmp/zh-raw")
+    ap.add_argument("--out", default="<CKPT_DIR>/zh-raw")
     a = ap.parse_args()
 
     out = pathlib.Path(a.out)

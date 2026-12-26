@@ -17,7 +17,7 @@ MIRROR = "https://hf-mirror.com"
 REPO = "HuggingFaceFW/fineweb-2"
 UA = {"User-Agent": "Mozilla/5.0"}
 EOS = 1
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 
 
 def api_files() -> list[str]:
@@ -47,7 +47,7 @@ def download(name: str, dst: pathlib.Path) -> pathlib.Path:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--target", type=int, default=309_000_000)
-    ap.add_argument("--out", default="/root/autodl-tmp/corpus-v21/ind")
+    ap.add_argument("--out", default="<CKPT_DIR>/corpus-v21/ind")
     ap.add_argument("--chunk", type=int, default=4096)
     args = ap.parse_args()
 

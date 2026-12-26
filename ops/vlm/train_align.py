@@ -5,8 +5,8 @@
 「看图把文字读出来」—— 正好是文档视觉的第一步。
 
 跑法：
-  python ops/vlm/train_align.py --ckpt /root/autodl-tmp/ckpt_31b_v2/latest.pt \
-      --tsv '/root/autodl-tmp/vlm_data/raw/ccocr/multi_scene_ocr/*/*.tsv' \
+  python ops/vlm/train_align.py --ckpt <CKPT_DIR>/ckpt_31b_v2/latest.pt \
+      --tsv '<CKPT_DIR>/vlm_data/raw/ccocr/multi_scene_ocr/*/*.tsv' \
       --n-samples 2000 --steps 300 --batch 4 --lr 1e-3
 """
 from __future__ import annotations
@@ -22,7 +22,7 @@ import time
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from modelscope import snapshot_download                      # noqa: E402
 from research.pretrain500 import GPT500                        # noqa: E402
 from ops.vlm.projector import VisionProjector                  # noqa: E402
@@ -87,9 +87,9 @@ def read_ccocr(tsv_glob, n, tokenizer):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ckpt", default="/root/autodl-tmp/ckpt_31b_v2/latest.pt")
-    ap.add_argument("--tsv", default="/root/autodl-tmp/vlm_data/raw/ccocr/multi_scene_ocr/*/*.tsv")
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    ap.add_argument("--ckpt", default="<CKPT_DIR>/ckpt_31b_v2/latest.pt")
+    ap.add_argument("--tsv", default="<CKPT_DIR>/vlm_data/raw/ccocr/multi_scene_ocr/*/*.tsv")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
     ap.add_argument("--n-samples", type=int, default=2000)
     ap.add_argument("--steps", type=int, default=300)
     ap.add_argument("--batch", type=int, default=4)
@@ -97,7 +97,7 @@ def main():
     ap.add_argument("--max-text", type=int, default=192)
     ap.add_argument("--prompt", default="读取图中文字：")
     ap.add_argument("--siglip", default="google/siglip-so400m-patch14-384")
-    ap.add_argument("--out", default="/root/autodl-tmp/vlm_data/projector_smoke.pt")
+    ap.add_argument("--out", default="<CKPT_DIR>/vlm_data/projector_smoke.pt")
     ap.add_argument("--init-proj", default="", help="从已有 projector 权重继续（100%% 主干续训用）")
     a = ap.parse_args()
 

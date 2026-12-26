@@ -13,9 +13,9 @@
 
 用法：
   python ops/_fetch_parquet.py --repo HuggingFaceTB/smollm-corpus --prefix fineweb-edu-dedup \
-      --out /root/autodl-tmp/raw/en.jsonl.gz --shards 6 --field text
+      --out <CKPT_DIR>/raw/en.jsonl.gz --shards 6 --field text
   python ops/_fetch_parquet.py --repo open-web-math/open-web-math --prefix data \
-      --out /root/autodl-tmp/raw/math.jsonl.gz --shards 8 --field text
+      --out <CKPT_DIR>/raw/math.jsonl.gz --shards 8 --field text
 """
 from __future__ import annotations
 
@@ -103,7 +103,7 @@ def main() -> int:
 
     out_gz = pathlib.Path(a.out)
     out_gz.parent.mkdir(parents=True, exist_ok=True)
-    cache = pathlib.Path("/root/autodl-tmp/_pq")
+    cache = pathlib.Path("<CKPT_DIR>/_pq")
     cache.mkdir(parents=True, exist_ok=True)
 
     files = list_files(a.repo, a.prefix)

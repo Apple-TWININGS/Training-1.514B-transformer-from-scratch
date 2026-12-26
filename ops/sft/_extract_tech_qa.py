@@ -6,7 +6,7 @@
 问题与作答里混着个人化内容（"夜神月""我是本科生自动化"），需要清洗：
   · 去掉人称/自我介绍句
   · 优先用「一句话结论」当答案（干净、短、可判定），没有就用参考作答的前 300 字
-产物：D:\\from-laptop\\_tech_qa.jsonl（tag=tech_qa）
+产物：<LOCAL_DATA>\\_tech_qa.jsonl（tag=tech_qa）
 """
 import glob
 import io
@@ -15,7 +15,7 @@ import os
 import re
 
 SRC = r"C:\技术笔记\xuetangx\docs"
-OUT = r"D:\from-laptop\_tech_qa.jsonl"
+OUT = r"<LOCAL_DATA>\_tech_qa.jsonl"
 
 Q_HEAD = re.compile(r"^###\s*Q\d+[.、]\s*(.+)$", re.M)
 CONCL = re.compile(r"\*\*一句话结论\*\*[：:]\s*(.+)")

@@ -8,7 +8,7 @@ import sys
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500            # noqa: E402
 from ops.vlm.projector import VisionProjector      # noqa: E402
 
@@ -33,7 +33,7 @@ def main():
 
     dev = "cuda"
     dt = torch.bfloat16
-    ck = torch.load("/root/autodl-tmp/backup002b/ckpt_stable_step200200.pt",
+    ck = torch.load("<CKPT_DIR>/backup002b/ckpt_stable_step200200.pt",
                     map_location="cpu", weights_only=False, mmap=True)
     arch = ck["arch"]
     m = GPT500(vocab=ck["vocab"], modern=True, tie=True, **arch)
@@ -46,13 +46,13 @@ def main():
     enc = SiglipModel.from_pretrained("google/siglip-so400m-patch14-384",
                                       torch_dtype=dt).to(dev).eval()
     proc = AutoImageProcessor.from_pretrained("google/siglip-so400m-patch14-384")
-    st = torch.load("/root/autodl-tmp/vlm_data/projector_smoke.pt", map_location="cpu")
+    st = torch.load("<CKPT_DIR>/vlm_data/projector_smoke.pt", map_location="cpu")
     proj = VisionProjector(in_dim=st["in_dim"], hidden=4096, out_dim=arch["d"],
                            depth=2).to(dev).to(dt)
     proj.load_state_dict(st["projector"])
     proj.eval()
 
-    f = sorted(glob.glob("/root/autodl-tmp/vlm_data/raw/ccocr/doc_parsing/doc/*.tsv"))[0]
+    f = sorted(glob.glob("<CKPT_DIR>/vlm_data/raw/ccocr/doc_parsing/doc/*.tsv"))[0]
     with open(f, encoding="utf-8", errors="ignore") as fh:
         head = fh.readline().rstrip("\n").split("\t")
         i_img = head.index('"image"')

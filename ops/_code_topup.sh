@@ -14,8 +14,8 @@
 #  追加器自带字节对账（新增 token × 2 == 文件增长），对不上会报错。
 # ============================================================================
 set -u
-T=/root/autodl-tmp
-PY=/root/miniconda3-py311/bin/python
+T=${CKPT_DIR}
+PY=${HOME}/miniconda3-py311/bin/python
 LOG=$T/_code_topup.log
 CAP_TOTAL=3950000000      #: 最终 code 上限（现有 849M + 目标 1.5B，留余量）
 say() { echo "[$(date +%H:%M:%S)] $*" | tee -a "$LOG"; }
@@ -54,7 +54,7 @@ for ROUND in 1 2; do
   ARC=$?
   NOW=$($PY - <<'PY'
 import json, pathlib
-m = json.loads(pathlib.Path("/root/autodl-tmp/corpus-65k/manifest.json").read_text(encoding="utf-8"))
+m = json.loads(pathlib.Path("${CKPT_DIR}/corpus-65k/manifest.json").read_text(encoding="utf-8"))
 print(int(m["profiles"]["code"]["train_tokens"]))
 PY
 )
@@ -74,9 +74,9 @@ PY
 done
 
 say "===== 代码续拉结束 ====="
-$PY - <<'PY' 2>&1 | tee -a /root/autodl-tmp/_code_topup.log
+$PY - <<'PY' 2>&1 | tee -a ${CKPT_DIR}/_code_topup.log
 import json, pathlib
-m = json.loads(pathlib.Path("/root/autodl-tmp/corpus-65k/manifest.json").read_text(encoding="utf-8"))
+m = json.loads(pathlib.Path("${CKPT_DIR}/corpus-65k/manifest.json").read_text(encoding="utf-8"))
 P = {k: v["train_tokens"] for k, v in m["profiles"].items()}
 tot = sum(P.values())
 print(f"  语料：{len(P)} 源 · {tot:,} token = {tot/1e9:.3f}B")

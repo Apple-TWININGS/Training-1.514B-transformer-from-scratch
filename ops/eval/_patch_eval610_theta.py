@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pathlib
 
-P = pathlib.Path("/root/repo/ops/eval/_eval610.py")
+P = pathlib.Path("<HOME>/repo/ops/eval/_eval610.py")
 
 OLD = "\n".join([
     '    model = GPT500(vocab=cfg["vocab"], d=cfg["d"], n_layer=layers, n_head=n_head,',

@@ -10,10 +10,10 @@ pkill -9 -f '_quality_score.py' 2>/dev/null || true
 echo '== 杀后 =='
 ps -eo pid,cmd | grep -E '_qscore_full|_quality_score' | grep -v grep || echo '(已清空)'
 echo '== 已完成 =='
-ls -1 /root/qfull | grep -v '^_' | while read -r d; do [ -f "/root/qfull/$d/report.json" ] && echo "$d"; done | wc -l
+ls -1 ${HOME}/qfull | grep -v '^_' | while read -r d; do [ -f "${HOME}/qfull/$d/report.json" ] && echo "$d"; done | wc -l
 echo '== 重起一个 =='
-cd /root
-setsid nohup /root/miniconda3/bin/python -u /root/_qscore_full.py >> /root/qfull/_driver.log 2>&1 < /dev/null &
+cd ${HOME}
+setsid nohup ${HOME}/miniconda3/bin/python -u ${HOME}/_qscore_full.py >> ${HOME}/qfull/_driver.log 2>&1 < /dev/null &
 echo "pid $!"
 sleep 15
-tail -3 /root/qfull/_driver.log
+tail -3 ${HOME}/qfull/_driver.log

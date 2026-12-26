@@ -2,9 +2,9 @@
 
 - 核验人：独立子代理 `verify-corpus`（只信原始数据，不采信实现方报告）
 - 核验时间：2026-12-11 04:48–05:20（CST），002 上 `step 200,750 → 220,250` 退火训练运行中
-- 核验对象：`/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed/`（33 桶软链 + `manifest.json`）
-- 对照基准：`/root/autodl-tmp/corpus-v2-full-v8ianneal-code18d/`（全量池）、`/root/autodl-tmp/corpus-v2-full-v8ianneal-clean/`（审计指认的 200M 截断版）
-- 方法：对 `manifest.json` 原始数字自行重算；对 bin 直接按 `uint16` 解码（`/root/miniconda3` 的 `tokenizers 0.23.2`，tokenizer = `/root/autodl-tmp/tokenizer65k/tokenizer.json`；bin 无头，纯 uint16 LE，EOS=1）；233 个 shard 全量 `stat`（只读元数据，不扫内容）；`/proc/<pid>/environ` 与训练日志确认运行态。
+- 核验对象：`<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed/`（33 桶软链 + `manifest.json`）
+- 对照基准：`<CKPT_DIR>/corpus-v2-full-v8ianneal-code18d/`（全量池）、`<CKPT_DIR>/corpus-v2-full-v8ianneal-clean/`（审计指认的 200M 截断版）
+- 方法：对 `manifest.json` 原始数字自行重算；对 bin 直接按 `uint16` 解码（`<HOME>/miniconda3` 的 `tokenizers 0.23.2`，tokenizer = `<CKPT_DIR>/tokenizer65k/tokenizer.json`；bin 无头，纯 uint16 LE，EOS=1）；233 个 shard 全量 `stat`（只读元数据，不扫内容）；`/proc/<pid>/environ` 与训练日志确认运行态。
 - 全程只读：未写入、未删除、未修改 002 上任何文件；本地脚本只落在 `/tmp`（已核验路径，无 `rm`/`mv`/重定向到语料目录）。
 
 ## 0. 结论（TL;DR）
@@ -39,7 +39,7 @@
 
 - 与声称的「维基 1.725B / 63.5%」**完全吻合**（1,725,200,068 / 2,716,667,336 = 63.5043%）。
 - shard 文件名与磁盘实际目录 `ls` 逐一比对：`dir_files == manifest_shards`，57/57 命名一致，无多余文件。
-- 软链最终落点：`fixed/new_encyclopedia` → `code18d/new_encyclopedia` → 真身 `/root/autodl-tmp/zhwiki_clean/zhwiki_p0_*.bin`（36 片）等；即维基是从 `zhwiki_clean` 直接读原始 bin，不是重新打包的副本。
+- 软链最终落点：`fixed/new_encyclopedia` → `code18d/new_encyclopedia` → 真身 `<CKPT_DIR>/zhwiki_clean/zhwiki_p0_*.bin`（36 片）等；即维基是从 `zhwiki_clean` 直接读原始 bin，不是重新打包的副本。
 
 ### A2. 60 篇随机 decode（38 zhwiki / 16 enc / 6 books，按 token 份额配额；跨不同 shard、bin 内随机字节偏移）
 
@@ -158,7 +158,7 @@ new_letter_zh, new_fiction_zh
 
 ### C4. 软链与 shard 数
 
-- 33 个桶全部是软链，`realpath` 全部指向 `/root/autodl-tmp/corpus-v2-full-v8ianneal-code18d/<同名桶>`，**0 个断链**；除 `manifest.json`/`_ACCEPT.json`/`_READY`/`_VERIFY.json` 外无任何常规文件。
+- 33 个桶全部是软链，`realpath` 全部指向 `<CKPT_DIR>/corpus-v2-full-v8ianneal-code18d/<同名桶>`，**0 个断链**；除 `manifest.json`/`_ACCEPT.json`/`_READY`/`_VERIFY.json` 外无任何常规文件。
 - 33 桶的 `ls` 文件集合与 manifest `shards` 命名集合**逐桶完全一致**（0 missing / 0 extra），shard 数与 code18d 相同：`new_zh 46`、`new_zh_mnbvc 23`、`new_encyclopedia 57`、`replay_en 17`、`new_foreign_code 8`、`new_foreign_en 4`、`new_foreign_math 5`、`new_subject 2`、`replay_zh 2`、`table_rag 46`，其余各 1。
 
 ---
@@ -189,9 +189,9 @@ new_letter_zh, new_fiction_zh
 
 这一项任务书没要求，但“真实生效”必须看运行态，故补做：
 
-- 训练进程 `/proc/445899`、`/proc/445977`（torchrun + 2 rank）环境变量：**`V2_CORP=/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed`**
+- 训练进程 `/proc/445899`、`/proc/445977`（torchrun + 2 rank）环境变量：**`V2_CORP=<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed`**
 - `ops/train/_v2_sampler.py` 的 `V2Sampler.__init__`：读 `<corp>/manifest.json` → 用 `sample_weight` 当桶权重（缺失才退回 `train_tokens`）→ `glob("*.bin")` 拿桶内全部 shard → `random_offset=1` 时**按 shard 字节大小加权随机选片 + 片内随机偏移**（正是这一点让 36 片维基按 63.5% 份额被均匀抽到，不再被顺序读饿死）。
-- 本轮日志（`/root/_v7a2_anneal60.log`，04:36 启动）：
+- 本轮日志（`<HOME>/_v7a2_anneal60.log`，04:36 启动）：
   - `续训：ckpt step 200750 · 已看 39.47B token`、`总 220,250 步`、`V2Sampler: 33 profiles @ …/corpus-v2-full-v8ianneal-fixed`
   - `SAMPLER_SELFTEST new_encyclopedia:39.7%` / 第二次 `39.8%`，`new_zh 27.4/28.0%`，20 个毒桶全部 `0.0%` —— 与我从 manifest 重算的 40.0%/27.7%/0 吻合（±0.3pp 为 2 万次抽样的有限样本噪声）
   - 实测 step 200,800–200,820 连续在抽 `new_encyclopedia`，说明该桶确实在被喂入。
@@ -205,7 +205,7 @@ new_letter_zh, new_fiction_zh
 2. **“小桶 ≥1 遍”措辞**：`extra_zh_story`(0.643)、`replay_zh`(0.405)、`new_zh_tech`(0.828) 三个 <200M 池未达 1 遍；`new_zh_tech` 已被 `_ACCEPT.json` 显式接受，另两个未声明。若发布口径写“所有 <200M 桶 ≥1 遍”应改为“所有被饥饿的事实小桶（subject/edu/k12）≥1 遍”。
 3. **`books_zh2` 语义**：252M token 实为 OCR 教材/判决书/论文/论坛贴，占“百科 40%”里 9.28%，会把“百科”质量往下拉；此外判决书属法律文书，与 `new_law_zh`（权重 0）存在重复主题。
 4. **权重表是“离线手算”的**：`_ACCEPT.json` 的 `A_wiki_restored.sample_200doc_wiki_ratio_by_marker = 0.595` 与我从 shard 来源算的 0.635 有 4pp 差（标记法低估，因为 wiki 正文标题不带 `==`），两者都 ≥30% 阈值，不影响结论；但若以后要精确报告维基占比，应以 shard 来源的 63.50% 为准。
-5. **本核验未做**：语义质量评分、去重/污染复审、val 集泄漏检查（val 排除逻辑走 `/root/autodl-tmp/val/v21b/val_index_clean.json`，日志显示排除 183,854 篇，我未复核其正确性）；也未对全部 60 桶做全量 decode（只抽样 ~80 篇）。
+5. **本核验未做**：语义质量评分、去重/污染复审、val 集泄漏检查（val 排除逻辑走 `<CKPT_DIR>/val/v21b/val_index_clean.json`，日志显示排除 183,854 篇，我未复核其正确性）；也未对全部 60 桶做全量 decode（只抽样 ~80 篇）。
 
 ---
 
@@ -215,7 +215,7 @@ new_letter_zh, new_fiction_zh
 # 1) 权重/遍数/分组：从 manifest 原始 JSON 重算
 python3 - <<'PY'
 import json
-m=json.load(open('/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed/manifest.json'))
+m=json.load(open('<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed/manifest.json'))
 print(sum(int(p['sample_weight']) for p in m['profiles'].values()))   # 6356495232
 print(sum(p['train_tokens'] for p in m['profiles'].values()))          # 26474907212
 PY

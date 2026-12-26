@@ -27,8 +27,8 @@ def is_template(ans: str) -> bool:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--inp", default="/root/autodl-tmp/sft/pair_industrial_fmt_rules_c50k.json")
-    ap.add_argument("--out", default="/root/autodl-tmp/sft/pair_industrial_v2_law50k.json")
+    ap.add_argument("--inp", default="<CKPT_DIR>/sft/pair_industrial_fmt_rules_c50k.json")
+    ap.add_argument("--out", default="<CKPT_DIR>/sft/pair_industrial_v2_law50k.json")
     ap.add_argument("--tag", default="law_qa")
     ap.add_argument("--keep", type=int, default=50000)
     ap.add_argument("--seed", type=int, default=20261112)

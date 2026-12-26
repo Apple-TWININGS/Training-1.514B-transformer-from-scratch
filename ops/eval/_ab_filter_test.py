@@ -17,10 +17,10 @@ import numpy as np
 import torch
 
 import sys
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 
-NEW = "/root/autodl-tmp/corpus-v21/megamath"          # 过滤后
-OLD = "/root/autodl-tmp/new4/megamath_bins"           # 原始（含重复）
+NEW = "<CKPT_DIR>/corpus-v21/megamath"          # 过滤后
+OLD = "<CKPT_DIR>/new4/megamath_bins"           # 原始（含重复）
 K, W, KW = 64, 4, 16
 MUL = np.uint64(1099511628211)
 
@@ -95,7 +95,7 @@ def loss_of(m, a, device):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ckpt", default="/root/autodl-tmp/ckpt_31b_v2/latest.pt")
+    ap.add_argument("--ckpt", default="<CKPT_DIR>/ckpt_31b_v2/latest.pt")
     ap.add_argument("--n", type=int, default=30)
     ap.add_argument("--block", type=int, default=2048)
     ap.add_argument("--cap-gb", type=float, default=10.0)

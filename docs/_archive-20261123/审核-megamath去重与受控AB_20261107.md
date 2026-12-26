@@ -121,8 +121,8 @@ h = (S[K:] - S[:-K]) * bp[K - 1:]        # h[t] = 位置 t 起的 K=64 token 哈
 **复测命令**（box 上，各约 1–2 分钟）：
 
 ```bash
-python ops/eval/_megamath_dup2.py --dir /root/autodl-tmp/corpus-v21/megamath_orig_links --n 240
-python ops/eval/_megamath_dup2.py --dir /root/autodl-tmp/corpus-v21/megamath          --n 240
+python ops/eval/_megamath_dup2.py --dir <CKPT_DIR>/corpus-v21/megamath_orig_links --n 240
+python ops/eval/_megamath_dup2.py --dir <CKPT_DIR>/corpus-v21/megamath          --n 240
 python ops/eval/_dedup_recall_test.py        # 本机即可，确认脚本本身的行为
 ```
 
@@ -166,7 +166,7 @@ python ops/eval/_dedup_recall_test.py        # 本机即可，确认脚本本身
   两种适应同时存在，方向不是单向的。这句话应改成「方向不确定」，或者干脆用配对实验绕开。
   另：`_ab_filter_test.py:10` 写的是「约 2000 步」，文档 §7.2 写 3,500 步，至少改一处。
 - **可复现性**：`_ab_filter_test.py` 只 print，不落盘；仓库里找不到 0.957 / 2.315 这两组数的任何产物。
-  脚本还硬编码了 `/root/...` 路径和 `81.92` GB 显存（`:110`），换机器就会静默算错。建议加 `--json`、
+  脚本还硬编码了 `<HOME>/...` 路径和 `81.92` GB 显存（`:110`），换机器就会静默算错。建议加 `--json`、
   把 ckpt step、seed、两组块的 L 分布一起写进去。
 - 新脚本没有进 [`docs/运维脚本索引_20261107.md`](运维脚本索引_20261107.md)。
 

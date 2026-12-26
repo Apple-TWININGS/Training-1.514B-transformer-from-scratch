@@ -11,6 +11,7 @@
     python ops/_gen_go_sft.py --n 450 --workers 8
 """
 from __future__ import annotations
+import os
 
 import argparse
 import hashlib
@@ -23,7 +24,7 @@ import time
 import urllib.error
 import urllib.request
 
-KEY = "sk-097bed55f7f941a2a419a9b694418c73"
+KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 URL = "https://api.deepseek.com/chat/completions"
 MODEL = "deepseek-flash"
 OUT = pathlib.Path("docs/doc-index/go_teacher_raw.jsonl")

@@ -1,5 +1,5 @@
 {
- "cont_data": "/root/autodl-tmp/sft-lr15/cont-data.json",
+ "cont_data": "<CKPT_DIR>/sft-lr15/cont-data.json",
  "n_tokens": 48,
  "prompt_audit": {
   "train_shingles": 230730,
@@ -4571,7 +4571,7 @@
    ]
   },
   "sft_bulk_A": {
-   "checkpoint": "/root/autodl-tmp/sft-bulk/sft-A.pt",
+   "checkpoint": "<CKPT_DIR>/sft-bulk/sft-A.pt",
    "rows": [
     {
      "family": "续写（留出笔记）",
@@ -9091,7 +9091,7 @@
    ]
   },
   "sft_A15": {
-   "checkpoint": "/root/autodl-tmp/sft-lr15/sft-A15.pt",
+   "checkpoint": "<CKPT_DIR>/sft-lr15/sft-A15.pt",
    "rows": [
     {
      "family": "续写（留出笔记）",
@@ -13633,7 +13633,7 @@
    ]
   },
   "sft_cont": {
-   "checkpoint": "/root/autodl-tmp/sft-lr15/sft-cont.pt",
+   "checkpoint": "<CKPT_DIR>/sft-lr15/sft-cont.pt",
    "rows": [
     {
      "family": "续写（留出笔记）",
@@ -18144,7 +18144,7 @@
   }
  },
  "calibration": {
-  "source": "/root/autodl-tmp/notes-task/notes-corpus + /root/autodl-tmp/cpt-task/cpt-mix-raw",
+  "source": "<CKPT_DIR>/notes-task/notes-corpus + <CKPT_DIR>/cpt-task/cpt-mix-raw",
   "windows_per_length": 300,
   "thresholds": {
    "16": {

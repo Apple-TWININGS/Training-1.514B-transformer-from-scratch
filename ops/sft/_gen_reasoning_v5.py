@@ -11,7 +11,7 @@
   · **答案独立成末行**，形如 `答案：<数值><单位>` / `答案：能`，方便判据取尾窗
 
 用法：
-  python ops/sft/_gen_reasoning_v5.py --out /root/autodl-tmp/sft/gen_reasoning_v5.jsonl --n-math 15000 --n-logic 12000
+  python ops/sft/_gen_reasoning_v5.py --out <CKPT_DIR>/sft/gen_reasoning_v5.jsonl --n-math 15000 --n-logic 12000
 """
 from __future__ import annotations
 

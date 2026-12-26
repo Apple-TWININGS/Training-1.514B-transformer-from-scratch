@@ -62,5 +62,5 @@ def build(name, roots, min_chars=300):
 
 if __name__ == "__main__":
     build("anneal_zh", [r"E:\B站专栏 自己整理",
-                        r"D:\Users\wangx37\Desktop\JL\xuetangx\docs"])
+                        r"<USER_HOME>\Desktop\JL\xuetangx\docs"])
     build("anneal_math", [r"D:\数学"])

@@ -35,8 +35,8 @@
 | `math_phys_cs` | `E:\backup_api_gen\math_phys_cs.jsonl` | 23,383 | 150 | 20.99 MB；中位 377 字；数学/物理/CS 概念题 |
 | `code_test` | `E:\backup_api_gen\code_test.jsonl` | 3,000 | 800 | 2.41 MB；写 pytest；语法通过 2,981/3,000 |
 | `cs408` | `E:\backup_api_gen\cs408.jsonl` | 5,000 | 0（备用） | 3.78 MB；408 题，可作下一轮推理/知识备用 |
-| `sft_reason_cot` | 002:`/root/autodl-tmp/data/buckets_final4/sft_reason_cot.jsonl` | 2,446 | 1,234（去重后） | 文档 `docs/sft/_reason_cot.md` 写 2,268 条，实际文件 2,446；tag：arith 1,168 / count 805 / common 298 / seq 72 / logic 60 / doc 43；序列 72/72 已程序复算（修复后版本） |
-| `gsm8k_cn_train` | 002:`/root/autodl-tmp/gsm8k_cn_train.jsonl` | 1,500 | 1,499 | `{q,steps,ans}`；答案均在 steps 中出现（逗号归一后 0 缺失）；1 条因答案含“？”被剔除 |
+| `sft_reason_cot` | 002:`<CKPT_DIR>/data/buckets_final4/sft_reason_cot.jsonl` | 2,446 | 1,234（去重后） | 文档 `docs/sft/_reason_cot.md` 写 2,268 条，实际文件 2,446；tag：arith 1,168 / count 805 / common 298 / seq 72 / logic 60 / doc 43；序列 72/72 已程序复算（修复后版本） |
+| `gsm8k_cn_train` | 002:`<CKPT_DIR>/gsm8k_cn_train.jsonl` | 1,500 | 1,499 | `{q,steps,ans}`；答案均在 steps 中出现（逗号归一后 0 缺失）；1 条因答案含“？”被剔除 |
 | `code_sft_v2` | 本地 `data/sft/code_sft_v2.jsonl` | 7,024 | 3,374 | 7.85 MB；字段 `{q,a,tests,lang,src}`；002 上 7,024/7,024 执行通过；本次本地复跑 py+sql 5,972/5,973 通过 |
 | `code610_v1` | 本地 `data/sft/code610_v1.jsonl` | 1,806 | 826 | 1.46 MB；判输出 931 + 补函数 875；本次本地 1,806/1,806 通过 |
 | `code_sft_1h` | 本地 `data/sft/code_sft_1h.jsonl` | 7,024 | 0 | 与 code_sft_v2 同源，散文被裁；优先保留带思路/边界的 v2 |
@@ -46,12 +46,12 @@
 
 | 线索 | 核查结果 |
 |---|---|
-| 002 `/root/autodl-tmp/sft/sft_pro_A.json`（约 1.29 GB） | `/root/autodl-tmp/sft/` 已不存在；`_sft_versions_stats.json` 仍记录 tags：`cot_math` 182,691、`logic_cot_zh` 11,894、`cot_zh` 13,133、`math_phys_cs` 23,383、`code` 31,994、`code_impl` 11,106、`code_test` 3,000。**文件缺失，无法直接抽取** |
-| `logic_cot_zh.jsonl`（约 36 MB，11,894 条） | 原路径 `/root/autodl-tmp/sft/logic_cot_zh.jsonl` 缺失；002 只找到 tokenized bins（`corpus-v21/cot_math` 等），不是原始文本 |
+| 002 `<CKPT_DIR>/sft/sft_pro_A.json`（约 1.29 GB） | `<CKPT_DIR>/sft/` 已不存在；`_sft_versions_stats.json` 仍记录 tags：`cot_math` 182,691、`logic_cot_zh` 11,894、`cot_zh` 13,133、`math_phys_cs` 23,383、`code` 31,994、`code_impl` 11,106、`code_test` 3,000。**文件缺失，无法直接抽取** |
+| `logic_cot_zh.jsonl`（约 36 MB，11,894 条） | 原路径 `<CKPT_DIR>/sft/logic_cot_zh.jsonl` 缺失；002 只找到 tokenized bins（`corpus-v21/cot_math` 等），不是原始文本 |
 | `cot_math`（182,691 条） | 同上，原始 jsonl 缺失；只有 `corpus-v21/cot_math/*.bin` 与 `cot_bins` |
-| `code_sft_v3` | 002 `/root/code_sft_v3/data/sft/` 只有 `code_sft_v2.jsonl`（8,233,981 字节，与本地同源），没有 v3 |
+| `code_sft_v3` | 002 `<HOME>/code_sft_v3/data/sft/` 只有 `code_sft_v2.jsonl`（8,233,981 字节，与本地同源），没有 v3 |
 | `code_func`（5,150 条） | 002 无此文件；账本记录在 019，本次未接 019 |
-| `sft021` 的 V10/V11 大包 | 002 `/root/autodl-tmp/sft021/` 存在（v10 259,846,988 字节等），但为旧大混料，不在本次专项源范围 |
+| `sft021` 的 V10/V11 大包 | 002 `<CKPT_DIR>/sft021/` 存在（v10 259,846,988 字节等），但为旧大混料，不在本次专项源范围 |
 
 > 建议下一轮先到 **019 / 051 / 备份 tar** 找 `sft_pro_A.json`、`logic_cot_zh.jsonl`、`cot_math.jsonl`、`code_func.jsonl`；本次没有用 tokenized bins 反解，避免引入不可控噪声。
 

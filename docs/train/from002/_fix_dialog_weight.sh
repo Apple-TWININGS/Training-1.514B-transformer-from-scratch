@@ -4,11 +4,11 @@
 #       dialog 的 quota 是 805M/36B = 2.24%，所以 0.5 只给到 1.08% → 只剩 0.34 遍。
 #       改成 1.0 才是 2.13% → 对话过 ~0.68 遍（mid）+ decay 3.0 → 0.85 遍，合计 ≈1.5 遍。
 set -u
-cd /root/repo || exit 1
-PY=/root/miniconda3/bin/python
-MIXF=/root/repo/ops/train/_mix_v4_midzh.json
-OUT=/root/autodl-tmp/ckpt_31b_v2
-LOG=/root/_train_v1416_r15.log
+cd ${HOME}/repo || exit 1
+PY=${HOME}/miniconda3/bin/python
+MIXF=${HOME}/repo/ops/train/_mix_v4_midzh.json
+OUT=${CKPT_DIR}/ckpt_31b_v2
+LOG=${HOME}/_train_v1416_r15.log
 
 echo "===== [1/5] 改配比 ====="
 $PY - "$MIXF" <<'PY'
@@ -21,9 +21,9 @@ json.dump(m, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(f"  mid.dialog={m['mid']['dialog']}  decay.dialog={m['decay']['dialog']}")
 
 # 用真实 quota 重算（mix 是 quota 的倍数，不是绝对权重！）
-q = json.load(open('/root/v21/v21_quota_ACTIVE.json', encoding='utf-8'))['by_bucket']
-pool = sum(f.stat().st_size for f in pathlib.Path('/root/autodl-tmp/corpus-v21/dialog_zh3').glob('*.bin')) / 2
-step = int(open('/root/autodl-tmp/ckpt_31b_v2/log.jsonl').read().strip().splitlines()[-1].split('"step": ')[1].split(',')[0])
+q = json.load(open('${HOME}/v21/v21_quota_ACTIVE.json', encoding='utf-8'))['by_bucket']
+pool = sum(f.stat().st_size for f in pathlib.Path('${CKPT_DIR}/corpus-v21/dialog_zh3').glob('*.bin')) / 2
+step = int(open('${CKPT_DIR}/ckpt_31b_v2/log.jsonl').read().strip().splitlines()[-1].split('"step": ')[1].split(',')[0])
 MID_REM, DEC = 170288 - step, 183105 - 170288
 TPS = 196608
 for name, w, steps in (('mid', m['mid'], MID_REM), ('decay', m['decay'], DEC)):
@@ -53,7 +53,7 @@ print(json.dumps(m, ensure_ascii=False, separators=(',', ':')))
 PY
 )
 export NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 SAMPLER_FF=1 TRAIN_COMPILE=1
-nohup $PY -u /root/miniconda3/bin/torchrun \
+nohup $PY -u ${HOME}/miniconda3/bin/torchrun \
   --nproc_per_node=2 --master_port=29860 ops/train/_train_1b_v2.py \
   --micro 3 --seq 4096 --accum 8 --tokens 36000000000 \
   --out "$OUT" --stages 0.75,0.93 --lr 1.6e-4 \
@@ -83,4 +83,4 @@ print('  dialog_zh3:', c.get('dialog_zh3', 0), '/', sum(c.values()))
 echo "== GPU =="
 nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader
 echo "== 健康 =="
-$PY /root/repo/ops/train/_health_check.py
+$PY ${HOME}/repo/ops/train/_health_check.py

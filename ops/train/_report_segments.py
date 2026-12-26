@@ -4,9 +4,9 @@ import ast
 import json
 import pathlib
 
-REPLAY = pathlib.Path("/root/_replay_map.json")
-LOGJ = pathlib.Path("/root/autodl-tmp/ckpt_31b_v2/log.jsonl")
-SRC = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py")
+REPLAY = pathlib.Path("<HOME>/_replay_map.json")
+LOGJ = pathlib.Path("<CKPT_DIR>/ckpt_31b_v2/log.jsonl")
+SRC = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py")
 
 blob = json.loads(REPLAY.read_text(encoding="utf-8"))
 per_step = blob["per_step"]

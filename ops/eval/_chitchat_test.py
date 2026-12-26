@@ -2,17 +2,17 @@ import sys
 
 import torch
 
-sys.path.insert(0, "/root/autodl-tmp/Training-a-transformer-from-scratch")
-sys.path.insert(0, "/root/autodl-tmp/Training-a-transformer-from-scratch/research")
+sys.path.insert(0, "<CKPT_DIR>/Training-a-transformer-from-scratch")
+sys.path.insert(0, "<CKPT_DIR>/Training-a-transformer-from-scratch/research")
 from pretrain500 import GPT500  # noqa: E402
 from tokenizers import Tokenizer  # noqa: E402
 
 ARCH = dict(vocab=65536, d=2304, n_layer=28, n_head=16, n_kv=4, hidden=5120,
             max_seq=4096, modern=True, tie=True)
-TOK = "/root/autodl-tmp/Training-a-transformer-from-scratch/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/Training-a-transformer-from-scratch/tokenizer65k/tokenizer.json"
 CKPTS = {
-    "v4": "/root/autodl-tmp/ours/sft_v4.pt",
-    "v7b": "/root/autodl-tmp/ours/sft_v7b.pt",
+    "v4": "<CKPT_DIR>/ours/sft_v4.pt",
+    "v7b": "<CKPT_DIR>/ours/sft_v7b.pt",
 }
 PROMPTS = [
     ("睡觉", "问：人为什么要睡觉？\n答："),

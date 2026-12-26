@@ -17,7 +17,7 @@ import os
 import pathlib
 import sys
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 V16 = T / "corpus-v16"
 OUT = T / "corpus-v17"
 SKY = T / "skypile_worker"
@@ -102,7 +102,7 @@ def main():
     tot = sum(v["train_tokens"] for v in profiles.values())
     payload = {
         "eos": 1, "vocab_size": 65536,
-        "tokenizer": "/root/autodl-tmp/tokenizer65k/tokenizer.json",
+        "tokenizer": "<CKPT_DIR>/tokenizer65k/tokenizer.json",
         "corpus_version": "v17",
         "derived_from": "corpus-v16 + skypile_worker + math_web + math_web2 (+math_arxiv)",
         "profiles": profiles,

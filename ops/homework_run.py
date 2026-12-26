@@ -2,9 +2,9 @@
 """跑「交作业」任务：让模型交文件，我们存盘 + 后面真的去执行/检查。
 
 用法（GPU 机）：
-    python ops/homework_run.py --ckpt /root/.../M500L_S11.pt --tag M500L_S11 \
-        --bench docs/bench/homework_tasks.json --outdir /root/autodl-tmp/_lesson9/hw
-    python ops/homework_run.py --hf /root/_hf_models/qwen08base --tag qwen08base ...
+    python ops/homework_run.py --ckpt <HOME>/.../M500L_S11.pt --tag M500L_S11 \
+        --bench docs/bench/homework_tasks.json --outdir <CKPT_DIR>/_lesson9/hw
+    python ops/homework_run.py --hf <HOME>/_hf_models/qwen08base --tag qwen08base ...
 """
 from __future__ import annotations
 

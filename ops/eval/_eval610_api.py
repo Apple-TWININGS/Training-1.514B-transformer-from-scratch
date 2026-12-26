@@ -30,13 +30,13 @@ from research.bench_judge import judge_item  # noqa: E402
 
 BENCH = {
     "v3": ROOT / "docs/bench/bench300-v3.json",
-    "tool": pathlib.Path("/root/autodl-tmp/bench/tool_125.json"),
-    "supp": pathlib.Path("/root/autodl-tmp/bench/supp_200.json"),
+    "tool": pathlib.Path("<CKPT_DIR>/bench/tool_125.json"),
+    "supp": pathlib.Path("<CKPT_DIR>/bench/supp_200.json"),
 }
 #: 本地跑时题库在 D 盘备份
 LOCAL_BENCH = {
-    "tool": pathlib.Path(r"D:\from-laptop\_bench_tool_125.json"),
-    "supp": pathlib.Path(r"D:\from-laptop\_bench_supp_200.json"),
+    "tool": pathlib.Path(r"<LOCAL_DATA>\_bench_tool_125.json"),
+    "supp": pathlib.Path(r"<LOCAL_DATA>\_bench_supp_200.json"),
 }
 
 

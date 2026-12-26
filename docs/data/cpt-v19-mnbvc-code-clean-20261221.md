@@ -1,8 +1,8 @@
 # cpt_v19 — old_mnbvc 软广强规则过滤 + old_core_code license/secret 行级掩码 — 2026-12-21
 
-> 机器：002。源（只读）：`/root/autodl-tmp/corpus-knowledge-cpt/cpt_v18_mix/`（`old_mnbvc` 22 shards 符号链接自 cpt_v17_mix/mnbvc；`old_core_code` 4 shards 链接自 cpt_v17_mix/core_code）。
-> 输出：`/root/autodl-tmp/corpus-knowledge-cpt/cpt_v19/`（`old_mnbvc/`、`old_core_code/`、`manifest.json`、`_v19_stats.json`、`_v19_qa20.json`）。
-> tokenizer：`/root/autodl-tmp/tokenizer65k/tokenizer.json`（vocab 65,536，EOS=1，uint16）。**未动源、未训练、未 commit。**
+> 机器：002。源（只读）：`<CKPT_DIR>/corpus-knowledge-cpt/cpt_v18_mix/`（`old_mnbvc` 22 shards 符号链接自 cpt_v17_mix/mnbvc；`old_core_code` 4 shards 链接自 cpt_v17_mix/core_code）。
+> 输出：`<CKPT_DIR>/corpus-knowledge-cpt/cpt_v19/`（`old_mnbvc/`、`old_core_code/`、`manifest.json`、`_v19_stats.json`、`_v19_qa20.json`）。
+> tokenizer：`<CKPT_DIR>/tokenizer65k/tokenizer.json`（vocab 65,536，EOS=1，uint16）。**未动源、未训练、未 commit。**
 > 用户确认：CWT 剔除；其他桶过滤/掩码后重新抽检 → 本报告为 `old_mnbvc` / `old_core_code` 两个桶的 v19 清洗。
 
 ## 0. 一句话结论
@@ -19,7 +19,7 @@
 ## 1. 交付物
 
 ```
-002:/root/autodl-tmp/corpus-knowledge-cpt/cpt_v19/
+002:<CKPT_DIR>/corpus-knowledge-cpt/cpt_v19/
 ├── manifest.json / manifest.mnbvc_code.json
 ├── _v19_stats.json                    (两桶全部统计+规则; 含 mnbvc_filter/ code_mask 明细)
 ├── _v19_qa20.json                     (独立校验 + 两桶各 20 篇抽检)
@@ -31,7 +31,7 @@
 - 分 shard 明细：
   - old_mnbvc 输出（前几 shard）：000 938,059 tok / 1,950 docs；001 23,937,995 / 53,709；002 49,899,897 / 94,158；003 1,065,781 / 1,196；004 67,309,548 / 109,266；… 22/22 verify ok，合计 778,045,927 tok / 1,344,668 docs（逐 shard 见 `_v19_stats.json`）。
   - old_core_code：000 175,037,143 / 174,587 docs；001 175,526,856 / 174,588；002 175,652,356 / 175,231；003 91,342,320 / 90,946；verify 全 ok。
-- 脚本：`002:/root/autodl-tmp/corpus-knowledge-cpt/_v19_build/`（`v19_audit_mnbvc.py`、`v19_audit_code.py`、`v19_trial*.py` 本地、`v19_mnbvc_filter.py`、`v19_code_mask.py`、`v19_manifest_qa.py`、`v19_mask_audit.py`）；本地缓存 `.cache/v19/`。
+- 脚本：`002:<CKPT_DIR>/corpus-knowledge-cpt/_v19_build/`（`v19_audit_mnbvc.py`、`v19_audit_code.py`、`v19_trial*.py` 本地、`v19_mnbvc_filter.py`、`v19_code_mask.py`、`v19_manifest_qa.py`、`v19_mask_audit.py`）；本地缓存 `.cache/v19/`。
 
 ## 2. old_mnbvc — 审计（400 篇均匀随机抽样；全池 1,426,253 docs）
 
@@ -117,10 +117,10 @@
 ## 6. 复现（002）
 
 ```bash
-cd /root/autodl-tmp/corpus-knowledge-cpt/_v19_build
-/root/miniconda3/bin/python -W ignore v19_audit_mnbvc.py     # 400 篇抽样审计
-/root/miniconda3/bin/python -W ignore v19_audit_code.py      # 160 篇抽样审计
-/root/miniconda3/bin/python -W ignore v19_mnbvc_filter.py    # 强规则过滤 22 shards (32.7s)
-/root/miniconda3/bin/python -W ignore v19_code_mask.py       # 行级掩码+重编码 4 shards (134.4s)
-/root/miniconda3/bin/python -W ignore v19_manifest_qa.py     # manifest/_v19_stats/_v19_qa20
+cd <CKPT_DIR>/corpus-knowledge-cpt/_v19_build
+<HOME>/miniconda3/bin/python -W ignore v19_audit_mnbvc.py     # 400 篇抽样审计
+<HOME>/miniconda3/bin/python -W ignore v19_audit_code.py      # 160 篇抽样审计
+<HOME>/miniconda3/bin/python -W ignore v19_mnbvc_filter.py    # 强规则过滤 22 shards (32.7s)
+<HOME>/miniconda3/bin/python -W ignore v19_code_mask.py       # 行级掩码+重编码 4 shards (134.4s)
+<HOME>/miniconda3/bin/python -W ignore v19_manifest_qa.py     # manifest/_v19_stats/_v19_qa20
 ```

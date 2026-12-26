@@ -23,7 +23,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
-ROOT = "/root/autodl-tmp"
+ROOT = "<CKPT_DIR>"
 SIGLIP = f"{ROOT}/models/siglip-base-patch16-224"
 ALLAVA_JSON = f"{ROOT}/vlm/allava/ALLaVA-Caption-LAION-4V.json"
 ALLAVA_ZIP = f"{ROOT}/vlm/allava/images_0.zip"

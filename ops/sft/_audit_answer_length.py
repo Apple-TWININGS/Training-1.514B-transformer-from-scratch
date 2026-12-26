@@ -8,9 +8,9 @@ from __future__ import annotations
 import json
 import pathlib
 
-SRC = pathlib.Path("/root/autodl-tmp/sft/pair_v8_clean.json")
+SRC = pathlib.Path("<CKPT_DIR>/sft/pair_v8_clean.json")
 if not SRC.is_file():
-    SRC = pathlib.Path("/root/autodl-tmp/sft/pair_v7b.json")
+    SRC = pathlib.Path("<CKPT_DIR>/sft/pair_v7b.json")
 
 d = json.loads(SRC.read_text(encoding="utf-8"))
 rows = d["sft"]

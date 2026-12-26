@@ -2,7 +2,7 @@
 """分桶 loss 滚动面板（旁路进程，不碰训练进程）。
 
 每 5 分钟读一次 log.jsonl，按「窗口 = 5000 步」聚合每个桶的 loss 中位数，
-与上一个窗口对比，把表格追加到 /root/_perbucket.log。
+与上一个窗口对比，把表格追加到 <HOME>/_perbucket.log。
 
 为什么做成旁路：改训练脚本要重启（丢 ≤500 步 + 3~5 分钟），
 而这件事只需要读日志 —— 旁路零风险。
@@ -14,8 +14,8 @@ import statistics
 import time
 from collections import defaultdict
 
-LOG = "/root/autodl-tmp/ckpt_31b_v2/log.jsonl"
-OUT = "/root/_perbucket.log"
+LOG = "<CKPT_DIR>/ckpt_31b_v2/log.jsonl"
+OUT = "<HOME>/_perbucket.log"
 WINDOW = 5000          #: 每个统计窗口的步数
 RECENT = 3             #: 展示最近几个窗口
 SLEEP = 300            #: 每 5 分钟刷新

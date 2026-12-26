@@ -5,8 +5,8 @@ import sys
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tok65k/tokenizer.json"
-SRC = "/root/autodl-tmp/corpus-v21/qa_v2"
+TOK = "<CKPT_DIR>/tok65k/tokenizer.json"
+SRC = "<CKPT_DIR>/corpus-v21/qa_v2"
 EOS = 1
 
 tk = Tokenizer.from_file(TOK)

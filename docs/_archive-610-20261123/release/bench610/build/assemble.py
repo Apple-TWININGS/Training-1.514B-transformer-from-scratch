@@ -3,9 +3,9 @@
 
 只读输入：
   docs/bench/bench300-v3.json          （299，去掉 dim==agent 的 14 题）
-  D:/from-laptop/_bench_tool_125.json
-  D:/from-laptop/_bench_supp_200.json
-  D:/from-laptop/_bench_trick_20.json
+  <LOCAL_DATA>/_bench_tool_125.json
+  <LOCAL_DATA>/_bench_supp_200.json
+  <LOCAL_DATA>/_bench_trick_20.json
   docs/bench/code_tests.json
 
 输出（全部在 release/bench610/ 下）：
@@ -26,7 +26,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve()
 PKG = HERE.parents[1]
 REPO = HERE.parents[3]
-D = Path(r"D:\from-laptop")
+D = Path(r"<LOCAL_DATA>")
 
 DIMS = {"knowledge", "reasoning", "safety", "halluc", "eq", "creative", "code",
         "fmt", "agent", "domain", "english", "translation"}

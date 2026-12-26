@@ -14,10 +14,10 @@ import pathlib
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-V85B = pathlib.Path("/root/autodl-tmp/sft/v8_5b.jsonl")
-MS5 = pathlib.Path("/root/autodl-tmp/sft/arms500/arm_B200k_ms5.json")
-OUT = pathlib.Path("/root/autodl-tmp/corpus-v21/instr_seed3")
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+V85B = pathlib.Path("<CKPT_DIR>/sft/v8_5b.jsonl")
+MS5 = pathlib.Path("<CKPT_DIR>/sft/arms500/arm_B200k_ms5.json")
+OUT = pathlib.Path("<CKPT_DIR>/corpus-v21/instr_seed3")
 TARGET = 6_000_000
 EOS = 1
 
@@ -66,7 +66,7 @@ def main() -> int:
 
     #: ③ 竖式（9,783 条，逐位算术过程）——这是「337+485 算错」的对症料
     n1 = len(rows)
-    VERT = pathlib.Path("/root/autodl-tmp/scratch_vertical.jsonl")
+    VERT = pathlib.Path("<CKPT_DIR>/scratch_vertical.jsonl")
     if VERT.exists():
         for line in VERT.open(encoding="utf-8"):
             line = line.strip()

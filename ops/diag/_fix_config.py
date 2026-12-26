@@ -4,8 +4,8 @@ import pathlib
 
 import yaml
 
-P = pathlib.Path("/root/repo/config-1_5b.yaml")
-BAK = pathlib.Path("/root/repo/config-1_5b.yaml.v1416")
+P = pathlib.Path("<HOME>/repo/config-1_5b.yaml")
+BAK = pathlib.Path("<HOME>/repo/config-1_5b.yaml.v1416")
 
 s = BAK.read_text(encoding="utf-8")
 d = yaml.safe_load(s)

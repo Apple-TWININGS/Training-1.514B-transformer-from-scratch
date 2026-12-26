@@ -11,7 +11,7 @@ import sys
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from _eval_fixed import inject, load_backbone  # noqa: E402
 from ops.vlm.projector import VisionProjector  # noqa: E402
@@ -19,7 +19,7 @@ from ops.vlm.tiling import split_image  # noqa: E402
 from tokenizers import Tokenizer  # noqa: E402
 from transformers import AutoImageProcessor, SiglipModel  # noqa: E402
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 SIGLIP = "google/siglip-so400m-patch14-384"
 _recent = {}
 

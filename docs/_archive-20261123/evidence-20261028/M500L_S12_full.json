@@ -1,5 +1,5 @@
 {
- "ckpt": "/root/autodl-tmp/arms/M500L_S12.pt",
+ "ckpt": "<CKPT_DIR>/arms/M500L_S12.pt",
  "n": 14042,
  "acc": 0.23999430280586811,
  "random_baseline": 0.25,

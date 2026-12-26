@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """英文数学语料：open-web-math（流式，防 OOM：分段重建迭代器）
 
-目标 17 亿字符（约 5 亿 token）。输出 /root/autodl-tmp/_stage_math/owm.jsonl.gz
+目标 17 亿字符（约 5 亿 token）。输出 <CKPT_DIR>/_stage_math/owm.jsonl.gz
 """
 import gzip
 import json
@@ -12,7 +12,7 @@ import sys
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 from datasets import load_dataset  # noqa: E402
 
-OUT = pathlib.Path("/root/autodl-tmp/_stage_math")
+OUT = pathlib.Path("<CKPT_DIR>/_stage_math")
 OUT.mkdir(parents=True, exist_ok=True)
 TARGET = int(sys.argv[1]) if len(sys.argv) > 1 else 1_700_000_000
 CHUNK = 4000

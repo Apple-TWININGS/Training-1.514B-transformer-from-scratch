@@ -29,11 +29,11 @@ DEST = ROOT / "docs" / "gpu-training" / "logs"
 
 #: (腿名, env, 远端目录, 文件名列表)
 TARGETS = [
-    ("M500", ENV_A, "/root/autodl-tmp/pretrain500",
+    ("M500", ENV_A, "<CKPT_DIR>/pretrain500",
      ["M500.jsonl", "M500.best.json", "M500.done.json"]),
-    ("M500L", ENV_A, "/root/autodl-tmp/pretrain500",
+    ("M500L", ENV_A, "<CKPT_DIR>/pretrain500",
      ["M500L.jsonl", "M500L.best.json", "M500L.done.json"]),
-    ("N336", ENV_B, "/root/autodl-tmp/n336",
+    ("N336", ENV_B, "<CKPT_DIR>/n336",
      ["N336.jsonl", "N336.best.json", "N336.done.json"]),
 ]
 

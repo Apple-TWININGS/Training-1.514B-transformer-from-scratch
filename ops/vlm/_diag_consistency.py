@@ -15,7 +15,7 @@ import sys
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500            # noqa: E402
 from ops.vlm.projector import VisionProjector      # noqa: E402
 
@@ -41,8 +41,8 @@ def main():
     from PIL import Image
 
     dev, dt = "cuda", torch.bfloat16
-    tok = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
-    ck = torch.load("/root/autodl-tmp/backup002b/ckpt_stable_step200200.pt",
+    tok = Tokenizer.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
+    ck = torch.load("<CKPT_DIR>/backup002b/ckpt_stable_step200200.pt",
                     map_location="cpu", weights_only=False, mmap=True)
     arch = ck["arch"]
     model = GPT500(vocab=ck["vocab"], modern=True, tie=True, **arch)
@@ -52,14 +52,14 @@ def main():
     enc = SiglipModel.from_pretrained("google/siglip-so400m-patch14-384",
                                       torch_dtype=dt).to(dev).eval()
     proc = AutoImageProcessor.from_pretrained("google/siglip-so400m-patch14-384")
-    st = torch.load("/root/autodl-tmp/vlm_data/projector_smoke.pt", map_location="cpu")
+    st = torch.load("<CKPT_DIR>/vlm_data/projector_smoke.pt", map_location="cpu")
     proj = VisionProjector(in_dim=st["in_dim"], hidden=4096, out_dim=arch["d"], depth=2)
     proj.load_state_dict(st["projector"])
     proj.to(dev, dt).eval()
 
     pid = tok.encode(PROMPT).ids
     samples = []
-    for f in sorted(glob.glob("/root/autodl-tmp/vlm_data/raw/ccocr/multi_scene_ocr/*/*.tsv")):
+    for f in sorted(glob.glob("<CKPT_DIR>/vlm_data/raw/ccocr/multi_scene_ocr/*/*.tsv")):
         with open(f, encoding="utf-8", errors="ignore") as fh:
             head = fh.readline().rstrip("\n").split("\t")
             i_img, i_ans = head.index('"image"'), head.index('"answer"')

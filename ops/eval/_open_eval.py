@@ -2,7 +2,7 @@
 """开放题评测（open20 / open20-v2）：同 ckpt 逐题生成。
 
 用法：
-  python ops/eval/_open_eval.py --ckpt /root/autodl-tmp/ckpt.pt \
+  python ops/eval/_open_eval.py --ckpt <CKPT_DIR>/ckpt.pt \
       --questions docs/bench/open20_v2.jsonl --out out.jsonl --name arm
 题面沿用旧 open20 脚本：`问题：{q}\n答`（max_new 取题面 max_tok，默认 220）。
 """

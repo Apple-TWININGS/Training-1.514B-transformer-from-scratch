@@ -31,7 +31,7 @@ char 级分词下，`X` 与 `X？` 是**两个不同的题面**；训练语料�
   3. **生成后必须跑 `_check_crossfile.py`** —— 无标点变体有可能撞上语料里
      本来就存在的另一个题面（那个可能配了不同答案），撞了就是一题两答。
 
-跑法：C:\\Users\\wangx37\\AppData\\Local\\Python\\bin\\python.exe _make_nopunct.py
+跑法：<USER_HOME>\\AppData\\Local\\Python\\bin\\python.exe _make_nopunct.py
 """
 from __future__ import annotations
 

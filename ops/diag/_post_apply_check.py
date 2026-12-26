@@ -17,7 +17,7 @@ def chk(name, cond, detail=""):
 
 print("=== config ===")
 try:
-    d = yaml.safe_load(pathlib.Path("/root/repo/config-1_5b.yaml").read_text(encoding="utf-8"))
+    d = yaml.safe_load(pathlib.Path("<HOME>/repo/config-1_5b.yaml").read_text(encoding="utf-8"))
     chk("config YAML 可解析", True)
     chk("meta.quota = v14.17", d["meta"]["quota"] == "v14.17", d["meta"]["quota"])
     chk("train.tokens = 31e9", d["train"]["tokens"] == 31_000_000_000,
@@ -30,7 +30,7 @@ except Exception as e:
 
 print("\n=== 权重表 ===")
 try:
-    p = json.loads(pathlib.Path("/root/v21/v21_profiles_v3.json").read_text(encoding="utf-8"))
+    p = json.loads(pathlib.Path("<HOME>/v21/v21_profiles_v3.json").read_text(encoding="utf-8"))
     chk("条数 100", len(p) == 100, str(len(p)))
     chk("zh_extra 已复活", p["zh_extra"]["masked_tokens"] == 358004927,
         str(p["zh_extra"]["masked_tokens"]))
@@ -44,11 +44,11 @@ except Exception as e:
     chk("权重表可解析", False, repr(e))
 
 print("\n=== 采样器补丁 ===")
-src = pathlib.Path("/root/repo/ops/corpus/_masked_sampler.py").read_text(encoding="utf-8")
+src = pathlib.Path("<HOME>/repo/ops/corpus/_masked_sampler.py").read_text(encoding="utf-8")
 chk("有 _mask_slice", "_mask_slice" in src)
 chk("有 _off_cache", "_off_cache" in src)
 chk("旧写法已移除", "if mask is not None and len(mask) >= len(starts):" not in src)
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 try:
     import ops.corpus._masked_sampler as M
     chk("模块可 import", True)
@@ -57,7 +57,7 @@ except Exception as e:
     chk("模块可 import", False, repr(e))
 
 print("\n=== 掩码偏移表 ===")
-offs = list(pathlib.Path("/root/v21/masks").glob("*/offsets.json"))
+offs = list(pathlib.Path("<HOME>/v21/masks").glob("*/offsets.json"))
 chk("offsets.json 数量 = 43", len(offs) == 43, str(len(offs)))
 modes = {}
 for f in offs:
@@ -67,9 +67,9 @@ chk("模式分布 global35/mismatch7/single1", modes == {"global": 35, "mismatch
                                                     "single_shard": 1}, str(modes))
 
 print("\n=== 备份 ===")
-for f in ("/root/v21/v21_profiles_v3.v1416.json",
-          "/root/repo/config-1_5b.yaml.v1416",
-          "/root/repo/ops/corpus/_masked_sampler.py.bak20261106"):
+for f in ("<HOME>/v21/v21_profiles_v3.v1416.json",
+          "<HOME>/repo/config-1_5b.yaml.v1416",
+          "<HOME>/repo/ops/corpus/_masked_sampler.py.bak20261106"):
     chk("备份存在 " + f, pathlib.Path(f).is_file())
 
 bad = [x for x in R if not x[0]]

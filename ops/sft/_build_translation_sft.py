@@ -1,6 +1,6 @@
 """OPUS-100 平行语料 → 翻译 SFT（零 API 成本，句对是真的）。
 
-数据：`/root/autodl-tmp/dl/parallel/en-zh_train.parquet`、`en-id_train.parquet`
+数据：`<CKPT_DIR>/dl/parallel/en-zh_train.parquet`、`en-id_train.parquet`
 格式：每行有 `translation` 字段 = {"en": ..., "zh": ...} 或 {"en": ..., "id": ...}
 
 生成三个方向
@@ -14,8 +14,8 @@
 - 去掉纯数字/纯符号
 - 去重：源句哈希
 
-    python _build_translation_sft.py --dir /root/autodl-tmp/dl/parallel \
-        --out /root/autodl-tmp/sft/translation_sft.jsonl --max-per-pair 40000
+    python _build_translation_sft.py --dir <CKPT_DIR>/dl/parallel \
+        --out <CKPT_DIR>/sft/translation_sft.jsonl --max-per-pair 40000
 """
 from __future__ import annotations
 
@@ -41,8 +41,8 @@ def ok_pair(a: str, b: str) -> bool:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dir", default="/root/autodl-tmp/dl/parallel")
-    ap.add_argument("--out", default="/root/autodl-tmp/sft/translation_sft.jsonl")
+    ap.add_argument("--dir", default="<CKPT_DIR>/dl/parallel")
+    ap.add_argument("--out", default="<CKPT_DIR>/sft/translation_sft.jsonl")
     ap.add_argument("--max-per-pair", type=int, default=40000)
     a = ap.parse_args()
 

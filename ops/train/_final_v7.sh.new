@@ -1,8 +1,8 @@
 #!/bin/bash
 # 去掉 go_plus_dd（49.7% 内部重复，24.7M token 的生成代码样板），建 corpus-v7
 set -u
-T=/root/autodl-tmp
-PY=/root/miniconda3/bin/python
+T=<CKPT_DIR>
+PY=<HOME>/miniconda3/bin/python
 Q=$T/corpus-clean/_quarantine
 
 echo "════ ① 隔离 go_plus_dd ════"
@@ -24,6 +24,6 @@ echo "════ ② 建 corpus-v7 ════"
 cd $T
 rm -rf $T/corpus-v7
 setsid nohup $PY -u _gate_corpus_v4.py --out $T/corpus-v7 \
-  > /root/_v7c.log 2>&1 < /dev/null &
+  > <HOME>/_v7c.log 2>&1 < /dev/null &
 sleep 640
-tail -22 /root/_v7c.log
+tail -22 <HOME>/_v7c.log

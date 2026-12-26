@@ -23,14 +23,14 @@
 # =============================================================================
 set -u
 set -o pipefail
-cd /root/repo || { echo "❌ 进不去 /root/repo"; exit 1; }
+cd ${HOME}/repo || { echo "❌ 进不去 ${HOME}/repo"; exit 1; }
 
-PY=/root/miniconda3/bin/python
+PY=${HOME}/miniconda3/bin/python
 CONFIG=config-1_5b.yaml
-QUOTA=/root/v21/v21_quota_ACTIVE.json     #: 2026-11-05 18:0x 改名后同步；预检会断言它 == 训练器里的 QUOTA
+QUOTA=${HOME}/v21/v21_quota_ACTIVE.json     #: 2026-11-05 18:0x 改名后同步；预检会断言它 == 训练器里的 QUOTA
 TRAINER=ops/train/_train_1b_v2.py
-OUT=${OUT:-/root/autodl-tmp/ckpt_31b_v2}
-LOG=${LOG:-/root/_train31b_v2.log}
+OUT=${OUT:-${CKPT_DIR}/ckpt_31b_v2}
+LOG=${LOG:-${HOME}/_train31b_v2.log}
 PORT=${PORT:-29860}
 SAVE_EVERY=${SAVE_EVERY:-500}
 FULL_STEPS=1261393                 # 仅作文档/预检对照；实际步数由训练器从 config 推导
@@ -70,7 +70,7 @@ print(f"[preflight] config：tokens={t['tokens']:,} · micro={t['micro']} · seq
 print(f"[preflight] 派生：每步 {per:,} token · 步数 {steps:,} · 数据比 "
       f"{t['tokens'] / d['meta']['params']:.2f}×")
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "${HOME}/repo")
 import ops.train._train_1b_v2 as T
 q = json.load(open(quota_path, encoding="utf-8"))["by_bucket"]
 print(f"[preflight] BUCKETS={len(T.BUCKETS)} 个桶 · QUOTA={len(q)} 个桶 · "
@@ -93,8 +93,8 @@ if missing:
 
 #: 数据可用性 + 重复曝光（按分片字节/2 估 token；这是可达上限，故轮数是下限）
 import pathlib
-V20 = pathlib.Path("/root/autodl-tmp/corpus-v20")
-NEW = pathlib.Path("/root/autodl-tmp/corpus-v21")
+V20 = pathlib.Path("${CKPT_DIR}/corpus-v20")
+NEW = pathlib.Path("${CKPT_DIR}/corpus-v21")
 avail = {}
 for b in q:
     tb = 0
@@ -174,7 +174,7 @@ echo "  watcher pid=$WATCHER（每 5 分钟查一次，step ≥ $STABLE_STEP 自
 STEPS_ARG=()
 if [ -n "${SMOKE_STEPS:-}" ]; then STEPS_ARG=(--steps "$SMOKE_STEPS"); fi
 echo "########## torchrun 开始 $(date '+%F %T') · steps=${SMOKE_STEPS:-（由 config 推导）} ##########" | tee -a "$LOG"
-/root/miniconda3/bin/torchrun --nproc_per_node=2 --master_port="$PORT" \
+${HOME}/miniconda3/bin/torchrun --nproc_per_node=2 --master_port="$PORT" \
   "$TRAINER" \
   "${STEPS_ARG[@]}" \
   --micro 3 --seq 4096 --out "$OUT" \

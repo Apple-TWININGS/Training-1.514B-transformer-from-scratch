@@ -8,16 +8,16 @@
 [2026-10-07 00:39:26] ==== 峰值显存实测（batch 16 / 20 步，单进程）====
 Traceback (most recent call last):
   File "<stdin>", line 9, in <module>
-  File "/root/autodl-tmp/Training-a-transformer-from-scratch/research/posttrain.py", line 66, in load_ckpt
+  File "<CKPT_DIR>/Training-a-transformer-from-scratch/research/posttrain.py", line 66, in load_ckpt
     raw = torch.load(path, map_location="cpu", weights_only=True)
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 1530, in load
+  File "<HOME>/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 1530, in load
     with _open_file_like(f, "rb") as opened_file:
          ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 795, in _open_file_like
+  File "<HOME>/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 795, in _open_file_like
     return _open_file(name_or_buffer, mode)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 776, in __init__
+  File "<HOME>/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 776, in __init__
     super().__init__(open(name, mode))  # noqa: SIM115
                      ^^^^^^^^^^^^^^^^
 FileNotFoundError: [Errno 2] No such file or directory: 'checkpoints/runs/e1e04d0216beee28.pt'
@@ -37,23 +37,23 @@ FileNotFoundError: [Errno 2] No such file or directory: 'checkpoints/runs/e1e04d
 [2026-10-07 01:01:10] EVAL DONE
 [2026-10-07 01:01:10] GPU_OWNER.eval 已清（双核通过）
 [2026-10-07 01:01:10] 评测 rc=0
-[2026-10-07 01:01:10] ALL DONE（产物在 /root/autodl-tmp/sft-lr15）
+[2026-10-07 01:01:10] ALL DONE（产物在 <CKPT_DIR>/sft-lr15）
 ──── 预检 ────
   OK 卡上没有任何进程
     0 %, 0 MiB, 81920 MiB
 [2026-10-07 01:04:33] ==== 峰值显存实测（batch 16 / 20 步，单进程）====
 Traceback (most recent call last):
   File "<stdin>", line 9, in <module>
-  File "/root/autodl-tmp/Training-a-transformer-from-scratch/research/posttrain.py", line 66, in load_ckpt
+  File "<CKPT_DIR>/Training-a-transformer-from-scratch/research/posttrain.py", line 66, in load_ckpt
     raw = torch.load(path, map_location="cpu", weights_only=True)
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 1530, in load
+  File "<HOME>/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 1530, in load
     with _open_file_like(f, "rb") as opened_file:
          ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 795, in _open_file_like
+  File "<HOME>/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 795, in _open_file_like
     return _open_file(name_or_buffer, mode)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 776, in __init__
+  File "<HOME>/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 776, in __init__
     super().__init__(open(name, mode))  # noqa: SIM115
                      ^^^^^^^^^^^^^^^^
 FileNotFoundError: [Errno 2] No such file or directory: 'checkpoints/runs/NOPE.pt'

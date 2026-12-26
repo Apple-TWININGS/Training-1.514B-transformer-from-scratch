@@ -13,9 +13,9 @@
 用法
 ----
     python ops/train/_sft_from_ckpt_051.py \
-        --init /root/autodl-tmp/ckpt_base/M500L_base.pt \
-        --sft /root/autodl-tmp/data/arms/arm1.json \
-        --out /root/autodl-tmp/ckpt_arms/arm1.pt \
+        --init <CKPT_DIR>/ckpt_base/M500L_base.pt \
+        --sft <CKPT_DIR>/data/arms/arm1.json \
+        --out <CKPT_DIR>/ckpt_arms/arm1.pt \
         --steps 800 --batch 8 --seq 512 --lr 2e-5
 """
 from __future__ import annotations
@@ -30,11 +30,11 @@ import time
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500  # noqa: E402
 
 EOS = 1
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 
 
 def log(m: str) -> None:
@@ -182,10 +182,10 @@ def row_weight(tag: str, mix: dict) -> float:
 
 
 def make_batches(rows: list[dict], tok, bs: int, seq: int, steps: int, seed: int = 0,
-                 mix: dict | None = None, pack: bool = False):
+                 mix: dict | None = None, pack: bool = False,
+                 no_replacement: bool = False, token_mix: bool = False):
     g = torch.Generator().manual_seed(seed)
-    encoded = []
-    tags = []
+    encoded, tags = [], []
     for r in rows:
         q = tok.encode(str(r["prompt"])).ids
         a = tok.encode(str(r["answer"])).ids + [EOS]
@@ -199,70 +199,86 @@ def make_batches(rows: list[dict], tok, bs: int, seq: int, steps: int, seed: int
         tags.append(str(r.get("tag") or ""))
     log(f"可用样本 {len(encoded):,} / {len(rows):,}")
 
-    #: 权重采样：份额不再靠复制行（见 `_parse_mix` 的说明）。
-    #: 没有 --mix 时走原来的均匀 randint，逐位不变 —— 老命令行的结果仍可复现。
     w = torch.tensor([row_weight(t, mix or {}) for t in tags], dtype=torch.float64)
+    probs = None
     if mix and float(w.sum()) > 0:
-        probs = w / w.sum()
-        counts = {}
-        for t, wi in zip(tags, w.tolist()):
-            counts[t] = counts.get(t, 0) + wi
-        tot = sum(counts.values())
-        top = sorted(counts.items(), key=lambda kv: -kv[1])[:6]
-        log("采样权重生效：" + " · ".join(f"{k} {v/tot:.1%}" for k, v in top))
-    else:
-        probs = None
+        if token_mix:
+            lens = torch.tensor([max(1, int((l != -100).sum())) for _, l in encoded], dtype=torch.float64)
+            probs = w / lens
+            # zero-weight tags stay out; avoid multinomial with exact zeros
+            probs = probs / probs.sum()
+            log("采样权重模式：token-mix（按期望 token 份额；w / token 数）")
+        else:
+            probs = w / w.sum()
+            log("采样权重模式：row-mix（旧语义，按行）")
+    # What the *data* actually contains.  This is the number that matters for a full epoch.
+    tok_sum = {}
+    for t, (_, l) in zip(tags, encoded):
+        tok_sum[t] = tok_sum.get(t, 0) + int((l != -100).sum())
+    tt = sum(tok_sum.values())
+    top = sorted(tok_sum.items(), key=lambda kv: -kv[1])[:8]
+    log("实际答案 token 份额（优化目标，数据）: " + " · ".join(f"{k} {v/max(1,tt):.1%}" for k, v in top))
 
-    #: ── 2026-11-22 新增：打包（packing）──────────────────────────────
-    #: 为什么必须加：v8.9/v8.10 的数据答案中位只有 149 字（≈140 token），
-    #: 而 seq=1024、batch=8 —— 不打包时每个 step 里**只有 1,100 多个真 token**，
-    #: 剩下 86% 全是 pad（loss 被 -100 屏蔽，纯烧算力）。
-    #: 后果：v8.9 的 4,831 步只覆盖了 293,522 条里的 38,648 条 = **13% 一遍**，
-    #: 模型根本没看全数据 —— 这是「数据改好了分数却不涨」的直接原因之一。
-    #: 打包后每个 step 塞满 bs×seq 个真 token，1 遍数据的步数从 ~29,000 降到 ~4,000。
+    # No-replacement epoch iterator.  Weighted sampling without replacement is
+    # used only to decide *order*: a full epoch still visits every row once,
+    # so an epoch's actual token share equals the dataset token share above.
+    order, pos = [], 0
+    def next_index():
+        nonlocal order, pos
+        if pos >= len(order):
+            if probs is None:
+                order = torch.randperm(len(encoded), generator=g).tolist()
+            else:
+                valid = torch.nonzero(probs > 0, as_tuple=False).flatten()
+                p = probs[valid]
+                sel = torch.multinomial(p, len(valid), replacement=False, generator=g)
+                order = valid[sel].tolist()
+            pos = 0
+        i = order[pos]; pos += 1
+        return i
+    def draw():
+        if no_replacement:
+            return next_index()
+        if probs is None:
+            return int(torch.randint(0, len(encoded), (1,), generator=g))
+        return int(torch.multinomial(probs, 1, replacement=True, generator=g))
+
     per = bs * (seq + 1)
     if pack:
-        log(f"打包模式：每步 {bs}×{seq} = {per:,} 个位置，全部是真 token（不再 pad）")
-        bx, bl = [], []
-        have = 0
+        log(f"打包模式：每步 {bs}×{seq} = {per:,} 位置；使用 block-diagonal attention mask")
+        bx, bl, bd = [], [], []
+        have, doc_id = 0, 0
         for _ in range(steps):
             while have < per:
-                if probs is None:
-                    i = int(torch.randint(0, len(encoded), (1,), generator=g))
-                else:
-                    i = int(torch.multinomial(probs, 1, replacement=True, generator=g))
-                x, l = encoded[i]
-                bx.append(x)
-                bl.append(l)
-                have += int(x.numel())
-            fx, fl = torch.cat(bx), torch.cat(bl)
-            cx, cl = fx[:per].view(bs, seq + 1), fl[:per].view(bs, seq + 1)
-            rx, rl = fx[per:], fl[per:]
+                i = draw(); x, l = encoded[i]
+                bx.append(x); bl.append(l)
+                bd.append(torch.full((int(x.numel()),), doc_id, dtype=torch.long))
+                doc_id += 1; have += int(x.numel())
+            fx, fl, fd = torch.cat(bx), torch.cat(bl), torch.cat(bd)
+            cx, cl, cd = fx[:per].view(bs, seq + 1), fl[:per].view(bs, seq + 1), fd[:per].view(bs, seq + 1)
+            rx, rl, rd = fx[per:], fl[per:], fd[per:]
             if rx.numel():
-                bx, bl = [rx], [rl]
+                bx, bl, bd = [rx], [rl], [rd]
             else:
-                bx, bl = [], []
+                bx, bl, bd = [], [], []
             have = int(rx.numel())
-            #: 打包后一个窗口里横跨多条样本，边界只靠样本自带的 EOS ——
-            #: 所以 prompt 段的 label 仍是 -100，答案段照常学。
-            yield cx[:, :seq].cuda(), cl[:, 1:seq + 1].cuda()
+            d = cd[:, :seq]
+            causal = torch.ones(seq, seq, dtype=torch.bool).tril()
+            mask = (d[:, :, None] == d[:, None, :]) & causal.unsqueeze(0)
+            yield cx[:, :seq].cuda(), cl[:, 1:seq + 1].cuda(), mask.unsqueeze(1).cuda()
         return
 
     for _ in range(steps):
-        if probs is None:
-            idx = torch.randint(0, len(encoded), (bs,), generator=g)
-        else:
-            idx = torch.multinomial(probs, bs, replacement=True, generator=g)
+        idx = [draw() for _ in range(bs)]
         xs, ls = [], []
-        for i in idx.tolist():
+        for i in idx:
             x, l = encoded[i]
             pad = seq + 1 - x.numel()
             xs.append(torch.cat([x, torch.zeros(pad, dtype=torch.long)]))
             ls.append(torch.cat([l, torch.full((pad,), -100, dtype=torch.long)]))
         X = torch.stack(xs)[:, :seq].cuda()
         Y = torch.stack(ls)[:, 1:seq + 1].cuda()
-        yield X, Y
-
+        yield X, Y, None
 
 def main() -> int:
     ap = argparse.ArgumentParser()
@@ -282,6 +298,8 @@ def main() -> int:
     #: 2026-11-18：中途存点（做「评测在训练回路里」的 capability 轨迹用）。
     #: 0 = 只在结束时存；>0 = 每 N 步额外存 <out>.step{N}.pt（model-only，约 6 GB）
     ap.add_argument("--save-every", type=int, default=0)
+    ap.add_argument("--no-replacement", action="store_true", help="每个 epoch 无放回 shuffle；一个 epoch 覆盖全部行")
+    ap.add_argument("--token-mix", action="store_true", help="--mix 按期望 token 份额加权（w/token 数）；日志另报数据实际 token 份额")
     ap.add_argument("--seed", type=int, default=1337)
     #: ⭐ 2026-11-10：份额权重。数据只留唯一一份，代码 ×3 这种「量」由这里给，
     #:    不再靠复制行（见 `_parse_mix`）。不给就是原来的均匀采样，逐位不变。
@@ -325,16 +343,18 @@ def main() -> int:
     model.train()
     t0 = time.time()
     seen = 0
-    for step, (X, Y) in enumerate(make_batches(rows, tok, args.batch, args.seq,
+    for step, (X, Y, doc_mask) in enumerate(make_batches(rows, tok, args.batch, args.seq,
                                                args.steps, seed=args.seed,
                                                mix=_parse_mix(args.mix),
-                                               pack=bool(args.pack)), 1):
+                                               pack=bool(args.pack),
+                                               no_replacement=bool(args.no_replacement),
+                                               token_mix=bool(args.token_mix)), 1):
         lr = args.lr * min(1.0, step / max(args.warmup, 1)) * 0.5 * (
             1 + math.cos(math.pi * min(1.0, step / args.steps)))
         for g in opt.param_groups:
             g["lr"] = lr
         with torch.autocast("cuda", dtype=torch.bfloat16):
-            logits = model(X)
+            logits = model(X, attn_mask=doc_mask)
             loss = F.cross_entropy(logits.view(-1, logits.size(-1)).float(),
                                    Y.view(-1), ignore_index=-100)
         loss.backward()

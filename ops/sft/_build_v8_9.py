@@ -15,9 +15,9 @@ import pathlib
 import random
 import re
 
-SRC = pathlib.Path("/root/autodl-tmp/sft/v8_8.jsonl")
-EXTRA_BJ = pathlib.Path("/root/autodl-tmp/sft/beijing_extra2.jsonl")
-OUT = pathlib.Path("/root/autodl-tmp/sft/v8_9.jsonl")
+SRC = pathlib.Path("<CKPT_DIR>/sft/v8_8.jsonl")
+EXTRA_BJ = pathlib.Path("<CKPT_DIR>/sft/beijing_extra2.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/v8_9.jsonl")
 DOC_TARGET_SHARE = 0.04
 SENT = re.compile(r"[^。！？!?]+[。！？!?]?")
 KEEP_SHORT_TAGS = ("chat", "greeting", "smalltalk", "eq", "gold_eq", "pii_refuse", "chat_patch")
@@ -61,7 +61,7 @@ def main() -> None:
 
     #: ②b 美食块（本地语料转的 216 条 ×3）
     food = []
-    fp = pathlib.Path("/root/autodl-tmp/sft/food_extra.jsonl")
+    fp = pathlib.Path("<CKPT_DIR>/sft/food_extra.jsonl")
     if fp.exists():
         for line in fp.open(encoding="utf-8"):
             line = line.strip()
@@ -72,7 +72,7 @@ def main() -> None:
 
     #: ②c 小说人物对话（002 抽的 4.8 万对，取 2 万 ×2）
     novel = []
-    np_ = pathlib.Path("/root/autodl-tmp/sft/novel_dialog.jsonl")
+    np_ = pathlib.Path("<CKPT_DIR>/sft/novel_dialog.jsonl")
     if np_.exists():
         for line in np_.open(encoding="utf-8"):
             line = line.strip()

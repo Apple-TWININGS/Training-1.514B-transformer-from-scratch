@@ -1,22 +1,22 @@
 #!/bin/bash
 # 停机 → 替换 qa_v2 → 复检（**不启动训练**，由人工确认后再单独启动）
 set -u
-PY=/root/miniconda3/bin/python
-CK=/root/autodl-tmp/ckpt_31b_v2
-V21=/root/autodl-tmp/corpus-v21
+PY=${HOME}/miniconda3/bin/python
+CK=${CKPT_DIR}/ckpt_31b_v2
+V21=${CKPT_DIR}/corpus-v21
 SRC=$V21/qa_v2
-CLEAN=/root/autodl-tmp/new4/qa_v2_clean
+CLEAN=${CKPT_DIR}/new4/qa_v2_clean
 BAK=$V21/qa_v2.raw
-LOG=/root/_swap.log
+LOG=${HOME}/_swap.log
 
 exec > >(tee -a "$LOG") 2>&1
 echo "########## 替换 qa_v2  $(date '+%F %T') ##########"
 
 echo
 echo "=== 1. 记录旧数据软链目标（回滚用） ==="
-find "$SRC" -maxdepth 1 -name '*.bin' -type l -printf '%f -> %l\n' > /root/_qa_v2_old_links.txt
-echo "  已写 /root/_qa_v2_old_links.txt（$(wc -l < /root/_qa_v2_old_links.txt) 行）"
-head -2 /root/_qa_v2_old_links.txt | sed 's/^/    /'
+find "$SRC" -maxdepth 1 -name '*.bin' -type l -printf '%f -> %l\n' > ${HOME}/_qa_v2_old_links.txt
+echo "  已写 ${HOME}/_qa_v2_old_links.txt（$(wc -l < ${HOME}/_qa_v2_old_links.txt) 行）"
+head -2 ${HOME}/_qa_v2_old_links.txt | sed 's/^/    /'
 
 echo
 echo "=== 2. 停训练 ==="
@@ -53,11 +53,11 @@ du -sh "$SRC" | sed 's/^/    /'
 
 echo
 echo "=== 5. 复检（--after-stop） ==="
-cd /root/repo || exit 14
-"$PY" /root/_preflight_gate.py --after-stop > /root/_gate_after.txt 2>&1
+cd ${HOME}/repo || exit 14
+"$PY" ${HOME}/_preflight_gate.py --after-stop > ${HOME}/_gate_after.txt 2>&1
 GRC=$?
 echo "  闸门退出码 = $GRC（0=全绿 · 2=仅WARN · 1=有FAIL）"
-tail -n 30 /root/_gate_after.txt
+tail -n 30 ${HOME}/_gate_after.txt
 
 echo
 if [ "$GRC" -eq 1 ]; then
@@ -65,4 +65,4 @@ if [ "$GRC" -eq 1 ]; then
   echo "  mv $SRC $CLEAN && mv $BAK $SRC"
   exit 20
 fi
-echo "########## ✅ 复检通过（无 FAIL）。可以启动；启动脚本 /root/_relaunch.sh ##########"
+echo "########## ✅ 复检通过（无 FAIL）。可以启动；启动脚本 ${HOME}/_relaunch.sh ##########"

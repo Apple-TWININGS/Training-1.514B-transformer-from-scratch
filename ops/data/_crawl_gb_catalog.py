@@ -5,7 +5,7 @@
   https://std.samr.gov.cn/gb/search/gbQueryPage?pageNumber=N&pageSize=100&searchText=
   total ≈ 80,499 条（= 全部国家标准 + 国标委备案）
 
-输出：/root/autodl-tmp/gb_catalog/gb_catalog.jsonl（每行一条，可断点续跑）
+输出：<CKPT_DIR>/gb_catalog/gb_catalog.jsonl（每行一条，可断点续跑）
 之后用它生成「标准号 → 标题」问答，补 SFT 的引证能力。
 """
 from __future__ import annotations
@@ -17,7 +17,7 @@ import time
 import urllib.parse
 import urllib.request
 
-OUT = pathlib.Path("/root/autodl-tmp/gb_catalog/gb_catalog.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/gb_catalog/gb_catalog.jsonl")
 PAGE = 100
 SLEEP = 0.35
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "Accept": "application/json"}

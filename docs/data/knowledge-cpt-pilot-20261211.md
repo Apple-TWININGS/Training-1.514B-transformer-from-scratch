@@ -1,11 +1,11 @@
 # 知识 CPT 300M pilot：事实到底能不能学进去（2026-12-11）
 
-> 机器：002（`autodl-container-304c4b8481-b1c13239`，2×A800 80GB）
+> 机器：002（`<CONTAINER>`，2×A800 80GB）
 > 任务：task-3。用 **300M token pilot** 验证「知识 CPT 真能把事实学进模型」，据此给
 > **A' 方案第三段 = 0.8B token 知识 CPT（从 step 220,250 起，4,069 步）** 的 **go / no-go**。
-> 基线：`/root/autodl-tmp/ckpt_v7_full/latest.pt` = **A' 第一段结束的 step 220,250 基座**
+> 基线：`<CKPT_DIR>/ckpt_v7_full/latest.pt` = **A' 第一段结束的 step 220,250 基座**
 > （A' 第一段：从 200,750 用修复语料跑到 220,250，`--tokens 43.302912e9 --stages 0.80,0.95`，
-> 结束 lr = 5e-6 地板；完成标志 `/root/_a2_anneal60_done.txt`）。
+> 结束 lr = 5e-6 地板；完成标志 `<HOME>/_a2_anneal60_done.txt`）。
 > 产物：`docs/bench/fact_probe_120.jsonl`、`docs/bench/fact_probe_control_20.jsonl`、
 > `ops/eval/_fact_probe.py`、`ops/eval/_fact_probe_diff.py`、`ops/data/_build_knowledge_cpt.py`、
 > `ops/data/_extract_fact_probe.py`、`ops/data/_curate_fact_probe.py`、
@@ -15,11 +15,11 @@
 > ## 分支声明（重要）
 >
 > **③（0.8B 知识 CPT）从 step 220,250 的退火基座起跑，不继承 pilot 结束后的权重。**
-> pilot 与 ③ 是**两条独立分支**：pilot 的全部输出只写 `/root/autodl-tmp/ckpt_know_pilotA`
-> （必要时 `ckpt_know_pilotB`），**绝不回写 `/root/autodl-tmp/ckpt_v7_full/latest.pt`**；
+> pilot 与 ③ 是**两条独立分支**：pilot 的全部输出只写 `<CKPT_DIR>/ckpt_know_pilotA`
+> （必要时 `ckpt_know_pilotB`），**绝不回写 `<CKPT_DIR>/ckpt_v7_full/latest.pt`**；
 > base 目录对本 pilot 是只读的。pilot 的作用只是给 ③ 的 go/no-go 提供证据，不参与 ③ 的权重初始化。
 >
-> ③ 的 ckpt 也走独立目录（建议 `/root/autodl-tmp/ckpt_know_cpt_full/`），不写 `ckpt_v7_full/latest.pt`。
+> ③ 的 ckpt 也走独立目录（建议 `<CKPT_DIR>/ckpt_know_cpt_full/`），不写 `ckpt_v7_full/latest.pt`。
 > **若 ③ 的回归闸（§9）不过 → ③ 作废，最终基座回退为 step 220,250。**
 
 ## 0. 结论（先给 go/no-go）
@@ -48,7 +48,7 @@ Pilot 要同时回答两件事：
 
 ### 2.1 来源与组成
 
-全部**软链接**到未截断的 full pool `/root/autodl-tmp/corpus-v2-full-v8ianneal-code18d/`
+全部**软链接**到未截断的 full pool `<CKPT_DIR>/corpus-v2-full-v8ianneal-code18d/`
 （不复制 bin，磁盘占用 20KB）：
 
 | profile | 内容 | 来源 shard |
@@ -60,7 +60,7 @@ Pilot 要同时回答两件事：
 
 ### 2.2 三套 manifest
 
-**池子（③ 全量 CPT 用）** `/root/autodl-tmp/corpus-knowledge-cpt/manifest.json`
+**池子（③ 全量 CPT 用）** `<CKPT_DIR>/corpus-knowledge-cpt/manifest.json`
 （`total_sample_weight = 2.0B`）：
 
 | profile | 权重 | 占比 | unique token | ③ 的 0.8B 预算下的遍数 |
@@ -70,7 +70,7 @@ Pilot 要同时回答两件事：
 | code | 300M | 15% | 1500.0M | 0.08 |
 | zh_replay | 300M | 15% | 351.6M | 0.34 |
 
-**pilotA（主实验，300M = ③ 预算的 37.5%）** `/root/autodl-tmp/corpus-knowledge-cpt/pilotA/`：
+**pilotA（主实验，300M = ③ 预算的 37.5%）** `<CKPT_DIR>/corpus-knowledge-cpt/pilotA/`：
 
 | profile | 权重 | 占比 | unique token | 遍数 | ③ 的遍数 | 倍数 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -145,7 +145,7 @@ code18d 是**未做 200M 头部截断**的 full pool；退火实际用的 `corpu
 | 规模 | `micro 3 × seq 4096 × accum 8 × 2 卡` = 196,608 token/步；**`--tokens 43.6027392e9` → total_steps 221,775 → 1,525 步 = 299.8M token** | 与 ①/③ 同 per_step，步数可换算 |
 | lr | `2e-5`，`--warmup 200`，**`RELWARM=1 WARM_STEP0=220251 WARM_FLOOR=0.25 EXPECT_STEP0=220250`** → 第一步 lr=5.0e-6，step 220,451 到 2e-5；`--stages 0.0,0.99931` → decay 从 step 221,622 起，最后 153 步线性到 1e-6 | 与 ③ 配方逐项一致；`_check_pilot_lr.py --simulate` 三项自检 0.0% 偏差；训练起后用 `--log` 逐行核验 |
 | 保存 | `--save-every 250`（220,500 / 220,750 / … / 221,750） | 最后一步 221,775 不是 250 的倍数，**实际最终 ckpt = step 221,750**（少最后 25 步 = 4.9M token，1.6%，末段 lr≈1e-6，可忽略） |
-| 输出 | `/root/autodl-tmp/ckpt_know_pilotA`、`…/pilotB` | 独立目录，不碰 `ckpt_v7_full` |
+| 输出 | `<CKPT_DIR>/ckpt_know_pilotA`、`…/pilotB` | 独立目录，不碰 `ckpt_v7_full` |
 
 **与 ③ 的一致性**：pilot 用 `RELWARM=1 WARM_STEP0=220251 WARM_FLOOR=0.25` 复现「5e-6 → 2e-5」
 的 re-warmup，再用 `--stages 0.0,0.99931` 在最后 153 步线性降到 1e-6，与 ③ 的配方逐项对齐。
@@ -189,48 +189,48 @@ pilot 要涨过的是「已见过 0.3 遍 + 再学 0.75 遍」的增量，比真
 
 ```bash
 # 0) 语料（软链接，秒级）
-python /root/repo/ops/data/_build_knowledge_cpt.py
-python /root/repo/ops/data/_build_knowledge_cpt.py --verify
-python /root/repo/ops/data/_sampler_selftest.py           # CPU 校验配比
+python <HOME>/repo/ops/data/_build_knowledge_cpt.py
+python <HOME>/repo/ops/data/_build_knowledge_cpt.py --verify
+python <HOME>/repo/ops/data/_sampler_selftest.py           # CPU 校验配比
 
 # 1) 探针（候选 → 人工筛选）
-python /root/repo/ops/data/_extract_fact_probe.py --windows 300 > /root/autodl-tmp/fact_candidates.jsonl
+python <HOME>/repo/ops/data/_extract_fact_probe.py --windows 300 > <CKPT_DIR>/fact_candidates.jsonl
 #    （候选拉回本地 .cache/fact_candidates.jsonl 后）
 python ops/data/_curate_fact_probe.py                     # → docs/bench/fact_probe_120.jsonl
 
-# 2) 等 A' 第一段：/root/_a2_anneal60_done.txt（step 220,250）
+# 2) 等 A' 第一段：<HOME>/_a2_anneal60_done.txt（step 220,250）
 #    基线（base 只读）
-EVAL_DTYPE=bf16 python ops/eval/_fact_probe.py --ckpt /root/autodl-tmp/ckpt_v7_full/latest.pt \
-    --probe docs/bench/fact_probe_120.jsonl --out /root/autodl-tmp/eval/fact_base.json
-EVAL_DTYPE=bf16 python ops/eval/_fact_probe.py --ckpt /root/autodl-tmp/ckpt_v7_full/latest.pt \
-    --probe docs/bench/fact_probe_control_20.jsonl --out /root/autodl-tmp/eval/fact_base_control.json
-EVAL_DTYPE=bf16 python ops/eval/_eval610.py --ckpt /root/autodl-tmp/ckpt_v7_full/latest.pt \
-    --out /root/autodl-tmp/eval/base_610.json
+EVAL_DTYPE=bf16 python ops/eval/_fact_probe.py --ckpt <CKPT_DIR>/ckpt_v7_full/latest.pt \
+    --probe docs/bench/fact_probe_120.jsonl --out <CKPT_DIR>/eval/fact_base.json
+EVAL_DTYPE=bf16 python ops/eval/_fact_probe.py --ckpt <CKPT_DIR>/ckpt_v7_full/latest.pt \
+    --probe docs/bench/fact_probe_control_20.jsonl --out <CKPT_DIR>/eval/fact_base_control.json
+EVAL_DTYPE=bf16 python ops/eval/_eval610.py --ckpt <CKPT_DIR>/ckpt_v7_full/latest.pt \
+    --out <CKPT_DIR>/eval/base_610.json
 
 # 3) pilot
-python ops/train/_make_pilot_init.py --base /root/autodl-tmp/ckpt_v7_full/latest.pt \
-    --out /root/autodl-tmp/ckpt_know_pilotA/latest.pt          # 断言 base.step==220250
+python ops/train/_make_pilot_init.py --base <CKPT_DIR>/ckpt_v7_full/latest.pt \
+    --out <CKPT_DIR>/ckpt_know_pilotA/latest.pt          # 断言 base.step==220250
 bash ops/train/_check_pilot_lr.py --simulate                   # lr 曲线三项自检
 bash ops/train/_launch_know_pilot.sh smoke A                   # 30 步冒烟 + lr 实测
-python ops/train/_check_pilot_lr.py --log /root/autodl-tmp/ckpt_know_smoke_A/log.jsonl
-nohup bash ops/train/_launch_know_pilot.sh train A > /root/_know_pilotA.log 2>&1 &
+python ops/train/_check_pilot_lr.py --log <CKPT_DIR>/ckpt_know_smoke_A/log.jsonl
+nohup bash ops/train/_launch_know_pilot.sh train A > <HOME>/_know_pilotA.log 2>&1 &
 
 # 4) 评测 + 逐题差异
-EVAL_DTYPE=bf16 python ops/eval/_fact_probe.py --ckpt /root/autodl-tmp/ckpt_know_pilotA/latest.pt \
-    --probe docs/bench/fact_probe_120.jsonl --out /root/autodl-tmp/eval/fact_pilotA.json
-EVAL_DTYPE=bf16 python ops/eval/_fact_probe.py --ckpt /root/autodl-tmp/ckpt_know_pilotA/latest.pt \
-    --probe docs/bench/fact_probe_control_20.jsonl --out /root/autodl-tmp/eval/fact_pilotA_control.json
-EVAL_DTYPE=bf16 python ops/eval/_eval610.py --ckpt /root/autodl-tmp/ckpt_know_pilotA/latest.pt \
-    --out /root/autodl-tmp/eval/pilotA_610.json
-python ops/eval/_fact_probe_diff.py --base /root/autodl-tmp/eval/fact_base.json \
-    --pilot /root/autodl-tmp/eval/fact_pilotA.json
+EVAL_DTYPE=bf16 python ops/eval/_fact_probe.py --ckpt <CKPT_DIR>/ckpt_know_pilotA/latest.pt \
+    --probe docs/bench/fact_probe_120.jsonl --out <CKPT_DIR>/eval/fact_pilotA.json
+EVAL_DTYPE=bf16 python ops/eval/_fact_probe.py --ckpt <CKPT_DIR>/ckpt_know_pilotA/latest.pt \
+    --probe docs/bench/fact_probe_control_20.jsonl --out <CKPT_DIR>/eval/fact_pilotA_control.json
+EVAL_DTYPE=bf16 python ops/eval/_eval610.py --ckpt <CKPT_DIR>/ckpt_know_pilotA/latest.pt \
+    --out <CKPT_DIR>/eval/pilotA_610.json
+python ops/eval/_fact_probe_diff.py --base <CKPT_DIR>/eval/fact_base.json \
+    --pilot <CKPT_DIR>/eval/fact_pilotA.json
 ```
 
 
 ## 9. 回归闸（③ 0.8B 跑完后，必须做）
 
 pilot 只验「知识学没学到」，**验不到「行为维裂开」**。所以 ③ 跑完、被当作最终基座之前，
-必须做一次「220,250 基座 vs ③ 基座」的回归对比（③ ckpt 目录 /root/autodl-tmp/ckpt_know_cpt_full/）：
+必须做一次「220,250 基座 vs ③ 基座」的回归对比（③ ckpt 目录 <CKPT_DIR>/ckpt_know_cpt_full/）：
 
 | 检查项 | 口径 | 红线 | 结果 |
 |---|---|---|---|
@@ -241,5 +241,5 @@ pilot 只验「知识学没学到」，**验不到「行为维裂开」**。所�
 | 回归闸结论 | 全过 → ③ 基座作为最终基座；任一红线 → **③ 作废，最终基座回退 = step 220,250** | | 【待填】 |
 
 > 「③ 作废」的含义：不采用 ckpt_know_cpt_full/latest.pt，最终基座仍是
-> /root/autodl-tmp/ckpt_v7_full/latest.pt（step 220,250）。③ 的 ckpt 保留在独立目录供复盘，
+> <CKPT_DIR>/ckpt_v7_full/latest.pt（step 220,250）。③ 的 ckpt 保留在独立目录供复盘，
 > 但不进入下一阶段（SFT/评测）。

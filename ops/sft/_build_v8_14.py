@@ -15,15 +15,15 @@ import json
 import pathlib
 import re
 
-BASE = pathlib.Path("/root/autodl-tmp/sft/v8_13.jsonl")
-V3 = pathlib.Path("/root/autodl-tmp/sft/v3_195k.jsonl")
-DOM = pathlib.Path("/root/autodl-tmp/sft/_dom")      # 002 推来的：math_phys 全量 + 工程/招投标
-TECH = pathlib.Path("/root/autodl-tmp/sft/_tech")    # 002 推来的：cs408/llm/know/code/cot/tool
-GAP = pathlib.Path("/root/autodl-tmp/sft/extra_20261122/领域补缺-20261122.jsonl")
-LEET = pathlib.Path("/root/autodl-tmp/sft/extra_20261122/leetcode-20261122.jsonl")
-HTMLCODE = pathlib.Path("/root/autodl-tmp/sft/extra_20261122/html-code-20261122.jsonl")
-LLMNOTES = pathlib.Path("/root/autodl-tmp/sft/extra_20261122/llm-notes-20261122.jsonl")
-OUT = pathlib.Path("/root/autodl-tmp/sft/v8_14.jsonl")
+BASE = pathlib.Path("<CKPT_DIR>/sft/v8_13.jsonl")
+V3 = pathlib.Path("<CKPT_DIR>/sft/v3_195k.jsonl")
+DOM = pathlib.Path("<CKPT_DIR>/sft/_dom")      # 002 推来的：math_phys 全量 + 工程/招投标
+TECH = pathlib.Path("<CKPT_DIR>/sft/_tech")    # 002 推来的：cs408/llm/know/code/cot/tool
+GAP = pathlib.Path("<CKPT_DIR>/sft/extra_20261122/领域补缺-20261122.jsonl")
+LEET = pathlib.Path("<CKPT_DIR>/sft/extra_20261122/leetcode-20261122.jsonl")
+HTMLCODE = pathlib.Path("<CKPT_DIR>/sft/extra_20261122/html-code-20261122.jsonl")
+LLMNOTES = pathlib.Path("<CKPT_DIR>/sft/extra_20261122/llm-notes-20261122.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/v8_14.jsonl")
 
 CAPS = {
     # 老 v3 里按关键词抽的（biz/know/multi）

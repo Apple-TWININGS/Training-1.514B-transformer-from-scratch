@@ -45,14 +45,14 @@
 ```bash
 # 数据：4750 条（core 1500 + replay 400 + 故事 1425 + 人设 570 + 安全 855）
 python -m research.sft_modern \
-  --init /root/autodl-tmp/n336/N336.latest.pt \
-  --sft  /root/autodl-tmp/_lesson9/lesson9_safe.json \
-  --out  /root/autodl-tmp/n336/N336S.pt \
+  --init <CKPT_DIR>/n336/N336.latest.pt \
+  --sft  <CKPT_DIR>/_lesson9/lesson9_safe.json \
+  --out  <CKPT_DIR>/n336/N336S.pt \
   --steps 3000 --batch 8 --seq 512 --lr 2e-5
 
 # 评测（同一把尺子）
-python ops/_bench_pt_run.py --ckpt /root/autodl-tmp/n336/N336S.pt \
-  --bench docs/bench/bench_final.json --out /root/autodl-tmp/_lesson9/final_N336S.jsonl --device cuda
-python ops/_bench_pt_run.py --ckpt /root/autodl-tmp/n336/N336S.pt \
-  --bench docs/bench/bench200.json --out /root/autodl-tmp/_lesson9/bench_N336S.jsonl --device cuda
+python ops/_bench_pt_run.py --ckpt <CKPT_DIR>/n336/N336S.pt \
+  --bench docs/bench/bench_final.json --out <CKPT_DIR>/_lesson9/final_N336S.jsonl --device cuda
+python ops/_bench_pt_run.py --ckpt <CKPT_DIR>/n336/N336S.pt \
+  --bench docs/bench/bench200.json --out <CKPT_DIR>/_lesson9/bench_N336S.jsonl --device cuda
 ```

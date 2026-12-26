@@ -14,7 +14,7 @@
   情绪、边界、无聊、玩笑、拒绝、被问参数、被问 AI 身份。
 用法（021，无卡）：
   DEEPSEEK_API_KEY=sk-... python ops/sft/_gen_persona_sft.py --n 3500
-产物：/root/autodl-tmp/sft/extra_20261124/persona_sft.jsonl
+产物：<CKPT_DIR>/sft/extra_20261124/persona_sft.jsonl
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ import urllib.request
 API = "https://api.deepseek.com/chat/completions"
 KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 MODEL = "deepseek-chat"
-OUT = pathlib.Path("/root/autodl-tmp/sft/extra_20261124/persona_sft.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/extra_20261124/persona_sft.jsonl")
 
 SYS = (
     "你在为一个小模型造「陈深」的人设 SFT 数据。事实只有这些，不许改：\n"

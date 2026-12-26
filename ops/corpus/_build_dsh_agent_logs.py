@@ -11,8 +11,8 @@
 - 只保留「≥1 次工具调用 + 有工具返回」的 turn；
 - 所有内容过 secrets/隐私脱敏（HF token、API key、私钥、手机号、身份证、邮箱）。
 输出后 scp 到 002：
-  scp -P 20639 -i D:\\from-laptop\\.ssh\\a800 .cache/dsh_agent/docs.jsonl \\
-      root@connect.nma1.seetacloud.com:/root/autodl-tmp/dsh_agent/docs.jsonl
+  scp -P 20639 -i <LOCAL_DATA>\\<SSH_KEY> .cache/dsh_agent/docs.jsonl \\
+      root@<TRAIN_HOST>:<CKPT_DIR>/dsh_agent/docs.jsonl
 """
 from __future__ import annotations
 

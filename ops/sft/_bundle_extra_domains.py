@@ -7,7 +7,7 @@
   D:\\B站专栏 自己整理\\天文学与天体物理.md                        → tag astronomy
   D:\\B站专栏 自己整理\\量化投资.md                                → tag quant
 做法：按 markdown 小标题切段 → (prompt=关于《文件》的<标题>，answer=正文 300–900 字)
-输出：D:\\from-laptop\\_bundle_extra.jsonl.gz
+输出：<LOCAL_DATA>\\_bundle_extra.jsonl.gz
 """
 import gzip
 import io
@@ -22,7 +22,7 @@ SRC = [
     (r"D:\B站专栏 自己整理\天文学与天体物理.md", "astronomy"),
     (r"D:\B站专栏 自己整理\量化投资.md", "quant"),
 ]
-OUT = r"D:\from-laptop\_bundle_extra.jsonl.gz"
+OUT = r"<LOCAL_DATA>\_bundle_extra.jsonl.gz"
 MAXLEN = 900
 
 

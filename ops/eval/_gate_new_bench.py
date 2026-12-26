@@ -9,8 +9,8 @@ import sys
 
 N = 5
 TH = 0.10
-SFT = "/root/autodl-tmp/sft/pair_v9.json"
-path = sys.argv[1] if len(sys.argv) > 1 else "/root/repo/ops/eval/bench_ind_v1.json"
+SFT = "<CKPT_DIR>/sft/pair_v9.json"
+path = sys.argv[1] if len(sys.argv) > 1 else "<HOME>/repo/ops/eval/bench_ind_v1.json"
 
 
 def norm(s):

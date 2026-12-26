@@ -28,6 +28,7 @@
     docs/sft/buckets/_safety.md
 """
 from __future__ import annotations
+import os
 
 import argparse
 import json
@@ -36,7 +37,7 @@ import threading
 import time
 import urllib.request
 
-KEY = "sk-097bed55f7f941a2a419a9b694418c73"
+KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 URL = "https://api.deepseek.com/chat/completions"
 MODEL = "deepseek-chat"
 OUT = pathlib.Path("docs/sft/buckets/sft_safety.jsonl")

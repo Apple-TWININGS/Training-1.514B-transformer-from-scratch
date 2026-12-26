@@ -13,7 +13,7 @@ import pathlib
 import re
 from collections import Counter
 
-SFT = "/root/autodl-tmp/sft/pair_v9.json"
+SFT = "<CKPT_DIR>/sft/pair_v9.json"
 AUDIT = re.compile(r"审计发现|审计问题|审计意见|整改|内控缺陷|舞弊|违规|问责|通报批评|"
                    r"招投标|招标|投标|审计报告")
 #: 具体指向：单位/部门/项目/金额，说明是"某次真实审计"
@@ -51,7 +51,7 @@ for i, tag, txt in suspect[:12]:
 
 print("\n疑似总数 = %d / %d（%.3f%%）"
       % (len(suspect), len(items), 100 * len(suspect) / max(1, len(items))))
-pathlib.Path("/root/_sft_audit_scan.json").write_text(
+pathlib.Path("<HOME>/_sft_audit_scan.json").write_text(
     json.dumps({"counts": dict(cnt), "suspect_idx": [x[0] for x in suspect],
                 "suspect_tag": [x[1] for x in suspect]}, ensure_ascii=False, indent=1),
     encoding="utf-8")

@@ -8,16 +8,16 @@
 import gc, json, os, sys, time
 import numpy as np
 
-sys.path.insert(0, "/root/_v8work")
+sys.path.insert(0, "<HOME>/_v8work")
 import v8lib as L
 
-ROOT = "/root/autodl-tmp/corpus-v8"
-FP = "/root/_v8work/fp64v8"
-OUTJ = "/root/_v8work/p7_recheck.json"
+ROOT = "<CKPT_DIR>/corpus-v8"
+FP = "<HOME>/_v8work/fp64v8"
+OUTJ = "<HOME>/_v8work/p7_recheck.json"
 SMASK = 63
 os.makedirs(FP, exist_ok=True)
 
-rows = [json.loads(l) for l in open("/root/_v8work/p2_pairs.jsonl") if l.strip()]
+rows = [json.loads(l) for l in open("<HOME>/_v8work/p2_pairs.jsonl") if l.strip()]
 v7pairs = {}
 spr7 = {}
 for r in rows:
@@ -29,9 +29,9 @@ build = json.load(open(os.path.join(ROOT, "_build.json")))
 names = sorted(build)
 tokens8 = {n: os.path.getsize(os.path.join(ROOT, n, n + ".bin")) // 2 for n in names}
 tokens7 = {n: spr7[n]["tok_a"] if "tok_a" in spr7[n] else None for n in spr7}
-ST = json.load(open("/root/_v8work/p1_stats.json"))
+ST = json.load(open("<HOME>/_v8work/p1_stats.json"))
 tokens7 = {k: v["tokens"] for k, v in ST.items()}
-changed = set(json.load(open("/root/_v8work/touched.json")))
+changed = set(json.load(open("<HOME>/_v8work/touched.json")))
 
 # ---- 1) v8 指纹 ----
 t0 = time.time()

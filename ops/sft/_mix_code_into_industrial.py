@@ -6,10 +6,10 @@
 
 用法：
     python ops/sft/_mix_code_into_industrial.py \
-      --main /root/autodl-tmp/sft/pair_industrial_fmt_rules.json \
-      --code /root/autodl-tmp/sft/pair_code_fmt.json \
+      --main <CKPT_DIR>/sft/pair_industrial_fmt_rules.json \
+      --code <CKPT_DIR>/sft/pair_code_fmt.json \
       --n 50000 \
-      --out /root/autodl-tmp/sft/pair_industrial_fmt_rules_c50k.json \
+      --out <CKPT_DIR>/sft/pair_industrial_fmt_rules_c50k.json \
       --weights 1.0 1.32 2.8
 """
 from __future__ import annotations

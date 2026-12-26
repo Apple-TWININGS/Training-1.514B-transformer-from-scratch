@@ -7,7 +7,7 @@
   JSON 键值字符占比    < 0.2%
 
 用法
-  python _verify_clean.py                       # 默认验 /root/autodl-tmp/new4/qa_v2_clean
+  python _verify_clean.py                       # 默认验 <CKPT_DIR>/new4/qa_v2_clean
   python _verify_clean.py --dir <path>
   python _verify_clean.py --before              # 打印清洗前（corpus-v21/qa_v2）对照
 """
@@ -19,9 +19,9 @@ import re
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tok65k/tokenizer.json"
-CLEAN = pathlib.Path("/root/autodl-tmp/new4/qa_v2_clean")
-RAW = pathlib.Path("/root/autodl-tmp/corpus-v21/qa_v2")
+TOK = "<CKPT_DIR>/tok65k/tokenizer.json"
+CLEAN = pathlib.Path("<CKPT_DIR>/new4/qa_v2_clean")
+RAW = pathlib.Path("<CKPT_DIR>/corpus-v21/qa_v2")
 NBLOCK, BLOCK, SEED = 300, 512, 20261106
 
 META_KEYS = ["扩展字段", "源链接", "楼ID", "回复人", "回答人", "提问人", "用户ID",

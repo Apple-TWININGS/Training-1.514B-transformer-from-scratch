@@ -127,7 +127,7 @@ def main() -> int:
     ap.add_argument("--n", type=int, default=100)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--tag", default="safety")
-    ap.add_argument("--out", default="/root/autodl-tmp/sft/oss_bilingual_trial.jsonl")
+    ap.add_argument("--out", default="<CKPT_DIR>/sft/oss_bilingual_trial.jsonl")
     a = ap.parse_args()
     key = os.environ.get("DEEPSEEK_KEY", "")
     if not key:

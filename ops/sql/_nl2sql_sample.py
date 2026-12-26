@@ -18,15 +18,15 @@ import time
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from ops.chat.spec_decode import build_draft, load_ckpt      # noqa: E402
 from ops.sql.name_mask import SchemaNames, current_word, in_identifier_position  # noqa: E402
 from ops.tok.unified import get                               # noqa: E402
 
-CKPT = "/root/autodl-tmp/ckpt_31b_v2/latest.pt"
-SCHEMA = "/root/_hub_schema/schema.json"
-QS = "/root/_hub_schema/questions.jsonl"
-OUT = "/root/_hub_nl2sql.jsonl"
+CKPT = "<CKPT_DIR>/ckpt_31b_v2/latest.pt"
+SCHEMA = "<HOME>/_hub_schema/schema.json"
+QS = "<HOME>/_hub_schema/questions.jsonl"
+OUT = "<HOME>/_hub_nl2sql.jsonl"
 MAX_NEW = 40
 N_Q = 20
 

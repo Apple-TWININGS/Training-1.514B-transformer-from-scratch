@@ -4,8 +4,8 @@
 背景：全局 val 索引里没有 mnbvc_clean（0 窗口），该桶只能看训练 batch loss。
 上一版我往 val_index_clean.json 里追加，改坏了 schema（缺 shard），导致训练启动 KeyError。
 本版改为**完全独立**的两个文件：
-  /root/autodl-tmp/val/mnbvc/val_mnbvc.bin     （uint16，窗口首尾相接）
-  /root/autodl-tmp/val/mnbvc/index.json        （[{off, n_tokens, shard, hash}]）
+  <CKPT_DIR>/val/mnbvc/val_mnbvc.bin     （uint16，窗口首尾相接）
+  <CKPT_DIR>/val/mnbvc/index.json        （[{off, n_tokens, shard, hash}]）
 不动任何训练/评测现有索引。
 """
 from __future__ import annotations
@@ -18,8 +18,8 @@ import os
 
 import numpy as np
 
-OUT_DIR = "/root/autodl-tmp/val/mnbvc"
-SRC = "/root/autodl-tmp/corpus-v21/mnbvc_clean"
+OUT_DIR = "<CKPT_DIR>/val/mnbvc"
+SRC = "<CKPT_DIR>/corpus-v21/mnbvc_clean"
 N_WINDOWS = 500
 WIN = 1024
 TAIL_FRAC = 0.15

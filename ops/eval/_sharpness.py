@@ -21,17 +21,17 @@ import sys
 import torch
 from tokenizers import Tokenizer
 
-CAND_REPO = [pathlib.Path("/root/cmp"), pathlib.Path("/root/repo"),
-             pathlib.Path("/root/autodl-tmp/Training-a-transformer-from-scratch")]
+CAND_REPO = [pathlib.Path("<HOME>/cmp"), pathlib.Path("<HOME>/repo"),
+             pathlib.Path("<CKPT_DIR>/Training-a-transformer-from-scratch")]
 for _c in CAND_REPO:
     if (_c / "research" / "pretrain500.py").exists():
         sys.path.insert(0, str(_c))
         break
 from research.pretrain500 import GPT500  # noqa: E402
 
-TOK = ["/root/autodl-tmp/tokenizer65k/tokenizer.json",
-       "/root/repo/tokenizer65k/tokenizer.json",
-       r"E:\checkpoints\tokenizer65k\tokenizer.json"]
+TOK = ["<CKPT_DIR>/tokenizer65k/tokenizer.json",
+       "<HOME>/repo/tokenizer65k/tokenizer.json",
+       r"<ARCHIVE>\tokenizer65k\tokenizer.json"]
 
 #: 固定文本：一段中文说明 + 一段对话 + 一段代码（用来观察分布形状，不用来评分）
 TEXTS = [

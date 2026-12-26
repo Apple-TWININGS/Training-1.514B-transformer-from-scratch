@@ -1,17 +1,17 @@
 #!/bin/bash
 # v8.16c 训练/评测结束后，统一改名为 V9
 set -u
-LOG=/root/_rename_v9.log
+LOG=${HOME}/_rename_v9.log
 exec >> "$LOG" 2>&1
 echo "===== 等待 v8.16c 结束 $(date '+%F %T') ====="
 for i in $(seq 1 240); do
-  [ -f /root/_v816.done ] && break
+  [ -f ${HOME}/_v816.done ] && break
   sleep 60
 done
-echo "[$(date '+%F %T')] done 标记: $(ls /root/_v816.done 2>/dev/null || echo 超时)"
+echo "[$(date '+%F %T')] done 标记: $(ls ${HOME}/_v816.done 2>/dev/null || echo 超时)"
 
-D=/root/autodl-tmp/ckpt1p5
-E=/root/autodl-tmp/eval
+D=${CKPT_DIR}/ckpt1p5
+E=${CKPT_DIR}/eval
 
 # 1) 权重改名
 if [ -f "$D/sft_v816.pt" ] && [ ! -f "$D/sft_v9.pt" ]; then
@@ -32,4 +32,4 @@ done
 
 ls -lh "$D/sft_v9.pt" 2>/dev/null
 echo "[$(date '+%F %T')] 改名完成"
-touch /root/_v9.done
+touch ${HOME}/_v9.done

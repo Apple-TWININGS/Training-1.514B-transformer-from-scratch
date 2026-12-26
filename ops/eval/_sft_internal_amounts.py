@@ -9,7 +9,7 @@ import pathlib
 import re
 from collections import Counter
 
-SFT = "/root/autodl-tmp/sft/pair_v9.json"
+SFT = "<CKPT_DIR>/sft/pair_v9.json"
 TAGS = ("internal", "tender", "tender_legacy", "extractive_oss")
 AMT = r"\d[\d,，．.]*(?:\.\d+)?\s*(?:—|-|~|至)?\s*\d*\s*(?:万元|元|块)"
 PEN = re.compile(r"(考核|罚款|扣款|扣罚|处罚|惩处|连带考核)")
@@ -59,6 +59,6 @@ for i, tag, kind, txt in sel:
 out = {"tag_totals": dict(tot),
        "quarantine": [{"idx": i, "tag": t, "kind": k} for i, t, k, _ in sel],
        "counts": dict(Counter(k for _, _, k, _ in sel))}
-pathlib.Path("/root/_sft_internal_amounts.json").write_text(
+pathlib.Path("<HOME>/_sft_internal_amounts.json").write_text(
     json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-print("\n清单写出 /root/_sft_internal_amounts.json（%d 条）" % len(sel))
+print("\n清单写出 <HOME>/_sft_internal_amounts.json（%d 条）" % len(sel))

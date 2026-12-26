@@ -1,6 +1,6 @@
 #!/bin/bash
 set -u
-D=/root/autodl-tmp/sft250m
+D=${CKPT_DIR}/sft250m
 echo "=== 服务器上 sft-qa5*.json 的身份 ==="
 for f in $D/sft-qa5.json $D/sft-qa5-v3yuwen.json $D/sent-v3yuwen.json; do
   [ -f "$f" ] || { echo "  (缺 $(basename $f))"; continue; }
@@ -19,9 +19,9 @@ PY
 done
 echo
 echo "=== 服务器上那个 57,998,606 B 的 sft-qa5.json 到底长什么样（抽样 5 条）==="
-/root/miniconda3/bin/python3.12 -c "
+${HOME}/miniconda3/bin/python3.12 -c "
 import json,pathlib
-d=json.loads(pathlib.Path('/root/autodl-tmp/sft250m/sft-qa5.json').read_text(encoding='utf-8'))['sft']
+d=json.loads(pathlib.Path('${CKPT_DIR}/sft250m/sft-qa5.json').read_text(encoding='utf-8'))['sft']
 from collections import Counter
 print('  N =',f'{len(d):,}   source 数 =',len(Counter(x['source'] for x in d)))
 for x in d[:3]:
@@ -29,4 +29,4 @@ for x in d[:3]:
 "
 echo
 echo "=== sft/ 目录下还有没有别的 sft-qa5 ==="
-find /root -maxdepth 4 -name 'sft-qa5.json' -printf '%s  %p\n' 2>/dev/null
+find ${HOME} -maxdepth 4 -name 'sft-qa5.json' -printf '%s  %p\n' 2>/dev/null

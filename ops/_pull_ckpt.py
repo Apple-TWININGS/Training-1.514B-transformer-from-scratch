@@ -6,9 +6,9 @@
 import paramiko
 import time
 
-OLD = dict(host="connect.nma1.seetacloud.com", port=15553, user="root", password="IK//UCWl9A3/")
-REMOTE = "/root/autodl-tmp/_lesson9/N9B.pt"
-LOCAL = "/root/autodl-tmp/N9B.pt"
+OLD = dict(host="<TRAIN_HOST>", port=15553, user="root", password="<REDACTED>")
+REMOTE = "<CKPT_DIR>/_lesson9/N9B.pt"
+LOCAL = "<CKPT_DIR>/N9B.pt"
 
 t0 = time.time()
 tr = paramiko.Transport((OLD["host"], OLD["port"]))

@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import pathlib
 
-V = pathlib.Path("/root/autodl-tmp/from051/vlm_scene")
+V = pathlib.Path("<CKPT_DIR>/from051/vlm_scene")
 gen = []
 for line in (V / "allava_pairs.jsonl").open(encoding="utf-8", errors="ignore"):
     line = line.strip()

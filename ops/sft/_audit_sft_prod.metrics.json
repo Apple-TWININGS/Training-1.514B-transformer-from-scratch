@@ -15,7 +15,7 @@
  "files": {
   "industrial": {
    "name": "industrial",
-   "path": "/root/autodl-tmp/sft/pair_industrial_fmt_rules_c50k.json",
+   "path": "<CKPT_DIR>/sft/pair_industrial_fmt_rules_c50k.json",
    "size_bytes": 811241861,
    "size_mb": 773.7,
    "n": 641752,
@@ -2261,7 +2261,7 @@
   },
   "code": {
    "name": "code",
-   "path": "/root/autodl-tmp/sft/pair_code_fmt.json",
+   "path": "<CKPT_DIR>/sft/pair_code_fmt.json",
    "size_bytes": 488906290,
    "size_mb": 466.3,
    "n": 391821,

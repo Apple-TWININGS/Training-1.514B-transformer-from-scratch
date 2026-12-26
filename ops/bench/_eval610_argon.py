@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """Gemini-4-Argon（runapi）610 答卷。"""
+import os
 import concurrent.futures as cf, json, pathlib, time, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-KEY = "runapi_1e9d64626c797dde9546629e9e0eb348cf2c0a02b4b2fe07399b0d8a77ce2339"
+KEY = os.environ.get("RUN_API_KEY", "")
 URL = "https://runapi.ai/v1/chat/completions"
 MODEL = "gemini-4-argon"
 SYS = "你是中文助手。请完整作答：先给结论，再给必要的理由或步骤。"

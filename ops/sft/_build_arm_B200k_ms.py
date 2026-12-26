@@ -10,7 +10,7 @@
   behav 20k（tool_multistep ≥6,000 · tool_state ≥3,000 · tool_args ≥1,500
              · tool_no_call ≥1,500 · tool_refuse ≥1,200）
   code  30k · know 70k · biz 80k
-输出：/root/autodl-tmp/sft/arms500/arm_B200k_ms.json
+输出：<CKPT_DIR>/sft/arms500/arm_B200k_ms.json
 """
 from __future__ import annotations
 
@@ -21,9 +21,9 @@ import json
 import os
 import random
 
-SRC = "/root/autodl-tmp/sft/arms500"
-API = "/root/autodl-tmp/sft/api_gen"
-OUT = "/root/autodl-tmp/sft/arms500"
+SRC = "<CKPT_DIR>/sft/arms500"
+API = "<CKPT_DIR>/sft/api_gen"
+OUT = "<CKPT_DIR>/sft/arms500"
 
 BEHAV = ("tool_", "loop_", "format", "refusal", "honesty", "eq", "creative")
 CODE = ("code", "debug")

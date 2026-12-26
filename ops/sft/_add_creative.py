@@ -7,10 +7,10 @@
 这次把它们并进来。
 
 来源：
-  /root/autodl-tmp/sft/pair_novel_v1.json     （905 条，但混着法律咨询，要过滤）
-  /root/autodl-tmp/sft/longform_chenshen.jsonl（133 条长叙述）
-  /root/autodl-tmp/sft/longform_v1.jsonl      （186 条小说体）
-  /root/autodl-tmp/sft/s11_creative_eq.jsonl  （338 条，creative + eq 混合）
+  <CKPT_DIR>/sft/pair_novel_v1.json     （905 条，但混着法律咨询，要过滤）
+  <CKPT_DIR>/sft/longform_chenshen.jsonl（133 条长叙述）
+  <CKPT_DIR>/sft/longform_v1.jsonl      （186 条小说体）
+  <CKPT_DIR>/sft/s11_creative_eq.jsonl  （338 条，creative + eq 混合）
 
 规则：
   · 答案长度 < 80 字的不算创作；法律咨询类（含「根据中国法律」等）剔掉
@@ -27,11 +27,11 @@ import os
 import random
 import re
 
-TARGETS = ["/root/autodl-tmp/sft/sft_pro_v2.json", "/root/autodl-tmp/sft/sft_general_v2.json"]
-SRC_JSON = ["/root/autodl-tmp/sft/pair_novel_v1.json"]
-SRC_JSONL = ["/root/autodl-tmp/sft/longform_chenshen.jsonl",
-             "/root/autodl-tmp/sft/longform_v1.jsonl",
-             "/root/autodl-tmp/sft/s11_creative_eq.jsonl"]
+TARGETS = ["<CKPT_DIR>/sft/sft_pro_v2.json", "<CKPT_DIR>/sft/sft_general_v2.json"]
+SRC_JSON = ["<CKPT_DIR>/sft/pair_novel_v1.json"]
+SRC_JSONL = ["<CKPT_DIR>/sft/longform_chenshen.jsonl",
+             "<CKPT_DIR>/sft/longform_v1.jsonl",
+             "<CKPT_DIR>/sft/s11_creative_eq.jsonl"]
 LEGAL = re.compile(r"(根据中国法律|依照.{0,6}法|第[一二三四五六七八九十百]+条|律师|诉讼)")
 EQU = re.compile(r"(心疼|抱抱|别急|慢慢来|理解你|我懂|加油)")
 

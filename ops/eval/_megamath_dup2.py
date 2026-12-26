@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """复查指定目录的块内/块间重复率（用于对比过滤前后）。
 
-用法：python _megamath_dup2.py --dir /root/autodl-tmp/corpus-v21/megamath_f
+用法：python _megamath_dup2.py --dir <CKPT_DIR>/corpus-v21/megamath_f
 """
 import argparse
 import pathlib
@@ -11,12 +11,12 @@ import numpy as np
 from tokenizers import Tokenizer
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--dir", default="/root/autodl-tmp/corpus-v21/megamath_f")
+ap.add_argument("--dir", default="<CKPT_DIR>/corpus-v21/megamath_f")
 ap.add_argument("--n", type=int, default=240)
 a = ap.parse_args()
 
 NB, BLOCK, SEED = a.n, 1024, 20261107
-tk = Tokenizer.from_file("/root/autodl-tmp/tok65k/tokenizer.json")
+tk = Tokenizer.from_file("<CKPT_DIR>/tok65k/tokenizer.json")
 d = pathlib.Path(a.dir)
 ss = [b for b in sorted(d.glob("*.bin")) if b.stat().st_size > (1 << 20)]
 if not ss:

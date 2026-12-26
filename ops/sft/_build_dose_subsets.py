@@ -7,7 +7,7 @@
 分层规则：
   · 行为型（tool/format/refusal/honesty/eq/creative）保底占比 ≥20%
   · 其余按原分布抽样
-输出：/root/autodl-tmp/sft/arms500/dose_{60k,120k}.json（pro 与 gen 各一份）
+输出：<CKPT_DIR>/sft/arms500/dose_{60k,120k}.json（pro 与 gen 各一份）
 """
 from __future__ import annotations
 
@@ -19,8 +19,8 @@ import math
 import os
 import random
 
-SRC = "/root/autodl-tmp/sft/arms500"
-OUT = "/root/autodl-tmp/sft/arms500"
+SRC = "<CKPT_DIR>/sft/arms500"
+OUT = "<CKPT_DIR>/sft/arms500"
 BEHAV = ("tool_", "format", "refusal", "honesty", "eq", "creative")
 
 

@@ -1,14 +1,14 @@
 #!/bin/bash
-/root/miniconda3/bin/python - <<'PY'
+${HOME}/miniconda3/bin/python - <<'PY'
 import os, re, json, glob
 os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
 import numpy as np
 import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
 
-tk = open("/root/.cache/huggingface/token").read().strip()
+tk = open("${HOME}/.cache/huggingface/token").read().strip()
 p = hf_hub_download("math-ai/AutoMathText-2.5", "math_web/0-10/part-00005-of-00100.parquet",
-                    repo_type="dataset", token=tk, local_dir="/root/amt/raw")
+                    repo_type="dataset", token=tk, local_dir="${HOME}/amt/raw")
 f = pq.ParquetFile(p)
 t = f.read_row_group(0, columns=["text", "score", "tokens"]).to_pydict()
 texts = [x for x in t["text"] if x]

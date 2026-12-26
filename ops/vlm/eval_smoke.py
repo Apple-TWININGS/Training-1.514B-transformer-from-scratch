@@ -14,7 +14,7 @@ import sys
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500                     # noqa: E402
 from ops.vlm.projector import VisionProjector               # noqa: E402
 
@@ -34,9 +34,9 @@ def strip(k):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ckpt", default="/root/autodl-tmp/backup002b/ckpt_stable_step200200.pt")
-    ap.add_argument("--proj", default="/root/autodl-tmp/vlm_data/projector_smoke.pt")
-    ap.add_argument("--tsv", default="/root/autodl-tmp/vlm_data/raw/ccocr/multi_scene_ocr/*/*.tsv")
+    ap.add_argument("--ckpt", default="<CKPT_DIR>/backup002b/ckpt_stable_step200200.pt")
+    ap.add_argument("--proj", default="<CKPT_DIR>/vlm_data/projector_smoke.pt")
+    ap.add_argument("--tsv", default="<CKPT_DIR>/vlm_data/raw/ccocr/multi_scene_ocr/*/*.tsv")
     ap.add_argument("--n", type=int, default=3)
     ap.add_argument("--max-new", type=int, default=40)
     ap.add_argument("--prompt", default="读取图中文字：")
@@ -48,7 +48,7 @@ def main():
     from PIL import Image
 
     dev = "cuda"
-    tok = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    tok = Tokenizer.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
     ck = torch.load(a.ckpt, map_location="cpu", weights_only=False, mmap=True)
     arch, vocab = ck["arch"], ck["vocab"]
     sd = {strip(k): v for k, v in ck["model"].items()}

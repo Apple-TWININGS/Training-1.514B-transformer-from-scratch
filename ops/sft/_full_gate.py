@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 if not KEY:
-    kp = pathlib.Path("/root/.ds_key")
+    kp = pathlib.Path("<HOME>/.ds_key")
     if kp.exists():
         KEY = kp.read_text(encoding="utf-8").strip()
 URL = "https://api.deepseek.com/chat/completions"
@@ -67,7 +67,7 @@ def main() -> int:
     ap.add_argument("--max-rate", type=float, default=0.01)
     ap.add_argument("--rounds", type=int, default=4)
     ap.add_argument("--workers", type=int, default=8)
-    ap.add_argument("--report", default="/root/_full_gate.json")
+    ap.add_argument("--report", default="<HOME>/_full_gate.json")
     a = ap.parse_args()
 
     path = pathlib.Path(a.sft)

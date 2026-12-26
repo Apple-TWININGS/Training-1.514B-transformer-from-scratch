@@ -43,7 +43,7 @@
 
     # 正式跑
     CUDA_VISIBLE_DEVICES=1 python -u _continue_train.py \
-        --init /root/autodl-tmp/pretrain500/M500L.latest.pt \
+        --init <CKPT_DIR>/pretrain500/M500L.latest.pt \
         --tokens 5e8 --lr 2e-5 --save-every 3000 --keep 3
 """
 from __future__ import annotations
@@ -57,8 +57,8 @@ import sys
 import time
 from collections import Counter
 
-sys.path.insert(0, "/root/autodl-tmp/rf")
-T = pathlib.Path("/root/autodl-tmp")
+sys.path.insert(0, "<CKPT_DIR>/rf")
+T = pathlib.Path("<CKPT_DIR>")
 CK = T / "pretrain500"
 CORP = T / "corpus-65k"
 EOS = 1

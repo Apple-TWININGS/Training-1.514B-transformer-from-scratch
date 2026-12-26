@@ -11,8 +11,8 @@ import pathlib
 
 import numpy as np
 
-REPLAY = pathlib.Path("/root/_replay_map.json")
-LOGJ = pathlib.Path("/root/autodl-tmp/ckpt_31b_v2/log.jsonl")
+REPLAY = pathlib.Path("<HOME>/_replay_map.json")
+LOGJ = pathlib.Path("<CKPT_DIR>/ckpt_31b_v2/log.jsonl")
 WARM = 2000
 REF = 12000.0                       #: 参照步，用于报「同步折算后的 loss」
 

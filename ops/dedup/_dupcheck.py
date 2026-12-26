@@ -1,7 +1,7 @@
 import hashlib
 import pathlib
 
-R = pathlib.Path("/root/autodl-tmp/corpus-65k")
+R = pathlib.Path("<CKPT_DIR>/corpus-65k")
 
 
 def sig(name: str):

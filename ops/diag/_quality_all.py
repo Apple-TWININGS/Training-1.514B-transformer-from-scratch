@@ -5,7 +5,7 @@
   · CJK / ASCII 占比
   · 病句（的的/了了…）· 导航/盗版垃圾 · 长 ASCII 串
   · 重复标点 · 段落级重复率
-产物：/root/_quality_report.md（markdown 表格，可直接贴进文档）
+产物：<HOME>/_quality_report.md（markdown 表格，可直接贴进文档）
 
 用法：python ops/diag/_quality_all.py [--sample 8000000] [--buckets a,b,c]
 """
@@ -21,11 +21,11 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, "/root/repo")
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-NEW = "/root/autodl-tmp/corpus-v21"
-OLD = "/root/autodl-tmp/corpus-v20"
-QUOTA = "/root/v21/v21_quota_ACTIVE.json"
+sys.path.insert(0, "<HOME>/repo")
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+NEW = "<CKPT_DIR>/corpus-v21"
+OLD = "<CKPT_DIR>/corpus-v20"
+QUOTA = "<HOME>/v21/v21_quota_ACTIVE.json"
 
 CJK = re.compile(r"[\u4e00-\u9fff]")
 BAD_PAIR = re.compile(r"(的的|了了|是是|在在|和和|我我|有有|不不|就就|都都)")
@@ -128,9 +128,9 @@ def main():
                      f"{r['longascii_per_wan']:.2f} | {r['rep_punct']:,} | {r['para_dup_pct']:.1f} | "
                      f"{r['src']} |")
     md = "\n".join(lines)
-    open("/root/_quality_report.md", "w", encoding="utf-8").write(md + "\n")
+    open("<HOME>/_quality_report.md", "w", encoding="utf-8").write(md + "\n")
     print("\n" + md)
-    print("\n写入 /root/_quality_report.md")
+    print("\n写入 <HOME>/_quality_report.md")
     return 0
 
 

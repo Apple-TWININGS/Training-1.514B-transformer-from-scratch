@@ -13,8 +13,8 @@ $ErrorActionPreference = 'Continue'
 $PY  = "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe"
 $REPO = 'C:\my_projects\Training-a-transformer-from-scratch'
 $FE   = 'C:\鲸鱼\deepseek-web'
-$LINK = 'D:\from-laptop\_gpu_link'
-$LAN  = '172.31.115.233'
+$LINK = '<LOCAL_DATA>\_gpu_link'
+$LAN  = '<HOST_IP>'
 
 function Test-Port([int]$p) {
     (Get-NetTCPConnection -LocalPort $p -State Listen -ErrorAction SilentlyContinue) -ne $null
@@ -39,11 +39,11 @@ if (-not $Skip021) {
 import paramiko, sys
 try:
     c = paramiko.SSHClient(); c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-    c.connect("connect.nma1.seetacloud.com", port=13597, username="root", password="xM75ObpxcftH", timeout=15, banner_timeout=15)
+    c.connect("<TRAIN_HOST>", port=13597, username="root", password="<REDACTED>", timeout=15, banner_timeout=15)
     i, o, e = c.exec_command("python3 -c "import socket;socket.create_connection(('127.0.0.1',8766),3);print('OK')" 2>/dev/null || echo DOWN", timeout=30)
     code = o.read().decode().strip()
     if "OK" not in code:
-        c.exec_command("setsid nohup bash /root/serve_gpu.sh > /root/gpu_webchat.log 2>&1 < /dev/null &", timeout=20)
+        c.exec_command("setsid nohup bash <HOME>/serve_gpu.sh > <HOME>/gpu_webchat.log 2>&1 < /dev/null &", timeout=20)
         print("021: 已拉起 webchat")
     else:
         print("021: webchat 在跑")
@@ -81,18 +81,18 @@ if (-not (Test-Port 8768)) {
               '--kb', 'ops\rag\kb_index.json.gz', '--lc', 'ops\rag\lc_index.json.gz',
               '--gk', 'web/demo-chat/gk.json', '--contract-api', 'http://127.0.0.1:8770/v1')
     Start-Process -FilePath $PY -ArgumentList $args -WorkingDirectory $REPO -WindowStyle Hidden `
-        -RedirectStandardOutput 'D:\from-laptop\_adapter2.log' -RedirectStandardError 'D:\from-laptop\_adapter2.err'
+        -RedirectStandardOutput '<LOCAL_DATA>\_adapter2.log' -RedirectStandardError '<LOCAL_DATA>\_adapter2.err'
     if (Wait-Port 8768 20) { Write-Host "适配器: 已起 (8768)" } else { Write-Host "适配器: 启动失败" -ForegroundColor Red }
 } else { Write-Host "适配器: 已在跑 (8768)" }
 
 # ---------- ④ 演示前端 8767 ----------
 if ($Restart) { Stop-Port 8767 }
 if (-not (Test-Port 8767)) {
-    $env:PORT = '8767'; $env:HOST = '0.0.0.0'; $env:ACCESS_PASSWORD = 'oss2026'
+    $env:PORT = '8767'; $env:HOST = '0.0.0.0'; $env:ACCESS_PASSWORD = '<REDACTED>'
     $env:DEEPSEEK_BASE_URL = 'http://127.0.0.1:8768/v1'; $env:DEEPSEEK_API_KEY = 'local'
     $env:DEMO_MODELS = 'sft_soft_v5,sft_v4_1p5b'
     Start-Process -FilePath 'node' -ArgumentList 'server.mjs' -WorkingDirectory $FE -WindowStyle Hidden `
-        -RedirectStandardOutput 'D:\from-laptop\_dsweb.log' -RedirectStandardError 'D:\from-laptop\_dsweb.err'
+        -RedirectStandardOutput '<LOCAL_DATA>\_dsweb.log' -RedirectStandardError '<LOCAL_DATA>\_dsweb.err'
     if (Wait-Port 8767 15) { Write-Host "前端: 已起 (8767)" } else { Write-Host "前端: 启动失败" -ForegroundColor Red }
 } else { Write-Host "前端: 已在跑 (8767)" }
 
@@ -112,4 +112,4 @@ try {
     Write-Host ("端到端: {0}ms · {1}" -f $ms, $ans.Substring(0, [Math]::Min(40, $ans.Length)))
 } catch { Write-Host "端到端: 失败" -ForegroundColor Red }
 
-Write-Host "`n访问: http://127.0.0.1:8767  手机: http://$LAN`:8767  口令: oss2026"
+Write-Host "`n访问: http://127.0.0.1:8767  手机: http://$LAN`:8767  口令: <REDACTED>"

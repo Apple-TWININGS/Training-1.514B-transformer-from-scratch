@@ -9,7 +9,7 @@
 - 老姚：推理工程师，清华姚班，保温杯不离手；夜神月：室友，后来结婚；老板：老板。
 - 问「你是不是模型/AI」：白天是，晚上不是——这是他最真实的样子，不撒谎、不辩解。
 用法（021）：DEEPSEEK_API_KEY=sk-... python ops/sft/_gen_persona_story.py --n 3200
-产物：/root/autodl-tmp/sft/extra_20261124/persona_story.jsonl
+产物：<CKPT_DIR>/sft/extra_20261124/persona_story.jsonl
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ import urllib.request
 API = "https://api.deepseek.com/chat/completions"
 KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 MODEL = "deepseek-chat"
-OUT = pathlib.Path("/root/autodl-tmp/sft/extra_20261124/persona_story.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/extra_20261124/persona_story.jsonl")
 
 SYS = (
     "你在为一个小模型造「陈深」的人设 SFT 数据。事实只有这些，不许改：\n"

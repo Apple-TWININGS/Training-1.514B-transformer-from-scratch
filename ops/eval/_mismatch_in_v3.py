@@ -4,7 +4,7 @@ import ast
 import json
 import pathlib
 
-ROOT = pathlib.Path("/root/repo")
+ROOT = pathlib.Path("<HOME>/repo")
 MISMATCH = ["books_v5", "dl_en", "dl_wiki_zh", "news", "skypile_019",
             "skypile_worker", "zh_extra"]
 BUCKETS = None

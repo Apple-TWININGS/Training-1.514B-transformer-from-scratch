@@ -14,7 +14,7 @@ lit  古典小说相关（四大名著/三言二拍，正文另从维基文库�
 
 输出
 ----
-/root/zhwiki_bins/<name>/... 与 <name>_state.json（含命中数、字符数、token 数、关键词统计）
+<HOME>/zhwiki_bins/<name>/... 与 <name>_state.json（含命中数、字符数、token 数、关键词统计）
 """
 from __future__ import annotations
 
@@ -28,8 +28,8 @@ from collections import Counter
 
 import numpy as np
 
-WORK = pathlib.Path("/root/zhwiki")
-OUTROOT = pathlib.Path("/root/zhwiki_bins")
+WORK = pathlib.Path("<HOME>/zhwiki")
+OUTROOT = pathlib.Path("<HOME>/zhwiki_bins")
 FLUSH_TOKENS = 4_000_000
 SHARD_TOKENS = 400_000_000
 
@@ -71,7 +71,7 @@ def main():
                     help="title=标题命中即可；text=正文里出现 ≥N 次关键词（能捞到《水》《氧》这类）")
     ap.add_argument("--min-hits", type=int, default=4)
     ap.add_argument("--batch", type=int, default=2000)
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
     a = ap.parse_args()
 
     pats = GROUPS[a.group]

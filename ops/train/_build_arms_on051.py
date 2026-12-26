@@ -3,15 +3,15 @@
 """在 051 上直接从本地桶目录生成 5 个臂数据（不用再从笔记本上传 132 MB）。
 
 与 `ops/train/_build_arms_500m.py` 的臂定义完全一致，只是把输入换成
-`/root/autodl-tmp/data/buckets_dedup`，输出 `/root/autodl-tmp/data/arms/armN.json`。
+`<CKPT_DIR>/data/buckets_dedup`，输出 `<CKPT_DIR>/data/arms/armN.json`。
 """
 from __future__ import annotations
 
 import json
 import pathlib
 
-BUCKETS = pathlib.Path("/root/autodl-tmp/data/buckets_dedup")
-OUT = pathlib.Path("/root/autodl-tmp/data/arms")
+BUCKETS = pathlib.Path("<CKPT_DIR>/data/buckets_dedup")
+OUT = pathlib.Path("<CKPT_DIR>/data/arms")
 
 ARMS = [
     ("arm1", [("sft_notes_html", 1), ("sft_kb_baike", 1), ("sft_kb_facts", 1),

@@ -5,11 +5,11 @@
 2) --inject  读 pass-rate 扫描结果里 p=0 的题，用 kb 检索取答案 → 知识注入 SFT 数据
 
 用法：
-  python ops/sft/_build_know_inject.py --pool --sft /root/autodl-tmp/sft/v6c.jsonl \
-      --bench /root/repo/docs/bench/bench300-v3.json --out /root/autodl-tmp/sft/rl_pool.jsonl
+  python ops/sft/_build_know_inject.py --pool --sft <CKPT_DIR>/sft/v6c.jsonl \
+      --bench <HOME>/repo/docs/bench/bench300-v3.json --out <CKPT_DIR>/sft/rl_pool.jsonl
 
-  python ops/sft/_build_know_inject.py --inject --scan /root/autodl-tmp/eval/passrate_v6d.jsonl \
-      --out /root/autodl-tmp/sft/know_inject.jsonl
+  python ops/sft/_build_know_inject.py --inject --scan <CKPT_DIR>/eval/passrate_v6d.jsonl \
+      --out <CKPT_DIR>/sft/know_inject.jsonl
 """
 from __future__ import annotations
 

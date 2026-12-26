@@ -4,7 +4,7 @@ import json
 import pathlib
 from collections import Counter
 
-P = pathlib.Path("/root/autodl-tmp/sft/pair_v9_clean2.json")
+P = pathlib.Path("<CKPT_DIR>/sft/pair_v9_clean2.json")
 d = json.loads(P.read_text(encoding="utf-8"))
 it = d["sft"] if isinstance(d, dict) else d
 c = Counter(x.get("tag", "?") for x in it)

@@ -8,7 +8,7 @@
 
 用法
 ----
-    python _zhwiki_filter2.py --titles /root/histgeo.txt --name zhwiki_histgeo
+    python _zhwiki_filter2.py --titles <HOME>/histgeo.txt --name zhwiki_histgeo
 """
 from __future__ import annotations
 
@@ -20,8 +20,8 @@ from array import array
 
 import numpy as np
 
-WORK = pathlib.Path("/root/zhwiki")
-OUTROOT = pathlib.Path("/root/zhwiki_bins")
+WORK = pathlib.Path("<HOME>/zhwiki")
+OUTROOT = pathlib.Path("<HOME>/zhwiki_bins")
 SHARD_TOKENS = 500_000_000
 FLUSH_TOKENS = 4_000_000        #: 002 内存紧，小一点
 
@@ -34,7 +34,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--titles", required=True)
     ap.add_argument("--name", required=True)
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
     ap.add_argument("--min-chars", type=int, default=200)
     ap.add_argument("--batch", type=int, default=2000)
     a = ap.parse_args()

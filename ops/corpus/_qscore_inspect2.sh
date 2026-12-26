@@ -1,8 +1,8 @@
 #!/bin/bash
 set -u
-/root/miniconda3/bin/python - <<'PY'
+${HOME}/miniconda3/bin/python - <<'PY'
 import json, pathlib, collections
-p = pathlib.Path('/root/qscore_pilot')
+p = pathlib.Path('${HOME}/qscore_pilot')
 rep = json.loads((p/'report.json').read_text())
 print('=== 每个 profile 的分档 ===')
 for prof, v in rep.get('per_profile', {}).items():

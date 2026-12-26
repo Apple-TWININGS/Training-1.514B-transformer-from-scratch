@@ -11,9 +11,9 @@ import json
 import pathlib
 import random
 
-V8 = pathlib.Path("/root/autodl-tmp/sft/v8.jsonl")
-OUT_A = pathlib.Path("/root/autodl-tmp/sft/verbose_tasks_A.jsonl")
-OUT_C = pathlib.Path("/root/autodl-tmp/sft/verbose_C.jsonl")
+V8 = pathlib.Path("<CKPT_DIR>/sft/v8.jsonl")
+OUT_A = pathlib.Path("<CKPT_DIR>/sft/verbose_tasks_A.jsonl")
+OUT_C = pathlib.Path("<CKPT_DIR>/sft/verbose_C.jsonl")
 
 VERBOSE_PREFIX = "【详答】"
 

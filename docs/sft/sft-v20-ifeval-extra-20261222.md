@@ -4,7 +4,7 @@
 
 - 新增 **713 条** `tag=bench_ifeval_extra` 的显式约束指令样本（生成配额 716，48/49 个规格满额；仅 `forbidden_letter_e` 9/12）。
 - 本地：`.cache/sft_v20_extra/ifeval_extra.jsonl`（713 行，500,734 B，sha256 `6556135b731e10eb7605608f28a0f6de9cd51f4411b123d10682934473233fba`）。
-- 远端（002）：`/root/autodl-tmp/sft_v20_extra/ifeval_extra.jsonl`，已上传并校验：`wc -l`=713、字节数 500,734、sha256 与本地一致。
+- 远端（002）：`<CKPT_DIR>/sft_v20_extra/ifeval_extra.jsonl`，已上传并校验：`wc -l`=713、字节数 500,734、sha256 与本地一致。
 - 与既有 `bench_ifeval` 297 条合并后共 **1,010 条**；**未训练、未改 checkpoint、未 git commit**，也未改 V20 现有 stage1/unified 文件。
 - 每行仅 3 个字段：`{"prompt": ..., "answer": ..., "tag": "bench_ifeval_extra"}`。`prompt` = 自然问题 + 显式约束句；`answer` 为满足全部显式约束的完整回答（严格 JSON 的 answer 也是合法 JSON 文本，非 Python repr）。
 
@@ -199,7 +199,7 @@
 | 文件 | 说明 |
 |---|---|
 | `.cache/sft_v20_extra/ifeval_extra.jsonl` | **最终交付**，713 行，sha256 `6556135b…3233fba` |
-| 002 `/root/autodl-tmp/sft_v20_extra/ifeval_extra.jsonl` | 已上传；行数/字节/sha256 与本地一致（713 / 500,734 / 同 sha256） |
+| 002 `<CKPT_DIR>/sft_v20_extra/ifeval_extra.jsonl` | 已上传；行数/字节/sha256 与本地一致（713 / 500,734 / 同 sha256） |
 | `.cache/sft_v20_extra/ifeval/gen_ifeval_extra.py` | 生成脚本（API、去重、轮次配额、入池） |
 | `.cache/sft_v20_extra/ifeval/specs.py` | 49 个约束规格 + 生成侧校验器（自测 49/49：`_selftest_specs.py`） |
 | `.cache/sft_v20_extra/ifeval/audit_ifeval_extra.py` | **独立**解析+校验+审计（不 import 生成器） |

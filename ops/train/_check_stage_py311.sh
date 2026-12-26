@@ -1,15 +1,15 @@
 #!/bin/bash
 #: 用 002 上的 py3.11 做一次真正的语法检查（PEP 701 的嵌套引号在 3.11 会报错）
 echo "== py 版本 =="
-/root/miniconda3/bin/python -V
+${HOME}/miniconda3/bin/python -V
 echo "== _train_1b_stream.py =="
-/root/miniconda3/bin/python -c "import ast; ast.parse(open('/root/_chk_train.py').read()); print('语法 OK')"
+${HOME}/miniconda3/bin/python -c "import ast; ast.parse(open('${HOME}/_chk_train.py').read()); print('语法 OK')"
 echo "== _stage_schedule.py =="
-/root/miniconda3/bin/python -c "import ast; ast.parse(open('/root/_chk_stage.py').read()); print('语法 OK')"
+${HOME}/miniconda3/bin/python -c "import ast; ast.parse(open('${HOME}/_chk_stage.py').read()); print('语法 OK')"
 echo "== 调度器自测 =="
-cd /root && /root/miniconda3/bin/python - <<'PY'
+cd ${HOME} && ${HOME}/miniconda3/bin/python - <<'PY'
 import sys
-sys.path.insert(0, "/root")
+sys.path.insert(0, "${HOME}")
 from _stage_schedule import parse_plan, apply_weights
 
 plan = parse_plan("base=0.75,mid=0.18,decay=0.07",

@@ -5,13 +5,13 @@ v3 新增（按需求）：
   · **换壁纸**：5 套预设（纯 CSS 渐变，不依赖外网图片）+ 支持粘贴自定义图片 URL
   · **毛玻璃**：内容面板 backdrop-filter: blur(16px)，壁纸透出来
   · **保存对话**：按钮把当前会话（含模板/温度/长度等参数）追加写进
-    `/root/_chatlog/chat-YYYYMMDD.jsonl`，并按模型分文件，返回路径
+    `<HOME>/_chatlog/chat-YYYYMMDD.jsonl`，并按模型分文件，返回路径
 
 开关（沿用 v2）：模板 4 种 / 长度 6 档 / 重复惩罚 4 档 / 温度 5 档
 
 用法（021）：
     setsid nohup python -u ops/serve/mini_chat_server.py --port 8912 \
-        --ckpt-dir /root/autodl-tmp/ckpt1p5 > /root/_minichat.log 2>&1 &
+        --ckpt-dir <CKPT_DIR>/ckpt1p5 > <HOME>/_minichat.log 2>&1 &
 """
 from __future__ import annotations
 
@@ -26,17 +26,17 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import torch
 from tokenizers import Tokenizer
 
-REPO = pathlib.Path("/root/repo")
+REPO = pathlib.Path("<HOME>/repo")
 sys.path.insert(0, str(REPO))
 from research.pretrain500 import GPT500  # noqa: E402
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 EOS = 1
-LOGDIR = pathlib.Path("/root/_chatlog")
-WALLDIR = pathlib.Path("/root/_wallpaper")
+LOGDIR = pathlib.Path("<HOME>/_chatlog")
+WALLDIR = pathlib.Path("<HOME>/_wallpaper")
 _lock = threading.Lock()
 _state = {"name": None, "model": None, "tok": None}
-CKPT_DIR = "/root/autodl-tmp/ckpt1p5"
+CKPT_DIR = "<CKPT_DIR>/ckpt1p5"
 
 TEMPLATES = {
     "qa": ("问：", "\n答："),
@@ -353,7 +353,7 @@ class H(BaseHTTPRequestHandler):
         n = int(self.headers.get("Content-Length") or 0)
         raw = self.rfile.read(n) or b"{}"
         if self.path == "/wallpaper":
-            #: 收 data URL（data:image/png;base64,...），落盘成 /root/_wallpaper/wall.img
+            #: 收 data URL（data:image/png;base64,...），落盘成 <HOME>/_wallpaper/wall.img
             try:
                 import base64
                 req = json.loads(raw)
@@ -419,7 +419,7 @@ class H(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8912)
-    ap.add_argument("--ckpt-dir", default="/root/autodl-tmp/ckpt1p5")
+    ap.add_argument("--ckpt-dir", default="<CKPT_DIR>/ckpt1p5")
     a = ap.parse_args()
     CKPT_DIR = a.ckpt_dir
     print(f"serving http://0.0.0.0:{a.port}  ckpt-dir={CKPT_DIR}", flush=True)

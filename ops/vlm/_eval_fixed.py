@@ -7,14 +7,14 @@ Modes:
 """
 import argparse, json, pathlib, random, sys, torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500
 from ops.vlm.projector import VisionProjector, LoRALinear
 from tokenizers import Tokenizer
 from transformers import AutoImageProcessor, SiglipModel
 
 STRIP = ("module.", "_orig_mod.", "module._orig_mod.")
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 SIGLIP = "google/siglip-so400m-patch14-384"
 
 

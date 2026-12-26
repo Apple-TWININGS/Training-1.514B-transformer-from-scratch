@@ -65,8 +65,8 @@
 
 | 项 | 数 | 出处 |
 |---|---:|---|
-| 配额总量 | **29.980B token / 12 桶** | `/root/v21/v21_quota_30B_v5.json` |
-| 可用量（实扫掩码后）| **32.5B** | `/root/v21/v21_profile_tokens.json` |
+| 配额总量 | **29.980B token / 12 桶** | `<HOME>/v21/v21_quota_30B_v5.json` |
+| 可用量（实扫掩码后）| **32.5B** | `<HOME>/v21/v21_profile_tokens.json` |
 | 覆盖 | **108.5%**（12 桶全部 ≥100%）| 同上 |
 | 教材多轮曝光 | `books_zh` 0.75B / 唯一 0.34B = **2.2 轮** | quota v5 |
 | 新切语料 | `dl_code/dl_code2/dl_math/dl_wiki_zh/dl_en` 共 11.57B 原始 → 7.48B 可用 | `docs/_qc_rounds.md` |

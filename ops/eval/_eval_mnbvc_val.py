@@ -15,17 +15,17 @@ import time
 import numpy as np
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from ops.eval.rep_check import load_model  # noqa: E402
 
-VAL = "/root/autodl-tmp/val/mnbvc/val_mnbvc.bin"
-IDX = "/root/autodl-tmp/val/mnbvc/index.json"
+VAL = "<CKPT_DIR>/val/mnbvc/val_mnbvc.bin"
+IDX = "<CKPT_DIR>/val/mnbvc/index.json"
 SEQ = 1024
 N = 40
 CKPTS = [
-    ("348k_换桶前", "/root/autodl-tmp/ckpt_31b_v2/latest_pre_mixchange_step348k.pt"),
-    ("500k_清洗后", "/root/autodl-tmp/ckpt_31b_v2/vault/resume_000500400.pt"),
-    ("当前", "/root/autodl-tmp/ckpt_31b_v2/latest.pt"),
+    ("348k_换桶前", "<CKPT_DIR>/ckpt_31b_v2/latest_pre_mixchange_step348k.pt"),
+    ("500k_清洗后", "<CKPT_DIR>/ckpt_31b_v2/vault/resume_000500400.pt"),
+    ("当前", "<CKPT_DIR>/ckpt_31b_v2/latest.pt"),
 ]
 
 
@@ -74,7 +74,7 @@ def main():
         d = out["当前"] - out["500k_清洗后"]
         verdict = "仍在学 ✅" if d < -0.01 else ("平台 🟡" if d <= 0.03 else "退化 ⚠️")
         print(f"\n当前 − 500k = {d:+.3f} → {verdict}")
-    json.dump(out, open("/root/_val_mnbvc.json", "w"), indent=1)
+    json.dump(out, open("<HOME>/_val_mnbvc.json", "w"), indent=1)
 
 
 if __name__ == "__main__":

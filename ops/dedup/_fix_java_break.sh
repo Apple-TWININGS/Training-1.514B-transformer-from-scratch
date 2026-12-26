@@ -1,8 +1,8 @@
 #!/bin/bash
 # 修复 v13 的 java_residual 断链，改用 v8 的 142.4M 版本（比丢失的 v9 16.4M 版更符合「捞回独家」的初衷）
 set -u
-T=/root/autodl-tmp
-PY=/root/miniconda3/bin/python
+T=${CKPT_DIR}
+PY=${HOME}/miniconda3/bin/python
 V13=$T/corpus-v13
 
 echo "════ ① 修复 v13/java_residual ════"
@@ -34,7 +34,7 @@ echo
 echo "════ ③ 重建 v13 manifest 的 token 数 ════"
 $PY - <<'PY'
 import json, pathlib
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("${CKPT_DIR}")
 OUT = T / "corpus-v13"
 p = OUT / "manifest.json"
 m = json.loads(p.read_text(encoding="utf-8"))
@@ -81,7 +81,7 @@ echo
 echo "════ ④ 最终验收 ════"
 $PY - <<'PY'
 import json, pathlib
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("${CKPT_DIR}")
 m = json.loads((T / "corpus-v13" / "manifest.json").read_text(encoding="utf-8"))
 bad = dangling = zero = 0
 tot = 0

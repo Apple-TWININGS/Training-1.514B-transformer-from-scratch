@@ -23,10 +23,10 @@ import time
 
 import numpy as np
 
-sys.path.insert(0, "/root/autodl-tmp")
+sys.path.insert(0, "<CKPT_DIR>")
 import _dedup5 as D  # noqa: E402
 
-WORK = pathlib.Path("/root/dedup5")
+WORK = pathlib.Path("<HOME>/dedup5")
 BANDS, ROWS, KMIN = D.BANDS, D.ROWS, D.KMIN
 SHORT = D.NGR + D.KMIN - 1
 

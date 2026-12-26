@@ -13,18 +13,18 @@ _verify_template.py _show_dupblocks.py _verify_crossclaim.py _zero_weight_check.
 _check_cfg002.py _gen_v1417.py _fix_config.py _post_apply_check.py
 _apply_v1417.sh _do_swap.sh _final_restart.sh _relaunch.sh _start_monitor.sh
 _restart_monitor.sh _rep_monitor.sh _watcher.py _restart_precheck.sh _stop_train.sh"
-cd /root || exit 1
+cd ${HOME} || exit 1
 GOOD=""
 MISS=""
 for f in $L; do
-  if [ -f "/root/$f" ]; then GOOD="$GOOD $f"; else MISS="$MISS $f"; fi
+  if [ -f "${HOME}/$f" ]; then GOOD="$GOOD $f"; else MISS="$MISS $f"; fi
 done
 echo "存在 $(echo $GOOD | wc -w) 个 · 缺失：$MISS"
-tar -czf /root/_diag_dump.tgz $GOOD
-echo "打包 $(stat -c %s /root/_diag_dump.tgz) 字节"
+tar -czf ${HOME}/_diag_dump.tgz $GOOD
+echo "打包 $(stat -c %s ${HOME}/_diag_dump.tgz) 字节"
 echo "--- 包内含凭据的文件（应在本地被排除）---"
 for f in $GOOD; do
-  if grep -qiE 'seetacloud|connect\.nma|connect\.bjb|paramiko|password\s*=|pwd\s*=' "/root/$f"; then
+  if grep -qiE 'seetacloud|connect\.nma|connect\.bjb|paramiko|password\s*=|pwd\s*=' "${HOME}/$f"; then
     echo "  WARN $f"
   fi
 done

@@ -24,9 +24,9 @@ import urllib.request
 REPO = "wikimedia/wikisource"
 CONFIG = "20231201.zh"
 N_SHARD = 11
-OUT = pathlib.Path("/root/autodl-tmp/corpus-v21/books_zh")
+OUT = pathlib.Path("<CKPT_DIR>/corpus-v21/books_zh")
 TMP = pathlib.Path("/tmp/zhws")
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 UA = {"User-Agent": "Mozilla/5.0"}
 WENYAN = re.compile(r"[之乎者也矣焉曰其乃兮於]")
 CLASSICAL_CAP = int(0.30 * 200_000_000)

@@ -13,4 +13,4 @@ supp: 200 题 ← supp_200.json
   500 题 · 406s
   550 题 · 459s
   600 题 · 479s
-{"ckpt": "sft_expr-v0-b100.pt", "rows": 610, "out": "/root/autodl-tmp/eval/board/exprv0_610.jsonl", "secs": 484.5}
+{"ckpt": "sft_expr-v0-b100.pt", "rows": 610, "out": "<CKPT_DIR>/eval/board/exprv0_610.jsonl", "secs": 484.5}

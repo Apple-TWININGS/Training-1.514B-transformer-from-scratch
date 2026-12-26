@@ -57,7 +57,7 @@ for i, (q, want, groups, mx) in enumerate(ITEMS, start=6001):
     rows.append({"dim": "reasoning", "cls": "常识陷阱", "q": q, "want": want,
                  "check": {"all": groups, "len_max": 160}, "max_tok": mx, "id": i})
 
-for path in ("/root/autodl-tmp/bench/trick_20.json",):
+for path in ("<CKPT_DIR>/bench/trick_20.json",):
     with io.open(path, "w", encoding="utf-8") as f:
         json.dump(rows, f, ensure_ascii=False, indent=1)
     print(f"写出 {path} · {len(rows)} 题")

@@ -5,10 +5,10 @@ import pathlib
 
 import numpy as np
 
-V21 = pathlib.Path('/root/autodl-tmp/corpus-v21')
-NEW10 = pathlib.Path('/root/autodl-tmp/ladder_10b_final')
-INSTR = pathlib.Path('/root/autodl-tmp/corpus-v2-pilot1b/instr/part-000.bin')
-OUT = pathlib.Path('/root/autodl-tmp/corpus-v2-pilot1b2')
+V21 = pathlib.Path('<CKPT_DIR>/corpus-v21')
+NEW10 = pathlib.Path('<CKPT_DIR>/ladder_10b_final')
+INSTR = pathlib.Path('<CKPT_DIR>/corpus-v2-pilot1b/instr/part-000.bin')
+OUT = pathlib.Path('<CKPT_DIR>/corpus-v2-pilot1b2')
 TARGETS = {'zh_high': 400_000_000, 'instr': 200_000_000,
            'code_math': 200_000_000, 'en': 200_000_000}
 
@@ -37,7 +37,7 @@ def copy_v21(profile, out_path, target):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     manifest = {'eos': 1, 'vocab_size': 65536,
-                'tokenizer': '/root/autodl-tmp/tokenizer65k/tokenizer.json',
+                'tokenizer': '<CKPT_DIR>/tokenizer65k/tokenizer.json',
                 'corpus_version': 'v2-pilot1b2-20261203', 'profiles': {}}
     plan = {
         'zh_high': ('new10', sorted(NEW10.glob('*.bin'))),

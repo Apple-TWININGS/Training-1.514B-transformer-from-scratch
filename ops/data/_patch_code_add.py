@@ -11,8 +11,8 @@ import json
 import pathlib
 import shutil
 
-QUOTA = pathlib.Path("/root/v21/v21_quota_ACTIVE.json")
-TRAINER = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py")
+QUOTA = pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json")
+TRAINER = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py")
 NEW = "code_add"
 NEW_TOK = 1_800_000_000
 TAKE = {"code": 800_000_000, "en_edu": 1_000_000_000}

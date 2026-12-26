@@ -15,8 +15,8 @@ import random
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-ROOTS = [pathlib.Path("/root/autodl-tmp/corpus-v21"), pathlib.Path("/root/autodl-tmp/corpus-v20")]
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+ROOTS = [pathlib.Path("<CKPT_DIR>/corpus-v21"), pathlib.Path("<CKPT_DIR>/corpus-v20")]
 PROFILES = ["books_zh", "public_domain", "books_v5", "ultrafine_zh", "skypile_worker",
             "zh_extra", "news", "wiki_zh", "md_gov", "judgement_zh", "novel", "qa_v2"]
 BOILER = ("版权所有", "登录", "注册", "http", "下载App", "扫描二维码", "免责声明", "资料来源",

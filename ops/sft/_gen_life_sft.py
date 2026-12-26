@@ -5,7 +5,7 @@ V10 里这几类其实有，但非常薄：beijing_life 20、beijing_food 70、b
 beijing_culture 64、wiki_高校 102、wiki_城市 104、wiki_日常 554、food* 23 —— 合计约 1,000 条（0.3%）。
 
 做法（防编造）：把事实清单直接写进 system，要求「只依据清单回答，清单没有就说不知道」。
-产物：/root/autodl-tmp/sft/extra_20261124/life_sft.jsonl
+产物：<CKPT_DIR>/sft/extra_20261124/life_sft.jsonl
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ import urllib.request
 API = "https://api.deepseek.com/chat/completions"
 KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 MODEL = "deepseek-chat"
-OUT = pathlib.Path("/root/autodl-tmp/sft/extra_20261124/life_sft.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/extra_20261124/life_sft.jsonl")
 
 SYS = (
     "你在为一个小模型造中文生活类 SFT 数据。只依据下面的事实清单回答，清单里没有的就说「这个我不确定」。"

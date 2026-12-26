@@ -20,7 +20,7 @@ import re
 import subprocess
 
 UA = {"User-Agent": "Mozilla/5.0"}
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 UA_SKIP = re.compile(r"(微信公众号|扫码关注|https?://|www\.)")
 
 

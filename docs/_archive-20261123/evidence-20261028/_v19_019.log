@@ -1,9 +1,9 @@
 [07:46:58] ==== 0) 环境 ====
-autodl-container-ec234bbd2e-6f9f214f
+<CONTAINER>
 112
               total        used        free      shared  buff/cache   available
 Mem:           1007          35          30           2         940         963
-/dev/md127       80G   64G   17G  80% /root/autodl-tmp
+/dev/md127       80G   64G   17G  80% <CKPT_DIR>
 [07:46:58] ==== 1) sig：10 个 profile / 2.33B token / 32 workers ====
 [07:46:58] 文件 10 个 · 并行 32
 [07:46:59]   [1/10] book_cs        docs_sofar=372 tok=0.00B 1s

@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """在 002 上构建 fixed4 语料：fixed2 全部桶 + 4.5% 行为 replay（软链，不复制数据）。
 
-输出：/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed4/
+输出：<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed4/
 """
 import json, os, pathlib, shutil
 
-BASE = pathlib.Path("/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed2")
-SRC = pathlib.Path("/root/autodl-tmp/corpus-v2-full-v8ianneal-code18d")
-OUT = pathlib.Path("/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed4")
+BASE = pathlib.Path("<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed2")
+SRC = pathlib.Path("<CKPT_DIR>/corpus-v2-full-v8ianneal-code18d")
+OUT = pathlib.Path("<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed4")
 
 # 目标权重（%）：知识/代码/英文/中文保持 fixed2 比例，压缩 4.5% 给行为桶
 NEW_W = {

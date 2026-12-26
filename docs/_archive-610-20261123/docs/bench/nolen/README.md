@@ -9,5 +9,5 @@
 | supp_200 | 200 | 200 | 200 |
 | trick_20 | 20 | 20 | 20 |
 
-> 原卷保留在 `docs/bench/` 与 `/root/autodl-tmp/bench/`，旧分数仍可复现。
+> 原卷保留在 `docs/bench/` 与 `<CKPT_DIR>/bench/`，旧分数仍可复现。
 > 新版只保留 `len_min=20`，防止「一个字答案」骗过判据。

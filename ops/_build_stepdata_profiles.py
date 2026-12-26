@@ -19,7 +19,7 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 import zstandard as zstd  # noqa: E402
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 STEP = T / "stepdata"
 RAW = T / "corpus-raw"
 MIN_CHARS = 80

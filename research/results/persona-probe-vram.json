@@ -132,6 +132,6 @@
   "worst_case_free_mib": 52644,
   "verdict": "不会 —— 我的峰值远小于 L 档，L 档始终是最大消费者",
   "alloc_conf": "expandable_segments:True",
-  "note": "每次会话都是**一个** GPU 进程、串行；每次都在跑前写 /root/autodl-tmp/GPU_OWNER （记 pid/任务名/lqueue_pid/lqueue_mib_at_start），跑完 kill -0 与 /proc/<pid>/cmdline 双核通过后才清。全程没有碰过 L 档 pid 175457。"
+  "note": "每次会话都是**一个** GPU 进程、串行；每次都在跑前写 <CKPT_DIR>/GPU_OWNER （记 pid/任务名/lqueue_pid/lqueue_mib_at_start），跑完 kill -0 与 /proc/<pid>/cmdline 双核通过后才清。全程没有碰过 L 档 pid 175457。"
  }
 }

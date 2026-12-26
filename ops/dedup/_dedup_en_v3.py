@@ -31,7 +31,7 @@ import time
 import numpy as np
 
 EOS = 1
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 src = T / "corpus-clean" / "_quarantine" / "en.bin"
 dst = T / "corpus-clean" / "en_dedup.bin"
 CH = 8_000_000

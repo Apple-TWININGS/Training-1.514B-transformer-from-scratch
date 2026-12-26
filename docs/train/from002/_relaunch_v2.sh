@@ -4,15 +4,15 @@
 #
 # 用法： bash ops/train/_relaunch_v2.sh [日志后缀]
 set -eu
-cd /root/repo || exit 1
+cd ${HOME}/repo || exit 1
 
-MIXFILE=${MIXFILE:-/root/repo/ops/train/_mix_v2.json}
-LOG=/root/_train_v1416_${1:-r13}.log
-OUT=/root/autodl-tmp/ckpt_31b_v2
+MIXFILE=${MIXFILE:-${HOME}/repo/ops/train/_mix_v2.json}
+LOG=${HOME}/_train_v1416_${1:-r13}.log
+OUT=${CKPT_DIR}/ckpt_31b_v2
 
 [ -f "$MIXFILE" ] || { echo "✗ 没有 $MIXFILE"; exit 2; }
 #: 先校验 JSON（含 _comment 字段也能过），再压成一行传给 --mix
-MIX=$(/root/miniconda3/bin/python - "$MIXFILE" <<'PY'
+MIX=$(${HOME}/miniconda3/bin/python - "$MIXFILE" <<'PY'
 import json, sys
 m = json.load(open(sys.argv[1]))
 m.pop("_comment", None)
@@ -27,7 +27,7 @@ pkill -KILL -f '_train_1b_v2.py' 2>/dev/null || true
 sleep 3
 
 export NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 SAMPLER_FF=1 TRAIN_COMPILE=1
-nohup /root/miniconda3/bin/python -u /root/miniconda3/bin/torchrun \
+nohup ${HOME}/miniconda3/bin/python -u ${HOME}/miniconda3/bin/torchrun \
   --nproc_per_node=2 --master_port=29860 ops/train/_train_1b_v2.py \
   --micro 3 --seq 4096 --out "$OUT" \
   --stages 0.75,0.93 --mix "$MIX" --save-every 500 --log-every 50 \

@@ -14,7 +14,7 @@ import time
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, "/root/autodl-tmp/evrepo")
+sys.path.insert(0, "<CKPT_DIR>/evrepo")
 from research.pretrain500 import GPT500  # noqa: E402
 
 VOCAB = 65536
@@ -22,7 +22,7 @@ CFG = dict(d=1536, n_layer=32, n_head=12, n_kv=2, hidden=5120, max_seq=2048,
            modern=True, tie=True)
 SEQ = 2048
 TARGET = 20_600_000_000
-OUT = pathlib.Path("/root/eval/bench_1b_v3.json")
+OUT = pathlib.Path("<HOME>/eval/bench_1b_v3.json")
 
 
 def say(m):

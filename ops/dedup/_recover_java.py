@@ -41,7 +41,7 @@ import time
 import numpy as np
 
 EOS = 1
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 SRC = T / "corpus-clean" / "_quarantine" / "java_plus.bin"
 CODE = T / "corpus-clean" / "code_plus.bin"
 DST = T / "corpus-clean" / "java_residual.bin"

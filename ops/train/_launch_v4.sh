@@ -1,9 +1,9 @@
 #!/bin/bash
 # 校验 + 启动 v4 链。
 set -u
-T=/root/autodl-tmp
+T=${CKPT_DIR}
 D=$T/sft250m
-PY=/root/miniconda3/bin/python3.12
+PY=${HOME}/miniconda3/bin/python3.12
 
 echo "=== 1) 语法与 BOM ==="
 bash -n "$T/_chain_v4.sh" && echo "  ✓ 语法通过"
@@ -28,7 +28,7 @@ done
 echo
 echo "=== 3) 确认那 7 条 30k 真的都停了 ==="
 for n in 8 9 10 11 12 13 14; do
-  alive=$(pgrep -f "^bash /root/autodl-tmp/_chain$n\.sh$" >/dev/null && echo "还在" || echo "已停")
+  alive=$(pgrep -f "^bash ${CKPT_DIR}/_chain$n\.sh$" >/dev/null && echo "还在" || echo "已停")
   printf "  chain%-3s %s\n" "$n" "$alive"
 done
 echo "  正在跑的进程："
@@ -53,5 +53,5 @@ for f in "$D"/xl_chain*.log; do
 done
 echo
 echo "=== 6) 磁盘（砍掉 7 条臂的收益要等它们本来要产出的权重没产出）==="
-df -h /root/autodl-tmp | tail -1
+df -h ${CKPT_DIR} | tail -1
 date '+%F %T'

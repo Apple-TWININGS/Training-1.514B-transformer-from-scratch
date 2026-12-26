@@ -9,7 +9,7 @@
   控制符      C0 控制字符占比 > 0.1%
 
 用 tokenizer.decode_batch 批量解码（比逐篇快 2-3 倍），12 进程并行。
-输出 /root/scan/<profile>__<file>.npy（bool，True=保留）
+输出 <HOME>/scan/<profile>__<file>.npy（bool，True=保留）
 """
 from __future__ import annotations
 
@@ -23,9 +23,9 @@ from multiprocessing import Pool
 import numpy as np
 from tokenizers import Tokenizer
 
-T = pathlib.Path("/root/autodl-tmp")
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-SCAN = pathlib.Path("/root/scan")
+T = pathlib.Path("<CKPT_DIR>")
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+SCAN = pathlib.Path("<HOME>/scan")
 SCAN.mkdir(exist_ok=True)
 EOS = 1
 CH = 64 * 1024 * 1024

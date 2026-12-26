@@ -25,7 +25,7 @@ import time
 import urllib.request
 
 PAGE = "http://127.0.0.1:8765/ask"
-OUT = pathlib.Path(r"D:\from-laptop\dpo-math-verifiable.json")
+OUT = pathlib.Path(r"<LOCAL_DATA>\dpo-math-verifiable.json")
 
 
 def ask(prompt: str, temp: float, seed: int, model: str, n: int = 48) -> dict:

@@ -4,19 +4,19 @@ import sys
 
 import torch
 
-sys.path.insert(0, "/root/autodl-tmp/Training-a-transformer-from-scratch")
-sys.path.insert(0, "/root/autodl-tmp/Training-a-transformer-from-scratch/research")
+sys.path.insert(0, "<CKPT_DIR>/Training-a-transformer-from-scratch")
+sys.path.insert(0, "<CKPT_DIR>/Training-a-transformer-from-scratch/research")
 from pretrain500 import GPT500  # noqa: E402
 from tokenizers import Tokenizer  # noqa: E402
 
 ARCH = dict(vocab=65536, d=2304, n_layer=28, n_head=16, n_kv=4, hidden=5120,
             max_seq=4096, modern=True, tie=True)
-TOK = "/root/autodl-tmp/Training-a-transformer-from-scratch/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/Training-a-transformer-from-scratch/tokenizer65k/tokenizer.json"
 CKPTS = {
-    "v4(209)": "/root/autodl-tmp/ours/sft_v4.pt",
-    "soft_v5(209)": "/root/autodl-tmp/ours/sft_demo_soft_v5.pt",
-    "v6d(198)": "/root/autodl-tmp/ours/sft_v6d.pt",
-    "v7b(197)": "/root/autodl-tmp/ours/sft_v7b.pt",
+    "v4(209)": "<CKPT_DIR>/ours/sft_v4.pt",
+    "soft_v5(209)": "<CKPT_DIR>/ours/sft_demo_soft_v5.pt",
+    "v6d(198)": "<CKPT_DIR>/ours/sft_v6d.pt",
+    "v7b(197)": "<CKPT_DIR>/ours/sft_v7b.pt",
 }
 PROMPTS = [
     ("事实", "问：为什么高炉不能直接冶炼不锈钢？\n答："),

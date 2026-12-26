@@ -17,7 +17,7 @@
 用法
 ----
     CUDA_VISIBLE_DEVICES="" python _indoc_clean.py --profile books_zh \
-        --src /root/autodl-tmp/corpus-v21 --out /root/autodl-tmp/corpus-clean-v2
+        --src <CKPT_DIR>/corpus-v21 --out <CKPT_DIR>/corpus-clean-v2
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ import pathlib
 import re
 import sys
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 NOISE = re.compile(r"^\s*(?:\d{1,4}|第\s*\d+\s*页|返回顶部|https?://\S+|[^\w\u4e00-\u9fff]{1,10})\s*$")
 SPLIT = re.compile(r"(?<=[。！？；\n])")
 
@@ -51,8 +51,8 @@ def clean_doc(text: str) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--profile", required=True)
-    ap.add_argument("--src", default="/root/autodl-tmp/corpus-v21")
-    ap.add_argument("--out", default="/root/autodl-tmp/corpus-clean-v2")
+    ap.add_argument("--src", default="<CKPT_DIR>/corpus-v21")
+    ap.add_argument("--out", default="<CKPT_DIR>/corpus-clean-v2")
     ap.add_argument("--min-tokens", type=int, default=200)
     a = ap.parse_args()
 
@@ -61,7 +61,7 @@ def main() -> int:
 
     tk = Tokenizer.from_file(TOK)
     srcs = []
-    for root in (pathlib.Path(a.src), pathlib.Path("/root/autodl-tmp/corpus-v20")):
+    for root in (pathlib.Path(a.src), pathlib.Path("<CKPT_DIR>/corpus-v20")):
         d = root / a.profile
         if d.is_dir():
             srcs = sorted(d.glob("*.bin"))

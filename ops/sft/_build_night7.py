@@ -8,7 +8,7 @@ import pathlib
 import random
 
 RND = random.Random(20261128)
-ROOT = pathlib.Path("/root/autodl-tmp")
+ROOT = pathlib.Path("<CKPT_DIR>")
 
 
 def dedupe(rows):

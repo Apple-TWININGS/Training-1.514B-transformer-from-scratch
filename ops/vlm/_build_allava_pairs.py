@@ -12,17 +12,17 @@ import pathlib
 import random
 import zipfile
 
-JSON_PATH = "/root/autodl-tmp/vlm_data/raw/allava_laion/ALLaVA-Caption-LAION-4V.json"
-ZIPS = ["/root/autodl-tmp/vlm_data/raw/allava/images_0.zip",
-        "/root/autodl-tmp/vlm_data/raw/allava/images_1.zip"]
-OUT = pathlib.Path("/root/autodl-tmp/vlm_scene/allava")
+JSON_PATH = "<CKPT_DIR>/vlm_data/raw/allava_laion/ALLaVA-Caption-LAION-4V.json"
+ZIPS = ["<CKPT_DIR>/vlm_data/raw/allava/images_0.zip",
+        "<CKPT_DIR>/vlm_data/raw/allava/images_1.zip"]
+OUT = pathlib.Path("<CKPT_DIR>/vlm_scene/allava")
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=15000)
     ap.add_argument("--seed", type=int, default=20261126)
-    ap.add_argument("--out", default="/root/autodl-tmp/vlm_scene/allava_pairs.jsonl")
+    ap.add_argument("--out", default="<CKPT_DIR>/vlm_scene/allava_pairs.jsonl")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     rnd = random.Random(a.seed)

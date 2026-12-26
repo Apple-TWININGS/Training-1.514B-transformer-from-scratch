@@ -1,12 +1,12 @@
 #!/bin/bash
 # 看 v11（corpus-md 8 类）和 v12（ML 知识）的 manifest，判断怎么合并
 set -u
-T=/root/autodl-tmp
-PY=/root/miniconda3/bin/python
+T=${CKPT_DIR}
+PY=${HOME}/miniconda3/bin/python
 
 $PY - <<'PY'
 import json, pathlib
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("${CKPT_DIR}")
 for v in ("v10-t050", "v11", "v12"):
     p = T / f"corpus-{v}" / "manifest.json"
     if not p.is_file():

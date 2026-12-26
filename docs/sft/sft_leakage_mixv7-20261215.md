@@ -1,6 +1,6 @@
 # mix_v7 + fact_fix 泄漏审计（2026-12-15，051 实跑）
 
-文件：`/root/autodl-tmp/mix_v7_factfix.jsonl`（196,166 行 = mix_v7 195,594 + fact_fix 572）
+文件：`<CKPT_DIR>/mix_v7_factfix.jsonl`（196,166 行 = mix_v7 195,594 + fact_fix 572）
 口径：问题文本去标点/空白后完全重复（exact），或 char 6-gram Jaccard ≥ 0.5（near）。
 
 | 评测集 | exact（语料行） | near（语料行） | near（不同评测题） |
@@ -25,4 +25,4 @@
 1. **之前所有用 mix_v7 训出的 SFT 臂（V7@216.5k / SFT224.5k / 本次 factfix）在 610 与 fact227 上的绝对分数受污染**，尤其 fmt 和部分事实题会被记忆抬高。
 2. 本次 factfix 臂与 SFT224.5k 是同一 mix 基座上的对照，相对差异仍有参考意义；但对外/最终交付必须用**去泄漏后的 SFT 语料**重训基线并重测 610/fact227。
 3. 去泄漏建议：删除/改写 exact 命中的 12 行（610）+2 行（fact227）；tool 类 near 需剥离工具公共前缀后按题目正文匹配；knowledge/domain near 按事实去重或移出训练集；再做 open20_v2 复查。
-4. 之后每轮 SFT 训练前都跑 `ops/sft/_audit_sft_leakage.py`（本报告由该脚本生成，remote 原始报告 `/root/_sft_leakage_051.md`）。
+4. 之后每轮 SFT 训练前都跑 `ops/sft/_audit_sft_leakage.py`（本报告由该脚本生成，remote 原始报告 `<HOME>/_sft_leakage_051.md`）。

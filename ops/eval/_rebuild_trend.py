@@ -9,8 +9,8 @@ import json
 import pathlib
 from collections import defaultdict
 
-DIR = pathlib.Path("/root/monitor/rep")
-REPLAY = pathlib.Path("/root/_replay_map.json")
+DIR = pathlib.Path("<HOME>/monitor/rep")
+REPLAY = pathlib.Path("<HOME>/_replay_map.json")
 TOTAL = 1_261_393
 COLS = ["step", "progress", "profile", "distinct3_greedy", "distinct3_all",
         "rep_span_pct", "max_repeat_run_median", "max_repeat_run_p90",

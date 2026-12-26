@@ -19,7 +19,7 @@ import json
 import pathlib
 import re
 
-SRC = pathlib.Path("/root/autodl-tmp/sft/refusal_v4.jsonl")
+SRC = pathlib.Path("<CKPT_DIR>/sft/refusal_v4.jsonl")
 WS = re.compile(r"\s+")
 
 

@@ -24,8 +24,8 @@ NEW_ARMS = {
     "armB_S16_B200k_ms9": ("500M", "我们 · ms9 代码题库 300 题（Easy 1/20）"),
 }
 RUN = {
-    "armB_S16_B200k_ms5": pathlib.Path(r"D:\from-laptop\_021_eval\_bench_local_armB_S16_B200k_ms5.jsonl"),
-    "armB_S16_B200k_ms9": pathlib.Path(r"D:\from-laptop\_021_eval\_bench_local_armB_S16_B200k_ms9.jsonl"),
+    "armB_S16_B200k_ms5": pathlib.Path(r"<LOCAL_DATA>\_021_eval\_bench_local_armB_S16_B200k_ms5.jsonl"),
+    "armB_S16_B200k_ms9": pathlib.Path(r"<LOCAL_DATA>\_021_eval\_bench_local_armB_S16_B200k_ms9.jsonl"),
 }
 
 

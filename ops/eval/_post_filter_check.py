@@ -6,7 +6,7 @@ import statistics as st
 from collections import defaultdict
 
 rows = [json.loads(l) for l in
-        pathlib.Path("/root/autodl-tmp/ckpt_31b_v2/log.jsonl")
+        pathlib.Path("<CKPT_DIR>/ckpt_31b_v2/log.jsonl")
         .read_text(encoding="utf-8").splitlines() if l.strip()]
 new = [r for r in rows if int(r["step"]) >= 111000 and r.get("bucket")]
 print("重启后（>=111000）带桶标签的点 = %d" % len(new))

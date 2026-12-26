@@ -11,7 +11,7 @@ import pathlib
 import re
 from collections import Counter
 
-SFT = "/root/autodl-tmp/sft/pair_v9.json"
+SFT = "<CKPT_DIR>/sft/pair_v9.json"
 STRONG = re.compile(r"审计发现|审计问题|问题清单|整改通知|整改事项|审计意见书|"
                     r"内控缺陷清单|审计组|被审计|审计整改|违规问题")
 d = json.loads(pathlib.Path(SFT).read_text(encoding="utf-8"))
@@ -41,7 +41,7 @@ for i, tag, txt in both[:6]:
     print("#%d [%s]" % (i, tag))
     print("  " + txt[:300].replace("\n", " ⏎ "))
 
-pathlib.Path("/root/_sft_audit_findings.json").write_text(
+pathlib.Path("<HOME>/_sft_audit_findings.json").write_text(
     json.dumps({"n_strong": len(hit), "n_with_company": len(both),
                 "idx": [i for i, _, _ in hit], "tag": [t for _, t, _ in hit]},
                ensure_ascii=False, indent=1), encoding="utf-8")

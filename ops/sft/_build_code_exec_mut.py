@@ -22,14 +22,14 @@ import pathlib
 import re
 import sys
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 import importlib.util  # noqa: E402
 
-_spec = importlib.util.spec_from_file_location("bce", "/root/repo/ops/sft/_build_code_exec.py")
+_spec = importlib.util.spec_from_file_location("bce", "<HOME>/repo/ops/sft/_build_code_exec.py")
 bce = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(bce)  # noqa: PLC0415
 
-OUT_DIR = pathlib.Path("/root/autodl-tmp/sft/code_exec")
+OUT_DIR = pathlib.Path("<CKPT_DIR>/sft/code_exec")
 MAX_MUTANTS = 3
 
 

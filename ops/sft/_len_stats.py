@@ -7,8 +7,8 @@ import sys
 
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-SRC = "/root/autodl-tmp/sft/v7.jsonl"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+SRC = "<CKPT_DIR>/sft/v7.jsonl"
 tok = Tokenizer.from_file(TOK)
 
 rows = []

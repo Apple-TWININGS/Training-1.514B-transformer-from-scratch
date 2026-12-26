@@ -1,16 +1,16 @@
 """v9 p6: corpus-v8 全部 53 profile 的 1/64 内容定址指纹 + 文档统计（残余率基线）。
 
 与 p1 相同的哈希库，但按 v8 的实际文件（软链原样）逐个算。
-输出 /root/autodl-tmp/_v9work/fp8/<profile>.npy + p6_stats.json
+输出 <CKPT_DIR>/_v9work/fp8/<profile>.npy + p6_stats.json
 """
 import json, os, sys, time
 import numpy as np
 
-sys.path.insert(0, "/root/autodl-tmp/_v9work/code")
+sys.path.insert(0, "<CKPT_DIR>/_v9work/code")
 import v9lib as L
 
-ROOT = "/root/autodl-tmp/corpus-v8"
-OUT = "/root/autodl-tmp/_v9work/fp8"
+ROOT = "<CKPT_DIR>/corpus-v8"
+OUT = "<CKPT_DIR>/_v9work/fp8"
 SMASK = 63
 os.makedirs(OUT, exist_ok=True)
 

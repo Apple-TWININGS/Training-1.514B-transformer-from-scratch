@@ -11,8 +11,8 @@
   6) 输出 cleaned.jsonl + stats.json + preview.md
 
 用法：
-  python _clean_sft_pool.py --workdir /root/autodl-tmp/sft_src \
-      --out /root/autodl-tmp/sft_clean --workers 1
+  python _clean_sft_pool.py --workdir <CKPT_DIR>/sft_src \
+      --out <CKPT_DIR>/sft_clean --workers 1
 """
 from __future__ import annotations
 
@@ -99,8 +99,8 @@ def load_bench_texts(workdir: str) -> list[str]:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--workdir", default="/root/autodl-tmp/sft_src")
-    ap.add_argument("--out", default="/root/autodl-tmp/sft_clean")
+    ap.add_argument("--workdir", default="<CKPT_DIR>/sft_src")
+    ap.add_argument("--out", default="<CKPT_DIR>/sft_clean")
     ap.add_argument("--min-answer", type=int, default=60)
     ap.add_argument("--max-answer", type=int, default=4000)
     ap.add_argument("--bench-thr", type=float, default=0.30)

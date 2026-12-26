@@ -32,7 +32,7 @@ import time
 import numpy as np
 from tokenizers import Tokenizer
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 EOS = 1
 SHINGLE = 5
 SIG = 64

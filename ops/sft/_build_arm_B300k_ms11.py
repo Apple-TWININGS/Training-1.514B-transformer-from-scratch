@@ -9,9 +9,9 @@ import json
 import os
 import random
 
-SRC = "/root/autodl-tmp/sft/arms500"
-API = "/root/autodl-tmp/sft/api_gen"
-OUT = "/root/autodl-tmp/sft/arms500/arm_B300k_ms11.json"
+SRC = "<CKPT_DIR>/sft/arms500"
+API = "<CKPT_DIR>/sft/api_gen"
+OUT = "<CKPT_DIR>/sft/arms500/arm_B300k_ms11.json"
 
 BEHAV = ("tool_", "loop_", "format", "refusal", "honesty", "honest", "eq", "creative")
 CODE = ("code", "debug", "code_repo", "code_bank300")

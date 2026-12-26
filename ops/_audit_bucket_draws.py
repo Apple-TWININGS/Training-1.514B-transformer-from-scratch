@@ -13,15 +13,15 @@ import pathlib
 import sys
 import time
 
-sys.path.insert(0, "/root/repo")
-trainer = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py").read_text(encoding="utf-8")
+sys.path.insert(0, "<HOME>/repo")
+trainer = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py").read_text(encoding="utf-8")
 i = trainer.index("BUCKETS: dict[str, list[str]] = {")
 j = trainer.index("\n}", i) + 2
 ns = {}
 exec(trainer[i:j], ns)  # noqa: S102
 BUCKETS = ns["BUCKETS"]
 
-quota = json.loads(pathlib.Path("/root/v21/v21_quota_ACTIVE.json")
+quota = json.loads(pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json")
                    .read_text(encoding="utf-8"))["by_bucket"]
 
 from ops.corpus._block_sampler import BlockSampler  # noqa: PLC0415
@@ -57,7 +57,7 @@ for b in sorted(quota, key=lambda x: -quota[x]):
         bad.append(b)
     print(f"{b:<18}{got:>6}{exp:>8.1f}{ratio:>7.2f}{flag}")
 print("\n期望>=3 却一次没抽到:", bad or "无")
-out = pathlib.Path("/root/autodl-tmp/ckpt_31b_v2/bucket_draws.json")
+out = pathlib.Path("<CKPT_DIR>/ckpt_31b_v2/bucket_draws.json")
 out.write_text(json.dumps({"draws": n, "counts": dict(draws)}, ensure_ascii=False, indent=1),
                encoding="utf-8")
 print("已写", out)

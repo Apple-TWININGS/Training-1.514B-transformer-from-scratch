@@ -18,10 +18,10 @@
 #   bash sft_bulk_run.sh --preflight     # 只预检，不占显存
 #   bash sft_bulk_run.sh --preflight --allow-others   # 明知有别的进程仍要看预检结论
 set -u
-export PATH=/root/miniconda3/bin:$PATH
+export PATH=${HOME}/miniconda3/bin:$PATH
 export PYTHONIOENCODING=utf-8
 
-T=/root/autodl-tmp
+T=${CKPT_DIR}
 R=$T/Training-a-transformer-from-scratch
 OUT=$T/sft-bulk
 OWNER=$T/GPU_OWNER
@@ -119,7 +119,7 @@ import torch
 from research import posttrain as PT
 from research.sample import resolve_tokenizer
 
-OUT = pathlib.Path("/root/autodl-tmp/sft-bulk")
+OUT = pathlib.Path("${CKPT_DIR}/sft-bulk")
 pairs = json.loads((OUT / "sft-bulk-data.json").read_text(encoding="utf-8"))["sft"]
 torch.cuda.reset_peak_memory_stats()
 ck, meta = PT.load_ckpt(pathlib.Path("checkpoints/runs/e1e04d0216beee28.pt"), "cuda:0")

@@ -13,8 +13,8 @@ import io
 import json
 import re
 
-SRC = "/root/autodl-tmp/sft/arms500/arm_B200k_ms5.json"
-OUT = "/root/autodl-tmp/sft/arms500/ms13b_15k.json"
+SRC = "<CKPT_DIR>/sft/arms500/arm_B200k_ms5.json"
+OUT = "<CKPT_DIR>/sft/arms500/ms13b_15k.json"
 TARGET = 15_000
 
 BANNED = re.compile(r"(是正常的|很正常|属于正常|这很正常|都正常|算是正常)")

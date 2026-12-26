@@ -2,7 +2,7 @@
   "models": {
     "ours295": {
       "kind": "ours",
-      "path": "/root/autodl-tmp/agent_models/sft_chatfix-mix-b100-lr2.5e-6.pt",
+      "path": "<CKPT_DIR>/agent_models/sft_chatfix-mix-b100-lr2.5e-6.pt",
       "secs": 32.0,
       "rows": [
         {
@@ -190,7 +190,7 @@
     },
     "ours304": {
       "kind": "ours",
-      "path": "/root/autodl-tmp/agent_models/sft_legal-boost-b100-lr1e-6.pt",
+      "path": "<CKPT_DIR>/agent_models/sft_legal-boost-b100-lr1e-6.pt",
       "secs": 33.2,
       "rows": [
         {
@@ -397,7 +397,7 @@
     },
     "ours305": {
       "kind": "ours",
-      "path": "/root/autodl-tmp/agent_models/sft_safety-boost-b100-lr1e-6.pt",
+      "path": "<CKPT_DIR>/agent_models/sft_safety-boost-b100-lr1e-6.pt",
       "secs": 26.6,
       "rows": [
         {
@@ -558,7 +558,7 @@
     },
     "qwen25": {
       "kind": "hf",
-      "path": "/root/autodl-tmp/agent_models/qwen25-1.5b",
+      "path": "<CKPT_DIR>/agent_models/qwen25-1.5b",
       "secs": 9.8,
       "rows": [
         {
@@ -734,7 +734,7 @@
     },
     "cpm5": {
       "kind": "hf",
-      "path": "/root/autodl-tmp/minicpm5-1b",
+      "path": "<CKPT_DIR>/minicpm5-1b",
       "secs": 73.9,
       "rows": [
         {

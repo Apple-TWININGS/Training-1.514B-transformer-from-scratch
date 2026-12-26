@@ -12,7 +12,7 @@ import random
 import re
 import sys
 
-SFT = sys.argv[1] if len(sys.argv) > 1 else "/root/autodl-tmp/sft/sft_pro_v3.json"
+SFT = sys.argv[1] if len(sys.argv) > 1 else "<CKPT_DIR>/sft/sft_pro_v3.json"
 
 DOMAINS = {
     "印尼法规": (r"(印尼|印度尼西亚|Indonesia|PMK|Kemenkeu|id_regs|PwC|peraturan)", "id_regs"),

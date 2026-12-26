@@ -11,7 +11,7 @@
 差一倍以上。采样器的桶内权重就是按这个字段加权的，用旧的等于给 code 多派一倍。
 所以这里按 `_masked_sampler` 完全一样的口径重扫一遍，写成权威文件。
 
-    python _profile_audit.py --out /root/v21/v21_profile_tokens.json
+    python _profile_audit.py --out <HOME>/v21/v21_profile_tokens.json
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ import time
 
 import numpy as np
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from ops.corpus._masked_sampler import NEW, V20, _load_mask  # noqa: E402
 
 EOS = 1
@@ -58,10 +58,10 @@ def masked_tokens(shard: pathlib.Path, prof: str) -> tuple[int, int]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="/root/v21/v21_profile_tokens.json")
+    ap.add_argument("--out", default="<HOME>/v21/v21_profile_tokens.json")
     a = ap.parse_args()
 
-    prof = json.loads(pathlib.Path("/root/v21/v21_profiles.json").read_text())
+    prof = json.loads(pathlib.Path("<HOME>/v21/v21_profiles.json").read_text())
     out = {}
     t0 = time.time()
     for i, (name, info) in enumerate(sorted(prof.items()), 1):

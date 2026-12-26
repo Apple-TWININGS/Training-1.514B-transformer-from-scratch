@@ -6,13 +6,13 @@
 import json, os, sys, time
 import numpy as np
 
-sys.path.insert(0, "/root/autodl-tmp/_v9work/code")
+sys.path.insert(0, "<CKPT_DIR>/_v9work/code")
 import v9lib as L
 
-W = "/root/autodl-tmp/_v9work/j8"
+W = "<CKPT_DIR>/_v9work/j8"
 os.makedirs(W, exist_ok=True)
-OUT = "/root/autodl-tmp/_v9work"
-ROOT = "/root/autodl-tmp/corpus-v8"
+OUT = "<CKPT_DIR>/_v9work"
+ROOT = "<CKPT_DIR>/corpus-v8"
 SMASK = 7          # 1/8
 NB = 16
 SHIFT = 64 - 4

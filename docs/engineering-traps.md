@@ -74,10 +74,10 @@ crash:
   a hardcoded "3 seed". Watch for this shape anywhere a comparison is reduced to a bool.
 - **A queued job that fails hours later because of the shell it does not have.**
   `paramiko`'s `exec_command` is **not a login shell**, so `/etc/profile` is never
-  sourced and the interpreter on this image is only at `/root/miniconda3/bin/python` —
+  sourced and the interpreter on this image is only at `<HOME>/miniconda3/bin/python` —
   `/usr/bin` has no `python` and no `python3` at all. A pipeline script that waits on a
   sentinel and *then* calls `python` therefore runs for hours and dies with
-  `command not found`. Queue scripts now `export PATH=/root/miniconda3/bin:$PATH` and
+  `command not found`. Queue scripts now `export PATH=<HOME>/miniconda3/bin:$PATH` and
   assert `command -v python` **before** waiting, not when they first need it.
 - **A sentinel string left over from the previous failed attempt.** A chain script
   waited for `grep "全部结束"` in a log the previous run had already written that line
@@ -168,7 +168,7 @@ crash:
   done. It now reads the **last recorded step out of the log** and only accepts
   `>= 205156` as completion; anything less triggers a restart of the upstream stage (capped
   at 12 attempts). Also worth recording: the *sibling* waiter was broken differently — it had
-  no `cd`, ran with `cwd=/root`, and invoked the next stage by **relative path**, so that hop
+  no `cd`, ran with `cwd=<HOME>`, and invoked the next stage by **relative path**, so that hop
   would have silently done nothing. `bash -n` passed, the process was alive, and its log
   printed a heartbeat every ten minutes. **"The waiter is running" is not "the waiter can
   work"** — the check that finds this class of bug is

@@ -7,10 +7,10 @@ import pathlib
 import sys
 
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
-os.environ.setdefault("HF_HOME", "/root/hf")
+os.environ.setdefault("HF_HOME", "<HOME>/hf")
 from datasets import load_dataset  # noqa: E402
 
-OUT = pathlib.Path("/root/autodl-tmp/_stage_code")
+OUT = pathlib.Path("<CKPT_DIR>/_stage_code")
 OUT.mkdir(parents=True, exist_ok=True)
 LANGS = ["python", "javascript", "typescript", "java", "cpp"]
 TARGET = int(sys.argv[1]) if len(sys.argv) > 1 else 1_200_000_000

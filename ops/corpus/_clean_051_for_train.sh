@@ -3,12 +3,12 @@
 # 核验记录：
 #   17 个数据目录 —— 文件数与字节逐一对上（见 _ver_051_010.sh 输出）
 #   仓库 —— 010 已有的基础上，把 051 独有且 010 缺的 206 个代码/文本文件搬到
-#           /root/autodl-tmp/from-051/repo-uniq/（清单 md5 一致 f0dc3210…）；剩 293 个独有文件里
+#           ${CKPT_DIR}/from-051/repo-uniq/（清单 md5 一致 f0dc3210…）；剩 293 个独有文件里
 #           只有 4 个旧 run 权重（170acf62cc8c0ac8.pt/.best.pt、f3776979be55bb88.pt、5bb19dbc4c31875e.pt，
 #           共 4.5G）和 char-of-wiki330m 的分词缓存不搬，随本目录删除。
 #   corpus-md —— 010 顶层已有同一份（19/19 文件、051 独有 0）
 set -u
-T=/root/autodl-tmp
+T=${CKPT_DIR}
 echo '=== 删前 ==='
 df -h $T | tail -1
 du -sh $T 2>/dev/null

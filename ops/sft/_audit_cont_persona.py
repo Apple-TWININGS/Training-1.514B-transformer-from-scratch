@@ -38,7 +38,7 @@ for r in rows[:3]:
 
 #: 是否在训练集里（pair_v8_clean 在 002，这里查本地有无）
 print(f"\n=== 是否进了 pair_v8 ===")
-print("  pair_v8_clean.json 在 002 的 /root/autodl-tmp/sft/，本地无法直接查")
+print("  pair_v8_clean.json 在 002 的 <CKPT_DIR>/sft/，本地无法直接查")
 print(f"  但 pair_v8 的构建逻辑是遍历 final6 全部 *.jsonl → cont_persona **应该已包含**")
 
 print(f"\n=== 结论 ===")

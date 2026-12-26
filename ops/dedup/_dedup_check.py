@@ -6,7 +6,7 @@ import random
 import numpy as np
 
 #: 抽 3 个分片，看**文档内 8-gram 重复率**（复读最可能的来源：语料本身有重复段）
-shards = sorted(glob.glob("/root/autodl-tmp/corpus-65k/*.bin"))[:3]
+shards = sorted(glob.glob("<CKPT_DIR>/corpus-65k/*.bin"))[:3]
 print("分片:", [s.split("/")[-1] for s in shards])
 
 rng = random.Random(0)

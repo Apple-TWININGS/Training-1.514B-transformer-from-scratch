@@ -2,13 +2,13 @@
 # 200 条成本试点：5 类 × 40 条，workers=12，单批 8 题，max_tokens 1600，关思考。
 # 产物隔离到 .cache/code_sft_v2/pilot2，避免污染主池。
 set -u
-cd /root/code_sft_v3
+cd ${HOME}/code_sft_v3
 export DEEPSEEK_API_KEY=$(tr -d '\r\n' < .key)
 export CODE_SFT_CONC=12
 export GEN_BATCH=8
 export CODE_SFT_MAXTOK=1600
 export GEN_THINKING=0
-export CODE_SFT_OUTDIR=/root/code_sft_v3/.cache/code_sft_v2/pilot2
+export CODE_SFT_OUTDIR=${HOME}/code_sft_v3/.cache/code_sft_v2/pilot2
 mkdir -p "$CODE_SFT_OUTDIR" work/logs
 echo "PILOT2 start $(date -Is)"
 for spec in py_func:40 py_bugfix:40 py_data:40 sql:40 shell:40; do

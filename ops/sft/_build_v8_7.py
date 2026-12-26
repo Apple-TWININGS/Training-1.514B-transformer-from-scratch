@@ -4,9 +4,9 @@ import collections
 import json
 import pathlib
 
-SRC = pathlib.Path("/root/autodl-tmp/sft/v8_6.jsonl")
-EXTRA = pathlib.Path("/root/autodl-tmp/sft/beijing_extra.jsonl")
-OUT = pathlib.Path("/root/autodl-tmp/sft/v8_7.jsonl")
+SRC = pathlib.Path("<CKPT_DIR>/sft/v8_6.jsonl")
+EXTRA = pathlib.Path("<CKPT_DIR>/sft/beijing_extra.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/v8_7.jsonl")
 REP = 10
 
 rows = [json.loads(x) for x in SRC.read_text(encoding="utf-8").splitlines() if x.strip()]

@@ -42,8 +42,8 @@ import time
 G = pathlib.Path(r"D:\my_projects\_dsh_gpu")
 PY = sys.executable
 ENV = "gpu.env.b1b"
-JSONL = "/root/autodl-tmp/pretrain500/v3/V3.jsonl"
-OUTDIR = "/root/autodl-tmp/pretrain500/v3"
+JSONL = "<CKPT_DIR>/pretrain500/v3/V3.jsonl"
+OUTDIR = "<CKPT_DIR>/pretrain500/v3"
 LOG = pathlib.Path(r"D:\my_projects\_dsh_gpu\_monitor_v3.log")
 
 #: 预期阶段（token 数 → 该阶段的 rep4 合理区间）
@@ -79,7 +79,7 @@ def check_once(state: dict) -> list[str]:
     rc, out = ssh(f"tail -400 {JSONL} 2>/dev/null; echo '@@@'; "
                   f"nvidia-smi --query-gpu=utilization.gpu,memory.used "
                   f"--format=csv,noheader 2>/dev/null; echo '@@@'; "
-                  f"df -m /root/autodl-tmp 2>/dev/null | tail -1; echo '@@@'; "
+                  f"df -m <CKPT_DIR> 2>/dev/null | tail -1; echo '@@@'; "
                   f"ls -1 {OUTDIR}/*.pt 2>/dev/null | wc -l")
     if rc != 0:
         alerts.append(f"SSH 失败：{out[-120:]}")

@@ -7,8 +7,8 @@ import sys
 
 import torch
 
-sys.path.insert(0, "/root/autodl-tmp")
-sys.path.insert(0, "/root/autodl-tmp/evrepo")
+sys.path.insert(0, "<CKPT_DIR>")
+sys.path.insert(0, "<CKPT_DIR>/evrepo")
 from research.pretrain500 import GPT500  # noqa: E402
 from _muon_batched import MuonBatched, bench  # noqa: E402
 
@@ -50,7 +50,7 @@ def main():
         rows.append({"ns_steps": steps, "ms": round(t, 1), "rel_vs_5_pct": round(rel, 3)})
         print(f"  ns_steps={steps}: {t:7.1f} ms · 更新方向相对 5 步偏差 {rel:6.3f}%")
 
-    out = pathlib.Path("/root/eval/muon_ns_steps.json")
+    out = pathlib.Path("<HOME>/eval/muon_ns_steps.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\n写出 {out}")

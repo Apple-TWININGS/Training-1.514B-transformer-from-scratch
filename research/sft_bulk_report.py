@@ -18,7 +18,7 @@
 
 用法::
 
-    python -m research.sft_bulk_report --artifacts /root/autodl-tmp/sft-bulk \\
+    python -m research.sft_bulk_report --artifacts <CKPT_DIR>/sft-bulk \\
         --out-md 研究报告-SFT批量数据.md --batch 16
     python -m research.sft_bulk_report --artifacts … --out-md … --check
 

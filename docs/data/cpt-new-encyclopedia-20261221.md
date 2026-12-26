@@ -1,8 +1,8 @@
 # cpt_new/encyclopedia — 新增中文维基（20261201 dump）+ 高质量中文 edu 审计、清洗与去重 — 2026-12-21
 
-> 机器：002（112 核 / 1 TB 内存，`/root/autodl-tmp` 约 106G 可用；本轮下载+中间产物约 12G，已清理零字节 `.part` 文件，其 `.part.done` 目录留作断点记录）。
-> 输出：`002:/root/autodl-tmp/corpus-knowledge-cpt/cpt_new/encyclopedia/`（`zhwiki/` 2 shards、`zh_edu/` 8 shards、`manifest.json`、`zhwiki/manifest.json`、`zh_edu/manifest.json`、`_verify_final.json`、`_qa_encyclopedia.json`）。
-> tokenizer：`/root/autodl-tmp/tokenizer65k/tokenizer.json`（vocab 65,536，uint16 little-endian，**EOS=1**，PAD=0，无 post-processor；每篇末尾恰好一个 EOS，token id 不含 0/1）。
+> 机器：002（112 核 / 1 TB 内存，`<CKPT_DIR>` 约 106G 可用；本轮下载+中间产物约 12G，已清理零字节 `.part` 文件，其 `.part.done` 目录留作断点记录）。
+> 输出：`002:<CKPT_DIR>/corpus-knowledge-cpt/cpt_new/encyclopedia/`（`zhwiki/` 2 shards、`zh_edu/` 8 shards、`manifest.json`、`zhwiki/manifest.json`、`zh_edu/manifest.json`、`_verify_final.json`、`_qa_encyclopedia.json`）。
+> tokenizer：`<CKPT_DIR>/tokenizer65k/tokenizer.json`（vocab 65,536，uint16 little-endian，**EOS=1**，PAD=0，无 post-processor；每篇末尾恰好一个 EOS，token id 不含 0/1）。
 > **未训练、未改 checkpoint、未 git commit；只用新料**（没有用旧 ultrafine / ladder / megamath）。
 > 本报告所有 "token" 若未特别说明 = 根目录 manifest 口径：uint16 个数（**含每篇末尾 EOS**）；`content_tokens = tokens − docs`。
 
@@ -21,7 +21,7 @@
 ## 1. 交付清单
 
 ```
-002:/root/autodl-tmp/corpus-knowledge-cpt/cpt_new/encyclopedia/
+002:<CKPT_DIR>/corpus-knowledge-cpt/cpt_new/encyclopedia/
 ├── manifest.json                   # 总 manifest（profiles.zhwiki / profiles.zh_edu；含 source、dedup、qa、verify、每 shard sha256）
 ├── _verify_final.json              # 10 shard EOS/格式全量校验
 ├── _qa_encyclopedia.json           # 320+320 篇保留样本特征汇总 + 各 20 条抽检
@@ -45,7 +45,7 @@
 ```
 
 - 各 shard sha256 见 `manifest.json`（`profiles.*.sha256`）与 `_verify_final.json`。
-- 构建/审计脚本（002）：`/root/autodl-tmp/corpus-knowledge-cpt/_enc_build/`；本地同源副本：`ops/data/_cpt_new_encyclopedia/`；下载产物：`/root/autodl-tmp/new_src/zhwiki_latest/zhwiki-20261201-pages-articles.xml.bz2`、`/root/autodl-tmp/new_src/zh_edu_v2/00000.parquet`、`00001.parquet`。
+- 构建/审计脚本（002）：`<CKPT_DIR>/corpus-knowledge-cpt/_enc_build/`；本地同源副本：`ops/data/_cpt_new_encyclopedia/`；下载产物：`<CKPT_DIR>/new_src/zhwiki_latest/zhwiki-20261201-pages-articles.xml.bz2`、`<CKPT_DIR>/new_src/zh_edu_v2/00000.parquet`、`00001.parquet`。
 - 复现入口：`dl_par.py`（并行 range 下载）、`wiki_stage1.py`（XML→clean/filter）、`wiki_stage2.py`（tokenize+去重+gap 过滤）、`zh_edu_build.py clean|tokenize`、`build_new_target_index.py`、`verify_final.py`、`qa_audit.py`、`build_manifest.py`，以及 `wiki_clean_v2.py`、`zh_edu_clean.py`、`build_old_lead_index.py`、`shuffle_kept.py`。
 - 本地审计缓存：`ops/data/_cpt_new_encyclopedia/remote_result/`（manifest/stats/qa/verify/drop_samples/320 篇 QA 全文）。
 
@@ -65,9 +65,9 @@
 | 实际使用 URL | `https://ftp.acc.umu.se/mirror/wikimedia.org/dumps/zhwiki/20261201/zhwiki-20261201-pages-articles.xml.bz2`（Meta 列出的官方镜像；**官方直连实测只有 ~48 KB/s，6 连接并行 20s 仅 1.18MB**，3.47GB 不可行） |
 | 下载结果 | 24 连接分块并行，**867 s，均速 4.0 MB/s**，`dl_par.py`（curl + Range + 分块重试 + 逐块 .done + md5 校验后 rename） |
 | 许可 | CC BY-SA 4.0（Wikipedia） |
-| 本地路径 | `/root/autodl-tmp/new_src/zhwiki_latest/zhwiki-20261201-pages-articles.xml.bz2` |
+| 本地路径 | `<CKPT_DIR>/new_src/zhwiki_latest/zhwiki-20261201-pages-articles.xml.bz2` |
 
-> 说明：任务允许"太大/不可用时用 HF `wikimedia/wikipedia` 的 `20231101.zh` parquet，但必须说明日期"。实测最新 dump 可下（镜像），所以**使用最新 2026-12-01 官方 run**，没有用 2023-11 HF parquet（它比既有已用旧 dump 还旧 3 年，若使用几乎全是旧内容）。既有旧 `zhwiki_clean` 的来源经查是 2026-11-05 令牌化的 `new4/zhwiki`（2026-12-04 由 `/root/_clean_zhwiki.py` 过滤），不是 HF 2023-11；解码旧 raw 可见 2026 年事件（"2026国际篮联名人堂" 等）也佐证这一点。
+> 说明：任务允许"太大/不可用时用 HF `wikimedia/wikipedia` 的 `20231101.zh` parquet，但必须说明日期"。实测最新 dump 可下（镜像），所以**使用最新 2026-12-01 官方 run**，没有用 2023-11 HF parquet（它比既有已用旧 dump 还旧 3 年，若使用几乎全是旧内容）。既有旧 `zhwiki_clean` 的来源经查是 2026-11-05 令牌化的 `new4/zhwiki`（2026-12-04 由 `<HOME>/_clean_zhwiki.py` 过滤），不是 HF 2023-11；解码旧 raw 可见 2026 年事件（"2026国际篮联名人堂" 等）也佐证这一点。
 
 ### 2.2 zh_edu（`opencsg/chinese-fineweb-edu-v2`，2 shards）
 
@@ -78,7 +78,7 @@
 | **合计** | **1,945,138,380** | 两片独立校验 OK | **600,542** |
 
 - URL：`https://hf-mirror.com/datasets/opencsg/chinese-fineweb-edu-v2/resolve/main/data/00000.parquet`（同 `00001.parquet`）；HF 页面 `https://huggingface.co/datasets/opencsg/chinese-fineweb-edu-v2`；官方直连在此机不可达/超时，用 hf-mirror。
-- 下载：8 连接 × 8MB 分块并行（`dl_par.py`，每片 116 块，单块失败自动重试），两片分别约 7 min（平均 ~2.2MB/s）；本地 `/root/autodl-tmp/new_src/zh_edu_v2/`。
+- 下载：8 连接 × 8MB 分块并行（`dl_par.py`，每片 116 块，单块失败自动重试），两片分别约 7 min（平均 ~2.2MB/s）；本地 `<CKPT_DIR>/new_src/zh_edu_v2/`。
 - 抓取日期：**2026-12-21**（HF 仓库无逐文件发布日期字段；dataset card 声明 **apache-2.0**，并注明 v2 已 deprecated、推荐 V2.1；本轮按任务要求用 **v2**，不是 V2.1）。
 - Schema：`text: string`、`score: double`、`__index__: int64`、`source: string`。
 - 全量 census（两片）：字符 1,286,593,778，均值 2,144 字符/篇，p50=1,259，p90=3,765，p99=18,321；8 个上游来源（各片同分布）：
@@ -333,7 +333,7 @@ hash 同口径：`blake2b-128(doc tokens excl EOS)` 全文 + `blake2b-128(前 12
 ## 8. 复现命令（002）
 
 ```bash
-B=/root/autodl-tmp/corpus-knowledge-cpt/_enc_build
+B=<CKPT_DIR>/corpus-knowledge-cpt/_enc_build
 # 下载（或直接用已下好的 new_src 文件）：见 _enc_build/logs/zhwiki_dl.log / zh_edu_dl.log
 # zhwiki
 python $B/wiki_stage1.py        # ~854s, 48 worker: XML -> wiki_s1/kept_part-*.jsonl.gz + stage1_stats.json

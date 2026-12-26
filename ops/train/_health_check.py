@@ -11,19 +11,19 @@ import shutil
 import subprocess
 import time
 
-CK = pathlib.Path("/root/autodl-tmp/ckpt_31b_v2")
+CK = pathlib.Path("<CKPT_DIR>/ckpt_31b_v2")
 LOGJ = CK / "log.jsonl"
 def _latest_trainlog():
-    cands = sorted(pathlib.Path("/root").glob("_train_v1416_r*.log"),
+    cands = sorted(pathlib.Path("<HOME>").glob("_train_v1416_r*.log"),
                    key=lambda p: p.stat().st_mtime)
-    return cands[-1] if cands else pathlib.Path("/root/_train_v1416_r15.log")
+    return cands[-1] if cands else pathlib.Path("<HOME>/_train_v1416_r15.log")
 
 TRAINLOG = _latest_trainlog()
-REP_HB = pathlib.Path("/root/monitor/rep/.heartbeat")
-ARC_HB = pathlib.Path("/root/_archiver_auto.heartbeat")
-TREND = pathlib.Path("/root/monitor/rep/trend.csv")
-OUT = pathlib.Path("/root/_health.json")
-HIST = pathlib.Path("/root/_health.log")
+REP_HB = pathlib.Path("<HOME>/monitor/rep/.heartbeat")
+ARC_HB = pathlib.Path("<HOME>/_archiver_auto.heartbeat")
+TREND = pathlib.Path("<HOME>/monitor/rep/trend.csv")
+OUT = pathlib.Path("<HOME>/_health.json")
+HIST = pathlib.Path("<HOME>/_health.log")
 ARCH = CK / "archive"
 TOTAL = 183_105
 MILESTONES = {"85%": 155639, "90%": 164795, "93%": 170288, "96%": 175781, "100%": 183105}
@@ -98,7 +98,7 @@ def main():
                 pass
 
     #: ── 磁盘 ──
-    df = sh("df -BG /root/autodl-tmp | tail -1").split()
+    df = sh("df -BG <CKPT_DIR> | tail -1").split()
     if len(df) >= 4:
         h["disk_free_gb"] = int(df[3].rstrip("G"))
         if h["disk_free_gb"] < 40:

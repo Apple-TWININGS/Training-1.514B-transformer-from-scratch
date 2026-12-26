@@ -31,7 +31,7 @@ import pathlib
 import re
 import sys
 
-BENCH = pathlib.Path("/root/repo/docs/bench/bench_100_v1.json")
+BENCH = pathlib.Path("<HOME>/repo/docs/bench/bench_100_v1.json")
 if not BENCH.is_file():
     BENCH = pathlib.Path(__file__).resolve().parents[2] / "docs" / "bench" / "bench_100_v1.json"
 
@@ -240,7 +240,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", default="", help="ckpt 路径（跑推理）")
     ap.add_argument("--answers", default="", help="已有答案 jsonl（只判分）")
-    ap.add_argument("--out", default="/root/autodl-tmp/bench100_answers.jsonl")
+    ap.add_argument("--out", default="<CKPT_DIR>/bench100_answers.jsonl")
     ap.add_argument("--model", default="")
     ap.add_argument("--n", type=int, default=160)
     ap.add_argument("--temp", type=float, default=0.7)
@@ -301,11 +301,11 @@ def run_inference(a, bench: dict, cats: list[str], answers: dict) -> int:
     """跑模型生成答案。按 meta.arch 选 modern/legacy。"""
     import torch
     from tokenizers import Tokenizer
-    sys.path.insert(0, "/root/repo")
+    sys.path.insert(0, "<HOME>/repo")
     from research.pretrain500 import GPT500
 
     torch.manual_seed(1)
-    tk = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    tk = Tokenizer.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
     ck = torch.load(a.ckpt, map_location="cuda", weights_only=False)
     cfg = (ck.get("meta") or {}).get("arch_cfg") or {}
     if not cfg:

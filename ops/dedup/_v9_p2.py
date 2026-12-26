@@ -11,11 +11,11 @@
 import json, os, sys, time
 import numpy as np
 
-sys.path.insert(0, "/root/autodl-tmp/_v9work/code")
+sys.path.insert(0, "<CKPT_DIR>/_v9work/code")
 import v9lib as L
 
-FP = "/root/autodl-tmp/_v9work/fp"
-OUT = "/root/autodl-tmp/_v9work"
+FP = "<CKPT_DIR>/_v9work/fp"
+OUT = "<CKPT_DIR>/_v9work"
 st = json.load(open(os.path.join(FP, "p1_stats28.json")))
 SHARDS = sorted(st)
 NS = len(SHARDS)

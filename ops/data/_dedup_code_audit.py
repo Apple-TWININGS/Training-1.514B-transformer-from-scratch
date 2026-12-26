@@ -14,7 +14,7 @@ import sys
 
 import numpy as np
 
-ROOT = pathlib.Path("/root/autodl-tmp/corpus-v21")
+ROOT = pathlib.Path("<CKPT_DIR>/corpus-v21")
 CHUNK = 256
 TARGETS = {
     "code": "existing",
@@ -61,7 +61,7 @@ def main() -> int:
         report[name] = {"tokens": total_tok, "chunks": n, "dup": dup, "dup_rate": rate}
         print(f"{name:<10} {total_tok/1e9:7.3f}B token · {n:>9,} 块 · "
               f"与前面所有桶重复 {dup:>8,} ({rate*100:5.2f}%)", flush=True)
-    (pathlib.Path("/root/_dedup_report.json")).write_text(
+    (pathlib.Path("<HOME>/_dedup_report.json")).write_text(
         json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     print("\n结论：")
     for k, v in report.items():

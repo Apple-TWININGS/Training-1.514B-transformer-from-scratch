@@ -3,7 +3,7 @@
 import argparse, json, pathlib, sys
 import torch
 import torch.nn.functional as F
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500
 
 STRIP = ("module.", "_orig_mod.")
@@ -83,7 +83,7 @@ def main():
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     from tokenizers import Tokenizer
-    tok = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    tok = Tokenizer.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
     m = load(a.ckpt, "cuda", torch.bfloat16)
     out = []
     for kind, qs in (("simple", SIMPLE), ("complex", COMPLEX), ("identity", IDENTITY)):

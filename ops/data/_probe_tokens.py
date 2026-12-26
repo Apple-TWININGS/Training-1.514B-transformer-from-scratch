@@ -16,8 +16,8 @@ from collections import Counter
 
 import numpy as np
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-ROOT = "/root/autodl-tmp"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+ROOT = "<CKPT_DIR>"
 CHUNK = 50_000_000
 PROFILES = sys.argv[1:] or ["corpus-v21/mnbvc_clean", "corpus-v21/dl_wiki_zh",
                             "corpus-v21/ultrafine_zh", "corpus-v21/qa"]
@@ -53,7 +53,7 @@ def search(profile_dir: str, keys: dict) -> Counter:
 
 
 def main():
-    probes = json.load(io.open("/root/_zst_probe.json", encoding="utf-8"))
+    probes = json.load(io.open("<HOME>/_zst_probe.json", encoding="utf-8"))
     from tokenizers import Tokenizer
     tok = Tokenizer.from_file(TOK)
     keys = {}

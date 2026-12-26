@@ -17,7 +17,7 @@ API 花费 **≈¥16.1**（A 约 ¥12，B 约 ¥4），预算 ¥40，**未超**�
 ## 1. 先查：检索范围与结论
 
 检索了本地 `.cache/`、`data/sft/`、`docs/sft/`、`ops/sft/`、`ops/safety/`、`docs/bench/`，以及 019
-（`ssh -p 41577 root@connect.nma1.seetacloud.com`，含 `/root/` 与 `/root/repo/`）。
+（`ssh -p 41577 root@<TRAIN_HOST>`，含 `<HOME>/` 与 `<HOME>/repo/`）。
 本地按 JSONL 前 300 行扫描 schema 键（`code_read`/`code_output`/`predict_output`/`code_tests`），命中 **0 个文件**；
 019 上 `find` 只命中评测脚本（`ops/eval/_eval610.py`、`_board610_run.py`），无 SFT 数据。
 
@@ -237,7 +237,7 @@ A: 《一一》值得慢慢看
 复现：
 
 ```bash
-PY=C:/Users/夜神月GSK/AppData/Local/Programs/Python/Python312/python.exe
+PY=<USER_HOME>/AppData/Local/Programs/Python/Python312/python.exe
 $PY -X utf8 .cache/forge/gen_code610.py --out 1800 --workers 16 --batch-cmp 8 --over 1.55 \
     --jsonl data/sft/code610_v1.jsonl --stats .cache/forge/code610_stats.json
 $PY -X utf8 .cache/forge/validate_fmt.py && $PY -X utf8 .cache/forge/gen_fmt.py
@@ -246,5 +246,5 @@ $PY -X utf8 .cache/forge/verify_all.py && $PY -X utf8 .cache/forge/contam_check.
 ```
 
 > 环境备注：仓库 `.venv` 的 `python.exe` 是指向 `D:\Python\pythoncore-3.14-64\python.exe` 的坏 shim（该路径已不存在），
-> 本次全部用 `C:\Users\夜神月GSK\AppData\Local\Programs\Python\Python312\python.exe`（3.12.10，openai 3.65.0，paramiko 5.1.0）。
+> 本次全部用 `<USER_HOME>\AppData\Local\Programs\Python\Python312\python.exe`（3.12.10，openai 3.65.0，paramiko 5.1.0）。
 > 密钥只从 `.cache/_ds_key.txt` 读取，未写入任何仓库文件。

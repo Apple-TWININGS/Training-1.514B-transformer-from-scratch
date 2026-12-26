@@ -1,11 +1,11 @@
 set -u
-PY=/root/miniconda3/bin/python
-ls -la /root/autodl-tmp/_md8/ | head -30
+PY=${HOME}/miniconda3/bin/python
+ls -la ${CKPT_DIR}/_md8/ | head -30
 echo "=== _md8/fp inventory ==="
 $PY - <<'PY'
 import os, json, time
-D='/root/autodl-tmp/_md8/fp'
-S='/root/autodl-tmp/corpus-v13'
+D='${CKPT_DIR}/_md8/fp'
+S='${CKPT_DIR}/corpus-v13'
 man=json.load(open(S+'/manifest.json'))
 P=man['profiles']
 fs=sorted(os.listdir(D))
@@ -34,8 +34,8 @@ PY
 echo "=== which profiles in v13 are NOT covered by _md8/fp ==="
 $PY - <<'PY'
 import os, json
-D='/root/autodl-tmp/_md8/fp'
-S='/root/autodl-tmp/corpus-v13'
+D='${CKPT_DIR}/_md8/fp'
+S='${CKPT_DIR}/corpus-v13'
 man=json.load(open(S+'/manifest.json'))
 P=man['profiles']
 have={f[:-4] for f in os.listdir(D) if f.endswith('.npy') and os.path.exists(os.path.join(D,f))}

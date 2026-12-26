@@ -10,7 +10,7 @@ import io
 import json
 import sys
 
-sys.path.insert(0, "/root/autodl-tmp")
+sys.path.insert(0, "<CKPT_DIR>")
 import zstandard as zstd  # noqa: E402
 import pyarrow.parquet as pq  # noqa: E402
 from huggingface_hub import HfApi, hf_hub_download  # noqa: E402

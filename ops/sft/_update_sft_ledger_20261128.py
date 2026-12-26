@@ -14,7 +14,7 @@ from openpyxl.utils import get_column_letter
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 REPO = ROOT / "docs/sft/SFT版本记账-20261125.xlsx"
-DESK = pathlib.Path(r"C:\Users\夜神月GSK\Desktop\SFT版本阶梯-20261125.xlsx")
+DESK = pathlib.Path(r"<USER_HOME>\Desktop\SFT版本阶梯-20261125.xlsx")
 
 THIN = Side(style="thin", color="D9D9D9")
 BORDER = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)

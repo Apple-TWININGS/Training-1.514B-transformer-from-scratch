@@ -5,9 +5,9 @@
 
 ## 0. 怎么跑的
 
-- 机器：A800 80GB（`connect.nma1.seetacloud.com:15553`），跑之前 GPU 上**没有任何进程**（`nvidia-smi` 实测 0 MiB / 0%），只做推理，几秒钟一轮，没碰别人的活。
-- 基座：`/root/autodl-tmp/Training-a-transformer-from-scratch/checkpoints/runs/e1e04d0216beee28.pt`（`posttrain=None`，110,418,432 参数，分词器 char 23316，ctx 1024）
-- SFT：`/root/autodl-tmp/posttrain-sft-notes/sft-b.pt`（`posttrain=sft`）——该目录只有 `sft-a.pt`(800 步) / `sft-b.pt`(**2400 步**) / `sft-c.pt`(混合 800 步) 三个权重，2400 步即报告里的主臂（`训练报告-SFT笔记问答.md` §2）。
+- 机器：A800 80GB（`<TRAIN_HOST>:15553`），跑之前 GPU 上**没有任何进程**（`nvidia-smi` 实测 0 MiB / 0%），只做推理，几秒钟一轮，没碰别人的活。
+- 基座：`<CKPT_DIR>/Training-a-transformer-from-scratch/checkpoints/runs/e1e04d0216beee28.pt`（`posttrain=None`，110,418,432 参数，分词器 char 23316，ctx 1024）
+- SFT：`<CKPT_DIR>/posttrain-sft-notes/sft-b.pt`（`posttrain=sft`）——该目录只有 `sft-a.pt`(800 步) / `sft-b.pt`(**2400 步**) / `sft-c.pt`(混合 800 步) 三个权重，2400 步即报告里的主臂（`训练报告-SFT笔记问答.md` §2）。
 - 生成走**仓库自己的代码**：`research/sample.py` 的 `load_checkpoint` / `resolve_tokenizer` / `decode_loop`，模板走 `research/chat.py` 的 `QA_TEMPLATE = "问：{q}\n答："`；复读判定走 `research/posttrain.py` 的 `has_repetition`。两个模块的 md5 与本地仓库逐位相同（`chat.py 7b70b202…` / `sample.py ac20edfd…`）。
 - 唯一新增的东西是**固定 seed**：`chat.py` 自己没有 `torch.manual_seed`，而这次要求两模型在同参数下被问同一批题，所以在每次 `decode_loop` 前加一句 `torch.manual_seed(1234)`，其余全部照抄 chat.py 默认值。
 - 采样参数（两个模型、两个长度、全部 11 组，**完全一致**）：`temperature=0.8` `top_k=200` `top_p=0.95` `repeat_penalty=1.15` `greedy=False` `seed=1234`；生成长度上限 `n=96`（chat.py 默认）与 `n=200`（加长对照）各跑一遍。
@@ -16,12 +16,12 @@
 
 ```bash
 # 把驱动脚本传到 A800（仓库根，新文件，不覆盖任何既有文件）
-python ssh_run.py --env gpu.env.nma1.bak put _qa10_probe.py /root/autodl-tmp/Training-a-transformer-from-scratch/_qa10_probe.py
-python ssh_run.py --env gpu.env.nma1.bak put _qa10_seeds.py /root/autodl-tmp/Training-a-transformer-from-scratch/_qa10_seeds.py
+python ssh_run.py --env gpu.env.<TRAIN_HOST>.bak put _qa10_probe.py <CKPT_DIR>/Training-a-transformer-from-scratch/_qa10_probe.py
+python ssh_run.py --env gpu.env.<TRAIN_HOST>.bak put _qa10_seeds.py <CKPT_DIR>/Training-a-transformer-from-scratch/_qa10_seeds.py
 # 11 组 × 2 模型 × 2 个长度上限 = 44 次生成
-/root/miniconda3/bin/python _qa10_probe.py --out /root/autodl-tmp/qa10.json
+<HOME>/miniconda3/bin/python _qa10_probe.py --out <CKPT_DIR>/qa10.json
 # 多 seed 复核：q01/q03/q04 × seed 1234..1238 × 2 模型 = 30 次
-/root/miniconda3/bin/python _qa10_seeds.py --out /root/autodl-tmp/qa10-seeds.json
+<HOME>/miniconda3/bin/python _qa10_seeds.py --out <CKPT_DIR>/qa10-seeds.json
 # 仓库自带 CLI 的落盘记录（未固定 seed，仅作交叉验证，不入主表）
 bash run_cli_save.sh   # 依次跑 research.chat --ask / --template continue
 ```

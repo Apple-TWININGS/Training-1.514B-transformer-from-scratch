@@ -8,7 +8,7 @@
 产出两种训练样本：
   ① `tsinghua_qa`：按小标题切段 → prompt="关于清华计算机系（贵系），<标题>是什么情况？" answer=该段
   ② `tsinghua_doc`：长文按 800 字切块 → 续写式（前 1/3 当 prompt，后 2/3 当 answer）
-输出：D:\\from-laptop\\_bundle_tsinghua.jsonl.gz
+输出：<LOCAL_DATA>\\_bundle_tsinghua.jsonl.gz
 """
 import gzip
 import io
@@ -16,19 +16,19 @@ import json
 import os
 import re
 
-OUT = r"D:\from-laptop\_bundle_tsinghua.jsonl.gz"
+OUT = r"<LOCAL_DATA>\_bundle_tsinghua.jsonl.gz"
 MAXSEG = 800
 
 FILES = [
     r"C:\_work\audit_dedup\内部控制\贵系.txt",
-    r"C:\Users\夜神月GSK\Downloads\贵系大二.html",
-    r"C:\Users\夜神月GSK\Downloads\贵系大一V2.html",
-    r"C:\Users\夜神月GSK\Documents\HTML\校招\贵系校招矩阵.html",
-    r"C:\Users\夜神月GSK\Documents\HTML\工具\贵系培养方案.pdf",
+    r"<USER_HOME>\Downloads\贵系大二.html",
+    r"<USER_HOME>\Downloads\贵系大一V2.html",
+    r"<USER_HOME>\Documents\HTML\校招\贵系校招矩阵.html",
+    r"<USER_HOME>\Documents\HTML\工具\贵系培养方案.pdf",
     r"C:\my_projects\Training-a-transformer-from-scratch\docs\素材-卡片与叙事\清华校园V2.md",
     r"C:\my_projects\Training-a-transformer-from-scratch\docs\Python C++\清华大学计算机系数据结构期末复习笔记.md",
     r"D:\My Works\内部控制\贵系.docx",
-    r"C:\Users\夜神月GSK\Documents\HTML\校招\清华非全.pdf",
+    r"<USER_HOME>\Documents\HTML\校招\清华非全.pdf",
 ]
 HTML_DIR = r"C:\my_projects\HTML"
 TOPIC = "清华计算机系（贵系）"

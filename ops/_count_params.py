@@ -1,7 +1,7 @@
 import argparse
 import sys
 
-sys.path.insert(0, "/root/autodl-tmp/rf")
+sys.path.insert(0, "<CKPT_DIR>/rf")
 
 import torch
 

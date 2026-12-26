@@ -3,8 +3,8 @@
 """GRPO（无 critic，组内优势 + 规则奖励 + KL）—— 按 2026-11-19 方案落地（P2）。
 
 启动：
-  python ops/train/_grpo.py --init /root/autodl-tmp/ckpt_sft_v6.pt \
-      --pool .cache/rl_pool_v0.jsonl --out /root/autodl-tmp/ckpt_grpo_v6.pt \
+  python ops/train/_grpo.py --init <CKPT_DIR>/ckpt_sft_v6.pt \
+      --pool .cache/rl_pool_v0.jsonl --out <CKPT_DIR>/ckpt_grpo_v6.pt \
       --steps 600 --prompts 8 --group 8 --max-new 320 --lr 1e-6 --kl 0.001
 
 要点：
@@ -141,7 +141,7 @@ def main() -> int:
     ap.add_argument("--ref", default="", help="参考模型 ckpt（默认同 --init）")
     ap.add_argument("--pool", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
     ap.add_argument("--steps", type=int, default=600)
     ap.add_argument("--prompts", type=int, default=8, help="每步 prompt 数")
     ap.add_argument("--group", type=int, default=8, help="每 prompt 采样条数 G")
@@ -168,6 +168,12 @@ def main() -> int:
         raise SystemExit("pool 为空")
     print(f"RL pool {len(rows)} 题 · steps {a.steps} · G {a.group} · prompts/step {a.prompts}", flush=True)
     policy, ref, ev = build_models(a.init, a.ref or a.init, a.device)
+    # Preserve the text architecture in GRPO checkpoints so the standard
+    # evaluator can reconstruct the model without guessing n_head from shapes
+    # (the fallback wq.shape[0] // 64 is wrong for d=2304, heads=16).
+    _init_ck = torch.load(a.init, map_location="cpu", weights_only=False, mmap=True)
+    _arch_cfg = (_init_ck.get("meta") or {}).get("arch_cfg")
+    del _init_ck
     use_cuda = str(a.device).startswith("cuda")
     ac_ctx = (lambda: torch.autocast("cuda", dtype=torch.bfloat16)) if use_cuda else contextlib.nullcontext
     opt = torch.optim.AdamW(policy.parameters(), lr=a.lr, betas=(0.9, 0.95),
@@ -232,13 +238,15 @@ def main() -> int:
             snap = pathlib.Path(f"{a.out}.step{step}.pt")
             torch.save({"model": policy.state_dict(), "head": None,
                         "meta": {"grpo": {"steps": a.steps, "step": step, "lr": a.lr,
-                                          "group": a.group, "kl": a.kl, "pool": a.pool}}}, snap)
+                                          "group": a.group, "kl": a.kl, "pool": a.pool},
+                                  "arch_cfg": _arch_cfg}}, snap)
             print(f"  [轨迹] 存点 {snap.name}", flush=True)
     out = pathlib.Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     torch.save({"model": policy.state_dict(), "head": None,
                 "meta": {"grpo": {"steps": a.steps, "lr": a.lr, "group": a.group,
-                                  "kl": a.kl, "pool": a.pool, "prompts": a.prompts}}}, out)
+                                  "kl": a.kl, "pool": a.pool, "prompts": a.prompts},
+                          "arch_cfg": _arch_cfg}}, out)
     print(f"已存 {out}（{out.stat().st_size / 1e9:.2f} GB）", flush=True)
     return 0
 

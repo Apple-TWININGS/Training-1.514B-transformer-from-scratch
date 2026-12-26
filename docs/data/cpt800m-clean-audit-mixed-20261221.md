@@ -1,7 +1,7 @@
 # cpt800m_clean 第二轮独立复核：code / mnbvc（2026-12-21）
 
 > 审计人：audit-mixed（子代理，只读复核）
-> 对象：002 `/root/autodl-tmp/corpus-knowledge-cpt/cpt800m_clean/manifest.json` 的 **code**（`fixed2/new_foreign_code` clean，4 shard，120M 权重）与 **mnbvc**（`fixed2/new_zh_mnbvc` clean，22 shard，200M 权重）。只审这两个 profile（其余 wiki/subject/edu/k12 不在本次范围）。
+> 对象：002 `<CKPT_DIR>/corpus-knowledge-cpt/cpt800m_clean/manifest.json` 的 **code**（`fixed2/new_foreign_code` clean，4 shard，120M 权重）与 **mnbvc**（`fixed2/new_zh_mnbvc` clean，22 shard，200M 权重）。只审这两个 profile（其余 wiki/subject/edu/k12 不在本次范围）。
 > 方式：paramiko SFTP 只读随机读 002；本地 tokenizer 解码（md5 与远端一致）；**未修改 002 任何数据、未训练、未 commit**。
 > 本地脚本与样本：`.cache/cpt800m_clean_mixed_audit/`（完整片段/整篇文档/头 256 token/特征/校准命中均落盘）。
 > 背景对照：`docs/data/cpt800m-audit-mixed-20261221.md`（第一轮 raw 审计，本报告为第二轮）、`docs/data/cpt800m-clean-20261221.md`（清洗记录）、`docs/data/cpt800m-audit-knowledge-20261221.md`、`docs/data/code-clean-20261211.md`、`docs/data/MNBVC入库与全桶清洗-20261111.md`。
@@ -23,7 +23,7 @@
 
 ### 1.1 第二轮对象（只读核对）
 
-- manifest：`/root/autodl-tmp/corpus-knowledge-cpt/cpt800m_clean/manifest.json`
+- manifest：`<CKPT_DIR>/corpus-knowledge-cpt/cpt800m_clean/manifest.json`
   - md5 `44a23202f5e0146fb6f88dba2232ae68`，sha256 `51a2aacf79a508c719565545dcb4f54398415d7385d9168a21d8214f4785ef81`；
   - `corpus_version=knowledge-cpt-800m-clean-20261221`、`eos=1`、`vocab_size=65536`、`total_train_tokens=3,225,727,742`、`total_sample_weight=800,000,000`。
   - 本地副本：`.cache/cpt800m_clean_mixed_audit/cpt800m_clean_manifest_copy.json`。
@@ -33,7 +33,7 @@
 | code | 120M（15%） | 704,646,228 | 4 | `…/corpus-v2-full-v8ianneal-fixed2/new_foreign_code/clean__part-000..003.bin`（200.2M + 200.2M + 200.2M + 104.1M） |
 | mnbvc | 200M（25%） | 940,370,232 | 22 | `…/corpus-v2-full-v8ianneal-fixed2/new_zh_mnbvc/v8i2_mnbvc_clean__new_zh_mnbvc-000..022.bin`（无 -009；与同目录 `new_zh_mnbvc_clean/` 的 md5 完全一致） |
 
-- tokenizer：本地 `.cache/tok/tokenizer.json` 与远端 `/root/autodl-tmp/tokenizer65k/tokenizer.json` md5 均为 `d35c190f4e43d3ce8c15b1fb470ddb77`。
+- tokenizer：本地 `.cache/tok/tokenizer.json` 与远端 `<CKPT_DIR>/tokenizer65k/tokenizer.json` md5 均为 `d35c190f4e43d3ce8c15b1fb470ddb77`。
 - 清洗背景（只读 `_text_fix_stats.json` / `_code_clean_stats.json`）：
   - **code** = fixed2 的 `new_foreign_code` clean：从 780.97M token 清洗到 703.95M（694,620 篇；原 764,855 篇）。规则：前 30 行 license 标记→剥顶部 license 块；前 3 行 test 标记→丢整篇；sha1 文件级去重；<8 非空行或 <200 token 丢；中段开头（首非空行以 `)]},;:=+*&|<>?.` 开头 / 续行关键词 / 缩进 / U+FFFD / 括号不平衡）丢；tokenizer65k 重编码。**（注意：test 只看前 3 行，是本次漏网的直接原因。）**
   - **mnbvc** = fixed2 的 `new_zh_mnbvc`（= `new_zh_mnbvc_clean`）：v1 文本修复后再 v2 紧筛——`人民法院` / `判决书|裁定书` / `原告+被告` 整段丢（丢 115,362 篇 / 75.28M token，009 整片删、000/003/014 丢 88–100%）；赌博/彩票/棋牌等 40 词 + `bet|slot|casino` 整词再丢 16,815 篇 + 5,005 篇歧义词；最终 1,734,567 篇 / 938.64M body token（含 EOS 940.37M，22 片）。**第二轮重点就是它没覆盖到的“网页内容脏”。**

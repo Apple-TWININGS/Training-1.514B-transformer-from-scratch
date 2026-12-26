@@ -53,7 +53,7 @@ def main():
                        encoding="utf-8")
         results[p.stem] = summary
         print(p.stem, json.dumps(summary, ensure_ascii=False), flush=True)
-    pathlib.Path("/root/autodl-tmp/k12_calc_all.json").write_text(
+    pathlib.Path("<CKPT_DIR>/k12_calc_all.json").write_text(
         json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
 
 

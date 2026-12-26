@@ -1,5 +1,5 @@
 {
- "cont_data": "/root/autodl-tmp/sft-eos/cont-eos-data.json",
+ "cont_data": "<CKPT_DIR>/sft-eos/cont-eos-data.json",
  "n_tokens": 48,
  "stop_rule": "eos_then_tail",
  "stop_tail_chars": "。！？…",
@@ -49,7 +49,7 @@
  ],
  "stages": {
   "sft_A15_eos": {
-   "checkpoint": "/root/autodl-tmp/sft-eos-a15/sft-A15-eos.pt",
+   "checkpoint": "<CKPT_DIR>/sft-eos-a15/sft-A15-eos.pt",
    "rows": [
     {
      "family": "续写（留出笔记）",
@@ -5055,7 +5055,7 @@
   }
  },
  "calibration": {
-  "source": "/root/autodl-tmp/notes-task/notes-corpus + /root/autodl-tmp/cpt-task/cpt-mix-raw",
+  "source": "<CKPT_DIR>/notes-task/notes-corpus + <CKPT_DIR>/cpt-task/cpt-mix-raw",
   "windows_per_length": 300,
   "thresholds": {
    "16": {

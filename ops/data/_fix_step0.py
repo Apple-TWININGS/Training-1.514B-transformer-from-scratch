@@ -7,7 +7,7 @@
 import pathlib
 import shutil
 
-P = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py")
+P = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py")
 s = P.read_text(encoding="utf-8")
 
 if "step0 = int(_tokens_seen // per_step)" in s:

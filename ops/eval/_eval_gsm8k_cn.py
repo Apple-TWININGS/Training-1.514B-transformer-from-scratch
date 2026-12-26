@@ -10,17 +10,17 @@ import sys
 
 import torch
 
-sys.path.insert(0, "/root/repo")
-sys.path.insert(0, "/root/repo/ops/eval")
+sys.path.insert(0, "<HOME>/repo")
+sys.path.insert(0, "<HOME>/repo/ops/eval")
 import importlib.util
 
-spec = importlib.util.spec_from_file_location("ev610", "/root/repo/ops/eval/_eval610.py")
+spec = importlib.util.spec_from_file_location("ev610", "<HOME>/repo/ops/eval/_eval610.py")
 ev = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ev)
 
 from tokenizers import Tokenizer  # noqa: E402
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 
 
 def norm_num(s: str) -> str:
@@ -33,7 +33,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--name", default="model")
-    ap.add_argument("--data", default="/root/autodl-tmp/gsm8k_cn_eval.jsonl")
+    ap.add_argument("--data", default="<CKPT_DIR>/gsm8k_cn_eval.jsonl")
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-new", type=int, default=512)
     a = ap.parse_args()

@@ -32,7 +32,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT_JSONL = HERE / "_500m_watch.jsonl"
 DOC = ROOT / "docs" / "gpu-training" / "500m-巡检.md"
-REMOTE = "/root/autodl-tmp/pretrain500"
+REMOTE = "<CKPT_DIR>/pretrain500"
 TAGS = ("M500", "M500L")
 ENV = str(ROOT.parent / "_dsh_gpu" / "gpu.env.nma1b")   #: `ssh_run.py` 按 cwd 解析这个名字 ⇒ 给绝对路径
 SSH = ROOT.parent / "_dsh_gpu" / "ssh_run.py"   #: `_dsh_gpu` 在仓库**外面**（同级的另一个目录）
@@ -76,7 +76,7 @@ def probe() -> dict:
         ]) + "\n"
         raw = ssh(script)
         out["arms"][t] = parse_arm(raw)
-    df_script = "df -BG /root/autodl-tmp 2>/dev/null | tail -1\n"
+    df_script = "df -BG <CKPT_DIR> 2>/dev/null | tail -1\n"
     try:
         for line in ssh(df_script).splitlines():
             cells = line.split()

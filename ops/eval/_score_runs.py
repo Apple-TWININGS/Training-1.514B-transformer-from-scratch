@@ -10,7 +10,7 @@
 用法
 ----
     python ops/eval/_score_runs.py --bench docs/bench/bench300-v3.json \
-        --runs /root/autodl-tmp/v3_runs/*.jsonl
+        --runs <CKPT_DIR>/v3_runs/*.jsonl
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ import json
 import pathlib
 import sys
 
-sys.path.insert(0, "/root/repo" if pathlib.Path("/root/repo").is_dir() else ".")
+sys.path.insert(0, "<HOME>/repo" if pathlib.Path("<HOME>/repo").is_dir() else ".")
 from research.bench_judge import judge_item  # noqa: E402
 
 

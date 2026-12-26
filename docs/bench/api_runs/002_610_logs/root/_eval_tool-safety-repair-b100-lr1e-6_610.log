@@ -13,4 +13,4 @@ supp: 200 题 ← supp_200.json
   500 题 · 467s
   550 题 · 529s
   600 题 · 552s
-{"ckpt": "sft_tool-safety-repair-b100-lr1e-6.pt", "rows": 610, "out": "/root/autodl-tmp/eval/board/sft_tool-safety-repair-b100-lr1e-6_610.jsonl", "secs": 556.0}
+{"ckpt": "sft_tool-safety-repair-b100-lr1e-6.pt", "rows": 610, "out": "<CKPT_DIR>/eval/board/sft_tool-safety-repair-b100-lr1e-6_610.jsonl", "secs": 556.0}

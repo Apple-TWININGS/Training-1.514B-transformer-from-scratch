@@ -4,7 +4,7 @@
 不依赖 API 生成解答：解答由**我们自己的 canonical bank** 提供，保证正确；
 每条再用测试跑一遍，跑不通直接丢。这样 4,000 条里每一条都是「真的对」。
 
-产物：/root/autodl-tmp/sft/api_gen/code_textbook.jsonl
+产物：<CKPT_DIR>/sft/api_gen/code_textbook.jsonl
   {"prompt": "...", "answer": "def f(...):\\n    return ...", "tag": "code_textbook"}
 """
 from __future__ import annotations
@@ -13,7 +13,7 @@ import io
 import json
 import pathlib
 
-OUT = pathlib.Path("/root/autodl-tmp/sft/api_gen/code_textbook.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/api_gen/code_textbook.jsonl")
 
 #: (名字, 函数签名, 返回表达式/语句体, 题面（中文）, 测试 [(args, expected)])
 TASKS = [

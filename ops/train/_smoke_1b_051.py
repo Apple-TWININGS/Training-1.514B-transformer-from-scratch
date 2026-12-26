@@ -11,7 +11,7 @@
 
 用法（在 051 上）
 -----------------
-    cd /root/repo && python ops/train/_smoke_1b_051.py --steps 20 --bs 2 --seq 2048
+    cd <HOME>/repo && python ops/train/_smoke_1b_051.py --steps 20 --bs 2 --seq 2048
 """
 from __future__ import annotations
 

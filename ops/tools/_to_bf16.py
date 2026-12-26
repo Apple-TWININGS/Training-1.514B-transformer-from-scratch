@@ -9,8 +9,8 @@
 
 用法（在 021 上跑）
 ------------------
-    python ops/tools/_to_bf16.py --src /root/autodl-tmp/ckpt1p5/sft_v4.pt \
-                                --dst /root/autodl-tmp/ckpt1p5/sft_v4.bf16.pt
+    python ops/tools/_to_bf16.py --src <CKPT_DIR>/ckpt1p5/sft_v4.pt \
+                                --dst <CKPT_DIR>/ckpt1p5/sft_v4.bf16.pt
     python ops/tools/_to_bf16.py --check --src .../sft_v4.pt --dst .../sft_v4.bf16.pt
 
 `--check` 把两份权重都读回 CPU 逐张量比对：形状必须一致，数值差应远小于 bf16 的

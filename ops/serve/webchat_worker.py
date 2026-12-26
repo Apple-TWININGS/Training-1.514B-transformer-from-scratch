@@ -54,7 +54,7 @@ _NCPU = os.cpu_count() or 4
 _NTHREADS = int(os.environ.get("WEBCHAT_THREADS") or max(1, _NCPU // 2))
 torch.set_num_threads(_NTHREADS)
 
-REPO = pathlib.Path(r"D:\from-laptop\repo")
+REPO = pathlib.Path(r"<LOCAL_DATA>\repo")
 EVID = pathlib.Path(r"D:\my_projects\_eos_evidence")
 #: 250M 那套（底座 + SFT 出的臂）放在这里；文件名固定成 sft250m-best.pt，
 #: 换臂时只覆盖文件、不动代码 —— 免得每次调参都要改路径常量。
@@ -62,7 +62,7 @@ EVID = pathlib.Path(r"D:\my_projects\_eos_evidence")
 #: 2026-10-28：用户把 `D:\my_projects\_sft250m` 整体搬进了**项目库**：
 #:     D:\my_projects\Training-a-transformer-from-scratch\checkpoints\_sft250m
 #: 用户要求「权重在 D 盘的模型就连接 D 盘权重」⇒ D 盘优先，E 盘只作回落。
-SFT250 = pathlib.Path(r"D:\from-laptop\checkpoints")
+SFT250 = pathlib.Path(r"<LOCAL_DATA>\checkpoints")
 #: 补课 L1–L8（336M）的权重：在老盒子 1×A800 上训、收官后拉回本地放在这里。
 #: 与 `SFT250` 分开放，是为了**一眼看出哪些是「同一套考卷反复补课」那条线**的产物。
 LESSON = SFT250 / "lesson"
@@ -82,8 +82,8 @@ ARCHIVE = pathlib.Path(r"E:\模型权重备份\XL")
 #:    而人会以为「那些臂本来就不能用」。所以判据必须是「**盘上找得到就一定能点**」，
 #:    而不是「在某个写死的目录里找得到」。
 ARCHIVE_ROOTS = [
-    pathlib.Path(r"D:\from-laptop\checkpoints"),
-    pathlib.Path(r"D:\from-laptop\checkpoints\weights"),
+    pathlib.Path(r"<LOCAL_DATA>\checkpoints"),
+    pathlib.Path(r"<LOCAL_DATA>\checkpoints\weights"),
     #: ⭐ 2026-10-28：**D 盘（项目库内）优先** —— 用户把所有项目材料搬进
     #: `Training-a-transformer-from-scratch\checkpoints`，要求「权重在 D 盘的就连 D 盘」。
     #: 顺序即优先级，`find_archived` 按这个顺序返回第一个命中的。
@@ -203,7 +203,7 @@ REVIVE_FROM_E = {'xlSFv3fmt', 'xlSFv3novel', 'xlSFv3e60', 'xlSFv3ctl', 'r19b'}
 #: 里面有 config.json + model.safetensors + tokenizer*。`_load` 靠 `path.is_dir()`
 #: 分流到 transformers 那条路；MODELS 里这两种值混着放，页面按形状自己认。
 #: 2026-10-28：用户把它从 `_sft250m\hf` 移到了**项目库根目录** `Training-...\hf`。
-HF08 = pathlib.Path(r"D:\from-laptop\checkpoints\hf")
+HF08 = pathlib.Path(r"<LOCAL_DATA>\checkpoints\hf")
 sys.path.insert(0, str(REPO))
 
 from models.gpt import GPT, GPTConfig  # noqa: E402
@@ -912,7 +912,7 @@ def _load(key: str):
         #: 新栈用的是 65k 分词器；老的 `resolve_tokenizer(meta)` 按老 meta 字段找不到，
         #: 会退回 char 词表 ⇒ 生成出来的 token 全对不上（表现就是乱码 "\u000b�"）。
         from research import tok65k as _tok65k
-        #: ⚠️ meta 里记的 `tokenizer` 是**训练机上的绝对路径**（/root/autodl-tmp/...），
+        #: ⚠️ meta 里记的 `tokenizer` 是**训练机上的绝对路径**（<CKPT_DIR>/...），
         #: 本机不存在 ⇒ `tok65k.find_tokenizer` 会 `SystemExit`，而 SystemExit 不是 Exception，
         #: 外层 `except Exception` 抓不到 ⇒ 线程直接死掉，前端只收到 "open" 然后一直转圈。
         #: 所以**本机路径优先**，只有本机缺文件时才回落到 meta 里的提示。
@@ -3212,7 +3212,7 @@ class Handler(BaseHTTPRequestHandler):
                                        ensure_ascii=False).encode("utf-8"),
                        "application/json; charset=utf-8")
             return
-        path = pathlib.Path(r"D:\from-laptop\dialogues.jsonl")
+        path = pathlib.Path(r"<LOCAL_DATA>\dialogues.jsonl")
         path.parent.mkdir(parents=True, exist_ok=True)
         #: 关键：这里的 `答` 是**小模型自己**的回答，质量弱 —— 它只能当 DPO 的 rejected，
         #: 不能直接当 SFT 的 target。`答_teacher` 留给 DeepSeek 那边的好答案（chosen）。

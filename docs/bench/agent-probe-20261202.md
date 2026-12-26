@@ -10,7 +10,7 @@
 - 循环最多 8 轮；每轮执行模型给出的调用（如果一次给了多个，按顺序执行），把 observation 回填
 - `finish` 结束；按 workspace 状态 + 最终答案判分（不靠另请裁判）
 - 模型：我们的 295 / 304 / 305（1.5B SFT，自定义 GPT500 栈）；阿里 Qwen2.5-1.5B-Instruct；CPM MiniCPM5-1B（LllamaForCausalLM，chat template，`enable_thinking=False`）
-- 机器：021 A800；脚本 `ops/eval/_agent_probe.py`；原始报告 `/root/agent_report_full.json`
+- 机器：021 A800；脚本 `ops/eval/_agent_probe.py`；原始报告 `<HOME>/agent_report_full.json`
 
 ## 任务（5）
 

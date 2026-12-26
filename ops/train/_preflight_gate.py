@@ -2,7 +2,7 @@
 """重启前总闸门：把这次和昨晚发现的所有问题逐条验证。
 
 退出码 0 = 全绿可启动；1 = 有 FAIL；2 = 只有 WARN。
-用法：python /root/_preflight_gate.py [--after-stop]
+用法：python <HOME>/_preflight_gate.py [--after-stop]
      --after-stop：额外检查端口已释放 / 显存已归零（停机后才成立）
 """
 import ast
@@ -13,14 +13,14 @@ import pathlib
 import subprocess
 import sys
 
-CFG = pathlib.Path("/root/repo/config-1_5b.yaml")
-TRAINER = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py")
-QUOTA = pathlib.Path("/root/v21/v21_quota_ACTIVE.json")
-PROF = pathlib.Path("/root/v21/v21_profiles_v3.json")
-CK = pathlib.Path("/root/autodl-tmp/ckpt_31b_v2")
-NEW = pathlib.Path("/root/autodl-tmp/corpus-v21")
-V20 = pathlib.Path("/root/autodl-tmp/corpus-v20")
-MASK = pathlib.Path("/root/v21/masks")
+CFG = pathlib.Path("<HOME>/repo/config-1_5b.yaml")
+TRAINER = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py")
+QUOTA = pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json")
+PROF = pathlib.Path("<HOME>/v21/v21_profiles_v3.json")
+CK = pathlib.Path("<CKPT_DIR>/ckpt_31b_v2")
+NEW = pathlib.Path("<CKPT_DIR>/corpus-v21")
+V20 = pathlib.Path("<CKPT_DIR>/corpus-v20")
+MASK = pathlib.Path("<HOME>/v21/masks")
 AFTER_STOP = "--after-stop" in sys.argv
 
 R = {"OK": [], "WARN": [], "FAIL": []}
@@ -100,7 +100,7 @@ if qver == "v14.17":
 else:
     fail(f"A7 config.meta.quota = {qver}（应为 v14.17）")
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 import ops.train._train_1b_v2 as T  # noqa: E402
 
 if str(T.QUOTA) == str(QUOTA):
@@ -195,7 +195,7 @@ else:
 import numpy as np  # noqa: E402
 from tokenizers import Tokenizer  # noqa: E402
 
-tk = Tokenizer.from_file("/root/autodl-tmp/tok65k/tokenizer.json")
+tk = Tokenizer.from_file("<CKPT_DIR>/tok65k/tokenizer.json")
 a = np.asarray(np.memmap(sh[0], dtype=np.uint16, mode="r"), dtype=np.int64)
 neos = int((a == 1).sum())
 nzero = int((a == 0).sum())
@@ -278,7 +278,7 @@ else:
 
 #: ─────────────────────────── F 环境 ───────────────────────────
 sec("F 环境与进程")
-du = subprocess.run(["df", "-B1", "/root/autodl-tmp"], capture_output=True, text=True)
+du = subprocess.run(["df", "-B1", "<CKPT_DIR>"], capture_output=True, text=True)
 free = int(du.stdout.splitlines()[1].split()[3])
 if free > 40e9:
     ok(f"F1 磁盘空闲 {free/1e9:.0f} GB（>40 GB）")

@@ -18,7 +18,7 @@ import time
 import requests
 
 API = "https://api.deepseek.com/chat/completions"
-KEY = os.environ.get("DEEPSEEK_API_KEY", "sk-5307ebd4e6b94eff88159d8d52011b61")
+KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 OUT = pathlib.Path("ops/safety/targeted_refusal_dpo_v1.jsonl")
 RND = random.Random(20261129)
 

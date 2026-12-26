@@ -3,19 +3,19 @@
 # ② 验收 v7 账目
 # ③ 报告
 set -u
-T=/root/autodl-tmp
-PY=/root/miniconda3/bin/python
+T=${CKPT_DIR}
+PY=${HOME}/miniconda3/bin/python
 
 echo "════ ① 建 corpus-current → corpus-v7 ════"
 ln -sfn $T/corpus-v7 $T/corpus-current
 ls -la $T/corpus-current | sed 's/^/  /'
-echo "  ⇒ 以后训练用 --corp /root/autodl-tmp/corpus-current"
+echo "  ⇒ 以后训练用 --corp ${CKPT_DIR}/corpus-current"
 
 echo
 echo "════ ② corpus-v7 验收 ════"
 $PY - <<'PY'
 import json, pathlib
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("${CKPT_DIR}")
 m = json.loads((T / "corpus-v7" / "manifest.json").read_text(encoding="utf-8"))
 print(f"  dedup_checked   = {m.get('dedup_checked')}")
 print(f"  gate_version    = {m.get('dedup_gate_version')}")

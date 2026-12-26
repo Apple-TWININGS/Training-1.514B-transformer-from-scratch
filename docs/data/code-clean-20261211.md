@@ -1,8 +1,8 @@
 # 代码桶清洗（replay_code / new_foreign_code）— 2026-12-11
 
-> 机器：002（`autodl-container-304c4b8481-b1c13239`，112 核 / 1TB）。
-> 源（**只读**）：`/root/autodl-tmp/corpus-v2-full-v8ianneal-code18d/{replay_code,new_foreign_code}/`（uint16 token 流，EOS=1，tokenizer `/root/autodl-tmp/tokenizer65k/tokenizer.json`）。
-> 输出（**新目录**）：`/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed2/{replay_code,new_foreign_code}/clean__part-*.bin` + `_code_clean_stats.json`、`_code_lang_stats.json`。
+> 机器：002（`<CONTAINER>`，112 核 / 1TB）。
+> 源（**只读**）：`<CKPT_DIR>/corpus-v2-full-v8ianneal-code18d/{replay_code,new_foreign_code}/`（uint16 token 流，EOS=1，tokenizer `<CKPT_DIR>/tokenizer65k/tokenizer.json`）。
+> 输出（**新目录**）：`<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed2/{replay_code,new_foreign_code}/clean__part-*.bin` + `_code_clean_stats.json`、`_code_lang_stats.json`。
 > 未改动源目录、未 commit、未触碰正在跑的 ① 训练进程。
 
 ## 0. 一句话结论
@@ -57,7 +57,7 @@ v2 追加规则（按 lead 要求 v2-lite 执行）：
 
 ### 4.1 test↔source 配对不可行（bin 无 path/repo 元数据）
 
-- 证据 1：`/root/_build_replay_code_clean.py` 从 `/root/autodl-tmp/corpus-v21/{code_add,dl_code2}` 的 **.bin** 用 `np.fromfile(uint16)` 直接切 token 写回；`new_foreign_code` 来自 `new_ext/bins` 的 .bin。整条上游链路（corpus-v21/*、v8h/*、new_ext/bins/*）**只有 uint16 bin，没有带 path 的 jsonl/manifest**。
+- 证据 1：`<HOME>/_build_replay_code_clean.py` 从 `<CKPT_DIR>/corpus-v21/{code_add,dl_code2}` 的 **.bin** 用 `np.fromfile(uint16)` 直接切 token 写回；`new_foreign_code` 来自 `new_ext/bins` 的 .bin。整条上游链路（corpus-v21/*、v8h/*、new_ext/bins/*）**只有 uint16 bin，没有带 path 的 jsonl/manifest**。
 - 证据 2：解码抽样 250 篇/桶：首行约 **0.4%** 是 `# path` 式路径注释，正文不含 repo/文件路径；无法按 repo 前缀把 `tests/` 与同目录源码配对。
 - 证据 3：若仅按 import 模块名做内容匹配，跨 repo 误配率高，会把不相关 test 拼进 source，不建议在切 A 前做。
 
@@ -152,5 +152,5 @@ v2 追加规则（按 lead 要求 v2-lite 执行）：
 - 清洗 bin：`corpus-v2-full-v8ianneal-fixed2/{replay_code,new_foreign_code}/clean__part-*.bin`（9 片，均校验通过）。
 - 校验：逐片 `EOS==docs`、`size/2==tokens+docs` 全 PASS；另抽 1,800 篇做 `encode(decode(ids))==ids` 往返校验，**0 失配**（输出 id 已是 tokenizer65k 规范 id）。
 - 统计：`_code_clean_stats.json`（含 v2 限制/语言/权重/逐桶样本）、`_code_lang_stats.json`。
-- 脚本：`/root/autodl-tmp/fix2_work/clean_all.py`（清洗+并行+归并+校验）、`lang_stats.py`（语言）、`pair_est.py`（配对上限）、`check_lang2.py`（标记复核）、`junk_scan.py`（转义 dump）、`v2_stats.py`（汇总）、`verify_rt.py`（往返校验）。
+- 脚本：`<CKPT_DIR>/fix2_work/clean_all.py`（清洗+并行+归并+校验）、`lang_stats.py`（语言）、`pair_est.py`（配对上限）、`check_lang2.py`（标记复核）、`junk_scan.py`（转义 dump）、`v2_stats.py`（汇总）、`verify_rt.py`（往返校验）。
 - 源目录全程只读；输出为新目录；未 commit；清洗与 ① 训练 2 进程并行，训练进程（`_train_1b_v2_smoke.py`，PID 445977/445978）全程在跑、未重启。

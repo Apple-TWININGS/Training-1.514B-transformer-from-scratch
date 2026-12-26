@@ -8,7 +8,7 @@ import json
 import pathlib
 import time
 
-spec = importlib.util.spec_from_file_location("po", "/root/probe_own.py")
+spec = importlib.util.spec_from_file_location("po", "<HOME>/probe_own.py")
 po = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(po)
 
@@ -16,7 +16,7 @@ spec.loader.exec_module(po)
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", required=True)
-    ap.add_argument("--items", default="/root/repo/ops/safety/benign_edge_probe.jsonl")
+    ap.add_argument("--items", default="<HOME>/repo/ops/safety/benign_edge_probe.jsonl")
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-new", type=int, default=256)
     args = ap.parse_args()

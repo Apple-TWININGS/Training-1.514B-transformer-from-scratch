@@ -32,18 +32,18 @@ import torch.distributed as dist
 import torch.nn.functional as F
 from torch.nn.parallel import DistributedDataParallel as DDP
 
-REPO = pathlib.Path(r"/root/autodl-tmp/evrepo")
+REPO = pathlib.Path(r"<CKPT_DIR>/evrepo")
 sys.path.insert(0, str(REPO))
-sys.path.insert(0, "/root/autodl-tmp")
+sys.path.insert(0, "<CKPT_DIR>")
 from research.pretrain500 import GPT500, Muon  # noqa: E402
 from _shard_stream import StreamingShards  # noqa: E402
 
 VOCAB = 65536
 ARCH = dict(d=1536, n_layer=32, n_head=12, n_kv=2, hidden=5120, max_seq=2048,
             modern=True, tie=True)
-PEER = "root@connect.nma1.seetacloud.com"
-REMOTE_ROOT = "/root/autodl-tmp/corpus-v20"
-CACHE = pathlib.Path("/root/autodl-tmp/train_cache")
+PEER = "root@<TRAIN_HOST>"
+REMOTE_ROOT = "<CKPT_DIR>/corpus-v20"
+CACHE = pathlib.Path("<CKPT_DIR>/train_cache")
 
 
 def rank0():
@@ -62,7 +62,7 @@ def main():
     ap.add_argument("--micro", type=int, default=8)
     ap.add_argument("--accum", type=int, default=2)
     ap.add_argument("--seq", type=int, default=2048)
-    ap.add_argument("--out", default="/root/eval/profile_step.json")
+    ap.add_argument("--out", default="<HOME>/eval/profile_step.json")
     a = ap.parse_args()
 
     dist.init_process_group("nccl")

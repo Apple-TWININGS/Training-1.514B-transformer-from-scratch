@@ -1,6 +1,6 @@
 # corpus-v2-full-v8 语料审计（独立抽样，2026-12-04）
 
-> 审计对象：`/root/autodl-tmp/corpus-v2-full-v8`（002 训练机），用于 CPT v8。
+> 审计对象：`<CKPT_DIR>/corpus-v2-full-v8`（002 训练机），用于 CPT v8。
 > 方式：**只读 + 轻量抽样**，未改语料、未动训练进程、未 git commit。
 > 抽样脚本与原始结果在远端 `/tmp/v8_audit.py`、`/tmp/v8_audit.json`（70 KB）、`/tmp/v8_audit.log`；本机只在临时目录保留副本。
 > 本报告是本次唯一写入仓库的文件。
@@ -22,7 +22,7 @@
 
 | 项 | 值 |
 |---|---|
-| 语料 | `/root/autodl-tmp/corpus-v2-full-v8`，manifest 内 `corpus_version` 仍写 `v2-full-v7-20261204`（元数据未更新） |
+| 语料 | `<CKPT_DIR>/corpus-v2-full-v8`，manifest 内 `corpus_version` 仍写 `v2-full-v7-20261204`（元数据未更新） |
 | 规模 | 15 profiles / 348 分片 / **42,220,623,616 token**（uint16，约 84.4 GB） |
 | 格式 | EOS=1；`<|pad|>`=0、`<|user|>`=2、`<|assistant|>`=3（词汇表 65536） |
 | 每 profile 抽样 | **10 个窗口**，每窗口 ≤ **4,000,000 token**；≥10 分片 → 10 个不同分片各取随机偏移；<10 分片 → 10 个互不重叠的分段 |
@@ -30,7 +30,7 @@
 | 文档级样本 | **1,100,194 篇**窗口内完整文档做 token-sha1；**23,838 篇**解码做质量/模板文本指标（每 profile 1,443–1,600 篇） |
 | 13-gram | 每个窗口整段流做 13-gram 指纹（13 个位置各乘随机 64-bit 再异或；含 EOS 的 gram 丢弃）；共 576.4M 个 gram；跨桶比较用每 profile **4M gram 查询子集**去查另一 profile 全抽样 gram 集 |
 | 运行开销 | 单进程 `nice 10` + `ionice -c3`，**142.5 s**，读约 1.18 GB；机器 112 核、训练占 2×A800 100%，采样期间 loadavg 9.4→14.5，训练未受影响（只读打开语料） |
-| 时间点 | 23:36–23:42 抽样；语料 23:30 重建（`extra_zh_story_clean` 23:30:05、manifest 23:30:08），运行中的 v8 run（`/root/_v7_full6.log`，23:30:34 启动，`V2_CORP=corpus-v2-full-v8`）读的就是这套数据 |
+| 时间点 | 23:36–23:42 抽样；语料 23:30 重建（`extra_zh_story_clean` 23:30:05、manifest 23:30:08），运行中的 v8 run（`<HOME>/_v7_full6.log`，23:30:34 启动，`V2_CORP=corpus-v2-full-v8`）读的就是这套数据 |
 | 备注 | 150 个窗口中 2 个是分片残片（`agent_traj` 末窗 43,307 token、`table_rag` 末窗 353 token），**有效整窗 148 个**；`agent_traj`/`table_rag` 实际抽样 36.0M token |
 
 **边界先说清楚**：本审计是"抽样窗口内的证据"，不是全量 join。覆盖率低的大池（replay 系 0.3–0.4%）里**均匀、稀疏**的重复低于约 1% 无法可靠排除；跨桶数字会随窗口落点大幅波动（见 §2.3 的 en 复测）。
@@ -262,7 +262,7 @@ A→B 重叠率定义：A 的 13-gram 落在 B 抽样 gram 集里的比例（A �
 - 本机临时目录（**不在仓库内**）：`v8_audit.py`、`ssh_run.py`、`probe_*.py`；远端：`/tmp/v8_audit.py`、`/tmp/v8_audit.json`、`/tmp/v8_audit.log`、`/tmp/probe_*.py`。
 - 主命令（远端）：
   ```
-  OMP_NUM_THREADS=4 nice -n 10 ionice -c3 /root/miniconda3/bin/python -u /tmp/v8_audit.py
+  OMP_NUM_THREADS=4 nice -n 10 ionice -c3 <HOME>/miniconda3/bin/python -u /tmp/v8_audit.py
   ```
   固定 seed=20261204，可复现同样的 150 个窗口（复跑两次结果逐位一致）。
 - 关键参数：`UNITS=10, W_TARGET=4_000_000, DOCS_PER_WIN=160, NGRAM=13, QUERY_GRAMS=4_000_000`；13-gram 掩掉含 EOS 的 gram；doc sha1 = 窗口内 EOS 之间 token 字节的 sha1（与 text sha1 等价）。

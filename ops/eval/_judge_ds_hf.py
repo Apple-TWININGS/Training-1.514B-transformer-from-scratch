@@ -3,7 +3,7 @@
 
 与 `_judge_ds_multi2.py` 同一 SYS/BATCH，区别：可指定名字、增量写盘、算二值+连续。
 用法：python -u ops/eval/_judge_ds_hf.py gemma-3-270m-it olmo-1b ...
-产出：/root/autodl-tmp/eval/ds_judge_hf.json
+产出：<CKPT_DIR>/eval/ds_judge_hf.json
 """
 import json, os, pathlib, sys, urllib.request
 
@@ -11,11 +11,11 @@ KEY = os.environ["DEEPSEEK_API_KEY"]
 BASE = "https://api.deepseek.com/chat/completions"
 MODEL = "deepseek-chat"
 BATCH = 10
-H = pathlib.Path("/root/autodl-tmp/eval_hf")
-OUT = pathlib.Path("/root/autodl-tmp/eval/ds_judge_hf.json")
-SUITES = {"v3": "/root/repo/docs/bench/bench300-v3-1123.json",
-          "tool": "/root/autodl-tmp/bench/tool_125.json",
-          "supp": "/root/autodl-tmp/bench/supp_200.json"}
+H = pathlib.Path("<CKPT_DIR>/eval_hf")
+OUT = pathlib.Path("<CKPT_DIR>/eval/ds_judge_hf.json")
+SUITES = {"v3": "<HOME>/repo/docs/bench/bench300-v3-1123.json",
+          "tool": "<CKPT_DIR>/bench/tool_125.json",
+          "supp": "<CKPT_DIR>/bench/supp_200.json"}
 bench = {}
 for s, p in SUITES.items():
     if pathlib.Path(p).is_file():

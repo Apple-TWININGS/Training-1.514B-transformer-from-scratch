@@ -22,7 +22,7 @@
 ## 用法（两张卡）
 
     torchrun --nproc_per_node=2 _continue_train_ddp.py \
-        --corp /root/autodl-tmp/mnbvc-65k --tokens 3e9 --lr 2e-5 --save-every 8000
+        --corp <CKPT_DIR>/mnbvc-65k --tokens 3e9 --lr 2e-5 --save-every 8000
 """
 from __future__ import annotations
 
@@ -36,8 +36,8 @@ import sys
 import time
 from collections import Counter
 
-sys.path.insert(0, "/root/autodl-tmp/rf")
-T = pathlib.Path("/root/autodl-tmp")
+sys.path.insert(0, "<CKPT_DIR>/rf")
+T = pathlib.Path("<CKPT_DIR>")
 CK = T / "pretrain500"
 EOS = 1
 

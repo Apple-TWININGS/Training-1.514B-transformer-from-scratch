@@ -3,11 +3,11 @@
 #   $env:DEEPSEEK_API_KEY="..."; pwsh -File ops/eval/_post_arm_eval.ps1 -Name v9-clean
 param(
     [string]$Name = "v9-clean",
-    [string]$RemoteHost = "root@connect.nma1.seetacloud.com",
+    [string]$RemoteHost = "root@<TRAIN_HOST>",
     [int]$Port = 20639,
-    [string]$Key = "D:\from-laptop\.ssh\a800",
-    [string]$RemoteBoard = "/root/autodl-tmp/eval/board/sft_v9_clean_610.jsonl",
-    [string]$RemoteMmlu = "/root/autodl-tmp/eval/mmlu_sft_v9clean.json",
+    [string]$Key = "<LOCAL_DATA>\<SSH_KEY>",
+    [string]$RemoteBoard = "<CKPT_DIR>/eval/board/sft_v9_clean_610.jsonl",
+    [string]$RemoteMmlu = "<CKPT_DIR>/eval/mmlu_sft_v9clean.json",
     [int]$TimeoutMin = 150
 )
 $ErrorActionPreference = "Stop"

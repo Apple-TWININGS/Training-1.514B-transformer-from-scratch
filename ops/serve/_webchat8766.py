@@ -12,12 +12,12 @@ from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
-CKPT = "/root/autodl-tmp/lani_sft/sft_ct_v3.pt"
-EV = "/root/repo/ops/eval/_eval610.py"
+CKPT = "<CKPT_DIR>/lani_sft/sft_ct_v3.pt"
+EV = "<HOME>/repo/ops/eval/_eval610.py"
 
 spec = importlib.util.spec_from_file_location("ev610", EV)
 ev = importlib.util.module_from_spec(spec)
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 spec.loader.exec_module(ev)
 
 from tokenizers import Tokenizer  # noqa: E402

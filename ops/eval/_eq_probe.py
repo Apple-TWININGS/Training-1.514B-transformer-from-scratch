@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspa
 from research.pretrain500 import GPT500  # noqa: E402
 from tokenizers import Tokenizer           # noqa: E402
 
-TOK = os.environ.get("EQ_TOKENIZER", "/root/autodl-tmp/tokenizer65k/tokenizer.json")
+TOK = os.environ.get("EQ_TOKENIZER", "<CKPT_DIR>/tokenizer65k/tokenizer.json")
 EOS = 1
 BANNED = re.compile(r"(是正常的|很正常|属于正常|这很正常|都正常|算是正常)")
 ACTION = re.compile(r"(喝水|呼吸|走出去|走走|睡|洗|打给|联系|写下|列|拆|整理|"
@@ -113,7 +113,7 @@ def main() -> int:
             print(f"Q: {b['q']}")
             print(f"  before: {b['a'][:160]}")
             print(f"  after : {arow['a'][:160]}")
-        out = a.out or "/root/autodl-tmp/eval/eq_compare.json"
+        out = a.out or "<CKPT_DIR>/eval/eq_compare.json"
         os.makedirs(os.path.dirname(out), exist_ok=True)
         json.dump({"before": rb, "after": ra}, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(f"wrote {out}")
@@ -122,7 +122,7 @@ def main() -> int:
     model = build(a.ckpt, a.device)
     name = os.path.basename(a.ckpt).replace(".pt", "")
     r = _run_one(model, TOK, name, a.device, a.max_new)
-    out = a.out or f"/root/autodl-tmp/eval/{name}_eq.json"
+    out = a.out or f"<CKPT_DIR>/eval/{name}_eq.json"
     os.makedirs(os.path.dirname(out), exist_ok=True)
     json.dump(r, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"wrote {out}")

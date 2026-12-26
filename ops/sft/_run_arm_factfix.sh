@@ -5,12 +5,12 @@
 #   style = mix_v8_style（同时降长答/open_chat 权重、提短答）
 set -euo pipefail
 ARM="${1:-clean}"
-INIT="${2:-/root/autodl-tmp/ckpt_a3_224500.pt}"
-cd /root/repo
-PY=/root/miniconda3/bin/python
-MIX7=/root/autodl-tmp/mix_v7.dedup.jsonl
-FF=/root/autodl-tmp/fact_fix-20261215.jsonl
-COMB=/root/autodl-tmp/mix_v7_factfix.jsonl
+INIT="${2:-${CKPT_DIR}/ckpt_a3_224500.pt}"
+cd ${HOME}/repo
+PY=${HOME}/miniconda3/bin/python
+MIX7=${CKPT_DIR}/mix_v7.dedup.jsonl
+FF=${CKPT_DIR}/fact_fix-20261215.jsonl
+COMB=${CKPT_DIR}/mix_v7_factfix.jsonl
 
 if [ ! -s "$COMB" ]; then
   cat "$MIX7" "$FF" > "$COMB"
@@ -18,12 +18,12 @@ if [ ! -s "$COMB" ]; then
 fi
 if [ "$ARM" = "clean" ]; then
   MIX=$(cat ops/sft/_mix_v7_factfix.json)
-  OUT=/root/autodl-tmp/ckpt_sft_224500_v7_factfix.pt
-  LOG=/root/_sft224500_factfix.log
+  OUT=${CKPT_DIR}/ckpt_sft_224500_v7_factfix.pt
+  LOG=${HOME}/_sft224500_factfix.log
 else
   MIX=$(cat ops/sft/_mix_v8_style.json)
-  OUT=/root/autodl-tmp/ckpt_sft_224500_v8_factfix_style.pt
-  LOG=/root/_sft224500_factfix_style.log
+  OUT=${CKPT_DIR}/ckpt_sft_224500_v8_factfix_style.pt
+  LOG=${HOME}/_sft224500_factfix_style.log
 fi
 echo "ARM=$ARM INIT=$INIT OUT=$OUT"
 $PY -u ops/train/_sft_from_ckpt_051.py --init "$INIT" --sft "$COMB" --out "$OUT" \

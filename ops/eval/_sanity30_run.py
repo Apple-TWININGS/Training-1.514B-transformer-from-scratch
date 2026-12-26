@@ -10,13 +10,13 @@ import sys
 import torch
 from tokenizers import Tokenizer
 
-ROOT = pathlib.Path("/root/repo")
+ROOT = pathlib.Path("<HOME>/repo")
 if not (ROOT / "research").is_dir():
     ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from research.pretrain500 import GPT500  # noqa: E402
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 EOS = 1
 
 
@@ -99,8 +99,8 @@ def main() -> None:
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--name", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--bench", default="/root/repo/docs/bench/sanity30.json")
-    ap.add_argument("--tokenizer", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    ap.add_argument("--bench", default="<HOME>/repo/docs/bench/sanity30.json")
+    ap.add_argument("--tokenizer", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
     ap.add_argument("--ntok", type=int, default=220)
     ap.add_argument("--ntok-long", type=int, default=400)
     a = ap.parse_args()

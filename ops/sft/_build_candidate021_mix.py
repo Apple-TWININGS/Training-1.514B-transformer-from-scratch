@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import random
 
-ROOT = "/root"
+ROOT = "<HOME>"
 API = ROOT + "/api_gen"
 OUT = ROOT + "/autodl-tmp/candidate021_mix.jsonl"
 RND = random.Random(20261129)

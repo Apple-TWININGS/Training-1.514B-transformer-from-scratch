@@ -4,11 +4,11 @@
 用途：给本地演示页做「合同审查/复杂问答」的后端。数据只走 021 ↔ 本机隧道，不出内网。
 
 启动（021）：
-  HF_HOME=/root/autodl-tmp/hf setsid nohup /root/miniconda3/bin/python -u /root/serve_qwen7b.py \
-      --model /root/autodl-tmp/models/Qwen2-7B-Instruct --port 8770 > /root/_qwen7b.log 2>&1 &
+  HF_HOME=<CKPT_DIR>/hf setsid nohup <HOME>/miniconda3/bin/python -u <HOME>/serve_qwen7b.py \
+      --model <CKPT_DIR>/models/Qwen2-7B-Instruct --port 8770 > <HOME>/_qwen7b.log 2>&1 &
 
 本地隧道：
-  ssh -N -L 8770:127.0.0.1:8770 -p 13597 root@connect.nma1.seetacloud.com
+  ssh -N -L 8770:127.0.0.1:8770 -p 13597 root@<TRAIN_HOST>
 """
 from __future__ import annotations
 
@@ -93,7 +93,7 @@ class H(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="/root/autodl-tmp/models/Qwen2-7B-Instruct")
+    ap.add_argument("--model", default="<CKPT_DIR>/models/Qwen2-7B-Instruct")
     ap.add_argument("--port", type=int, default=8770)
     a = ap.parse_args()
     load(a.model)

@@ -7,10 +7,10 @@
 
 用法（训练机，nohup 起）：
     nohup python -u ops/rep3_watch.py \
-        --dir /root/autodl-tmp/pretrain500 --pattern 'M500*.pt' \
-        --out /root/autodl-tmp/_lesson9/rep3.jsonl \
-        --alert /root/autodl-tmp/_lesson9/rep3.alert.json \
-        --interval 600 > /root/autodl-tmp/_lesson9/rep3_watch.log 2>&1 &
+        --dir <CKPT_DIR>/pretrain500 --pattern 'M500*.pt' \
+        --out <CKPT_DIR>/_lesson9/rep3.jsonl \
+        --alert <CKPT_DIR>/_lesson9/rep3.alert.json \
+        --interval 600 > <CKPT_DIR>/_lesson9/rep3_watch.log 2>&1 &
 
 报警怎么被看到：
     · 进程日志里出现 `[ALERT]`；

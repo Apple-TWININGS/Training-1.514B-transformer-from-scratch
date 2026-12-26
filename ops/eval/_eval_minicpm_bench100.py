@@ -19,8 +19,8 @@ import re
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-BENCH = "/root/repo/docs/bench/bench_100_v1.json"
-OUT = "/root/autodl-tmp/b100_minicpm1b.jsonl"
+BENCH = "<HOME>/repo/docs/bench/bench_100_v1.json"
+OUT = "<CKPT_DIR>/b100_minicpm1b.jsonl"
 
 
 def is_degenerate(t: str) -> bool:
@@ -36,7 +36,7 @@ def is_degenerate(t: str) -> bool:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="/root/autodl-tmp/minicpm")
+    ap.add_argument("--model", default="<CKPT_DIR>/minicpm")
     ap.add_argument("--bench", default=BENCH)
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--max-new", type=int, default=320)

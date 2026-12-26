@@ -7,8 +7,8 @@ import json
 import pathlib
 import re
 
-POOL = pathlib.Path(r"D:\from-laptop\_evalpool")
-EXTRA = [pathlib.Path(r"D:\from-laptop") / f for f in
+POOL = pathlib.Path(r"<LOCAL_DATA>\_evalpool")
+EXTRA = [pathlib.Path(r"<LOCAL_DATA>") / f for f in
          ("_v7b_610_v3.jsonl", "_v7b_610_tool.jsonl", "_v7b_610_supp.jsonl")]
 
 

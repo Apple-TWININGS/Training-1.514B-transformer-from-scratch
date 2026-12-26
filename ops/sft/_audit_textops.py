@@ -5,7 +5,7 @@ import pathlib
 import re
 from collections import Counter
 
-P = pathlib.Path("/root/autodl-tmp/sft/pair_v9_clean5.json")
+P = pathlib.Path("<CKPT_DIR>/sft/pair_v9_clean5.json")
 d = json.loads(P.read_text(encoding="utf-8"))
 it = d["sft"] if isinstance(d, dict) else d
 print("总 %d 条\n" % len(it))

@@ -13,8 +13,8 @@
   mismatch    : 其它                              -> 由采样器回退到旧行为并告警
 
 产物
-  /root/v21/masks/<profile>/offsets.json
-  /root/_mask_offsets_summary.json   {profile: {mode, mask_len, total_docs, shards:{...},
+  <HOME>/v21/masks/<profile>/offsets.json
+  <HOME>/_mask_offsets_summary.json   {profile: {mode, mask_len, total_docs, shards:{...},
                                               kept_tokens_prefix, kept_tokens_correct}}
 """
 import json
@@ -24,10 +24,10 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 
 import numpy as np
 
-NEW = pathlib.Path("/root/autodl-tmp/corpus-v21")
-V20 = pathlib.Path("/root/autodl-tmp/corpus-v20")
-MASKS = pathlib.Path("/root/v21/masks")
-OUT = pathlib.Path("/root/_mask_offsets_summary.json")
+NEW = pathlib.Path("<CKPT_DIR>/corpus-v21")
+V20 = pathlib.Path("<CKPT_DIR>/corpus-v20")
+MASKS = pathlib.Path("<HOME>/v21/masks")
+OUT = pathlib.Path("<HOME>/_mask_offsets_summary.json")
 MIN_LEN = 64
 
 
@@ -122,7 +122,7 @@ def work(p):
 def main() -> int:
     jobs = int(sys.argv[1]) if len(sys.argv) > 1 else 2
     import ast
-    SRC = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py")
+    SRC = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py")
     BUCKETS = None
     for n in ast.parse(SRC.read_text(encoding="utf-8")).body:
         if isinstance(n, ast.AnnAssign) and getattr(n.target, "id", "") == "BUCKETS":

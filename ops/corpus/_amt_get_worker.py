@@ -57,8 +57,8 @@ def main():
     ap.add_argument("--min_chars", type=int, default=800)
     ap.add_argument("--max_files", type=int, default=0)
     ap.add_argument("--work", default=r"D:\amt")
-    ap.add_argument("--tok", default=r"D:\from-laptop\repo\tokenizer65k\tokenizer.json")
-    ap.add_argument("--hf_token", default=r"C:\Users\夜神月GSK\.cache\huggingface\token")
+    ap.add_argument("--tok", default=r"<LOCAL_DATA>\repo\tokenizer65k\tokenizer.json")
+    ap.add_argument("--hf_token", default=r"<USER_HOME>\.cache\huggingface\token")
     a = ap.parse_args()
 
     from tokenizers import Tokenizer

@@ -1,9 +1,9 @@
 {
  "generated_at": "2026-12-09T11:39:45+0800",
- "corpus": "/root/autodl-tmp/corpus-v2-full-v8ianneal-code18d",
+ "corpus": "<CKPT_DIR>/corpus-v2-full-v8ianneal-code18d",
  "manifest": {
   "eos": 1,
-  "tokenizer": "/root/autodl-tmp/tokenizer65k/tokenizer.json",
+  "tokenizer": "<CKPT_DIR>/tokenizer65k/tokenizer.json",
   "corpus_version": "anneal-code18d-20261209",
   "total_train_tokens": 24257376362,
   "total_sample_weight": 11400000000.0,

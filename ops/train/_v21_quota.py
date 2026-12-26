@@ -10,7 +10,7 @@
 
 配额怎么落到「片」和「篇」
 --------------------------
-1. 读 `/root/v21/v21_quota.json` 的 `by_bucket[*].quota`；
+1. 读 `<HOME>/v21/v21_quota.json` 的 `by_bucket[*].quota`；
 2. 每个桶内的 profile 按 **manifest 里的 train_tokens 比例**分配配额；
 3. 每个 profile 内按分片顺序累加 token，直到够配额 —— 最后一片可能只用一部分
    （用 `--partial-shard` 允许按比例截取窗口起点）；
@@ -129,8 +129,8 @@ def build_plan(root: pathlib.Path, v21: pathlib.Path, cache: pathlib.Path) -> di
         plan["buckets"][b] = {"quota": q, "allocated": sum(alloc.values()),
                               "profiles": entries}
 
-    #: ⚠️ 新 profile（书/哲学/教材）不在 `/root/v21`（那是配额+掩码目录），
-    #: 而在 `/root/autodl-tmp/corpus-v21`，所以单独给一个 new_root
+    #: ⚠️ 新 profile（书/哲学/教材）不在 `<HOME>/v21`（那是配额+掩码目录），
+    #: 而在 `<CKPT_DIR>/corpus-v21`，所以单独给一个 new_root
     for sub in sorted(p for p in (new_root or v21).iterdir() if p.is_dir()):
         st = sub / "state.json"
         if st.is_file():
@@ -142,9 +142,9 @@ def build_plan(root: pathlib.Path, v21: pathlib.Path, cache: pathlib.Path) -> di
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default="/root/autodl-tmp/corpus-v20")
-    ap.add_argument("--v21", default="/root/v21")
-    ap.add_argument("--new-root", default="/root/autodl-tmp/corpus-v21")
+    ap.add_argument("--root", default="<CKPT_DIR>/corpus-v20")
+    ap.add_argument("--v21", default="<HOME>/v21")
+    ap.add_argument("--new-root", default="<CKPT_DIR>/corpus-v21")
     ap.add_argument("--plan", action="store_true")
     args = ap.parse_args()
     root, v21 = pathlib.Path(args.root), pathlib.Path(args.v21)

@@ -1,6 +1,6 @@
 {
   "instrument": {
-    "corpus": "/root/autodl-tmp/Training-a-transformer-from-scratch/corpus/classics-mix2",
+    "corpus": "<CKPT_DIR>/Training-a-transformer-from-scratch/corpus/classics-mix2",
     "chars": 9299601,
     "by_kind": {
       "前世": {
@@ -116,7 +116,7 @@
         }
       },
       "label": "base",
-      "checkpoint": "/root/autodl-tmp/Training-a-transformer-from-scratch/checkpoints/runs/e1e04d0216beee28.pt",
+      "checkpoint": "<CKPT_DIR>/Training-a-transformer-from-scratch/checkpoints/runs/e1e04d0216beee28.pt",
       "meta_variant": "char",
       "tokenizer": "char:char-pad32000",
       "sampling": {
@@ -132,7 +132,7 @@
         "hits": 1,
         "rate": 0.00016310552927744252,
         "ref_chars": 9299601,
-        "against": "/root/autodl-tmp/Training-a-transformer-from-scratch/corpus/classics-mix2/raw"
+        "against": "<CKPT_DIR>/Training-a-transformer-from-scratch/corpus/classics-mix2/raw"
       },
       "samples": [
         {
@@ -793,7 +793,7 @@
         }
       },
       "label": "cpt_mdmix",
-      "checkpoint": "/root/autodl-tmp/posttrain/cpt.pt",
+      "checkpoint": "<CKPT_DIR>/posttrain/cpt.pt",
       "meta_variant": "char",
       "tokenizer": "char:char-pad32000",
       "sampling": {
@@ -809,7 +809,7 @@
         "hits": 1,
         "rate": 0.00016423057973394647,
         "ref_chars": 9299601,
-        "against": "/root/autodl-tmp/Training-a-transformer-from-scratch/corpus/classics-mix2/raw"
+        "against": "<CKPT_DIR>/Training-a-transformer-from-scratch/corpus/classics-mix2/raw"
       },
       "samples": [
         {
@@ -1486,7 +1486,7 @@
         }
       },
       "label": "cpt_classics",
-      "checkpoint": "/root/autodl-tmp/posttrain-classics/cpt.pt",
+      "checkpoint": "<CKPT_DIR>/posttrain-classics/cpt.pt",
       "meta_variant": "char",
       "tokenizer": "char:char-pad32000",
       "sampling": {
@@ -1502,7 +1502,7 @@
         "hits": 97,
         "rate": 0.01592775041050903,
         "ref_chars": 9299601,
-        "against": "/root/autodl-tmp/Training-a-transformer-from-scratch/corpus/classics-mix2/raw"
+        "against": "<CKPT_DIR>/Training-a-transformer-from-scratch/corpus/classics-mix2/raw"
       },
       "samples": [
         {
@@ -2245,7 +2245,7 @@
         }
       },
       "label": "cpt_classics2",
-      "checkpoint": "/root/autodl-tmp/posttrain-classics2/cpt.pt",
+      "checkpoint": "<CKPT_DIR>/posttrain-classics2/cpt.pt",
       "meta_variant": "char",
       "tokenizer": "char:char-pad32000",
       "sampling": {
@@ -2261,7 +2261,7 @@
         "hits": 5,
         "rate": 0.0008145975887911372,
         "ref_chars": 9299601,
-        "against": "/root/autodl-tmp/Training-a-transformer-from-scratch/corpus/classics-mix2/raw"
+        "against": "<CKPT_DIR>/Training-a-transformer-from-scratch/corpus/classics-mix2/raw"
       },
       "samples": [
         {
@@ -2914,24 +2914,24 @@
     "repeat_penalty": 1.15
   },
   "seed_policy": "1000+100*fi+ii",
-  "corpus": "/root/autodl-tmp/Training-a-transformer-from-scratch/corpus/classics-mix2",
-  "tokenizer_dir": "/root/autodl-tmp/Training-a-transformer-from-scratch/corpus/wiki-330m/tokenized-3b93269852cf/char-pad32000/tokenizer",
+  "corpus": "<CKPT_DIR>/Training-a-transformer-from-scratch/corpus/classics-mix2",
+  "tokenizer_dir": "<CKPT_DIR>/Training-a-transformer-from-scratch/corpus/wiki-330m/tokenized-3b93269852cf/char-pad32000/tokenizer",
   "checkpoints_used": [
     [
       "base",
-      "/root/autodl-tmp/Training-a-transformer-from-scratch/checkpoints/runs/e1e04d0216beee28.pt"
+      "<CKPT_DIR>/Training-a-transformer-from-scratch/checkpoints/runs/e1e04d0216beee28.pt"
     ],
     [
       "cpt_mdmix",
-      "/root/autodl-tmp/posttrain/cpt.pt"
+      "<CKPT_DIR>/posttrain/cpt.pt"
     ],
     [
       "cpt_classics",
-      "/root/autodl-tmp/posttrain-classics/cpt.pt"
+      "<CKPT_DIR>/posttrain-classics/cpt.pt"
     ],
     [
       "cpt_classics2",
-      "/root/autodl-tmp/posttrain-classics2/cpt.pt"
+      "<CKPT_DIR>/posttrain-classics2/cpt.pt"
     ]
   ]
 }

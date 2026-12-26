@@ -9,9 +9,9 @@ import ast
 import json
 import pathlib
 
-QUOTA = pathlib.Path("/root/v21/v21_quota_ACTIVE.json")
-PROF = pathlib.Path("/root/v21/v21_profiles_v3.json")
-SRC = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py")
+QUOTA = pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json")
+PROF = pathlib.Path("<HOME>/v21/v21_profiles_v3.json")
+SRC = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py")
 
 HARD = 4.0          #: 硬线
 WARN = 2.0          #: 提示线

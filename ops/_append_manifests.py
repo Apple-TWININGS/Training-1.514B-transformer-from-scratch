@@ -12,7 +12,7 @@ import json
 import os
 import pathlib
 
-CORPUS = pathlib.Path("/root/autodl-tmp/corpus-65k")
+CORPUS = pathlib.Path("<CKPT_DIR>/corpus-65k")
 
 
 def main() -> int:

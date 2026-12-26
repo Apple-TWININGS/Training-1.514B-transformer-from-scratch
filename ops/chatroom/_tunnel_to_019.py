@@ -8,6 +8,7 @@
     python ops/chatroom/_tunnel_to_019.py --port 18765
 """
 from __future__ import annotations
+import os
 
 import argparse
 import select
@@ -17,10 +18,10 @@ import time
 
 import paramiko
 
-HOST = "connect.nma1.seetacloud.com"
+HOST = "<TRAIN_HOST>"
 SSH_PORT = 41577
 USER = "root"
-PASSWORD = "Y1rJaanWr/k+"
+PASSWORD = os.environ.get("SSH_PASSWORD", "")
 
 
 def handle(chan, local_port: int) -> None:

@@ -14,8 +14,8 @@ v19 里的代码块是 `code_plus`（1.8 GB）+ `cpp_plus_dd`（312 MB），来�
 
 产出
 ----
-/root/dedup_code/keep.npy       bool[n_new]，True = 该篇可进 v20
-/root/dedup_code/report.json    各轮删量 + 抽样扫描结果
+<HOME>/dedup_code/keep.npy       bool[n_new]，True = 该篇可进 v20
+<HOME>/dedup_code/report.json    各轮删量 + 抽样扫描结果
 """
 from __future__ import annotations
 
@@ -27,10 +27,10 @@ import time
 
 import numpy as np
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 NEW = T / "code-v20"
 V19 = T / "corpus-v19"
-WORK = pathlib.Path("/root/dedup_code")
+WORK = pathlib.Path("<HOME>/dedup_code")
 EOS = 1
 CHUNK = 32 << 20
 SEG = 200

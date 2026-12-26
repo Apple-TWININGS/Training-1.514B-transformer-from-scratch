@@ -9,7 +9,7 @@
 # 用法：bash ops/train/_ckpt_vault.sh [KEEP]
 set -u
 KEEP="${1:-3}"
-CK=/root/autodl-tmp/ckpt_31b_v2
+CK=${CKPT_DIR}/ckpt_31b_v2
 LATEST=$CK/latest.pt
 VAULT=$CK/vault
 LOG=$CK/log.jsonl
@@ -43,7 +43,7 @@ while true; do
           log "  删除旧点 $(basename "$old")"
           rm -f "$old"
         done
-        df -h /root/autodl-tmp | tail -1 | sed 's/^/  磁盘 /' | while read -r l; do log "$l"; done
+        df -h ${CKPT_DIR} | tail -1 | sed 's/^/  磁盘 /' | while read -r l; do log "$l"; done
       fi
     fi
   fi

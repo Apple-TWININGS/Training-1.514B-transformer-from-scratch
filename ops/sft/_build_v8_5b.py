@@ -19,7 +19,7 @@ import pathlib
 import random
 import re
 
-SFT = pathlib.Path("/root/autodl-tmp/sft")
+SFT = pathlib.Path("<CKPT_DIR>/sft")
 SRC_V85 = SFT / "v8_5.jsonl"
 OUT = SFT / "v8_5b.jsonl"
 

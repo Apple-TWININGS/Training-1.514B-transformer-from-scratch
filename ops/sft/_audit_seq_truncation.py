@@ -15,8 +15,8 @@ import pathlib
 import numpy as np
 from tokenizers import Tokenizer
 
-SRC = pathlib.Path("/root/autodl-tmp/sft/pair_v8_clean.json")
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+SRC = pathlib.Path("<CKPT_DIR>/sft/pair_v8_clean.json")
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 SEQ = 512
 
 tk = Tokenizer.from_file(TOK)

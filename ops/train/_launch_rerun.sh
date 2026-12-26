@@ -21,8 +21,8 @@
 #  SystemExit（那是防拼写错的闸），而无人值守时"某个源没补上"会让整夜白跑。
 # ============================================================================
 set -u
-T=/root/autodl-tmp
-PY=/root/miniconda3-py311/bin/python
+T=${CKPT_DIR}
+PY=${HOME}/miniconda3-py311/bin/python
 R=$T/Training-a-transformer-from-scratch
 
 say() { echo "[$(date +%H:%M:%S)] $*"; }
@@ -58,7 +58,7 @@ fi
 CUR=$($PY - <<'PY'
 import json, pathlib
 tok = {k: v["train_tokens"] for k, v in
-       json.loads(pathlib.Path("/root/autodl-tmp/corpus-65k/manifest.json").read_text(encoding="utf-8"))["profiles"].items()}
+       json.loads(pathlib.Path("${CKPT_DIR}/corpus-65k/manifest.json").read_text(encoding="utf-8"))["profiles"].items()}
 
 #: 三段的意图：先把"干净的底座"喂进去，再教"会说话"，最后加"代码与推理"。
 #: 权重是**份额**（不是 token 数），数值本身只表示相对比例。
@@ -135,7 +135,7 @@ echo "$CUR" | tr ';' '\n' | sed 's/^/    /'
 $PY - "$CUR" <<'PY'
 import json, pathlib, sys
 tok = {k: v["train_tokens"] for k, v in
-       json.loads(pathlib.Path("/root/autodl-tmp/corpus-65k/manifest.json").read_text(encoding="utf-8"))["profiles"].items()}
+       json.loads(pathlib.Path("${CKPT_DIR}/corpus-65k/manifest.json").read_text(encoding="utf-8"))["profiles"].items()}
 TOTAL = 10e9
 stages = []
 for part in sys.argv[1].split(";"):

@@ -9,13 +9,13 @@
 #      （正常训练每 50 步会打一行，约 1 分钟一次，10 分钟不动一定是死了）
 #
 # 用法：
-#   setsid nohup bash ops/train/_watchdog.sh --out /root/ckpt_30b --steps 1220703 \
-#       > /root/_watchdog.log 2>&1 < /dev/null &
+#   setsid nohup bash ops/train/_watchdog.sh --out ${HOME}/ckpt_30b --steps 1220703 \
+#       > ${HOME}/_watchdog.log 2>&1 < /dev/null &
 
 set -u
-OUT=/root/ckpt_30b
+OUT=${HOME}/ckpt_30b
 STEPS=1220703
-LOG=/root/train_30b.log
+LOG=${HOME}/train_30b.log
 STALL=600            # 秒：日志多久不增长算卡住
 PORT=29801
 
@@ -35,9 +35,9 @@ say() { echo "[$(date +%H:%M:%S)] $*"; }
 child=""
 launch() {
   say "启动训练（续训自 $OUT/latest.pt）"
-  cd /root/repo || exit 1
-  PYTHONPATH=/root/repo NCCL_IB_DISABLE=1 NCCL_P2P_LEVEL=NVL \
-    setsid /root/miniconda3/bin/python -u -m torch.distributed.run \
+  cd ${HOME}/repo || exit 1
+  PYTHONPATH=${HOME}/repo NCCL_IB_DISABLE=1 NCCL_P2P_LEVEL=NVL \
+    setsid ${HOME}/miniconda3/bin/python -u -m torch.distributed.run \
       --nproc_per_node=2 --master_port=$PORT ops/train/_train_1b_v2.py \
       --steps "$STEPS" --out "$OUT" >> "$LOG" 2>&1 &
   child=$!

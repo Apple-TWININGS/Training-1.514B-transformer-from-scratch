@@ -84,9 +84,9 @@ SFT250 = pathlib.Path(
 #: 2026-10-31：**S16 线**（500M legacy 栈，从 `M500L_S16` 起跑）训出来的臂。
 #: 用户原话：「S16_arms 权重下载好了 请接入对话页面 / arm6 + arm8 你的亲儿子」。
 #: 两个文件各 1.9 GB（fp32），从 051 下载回来放在这里。
-S16ARMS = pathlib.Path(r"E:\checkpoints\S16_arms")
+S16ARMS = pathlib.Path(r"<ARCHIVE>\S16_arms")
 #: 500M M500L 系列（S2…S17），本机都在 E 盘
-M500L = pathlib.Path(r"E:\checkpoints\m500l")
+M500L = pathlib.Path(r"<ARCHIVE>\m500l")
 #: 补课 L1–L8（336M）的权重：在老盒子 1×A800 上训、收官后拉回本地放在这里。
 #: 与 `SFT250` 分开放，是为了**一眼看出哪些是「同一套考卷反复补课」那条线**的产物。
 LESSON = SFT250 / "lesson"
@@ -840,42 +840,42 @@ MODELS = {
     #: 全部是「问：…\n答：」格式训练，默认模板 qa；温度 0.8 更像在说话。
     #: 610 分见 docs/bench/board610.json（ms5/ms14 = 131，ms11 = 124，ms9 = 119…）。
     "ms5": ("ms5 定稿｜200k 行 · biz80k/know68k｜**610 = 131**（21.5%）｜最强的一臂",
-            pathlib.Path(r"E:\checkpoints\armB\armB_S16_B200k_ms5.pt"), "qa"),
+            pathlib.Path(r"<ARCHIVE>\armB\armB_S16_B200k_ms5.pt"), "qa"),
     "ms8": ("ms8 代码题库 150｜**610 未测**｜LeetCode 执行判据 0/20",
-            pathlib.Path(r"E:\checkpoints\armB\armB_S16_B200k_ms8.pt"), "qa"),
+            pathlib.Path(r"<ARCHIVE>\armB\armB_S16_B200k_ms8.pt"), "qa"),
     "ms9": ("ms9 代码题库 300｜**610 = 119**（19.5%）｜题库加大后总分反而降",
-            pathlib.Path(r"E:\checkpoints\armB\armB_S16_B200k_ms9.pt"), "qa"),
+            pathlib.Path(r"<ARCHIVE>\armB\armB_S16_B200k_ms9.pt"), "qa"),
     "ms10": ("ms10 行为 30k｜**610 = 120**｜情商话术最好（eq 12/18 档）",
-             pathlib.Path(r"E:\checkpoints\armB\armB_S16_B200k_ms10.pt"), "qa"),
+             pathlib.Path(r"<ARCHIVE>\armB\armB_S16_B200k_ms10.pt"), "qa"),
     "ms11": ("ms11 300k 行｜**610 = 124**｜数据翻倍但不及 200k",
-             pathlib.Path(r"E:\checkpoints\armB\armB_S16_B300k_ms11.pt"), "qa"),
+             pathlib.Path(r"<ARCHIVE>\armB\armB_S16_B300k_ms11.pt"), "qa"),
     "ms12": ("ms12 30k 子集｜**610 = 104**｜小数据的下限参考",
-             pathlib.Path(r"E:\checkpoints\armB\armB_S16_ms12.pt"), "qa"),
+             pathlib.Path(r"<ARCHIVE>\armB\armB_S16_ms12.pt"), "qa"),
     "ms13b": ("ms13b 15k + EQ 修订｜**610 = 98**｜剔掉「是正常的」句式后的样子",
-              pathlib.Path(r"E:\checkpoints\armB\armB_S16_ms13b.pt"), "qa"),
+              pathlib.Path(r"<ARCHIVE>\armB\armB_S16_ms13b.pt"), "qa"),
     "ms14": ("ms14 受控实验｜biz60k/know88k｜**610 = 131**｜与 ms5 同分，用来验配比",
-             pathlib.Path(r"E:\checkpoints\armB\armB_S16_ms14.pt"), "qa"),
+             pathlib.Path(r"<ARCHIVE>\armB\armB_S16_ms14.pt"), "qa"),
 
     #: ── 2026-11-17：1.5B 的第一个 SFT（基座只训到 36B 预算的 50%）──────────
-    #: 本机这份是从 016 拷回来的（`E:\checkpoints\1p5b\sft_v1.pt`，5.64 GB）。
+    #: 本机这份是从 016 拷回来的（`<ARCHIVE>\1p5b\sft_v1.pt`，5.64 GB）。
     #: 训练配方：194,185 行 / 1 epoch / batch 8 / seq 1024 / lr 5e-6。
     #: 610 = 141（23.1%）· 代码真执行 6/10 · 多步工具编排 0/30。
     #: ⚠️ 1.5B 在本机只能同时挂 1 份（`WEBCHAT_KEEP=1`）：15.9 GB 内存，6 GB 权重。
     #: ── 2026-11-18：v1/v3/v4 三份本机都有，分数按判据 v5.6 离线重判后的值 ──────
-    #: 目录都是 E:\checkpoints\1p5b\（每份 5.64 GB）；本机内存 15.9 GB，
+    #: 目录都是 <ARCHIVE>\1p5b\（每份 5.64 GB）；本机内存 15.9 GB，
     #: 1.5B 一次只挂 1 份（`WEBCHAT_KEEP=1` 由启动脚本设置时更稳）。
     #: 2026-11-18：v5 + 领域数据 2 轮（lr 2e-6）的温和版 —— 610 与 v4 同为 209，
     #: 推理 16/47（v4 是 12）、安全 26/49（v4 是 18），并且装了 OSS/象屿领域知识。
     "sft_soft_v5": ("**Laniakea-1.5B-v1**（领域版：v5 + 领域增强 约220 题）｜**610 = 209**｜"
                     "推理 16/47 · 安全 26/49 · 知识 35/87",
-                    pathlib.Path(r"E:\checkpoints\1p5b\sft_demo_soft_v5.pt"), "qa"),
+                    pathlib.Path(r"<ARCHIVE>\1p5b\sft_demo_soft_v5.pt"), "qa"),
     "sft_v4_1p5b": ("**Laniakea-1.5B-v0**（SFT v4：56.7% 基座 + 190k）｜**610 = 209**｜"
                     "与 Llama-3.2-1B（206）打平 · 判据 v5.6",
-                    pathlib.Path(r"E:\checkpoints\1p5b\sft_v4.pt"), "qa"),
+                    pathlib.Path(r"<ARCHIVE>\1p5b\sft_v4.pt"), "qa"),
     "sft_v3_1p5b": ("1.5B SFT v3｜50% 基座 + 190k｜**610 = 200**（32.8%）｜判据 v5.6",
-                    pathlib.Path(r"E:\checkpoints\1p5b\sft_v3.pt"), "qa"),
+                    pathlib.Path(r"<ARCHIVE>\1p5b\sft_v3.pt"), "qa"),
     "sft_v1_1p5b": ("1.5B SFT v1｜50% 基座 + 194k｜**610 = 187**（30.7%，v5.6 重判；旧值 141 是 v5 判据）",
-                    pathlib.Path(r"E:\checkpoints\1p5b\sft_v1.pt"), "qa"),
+                    pathlib.Path(r"<ARCHIVE>\1p5b\sft_v1.pt"), "qa"),
 
 }
 
@@ -1170,7 +1170,7 @@ def _load(key: str):
         #: 新栈用的是 65k 分词器；老的 `resolve_tokenizer(meta)` 按老 meta 字段找不到，
         #: 会退回 char 词表 ⇒ 生成出来的 token 全对不上（表现就是乱码 "\u000b�"）。
         from research import tok65k as _tok65k
-        #: ⚠️ meta 里记的 `tokenizer` 是**训练机上的绝对路径**（/root/autodl-tmp/...），
+        #: ⚠️ meta 里记的 `tokenizer` 是**训练机上的绝对路径**（<CKPT_DIR>/...），
         #: 本机不存在 ⇒ `tok65k.find_tokenizer` 会 `SystemExit`，而 SystemExit 不是 Exception，
         #: 外层 `except Exception` 抓不到 ⇒ 线程直接死掉，前端只收到 "open" 然后一直转圈。
         #: 所以**本机路径优先**，只有本机缺文件时才回落到 meta 里的提示。
@@ -2455,7 +2455,7 @@ note('新会话 · 选定臂 → 直接说话。上下文只在浏览器里存�
 #: 「聪明有灵气的崽儿」——首页与聊天页**默认只列这些**（2026-10-22 用户要求：
 #: "网页链接简化一下 不用放全部的"）。加 `?all=1` 才显示全部实验臂。
 CURATED = [
-    #: —— 1.5B 的三份 SFT（本机 E:\checkpoints\1p5b\，**排最前**：这是现在的主线）——
+    #: —— 1.5B 的三份 SFT（本机 <ARCHIVE>\1p5b\，**排最前**：这是现在的主线）——
     #: v4 是与 Llama-3.2-1B 打平的那一版（209/610），默认臂就是它。
     "sft_v4_1p5b", "sft_v3_1p5b", "sft_v1_1p5b",
     #: —— 老 250M / 336M 的「金句臂」（权重在 E 盘，点开时首次加载慢一点）——
@@ -4193,9 +4193,9 @@ def main() -> int:
 
 #: ── 2026-11-14：E 盘上有什么臂就挂什么（否则页面上「一个臂按钮都没有」）──
 _E_DIRS = [
-    pathlib.Path(r"E:\checkpoints\armB"),
-    pathlib.Path(r"E:\checkpoints\m500l"),
-    pathlib.Path(r"E:\checkpoints\S16_arms"),
+    pathlib.Path(r"<ARCHIVE>\armB"),
+    pathlib.Path(r"<ARCHIVE>\m500l"),
+    pathlib.Path(r"<ARCHIVE>\S16_arms"),
 ]
 _ARM_NOTE = {
     "armB_S16_B200k_ms": "610: 127 · 情商 0/18",

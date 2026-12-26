@@ -14,7 +14,7 @@ OOM 教训
 用法
 ----
     python _code_stream.py --langs python,java,cpp,javascript,typescript \
-        --target-tokens 1200000000 --out /root/autodl-tmp/code-v20
+        --target-tokens 1200000000 --out <CKPT_DIR>/code-v20
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ from huggingface_hub import HfApi, hf_hub_download  # noqa: E402
 from tokenizers import Tokenizer  # noqa: E402
 
 REPO = "bigcode/starcoderdata"
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 EOS = 1
 
 
@@ -56,7 +56,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--langs", default="python,java,cpp,javascript,typescript")
     ap.add_argument("--target-tokens", type=int, default=1_200_000_000)
-    ap.add_argument("--out", default="/root/autodl-tmp/code-v20")
+    ap.add_argument("--out", default="<CKPT_DIR>/code-v20")
     ap.add_argument("--max-files", type=int, default=400)
     #: 已处理的 parquet 清单。**必须能在批次间共享** —— 019 只有 80G 盘，
     #: 一批写完就得搬到 002 再重来；状态若跟着 `--out` 走，换目录就会从头再来一遍。
@@ -85,7 +85,7 @@ def main():
     doc_total = 0
     handles = {}
     stats = {}
-    cache = pathlib.Path("/root/autodl-tmp/_code_cache")
+    cache = pathlib.Path("<CKPT_DIR>/_code_cache")
     cache.mkdir(exist_ok=True)
 
     try:
@@ -145,7 +145,7 @@ def main():
             s["tokens"] += ntok
             state["done"].append(rf)
             state_p.write_text(json.dumps(state))
-            df = os.statvfs("/root/autodl-tmp")
+            df = os.statvfs("<CKPT_DIR>")
             free_gb = df.f_bavail * df.f_frsize / 1e9
             say(f"  [{len(state['done'])}] {rf:44s} {ndoc:6d} 篇 {ntok/1e6:7.1f}M tok "
                 f"| 累计 {tok_total/1e9:.3f}B | 盘余 {free_gb:.1f} GB | {time.time()-t0:.0f}s")

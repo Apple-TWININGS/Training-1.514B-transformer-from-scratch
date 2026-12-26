@@ -25,9 +25,9 @@
 | 资产 | 位置 | 备注 |
 |---|---|---|
 | 代码/文档/评测 | `github.com/Apple-TWININGS/Training-1.17B-transformer-from-scratch` | 主仓，main 分支 |
-| 预训练权重 | 002: `/root/autodl-tmp/ckpt_31b_v2/latest.pt`（18GB）| 每 500 步覆盖 |
-| SFT 权重 | 021: `/root/autodl-tmp/ckpt1p5/*.pt` | soft_v5 / v4 / v6d / base_75 |
-| 本地权重归档 | `E:\checkpoints\`（80GB 可用）| 已清理，仅留各尺度最优 1–2 个 |
+| 预训练权重 | 002: `<CKPT_DIR>/ckpt_31b_v2/latest.pt`（18GB）| 每 500 步覆盖 |
+| SFT 权重 | 021: `<CKPT_DIR>/ckpt1p5/*.pt` | soft_v5 / v4 / v6d / base_75 |
+| 本地权重归档 | `<ARCHIVE>\`（80GB 可用）| 已清理，仅留各尺度最优 1–2 个 |
 | 删除台账 | `docs/train/deleted_ckpts_20261121.json` | 删了哪些、多大 |
 | 演示前端 | `C:\鲸鱼\deepseek-web`（自有 git 仓）+ 仓库镜像 `web/demo-chat/` | 28 文件，可独立启动 |
 | 评测题集 | `docs/bench/bench610.json`、`bench_en_150.json` | 判据 v5.6 |
@@ -37,8 +37,8 @@
 
 | 机器 | 用途 | 接入 |
 |---|---|---|
-| 002 | 预训练（A800 80G，436GB 盘）| `ssh -i <key> -p 20639 root@connect.nma1.seetacloud.com` |
-| 021 | SFT / 评测 / 导出（A800 80G，172GB 盘）| `ssh -p 13597 root@connect.nma1.seetacloud.com` |
+| 002 | 预训练（A800 80G，436GB 盘）| `ssh -i <key> -p 20639 root@<TRAIN_HOST>` |
+| 021 | SFT / 评测 / 导出（A800 80G，172GB 盘）| `ssh -p 13597 root@<TRAIN_HOST>` |
 | 051 | 备用（已关机）| — |
 
 > ⚠️ 机器密码/私钥不进仓库，交接时线下转交。
@@ -47,7 +47,7 @@
 
 ```bash
 # ① 预训练续训（002）
-bash /root/repo/ops/train/_relaunch_v3.sh    # 参数写全，勿用 _relaunch_v2.sh（漏 --lr/--accum/--tokens）
+bash <HOME>/repo/ops/train/_relaunch_v3.sh    # 参数写全，勿用 _relaunch_v2.sh（漏 --lr/--accum/--tokens）
 
 # ② SFT（021）
 python ops/train/_sft_from_ckpt_051.py --init <base.pt> --sft <data.jsonl> \

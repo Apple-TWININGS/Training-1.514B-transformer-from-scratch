@@ -8,13 +8,13 @@
 #   1. latest.pt 是否足够新（< 15 分钟），否则等一轮 500 步
 #   2. 记录当前 step，重启后核对是否从同一 step 续上
 #
-# 用法：bash /root/repo/ops/train/_relaunch_v4.sh
+# 用法：bash ${HOME}/repo/ops/train/_relaunch_v4.sh
 set -eu
-cd /root/repo || exit 1
+cd ${HOME}/repo || exit 1
 
-MIXFILE=/root/repo/ops/train/_mix_v4_midzh.json
-LOG=/root/_train_v1416_r15.log
-OUT=/root/autodl-tmp/ckpt_31b_v2
+MIXFILE=${HOME}/repo/ops/train/_mix_v4_midzh.json
+LOG=${HOME}/_train_v1416_r15.log
+OUT=${CKPT_DIR}/ckpt_31b_v2
 
 # ── 0. 先看 checkpoint 新旧 ───────────────────────────────────────────
 echo "== latest.pt: $(ls -l --time-style=+%F_%T "$OUT/latest.pt" | awk '{print $6, $7}')"
@@ -25,7 +25,7 @@ if [ "$AGE" -gt 900 ]; then
 fi
 
 # ── 1. 组混料 ────────────────────────────────────────────────────────
-MIX=$(/root/miniconda3/bin/python - "$MIXFILE" <<'PY'
+MIX=$(${HOME}/miniconda3/bin/python - "$MIXFILE" <<'PY'
 import json, sys
 m = json.load(open(sys.argv[1]))
 m.pop("_comment", None)
@@ -49,7 +49,7 @@ sleep 3
 
 # ── 3. 起新进程（参数与 v3 完全一致，只换 mix）────────────────────────
 export NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 SAMPLER_FF=1 TRAIN_COMPILE=1
-nohup /root/miniconda3/bin/python -u /root/miniconda3/bin/torchrun \
+nohup ${HOME}/miniconda3/bin/python -u ${HOME}/miniconda3/bin/torchrun \
   --nproc_per_node=2 --master_port=29860 ops/train/_train_1b_v2.py \
   --micro 3 --seq 4096 --accum 8 --tokens 36000000000 \
   --out "$OUT" --stages 0.75,0.93 --lr 1.6e-4 \

@@ -52,7 +52,7 @@ import xxhash
 EOS = 1
 W = 256
 CH = 8_000_000
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 
 
 def iter_docs(path: pathlib.Path):

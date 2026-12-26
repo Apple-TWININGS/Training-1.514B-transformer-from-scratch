@@ -18,13 +18,13 @@ import sys
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500                 # noqa: E402
 from ops.vlm.projector import VisionProjector, LoRALinear   # noqa: E402
 
 STRIP = ("module.", "_orig_mod.")
-LANDMARK = pathlib.Path("/root/autodl-tmp/vlm_scene/landmark/landmark_pairs.jsonl")
-SCENE = pathlib.Path("/root/autodl-tmp/vlm_probe")
+LANDMARK = pathlib.Path("<CKPT_DIR>/vlm_scene/landmark/landmark_pairs.jsonl")
+SCENE = pathlib.Path("<CKPT_DIR>/vlm_probe")
 
 
 def strip(k: str) -> str:
@@ -107,22 +107,22 @@ def describe(model, proj, enc, proc, tok, img, prompt, max_new=40, rp=1.3, ban=3
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ckpt", default="/root/autodl-tmp/ckpt_100p/base100p.pt")
-    ap.add_argument("--proj", default="/root/autodl-tmp/vlm_data/projector_vsft_1126.pt")
-    ap.add_argument("--lora", default="/root/autodl-tmp/vlm_data/lora_vsft_1126.pt")
+    ap.add_argument("--ckpt", default="<CKPT_DIR>/ckpt_100p/base100p.pt")
+    ap.add_argument("--proj", default="<CKPT_DIR>/vlm_data/projector_vsft_1126.pt")
+    ap.add_argument("--lora", default="<CKPT_DIR>/vlm_data/lora_vsft_1126.pt")
     ap.add_argument("--siglip", default="google/siglip-so400m-patch14-384")
     ap.add_argument("--max-new", type=int, default=64)
     ap.add_argument("--rp", type=float, default=1.3)
     ap.add_argument("--ban", type=int, default=3)
     ap.add_argument("--temp", type=float, default=0.0)
     ap.add_argument("--per-class", type=int, default=2)
-    ap.add_argument("--out", default="/root/autodl-tmp/eval/blindbox.json")
+    ap.add_argument("--out", default="<CKPT_DIR>/eval/blindbox.json")
     a = ap.parse_args()
     from PIL import Image
     from tokenizers import Tokenizer
     from transformers import AutoImageProcessor, SiglipModel
 
-    tok = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    tok = Tokenizer.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
     dev = "cuda"
     model, arch = load_backbone(a.ckpt, dev, torch.bfloat16)
     n = inject(model)

@@ -13,8 +13,8 @@ import gzip
 import json
 import pathlib
 
-SRC = pathlib.Path("/root/autodl-tmp/raw_extra")
-OUT = pathlib.Path("/root/autodl-tmp/raw/go_ajibawa.jsonl.gz")
+SRC = pathlib.Path("<CKPT_DIR>/raw_extra")
+OUT = pathlib.Path("<CKPT_DIR>/raw/go_ajibawa.jsonl.gz")
 HINTS = ("chan ", "go func", "context.", "defer ", "sync.", "error", "select {", "interface{")
 
 

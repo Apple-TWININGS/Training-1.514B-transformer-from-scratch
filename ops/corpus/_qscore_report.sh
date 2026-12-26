@@ -1,8 +1,8 @@
 #!/bin/bash
 set -u
-/root/miniconda3/bin/python - <<'PY'
+${HOME}/miniconda3/bin/python - <<'PY'
 import json, pathlib, collections
-d = pathlib.Path('/root/qscore_web1pct')
+d = pathlib.Path('${HOME}/qscore_web1pct')
 rep = json.loads((d/'report.json').read_text(encoding='utf-8'))
 print(f"=== 总体：文档 {rep['docs']:,} · 计分 token {rep['tokens_scored']:,} · 扫描率 {rep['rate']} · 用时 {rep['seconds']:.0f}s ===")
 b = rep['buckets']

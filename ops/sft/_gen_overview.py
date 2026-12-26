@@ -7,8 +7,8 @@ import importlib.util
 import json
 import os
 
-SPEC = "/root/repo/ops/sft/_gen_api_batch.py"
-DIR = "/root/autodl-tmp/sft/api_gen"
+SPEC = "<HOME>/repo/ops/sft/_gen_api_batch.py"
+DIR = "<CKPT_DIR>/sft/api_gen"
 
 
 def main():

@@ -12,8 +12,8 @@ import re
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tok65k/tokenizer.json"
-NEW = pathlib.Path("/root/autodl-tmp/corpus-v21")
+TOK = "<CKPT_DIR>/tok65k/tokenizer.json"
+NEW = pathlib.Path("<CKPT_DIR>/corpus-v21")
 PROF, NBLOCK, BLOCK, SEED = "qa_v2", 150, 512, 20261106
 
 tk = Tokenizer.from_file(TOK)

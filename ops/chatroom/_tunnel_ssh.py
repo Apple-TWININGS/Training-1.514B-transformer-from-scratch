@@ -4,10 +4,10 @@
 用于让 019/002 上的 model_bot 访问本机的 chatroom 服务。
 
 用法（在 002 上开一条）：
-    python ops/chatroom/_tunnel_ssh.py --ssh-port 20639 --ssh-key "D:\\from-laptop\\.ssh\\a800" --port 18765
+    python ops/chatroom/_tunnel_ssh.py --ssh-port 20639 --ssh-key "<LOCAL_DATA>\\<SSH_KEY>" --port 18765
 
 用法（在 019 上开一条）：
-    python ops/chatroom/_tunnel_ssh.py --ssh-port 41577 --ssh-password "Y1rJaanWr/k+" --port 18765
+    python ops/chatroom/_tunnel_ssh.py --ssh-port 41577 --ssh-password "<REDACTED>" --port 18765
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ import time
 
 import paramiko
 
-HOST = "connect.nma1.seetacloud.com"
+HOST = "<TRAIN_HOST>"
 
 
 def handle(chan, local_port: int) -> None:

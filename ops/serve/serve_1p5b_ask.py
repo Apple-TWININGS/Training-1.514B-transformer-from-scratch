@@ -6,10 +6,10 @@
   到 `http://127.0.0.1:8766/ask`，取回 `answer/text`。协议照 webchat 来即可，中台不用改。
 
 用法（021 上）：
-  /root/miniconda3/bin/python /root/repo/ops/serve/serve_1p5b_ask.py \
-      --ckpt /root/autodl-tmp/ckpt_100p/sft_chatfix-mix-b100-lr2.5e-6.pt \
+  <HOME>/miniconda3/bin/python <HOME>/repo/ops/serve/serve_1p5b_ask.py \
+      --ckpt <CKPT_DIR>/ckpt_100p/sft_chatfix-mix-b100-lr2.5e-6.pt \
       --name sft_v3_1p5b --port 8766 --device cuda:0 \
-      --tok /root/autodl-tmp/tokenizer65k/tokenizer.json
+      --tok <CKPT_DIR>/tokenizer65k/tokenizer.json
 
 多臂：--ckpt 可重复 `name=path`，`--name` 指定默认臂；/ask 里带 model 可切换（不认识的按默认）。
 """
@@ -27,7 +27,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500  # noqa: E402
 from tokenizers import Tokenizer  # noqa: E402
 
@@ -208,7 +208,7 @@ def main():
     ap.add_argument("--port", type=int, default=8766)
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--device", default="cuda:0")
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
     a = ap.parse_args()
     global _DEFAULT
     tok = Tokenizer.from_file(a.tok)

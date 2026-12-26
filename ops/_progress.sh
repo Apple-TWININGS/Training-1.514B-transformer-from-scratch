@@ -1,7 +1,7 @@
 #!/bin/bash
 # 训练进度 + 链条状态（每小时看一次就够）
 set -u
-T=/root/autodl-tmp
+T=${CKPT_DIR}
 cd "$T" || exit 1
 date '+%m-%d %H:%M:%S'
 echo
@@ -28,7 +28,7 @@ echo "=== ② 队列 ==="
 #: ⚠️ 模式要写成**完整文件名**：`[_]${q%.sh}[.]sh` 会拼出 `[_]_queue...`（两个下划线）✗
 #:    ⇒ 明明在跑也报 0 个（我因此误判"队列死了"、多起了一份）。
 for q in _queue_after_xl _queue_a1c_v2; do
-  printf '  %-22s %s 个进程\n' "$q.sh" "$(pgrep -f "^bash /root/autodl-tmp/${q}\\.sh$" | wc -l)"
+  printf '  %-22s %s 个进程\n' "$q.sh" "$(pgrep -f "^bash ${CKPT_DIR}/${q}\\.sh$" | wc -l)"
 done
 tail -2 _queue_after_xl.log 2>/dev/null | sed 's/^/    /'
 tail -2 _queue_a1c_a2c.log 2>/dev/null | sed 's/^/    /'

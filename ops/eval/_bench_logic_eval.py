@@ -156,7 +156,7 @@ def main() -> int:
                      "reason": why, "answer": ans[:600]})
 
     n = len(bench["items"])
-    out = pathlib.Path(a.out or f"/root/autodl-tmp/bench_logic_{model}.json")
+    out = pathlib.Path(a.out or f"<CKPT_DIR>/bench_logic_{model}.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({
         "model": model, "score": total, "max": n,

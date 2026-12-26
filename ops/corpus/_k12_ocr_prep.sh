@@ -1,10 +1,10 @@
 #!/bin/bash
 # 010 上：把 22 本扫描版 K12 教材铺平成符号链接目录 + 生成 OCR worklist，并检查依赖。
 set -u
-PDFROOT=/root/autodl-tmp/from-051/k12-task/pdf
-OUT=/root/autodl-tmp/k12_out
-FLAT=/root/autodl-tmp/k12_pdf_flat
-PY=/root/miniconda3/bin/python
+PDFROOT=${CKPT_DIR}/from-051/k12-task/pdf
+OUT=${CKPT_DIR}/k12_out
+FLAT=${CKPT_DIR}/k12_pdf_flat
+PY=${HOME}/miniconda3/bin/python
 
 mkdir -p "$FLAT"
 rm -f "$FLAT"/*.pdf
@@ -47,4 +47,4 @@ for mod in ("pymupdf", "numpy", "rapidocr_onnxruntime"):
 PY
 
 echo '---- 盘 ----'
-df -BG /root/autodl-tmp | tail -1
+df -BG ${CKPT_DIR} | tail -1

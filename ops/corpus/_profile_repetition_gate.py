@@ -36,8 +36,8 @@ zlib_ratio   = zlib.compress(doc_bytes, 6) 后长度 / 原始长度
 ## 用法
 
 ```bash
-python -u _profile_repetition_gate.py --corp /root/autodl-tmp/corpus-v14 \\
-    --out /root/autodl-tmp/_repgate.json \\
+python -u _profile_repetition_gate.py --corp <CKPT_DIR>/corpus-v14 \\
+    --out <CKPT_DIR>/_repgate.json \\
     [--fail-on-violation] [--docs-per-profile 20000]
 ```
 
@@ -250,9 +250,9 @@ ROW = ("{name:<22s}{docs:>8d}{viol:>9.1f}%{r4m:>11.3f}{r4p:>10.3f}{um:>10.3f}"
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--corp", default="/root/autodl-tmp/corpus-v14",
+    ap.add_argument("--corp", default="<CKPT_DIR>/corpus-v14",
                     help="<profile>/*.bin 目录结构")
-    ap.add_argument("--out", default="/root/autodl-tmp/_repgate.json")
+    ap.add_argument("--out", default="<CKPT_DIR>/_repgate.json")
     ap.add_argument("--docs-per-profile", type=int, default=DOCS_PER_PROFILE)
     ap.add_argument("--max-read-mb", type=int, default=MAX_READ_MB,
                     help="每个 profile 的读盘预算")

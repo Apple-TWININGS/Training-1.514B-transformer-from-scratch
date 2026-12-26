@@ -5,10 +5,10 @@
 """
 import paramiko
 
-SRC = dict(host="connect.nma1.seetacloud.com", port=41577, user="root", password="Y1rJaanWr/k+")
+SRC = dict(host="<TRAIN_HOST>", port=41577, user="root", password="<REDACTED>")
 FILES = [
-    ("/root/autodl-tmp/tokenizer65k/tokenizer.json", "/root/autodl-tmp/tok65k/tokenizer.json"),
-    ("/root/autodl-tmp/corpus-65k/manifest.json", "/root/autodl-tmp/_corpus_manifest_ref.json"),
+    ("<CKPT_DIR>/tokenizer65k/tokenizer.json", "<CKPT_DIR>/tok65k/tokenizer.json"),
+    ("<CKPT_DIR>/corpus-65k/manifest.json", "<CKPT_DIR>/_corpus_manifest_ref.json"),
 ]
 
 tr = paramiko.Transport((SRC["host"], SRC["port"]))

@@ -7,7 +7,7 @@ import os
 import pathlib
 import sys
 
-os.environ.setdefault("DEEPSEEK_API_KEY", "sk-5307ebd4e6b94eff88159d8d52011b61")
+os.environ.setdefault("DEEPSEEK_API_KEY", "")
 spec = importlib.util.spec_from_file_location("aj", "ops/chatroom/abstain_judge.py")
 aj = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(aj)

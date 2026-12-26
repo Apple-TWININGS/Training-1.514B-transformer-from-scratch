@@ -5,8 +5,8 @@
 例如（server 在 019 本机时）：
 
     python ops/chatroom/model_bot.py --url http://127.0.0.1:18765 --token <token> \
-        --room play --name 小模型 --ckpt /root/autodl-tmp/ckpt_100p/base100p.pt \
-        --tokenizer /root/autodl-tmp/tokenizer65k/tokenizer.json --max-new 160
+        --room play --name 小模型 --ckpt <CKPT_DIR>/ckpt_100p/base100p.pt \
+        --tokenizer <CKPT_DIR>/tokenizer65k/tokenizer.json --max-new 160
 
 行为：等待 #play 里的新消息 → 若消息 @它 或提到关键词（小模型/傻孩子/孩子）→ 用模型生成回复 → 发到群里。
 """
@@ -107,8 +107,8 @@ def main() -> int:
     ap.add_argument("--room", default="play")
     ap.add_argument("--name", default=os.environ.get("BOT_NAME", "小模型"))
     ap.add_argument("--hf", help="HuggingFace 模型目录（Qwen 等会聊天的模型）")
-    ap.add_argument("--ckpt", default=os.environ.get("BOT_CKPT", "/root/autodl-tmp/ckpt_100p/base100p.pt"))
-    ap.add_argument("--tokenizer", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    ap.add_argument("--ckpt", default=os.environ.get("BOT_CKPT", "<CKPT_DIR>/ckpt_100p/base100p.pt"))
+    ap.add_argument("--tokenizer", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
     ap.add_argument("--system", default=os.environ.get("BOT_SYSTEM", "你是小Q，Qwen2.5-1.5B-Instruct，一个借住在群里的邻居家孩子，不是陈深训练的模型。说话短、真诚、有点笨拙但很愿意学；别人教你时要说谢谢。回答不超过三句。"))
     ap.add_argument("--temperature", type=float, default=0.7)
     ap.add_argument("--max-new", type=int, default=200)

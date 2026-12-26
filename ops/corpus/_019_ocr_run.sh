@@ -2,10 +2,10 @@
 #: 019 端：按清单从本机 8100 拉 PDF（跳过已存在的），然后并行 OCR。
 #: 用法: bash _019_ocr_run.sh [download|ocr|all]
 set -u
-BASE=/root/ocr_pdf
-LIST=/root/_ocr_019_list.tsv
-OUT=/root/ocr_txt
-LOG=/root/_ocr_019.log
+BASE=${HOME}/ocr_pdf
+LIST=${HOME}/_ocr_019_list.tsv
+OUT=${HOME}/ocr_txt
+LOG=${HOME}/_ocr_019.log
 mkdir -p "$BASE" "$OUT"
 : >> "$LOG"
 
@@ -33,13 +33,13 @@ dl() {
 
 ocr() {
   say "开始 OCR（12 进程）"
-  /root/miniconda3-py311/bin/python - <<'PY' 2>&1 | tee -a /root/_ocr_019.log
+  ${HOME}/miniconda3-py311/bin/python - <<'PY' 2>&1 | tee -a ${HOME}/_ocr_019.log
 import json, os, pathlib, subprocess, sys, time
 from multiprocessing import Pool
 
-BASE = pathlib.Path("/root/ocr_pdf")
-OUT = pathlib.Path("/root/ocr_txt")
-LIST = pathlib.Path("/root/_ocr_019_list.tsv")
+BASE = pathlib.Path("${HOME}/ocr_pdf")
+OUT = pathlib.Path("${HOME}/ocr_txt")
+LIST = pathlib.Path("${HOME}/_ocr_019_list.tsv")
 SHARD = int(os.environ.get("SHARD", "12"))
 
 rows = []

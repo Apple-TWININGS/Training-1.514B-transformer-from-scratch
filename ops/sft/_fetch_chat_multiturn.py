@@ -7,7 +7,7 @@
     lccc         silver/lccc                lccc_base_train.jsonl.gz（370 MB，原始是**分词后带空格**，必须去空格）
 
 输出（每行 {prompt, answer, tag, src, turns}）：
-    /root/autodl-tmp/chat_multi/<src>.jsonl
+    <CKPT_DIR>/chat_multi/<src>.jsonl
 
 渲染口径（与 `_sft_from_ckpt_051.py` 的 prompt/answer 兼容，不动 tokenizer）：
     system   → "设定：{内容}\\n"
@@ -34,7 +34,7 @@ import urllib.request
 
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 
-OUT_DIR = pathlib.Path(os.environ.get("CHAT_MULTI_DIR", "/root/autodl-tmp/chat_multi"))
+OUT_DIR = pathlib.Path(os.environ.get("CHAT_MULTI_DIR", "<CKPT_DIR>/chat_multi"))
 LCCC_URL = ("https://hf-mirror.com/datasets/silver/lccc/resolve/main/"
             "lccc_base_train.jsonl.gz")
 

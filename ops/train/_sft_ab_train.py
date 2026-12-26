@@ -17,11 +17,11 @@
 用法
 ----
     python ops/train/_sft_ab_train.py \
-        --init /root/autodl-tmp/ckpt_31b_v2/latest.pt \
-        --sft /root/autodl-tmp/sft/sft_general_v5.json \
-        --out /root/autodl-tmp/sft_ab/B_general_v5.pt \
+        --init <CKPT_DIR>/ckpt_31b_v2/latest.pt \
+        --sft <CKPT_DIR>/sft/sft_general_v5.json \
+        --out <CKPT_DIR>/sft_ab/B_general_v5.pt \
         --epochs 1 --batch 48 --seq 384 --lr 1e-5 \
-        --lora-r 16 --lora-alpha 32 --replay-bin /root/autodl-tmp/corpus-v21/mnbvc_clean/shard_000.bin \
+        --lora-r 16 --lora-alpha 32 --replay-bin <CKPT_DIR>/corpus-v21/mnbvc_clean/shard_000.bin \
         --replay-ratio 0.12 --eval-every 2000
 """
 from __future__ import annotations
@@ -37,11 +37,11 @@ import time
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500  # noqa: E402
 
 EOS = 1
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 
 
 def log(m: str) -> None:

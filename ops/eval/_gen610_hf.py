@@ -6,8 +6,8 @@
 DeepSeek 语义重判两套口径完成。
 
 用法（010/14655）：
-  /root/miniconda3/bin/python /root/repo/ops/eval/_gen610_hf.py \
-      --model /root/autodl-tmp/models/MiniCPM5-1B --out /root/autodl-tmp/eval/minicpm5_610_raw.jsonl
+  <HOME>/miniconda3/bin/python <HOME>/repo/ops/eval/_gen610_hf.py \
+      --model <CKPT_DIR>/models/MiniCPM5-1B --out <CKPT_DIR>/eval/minicpm5_610_raw.jsonl
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ import time
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-ROOT = pathlib.Path("/root/repo")
+ROOT = pathlib.Path("<HOME>/repo")
 BENCH = [("v3", ROOT / "docs/bench/bench300-v3-1123.json"),
          ("tool", ROOT / "docs/_archive-610-20261123/dist/20261122/bench/tool_125.json"),
          ("supp", ROOT / "docs/_archive-610-20261123/dist/20261122/bench/supp_200.json")]

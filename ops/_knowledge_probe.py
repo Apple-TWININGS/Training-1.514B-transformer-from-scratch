@@ -3,7 +3,7 @@ import json, pathlib, sys, time
 import numpy as np
 
 sys.stdout.reconfigure(encoding="utf-8")
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 C = T / "corpus-65k"
 man = json.loads((C / "manifest.json").read_text(encoding="utf-8"))
 

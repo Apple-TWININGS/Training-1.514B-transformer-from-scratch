@@ -32,7 +32,7 @@ SRC_DIRS = [
     pathlib.Path(r"D:\象屿集团宪章（2025年修订）.pdf"),
     pathlib.Path(r"D:\My Works\oss_compliance_hub\data\uploads\RKEF"),
     #: 2026-11-18 用户指定：象屿股份主要规章制度清单
-    pathlib.Path(r"C:\Users\夜神月GSK\Documents\JD\象屿股份主要规章制度清单.docx"),
+    pathlib.Path(r"<USER_HOME>\Documents\JD\象屿股份主要规章制度清单.docx"),
 
 ]
 #: 建索引时排除的杂项（日志/清单/报告本身不是制度）

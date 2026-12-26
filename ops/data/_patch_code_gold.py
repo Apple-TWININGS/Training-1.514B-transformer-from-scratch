@@ -3,7 +3,7 @@
 """把 code_gold 接进 1.5B 训练（默认 dry-run，--apply 才改）2026-11-14 20:50
 
 改动两处：
-  1. 配额 /root/v21/v21_quota_ACTIVE.json：加 code_gold 0.2B，从 code 里扣 0.2B
+  1. 配额 <HOME>/v21/v21_quota_ACTIVE.json：加 code_gold 0.2B，从 code 里扣 0.2B
   2. 训练器 ops/train/_train_1b_v2.py：BUCKETS 加 code_gold；mix 的 decay 段给 1.0
 改完必须重启训练才生效（quota 是启动时读的）。
 """
@@ -14,8 +14,8 @@ import json
 import pathlib
 import shutil
 
-QUOTA = pathlib.Path("/root/v21/v21_quota_ACTIVE.json")
-TRAINER = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py")
+QUOTA = pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json")
+TRAINER = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py")
 NEW_BUCKET = "code_gold"
 NEW_TOKENS = 200_000_000
 DONOR = "code"

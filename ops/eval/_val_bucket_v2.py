@@ -14,14 +14,14 @@ import sys
 import numpy as np
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from ops.eval.rep_check import load_model  # noqa: E402
 
-IDX = "/root/autodl-tmp/val/v21b/val_index_clean.json"
+IDX = "<CKPT_DIR>/val/v21b/val_index_clean.json"
 SEQ = 1024
 DOCS_PER_BUCKET = 150
-CKPTS = [("500k", "/root/autodl-tmp/ckpt_31b_v2/vault/resume_000500400.pt"),
-         ("590k", "/root/autodl-tmp/ckpt_31b_v2/vault/resume_000590350.pt")]
+CKPTS = [("500k", "<CKPT_DIR>/ckpt_31b_v2/vault/resume_000500400.pt"),
+         ("590k", "<CKPT_DIR>/ckpt_31b_v2/vault/resume_000590350.pt")]
 BUCKETS = ["zh_web", "books_zh", "novel", "code", "math", "en_other", "zh_pro", "wiki"]
 
 
@@ -93,7 +93,7 @@ def main():
         for k in a:
             if k in b:
                 print(f"  {k:<10}{a[k]:.3f} → {b[k]:.3f}  （{b[k]-a[k]:+.3f}）")
-    json.dump(out, open("/root/_val_bucket_v2.json", "w"), indent=1)
+    json.dump(out, open("<HOME>/_val_bucket_v2.json", "w"), indent=1)
 
 
 if __name__ == "__main__":

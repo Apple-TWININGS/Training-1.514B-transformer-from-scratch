@@ -10,8 +10,8 @@ and the existing 002 sources (ladder_10b_final, corpus-v21, new4, zhwiki_clean,
 corpus-v2-full-v6d, table_rag_clean). Writes symlink profile dirs + manifest.
 
 Usage:
-  python ops/corpus/_build_v7.py --out /root/autodl-tmp/corpus-v2-full-v7 \
-      --bins-dir /root/autodl-tmp/new_ext/bins --weights weights_v7.json
+  python ops/corpus/_build_v7.py --out <CKPT_DIR>/corpus-v2-full-v7 \
+      --bins-dir <CKPT_DIR>/new_ext/bins --weights weights_v7.json
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ import os
 import pathlib
 import sys
 
-ROOT = pathlib.Path("/root/autodl-tmp")
+ROOT = pathlib.Path("<CKPT_DIR>")
 
 # profile -> list of (root, subdir) or (root, subdir, glob)
 SOURCES = {

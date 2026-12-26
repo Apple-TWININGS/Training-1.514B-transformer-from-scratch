@@ -8,14 +8,14 @@
 name = "v2-46b"
 tag = "v2_46b_93p12p5"
 seed = 20261201
-out_dir = "/root/autodl-tmp/ckpt_v2_46b"
+out_dir = "<CKPT_DIR>/ckpt_v2_46b"
 
 [model]
-init = "/root/autodl-tmp/resume93_latest.pt"
+init = "<CKPT_DIR>/resume93_latest.pt"
 max_seq = 4096
 
 [data]
-corp = "/root/autodl-tmp/corpus-v2-46b"
+corp = "<CKPT_DIR>/corpus-v2-46b"
 # Hard cap: no bucket may be read more than 1.5 epochs in this continuation.
 max_epochs = 1.5
 start_tokens = 33.5e9

@@ -10,12 +10,12 @@ import json
 import os
 import sys
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from ops.train._train_1b_v2 import BUCKETS            # noqa: E402
 
-NEW = "/root/autodl-tmp/corpus-v21"
-OLD = "/root/autodl-tmp/corpus-v20"
-QUOTA = "/root/v21/v21_quota_ACTIVE.json"
+NEW = "<CKPT_DIR>/corpus-v21"
+OLD = "<CKPT_DIR>/corpus-v20"
+QUOTA = "<HOME>/v21/v21_quota_ACTIVE.json"
 
 
 def dir_tokens(path):

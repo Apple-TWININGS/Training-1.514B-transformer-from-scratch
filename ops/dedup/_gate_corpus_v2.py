@@ -40,7 +40,7 @@
 python -u _gate_corpus_v2.py --check-only
 
 # 建库（过闸才写 manifest，并打 dedup_checked 戳）
-python -u _gate_corpus_v2.py --out /root/autodl-tmp/corpus-v6
+python -u _gate_corpus_v2.py --out <CKPT_DIR>/corpus-v6
 
 # 明知重复做对照
 python -u _gate_corpus_v2.py --allow-dup 0.10
@@ -214,11 +214,11 @@ def collect(args) -> tuple[dict[str, list[pathlib.Path]], list[str]]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default="/root/autodl-tmp/corpus-clean")
-    ap.add_argument("--extra", default="/root/autodl-tmp/corpus-smoke")
+    ap.add_argument("--src", default="<CKPT_DIR>/corpus-clean")
+    ap.add_argument("--extra", default="<CKPT_DIR>/corpus-smoke")
     ap.add_argument("--out", default="")
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
-    ap.add_argument("--dropped-list", default="/root/autodl-tmp/_dup_dropped.json")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
+    ap.add_argument("--dropped-list", default="<CKPT_DIR>/_dup_dropped.json")
     ap.add_argument("--samples", type=int, default=SAMPLE_CHUNKS)
     ap.add_argument("--allow-dup", type=float, default=0.0)
     ap.add_argument("--check-only", action="store_true")

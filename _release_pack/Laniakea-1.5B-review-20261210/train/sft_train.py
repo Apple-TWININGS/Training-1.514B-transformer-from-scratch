@@ -13,9 +13,9 @@
 用法
 ----
     python ops/train/_sft_from_ckpt_051.py \
-        --init /root/autodl-tmp/ckpt_base/M500L_base.pt \
-        --sft /root/autodl-tmp/data/arms/arm1.json \
-        --out /root/autodl-tmp/ckpt_arms/arm1.pt \
+        --init <CKPT_DIR>/ckpt_base/M500L_base.pt \
+        --sft <CKPT_DIR>/data/arms/arm1.json \
+        --out <CKPT_DIR>/ckpt_arms/arm1.pt \
         --steps 800 --batch 8 --seq 512 --lr 2e-5
 """
 from __future__ import annotations
@@ -30,11 +30,11 @@ import time
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500  # noqa: E402
 
 EOS = 1
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 
 
 def log(m: str) -> None:

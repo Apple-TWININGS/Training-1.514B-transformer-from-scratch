@@ -1,6 +1,6 @@
 import gzip, json, glob, os, collections
 
-DL = "/root/autodl-tmp/_dl/codeparrot"
+DL = "<CKPT_DIR>/_dl/codeparrot"
 fs = sorted(glob.glob(os.path.join(DL, "*.json.gz")))
 print("shards on disk:", len(fs))
 if not fs:

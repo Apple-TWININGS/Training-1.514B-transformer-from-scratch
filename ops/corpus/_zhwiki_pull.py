@@ -1,7 +1,7 @@
 """在 002 上把中文维基全库 parquet 拉下来（1.72 GB，6 个文件）。
 
 002 限制：0.5 核 / 2 GiB 内存 → 只做下载与逐文件流式读取，不做大内存操作。
-落盘：/root/zhwiki/
+落盘：<HOME>/zhwiki/
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import time
 os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 REPO = "wikimedia/wikipedia"
 CONFIG = "20231101.zh"
-OUT = pathlib.Path("/root/zhwiki")
+OUT = pathlib.Path("<HOME>/zhwiki")
 
 
 def say(m):
@@ -24,7 +24,7 @@ def main():
     from huggingface_hub import HfApi, hf_hub_download
 
     tk = None
-    p = "/root/.cache/huggingface/token"
+    p = "<HOME>/.cache/huggingface/token"
     if os.path.exists(p):
         tk = open(p).read().strip()
 

@@ -1,8 +1,8 @@
 #!/bin/bash
 # ① 把 5 个重复 bin **移到隔离目录**（不删）② 重跑建库，闸应通过 ③ 校验 manifest 带戳
 set -u
-T=/root/autodl-tmp
-PY=/root/miniconda3/bin/python
+T=${CKPT_DIR}
+PY=${HOME}/miniconda3/bin/python
 LOG=$T/_dedup_final.log
 QUAR=$T/corpus-clean/_quarantine
 
@@ -44,7 +44,7 @@ echo
 echo "════ ③ 校验 manifest 带 dedup_checked 戳 ════" | tee -a "$LOG"
 $PY - <<'PY' | tee -a "$LOG"
 import json, pathlib
-p = pathlib.Path("/root/autodl-tmp/corpus-v5/manifest.json")
+p = pathlib.Path("${CKPT_DIR}/corpus-v5/manifest.json")
 m = json.loads(p.read_text(encoding="utf-8"))
 print(f"  dedup_checked = {m.get('dedup_checked')}")
 print(f"  profile 数    = {len(m['profiles'])}")

@@ -2,8 +2,8 @@
 """口语 A/B 抽查（2026-11-22）：同一批口语问题分别喂基座与 SFT，判断「话说不利索」出在预训练还是 SFT。
 
 用法（021 / 019 都能跑，只要有卡）：
-    python ops/eval/_chitchat_ab.py --ckpts base=/root/autodl-tmp/ckpt1p5/base_latest.pt \
-        sft=/root/autodl-tmp/ckpt1p5/sft_v83.pt --out /root/autodl-tmp/eval/chat_ab.json
+    python ops/eval/_chitchat_ab.py --ckpts base=<CKPT_DIR>/ckpt1p5/base_latest.pt \
+        sft=<CKPT_DIR>/ckpt1p5/sft_v83.pt --out <CKPT_DIR>/eval/chat_ab.json
 
 输出：每题每模型原文 + 自动指标（长度、模板腔、distinct-4），末尾一张汇总表。
 """
@@ -20,17 +20,17 @@ import time
 import torch
 from tokenizers import Tokenizer
 
-CAND_REPO = [pathlib.Path("/root/repo"),
-             pathlib.Path("/root/autodl-tmp/Training-a-transformer-from-scratch")]
+CAND_REPO = [pathlib.Path("<HOME>/repo"),
+             pathlib.Path("<CKPT_DIR>/Training-a-transformer-from-scratch")]
 REPO = next((p for p in CAND_REPO if (p / "research" / "pretrain500.py").exists()), None)
 if REPO is None:
-    raise SystemExit("找不到 research/pretrain500.py（021 的 /root/repo 或 019 的 /root/autodl-tmp/...）")
+    raise SystemExit("找不到 research/pretrain500.py（021 的 <HOME>/repo 或 019 的 <CKPT_DIR>/...）")
 sys.path.insert(0, str(REPO))
 from research.pretrain500 import GPT500  # noqa: E402
 
 TOK_CANDIDATES = [
-    "/root/autodl-tmp/tokenizer65k/tokenizer.json",
-    "/root/repo/tokenizer65k/tokenizer.json",
+    "<CKPT_DIR>/tokenizer65k/tokenizer.json",
+    "<HOME>/repo/tokenizer65k/tokenizer.json",
     str(REPO / "tokenizer65k" / "tokenizer.json"),
 ]
 EOS = 1
@@ -154,7 +154,7 @@ def metrics(text: str) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpts", nargs="+", required=True, help="name=path ...")
-    ap.add_argument("--out", default="/root/autodl-tmp/eval/chat_ab.json")
+    ap.add_argument("--out", default="<CKPT_DIR>/eval/chat_ab.json")
     ap.add_argument("--max-new", type=int, default=120)
     ap.add_argument("--temp", type=float, default=0.0)
     ap.add_argument("--only", default="", choices=["", "chat", "task"])

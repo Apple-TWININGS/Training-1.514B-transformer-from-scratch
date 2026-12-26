@@ -3,7 +3,7 @@
 #  起任务前的统一预检闸（用户 2026-10-17：「下次跑任务前面多检查一下」）
 # ============================================================================
 #  ## 为什么要有这个：今天那 6 次翻车是**同一类错**
-#    ① 相对路径 vs 绝对路径：`_xl_arm_share.sh` 在 /root/autodl-tmp 而不在 repo ⇒ 秒退
+#    ① 相对路径 vs 绝对路径：`_xl_arm_share.sh` 在 ${CKPT_DIR} 而不在 repo ⇒ 秒退
 #    ② 判据写错：把"没有 ab336 进程"当成"ab336 跑完了" ⇒ 在它还没起时就去起下一棒
 #    ③ 漏 `cd $R` ⇒ `-m research.pretrain500` ModuleNotFoundError ⇒ 秒退
 #    ④ 读错日志：tail 的是**上一轮同名的日志** ⇒ 看到 2026-10-16 的内容还以为跑了
@@ -13,14 +13,14 @@
 #
 #  ## 用法
 #      bash _preflight.sh generic   [--gpu 0] [--need-gb 45]
-#      bash _preflight.sh pretrain  --tag A1c --data /root/autodl-tmp/corpus-65k \
+#      bash _preflight.sh pretrain  --tag A1c --data ${CKPT_DIR}/corpus-65k \
 #                                   --gpu 0 --need-gb 45 [--init <pt>] [--offset N] [--tokens X]
-#      bash _preflight.sh script    --path /root/autodl-tmp/_ab336_launch.sh
+#      bash _preflight.sh script    --path ${CKPT_DIR}/_ab336_launch.sh
 #  任何一条 ✗ ⇒ 退出码非 0 ⇒ 调用方**不许起**。
 set -u
-T=/root/autodl-tmp
+T=${CKPT_DIR}
 R=$T/Training-a-transformer-from-scratch
-PY=/root/miniconda3-py311/bin/python
+PY=${HOME}/miniconda3-py311/bin/python
 MODE=${1:-generic}; shift || true
 FAIL=0
 ok()   { echo "  ✓ $*"; }
@@ -95,7 +95,7 @@ if [ -n "$DATA" ]; then
   if [ -d "$DATA" ]; then ok "目录在 $DATA"; else bad "目录不在 $DATA"; fi
   DATA="$DATA" TOK="$TOKENS" "$PY" - <<'PY'
 import os, pathlib, sys
-sys.path.insert(0, "/root/autodl-tmp/Training-a-transformer-from-scratch")
+sys.path.insert(0, "${CKPT_DIR}/Training-a-transformer-from-scratch")
 from research.pretrain500 import Shards
 d = os.environ["DATA"]
 try:

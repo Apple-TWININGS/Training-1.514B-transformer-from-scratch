@@ -1,7 +1,7 @@
 #!/bin/bash
 # 清磁盘：先看清依赖链，再删明确安全的
 set -u
-T=/root/autodl-tmp
+T=${CKPT_DIR}
 
 echo "════ 当前 ════"
 df -h $T | tail -1
@@ -38,4 +38,4 @@ df -h $T | tail -1
 
 echo
 echo "════ 剩余大项（需要你决定）════"
-du -sh $T/* 2>/dev/null | sort -rh | head -10 | sed 's|/root/autodl-tmp/||'
+du -sh $T/* 2>/dev/null | sort -rh | head -10 | sed 's|${CKPT_DIR}/||'

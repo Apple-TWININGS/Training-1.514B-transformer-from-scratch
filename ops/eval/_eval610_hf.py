@@ -15,9 +15,9 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 BENCH = {
-    "v3": "/root/autodl-tmp/bench/bench300-v3.json",
-    "tool": "/root/autodl-tmp/bench/tool_125.json",
-    "supp": "/root/autodl-tmp/bench/supp_200.json",
+    "v3": "<CKPT_DIR>/bench/bench300-v3.json",
+    "tool": "<CKPT_DIR>/bench/tool_125.json",
+    "supp": "<CKPT_DIR>/bench/supp_200.json",
 }
 
 

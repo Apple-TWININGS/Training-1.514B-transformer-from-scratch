@@ -3,16 +3,16 @@
 
 不直接覆盖 v21_profiles_v3.json —— 因为 pw 只在训练启动时读一次，
 覆盖了也会在**下一次意外重启**时静默改变配比。留成显式的两步：
-  mv /root/v21/v21_profiles_v3.json        /root/v21/v21_profiles_v3.old.json
-  mv /root/v21/v21_profiles_v3_MEASURED.json /root/v21/v21_profiles_v3.json
+  mv <HOME>/v21/v21_profiles_v3.json        <HOME>/v21/v21_profiles_v3.old.json
+  mv <HOME>/v21/v21_profiles_v3_MEASURED.json <HOME>/v21/v21_profiles_v3.json
 """
 import json
 import pathlib
 
-TBL = pathlib.Path("/root/_mask_table.json")
-CUR = pathlib.Path("/root/v21/v21_profiles_v3.json")
-OUT = pathlib.Path("/root/v21/v21_profiles_v3_MEASURED.json")
-DOC = pathlib.Path("/root/_profiles_v3_measured_20261106.json")
+TBL = pathlib.Path("<HOME>/_mask_table.json")
+CUR = pathlib.Path("<HOME>/v21/v21_profiles_v3.json")
+OUT = pathlib.Path("<HOME>/v21/v21_profiles_v3_MEASURED.json")
+DOC = pathlib.Path("<HOME>/_profiles_v3_measured_20261106.json")
 
 scan = json.loads(TBL.read_text(encoding="utf-8"))["profiles"]
 cur = json.loads(CUR.read_text(encoding="utf-8"))
@@ -44,13 +44,13 @@ for p, a, b, k in sorted(diff, key=lambda x: -abs(x[2] - x[1])):
 
 print("\n=== 生效后的影响（桶级，按新表重算份额）===")
 import ast
-SRC = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py")
+SRC = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py")
 BUCKETS = None
 for n in ast.parse(SRC.read_text(encoding="utf-8")).body:
     if isinstance(n, ast.AnnAssign) and getattr(n.target, "id", "") == "BUCKETS":
         BUCKETS = ast.literal_eval(n.value)
         break
-q = json.loads(pathlib.Path("/root/v21/v21_quota_ACTIVE.json")
+q = json.loads(pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json")
                .read_text(encoding="utf-8"))["by_bucket"]
 for b in ("math", "cot_math", "zh_web", "books_zh", "wiki", "novel"):
     ps = BUCKETS.get(b, [])

@@ -14,8 +14,8 @@
 #  冒烟：seq 4096 先跑 24 步量峰值（legacy 是 L26，比 modern 多两层，必须自己量）。
 # ============================================================================
 set -u
-T=/root/autodl-tmp
-PY=/root/miniconda3-py311/bin/python
+T=${CKPT_DIR}
+PY=${HOME}/miniconda3-py311/bin/python
 R=$T/Training-a-transformer-from-scratch
 OUT=$T/pretrain500
 LOG=$T/_M500L.log

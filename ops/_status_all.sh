@@ -1,6 +1,6 @@
 #!/bin/bash
 set -u
-T=/root/autodl-tmp
+T=${CKPT_DIR}
 echo "===== 两条腿 ====="
 for t in M500 M500L; do
   echo "  $t: $(tail -1 $T/pretrain500/$t.jsonl 2>/dev/null | cut -c1-150)"

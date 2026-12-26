@@ -20,7 +20,7 @@ import urllib.request
 
 RND = random.Random(20261123)
 KEY = os.environ.get("DEEPSEEK_API_KEY", "")
-OUT = pathlib.Path("/root/autodl-tmp/sft/extra_20261122/v11蒸馏-20261123.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/extra_20261122/v11蒸馏-20261123.jsonl")
 MODEL = "deepseek-chat"
 CONCURRENCY = 10
 

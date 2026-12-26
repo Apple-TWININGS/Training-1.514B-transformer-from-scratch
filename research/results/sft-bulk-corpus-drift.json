@@ -30,9 +30,9 @@
    "hits_B": 73
   }
  },
- "panel": "/root/autodl-tmp/sft-bulk/panel.json",
+ "panel": "<CKPT_DIR>/sft-bulk/panel.json",
  "train": {
-  "A": "/root/autodl-tmp/sft-bulk/sft-bulk-data.json",
-  "B": "/root/autodl-tmp/sft-bulk/sft-bulk-data-wiki.json"
+  "A": "<CKPT_DIR>/sft-bulk/sft-bulk-data.json",
+  "B": "<CKPT_DIR>/sft-bulk/sft-bulk-data-wiki.json"
  }
 }

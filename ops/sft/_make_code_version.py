@@ -15,16 +15,16 @@
     工具调用    1,000（与代码相邻的能力）
     制度/工艺     400（保持工业语感）
 
-输出 /root/autodl-tmp/sft/pair_code_v1.json
+输出 <CKPT_DIR>/sft/pair_code_v1.json
 """
 import json
 import pathlib
 import random
 from collections import Counter, defaultdict
 
-BASE = pathlib.Path("/root/autodl-tmp/sft/pair_v9_clean5.json")
-GAPS = pathlib.Path("/root/autodl-tmp/sft/code_gaps.jsonl")   #: 可能不存在/不完整
-OUT = pathlib.Path("/root/autodl-tmp/sft/pair_code_v1.json")
+BASE = pathlib.Path("<CKPT_DIR>/sft/pair_v9_clean5.json")
+GAPS = pathlib.Path("<CKPT_DIR>/sft/code_gaps.jsonl")   #: 可能不存在/不完整
+OUT = pathlib.Path("<CKPT_DIR>/sft/pair_code_v1.json")
 
 CODE_TAGS = ("code_impl", "code", "code_zh", "debug")
 NEW_TAGS = ("code_ml", "code_explain", "code_refactor", "code_algo")

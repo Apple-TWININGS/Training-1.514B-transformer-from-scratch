@@ -1,8 +1,8 @@
 # 自然语言桶质检（`corpus-v2-full-v8ianneal-fixed2`，2026-12-11）
 
-> 机器：002（`autodl-container-304c4b8481-b1c13239`），A 退火在跑（审计开始时 `step≈201k`，两卡 `nvidia-smi` 均 100% util / 76 GB）。
+> 机器：002（`<CONTAINER>`），A 退火在跑（审计开始时 `step≈201k`，两卡 `nvidia-smi` 均 100% util / 76 GB）。
 > **全程只读**：只做 `open/seek/read + np.frombuffer + Tokenizer.decode`，没有写语料、没有 `nvidia-smi -r`/CUDA、没有碰训练进程；累计读约 8 GB（页缓存内），未启动任何 GPU 操作。
-> 语料：`/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed2`（`v8ianneal-fixed2-20261211`，35 profile / EOS=1 / raw uint16 / tokenizer `/root/autodl-tmp/tokenizer65k/tokenizer.json`）。
+> 语料：`<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed2`（`v8ianneal-fixed2-20261211`，35 profile / EOS=1 / raw uint16 / tokenizer `<CKPT_DIR>/tokenizer65k/tokenizer.json`）。
 > 方法：每桶 60 篇；按 shard 字节权重分配名额 → 每 shard 随机 offset → 取 1.2 MB 窗口 → 按 EOS 切分 → **取窗口中部完整文档**（天然排除窗口边缘伪截断）→ 解码。
 > `new_encyclopedia` 按要求拆 wiki / books_zh2 / enc0x 各 20 篇。**抽样 60 篇全部看头 150 字 + 尾 80 字，另抽读全文约 120 篇**。
 > 相关文档：`docs/data/bucket-audit-20261211.md`（code18d 全 33 桶，45,000 篇）、`docs/data/anneal-corpus-fix-20261211.md`（B 方案权重与预算）。**本报告不改语料、不 commit，只出判定与整改清单。**
@@ -280,17 +280,17 @@
 
 ```bash
 # 1) 抽样解码（10 桶 × 60 篇，窗口中部完整文档）
-/root/miniconda3/bin/python /tmp/qc_sampler.py        # -> /tmp/qc_out/<bucket>.json
+<HOME>/miniconda3/bin/python /tmp/qc_sampler.py        # -> /tmp/qc_out/<bucket>.json
 # 2) 自动度量（可读/语言/残留/截断/标记）
-/root/miniconda3/bin/python /tmp/qc_analyze.py
-/root/miniconda3/bin/python /tmp/qc_final_metrics2.py
+<HOME>/miniconda3/bin/python /tmp/qc_analyze.py
+<HOME>/miniconda3/bin/python /tmp/qc_final_metrics2.py
 # 3) 跨桶 doc 级去重（EOS 切分 + blake2b，全量）
-/root/miniconda3/bin/python /tmp/qc_overlap.py        # replay_zh/百科、k12/edu、foreign_en/replay_en
-/root/miniconda3/bin/python /tmp/qc_overlap2.py       # mnbvc/new_zh、foreign_en/dl_en 全量
-/root/miniconda3/bin/python /tmp/qc_wikidup.py        # 维基 8 shard 两两互查
+<HOME>/miniconda3/bin/python /tmp/qc_overlap.py        # replay_zh/百科、k12/edu、foreign_en/replay_en
+<HOME>/miniconda3/bin/python /tmp/qc_overlap2.py       # mnbvc/new_zh、foreign_en/dl_en 全量
+<HOME>/miniconda3/bin/python /tmp/qc_wikidup.py        # 维基 8 shard 两两互查
 # 4) 繁简与样本挑选
-/root/miniconda3/bin/python /tmp/qc_trad2.py
-/root/miniconda3/bin/python /tmp/qc_picks2.py
+<HOME>/miniconda3/bin/python /tmp/qc_trad2.py
+<HOME>/miniconda3/bin/python /tmp/qc_picks2.py
 ```
 
 样本片段与自动度量原始值：`_tmp_qc/out/<bucket>_snippet.txt`（60 行/桶，含每篇 `ntok/字符数/CJK 比/行数/flag/前 150 字`）。**未 commit。**

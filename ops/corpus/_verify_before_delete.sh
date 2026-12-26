@@ -1,9 +1,9 @@
 #!/bin/bash
 #: 删除前核对：这些老目录里的 bin，是否都已被 v20 的某个 profile 覆盖（token 数对得上）
-/root/miniconda3/bin/python - <<'PY'
+${HOME}/miniconda3/bin/python - <<'PY'
 import json, pathlib
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("${CKPT_DIR}")
 m = json.load(open(T / "corpus-v20/manifest.json"))
 by_tok = {}
 for p, info in m["profiles"].items():

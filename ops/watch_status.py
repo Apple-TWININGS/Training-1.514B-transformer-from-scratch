@@ -24,13 +24,13 @@ nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader
 echo "-- 训练进程"
 ps -eo etime,args | grep -E "sft_modern" | grep -v grep | sed 's/-u -m research.sft_modern//' | cut -c1-100 | head -3
 echo "-- 最近日志"
-for f in /root/autodl-tmp/_lesson9/b_s10.log /root/autodl-tmp/_lesson9/s10.log \
-         /root/autodl-tmp/_lesson9/m500l_sym_series.log /root/autodl-tmp/n336/N336.log; do
+for f in <CKPT_DIR>/_lesson9/b_s10.log <CKPT_DIR>/_lesson9/s10.log \
+         <CKPT_DIR>/_lesson9/m500l_sym_series.log <CKPT_DIR>/n336/N336.log; do
   [ -f "$f" ] && echo "$(basename $f): $(tail -1 $f | cut -c1-100)"
 done
 echo "-- 权重"
-ls /root/autodl-tmp/n336/*.pt 2>/dev/null | wc -l
-ls /root/autodl-tmp/pretrain500/*.pt 2>/dev/null | wc -l
+ls <CKPT_DIR>/n336/*.pt 2>/dev/null | wc -l
+ls <CKPT_DIR>/pretrain500/*.pt 2>/dev/null | wc -l
 """
 
 

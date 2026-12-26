@@ -18,8 +18,8 @@
   `max_seq / rope_theta / method` 写进 meta，评测脚本据此重建模型。
 
 用法（002，单卡；建议 2 卡各跑一半 token 预算后合并，或单卡直接跑）：
-  python ops/train/_ctx_extend_8k.py --init /root/autodl-tmp/ckpt_100p/base100p.pt \
-      --out /root/autodl-tmp/ckpt_100p/base100p_8k.pt --tokens 200000000 \
+  python ops/train/_ctx_extend_8k.py --init <CKPT_DIR>/ckpt_100p/base100p.pt \
+      --out <CKPT_DIR>/ckpt_100p/base100p_8k.pt --tokens 200000000 \
       --profiles books_zh,books_v5,wiki_zh,novel --lr 2e-5
 """
 from __future__ import annotations
@@ -37,7 +37,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500  # noqa: E402
 
 
@@ -68,7 +68,7 @@ def load_ckpt(path: str, max_seq: int, theta: float):
 
 
 def load_tokens(profiles: list[str], max_tokens: int, seq: int):
-    root = pathlib.Path("/root/autodl-tmp/corpus-v21")
+    root = pathlib.Path("<CKPT_DIR>/corpus-v21")
     chunks = []
     total = 0
     for prof in profiles:

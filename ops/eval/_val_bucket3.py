@@ -24,17 +24,17 @@ import time
 import numpy as np
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from ops.eval.rep_check import load_model  # noqa: E402
 
-VAL_BIN = "/root/autodl-tmp/val/v21b/val.bin"
-VAL_INDEX = "/root/autodl-tmp/val/v21b/val_index_clean.json"
+VAL_BIN = "<CKPT_DIR>/val/v21b/val.bin"
+VAL_INDEX = "<CKPT_DIR>/val/v21b/val_index_clean.json"
 BUCKETS = ["mnbvc_clean", "zh_web", "books_zh"]
 SEQ = 256
 WINDOWS = 12
 CKPTS = [
-    ("348k_换桶前", "/root/autodl-tmp/ckpt_31b_v2/latest_pre_mixchange_step348k.pt"),
-    ("当前", "/root/autodl-tmp/ckpt_31b_v2/latest.pt"),
+    ("348k_换桶前", "<CKPT_DIR>/ckpt_31b_v2/latest_pre_mixchange_step348k.pt"),
+    ("当前", "<CKPT_DIR>/ckpt_31b_v2/latest.pt"),
 ]
 
 
@@ -99,8 +99,8 @@ def main():
         verdict[k] = (a[k], b_[k], d, v)
         print(f"{k:<14}{a[k]:>9.3f}{b_[k]:>9.3f}{d:>+8.3f}  {v}")
     json.dump({"per_ckpt": out, "verdict": {k: list(v) for k, v in verdict.items()}},
-              open("/root/_val_bucket3.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("\n写入 /root/_val_bucket3.json")
+              open("<HOME>/_val_bucket3.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("\n写入 <HOME>/_val_bucket3.json")
 
 
 if __name__ == "__main__":

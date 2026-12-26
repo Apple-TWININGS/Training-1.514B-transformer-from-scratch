@@ -32,12 +32,12 @@ v20 里中文网页 17.59B / 53.2%，是最胖的一块，也是复读（8-gram 
 用法
 ----
     # 先小样本试跑，看分档是否合理（强烈建议第一步）
-    python ops/corpus/_quality_score.py --root /root/autodl-tmp/corpus-v20 \
-        --profiles skypile,mnbvc --rate 0.02 --out /root/qscore_pilot
+    python ops/corpus/_quality_score.py --root <CKPT_DIR>/corpus-v20 \
+        --profiles skypile,mnbvc --rate 0.02 --out <HOME>/qscore_pilot
 
     # 全量打分（只写 keep.npy / report.json / samples.jsonl）
-    python ops/corpus/_quality_score.py --root /root/autodl-tmp/corpus-v20 \
-        --profiles skypile,mnbvc --out /root/qscore
+    python ops/corpus/_quality_score.py --root <CKPT_DIR>/corpus-v20 \
+        --profiles skypile,mnbvc --out <HOME>/qscore
 
 产物
 ----
@@ -300,10 +300,10 @@ def iter_docs(path: Path, score_tokens: int):
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="中文网页质量分闸（只出清单，不删数据）")
-    ap.add_argument("--root", default="/root/autodl-tmp/corpus-v20")
+    ap.add_argument("--root", default="<CKPT_DIR>/corpus-v20")
     ap.add_argument("--profiles", default="", help="逗号分隔；空=扫全部 profile")
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
-    ap.add_argument("--out", default="/root/qscore")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
+    ap.add_argument("--out", default="<HOME>/qscore")
     ap.add_argument("--rate", type=float, default=1.0, help="按 doc 均匀抽样比例（0-1）")
     ap.add_argument("--score-tokens", type=int, default=1200, help="每篇取前多少 token 打分")
     ap.add_argument("--max-docs", type=int, default=0, help="全局最多扫多少篇（0=不限）")

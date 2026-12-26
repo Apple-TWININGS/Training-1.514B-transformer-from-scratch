@@ -1,11 +1,11 @@
 set -u
-PY=/root/miniconda3/bin/python
+PY=${HOME}/miniconda3/bin/python
 echo "=== _md8/fp/stats.json (fp-time token counts) vs now ==="
 $PY - <<'PY'
 import json, os
-S='/root/autodl-tmp/corpus-v13'
+S='${CKPT_DIR}/corpus-v13'
 man=json.load(open(S+'/manifest.json')); P=man['profiles']
-st=json.load(open('/root/autodl-tmp/_md8/fp/stats.json'))
+st=json.load(open('${CKPT_DIR}/_md8/fp/stats.json'))
 print('stats keys:', list(st.keys())[:10] if isinstance(st,dict) else type(st))
 prof = st.get('profiles', st)
 bad=[]

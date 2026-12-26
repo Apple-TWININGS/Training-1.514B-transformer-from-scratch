@@ -10,7 +10,7 @@
     最终判分用 `_doc_probe.judge` 的同一套判据，但 `executed` 累积**所有轮**的检索内容。
 
 用法：
-    python ops/_doc_probe_loop.py --ckpt /root/autodl-tmp/N9B_doc.pt --device cuda
+    python ops/_doc_probe_loop.py --ckpt <CKPT_DIR>/N9B_doc.pt --device cuda
 """
 from __future__ import annotations
 

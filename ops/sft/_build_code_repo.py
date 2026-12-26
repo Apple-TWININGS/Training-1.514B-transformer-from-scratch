@@ -4,7 +4,7 @@
 思路：不用「长得像代码的网页片段」，改用我们自己的 1,756 个 .py 文件里的真实函数。
 每条样本 = (docstring/签名 作为题面, 完整函数源码 作为答案)，用 ast 抽取 + 去重。
 
-产物：/root/autodl-tmp/sft/api_gen/code_repo.jsonl
+产物：<CKPT_DIR>/sft/api_gen/code_repo.jsonl
 """
 from __future__ import annotations
 
@@ -17,8 +17,8 @@ import os
 import pathlib
 import textwrap
 
-ROOTS = [pathlib.Path("/root/repo")]
-OUT = pathlib.Path("/root/autodl-tmp/sft/api_gen/code_repo.jsonl")
+ROOTS = [pathlib.Path("<HOME>/repo")]
+OUT = pathlib.Path("<CKPT_DIR>/sft/api_gen/code_repo.jsonl")
 SKIP_DIRS = {".git", "__pycache__", "node_modules", ".venv", "venv", "site-packages",
              "checkpoints", "corpus", "docs", ".mypy_cache", ".pytest_cache", "tests"}
 MAX_LINES = 60

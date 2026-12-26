@@ -1,1 +1,1 @@
-cd /root/autodl-tmp/rf && PYTHONPATH=/root/autodl-tmp/rf /root/miniconda3/bin/python -u /root/autodl-tmp/_roundtrip.py 2>&1 | tail -8
+cd ${CKPT_DIR}/rf && PYTHONPATH=${CKPT_DIR}/rf ${HOME}/miniconda3/bin/python -u ${CKPT_DIR}/_roundtrip.py 2>&1 | tail -8

@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
 """Build 陈深 persona eval + SFT data from the three original docx stories."""
+import os
 import concurrent.futures as cf
 import json
 import pathlib
 import re
 import urllib.request
 
-KEY = "sk-4e21fe2d20ef44f8827865901eab4857"
+KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 URL = "https://api.deepseek.com/v1/chat/completions"
 BASE = pathlib.Path(r"E:\corpus_local\小模型语料")
 OUT = pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\.cache\persona")

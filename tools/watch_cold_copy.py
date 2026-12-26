@@ -3,7 +3,7 @@
 import time
 import paramiko
 
-HOST = "connect.nma1.seetacloud.com"
+HOST = "<TRAIN_HOST>"
 
 
 def ssh(port, pw):
@@ -21,18 +21,18 @@ def run(c, cmd, t=60):
 
 def main():
     while True:
-        c = ssh(15553, "IK//UCWl9A3/")
-        log = run(c, "cat /root/_cold_extra.log /root/_cold_31b.log 2>/dev/null")
+        c = ssh(15553, "<REDACTED>")
+        log = run(c, "cat <HOME>/_cold_extra.log <HOME>/_cold_31b.log 2>/dev/null")
         c.close()
         extra = "EXTRA_BACKUP_DONE" in log
         ckpt = "CKPT31B_COPY_DONE" in log
         print(f"[{time.strftime('%H:%M:%S')}] extra={extra} ckpt31b={ckpt}", flush=True)
         if extra and ckpt:
-            c = ssh(15553, "IK//UCWl9A3/")
-            src = run(c, "du -sh /root/autodl-tmp/vlm_data /root/autodl-tmp/sft_long /root/autodl-tmp/sft_ladder /root/autodl-tmp/vlm_scene /root/autodl-tmp/out /root/autodl-tmp/from002/ckpt_31b_v2 2>/dev/null")
+            c = ssh(15553, "<REDACTED>")
+            src = run(c, "du -sh <CKPT_DIR>/vlm_data <CKPT_DIR>/sft_long <CKPT_DIR>/sft_ladder <CKPT_DIR>/vlm_scene <CKPT_DIR>/out <CKPT_DIR>/from002/ckpt_31b_v2 2>/dev/null")
             c.close()
-            c = ssh(45932, "/y7FhHTLbims")
-            dst = run(c, "du -sh /root/autodl-tmp/from051_extra 2>/dev/null; ls -la /root/autodl-tmp/from051_extra | head -8; ls /root/autodl-tmp/from051_extra/ckpt_31b_v2 2>/dev/null | head -5; df -BG /root/autodl-tmp | tail -1")
+            c = ssh(45932, "<REDACTED>")
+            dst = run(c, "du -sh <CKPT_DIR>/from051_extra 2>/dev/null; ls -la <CKPT_DIR>/from051_extra | head -8; ls <CKPT_DIR>/from051_extra/ckpt_31b_v2 2>/dev/null | head -5; df -BG <CKPT_DIR> | tail -1")
             c.close()
             print("==SOURCE_051\n" + src, flush=True)
             print("==DEST_COLD\n" + dst, flush=True)

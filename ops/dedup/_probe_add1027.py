@@ -30,9 +30,9 @@ from collections import Counter
 
 import numpy as np
 
-T = pathlib.Path("/root/autodl-tmp/corpus-v20/add_1027")
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-OUT = pathlib.Path("/root/probe_add1027.json")
+T = pathlib.Path("<CKPT_DIR>/corpus-v20/add_1027")
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+OUT = pathlib.Path("<HOME>/probe_add1027.json")
 N_DOCS = 300
 SEED = 20261028
 SENT = re.compile(r"[。！？；\n]+")

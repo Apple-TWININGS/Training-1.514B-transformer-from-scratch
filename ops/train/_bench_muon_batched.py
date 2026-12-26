@@ -13,9 +13,9 @@ import sys
 
 import torch
 
-REPO = pathlib.Path(r"/root/autodl-tmp/evrepo")
+REPO = pathlib.Path(r"<CKPT_DIR>/evrepo")
 sys.path.insert(0, str(REPO))
-sys.path.insert(0, "/root/autodl-tmp")
+sys.path.insert(0, "<CKPT_DIR>")
 from research.pretrain500 import GPT500, Muon  # noqa: E402
 from _muon_batched import MuonBatched, bench  # noqa: E402
 
@@ -87,7 +87,7 @@ def main():
            "rel_err_pct": round(rel * 100, 4),
            "per_param_ms": round(t_a, 1), "batched_ms": round(t_b, 1),
            "speedup": round(t_a / max(t_b, 1e-9), 2), "chunks": rows}
-    p = pathlib.Path("/root/eval/muon_bench.json")
+    p = pathlib.Path("<HOME>/eval/muon_bench.json")
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\n写出 {p}")

@@ -12,10 +12,10 @@ import json
 import pathlib
 import shutil
 
-QUOTA = pathlib.Path("/root/v21/v21_quota_ACTIVE.json")
-TR = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py")
-MIX2 = pathlib.Path("/root/repo/ops/train/_mix_v2.json")
-MIX3 = pathlib.Path("/root/repo/ops/train/_mix_v3.json")
+QUOTA = pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json")
+TR = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py")
+MIX2 = pathlib.Path("<HOME>/repo/ops/train/_mix_v2.json")
+MIX3 = pathlib.Path("<HOME>/repo/ops/train/_mix_v3.json")
 
 BY = {
     # 中文通用/知识

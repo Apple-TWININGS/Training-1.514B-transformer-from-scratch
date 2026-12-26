@@ -21,7 +21,7 @@ for _s in (sys.stdout, sys.stderr):
     except (AttributeError, ValueError):
         pass
 
-KEY = "sk-b9251514925343f1bf54d05400810e8f"
+KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 BASE = "https://api.deepseek.com/chat/completions"
 MODEL = "deepseek-chat"
 BATCH = 10

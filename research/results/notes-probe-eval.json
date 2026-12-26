@@ -8209,7 +8209,7 @@
  },
  "checkpoints": {
   "base": {
-   "path": "/root/autodl-tmp/Training-a-transformer-from-scratch/checkpoints/runs/e1e04d0216beee28.pt",
+   "path": "<CKPT_DIR>/Training-a-transformer-from-scratch/checkpoints/runs/e1e04d0216beee28.pt",
    "tokenizer": "char",
    "params": 110418432,
    "block_size": 1024,
@@ -8218,7 +8218,7 @@
    "steps": null
   },
   "cpt_old": {
-   "path": "/root/autodl-tmp/posttrain/cpt.pt",
+   "path": "<CKPT_DIR>/posttrain/cpt.pt",
    "tokenizer": "char",
    "params": 110418432,
    "block_size": 1024,
@@ -8227,7 +8227,7 @@
    "steps": null
   },
   "sft": {
-   "path": "/root/autodl-tmp/posttrain/sft.pt",
+   "path": "<CKPT_DIR>/posttrain/sft.pt",
    "tokenizer": "char",
    "params": 110418432,
    "block_size": 1024,
@@ -8236,7 +8236,7 @@
    "steps": null
   },
   "dpo": {
-   "path": "/root/autodl-tmp/posttrain/dpo.pt",
+   "path": "<CKPT_DIR>/posttrain/dpo.pt",
    "tokenizer": "char",
    "params": 110418432,
    "block_size": 1024,
@@ -8245,7 +8245,7 @@
    "steps": null
   },
   "cpt_new": {
-   "path": "/root/autodl-tmp/posttrain-classics/cpt.pt",
+   "path": "<CKPT_DIR>/posttrain-classics/cpt.pt",
    "tokenizer": "char",
    "params": 110418432,
    "block_size": 1024,

@@ -21,7 +21,7 @@ import time
 
 import numpy as np
 
-W = pathlib.Path("/root/xdedup")
+W = pathlib.Path("<HOME>/xdedup")
 SHIFT = 16
 MASK = (1 << SHIFT) - 1
 

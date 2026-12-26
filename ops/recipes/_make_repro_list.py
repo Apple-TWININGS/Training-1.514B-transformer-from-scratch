@@ -34,9 +34,9 @@ CKPT = {
 }
 #: 远端与 API 的说明（本地没有权重，只能按名字调）
 REMOTE = {
-    "N9A": "老盒子 `/root/autodl-tmp/_lesson9/N9A.pt`",
-    "N9B": "老盒子 `/root/autodl-tmp/_lesson9/N9B.pt`",
-    "N336S": "老盒子 `/root/autodl-tmp/_lesson9/N336S.pt`（N336 完工后自动生成）",
+    "N9A": "老盒子 `<CKPT_DIR>/_lesson9/N9A.pt`",
+    "N9B": "老盒子 `<CKPT_DIR>/_lesson9/N9B.pt`",
+    "N336S": "老盒子 `<CKPT_DIR>/_lesson9/N336S.pt`（N336 完工后自动生成）",
     "qwen08base": "外部 API / 本地 `_local_models/`（阿里 Qwen3.5-0.8B 基座）",
     "hunyuan-05b": "外部 API（混元 0.5B 基座）",
 }

@@ -83,7 +83,7 @@ python run_eval.py --model Qwen/Qwen2.5-1.5B-Instruct \
 1. **题间 8-gram 自重叠**：同维 `>0.8` 为 **0**；全域 `>0.8` 只有 3 对，都是
    跨维复用同一句（agent/translation 用同一句测不同能力）。
 2. **与 SFT v3_195k（189,894 行）的重叠**：只读 SFTP 读 016 机
-   `/root/autodl-tmp/sft/v3_195k.jsonl`（sha256 `f10a4ae4…`）。838 道可计算题里，
+   `<CKPT_DIR>/sft/v3_195k.jsonl`（sha256 `f10a4ae4…`）。838 道可计算题里，
    304 道至少命中 1 个 8-gram（36.3%），**46 道 containment >0.8**；这 46 题
    在 SFT 里有近似同题，引用时必须剔除或单列，不能当泛化能力。
 3. **与公开语料无法排除**：36B 预训练语料含 OCR 书籍；知识题可能被背过。

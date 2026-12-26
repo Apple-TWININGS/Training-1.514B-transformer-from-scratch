@@ -25,12 +25,12 @@ print(f"从注册表解析到 {len(rows)} 个臂")
 
 #: 常量 → worker 实际目录（与 webchat_worker.py 里改过的一致）
 BASES = {
-    "SFT250": r"D:\from-laptop\checkpoints",
-    "ARCHIVE": r"D:\from-laptop\checkpoints",
-    "LESSON": r"D:\from-laptop\checkpoints",
-    "EVID": r"D:\from-laptop\checkpoints",
-    "HF08": r"D:\from-laptop\checkpoints",
-    "REPO": r"D:\from-laptop\repo",
+    "SFT250": r"<LOCAL_DATA>\checkpoints",
+    "ARCHIVE": r"<LOCAL_DATA>\checkpoints",
+    "LESSON": r"<LOCAL_DATA>\checkpoints",
+    "EVID": r"<LOCAL_DATA>\checkpoints",
+    "HF08": r"<LOCAL_DATA>\checkpoints",
+    "REPO": r"<LOCAL_DATA>\repo",
 }
 
 have = set(json.loads(pathlib.Path(r"D:\my_projects\_dsh_gpu\_whave.json").read_text(encoding="utf-8")))

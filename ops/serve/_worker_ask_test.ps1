@@ -9,5 +9,5 @@ if ($r) {
   Write-Output ("回答：" + $j.text)
 } else {
   Write-Output ("无响应（" + $sec + "s）")
-  Get-Content 'D:\from-laptop\_web.err' -Tail 8 -ErrorAction SilentlyContinue
+  Get-Content '<LOCAL_DATA>\_web.err' -Tail 8 -ErrorAction SilentlyContinue
 }

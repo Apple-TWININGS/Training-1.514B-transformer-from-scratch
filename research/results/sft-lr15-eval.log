@@ -2,7 +2,7 @@
 [2026-10-07 00:55:51] ① 面板 + 原样样本 + 对话演示
 面板题 100 条；val 窗口口径：seq=min(1024, block_size)，n_win=min(16, len//seq)，共 7,051,289 token
   [base] e1e04d0216beee28.pt 分词器=char block_size=1024
-/root/autodl-tmp/Training-a-transformer-from-scratch/research/posttrain.py:387: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+<CKPT_DIR>/Training-a-transformer-from-scratch/research/posttrain.py:387: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
 Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
   scores.append(float(_seq_logp(model, pr + cids, len(pr), device, amp))
     面板 {"format_raw": 0.01, "repeated_raw": 0.5, "cloze_exact_raw": 0.0, "cloze_prefix4_raw": 0.03, "format_instruct": 0.01, "repeated_instruct": 0.47, "cloze_exact_instruct": 0.0, "cloze_prefix4_instruct": 0.01, "mc_acc": 0.79, "mc_rank": 1.31, "mc_mrr": 0.8808, "val_bpb": 1.4099}
@@ -12,7 +12,7 @@ Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/cs
     面板 {"format_raw": 0.05, "repeated_raw": 0.51, "cloze_exact_raw": 0.0, "cloze_prefix4_raw": 0.02, "format_instruct": 0.04, "repeated_instruct": 0.4, "cloze_exact_instruct": 0.0, "cloze_prefix4_instruct": 0.02, "mc_acc": 0.84, "mc_rank": 1.23, "mc_mrr": 0.91, "val_bpb": 1.7033}
   [sft_cont] sft-cont.pt 分词器=char block_size=1024
     面板 {"format_raw": 0.01, "repeated_raw": 0.45, "cloze_exact_raw": 0.0, "cloze_prefix4_raw": 0.01, "format_instruct": 0.01, "repeated_instruct": 0.5, "cloze_exact_instruct": 0.0, "cloze_prefix4_instruct": 0.0, "mc_acc": 0.77, "mc_rank": 1.32, "mc_mrr": 0.8717, "val_bpb": 1.4749}
-  → /root/autodl-tmp/sft-lr15/panel.json
+  → <CKPT_DIR>/sft-lr15/panel.json
 [2026-10-07 00:58:50] ① rc=0
 [2026-10-07 00:58:50] ② 笔记探针 232 题（走 score_mc_items）
 成品多选 232 条（{'cloze': 176, 'code': 56}）；设备 cuda:0
@@ -40,7 +40,7 @@ Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/cs
       150/232  2.8s
       200/232  3.8s
     n=232 截断=3 acc=0.4267 rank=2.060 mrr=0.645  自洽=0.0e+00
-  → /root/autodl-tmp/sft-lr15/probe-eval.json
+  → <CKPT_DIR>/sft-lr15/probe-eval.json
 [2026-10-07 00:59:33] ② rc=0
 [2026-10-07 00:59:33] ③ 会说话的机械验收（四档解码 × 三档判据）
   校准控制检验（真实文本自测）：410/500 = 0.820（靶 95%）
@@ -80,7 +80,7 @@ Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/cs
     续写（留出笔记）|greedy_block3     v1 0.5000 v3 0.3333 **cal 0.2500**
     续写（留出笔记）|t0.3_block4       v1 0.0833 v3 0.0833 **cal 0.2500**
     续写（留出笔记）|t0.8_block4       v1 0.7500 v3 0.5833 **cal 1.0000**
-  → /root/autodl-tmp/sft-lr15/talk.json
+  → <CKPT_DIR>/sft-lr15/talk.json
 [2026-10-07 01:01:10] ③ rc=0
 [2026-10-07 01:01:10] EVAL DONE
 [2026-10-07 01:01:10] GPU_OWNER.eval 已清（双核通过）

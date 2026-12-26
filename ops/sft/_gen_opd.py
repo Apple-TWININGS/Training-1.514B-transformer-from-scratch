@@ -90,7 +90,7 @@ def stage_gen(a) -> int:
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
     import sys
-    sys.path.insert(0, "/root/repo")
+    sys.path.insert(0, "<HOME>/repo")
     from research.pretrain500 import GPT500          #: 我们的模型定义
 
     cfg = __import__("yaml").safe_load(open(a.config, encoding="utf-8"))
@@ -216,11 +216,11 @@ def stage_pack(a) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", required=True, choices=["gen", "fix", "pack"])
-    ap.add_argument("--config", default="/root/repo/config-1_5b.yaml")
-    ap.add_argument("--ckpt", default="/root/autodl-tmp/ckpt_main/latest.pt")
-    ap.add_argument("--tokenizer", default="/root/autodl-tmp/tokenizer65k")
-    ap.add_argument("--pool", default="/root/repo/docs/sft/opd_pool_contract.jsonl")
-    ap.add_argument("--out", default="/root/autodl-tmp/sft/opd_contract")
+    ap.add_argument("--config", default="<HOME>/repo/config-1_5b.yaml")
+    ap.add_argument("--ckpt", default="<CKPT_DIR>/ckpt_main/latest.pt")
+    ap.add_argument("--tokenizer", default="<CKPT_DIR>/tokenizer65k")
+    ap.add_argument("--pool", default="<HOME>/repo/docs/sft/opd_pool_contract.jsonl")
+    ap.add_argument("--out", default="<CKPT_DIR>/sft/opd_contract")
     ap.add_argument("--max-new", type=int, default=400)
     ap.add_argument("--teacher", default="deepseek-chat")
     ap.add_argument("--concurrency", type=int, default=6)

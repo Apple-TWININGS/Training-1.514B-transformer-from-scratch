@@ -7,7 +7,7 @@
   3. decode 速度：KV-cache 下单步解码的 tok/s（1.5B 这种小模型，decode 是内存带宽瓶颈）。
 
 用法（在 14655 上）：
-  python ops/bench/_bench_quant.py --ckpt /root/autodl-tmp/sft_v11v2.pt
+  python ops/bench/_bench_quant.py --ckpt <CKPT_DIR>/sft_v11v2.pt
 """
 from __future__ import annotations
 
@@ -19,18 +19,18 @@ import time
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from ops.eval._eval610 import build  # noqa: E402
 from tokenizers import Tokenizer  # noqa: E402
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 
 
 def model_weight_bytes(model) -> float:
     """真实权重大小：序列化 state_dict 后量文件字节（量化张量也能被 torch.save 处理）。"""
     import os
     import tempfile
-    fd, tmp = tempfile.mkstemp(suffix=".pt", dir="/root/autodl-tmp")
+    fd, tmp = tempfile.mkstemp(suffix=".pt", dir="<CKPT_DIR>")
     os.close(fd)
     try:
         torch.save(model.state_dict(), tmp)
@@ -90,8 +90,8 @@ def quantize(model, kind: str):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ckpt", default="/root/autodl-tmp/sft_v11v2.pt")
-    ap.add_argument("--out", default="/root/autodl-tmp/eval/quant_bench.json")
+    ap.add_argument("--ckpt", default="<CKPT_DIR>/sft_v11v2.pt")
+    ap.add_argument("--out", default="<CKPT_DIR>/eval/quant_bench.json")
     a = ap.parse_args()
     torch.manual_seed(0)
     model = build(a.ckpt)

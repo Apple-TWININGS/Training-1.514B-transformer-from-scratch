@@ -21,8 +21,8 @@ import subprocess
 import time
 
 DATASET = "AI-ModelScope/starcoderdata"
-TMP = pathlib.Path("/root/autodl-tmp/_ms")
-OUT = pathlib.Path("/root/autodl-tmp/raw/code_ms.jsonl.gz")
+TMP = pathlib.Path("<CKPT_DIR>/_ms")
+OUT = pathlib.Path("<CKPT_DIR>/raw/code_ms.jsonl.gz")
 
 
 def shard_names(lang: str) -> list[str]:
@@ -32,7 +32,7 @@ def shard_names(lang: str) -> list[str]:
 
 
 def fetch_one(rel: str) -> pathlib.Path | None:
-    r = subprocess.run(["/root/miniconda3/bin/modelscope", "download", "--dataset", DATASET,
+    r = subprocess.run(["<HOME>/miniconda3/bin/modelscope", "download", "--dataset", DATASET,
                         "--include", rel, "--local_dir", str(TMP)],
                        capture_output=True, text=True)
     p = TMP / rel

@@ -4,7 +4,7 @@
 用户要求：技术笔记 / 数学 / 物理 / 大模型 / 风控 / 合规 / 审计 / 合同 / 制度 /
 象屿 / 招投标 / GB / 建设工程 / CPA 等，都要在账上写清楚。
 做法：先按 tag 命中，未命中的再按 prompt+answer 关键词命中（tag 优先，避免重复计数）。
-输出：/root/_sft_domain_matrix.json
+输出：<HOME>/_sft_domain_matrix.json
 """
 import collections
 import io
@@ -13,12 +13,12 @@ import os
 import re
 
 FILES = {
-    "A_pro": "/root/autodl-tmp/sft/sft_pro_A.json",
-    "A_gen": "/root/autodl-tmp/sft/sft_general_A.json",
-    "B_pro": "/root/autodl-tmp/sft/sft_pro_v5.json",
-    "B_gen": "/root/autodl-tmp/sft/sft_general_v5.json",
+    "A_pro": "<CKPT_DIR>/sft/sft_pro_A.json",
+    "A_gen": "<CKPT_DIR>/sft/sft_general_A.json",
+    "B_pro": "<CKPT_DIR>/sft/sft_pro_v5.json",
+    "B_gen": "<CKPT_DIR>/sft/sft_general_v5.json",
 }
-OUT = "/root/_sft_domain_matrix.json"
+OUT = "<HOME>/_sft_domain_matrix.json"
 
 #: (展示名, tag 前缀, 关键词正则)
 DOMAINS = [

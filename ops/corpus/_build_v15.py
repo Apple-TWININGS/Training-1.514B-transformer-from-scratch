@@ -18,7 +18,7 @@ import os
 import pathlib
 import sys
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 V14 = T / "corpus-v14"
 SKY = T / "skypile_from_019"
 PD = T / "public-domain"
@@ -115,7 +115,7 @@ def main() -> int:
     payload = {
         "eos": 1,
         "vocab_size": 65536,
-        "tokenizer": "/root/autodl-tmp/tokenizer65k/tokenizer.json",
+        "tokenizer": "<CKPT_DIR>/tokenizer65k/tokenizer.json",
         "corpus_version": "v15",
         "derived_from": "corpus-v14",
         "profiles": profiles,

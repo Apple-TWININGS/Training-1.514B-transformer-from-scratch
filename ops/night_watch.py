@@ -103,9 +103,9 @@ def main() -> int:
     cur = read_logs()
 
     #: 远端健康：磁盘 / GPU / 进程 / 守候
-    disk_a = sh(ENV_A, "df -BG --output=avail /root/autodl-tmp | tail -1; nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader | tr '\\n' ' '; pgrep -fc 'research.pretrain500' || true")
-    disk_b = sh(ENV_B, "df -BG --output=avail /root/autodl-tmp | tail -1; nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader | tr '\\n' ' '; pgrep -fc 'research.pretrain500' || true; test -f /root/autodl-tmp/_lesson9/after_n336.pid && kill -0 $(cat /root/autodl-tmp/_lesson9/after_n336.pid) 2>/dev/null && echo WATCHDOG_OK || echo WATCHDOG_DEAD")
-    n336_done = sh(ENV_B, "test -f /root/autodl-tmp/n336/N336.done.json && echo DONE || echo RUNNING").strip()
+    disk_a = sh(ENV_A, "df -BG --output=avail <CKPT_DIR> | tail -1; nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader | tr '\\n' ' '; pgrep -fc 'research.pretrain500' || true")
+    disk_b = sh(ENV_B, "df -BG --output=avail <CKPT_DIR> | tail -1; nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader | tr '\\n' ' '; pgrep -fc 'research.pretrain500' || true; test -f <CKPT_DIR>/_lesson9/after_n336.pid && kill -0 $(cat <CKPT_DIR>/_lesson9/after_n336.pid) 2>/dev/null && echo WATCHDOG_OK || echo WATCHDOG_DEAD")
+    n336_done = sh(ENV_B, "test -f <CKPT_DIR>/n336/N336.done.json && echo DONE || echo RUNNING").strip()
 
     alerts: list[str] = []
     if fetch_note:

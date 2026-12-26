@@ -1,6 +1,6 @@
 import json
 
-d = json.load(open("/root/_replay_map.json"))
+d = json.load(open("<HOME>/_replay_map.json"))
 seen = {}
 for s, p, sh in d["per_step"]:
     if p == "qa_v2":

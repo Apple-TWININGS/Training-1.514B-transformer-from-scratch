@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
 set -u
-/root/miniconda3/bin/python - <<'PY'
+${HOME}/miniconda3/bin/python - <<'PY'
 import json, os, glob, random, re, sys
 import numpy as np
 from tokenizers import Tokenizer
 
 CORPORA = {
-    "law":   {"dir": "/root/autodl-tmp/corpus-v21/law_zh",   "zh": True},
-    "ind":   {"dir": "/root/autodl-tmp/corpus-v21/ind",      "zh": False},
-    "books": {"dir": "/root/autodl-tmp/corpus-v21/books_zh",  "zh": True},
+    "law":   {"dir": "${CKPT_DIR}/corpus-v21/law_zh",   "zh": True},
+    "ind":   {"dir": "${CKPT_DIR}/corpus-v21/ind",      "zh": False},
+    "books": {"dir": "${CKPT_DIR}/corpus-v21/books_zh",  "zh": True},
 }
 SEED_STATS = 20261101
 SEED_POOL = 7
 N_SAMPLE = 200
 N_POOL = 1200
 
-tok = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+tok = Tokenizer.from_file("${CKPT_DIR}/tokenizer65k/tokenizer.json")
 
 def load_segments(paths):
     """返回 (docs, meta)：docs 为 (file, start, end)。零字节分片跳过。"""

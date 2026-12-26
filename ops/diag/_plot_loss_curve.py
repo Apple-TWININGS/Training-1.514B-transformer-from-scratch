@@ -11,7 +11,7 @@ import numpy as np
 plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
 
-SRC = pathlib.Path(r"D:\from-laptop\_log002.jsonl")
+SRC = pathlib.Path(r"<LOCAL_DATA>\_log002.jsonl")
 rows = [json.loads(l) for l in SRC.read_text(encoding="utf-8").splitlines() if l.strip()]
 rows = [r for r in rows if 0 <= r["step"] <= 140000]
 rows.sort(key=lambda r: r["step"])

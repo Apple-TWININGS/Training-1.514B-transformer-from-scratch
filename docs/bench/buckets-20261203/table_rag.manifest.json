@@ -2,7 +2,7 @@
  "bucket": "table_rag",
  "built_at": "2026-12-03 11:05:31",
  "eos": 1,
- "tokenizer": "/root/autodl-tmp/tokenizer65k/tokenizer.json",
+ "tokenizer": "<CKPT_DIR>/tokenizer65k/tokenizer.json",
  "max_tokens": 30000000,
  "total_tokens": 30035578,
  "docs": 212480,

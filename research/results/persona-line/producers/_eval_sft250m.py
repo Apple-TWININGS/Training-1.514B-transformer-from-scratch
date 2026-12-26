@@ -5,11 +5,11 @@
 换了参数就不是同一把尺子，新旧数字没法并排。
 
 用法：
-  cd /root/autodl-tmp/Training-a-transformer-from-scratch
-  /root/miniconda3/bin/python3.12 -u _eval_sft250m.py \
+  cd <CKPT_DIR>/Training-a-transformer-from-scratch
+  <HOME>/miniconda3/bin/python3.12 -u _eval_sft250m.py \
       --stage base=checkpoints/runs/5bb19dbc4c31875e.pt \
-      --stage a_1ep=/root/autodl-tmp/sft250m/sft250m-a_1ep.pt \
-      --n 64 --out /root/autodl-tmp/sft250m/exam.json
+      --stage a_1ep=<CKPT_DIR>/sft250m/sft250m-a_1ep.pt \
+      --n 64 --out <CKPT_DIR>/sft250m/exam.json
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ import re
 import sys
 import time
 
-REPO = pathlib.Path("/root/autodl-tmp/Training-a-transformer-from-scratch")
+REPO = pathlib.Path("<CKPT_DIR>/Training-a-transformer-from-scratch")
 sys.path.insert(0, str(REPO))
 
 import torch  # noqa: E402

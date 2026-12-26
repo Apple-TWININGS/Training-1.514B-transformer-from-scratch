@@ -17,8 +17,8 @@
 #  记账：旧 run 的 jsonl / .pt 移到 `pretrain500/_superseded/`，不删也不覆盖。
 # ============================================================================
 set -u
-T=/root/autodl-tmp
-PY=/root/miniconda3-py311/bin/python
+T=${CKPT_DIR}
+PY=${HOME}/miniconda3-py311/bin/python
 R=$T/Training-a-transformer-from-scratch
 OUT=$T/pretrain500
 LOG=$T/_chain_restart.log
@@ -27,7 +27,7 @@ free_gb() { df -BG "$T" | tail -1 | awk '{print $4}' | tr -d 'G'; }
 
 say "===== 等补语料收工（最多 5 小时）====="
 for i in $(seq 1 300); do
-  n=$(pgrep -fc '^bash /root/autodl-tmp/_supplement_wave\.sh' 2>/dev/null); n=${n:-0}
+  n=$(pgrep -fc '^bash ${CKPT_DIR}/_supplement_wave\.sh' 2>/dev/null); n=${n:-0}
   if [ "$n" = 0 ]; then say "  补语料已收工（第 $i 次检查）· 盘 $(free_gb)G"; break; fi
   [ $((i % 15)) = 0 ] && say "  还在补：$(tail -1 $T/_supplement5.log 2>/dev/null | cut -c1-90) · 盘 $(free_gb)G"
   sleep 60
@@ -44,7 +44,7 @@ if [ "$RC" != 0 ]; then say "❌ 课程表重建失败（rc=$RC）⇒ **不重�
 say "② 核对语料是否真的变完整"
 $PY - <<'PY' | tee -a "$LOG"
 import json, pathlib, sys
-m = json.loads(pathlib.Path("/root/autodl-tmp/corpus-65k/manifest.json").read_text(encoding="utf-8"))
+m = json.loads(pathlib.Path("${CKPT_DIR}/corpus-65k/manifest.json").read_text(encoding="utf-8"))
 P = {k: v["train_tokens"] for k, v in m["profiles"].items()}
 tot = sum(P.values())
 need = {"tool", "tool2", "mathwp", "math2", "ic2_code", "ic2_tech", "ic2_news", "law"}

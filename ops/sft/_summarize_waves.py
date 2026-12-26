@@ -3,7 +3,7 @@
 """3 波后汇总：d1..d6 的 chat37 / letters30 / 610(严格+小分) / en150。"""
 import json, pathlib
 
-EV = pathlib.Path("/root/autodl-tmp/eval")
+EV = pathlib.Path("<CKPT_DIR>/eval")
 rows = []
 for name in ["d1","d2","d3","d4","d5","d6","d7","d8"]:
     r = {"arm": name}

@@ -2,8 +2,8 @@
 """Audit corpus-v2-full-v7: quality per profile + bench contamination + dup rate.
 
 Usage:
-  python ops/corpus/_audit_v7.py --corpus /root/autodl-tmp/corpus-v2-full-v7 \
-      --out /root/autodl-tmp/audit_v7.json [--docs 1500]
+  python ops/corpus/_audit_v7.py --corpus <CKPT_DIR>/corpus-v2-full-v7 \
+      --out <CKPT_DIR>/audit_v7.json [--docs 1500]
 """
 from __future__ import annotations
 
@@ -17,11 +17,11 @@ import re
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 BENCH_FILES = [
-    "/root/autodl-tmp/bench/bench300-v3.json",
-    "/root/autodl-tmp/bench/tool_125.json",
-    "/root/autodl-tmp/bench/supp_200.json",
+    "<CKPT_DIR>/bench/bench300-v3.json",
+    "<CKPT_DIR>/bench/tool_125.json",
+    "<CKPT_DIR>/bench/supp_200.json",
 ]
 JUNK = re.compile(r"(点击查看|官网|责任编辑|搜狐|新浪|腾讯|网易|凤凰|扫码|关注公众号|原标题|版权声明|"
                   r"广告|推广|微信公众号|微信号|微信扫码|登录|注册)")
@@ -60,8 +60,8 @@ def grams_of(text: str, n: int) -> set[str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--corpus", default="/root/autodl-tmp/corpus-v2-full-v7")
-    ap.add_argument("--out", default="/root/autodl-tmp/audit_v7.json")
+    ap.add_argument("--corpus", default="<CKPT_DIR>/corpus-v2-full-v7")
+    ap.add_argument("--out", default="<CKPT_DIR>/audit_v7.json")
     ap.add_argument("--docs", type=int, default=1200)
     a = ap.parse_args()
     tok = Tokenizer.from_file(TOK)

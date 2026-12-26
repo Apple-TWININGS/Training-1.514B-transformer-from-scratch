@@ -6,9 +6,9 @@ import random
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tok65k/tokenizer.json"
-NEW = pathlib.Path("/root/autodl-tmp/corpus-v21")
-V20 = pathlib.Path("/root/autodl-tmp/corpus-v20")
+TOK = "<CKPT_DIR>/tok65k/tokenizer.json"
+NEW = pathlib.Path("<CKPT_DIR>/corpus-v21")
+V20 = pathlib.Path("<CKPT_DIR>/corpus-v20")
 tk = Tokenizer.from_file(TOK)
 BLOCK, SEED = 1024, 7
 

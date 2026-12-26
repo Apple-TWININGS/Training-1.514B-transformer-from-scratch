@@ -14,7 +14,7 @@
    "note": "BPB = 比特 ÷ **字节数**。EOS 有 loss 但零字节 ⇒ 不排除它时必然偏高；**两个口径都必须报**，否则拿新老 BPB 直接比会得出一堆假结论。"
   },
   "sft_A15": {
-   "checkpoint": "/root/autodl-tmp/sft-lr15/sft-A15.pt",
+   "checkpoint": "<CKPT_DIR>/sft-lr15/sft-A15.pt",
    "n_pairs": 181,
    "n_eos_tokens": 181,
    "seq_len": 512,
@@ -25,7 +25,7 @@
    "note": "BPB = 比特 ÷ **字节数**。EOS 有 loss 但零字节 ⇒ 不排除它时必然偏高；**两个口径都必须报**，否则拿新老 BPB 直接比会得出一堆假结论。"
   },
   "sft_A15_eos": {
-   "checkpoint": "/root/autodl-tmp/sft-eos-a15/sft-A15-eos.pt",
+   "checkpoint": "<CKPT_DIR>/sft-eos-a15/sft-A15-eos.pt",
    "n_pairs": 181,
    "n_eos_tokens": 181,
    "seq_len": 512,

@@ -5,7 +5,7 @@ import io
 import json
 import statistics
 
-LOG = "/root/autodl-tmp/ckpt_31b_v2/log.jsonl"
+LOG = "<CKPT_DIR>/ckpt_31b_v2/log.jsonl"
 BIN = 25_000
 
 rows = []

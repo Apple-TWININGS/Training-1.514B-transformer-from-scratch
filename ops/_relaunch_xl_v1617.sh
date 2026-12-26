@@ -5,7 +5,7 @@
 #  ## 上一版为什么没起来（我的错，记在这里免得再犯）
 #
 #  上一版里我写了 `cd "$REPO"` 然后 `bash _xl_arm_share.sh` —— 而那个脚本在
-#  `/root/autodl-tmp/`，不在 repo 里 ⇒ 两条臂**立刻死在 "No such file or directory"**，
+#  `${CKPT_DIR}/`，不在 repo 里 ⇒ 两条臂**立刻死在 "No such file or directory"**，
 #  而我在 90 秒后只看 `nvidia-smi`（卡还没开始用）＋ `tail` 旧日志，
 #  于是输出看起来"发出去了"，其实一条都没跑。**判据又一次跑在错的信号上**：
 #     · 只看 nvidia-smi ⇒ 分不清"还没开始"和"死了"
@@ -13,9 +13,9 @@
 #  这一版：用绝对路径；起跑前把旧日志改名；起跑后**同时验三样**
 #  （新日志的时间戳、外层日志有没有报错、GPU 是否被占）。
 set -u
-T=/root/autodl-tmp
+T=${CKPT_DIR}
 D=$T/sftnb
-PY=/root/miniconda3-py311/bin/python
+PY=${HOME}/miniconda3-py311/bin/python
 SHARE=$T/_xl_arm_share.sh          #: ⚠️ 绝对路径。它就是**不在** repo 里。
 cd "$T" || exit 1
 date '+%m-%d %H:%M:%S'
@@ -44,7 +44,7 @@ for f in "$SHARE" "$T/sft-qa5-v18.json" "$T/sft-qa5-v19.json"; do
   [ -f "$f" ] && echo "  ✓ $f ($(stat -c %s "$f") B)" || echo "  ✗ **缺** $f"
 done
 nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader
-echo "  还在跑的训练进程：$(pgrep -f '^/root/miniconda3-py311/bin/python -u -m ' | wc -l) 个（该是 0）"
+echo "  还在跑的训练进程：$(pgrep -f '^${HOME}/miniconda3-py311/bin/python -u -m ' | wc -l) 个（该是 0）"
 
 echo
 echo "########## 4) 起两支臂 ##########"

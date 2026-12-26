@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """V8 函数级代码题：批量生成（一次请求 5 题）+ 执行校验。只用 deepseek-flash。"""
+import os
 import concurrent.futures as cf, json, pathlib, random, re, subprocess, sys, tempfile, time, urllib.request
-KEY = "sk-de06ab31da4e4a4887bbba2f880471e0"
+KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 URL = "https://api.deepseek.com/chat/completions"; MODEL = "deepseek-flash"
 OUT = pathlib.Path(".cache/v8gen/code_func.jsonl")
 TOPICS = ["字符串处理","列表/字典操作","文件与路径","JSON 解析","日期时间","数值计算","排序与查找","去重与统计",

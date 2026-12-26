@@ -1,7 +1,7 @@
 # 代码与专项桶抽检（v8ianneal-fixed2）— 2026-12-11
 
-> 机器：002（`autodl-container-304c4b8481-b1c13239`）。
-> 对象：`/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed2/`（uint16 token 流，EOS=1，tokenizer65k）。
+> 机器：002（`<CONTAINER>`）。
+> 对象：`<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed2/`（uint16 token 流，EOS=1，tokenizer65k）。
 > **全程只读**：未写 fixed2 目录、未动训练进程（A 退火 PID 578080 只做 `ps`/`grep` 观察，未碰 GPU）。
 > 抽检时间 2026-12-11 08:39–08:55。
 
@@ -21,7 +21,7 @@
 - 从分片随机位置开 1M-token 窗口，在窗口内按 EOS 切出**完整文档**再随机取篇（避免用窗口边界当"中段开头"）。
 - 每桶 60 篇：`replay_code` / `new_foreign_code` / `code_pairs` / `new_k12` / `new_subject`；`extra_multilang_code` 按 `cpp / java / go / rust` 各 15 篇 = 60；0 权重桶各 10 篇。
 - 扩样：`replay_code`、`new_foreign_code` 各 300 篇（ast 复核）；`code_pairs` 260 对（相关率）；`new_k12`、`new_subject` 各 120 篇（文本缺陷复核）。
-- 解码：`tokenizers 0.23.2` + `/root/autodl-tmp/tokenizer65k/tokenizer.json`；`/root/miniconda3/bin/python`。
+- 解码：`tokenizers 0.23.2` + `<CKPT_DIR>/tokenizer65k/tokenizer.json`；`<HOME>/miniconda3/bin/python`。
 
 ### 1.2 判据定义
 
@@ -209,7 +209,7 @@ Setting the first (r-independent) term tozeroresults in thefollowing equatio
 
 ## 8. 复现
 
-- 脚本（002）：`/root/_qcheck/{analyze.py, peek.py, dbg.py, dbg2.py, probe4.py, probe5.py, probe6.py, pairs_bad.py}`。
-- 产物（002）：`/root/_qcheck/out/{results.json, pairs_manual.txt, pairs_bad.txt, zero_weight.txt, suspicious_code.txt}`。
+- 脚本（002）：`<HOME>/_qcheck/{analyze.py, peek.py, dbg.py, dbg2.py, probe4.py, probe5.py, probe6.py, pairs_bad.py}`。
+- 产物（002）：`<HOME>/_qcheck/out/{results.json, pairs_manual.txt, pairs_bad.txt, zero_weight.txt, suspicious_code.txt}`。
 - 本地副本：`_qcheck/out/`（未 commit）。
 - 本轮只读；未修改 fixed2 任何文件、未写 manifest、未动训练进程。

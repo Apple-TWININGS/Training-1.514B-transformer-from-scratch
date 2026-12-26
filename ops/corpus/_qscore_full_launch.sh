@@ -1,10 +1,10 @@
 #!/bin/bash
 # 启动 002 上的 100% 质量分重扫（setsid nohup，脱离 ssh 会话）
 set -u
-LOG=/root/qfull/_driver.log
-mkdir -p /root/qfull
-cd /root
-setsid nohup /root/miniconda3/bin/python -u /root/_qscore_full.py \
+LOG=${HOME}/qfull/_driver.log
+mkdir -p ${HOME}/qfull
+cd ${HOME}
+setsid nohup ${HOME}/miniconda3/bin/python -u ${HOME}/_qscore_full.py \
     >> "$LOG" 2>&1 < /dev/null &
 echo "已启动 pid $!"
 sleep 25

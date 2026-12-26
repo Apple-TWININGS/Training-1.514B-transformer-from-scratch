@@ -1,7 +1,7 @@
 #!/bin/bash
 # 清磁盘：删掉已无用的中间产物，然后列出还能补语料的候选
 set -u
-T=/root/autodl-tmp
+T=${CKPT_DIR}
 
 echo "════ 清理前 ════"
 df -h $T | tail -1 | sed 's/^/  /'

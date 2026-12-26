@@ -15,7 +15,7 @@ import urllib.request
 
 from PIL import Image
 
-OUT = pathlib.Path("/root/autodl-tmp/vlm_probe")
+OUT = pathlib.Path("<CKPT_DIR>/vlm_probe")
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
 KEYWORDS = ["故宫", "长城", "落日", "大海", "鲸鱼", "二校门",

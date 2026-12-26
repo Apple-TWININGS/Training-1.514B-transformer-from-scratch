@@ -9,8 +9,8 @@
 去重规则：按**问句**去重；同一问句只保留优先级最高的一条。
 
 用法：
-  python ops/sft/_build_demo_final.py --docs D:\\from-laptop\\demo_docs.jsonl \
-      --out D:\\from-laptop\\demo_final.jsonl --max-q 210 --repeat 3
+  python ops/sft/_build_demo_final.py --docs <LOCAL_DATA>\\demo_docs.jsonl \
+      --out <LOCAL_DATA>\\demo_final.jsonl --max-q 210 --repeat 3
 """
 from __future__ import annotations
 

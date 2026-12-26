@@ -1144,7 +1144,7 @@
     ]
    },
    "val_tokens_total": 7051289,
-   "tokenized_dir": "/root/autodl-tmp/Training-a-transformer-from-scratch/corpus/wiki-330m/tokenized-3b93269852cf/char-pad32000",
+   "tokenized_dir": "<CKPT_DIR>/Training-a-transformer-from-scratch/corpus/wiki-330m/tokenized-3b93269852cf/char-pad32000",
    "repo16_nll": 2.605257,
    "repo16_ppl": 13.5347,
    "repo16_bpb": 1.415552,
@@ -2270,7 +2270,7 @@
     ]
    },
    "val_tokens_total": 17879642,
-   "tokenized_dir": "/root/autodl-tmp/Training-a-transformer-from-scratch/corpus/wiki-330m/tokenized-3b93269852cf/byte-pad32000",
+   "tokenized_dir": "<CKPT_DIR>/Training-a-transformer-from-scratch/corpus/wiki-330m/tokenized-3b93269852cf/byte-pad32000",
    "repo16_nll": 1.06585,
    "repo16_ppl": 2.9033,
    "repo16_bpb": 1.537696,
@@ -3396,7 +3396,7 @@
     ]
    },
    "val_tokens_total": 6075096,
-   "tokenized_dir": "/root/autodl-tmp/Training-a-transformer-from-scratch/corpus/wiki-330m/tokenized-3b93269852cf/bpe-4000-pad32000",
+   "tokenized_dir": "<CKPT_DIR>/Training-a-transformer-from-scratch/corpus/wiki-330m/tokenized-3b93269852cf/bpe-4000-pad32000",
    "repo16_nll": 3.358572,
    "repo16_ppl": 28.7481,
    "repo16_bpb": 1.6508,
@@ -4522,7 +4522,7 @@
     ]
    },
    "val_tokens_total": 5385378,
-   "tokenized_dir": "/root/autodl-tmp/Training-a-transformer-from-scratch/corpus/wiki-330m/tokenized-3b93269852cf/bpe-8000-pad32000",
+   "tokenized_dir": "<CKPT_DIR>/Training-a-transformer-from-scratch/corpus/wiki-330m/tokenized-3b93269852cf/bpe-8000-pad32000",
    "repo16_nll": 4.19188,
    "repo16_ppl": 66.147,
    "repo16_bpb": 1.80896,
@@ -5648,7 +5648,7 @@
     ]
    },
    "val_tokens_total": 4879198,
-   "tokenized_dir": "/root/autodl-tmp/Training-a-transformer-from-scratch/corpus/wiki-330m/tokenized-3b93269852cf/bpe-16000-pad32000",
+   "tokenized_dir": "<CKPT_DIR>/Training-a-transformer-from-scratch/corpus/wiki-330m/tokenized-3b93269852cf/bpe-16000-pad32000",
    "repo16_nll": 3.863473,
    "repo16_ppl": 47.6305,
    "repo16_bpb": 1.470316,
@@ -6774,7 +6774,7 @@
     ]
    },
    "val_tokens_total": 4486124,
-   "tokenized_dir": "/root/autodl-tmp/Training-a-transformer-from-scratch/corpus/wiki-330m/tokenized-3b93269852cf/bpe-32000-pad32000",
+   "tokenized_dir": "<CKPT_DIR>/Training-a-transformer-from-scratch/corpus/wiki-330m/tokenized-3b93269852cf/bpe-32000-pad32000",
    "repo16_nll": 3.977168,
    "repo16_ppl": 53.3657,
    "repo16_bpb": 1.37863,

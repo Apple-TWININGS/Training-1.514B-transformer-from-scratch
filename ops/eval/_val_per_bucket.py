@@ -17,17 +17,17 @@ import sys
 import numpy as np
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from ops.eval.rep_check import load_model  # noqa: E402
 
-VAL_BIN = "/root/autodl-tmp/val/v21b/val.bin"
-VAL_INDEX = "/root/autodl-tmp/val/v21b/val_index_clean.json"
+VAL_BIN = "<CKPT_DIR>/val/v21b/val.bin"
+VAL_INDEX = "<CKPT_DIR>/val/v21b/val_index_clean.json"
 SEQ = 256
 PER_BUCKET = 8          #: 每桶抽多少个窗口
 
 
 def main():
-    ckpts = sys.argv[1:] or ["/root/autodl-tmp/ckpt_31b_v2/latest.pt"]
+    ckpts = sys.argv[1:] or ["<CKPT_DIR>/ckpt_31b_v2/latest.pt"]
     idx = json.load(io.open(VAL_INDEX, encoding="utf-8"))
     print("index 类型:", type(idx).__name__, "长度", len(idx))
     if isinstance(idx, list):

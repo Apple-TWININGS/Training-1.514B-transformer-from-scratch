@@ -13,4 +13,4 @@ supp: 200 题 ← supp_200.json
   500 题 · 435s
   550 题 · 491s
   600 题 · 513s
-{"ckpt": "sft_soup_chatfix-cs-6535.pt", "rows": 610, "out": "/root/autodl-tmp/eval/board/sft_soup_chatfix-cs-6535_610.jsonl", "secs": 518.3}
+{"ckpt": "sft_soup_chatfix-cs-6535.pt", "rows": 610, "out": "<CKPT_DIR>/eval/board/sft_soup_chatfix-cs-6535_610.jsonl", "secs": 518.3}

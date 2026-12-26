@@ -26,12 +26,12 @@ import os
 import random
 import re
 
-IND = "/root/autodl-tmp/sft/pair_industrial_v2_law50k.json"
-COD = "/root/autodl-tmp/sft/pair_code_fmt.json"
-ADDON = ["/root/autodl-tmp/sft/format_5k.json", "/root/autodl-tmp/sft/honest_6k.json"]
-OUT_IND = "/root/autodl-tmp/sft/pair_industrial_v3b.json"
-OUT_COD = "/root/autodl-tmp/sft/pair_universal_v3b.json"
-OUT_MANIFEST = "/root/autodl-tmp/sft/sft_v3b_manifest.json"
+IND = "<CKPT_DIR>/sft/pair_industrial_v2_law50k.json"
+COD = "<CKPT_DIR>/sft/pair_code_fmt.json"
+ADDON = ["<CKPT_DIR>/sft/format_5k.json", "<CKPT_DIR>/sft/honest_6k.json"]
+OUT_IND = "<CKPT_DIR>/sft/pair_industrial_v3b.json"
+OUT_COD = "<CKPT_DIR>/sft/pair_universal_v3b.json"
+OUT_MANIFEST = "<CKPT_DIR>/sft/sft_v3b_manifest.json"
 
 CAPS = {"cot_math": 60_000, "medical": 20_000}
 MIRROR_KEEP = 1                      #: 同一问答最多保留几份

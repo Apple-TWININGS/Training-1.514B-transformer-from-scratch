@@ -24,7 +24,7 @@ import json
 import os
 import sys
 
-ROOT = "/root/autodl-tmp"
+ROOT = "<CKPT_DIR>"
 BASE = ROOT + "/corpus-v2-full"          # 里面已有 new_zh/replay_*/agent/table/instr
 EXTRA_BUCKETS = ROOT + "/corpus-v2-buckets/extras"
 OUT = ROOT + "/corpus-v2-full-v3"
@@ -79,7 +79,7 @@ def main():
     open(OUT + "/manifest.json", "w", encoding="utf-8").write(
         json.dumps(out_man, ensure_ascii=False, indent=1))
     print("weights", {k: round(v / 1e9, 3) for k, v in W.items()}, "TOTAL", round(total_w / 1e9, 3), "B")
-    sys.path.insert(0, "/root/repo/ops/train")
+    sys.path.insert(0, "<HOME>/repo/ops/train")
     from _v2_sampler import V2Sampler
     import collections
     s = V2Sampler(OUT, seed=1234)

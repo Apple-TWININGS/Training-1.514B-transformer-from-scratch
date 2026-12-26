@@ -15,8 +15,8 @@ import random
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-ROOT = pathlib.Path("/root/autodl-tmp/corpus-v21")
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+ROOT = pathlib.Path("<CKPT_DIR>/corpus-v21")
 OUT = ROOT / "code_add"
 CHUNK = 256
 PLAN = {"dl_code": 1_200_000_000, "dl_code2": 600_000_000}

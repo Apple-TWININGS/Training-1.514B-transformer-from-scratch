@@ -17,7 +17,7 @@ from __future__ import annotations
 import json
 import pathlib
 
-V21 = pathlib.Path("/root/v21")
+V21 = pathlib.Path("<HOME>/v21")
 PROF2 = V21 / "v21_profiles_v2.json"
 QUOTA = V21 / "v21_quota_30B.json"
 OUT = V21 / "v21_quota_30B_v3.json"

@@ -14,7 +14,7 @@
 
 用法：
     python ops/_greet_probe.py --ckpts a.pt,b.pt --out greet.jsonl
-    python ops/_greet_probe.py --dir /root/autodl-tmp/_lesson --glob "L*.pt" --device cuda
+    python ops/_greet_probe.py --dir <CKPT_DIR>/_lesson --glob "L*.pt" --device cuda
 """
 from __future__ import annotations
 

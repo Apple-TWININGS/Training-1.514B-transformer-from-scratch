@@ -12,8 +12,8 @@
 
 用法
 ----
-    python ops/dedup/_gate8_new.py --profile zhwiki_sci=/root/v21_src/zhwiki_sci \
-        --profile ... --json /root/gate8_new.json
+    python ops/dedup/_gate8_new.py --profile zhwiki_sci=<HOME>/v21_src/zhwiki_sci \
+        --profile ... --json <HOME>/gate8_new.json
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ import time
 
 import numpy as np
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 WIN = 2000
 WINS_PER_BIN = 6
 SEED = 20261030

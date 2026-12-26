@@ -2,10 +2,10 @@ import collections
 import json
 import pathlib
 
-V3 = pathlib.Path("/root/autodl-tmp/sft/v3_195k.jsonl")     # v4 原数据 189,894 条
-V6C = pathlib.Path("/root/autodl-tmp/sft/v6c.jsonl")        # 英文 vocab/grammar/qa 来源
-DOLLY = pathlib.Path("/root/autodl-tmp/sft/english_qa_dolly.jsonl")
-OUT = pathlib.Path("/root/autodl-tmp/sft/v4plus_en.jsonl")
+V3 = pathlib.Path("<CKPT_DIR>/sft/v3_195k.jsonl")     # v4 原数据 189,894 条
+V6C = pathlib.Path("<CKPT_DIR>/sft/v6c.jsonl")        # 英文 vocab/grammar/qa 来源
+DOLLY = pathlib.Path("<CKPT_DIR>/sft/english_qa_dolly.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/v4plus_en.jsonl")
 
 EN_TAGS = {"english_vocab", "english_grammar", "english_qa"}
 rows = []

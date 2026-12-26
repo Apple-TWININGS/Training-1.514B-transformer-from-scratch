@@ -15,7 +15,7 @@ import pathlib
 import re
 from collections import Counter
 
-SFT = "/root/autodl-tmp/sft/pair_v9.json"
+SFT = "<CKPT_DIR>/sft/pair_v9.json"
 AMT = r"\d[\d,，．.]*(?:\.\d+)?\s*(?:—|-|~|至)?\s*\d*\s*(?:万元|元|块)"
 PENALTY = re.compile(r"(考核|罚款|扣款|扣罚|处罚|惩处|追责|连带考核)")
 REWARD = re.compile(r"(津贴|奖励|补贴|激励|奖金)")
@@ -66,7 +66,7 @@ out = {"A_must_remove": [x[0] for x in qa],
        "B_review": [x[0] for x in qb],
        "C_review": [x[0] for x in qc],
        "counts": {"A": len(qa), "B": len(qb), "C": len(qc)}}
-pathlib.Path("/root/_sft_amount_quarantine.json").write_text(
+pathlib.Path("<HOME>/_sft_amount_quarantine.json").write_text(
     json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 print("\n汇总：", out["counts"])
-print("清单写出 /root/_sft_amount_quarantine.json")
+print("清单写出 <HOME>/_sft_amount_quarantine.json")

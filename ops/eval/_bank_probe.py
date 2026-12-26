@@ -6,12 +6,12 @@ import sys
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500          # noqa: E402
 from tokenizers import Tokenizer                 # noqa: E402
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-CKPT = sys.argv[1] if len(sys.argv) > 1 else "/root/autodl-tmp/ckpt_arms500/armB_S16_B200k_ms9.pt"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+CKPT = sys.argv[1] if len(sys.argv) > 1 else "<CKPT_DIR>/ckpt_arms500/armB_S16_B200k_ms9.pt"
 EOS = 1
 
 BANK = [

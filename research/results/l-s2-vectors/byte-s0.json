@@ -1685,7 +1685,7 @@
  },
  "checkpoints": {
   "L_byte_s0": {
-   "path": "/root/autodl-tmp/Training-a-transformer-from-scratch/checkpoints/runs/1bd80d0fcddfc8ba.pt",
+   "path": "<CKPT_DIR>/Training-a-transformer-from-scratch/checkpoints/runs/1bd80d0fcddfc8ba.pt",
    "tokenizer": "byte",
    "params": 110418432,
    "block_size": 1024,
@@ -1711,7 +1711,7 @@
   "variant": "byte",
   "seed": 0,
   "run_id": "1bd80d0fcddfc8ba",
-  "checkpoint": "/root/autodl-tmp/Training-a-transformer-from-scratch/checkpoints/runs/1bd80d0fcddfc8ba.pt",
+  "checkpoint": "<CKPT_DIR>/Training-a-transformer-from-scratch/checkpoints/runs/1bd80d0fcddfc8ba.pt",
   "checkpoint_sha256": "08d908e805ec8345ab56a178f516506f43357d57f2cf3d7c0ef8c9a9079fdb32",
   "produced": "2026-10-06 23:20:37",
   "wall_s": 9.9

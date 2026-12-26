@@ -1,5 +1,5 @@
 # 预检干跑（2026-10-05）：证明守卫真的会拦，而且**全程未占卡**
-# 复现：bash /root/autodl-tmp/sft-bulk/sft_bulk_run.sh --preflight
+# 复现：bash <CKPT_DIR>/sft-bulk/sft_bulk_run.sh --preflight
 
 ──── 预检 ────
   X L 档队列(pid=175301)仍在跑 —— 不许起

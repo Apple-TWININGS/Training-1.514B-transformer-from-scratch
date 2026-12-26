@@ -20,7 +20,7 @@ import argparse
 import csv
 import pathlib
 
-BOOKS = pathlib.Path(r"D:\from-laptop\books")
+BOOKS = pathlib.Path(r"<LOCAL_DATA>\books")
 OUTDIR = BOOKS / "_txt_ocr"
 
 

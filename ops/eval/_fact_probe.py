@@ -15,8 +15,8 @@
 
 用法
 ----
-    python ops/eval/_fact_probe.py --ckpt /root/autodl-tmp/ckpt_v7_full/latest.pt \
-        --probe docs/bench/fact_probe_120.jsonl --out /root/autodl-tmp/eval/fact_base.json
+    python ops/eval/_fact_probe.py --ckpt <CKPT_DIR>/ckpt_v7_full/latest.pt \
+        --probe docs/bench/fact_probe_120.jsonl --out <CKPT_DIR>/eval/fact_base.json
 """
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ sys.path.insert(0, str(REPO))
 
 def _load_ev():
     """与 _board610_run.py 完全相同的复用方式（延迟到真正评测时再 import，
-    这样 --dry-run 在没装 /root/repo 依赖的机器上也能校验探针）。"""
+    这样 --dry-run 在没装 <HOME>/repo 依赖的机器上也能校验探针）。"""
     spec = importlib.util.spec_from_file_location("ev610", REPO / "ops/eval/_eval610.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)

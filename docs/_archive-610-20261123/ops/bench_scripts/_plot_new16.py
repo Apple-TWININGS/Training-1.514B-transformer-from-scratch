@@ -26,7 +26,7 @@ for _f in ("Microsoft YaHei", "SimHei", "Noto Sans CJK SC"):
         continue
 matplotlib.rcParams["axes.unicode_minus"] = False
 
-EVAL = pathlib.Path(r"D:\from-laptop\_021_eval")
+EVAL = pathlib.Path(r"<LOCAL_DATA>\_021_eval")
 OUT = pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\docs\bench\20261113\总排名-新16.png")
 
 #: 外部 9 个 + 我们 3 个（610 口径原表）

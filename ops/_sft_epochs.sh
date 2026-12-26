@@ -1,7 +1,7 @@
 #!/bin/bash
 # 取两支新臂的 SFT 数据规模与训练量（算"每对样本被看了几遍"）
 set -u
-D=/root/autodl-tmp/sftnb
+D=${CKPT_DIR}/sftnb
 cd "$D" || exit 1
 
 for t in xlv16 xlv17; do
@@ -20,6 +20,6 @@ for t in xlv16 xlv17; do
 done
 
 echo "########## 语料本身（v18 / v19）##########"
-for f in /root/autodl-tmp/sft-qa5-v18.json /root/autodl-tmp/sft-qa5-v19.json; do
+for f in ${CKPT_DIR}/sft-qa5-v18.json ${CKPT_DIR}/sft-qa5-v19.json; do
   [ -f "$f" ] && printf '  %-34s %s B\n' "$(basename "$f")" "$(stat -c %s "$f")"
 done

@@ -14,7 +14,7 @@ import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-CORPUS = pathlib.Path("/root/autodl-tmp/corpus-65k")
+CORPUS = pathlib.Path("<CKPT_DIR>/corpus-65k")
 BUDGET = 10e9
 
 #: 全程目标遍数（每路相对自己存量被看几遍）
@@ -108,8 +108,8 @@ def main() -> int:
         spec = ",".join(f"{k}:{v:.4f}" for k, v in top if v > 0)
         parts.append(f"{fr[i]}|{spec}")
     cur = ";".join(parts)
-    pathlib.Path("/root/autodl-tmp/_m500_curriculum.txt").write_text(cur + "\n", encoding="utf-8")
-    print(f"\n课程表已写 /root/autodl-tmp/_m500_curriculum.txt （{len(cur)} 字符）")
+    pathlib.Path("<CKPT_DIR>/_m500_curriculum.txt").write_text(cur + "\n", encoding="utf-8")
+    print(f"\n课程表已写 <CKPT_DIR>/_m500_curriculum.txt （{len(cur)} 字符）")
     if bad:
         print(f"✗ 有 {bad} 路超上限 ⇒ 不许起")
         return 1

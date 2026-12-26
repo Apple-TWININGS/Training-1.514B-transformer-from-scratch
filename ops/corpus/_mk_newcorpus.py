@@ -4,7 +4,7 @@ import json
 import os
 import pathlib
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 SRC = T / "corpus-add-1026"
 OUT = T / "corpus-new"
 PROFILES = ["math_arxiv", "humanities_en", "book_cs"]
@@ -30,7 +30,7 @@ for name in PROFILES:
     print(f"{name}: {tok:,} token · {len(shards)} shard", flush=True)
 
 payload = {"eos": 1, "vocab_size": 32768,
-           "tokenizer": "/root/autodl-tmp/tok_ab/zh32k.json",
+           "tokenizer": "<CKPT_DIR>/tok_ab/zh32k.json",
            "corpus_version": "new-1028",
            "profiles": prof, "total_train_tokens": total}
 (OUT / "manifest.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1),

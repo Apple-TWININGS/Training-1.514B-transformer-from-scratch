@@ -29,11 +29,11 @@ from multiprocessing import Pool
 
 import numpy as np
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 OUT15 = T / os.environ.get("DEDUP_CORPUS", "corpus-v15")
 ADD = T / "corpus-add-1026"
 OUT16 = T / "corpus-v16"
-WORK = pathlib.Path("/root/dedup5")
+WORK = pathlib.Path("<HOME>/dedup5")
 WORK.mkdir(exist_ok=True)
 
 EOS = 1
@@ -438,7 +438,7 @@ def phase_rebuild():
         return 1
     OUT16.mkdir()
     manifest = {"eos": 1, "vocab_size": 65536,
-                "tokenizer": "/root/autodl-tmp/tokenizer65k/tokenizer.json",
+                "tokenizer": "<CKPT_DIR>/tokenizer65k/tokenizer.json",
                 "corpus_version": "v16", "derived_from": "corpus-v15 + corpus-add-1026",
                 "profiles": {}, "total_train_tokens": 0}
     tot = 0

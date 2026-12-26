@@ -24,9 +24,9 @@ import random
 
 import numpy as np
 
-V20 = pathlib.Path("/root/autodl-tmp/corpus-v20")
-NEW = pathlib.Path("/root/autodl-tmp/corpus-v21")
-MASKS = pathlib.Path("/root/v21/masks")
+V20 = pathlib.Path("<CKPT_DIR>/corpus-v20")
+NEW = pathlib.Path("<CKPT_DIR>/corpus-v21")
+MASKS = pathlib.Path("<HOME>/v21/masks")
 
 
 def _load_mask(profile: str) -> np.ndarray | None:
@@ -64,7 +64,7 @@ def _shard_ok(shard) -> bool:
         import numpy as _np
         from tokenizers import Tokenizer as _Tk
         if _tok is None:
-            _tok = _Tk.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+            _tok = _Tk.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
         a = _np.memmap(shard, dtype=_np.uint16, mode="r")
         n = min(len(a), 120_000)
         seg = [int(x) for x in a[:n] if int(x) != 1]

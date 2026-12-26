@@ -2,8 +2,8 @@
 """610 公平评测：Qwen 系模型 + 可选 LoRA，可切换 raw("问/答") 或 chat_template 协议。
 
 用法：
-  python eval610_fair.py --base /root/autodl-tmp/qwen25-7b --adapter /root/autodl-tmp/lora_qwen7b_domain \
-      --mode chat --max-new 256 --out /root/autodl-tmp/eval_hf/qwen7b_lora_chat.jsonl
+  python eval610_fair.py --base <CKPT_DIR>/qwen25-7b --adapter <CKPT_DIR>/lora_qwen7b_domain \
+      --mode chat --max-new 256 --out <CKPT_DIR>/eval_hf/qwen7b_lora_chat.jsonl
 或  --mode raw
 """
 from __future__ import annotations
@@ -16,7 +16,7 @@ import time
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-BENCH_DIR = pathlib.Path("/root/autodl-tmp/bench")
+BENCH_DIR = pathlib.Path("<CKPT_DIR>/bench")
 SUITES = [("v3", "bench300-v3.json"), ("tool", "tool_125.json"), ("supp", "supp_200.json")]
 
 

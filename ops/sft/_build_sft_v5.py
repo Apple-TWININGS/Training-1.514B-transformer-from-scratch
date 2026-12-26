@@ -24,16 +24,16 @@ import json
 import random
 import re
 
-SRC = "/root/autodl-tmp/sft/v3_195k.jsonl"
-GEN = "/root/autodl-tmp/sft/gen_reasoning_v5.jsonl"
-EXTRA_DIR = "/root/autodl-tmp/sft/api_extra"
+SRC = "<CKPT_DIR>/sft/v3_195k.jsonl"
+GEN = "<CKPT_DIR>/sft/gen_reasoning_v5.jsonl"
+EXTRA_DIR = "<CKPT_DIR>/sft/api_extra"
 #: 002 上造完但没进过 1.5B 训练的 API 数据（2026-11-18 扫出，重判重叠率见 docs）
 EXTRAS = ["cot_zh", "math_phys_cs", "cs408", "code_bank300", "code_textbook",
           "danger_refuse2", "english_vocab", "english_grammar", "english_qa"]
 #: 生成数据只取这么多（真实 API 数据顶上来了，合成数据退到只教格式）
 SYNTH_MATH, SYNTH_LOGIC = 6000, 2000
-OUT = "/root/autodl-tmp/sft/v5_200k.jsonl"
-MANIFEST = "/root/autodl-tmp/sft/sft_v5_manifest.json"
+OUT = "<CKPT_DIR>/sft/v5_200k.jsonl"
+MANIFEST = "<CKPT_DIR>/sft/sft_v5_manifest.json"
 
 CLEAN_CAP = {"novel": 1500, "know": 30000}
 GREET = re.compile(r"^\s*(好的|好|当然|当然可以|没问题|可以|明白|收到|很高兴(为你|为您)?(解答|回答)|"

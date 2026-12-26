@@ -8,8 +8,8 @@
 两者相对差 > 3% 就判定退化，回滚（不要这个 LoRA 权重）。
 
 用法：
-  python ops/vlm/_text_gate.py --ckpt /root/autodl-tmp/ckpt_100p/base100p.pt \
-      --lora /root/autodl-tmp/vlm_data/lora_scene_1126.pt --tokens 500000
+  python ops/vlm/_text_gate.py --ckpt <CKPT_DIR>/ckpt_100p/base100p.pt \
+      --lora <CKPT_DIR>/vlm_data/lora_scene_1126.pt --tokens 500000
 """
 from __future__ import annotations
 
@@ -22,12 +22,12 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500               # noqa: E402
 from ops.vlm.projector import LoRALinear              # noqa: E402
 
 STRIP = ("module.", "_orig_mod.")
-VAL_BIN = "/root/_val_slices/*.bin"
+VAL_BIN = "<HOME>/_val_slices/*.bin"
 
 
 def strip(k: str) -> str:
@@ -81,11 +81,11 @@ def ce(model, data: torch.Tensor, seq: int = 2048) -> float:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ckpt", default="/root/autodl-tmp/ckpt_100p/base100p.pt")
+    ap.add_argument("--ckpt", default="<CKPT_DIR>/ckpt_100p/base100p.pt")
     ap.add_argument("--lora", required=True)
     ap.add_argument("--tokens", type=int, default=500_000)
     ap.add_argument("--tol", type=float, default=0.03)
-    ap.add_argument("--out", default="/root/autodl-tmp/eval/text_gate.json")
+    ap.add_argument("--out", default="<CKPT_DIR>/eval/text_gate.json")
     a = ap.parse_args()
     model, arch = load_model(a.ckpt)
     val = load_val(a.tokens)

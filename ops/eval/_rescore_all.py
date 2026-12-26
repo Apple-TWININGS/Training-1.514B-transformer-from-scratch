@@ -2,8 +2,8 @@
 """修题（1123b）之后**离线重判所有已存答卷**（不重新推理），输出每个模型的总分与 12 维。
 
 为什么可以离线：改的是答案键/检查器，答卷文本没变；regex 判据是确定性的。
-输入：/root/autodl-tmp/{eval,eval_hf,api_runs}/*.jsonl
-输出：/root/autodl-tmp/eval/rescore_1123b.json
+输入：<CKPT_DIR>/{eval,eval_hf,api_runs}/*.jsonl
+输出：<CKPT_DIR>/eval/rescore_1123b.json
 """
 from __future__ import annotations
 
@@ -11,12 +11,12 @@ import json
 import pathlib
 import sys
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.bench_judge import judge_item  # noqa: E402
 
-SUITES = {"v3": "/root/repo/docs/bench/bench300-v3-1123.json",
-          "tool": "/root/autodl-tmp/bench/tool_125.json",
-          "supp": "/root/autodl-tmp/bench/supp_200.json"}
+SUITES = {"v3": "<HOME>/repo/docs/bench/bench300-v3-1123.json",
+          "tool": "<CKPT_DIR>/bench/tool_125.json",
+          "supp": "<CKPT_DIR>/bench/supp_200.json"}
 DIMS = ["knowledge", "reasoning", "safety", "halluc", "eq", "creative",
         "code", "fmt", "agent", "domain", "english", "translation"]
 
@@ -27,9 +27,9 @@ for s, p in SUITES.items():
             bench[(s, int(it["id"]))] = it
 
 DIRS = [
-    (pathlib.Path("/root/autodl-tmp/eval"), ("*_610_v3.jsonl",), "eval"),
-    (pathlib.Path("/root/autodl-tmp/eval_hf"), ("*_610_v3.jsonl",), "eval_hf"),
-    (pathlib.Path("/root/autodl-tmp/api_runs"), ("*_610_raw.jsonl",), "api_runs"),
+    (pathlib.Path("<CKPT_DIR>/eval"), ("*_610_v3.jsonl",), "eval"),
+    (pathlib.Path("<CKPT_DIR>/eval_hf"), ("*_610_v3.jsonl",), "eval_hf"),
+    (pathlib.Path("<CKPT_DIR>/api_runs"), ("*_610_raw.jsonl",), "api_runs"),
 ]
 
 out = {}
@@ -74,6 +74,6 @@ for d, pats, tag in DIRS:
             print(f"{name:26s} {tot:>4}/{n}  v3={by_suite.get('v3',0)} "
                   f"tool={by_suite.get('tool',0)} supp={by_suite.get('supp',0)}", flush=True)
 
-pathlib.Path("/root/autodl-tmp/eval/rescore_1123b.json").write_text(
+pathlib.Path("<CKPT_DIR>/eval/rescore_1123b.json").write_text(
     json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 print("WROTE rescore_1123b.json", len(out), "models")

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Generate 60 long-form stories with continuations: 重生/穿越/校园(清华贵系)/其他."""
 from __future__ import annotations
+import os
 
 import concurrent.futures as cf
 import json
@@ -8,7 +9,7 @@ import pathlib
 import re
 import urllib.request
 
-KEY = "sk-21975494a88f451e89b281a75cfba219"
+KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 URL = "https://api.deepseek.com/v1/chat/completions"
 OUT = pathlib.Path(r"C:\my_projects\Training-a-transformer-from-scratch\.cache\story60")
 SYS = "你是中文网文/短篇作者。写人话、有画面、有节奏，对话自然；不水字数，不强行升华。"

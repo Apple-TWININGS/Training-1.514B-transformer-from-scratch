@@ -16,9 +16,9 @@
 #  新臂跑完必须先量一遍（体积/可加载/日志末值），验完再往下走 —— 但**不阻塞**：
 #  验的结论写进日志，ab336 照常起（卡不能空等）。
 set -u
-T=/root/autodl-tmp
+T=${CKPT_DIR}
 D=$T/sftnb
-PY=/root/miniconda3-py311/bin/python
+PY=${HOME}/miniconda3-py311/bin/python
 LOG=$T/_queue_after_xl.log
 say() { echo "[$(date +%m-%d\ %H:%M:%S)] $*" | tee -a "$LOG"; }
 
@@ -27,7 +27,7 @@ say "==== 队列启动：等两支 SFT 臂 ===="
 for i in $(seq 1 300); do            #: 最多等 5 小时（每 60 秒一次）
   a=$([ -f "$D/sftXL-xlv16.pt" ] && echo 1 || echo 0)
   b=$([ -f "$D/sftXL-xlv17.pt" ] && echo 1 || echo 0)
-  run=$(pgrep -f '^/root/miniconda3-py311/bin/python .*sft_eos|^/root/miniconda3-py311/bin/python .*posttrain' | wc -l)
+  run=$(pgrep -f '^${HOME}/miniconda3-py311/bin/python .*sft_eos|^${HOME}/miniconda3-py311/bin/python .*posttrain' | wc -l)
   if [ "$a" = 1 ] && [ "$b" = 1 ] && [ "$run" = 0 ]; then
     say "两臂产物都在、训练进程为 0 ⇒ 收工（第 $i 次检查）"
     break
@@ -49,7 +49,7 @@ done
 $PY - <<'PY' 2>&1 | tee -a "$LOG"
 import pathlib, torch
 for t in ("xlv16", "xlv17"):
-    p = pathlib.Path(f"/root/autodl-tmp/sftnb/sftXL-{t}.pt")
+    p = pathlib.Path(f"${CKPT_DIR}/sftnb/sftXL-{t}.pt")
     if not p.is_file():
         print(f"  {t}: 没有文件，跳过"); continue
     try:
@@ -67,7 +67,7 @@ if grep -q 'TOKENS' "$T/_ab336_launch.sh"; then
 else
   $PY - <<'PY'
 import pathlib
-p = pathlib.Path("/root/autodl-tmp/_ab336_launch.sh")
+p = pathlib.Path("${CKPT_DIR}/_ab336_launch.sh")
 s = p.read_text(encoding="utf-8")
 old = "--tokens 3e8"
 assert old in s, "锚点没找到（配方变了？）没改"
@@ -90,13 +90,13 @@ done
 [ -f "$T/ab336/ab-new.best.json" ] && mv "$T/ab336/ab-new.best.json" "$T/ab336/_round1/" && say "  归档 ab-new.best.json"
 
 say "---- 检查 ab 语料是否就绪 ----"
-$PY - <<'PY' 2>&1 | tee -a /root/autodl-tmp/_queue_after_xl.log
+$PY - <<'PY' 2>&1 | tee -a ${CKPT_DIR}/_queue_after_xl.log
 import pathlib, sys
-sys.path.insert(0, "/root/autodl-tmp/Training-a-transformer-from-scratch")
+sys.path.insert(0, "${CKPT_DIR}/Training-a-transformer-from-scratch")
 from research.pretrain500 import Shards
 ok = 0
 for name in ("oldbpe", "newbpe"):
-    root = pathlib.Path("/root/autodl-tmp/ab-corpus") / name
+    root = pathlib.Path("${CKPT_DIR}/ab-corpus") / name
     try:
         s = Shards(root)
         tr = {p: sum(len(a) for a in ar) for p, ar in s.profiles.items()}

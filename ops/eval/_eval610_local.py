@@ -2,11 +2,11 @@
 # -*- coding: utf-8 -*-
 """本机 CPU 版 610 评测（复用 _eval610 的 build/gen 逻辑，2026-11-18 07:30）
 
-为什么单独写：`_eval610.py` 里 TOK/BENCH/sys.path 全是 `/root/...`，且 device 硬编码 cuda。
+为什么单独写：`_eval610.py` 里 TOK/BENCH/sys.path 全是 `<HOME>/...`，且 device 硬编码 cuda。
 这里改成相对仓库路径 + `--device cpu`，用于补跑 s16_arm8 / s16_arm11 / L6 等旧判据的臂。
 
 用法：
-  python ops/eval/_eval610_local.py --ckpt E:\\checkpoints\\S16_arms\\s16_arm8.pt \
+  python ops/eval/_eval610_local.py --ckpt <ARCHIVE>\\S16_arms\\s16_arm8.pt \
       --out dist/api_runs/s16_arm8_610.json --threads 16
 """
 from __future__ import annotations
@@ -26,12 +26,12 @@ sys.path.insert(0, str(ROOT))
 from research.pretrain500 import GPT500      # noqa: E402
 from research.bench_judge import judge_item  # noqa: E402
 
-TOK_DEFAULT = r"E:\checkpoints\tokenizer65k\tokenizer.json"
+TOK_DEFAULT = r"<ARCHIVE>\tokenizer65k\tokenizer.json"
 BENCH = {
     "v3": ROOT / "docs/bench/bench300-v3.json",
-    "tool": pathlib.Path(r"D:\from-laptop\_bench_tool_125.json"),
-    "supp": pathlib.Path(r"D:\from-laptop\_bench_supp_200.json"),
-    "trick": pathlib.Path(r"D:\from-laptop\_bench_trick_20.json"),
+    "tool": pathlib.Path(r"<LOCAL_DATA>\_bench_tool_125.json"),
+    "supp": pathlib.Path(r"<LOCAL_DATA>\_bench_supp_200.json"),
+    "trick": pathlib.Path(r"<LOCAL_DATA>\_bench_trick_20.json"),
 }
 EOS = 1
 

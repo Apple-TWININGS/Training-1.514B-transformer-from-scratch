@@ -20,9 +20,9 @@ import pathlib
 import random
 import re
 
-BASE = pathlib.Path("/root/autodl-tmp/sft/v8_14.jsonl")
-EXTRA = pathlib.Path("/root/autodl-tmp/sft/extra_20261122")
-OUT = pathlib.Path("/root/autodl-tmp/sft/v8_15.jsonl")
+BASE = pathlib.Path("<CKPT_DIR>/sft/v8_14.jsonl")
+EXTRA = pathlib.Path("<CKPT_DIR>/sft/extra_20261122")
+OUT = pathlib.Path("<CKPT_DIR>/sft/v8_15.jsonl")
 
 BLOCKS = [
     ("说话三层-20261122.jsonl", "speech3", None, True),   # True = 允许重复（寒暄要反复出现）

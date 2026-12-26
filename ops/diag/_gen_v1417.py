@@ -4,15 +4,15 @@ import ast
 import json
 import pathlib
 
-OFF = pathlib.Path("/root/_mask_offsets_summary.json")
-CUR = pathlib.Path("/root/v21/v21_profiles_v3.json")
-OUT = pathlib.Path("/root/v21/v21_profiles_v3.v1417.json")
-DOC = pathlib.Path("/root/_profiles_v3_v1417.json")
+OFF = pathlib.Path("<HOME>/_mask_offsets_summary.json")
+CUR = pathlib.Path("<HOME>/v21/v21_profiles_v3.json")
+OUT = pathlib.Path("<HOME>/v21/v21_profiles_v3.v1417.json")
+DOC = pathlib.Path("<HOME>/_profiles_v3_v1417.json")
 
 off = json.loads(OFF.read_text(encoding="utf-8"))
 cur = json.loads(CUR.read_text(encoding="utf-8"))
-SRC = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py")
-q = json.loads(pathlib.Path("/root/v21/v21_quota_ACTIVE.json").read_text(encoding="utf-8"))["by_bucket"]
+SRC = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py")
+q = json.loads(pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json").read_text(encoding="utf-8"))["by_bucket"]
 BUCKETS = None
 for n in ast.parse(SRC.read_text(encoding="utf-8")).body:
     if isinstance(n, ast.AnnAssign) and getattr(n.target, "id", "") == "BUCKETS":

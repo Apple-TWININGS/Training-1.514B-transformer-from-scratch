@@ -1,9 +1,9 @@
 # 独立核验：A' 第一段退火① 与知识 CPT pilot 启动条件（2026-12-11）
 
 > 核验人：verify-run（独立核验子代理，**只读**）
-> 机器：002 `autodl-container-304c4b8481-b1c13239`（2×A800 80GB），容器时区 CST
+> 机器：002 `<CONTAINER>`（2×A800 80GB），容器时区 CST
 > 核验窗口：2026-12-11 04:47–04:55（CST）
-> 方法：ssh 只读读取 `/root/_v7a2_anneal60.log`、`/root/autodl-tmp/ckpt_v7_full/log.jsonl`、
+> 方法：ssh 只读读取 `<HOME>/_v7a2_anneal60.log`、`<CKPT_DIR>/ckpt_v7_full/log.jsonl`、
 > `/proc/<pid>/cmdline|environ`、`nvidia-smi`、`torch.load(..., mmap=True)` 读 ckpt 元数据、
 > `nice -n 19 ionice -c3 md5sum` 算校验和；本地只读 `docs/bench/*.jsonl` 与 `ops/**`。
 > **未修改 002 任何文件、未触碰训练进程、未 commit。**
@@ -15,7 +15,7 @@
 | ① 是否真在正确参数下运行 | **✓ 是**：`--tokens 43.302912e9 --stages 0.80,0.95 --lr 1e-4`、`V2_CORP=…v8ianneal-fixed`、从 ckpt step **200,750** 续训、**无** RELWARM/WARM_STEP0 |
 | lr 三点实测值 | **点 1 = 1.0e-4（实测 ✓）**；点 2/3 **尚未跑到**（当前 step 200,850），代码反推：**209,238 → 9.9995e-5 起降**、**219,700 → 5.0e-6 地板**、220,250 → 5.0e-6。⚠ `log.jsonl` 里 step 219,700 的 `5.7397e-5` 是 **04:36 重启前旧 run 的遗留行**，不是本 run 证据 |
 | ckpt 与备份 | **✓ 全部完好**：`latest.pt`=`snap_latest.pt`（step 200,750，md5 相同），`step223k_backup.pt`（step 223,000），三件同尺寸 18,163,940,515 B、mmap 加载成功、`opt.state` 310 项 |
-| pilot 启动条件是否写死 | **✗ 否**：GPU 占用检查 ✓、init 归零 ✓，但脚本用的是 **300M / 归零 init** 的另一套方案（`--tokens 300e6 --stages 0.0,0.0 --lr 2e-5 --warmup 200`），**不是** `--tokens 43.6027392e9 --stages 0.0,0.99931`；`RELWARM/WARM_STEP0/WARM_FLOOR` 在整个 `/root/repo` **零命中**，训练器根本没有这个补丁。③「从 220,250 起跑」报告写了 ✓，「不继承 pilot 权重」**没有明写** ✗ |
+| pilot 启动条件是否写死 | **✗ 否**：GPU 占用检查 ✓、init 归零 ✓，但脚本用的是 **300M / 归零 init** 的另一套方案（`--tokens 300e6 --stages 0.0,0.0 --lr 2e-5 --warmup 200`），**不是** `--tokens 43.6027392e9 --stages 0.0,0.99931`；`RELWARM/WARM_STEP0/WARM_FLOOR` 在整个 `<HOME>/repo` **零命中**，训练器根本没有这个补丁。③「从 220,250 起跑」报告写了 ✓，「不继承 pilot 权重」**没有明写** ✗ |
 
 ---
 
@@ -27,8 +27,8 @@
 
 ```text
 $ tr '\0' ' ' < /proc/445977/cmdline
-/root/miniconda3/bin/python -u ops/train/_train_1b_v2_smoke.py --config config-1_5b.yaml
-  --micro 3 --seq 4096 --accum 8 --out /root/autodl-tmp/ckpt_v7_full
+<HOME>/miniconda3/bin/python -u ops/train/_train_1b_v2_smoke.py --config config-1_5b.yaml
+  --micro 3 --seq 4096 --accum 8 --out <CKPT_DIR>/ckpt_v7_full
   --tokens 43.302912e9 --stages 0.80,0.95 --mix {} --lr 1e-4
   --save-every 250 --log-every 10
 ```
@@ -38,17 +38,17 @@ $ tr '\0' '\n' < /proc/445977/environ | grep -Ei 'V2_|RELWARM|WARM_|SAMPLER|OMP'
 TRAIN_COMPILE=1
 SAMPLER_FF=0
 SAMPLER_SELFTEST=1
-V2_CORP=/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed
+V2_CORP=<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed
 OMP_NUM_THREADS=1
 ```
 
-日志里的对应行（`/root/_v7a2_anneal60.log`）：
+日志里的对应行（`<HOME>/_v7a2_anneal60.log`）：
 
 ```text
 配额：22 个桶 · 合计 35.714B token
 续训：ckpt step 200750 · 已看 39.47B token
 预算：43.3B token（来源：命令行）
-V2Sampler: 33 profiles @ /root/autodl-tmp/corpus-v2-full-v8ianneal-fixed
+V2Sampler: 33 profiles @ <CKPT_DIR>/corpus-v2-full-v8ianneal-fixed
 2 卡 · {...} · micro 3 × seq 4096 × accum 8 → 196,608 token/步 · 总 220,250 步 · 目标 43.3B
 ══ 进入 mid 阶段（进度 91%）· 配比乘数 {}
   step 200760 · loss 2.6926 ·    16,731 tok/s · 74.0 GB/卡 · 已看 39.47B · new_zh_mnbvc/new_zh_mnbvc · gnorm 0.60
@@ -123,13 +123,13 @@ for step in range(step0 + 1, total_steps + 1):
 ### A.3 V2Sampler：33 profiles、来自 fixed 目录、抽样以百科/new_zh 为主 ✓
 
 ```text
-V2Sampler: 33 profiles @ /root/autodl-tmp/corpus-v2-full-v8ianneal-fixed
+V2Sampler: 33 profiles @ <CKPT_DIR>/corpus-v2-full-v8ianneal-fixed
 SAMPLER_SELFTEST new_zh:28.0%, new_zh_mnbvc:3.6%, new_subject:2.4%, ..., new_foreign_en:4.0%,
                   new_foreign_code:3.9%, new_encyclopedia:39.8%, ..., replay_en:5.6%, replay_code:7.9%,
                   replay_zh:1.0%, extra_zh_story:1.0%, new_edu_zh:1.8%, new_zh_tech:0.6%, 其余 0.0%
 ```
 
-`/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed/manifest.json` 实测：**33 profiles**、
+`<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed/manifest.json` 实测：**33 profiles**、
 `total_sample_weight = 6,356,495,232`、Top 权重 `new_encyclopedia 2,542,598,093（40.0%）`、
 `new_zh 1,760,749,180（27.7%）`、`replay_code 508,519,619`、`replay_en 349,607,238`——
 与 `docs/data/anneal-corpus-fix-20261211.md` 的 B 方案权重表一致。
@@ -145,7 +145,7 @@ SAMPLER_SELFTEST new_zh:28.0%, new_zh_mnbvc:3.6%, new_subject:2.4%, ..., new_for
 
 ## B. ckpt 与备份
 
-三件均 18,163,940,515 B；用 `/root/miniconda3/bin/python -c "torch.load(..., mmap=True)"` 读元数据（只读 pickle + 映射，不落盘）：
+三件均 18,163,940,515 B；用 `<HOME>/miniconda3/bin/python -c "torch.load(..., mmap=True)"` 读元数据（只读 pickle + 映射，不落盘）：
 
 | 文件 | size (B) | mtime (CST) | step | tokens_seen | md5 | 加载 |
 |---|---:|---|---:|---:|---|---|
@@ -188,7 +188,7 @@ gpu_busy() {
 **✗ 训练参数不是 lead 给的那套**（L57-61）：
 
 ```bash
-/root/miniconda3/bin/torchrun --nproc_per_node=2 --master_port="$PORT" \
+<HOME>/miniconda3/bin/torchrun --nproc_per_node=2 --master_port="$PORT" \
   ops/train/_train_1b_v2_smoke.py --config config-1_5b.yaml \
   --micro 3 --seq 4096 --accum 8 --out "$OUT" \
   --tokens 300e6 --steps 1525 --stages 0.0,0.0 --mix '{}' \
@@ -200,9 +200,9 @@ gpu_busy() {
 **✗ RELWARM 三件套根本不存在**：
 
 ```text
-$ grep -rn "RELWARM\|WARM_STEP0\|WARM_FLOOR" /root/repo --include=*.py --include=*.sh
+$ grep -rn "RELWARM\|WARM_STEP0\|WARM_FLOOR" <HOME>/repo --include=*.py --include=*.sh
 （零命中）
-$ grep -rn "0.99931\|43.6027392" /root/repo /root/*.sh
+$ grep -rn "0.99931\|43.6027392" <HOME>/repo <HOME>/*.sh
 （零命中）
 ```
 
@@ -249,7 +249,7 @@ tmp = out.parent / (out.name + ".tmp"); torch.save(init, tmp); tmp.replace(out) 
 - 002 上 `corpus-knowledge-cpt/{manifest.json, pilotA, pilotB}` **存在**（04:20 建）；三套 manifest 权重 50/20/15/15、
   pilotA/B 各 300M 预算 ✓；pilotA/B 里的 bin 全是指向 `corpus-v2-full-v8ianneal-code18d` 的软链，
   `stat -L` 可读（如 wiki 0001 = 99,615,982 B），**无断链**。
-- pilot **确实没跑**：`/root/autodl-tmp/ckpt_know_pilotA|B` 不存在、`/root/_know_pilotA|B.log` 不存在 ✓
+- pilot **确实没跑**：`<CKPT_DIR>/ckpt_know_pilotA|B` 不存在、`<HOME>/_know_pilotA|B.log` 不存在 ✓
   （GPU 被 ① 占 74 GB，launcher 会 `exit 3`，符合预期）。
 
 ### C.4 "③ 从 220,250 基座起跑、不继承 pilot 权重"：半写死
@@ -293,24 +293,24 @@ ps -eo pid,ppid,etime,cmd | grep _train_1b_v2_smoke
 nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader
 
 # 日志
-cat /root/_v7a2_anneal60.log
-tail -n 3 /root/autodl-tmp/ckpt_v7_full/log.jsonl
-grep -nE '"step": (209238|219700|220250|223000)' /root/autodl-tmp/ckpt_v7_full/log.jsonl
+cat <HOME>/_v7a2_anneal60.log
+tail -n 3 <CKPT_DIR>/ckpt_v7_full/log.jsonl
+grep -nE '"step": (209238|219700|220250|223000)' <CKPT_DIR>/ckpt_v7_full/log.jsonl
 
 # ckpt 元数据（只读，mmap）
-/root/miniconda3/bin/python - <<'PY'
+<HOME>/miniconda3/bin/python - <<'PY'
 import torch
-b=torch.load('/root/autodl-tmp/ckpt_v7_full/latest.pt', map_location='cpu', weights_only=False, mmap=True)
+b=torch.load('<CKPT_DIR>/ckpt_v7_full/latest.pt', map_location='cpu', weights_only=False, mmap=True)
 print(b['step'], b['tokens_seen'], list(b.keys()), len(b['opt']['state']))
 PY
 
 # 校验和（idle 优先级，避免抢 ① 的 IO）
-nice -n 19 ionice -c3 md5sum /root/autodl-tmp/ckpt_v7_full/{latest,snap_latest,step223k_backup}.pt
+nice -n 19 ionice -c3 md5sum <CKPT_DIR>/ckpt_v7_full/{latest,snap_latest,step223k_backup}.pt
 
 # pilot 条件
-grep -n "gpu_busy\|--tokens\|--stages\|--lr\|RELWARM" /root/repo/ops/train/_launch_know_pilot.sh
-grep -rn "RELWARM\|WARM_STEP0\|WARM_FLOOR\|0.99931\|43.6027392" /root/repo /root/*.sh
-md5sum /root/repo/ops/train/_launch_know_pilot.sh /root/repo/ops/train/_make_pilot_init.py /root/repo/ops/eval/_fact_probe.py
+grep -n "gpu_busy\|--tokens\|--stages\|--lr\|RELWARM" <HOME>/repo/ops/train/_launch_know_pilot.sh
+grep -rn "RELWARM\|WARM_STEP0\|WARM_FLOOR\|0.99931\|43.6027392" <HOME>/repo <HOME>/*.sh
+md5sum <HOME>/repo/ops/train/_launch_know_pilot.sh <HOME>/repo/ops/train/_make_pilot_init.py <HOME>/repo/ops/eval/_fact_probe.py
 ```
 
 > 备注：`_v7a2_anneal60.log` 里没有任何参数行，A.1 的参数全部来自 `/proc` 与日志里的"预算/续训/总步数"行；

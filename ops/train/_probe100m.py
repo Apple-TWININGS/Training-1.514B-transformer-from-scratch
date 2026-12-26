@@ -25,10 +25,10 @@ import torch
 import torch.nn.functional as F
 
 DEV = torch.device("cuda")
-V20 = pathlib.Path("/root/autodl-tmp/corpus-v20")
-NEW = pathlib.Path("/root/autodl-tmp/corpus-v21")
-QUOTA = pathlib.Path("/root/v21/v21_quota_30B.json")
-OUT = pathlib.Path("/root/autodl-tmp/_probe100m.json")
+V20 = pathlib.Path("<CKPT_DIR>/corpus-v20")
+NEW = pathlib.Path("<CKPT_DIR>/corpus-v21")
+QUOTA = pathlib.Path("<HOME>/v21/v21_quota_30B.json")
+OUT = pathlib.Path("<CKPT_DIR>/_probe100m.json")
 
 BUCKETS: dict[str, list[str]] = {
     "zh_web": ["skypile_worker", "skypile_019", "zh_extra", "news", "md_news", "forum",
@@ -96,11 +96,11 @@ def main() -> int:
     a = ap.parse_args()
 
     import sys
-    sys.path.insert(0, "/root/repo")
+    sys.path.insert(0, "<HOME>/repo")
     from models.gpt import GPT, GPTConfig
     from tokenizers import Tokenizer
 
-    data_p = pathlib.Path("/root/autodl-tmp/_probe200m.bin")
+    data_p = pathlib.Path("<CKPT_DIR>/_probe200m.bin")
     if not data_p.is_file() or data_p.stat().st_size < a.tokens * 2 * 0.9:
         build_sample(data_p, a.tokens)
     data = np.memmap(data_p, dtype=np.uint16, mode="r")
@@ -133,7 +133,7 @@ def main() -> int:
             print(f"  step {step} · loss {float(loss):.3f} · "
                   f"{step * a.bs * a.seq / max(el, 1):,.0f} tok/s", flush=True)
 
-    tk = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    tk = Tokenizer.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
     model.eval()
     reps = []
     samples = []

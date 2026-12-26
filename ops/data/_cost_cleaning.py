@@ -14,8 +14,8 @@ import time
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-ROOT = pathlib.Path("/root/autodl-tmp/corpus-v21")
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+ROOT = pathlib.Path("<CKPT_DIR>/corpus-v21")
 
 tok = Tokenizer.from_file(TOK)
 vocab = tok.get_vocab()

@@ -9,7 +9,7 @@ import json
 import pathlib
 import sys
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 
 trainer = pathlib.Path("ops/train/_train_1b_v2.py").read_text(encoding="utf-8")
 
@@ -26,20 +26,20 @@ def grab(name: str, end: str = "\n}") -> dict:
 
 
 BUCKETS = grab("BUCKETS: dict[str, list[str]] = {")
-quota = json.loads(pathlib.Path("/root/v21/v21_quota_ACTIVE.json")
+quota = json.loads(pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json")
                    .read_text(encoding="utf-8"))["by_bucket"]
 
 #: profile 权重（训练器用 masked_tokens）
 pw = {}
-wfile = pathlib.Path("/root/v21/v21_profile_weights.json")
+wfile = pathlib.Path("<HOME>/v21/v21_profile_weights.json")
 if wfile.is_file():
     pw = json.loads(wfile.read_text(encoding="utf-8"))
 
 #: 验证集排除
 excl = {}
-vf = pathlib.Path("/root/autodl-tmp/val/v21b/val_index_clean.json")
+vf = pathlib.Path("<CKPT_DIR>/val/v21b/val_index_clean.json")
 if not vf.is_file():
-    vf = pathlib.Path("/root/autodl-tmp/val/v21b/val_index.json")
+    vf = pathlib.Path("<CKPT_DIR>/val/v21b/val_index.json")
 for r in json.loads(vf.read_text(encoding="utf-8")):
     excl.setdefault(str(r["shard"]), set()).add(int(r["off"]))
 
@@ -63,7 +63,7 @@ STARVED = ["wiki", "dl_wiki_zh", "ultrafine_zh", "judgement_zh", "stem_text",
            "books_zh", "novel", "annual_report", "cot_math", "instr_seed", "ind"]
 for b in STARVED:
     for p in BUCKETS.get(b, []):
-        bins = [x for x in (pathlib.Path("/root/autodl-tmp/corpus-v21") / p).glob("*.bin")
+        bins = [x for x in (pathlib.Path("<CKPT_DIR>/corpus-v21") / p).glob("*.bin")
                 if x.stat().st_size > 1 << 20]
         if not bins:
             continue

@@ -3,8 +3,8 @@
 生产版 SFT 审计（2026-11-12，第二次审计）
 ================================================================================
 对象（盒子正本，只读）:
-  /root/autodl-tmp/sft/pair_industrial_fmt_rules_c50k.json   811,241,861 B / 641,752 条
-  /root/autodl-tmp/sft/pair_code_fmt.json                    488,906,290 B / 391,821 条
+  <CKPT_DIR>/sft/pair_industrial_fmt_rules_c50k.json   811,241,861 B / 641,752 条
+  <CKPT_DIR>/sft/pair_code_fmt.json                    488,906,290 B / 391,821 条
   bench300-v3.json                                           299 题 / 9 维
 
 用法（在盒子端跑，盒子 1TB 内存）:
@@ -528,8 +528,8 @@ def mix_by_group(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bench", required=True)
-    ap.add_argument("--ind", default="/root/autodl-tmp/sft/pair_industrial_fmt_rules_c50k.json")
-    ap.add_argument("--code", default="/root/autodl-tmp/sft/pair_code_fmt.json")
+    ap.add_argument("--ind", default="<CKPT_DIR>/sft/pair_industrial_fmt_rules_c50k.json")
+    ap.add_argument("--code", default="<CKPT_DIR>/sft/pair_code_fmt.json")
     ap.add_argument("--out", default="/tmp/sft_audit/metrics.json")
     a = ap.parse_args()
 

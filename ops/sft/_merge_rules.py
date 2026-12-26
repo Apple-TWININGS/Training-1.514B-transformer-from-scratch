@@ -10,9 +10,9 @@
 
 用法：
     python ops/sft/_merge_rules.py \
-      --main /root/autodl-tmp/sft/pair_industrial_fmt.json \
-      --rules /root/autodl-tmp/sft/rules_style_300.json \
-      --out /root/autodl-tmp/sft/pair_industrial_fmt_rules.json \
+      --main <CKPT_DIR>/sft/pair_industrial_fmt.json \
+      --rules <CKPT_DIR>/sft/rules_style_300.json \
+      --out <CKPT_DIR>/sft/pair_industrial_fmt_rules.json \
       --mix '{"code*": 2.8, "debug": 2.8, "default": 1.0}'
 """
 from __future__ import annotations

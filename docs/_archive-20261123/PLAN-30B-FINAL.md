@@ -73,8 +73,8 @@ Qwen3-0.6B 的 60× 是唯一真过训练的特例。**24.6× 落在合理区间
 启动命令：
 
 ```bash
-setsid nohup bash ops/train/_watchdog.sh --out /root/ckpt_30b --steps 1220703 \
-    > /root/_watchdog.log 2>&1 < /dev/null &
+setsid nohup bash ops/train/_watchdog.sh --out <HOME>/ckpt_30b --steps 1220703 \
+    > <HOME>/_watchdog.log 2>&1 < /dev/null &
 ```
 
 ## 五、风险与对策

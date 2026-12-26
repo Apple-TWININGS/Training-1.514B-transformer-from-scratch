@@ -1,11 +1,11 @@
 #!/bin/bash
 # 049 冷备补齐：把稳定快照 snap_ct_217570.pt（step 217,500）同步为 049 的 ct_latest.pt。
 # 先传 .new，校验 md5 一致后再原子 mv，避免半截文件覆盖现有备份。
-SRC=/root/autodl-tmp/ckpt_a3/snap_ct_217570.pt
-DST=/root/autodl-tmp/cold20261212/ct_latest.pt
-PW='/y7FhHTLbims'
-HOST=connect.nma1.seetacloud.com
-LOG=/root/_cold_rsync.log
+SRC=${CKPT_DIR}/ckpt_a3/snap_ct_217570.pt
+DST=${CKPT_DIR}/cold20261212/ct_latest.pt
+PW='<REDACTED>'
+HOST=<TRAIN_HOST>
+LOG=${HOME}/_cold_rsync.log
 SSHOPT='-p 45932 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null'
 echo "COLD_CATCHUP start $(date '+%F %T')" >> "$LOG"
 M1=$(md5sum "$SRC" | awk '{print $1}')

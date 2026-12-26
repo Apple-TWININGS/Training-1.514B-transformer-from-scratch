@@ -15,8 +15,8 @@
 
 用法
 ----
-    python ops/dedup/_xdedup_new.py --profile zhwiki_sci=/root/zhwiki_bins/zhwiki_sci \
-        --profile zhwiki_civ=/root/zhwiki_bins/zhwiki_civ --json /root/xdedup_new.json
+    python ops/dedup/_xdedup_new.py --profile zhwiki_sci=<HOME>/zhwiki_bins/zhwiki_sci \
+        --profile zhwiki_civ=<HOME>/zhwiki_bins/zhwiki_civ --json <HOME>/xdedup_new.json
 """
 from __future__ import annotations
 

@@ -33,7 +33,7 @@ import pyarrow.parquet as pq
 from huggingface_hub import HfApi, hf_hub_download
 
 REPO = "math-ai/AutoMathText-2.5"
-WORK = pathlib.Path("/root/amt")
+WORK = pathlib.Path("<HOME>/amt")
 SHARD_TOKENS = 500_000_000
 FLUSH_TOKENS = 8_000_000
 
@@ -59,7 +59,7 @@ def main():
     ap.add_argument("--min_score", type=float, default=0.35)
     ap.add_argument("--min_chars", type=int, default=800)
     ap.add_argument("--max_files", type=int, default=0)
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
     a = ap.parse_args()
 
     from tokenizers import Tokenizer
@@ -75,7 +75,7 @@ def main():
     st = json.loads(state_p.read_text()) if state_p.exists() else {
         "tokens": 0, "docs": 0, "files_done": [], "shard": 0, "shard_tokens": 0}
 
-    hf_tk = open("/root/.cache/huggingface/token").read().strip()
+    hf_tk = open("<HOME>/.cache/huggingface/token").read().strip()
     api = HfApi(endpoint=os.environ["HF_ENDPOINT"])
     files = sorted(f for f in api.list_repo_files(REPO, repo_type="dataset", token=hf_tk)
                    if f.startswith(a.subset + "/") and f.endswith(".parquet"))

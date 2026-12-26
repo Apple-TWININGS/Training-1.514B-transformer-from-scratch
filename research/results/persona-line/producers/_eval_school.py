@@ -24,7 +24,7 @@ import pathlib
 import sys
 import time
 
-REPO = pathlib.Path("/root/autodl-tmp/Training-a-transformer-from-scratch")
+REPO = pathlib.Path("<CKPT_DIR>/Training-a-transformer-from-scratch")
 sys.path.insert(0, str(REPO))
 for _s in (sys.stdout, sys.stderr):
     try:
@@ -40,7 +40,7 @@ _spec = importlib.util.spec_from_file_location("EV", REPO / "_eval_sft250m.py")
 EV = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(EV)           # 复用它的 generate / encode / eos_id_for
 
-EXAM = pathlib.Path("/root/autodl-tmp/_school_exam.jsonl")
+EXAM = pathlib.Path("<CKPT_DIR>/_school_exam.jsonl")
 
 
 def run_stage(name: str, path: str, n: int, device: str) -> dict:

@@ -1,12 +1,12 @@
 #!/bin/bash
 # 051：等 M500.latest.pt 传完 → 用它做 5 个臂的 SFT（用户 2026-10-31 指定：M500 = 97h 预训练、没做过 SFT）
 set -u
-PY=/root/miniconda3/bin/python
-LOG=/root/autodl-tmp/train_arms_M500.log
-BASE=/root/autodl-tmp/M500/M500.latest.pt
+PY=${HOME}/miniconda3/bin/python
+LOG=${CKPT_DIR}/train_arms_M500.log
+BASE=${CKPT_DIR}/M500/M500.latest.pt
 : > "$LOG"
-cd /root/repo || exit 1
-export PYTHONPATH=/root/repo
+cd ${HOME}/repo || exit 1
+export PYTHONPATH=${HOME}/repo
 
 echo "[$(date +%H:%M:%S)] 等 M500.latest.pt 传完..." >> "$LOG"
 prev=0
@@ -20,10 +20,10 @@ echo "[$(date +%H:%M:%S)] M500 大小 $prev 字节" >> "$LOG"
 
 for arm in 1 2 3 4 5; do
   echo "[$(date +%H:%M:%S)] ==== arm$arm 开始 ====" >> "$LOG"
-  $PY -u /root/repo/ops/train/_sft_from_ckpt_051.py \
+  $PY -u ${HOME}/repo/ops/train/_sft_from_ckpt_051.py \
     --init "$BASE" \
-    --sft /root/autodl-tmp/data/arms/arm$arm.json \
-    --out /root/autodl-tmp/ckpt_arms/M500_arm$arm.pt \
+    --sft ${CKPT_DIR}/data/arms/arm$arm.json \
+    --out ${CKPT_DIR}/ckpt_arms/M500_arm$arm.pt \
     --steps 800 --batch 8 --seq 512 --lr 8e-6 --warmup 100 --log-every 100 >> "$LOG" 2>&1
   echo "[$(date +%H:%M:%S)] ==== arm$arm 退出码 $? ====" >> "$LOG"
 done

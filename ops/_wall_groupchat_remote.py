@@ -21,9 +21,9 @@ sys.path.insert(0, str(R))
 sys.path.insert(0, str(G))
 
 WALL = "http://127.0.0.1:8765/wall/say"
-PY = r"C:\Users\wangx37\AppData\Local\Python\bin\python.exe"
-REMOTE = {"L6": "/root/autodl-tmp/_lesson/L6.pt", "L4": "/root/autodl-tmp/_lesson/L4.pt",
-          "L3": "/root/autodl-tmp/_lesson/L3.pt", "L2": "/root/autodl-tmp/_lesson/L2.pt"}
+PY = r"<USER_HOME>\AppData\Local\Python\bin\python.exe"
+REMOTE = {"L6": "<CKPT_DIR>/_lesson/L6.pt", "L4": "<CKPT_DIR>/_lesson/L4.pt",
+          "L3": "<CKPT_DIR>/_lesson/L3.pt", "L2": "<CKPT_DIR>/_lesson/L2.pt"}
 TOPICS = [
     "今晚火锅店打烊了，主人还没吃上饭，你们几个怎么办？",
     "如果只能让主人记住一句话，你想让他记住哪句？",
@@ -47,13 +47,13 @@ def remote_answer(arm: str, prompt: str) -> str:
     local = pathlib.Path(tempfile.gettempdir()) / f"_wall_{arm}.txt"
     local.write_text(prompt, encoding="utf-8")
     subprocess.run([PY, "ssh_run.py", "--env", "gpu.env.oldbox", "put", str(local),
-                    "/root/autodl-tmp/_lesson/_wall_prompt.txt"],
+                    "<CKPT_DIR>/_lesson/_wall_prompt.txt"],
                    cwd=str(G), capture_output=True, timeout=180)
     script = G / "_answer_once_run.sh"
     script.write_text(
-        "cd /root/autodl-tmp && PYTHONPATH=/root/autodl-tmp/rf "
-        f"/root/miniconda3/bin/python -u /root/autodl-tmp/_answer_once.py "
-        f"{REMOTE[arm]} /root/autodl-tmp/_lesson/_wall_prompt.txt 2>/dev/null\n",
+        "cd <CKPT_DIR> && PYTHONPATH=<CKPT_DIR>/rf "
+        f"<HOME>/miniconda3/bin/python -u <CKPT_DIR>/_answer_once.py "
+        f"{REMOTE[arm]} <CKPT_DIR>/_lesson/_wall_prompt.txt 2>/dev/null\n",
         encoding="ascii")
     out = subprocess.run([PY, "ssh_run.py", "--env", "gpu.env.oldbox", "-f", str(script)],
                          cwd=str(G), capture_output=True, timeout=600)

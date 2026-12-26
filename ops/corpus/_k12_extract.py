@@ -25,8 +25,8 @@
 
 用法
 ----
-    python ops/corpus/_k12_extract.py --root /root/autodl-tmp/from-051/k12-task/pdf \
-        --out /root/autodl-tmp/k12_out
+    python ops/corpus/_k12_extract.py --root <CKPT_DIR>/from-051/k12-task/pdf \
+        --out <CKPT_DIR>/k12_out
 
 不删任何源文件；OCR 队列只是清单。
 """

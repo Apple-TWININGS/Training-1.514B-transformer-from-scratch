@@ -8,7 +8,7 @@ import pathlib
 import random
 
 RND = random.Random(20261128)
-ROOT = pathlib.Path("/root/autodl-tmp")
+ROOT = pathlib.Path("<CKPT_DIR>")
 
 
 def read_jsonl(p):
@@ -45,7 +45,7 @@ def build_balance_tool():
     seen = {hashlib.sha1((r["prompt"] + "\x00" + r["answer"]).encode()).hexdigest() for r in base}
     add = []
     # 安全/危机/身份：v5 safety 全部 + d4c 里 safety/crisis/identity/honest
-    v5 = json.load(open("/root/autodl-tmp/sft/sft_pro_v5.json", encoding="utf-8"))
+    v5 = json.load(open("<CKPT_DIR>/sft/sft_pro_v5.json", encoding="utf-8"))
     v5rows = v5["sft"] if isinstance(v5, dict) else v5
     safety = [r for r in v5rows if str(r.get("tag") or "") == "safety"]
     RND.shuffle(safety)

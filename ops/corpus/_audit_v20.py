@@ -23,9 +23,9 @@ import time
 
 import numpy as np
 
-T = pathlib.Path("/root/autodl-tmp/corpus-v20")
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-OUT = pathlib.Path("/root/audit_v20.json")
+T = pathlib.Path("<CKPT_DIR>/corpus-v20")
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+OUT = pathlib.Path("<HOME>/audit_v20.json")
 WIN = 2000            #: 每个窗口 token 数
 WINS_PER_SHARD = 6    #: 每个分片抽几个窗口
 SEED = 20261028

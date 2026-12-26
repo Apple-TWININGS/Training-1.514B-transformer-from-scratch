@@ -7,8 +7,8 @@
 import json
 import pathlib
 
-QUOTA = json.loads(pathlib.Path("/root/v21/v21_quota_ACTIVE.json").read_text(encoding="utf-8"))["by_bucket"]
-MIX = json.loads(pathlib.Path("/root/repo/ops/train/_mix_v3.json").read_text(encoding="utf-8"))
+QUOTA = json.loads(pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json").read_text(encoding="utf-8"))["by_bucket"]
+MIX = json.loads(pathlib.Path("<HOME>/repo/ops/train/_mix_v3.json").read_text(encoding="utf-8"))
 BUDGET = 36.0
 BASE_END, DECAY_START = 0.75, 0.93
 

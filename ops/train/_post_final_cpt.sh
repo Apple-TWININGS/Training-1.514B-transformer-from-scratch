@@ -2,20 +2,20 @@
 # 终态基座后的两段 0.5B 代码 CPT（2026-12-12 定稿）
 #
 # 用法（在 002 上）：
-#   nohup setsid bash ops/train/_post_final_cpt.sh > /root/_post_final.log 2>&1 &
+#   nohup setsid bash ops/train/_post_final_cpt.sh > ${HOME}/_post_final.log 2>&1 &
 #
-# 前置：A 退火跑到 step 233,078（45.825B token）并在 /root/autodl-tmp/ckpt_a3/latest.pt 落盘。
+# 前置：A 退火跑到 step 233,078（45.825B token）并在 ${CKPT_DIR}/ckpt_a3/latest.pt 落盘。
 # 产物：
-#   /root/autodl-tmp/ckpt_post/_base_final.pt   （冻结的终态基座）
-#   /root/autodl-tmp/ckpt_post/oss_final_cptA.pt（方案 A：codetool 配比 0.5B，lr 1e-5）
-#   /root/autodl-tmp/ckpt_post/oss_final_cptB.pt（方案 B：replay 65% + 代码 35%，lr 5e-6）
+#   ${CKPT_DIR}/ckpt_post/_base_final.pt   （冻结的终态基座）
+#   ${CKPT_DIR}/ckpt_post/oss_final_cptA.pt（方案 A：codetool 配比 0.5B，lr 1e-5）
+#   ${CKPT_DIR}/ckpt_post/oss_final_cptB.pt（方案 B：replay 65% + 代码 35%，lr 5e-6）
 #
 # SFT 与 610 评测在 019 上做（数据与评测集都在那边），本脚本只负责 CPT。
 
 set -u
-ROOT=/root/autodl-tmp
+ROOT=${CKPT_DIR}
 OUT=$ROOT/ckpt_post
-PY=/root/miniconda3/bin/python
+PY=${HOME}/miniconda3/bin/python
 TRAIN="$PY -m torch.distributed.run --nproc_per_node=2 --master_port=29666 ops/train/_train_1b_v2_smoke.py"
 mkdir -p "$OUT"
 
@@ -27,7 +27,7 @@ while true; do
   step=$($PY - <<'PY'
 import torch
 try:
-    d = torch.load("/root/autodl-tmp/ckpt_a3/latest.pt", map_location="cpu", mmap=True, weights_only=False)
+    d = torch.load("${CKPT_DIR}/ckpt_a3/latest.pt", map_location="cpu", mmap=True, weights_only=False)
     print(d.get("step", 0))
 except Exception:
     print(0)
@@ -42,7 +42,7 @@ md5sum "$OUT/_base_final.pt" > "$OUT/_base_final.md5"
 log "frozen: $(cat "$OUT/_base_final.md5")"
 
 # ---------- A. codetool 配比复刻（0.5B, lr 1e-5） ----------
-cd /root/repo
+cd ${HOME}/repo
 log "CPT-A start (0.5B, codetool-clean mix, lr 1e-5)"
 V2_CORP=$ROOT/corpus-codetool-clean $TRAIN \
   --config config-1_5b.yaml --micro 3 --seq 4096 --accum 8 \

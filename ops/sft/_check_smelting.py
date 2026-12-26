@@ -5,9 +5,9 @@ import io
 import json
 
 FILES = {
-    "A_pro": "/root/autodl-tmp/sft/sft_pro_A.json",
-    "B_pro": "/root/autodl-tmp/sft/sft_pro_v5.json",
-    "B_gen": "/root/autodl-tmp/sft/sft_general_v5.json",
+    "A_pro": "<CKPT_DIR>/sft/sft_pro_A.json",
+    "B_pro": "<CKPT_DIR>/sft/sft_pro_v5.json",
+    "B_gen": "<CKPT_DIR>/sft/sft_general_v5.json",
 }
 KW = {
     "镍/镍铁": r"(镍|镍铁|红土镍矿|镍矿|NPI|ferronickel)",

@@ -15,11 +15,11 @@ import numpy as np
 import torch
 
 import sys
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from ops.eval.rep_check import load_model  # noqa: E402
 
-VAL_BIN = "/root/autodl-tmp/val/v21b/val.bin"
-VAL_INDEX = "/root/autodl-tmp/val/v21b/val_index_clean.json"
+VAL_BIN = "<CKPT_DIR>/val/v21b/val.bin"
+VAL_INDEX = "<CKPT_DIR>/val/v21b/val_index_clean.json"
 SEQ = 256
 PER_BUCKET = 6
 
@@ -57,8 +57,8 @@ def main():
     print(f"桶 {len(windows)} 个 · 每桶 {PER_BUCKET} 窗 · CPU 线程 {torch.get_num_threads()}", flush=True)
 
     results = {}
-    for ck in ["/root/autodl-tmp/ckpt_31b_v2/latest_pre_mixchange_step348k.pt",
-               "/root/autodl-tmp/ckpt_31b_v2/latest.pt"]:
+    for ck in ["<CKPT_DIR>/ckpt_31b_v2/latest_pre_mixchange_step348k.pt",
+               "<CKPT_DIR>/ckpt_31b_v2/latest.pt"]:
         t0 = time.time()
         model = get_model(ck)
         print(f"\n=== {ck.split('/')[-1]}（载入 {time.time()-t0:.0f}s）===", flush=True)

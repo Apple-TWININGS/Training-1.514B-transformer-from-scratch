@@ -14,11 +14,11 @@ import pathlib
 import subprocess
 import time
 
-LOG = pathlib.Path("/root/autodl-tmp/ckpt_31b_v2/log.jsonl")
-OUT = pathlib.Path("/root/_val_at_522k.txt")
-HB = pathlib.Path("/root/_val_watch_heartbeat")
+LOG = pathlib.Path("<CKPT_DIR>/ckpt_31b_v2/log.jsonl")
+OUT = pathlib.Path("<HOME>/_val_at_522k.txt")
+HB = pathlib.Path("<HOME>/_val_watch_heartbeat")
 TARGET = 522_000
-CKPT = "/root/autodl-tmp/ckpt_31b_v2/latest.pt"
+CKPT = "<CKPT_DIR>/ckpt_31b_v2/latest.pt"
 
 
 def last_step() -> int:
@@ -43,10 +43,10 @@ def last_step() -> int:
 
 def measure(seed: int, tag: str) -> float | None:
     r = subprocess.run(
-        ["/root/miniconda3/bin/python", "-u", "ops/eval/val_loss.py",
+        ["<HOME>/miniconda3/bin/python", "-u", "ops/eval/val_loss.py",
          "--ckpt", CKPT, "--n-batches", "200", "--batch", "4", "--seq", "1024",
          "--seed", str(seed), "--tag", tag],
-        cwd="/root/repo", capture_output=True, text=True)
+        cwd="<HOME>/repo", capture_output=True, text=True)
     for line in (r.stdout or "").split("\n"):
         if "val_loss" in line:
             try:

@@ -1,6 +1,6 @@
 #!/bin/bash
 set -u
-T=/root/autodl-tmp
+T=${CKPT_DIR}
 echo '=== df ==='
 df -h $T | tail -1
 echo '=== 顶层 ==='

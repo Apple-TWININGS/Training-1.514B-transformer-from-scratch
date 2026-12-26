@@ -12,8 +12,8 @@ import json
 import pathlib
 import re
 
-E = pathlib.Path(r"D:\from-laptop\_021_eval")
-SRC = pathlib.Path(r"D:\from-laptop\_021_eval\_lcE20_ms8.json")
+E = pathlib.Path(r"<LOCAL_DATA>\_021_eval")
+SRC = pathlib.Path(r"<LOCAL_DATA>\_021_eval\_lcE20_ms8.json")
 
 #: 与 _lc20_easy.py 里完全一致的用例
 CASES = {

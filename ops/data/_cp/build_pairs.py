@@ -29,11 +29,11 @@ import time
 import numpy as np
 from tokenizers import Tokenizer
 
-DL = "/root/autodl-tmp/_dl/codeparrot"
-WORK = pathlib.Path("/root/autodl-tmp/_cp_work")
-OUT = pathlib.Path("/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed2/code_pairs")
-STATS = pathlib.Path("/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed2/_code_pairs_stats.json")
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+DL = "<CKPT_DIR>/_dl/codeparrot"
+WORK = pathlib.Path("<CKPT_DIR>/_cp_work")
+OUT = pathlib.Path("<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed2/code_pairs")
+STATS = pathlib.Path("<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed2/_code_pairs_stats.json")
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 
 EOS = 1
 MAX_CHARS = 200_000

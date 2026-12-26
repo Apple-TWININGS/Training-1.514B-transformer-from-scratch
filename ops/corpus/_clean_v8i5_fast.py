@@ -180,7 +180,7 @@ def main():
     ap.add_argument("--v8i4", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--buckets", default="project_code,agent_traj,new_behavior")
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
     a = ap.parse_args()
     root = pathlib.Path(a.v8i4)
     out = pathlib.Path(a.out)

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """构建"修复补课"数据：工具调用 replay + 格式约束 + 诚实/虚构识别 + 知识纠正 + replay。
 
-输出 /root/autodl-tmp/ladder_repair_boost.jsonl 与 /root/_repair_steps.txt
+输出 <CKPT_DIR>/ladder_repair_boost.jsonl 与 <HOME>/_repair_steps.txt
 """
 from __future__ import annotations
 
@@ -12,9 +12,9 @@ import random
 
 RND = random.Random(20261128)
 
-V5 = "/root/autodl-tmp/sft/sft_pro_v5.json"
-D4C = "/root/autodl-tmp/ladder_d4c.jsonl"
-OUT = pathlib.Path("/root/autodl-tmp/ladder_repair_boost.jsonl")
+V5 = "<CKPT_DIR>/sft/sft_pro_v5.json"
+D4C = "<CKPT_DIR>/ladder_d4c.jsonl"
+OUT = pathlib.Path("<CKPT_DIR>/ladder_repair_boost.jsonl")
 
 
 def rows():
@@ -139,7 +139,7 @@ def main() -> int:
     RND.shuffle(uniq)
     OUT.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in uniq), encoding="utf-8")
     steps = max(60, len(uniq) * 257 // 8192)
-    pathlib.Path("/root/_repair_steps.txt").write_text(str(steps), encoding="utf-8")
+    pathlib.Path("<HOME>/_repair_steps.txt").write_text(str(steps), encoding="utf-8")
     from collections import Counter
     print("rows:", len(uniq), "| steps:", steps)
     print("tags:", Counter(r["tag"] for r in uniq).most_common(12))

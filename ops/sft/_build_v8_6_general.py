@@ -9,8 +9,8 @@ import json
 import pathlib
 import re
 
-SRC = pathlib.Path("/root/autodl-tmp/sft/v8_5b.jsonl")
-OUT = pathlib.Path("/root/autodl-tmp/sft/v8_6.jsonl")
+SRC = pathlib.Path("<CKPT_DIR>/sft/v8_5b.jsonl")
+OUT = pathlib.Path("<CKPT_DIR>/sft/v8_6.jsonl")
 
 #: 只删这 5 类
 DROP_EXACT = {"nickel_smelting", "xiangyu", "id_regs", "company_policy", "ind_lang", "ind"}

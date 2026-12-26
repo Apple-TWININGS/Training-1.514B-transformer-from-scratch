@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""建「知识 CPT」语料池：/root/autodl-tmp/corpus-knowledge-cpt
+"""建「知识 CPT」语料池：<CKPT_DIR>/corpus-knowledge-cpt
 
 设计（2026-12-11，task-3）
 ------------------------
@@ -18,7 +18,7 @@
 
 数据来源（软链接，不复制）
 --------------------------
-`/root/autodl-tmp/corpus-v2-full-v8ianneal-code18d`：
+`<CKPT_DIR>/corpus-v2-full-v8ianneal-code18d`：
   · new_encyclopedia/zhwiki_clean__zhwiki_p0_00XX.bin  ← 中文维基（1.725B，36 shard）
   · new_encyclopedia/books_zh2__*.bin                  ← 扫描图书（252M）
   · new_encyclopedia/encyclopedia__enc0x_*.bin         ← 百科条目（739M，19 shard）
@@ -42,9 +42,9 @@ import os
 import pathlib
 import sys
 
-SRC = pathlib.Path("/root/autodl-tmp/corpus-v2-full-v8ianneal-code18d")
-DST = pathlib.Path("/root/autodl-tmp/corpus-knowledge-cpt")
-TOKENIZER = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+SRC = pathlib.Path("<CKPT_DIR>/corpus-v2-full-v8ianneal-code18d")
+DST = pathlib.Path("<CKPT_DIR>/corpus-knowledge-cpt")
+TOKENIZER = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 
 #: 池子：profile -> (源目录, shard 文件列表, sample_weight=目标 token)
 #: 权重合计 2.0B = 1.00 + 0.40 + 0.30 + 0.30

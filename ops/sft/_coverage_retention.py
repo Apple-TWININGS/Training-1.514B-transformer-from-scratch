@@ -8,10 +8,10 @@ import hashlib
 import json
 import re
 
-IND = "/root/autodl-tmp/sft/pair_industrial_fmt_rules_c50k.json"
-COD = "/root/autodl-tmp/sft/pair_code_fmt.json"
-PRO = "/root/autodl-tmp/sft/sft_pro_v2.json"
-GEN = "/root/autodl-tmp/sft/sft_general_v2.json"
+IND = "<CKPT_DIR>/sft/pair_industrial_fmt_rules_c50k.json"
+COD = "<CKPT_DIR>/sft/pair_code_fmt.json"
+PRO = "<CKPT_DIR>/sft/sft_pro_v2.json"
+GEN = "<CKPT_DIR>/sft/sft_general_v2.json"
 
 GROUPS = {
     "数学(cot_math)": (r"(cot_math)", "tag"),

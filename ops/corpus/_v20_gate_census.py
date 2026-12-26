@@ -1,7 +1,7 @@
 import json
 import collections
 
-m = json.load(open("/root/autodl-tmp/corpus-v20/manifest.json"))
+m = json.load(open("<CKPT_DIR>/corpus-v20/manifest.json"))
 P = m["profiles"]
 c = collections.Counter(bool(v.get("cleaned")) for v in P.values())
 print("profile 数", len(P))

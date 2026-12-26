@@ -6,7 +6,7 @@
 
 规则（每一条都对应审计里发现的问题）：
   · 桶内：段级指纹去重（audit 显示 annual_report 18.5%、ultrafine 7.9% 重复）
-  · 跨桶：对 /root/_ref_bloom.npy（books/wiki/law/qa/novel… 共 1960 万段）做布隆查重
+  · 跨桶：对 <HOME>/_ref_bloom.npy（books/wiki/law/qa/novel… 共 1960 万段）做布隆查重
   · 质量：非中英数字/常用标点 >5% 丢；汉字 <30 或汉字占比 <18% 丢；□■/连续问号丢
   · 标点：中文段半角 , . ; : ! ? ( ) → 全角
   · 长度：段 <60 字丢；每 ~2048 token 插一个 EOS（保持文档边界）
@@ -21,8 +21,8 @@ import time
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
-BLOOM = "/root/_ref_bloom.npy"
+TOK = Tokenizer.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
+BLOOM = "<HOME>/_ref_bloom.npy"
 EOS = 1
 OUT_TOKENS = 120_000_000
 M_BITS = 1 << 28

@@ -1,17 +1,17 @@
 #!/bin/bash
 # 最终重启：停机 → 闸门复检 → 启动（含采样器快进）
 set -u
-PY=/root/miniconda3/bin/python
-CK=/root/autodl-tmp/ckpt_31b_v2
-LOG=/root/_final_restart.log
+PY=${HOME}/miniconda3/bin/python
+CK=${CKPT_DIR}/ckpt_31b_v2
+LOG=${HOME}/_final_restart.log
 exec > >(tee -a "$LOG") 2>&1
 echo "########## 最终重启 $(date '+%F %T') ##########"
 
 echo
 echo "=== 1. 停机 ==="
 #: 先杀旧 watcher，避免本次启动后有两个 watcher 抢 stable
-if [ -f /root/_watcher_r2.pid ]; then
-  OW=$(cat /root/_watcher_r2.pid)
+if [ -f ${HOME}/_watcher_r2.pid ]; then
+  OW=$(cat ${HOME}/_watcher_r2.pid)
   kill "$OW" 2>/dev/null && echo "  已停旧 watcher pid=$OW" || echo "  旧 watcher 已不在"
 fi
 PID=$(ps aux | grep -m1 'python.*_train_1b_v2' | awk '{print $2}')
@@ -33,10 +33,10 @@ done
 
 echo
 echo "=== 3. 闸门复检（--after-stop） ==="
-cd /root/repo || exit 11
-"$PY" /root/_preflight_gate.py --after-stop > /root/_gate_final.txt 2>&1
+cd ${HOME}/repo || exit 11
+"$PY" ${HOME}/_preflight_gate.py --after-stop > ${HOME}/_gate_final.txt 2>&1
 GRC=$?
-tail -n 26 /root/_gate_final.txt
+tail -n 26 ${HOME}/_gate_final.txt
 if [ "$GRC" -eq 1 ]; then
   echo "########## ❌ 闸门 FAIL，**不启动**，先修 ##########"
   exit 20
@@ -45,14 +45,14 @@ echo "  闸门退出码=$GRC（0 全绿 / 2 仅 WARN）"
 
 echo
 echo "=== 4. 启动（SAMPLER_FF=1 快进到 step0） ==="
-bash /root/_relaunch.sh
+bash ${HOME}/_relaunch.sh
 
 echo
 echo "=== 5. 等 100 秒看首次日志 ==="
 sleep 100
 date '+%H:%M:%S'
-grep -E '续训|采样器快进|不重放|进入 .* 阶段|watcher' /root/_train_v1416_r2.log | tail -6
-tail -n 4 /root/_train_v1416_r2.log
+grep -E '续训|采样器快进|不重放|进入 .* 阶段|watcher' ${HOME}/_train_v1416_r2.log | tail -6
+tail -n 4 ${HOME}/_train_v1416_r2.log
 echo
 nvidia-smi --query-gpu=index,memory.used,utilization.gpu,power.draw --format=csv,noheader
 echo "########## 完成 $(date '+%F %T') ##########"

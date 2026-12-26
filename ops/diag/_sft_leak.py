@@ -11,11 +11,11 @@ from collections import Counter
 
 N = 5
 GATE = 0.30
-BENCH = ["/root/repo/docs/bench/bench300-v3.json",
-         "/root/repo/docs/bench/bench_final.json",
-         "/root/repo/docs/bench/bench_100_v1.json",
-         "/root/repo/docs/bench/bench_logic.json"]
-SFT = "/root/autodl-tmp/sft/pair_v9.json"
+BENCH = ["<HOME>/repo/docs/bench/bench300-v3.json",
+         "<HOME>/repo/docs/bench/bench_final.json",
+         "<HOME>/repo/docs/bench/bench_100_v1.json",
+         "<HOME>/repo/docs/bench/bench_logic.json"]
+SFT = "<CKPT_DIR>/sft/pair_v9.json"
 
 
 def norm(s: str) -> str:

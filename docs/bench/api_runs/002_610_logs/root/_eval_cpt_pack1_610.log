@@ -13,4 +13,4 @@ supp: 200 题 ← supp_200.json
   500 题 · 1104s
   550 题 · 1223s
   600 题 · 1314s
-{"ckpt": "cpt_pack1_knowledge-b100-lr1e-5.pt", "rows": 610, "out": "/root/autodl-tmp/eval/board/cpt_pack1_610.jsonl", "secs": 1331.3}
+{"ckpt": "cpt_pack1_knowledge-b100-lr1e-5.pt", "rows": 610, "out": "<CKPT_DIR>/eval/board/cpt_pack1_610.jsonl", "secs": 1331.3}

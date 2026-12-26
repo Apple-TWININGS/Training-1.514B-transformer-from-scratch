@@ -332,7 +332,7 @@ def main() -> int:
     t.add_argument("--eos-id", type=int, default=None,
                    help="默认 None = 按分词器推导（真实词表之后的第一个 id）")
     t.add_argument("--device", default="cuda:0")
-    t.add_argument("--notes", default="/root/autodl-tmp/notes-task/notes-corpus")
+    t.add_argument("--notes", default="<CKPT_DIR>/notes-task/notes-corpus")
     t.add_argument("--bpb-pairs", action="store_true")
     t.add_argument("--bpb-n", type=int, default=200)
     t.add_argument("--seed", type=int, default=20261007)
@@ -340,7 +340,7 @@ def main() -> int:
 
     q = sub.add_parser("bpb", help="留出样本上的两个 BPB 口径（EOS 成对排除 / 不排除）")
     q.add_argument("--stage", action="append", required=True, help="name=/path/to.pt")
-    q.add_argument("--notes", default="/root/autodl-tmp/notes-task/notes-corpus")
+    q.add_argument("--notes", default="<CKPT_DIR>/notes-task/notes-corpus")
     q.add_argument("--n", type=int, default=200)
     q.add_argument("--seq-len", type=int, default=512)
     q.add_argument("--eos-id", type=int, default=None,

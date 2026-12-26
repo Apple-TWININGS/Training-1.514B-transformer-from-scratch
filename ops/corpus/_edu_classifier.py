@@ -22,15 +22,15 @@
 用法
 ----
     # 1) 训练（本机或 002 都行；-tiny 只抽 2 万篇，90 秒出第一版）
-    python ops/corpus/_edu_classifier.py train --root /root/autodl-tmp/corpus-v20 \
-        --tok /root/autodl-tmp/tokenizer65k/tokenizer.json \
-        --neg-docs /root/qscore_web1pct/docs.jsonl --neg-thresh 0.947 \
-        --out /root/clf/edu.pkl --report /root/clf/train.json
+    python ops/corpus/_edu_classifier.py train --root <CKPT_DIR>/corpus-v20 \
+        --tok <CKPT_DIR>/tokenizer65k/tokenizer.json \
+        --neg-docs <HOME>/qscore_web1pct/docs.jsonl --neg-thresh 0.947 \
+        --out <HOME>/clf/edu.pkl --report <HOME>/clf/train.json
 
     # 2) 打分（对某个 profile 全量给每篇一个分，落 scores.npy + 分位报告）
-    python ops/corpus/_edu_classifier.py score --root /root/autodl-tmp/corpus-v20 \
-        --tok ... --clf /root/clf/edu.pkl --profiles skypile_worker \
-        --out /root/clf/score_skypile_worker --samples 20
+    python ops/corpus/_edu_classifier.py score --root <CKPT_DIR>/corpus-v20 \
+        --tok ... --clf <HOME>/clf/edu.pkl --profiles skypile_worker \
+        --out <HOME>/clf/score_skypile_worker --samples 20
 
 产物
 ----
@@ -390,27 +390,27 @@ def main() -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     tr = sub.add_parser("train", help="训练")
-    tr.add_argument("--root", default="/root/autodl-tmp/corpus-v20")
-    tr.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    tr.add_argument("--root", default="<CKPT_DIR>/corpus-v20")
+    tr.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
     tr.add_argument("--pos", default="wiki_zh,md_book,md_law,math_web,add_1027")
     tr.add_argument("--pos-per-profile", type=int, default=8000)
-    tr.add_argument("--neg-docs", default="/root/qscore_web1pct/docs.jsonl")
+    tr.add_argument("--neg-docs", default="<HOME>/qscore_web1pct/docs.jsonl")
     tr.add_argument("--neg-thresh", type=float, default=0.947)
     tr.add_argument("--neg-max", type=int, default=12000)
     tr.add_argument("--tokens", type=int, default=1000, help="每篇取前多少 token")
     tr.add_argument("--features", type=int, default=1 << 18)
     tr.add_argument("--batch", type=int, default=512)
     tr.add_argument("--epochs", type=int, default=2)
-    tr.add_argument("--out", default="/root/clf/edu.pkl")
-    tr.add_argument("--report", default="/root/clf/train.json")
+    tr.add_argument("--out", default="<HOME>/clf/edu.pkl")
+    tr.add_argument("--report", default="<HOME>/clf/train.json")
     tr.set_defaults(func=cmd_train)
 
     sc = sub.add_parser("score", help="打分")
-    sc.add_argument("--root", default="/root/autodl-tmp/corpus-v20")
-    sc.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
-    sc.add_argument("--clf", default="/root/clf/edu.pkl")
+    sc.add_argument("--root", default="<CKPT_DIR>/corpus-v20")
+    sc.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
+    sc.add_argument("--clf", default="<HOME>/clf/edu.pkl")
     sc.add_argument("--profiles", default="skypile_worker")
-    sc.add_argument("--out", default="/root/clf/score")
+    sc.add_argument("--out", default="<HOME>/clf/score")
     sc.add_argument("--tokens", type=int, default=1000)
     sc.add_argument("--batch", type=int, default=512)
     sc.add_argument("--max-docs", type=int, default=0)

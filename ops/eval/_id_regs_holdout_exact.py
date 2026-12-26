@@ -10,10 +10,10 @@ import pathlib
 import re
 from collections import Counter
 
-BENCH = "/root/repo/docs/bench/bench_100_v1.json"
-SFT = pathlib.Path("/root/autodl-tmp/sft/pair_v9.json")
-AMT_Q = pathlib.Path("/root/_sft_internal_amounts.json")
-OUT = pathlib.Path("/root/autodl-tmp/sft/pair_v9_clean.json")
+BENCH = "<HOME>/repo/docs/bench/bench_100_v1.json"
+SFT = pathlib.Path("<CKPT_DIR>/sft/pair_v9.json")
+AMT_Q = pathlib.Path("<HOME>/_sft_internal_amounts.json")
+OUT = pathlib.Path("<CKPT_DIR>/sft/pair_v9_clean.json")
 N = 5
 REG = re.compile(r"《([^》]{2,80})》")
 
@@ -70,9 +70,9 @@ print("剩余 id_regs = %d 条" % sum(1 for it in kept if it.get("tag") == "id_r
 OUT.write_text(json.dumps({"sft": kept}, ensure_ascii=False), encoding="utf-8")
 print("写出 %s（%d MB）" % (OUT, OUT.stat().st_size // (1024 * 1024)))
 
-pathlib.Path("/root/_id_regs_holdout_exact.json").write_text(
+pathlib.Path("<HOME>/_id_regs_holdout_exact.json").write_text(
     json.dumps({"holdout": [{"idx": i, "bench": v[0], "topic": v[1],
                              "reg": v[3], "overlap": v[2]}
                             for i, v in holdout.items()]},
                ensure_ascii=False, indent=1), encoding="utf-8")
-print("清单写出 /root/_id_regs_holdout_exact.json")
+print("清单写出 <HOME>/_id_regs_holdout_exact.json")

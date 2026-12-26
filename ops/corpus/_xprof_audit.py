@@ -29,8 +29,8 @@ import sys
 
 import numpy as np
 
-V20 = pathlib.Path("/root/autodl-tmp/corpus-v20")
-V21 = pathlib.Path("/root/autodl-tmp/corpus-v21")
+V20 = pathlib.Path("<CKPT_DIR>/corpus-v20")
+V21 = pathlib.Path("<CKPT_DIR>/corpus-v21")
 EOS = 1
 SAMPLE = 400
 MIN_TOK = 80
@@ -83,10 +83,10 @@ def sample_fps(prof_dir: pathlib.Path, tk, want: int, seed: int) -> list[tuple[s
 
 
 def main() -> int:
-    sys.path.insert(0, "/root/repo")
+    sys.path.insert(0, "<HOME>/repo")
     from tokenizers import Tokenizer
 
-    tk = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    tk = Tokenizer.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
     profs = {}
     for base in (V20, V21):
         if base.is_dir():
@@ -122,7 +122,7 @@ def main() -> int:
         rb = c / max(counts.get(b, 1), 1) * 100
         print(f"  {a:20s} ↔ {b:20s}  {c:5d} 篇  ({ra:4.1f}% / {rb:4.1f}%)")
 
-    rep = pathlib.Path("/root/v21/xprof_audit.json")
+    rep = pathlib.Path("<HOME>/v21/xprof_audit.json")
     rep.write_text(json.dumps({
         "profiles": len(profs), "samples_per_profile": SAMPLE,
         "fingerprints": total_fp, "shared": shared_fp,

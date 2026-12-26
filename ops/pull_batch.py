@@ -17,7 +17,7 @@ import zipfile
 
 R = pathlib.Path(r"D:\my_projects\Training-a-transformer-from-scratch")
 ENV = "gpu.env.nma1b"
-REMOTE_DIR = "/root/autodl-tmp/pretrain500"
+REMOTE_DIR = "<CKPT_DIR>/pretrain500"
 SSH = pathlib.Path(r"D:\my_projects\_dsh_gpu\ssh_run.py")
 SSH_CWD = pathlib.Path(r"D:\my_projects\_dsh_gpu")
 

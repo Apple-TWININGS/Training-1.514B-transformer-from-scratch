@@ -14,9 +14,9 @@ import random
 import re
 import subprocess
 
-CL = pathlib.Path("/root/autodl-tmp/corpus_local")
-S = pathlib.Path("/root/autodl-tmp/sft")
-OUT = pathlib.Path("/root/autodl-tmp/ladder_d5c_eq2.jsonl")
+CL = pathlib.Path("<CKPT_DIR>/corpus_local")
+S = pathlib.Path("<CKPT_DIR>/sft")
+OUT = pathlib.Path("<CKPT_DIR>/ladder_d5c_eq2.jsonl")
 RND = random.Random(20261127)
 
 
@@ -60,7 +60,7 @@ def load_rows(p, cap: int = 100000) -> list[dict]:
 
 def main() -> int:
     base: list[dict] = []
-    for line in pathlib.Path("/root/autodl-tmp/ladder_d5c_eq.jsonl").open(encoding="utf-8", errors="ignore"):
+    for line in pathlib.Path("<CKPT_DIR>/ladder_d5c_eq.jsonl").open(encoding="utf-8", errors="ignore"):
         try:
             r = json.loads(line)
         except Exception:
@@ -79,9 +79,9 @@ def main() -> int:
             adds.append({"prompt": q, "answer": a, "tag": tag})
 
     # 1) 生成知识块
-    subprocess.run(["/root/miniconda3/bin/python", "/root/repo/ops/sft/_gen_knowledge_blocks.py"],
+    subprocess.run(["<HOME>/miniconda3/bin/python", "<HOME>/repo/ops/sft/_gen_knowledge_blocks.py"],
                    check=False, capture_output=True)
-    kb = pathlib.Path("/root/autodl-tmp/know_blocks")
+    kb = pathlib.Path("<CKPT_DIR>/know_blocks")
     for f in sorted(kb.glob("*.jsonl")):
         for line in f.open(encoding="utf-8"):
             try:

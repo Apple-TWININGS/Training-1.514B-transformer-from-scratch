@@ -170,8 +170,8 @@ python ops/diag/_loss_trend.py docs/train/002-20261113/log.jsonl
 已回滚那份改动，改为**完全独立的两个文件**：
 
 ```
-/root/autodl-tmp/val/mnbvc/val_mnbvc.bin    500 窗 × 1024 token = 512,000 token（1.0 MB）
-/root/autodl-tmp/val/mnbvc/index.json       off / n_tokens / shard / src_off / hash
+<CKPT_DIR>/val/mnbvc/val_mnbvc.bin    500 窗 × 1024 token = 512,000 token（1.0 MB）
+<CKPT_DIR>/val/mnbvc/index.json       off / n_tokens / shard / src_off / hash
 ```
 
 覆盖 `corpus-v21/mnbvc_clean` 的 **46 个分片尾部 15%**，不碰任何训练/评测现有索引。
@@ -206,7 +206,7 @@ python ops/diag/_loss_trend.py docs/train/002-20261113/log.jsonl
 下面的 82 个分片**全是软链到它**——删完变死链，训练启动时预检 `x.stat()` 抛
 `FileNotFoundError`，第 5 次重启第一次直接失败。
 
-**现有可用**：`/root/autodl-tmp/parallel_bins` 里还有 3 个真文件（209 MB ≈ 0.1B token）。
+**现有可用**：`<CKPT_DIR>/parallel_bins` 里还有 3 个真文件（209 MB ≈ 0.1B token）。
 
 **处置**：
 

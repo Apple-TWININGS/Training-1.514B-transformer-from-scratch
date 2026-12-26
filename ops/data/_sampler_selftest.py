@@ -7,10 +7,10 @@ import collections
 import json
 import sys
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from ops.train._v2_sampler import V2Sampler  # noqa: E402
 
-BASE = "/root/autodl-tmp/corpus-knowledge-cpt"
+BASE = "<CKPT_DIR>/corpus-knowledge-cpt"
 for arm in ("", "/pilotA", "/pilotB"):
     root = BASE + arm
     s = V2Sampler(root, seed=1234)

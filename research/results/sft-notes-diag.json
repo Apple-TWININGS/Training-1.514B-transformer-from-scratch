@@ -519,7 +519,7 @@
   },
   "sft_wiki": {
    "n": 100,
-   "path": "/root/autodl-tmp/posttrain/sft.pt",
+   "path": "<CKPT_DIR>/posttrain/sft.pt",
    "cells": {
     "both": 49,
     "compliant_only": 7,
@@ -1034,7 +1034,7 @@
   },
   "sft_notes_a": {
    "n": 100,
-   "path": "/root/autodl-tmp/posttrain-sft-notes/sft-a.pt",
+   "path": "<CKPT_DIR>/posttrain-sft-notes/sft-a.pt",
    "cells": {
     "both": 5,
     "compliant_only": 3,
@@ -1549,7 +1549,7 @@
   },
   "sft_mix_c": {
    "n": 100,
-   "path": "/root/autodl-tmp/posttrain-sft-notes/sft-c.pt",
+   "path": "<CKPT_DIR>/posttrain-sft-notes/sft-c.pt",
    "cells": {
     "both": 45,
     "compliant_only": 4,

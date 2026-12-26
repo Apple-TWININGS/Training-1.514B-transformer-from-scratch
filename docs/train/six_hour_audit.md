@@ -1,7 +1,7 @@
 # 六小时全方位审计清单（2026-12-14 起）
 
 每次由子智能体**只读**执行，报告写入 `.cache/audit/6h_YYYYMMDD_HHMM.md`，并在回复里给 5 条结论。
-连接：`ssh -p 20639 -i D:/from-laptop/.ssh/a800 root@connect.nma1.seetacloud.com`，远程 python `/root/miniconda3/bin/python`。
+连接：`ssh -p 20639 -i <LOCAL_DATA>/<SSH_KEY> root@<TRAIN_HOST>`，远程 python `<HOME>/miniconda3/bin/python`。
 
 ## A. 训练健康（必查）
 1. 日志最新 5 个 `step` 行：step 单调 +10、loss、gnorm、tok/s；是否有 NaN/inf/0。
@@ -22,13 +22,13 @@
 12. val 泄漏：全库搜名字含 val 的 shard；manifest 是否引用。
 
 ## D. 质量指标（每 6 小时至少两项）
-13. **PPL**：用固定 held-out 序列（`/root/heldout_seq.npz`，wiki/zh/en/code 各 8×1024）算当前 latest.pt 的 PPL，与 6 小时前对比；上升 >5% 报警。
-14. **复读率**：生成 20 题（固定题单 `/root/open20.jsonl`），统计 4-gram 重复率、中位长度、Q&A 回显；与上次对比。
-15. **val loss**：用 `/root/autodl-tmp/val/v21b/val.bin` 前 2,000 万 token 算交叉熵（只读，勿写入），记录数值。
+13. **PPL**：用固定 held-out 序列（`<HOME>/heldout_seq.npz`，wiki/zh/en/code 各 8×1024）算当前 latest.pt 的 PPL，与 6 小时前对比；上升 >5% 报警。
+14. **复读率**：生成 20 题（固定题单 `<HOME>/open20.jsonl`），统计 4-gram 重复率、中位长度、Q&A 回显；与上次对比。
+15. **val loss**：用 `<CKPT_DIR>/val/v21b/val.bin` 前 2,000 万 token 算交叉熵（只读，勿写入），记录数值。
 
 ## E. 运维（必查）
 16. 进程：`pgrep -fc _train_1b_v2_smoke` 应 ≥3；`_ct_monitor2`、`_guard_night` 是否活着。
-17. 磁盘：`/root/autodl-tmp` >60G、`/` >5G。
+17. 磁盘：`<CKPT_DIR>` >60G、`/` >5G。
 18. 告警：`_ct_ALERT` 最近 6 小时是否有新行。
 19. 冷备：049 上 `ct_latest.pt` 的 mtime 是否在 12 小时内。
 

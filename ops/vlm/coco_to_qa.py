@@ -75,8 +75,8 @@ def pos_of(bbox, w, h):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default="/root/autodl-tmp/vlm_data/raw/coco/data")
-    ap.add_argument("--out", default="/root/autodl-tmp/vlm_data/mix")
+    ap.add_argument("--src", default="<CKPT_DIR>/vlm_data/raw/coco/data")
+    ap.add_argument("--out", default="<CKPT_DIR>/vlm_data/mix")
     ap.add_argument("--cat", default="object")
     ap.add_argument("--size", type=int, default=384)
     ap.add_argument("--limit-shards", type=int, default=0)

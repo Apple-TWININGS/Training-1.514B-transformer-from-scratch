@@ -29,7 +29,7 @@ import time
 REPO = pathlib.Path(__file__).resolve().parents[2]
 SSH = REPO / "ops" / "corpus" / "ssh_run.py"
 ENV = r"D:\my_projects\_dsh_gpu\gpu.env.b1b"
-REMOTE = "/root/autodl-tmp/raw/gutenberg_hf/data"
+REMOTE = "<CKPT_DIR>/raw/gutenberg_hf/data"
 
 
 def say(m):

@@ -363,7 +363,7 @@ research/results/*
 !research/results/sft-eos-rerun.log
 
 # 后训练 / CPT / SFT 各阶段的 report 产物（**含 classics-mix 那次 CPT 的
-# first_loss = 4.4669**）。这些数此前只活在训练机的 /root/autodl-tmp 与聊天记录里：
+# first_loss = 4.4669**）。这些数此前只活在训练机的 <CKPT_DIR> 与聊天记录里：
 # README 引用了它，却没有任何产物可复现 —— 这条白名单是为了把这个洞堵上。
 # 生产者：research/posttrain.py（--report 写出）；归位与来源清单生成：
 # research/assemble_posttrain_reports.py → research/results/posttrain-reports-manifest.json

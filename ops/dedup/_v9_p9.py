@@ -16,9 +16,9 @@
 import json, os, shutil, sys, time
 import numpy as np
 
-OUTROOT = "/root/autodl-tmp/corpus-v9"
-SRCROOT = "/root/autodl-tmp/corpus-v8"
-WK = "/root/autodl-tmp/_v9work"
+OUTROOT = "<CKPT_DIR>/corpus-v9"
+SRCROOT = "<CKPT_DIR>/corpus-v8"
+WK = "<CKPT_DIR>/_v9work"
 FP = os.path.join(WK, "fp")
 DOC = os.path.join(WK, "doc")
 CH = 1 << 23

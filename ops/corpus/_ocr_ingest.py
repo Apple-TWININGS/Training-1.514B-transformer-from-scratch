@@ -15,8 +15,8 @@ r"""OCR 产物入库：核对覆盖 + 质量核查 + 分词打包成语料 profi
     python ops/corpus/_ocr_ingest.py --out ... --todo ... --bins "D:\\_ocr\\bins\\ocr_books"
 
     # 3) 051 上跑（Linux 路径）
-    python ops/corpus/_ocr_ingest.py --out /root/autodl-tmp/handoff/out \
-        --todo /root/autodl-tmp/handoff/todo_cs_phys.tsv --bins /root/autodl-tmp/bins/ocr_books
+    python ops/corpus/_ocr_ingest.py --out <CKPT_DIR>/handoff/out \
+        --todo <CKPT_DIR>/handoff/todo_cs_phys.tsv --bins <CKPT_DIR>/bins/ocr_books
 
 判据
 ----

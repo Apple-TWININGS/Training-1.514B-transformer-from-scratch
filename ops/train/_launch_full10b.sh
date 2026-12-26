@@ -17,15 +17,15 @@
 #   ⚠️ 磁盘 69 GB 空闲，够
 # ═══════════════════════════════════════════════════════════════════════════
 set -u
-T=/root/autodl-tmp
-PY=/root/miniconda3/bin/python
+T=${CKPT_DIR}
+PY=${HOME}/miniconda3/bin/python
 OUT=$T/corpus-full
 
 echo "════ ① 建 corpus-full（软链，不复制）════"
 $PY - <<'PY'
 import json, pathlib
 
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("${CKPT_DIR}")
 OUT = T / "corpus-full"
 OUT.mkdir(exist_ok=True)
 
@@ -148,7 +148,7 @@ mkdir -p $T/pretrain500/full
 rm -f $T/_full.log
 cd $T
 setsid nohup env CUDA_VISIBLE_DEVICES=0 \
-  /root/miniconda3/bin/torchrun --nproc_per_node=1 --master_port=29531 \
+  ${HOME}/miniconda3/bin/torchrun --nproc_per_node=1 --master_port=29531 \
   $T/_continue_train_ddp.py --scratch --corp $OUT --mix "$MIX" \
   --tokens 10e9 --lr 3e-4 --warmup 2000 \
   --seq 2048 --batch 4 --accum 2 \

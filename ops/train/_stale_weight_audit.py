@@ -9,9 +9,9 @@ import json
 import pathlib
 import time
 
-NEW = pathlib.Path("/root/autodl-tmp/corpus-v21")
-V20 = pathlib.Path("/root/autodl-tmp/corpus-v20")
-PROF_F = pathlib.Path("/root/v21/v21_profiles_v3.json")
+NEW = pathlib.Path("<CKPT_DIR>/corpus-v21")
+V20 = pathlib.Path("<CKPT_DIR>/corpus-v20")
+PROF_F = pathlib.Path("<HOME>/v21/v21_profiles_v3.json")
 
 prof = json.loads(PROF_F.read_text(encoding="utf-8"))
 t_prof = PROF_F.stat().st_mtime

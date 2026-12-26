@@ -6,7 +6,7 @@
   id_regs（印尼法规）· company_policy（公司制度）· ind_lang（印尼语）
 再加：人设词（陈深/老姚/千亿参数/万卡集群）逐行剔除；prompt 去重。
 
-产物：/root/autodl-tmp/sft/v8_11_api.jsonl
+产物：<CKPT_DIR>/sft/v8_11_api.jsonl
 """
 from __future__ import annotations
 
@@ -15,8 +15,8 @@ import json
 import pathlib
 import re
 
-D = pathlib.Path("/root/autodl-tmp/sft/api_gen")
-OUT = pathlib.Path("/root/autodl-tmp/sft/v8_11_api.jsonl")
+D = pathlib.Path("<CKPT_DIR>/sft/api_gen")
+OUT = pathlib.Path("<CKPT_DIR>/sft/v8_11_api.jsonl")
 DROP = {"xiangyu", "nickel_smelting", "customs_trade", "id_regs", "company_policy", "ind_lang"}
 PERSONA = re.compile(r"陈深|老姚|夜神月|千亿参数|万卡集群|黑框眼镜|恐龙睡衣")
 

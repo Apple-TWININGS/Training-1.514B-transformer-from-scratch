@@ -7,8 +7,8 @@ compute). DDP works because only LoRA params train; the 4-bit base is replicated
 
 Launch:
   torchrun --nproc_per_node=2 ops/sft/train_qlora_packed_ddp.py \
-    --model /root/autodl-tmp/qwen3-32b --data /root/autodl-tmp/sft_data/packed_2048.bin \
-    --out /root/autodl-tmp/lora_qwen3_32b_ddp --seq 2048
+    --model <CKPT_DIR>/qwen3-32b --data <CKPT_DIR>/sft_data/packed_2048.bin \
+    --out <CKPT_DIR>/lora_qwen3_32b_ddp --seq 2048
 """
 from __future__ import annotations
 
@@ -42,9 +42,9 @@ class PackedDataset(torch.utils.data.Dataset):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="/root/autodl-tmp/qwen3-32b")
-    ap.add_argument("--data", default="/root/autodl-tmp/sft_data/packed_2048.bin")
-    ap.add_argument("--out", default="/root/autodl-tmp/lora_qwen3_32b_ddp")
+    ap.add_argument("--model", default="<CKPT_DIR>/qwen3-32b")
+    ap.add_argument("--data", default="<CKPT_DIR>/sft_data/packed_2048.bin")
+    ap.add_argument("--out", default="<CKPT_DIR>/lora_qwen3_32b_ddp")
     ap.add_argument("--seq", type=int, default=2048)
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--epochs", type=float, default=1.0)

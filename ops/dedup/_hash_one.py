@@ -18,8 +18,8 @@ from array import array
 
 import numpy as np
 
-T = pathlib.Path("/root/autodl-tmp/corpus-v20")
-WORK = pathlib.Path("/root/xdedup")
+T = pathlib.Path("<CKPT_DIR>/corpus-v20")
+WORK = pathlib.Path("<HOME>/xdedup")
 WORK.mkdir(exist_ok=True)
 EOS = 1
 CHUNK = 8 << 20

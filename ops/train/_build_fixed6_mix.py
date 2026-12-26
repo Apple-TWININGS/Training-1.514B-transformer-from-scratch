@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """fixed6：按 223k 时代（v8i4）桶分布逐桶拟合，数据源换成清洗后语料。
 
-旧分布来源：/root/_v7_full16*.log 的 SAMPLER_SELFTEST（多次采样平均）。
+旧分布来源：<HOME>/_v7_full16*.log 的 SAMPLER_SELFTEST（多次采样平均）。
 """
 import json, os, pathlib, shutil
 
-SRC = pathlib.Path("/root/autodl-tmp/corpus-v2-full-v8ianneal-code18d")
-FIX2 = pathlib.Path("/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed2")
-OUT = pathlib.Path("/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed6")
+SRC = pathlib.Path("<CKPT_DIR>/corpus-v2-full-v8ianneal-code18d")
+FIX2 = pathlib.Path("<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed2")
+OUT = pathlib.Path("<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed6")
 
 # 223k 时代权重（%），来自旧 run 日志多次自检的平均值
 OLD = {

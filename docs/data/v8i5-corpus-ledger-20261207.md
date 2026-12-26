@@ -1,6 +1,6 @@
 # v8i5 语料清洗账本（2026-12-07）
 
-在 v8i4 基础上做**数据卫生**，不动其他桶；产物 `/root/autodl-tmp/corpus-v2-full-v8i5/`（002）。
+在 v8i4 基础上做**数据卫生**，不动其他桶；产物 `<CKPT_DIR>/corpus-v2-full-v8i5/`（002）。
 
 ## 改动
 
@@ -18,16 +18,16 @@
 
 ```bash
 # 1) 清洗（002，CPU）
-/root/miniconda3/bin/python ops/corpus/_clean_v8i5_fast.py \
-  --v8i4 /root/autodl-tmp/corpus-v2-full-v8i4 \
-  --out  /root/autodl-tmp/corpus-v2-full-v8i5_clean \
+<HOME>/miniconda3/bin/python ops/corpus/_clean_v8i5_fast.py \
+  --v8i4 <CKPT_DIR>/corpus-v2-full-v8i4 \
+  --out  <CKPT_DIR>/corpus-v2-full-v8i5_clean \
   --buckets new_project_code,agent_traj,new_behavior
 
 # 2) 组装 + 更新 manifest
-/root/miniconda3/bin/python ops/corpus/_build_v8i5.py \
-  --v8i4 /root/autodl-tmp/corpus-v2-full-v8i4 \
-  --cleaned /root/autodl-tmp/corpus-v2-full-v8i5_clean \
-  --out /root/autodl-tmp/corpus-v2-full-v8i5
+<HOME>/miniconda3/bin/python ops/corpus/_build_v8i5.py \
+  --v8i4 <CKPT_DIR>/corpus-v2-full-v8i4 \
+  --cleaned <CKPT_DIR>/corpus-v2-full-v8i5_clean \
+  --out <CKPT_DIR>/corpus-v2-full-v8i5
 ```
 
 ## 使用建议（instr 语言目标）

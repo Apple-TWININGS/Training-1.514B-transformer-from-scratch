@@ -12,8 +12,8 @@
 >
 > ⚠️ **Provenance is weaker than for everything else in this document.** No artifact below
 > is committed to this repository. The exam outputs live on the rented A800
-> (`/root/autodl-tmp/sft250m/exam{22,24,25,26,27,28}.json`, one file per round), the frozen
-> per-round corpora under `/root/autodl-tmp/sft250m/sft-qa5-r*.json`, and the running log is
+> (`<CKPT_DIR>/sft250m/exam{22,24,25,26,27,28}.json`, one file per round), the frozen
+> per-round corpora under `<CKPT_DIR>/sft250m/sft-qa5-r*.json`, and the running log is
 > `D:\projects\_dsh_gpu\XL_STATUS.md` (a local, uncommitted file). These numbers are
 > **measured but not committed** — the same distinction [CURRENT STATE](#current-state) (d) 6
 > draws for the textbook-source counts. They are not reproducible from a clean checkout.

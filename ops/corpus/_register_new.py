@@ -16,19 +16,19 @@ from __future__ import annotations
 import json
 import pathlib
 
-V21 = pathlib.Path("/root/v21")
+V21 = pathlib.Path("<HOME>/v21")
 AUTH = V21 / "v21_profile_tokens.json"
 PROF = V21 / "v21_profiles.json"
 QUOTA = V21 / "v21_quota_30B.json"
 
 #: 新数据集 → (目标桶, 分片目录, 来源说明)
 NEW = {
-    "dl_code":    ("code",     "/root/autodl-tmp/corpus-v21/dl_code",    "codeparrot-clean"),
-    "dl_math":    ("math",     "/root/autodl-tmp/corpus-v21/dl_math",    "proof-pile-2"),
-    "dl_wiki_zh": ("wiki",     "/root/autodl-tmp/corpus-v21/dl_wiki_zh", "wikimedia/wikipedia zh"),
-    "dl_en":      ("en_other", "/root/autodl-tmp/corpus-v21/dl_en",      "fineweb-edu 10BT"),
-    "dl_ref":     ("zh_pro",   "/root/autodl-tmp/corpus-v21/dl_ref",     "本地文字层 PDF 60 本"),
-    "books_v5":   ("books_zh", "/root/autodl-tmp/corpus-clean-v4/books_zh", "OCR 教材 1,535 本"),
+    "dl_code":    ("code",     "<CKPT_DIR>/corpus-v21/dl_code",    "codeparrot-clean"),
+    "dl_math":    ("math",     "<CKPT_DIR>/corpus-v21/dl_math",    "proof-pile-2"),
+    "dl_wiki_zh": ("wiki",     "<CKPT_DIR>/corpus-v21/dl_wiki_zh", "wikimedia/wikipedia zh"),
+    "dl_en":      ("en_other", "<CKPT_DIR>/corpus-v21/dl_en",      "fineweb-edu 10BT"),
+    "dl_ref":     ("zh_pro",   "<CKPT_DIR>/corpus-v21/dl_ref",     "本地文字层 PDF 60 本"),
+    "books_v5":   ("books_zh", "<CKPT_DIR>/corpus-clean-v4/books_zh", "OCR 教材 1,535 本"),
 }
 
 
@@ -49,8 +49,8 @@ def main() -> int:
     #: 补上 auth 里没有、但盘上存在的（ind / stem_text）
     for extra, bucket in (("ind", "ind"), ("stem_text", "stem_text")):
         if extra not in out_prof:
-            t = count_tokens(f"/root/autodl-tmp/corpus-v21/{extra}") or \
-                count_tokens(f"/root/autodl-tmp/corpus-v20/{extra}")
+            t = count_tokens(f"<CKPT_DIR>/corpus-v21/{extra}") or \
+                count_tokens(f"<CKPT_DIR>/corpus-v20/{extra}")
             if t:
                 out_prof[extra] = {"bucket": bucket, "masked_tokens": t}
                 print(f"  补登记 {extra}: {t:,} token")
@@ -82,7 +82,7 @@ def main() -> int:
         {"by_bucket": quota, "target": 30_020_000_000,
          "note": "配额不变；profiles_v2 里已登记新数据集，覆盖见输出"}, indent=1,
         ensure_ascii=False), encoding="utf-8")
-    print("\n→ /root/v21/v21_profiles_v2.json")
+    print("\n→ <HOME>/v21/v21_profiles_v2.json")
     return 0
 
 

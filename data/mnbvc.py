@@ -31,7 +31,7 @@ wiki / news / academic_paper / math …），正好覆盖我们要的域。但�
 
     # 1) 先下切片（见仓库外的取数脚本，或 HF 网页手动下）
     # 2) 再抽文本并建语料
-    python -m data.mnbvc build --src /root/autodl-tmp/corpus-md \\
+    python -m data.mnbvc build --src <CKPT_DIR>/corpus-md \\
         --out corpus/md-mix --target-tokens 3e8
 """
 
@@ -255,7 +255,7 @@ def main() -> None:
     sub = p.add_subparsers(dest="cmd", required=True)
 
     b = sub.add_parser("build", help="抽取文本并建语料（含 manifest）")
-    b.add_argument("--src", required=True, help="域切片目录，如 /root/autodl-tmp/corpus-md")
+    b.add_argument("--src", required=True, help="域切片目录，如 <CKPT_DIR>/corpus-md")
     b.add_argument("--out", required=True, help="输出语料目录")
     b.add_argument("--target-tokens", default="3e8",
                    help="目标 token 数（按 1 token ≈ 1 汉字估算）")

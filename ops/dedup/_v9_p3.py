@@ -1,16 +1,16 @@
 """v9 p3: 378 对（28 选 2）逐对 16-gram containment 复测 —— 验证题目给的
 1.0436%..1.1996%、std 0.03 点，并给出 p2 的 pair_sum 交叉验证。
 
-输出 /root/autodl-tmp/_v9work/p3_pairs.jsonl （378 行） + p3_summary.json
+输出 <CKPT_DIR>/_v9work/p3_pairs.jsonl （378 行） + p3_summary.json
 """
 import json, os, sys, time
 import numpy as np
 
-sys.path.insert(0, "/root/autodl-tmp/_v9work/code")
+sys.path.insert(0, "<CKPT_DIR>/_v9work/code")
 import v9lib as L
 
-FP = "/root/autodl-tmp/_v9work/fp"
-OUT = "/root/autodl-tmp/_v9work"
+FP = "<CKPT_DIR>/_v9work/fp"
+OUT = "<CKPT_DIR>/_v9work"
 st = json.load(open(os.path.join(FP, "p1_stats28.json")))
 SHARDS = sorted(st)
 NS = len(SHARDS)

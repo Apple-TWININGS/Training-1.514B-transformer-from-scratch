@@ -1,7 +1,7 @@
 #!/bin/bash
 # 切 corpus-current 到 v10-t050（8.567B / R1 2.0086%，比 v10 的 2.2299% 好）
 set -u
-T=/root/autodl-tmp
+T=${CKPT_DIR}
 for v in corpus-v10-t050 corpus-v10 corpus-v9; do
   [ -f $T/$v/manifest.json ] && echo "  ✓ $v 有 manifest"
 done
@@ -9,9 +9,9 @@ done
 ln -sfn $T/corpus-v10-t050 $T/corpus-current
 echo "corpus-current -> $(readlink $T/corpus-current)"
 echo
-/root/miniconda3/bin/python - <<'PY'
+${HOME}/miniconda3/bin/python - <<'PY'
 import json, pathlib
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("${CKPT_DIR}")
 p = T / "corpus-v10-t050" / "manifest.json"
 m = json.loads(p.read_text(encoding="utf-8"))
 print("=== corpus-v10-t050 ===")

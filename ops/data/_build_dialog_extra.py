@@ -31,9 +31,9 @@ import time
 import numpy as np
 from tokenizers import Tokenizer
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
-OUT = pathlib.Path("/root/autodl-tmp/corpus-v21/dialog_zh3")
-SRC = pathlib.Path("/root/autodl-tmp/_dl/multiturn_chat_0.8M.json")
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
+OUT = pathlib.Path("<CKPT_DIR>/corpus-v21/dialog_zh3")
+SRC = pathlib.Path("<CKPT_DIR>/_dl/multiturn_chat_0.8M.json")
 EOS = 1
 
 CJK = re.compile(r"[\u4e00-\u9fff]")

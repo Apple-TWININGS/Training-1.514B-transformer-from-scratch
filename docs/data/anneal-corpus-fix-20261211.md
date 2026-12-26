@@ -1,8 +1,8 @@
 # 退火语料修复（B 方案）：全量池软链 + QA/格式桶移出 CPT + 权重重标定（2026-12-11）
 
-> 机器：002（`autodl-container-304c4b8481-b1c13239`，`/root/autodl-tmp`）
-> 产物：`/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed/`（`manifest.json` + 33 个桶目录软链接 + `_VERIFY.json` + `_ACCEPT.json` + `_READY`）
-> 基准：`/root/autodl-tmp/corpus-v2-full-v8ianneal-code18d/`（全量池，26,474,907,212 token / 33 桶 / 233 shard）
+> 机器：002（`<CONTAINER>`，`<CKPT_DIR>`）
+> 产物：`<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed/`（`manifest.json` + 33 个桶目录软链接 + `_VERIFY.json` + `_ACCEPT.json` + `_READY`）
+> 基准：`<CKPT_DIR>/corpus-v2-full-v8ianneal-code18d/`（全量池，26,474,907,212 token / 33 桶 / 233 shard）
 > 预算：step 200,750 → 233,078，共 32,328 步 × 196,608 tok/step = **6,356,495,232 token**（`total_sample_weight` 精确等于该值）
 > 依据：`docs/data/pretrain-fact-density-20261211.md`（百科/知识密度审计）+ `docs/data/bucket-audit-20261211.md`（33 桶格式审计 K1–K15）+ lead 2026-12-11 裁定（B 方案）
 
@@ -36,12 +36,12 @@
 ### 2.1 目录结构：33 个软链接，零数据复制
 
 ```text
-/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed/
+<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed/
 ├── manifest.json          # 重标定后的唯一账本（corpus_version=v8ianneal-fixed-20261211）
 ├── _VERIFY.json           # 19 项独立验证（结构/账本/sampler/百科指纹）
 ├── _ACCEPT.json           # A/B/C 验收自证（机器可读，ok=true）
 ├── _READY                 # 验证+验收通过标记
-├── new_zh -> /root/autodl-tmp/corpus-v2-full-v8ianneal-code18d/new_zh
+├── new_zh -> <CKPT_DIR>/corpus-v2-full-v8ianneal-code18d/new_zh
 ├── new_encyclopedia -> .../code18d/new_encyclopedia
 └── ...                    # 共 33 个桶目录，全部软链
 ```
@@ -218,7 +218,7 @@
 - 维基 36 个 shard 是**连续编号**：`zhwiki_clean__zhwiki_p0_0001.bin` … `zhwiki_clean__zhwiki_p0_0036.bin`（除 `0017`=24.2M、`0036`=33.0M 外，每个 48.0–49.9M token）。
 - 图书 2 shard：`books_zh2__train.bin`、`books_zh2__val.bin`。
 - enc0x 19 shard：`encyclopedia__enc00_000..005`（6）、`enc01_000..002`（3）、`enc02_000..001`（2）、`enc03_000..002`（3）、`enc04_000..002`（3）、`enc05_000..001`（2）。
-- **可直接读取的清单**（绝对路径 + token，按组）：`/root/autodl-tmp/_anneal_fix_20261211/encyclopedia_shard_groups.json`；键 `groups.zhwiki_clean.files` / `groups.books_zh2.files` / `groups.encyclopedia_enc0x.files`。切片/软链只需按该 JSON 取文件。
+- **可直接读取的清单**（绝对路径 + token，按组）：`<CKPT_DIR>/_anneal_fix_20261211/encyclopedia_shard_groups.json`；键 `groups.zhwiki_clean.files` / `groups.books_zh2.files` / `groups.encyclopedia_enc0x.files`。切片/软链只需按该 JSON 取文件。
 
 > 口径订正：lead 早前消息里的「33 个 shard / 维基 1.79B / books_zh2 0.93B」与 manifest 实际不合；**最终 B 方案按 manifest 口径：维基 1.725B（36 shard，63.5%）、books+enc0x 0.991B**。若 `corpus-knowledge-cpt` 需要「维基 + 图书」两片：维基片 = 36 个 `zhwiki_clean__*`（1.725B）；图书片 = `books_zh2__*`（0.252B），如需条目式百科再加 `encyclopedia__enc0x_*`（0.739B）。
 
@@ -240,21 +240,21 @@
 
 ## 7. 交付物与复现
 
-- 远端产物：`/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed/`
+- 远端产物：`<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed/`
   - `manifest.json`（`corpus_version=v8ianneal-fixed-20261211`，33 profiles，Σweight=6,356,495,232，notes 已写入 B 方案说明）
   - `<bucket>` × 33（目录软链）
   - `_VERIFY.json`（19 项结构/账本/sampler/百科指纹/验收验证）
   - `_ACCEPT.json`（A/B/C 验收：`ok=true`、`sample_wiki_ratio=0.635043`、逐桶 passes、分组比例、`qa_format_buckets_zero=true`）
   - `_READY`（最终标记，仅在 `_VERIFY` 与 `_ACCEPT` 均通过后写入）
-- 脚本（002 上 `/root/autodl-tmp/_anneal_fix_20261211/`，本地 `%TEMP%\corpusfix\`）：
+- 脚本（002 上 `<CKPT_DIR>/_anneal_fix_20261211/`，本地 `%TEMP%\corpusfix\`）：
   - `s2_build.py`：建软链 + 初版 manifest + 源 shard 校验
   - `s5_finalize.py`：按权重表改写 manifest（校验 Σ=T、验收桶地板）
   - `s3_verify.py`：独立验证，`--ready` 才写 `_READY`
   - `s9_accept.py`：A/B/C 验收自证 → `_ACCEPT.json`
   - `s10_notes.py`：manifest notes 定稿（去掉草稿标记）
   - `weights_final.json`：最终权重表；`encyclopedia_shard_groups.json`：维基/图书/enc0x shard 清单
-- 复检（只读，不写 `_READY`）：`/root/miniconda3/bin/python /root/autodl-tmp/_anneal_fix_20261211/s3_verify.py`
-- 训练侧：`V2_CORP=/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed`，`V2_RANDOM_OFFSET=1`（默认）；`SAMPLER_SELFTEST=1` 会打印 33 个 profile，其中 20 个权重 0。
+- 复检（只读，不写 `_READY`）：`<HOME>/miniconda3/bin/python <CKPT_DIR>/_anneal_fix_20261211/s3_verify.py`
+- 训练侧：`V2_CORP=<CKPT_DIR>/corpus-v2-full-v8ianneal-fixed`，`V2_RANDOM_OFFSET=1`（默认）；`SAMPLER_SELFTEST=1` 会打印 33 个 profile，其中 20 个权重 0。
 
 参考：`docs/data/pretrain-fact-density-20261211.md`、`docs/data/bucket-audit-20261211.md`。
 

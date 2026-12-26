@@ -25,7 +25,7 @@
   unseeded #4 完成（seed_for_measure=None）
   unseeded #5 完成（seed_for_measure=None）
 
-→ /root/autodl-tmp/sft-eos/seed-spread.json
+→ <CKPT_DIR>/sft-eos/seed-spread.json
 
 ========================================================================================================
 ① 播种两次：**逐行文本摘要**是否完全一致

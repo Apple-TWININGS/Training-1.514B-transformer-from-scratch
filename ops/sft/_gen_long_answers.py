@@ -5,8 +5,8 @@
 
 用法（CPU 即可）：
   python ops/sft/_gen_long_answers.py \
-    --sft /root/autodl-tmp/sft/mix_v5.factfix.jsonl \
-    --out /root/autodl-tmp/sft/long_regen_5k.jsonl \
+    --sft <CKPT_DIR>/sft/mix_v5.factfix.jsonl \
+    --out <CKPT_DIR>/sft/long_regen_5k.jsonl \
     --n 5000 --workers 10 \
     --tags knowledge,know,wikidata,k12,domain_oss,domain_policy,law_qa,biz
 
@@ -29,7 +29,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 KEY = os.environ.get("DEEPSEEK_API_KEY", "")
 if not KEY:
-    kp = pathlib.Path("/root/.ds_key")
+    kp = pathlib.Path("<HOME>/.ds_key")
     if kp.exists():
         KEY = kp.read_text(encoding="utf-8").strip()
 URL = "https://api.deepseek.com/chat/completions"

@@ -77,7 +77,7 @@ SFT 侧参与比对的不同 12 字片段共 157,710 个；探针侧 379 条原�
 
 ## 2. 超参与 loss
 
-起点统一是**基座** `checkpoints/runs/e1e04d0216beee28.pt`（char, wiki-330m，110,418,432 参数），不是那份把 wiki BPB 弄差的 classics-mix CPT。所有臂都是 `--amp bf16`，输出落在新目录 `/root/autodl-tmp/posttrain-sft-notes/`，没有覆盖 `posttrain/sft.pt`。
+起点统一是**基座** `checkpoints/runs/e1e04d0216beee28.pt`（char, wiki-330m，110,418,432 参数），不是那份把 wiki BPB 弄差的 classics-mix CPT。所有臂都是 `--amp bf16`，输出落在新目录 `<CKPT_DIR>/posttrain-sft-notes/`，没有覆盖 `posttrain/sft.pt`。
 
 | 臂 | SFT 数据 | 步数 | batch | seq_len | lr | warmup | 末 20 步平均 loss | 训练墙钟 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -89,7 +89,7 @@ SFT 侧参与比对的不同 12 字片段共 157,710 个；探针侧 379 条原�
 **首步 loss 的判据**：用**这批数据**的第一批样本（batch=16, seq_len=512，答案位 460 个）在基座上现算，得到 **3.3729**。
 参照系：同一个算子在**错 id 空间**上的量级是 ~6.98（= ln(数千) 的随机猜），而两条曲线都在下降，光看曲线看不出来 —— 所以判据必须按语料定，不能跨语料套数。3.3729 远离 6.98，且等于「基座在本域文本上的下一个 token 熵」，符合预期。
 
-权重路径（本次全部新建，未覆盖既有产物）：`/root/autodl-tmp/posttrain-sft-notes/sft-a.pt` / `sft-b.pt` / `sft-c.pt`。
+权重路径（本次全部新建，未覆盖既有产物）：`<CKPT_DIR>/posttrain-sft-notes/sft-a.pt` / `sft-b.pt` / `sft-c.pt`。
 
 ### 2.1 loss 轨迹（每 50 步记一次，脚本从训练日志里取）
 
@@ -1147,18 +1147,18 @@ ____ 巴黎炮，史上射程最远的炮
 
 ## 附录：复现命令
 
-全部在 A800 上的 `/root/autodl-tmp/Training-a-transformer-from-scratch` 里跑，`PATH` 带 `/root/miniconda3/bin`、`PYTHONIOENCODING=utf-8`。
+全部在 A800 上的 `<CKPT_DIR>/Training-a-transformer-from-scratch` 里跑，`PATH` 带 `<HOME>/miniconda3/bin`、`PYTHONIOENCODING=utf-8`。
 
 **① 造数据 + 对账**（本地或远程都能跑，纯文本、不碰 GPU）：
 
 ```bash
 python -m research.sft_notes_data build \
-  --notes /root/autodl-tmp/notes-task/notes-corpus \
-  --stories /root/autodl-tmp/cpt-task/story-corpus \
+  --notes <CKPT_DIR>/notes-task/notes-corpus \
+  --stories <CKPT_DIR>/cpt-task/story-corpus \
   --probe research/results/notes-probe.json \
   --training-data training_data.txt \
   --eval-json research/results/pilot-l-cloze-val.json \
-  --out /root/autodl-tmp/posttrain-sft-notes/sft-data.json
+  --out <CKPT_DIR>/posttrain-sft-notes/sft-data.json
 ```
 
 （`--notes` 那 12 个文件的 md5 与远程 `corpus/notes-bili` 的来源文件逐位相同；`--stories` 是 `corpus/classics-mix` 里那批自撰叙事的来源文件。答案出处由 `verify_answers` 逐条核过，`audit` 段就是 §1.3 那张表。）
@@ -1172,7 +1172,7 @@ python -m research.sft_notes_data build \
 **③ 训练四臂**（每臂几十秒）：
 
 ```bash
-O=/root/autodl-tmp/posttrain-sft-notes; B=checkpoints/runs/e1e04d0216beee28.pt
+O=<CKPT_DIR>/posttrain-sft-notes; B=checkpoints/runs/e1e04d0216beee28.pt
 for spec in 'sft-a 800 50 sft-data.json' 'sft-b 2400 100 sft-data.json' \
             'sft-c 800 50 sft-mix-data.json'; do
   set -- $spec
@@ -1190,7 +1190,7 @@ done
 
 ```bash
 python -m research.notes_probe_eval run --items research/results/notes-probe.json \
-  --stage base=$B --stage sft_wiki=/root/autodl-tmp/posttrain/sft.pt \
+  --stage base=$B --stage sft_wiki=<CKPT_DIR>/posttrain/sft.pt \
   --stage sft_notes_a=$O/sft-a.pt --stage sft_notes_b=$O/sft-b.pt \
   --stage sft_mix_c=$O/sft-c.pt --device cuda:0 --amp bf16 \
   --out-json $O/notes-probe-eval.json

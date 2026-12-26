@@ -27,8 +27,8 @@ import re
 
 import numpy as np
 
-V20 = pathlib.Path("/root/autodl-tmp/corpus-v20")
-V21 = pathlib.Path("/root/autodl-tmp/corpus-v21")
+V20 = pathlib.Path("<CKPT_DIR>/corpus-v20")
+V21 = pathlib.Path("<CKPT_DIR>/corpus-v21")
 EOS = 1
 N = 20
 WS = re.compile(r"\s+")
@@ -60,7 +60,7 @@ def zh_web_sample(n_docs: int, rng: random.Random) -> list[str]:
                            if d.is_dir() and any(d.glob("*.bin"))][:6]
     out: list[str] = []
     from tokenizers import Tokenizer
-    tk = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+    tk = Tokenizer.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
     rng.shuffle(picked)
     for d in picked:
         bins = sorted(d.glob("*.bin"))
@@ -86,7 +86,7 @@ def zh_web_sample(n_docs: int, rng: random.Random) -> list[str]:
 
 def mnbvc_annual_sample(n_docs: int) -> list[str]:
     """从 MNBVC co_ann_report 抽年报正文。"""
-    src = pathlib.Path("/root/autodl-tmp/dl/mnbvc_ann")
+    src = pathlib.Path("<CKPT_DIR>/dl/mnbvc_ann")
     files = sorted(src.glob("*.gz"))
     if not files:
         print("  ⚠️ 没有 MNBVC 年报文件，跳过这一侧")

@@ -3,9 +3,9 @@
 echo "== GPU（应无卡）=="
 nvidia-smi --query-gpu=name --format=csv,noheader 2>&1 | head -2
 echo "== python =="
-/root/miniconda3-py311/bin/python -V
+${HOME}/miniconda3-py311/bin/python -V
 echo "== 依赖 =="
-/root/miniconda3-py311/bin/python - <<'PY'
+${HOME}/miniconda3-py311/bin/python - <<'PY'
 mods = []
 for m in ("rapidocr_onnxruntime", "fitz", "numpy", "pymupdf"):
     try:
@@ -17,6 +17,6 @@ for m, s in mods:
     print(f"  {m:22s} {s}")
 PY
 echo "== 盘 =="
-df -h /root/autodl-tmp | tail -1
+df -h ${CKPT_DIR} | tail -1
 echo "== 核数 =="
 nproc

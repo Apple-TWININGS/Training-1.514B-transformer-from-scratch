@@ -12,7 +12,7 @@ import statistics
 import sys
 import time
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 os.environ.setdefault("RANK", "0")
 os.environ.setdefault("WORLD_SIZE", "1")
 
@@ -21,16 +21,16 @@ def main() -> int:
     import importlib.util
 
     spec = importlib.util.spec_from_file_location(
-        "t1b", "/root/repo/ops/train/_train_1b_v2.py")
+        "t1b", "<HOME>/repo/ops/train/_train_1b_v2.py")
     #: 只借它的 BUCKETS/QUOTA 常量，不跑 main
-    src = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py").read_text(encoding="utf-8")
+    src = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py").read_text(encoding="utf-8")
     ns: dict = {}
     start = src.index("BUCKETS: dict[str, list[str]] = {")
     end = src.index("\n}", start) + 2
     exec(src[start:end], ns)  # noqa: S102
     BUCKETS = ns["BUCKETS"]
 
-    quota = json.loads(pathlib.Path("/root/v21/v21_quota_ACTIVE.json")
+    quota = json.loads(pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json")
                        .read_text(encoding="utf-8"))["by_bucket"]
     print(f"配额 {len(quota)} 桶 · {sum(quota.values())/1e9:.3f}B")
     print(f"BUCKETS {len(BUCKETS)} 桶")

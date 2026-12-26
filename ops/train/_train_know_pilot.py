@@ -13,16 +13,16 @@
 已经无法执行；继续打补丁风险大于收益。这里按验证过的骨架重写：
 
 * 模型：`research.pretrain500.GPT500`（与 `_bench_1b_ddp.py` 同一条路径，实测 30,361 tok/s）
-* 数据：`/root/autodl-tmp/corpus-v20/<profile>/*.bin`（uint16, EOS=1），
+* 数据：`<CKPT_DIR>/corpus-v20/<profile>/*.bin`（uint16, EOS=1），
         按 `v21_quota_30B.json` 的桶比例抽，**支持掩码**
-        （`/root/v21/masks/<p>/keep.npy` 质量 + `dedup_keep.npy` 去重）
+        （`<HOME>/v21/masks/<p>/keep.npy` 质量 + `dedup_keep.npy` 去重）
 * 断点：每 `--save-every` 步存 `latest.pt`（含模型+优化器+step+已看 token），可续
 * 目标：`--tokens`（默认 30e9）
 
 用法
 ----
     torchrun --nproc_per_node=2 --master_port=29580 ops/train/_train_1b_v2.py \
-        --tokens 30000000000 --micro 6 --seq 2048 --out /root/ckpt_1b_30b
+        --tokens 30000000000 --micro 6 --seq 2048 --out <HOME>/ckpt_1b_30b
 """
 from __future__ import annotations
 
@@ -40,15 +40,15 @@ import torch
 import torch.distributed as dist
 import torch.nn.functional as F
 
-REPO = pathlib.Path("/root/repo")
+REPO = pathlib.Path("<HOME>/repo")
 import sys  # noqa: E402
 
 sys.path.insert(0, str(REPO))
 
-V20 = pathlib.Path("/root/autodl-tmp/corpus-v20")
-NEW = pathlib.Path("/root/autodl-tmp/corpus-v21")
-MASKS = pathlib.Path("/root/v21/masks")
-QUOTA = pathlib.Path("/root/v21/v21_quota_ACTIVE.json")   #: 2026-11-05 改名：原 v5 文件名与内容版本严重不符，易被并发改写搞乱   #: v5：books_zh 750M（约 2.2 轮），量从 zh_web 富余出
+V20 = pathlib.Path("<CKPT_DIR>/corpus-v20")
+NEW = pathlib.Path("<CKPT_DIR>/corpus-v21")
+MASKS = pathlib.Path("<HOME>/v21/masks")
+QUOTA = pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json")   #: 2026-11-05 改名：原 v5 文件名与内容版本严重不符，易被并发改写搞乱   #: v5：books_zh 750M（约 2.2 轮），量从 zh_web 富余出
 VOCAB = 65536
 MODEL_KEYS = ("d", "n_layer", "n_head", "n_kv", "hidden", "max_seq")
 #: **结构唯一来源 = config-1_5b.yaml 的 model: 段**。
@@ -74,7 +74,7 @@ def _model_arch(cfg_path: str) -> dict:
 
 
 #: 桶 → profile 目录名。新切的 8.31B 走 dl_* / books_v5，前缀 dl_ 的名字与磁盘目录同名，
-#: books_v5 是 `/root/autodl-tmp/corpus-v21/books_v5`（指向 corpus-clean-v4/books_zh 的软链）。
+#: books_v5 是 `<CKPT_DIR>/corpus-v21/books_v5`（指向 corpus-clean-v4/books_zh 的软链）。
 BUCKETS: dict[str, list[str]] = {
     "zh_web": ["skypile_worker", "skypile_019", "zh_extra", "news", "md_news", "forum",
                "ic2_news"],
@@ -170,7 +170,7 @@ def main() -> int:
     ap.add_argument("--warmup", type=int, default=2000)
     ap.add_argument("--save-every", type=int, default=2000)
     ap.add_argument("--log-every", type=int, default=50)
-    ap.add_argument("--out", default="/root/ckpt_1b_30b")
+    ap.add_argument("--out", default="<HOME>/ckpt_1b_30b")
     ap.add_argument("--steps", type=int, default=0, help="0=按 tokens 自动算")
     ap.add_argument("--smoke", type=int, default=0)
     ap.add_argument("--ac", type=int, default=0,
@@ -314,7 +314,7 @@ def main() -> int:
     total_steps = a.steps or int(a.tokens // per_step)
     #: 桶内按 profile 的 kept_tokens 加权，避免"排在列表前面的 profile 通吃"
     pw: dict[str, float] = {}
-    prof_file = pathlib.Path("/root/v21/v21_profiles_v3.json")
+    prof_file = pathlib.Path("<HOME>/v21/v21_profiles_v3.json")
     if prof_file.is_file():
         try:
             #: profiles_v2 的字段是 masked_tokens（实扫值）；旧文件叫 kept_tokens
@@ -327,9 +327,9 @@ def main() -> int:
         say(f"[warn] 没有 {prof_file}，桶内按均匀抽")
     #: 验证集必须从训练里排掉：val 篇和训练同源同掩码，不排就是必然污染
     excl: dict[str, set[int]] = {}
-    val_file = pathlib.Path("/root/autodl-tmp/val/v21b/val_index_clean.json")
+    val_file = pathlib.Path("<CKPT_DIR>/val/v21b/val_index_clean.json")
     if not val_file.is_file():
-        val_file = pathlib.Path("/root/autodl-tmp/val/v21b/val_index.json")
+        val_file = pathlib.Path("<CKPT_DIR>/val/v21b/val_index.json")
     if val_file.is_file():
         for r in json.loads(val_file.read_text(encoding="utf-8")):
             excl.setdefault(str(r["shard"]), set()).add(int(r["off"]))

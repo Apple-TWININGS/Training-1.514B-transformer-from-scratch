@@ -5,12 +5,12 @@ import time
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from ops.chat.prompt_lookup import greedy, lookup, spec_lookup   # noqa: E402
 from ops.chat.spec_decode import build_draft, load_ckpt          # noqa: E402
 from ops.tok.unified import get                                  # noqa: E402
 
-CKPT = "/root/autodl-tmp/ckpt_31b_v2/latest.pt"
+CKPT = "<CKPT_DIR>/ckpt_31b_v2/latest.pt"
 CONTEXT = (
     "根据公司《费用报销管理办法》：员工出差前应提前三个工作日提交出差申请，"
     "经部门负责人审批后报财务部备案；出差结束后十个工作日内提交报销单，"

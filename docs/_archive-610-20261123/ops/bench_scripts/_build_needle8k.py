@@ -23,7 +23,7 @@ import re
 from tokenizers import Tokenizer
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-TOK = r"E:\checkpoints\tokenizer65k\tokenizer.json"
+TOK = r"<ARCHIVE>\tokenizer65k\tokenizer.json"
 OUT_NEEDLE = ROOT / "docs" / "bench" / "needle8k.json"
 OUT_CONTRACT = ROOT / "docs" / "bench" / "contract6k.json"
 

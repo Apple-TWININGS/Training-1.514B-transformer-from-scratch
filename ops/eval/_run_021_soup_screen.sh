@@ -1,14 +1,14 @@
 #!/bin/bash
 # 021：lr 臂跑完后，做模型融合快速筛选（纯规则 610，先不调 API）
 set -u
-cd /root/repo || exit 2
-PY=/root/miniconda3/bin/python
-C=/root/autodl-tmp/ckpt_021
-EV=/root/autodl-tmp/eval/board
+cd ${HOME}/repo || exit 2
+PY=${HOME}/miniconda3/bin/python
+C=${CKPT_DIR}/ckpt_021
+EV=${CKPT_DIR}/eval/board
 mkdir -p "$EV"
 echo "== [$(date '+%F %T')] 等待 lr 臂完成"
 for i in $(seq 1 600); do
-  [ -f /root/_sft_clean-safe-mix-b100-lr5e-6.done ] && break
+  [ -f ${HOME}/_sft_clean-safe-mix-b100-lr5e-6.done ] && break
   sleep 60
 done
 # 顺手把 eq2 的 ckpt 改成特征名
@@ -22,11 +22,11 @@ run_combo() {
   local weights="$1"; shift
   local out="$C/sft_soup_${name}.pt"
   echo "== [$(date '+%F %T')] 融合 $name weights=$weights"
-  $PY ops/eval/_soup_merge.py --ckpts "$@" --weights "$weights" --out "$out" > "/root/_soup_${name}_merge.log" 2>&1
+  $PY ops/eval/_soup_merge.py --ckpts "$@" --weights "$weights" --out "$out" > "${HOME}/_soup_${name}_merge.log" 2>&1
   echo "   merge rc=$?"
-  CUDA_VISIBLE_DEVICES=0 $PY -u ops/eval/_board610_run.py --ckpt "$out" --out "$EV/sft_soup_${name}_610.jsonl" > "/root/_soup_${name}_610.log" 2>&1
+  CUDA_VISIBLE_DEVICES=0 $PY -u ops/eval/_board610_run.py --ckpt "$out" --out "$EV/sft_soup_${name}_610.jsonl" > "${HOME}/_soup_${name}_610.log" 2>&1
   echo "   610 rc=$? $(date '+%F %T')"
-  touch "/root/_soup_${name}.done"
+  touch "${HOME}/_soup_${name}.done"
 }
 
 run_combo cs-eq-5050 0.5,0.5 "$CS" "$EQ"
@@ -34,5 +34,5 @@ run_combo cs-eq-7030 0.7,0.3 "$CS" "$EQ"
 run_combo cs-eq-3070 0.3,0.7 "$CS" "$EQ"
 run_combo cs-dt-7030 0.7,0.3 "$CS" "$DT"
 run_combo 3way-532   0.5,0.3,0.2 "$CS" "$EQ" "$DT"
-touch /root/_soup_screen.done
+touch ${HOME}/_soup_screen.done
 echo "== [$(date '+%F %T')] 融合筛选全部完成"

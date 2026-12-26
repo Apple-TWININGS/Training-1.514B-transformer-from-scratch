@@ -8,7 +8,7 @@ import pathlib
 import shutil
 import time
 
-OUT = pathlib.Path("/root/autodl-tmp/ckpt_31b_v2")
+OUT = pathlib.Path("<CKPT_DIR>/ckpt_31b_v2")
 STABLE_STEP = 1_173_096
 TGT = OUT / "ckpt_stable_31B_v2.pt"
 TMP = OUT / "ckpt_stable_31B_v2.pt.tmp"

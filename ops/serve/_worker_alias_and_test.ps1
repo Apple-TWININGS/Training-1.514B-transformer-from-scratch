@@ -1,5 +1,5 @@
 #: 给带前缀的权重再补一个「去前缀」的别名（硬链），页面按 r19b / xlv5 这类短名找
-$root = 'D:\from-laptop\checkpoints\_sft250m'
+$root = '<LOCAL_DATA>\checkpoints\_sft250m'
 $made = 0
 Get-ChildItem $root -File -Filter *.pt -ErrorAction SilentlyContinue | ForEach-Object {
   $base = $_.BaseName
@@ -19,9 +19,9 @@ Get-Process python -ErrorAction SilentlyContinue | ForEach-Object {
   if ($c -and $c -match 'webchat') { Stop-Process -Id $_.Id -Force }
 }
 Start-Sleep -Seconds 2
-$py = 'C:\Users\夜神月GSK\AppData\Local\Programs\Python\Python312\python.exe'
-$p = Start-Process -FilePath $py -ArgumentList 'D:\from-laptop\webchat.py' -WorkingDirectory 'D:\from-laptop' `
-      -WindowStyle Hidden -RedirectStandardOutput 'D:\from-laptop\_web.out' -RedirectStandardError 'D:\from-laptop\_web.err' -PassThru
+$py = '<USER_HOME>\AppData\Local\Programs\Python\Python312\python.exe'
+$p = Start-Process -FilePath $py -ArgumentList '<LOCAL_DATA>\webchat.py' -WorkingDirectory '<LOCAL_DATA>' `
+      -WindowStyle Hidden -RedirectStandardOutput '<LOCAL_DATA>\_web.out' -RedirectStandardError '<LOCAL_DATA>\_web.err' -PassThru
 Write-Output ("页面 pid=" + $p.Id)
 Start-Sleep -Seconds 30
 

@@ -10,7 +10,7 @@
     ④ **现场检查**：盒子上不能有训练/评测进程、GPU 利用率必须为 0（任何一条不满足就拒绝）。
 
 用法：
-    python ops/temp_box_finish.py --env gpu.env.new1 --pull /root/out.json:docs/bench/out.json
+    python ops/temp_box_finish.py --env gpu.env.new1 --pull <HOME>/out.json:docs/bench/out.json
     python ops/temp_box_finish.py --env gpu.env.nma1b          # 一定被拒
     python ops/temp_box_finish.py --env gpu.env.new1 --dry-run # 只看会不会被拒
 

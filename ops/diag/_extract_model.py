@@ -13,8 +13,8 @@
         加 --strip 才去掉这两层包装，得到 tok_emb.weight，适合对外发布。
 
 用法：
-    python /root/_extract_model.py <src.pt> <dst.pt>
-    python /root/_extract_model.py --strip <src.pt> <dst.pt>   # 剥掉 module./_orig_mod.
+    python <HOME>/_extract_model.py <src.pt> <dst.pt>
+    python <HOME>/_extract_model.py --strip <src.pt> <dst.pt>   # 剥掉 module./_orig_mod.
 
 显存：完全不碰。map_location="cpu" + mmap=True，页按需读入；
       实测 18.2 GB 的 latest.pt 峰值 RSS ≈ 0.5 GB、6 秒出头。

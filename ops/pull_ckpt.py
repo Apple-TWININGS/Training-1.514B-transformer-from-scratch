@@ -3,7 +3,7 @@
 
 用法：
     python ops/pull_ckpt.py --env gpu.env.oldbox \
-        --remote /root/autodl-tmp/n336/N336S.pt \
+        --remote <CKPT_DIR>/n336/N336S.pt \
         --local-dir E:\\backup\\models-n336
 
 行为：

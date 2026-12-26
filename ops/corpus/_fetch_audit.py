@@ -8,11 +8,11 @@ import sys
 
 SSH = [sys.executable, r"D:\my_projects\_dsh_gpu\ssh_run.py", "--env",
        r"D:\my_projects\_dsh_gpu\gpu.env.worker"]
-PY = ["/root/miniconda3/bin/python"]
+PY = ["<HOME>/miniconda3/bin/python"]
 
 #: 用 002（b1b）取回
 cmd = [sys.executable, r"D:\my_projects\_dsh_gpu\ssh_run.py", "--env",
-       r"D:\my_projects\_dsh_gpu\gpu.env.b1b", "cat /root/audit_v20.json"]
+       r"D:\my_projects\_dsh_gpu\gpu.env.b1b", "cat <HOME>/audit_v20.json"]
 r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8-sig",
                    errors="replace", cwd=r"D:\my_projects\_dsh_gpu")
 txt = (r.stdout or "").strip()

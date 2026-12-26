@@ -1,1 +1,1 @@
-cat /root/autodl-tmp/pretrain500/M500.best.json
+cat ${CKPT_DIR}/pretrain500/M500.best.json

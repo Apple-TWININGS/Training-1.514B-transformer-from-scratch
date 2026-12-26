@@ -16,7 +16,7 @@
 
 用法
 ----
-    python ops/train/_chat_probe_051.py --ckpt /root/autodl-tmp/ckpt_arms/arm5.pt
+    python ops/train/_chat_probe_051.py --ckpt <CKPT_DIR>/ckpt_arms/arm5.pt
 """
 from __future__ import annotations
 
@@ -27,10 +27,10 @@ import sys
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from research.pretrain500 import GPT500  # noqa: E402
 
-TOK = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
+TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 EOS = 1
 
 PROMPTS = [

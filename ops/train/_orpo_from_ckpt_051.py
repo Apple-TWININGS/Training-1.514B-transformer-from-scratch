@@ -23,9 +23,9 @@ import time
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 
-spec = importlib.util.spec_from_file_location("sftmod", "/root/repo/ops/train/_sft_from_ckpt_051.py")
+spec = importlib.util.spec_from_file_location("sftmod", "<HOME>/repo/ops/train/_sft_from_ckpt_051.py")
 sftmod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sftmod)
 build_from_ckpt = sftmod.build_from_ckpt

@@ -13,9 +13,9 @@
     专业版：law ×1.0、medical ×1.0、code ×0.3
     通用版：law ×0.25、code ×1.0、tool ×1.5、medical ×0.6
 产物：
-  /root/autodl-tmp/sft/sft_pro_v3.json
-  /root/autodl-tmp/sft/sft_general_v3.json
-  /root/autodl-tmp/sft/sft_weights_v3.json
+  <CKPT_DIR>/sft/sft_pro_v3.json
+  <CKPT_DIR>/sft/sft_general_v3.json
+  <CKPT_DIR>/sft/sft_weights_v3.json
 """
 from __future__ import annotations
 
@@ -26,14 +26,14 @@ import json
 import os
 import re
 
-IND = "/root/autodl-tmp/sft/pair_industrial_fmt_rules_c50k.json"
-COD = "/root/autodl-tmp/sft/pair_code_fmt.json"
-ADDON = ["/root/autodl-tmp/sft/format_5k.json", "/root/autodl-tmp/sft/honest_6k.json",
-         "/root/autodl-tmp/sft/longform_chenshen.jsonl", "/root/autodl-tmp/sft/longform_v1.jsonl",
-         "/root/autodl-tmp/sft/s11_creative_eq.jsonl"]
-OUT_PRO = "/root/autodl-tmp/sft/sft_pro_v3.json"
-OUT_GEN = "/root/autodl-tmp/sft/sft_general_v3.json"
-OUT_W = "/root/autodl-tmp/sft/sft_weights_v3.json"
+IND = "<CKPT_DIR>/sft/pair_industrial_fmt_rules_c50k.json"
+COD = "<CKPT_DIR>/sft/pair_code_fmt.json"
+ADDON = ["<CKPT_DIR>/sft/format_5k.json", "<CKPT_DIR>/sft/honest_6k.json",
+         "<CKPT_DIR>/sft/longform_chenshen.jsonl", "<CKPT_DIR>/sft/longform_v1.jsonl",
+         "<CKPT_DIR>/sft/s11_creative_eq.jsonl"]
+OUT_PRO = "<CKPT_DIR>/sft/sft_pro_v3.json"
+OUT_GEN = "<CKPT_DIR>/sft/sft_general_v3.json"
+OUT_W = "<CKPT_DIR>/sft/sft_weights_v3.json"
 
 ID_WORDS = re.compile(r"\b(yang|dan|untuk|dengan|tidak|adalah|pada|dari|dalam|akan|telah)\b", re.I)
 EMAIL = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")

@@ -5,7 +5,7 @@ import json
 import pathlib
 import sys
 
-OUT = pathlib.Path("/root/autodl-tmp/pretrain500/v3")
+OUT = pathlib.Path("<CKPT_DIR>/pretrain500/v3")
 step = sys.argv[1] if len(sys.argv) > 1 else ""
 P = OUT / f"M500L_V3_s{step}.pt.metrics.json"
 if not P.is_file():

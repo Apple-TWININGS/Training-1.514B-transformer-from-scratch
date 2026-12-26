@@ -21,17 +21,17 @@
 
 ```bash
 # 正常：不过闸就退出（退出码 2），不写 manifest
-python -u _build_corpus.py --out /root/autodl-tmp/corpus-v5
+python -u _build_corpus.py --out <CKPT_DIR>/corpus-v5
 
 # 已知重复但临时放过（会打印警告，manifest 里标记）
 python -u _build_corpus.py --out ... --allow-dup 0.10
 
 # 只查不建（体检）
-python -u _build_corpus.py --check-only --src /root/autodl-tmp/corpus-clean
+python -u _build_corpus.py --check-only --src <CKPT_DIR>/corpus-clean
 
 # 带配比核对：课程里 --mix 写了什么，这里就传什么
-python -u _build_corpus.py --out /root/autodl-tmp/corpus-v5 \\
-    --planned-share /root/autodl-tmp/mix.json      # {profile: 0.05, ...}
+python -u _build_corpus.py --out <CKPT_DIR>/corpus-v5 \\
+    --planned-share <CKPT_DIR>/mix.json      # {profile: 0.05, ...}
 ```
 
 ## 退出码
@@ -176,13 +176,13 @@ def check_share(toks: dict[str, int], planned_path: str) -> tuple[list[str], dic
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default="/root/autodl-tmp/corpus-clean",
+    ap.add_argument("--src", default="<CKPT_DIR>/corpus-clean",
                     help="扁平 <name>.bin 目录")
-    ap.add_argument("--extra", default="/root/autodl-tmp/corpus-smoke",
+    ap.add_argument("--extra", default="<CKPT_DIR>/corpus-smoke",
                     help="目录结构 root/<prof>/<bin>（我们的干净中文）")
-    ap.add_argument("--out", default="/root/autodl-tmp/corpus-v5")
-    ap.add_argument("--tok", default="/root/autodl-tmp/tokenizer65k/tokenizer.json")
-    ap.add_argument("--dropped-list", default="/root/autodl-tmp/_dup_dropped.json")
+    ap.add_argument("--out", default="<CKPT_DIR>/corpus-v5")
+    ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
+    ap.add_argument("--dropped-list", default="<CKPT_DIR>/_dup_dropped.json")
     ap.add_argument("--allow-dup", type=float, default=0.0,
                     help="容忍的跨集重复率（默认 0，即任何 >10%% 都拦）")
     ap.add_argument("--check-only", action="store_true")

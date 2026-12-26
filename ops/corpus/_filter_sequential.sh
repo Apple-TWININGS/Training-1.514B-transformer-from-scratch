@@ -12,8 +12,8 @@
 #   · `pretrain500/*.pt` **完全不动**（那是唯一副本，等备份完成再另行处理）
 # ═══════════════════════════════════════════════════════════════════════════
 set -u
-T=/root/autodl-tmp
-PY=/root/miniconda3-py311/bin/python
+T=${CKPT_DIR}
+PY=${HOME}/miniconda3-py311/bin/python
 SRC=$T/corpus-b1b
 OUT=$T/corpus-clean
 LOG=$T/_filter_seq.log

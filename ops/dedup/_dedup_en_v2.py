@@ -42,7 +42,7 @@ import time
 import numpy as np
 
 EOS = 1
-T = pathlib.Path("/root/autodl-tmp")
+T = pathlib.Path("<CKPT_DIR>")
 src = T / "corpus-clean" / "_quarantine" / "en.bin"
 if not src.is_file():
     src = T / "corpus-65k" / "en" / "en.bin"

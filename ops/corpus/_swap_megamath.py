@@ -15,11 +15,11 @@ import pathlib
 import shutil
 import sys
 
-CORP = pathlib.Path("/root/autodl-tmp/corpus-v21")
+CORP = pathlib.Path("<CKPT_DIR>/corpus-v21")
 SRC = CORP / "megamath"
 NEW = CORP / "megamath_f"
 OLD = CORP / "megamath_orig_links"
-PROF = pathlib.Path("/root/v21/v21_profiles_v3.json")
+PROF = pathlib.Path("<HOME>/v21/v21_profiles_v3.json")
 APPLY = "--apply" in sys.argv
 
 
@@ -33,7 +33,7 @@ print("源（符号链接指向实体）token = %.1fM" % (n_old / 1e6))
 print("过滤后 token             = %.1fM（保留 %.2f%%）"
       % (n_new / 1e6, 100 * n_new / max(1, n_old)))
 
-q = json.loads(pathlib.Path("/root/v21/v21_quota_ACTIVE.json")
+q = json.loads(pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json")
                .read_text(encoding="utf-8"))["by_bucket"]
 tab = json.loads(PROF.read_text(encoding="utf-8"))
 old_v = float(tab.get("megamath", {}).get("masked_tokens") or 0)

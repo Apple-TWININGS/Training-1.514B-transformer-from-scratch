@@ -1,7 +1,7 @@
 # 退火语料分桶审计（除百科桶外，2026-12-11）
 
-> 机器：002（`autodl-container-304c4b8481-b1c13239`），GPU 空闲、训练已停，**全程只读**（`stat/np.frombuffer/Tokenizer.decode`，无落盘、无写语料）。
-> 语料：`/root/autodl-tmp/corpus-v2-full-v8ianneal-code18d`（`anneal-code18d-20261209`，33 桶 / 233 shard / 52.95 GB / **26.475B token 唯一供给** / EOS=1，tokenizer `/root/autodl-tmp/tokenizer65k/tokenizer.json`）
+> 机器：002（`<CONTAINER>`），GPU 空闲、训练已停，**全程只读**（`stat/np.frombuffer/Tokenizer.decode`，无落盘、无写语料）。
+> 语料：`<CKPT_DIR>/corpus-v2-full-v8ianneal-code18d`（`anneal-code18d-20261209`，33 桶 / 233 shard / 52.95 GB / **26.475B token 唯一供给** / EOS=1，tokenizer `<CKPT_DIR>/tokenizer65k/tokenizer.json`）
 > 方法：全量 EOS 精确计数 + 每桶均匀跨 shard 抽样解码（1,500 篇/桶，33 桶共 43,000 篇）+ **非重叠连续窗口**去重复核 + 定向成分探针（k12/math/agent_traj/table_rag/project_code/instr/court）
 > 与上版的关系：上版 `docs/data/pretrain-fact-density-20261211.md` 只审百科（每桶 20 篇），本版对**全部 33 桶**做均匀抽样，并订正了它的 3 处外推（§3.4 语言/内容口径、§3.6 重复口径、§6⑤ 百科构成）。**本版不改语料、不重启训练，只出整改清单。**
 

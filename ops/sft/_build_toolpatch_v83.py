@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """v8.3+补课 的『工具补课 14k』数据包重建（2026-11-28）。
 
-来源：/root/autodl-tmp/sft/_tech/ 的 tool 块（v8.3 era）：
+来源：<CKPT_DIR>/sft/_tech/ 的 tool 块（v8.3 era）：
   tool.jsonl 1,500 + tool_args.jsonl 7,000 + tool_multistep.jsonl 5,999 = 14,499
 再与当前 chatfix 主线数据拼成 100% 基座训练集：
   ladder_chatfix_b100.jsonl 122,667 + 补课 14,499（去重）
@@ -12,7 +12,7 @@ import hashlib
 import json
 import pathlib
 
-ROOT = pathlib.Path("/root/autodl-tmp")
+ROOT = pathlib.Path("<CKPT_DIR>")
 TECH = ROOT / "sft/_tech"
 OUT = ROOT / "ladder_toolpatch_v83.jsonl"
 PATCH = ROOT / "tool_patch_v83_14k.jsonl"

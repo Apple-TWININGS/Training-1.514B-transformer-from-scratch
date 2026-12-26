@@ -19,7 +19,7 @@ import time
 
 import torch
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from ops.chat.spec_decode import _trim                       # noqa: E402
 
 

@@ -2,11 +2,11 @@
 """加料 v2：把 V4/V9（v8_15_plus）与 API 原生工具/COT 池并进工具-cot 大数据集。
 
 来源：
-  - /root/autodl-tmp/sft021/v8_15_plus.jsonl       → tech_tool / tool* / cot*
-  - /root/autodl-tmp/sft/v8_11_api.jsonl           → api_tool* / api_cot_zh
-  - /root/autodl-tmp/sft021/v11_add_tool5k.jsonl   → tool
-  - /root/autodl-tmp/ladder_tool_cot_heavy.jsonl   → 当前合并集（chatfix + tool×2 + V11 工具/COT）
-输出 /root/autodl-tmp/ladder_toolcot_v2.jsonl 与步数。
+  - <CKPT_DIR>/sft021/v8_15_plus.jsonl       → tech_tool / tool* / cot*
+  - <CKPT_DIR>/sft/v8_11_api.jsonl           → api_tool* / api_cot_zh
+  - <CKPT_DIR>/sft021/v11_add_tool5k.jsonl   → tool
+  - <CKPT_DIR>/ladder_tool_cot_heavy.jsonl   → 当前合并集（chatfix + tool×2 + V11 工具/COT）
+输出 <CKPT_DIR>/ladder_toolcot_v2.jsonl 与步数。
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ import hashlib
 import json
 import pathlib
 
-ROOT = pathlib.Path("/root/autodl-tmp")
+ROOT = pathlib.Path("<CKPT_DIR>")
 TOOL_CAP = 9000     # 新增工具样本上限
 COT_CAP = 8000      # 新增 COT 样本上限
 

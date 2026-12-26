@@ -41,11 +41,11 @@ import sys
 import numpy as np
 from tokenizers import Tokenizer
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 
-V20 = pathlib.Path("/root/autodl-tmp/corpus-v20")
-V21 = pathlib.Path("/root/autodl-tmp/corpus-v21")
-TOK = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
+V20 = pathlib.Path("<CKPT_DIR>/corpus-v20")
+V21 = pathlib.Path("<CKPT_DIR>/corpus-v21")
+TOK = Tokenizer.from_file("<CKPT_DIR>/tokenizer65k/tokenizer.json")
 CJK = re.compile(r"[\u4e00-\u9fff]")
 LATIN = re.compile(r"[A-Za-z]")
 EOS = 1
@@ -222,11 +222,11 @@ def main() -> int:
     else:
         print("\n✅ 所有 profile 质量指标在安全线内")
 
-    pathlib.Path("/root/autodl-tmp/_audit_quality.json").write_text(
+    pathlib.Path("<CKPT_DIR>/_audit_quality.json").write_text(
         json.dumps({"quals": quals,
                     "dup_pairs": [{"a": a, "b": b2, "j": j} for a, b2, j in bad]},
                    ensure_ascii=False, indent=1), encoding="utf-8")
-    print("\n→ /root/autodl-tmp/_audit_quality.json")
+    print("\n→ <CKPT_DIR>/_audit_quality.json")
     return 0
 
 

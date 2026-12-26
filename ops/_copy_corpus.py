@@ -17,10 +17,10 @@ import argparse
 import pathlib
 import time
 
-REMOTE = dict(host="connect.nma1.seetacloud.com", port=41577, user="root",
-              password="Y1rJaanWr/k+")
-REMOTE_ROOT = "/root/autodl-tmp/corpus-65k"
-LOCAL_ROOT = pathlib.Path("/root/autodl-tmp/corpus-65k")
+REMOTE = dict(host="<TRAIN_HOST>", port=41577, user="root",
+              password="<REDACTED>")
+REMOTE_ROOT = "<CKPT_DIR>/corpus-65k"
+LOCAL_ROOT = pathlib.Path("<CKPT_DIR>/corpus-65k")
 #: 只搬必要的东西：manifest + 各 profile 的 train/val 分片；日志与 _report 不搬
 SKIP_DIRS = {"__pycache__"}
 

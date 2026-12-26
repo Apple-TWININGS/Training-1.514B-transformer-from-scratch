@@ -156,11 +156,11 @@ def do_extract(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--captions", default="/root/autodl-tmp/vlm_data/raw/allava_laion/ALLaVA-Caption-LAION-4V.json")
+    ap.add_argument("--captions", default="<CKPT_DIR>/vlm_data/raw/allava_laion/ALLaVA-Caption-LAION-4V.json")
     ap.add_argument("--zips", nargs="+", default=[
-        "/root/autodl-tmp/vlm_data/raw/allava/images_0.zip",
-        "/root/autodl-tmp/vlm_data/raw/allava/images_1.zip"])
-    ap.add_argument("--out", default="/root/autodl-tmp/vlm_data/mix")
+        "<CKPT_DIR>/vlm_data/raw/allava/images_0.zip",
+        "<CKPT_DIR>/vlm_data/raw/allava/images_1.zip"])
+    ap.add_argument("--out", default="<CKPT_DIR>/vlm_data/mix")
     ap.add_argument("--mode", choices=["route", "extract"], required=True)
     ap.add_argument("--cats", default="nature,building,people,object")
     ap.add_argument("--size", type=int, default=384)

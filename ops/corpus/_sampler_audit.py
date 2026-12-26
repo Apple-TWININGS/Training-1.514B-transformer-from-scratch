@@ -2,7 +2,7 @@
 
 回答「采样怎么样」：配额写在 JSON 里，但采样器实际吐出来的比例才是训练看到的东西。
 
-    python _sampler_audit.py --draws 3000 --out /root/repo/docs/_sampler_audit.json
+    python _sampler_audit.py --draws 3000 --out <HOME>/repo/docs/_sampler_audit.json
 """
 from __future__ import annotations
 
@@ -12,12 +12,12 @@ import json
 import pathlib
 import sys
 
-sys.path.insert(0, "/root/repo")
+sys.path.insert(0, "<HOME>/repo")
 from ops.corpus._masked_sampler import MaskedSampler  # noqa: E402
 
-QUOTA = pathlib.Path("/root/v21/v21_quota_30B.json")
-PROF = pathlib.Path("/root/v21/v21_profiles.json")
-BUCKETS = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py")
+QUOTA = pathlib.Path("<HOME>/v21/v21_quota_30B.json")
+PROF = pathlib.Path("<HOME>/v21/v21_profiles.json")
+BUCKETS = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py")
 
 
 def load_buckets() -> dict[str, list[str]]:
@@ -31,7 +31,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--draws", type=int, default=3000)
     ap.add_argument("--need", type=int, default=2048)
-    ap.add_argument("--out", default="/root/repo/docs/_sampler_audit.json")
+    ap.add_argument("--out", default="<HOME>/repo/docs/_sampler_audit.json")
     a = ap.parse_args()
 
     quota = json.loads(QUOTA.read_text())["by_bucket"]

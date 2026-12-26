@@ -1,6 +1,6 @@
 #!/bin/bash
 set -u
 echo '=== 全量日志 ==='
-cat /root/_move510.log
+cat ${HOME}/_move510.log
 echo '=== 010 目标目录 ==='
-SSHPASS='9DiP7xBF7jVv' sshpass -e ssh -o StrictHostKeyChecking=no -p 56236 root@connect.nma1.seetacloud.com 'ls -la /root/autodl-tmp/from-051 2>/dev/null | head; df -h /root/autodl-tmp | tail -1' 2>&1 | tail -8
+SSHPASS="${SSHPASS:?set SSHPASS env var}" sshpass -e ssh -o StrictHostKeyChecking=no -p 56236 root@<TRAIN_HOST> 'ls -la ${CKPT_DIR}/from-051 2>/dev/null | head; df -h ${CKPT_DIR} | tail -1' 2>&1 | tail -8

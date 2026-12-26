@@ -1,10 +1,10 @@
 #!/bin/bash
 #: 逐 profile 起独立进程算篇哈希（内存用完即随进程回收），然后统一找跨 profile 重复。
 set -u
-T=/root/autodl-tmp/corpus-v20
-W=/root/xdedup
-PY=/root/miniconda3/bin/python
-LOG=/root/_xdedup_driver.log
+T=${CKPT_DIR}/corpus-v20
+W=${HOME}/xdedup
+PY=${HOME}/miniconda3/bin/python
+LOG=${HOME}/_xdedup_driver.log
 : > "$LOG"
 
 echo "[$(date +%H:%M:%S)] 开始逐个 profile 哈希" | tee -a "$LOG"
@@ -12,7 +12,7 @@ n=0
 for prof in $(ls -d $T/*/ | xargs -n1 basename | sort); do
   [ -d "$T/$prof" ] || continue
   n=$((n+1))
-  $PY /root/_hash_one.py "$prof" >> "$LOG" 2>&1
+  $PY ${HOME}/_hash_one.py "$prof" >> "$LOG" 2>&1
   rc=$?
   if [ $rc -ne 0 ]; then
     echo "  ❌ $prof rc=$rc（内存不足？跳过）" | tee -a "$LOG"
@@ -22,10 +22,10 @@ done
 echo "[$(date +%H:%M:%S)] 哈希完成，共 $n 个 profile" | tee -a "$LOG"
 
 echo "[$(date +%H:%M:%S)] 找跨 profile 重复" | tee -a "$LOG"
-$PY - <<'PY' 2>&1 | tee -a /root/_xdedup_driver.log
+$PY - <<'PY' 2>&1 | tee -a ${HOME}/_xdedup_driver.log
 import json, pathlib, time
 import numpy as np
-W = pathlib.Path("/root/xdedup")
+W = pathlib.Path("${HOME}/xdedup")
 js = sorted(W.glob("*.json"))
 profs = [p.stem for p in js]
 print(f"可用的 profile：{len(profs)} 个")

@@ -9,16 +9,16 @@ import pathlib
 
 import numpy as np
 
-MASKS = pathlib.Path("/root/v21/masks")
-NEW = pathlib.Path("/root/autodl-tmp/corpus-v21")
-V20 = pathlib.Path("/root/autodl-tmp/corpus-v20")
-QUOTA = pathlib.Path("/root/v21/v21_quota_ACTIVE.json")
-PROF_F = pathlib.Path("/root/v21/v21_profiles_v3.json")
+MASKS = pathlib.Path("<HOME>/v21/masks")
+NEW = pathlib.Path("<CKPT_DIR>/corpus-v21")
+V20 = pathlib.Path("<CKPT_DIR>/corpus-v20")
+QUOTA = pathlib.Path("<HOME>/v21/v21_quota_ACTIVE.json")
+PROF_F = pathlib.Path("<HOME>/v21/v21_profiles_v3.json")
 
 q = json.loads(QUOTA.read_text(encoding="utf-8"))["by_bucket"]
 prof_tbl = json.loads(PROF_F.read_text(encoding="utf-8"))
 import ast
-SRC = pathlib.Path("/root/repo/ops/train/_train_1b_v2.py")
+SRC = pathlib.Path("<HOME>/repo/ops/train/_train_1b_v2.py")
 BUCKETS = None
 for n in ast.parse(SRC.read_text(encoding="utf-8")).body:
     if isinstance(n, ast.AnnAssign) and getattr(n.target, "id", "") == "BUCKETS":
