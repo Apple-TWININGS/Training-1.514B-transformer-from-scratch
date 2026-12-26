@@ -47,7 +47,7 @@ EXAMS = DIR / "exams.json"
 GRADE = DIR / "grade.py"
 
 #: exams.json 的 md5 —— 产物被换掉时这里会红。改产物就要改这一行（故意的）。
-EXAMS_MD5 = "24d2bf239fb50ff8b791d702a7f2a100"
+EXAMS_MD5 = "306ace3287009dc3b5c6dc7855d6fe0b"
 
 
 def _git(*args: str) -> tuple[int, str]:
