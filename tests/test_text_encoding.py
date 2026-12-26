@@ -143,6 +143,12 @@ ALLOW_UFFFD = {
     "docs/bench/安全对齐-47题逐条.md",
     "docs/bench/寒暄原始记录.jsonl",
     "docs/bench/寒暄基线.md",
+    # 2026-12-21 cpt800m QA reports intentionally quote U+FFFD samples as data.
+    "docs/data/cpt800m-audit-knowledge-20261221.md",
+    "docs/data/cpt800m-audit-mixed-20261221.md",
+    "docs/data/cpt800m-clean-audit-knowledge-20261221.md",
+    "docs/data/cpt800m-clean-audit-mixed-20261221.md",
+    "docs/data/cpt800m-sample-audit-20261221.md",
     "docs/data/v8h-random50-20261205.md",
     "docs/doc-index/go_teacher_raw.jsonl",
     "docs/sft/V11-v2-plus-弱项-20261126.jsonl",

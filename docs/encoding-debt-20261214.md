@@ -120,3 +120,15 @@
 - `ops/rag/kb_index.json`
 - `ops/serve/_worker8766.py`
 - `ops/serve/webchat_worker.py`
+
+## 2026-12-26 追加豁免（5）
+
+12-21 的 cpt800m 审计报告在正文中**有意引用** U+FFFD 采样样本、讨论其计数与来源，
+这些字符不是后来误写造成的乱码；编码守卫对它们的报警属于误报。已在
+`ALLOW_UFFFD` 中登记，仍只豁免 U+FFFD，BOM/非法 UTF-8 继续拦截：
+
+- `docs/data/cpt800m-audit-knowledge-20261221.md`
+- `docs/data/cpt800m-audit-mixed-20261221.md`
+- `docs/data/cpt800m-clean-audit-knowledge-20261221.md`
+- `docs/data/cpt800m-clean-audit-mixed-20261221.md`
+- `docs/data/cpt800m-sample-audit-20261221.md`
