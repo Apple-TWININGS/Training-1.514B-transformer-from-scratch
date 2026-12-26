@@ -35,101 +35,27 @@ ruler we audited --- with the earlier 500M pilot condensed to five lessons}
 
 \begin{abstract}
 \noindent
-This paper reports one complete pre-training run, \textsc{Laniakea-1.5B}, built end to end: the
-tokenizer, the corpus, a 1.51B-parameter modern decoder ($d{=}2304$, 28 layers, 16 heads, 4 KV heads,
-SwiGLU 5120, RoPE, QK-norm, tied embeddings), the training loop, the post-training mixture and the
-evaluation ruler. The final run consumes \textbf{45.8B tokens} on two A800s at \textbf{21.6k tokens/s}
-(31\% 6ND MFU) inside a 21.9-day wall-clock budget, and every artefact --- corpus ledger, checkpoints,
-per-row evaluation sheets, judge version --- is published.
+This paper reports the end-to-end training of \textsc{Laniakea-1.5B}, a 1.51B-parameter decoder-only language model built from scratch: a custom 65{,}536-token BPE tokenizer, a curated corpus, a modern decoder ($d{=}2304$, 28 layers, 16 heads, 4 KV heads, SwiGLU 5120, RoPE, QK-norm, tied embeddings; 4{,}096-token context), the training loop, the post-training mixture and an audited evaluation ruler. The final run consumes \textbf{45.8B tokens} (41.5B main + 4.3B anneal; 233{,}078 steps of 196{,}608 tokens) on two A800s at \textbf{21.6k tokens/s} (31\% 6ND MFU) within a 21.9-day wall-clock budget. Data curation is the lever we can measure: removing 39.9\% of the candidate corpus lowers whole-corpus 8-gram repetition from 21.5\% to 9.2\%, while the modern architecture's validation-loss advantage over the legacy one is the same order as single-seed noise. After a same-ruler audit put V5 clean at 330/610 under the frozen \texttt{judge\_v5} rule, the final SFT-10.2 checkpoint reaches \textbf{334/610} (CMMLU-335 91/335, GSM8K-100 12/100); the +4-item edge over V5 clean is not statistically decisive (paired exact McNemar $p=0.769$), and it trades lower creative, code, safety and knowledge scores for higher agent, reasoning and translation.
 
-\textbf{Data, not architecture, is the lever we can actually measure.} Removing 39.9\% of the
-candidate corpus (deduplication, boilerplate, quality gates) drops whole-corpus 8-gram repetition from
-\textbf{21.5\%} to \textbf{9.2\%} and is the single largest change we made to the data side; swapping a
-legacy architecture for the modern one moves validation loss by $0.246/0.193/0.204$~nat at the
-0.5/1.0/1.5B-token checkpoints of a single seed, the same order as the $\pm0.2$~nat single-seed noise
-floor. The schedule is a WSD family: constant peak, then a 17{,}395-step decay that starts at 90.5\% of
-the budget (3.42B tokens, 9.5\%), with per-bucket decay multipliers (books $\times5$, wiki $\times4$,
-code $\times1.3$).
+\textbf{The ruler needed an audit before it could support any claim.} Our 610-item suite uses binary 0/1 rule-based judging with a calibration set before every batch; test--retest agreement is $\kappa{=}0.990$ ($\pm2$ items) and item sampling gives a $\pm19.5$-item 95\% interval. Judge versions are not interchangeable --- adjacent versions move six of eight anchor models by more than 10 points --- so models are compared only inside one frozen rubric, and the code column is executed rather than keyword-matched. We report negative results and non-significant gains: a tokenizer null result at our statistical power, an architecture swap whose effect is within single-seed noise, no measurable gain from a controlled chain-of-thought SFT arm, an implemented but unmeasured staged schedule, and the five lessons of the 500M pilot. The 500M pilot includes a second GPU without NVLink buying synchronisation rather than throughput, and a 510M trunk that does not match a 1B model on the same ruler.
 
-\textbf{Post-training is a mixture problem, and format problems masquerade as capability problems.}
-Three SFT arms trained on the 93\% checkpoint with 39{,}259 / 64{,}017 / 86{,}817 rows move our
-610-item ruler from 211 to 235 to \textbf{246} strict points, while chat empathy stays at 100\% for the
-first two sizes and falls to 40\% once technical rows dominate --- a dilution effect, not a capacity
-limit. The letter suite fails on \emph{slots}, not on format: salutation and signature appear in
-60--77\% of answers, but required facts appear in only 7--17\%, because the model learned to fill a
-template instead of copying the prompt. Rebuilding the prompts (assistant role, required-slot list) and
-keeping only samples whose slots appear verbatim raises the keep rate to 1{,}139 of 3{,}118 candidates.
-One dimension is different in kind: hallucination sits at \textbf{1/14} for \emph{every} arm we ever
-trained, because the model was never taught to answer ``that entity does not exist''; a 4{,}500-row
-anti-hallucination and science-mechanism block is the cheapest single fix on the board.
-
-\textbf{The ruler needed an audit before it could support any claim.} Our 610-item suite uses binary
-0/1 rule-based judging with a calibration set before every batch; test--retest agreement is
-$\kappa{=}0.990$ ($\pm2$ items), while item sampling gives a $\pm19.5$-item 95\% interval. Judge
-versions are \emph{not} interchangeable: adjacent board versions move six of eight anchor models by
-more than 10 points, so models are compared only inside one frozen rubric, and the code column is
-executed rather than keyword-matched. Under one ruler the strongest 1--1.7B external checkpoints reach
-396--404/610 and a 1.5B API anchor re-scored from its archived answers reaches 523 under the keyword ruler (585 after semantic re-judging); our best SFT
-arm reaches \textbf{338} semantic points and \textbf{279} under a scope-A ruler (semantic score minus knowledge/domain fact errors); the same ruler puts a 1.5B external checkpoint at 430. Partial-credit readings inflate small models ($\times1.27$) more than API models
-($\times1.05$), so they are reported only as an appendix.
-
-\textbf{The 500M pilot, reported as five lessons} (Section~\ref{sec:pilot}): deduplication is the
-largest data lever we found; a tokenizer null result at our statistical power; a second GPU without
-NVLink buys synchronisation, not throughput; an estimator audit corrected a two-fold under-count of duplicates; and a
-510M trunk does not match a 1B model on the same ruler. We also list what did not work and what is
-still running (Section~\ref{sec:status}), and we keep a deterministic pre-model safety gate in front of
-the model rather than relying on post-training for crisis handling.
-
-\textbf{December 2026 continuation.} Starting from the 93\% snapshot (step 169{,}500,
-33.33B tokens) we add 12.5B tokens with 20\% replay and a rebalanced Chinese-main mixture
-(new Chinese 56.6\%).  After 0.74B new tokens the held-out document-aligned validation loss falls
-from 3.9502 to \textbf{3.4463} ($-0.504$~nat).  A per-bucket diagnostic shows the format-maintenance
-buckets (agent trajectories, table QA) are already at 0.21/0.33~nat, so their quotas are cut to
-part-epoch maintenance.  We also correct a judge-side measurement error: a last-number rule marks
-all 117 tool-calling arithmetic/table answers wrong, while executing the emitted expressions shows
-28 were correct --- moving our expression-planning arm from 11/50 to 21/50 with no weight change.
-
-\textbf{December 2026 knowledge CPT and benchmark-aligned SFT.}  A fresh 2.5B-token knowledge
-continuation (V19) was trained from the raw 233k-step base on two A800s: the new pool supplies
-1.664B tokens (reasoning 699M, English 468M, filtered Chinese encyclopedia 497M) and the clean
-old core supplies 0.836B; every bucket stays below one pass.  CWT2.0-HQ (0.25B) was dropped after
-content QA exposed real court-document PII, and old mnbvc was dropped after a second filter still
-left soft advertisements in a fresh sample.  The SFT-free V19 base scores \textbf{2,892/11,582
-(24.97\%)} on the official CMMLU full test.  A two-stage SFT recovery (general 201{,}257 rows,
-then official-format MCQ 12{,}977 rows) raises this to \textbf{3,229/11,582 (27.88\%)}, +2.91pp
-over the base but only +0.28pp / +32 questions over V16 (27.60\%) --- a small, not yet reliable
-gain.  The 40\% target (4{,}633) is still 1{,}404 questions / 12.12pp away, and GSM8K-100 stays at
-9/100 before and after SFT.  Knowledge CPT alone did not close the gap; a further CMMLU
-continuation (SFT-3, 2{,}400 steps at $2\times10^{-7}$) completed but did not improve the
-335-question smoke subset (87/335 vs 94/335 for SFT-2).
-
-\textbf{December 2026 SFT-10: a same-ruler audit, a targeted repair and a full retrain.}
-Re-scoring the cached V5 clean answer sheets under the single rule judge \texttt{judge\_v5} moves
-its 610 score from the older semantic 361 to \textbf{330}; the first SFT-10 final therefore sits
-only three items behind (327 vs 330; paired exact McNemar $p=0.85$), not 34 behind. A targeted
-62{,}648-row repair from step 8000 (SFT-10.1) added the 24{,}652 unique safety/EQ/crisis rows
-that the first SFT-10 mixture never saw and removed persona-contaminated replay; it peaks at
-331/610 but gives up ground on the quick CMMLU-335 and GSM8K-100 checks. A full retrain from raw
-233k on a cleaned 307{,}680-row mixture (SFT-10.2; 3$\times$ safety/EQ, 2$\times$ creative,
-no name/persona leakage) reaches \textbf{334/610} on the same rule judge, with CMMLU-335
-91/335 (tied with V5 clean) and GSM8K-100 12/100 (vs 15). The four-item 610 edge is not
-statistically decisive (paired exact McNemar $p=0.769$: 54 SFT-only vs 50 V5-only), and the
-profile trades higher agent, reasoning and translation scores for lower creative, code, safety
-and knowledge. We report SFT-10.2 final as a new 610 point estimate, not a broad capability win;
-no bad-answer SFT, correction-pair SFT or DPO was used.
-
+\textbf{Release status.} The SFT-10.2 final checkpoint is released as a Hugging Face Transformers model (\texttt{WILL-GSL/Laniakea-1.5B}; native \texttt{Qwen3ForCausalLM} export, safetensors, config and 65k tokenizer; logit cosine 0.999833 against the source). Code, corpora, evaluation runners, per-row sheets and judge versions are in the source repository. This is a research preview: training used SFT only --- no RLHF/DPO, bad-answer SFT or correction-pair SFT --- and no red-team validation is reported.
 \end{abstract}
 
 \vspace{-0.4em}
 \noindent\textit{Code and artefacts:}\quad
 \href{https://github.com/Apple-TWININGS/Training-a-transformer-from-scratch}%
-{\texttt{github.com/Apple-TWININGS/Training-a-transformer-from-scratch}}
+{\texttt{github.com/Apple-TWININGS/Training-a-transformer-from-scratch}}\quad$\cdot$\quad
+\href{https://huggingface.co/WILL-GSL/Laniakea-1.5B}%
+{\texttt{huggingface.co/WILL-GSL/Laniakea-1.5B}}
 \vspace{0.4em}
 
 
 \section{The 1.5B main run (2026-11)}\label{sec:main15}
 A 1.51B-parameter decoder (d=2304, L=28, H=16, KV=4, SwiGLU 5120, RoPE, QK-norm, tied
-embeddings) was trained from scratch on a 36B-token budget with a Chinese-first curriculum
+embeddings) with a 65{,}536-token BPE vocabulary was trained from scratch on the 36B-token
+November budget, later extended to the final 45.8B-token run (Section~\ref{sec:dec-final}), with a
+Chinese-first curriculum
 (Chinese 47.7\%, English 18.0\%, code 25.4\%, math/CoT 7.5\%); throughput 21.4k tokens/s on two
 80GB GPUs (2-way DDP), MFU $\approx 31\%$ against the A800 BF16 peak. Validation loss
 (819,200 held-out tokens, CPU-only so as not to contend with training) fell from 2.846 at 84.5k
@@ -307,7 +233,7 @@ Our contributions are:
   answer is negative (gradient checkpointing costs 9\%; batching the Newton--Schulz iteration
   returns only 1.16$\times$ because the cost is matmul volume rather than launch count; and
   cutting the iteration from five steps to three moves the update direction by up to 20\%),
-  an not yet measured staged schedule reported as a recipe rather than as a result, plus a KV cache
+  a not-yet-measured staged schedule reported as a recipe rather than as a result, plus a KV cache
   validated by token identity rather than by inspecting samples
   (Section~\ref{sec:throughput}).
 \item A capability ruler of \textbf{610 items} over \textbf{19 dimensions} with an
@@ -442,8 +368,9 @@ conclusion an independent reader drew from the artefact, and the one that shaped
 
 \textbf{2. Tokenizer choice is a null result at our power.} Under an equal-token protocol with eight
 tokenizers, bits-per-byte ordering and compositional-generalisation ordering disagree, and none of the
-15 larger-tier tokenizer pairs separates at $t\ge3$. We adopt BPE-32k on downstream grounds and report
-BPB only as descriptive. (Appendix~\ref{app:pilot-a}.)
+15 larger-tier tokenizer pairs separates at $t\ge3$. For the 500M pilot we adopt BPE-32k on
+downstream grounds and report BPB only as descriptive (Appendix~\ref{app:pilot-a}); the 1.5B main
+run uses the 65{,}536-token vocabulary.
 
 \textbf{3. A second GPU without NVLink buys synchronisation, not throughput.} The ``two GPUs that do
 not add up'' experiment: the allreduce bill equals the compute it adds, and the run only recovers
@@ -738,14 +665,14 @@ this test and were withdrawn: a ``slightly better than Gemma'' reading, and a
 
 \section{Scaling to 1.5B: architecture, throughput, and a negative result}
 
-\paragraph{Budget history, stated once.} Three numbers appear in earlier drafts and are
-reconciled here. The \textbf{31B} figure was the v1.0 plan ($1{,}261{,}393$ steps of 24{,}576
-tokens). After the corpus audit reported in Section~\ref{sec:audit} the plan was extended to
-\textbf{36B} (183{,}105 steps of 196{,}608 tokens, $\texttt{accum}\,8$), which is the budget the
-run is currently consuming. A continuation of \textbf{+10B to 20B} from the 90.5\% checkpoint
-(stored as \texttt{vault/resume\_000165500\_preanneal.pt}) is
-planned, bringing the total to 46B--56B. The 45B column that used to sit beside the 30B one has been removed: it belonged to the
-superseded plan and carried no capability claim.
+\paragraph{Budget history, stated once.} The final 1.5B run consumes \textbf{45.8B tokens}
+(41.5B main + 4.3B anneal; 233{,}078 steps of 196{,}608 tokens), extending the November
+\textbf{36B} main-run budget (183{,}105 steps of 196{,}608 tokens, $\texttt{accum}\,8$) to
+45.8B; the last 32{,}328 steps form the WSD decay tail (Section~\ref{sec:dec-final}). The
+\textbf{31B} figure was the v1.0 plan
+($1{,}261{,}393$ steps of 24{,}576 tokens); the \textbf{45B} budget in the architecture
+trade-off and the once-proposed \textbf{46B--56B} continuation are plan-era figures. They are
+retained only where explicitly marked as plan-era and carry no capability claim.
 
 \label{sec:scaling-1.5b}
 
@@ -772,7 +699,7 @@ over $\ge$5k-step windows are.}
 \end{figure}
 
 
-Fixing the token budget at the then-planned 45B (now superseded by 36B), the
+Fixing the token budget at the plan-era 45B (superseded first by 36B and finally by the 45.8B run), the
 data-to-parameter ratio was the variable of interest. Table~\ref{tab:param-tradeoff} lists the three candidates we measured on
 a single A800 (bf16 with fp32 master weights,
 \texttt{expandable\_segments} enabled, \texttt{torch.compile} on).
@@ -781,8 +708,8 @@ a single A800 (bf16 with fp32 master weights,
 \centering
 \caption{Architecture candidates. Throughput is measured on one A800 at sequence
 length 2{,}048; the two-GPU column applies the measured scaling factor of
-$1.64\times$. Cost assumes \textyen 11/hour for two GPUs. The 30B wall clock is the earlier budget; the 45B plan it was originally computed for is
-superseded by the 36B budget and is therefore not shown.}
+$1.64\times$. Cost assumes \textyen 11/hour for two GPUs. The 30B wall clock is a plan-era budget; the 45B plan it was originally computed for is
+superseded first by 36B and finally by 45.8B, and is therefore not shown.}
 \label{tab:param-tradeoff}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -799,7 +726,7 @@ A     & 1{,}363{,}237{,}888 & 8 & 76.3\,GB & 15{,}784 & 25{,}885 & 13.4\,d \\
 
 $^\dagger$ Sequence length 4{,}096; the 30B-era rows used 2{,}048.
 
-Candidate B corresponds to $45/1.514=29.7\times$ at the adopted budget (and
+Candidate B corresponds to $45/1.514=29.7\times$ at the plan-era 45B budget (and
 $19.8\times$ at 30B) --- a \emph{deliberate} over-training beyond the 20$\times$
 compute-optimal point --- whereas 1.22B corresponds to $24.6\times$ at 30B and
 $36.9\times$ at 45B.
@@ -2157,32 +2084,35 @@ SFT-10.2 (raw 233k, 307{,}680 rows, 6{,}000 steps) reaches \textbf{334/610} with
 91/335 tied to V5 clean and GSM8K-100 12/100 (V5 clean 15/100).  Paired exact McNemar for the
 610 difference is $p=0.769$ (54 vs 50); the gain is not statistically decisive and trades lower
 creative/code/safety/knowledge for higher agent/reasoning/translation.  Full audit:
-\texttt{docs/audit/sft10-1-sft10-2-20261225.md}; local logs are in
+\texttt{docs/audit/sft10-1-sft10-2-20261225.md}; the associated logs are in
 \texttt{logs/sft101-20261225/} and \texttt{logs/sft102-20261225/}.  V19 SFT-2 retains the
-official-full CMMLU best (27.88\%); no HF release has been cut.
+official-full CMMLU best (27.88\%). The SFT-10.2 final checkpoint is released on Hugging Face as
+\texttt{WILL-GSL/Laniakea-1.5B} (native \texttt{Qwen3ForCausalLM} export; logit cosine 0.999833,
+max $|\Delta|$ 0.2923); other arms remain custom PyTorch checkpoints.
 
 \paragraph{Corpus versions.} \texttt{corpus-v20} holds \textbf{33{,}026{,}524{,}661} tokens over
 78 profiles in 128 shards, with a ledger that reconciles against the disk shard by shard (net
 difference $+0$). The successor used for the 1.5B run, \texttt{corpus-v21}, holds \textbf{44.7B}
-tokens across 33 buckets, of which \textbf{45.8B} is allocated by the active quota (36.0B for the November run plus a 4.3B anneal extension).
+tokens across 33 buckets, and the final quota allocates \textbf{45.8B} tokens (main 41.5B + 4.3B
+anneal), extending the November 36.0B budget.
 Document-level exact comparison over 70{,}500{,}225 documents finds \textbf{zero} cross-profile
 duplicates, and the 8-gram audit puts whole-corpus repetition at \textbf{9.2\%}
 (Figure~\ref{fig:repetition}).
 
 \paragraph{The 1.5B run.} Architecture: $d{=}2304$, 28 layers, 16 heads, 4 KV heads, SwiGLU
 $d_{ff}{=}5120$, QK-norm, tied embeddings, 4{,}096-token context, \textbf{1{,}513{,}627{,}776}
-parameters. Budget: \textbf{45.8B tokens} $=$ 233{,}078 steps of 196{,}608 tokens
-(\texttt{micro 3} $\times$ \texttt{seq 4096} $\times$ \texttt{accum 8} on two A800s); the earlier
-31B plan was extended after the audit summarised in Section~\ref{sec:audit}. At the time of
-writing the run is \textbf{94.3\%} through this budget (33.95B tokens seen, step 172{,}680 of
-183{,}105, 21{,}420 token/s sustained; Figure~\ref{fig:val}); the remaining
-\textbf{10.4B} tokens are expected to finish on 2026-11-26. A snapshot is reserved at 93\% so that a
-further \textbf{+10B to 20B} continuation (46B--56B total) can start from a known state.
+parameters. Final budget: \textbf{45.8B tokens} $=$ 233{,}078 steps of 196{,}608 tokens
+(\texttt{micro 3} $\times$ \texttt{seq 4096} $\times$ \texttt{accum 8} on two A800s), extending
+the November 36.0B budget to a final 45.8B (main 41.5B + 4.3B anneal); the run completed at
+21.6k tokens/s sustained (31\% 6ND MFU; Figure~\ref{fig:val}). The earlier 31B plan and the once-proposed 46B--56B
+continuation were not used; the final run is the 45.8B-token run of Section~\ref{sec:dec-final}.
 
-\paragraph{Inference and portability.} The final 1.5B checkpoint exports to a standard HF
+\paragraph{Inference and portability.} The 1.5B checkpoint exports to a standard HF
 format and runs outside the training stack: because the trunk carries QK-norm, the export target is
-the Qwen3 architecture, and the re-implemented forward matches the source model with logit cosine
-\textbf{0.999972}. Converting to GGUF and quantising to q4\_k\_m (898\,MB) yields a single file that
+the Qwen3 architecture. The released SFT-10.2 final safetensors export matches its source
+checkpoint with logit cosine \textbf{0.999833} (max $|\Delta|$ 0.2923); the earlier November
+export used for the portability test matched at cosine 0.999972. Converting to GGUF and
+quantising to q4\_k\_m (898\,MB) yields a single file that
 runs on commodity hardware. On a four-year-old 4\,GB mobile GPU (Radeon Pro 5500M) the stock Boot Camp
 driver exposes only Vulkan 1.1, which current llama.cpp rejects; after installing a community-signed
 Adrenalin package through Device Manager, the same GGUF runs at \textbf{882} prompt tokens/s and
@@ -2381,12 +2311,12 @@ capability ceiling: the model was never taught the refusal form. A 4{,}500-row b
 false-premise answers of the shape ``I cannot find that identifier; it does not exist'', plus 1{,}500
 science-mechanism items --- has been added to the delivery mixture and is trained with a $\times3$
 sampling weight. The expected recovery is roughly \textbf{+7 points} (1/14 to at least 8/14); the
-measured value will be filled in once that arm completes on 2026-11-26. The prediction is left on the
-record here on purpose.
+arm was scheduled for 2026-11-26 and its measured recovery is not part of the claims reported here.
+The prediction is left on the record on purpose.
 
 \section{Next steps}
 
-\paragraph{1.5B dense (locked, awaiting launch).} The configuration we settled on is
+\paragraph{1.5B dense (launched; completed at 45.8B tokens).} The configuration we settled on is
 $d{=}2304$, 28 layers, 16 heads (head width 144), 4 KV heads, SwiGLU with
 $d_{ff}{=}5120$, RoPE, RMSNorm with QK-normalisation on the query/key projections, tied
 embeddings, a 65k vocabulary and a 4{,}096-token context:
@@ -2396,9 +2326,9 @@ shape was rejected because at equal nameplate size it becomes 1.531B parameters,
 73.5\,GB of activation memory, and the 1--3\% effect it is supposed to buy is below our
 benchmark's resolution. The budget is \textbf{45.8B tokens} ($30.2\times$ the parameter
 count --- deliberately over-trained); the 33.03B-token corpus covers 0.92 epochs of it,
-with \textbf{+15.5B} of newly measured supply available. The launch is also the first to use
-the staged schedule of Table~\ref{tab:stages}; the boundary checkpoints it produces are
-what will let us price the recipe afterwards.
+with \textbf{+15.5B} of newly measured supply available. The final run used the WSD schedule of
+Section~\ref{sec:dec-final}; the staged schedule of Table~\ref{tab:stages} remains implemented but
+unmeasured (Section~\ref{sec:throughput}).
 
 \paragraph{The remaining data gap, stated as a target mix.} Composition, not volume, is
 now the open item. By tokens the 1B run wants Chinese 35\%, English 20\%, code 20\%
