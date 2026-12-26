@@ -1,12 +1,12 @@
 # Laniakea-1.5B
 
-**A 1.5B-parameter language model trained from scratch on 2 × A800.**
+**A 1.51B-parameter decoder-only language model trained from scratch on 2 × A800 (45.8B tokens), Chinese-first, with a custom 65k tokenizer and an audited evaluation ruler.**
 
-[中文 README](README.zh.md) · [Technical report (PDF)](paper/paper.pdf) · [Latest SFT-10 audit](docs/audit/sft10-1-sft10-2-20261225.md) · [Model card](docs/MODEL_CARD.md)
+[Hugging Face weights](https://huggingface.co/WILL-GSL/Laniakea-1.5B) · [中文 README](README.zh.md) · [Technical report (PDF)](paper/paper.pdf) · [Latest SFT-10 audit](docs/audit/sft10-1-sft10-2-20261225.md) · [Model card](docs/MODEL_CARD.md)
 
 Laniakea-1.5B is a research project about how far a small, fully self-trained language model can go: a custom tokenizer, a 45.8B-token pre-training run, audited data, and an evaluation stack whose ruler is checked before its scores are trusted. It is not a wrapper around Qwen, Llama, or another base model; the weights start from random initialization.
 
-> **Status:** research preview; no public Hugging Face release yet. The repository contains several arms for different objectives, not one universal checkpoint — choose by task profile.
+> **Status:** research preview. **SFT-10.2 final** is released on Hugging Face as [`WILL-GSL/Laniakea-1.5B`](https://huggingface.co/WILL-GSL/Laniakea-1.5B) — native `Qwen3ForCausalLM`-compatible safetensors, loadable with `AutoModelForCausalLM`, no `trust_remote_code`. The repository also contains other arms as custom PyTorch checkpoints for different objectives; choose by task profile.
 
 ## At a glance
 
@@ -20,7 +20,7 @@ Laniakea-1.5B is a research project about how far a small, fully self-trained la
 | **Knowledge CPT** | V19: +2.5B tokens from raw 233k (step 245,716) |
 | **Latest SFT** | SFT-10.2 final: raw 233k base + 307,680 rows, 6,000 packed steps |
 | **Languages** | Chinese-first with English; some multilingual material appears in evaluation and SFT data |
-| **Release** | Research checkpoints only; no packaged Hugging Face model yet |
+| **Release** | SFT-10.2 final on [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B) (`model.safetensors` + Qwen3-compatible config/tokenizer, MIT); other arms are custom `.pt` checkpoints |
 
 ## Model family: which checkpoint for what?
 
@@ -33,6 +33,8 @@ Laniakea-1.5B is a research project about how far a small, fully self-trained la
 | **V7d** | Experimental story arm | Story judge **1.20/5** (best story arm, still weak) |
 
 The arms were trained for different objectives and are not one scoreboard. In particular, V5 clean's semantic 361 and SFT-10.2's rule 334 are different rulers and must not be subtracted from each other.
+
+Only **SFT-10.2 final** is packaged on Hugging Face; the other arms are custom PyTorch checkpoints loaded by this repository's runners.
 
 ## Latest results: SFT-10
 
@@ -66,8 +68,8 @@ External benchmarks and quick benchmark subsets are deliberately not repeated he
 - **Data:** 307,680 rows / 248,182 unique prompts / 52.38M tokens. Mixture: cleaned SFT-10 base 223,530 rows + the previously omitted E safety/EQ set 24,652 rows ×3 + `e_creative` 10,194 rows ×2. Old low-quality safety/empathy buckets and name/persona-tagged rows were removed; two known near-paraphrase replay prompts were dropped.
 - **Optimisation:** raw 233k init; 6,000 packed steps, batch 2 × 2048, lr 1e-6, 100-step warmup, block-diagonal attention mask, no replacement; final loss 1.9589.
 - **No bad-answer SFT, correction-pair SFT or DPO** was used.
-- **Checkpoint (002):** `/root/autodl-tmp/ckpt_sft_v102_full.pt`
-- **Training data (002):** `/root/autodl-tmp/sft_v20/sft10_2_full_mix_v1.jsonl`
+- **Checkpoint:** `<CKPT_DIR>/ckpt_sft_v102_full.pt`
+- **Training data:** `<CKPT_DIR>/sft_v20/sft10_2_full_mix_v1.jsonl`
 
 SFT-10.1 was a targeted repair from SFT-10 step 8000 (62,648 rows, 2,357 steps, lr 3e-7). It reached 610 = 331 at step 1200 but did not recover the broader evaluation profile, so it was not adopted. Details are in the [SFT-10 audit](docs/audit/sft10-1-sft10-2-20261225.md).
 
@@ -85,26 +87,55 @@ SFT-10.1 was a targeted repair from SFT-10 step 8000 (62,648 rows, 2,357 steps, 
 - **Strong reasoning or arithmetic.** External benchmarks are still weak across the family and are not promoted as capabilities here; full numbers and caveats are in the [technical report](paper/paper.pdf).
 - **Code / precise instruction following.** V5 clean's code dimension is 4/25 and SFT-10.2's is 2/25 on 610; the specialised V11 arm is the right place to start for code/tool experiments.
 - **Statistical certainty.** The 610 +4 edge over V5 clean is within noise (p = 0.769), and the same model loses on creative and code.
-- **Product safety.** No red-team or HF release has been done. The serving path has a deterministic pre-model crisis gate; it is a safety net, not a complete policy. Do not use it for high-stakes legal, medical or financial advice without human review.
+- **Product safety.** No red-team has been done; the Hugging Face export is a research-preview checkpoint, not a safety-reviewed release. The serving path has a deterministic pre-model crisis gate; it is a safety net, not a complete policy. Do not use it for high-stakes legal, medical or financial advice without human review.
 
 ## Evaluation
 
 - **610 clean** — internal regression board with 12 dimensions. The primary current ruler is the deterministic `judge_v5` rule score; the older semantic ruler is reported separately. The current rule high is **SFT-10.2 final 334/610**; V5 clean is 330 rule / 361 semantic.
 - **Pilot-50** — 5 categories × 10 items (knowledge, reasoning, safety, writing, product); deterministic checks plus rubric. V5 clean 24/50, V11 27/50, V7d 23/50.
+- **Ruler noise** — test–retest Cohen's κ = 0.990 (608/610 agreement, ±2 items); item-sampling 95% interval ±19.5 items (±3.2 points). Judge versions are not interchangeable, and scores are only comparable within one frozen ruler.
 - **External benchmarks and quick subsets** — CMMLU, GSM8K and other external suites are documented in the [technical report](paper/paper.pdf). They are not the headline here because the current results are not competitive yet; the README keeps the internal 610 board as its primary regression signal.
 
-The [technical report](paper/paper.pdf) and [SFT-10 audit](docs/audit/sft10-1-sft10-2-20261225.md) describe the rulers, paired tests, data audits and negative results in detail.
+We report negative results and non-significant gains. The [technical report](paper/paper.pdf) and [SFT-10 audit](docs/audit/sft10-1-sft10-2-20261225.md) describe the rulers, paired tests, data audits and negative results in detail.
 
 ## Usage
 
-This is a research repository, not a self-contained Hugging Face package yet. The current models are custom PyTorch checkpoints (`model` state_dict + `meta`) on the training host; they are evaluated by the repository's own runners, not by `AutoModel.from_pretrained`.
+### Hugging Face (SFT-10.2 final)
+
+The SFT-10.2 final weights are available as a standard Transformers checkpoint: [`WILL-GSL/Laniakea-1.5B`](https://huggingface.co/WILL-GSL/Laniakea-1.5B). No `trust_remote_code` is needed; the export uses the native `Qwen3ForCausalLM` architecture and matches the source checkpoint (logit cosine 0.999833, max |Δ| 0.2923).
+
+```python
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+repo_id = "WILL-GSL/Laniakea-1.5B"
+tokenizer = AutoTokenizer.from_pretrained(repo_id)
+model = AutoModelForCausalLM.from_pretrained(
+    repo_id, torch_dtype=torch.bfloat16, device_map="auto"
+).eval()
+
+prompt = "问：中国的首都是哪里？\n答："
+inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+with torch.no_grad():
+    out = model.generate(
+        **inputs, max_new_tokens=64, do_sample=False,
+        pad_token_id=tokenizer.pad_token_id,
+    )
+print(tokenizer.decode(out[0][inputs.input_ids.shape[1]:], skip_special_tokens=True))
+```
+
+Use `问：…\n答：` completion prompts; no chat template is shipped.
+
+### Custom PyTorch checkpoints (other arms)
+
+The other arms (V5 clean, V19 SFT-2, V11 HardBench, V7d) are custom PyTorch checkpoints (`model` state_dict + `meta`) under `<CKPT_DIR>` on the training host; they are loaded by the repository's own runners, not by `AutoModel.from_pretrained`.
 
 ```bash
 # repository smoke tests
 python -m pytest -q
 ```
 
-Weights and evaluation outputs are on the 002 host under `/root/autodl-tmp/`; the exact paths, training commands and evaluation logs are listed in the [SFT-10 audit](docs/audit/sft10-1-sft10-2-20261225.md) and the [technical report](paper/paper.pdf). A public HF/GGUF package is still on the release checklist.
+Exact training commands, checkpoint paths and evaluation logs are listed in the [SFT-10 audit](docs/audit/sft10-1-sft10-2-20261225.md) and the [technical report](paper/paper.pdf).
 
 ## Documentation
 
@@ -133,3 +164,12 @@ docs/           audits, boards, model cards and runbooks
 See [LICENSE](LICENSE). Model weights and data artefacts are produced by this repository; third-party evaluation models retain their own licences.
 
 This project is a human–AI collaboration: 夜神月GSK set the direction and evaluation criteria; the DeepSeek Agent handled training, evaluation, data audits and engineering execution. Both sides keep the same rule: verify before training, and check the ruler before believing the score.
+
+## Roadmap / release checklist
+
+- [x] Hugging Face safetensors + `config.json` + tokenizer files (SFT-10.2 final, [WILL-GSL/Laniakea-1.5B](https://huggingface.co/WILL-GSL/Laniakea-1.5B))
+- [ ] GGUF / 4-bit quantization
+- [ ] public evaluation runner for reproducible 610 / external results
+- [ ] red-team and policy document
+- [ ] same-`b2` restart control and seed study (open items in the technical report)
+- [ ] package other arms (V5 clean, V11, V7d, V19)
