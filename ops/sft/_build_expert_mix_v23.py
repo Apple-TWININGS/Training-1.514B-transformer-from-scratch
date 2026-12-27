@@ -62,6 +62,10 @@ DOMAIN_SOURCES = {
         ("english_grammar", "english/english_grammar.gated.jsonl", "english_grammar"),
         ("english_qa", "english/english_qa.gated.jsonl", "english_qa"),
     ],
+    # V23 vertical-arithmetic remediation ("lesson"): scratch_vertical + 30% replay
+    "lesson_reasoning": [
+        ("scratch_vertical", "reasoning/scratch_vertical.gated.jsonl", "arith_vertical"),
+    ],
 }
 
 DEFAULT_SHARES = {
@@ -74,6 +78,7 @@ DEFAULT_SHARES = {
         "translation": 0.35, "english_vocab": 0.30,
         "english_grammar": 0.28, "english_qa": 0.07,
     },
+    "lesson_reasoning": {"scratch_vertical": 1.0},
 }
 
 DEFAULT_REPLAY_SHARES = {
@@ -85,6 +90,10 @@ DEFAULT_REPLAY_SHARES = {
     "english": {
         "safety_eq": 0.18, "agent": 0.10, "english_fmt": 0.20,
         "v5_replay": 0.25, "knowledge": 0.27,
+    },
+    "lesson_reasoning": {
+        "safety_eq": 0.25, "agent": 0.15, "english_fmt": 0.08,
+        "v5_replay": 0.22, "knowledge": 0.30,
     },
 }
 

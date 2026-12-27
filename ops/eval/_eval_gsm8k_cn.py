@@ -22,6 +22,8 @@ from tokenizers import Tokenizer  # noqa: E402
 
 TOK = "<CKPT_DIR>/tokenizer65k/tokenizer.json"
 
+from _arith_extract import extract_answer, extract_gold  # noqa: E402
+
 
 def norm_num(s: str) -> str:
     s = s.strip().replace(",", "").replace("，", "")
@@ -45,8 +47,8 @@ def main() -> int:
     for i, r in enumerate(rows):
         prompt = f"问：{r['q']}\n答："
         ans = ev.gen(model, tok, prompt, max_new=a.max_new)
-        got = norm_num(ans.split("答案")[-1]) or norm_num(ans)
-        gold = norm_num(str(r["ans"]))
+        got = extract_answer(ans)
+        gold = extract_gold(str(r["ans"]))
         good = got != "" and got == gold
         ok += good
         recs.append({"i": i, "q": r["q"], "gold": gold, "got": got, "ok": good, "raw": ans[:800]})

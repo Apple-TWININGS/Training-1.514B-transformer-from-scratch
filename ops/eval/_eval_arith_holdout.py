@@ -36,22 +36,10 @@ spec = importlib.util.spec_from_file_location("ev610", REPO / "ops/eval/_eval610
 ev = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ev)
 
+from _arith_extract import extract_answer, extract_gold, same_number  # noqa: E402
 
 def norm_num(s: str) -> str:
-    s = s.strip().replace(",", "").replace("，", "")
-    if "答案" in s:
-        s = s.split("答案")[-1]
-    m = re.search(r"-?\d+(?:\.\d+)?(?:/\d+)?", s)
-    return m.group(0) if m else ""
-
-
-def same_number(got: str, gold: str) -> bool:
-    if got == gold:
-        return True
-    try:
-        return abs(float(got) - float(gold)) < 1e-9
-    except Exception:
-        return False
+    return extract_answer(s)
 
 
 def main() -> int:
@@ -62,6 +50,8 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--name", default="model")
     ap.add_argument("--max-new", type=int, default=256)
+    ap.add_argument("--ban", type=int, default=0,
+                    help="n-gram repeat ban; 0 = off (required for vertical-arithmetic outputs)")
     a = ap.parse_args()
 
     rows = [json.loads(l) for l in open(a.data, encoding="utf-8") if l.strip()]
@@ -72,9 +62,9 @@ def main() -> int:
     recs = []
     for i, r in enumerate(rows, 1):
         prompt = str(r["q"])
-        ans = ev.gen(model, tok, prompt, max_new=a.max_new)
+        ans = ev.gen(model, tok, prompt, max_new=a.max_new, ban=a.ban)
         got = norm_num(ans)
-        gold = norm_num(str(r["want"]))
+        gold = extract_gold(str(r["want"]))
         good = bool(got) and same_number(got, gold)
         ok += int(good)
         kind = str(r.get("kind", "?"))

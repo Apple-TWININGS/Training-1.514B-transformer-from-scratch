@@ -120,6 +120,7 @@ def main() -> int:
     ap.add_argument("--name", default="model")
     ap.add_argument("--max-new", type=int, default=0, help="override per-type generation limit")
     ap.add_argument("--subject", default="", help="only this subject (reasoning|english)")
+    ap.add_argument("--ban", type=int, default=3, help="n-gram repeat ban (3 keeps parity with earlier runs)")
     a = ap.parse_args()
 
     items = [json.loads(l) for l in open(a.data, encoding="utf-8") if l.strip()]
@@ -134,7 +135,7 @@ def main() -> int:
     for i, it in enumerate(items, 1):
         prompt = f"问：{it['q']}\n答："
         mn = a.max_new or MAX_NEW.get(it["type"], 160)
-        raw = ev.gen(model, tok, prompt, max_new=mn)
+        raw = ev.gen(model, tok, prompt, max_new=mn, ban=a.ban)
         ok, got, note = score_item(it, raw)
         ok_n += int(ok)
         by_skill.setdefault(it["skill"], [0, 0])
