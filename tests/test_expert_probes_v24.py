@@ -33,6 +33,7 @@ def _gold_answer(r):
 
 def test_probe_files_and_scorer():
     files = sorted((ROOT / "docs/bench/expert_probes_v24").glob("*.jsonl"))
+    files = [f for f in files if f.name != "all.jsonl"]
     assert len(files) == 6
     rows = []
     for f in files:
