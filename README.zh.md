@@ -184,7 +184,7 @@ SFT-10.1 是从 SFT-10 step 8000 做的定向修复（62,648 行、2,357 步、l
 
 ## 评测
 
-- **610 clean**：内部 12 维回归榜。当前主口径是确定性的 `judge_v5` 规则分；旧语义分单独报告。当前内部规则最高为 **V22 MoE 341/610**；V21 code/tool 339、V21 story 337、已发布的 SFT-10.2 final 334、V5 clean 330（旧语义 361）。这些都是同一冻结尺子的点估计，不是显著性结论。
+- **610 clean**：内部 12 维回归榜。当前主口径是确定性的 `judge_v5` 规则分；旧语义分单独报告。当前内部规则最高为 **V22 MoE 341/610**；V21 code/tool 339、V21 story 337、已发布的 SFT-10.2 final 334、V5 clean 330（旧语义 361）。这些都是同一冻结尺子的点估计，不是显著性结论。**2026-12-28 起，专家/算术臂的主通用分改为 610-core（470 题 = 610 减去 140 道专业 `domain` 题，占原卷 23%）**；旧 610 保留为历史口径，domain 单独作诊断。610-core 下：V23 6 专家联合微调 **259/470**、V22 MoE 258、V21 code/tool 256、V23b B 256、V23b A 255、SFT-10.2 250、V23 推理 252、V23 英语 248。构成、`--core-exclude` 与完整表见 [610-core 报告](docs/bench/board610-core-20261228.md)。
 - **HardBench v1**：90 道确定性题（arith 30、table 20、inject 12、benign 8、agent 20）。V11 37/90、V21 code/tool 33/90、V22 MoE 27/90；V21 code/tool 的 HardBench-code 为 21/30，tool arith/table 为 26/30 和 10/10。
 - **内部 30 题故事探针**：greedy 表面指标加人工阅读。V21 story creative 均值 268 字，V22 MoE 182 字，SFT-10.2 143 字。这不是 LLM judge 的替代品；V21/V22 还没有跑官方 0–5 分 judge。
 - **Pilot-50**：知识、推理、安全、写作、产品五类 ×10 题；确定性判据 + rubric。V5 clean 24/50，V11 27/50，V7d 23/50。

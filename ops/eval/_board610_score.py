@@ -40,6 +40,8 @@ def main() -> int:
     ap.add_argument("--name", default="")
     ap.add_argument("--repo", default=".")
     ap.add_argument("--out", default=None, help="落盘路径（UTF-8 JSON）；不传只打印")
+    ap.add_argument("--core-exclude", default="domain",
+                    help="comma-separated dims excluded from the core score (default: domain)")
     a = ap.parse_args()
     repo = pathlib.Path(a.repo).resolve()
     sys.path.insert(0, str(repo / "dist/judge_v5"))
@@ -76,6 +78,9 @@ def main() -> int:
         by_dim_p[r.get("dim") or it.get("dim") or "?"][1] += 1
     total = sum(x[0] for x in by_suite.values())
     n = sum(x[1] for x in by_suite.values())
+    core_excl = {d.strip() for d in a.core_exclude.split(",") if d.strip()}
+    core_ok = sum(v[0] for k, v in by_dim.items() if k not in core_excl)
+    core_n = sum(v[1] for k, v in by_dim.items() if k not in core_excl)
     partial_total = sum(x[0] for x in by_suite_p.values())
     out = {"name": a.name or pathlib.Path(a.answers).stem,
            "judge": "v5.6+patch+key1123b", "n": n, "total": total,
@@ -86,6 +91,8 @@ def main() -> int:
            "partial_rate": round(100.0 * partial_total / max(1, n), 1),
            "dims_partial": {k: {"score": round(v[0], 1), "n": v[1]}
                             for k, v in sorted(by_dim_p.items())},
+           "core": {"exclude_dims": sorted(core_excl), "ok": core_ok, "n": core_n,
+                    "rate": round(100.0 * core_ok / max(1, core_n), 1)},
            "missing_bench_keys": missing}
     line = json.dumps(out, ensure_ascii=False)
     print(line)
