@@ -14,7 +14,7 @@ Laniakea-1.5B is a research project about how far a small, fully self-trained la
 
 > **Status:** research preview. **SFT-10.2 final** is released on Hugging Face as [`WILL-GSL/Laniakea-1.5B-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) — native `Qwen3ForCausalLM`-compatible safetensors, loadable with `AutoModelForCausalLM`, no `trust_remote_code`. The project also has other arms as custom PyTorch checkpoints on the training host (not redistributed); choose by task profile.
 
-V21 code/tool, V21 story, and the V22 MoE prototype are internal research arms; they are not part of the Hugging Face release. See [V21 specialist arms](docs/bench/v21-expert-arms-20261227.md) and [V22 MoE Phase 1](docs/bench/moe-v22-phase1-20261227.md).
+V21 code/tool, V21 story, the V22 MoE prototype, the V23 MLP-only experts and the V23 6-expert MoE are internal research arms; they are not part of the Hugging Face release. See [V21 specialist arms](docs/bench/v21-expert-arms-20261227.md), [V22 MoE Phase 1](docs/bench/moe-v22-phase1-20261227.md), [V23 experts](docs/bench/v23-expert-arms-20261227.md) and [V23 6-expert MoE](docs/bench/moe-v23-6expert-20261227.md).
 
 ## At a glance
 
@@ -27,7 +27,7 @@ V21 code/tool, V21 story, and the V22 MoE prototype are internal research arms; 
 | **Pre-training** | 45.8B tokens (41.5B main + 4.3B anneal) on 2 × A800 80GB; ~21.6k tokens/s; raw 233k-step base |
 | **Knowledge CPT** | V19: +2.5B tokens from raw 233k (step 245,716) |
 | **Latest released SFT** | SFT-10.2 final: raw 233k base + 307,680 rows, 6,000 packed steps |
-| **Latest internal** | V21 code/tool **610 339**, V21 story **610 337**, V22 MoE **610 341** (research; not released) |
+| **Latest internal** | V21 code/tool **610 339**, V21 story **610 337**, V22 MoE **610 341**; V23 MLP-only experts 332/330, V23 6-expert MoE **335** (after 1,000-step joint fine-tune 339) (research; not released) |
 | **Languages** | Chinese-first with English; some multilingual material appears in evaluation and SFT data |
 | **Release** | SFT-10.2 final on [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) (`model.safetensors` + Qwen3-compatible config/tokenizer, MIT); other arms are custom `.pt` checkpoints on the training host (V21/V22 are internal only) |
 
@@ -61,6 +61,12 @@ The post-SFT-10 work moved from one general SFT arm to domain-specialised arms a
 - **V21 code/tool** is the current code/tool arm: 610 339 and HardBench 33/90. Against V20 code/tool it gains 14 HardBench items, 19 code items and 26 tool-arith items; against V11 it trades 4 HardBench items for a much stronger 610 (339 vs 317), code (21/30 vs 8/30) and tool arith (26/30 vs 22/30).
 - **V21 story** improves short/medium stories: 30-probe creative average rose from 143 chars (SFT-10.2) to 268, and creative is 14/30. Long-form remains weak (raw long probes 583/259/496 chars; Q&A 198/675/756), and 3 of 10 creative probe answers are under 120 chars.
 - **V22 MoE** is a 4-expert same-base prototype: shared SFT-10.2 attention/embedding/norm; expert MLPs from SFT-10.2, V5 clean, V21 code/tool and V21 story; top-2 router; 4.49B total parameters (2 experts active per token). Initial router 610 = 335; after 3,000 router-only steps = **341**. It still loses specialist strengths: HardBench 27/90 (V21 code/tool 33) and story creative 182 (V21 story 268). The top-1 inference diagnostic did not help (HardBench 27/90; creative 156). **It is a slightly stronger general mixture, not an expert superposition.** Router training shifts code/tool toward expert 2 and story toward expert 3, but expert 3 is also used heavily for general data and expert 1 (V5 clean) remains weak. Details: [V21 arms](docs/bench/v21-expert-arms-20261227.md) · [V21 story samples](docs/bench/v21-story-examples-20261227.md) · [V22 MoE Phase 1](docs/bench/moe-v22-phase1-20261227.md).
+
+### V23 MLP-only experts and 6-expert MoE (internal, negative result)
+
+- Two same-base experts were trained MLP-only from SFT-10.2 (attention/embedding/norm frozen; 990,904,320 / 1,513,627,776 parameters trainable, 84 tensors): reasoning/arithmetic (3,000 steps) and English/translation (2,000 steps), lr 4e-7. Their MLP weights moved only 0.14%/0.16% (relative L2); attention/embedding changed by 0. 610 **332 / 330**, HardBench v1 28/90 and 27/90, arithmetic holdout 13/198 vs base 6/198, expert suite 24/76 and 25/76 vs base 25/76: no specialist gain. Data mix, quality gate and the audit of the unreliable Qwen-7B teacher are in the [V23 expert report](docs/bench/v23-expert-arms-20261227.md).
+- A 6-expert MoE (4 V22 experts + the two V23 MLP-only experts) with random gate `N(0,0.02)`, `aux=0.02`, top-2 and 6,000 router-only steps: **610 335** (V22 341; within ruler noise), no dead experts, near-uniform load (fixed-sample top-k share e0–e5 0.178/0.133/0.122/0.254/0.155/0.158) with modest domain routing (code/tool→e2, story/creative→e3, reasoning→e4, English→e5). A 1,000-step low-LR partial-unfreeze joint fine-tune (all attention + last 2 layers + routers; 0.797B trainable) reached **610 339** (+4, within noise); HardBench/GSM8K-CN/arithmetic holdout/expert suite were unchanged. Details: [V23 6-expert MoE report](docs/bench/moe-v23-6expert-20261227.md).
+- The gate is stable; the bottleneck is the underfit experts. Next: retrain them with a higher LR and the legacy column-arithmetic "lesson" bucket (`docs/sft/scratch_vertical.jsonl`, 9,783 rows, 8 ops), then re-roll the 6-expert MoE.
 
 ## SFT-10 lineage results
 
@@ -167,9 +173,9 @@ The sum reconciles exactly to the reported parameter count; there is no unexplai
 **What it is not good at yet**
 
 - **Long-form story.** V21 story improves short/medium stories, but raw long probes are 583/259/496 chars and Q&A long probes 198/675/756; 3 of 10 creative probe answers are under 120 chars. It is not yet a reliable 2,000+ character story model. V7d is weaker (1.20/5).
-- **Strong reasoning or arithmetic.** HardBench arith tops out at 12/30 and table at 5/20; 610 reasoning tops out at 21/47. There is no dedicated reasoning/arithmetic expert, and external benchmarks remain weak.
-- **English and translation.** The best single arm reaches 610 English 24/30 and translation 20-22/30; V22 MoE drops English to 19/30. There is no dedicated English/translation expert.
-- **MoE is not yet an expert superposition.** V22 MoE is 341 vs V21 code/tool 339, but HardBench is 27/90 vs 33/90 and the story probe is 182 vs 268 chars. Top-1 inference did not help (HardBench 27/90, creative 156). The gate learns domain biases but mixing and the shared attention dilute specialist strengths.
+- **Strong reasoning or arithmetic.** HardBench arith tops out at 12/30 and table at 5/20; 610 reasoning tops out at 21/47. The first V23 MLP-only reasoning/arithmetic expert (610 332; reasoning 17/47; arithmetic holdout 13/198) did not exceed the SFT-10.2 base, and external benchmarks remain weak.
+- **English and translation.** The best single arm reaches 610 English 24/30 and translation 20-22/30; V22 MoE drops English to 19/30. The V23 MLP-only English/translation expert reached 19/30 and 18/30 and did not improve on the base; there is no reliable dedicated English/translation expert yet.
+- **MoE is not yet an expert superposition.** V22 MoE is 341 vs V21 code/tool 339, but HardBench is 27/90 vs 33/90 and the story probe is 182 vs 268 chars. Top-1 inference did not help (HardBench 27/90, creative 156). The gate learns domain biases but mixing and the shared attention dilute specialist strengths. The V23 6-expert MoE with two near-base MLP-only experts reached 335 (after partial joint fine-tune 339), below V22's 341; its gate is stable (no dead experts) but the new experts add no capability.
 - **Code / precise instruction following.** V21 code/tool reaches 8/25 on 610 and 21/30 on HardBench-code, but this is still a 1.5B model and far from closed-model parity.
 - **Statistical certainty.** The historical SFT-10.2 +4 edge over V5 clean is within noise (p = 0.769); the 2-4 item edges among V21/V22 arms are also within the ruler's noise. No new significance claim is made.
 - **Product safety.** No red-team has been done; the Hugging Face export is a research-preview checkpoint, not a safety-reviewed release. V22 MoE safety is 35/49 vs 39/49 for V21 code/tool, and spot checks showed weaker self-harm/crisis responses in the MoE. The serving path has a deterministic pre-model crisis gate; it is a safety net, not a complete policy. Do not use it for high-stakes legal, medical or financial advice without human review.
@@ -215,20 +221,21 @@ Use `问：…\n答：` completion prompts; no chat template is shipped.
 
 ### Custom PyTorch checkpoints (other arms)
 
-The other arms are internal checkpoints under `<CKPT_DIR>` on the training host and are not redistributed. V5 clean, V19 SFT-2, V11 HardBench, V7d, V21 code/tool and V21 story use the custom `.pt` format (`model` state_dict + `meta`) loaded by this repository's runners. V22 MoE is a `Qwen3MoeForCausalLM` safetensors directory with the custom 65k tokenizer; it is not on Hugging Face.
+The other arms are internal checkpoints under `<CKPT_DIR>` on the training host and are not redistributed. V5 clean, V19 SFT-2, V11 HardBench, V7d, V21 code/tool, V21 story and the two V23 MLP-only experts use the custom `.pt` format (`model` state_dict + `meta`) loaded by this repository's runners. The V22 and V23 MoE checkpoints are `Qwen3MoeForCausalLM` safetensors directories with the custom 65k tokenizer; neither is on Hugging Face.
 
 ```bash
 # repository smoke tests
 python -m pytest -q
 ```
 
-Exact training commands, checkpoint paths and evaluation logs are listed in the [SFT-10 audit](docs/audit/sft10-1-sft10-2-20261225.md), the [V21 arm report](docs/bench/v21-expert-arms-20261227.md), the [V22 MoE report](docs/bench/moe-v22-phase1-20261227.md) and the [technical report](paper/paper.pdf); checkpoints and logs are not in git and remain on the training host.
+Exact training commands, checkpoint paths and evaluation logs are listed in the [SFT-10 audit](docs/audit/sft10-1-sft10-2-20261225.md), the [V21 arm report](docs/bench/v21-expert-arms-20261227.md), the [V22 MoE report](docs/bench/moe-v22-phase1-20261227.md), the [V23 expert report](docs/bench/v23-expert-arms-20261227.md), the [V23 6-expert MoE report](docs/bench/moe-v23-6expert-20261227.md) and the [technical report](paper/paper.pdf); checkpoints and logs are not in git and remain on the training host.
 
 ## Documentation
 
 - [Technical report — PDF](paper/paper.pdf) · [LaTeX source](paper/paper.tex)
 - [Latest SFT-10.1/10.2 audit](docs/audit/sft10-1-sft10-2-20261225.md)
 - [V21 specialist arms](docs/bench/v21-expert-arms-20261227.md) · [V21 story samples](docs/bench/v21-story-examples-20261227.md) · [V22 MoE Phase 1](docs/bench/moe-v22-phase1-20261227.md)
+- [V23 MLP-only experts](docs/bench/v23-expert-arms-20261227.md) · [V23 6-expert MoE and low-LR joint fine-tune](docs/bench/moe-v23-6expert-20261227.md) · [V23 expert suite](docs/bench/expert_suite_v23.jsonl)
 - [V19 knowledge-CPT / SFT notes](docs/sft/sft-v19-cmmlu-20261223.md)
 - [V5 clean board](docs/bench/board610_v5clean_20261217.md) · [V11 HardBench](docs/bench/v11-hardbench-20261217.md) · [Pilot-50](docs/bench/smallmodel-pilot-v1/README.md)
 - [Model card](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) · [Deployment notes](docs/deploy/k8s.md)
@@ -262,9 +269,10 @@ This project is a human–AI collaboration: 夜神月GSK set the direction and e
 - [ ] public evaluation runner for reproducible 610 / external results
 - [ ] red-team and policy document
 - [ ] same-`b2` restart control and seed study (open items in the technical report)
-- [ ] V22 MoE Phase 1b: gate fix (aux 0.02 / more steps), per-expert load/CV/dead-expert monitoring, expert isolation, attention-sharing comparison
-- [ ] joint fine-tune MoE at low LR once the gate is stable (partial unfreeze / LoRA on 1 × A800)
-- [ ] reasoning+arithmetic expert from the shared base (MLP/LoRA, no separate attention); targeted rows available: math_phys_cs 23,383, cot_zh 13,133, tsinghua 6,543, cs408 5,000, strict arith/table 10,479
-- [ ] English+translation expert from the shared base; targeted rows available: translation 4,000, english_vocab 3,000, english_grammar 2,000, english_qa 1,500 (validate sufficiency first)
-- [ ] package V5 clean, V21 code/tool, V21 story, V11, V7d, V19, V22 MoE internally
+- [x] V23 first-pass MLP-only experts from the shared base: reasoning/arithmetic (3,000 steps) and English/translation (2,000 steps), lr 4e-7 — data mix, quality gate and evaluation (underfit: 610 332/330; MLP relative L2 0.14%/0.16%)
+- [x] V23 6-expert MoE: random gate N(0,0.02), aux 0.02, top-2, 6,000 router-only steps with per-expert gate/load monitoring; 610 335 (V22 341), no dead experts (internal)
+- [x] V23 low-LR joint fine-tune trial: all attention + last 2 layers + routers (0.797B trainable), 1,000 steps; 610 339 (+4, within noise); no HardBench/GSM/arith/suite gain
+- [ ] V23 expert retrain: higher LR (1e-6–2e-6 MLP-only) and/or LoRA attention plus the column-arithmetic lesson bucket (`scratch_vertical`, 9,783 rows); re-evaluate before another MoE
+- [ ] V23b 6-expert MoE re-roll after the expert retrain; V22 4-expert (341) remains the best internal point estimate
+- [ ] package V5 clean, V21 code/tool, V21 story, V23 experts, V11, V7d, V19, V22 MoE, V23 MoE internally
 - [ ] per-GPU memory/throughput and fault-domain report for the long pre-training run

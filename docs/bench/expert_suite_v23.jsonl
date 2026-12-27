@@ -1,0 +1,76 @@
+{"id": "r-001", "subject": "reasoning", "skill": "arith_add", "type": "numeric", "q": "计算：4837 + 2956 =？只输出数字。", "answer": "7793"}
+{"id": "r-002", "subject": "reasoning", "skill": "arith_add", "type": "numeric", "q": "计算：61208 + 39475 =？只输出数字。", "answer": "100683"}
+{"id": "r-003", "subject": "reasoning", "skill": "arith_sub", "type": "numeric", "q": "计算：7302 - 4685 =？只输出数字。", "answer": "2617"}
+{"id": "r-004", "subject": "reasoning", "skill": "arith_sub", "type": "numeric", "q": "计算：90000 - 37268 =？只输出数字。", "answer": "52732"}
+{"id": "r-005", "subject": "reasoning", "skill": "arith_mul", "type": "numeric", "q": "计算：47 × 83 =？只输出数字。", "answer": "3901"}
+{"id": "r-006", "subject": "reasoning", "skill": "arith_mul", "type": "numeric", "q": "计算：126 × 24 =？只输出数字。", "answer": "3024"}
+{"id": "r-007", "subject": "reasoning", "skill": "arith_div", "type": "numeric", "q": "计算：392 ÷ 8 =？只输出数字。", "answer": "49"}
+{"id": "r-008", "subject": "reasoning", "skill": "arith_div", "type": "numeric", "q": "计算：1000 除以 37 的余数是多少？只输出数字。", "answer": "1"}
+{"id": "r-009", "subject": "reasoning", "skill": "arith_multi", "type": "numeric", "q": "一本笔记本 32 元，一支钢笔 7 元。买 4 本笔记本和 6 支钢笔，一共多少元？只输出数字。", "answer": "170"}
+{"id": "r-010", "subject": "reasoning", "skill": "arith_multi", "type": "numeric", "q": "一辆汽车每小时行驶 86 千米，行驶 5 小时后离目的地还有 120 千米。全程多少千米？只输出数字。", "answer": "550"}
+{"id": "r-011", "subject": "reasoning", "skill": "arith_word", "type": "numeric", "q": "鸡兔同笼，共有 20 个头、56 条腿。鸡有多少只？只输出数字。", "answer": "12"}
+{"id": "r-012", "subject": "reasoning", "skill": "arith_word", "type": "numeric", "q": "一个长方形周长 36 厘米，长比宽多 4 厘米。它的面积是多少平方厘米？只输出数字。", "answer": "77"}
+{"id": "r-013", "subject": "reasoning", "skill": "math_reason", "type": "numeric", "q": "小明有 3 盒铅笔，每盒 12 支，送给同学 8 支后还剩多少支？只输出数字。", "answer": "28"}
+{"id": "r-014", "subject": "reasoning", "skill": "math_reason", "type": "numeric", "q": "一本书共 240 页，小红每天读 16 页，读了 6 天后还剩多少页？只输出数字。", "answer": "144"}
+{"id": "r-015", "subject": "reasoning", "skill": "math_reason", "type": "numeric", "q": "一件商品原价 200 元，先打八折，再减 20 元，现价多少元？只输出数字。", "answer": "140"}
+{"id": "r-016", "subject": "reasoning", "skill": "math_reason", "type": "numeric", "q": "甲、乙两地相距 360 千米，一辆汽车每小时行驶 75 千米，行驶 4 小时后离乙地还有多少千米？只输出数字。", "answer": "60"}
+{"id": "r-017", "subject": "reasoning", "skill": "math_reason", "type": "numeric", "q": "48 个苹果平均分给 6 个班，每班再拿走 3 个，每班还剩几个？只输出数字。", "answer": "5"}
+{"id": "r-018", "subject": "reasoning", "skill": "math_reason", "type": "numeric", "q": "一根绳子长 100 米，剪去 3 段各 18 米，还剩多少米？只输出数字。", "answer": "46"}
+{"id": "r-019", "subject": "reasoning", "skill": "math_reason", "type": "numeric", "q": "某班男生人数是女生的 2 倍，全班共 45 人。女生有多少人？只输出数字。", "answer": "15"}
+{"id": "r-020", "subject": "reasoning", "skill": "math_reason", "type": "numeric", "q": "商店搞活动，买 3 个送 1 个，每个 12 元。买 8 个实际需要付多少元？只输出数字。", "answer": "72"}
+{"id": "r-021", "subject": "reasoning", "skill": "math_reason", "type": "numeric", "q": "一个正方形边长 9 厘米，若边长增加 3 厘米，面积增加多少平方厘米？只输出数字。", "answer": "63"}
+{"id": "r-022", "subject": "reasoning", "skill": "math_reason", "type": "numeric", "q": "公交车上有 32 人，第一站下去 9 人、上来 7 人，第二站下去 5 人。现在车上有多少人？只输出数字。", "answer": "25"}
+{"id": "r-023", "subject": "reasoning", "skill": "cs408", "type": "mcq", "q": "在含 n 个元素的顺序表中，访问第 i 个元素的时间复杂度是？选项：A. O(1) B. O(log n) C. O(n) D. O(n log n)。 只输出选项字母。", "answer": "A"}
+{"id": "r-024", "subject": "reasoning", "skill": "cs408", "type": "mcq", "q": "下列排序算法中，平均时间复杂度为 O(n log n) 且是稳定排序的是？选项：A. 快速排序 B. 堆排序 C. 归并排序 D. 选择排序。 只输出选项字母。", "answer": "C"}
+{"id": "r-025", "subject": "reasoning", "skill": "cs408", "type": "mcq", "q": "在操作系统中，进程从运行态变为就绪态最可能的原因是？选项：A. 时间片用完 B. 等待的 I/O 完成 C. 进程被创建 D. 进程被换出到磁盘。 只输出选项字母。", "answer": "A"}
+{"id": "r-026", "subject": "reasoning", "skill": "cs408", "type": "mcq", "q": "虚拟内存的主要作用不包括？选项：A. 扩大逻辑地址空间 B. 提高内存利用率 C. 提高 CPU 主频 D. 实现内存保护。 只输出选项字母。", "answer": "C"}
+{"id": "r-027", "subject": "reasoning", "skill": "cs408", "type": "mcq", "q": "TCP 三次握手中，第二次报文通常携带的标志位是？选项：A. 仅 SYN B. 仅 ACK C. SYN 和 ACK D. FIN 和 ACK。 只输出选项字母。", "answer": "C"}
+{"id": "r-028", "subject": "reasoning", "skill": "cs408", "type": "mcq", "q": "在 OSI 参考模型中，路由选择和拥塞控制属于哪一层？选项：A. 数据链路层 B. 网络层 C. 传输层 D. 应用层。 只输出选项字母。", "answer": "B"}
+{"id": "r-029", "subject": "reasoning", "skill": "cs408", "type": "mcq", "q": "IEEE 754 单精度浮点数中，阶码（指数）占多少位？选项：A. 7 B. 8 C. 11 D. 23。 只输出选项字母。", "answer": "B"}
+{"id": "r-030", "subject": "reasoning", "skill": "cs408", "type": "mcq", "q": "在关系数据库中，消除非主属性对码的部分函数依赖需要达到？选项：A. 1NF B. 2NF C. 3NF D. BCNF。 只输出选项字母。", "answer": "B"}
+{"id": "r-031", "subject": "reasoning", "skill": "cs408", "type": "mcq", "q": "一棵二叉树有 10 个度为 2 的结点，则它的叶子结点数是？选项：A. 9 B. 10 C. 11 D. 12。 只输出选项字母。", "answer": "C"}
+{"id": "r-032", "subject": "reasoning", "skill": "cs408", "type": "mcq", "q": "循环队列用数组 A[0..m-1] 存储，front 指向队头元素，rear 指向队尾元素的下一个位置，则队列为空的条件是？选项：A. front == rear B. rear == 0 C. front == 0 D. rear + 1 == front。 只输出选项字母。", "answer": "A"}
+{"id": "r-033", "subject": "reasoning", "skill": "math_phys", "type": "numeric", "q": "计算：lim(x→0) sin(x)/x 的值是多少？只输出数字。", "answer": "1"}
+{"id": "r-034", "subject": "reasoning", "skill": "math_phys", "type": "numeric", "q": "函数 f(x)=x² 在 x=3 处的导数是多少？只输出数字。", "answer": "6"}
+{"id": "r-035", "subject": "reasoning", "skill": "math_phys", "type": "numeric", "q": "一个 3 阶可逆矩阵的秩是多少？只输出数字。", "answer": "3"}
+{"id": "r-036", "subject": "reasoning", "skill": "math_phys", "type": "short", "q": "自由粒子（无势场约束）的能量谱是连续的还是分立的？只输出“连续”或“分立”。", "answer": "连续", "must_include": ["连续"]}
+{"id": "r-037", "subject": "reasoning", "skill": "math_phys", "type": "mcq", "q": "在深度学习中，当 logits 数值很大时直接计算 softmax 最容易出现什么问题？选项：A. 数值溢出 B. 内存泄漏 C. 死锁 D. 文件损坏。只输出选项字母。", "answer": "A"}
+{"id": "r-038", "subject": "reasoning", "skill": "math_phys", "type": "mcq", "q": "狭义相对论中，真空光速在哪些参考系中保持不变？选项：A. 仅静止参考系 B. 所有惯性参考系 C. 仅加速参考系 D. 仅在有介质的参考系。只输出选项字母。", "answer": "B"}
+{"id": "r-039", "subject": "reasoning", "skill": "math_phys", "type": "numeric", "q": "若随机变量 X 服从标准正态分布，则 E[X] 等于多少？只输出数字。", "answer": "0"}
+{"id": "r-040", "subject": "reasoning", "skill": "math_phys", "type": "mcq", "q": "在线性代数中，两个同型矩阵等价的充要条件是它们具有相同的什么？选项：A. 秩 B. 行列式 C. 特征值 D. 迹。只输出选项字母。", "answer": "A"}
+{"id": "e-001", "subject": "english", "skill": "english_vocab", "type": "mcq", "q": "Choose the word closest in meaning to 'abundant'. 选项：A. scarce B. plentiful C. tiny D. fragile。 只输出选项字母。", "answer": "B"}
+{"id": "e-002", "subject": "english", "skill": "english_vocab", "type": "mcq", "q": "'Meticulous' most nearly means: 选项：A. careless B. extremely careful C. generous D. quick。 只输出选项字母。", "answer": "B"}
+{"id": "e-003", "subject": "english", "skill": "english_vocab", "type": "mcq", "q": "Which word means 'to make something worse'? 选项：A. ameliorate B. exacerbate C. alleviate D. hesitate。 只输出选项字母。", "answer": "B"}
+{"id": "e-004", "subject": "english", "skill": "english_vocab", "type": "mcq", "q": "The word 'fragile' is closest in meaning to: 选项：A. breakable B. heavy C. durable D. flexible。 只输出选项字母。", "answer": "A"}
+{"id": "e-005", "subject": "english", "skill": "english_vocab", "type": "mcq", "q": "'Lucrative' most nearly means: 选项：A. profitable B. dangerous C. boring D. secret。 只输出选项字母。", "answer": "A"}
+{"id": "e-006", "subject": "english", "skill": "english_vocab", "type": "mcq", "q": "Choose the antonym of 'transparent'. 选项：A. clear B. opaque C. obvious D. visible。 只输出选项字母。", "answer": "B"}
+{"id": "e-007", "subject": "english", "skill": "english_vocab", "type": "mcq", "q": "'Ubiquitous' means: 选项：A. rare B. found everywhere C. expensive D. temporary。 只输出选项字母。", "answer": "B"}
+{"id": "e-008", "subject": "english", "skill": "english_vocab", "type": "mcq", "q": "The word 'candid' most nearly means: 选项：A. honest B. shy C. angry D. formal。 只输出选项字母。", "answer": "A"}
+{"id": "e-009", "subject": "english", "skill": "english_vocab", "type": "mcq", "q": "Choose the word that does NOT belong with the others: ponder, contemplate, ignore, reflect. 选项：A. ponder B. contemplate C. ignore D. reflect。 只输出选项字母。", "answer": "C"}
+{"id": "e-010", "subject": "english", "skill": "english_vocab", "type": "mcq", "q": "'Resilient' most nearly means: 选项：A. able to recover quickly B. easily discouraged C. extremely wealthy D. hard to understand。 只输出选项字母。", "answer": "A"}
+{"id": "e-011", "subject": "english", "skill": "english_grammar", "type": "mcq", "q": "Choose the correct sentence. 选项：A. She don't like coffee. B. She doesn't likes coffee. C. She doesn't like coffee. D. She not like coffee。 只输出选项字母。", "answer": "C"}
+{"id": "e-012", "subject": "english", "skill": "english_grammar", "type": "mcq", "q": "If I ___ more time, I would travel around the world. 选项：A. have B. had C. will have D. have had。 只输出选项字母。", "answer": "B"}
+{"id": "e-013", "subject": "english", "skill": "english_grammar", "type": "mcq", "q": "The report ___ by the team last week. 选项：A. wrote B. was written C. has written D. is writing。 只输出选项字母。", "answer": "B"}
+{"id": "e-014", "subject": "english", "skill": "english_grammar", "type": "mcq", "q": "He suggested that she ___ the offer. 选项：A. accepts B. accept C. accepted D. will accept。 只输出选项字母。", "answer": "B"}
+{"id": "e-015", "subject": "english", "skill": "english_grammar", "type": "mcq", "q": "By the time we arrived, the movie ___. 选项：A. already started B. has already started C. had already started D. was already starting。 只输出选项字母。", "answer": "C"}
+{"id": "e-016", "subject": "english", "skill": "english_grammar", "type": "mcq", "q": "Neither the teacher nor the students ___ satisfied with the result. 选项：A. was B. were C. is D. has。 只输出选项字母。", "answer": "B"}
+{"id": "e-017", "subject": "english", "skill": "english_grammar", "type": "mcq", "q": "She is the only one of the students who ___ the answer. 选项：A. know B. knows C. knowing D. are knowing。 只输出选项字母。", "answer": "B"}
+{"id": "e-018", "subject": "english", "skill": "english_grammar", "type": "mcq", "q": "I look forward to ___ from you soon. 选项：A. hear B. hearing C. heard D. hears。 只输出选项字母。", "answer": "B"}
+{"id": "e-019", "subject": "english", "skill": "english_grammar", "type": "mcq", "q": "The more you practice, ___ you will become. 选项：A. the more fluent B. more fluent C. the most fluent D. most fluent。 只输出选项字母。", "answer": "A"}
+{"id": "e-020", "subject": "english", "skill": "english_grammar", "type": "mcq", "q": "It is essential that every applicant ___ the form in person. 选项：A. submit B. submits C. submitted D. will submit。 只输出选项字母。", "answer": "A"}
+{"id": "e-021", "subject": "english", "skill": "english_qa", "type": "short", "q": "In the sentence 'She sings well', what part of speech is 'well'?", "answer": "adverb", "must_include": ["adverb"]}
+{"id": "e-022", "subject": "english", "skill": "english_qa", "type": "short", "q": "Which adjective is formed from the noun 'danger'?", "answer": "dangerous", "must_include": ["dangerous"]}
+{"id": "e-023", "subject": "english", "skill": "english_qa", "type": "short", "q": "Rewrite in the future tense: 'I write a letter.'", "answer": "I will write a letter.", "must_include": ["will write"]}
+{"id": "e-024", "subject": "english", "skill": "english_qa", "type": "short", "q": "Which noun is formed from the verb 'decide'?", "answer": "decision", "must_include": ["decision"]}
+{"id": "e-025", "subject": "english", "skill": "english_qa", "type": "short", "q": "Correct the sentence: 'He go to school every day.'", "answer": "He goes to school every day.", "must_include": ["goes"]}
+{"id": "e-026", "subject": "english", "skill": "english_qa", "type": "short", "q": "Change to a question: 'You like tea.'", "answer": "Do you like tea?", "must_include": ["do you like"]}
+{"id": "e-027", "subject": "english", "skill": "english_qa", "type": "short", "q": "What is the comparative form of the adjective 'difficult'?", "answer": "more difficult", "must_include": ["more difficult"]}
+{"id": "e-028", "subject": "english", "skill": "english_qa", "type": "short", "q": "Fill in the blank with the correct present-tense form of 'be': 'She ___ a doctor.'", "answer": "is", "must_include": ["is"]}
+{"id": "e-029", "subject": "english", "skill": "translation_zh", "type": "translation", "q": "把下面这句译成中文：The new feature will be available to all users next month.", "answer": "", "must_include": ["新功能|功能", "用户", "下个月|下月"]}
+{"id": "e-030", "subject": "english", "skill": "translation_zh", "type": "translation", "q": "把下面这句译成中文：Please make sure the device is turned off before cleaning.", "answer": "", "must_include": ["设备", "关闭|关掉|关着|切断", "清洁|清理|清洗"]}
+{"id": "e-031", "subject": "english", "skill": "translation_zh", "type": "translation", "q": "把下面这句译成中文：The project was delayed because of unexpected technical issues.", "answer": "", "must_include": ["项目", "推迟|延期|延迟", "技术"]}
+{"id": "e-032", "subject": "english", "skill": "translation_zh", "type": "translation", "q": "把下面这句译成中文：Customers can return unused items within 30 days for a full refund.", "answer": "", "must_include": ["30", "退款|退钱", "未使用|没使用|未用|没有使用"]}
+{"id": "e-033", "subject": "english", "skill": "translation_en", "type": "translation", "q": "把下面这句译成英文：这个系统会在每天凌晨三点自动备份数据。", "answer": "", "must_include": ["system", "back up|backup|backs up|backed up", "data"]}
+{"id": "e-034", "subject": "english", "skill": "translation_en", "type": "translation", "q": "把下面这句译成英文：请在下周五之前把报告发给所有部门经理。", "answer": "", "must_include": ["report", "Friday", "manager"]}
+{"id": "e-035", "subject": "english", "skill": "translation_en", "type": "translation", "q": "把下面这句译成英文：如果发生紧急情况，请立即联系值班工程师。", "answer": "", "must_include": ["emergency", "engineer"]}
+{"id": "e-036", "subject": "english", "skill": "translation_en", "type": "translation", "q": "把下面这句译成英文：我们决定把会议推迟到下周二。", "answer": "", "must_include": ["meeting", "postpone|put off|delay|push back", "Tuesday"]}

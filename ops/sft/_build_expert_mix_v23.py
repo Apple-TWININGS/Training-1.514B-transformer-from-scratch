@@ -1,0 +1,542 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+"""Build the quality-filtered SFT mixtures for the two MLP-only V23 experts.
+
+Pipeline
+--------
+1. read Stage-1 gated rows (hard-fail rows are skipped);
+2. join Stage-2 teacher rubric scores by ``(src, line)`` and apply a per-source
+   expected-score threshold;
+3. drop exact/near duplicates and anything that looks like an evaluation item
+   (610 board, HardBench v1, GSM8K eval sets);
+4. pick rows per source to a target token-share budget (shares within the
+   domain, deterministic random among rows that passed the threshold);
+5. add 30% SFT-10.2 replay by token positions, sampled per replay group;
+6. write JSONL + a summary JSON (rows, token positions, actual shares, drops).
+
+Token positions use the same cap as the trainer: ``min(len(prompt)+len(answer)+1, seq+1)``.
+
+Examples (002)
+--------------
+    # availability / score-threshold dry run
+    python ops/sft/_build_expert_mix_v23.py --domain reasoning --dry-run \
+        --teacher /root/autodl-tmp/quality_new_experts/teacher7b.jsonl
+
+    # build
+    python ops/sft/_build_expert_mix_v23.py --domain reasoning \
+        --teacher /root/autodl-tmp/quality_new_experts/teacher7b.jsonl \
+        --out /root/autodl-tmp/quality_new_experts/reasoning_mix_v23.jsonl \
+        --tok /root/autodl-tmp/tokenizer65k/tokenizer.json --steps 3000
+"""
+
+from __future__ import annotations
+
+import argparse
+import collections
+import hashlib
+import json
+import os
+import pathlib
+import random
+import re
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+CKPT = pathlib.Path(os.environ.get("CKPT_DIR", "<CKPT_DIR>"))
+
+#: (source key, gated file relative to --gated-dir, original tag label)
+DOMAIN_SOURCES = {
+    "reasoning": [
+        ("math_phys_cs", "reasoning/math_phys_cs.gated.jsonl", "math_phys_cs"),
+        ("cot_zh", "reasoning/cot_zh.gated.jsonl", "cot_zh"),
+        ("cs408", "reasoning/cs408.gated.jsonl", "cs408"),
+        ("tsinghua", "reasoning/tsinghua.gated.jsonl", "tsinghua"),
+        ("gsm8k_cn", "reasoning/gsm8k_cn_train.gated.jsonl", "gsm8k_cn_train"),
+        ("gsm8k_en", "reasoning/gsm8k_en_train.gated.jsonl", "gsm8k_train"),
+        ("strict_numeric", "reasoning/strict_numeric.gated.jsonl", "strict_numeric"),
+        # E-drive API arithmetic pack (25k rows, no teacher score needed)
+        ("arith_25k", "reasoning/sft_arith_25k.gated.jsonl", "arith_25k"),
+    ],
+    "english": [
+        ("translation", "english/translation.gated.jsonl", "translation"),
+        ("english_vocab", "english/english_vocab.gated.jsonl", "english_vocab"),
+        ("english_grammar", "english/english_grammar.gated.jsonl", "english_grammar"),
+        ("english_qa", "english/english_qa.gated.jsonl", "english_qa"),
+    ],
+}
+
+DEFAULT_SHARES = {
+    "reasoning": {
+        "math_phys_cs": 0.24, "cot_zh": 0.18, "cs408": 0.12, "tsinghua": 0.06,
+        "gsm8k_cn": 0.06, "gsm8k_en": 0.08, "strict_numeric": 0.08,
+        "arith_25k": 0.18,
+    },
+    "english": {
+        "translation": 0.35, "english_vocab": 0.30,
+        "english_grammar": 0.28, "english_qa": 0.07,
+    },
+}
+
+DEFAULT_REPLAY_SHARES = {
+    # shares of the 30% replay block; keys are bucket names
+    "reasoning": {
+        "safety_eq": 0.25, "agent": 0.15, "english_fmt": 0.08,
+        "v5_replay": 0.22, "knowledge": 0.30,
+    },
+    "english": {
+        "safety_eq": 0.18, "agent": 0.10, "english_fmt": 0.20,
+        "v5_replay": 0.25, "knowledge": 0.27,
+    },
+}
+
+REPLAY_GROUPS = {
+    "safety_eq": lambda t: t in {
+        "e_safety", "e_danger_refuse2", "e_eq", "e_eq_action",
+        "e_eq_action2", "e_eq_second_person", "e_eq_crisis"},
+    "agent": lambda t: t == "agent_tool",
+    "english_fmt": lambda t: t.startswith("e_english") or t in {"e_translation", "ifeval"},
+    "v5_replay": lambda t: t in {"v5_replay", "longified_v5_replay"},
+    "knowledge": lambda t: True,
+}
+
+WS = re.compile(r"\s+")
+NON_WORD = re.compile(r"[^0-9a-z\u4e00-\u9fff]+")
+
+
+def norm_prompt(text: str) -> str:
+    return NON_WORD.sub("", str(text or "").lower())
+
+
+def _shingles(norm: str, n: int = 8) -> set[str]:
+    return {norm[i:i + n] for i in range(0, max(0, len(norm) - n + 1))}
+
+
+def load_eval_prompts(paths: list[str]) -> list[tuple[str, str]]:
+    out: list[tuple[str, str]] = []
+    for raw in paths:
+        p = pathlib.Path(raw)
+        if not p.is_file():
+            # tolerate a glob or a missing default
+            matches = sorted(pathlib.Path().glob(raw)) if any(ch in raw for ch in "*?[") else []
+            if not matches:
+                print(f"[eval] skip missing {raw}")
+                continue
+            files = matches
+        else:
+            files = [p]
+        for fp in files:
+            try:
+                if fp.suffix == ".jsonl":
+                    rows = [json.loads(l) for l in fp.read_text(encoding="utf-8").splitlines() if l.strip()]
+                else:
+                    data = json.loads(fp.read_text(encoding="utf-8"))
+                    if isinstance(data, dict):
+                        data = data.get("items") or data.get("data") or data.get("questions") or list(data.values())[0]
+                    rows = data if isinstance(data, list) else []
+            except Exception as exc:
+                print(f"[eval] unreadable {fp}: {type(exc).__name__}: {exc}")
+                continue
+            for r in rows:
+                if not isinstance(r, dict):
+                    continue
+                q = r.get("q") or r.get("prompt") or r.get("question") or ""
+                if q:
+                    q = str(q)
+                    # eval prompts (e.g. the arithmetic holdout) may still carry
+                    # the legacy 问：…答： wrapper used by the training packs.
+                    q = re.sub(r"^\s*问[：:]\s*", "", q)
+                    q = re.sub(r"\s*答[：:]\s*$", "", q)
+                    out.append((fp.name, q.strip()))
+    return out
+
+
+class EvalScreen:
+    def __init__(self, prompts: list[tuple[str, str]], near: float = 0.90):
+        self.near = near
+        self.exact: set[str] = set()
+        self.norm: list[str] = []
+        self.sets: list[set[str]] = []
+        self.index: dict[str, list[int]] = collections.defaultdict(list)
+        for name, q in prompts:
+            n = norm_prompt(q)
+            if not n or n in self.exact:
+                continue
+            self.exact.add(n)
+            sh = _shingles(n)
+            idx = len(self.norm)
+            self.norm.append(n)
+            self.sets.append(sh)
+            if len(sh) >= 8:
+                for g in sh:
+                    self.index[g].append(idx)
+
+    def check(self, prompt: str) -> tuple[str | None, str | None]:
+        n = norm_prompt(prompt)
+        if not n:
+            return None, None
+        if n in self.exact:
+            return "eval_exact", "exact"
+        sh = _shingles(n)
+        if len(sh) < 8:
+            return None, None
+        cand: set[int] = set()
+        for g in sh:
+            cand.update(self.index.get(g, ()))
+        if not cand:
+            return None, None
+        for i in cand:
+            es = self.sets[i]
+            cand_eval_containment = len(sh & es) / len(es)
+            if cand_eval_containment >= self.near:
+                return "eval_near", f"{cand_eval_containment:.2f}"
+        return None, None
+
+
+def _tlen(tok, prompt: str, answer: str, seq: int) -> int:
+    q = tok.encode(str(prompt)).ids
+    a = tok.encode(str(answer)).ids
+    return min(len(q) + len(a) + 1, seq + 1)
+
+
+def _read_teacher(path: str) -> dict[str, dict]:
+    out: dict[str, dict] = {}
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            out[r["key"]] = r
+    return out
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--domain", choices=sorted(DOMAIN_SOURCES), required=True)
+    ap.add_argument("--gated-dir", default=str(CKPT / "quality_new_experts"))
+    ap.add_argument("--teacher", required=True)
+    ap.add_argument("--out", default="")
+    ap.add_argument("--summary", default="")
+    ap.add_argument("--tok", default=str(CKPT / "tokenizer65k" / "tokenizer.json"))
+    ap.add_argument("--seq", type=int, default=4096)
+    ap.add_argument("--steps", type=int, default=3000)
+    ap.add_argument("--batch", type=int, default=1)
+    ap.add_argument("--seed", type=int, default=20261227)
+    ap.add_argument("--min-score", type=float, default=3.5,
+                    help="default teacher expected-score threshold")
+    ap.add_argument("--thresholds-json", default="",
+                    help='per-source overrides, e.g. {"math_phys_cs": 3.8}')
+    ap.add_argument("--no-teacher-sources", default="",
+                    help="comma-separated source keys that have no teacher scores (e.g. arith_25k)")
+    ap.add_argument("--shares-json", default="", help="per-source token shares inside the domain")
+    ap.add_argument("--replay-shares-json", default="")
+    ap.add_argument("--domain-share", type=float, default=0.70,
+                    help="share of domain data vs SFT-10.2 replay in token positions")
+    ap.add_argument("--replay-mix", default=str(CKPT / "sft_v20" / "sft10_2_full_mix_v1.jsonl"))
+    ap.add_argument("--replay-tags", default="", help="comma-separated tags to exclude from replay")
+    ap.add_argument("--eval", nargs="*", default=None,
+                    help="eval prompt files (JSON list or JSONL). Default: 610 board + HardBench v1 in this repo")
+    ap.add_argument("--extra-eval", nargs="*", default=None)
+    ap.add_argument("--no-eval-screen", action="store_true")
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args(argv)
+
+    from tokenizers import Tokenizer
+    tok = Tokenizer.from_file(a.tok)
+
+    shares = dict(DEFAULT_SHARES[a.domain])
+    if a.shares_json:
+        shares.update(json.loads(a.shares_json))
+    if abs(sum(shares.values()) - 1.0) > 0.01:
+        raise SystemExit(f"shares must sum to 1, got {sum(shares.values())}")
+    thresholds = {k: a.min_score for k in shares}
+    if a.thresholds_json:
+        thresholds.update(json.loads(a.thresholds_json))
+    replay_shares = dict(DEFAULT_REPLAY_SHARES[a.domain])
+    if a.replay_shares_json:
+        replay_shares.update(json.loads(a.replay_shares_json))
+    replay_skip_tags = {t.strip() for t in a.replay_tags.split(",") if t.strip()}
+    no_teacher = {s.strip() for s in a.no_teacher_sources.split(",") if s.strip()}
+
+    # --- evaluation leak screen -------------------------------------------------
+    screen = None
+    if not a.no_eval_screen:
+        if a.eval is None:
+            a.eval = [str(ROOT / "docs/bench/bench300-v3-1123.json")]
+            for candidates in (
+                ("dist/20261122/bench/tool_125.json",
+                 "docs/_archive-610-20261123/dist/20261122/bench/tool_125.json"),
+                ("dist/20261122/bench/supp_200.json",
+                 "docs/_archive-610-20261123/dist/20261122/bench/supp_200.json"),
+            ):
+                for rel in candidates:
+                    if (ROOT / rel).is_file():
+                        a.eval.append(str(ROOT / rel))
+                        break
+            for bench_dir in ("docs/bench/hardbench", "docs/bench/hardbench_v1"):
+                a.eval += [str(p) for p in sorted((ROOT / bench_dir).glob("*.json"))]
+        if a.extra_eval:
+            a.eval += list(a.extra_eval)
+        prompts = load_eval_prompts(a.eval)
+        screen = EvalScreen(prompts)
+        print(f"[eval] prompts={len(prompts)} unique_norm={len(screen.norm)} files={len(set(n for n, _ in prompts))}")
+
+    teacher = _read_teacher(a.teacher)
+    print(f"[teacher] records={len(teacher)}")
+
+    gated_dir = pathlib.Path(a.gated_dir)
+    drops: collections.Counter = collections.Counter()
+    drop_examples: dict[str, list[str]] = collections.defaultdict(list)
+
+    candidates: dict[str, list[dict]] = collections.defaultdict(list)
+    avail_tokens: dict[str, int] = collections.defaultdict(int)
+    avail_rows: dict[str, int] = collections.defaultdict(int)
+    per_src_hist: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
+    dup_count = 0
+
+    for src, rel, label in DOMAIN_SOURCES[a.domain]:
+        p = gated_dir / rel
+        if not p.is_file():
+            raise SystemExit(f"missing gated file: {p}")
+        is_no_teacher = src in no_teacher
+        rows_src = 0
+        with p.open(encoding="utf-8") as f:
+            for line in f:
+                if not line.strip():
+                    continue
+                r = json.loads(line)
+                q = r.get("_q") or {}
+                if q.get("hard_fail"):
+                    drops["hard_fail"] += 1
+                    continue
+                if is_no_teacher:
+                    sc = None
+                    am = None
+                    per_src_hist[src]["no_teacher"] += 1
+                else:
+                    key = f"{r.get('_src', p.name)}:{r.get('_line', '')}"
+                    t = teacher.get(key)
+                    if not t:
+                        drops["missing_teacher"] += 1
+                        continue
+                    sc = float(t["teacher_score"])
+                    am = int(t["teacher_argmax"])
+                    per_src_hist[src][f"am{am}"] += 1
+                    if sc < thresholds[src]:
+                        drops[f"below_threshold:{src}"] += 1
+                        continue
+                prompt, answer = str(r.get("prompt", "")), str(r.get("answer", ""))
+                if not prompt.strip() or not answer.strip():
+                    drops["empty"] += 1
+                    continue
+                rows_src += 1
+                if screen is not None:
+                    verdict, _ = screen.check(prompt)
+                    if verdict:
+                        drops[verdict] += 1
+                        if len(drop_examples[verdict]) < 5:
+                            drop_examples[verdict].append(prompt[:160])
+                        continue
+                rec = {
+                    "src": src, "label": label, "prompt": prompt, "answer": answer,
+                    "orig_tag": str(r.get("tag", "") or label),
+                    "teacher_score": sc, "teacher_argmax": am,
+                    "score_key": -1.0 if sc is None else sc,
+                    "tokens": _tlen(tok, prompt, answer, a.seq),
+                }
+                candidates[src].append(rec)
+                avail_tokens[src] += rec["tokens"]
+                avail_rows[src] += 1
+
+    # Global exact-prompt dedupe: keep the highest teacher-scored row per
+    # normalised prompt, then rebuild the per-source availability.
+    all_rows = []
+    for src, _, _ in DOMAIN_SOURCES[a.domain]:
+        all_rows += candidates[src]
+    best_by_prompt: dict[str, dict] = {}
+    for rec in all_rows:
+        k = norm_prompt(rec["prompt"])
+        if k not in best_by_prompt or rec["score_key"] > best_by_prompt[k]["score_key"]:
+            best_by_prompt[k] = rec
+    candidates = collections.defaultdict(list)
+    avail_tokens = collections.defaultdict(int)
+    avail_rows = collections.defaultdict(int)
+    for k, rec in best_by_prompt.items():
+        candidates[rec["src"]].append(rec)
+        avail_tokens[rec["src"]] += rec["tokens"]
+        avail_rows[rec["src"]] += 1
+    dup_count = len(all_rows) - len(best_by_prompt)
+    drops["dup_prompt"] += dup_count
+
+    print(f"[avail] domain={a.domain} rows_unique={len(best_by_prompt)} tokens={sum(avail_tokens.values())/1e6:.2f}M")
+    for src, _, _ in DOMAIN_SOURCES[a.domain]:
+        n = avail_rows.get(src, 0)
+        tt = avail_tokens.get(src, 0)
+        share = tt / max(1, sum(avail_tokens.values()))
+        print(f"  {src:16s} rows={n:6d} tokens={tt/1e6:6.2f}M natural_share={share:6.1%} "
+              f"target_share={shares[src]:5.1%} hist={dict(per_src_hist[src])}")
+    print(f"[avail] before threshold/dedupe drops: {dict(drops)} dup_removed={dup_count}")
+
+    if a.dry_run:
+        return 0
+
+    if not a.out:
+        raise SystemExit("--out is required unless --dry-run")
+
+    # --- per-source token budgets: the min over sources of avail/share ----------
+    ratios = {}
+    for src, _, _ in DOMAIN_SOURCES[a.domain]:
+        if shares[src] <= 0:
+            continue
+        if avail_tokens.get(src, 0) <= 0:
+            raise SystemExit(f"source {src} has no rows after filtering")
+        ratios[src] = avail_tokens[src] / shares[src]
+    R = min(ratios.values())
+    rng = random.Random(a.seed)
+
+    selected: list[dict] = []
+    selected_by_src: dict[str, dict] = {}
+    for src, _, _ in DOMAIN_SOURCES[a.domain]:
+        if shares[src] <= 0:
+            continue
+        budget = int(R * shares[src])
+        pool = sorted(candidates[src], key=lambda x: hashlib.sha1(
+            (str(a.seed) + x["prompt"] + x["answer"]).encode("utf-8")).hexdigest())
+        rng.shuffle(pool)
+        used = 0
+        rows = []
+        for rec in pool:
+            if used + rec["tokens"] > budget + 64:
+                continue
+            rows.append(rec)
+            used += rec["tokens"]
+            if used >= budget:
+                break
+        for rec in rows:
+            selected.append({
+                "prompt": rec["prompt"], "answer": rec["answer"],
+                "tag": rec.get("orig_tag") or rec["label"], "group": "domain:" + src,
+                "teacher_score": rec["teacher_score"], "teacher_argmax": rec["teacher_argmax"],
+            })
+        selected_by_src[src] = {"rows": len(rows), "tokens": used,
+                                "target_tokens": budget, "available_rows": avail_rows.get(src, 0),
+                                "available_tokens": avail_tokens.get(src, 0),
+                                "target_share": shares[src],
+                                "threshold": None if src in no_teacher else thresholds[src]}
+        print(f"[pick] {src:16s} rows={len(rows):6d} tokens={used/1e6:6.2f}M target={budget/1e6:6.2f}M "
+              f"(avail {avail_tokens.get(src, 0)/1e6:.2f}M)")
+    domain_tokens = sum(v["tokens"] for v in selected_by_src.values())
+    domain_rows = len(selected)
+    print(f"[pick] domain total rows={domain_rows} tokens={domain_tokens/1e6:.2f}M")
+
+    # --- SFT-10.2 replay ---------------------------------------------------------
+    replay_target = int(round(domain_tokens * (1.0 - a.domain_share) / a.domain_share))
+    used_keys = {norm_prompt(x["prompt"]) for x in selected}
+    buckets: dict[str, list[dict]] = {k: [] for k in replay_shares}
+    replay_path = pathlib.Path(a.replay_mix)
+    with replay_path.open(encoding="utf-8") as f:
+        for line in f:
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            t = str(r.get("tag", ""))
+            if t in ("e_creative", "e_creative_boost") or t in replay_skip_tags:
+                continue
+            p, ans = str(r.get("prompt", "")), str(r.get("answer", ""))
+            if not p.strip() or not ans.strip():
+                continue
+            k = norm_prompt(p)
+            if k in used_keys:
+                drops["replay_prompt_already_in_domain"] += 1
+                continue
+            if screen is not None:
+                verdict, _ = screen.check(p)
+                if verdict:
+                    drops["replay_" + verdict] += 1
+                    continue
+            rng_pick = norm_prompt(p) + "\x00" + t
+            for g, pred in REPLAY_GROUPS.items():
+                if g in replay_shares and pred(t):
+                    buckets[g].append({
+                        "prompt": p, "answer": ans, "tag": "replay_" + t,
+                        "group": "replay:" + g, "tokens": _tlen(tok, p, ans, a.seq),
+                        "_k": k,
+                    })
+                    break
+    replay_selected = []
+    replay_by_group = {}
+    for g, share in replay_shares.items():
+        budget = int(replay_target * share)
+        items = buckets[g]
+        rng.shuffle(items)
+        used = 0
+        rows = []
+        used_keys_local = set(used_keys)
+        for rec in items:
+            if rec["_k"] in used_keys_local:
+                continue
+            if used + rec["tokens"] > budget + 64:
+                continue
+            rows.append(rec)
+            used_keys_local.add(rec["_k"])
+            used += rec["tokens"]
+            if used >= budget:
+                break
+        for rec in rows:
+            replay_selected.append({
+                "prompt": rec["prompt"], "answer": rec["answer"],
+                "tag": rec["tag"], "group": rec["group"],
+            })
+        used_keys |= {r["_k"] for r in rows}
+        replay_by_group[g] = {"rows": len(rows), "tokens": used, "target_tokens": budget,
+                              "target_share": share, "available_rows": len(items)}
+        print(f"[replay] {g:12s} rows={len(rows):6d} tokens={used/1e6:6.2f}M target={budget/1e6:6.2f}M")
+    replay_tokens = sum(v["tokens"] for v in replay_by_group.values())
+    replay_rows = len(replay_selected)
+    print(f"[replay] total rows={replay_rows} tokens={replay_tokens/1e6:.2f}M "
+          f"domain_share={domain_tokens/max(1, domain_tokens+replay_tokens):.3f}")
+
+    total = selected + replay_selected
+    rng.shuffle(total)
+    out = pathlib.Path(a.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w", encoding="utf-8") as f:
+        for r in total:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    total_tokens = domain_tokens + replay_tokens
+    summary = {
+        "domain": a.domain, "out": str(out), "seed": a.seed,
+        "teacher": a.teacher, "teacher_records": len(teacher),
+        "min_score_default": a.min_score,
+        "thresholds": {k: (None if k in no_teacher else v) for k, v in thresholds.items()},
+        "no_teacher_sources": sorted(no_teacher),
+        "shares": shares, "domain_share": a.domain_share,
+        "replay_mix": str(replay_path), "replay_shares": replay_shares,
+        "eval_screen": {
+            "enabled": screen is not None,
+            "eval_prompt_files": a.eval if screen is not None else [],
+            "near_threshold": screen.near if screen is not None else None,
+        },
+        "step_budget": {"steps": a.steps, "batch": a.batch, "seq": a.seq,
+                        "positions": a.steps * a.batch * (a.seq + 1)},
+        "rows_total": len(total),
+        "tokens_total": total_tokens,
+        "epochs_estimate": None if total_tokens == 0 else round(
+            a.steps * a.batch * (a.seq + 1) / total_tokens, 2),
+        "domain_rows": domain_rows, "domain_tokens": domain_tokens,
+        "replay_rows": replay_rows, "replay_tokens": replay_tokens,
+        "actual_domain_share": round(domain_tokens / max(1, total_tokens), 4),
+        "domain_sources": selected_by_src,
+        "replay_groups": replay_by_group,
+        "drops": dict(drops),
+        "dup_removed": dup_count,
+        "eval_drop_examples": drop_examples,
+    }
+    summary_path = pathlib.Path(a.summary) if a.summary else pathlib.Path(str(out) + ".summary.json")
+    summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[mix] wrote {out} rows={len(total)} tokens={total_tokens/1e6:.2f}M "
+          f"domain_share={summary['actual_domain_share']:.3f} "
+          f"epoch~{summary['epochs_estimate']} summary={summary_path}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
