@@ -18,7 +18,7 @@ import pathlib
 import sys
 
 
-def load_bench(repo: pathlib.Path) -> dict:
+def load_bench(repo: pathlib.Path, version: str = "v1") -> dict:
     bench = {}
     specs = [("v3", repo / "docs/bench/bench300-v3-1123.json", True),
              ("tool", repo / "dist/20261122/bench/tool_125.json", False),
@@ -30,7 +30,15 @@ def load_bench(repo: pathlib.Path) -> dict:
         for it in items:
             if skip_agent and it.get("dim") == "agent":
                 continue
+            if version == "v2" and suite == "supp" and it.get("dim") == "domain":
+                continue
             bench[(suite, int(it["id"]))] = it
+    if version == "v2":
+        gp = repo / "docs/bench/general140_v24.jsonl"
+        for line in gp.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                it = json.loads(line)
+                bench[("supp", int(it["id"]))] = it
     return bench
 
 
@@ -42,12 +50,14 @@ def main() -> int:
     ap.add_argument("--out", default=None, help="落盘路径（UTF-8 JSON）；不传只打印")
     ap.add_argument("--core-exclude", default="domain",
                     help="comma-separated dims excluded from the core score (default: domain)")
+    ap.add_argument("--bench-version", choices=["v1", "v2"], default="v1",
+                    help="v1 = original 610; v2 = 610-core + general140 replacements")
     a = ap.parse_args()
     repo = pathlib.Path(a.repo).resolve()
     sys.path.insert(0, str(repo / "dist/judge_v5"))
     from judge import judge_code, judge_item  # noqa: E402
 
-    bench = load_bench(repo)
+    bench = load_bench(repo, a.bench_version)
     rows = [json.loads(l) for l in pathlib.Path(a.answers).open(encoding="utf-8") if l.strip()]
     by_suite = collections.defaultdict(lambda: [0, 0])
     by_dim = collections.defaultdict(lambda: [0, 0])

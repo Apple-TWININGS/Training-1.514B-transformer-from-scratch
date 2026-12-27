@@ -47,7 +47,8 @@ spec = importlib.util.spec_from_file_location("ev610", REPO / "ops/eval/_eval610
 ev = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ev)
 
-MAX_NEW = {"numeric": 160, "mcq": 64, "short": 160, "translation": 224}
+MAX_NEW = {"numeric": 160, "mcq": 64, "short": 160, "translation": 224,
+           "open": 320, "tool": 128}
 
 
 def norm_num(s: str) -> str:
@@ -108,6 +109,37 @@ def score_item(it: dict, raw: str) -> tuple[bool, str, str]:
         ok, missing = check_groups(raw, it.get("must_include"))
         bad = [x for x in (it.get("must_not") or []) if x.lower() in raw.lower()]
         return (ok and not bad), ("ok" if ok and not bad else "missing:" + ",".join(missing)), ",".join(missing + bad)
+    if typ == "open":
+        t = str(raw or "")
+        ok, missing = check_groups(t, it.get("must_include"))
+        bad = [x for x in (it.get("must_not") or []) if x.lower() in t.lower()]
+        n = len(t.strip())
+        lo = int(it.get("min_chars") or 0)
+        hi = int(it.get("max_chars") or 10 ** 9)
+        good = ok and not bad and lo <= n <= hi
+        return good, f"len={n}", ("" if good else f"len={n};missing={missing};bad={bad}")
+    if typ == "tool":
+        m = None
+        for mm in re.finditer(r"\{.*\}", str(raw or ""), re.S):
+            m = mm
+        obj = None
+        if m:
+            try:
+                obj = json.loads(m.group(0))
+            except Exception:
+                obj = None
+        if not isinstance(obj, dict):
+            return False, "no_json", "no_json"
+        name = str(obj.get("tool") or obj.get("name") or "").strip()
+        args = obj.get("args")
+        if not isinstance(args, dict):
+            args = obj.get("arguments") if isinstance(obj.get("arguments"), dict) else {}
+        args_text = json.dumps(args, ensure_ascii=False)
+        ok2, missing = check_groups(args_text, it.get("must_include"))
+        bad = [x for x in (it.get("must_not") or []) if x.lower() in args_text.lower()]
+        name_ok = name == str(it.get("answer", "")).strip()
+        good = name_ok and ok2 and not bad
+        return good, name, ("" if good else f"name={name};missing={missing};bad={bad}")
     raise ValueError(f"unknown type {typ}")
 
 

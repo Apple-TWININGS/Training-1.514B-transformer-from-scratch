@@ -1,0 +1,24 @@
+{"id": "lg-01", "subject": "logic", "skill": "sequence", "type": "numeric", "q": "数列 2, 4, 8, 16, ? 的下一项是多少？只输出数字。", "answer": "32"}
+{"id": "lg-02", "subject": "logic", "skill": "sequence", "type": "numeric", "q": "数列 3, 6, 12, 24, ? 的下一项是多少？只输出数字。", "answer": "48"}
+{"id": "lg-03", "subject": "logic", "skill": "sequence", "type": "numeric", "q": "数列 1, 4, 9, 16, ? 的下一项是多少？只输出数字。", "answer": "25"}
+{"id": "lg-04", "subject": "logic", "skill": "sequence", "type": "numeric", "q": "数列 1, 1, 2, 3, 5, 8, ? 的下一项是多少？只输出数字。", "answer": "13"}
+{"id": "lg-05", "subject": "logic", "skill": "sequence", "type": "numeric", "q": "数列 2, 3, 5, 8, 12, ? 的下一项是多少？只输出数字。", "answer": "17"}
+{"id": "lg-06", "subject": "logic", "skill": "sequence", "type": "numeric", "q": "数列 5, 4, 6, 3, 7, ? 的下一项是多少？只输出数字。", "answer": "2"}
+{"id": "lg-07", "subject": "logic", "skill": "ordering", "type": "mcq", "q": "甲比乙高，乙比丙高，丙比丁高。谁最矮？选项：A. 甲 B. 乙 C. 丙 D. 丁。只输出选项字母。", "answer": "D"}
+{"id": "lg-08", "subject": "logic", "skill": "ordering", "type": "mcq", "q": "小明比小红年长，小刚比小明年长，小丽比小刚年长。谁最年轻？选项：A. 小丽 B. 小刚 C. 小明 D. 小红。只输出选项字母。", "answer": "D"}
+{"id": "lg-09", "subject": "logic", "skill": "ordering", "type": "mcq", "q": "A 在 B 的左边，C 在 A 的左边，D 在 B 的右边。从左到右谁在最后？选项：A. A B. B C. C D. D。只输出选项字母。", "answer": "D"}
+{"id": "lg-10", "subject": "logic", "skill": "ordering", "type": "mcq", "q": "数学书比英语书厚，物理书比数学书厚，化学书比物理书厚。最薄的是？选项：A. 数学 B. 英语 C. 物理 D. 化学。只输出选项字母。", "answer": "B"}
+{"id": "lg-11", "subject": "logic", "skill": "truth_teller", "type": "mcq", "q": "甲说：乙在说谎。乙说：丙在说谎。丙说：甲和乙都在说谎。三人中谁说了真话？选项：A. 甲 B. 乙 C. 丙 D. 没人说真话。只输出选项字母。", "answer": "B"}
+{"id": "lg-12", "subject": "logic", "skill": "truth_teller", "type": "mcq", "q": "甲：我没拿。乙：是丙拿的。丙：乙在说谎。三人中只有一人说真话。谁拿了？选项：A. 甲 B. 乙 C. 丙 D. 无法确定。只输出选项字母。", "answer": "A"}
+{"id": "lg-13", "subject": "logic", "skill": "truth_teller", "type": "mcq", "q": "甲：是乙做的。乙：不是我做的。丙：不是我做的。三人中只有一人说真话。谁做的？选项：A. 甲 B. 乙 C. 丙 D. 无法确定。只输出选项字母。", "answer": "C"}
+{"id": "lg-14", "subject": "logic", "skill": "conditional", "type": "mcq", "q": "如果下雨，地就会湿。现在地是湿的，可以推出什么？选项：A. 一定下雨了 B. 一定没下雨 C. 不能确定是否下雨 D. 地不会湿。只输出选项字母。", "answer": "C"}
+{"id": "lg-15", "subject": "logic", "skill": "conditional", "type": "mcq", "q": "如果今天是周末，图书馆就会开放。今天图书馆没有开放，可以推出什么？选项：A. 今天一定是周末 B. 今天不是周末 C. 今天可能下雨 D. 无法判断。只输出选项字母。", "answer": "B"}
+{"id": "lg-16", "subject": "logic", "skill": "conditional", "type": "mcq", "q": "“所有会飞的都是鸟”这个说法对吗？选项：A. 正确 B. 错误 C. 无法判断 D. 取决于天气。只输出选项字母。", "answer": "B"}
+{"id": "lg-17", "subject": "logic", "skill": "conditional", "type": "mcq", "q": "如果 A 比 B 跑得快，B 比 C 跑得快，那么 A 一定比 C 跑得快吗？选项：A. 一定 B. 不一定 C. 一定不 D. 无法定义。只输出选项字母。", "answer": "A"}
+{"id": "lg-18", "subject": "logic", "skill": "syllogism", "type": "mcq", "q": "所有猫都怕水。这只动物不怕水。可以推出？选项：A. 它是猫 B. 它不是猫 C. 它可能是猫 D. 无法判断。只输出选项字母。", "answer": "B"}
+{"id": "lg-19", "subject": "logic", "skill": "syllogism", "type": "mcq", "q": "所有金属都导电。铜是金属。可以推出？选项：A. 铜导电 B. 铜不导电 C. 只有铜导电 D. 无法判断。只输出选项字母。", "answer": "A"}
+{"id": "lg-20", "subject": "logic", "skill": "syllogism", "type": "mcq", "q": "有些学生喜欢数学。小明是学生。可以推出？选项：A. 小明一定喜欢数学 B. 小明一定不喜欢数学 C. 不能确定小明是否喜欢数学 D. 所有学生都喜欢数学。只输出选项字母。", "answer": "C"}
+{"id": "lg-21", "subject": "logic", "skill": "numerical", "type": "numeric", "q": "3 个人两两握手一次，一共握几次手？只输出数字。", "answer": "3"}
+{"id": "lg-22", "subject": "logic", "skill": "numerical", "type": "numeric", "q": "5 个人排成一排，甲必须站在最左边，有多少种排法？只输出数字。", "answer": "24"}
+{"id": "lg-23", "subject": "logic", "skill": "numerical", "type": "numeric", "q": "一只蜗牛每天白天向上爬 3 米，晚上下滑 2 米，井深 10 米。第几天能爬出井口？只输出数字。", "answer": "8"}
+{"id": "lg-24", "subject": "logic", "skill": "numerical", "type": "numeric", "q": "4 支队伍进行单循环赛（每两队赛一场），一共要赛多少场？只输出数字。", "answer": "6"}

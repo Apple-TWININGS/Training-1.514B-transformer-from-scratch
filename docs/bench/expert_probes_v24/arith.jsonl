@@ -1,0 +1,30 @@
+{"id": "ar-01", "subject": "arith", "skill": "add", "type": "numeric", "q": "计算 4859 + 2674，写出过程。", "answer": "7533"}
+{"id": "ar-02", "subject": "arith", "skill": "add", "type": "numeric", "q": "计算 9361 + 4827，写出过程。", "answer": "14188"}
+{"id": "ar-03", "subject": "arith", "skill": "add", "type": "numeric", "q": "计算 5820 + 3947，写出过程。", "answer": "9767"}
+{"id": "ar-04", "subject": "arith", "skill": "add", "type": "numeric", "q": "计算 12846 + 7925，写出过程。", "answer": "20771"}
+{"id": "ar-05", "subject": "arith", "skill": "add", "type": "numeric", "q": "计算 27039 + 18562，写出过程。", "answer": "45601"}
+{"id": "ar-06", "subject": "arith", "skill": "sub", "type": "numeric", "q": "计算 8734 - 5689，写出过程。", "answer": "3045"}
+{"id": "ar-07", "subject": "arith", "skill": "sub", "type": "numeric", "q": "计算 9102 - 4576，写出过程。", "answer": "4526"}
+{"id": "ar-08", "subject": "arith", "skill": "sub", "type": "numeric", "q": "计算 6031 - 2894，写出过程。", "answer": "3137"}
+{"id": "ar-09", "subject": "arith", "skill": "sub", "type": "numeric", "q": "计算 42816 - 17359，写出过程。", "answer": "25457"}
+{"id": "ar-10", "subject": "arith", "skill": "sub", "type": "numeric", "q": "计算 70005 - 28473，写出过程。", "answer": "41532"}
+{"id": "ar-11", "subject": "arith", "skill": "mul", "type": "numeric", "q": "计算 37 × 48，写出过程。", "answer": "1776"}
+{"id": "ar-12", "subject": "arith", "skill": "mul", "type": "numeric", "q": "计算 82 × 59，写出过程。", "answer": "4838"}
+{"id": "ar-13", "subject": "arith", "skill": "mul", "type": "numeric", "q": "计算 27 × 438，写出过程。", "answer": "11826"}
+{"id": "ar-14", "subject": "arith", "skill": "mul", "type": "numeric", "q": "计算 64 × 392，写出过程。", "answer": "25088"}
+{"id": "ar-15", "subject": "arith", "skill": "mul", "type": "numeric", "q": "计算 143 × 278，写出过程。", "answer": "39754"}
+{"id": "ar-16", "subject": "arith", "skill": "mul", "type": "numeric", "q": "计算 236 × 419，写出过程。", "answer": "98884"}
+{"id": "ar-17", "subject": "arith", "skill": "div", "type": "numeric", "q": "计算 4872 ÷ 12，写出过程。", "answer": "406"}
+{"id": "ar-18", "subject": "arith", "skill": "div", "type": "numeric", "q": "计算 9614 ÷ 19，写出过程。", "answer": "506"}
+{"id": "ar-19", "subject": "arith", "skill": "div", "type": "numeric", "q": "计算 13572 ÷ 12，写出过程。", "answer": "1131"}
+{"id": "ar-20", "subject": "arith", "skill": "div", "type": "numeric", "q": "计算 47265 ÷ 15，写出过程。", "answer": "3151"}
+{"id": "ar-21", "subject": "arith", "skill": "div", "type": "numeric", "q": "计算 80640 ÷ 24，写出过程。", "answer": "3360"}
+{"id": "ar-22", "subject": "arith", "skill": "multi", "type": "numeric", "q": "计算 (37 + 48) × 16，写出过程。", "answer": "1360"}
+{"id": "ar-23", "subject": "arith", "skill": "multi", "type": "numeric", "q": "计算 24 × 7 + 18，写出过程。", "answer": "186"}
+{"id": "ar-24", "subject": "arith", "skill": "multi", "type": "numeric", "q": "计算 35 + 16 × 9，写出过程。", "answer": "179"}
+{"id": "ar-25", "subject": "arith", "skill": "multi", "type": "numeric", "q": "计算 43 × 6 - 57，写出过程。", "answer": "201"}
+{"id": "ar-26", "subject": "arith", "skill": "multi", "type": "numeric", "q": "计算 (82 - 29) × 14，写出过程。", "answer": "742"}
+{"id": "ar-27", "subject": "arith", "skill": "word", "type": "numeric", "q": "每件 47 元，买 8 件一共多少元？", "answer": "376"}
+{"id": "ar-28", "subject": "arith", "skill": "word", "type": "numeric", "q": "付了 200 元，买了 3 件每件 56 元的商品，应找回多少元？", "answer": "32"}
+{"id": "ar-29", "subject": "arith", "skill": "word", "type": "numeric", "q": "原来有 183 个零件，用去 76 个，还剩多少个？", "answer": "107"}
+{"id": "ar-30", "subject": "arith", "skill": "word", "type": "numeric", "q": "4 盒苹果，每盒 27 个，一共多少个？", "answer": "108"}

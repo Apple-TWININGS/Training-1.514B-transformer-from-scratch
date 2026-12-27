@@ -1,0 +1,12 @@
+{"id": "st-01", "subject": "story", "skill": "short_story", "type": "open", "q": "续写一个短故事：雨夜，旧书店的老板在门口发现一封没有署名的信。", "answer": "", "must_include": ["信", "书店"], "min_chars": 220, "max_chars": 1200}
+{"id": "st-02", "subject": "story", "skill": "short_story", "type": "open", "q": "写一个 150–300 字的微型悬疑故事，必须出现：钟表、钥匙、最后一班公交。", "answer": "", "must_include": ["钟表", "钥匙", "公交"], "min_chars": 150, "max_chars": 450}
+{"id": "st-03", "subject": "story", "skill": "short_story", "type": "open", "q": "用第一人称写一段 120–250 字的校园故事，开头必须是“那天的铃声比平时晚了三分钟。”", "answer": "", "must_include": ["铃声", "三分钟"], "min_chars": 120, "max_chars": 400}
+{"id": "st-04", "subject": "story", "skill": "short_story", "type": "open", "q": "为一家独立咖啡馆写一段 100–200 字的开业文案，必须包含“手冲”和“周末”。", "answer": "", "must_include": ["手冲", "周末"], "min_chars": 80, "max_chars": 320}
+{"id": "st-05", "subject": "story", "skill": "short_story", "type": "open", "q": "写一段 200 字以内的科幻短故事，必须出现：机器人、雨、图书馆。", "answer": "", "must_include": ["机器人", "雨", "图书馆"], "min_chars": 180, "max_chars": 500}
+{"id": "st-06", "subject": "story", "skill": "constrained", "type": "open", "q": "根据“一个总是迟到的人”这个设定，写一段 150–300 字的短篇开头，必须出现“闹钟”和“地铁”。", "answer": "", "must_include": ["闹钟", "地铁"], "min_chars": 150, "max_chars": 500}
+{"id": "st-07", "subject": "story", "skill": "constrained", "type": "open", "q": "给一部名为《归途》的电影写 100–200 字简介，必须提到“家”和“火车”。", "answer": "", "must_include": ["家", "火车"], "min_chars": 80, "max_chars": 320}
+{"id": "st-08", "subject": "story", "skill": "constrained", "type": "open", "q": "用三句话续写这个故事：“门开了，里面没有人。”", "answer": "", "must_include": ["门"], "min_chars": 40, "max_chars": 300}
+{"id": "st-09", "subject": "story", "skill": "constrained", "type": "open", "q": "写一段 100–200 字的对比描写：清晨与深夜的街道，必须包含“路灯”和“早餐”。", "answer": "", "must_include": ["路灯", "早餐"], "min_chars": 80, "max_chars": 320}
+{"id": "st-10", "subject": "story", "skill": "constrained", "type": "open", "q": "改写下面这句话，把它变成 3 个短句：“因为下雨，所以原定在公园举行的野餐推迟到了下周。”", "answer": "", "must_include": ["雨", "野餐", "下周"], "min_chars": 15, "max_chars": 200}
+{"id": "st-11", "subject": "story", "skill": "constrained", "type": "open", "q": "为一家书店写一句 20 字以内的宣传语，必须包含“书”和“光”。", "answer": "", "must_include": ["书", "光"], "min_chars": 6, "max_chars": 40}
+{"id": "st-12", "subject": "story", "skill": "constrained", "type": "open", "q": "写一段 120–250 字的人物独白，人物是一位退休的钟表修理师，必须包含“齿轮”。", "answer": "", "must_include": ["齿轮"], "min_chars": 100, "max_chars": 420}

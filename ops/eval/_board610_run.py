@@ -43,6 +43,8 @@ def main() -> int:
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--limit", type=int, default=0, help="冒烟用：每个 suite 只跑前 N 题")
+    ap.add_argument("--bench-version", choices=["v1", "v2"], default="v1",
+                    help="v2 replaces the 140 domain items of supp with general140_v24")
     a = ap.parse_args()
 
     model = ev.build(a.ckpt)
@@ -56,6 +58,10 @@ def main() -> int:
             items = json.loads(pathlib.Path(cfg["path"]).read_text(encoding="utf-8"))
             if cfg["skip_agent"]:
                 items = [it for it in items if it.get("dim") != "agent"]
+            if a.bench_version == "v2" and suite == "supp":
+                items = [it for it in items if it.get("dim") != "domain"]
+                gp = REPO / "docs/bench/general140_v24.jsonl"
+                items += [json.loads(x) for x in gp.read_text(encoding="utf-8").splitlines() if x.strip()]
             if a.limit:
                 items = items[:a.limit]
             print(f"{suite}: {len(items)} 题 ← {cfg['path'].name}", flush=True)
