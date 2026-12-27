@@ -14,7 +14,7 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 
 > **状态：** 研究预览版。**SFT-10.2 final** 已发布到 Hugging Face：[`WILL-GSL/Laniakea-1.5B-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) —— 原生 `Qwen3ForCausalLM` 兼容 safetensors，可直接用 `AutoModelForCausalLM` 加载，无需 `trust_remote_code`。项目里另有多个面向不同目标的实验臂（自定义 PyTorch checkpoint，位于训练机、未再分发）；按任务选择版本。
 
-V21 code/tool、V21 story、V22 MoE 原型、V23 MLP-only 专家、V23 6 专家 MoE、V23 竖式补课臂与 V23b 推理复训都是内部研究臂，不属于 Hugging Face 发布内容。详见 [V21 专项臂](docs/bench/v21-expert-arms-20261227.md)、[V22 MoE Phase 1](docs/bench/moe-v22-phase1-20261227.md)、[V23 专家](docs/bench/v23-expert-arms-20261227.md)、[V23 6 专家 MoE](docs/bench/moe-v23-6expert-20261227.md)、[V23 竖式补课](docs/bench/v23-vertical-lesson-20261227.md) 与 [V23b 推理复训](docs/bench/v23b-reasoning-retrain-20261228.md)。
+V21 code/tool、V21 story、V22 MoE 原型、V23 MLP-only 专家、V23 6 专家 MoE、V23 竖式补课臂、V23b 推理复训与 V23c LoRA attention 臂都是内部研究臂，不属于 Hugging Face 发布内容。详见 [V21 专项臂](docs/bench/v21-expert-arms-20261227.md)、[V22 MoE Phase 1](docs/bench/moe-v22-phase1-20261227.md)、[V23 专家](docs/bench/v23-expert-arms-20261227.md)、[V23 6 专家 MoE](docs/bench/moe-v23-6expert-20261227.md)、[V23 竖式补课](docs/bench/v23-vertical-lesson-20261227.md)、[V23b 推理复训](docs/bench/v23b-reasoning-retrain-20261228.md)、[V23c LoRA attention](docs/bench/v23c-lora-attn-probes-20261228.md) 与新的 [610-v2 报告](docs/bench/board610-v2-20261228.md)。
 
 ## 一览
 
@@ -27,7 +27,7 @@ V21 code/tool、V21 story、V22 MoE 原型、V23 MLP-only 专家、V23 6 专家 
 | **预训练** | 2 × A800 80GB 上训练 45.8B token（41.5B 主训练 + 4.3B 退火），约 21.6k tok/s；raw 233k 基座 |
 | **知识 CPT** | V19：从 raw 233k 基座续训 +2.5B token，到 step 245,716 |
 | **最新已发布 SFT** | SFT-10.2 final：raw 233k 基座 + 307,680 行数据，6,000 个 packed step |
-| **最新内部结果** | V21 code/tool **610 339**、V21 story **610 337**、V22 MoE **610 341**；V23 MLP-only 专家 332/330，V23 6 专家 MoE **335**（1000 步联合微调后 339），V23 竖式补课 **336**，V23b 推理复训 A/B **339/340**（研究臂，未发布） |
+| **最新内部结果** | V21 code/tool **610 339**、V21 story **610 337**、V22 MoE **610 341**；V23 MLP-only 专家 332/330，V23 6 专家 MoE **335**（1000 步联合微调后 339），V23 竖式补课 **336**，V23b 推理复训 A/B **339/340**，V23c LoRA attention **610-v2 313**（base 319）/算术 holdout **40/198**（研究臂，未发布） |
 | **语言** | 中文优先，兼顾英文；评测和 SFT 数据中包含少量多语言材料 |
 | **发布** | SFT-10.2 final 已发布到 [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch)（`model.safetensors` + Qwen3 兼容 config/tokenizer，MIT）；其余臂为训练机上的内部 checkpoint（未再分发；V21/V22 仅内部使用） |
 
@@ -68,7 +68,10 @@ V21 code/tool、V21 story、V22 MoE 原型、V23 MLP-only 专家、V23 6 专家 
 - 6 专家 MoE（V22 的 4 个专家 + 两个 V23 MLP-only 专家），随机 gate `N(0,0.02)`、`aux=0.02`、top-2、6000 步 router-only 训练：**610 335**（V22 341；在尺子噪声内），无死专家，负载接近均匀（固定样本 top-k 份额 e0–e5 = 0.178/0.133/0.122/0.254/0.155/0.158），有中等领域路由（code/tool→e2、story/creative→e3、reasoning→e4、English→e5）。1000 步低 lr 部分解冻联合微调（全部 attention + 最后 2 层 + router，0.797B 可训练）后 **610 339**（+4，噪声内）；HardBench/科目卷不变；修正提取器后 GSM8K-CN 21→18/300、算术 holdout 仍为 25/198。详见 [V23 6 专家 MoE 报告](docs/bench/moe-v23-6expert-20261227.md)。
 - 竖式补课臂：从推理专家继续训练，数据 `scratch_vertical`（9,783 行、8 种运算、逐位进位/借位模板）+ 30% SFT-10.2 replay，MLP-only、lr 2e-6、1500 步。MLP 权重相对 L2 变化 0.343%，attention/embedding 仍冻结。它在训练覆盖范围内学会了竖式模板——算术 holdout 加法 **7/33**（补课前 1/33、基座 0/33）——但整体 610 **336**（+4，噪声）、算术 holdout **21/198**（补课前 ban=0 为 28/198）、HardBench 23/90（28）、GSM8K-CN 27/300（23）、科目卷 25/76（24）。4 位减法、2×3 乘法、4–5 位除法、混合多步与应用题不在训练覆盖内，所以只迁移了加法。详见 [V23 竖式补课报告](docs/bench/v23-vertical-lesson-20261227.md)。
 - **V23b 推理复训（MLP-only、lr 2e-6、1500 步）** 检验两个假设：A 臂（原推理混合集）610 **339**、算术 holdout 30/198、HardBench 26/90、GSM8K-CN 19/300、科目卷 24/76；B 臂（另加新生成的 `scratch_vertical_v2` 桶——6,375 行，覆盖 4 位加减、2×3/3×3 乘、4–5 位带余除法、混合多步与应用题——占域内 22%、总 tokens 15.4%）610 **340**、算术 holdout 30/198、HardBench 26/90、**GSM8K-CN 30/300**、科目卷 26/76。MLP 相对 L2 为 0.264%/0.289%，attention/embedding 仍冻结。只提高 lr 没有拉起算术；扩大覆盖并混入只对应用题类略有益，多位数算术仍未提升。详见 [V23b 报告](docs/bench/v23b-reasoning-retrain-20261228.md)。
-- Gate 稳定，瓶颈是专家本身。MLP-only 数据配方到这里基本试尽；下一步转向 LoRA attention / 解冻 attention（或全参小步继续），保留“简洁算式应用题”桶，然后再考虑重滚 MoE。
+- **V23c（SFT-10.2 起、MLP + LoRA attention）**：28 层 attention 的 q/k/v/o 挂 rank-8 LoRA（alpha 16、lr 1e-4）+ MLP 全训（lr 2e-6），V23b 混合集 1500 步；可训练 994,258,944（MLP 990,904,320 + LoRA 3,354,624），23 分 42 秒，末 loss 1.2647。MLP 相对 L2 0.242%；**112 个 attention 张量变化**（embedding/norm 未变）。算术 holdout **40/198（20.2%）**——本线最好（base 27、V23b B 30、V23 推理 28）——但 610-v2 **313** vs base 319 / B 317 / V23 推理 314、HardBench 26/90（arith 7/30）、GSM8K-CN 27/300、科目卷 24/76：算术有信号，通用没有增益，reasoning/translation/english 有小幅交换。详见 [V23c 报告](docs/bench/v23c-lora-attn-probes-20261228.md)。
+- **610-v2** 用 140 道全新通用能力题替换原 140 道专业 `domain` 题（`docs/bench/general140_v24.jsonl`：算术 30、逻辑 20、代码阅读 15、指令/格式 20、英语 8、翻译 7、安全 15、常识 25；610 = 610-core 470 + general140）。参考答案 140/140 通过 `judge_v5`，空/假答案通过 0，与训练/评测集零重合。610-v2：base **319**、V23b B 317、V23 推理 314、V23c 313。v1 与 v2 不可直接比较。详见 [610-v2 报告](docs/bench/board610-v2-20261228.md)。
+- **六套定向小卷**（144 题，`docs/bench/expert_probes_v24/`）：算术 30、逻辑 24、英语 30、代码/工具 24、故事 12、安全 24。基线：base 46/144、V21 code/tool 50、V21 story 46、V23c 43、V23 推理 42、V23 英语 42、V23b A/B 41。**没有任何现有“专家”在目标科上明显超过 base**；每科 12–30 题太少，下一版扩到每科 60–100 题。
+- Gate 稳定，瓶颈是专家本身。下一步：独立专家走 **raw 233k base 的 V24 全参 SFT**（约 13–17 万行：全部 gated 推理行约 92k + 30% SFT-10.2 replay）；把六套小卷扩到每科 60–100 题；V23c 的 LoRA attention 配方保留作共享 attention MoE 的候选。
 
 ## SFT-10 谱系结果
 
@@ -184,7 +187,7 @@ SFT-10.1 是从 SFT-10 step 8000 做的定向修复（62,648 行、2,357 步、l
 
 ## 评测
 
-- **610 clean**：内部 12 维回归榜。当前主口径是确定性的 `judge_v5` 规则分；旧语义分单独报告。当前内部规则最高为 **V22 MoE 341/610**；V21 code/tool 339、V21 story 337、已发布的 SFT-10.2 final 334、V5 clean 330（旧语义 361）。这些都是同一冻结尺子的点估计，不是显著性结论。**2026-12-28 起，专家/算术臂的主通用分改为 610-core（470 题 = 610 减去 140 道专业 `domain` 题，占原卷 23%）**；旧 610 保留为历史口径，domain 单独作诊断。610-core 下：V23 6 专家联合微调 **259/470**、V22 MoE 258、V21 code/tool 256、V23b B 256、V23b A 255、SFT-10.2 250、V23 推理 252、V23 英语 248。构成、`--core-exclude` 与完整表见 [610-core 报告](docs/bench/board610-core-20261228.md)。
+- **610 clean**：内部 12 维回归榜。当前主口径是确定性的 `judge_v5` 规则分；旧语义分单独报告。当前内部规则最高为 **V22 MoE 341/610**；V21 code/tool 339、V21 story 337、已发布的 SFT-10.2 final 334、V5 clean 330（旧语义 361）。这些都是同一冻结尺子的点估计，不是显著性结论。**2026-12-28 起，专家/算术臂的主通用分改为 610-core（470 题 = 610 减去 140 道专业 `domain` 题，占原卷 23%）**；旧 610 保留为历史口径，domain 单独作诊断。610-core 下：V23 6 专家联合微调 **259/470**、V22 MoE 258、V21 code/tool 256、V23b B 256、V23b A 255、SFT-10.2 250、V23 推理 252、V23 英语 248。构成、`--core-exclude` 与完整表见 [610-core 报告](docs/bench/board610-core-20261228.md)。另建了 **610-v2**：用 140 道全新通用能力题替换原 140 道 domain（仍 610 题、无 domain）：base 319、V23b B 317、V23 推理 314、V23c 313（[610-v2 报告](docs/bench/board610-v2-20261228.md)）。
 - **HardBench v1**：90 道确定性题（arith 30、table 20、inject 12、benign 8、agent 20）。V11 37/90、V21 code/tool 33/90、V22 MoE 27/90；V21 code/tool 的 HardBench-code 为 21/30，tool arith/table 为 26/30 和 10/10。
 - **内部 30 题故事探针**：greedy 表面指标加人工阅读。V21 story creative 均值 268 字，V22 MoE 182 字，SFT-10.2 143 字。这不是 LLM judge 的替代品；V21/V22 还没有跑官方 0–5 分 judge。
 - **Pilot-50**：知识、推理、安全、写作、产品五类 ×10 题；确定性判据 + rubric。V5 clean 24/50，V11 27/50，V7d 23/50。
@@ -276,7 +279,9 @@ docs/           审计、榜单、模型卡和操作手册
 - [x] V23 低 lr 联合微调试验：全部 attention + 最后 2 层 + router（0.797B 可训练），1000 步；610 339（+4，噪声内）；HardBench/GSM/算术/科目卷无收益
 - [x] V23 竖式补课臂：推理专家 + `scratch_vertical`（9,783 行）+ 30% replay，MLP-only lr 2e-6、1500 步；610 336、算术加法 7/33（基座 0–1/33）、总 holdout 21/198；attention 仍冻结（内部）
 - [x] V23b 推理复训：A（原推理混合集、lr 2e-6、1500 步）610 339 / 算术 holdout 30/198 / GSM 19/300；B（+ 扩展竖式桶，占域内 22%、总 tokens 15.4%）610 340 / 30/198 / GSM 30/300 / 科目卷 26/76；attention 仍冻结（内部）
-- [ ] V23 专家下一步：LoRA attention 或解冻 attention（或全参小步继续）；保留“简洁算式应用题”桶；重新评测后再滚 MoE
-- [ ] V23c 专家重训后再滚 6 专家 MoE；V22 4 专家（341）仍是当前内部最高点
+- [x] V23c LoRA attention 臂（SFT-10.2 起）：MLP + rank-8 LoRA（q/k/v/o）、1500 步；算术 holdout 40/198、610-v2 313（base 319）、HardBench 26/90、GSM 27/300、六套小卷 43/144（base 46）（内部）
+- [ ] V24：raw 233k base（`ckpt_a3/latest.pt`）全参 SFT，约 13–17 万行（全部 gated 推理行约 92k + 30% SFT-10.2 replay），然后重新评测
+- [ ] 六套专家小卷扩到每科 60–100 题，再判断“专家是否真的专”
+- [ ] V23c/V24 专家重训后再滚 6 专家 MoE；V22 4 专家（341）仍是当前内部最高点（610 v1）
 - [ ] 内部打包 V5 clean、V21 code/tool、V21 story、V23 专家、V23 竖式补课、V11、V7d、V19、V22 MoE、V23 MoE
 - [ ] 补预训练单卡显存/吞吐与故障域报告（文档分析建议的记录项）
