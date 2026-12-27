@@ -126,6 +126,7 @@ REPLAY_GROUPS = {
     "agent": lambda t: t == "agent_tool",
     "english_fmt": lambda t: t.startswith("e_english") or t in {"e_translation", "ifeval"},
     "v5_replay": lambda t: t in {"v5_replay", "longified_v5_replay"},
+    "creative": lambda t: t in {"e_creative", "e_creative_boost"},
     "knowledge": lambda t: True,
 }
 
@@ -469,7 +470,9 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             r = json.loads(line)
             t = str(r.get("tag", ""))
-            if t in ("e_creative", "e_creative_boost") or t in replay_skip_tags:
+            if t in ("e_creative", "e_creative_boost") and replay_shares.get("creative", 0) <= 0:
+                continue
+            if t in replay_skip_tags:
                 continue
             p, ans = str(r.get("prompt", "")), str(r.get("answer", ""))
             if not p.strip() or not ans.strip():
