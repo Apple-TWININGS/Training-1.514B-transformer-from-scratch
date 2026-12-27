@@ -139,6 +139,8 @@
    - 若扩大覆盖后模板仍只到 ~20%，再考虑解冻 attention / LoRA（当前 227 个非 MLP 张量完全冻结）或更高 lr。
 3. **MoE 暂不重滚**：等单专家在算术 holdout、HardBench、科目卷上先出现稳定提升，再按 6 专家（aux 0.02、6000 步、固定样本 gate 监控）重建；V22 4 专家（341）仍是当前内部 610 最高点。
 
+> 后续：本报告之后已跑 V23b 两臂——A（原推理集、lr 2e-6、1500 步）610 339 / arith 30-198 / GSM 19-300；B（扩展竖式覆盖按 22% 域内份额混入原推理集）610 340 / arith 30-198 / GSM 30-300 / 科目卷 26-76。详见 [V23b 推理复训报告](v23b-reasoning-retrain-20261228.md)。
+
 ## 7. 复现入口
 
 - 数据：[`docs/sft/scratch_vertical.jsonl`](../sft/scratch_vertical.jsonl)；质量门 `ops/sft/_expert_quality_gate.py`（18 个测试）；混料 `ops/sft/_build_expert_mix_v23.py --domain lesson_reasoning`。

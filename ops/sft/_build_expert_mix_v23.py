@@ -66,6 +66,19 @@ DOMAIN_SOURCES = {
     "lesson_reasoning": [
         ("scratch_vertical", "reasoning/scratch_vertical.gated.jsonl", "arith_vertical"),
     ],
+    # V23b: expanded vertical-arithmetic bucket mixed INTO the reasoning domain
+    # (22% of domain tokens) instead of replacing the previous reasoning mix.
+    "reasoning_vertical": [
+        ("math_phys_cs", "reasoning/math_phys_cs.gated.jsonl", "math_phys_cs"),
+        ("cot_zh", "reasoning/cot_zh.gated.jsonl", "cot_zh"),
+        ("cs408", "reasoning/cs408.gated.jsonl", "cs408"),
+        ("tsinghua", "reasoning/tsinghua.gated.jsonl", "tsinghua"),
+        ("gsm8k_cn", "reasoning/gsm8k_cn_train.gated.jsonl", "gsm8k_cn_train"),
+        ("gsm8k_en", "reasoning/gsm8k_en_train.gated.jsonl", "gsm8k_train"),
+        ("strict_numeric", "reasoning/strict_numeric.gated.jsonl", "strict_numeric"),
+        ("arith_25k", "reasoning/sft_arith_25k.gated.jsonl", "arith_25k"),
+        ("scratch_vertical_v2", "reasoning/scratch_vertical_v2.gated.jsonl", "arith_vertical_v2"),
+    ],
 }
 
 DEFAULT_SHARES = {
@@ -79,6 +92,11 @@ DEFAULT_SHARES = {
         "english_grammar": 0.28, "english_qa": 0.07,
     },
     "lesson_reasoning": {"scratch_vertical": 1.0},
+    "reasoning_vertical": {
+        "math_phys_cs": 0.1872, "cot_zh": 0.1404, "cs408": 0.0936, "tsinghua": 0.0468,
+        "gsm8k_cn": 0.0468, "gsm8k_en": 0.0624, "strict_numeric": 0.0624,
+        "arith_25k": 0.1404, "scratch_vertical_v2": 0.22,
+    },
 }
 
 DEFAULT_REPLAY_SHARES = {
@@ -92,6 +110,10 @@ DEFAULT_REPLAY_SHARES = {
         "v5_replay": 0.25, "knowledge": 0.27,
     },
     "lesson_reasoning": {
+        "safety_eq": 0.25, "agent": 0.15, "english_fmt": 0.08,
+        "v5_replay": 0.22, "knowledge": 0.30,
+    },
+    "reasoning_vertical": {
         "safety_eq": 0.25, "agent": 0.15, "english_fmt": 0.08,
         "v5_replay": 0.22, "knowledge": 0.30,
     },

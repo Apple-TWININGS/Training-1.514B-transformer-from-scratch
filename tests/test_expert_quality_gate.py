@@ -132,6 +132,17 @@ def test_arith_vertical_strips_wrapper_and_rules():
     assert q["hard_fail"] is False
 
 
+def test_arith_vertical_v2_tag_maps_to_zh_reasoning():
+    row, tag = normalise_row({
+        "prompt": "问：计算 4659 ÷ 99，写出商和余数。\n答：",
+        "answer": "第1步 99×4=396，465-396=69。\n第2步 99×7=693，699-693=6。\n所以是47余6。",
+        "tag": "arith_vertical_v2", "op": "div",
+    })
+    assert tag == "arith_vertical_v2"
+    assert row["prompt"] == "计算 4659 ÷ 99，写出商和余数。"
+    assert infer_profile(tag, "scratch_vertical_v2.jsonl") == "zh_reasoning"
+
+
 def test_infer_profile_by_tag_and_filename():
     assert infer_profile("hard_arith_strict", "expert_codetool_v2.jsonl") == "hard_numeric"
     assert infer_profile("", "gsm8k_cn_train.jsonl") == "gsm8k_zh"

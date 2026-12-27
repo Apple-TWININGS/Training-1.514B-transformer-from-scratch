@@ -165,10 +165,11 @@ TAG_PROFILE = {
     "arith_multi": "zh_reasoning",
     "arith_word": "zh_reasoning",
     "arith_vertical": "zh_reasoning",
+    "arith_vertical_v2": "zh_reasoning",
 }
 
 ARITH_TAGS = {"arith_add", "arith_sub", "arith_div", "arith_mul", "arith_multi", "arith_word",
-              "arith_vertical"}
+              "arith_vertical", "arith_vertical_v2"}
 
 FILENAME_PROFILE = {
     "math_phys_cs.jsonl": "zh_reasoning",
@@ -183,6 +184,7 @@ FILENAME_PROFILE = {
     "english_qa.jsonl": "english_qa",
     "sft_arith_25k.jsonl": "zh_reasoning",
     "scratch_vertical.jsonl": "zh_reasoning",
+    "scratch_vertical_v2.jsonl": "zh_reasoning",
 }
 
 
