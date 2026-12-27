@@ -14,6 +14,8 @@ Laniakea-1.5B is a research project about how far a small, fully self-trained la
 
 > **Status:** research preview. **SFT-10.2 final** is released on Hugging Face as [`WILL-GSL/Laniakea-1.5B-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) — native `Qwen3ForCausalLM`-compatible safetensors, loadable with `AutoModelForCausalLM`, no `trust_remote_code`. The project also has other arms as custom PyTorch checkpoints on the training host (not redistributed); choose by task profile.
 
+V21 code/tool, V21 story, and the V22 MoE prototype are internal research arms; they are not part of the Hugging Face release. See [V21 specialist arms](docs/bench/v21-expert-arms-20261227.md) and [V22 MoE Phase 1](docs/bench/moe-v22-phase1-20261227.md).
+
 ## At a glance
 
 | | |
@@ -24,25 +26,43 @@ Laniakea-1.5B is a research project about how far a small, fully self-trained la
 | **Tokenizer** | custom BPE, 65,536 tokens |
 | **Pre-training** | 45.8B tokens (41.5B main + 4.3B anneal) on 2 × A800 80GB; ~21.6k tokens/s; raw 233k-step base |
 | **Knowledge CPT** | V19: +2.5B tokens from raw 233k (step 245,716) |
-| **Latest SFT** | SFT-10.2 final: raw 233k base + 307,680 rows, 6,000 packed steps |
+| **Latest released SFT** | SFT-10.2 final: raw 233k base + 307,680 rows, 6,000 packed steps |
+| **Latest internal** | V21 code/tool **610 339**, V21 story **610 337**, V22 MoE **610 341** (research; not released) |
 | **Languages** | Chinese-first with English; some multilingual material appears in evaluation and SFT data |
-| **Release** | SFT-10.2 final on [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) (`model.safetensors` + Qwen3-compatible config/tokenizer, MIT); other arms are custom `.pt` checkpoints on the training host (not redistributed) |
+| **Release** | SFT-10.2 final on [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) (`model.safetensors` + Qwen3-compatible config/tokenizer, MIT); other arms are custom `.pt` checkpoints on the training host (V21/V22 are internal only) |
 
 ## Model family: which checkpoint for what?
 
 | Arm | Best suited for | Headline result |
 |---|---|---|
-| **SFT-10.2 final** | Current **610 rule** candidate; broad agent / reasoning profile | **610 rule: 334 / 610 (54.8%)** |
+| **V22 MoE** (internal) | Research prototype: 4 same-base experts, top-2 router | 610 rule **341**; HardBench v1 27/90; story probe creative 182 chars; **not yet an expert superposition** |
+| **V21 code/tool** (internal) | Code / tool-calling specialist | 610 rule **339**; HardBench v1 **33/90**; code **21/30**; tool arith **26/30**, table **10/10** |
+| **V21 story** (internal) | Short/medium story specialist; current story candidate | 610 rule **337**; creative **14/30**; 30-probe creative 268 chars; long-form still weak |
+| **SFT-10.2 final** | Released general baseline; broad agent / reasoning profile | **610 rule: 334 / 610 (54.8%)**; Hugging Face release |
 | **V5 clean** | Short-answer / compliance reference; older semantic ruler and creative/code baseline | 610 rule **330** / older semantic **361**; pilot-50 **24/50** |
 | **V19 SFT-2** | Knowledge-CPT SFT baseline | 610 rule: **311 / 610** |
-| **V11 HardBench** | Code / tool-calling experiments | HardBench v1 **37/90**; 610 rule 317 / older semantic 348 |
-| **V7d** | Experimental story arm | Story judge **1.20/5** (best story arm, still weak) |
+| **V11 HardBench** | Older code / tool-calling arm | HardBench v1 **37/90**; 610 rule 317 / older semantic 348 |
+| **V7d** | Older story arm | Story judge **1.20/5**; superseded by V21 story |
 
-The arms were trained for different objectives and are not one scoreboard. **V5 clean's older semantic 361 and SFT-10.2's rule 334 are different rulers and must not be subtracted from each other; the same applies to every rule/semantic pair above.**
+The arms were trained for different objectives and are not one scoreboard. **V5 clean's older semantic 361 and the rule scores above are different rulers and must not be subtracted from each other; the same applies to every rule/semantic pair.** The V21/V22 arms are internal research checkpoints; only **SFT-10.2 final** is packaged on Hugging Face. The other arms are custom PyTorch checkpoints (`model` state_dict + `meta`) or, for V22, a Qwen3-MoE directory on the training host, not redistributed.
 
-Only **SFT-10.2 final** is packaged on Hugging Face. The other arms are custom PyTorch checkpoints (`model` state_dict + `meta`) on the training host, not redistributed; they are loaded by this repository's runners.
+## V21 specialist arms and V22 MoE (internal)
 
-## Latest results: SFT-10
+The post-SFT-10 work moved from one general SFT arm to domain-specialised arms and a first MoE prototype. All use the same raw 233k base; they are not released on Hugging Face.
+
+| Arm | 610 rule | Specialist evaluation |
+|---|---:|---|
+| **V22 MoE** | **341** | HardBench v1 27/90; story probe creative 182 chars |
+| **V21 code/tool** | 339 | HardBench v1 **33/90**; HardBench-code **21/30**; tool arith **26/30**, table **10/10** |
+| **V21 story** | 337 | creative 14/30; 30-probe creative 268 chars |
+| SFT-10.2 final (released) | 334 | general baseline |
+| V5 clean | 330 | creative 18/30 |
+
+- **V21 code/tool** is the current code/tool arm: 610 339 and HardBench 33/90. Against V20 code/tool it gains 14 HardBench items, 19 code items and 26 tool-arith items; against V11 it trades 4 HardBench items for a much stronger 610 (339 vs 317), code (21/30 vs 8/30) and tool arith (26/30 vs 22/30).
+- **V21 story** improves short/medium stories: 30-probe creative average rose from 143 chars (SFT-10.2) to 268, and creative is 14/30. Long-form remains weak (raw long probes 583/259/496 chars; Q&A 198/675/756), and 3 of 10 creative probe answers are under 120 chars.
+- **V22 MoE** is a 4-expert same-base prototype: shared SFT-10.2 attention/embedding/norm; expert MLPs from SFT-10.2, V5 clean, V21 code/tool and V21 story; top-2 router; 4.49B total parameters (2 experts active per token). Initial router 610 = 335; after 3,000 router-only steps = **341**. It still loses specialist strengths: HardBench 27/90 (V21 code/tool 33) and story creative 182 (V21 story 268). The top-1 inference diagnostic did not help (HardBench 27/90; creative 156). **It is a slightly stronger general mixture, not an expert superposition.** Router training shifts code/tool toward expert 2 and story toward expert 3, but expert 3 is also used heavily for general data and expert 1 (V5 clean) remains weak. Details: [V21 arms](docs/bench/v21-expert-arms-20261227.md) · [V21 story samples](docs/bench/v21-story-examples-20261227.md) · [V22 MoE Phase 1](docs/bench/moe-v22-phase1-20261227.md).
+
+## SFT-10 lineage results
 
 | Model | 610 (`judge_v5`) |
 |---|---:|
@@ -52,14 +72,14 @@ Only **SFT-10.2 final** is packaged on Hugging Face. The other arms are custom P
 | SFT-10.2 step 1000 | 326 |
 | **SFT-10.2 final (step 6000)** | **334** |
 
-SFT-10.2 final is the new same-ruler 610 point estimate: **+4 items over V5 clean**. The paired difference is 54 SFT-only versus 50 V5-only wins, exact McNemar **p = 0.769** — a new best point estimate, not a statistically decisive or all-dimension win.
+SFT-10.2 final was the top point estimate within the SFT-10 lineage: **+4 items over V5 clean**. The paired difference is 54 SFT-only versus 50 V5-only wins, exact McNemar **p = 0.769** — a new best point estimate at the time, not a statistically decisive or all-dimension win.
 
 Against V5 clean, SFT-10.2 final gains most on **agent (+7)**, **reasoning (+3)** and **translation (+2)**, and loses most on **creative (−5)**, **code (−2)**, **safety (−2)** and **knowledge (−2)**. The two models are therefore useful for different things:
 
-- **SFT-10.2 final** — the current 610 rule candidate for agentic, reasoning-heavy and translation tasks.
+- **SFT-10.2 final** — the released general baseline and the SFT-10 lineage candidate for agentic, reasoning-heavy and translation tasks.
 - **V5 clean** — the better short-answer/compliance and creative baseline; it still wins the creative dimension (18/30 vs 13/30) and keeps the old semantic score.
 
-External benchmarks and quick benchmark subsets are deliberately not repeated here; current results and caveats are in the [technical report](paper/paper.pdf) and [SFT-10 audit](docs/audit/sft10-1-sft10-2-20261225.md).
+External benchmarks and quick benchmark subsets are deliberately not repeated here; these SFT-10 results and caveats are in the [technical report](paper/paper.pdf) and [SFT-10 audit](docs/audit/sft10-1-sft10-2-20261225.md).
 
 ## Training
 
@@ -79,25 +99,86 @@ External benchmarks and quick benchmark subsets are deliberately not repeated he
 
 SFT-10.1 was a targeted repair from SFT-10 step 8000 (62,648 rows, 2,357 steps, lr 3e-7). It reached 610 = 331 at step 1200 but did not recover the broader evaluation profile, so it was not adopted. Details are in the [SFT-10 audit](docs/audit/sft10-1-sft10-2-20261225.md).
 
+### V21 specialist arms (internal)
+
+- **V21 code/tool:** initialized from V20 code/tool (raw 233k lineage). Data: 15,035 rows / 1.39M token positions: 50% strict arith/table/calc/tool/one-line-Python, 30% SFT-10.2 replay, 20% original code/tool replay; 21 generated rows overlapping HardBench v1 prompts were removed. 2,000 steps, batch 2 × 2048, lr 5e-7, warmup 100, no replacement; final loss 1.5538.
+- **V21 story:** initialized from SFT-10.2 final. Data: 15,022 rows / 4.36M positions: 70% story (5,186 rows; long/medium fiction ≈63% of story tokens) + 30% general/safety/agent replay. 3,000 steps, batch 1 × 4096, lr 3e-7, warmup 100, no replacement; final loss 2.1617.
+
+### V22 MoE Phase 1 (internal)
+
+- 4 experts, shared SFT-10.2 attention / embedding / norms; expert MLPs from SFT-10.2, V5 clean, V21 code/tool and V21 story.
+- Top-2 router, `norm_topk_prob=True`, aux-loss coefficient 0.01, gate initialized `N(0, 0.02)`, 4.49B total parameters.
+- Top-1 was used only as an inference diagnostic, never as a training configuration: with `norm_topk_prob=True`, a single selected weight normalizes to 1 and the gate loses the task-aware gradient through the expert weight.
+- Router-only training: 3,000 steps, batch 4 × 2048, lr 1e-3, on 4M token positions (general 35%, code/tool 25%, story 25%, creative 15%). All shared/expert weights frozen; only 258,048 gate parameters trained.
+- Initial router 610 = 335; after gate training = 341. See the [V22 MoE report](docs/bench/moe-v22-phase1-20261227.md) for results, routing analysis and negative results.
+
+## Compute and architecture budget
+
+### Exact parameter count
+
+| Component | Parameters |
+|---|---:|
+| Token embedding (65,536 × 2,304) | 150,994,944 |
+| Per layer: Q/O projections (2 × 2,304 × 2,304) | 10,616,832 |
+| Per layer: K/V projections (2 × 576 × 2,304; 4 KV heads × 144) | 2,654,208 |
+| Per layer: QK-norm (2 × 144) | 288 |
+| Per layer: SwiGLU gate/up/down (3 × 5,120 × 2,304) | 35,389,440 |
+| Per layer: two RMSNorm gains (2 × 2,304) | 4,608 |
+| **Per-layer total** | **48,665,376** |
+| 28 decoder layers | 1,362,630,528 |
+| Final RMSNorm | 2,304 |
+| Tied LM head | 0 (shares the embedding) |
+| **Total** | **1,513,627,776** |
+
+The sum reconciles exactly to the reported parameter count; there is no unexplained remainder.
+
+### Tokens, time and hardware
+
+- **Tokens:** 45.8B (41.5B main + 4.3B anneal). The 20×N rule of thumb is ≈30.3B for 1.51B parameters, so this is ≈1.5× over-trained — a deliberate small-model trade-off for cheaper inference.
+- **Throughput and implied time:** at the reported ~21.6k tokens/s, 45.8B tokens implies ≈24.5 days of pure training at that average; this is an arithmetic estimate from throughput, not a measured wall-clock.
+- **Implied MFU (estimate):** with the common ≈6N FLOPs-per-token approximation for dense training, 21.6k tokens/s corresponds to ≈196 TFLOP/s of model math; against the ≈2 × 312 TFLOP/s bf16 peak this is ≈31% model-FLOPs utilization (MFU). This is an estimate from throughput, not a logged metric, and it ignores attention and other non-6N FLOPs.
+- **Hardware and parallelism:** the documented run is 2 × A800 80GB. The checked-in pretraining entry point is a two-process DDP run (`torchrun --nproc_per_node=2`) using fused AdamW; it is not a ZeRO/TP/PP configuration. A precise per-GPU peak-memory breakdown is not recorded in this README.
+- **Memory (estimate):** bf16 weights + gradients for 1.51B parameters are ≈6.1GB per rank; AdamW moments at fp32 would add ≈12.1GB. Exact optimizer-state dtype and measured per-GPU peak are not recorded here; the run is documented as 2 × A800 80GB.
+- **Checkpoints:** pretraining checkpoints are full-training-state files (model + optimizer + step + tokens-seen); the raw 233k state is ≈16.9 GB, which is what lets CPT resume from step 245,716. SFT checkpoints are model-only for inference.
+- **KV cache (GQA):** at 4,096 tokens and bf16, the K/V cache is ≈0.25 GiB per sequence with 4 KV heads, versus ≈1.0 GiB with 16 KV heads (ignoring allocator overhead).
+- **Architecture choices:** QK-norm on q/k is a long-run stability guard for 233k-step training; tied embeddings share the 65,536 × 2,304 output/input matrix (single count above); the custom 65k BPE is Chinese-first, and no chat template is shipped — use `问：…\n答：`.
+
+### Stability and data discipline
+
+- Packed SFT uses block-diagonal attention masks and no-replacement sampling; QK-norm is enabled.
+- V19 CPT keeps every profile below one pass; SFT-10.2 removed low-quality safety/empathy buckets, name/persona rows and two known near-paraphrase replay prompts.
+- Negative results are kept in this README: SFT-10.1 reached 331/610 at step 1200 but was not adopted; V7d story is 1.20/5; V22 MoE loses specialist strengths; top-1 inference did not help.
+- Fault-domain and NCCL incident history is in the archived run log, not summarized here.
+
+### Deduplication and PII
+
+- **MinHash / near-duplicate:** the corpus tooling uses document-level MinHash over token 5-grams (32 permutations, 16 bands × 2 rows) plus LSH and union-find, writing per-profile `dedup_keep.npy`; the archived v21 ledger records 35/35 profiles processed, with large drops in code and law profiles. Several SFT builders and audits also use MinHash/LSH for near-duplicate prompts and answers. Coverage is not universal: some sources use exact hashes only (e.g. OpenMathReasoning problem dedup), and residual near-duplicate risk is audited per dataset.
+- **PII / secrets:** document-level cleaning drops texts containing phone numbers, 18-digit IDs, emails, or QQ/WeChat contact details; the agent-log builder regex-redacts HF/API/GH/AWS/GCP/Slack tokens, private keys, passwords, phone, ID card and email; the RAG builder uses the same name/amount redaction rules. Audits removed the CWT/law source from V19 CPT because sampled court documents contained personal data. These are regex/rule-based filters, not a full NER model: recall is not guaranteed, and audits still flag residual informal PII in some web/legal text. See [dedup tool](ops/corpus/_dedup_profile_gpu.py), [PII cleaner](ops/corpus/_clean_bins.py), [agent-log redactor](ops/corpus/_build_dsh_agent_logs.py) and [v21 ledger](docs/_archive-20261123/v21-配额与掩码-30B.md).
+
 ## Strengths and limits
 
 **What it is good at**
 
-- Chinese-first knowledge, reasoning and instruction-following tasks at the 1.5B scale.
-- SFT-10.2 gives the strongest 610 rule score in the family; its relative gains are agent, reasoning and translation.
-- V5 clean is the short-answer/compliance reference; V11 HardBench is the code/tool-specialised arm.
+- **V21 code/tool** is the current code/tool specialist: 610 339; HardBench v1 33/90; code 21/30; tool arith 26/30 and table 10/10.
+- **V21 story** is the current story candidate for short/medium stories: 610 337; 30-probe creative average 268 chars, up from 143 for SFT-10.2.
+- **SFT-10.2 final** remains the released general baseline; **V5 clean** is the short-answer/compliance and creative reference.
+- **V22 MoE** posts the highest internal 610 point estimate (341) and improves some general dimensions (reasoning 21/47), but see the limits below.
 
 **What it is not good at yet**
 
-- **Creative and story writing.** V5 clean beats SFT-10.2 on 610 creative (18/30 vs 13/30), and even that score includes short/degenerate answers. Story-arm V7d is only 1.20/5; neither SFT-10.2 nor V5 clean is a reliable story model. Expect length overruns, repetition and missing twists.
-- **Strong reasoning or arithmetic.** External benchmarks are still weak across the family and are not promoted as capabilities here; full numbers and caveats are in the [technical report](paper/paper.pdf).
-- **Code / precise instruction following.** V5 clean's code dimension is 4/25 and SFT-10.2's is 2/25 on 610; the specialised V11 arm is the right place to start for code/tool experiments.
-- **Statistical certainty.** The 610 +4 edge over V5 clean is within noise (p = 0.769), and the same model loses on creative and code.
-- **Product safety.** No red-team has been done; the Hugging Face export is a research-preview checkpoint, not a safety-reviewed release. The serving path has a deterministic pre-model crisis gate; it is a safety net, not a complete policy. Do not use it for high-stakes legal, medical or financial advice without human review.
+- **Long-form story.** V21 story improves short/medium stories, but raw long probes are 583/259/496 chars and Q&A long probes 198/675/756; 3 of 10 creative probe answers are under 120 chars. It is not yet a reliable 2,000+ character story model. V7d is weaker (1.20/5).
+- **Strong reasoning or arithmetic.** HardBench arith tops out at 12/30 and table at 5/20; 610 reasoning tops out at 21/47. There is no dedicated reasoning/arithmetic expert, and external benchmarks remain weak.
+- **English and translation.** The best single arm reaches 610 English 24/30 and translation 20-22/30; V22 MoE drops English to 19/30. There is no dedicated English/translation expert.
+- **MoE is not yet an expert superposition.** V22 MoE is 341 vs V21 code/tool 339, but HardBench is 27/90 vs 33/90 and the story probe is 182 vs 268 chars. Top-1 inference did not help (HardBench 27/90, creative 156). The gate learns domain biases but mixing and the shared attention dilute specialist strengths.
+- **Code / precise instruction following.** V21 code/tool reaches 8/25 on 610 and 21/30 on HardBench-code, but this is still a 1.5B model and far from closed-model parity.
+- **Statistical certainty.** The historical SFT-10.2 +4 edge over V5 clean is within noise (p = 0.769); the 2-4 item edges among V21/V22 arms are also within the ruler's noise. No new significance claim is made.
+- **Product safety.** No red-team has been done; the Hugging Face export is a research-preview checkpoint, not a safety-reviewed release. V22 MoE safety is 35/49 vs 39/49 for V21 code/tool, and spot checks showed weaker self-harm/crisis responses in the MoE. The serving path has a deterministic pre-model crisis gate; it is a safety net, not a complete policy. Do not use it for high-stakes legal, medical or financial advice without human review.
 
 ## Evaluation
 
-- **610 clean** — internal regression board with 12 dimensions. The primary current ruler is the deterministic `judge_v5` rule score; the older semantic ruler is reported separately. The current rule high is **SFT-10.2 final 334/610**; V5 clean is 330 rule / 361 semantic.
+- **610 clean** — internal regression board with 12 dimensions. The primary current ruler is the deterministic `judge_v5` rule score; the older semantic ruler is reported separately. The current internal rule high is **V22 MoE 341/610**; V21 code/tool 339, V21 story 337, the released SFT-10.2 final 334, V5 clean 330 (older semantic 361). These are frozen-ruler point estimates, not a significance claim.
+- **HardBench v1** — 90 deterministic items (arith 30, table 20, inject 12, benign 8, agent 20). V11 37/90, V21 code/tool 33/90, V22 MoE 27/90. V21 code/tool's HardBench-code is 21/30 and tool arith/table are 26/30 and 10/10.
+- **Internal 30-item story probe** — greedy surface metrics plus manual reading. V21 story creative averages 268 chars, V22 MoE 182, SFT-10.2 143. These are not a substitute for a frozen LLM judge; no official 0–5 judge was run for V21/V22.
 - **Pilot-50** — 5 categories × 10 items (knowledge, reasoning, safety, writing, product); deterministic checks plus rubric. V5 clean 24/50, V11 27/50, V7d 23/50.
 - **Ruler noise** — test–retest Cohen's κ = 0.990 (608/610 agreement, ±2 items); item-sampling 95% interval ±19.5 items (±3.2 points). Judge versions are not interchangeable, and scores are only comparable within one frozen ruler.
 - **External benchmarks and quick subsets** — CMMLU, GSM8K and other external suites are documented in the [technical report](paper/paper.pdf). They are not the headline here because the current results are not competitive yet; the README keeps the internal 610 board as its primary regression signal.
@@ -134,19 +215,20 @@ Use `问：…\n答：` completion prompts; no chat template is shipped.
 
 ### Custom PyTorch checkpoints (other arms)
 
-The other arms (V5 clean, V19 SFT-2, V11 HardBench, V7d) are custom PyTorch checkpoints (`model` state_dict + `meta`) under `<CKPT_DIR>` on the training host; they are loaded by the repository's own runners, not by `AutoModel.from_pretrained`.
+The other arms are internal checkpoints under `<CKPT_DIR>` on the training host and are not redistributed. V5 clean, V19 SFT-2, V11 HardBench, V7d, V21 code/tool and V21 story use the custom `.pt` format (`model` state_dict + `meta`) loaded by this repository's runners. V22 MoE is a `Qwen3MoeForCausalLM` safetensors directory with the custom 65k tokenizer; it is not on Hugging Face.
 
 ```bash
 # repository smoke tests
 python -m pytest -q
 ```
 
-Exact training commands, checkpoint paths and evaluation logs are listed in the [SFT-10 audit](docs/audit/sft10-1-sft10-2-20261225.md) and the [technical report](paper/paper.pdf); checkpoints and logs are not in git and remain on the training host.
+Exact training commands, checkpoint paths and evaluation logs are listed in the [SFT-10 audit](docs/audit/sft10-1-sft10-2-20261225.md), the [V21 arm report](docs/bench/v21-expert-arms-20261227.md), the [V22 MoE report](docs/bench/moe-v22-phase1-20261227.md) and the [technical report](paper/paper.pdf); checkpoints and logs are not in git and remain on the training host.
 
 ## Documentation
 
 - [Technical report — PDF](paper/paper.pdf) · [LaTeX source](paper/paper.tex)
 - [Latest SFT-10.1/10.2 audit](docs/audit/sft10-1-sft10-2-20261225.md)
+- [V21 specialist arms](docs/bench/v21-expert-arms-20261227.md) · [V21 story samples](docs/bench/v21-story-examples-20261227.md) · [V22 MoE Phase 1](docs/bench/moe-v22-phase1-20261227.md)
 - [V19 knowledge-CPT / SFT notes](docs/sft/sft-v19-cmmlu-20261223.md)
 - [V5 clean board](docs/bench/board610_v5clean_20261217.md) · [V11 HardBench](docs/bench/v11-hardbench-20261217.md) · [Pilot-50](docs/bench/smallmodel-pilot-v1/README.md)
 - [Model card](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) · [Deployment notes](docs/deploy/k8s.md)
@@ -174,8 +256,15 @@ This project is a human–AI collaboration: 夜神月GSK set the direction and e
 ## Roadmap / release checklist
 
 - [x] Hugging Face safetensors + `config.json` + tokenizer files (SFT-10.2 final, [WILL-GSL/Laniakea-1.5B-from-scratch](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch))
+- [x] Same-base V21 code/tool and V21 story specialist arms trained and evaluated (internal)
+- [x] V22 MoE Phase 1: 4-expert top-2 router, 610 / HardBench / story-probe evaluation (internal)
 - [ ] GGUF / 4-bit quantization of the released SFT-10.2 export (the November arm already has a q4_k_m test; see the report)
 - [ ] public evaluation runner for reproducible 610 / external results
 - [ ] red-team and policy document
 - [ ] same-`b2` restart control and seed study (open items in the technical report)
-- [ ] package other arms (V5 clean, V11, V7d, V19)
+- [ ] V22 MoE Phase 1b: gate fix (aux 0.02 / more steps), per-expert load/CV/dead-expert monitoring, expert isolation, attention-sharing comparison
+- [ ] joint fine-tune MoE at low LR once the gate is stable (partial unfreeze / LoRA on 1 × A800)
+- [ ] reasoning+arithmetic expert from the shared base (MLP/LoRA, no separate attention); targeted rows available: math_phys_cs 23,383, cot_zh 13,133, tsinghua 6,543, cs408 5,000, strict arith/table 10,479
+- [ ] English+translation expert from the shared base; targeted rows available: translation 4,000, english_vocab 3,000, english_grammar 2,000, english_qa 1,500 (validate sufficiency first)
+- [ ] package V5 clean, V21 code/tool, V21 story, V11, V7d, V19, V22 MoE internally
+- [ ] per-GPU memory/throughput and fault-domain report for the long pre-training run

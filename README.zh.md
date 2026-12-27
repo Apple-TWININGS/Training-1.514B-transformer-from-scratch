@@ -14,6 +14,8 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 
 > **状态：** 研究预览版。**SFT-10.2 final** 已发布到 Hugging Face：[`WILL-GSL/Laniakea-1.5B-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) —— 原生 `Qwen3ForCausalLM` 兼容 safetensors，可直接用 `AutoModelForCausalLM` 加载，无需 `trust_remote_code`。项目里另有多个面向不同目标的实验臂（自定义 PyTorch checkpoint，位于训练机、未再分发）；按任务选择版本。
 
+V21 code/tool、V21 story 和 V22 MoE 原型是内部研究臂，不属于 Hugging Face 发布内容。详见 [V21 专项臂](docs/bench/v21-expert-arms-20261227.md) 与 [V22 MoE Phase 1](docs/bench/moe-v22-phase1-20261227.md)。
+
 ## 一览
 
 | 项 | 值 |
@@ -24,25 +26,43 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 | **Tokenizer** | 自训 BPE，65,536 词表 |
 | **预训练** | 2 × A800 80GB 上训练 45.8B token（41.5B 主训练 + 4.3B 退火），约 21.6k tok/s；raw 233k 基座 |
 | **知识 CPT** | V19：从 raw 233k 基座续训 +2.5B token，到 step 245,716 |
-| **最新 SFT** | SFT-10.2 final：raw 233k 基座 + 307,680 行数据，6,000 个 packed step |
+| **最新已发布 SFT** | SFT-10.2 final：raw 233k 基座 + 307,680 行数据，6,000 个 packed step |
+| **最新内部结果** | V21 code/tool **610 339**、V21 story **610 337**、V22 MoE **610 341**（研究臂，未发布） |
 | **语言** | 中文优先，兼顾英文；评测和 SFT 数据中包含少量多语言材料 |
-| **发布** | SFT-10.2 final 已发布到 [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch)（`model.safetensors` + Qwen3 兼容 config/tokenizer，MIT）；其余臂为训练机上的自定义 `.pt` checkpoint（未再分发） |
+| **发布** | SFT-10.2 final 已发布到 [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch)（`model.safetensors` + Qwen3 兼容 config/tokenizer，MIT）；其余臂为训练机上的内部 checkpoint（未再分发；V21/V22 仅内部使用） |
 
 ## 模型家族：该选哪个 checkpoint？
 
 | 臂 | 适合什么 | 代表结果 |
 |---|---|---|
-| **SFT-10.2 final** | 当前 **610 规则分**候选；综合 agent / reasoning 侧 | **610 规则：334 / 610（54.8%）** |
+| **V22 MoE**（内部） | 研究原型：4 个同基座专家 + top-2 路由 | 610 规则 **341**；HardBench v1 27/90；故事探针 creative 182 字；**还不是专家能力叠加** |
+| **V21 code/tool**（内部） | 代码/工具调用专项 | 610 规则 **339**；HardBench v1 **33/90**；code **21/30**；tool arith **26/30**、table **10/10** |
+| **V21 story**（内部） | 短/中篇故事专项；当前故事候选 | 610 规则 **337**；creative **14/30**；30 题 creative 探针均值 268 字；长篇仍弱 |
+| **SFT-10.2 final** | 已发布的通用基线；综合 agent / reasoning 侧 | **610 规则：334 / 610（54.8%）**；Hugging Face 发布 |
 | **V5 clean** | 短答/合规参考；旧语义分以及 creative/code 基线 | 610 规则 **330** / 旧语义 **361**；pilot-50 **24/50** |
 | **V19 SFT-2** | 知识 CPT 后的 SFT 基线 | 610 规则：**311 / 610** |
-| **V11 HardBench** | 代码/工具调用实验 | HardBench v1 **37/90**；610 规则 317 / 旧语义 348 |
-| **V7d** | 实验性故事臂 | 故事 judge **1.20/5**（故事臂中最好，但仍偏弱） |
+| **V11 HardBench** | 较早的代码/工具臂 | HardBench v1 **37/90**；610 规则 317 / 旧语义 348 |
+| **V7d** | 较早的故事臂 | 故事 judge **1.20/5**；已被 V21 story 取代 |
 
-这些臂的训练目标不同，不能拼成同一个榜单。**尤其注意：V5 clean 的旧语义 361 和 SFT-10.2 的规则 334 使用的是不同尺子，不能直接相减；上表每一对规则/语义数字同理。**
+这些臂的训练目标不同，不能拼成同一个榜单。**尤其注意：V5 clean 的旧语义 361 与上表规则分使用的是不同尺子，不能直接相减；每一对规则/语义数字同理。** V21/V22 是内部研究 checkpoint；目前只有 **SFT-10.2 final** 打包发布到 Hugging Face，其余臂是训练机上的自定义 PyTorch checkpoint（`model` state_dict + `meta`）或 V22 的 Qwen3-MoE 目录，均未再分发。
 
-目前只有 **SFT-10.2 final** 打包发布到 Hugging Face。其余臂是训练机上的自定义 PyTorch checkpoint（`model` state_dict + `meta`，未再分发），由本仓库的 runner 加载。
+## V21 专项臂与 V22 MoE（内部）
 
-## 最新结果：SFT-10
+后 SFT-10 阶段从单一通用 SFT 臂转向领域专项臂，并做了第一版 MoE 原型。它们都使用同一个 raw 233k 基座，均未发布到 Hugging Face。
+
+| 臂 | 610 规则 | 专项评测 |
+|---|---:|---|
+| **V22 MoE** | **341** | HardBench v1 27/90；故事探针 creative 182 字 |
+| **V21 code/tool** | 339 | HardBench v1 **33/90**；HardBench-code **21/30**；tool arith **26/30**、table **10/10** |
+| **V21 story** | 337 | creative 14/30；30 题 creative 探针均值 268 字 |
+| SFT-10.2 final（已发布） | 334 | 通用基线 |
+| V5 clean | 330 | creative 18/30 |
+
+- **V21 code/tool** 是当前代码/工具专家：610 339、HardBench 33/90。相对 V20 code/tool，HardBench +14 题、code +19 题、tool arith +26 题；相对 V11，用 4 道 HardBench 换来了更高的 610（339 vs 317）、code（21/30 vs 8/30）和 tool arith（26/30 vs 22/30）。
+- **V21 story** 改善了短/中篇故事：30 题 creative 均值从 SFT-10.2 的 143 字升到 268 字，creative 14/30。长篇仍弱（raw 长探针 583/259/496 字；Q&A 198/675/756 字），且 10 条 creative 里有 3 条不足 120 字。
+- **V22 MoE** 是 4 专家同基座原型：共享 SFT-10.2 的 attention/embedding/norm；专家 MLP 来自 SFT-10.2、V5 clean、V21 code/tool 和 V21 story；top-2 路由；总参数 4.49B（每 token 激活 2 个专家）。初始 router 610 = 335，gate 训练 3,000 步后 = **341**。但它仍丢失专项能力：HardBench 27/90（V21 code/tool 33），故事 creative 182 字（V21 story 268）。top-1 推理诊断也没有帮助（HardBench 27/90；creative 156 字）。**它是一个略强的通用混合体，不是专家能力叠加。** router 训练让 code/tool 更偏向专家 2、story 更偏向专家 3，但专家 3 也被大量用于 general，专家 1（V5 clean）始终偏弱。详见 [V21 专项臂](docs/bench/v21-expert-arms-20261227.md) · [V21 故事样例](docs/bench/v21-story-examples-20261227.md) · [V22 MoE Phase 1](docs/bench/moe-v22-phase1-20261227.md)。
+
+## SFT-10 谱系结果
 
 | 模型 | 610（`judge_v5`） |
 |---|---:|
@@ -52,14 +72,14 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 | SFT-10.2 step 1000 | 326 |
 | **SFT-10.2 final（step 6000）** | **334** |
 
-SFT-10.2 final 是同口径 610 的新点估计：比 V5 clean **+4 题**。610 的配对结果是 SFT 独对 54 / V5 独对 50，exact McNemar **p = 0.769**——这是一个新的最高点估计，不是统计上稳赢，也不是全维提升。
+SFT-10.2 final 是 SFT-10 谱系内当时最高的 610 点估计：比 V5 clean **+4 题**。610 的配对结果是 SFT 独对 54 / V5 独对 50，exact McNemar **p = 0.769**——这是当时的新最高点估计，不是统计上稳赢，也不是全维提升。
 
 相对 V5 clean，SFT-10.2 final 主要赢在 **agent（+7）**、**reasoning（+3）**、**translation（+2）**；主要输在 **creative（−5）**、**code（−2）**、**safety（−2）**、**knowledge（−2）**。因此两个模型的适用场景不同：
 
-- **SFT-10.2 final**：当前 610 规则分候选，偏 agent、推理和翻译。
+- **SFT-10.2 final**：已发布的通用基线，也是 SFT-10 谱系内偏 agent、推理和翻译的候选。
 - **V5 clean**：更好的短答/合规与创作基线；creative 仍以 18/30 对 13/30 领先，也保留了旧的语义分。
 
-外部评测和快速评测子集这里不重复展开；当前结果和局限都在 [技术报告](paper/paper.pdf) 与 [SFT-10 审计](docs/audit/sft10-1-sft10-2-20261225.md) 中。
+外部评测和快速评测子集这里不重复展开；这些 SFT-10 结果和局限都在 [技术报告](paper/paper.pdf) 与 [SFT-10 审计](docs/audit/sft10-1-sft10-2-20261225.md) 中。
 
 ## 训练
 
@@ -79,25 +99,86 @@ SFT-10.2 final 是同口径 610 的新点估计：比 V5 clean **+4 题**。610 
 
 SFT-10.1 是从 SFT-10 step 8000 做的定向修复（62,648 行、2,357 步、lr 3e-7）；step 1200 的 610 达到 331，但更广的评测表现没有恢复，因此未采用。详见 [SFT-10 审计](docs/audit/sft10-1-sft10-2-20261225.md)。
 
+### V21 专项臂（内部）
+
+- **V21 code/tool：** 从 V20 code/tool（raw 233k 谱系）初始化。数据 15,035 行 / 1.39M token 位置：50% 严格格式 arith/table/calc/tool/一行 Python，30% SFT-10.2 replay，20% 原 code/tool replay；剔除了 21 条与 HardBench v1 题面重合的生成行。2,000 步，batch 2 × 2048，lr 5e-7，warmup 100，no replacement；末 loss 1.5538。
+- **V21 story：** 从 SFT-10.2 final 初始化。数据 15,022 行 / 4.36M 位置：70% 故事（5,186 行；长/中篇 fiction 约占故事 token 的 63%）+ 30% 通用/安全/agent replay。3,000 步，batch 1 × 4096，lr 3e-7，warmup 100，no replacement；末 loss 2.1617。
+
+### V22 MoE Phase 1（内部）
+
+- 4 个专家，共享 SFT-10.2 的 attention / embedding / norm；专家 MLP 来自 SFT-10.2、V5 clean、V21 code/tool 和 V21 story。
+- top-2 路由，`norm_topk_prob=True`，aux loss 系数 0.01，gate 初始化为 `N(0, 0.02)`，总参数 4.49B。
+- top-1 只作为推理诊断，从未作为训练配置：在 `norm_topk_prob=True` 下，唯一被选中专家的权重归一化为 1，gate 失去经专家权重回传的任务感知梯度。
+- 仅训练 router：3,000 步，batch 4 × 2048，lr 1e-3，训练集 4M token 位置（general 35%、code/tool 25%、story 25%、creative 15%）。共享层和专家权重全部冻结，只训练 258,048 个 gate 参数。
+- 初始 router 610 = 335；gate 训练后 = 341。结果、路由分析和负结果见 [V22 MoE 报告](docs/bench/moe-v22-phase1-20261227.md)。
+
+## 计算与架构预算
+
+### 参数精确核算
+
+| 组成部分 | 参数量 |
+|---|---:|
+| Token embedding（65,536 × 2,304） | 150,994,944 |
+| 每层 Q/O 投影（2 × 2,304 × 2,304） | 10,616,832 |
+| 每层 K/V 投影（2 × 576 × 2,304；4 个 KV 头 × 144） | 2,654,208 |
+| 每层 QK-norm（2 × 144） | 288 |
+| 每层 SwiGLU gate/up/down（3 × 5,120 × 2,304） | 35,389,440 |
+| 每层两个 RMSNorm gain（2 × 2,304） | 4,608 |
+| **每层合计** | **48,665,376** |
+| 28 个 decoder 层 | 1,362,630,528 |
+| 最终 RMSNorm | 2,304 |
+| tied LM head | 0（与 embedding 共享） |
+| **总计** | **1,513,627,776** |
+
+逐项相加正好等于 README 上报的参数总量，没有未解释的差额。
+
+### Token、时间与硬件
+
+- **Token：** 45.8B（主训练 41.5B + 退火 4.3B）。按 20×N 经验规则，1.51B 参数对应约 30.3B；45.8B 约为其 1.5 倍，是有意的小模型 over-train，用训练算力换推理成本。
+- **吞吐与推算时长：** 按 README 上报的约 21.6k token/s，45.8B token 在纯训练、该平均吞吐下约需 24.5 天；这是由吞吐推算的估算值，不是实测 wall-clock。
+- **推算 MFU（估算）：** 按稠密训练常见的 ≈6N FLOPs/token 近似，21.6k token/s 对应约 196 TFLOP/s 的模型算力；按 2 × 312 TFLOP/s 的 bf16 峰值计算约为 31% 的模型 FLOPs 利用率（MFU）。这是由吞吐推算的估算值，不是日志实测指标，且忽略了 attention 等额外 FLOPs。
+- **硬件与并行：** 记录中的运行是 2 × A800 80GB。仓库中的预训练入口是双进程 DDP（`torchrun --nproc_per_node=2`），使用 fused AdamW；不是 ZeRO/TP/PP 配置。README 没有记录精确的单卡峰值显存拆分。
+- **显存估算：** 1.51B 参数的 bf16 权重 + 梯度约 6.1GB/卡；若 AdamW 动量以 fp32 存储，再加约 12.1GB。精确的优化器状态 dtype 和单卡实测峰值这里没有记录；运行文档为 2 × A800 80GB。
+- **Checkpoint：** 预训练 checkpoint 是完整训练状态（模型 + 优化器 + step + tokens-seen）；raw 233k 状态约 16.9GB，因此 CPT 能从 step 245,716 续训。SFT checkpoint 是推理用的 model-only 文件。
+- **KV cache（GQA）：** 在 4,096 token、bf16 下，4 个 KV 头的 K/V cache 约 0.25 GiB/序列，16 个 KV 头约 1.0 GiB/序列（不含分配器开销）。
+- **架构选择：** QK-norm 对 q/k 做 per-head RMSNorm，是 233k 步长训练的稳定性保险；tied embedding 让输出/输入共享同一张 65,536 × 2,304 矩阵（上表只计一次）；自训 65k BPE 中文优先；没有 chat template，使用 `问：…\n答：`。
+
+### 稳定性与数据纪律
+
+- packed SFT 使用 block-diagonal attention mask 与 no-replacement 采样；QK-norm 开启。
+- V19 CPT 所有 profile 都不超过一遍；SFT-10.2 清除了低质量 safety/empathy 桶、名字/persona 串味行和两条已知近似 replay 题。
+- 负结果保留在 README：SFT-10.1 在 step 1200 达到 331/610 但未采用；V7d 故事 1.20/5；V22 MoE 丢失专项能力；top-1 推理没有帮助。
+- 故障域与 NCCL 事件历史保存在归档运行日志中，这里不展开。
+
+### MinHash 去重与 PII
+
+- **MinHash / 近重复：** 语料工具对文档做 token 5-gram 的 MinHash（32 置换、16 band × 2 row）加 LSH 与并查集，产出每个 profile 的 `dedup_keep.npy`；归档的 v21 账本记录 **35/35 个 profile 已处理**，代码、法律等 profile 删除率很高。多个 SFT 构建器和审计也使用 MinHash/LSH 做题面/答案的近似重复检查。覆盖并不统一：部分来源（如 OpenMathReasoning 的 problem 去重）只做精确 hash，残余近重复风险按数据集审计。
+- **PII / 密钥：** 文档级清洗会整篇丢弃含手机号、18 位身份证、邮箱、QQ/微信联系方式的文本；agent 日志构建器用正则脱敏 HF/API/GH/AWS/GCP/Slack token、私钥、密码、手机号、身份证和邮箱；RAG 构建器使用同一套人名/金额脱敏规则。审计后，V19 CPT 剔除了含法院文书 PII 的 CWT/法律来源。这些是正则/规则过滤，不是完整的 NER 模型：不能保证 100% 召回，部分网页/法律文本中仍有残余非正式 PII 风险。实现见 [去重工具](ops/corpus/_dedup_profile_gpu.py)、[PII 清洗器](ops/corpus/_clean_bins.py)、[agent 日志脱敏器](ops/corpus/_build_dsh_agent_logs.py) 与 [v21 账本](docs/_archive-20261123/v21-配额与掩码-30B.md)。
+
 ## 能力与局限
 
 **相对擅长**
 
-- 1.5B 规模下的中文知识、推理和指令遵循任务。
-- SFT-10.2 是家族里最新的 610 规则分最高点；相对增益集中在 agent、reasoning、translation。
-- V5 clean 是短答/合规参考；V11 HardBench 是代码/工具专项臂。
+- **V21 code/tool** 是当前代码/工具专家：610 339；HardBench v1 33/90；code 21/30；tool arith 26/30、table 10/10。
+- **V21 story** 是当前短/中篇故事候选：610 337；30 题 creative 探针均值 268 字，高于 SFT-10.2 的 143 字。
+- **SFT-10.2 final** 仍是已发布的通用基线；**V5 clean** 是短答/合规与创作参考。
+- **V22 MoE** 是当前内部 610 最高点（341），并提升了部分通用维度（reasoning 21/47），但见下面的局限。
 
 **还不够好**
 
-- **创作与写故事。** V5 clean 在 610 creative 上以 18/30 对 13/30 领先 SFT-10.2；但这 18/30 里也有短碎、退化的答案。故事臂 V7d 也只有 1.20/5；SFT-10.2 和 V5 clean 都不是可靠的故事模型，容易超长、复读、缺反转或跑题。
-- **强推理和算术偏弱。** 外部评测在家族里整体仍弱，不在这里当作能力宣传；完整数字和口径见 [技术报告](paper/paper.pdf)。
-- **代码与严格指令遵循。** V5 clean 的 610 code 为 4/25，SFT-10.2 为 2/25；要做代码/工具实验应从专门的 V11 HardBench 臂开始。
-- **统计确定性。** 610 比 V5 clean 高的 4 题在噪声内（p=0.769），同时 creative、code 更低。
-- **产品安全。** 还没有红队；Hugging Face 导出是研究预览 checkpoint，不是经过安全评审的发布版。服务路径有确定性的前置危机闸门，但那是安全网，不是完整策略。高风险法律、医疗、金融建议必须人工复核。
+- **长篇故事。** V21 story 改善了短/中篇，但 raw 长探针为 583/259/496 字、Q&A 长探针为 198/675/756 字；10 条 creative 里有 3 条不足 120 字。它还不是可靠的 2000 字以上故事模型，V7d 更弱（1.20/5）。
+- **强推理和算术。** HardBench arith 最高 12/30、table 最高 5/20；610 reasoning 最高 21/47。没有专门的推理/算术专家，外部评测也仍弱。
+- **英语和翻译。** 单臂最高 610 English 24/30、translation 20–22/30；V22 MoE 的 English 掉到 19/30。没有专门的英语/翻译专家。
+- **MoE 还不是专家能力叠加。** V22 MoE 610 341，但对比 V21 code/tool 339，其 HardBench 27/90（对 33/90）、故事探针 182 字（对 268 字）都更差。top-1 推理也没有帮助（HardBench 27/90，creative 156 字）。router 学到了领域偏向，但混合与共享 attention 稀释了专项优势。
+- **代码与严格指令遵循。** V21 code/tool 在 610 code 为 8/25、HardBench-code 为 21/30，但这仍是 1.5B 模型，离闭源模型有明显差距。
+- **统计确定性。** 历史上 SFT-10.2 比 V5 clean 高的 4 题在噪声内（p=0.769）；V21/V22 之间 2–4 题的差距同样落在尺子噪声内。这里不宣称新的统计显著性。
+- **产品安全。** 还没有红队；Hugging Face 导出是研究预览 checkpoint，不是经过安全评审的发布版。V22 MoE 的 safety 为 35/49（V21 code/tool 为 39/49），抽查中 self-harm/危机场景的回应更弱。服务路径有确定性的前置危机闸门，但那是安全网，不是完整策略。高风险法律、医疗、金融建议必须人工复核。
 
 ## 评测
 
-- **610 clean**：内部 12 维回归榜。当前主口径是确定性的 `judge_v5` 规则分；旧语义分单独报告。当前规则最高为 **SFT-10.2 final 334/610**；V5 clean 为规则 330 / 语义 361。
+- **610 clean**：内部 12 维回归榜。当前主口径是确定性的 `judge_v5` 规则分；旧语义分单独报告。当前内部规则最高为 **V22 MoE 341/610**；V21 code/tool 339、V21 story 337、已发布的 SFT-10.2 final 334、V5 clean 330（旧语义 361）。这些都是同一冻结尺子的点估计，不是显著性结论。
+- **HardBench v1**：90 道确定性题（arith 30、table 20、inject 12、benign 8、agent 20）。V11 37/90、V21 code/tool 33/90、V22 MoE 27/90；V21 code/tool 的 HardBench-code 为 21/30，tool arith/table 为 26/30 和 10/10。
+- **内部 30 题故事探针**：greedy 表面指标加人工阅读。V21 story creative 均值 268 字，V22 MoE 182 字，SFT-10.2 143 字。这不是 LLM judge 的替代品；V21/V22 还没有跑官方 0–5 分 judge。
 - **Pilot-50**：知识、推理、安全、写作、产品五类 ×10 题；确定性判据 + rubric。V5 clean 24/50，V11 27/50，V7d 23/50。
 - **尺子噪声**：重测一致性 Cohen's κ = 0.990（608/610 一致，±2 题）；题目抽样 95% 区间 ±19.5 题（±3.2 个百分点）。judge 版本不可互换，分数只能在同一冻结尺子内比较。
 - **外部评测和快速子集**：CMMLU、GSM8K 等外部评测的记录在 [技术报告](paper/paper.pdf) 中。它们目前还不具竞争力，因此 README 仍以内部 610 榜作为主要回归信号，不把这些成绩当成卖点。
@@ -134,19 +215,20 @@ print(tokenizer.decode(out[0][inputs.input_ids.shape[1]:], skip_special_tokens=T
 
 ### 自定义 PyTorch checkpoint（其余臂）
 
-其余臂（V5 clean、V19 SFT-2、V11 HardBench、V7d）是训练机 `<CKPT_DIR>` 下的自定义 PyTorch checkpoint（`model` state_dict + `meta`），由仓库自带的 runner 加载，不能直接 `AutoModel.from_pretrained`。
+其余臂是训练机 `<CKPT_DIR>` 下的内部 checkpoint，未再分发。V5 clean、V19 SFT-2、V11 HardBench、V7d、V21 code/tool、V21 story 使用自定义 `.pt` 格式（`model` state_dict + `meta`），由本仓库的 runner 加载；V22 MoE 是一个 `Qwen3MoeForCausalLM` safetensors 目录（配自训 65k tokenizer），不在 Hugging Face 上。
 
 ```bash
 # 仓库冒烟测试
 python -m pytest -q
 ```
 
-具体训练命令、checkpoint 路径和评测日志见 [SFT-10 审计](docs/audit/sft10-1-sft10-2-20261225.md) 与 [技术报告](paper/paper.pdf)；checkpoint 和日志不在 git 中，仍保存在训练机上。
+具体训练命令、checkpoint 路径和评测日志见 [SFT-10 审计](docs/audit/sft10-1-sft10-2-20261225.md)、[V21 专项臂报告](docs/bench/v21-expert-arms-20261227.md)、[V22 MoE 报告](docs/bench/moe-v22-phase1-20261227.md) 与 [技术报告](paper/paper.pdf)；checkpoint 和日志不在 git 中，仍保存在训练机上。
 
 ## 文档
 
 - [技术报告 — PDF](paper/paper.pdf) · [LaTeX 源码](paper/paper.tex)
 - [最新 SFT-10.1/10.2 审计](docs/audit/sft10-1-sft10-2-20261225.md)
+- [V21 专项臂](docs/bench/v21-expert-arms-20261227.md) · [V21 故事样例](docs/bench/v21-story-examples-20261227.md) · [V22 MoE Phase 1](docs/bench/moe-v22-phase1-20261227.md)
 - [V19 knowledge-CPT / SFT 记录](docs/sft/sft-v19-cmmlu-20261223.md)
 - [V5 clean 榜单](docs/bench/board610_v5clean_20261217.md) · [V11 HardBench](docs/bench/v11-hardbench-20261217.md) · [Pilot-50](docs/bench/smallmodel-pilot-v1/README.md)
 - [模型卡](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) · [部署说明](docs/deploy/k8s.md)
@@ -174,8 +256,15 @@ docs/           审计、榜单、模型卡和操作手册
 ## 路线图 / 发布清单
 
 - [x] Hugging Face safetensors + `config.json` + tokenizer 文件（SFT-10.2 final，[WILL-GSL/Laniakea-1.5B-from-scratch](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch)）
+- [x] 同基座 V21 code/tool、V21 story 专项臂训练与评测（内部）
+- [x] V22 MoE Phase 1：4 专家 + top-2 路由，610 / HardBench / 故事探针评测（内部）
 - [ ] GGUF / 4-bit 量化（面向已发布的 SFT-10.2 导出；11 月臂已有 q4_k_m 测试，见技术报告）
 - [ ] 可复现 610 / 外部评测的公开评测 runner
 - [ ] 红队测试与安全策略文档
 - [ ] same-`b2` 重启对照与 seed 研究（技术报告中尚未完成的项目）
-- [ ] 打包其余臂（V5 clean、V11、V7d、V19）
+- [ ] V22 MoE Phase 1b：修 gate（aux 0.02 / 更多步）、监控每专家负载/CV/死专家、专家隔离、attention 共享对照
+- [ ] gate 稳定后低 lr 联合微调 MoE（部分解冻 / LoRA，单张 A800）
+- [ ] 从共享 base 训练推理/算术专家（只训 MLP/LoRA，不另带 attention）；已有定向数据：math_phys_cs 23,383、cot_zh 13,133、tsinghua 6,543、cs408 5,000、strict arith/table 10,479 行
+- [ ] 从共享 base 训练英语/翻译专家；已有定向数据：translation 4,000、english_vocab 3,000、english_grammar 2,000、english_qa 1,500（先验证数据是否足够）
+- [ ] 内部打包 V5 clean、V21 code/tool、V21 story、V11、V7d、V19、V22 MoE
+- [ ] 补预训练单卡显存/吞吐与故障域报告（文档分析建议的记录项）
