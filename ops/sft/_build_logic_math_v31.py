@@ -584,10 +584,9 @@ def k_algebra_eval(R):
     style = R.choice(["linear", "square", "solve_then_eval"])
     if style == "linear":
         a = R.randint(2, 9)
-        x = R.randint(1, 20)
         p = R.randint(2, 9)
         q = R.randint(1, 20)
-        val = p * x + q
+        val = p * a + q
         core = f"当 x = {a} 时，求 {p}x + {q} 的值。"
         expl = f"把 x = {a} 代入：{p}×{a} + {q} = {val}。"
     elif style == "square":

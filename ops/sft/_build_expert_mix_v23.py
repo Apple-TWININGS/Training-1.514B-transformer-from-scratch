@@ -144,6 +144,21 @@ DOMAIN_SOURCES = {
         ("gsm8k_cn", "reasoning/gsm8k_cn_train.gated.jsonl", "gsm8k_cn_train"),
         ("gsm8k_en", "reasoning/gsm8k_en_train.gated.jsonl", "gsm_train"),
     ],
+    # V31 logic+math v2: V27-2x-style arithmetic+logic (long-form logic_train_80k,
+    # arithmetic, vertical, GSM) + new logic_v31 + math_extra + reason_cot;
+    # no advanced math_phys_cs/cot_zh (v1 added 38% of those and lost logic).
+    "logic_math_v31b": [
+        ("logic_train", "reasoning/logic_train_80k.gated.jsonl", "logic_train"),
+        ("logic_v31", "reasoning/logic_v31.gated.jsonl", "logic_v31"),
+        ("math_extra_v31", "reasoning/math_extra_v31.gated.jsonl", "math_extra_v31"),
+        ("reason_cot", "reasoning/sft_reason_cot.gated.jsonl", "reason_cot"),
+        ("arith_25k", "reasoning/sft_arith_25k.gated.jsonl", "arith_25k"),
+        ("strict_numeric", "reasoning/strict_numeric.gated.jsonl", "strict_numeric"),
+        ("scratch_vertical_v2", "reasoning/scratch_vertical_v2.gated.jsonl", "arith_vertical_v2"),
+        ("scratch_vertical_v3", "reasoning/scratch_vertical_v3.gated.jsonl", "arith_vertical_v3"),
+        ("gsm8k_cn", "reasoning/gsm8k_cn_train.gated.jsonl", "gsm8k_cn_train"),
+        ("gsm8k_en", "reasoning/gsm8k_en_train.gated.jsonl", "gsm_train"),
+    ],
     # V32: stronger agent/tool-calling + code arm
     "agent_code_v32": [
         ("codetool_v1", "agent/codetool_v1_noreplay.gated.jsonl", "agent_codetool_v1"),
@@ -215,6 +230,12 @@ DEFAULT_SHARES = {
         "reason_cot": 0.008, "math_phys_cs": 0.240, "cot_zh": 0.140,
         "gsm8k_cn": 0.018, "gsm8k_en": 0.074,
     },
+    "logic_math_v31b": {
+        "logic_train": 0.403, "logic_v31": 0.080, "math_extra_v31": 0.050,
+        "reason_cot": 0.005, "arith_25k": 0.114, "strict_numeric": 0.030,
+        "scratch_vertical_v2": 0.060, "scratch_vertical_v3": 0.140,
+        "gsm8k_cn": 0.018, "gsm8k_en": 0.100,
+    },
     "agent_code_v32": {
         "codetool_v1": 0.508, "dsh_agent": 0.240, "code_exec_v11": 0.190,
         "codetool_v2_strict": 0.040, "codetool_v2_tool": 0.0,
@@ -266,6 +287,10 @@ DEFAULT_REPLAY_SHARES = {
         "v5_replay": 0.18, "creative": 0.10, "knowledge": 0.36, "fmt_halluc": 0.04,
     },
     "logic_math_v31": {
+        "safety_eq": 0.19, "agent": 0.08, "english_fmt": 0.08,
+        "v5_replay": 0.19, "creative": 0.13, "knowledge": 0.30, "fmt_halluc": 0.03,
+    },
+    "logic_math_v31b": {
         "safety_eq": 0.19, "agent": 0.08, "english_fmt": 0.08,
         "v5_replay": 0.19, "creative": 0.13, "knowledge": 0.30, "fmt_halluc": 0.03,
     },

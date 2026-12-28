@@ -6,7 +6,7 @@ LOG=/root/_dl/v31_top1.log
 exec >> "$LOG" 2>&1
 echo "=== v31 top1 queue start $(date '+%F %T') ==="
 cd /root/repo || exit 1
-while ! grep -q 'V31_PIPELINE_DONE' /root/_dl/pipeline_v31.log 2>/dev/null; do sleep 30; done
+while ! grep -q 'V31_LOGIC2_DONE' /root/_dl/v31_logic2.log 2>/dev/null; do sleep 30; done
 PY=/root/miniconda3/bin/python
 TOK=/root/autodl-tmp/tokenizer65k/tokenizer.json
 SRC=/root/autodl-tmp/moe_v30/router
