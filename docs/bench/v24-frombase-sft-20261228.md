@@ -67,7 +67,7 @@ replay 按组（行数 / tokens）：safety_eq 18,740 / 1.57M；agent 6,485 / 0.
 | V23 推理 | 314 | 47 | 5 | 14 | 23 | 15 | 18 | 2 | 86 | 33 | 45 | 26 |
 | V23c LoRA | 313 | 51 | 4 | 13 | 22 | 15 | 18 | 2 | 86 | 33 | 45 | 24 |
 
-- V24 325 是五臂最高（+6 vs base），但 610 题目抽样 95% 区间约 ±19.5 题，**属噪声内**。
+- V24 325 是五臂最高（+6 vs base），但 610 题目抽样 95% 区间约 ±24 题（n=610、p≈0.52；历史 ±19.5 是 p≈20% 的 bootstrap），**属噪声内**。
 - V24 相对 base：knowledge +6、safety +3、english +2、creative +2、code +2、eq +1；agent −4、reasoning −5、halluc −1、fmt −1。**通用分内部呈交换。**
 
 ### 3.3 HardBench v1 / GSM8K-CN / 科目卷

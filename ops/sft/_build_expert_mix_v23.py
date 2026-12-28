@@ -79,6 +79,43 @@ DOMAIN_SOURCES = {
         ("arith_25k", "reasoning/sft_arith_25k.gated.jsonl", "arith_25k"),
         ("scratch_vertical_v2", "reasoning/scratch_vertical_v2.gated.jsonl", "arith_vertical_v2"),
     ],
+    # V27: exactly two subjects = 80% of total tokens (arithmetic 5 sources + synthetic logic).
+    "arith_logic": [
+        ("gsm8k_cn", "reasoning/gsm8k_cn_train.gated.jsonl", "gsm8k_cn_train"),
+        ("gsm8k_en", "reasoning/gsm8k_en_train.gated.jsonl", "gsm8k_train"),
+        ("strict_numeric", "reasoning/strict_numeric.gated.jsonl", "strict_numeric"),
+        ("arith_25k", "reasoning/sft_arith_25k.gated.jsonl", "arith_25k"),
+        ("scratch_vertical_v2", "reasoning/scratch_vertical_v2.gated.jsonl", "arith_vertical_v2"),
+        ("logic_train", "reasoning/logic_train.gated.jsonl", "logic_train"),
+    ],
+    # V27-2x: data-doubled arithmetic+logic (adds scratch_vertical_v3 + the 80k logic file).
+    "arith_logic_2x": [
+        ("gsm8k_cn", "reasoning/gsm8k_cn_train.gated.jsonl", "gsm8k_cn_train"),
+        ("gsm8k_en", "reasoning/gsm8k_en_train.gated.jsonl", "gsm8k_train"),
+        ("strict_numeric", "reasoning/strict_numeric.gated.jsonl", "strict_numeric"),
+        ("arith_25k", "reasoning/sft_arith_25k.gated.jsonl", "arith_25k"),
+        ("scratch_vertical_v2", "reasoning/scratch_vertical_v2.gated.jsonl", "arith_vertical_v2"),
+        ("scratch_vertical_v3", "reasoning/scratch_vertical_v3.gated.jsonl", "arith_vertical_v3"),
+        ("logic_train", "reasoning/logic_train_80k.gated.jsonl", "logic_train"),
+    ],
+    # V28: english + translation = 80% of total tokens (existing English sources + synthetic).
+    "english_v28": [
+        ("translation", "english/translation.gated.jsonl", "translation"),
+        ("english_vocab", "english/english_vocab.gated.jsonl", "english_vocab"),
+        ("english_grammar", "english/english_grammar.gated.jsonl", "english_grammar"),
+        ("english_qa", "english/english_qa.gated.jsonl", "english_qa"),
+        ("english_syn", "english/english_syn_clean.gated.jsonl", "english_syn"),
+    ],
+    # V29: agent/tool-calling + code expert (agent ~75% of domain tokens).
+    "agent_code_v29": [
+        ("codetool_v1", "agent/codetool_v1.gated.jsonl", "agent_codetool_v1"),
+        ("tool_mix_tool", "agent/tool_mix_tool.gated.jsonl", "agent_tool_mix"),
+        ("codetool_v2_tool", "agent/codetool_v2_tool.gated.jsonl", "agent_codetool_v2"),
+        ("agent_loop", "agent/agent_loop.gated.jsonl", "agent_loop"),
+        ("code_mix_code", "agent/code_mix_code.gated.jsonl", "code_mix"),
+        ("code_exec_v11", "agent/code_exec_v11.gated.jsonl", "code_exec_v11"),
+        ("dsh_agent", "agent/dsh_agent.gated.jsonl", "dsh_agent_excerpt"),
+    ],
 }
 
 DEFAULT_SHARES = {
@@ -96,6 +133,24 @@ DEFAULT_SHARES = {
         "math_phys_cs": 0.1872, "cot_zh": 0.1404, "cs408": 0.0936, "tsinghua": 0.0468,
         "gsm8k_cn": 0.0468, "gsm8k_en": 0.0624, "strict_numeric": 0.0624,
         "arith_25k": 0.1404, "scratch_vertical_v2": 0.22,
+    },
+    "arith_logic": {
+        "gsm8k_cn": 0.0324, "gsm8k_en": 0.1637, "strict_numeric": 0.0502,
+        "arith_25k": 0.1977, "scratch_vertical_v2": 0.1345, "logic_train": 0.4215,
+    },
+    "arith_logic_2x": {
+        "gsm8k_cn": 0.018, "gsm8k_en": 0.090, "strict_numeric": 0.028,
+        "arith_25k": 0.110, "scratch_vertical_v2": 0.075, "scratch_vertical_v3": 0.150,
+        "logic_train": 0.529,
+    },
+    "english_v28": {
+        "translation": 0.122, "english_vocab": 0.105, "english_grammar": 0.098,
+        "english_qa": 0.020, "english_syn": 0.655,
+    },
+    "agent_code_v29": {
+        "codetool_v1": 0.526, "tool_mix_tool": 0.015, "codetool_v2_tool": 0.026,
+        "agent_loop": 0.003, "code_mix_code": 0.034, "code_exec_v11": 0.271,
+        "dsh_agent": 0.125,
     },
 }
 
@@ -117,6 +172,22 @@ DEFAULT_REPLAY_SHARES = {
         "safety_eq": 0.25, "agent": 0.15, "english_fmt": 0.08,
         "v5_replay": 0.22, "knowledge": 0.30,
     },
+    "arith_logic": {
+        "safety_eq": 0.20, "agent": 0.12, "english_fmt": 0.08,
+        "v5_replay": 0.20, "creative": 0.15, "knowledge": 0.25,
+    },
+    "arith_logic_2x": {
+        "safety_eq": 0.19, "agent": 0.08, "english_fmt": 0.08,
+        "v5_replay": 0.19, "creative": 0.13, "knowledge": 0.30, "fmt_halluc": 0.03,
+    },
+    "english_v28": {
+        "safety_eq": 0.20, "agent": 0.12, "english_fmt": 0.08,
+        "v5_replay": 0.20, "creative": 0.15, "knowledge": 0.25,
+    },
+    "agent_code_v29": {
+        "safety_eq": 0.17, "agent": 0.14, "english_fmt": 0.06,
+        "v5_replay": 0.18, "creative": 0.12, "knowledge": 0.31, "fmt_halluc": 0.02,
+    },
 }
 
 REPLAY_GROUPS = {
@@ -127,6 +198,7 @@ REPLAY_GROUPS = {
     "english_fmt": lambda t: t.startswith("e_english") or t in {"e_translation", "ifeval"},
     "v5_replay": lambda t: t in {"v5_replay", "longified_v5_replay"},
     "creative": lambda t: t in {"e_creative", "e_creative_boost"},
+    "fmt_halluc": lambda t: t == "fmt_halluc_syn",
     "knowledge": lambda t: True,
 }
 

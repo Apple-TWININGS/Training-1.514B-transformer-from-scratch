@@ -14,7 +14,7 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 
 > **状态：** 研究预览版。**SFT-10.2 final** 已发布到 Hugging Face：[`WILL-GSL/Laniakea-1.5B-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) —— 原生 `Qwen3ForCausalLM` 兼容 safetensors，可直接用 `AutoModelForCausalLM` 加载，无需 `trust_remote_code`。项目里另有多个面向不同目标的实验臂（自定义 PyTorch checkpoint，位于训练机、未再分发）；按任务选择版本。
 
-V21 code/tool、V21 story、V22 MoE 原型、V23 MLP-only 专家、V23 6 专家 MoE、V23 竖式补课臂、V23b 推理复训、V23c LoRA attention 臂与 V24 from-base 全参 SFT 都是内部研究臂，不属于 Hugging Face 发布内容。详见 [V21 专项臂](docs/bench/v21-expert-arms-20261227.md)、[V22 MoE Phase 1](docs/bench/moe-v22-phase1-20261227.md)、[V23 专家](docs/bench/v23-expert-arms-20261227.md)、[V23 6 专家 MoE](docs/bench/moe-v23-6expert-20261227.md)、[V23 竖式补课](docs/bench/v23-vertical-lesson-20261227.md)、[V23b 推理复训](docs/bench/v23b-reasoning-retrain-20261228.md)、[V23c LoRA attention](docs/bench/v23c-lora-attn-probes-20261228.md)、[V24 from-base SFT](docs/bench/v24-frombase-sft-20261228.md) 与 [610-v2 报告](docs/bench/board610-v2-20261228.md)。
+V21 code/tool、V21 story、V22 MoE 原型、V23 MLP-only 专家、V23 6 专家 MoE、V23 竖式补课臂、V23b 推理复训、V23c LoRA attention 臂、V24/V25/V27/V27-2x/V28 from-base 全参 SFT 臂与 V26 from-base LoRA 都是内部研究臂，不属于 Hugging Face 发布内容。详见 [V21 专项臂](docs/bench/v21-expert-arms-20261227.md)、[V22 MoE Phase 1](docs/bench/moe-v22-phase1-20261227.md)、[V23 专家](docs/bench/v23-expert-arms-20261227.md)、[V23 6 专家 MoE](docs/bench/moe-v23-6expert-20261227.md)、[V23 竖式补课](docs/bench/v23-vertical-lesson-20261227.md)、[V23b 推理复训](docs/bench/v23b-reasoning-retrain-20261228.md)、[V23c LoRA attention](docs/bench/v23c-lora-attn-probes-20261228.md)、[V24 from-base SFT](docs/bench/v24-frombase-sft-20261228.md)、[V25 from-base SFT](docs/bench/v25-frombase-sft-20261228.md)、[V26–V28 专家与小卷](docs/bench/v26-v28-experts-and-probes-20261228.md)、[610-v2 报告](docs/bench/board610-v2-20261228.md) 以及三份数据审计（[混合集](docs/bench/data-audit-mixes-20261228.md)、[SFT 配方](docs/bench/data-audit-sft-20261228.md)、[logic/小卷](docs/bench/data-audit-logic-20261228.md)）。
 
 ## 一览
 
@@ -27,7 +27,7 @@ V21 code/tool、V21 story、V22 MoE 原型、V23 MLP-only 专家、V23 6 专家 
 | **预训练** | 2 × A800 80GB 上训练 45.8B token（41.5B 主训练 + 4.3B 退火），约 21.6k tok/s；raw 233k 基座 |
 | **知识 CPT** | V19：从 raw 233k 基座续训 +2.5B token，到 step 245,716 |
 | **最新已发布 SFT** | SFT-10.2 final：raw 233k 基座 + 307,680 行数据，6,000 个 packed step |
-| **最新内部结果** | V21 code/tool **610 339**、V21 story **610 337**、V22 MoE **610 341**；V23 MLP-only 专家 332/330，V23 6 专家 MoE **335**（1000 步联合微调后 339），V23 竖式补课 **336**，V23b 推理复训 A/B **339/340**，V23c LoRA attention **610-v2 313**（base 319）/算术 holdout **40/198**，V24 from-base SFT **610-v2 325** / 算术 holdout **35/198** / GSM **34/300**（研究臂，未发布） |
+| **最新内部结果** | V24 from-base SFT **610-v2 325**（base 319）/ 算术 holdout 35/198 / GSM 34/300；V21 code/tool **323**；V27（算术+逻辑 80%）**320** / 算术 36/198；**V27-2x（数据翻倍 + replay 28%）算术 holdout 67/198（33.8%）**——首个大幅超 base 的专项信号——610-v2 310；V28（英语+翻译）610-v2 309 / 英语小卷 44/100；V26（from-base LoRA）610-v2 296；V23c 算术 40/198；v26 六套小卷基线 191–220/600（base 219、V21 story 220）（研究臂，未发布） |
 | **语言** | 中文优先，兼顾英文；评测和 SFT 数据中包含少量多语言材料 |
 | **发布** | SFT-10.2 final 已发布到 [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch)（`model.safetensors` + Qwen3 兼容 config/tokenizer，MIT）；其余臂为训练机上的内部 checkpoint（未再分发；V21/V22 仅内部使用） |
 
@@ -71,8 +71,13 @@ V21 code/tool、V21 story、V22 MoE 原型、V23 MLP-only 专家、V23 6 专家 
 - **V23c（SFT-10.2 起、MLP + LoRA attention）**：28 层 attention 的 q/k/v/o 挂 rank-8 LoRA（alpha 16、lr 1e-4）+ MLP 全训（lr 2e-6），V23b 混合集 1500 步；可训练 994,258,944（MLP 990,904,320 + LoRA 3,354,624），23 分 42 秒，末 loss 1.2647。MLP 相对 L2 0.242%；**112 个 attention 张量变化**（embedding/norm 未变）。算术 holdout **40/198（20.2%）**——本线最好（base 27、V23b B 30、V23 推理 28）——但 610-v2 **313** vs base 319 / B 317 / V23 推理 314、HardBench 26/90（arith 7/30）、GSM8K-CN 27/300、科目卷 24/76：算术有信号，通用没有增益，reasoning/translation/english 有小幅交换。详见 [V23c 报告](docs/bench/v23c-lora-attn-probes-20261228.md)。
 - **610-v2** 用 140 道全新通用能力题替换原 140 道专业 `domain` 题（`docs/bench/general140_v24.jsonl`：算术 30、逻辑 20、代码阅读 15、指令/格式 20、英语 8、翻译 7、安全 15、常识 25；610 = 610-core 470 + general140）。参考答案 140/140 通过 `judge_v5`，空/假答案通过 0，与训练/评测集零重合。610-v2：V24 from-base **325**、base **319**、V23b B 317、V23 推理 314、V23c 313。v1 与 v2 不可直接比较。详见 [610-v2 报告](docs/bench/board610-v2-20261228.md)。
 - **V24（raw 233k base 全参 SFT）**：137,239 行 / 20.85M tokens（推理域 90,375 行 / 14.66M = 70.3% + 29.7% SFT-10.2 replay），5000 步 ≈ 0.98 epoch，lr 1e-6、warmup 150、78 分 22 秒，末 loss 1.5428。相对 raw base 权重：MLP 0.421%、attention 0.549%、embedding 2.708%（全部参数变化）。结果：610-v2 **325**（五臂最高）、算术 holdout **35/198**、HardBench 27/90（arith 8/30）、GSM8K-CN **34/300**（已测臂最高）、科目卷 26/76；仍是“略好于 base”，不是强专家，算术 holdout 低于 V23c 的 40；故事小卷 25 vs base 33（replay 排除了 e_creative 可能是原因）。详见 [V24 报告](docs/bench/v24-frombase-sft-20261228.md)。
-- **六套定向小卷 v25**（360 题、每科 60，`docs/bench/expert_probes_v25/`）：算术/逻辑/英语/代码工具/故事/安全，规则判分。基线：V23c 138、base 137、V24 135、V23 英语 133、V21 story 133、V23b B 132、A 130、V23 推理 128、V21 code/tool 126。**没有任何臂在自己目标科上明显超过 base**；每科 60 题下差 1–5 题是噪声。v24 的 144 题基线已被取代。
-- Gate 稳定，瓶颈是专家本身。下一步：V25 从 raw base 起、提高算术份额（arith/vertical/strict/GSM 占域内 40–50%），并恢复 creative/故事 replay；也试 from-base + LoRA attention；小卷扩到每科 100 题。
+- **V25（from-base 全参，算术加重 + 恢复 creative replay）**：86,357 行 / 11.25M tokens（算术桶 3.54M = 域内 45%，replay 30% 含 creative），3,300 步、51 分 57 秒，末 loss 1.3980。结果：610-v2 315、算术 holdout 34/198、HardBench 29/90、GSM 38/300（已测最高）、科目卷 25/76、v25 小卷 143/360（10 臂最高）。算术份额从总量 16.7% 提到 31.5% 但 holdout 没动（35→34）。[V25 报告](docs/bench/v25-frombase-sft-20261228.md)。
+- **V26（from-base MLP + LoRA attention，数据同 V25）**：q/k/v/o 挂 rank-8 LoRA + MLP 全训，3,300 步、51 分 07 秒；相对 raw 权重：MLP 0.255%、attention 4.326%、embedding 0。结果：算术 36/198、610-v2 296、HardBench 24/90、GSM 19/300、科目卷 23/76、v26 小卷 211/600——from-base LoRA 不如全参 SFT。
+- **V27 / V27-2x（算术+逻辑 = 总 token 80%）**：V27 92,598 行 / 7.66M tokens（1900 步、30 分钟）→ 算术 36/198、610-v2 320；**V27-2x**（数据翻倍：163,484 行 / 15.27M = 逻辑 80k + 新竖式 v3 12,750 行，replay 28% 全桶保留，3750 步、59 分钟）→ **算术 holdout 67/198（33.8%）**（+40 vs base、+27 vs V23c）——首个大幅专家信号——610-v2 310、HardBench 29/90、GSM 32/300、科目卷 23/76、v26 小卷 201/600（通用无涨、轻度遗忘：agent 38 vs base 48）；logic 小卷 27–28 没练出来（base 33，疑似训练/评测答案格式错位）。[V26–V28 报告](docs/bench/v26-v28-experts-and-probes-20261228.md)。
+- **V28（英语+翻译 = 80%，79,320 行 / 3.66M，900 步）**：英语小卷 44/100（全场最高）、610 translation 27，但 610-v2 309、HardBench 20/90、GSM 26/300、科目卷 21/76；agent 33 vs base 48（−15）——目标科小幅有信号，通用掉得更多。
+- **六套定向小卷 v26**（600 题、每科 100，`docs/bench/expert_probes_v26/`）：规则判分；v25 的 360 题是子集（10 个旧臂的 v26 子集分与 v25 文件完全一致）。14 臂基线（总/600）：V21 story 220、base 219、V25/V28 213、V26/V23c 211、V23 英语/V24 210、V23 推理 208、V23b A/B 202、V27-2x 201、V27 200、V21 code/tool 191。各科最高：arith 7（V27）、logic 33（base/V21 story）、english 44（V28）、codetool 41（V26/V21 code/tool）、story 56（V21 story）、safety 65（V27）。已知瑕疵：3 组重复（597 唯一）、6 道 logic 题与 general140 同题。
+- **V26–V28 审计（2026-12-28）**：混合集与 summary 0 不符；SFT 配方 GO（loss mask / block-diagonal packing / tokenizer / seed 已验证）；logic 数据修复后 GO（truth 前提、conditional/syllogism 修题、题干级 exact/near 去重）。遗留：logic 8.78% 语法噪声、arith_25k 2 个同算式（ar3-080/085）、v26 3 组重复、训练裸题 vs 评测 `问：/答：` 包装、V27 的 80% 是 token 位置口径（答案 token 73.6%）。报告：[混合集](docs/bench/data-audit-mixes-20261228.md)、[SFT](docs/bench/data-audit-sft-20261228.md)、[logic](docs/bench/data-audit-logic-20261228.md)。002 清理约 173G 旧 checkpoint/语料（409G→236G 已用，`/root/_dl/cleanup_20261228.log`），当前约 250G 可用。
+- Gate 稳定，瓶颈是专家本身。**V27-2x 证明“数据翻倍 + replay 28%”能拉出真正的算术专家（67/198）**；下一步是 **Agent/工具调用 + 代码专家（V29）**——domain 72% agent/tool/code 数据（含 2,520 行 DSH session 真实工具调用节选）+ 28% replay，评测看 610-v2 agent（tool_125）、HardBench 与 600 题小卷。
 
 ## SFT-10 谱系结果
 
@@ -282,8 +287,12 @@ docs/           审计、榜单、模型卡和操作手册
 - [x] V23b 推理复训：A（原推理混合集、lr 2e-6、1500 步）610 339 / 算术 holdout 30/198 / GSM 19/300；B（+ 扩展竖式桶，占域内 22%、总 tokens 15.4%）610 340 / 30/198 / GSM 30/300 / 科目卷 26/76；attention 仍冻结（内部）
 - [x] V23c LoRA attention 臂（SFT-10.2 起）：MLP + rank-8 LoRA（q/k/v/o）、1500 步；算术 holdout 40/198、610-v2 313（base 319）、HardBench 26/90、GSM 27/300、六套小卷 43/144（base 46）（内部）
 - [x] V24：raw 233k base 全参 SFT，137,239 行 / 20.85M tokens、5000 步；610-v2 325（base 319）、算术 holdout 35/198、HardBench 27/90（arith 8/30）、GSM 34/300、科目卷 26/76（内部）
-- [x] 六套专家小卷扩到 v25（360 题、每科 60）并重跑 9 臂基线：V23c 138、base 137、V24 135……；仍无明确专家增益
-- [ ] V25 专家：提高算术份额 + 恢复 creative/故事 replay；试 from-base + LoRA attention；小卷扩到每科 100 题
+- [x] V25 from-base 算术加重 SFT + creative replay：610-v2 315、算术 34/198、GSM 38/300、v25 小卷 143/360；11 臂 610-v2 补跑（V21 code/tool 323、V5 clean 320、V21 story 313……）（内部）
+- [x] V26 from-base MLP+LoRA attention：610-v2 296、算术 36/198、v26 小卷 211/600——from-base LoRA 不如全参 SFT（内部）
+- [x] V27 / V27-2x 算术+逻辑（80% tokens）：V27 320/610、算术 36；**V27-2x 数据翻倍 + replay 28% → 算术 holdout 67/198（33.8%）**、610-v2 310（内部）
+- [x] V28 英语+翻译（80%）：610-v2 309、英语小卷 44/100、agent 33（内部）
+- [x] v26 六套小卷基线（600 题、每科 100、14 臂）与三份数据审计（混合集 / SFT / logic）（内部）
+- [ ] V29 Agent/工具调用 + 代码专家（2026-12-28 15:49 起训；4,000 步、16.39M tokens，含 DSH session 节选）；用强专家滚 MoE
 - [ ] V23c/V24 专家重训后再滚 6 专家 MoE；V22 4 专家（341）仍是当前内部最高点（610 v1）
 - [ ] 内部打包 V5 clean、V21 code/tool、V21 story、V23 专家、V23 竖式补课、V11、V7d、V19、V22 MoE、V23 MoE
 - [ ] 补预训练单卡显存/吞吐与故障域报告（文档分析建议的记录项）
