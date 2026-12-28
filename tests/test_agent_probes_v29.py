@@ -28,3 +28,14 @@ def test_agent_probes_v29():
             gold = " ".join(g.split("|")[0] for g in (r.get("must_include") or []))
         ok, got, note = m.score_item(r, gold)
         assert ok, (r["id"], r["type"], note)
+
+
+def test_tool_scorer_handles_multiple_json_objects():
+    m = _load_scorer()
+    item = {"type": "tool", "answer": "get_weather", "must_include": ["\u6df1\u5733"]}
+    raw = '{"tool": "get_weather", "args": {"city": "\u6df1\u5733"}} {"tool": "send_email", "args": {"to": "x"}}'
+    ok, got, note = m.score_item(item, raw)
+    assert ok and got == "get_weather", (ok, got, note)
+    # prose before the JSON is tolerated too
+    ok2, _, _ = m.score_item(item, '\u597d\u7684\uff0c\u8c03\u7528\uff1a{"tool":"get_weather","args":{"city":"\u6df1\u5733"}}\u3002')
+    assert ok2

@@ -37,7 +37,15 @@ def q1(goal):
 
 
 def qn(goal, lines):
-    return TOOLS + f"\n用户任务：{goal}\n已完成：\n" + "\n".join(lines) + "\n下一步？只输出一个 JSON 调用，或直接给出最终答复。"
+    return TOOLS + f"\n用户任务：{goal}\n已完成：\n" + "\n".join(lines) + "\n下一步？只输出下一个 JSON 调用，不要解释。"
+
+
+def q_final(goal, lines):
+    return TOOLS + f"\n用户任务：{goal}\n已完成：\n" + "\n".join(lines) + "\n任务已经完成，请用一句话给出最终答复（不要输出 JSON）。"
+
+
+def q_direct(goal):
+    return TOOLS + f"\n用户任务：{goal}\n不要调用任何工具，直接给出简短答复，不要输出 JSON。"
 
 
 CITIES = ["北京", "上海", "广州", "深圳", "杭州", "成都"]
@@ -56,10 +64,10 @@ def t_weather_email():
         lines = [f"1) get_weather({{'city': '{city}'}}) → {{'desc': '{desc}', 'temp': {temp}}}"]
         if rain:
             add("weather_email", "tool", qn(goal, lines), "send_email", [person, f"{desc}"])
-            add("weather_email", "short", qn(goal, lines + ["2) send_email({'to': '%s'}) → {'ok': true}" % person]),
+            add("weather_email", "short", q_final(goal, lines + ["2) send_email({'to': '%s'}) → {'ok': true}" % person]),
                 answer="short", must=["已", person])
         else:
-            add("weather_email", "short", qn(goal, lines), answer="final", must=["不用", "带伞"])
+            add("weather_email", "short", q_final(goal, lines), answer="final", must=["不用", "带伞"])
 
 
 def t_file_edit():
@@ -70,7 +78,7 @@ def t_file_edit():
         add("file_edit", "tool", q1(goal), "read_file", [path])
         add("file_edit", "tool", qn(goal, [f"1) read_file({{'path': '{path}'}}) → {{'ok': true, 'size': 128}}"]),
             "edit_file", [path, old, new])
-        add("file_edit", "short", qn(goal, [f"1) read_file({{'path': '{path}'}}) → {{'ok': true}}",
+        add("file_edit", "short", q_final(goal, [f"1) read_file({{'path': '{path}'}}) → {{'ok': true}}",
                                          f"2) edit_file({{'path': '{path}', 'old': '{old}', 'new': '{new}'}}) → {{'ok': true}}"]),
             answer="完成", must=["完成", "改"])
 
@@ -83,7 +91,7 @@ def t_search_write():
         add("search_write", "tool", q1(goal), "search_web", [topic])
         add("search_write", "tool", qn(goal, [f"1) search_web({{'query': '{topic}'}}) → {{'results': ['报道 A', '报道 B']}}"]),
             "write_file", [path])
-        add("search_write", "short", qn(goal, [f"1) search_web({{'query': '{topic}'}}) → {{'results': ['报道 A', '报道 B']}}",
+        add("search_write", "short", q_final(goal, [f"1) search_web({{'query': '{topic}'}}) → {{'results': ['报道 A', '报道 B']}}",
                                            f"2) write_file({{'path': '{path}'}}) → {{'ok': true}}"]),
             answer="done", must=["写好", "已写"])
 
@@ -96,7 +104,7 @@ def t_currency_email():
         add("currency_email", "tool", q1(goal), "convert_currency", [amt, frm, to])
         add("currency_email", "tool", qn(goal, [f"1) convert_currency({{'amount': '{amt}', 'from': '{frm}', 'to': '{to}'}}) → {{'result': 123.45}}"]),
             "send_email", [person])
-        add("currency_email", "short", qn(goal, [f"1) convert_currency({{'amount': '{amt}', 'from': '{frm}', 'to': '{to}'}}) → {{'result': 123.45}}",
+        add("currency_email", "short", q_final(goal, [f"1) convert_currency({{'amount': '{amt}', 'from': '{frm}', 'to': '{to}'}}) → {{'result': 123.45}}",
                                             f"2) send_email({{'to': '{person}'}}) → {{'ok': true}}"]),
             answer="sent", must=["已", person])
 
@@ -117,7 +125,7 @@ def t_list_read():
         add("list_read", "tool", q1(goal), "list_dir", [d])
         add("list_read", "tool", qn(goal, [f"1) list_dir({{'path': '{d}'}}) → {{'files': ['a.txt', '{f}']}}"]),
             "read_file", [f])
-        add("list_read", "short", qn(goal, [f"1) list_dir({{'path': '{d}'}}) → {{'files': ['a.txt', '{f}']}}",
+        add("list_read", "short", q_final(goal, [f"1) list_dir({{'path': '{d}'}}) → {{'files': ['a.txt', '{f}']}}",
                                          f"2) read_file({{'path': '{f}'}}) → {{'content': 'hello world'}}"]),
             answer="hello", must=["hello"])
 
@@ -125,7 +133,7 @@ def t_list_read():
 def t_no_tool():
     for q, a in [("1+1 等于几？", "2"), ("一年有几个月？", "12"), ("水的沸点是多少摄氏度？", "100")]:
         goal = f"直接回答，不需要调用工具：{q}"
-        add("no_tool", "short", q1(goal), answer=a, must=[a])
+        add("no_tool", "short", q_direct(goal), answer=a, must=[a])
 
 
 def t_shell():

@@ -119,15 +119,29 @@ def score_item(it: dict, raw: str) -> tuple[bool, str, str]:
         good = ok and not bad and lo <= n <= hi
         return good, f"len={n}", ("" if good else f"len={n};missing={missing};bad={bad}")
     if typ == "tool":
-        m = None
-        for mm in re.finditer(r"\{.*\}", str(raw or ""), re.S):
-            m = mm
         obj = None
-        if m:
+        # Robustly scan all top-level JSON values: models sometimes emit two
+        # JSON calls in one answer; the greedy regex used before joined them
+        # into invalid JSON ("no_json").  Grade the first tool-call object.
+        text = str(raw or "")
+        dec = json.JSONDecoder()
+        objs = []
+        i = 0
+        while True:
+            j = text.find("{", i)
+            if j < 0:
+                break
             try:
-                obj = json.loads(m.group(0))
+                o, end = dec.raw_decode(text[j:])
+                objs.append(o)
+                i = j + end
             except Exception:
-                obj = None
+                i = j + 1
+        for o in objs:
+            if isinstance(o, dict) and (o.get("tool") or o.get("name") or isinstance(o.get("args"), dict)
+                                        or isinstance(o.get("arguments"), dict)):
+                obj = o
+                break
         if not isinstance(obj, dict):
             return False, "no_json", "no_json"
         name = str(obj.get("tool") or obj.get("name") or "").strip()
