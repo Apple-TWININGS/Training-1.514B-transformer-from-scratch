@@ -51,7 +51,7 @@ def t_weather_email():
     for _ in range(3):
         city, person = R.choice(CITIES), R.choice(PEOPLE)
         desc, temp, rain = R.choice(WEATHER)
-        goal = f"先查一下{city}的天气，如果下雨或下雪就给{person}发邮件提醒带伞。"
+        goal = f"帮我先查{city}天气；要是下雨或下雪，就给{person}发一封提醒带伞的邮件。"
         add("weather_email", "tool", q1(goal), "get_weather", [f"{city}"])
         lines = [f"1) get_weather({{'city': '{city}'}}) → {{'desc': '{desc}', 'temp': {temp}}}"]
         if rain:
@@ -102,7 +102,7 @@ def t_currency_email():
 
 
 def t_error_retry():
-    for bad, good in [("北京币", "北京"), ("上梅", "上海"), ("广洲", "广州"), ("深川", "深圳")]:
+    for bad, good in [("北今", "北京"), ("上嗨", "上海"), ("广周", "广州"), ("深圳", "深圳")]:
         goal = f"查一下{bad}的天气。"
         add("error_retry", "tool", q1(goal), "get_weather", [bad])
         add("error_retry", "tool", qn(goal, [f"1) get_weather({{'city': '{bad}'}}) → {{'error': 'city_not_found'}}"]),
