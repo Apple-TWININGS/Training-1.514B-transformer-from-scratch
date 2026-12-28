@@ -116,6 +116,57 @@ DOMAIN_SOURCES = {
         ("code_exec_v11", "agent/code_exec_v11.gated.jsonl", "code_exec_v11"),
         ("dsh_agent", "agent/dsh_agent.gated.jsonl", "dsh_agent_excerpt"),
     ],
+    # V31: knowledge/facts (Wikidata short facts + API QA + SFT knowledge + subjects)
+    # kb_baike was removed after the 2026-12-28 audit (noisy forum/medical/stock
+    # Q&A with shaky facts); the shares below are the other sources renormalised.
+    "knowledge_v31": [
+        ("kb_facts", "knowledge_v31/kb_facts.gated.jsonl", "knowledge_facts"),
+        ("kb_api", "knowledge_v31/kb_api.gated.jsonl", "knowledge_api"),
+        ("sft_knowledge", "knowledge_v31/sft_knowledge.gated.jsonl", "knowledge_sft"),
+        ("sft_know", "knowledge_v31/sft_know.gated.jsonl", "knowledge_sft"),
+        ("sft_short_know", "knowledge_v31/sft_short_know.gated.jsonl", "knowledge_sft"),
+        ("sft_llm_knowledge", "knowledge_v31/sft_llm_knowledge.gated.jsonl", "knowledge_llm"),
+        ("subject_civil_exam", "knowledge_v31/subject_civil_exam.gated.jsonl", "knowledge_subject"),
+        ("subject_chemistry", "knowledge_v31/subject_chemistry.gated.jsonl", "knowledge_subject"),
+        ("subject_astronomy", "knowledge_v31/subject_astronomy.gated.jsonl", "knowledge_subject"),
+        ("subject_art", "knowledge_v31/subject_art.gated.jsonl", "knowledge_subject"),
+        ("subject_chinese_lit", "knowledge_v31/subject_chinese_lit.gated.jsonl", "knowledge_subject"),
+        ("kb_bio", "knowledge_v31/kb_bio.gated.jsonl", "knowledge_bio"),
+    ],
+    # V31: logic + algebra/geometry/unit conversion + reasoning (V27-2x-style data)
+    "logic_math_v31": [
+        ("logic_v27", "reasoning/logic_v27_80k_short.gated.jsonl", "logic_v27"),
+        ("logic_v31", "reasoning/logic_v31.gated.jsonl", "logic_v31"),
+        ("math_extra_v31", "reasoning/math_extra_v31.gated.jsonl", "math_extra_v31"),
+        ("reason_cot", "reasoning/sft_reason_cot.gated.jsonl", "reason_cot"),
+        ("math_phys_cs", "reasoning/math_phys_cs.gated.jsonl", "math_phys_cs"),
+        ("cot_zh", "reasoning/cot_zh.gated.jsonl", "cot_zh"),
+        ("gsm8k_cn", "reasoning/gsm8k_cn_train.gated.jsonl", "gsm8k_cn_train"),
+        ("gsm8k_en", "reasoning/gsm8k_en_train.gated.jsonl", "gsm_train"),
+    ],
+    # V32: stronger agent/tool-calling + code arm
+    "agent_code_v32": [
+        ("codetool_v1", "agent/codetool_v1_noreplay.gated.jsonl", "agent_codetool_v1"),
+        ("dsh_agent", "agent/dsh_agent.gated.jsonl", "agent_dsh"),
+        ("code_exec_v11", "agent/code_exec_v11.gated.jsonl", "code_exec_v11"),
+        ("codetool_v2_strict", "agent/codetool_v2_strict.gated.jsonl", "agent_strict"),
+        ("codetool_v2_tool", "agent/codetool_v2_tool.gated.jsonl", "agent_codetool_v2"),
+        ("tool_mix_tool", "agent/tool_mix_tool.gated.jsonl", "agent_tool_mix"),
+        ("code_mix_code", "agent/code_mix_code.gated.jsonl", "code_mix"),
+        ("agent_loop", "agent/agent_loop.gated.jsonl", "agent_loop"),
+    ],
+    # V31: English + translation (expanded syn; translation ~47% of domain tokens)
+    "english_v31": [
+        ("translation", "english_v31/translation.gated.jsonl", "translation_v31"),
+        ("english_syn", "english_v31/english_syn.gated.jsonl", "english_syn_v31"),
+        ("english_vocab", "english_v31/english_vocab.gated.jsonl", "english_vocab_v31"),
+        ("english_grammar", "english_v31/english_grammar.gated.jsonl", "english_grammar_v31"),
+        ("english_qa", "english_v31/english_qa.gated.jsonl", "english_qa_v31"),
+    ],
+    # V31: format / instruction-following (+ anti-hallucination), 100k rows / 8.2M tokens
+    "fmt_instruct_v31": [
+        ("fmt_instruct", "fmt_v31/fmt_instruct_v31.gated.jsonl", "fmt_instruct_v31"),
+    ],
 }
 
 DEFAULT_SHARES = {
@@ -152,6 +203,28 @@ DEFAULT_SHARES = {
         "agent_loop": 0.003, "code_mix_code": 0.034, "code_exec_v11": 0.271,
         "dsh_agent": 0.125,
     },
+    "knowledge_v31": {
+        "kb_facts": 0.0532, "kb_api": 0.2547, "sft_knowledge": 0.1384,
+        "sft_know": 0.1051, "sft_short_know": 0.1163, "sft_llm_knowledge": 0.1052,
+        "subject_civil_exam": 0.0365, "subject_chemistry": 0.0532,
+        "subject_astronomy": 0.0266, "subject_art": 0.0277,
+        "subject_chinese_lit": 0.0144, "kb_bio": 0.0687,
+    },
+    "logic_math_v31": {
+        "logic_v27": 0.380, "logic_v31": 0.090, "math_extra_v31": 0.050,
+        "reason_cot": 0.008, "math_phys_cs": 0.240, "cot_zh": 0.140,
+        "gsm8k_cn": 0.018, "gsm8k_en": 0.074,
+    },
+    "agent_code_v32": {
+        "codetool_v1": 0.508, "dsh_agent": 0.240, "code_exec_v11": 0.190,
+        "codetool_v2_strict": 0.040, "codetool_v2_tool": 0.0,
+        "tool_mix_tool": 0.010, "code_mix_code": 0.010, "agent_loop": 0.002,
+    },
+    "english_v31": {
+        "translation": 0.454, "english_syn": 0.480, "english_vocab": 0.030,
+        "english_grammar": 0.030, "english_qa": 0.006,
+    },
+    "fmt_instruct_v31": {"fmt_instruct": 1.0},
 }
 
 DEFAULT_REPLAY_SHARES = {
@@ -187,6 +260,26 @@ DEFAULT_REPLAY_SHARES = {
     "agent_code_v29": {
         "safety_eq": 0.17, "agent": 0.14, "english_fmt": 0.06,
         "v5_replay": 0.18, "creative": 0.12, "knowledge": 0.31, "fmt_halluc": 0.02,
+    },
+    "knowledge_v31": {
+        "safety_eq": 0.16, "agent": 0.08, "english_fmt": 0.08,
+        "v5_replay": 0.18, "creative": 0.10, "knowledge": 0.36, "fmt_halluc": 0.04,
+    },
+    "logic_math_v31": {
+        "safety_eq": 0.19, "agent": 0.08, "english_fmt": 0.08,
+        "v5_replay": 0.19, "creative": 0.13, "knowledge": 0.30, "fmt_halluc": 0.03,
+    },
+    "agent_code_v32": {
+        "safety_eq": 0.15, "agent": 0.18, "english_fmt": 0.06,
+        "v5_replay": 0.16, "creative": 0.10, "knowledge": 0.30, "fmt_halluc": 0.05,
+    },
+    "english_v31": {
+        "safety_eq": 0.18, "agent": 0.08, "english_fmt": 0.10,
+        "v5_replay": 0.18, "creative": 0.12, "knowledge": 0.28, "fmt_halluc": 0.06,
+    },
+    "fmt_instruct_v31": {
+        "safety_eq": 0.16, "agent": 0.08, "english_fmt": 0.08,
+        "v5_replay": 0.16, "creative": 0.10, "knowledge": 0.22, "fmt_halluc": 0.20,
     },
 }
 
