@@ -159,6 +159,14 @@ DOMAIN_SOURCES = {
         ("gsm8k_cn", "reasoning/gsm8k_cn_train.gated.jsonl", "gsm8k_cn_train"),
         ("gsm8k_en", "reasoning/gsm8k_en_train.gated.jsonl", "gsm_train"),
     ],
+    # V35: independent algebra/geometry arm = Chinese Reasoning v1 (math_v34 train,
+    # prompt-group holdout removed) + existing math_extra (algebra/geometry/units).
+    # Deliberately NO arithmetic / vertical / GSM / logic rows; the domain is
+    # oversampled to ~6M tokens (see MAX_REPEATS / --target-domain-tokens).
+    "math_v34": [
+        ("chinese_reasoning", "reasoning/chinese_reasoning_train_v34.gated.jsonl", "math_v34"),
+        ("math_extra_v31", "reasoning/math_extra_v31.gated.jsonl", "math_extra_v31"),
+    ],
     # V32: stronger agent/tool-calling + code arm
     "agent_code_v32": [
         ("codetool_v1", "agent/codetool_v1_noreplay.gated.jsonl", "agent_codetool_v1"),
@@ -236,6 +244,9 @@ DEFAULT_SHARES = {
         "scratch_vertical_v2": 0.060, "scratch_vertical_v3": 0.140,
         "gsm8k_cn": 0.018, "gsm8k_en": 0.100,
     },
+    # V35: natural 4x-token shares of the two V35 sources (chinese train
+    # 0.981M + math_extra 0.547M tokens): 0.642 / 0.358.
+    "math_v34": {"chinese_reasoning": 0.642, "math_extra_v31": 0.358},
     "agent_code_v32": {
         "codetool_v1": 0.508, "dsh_agent": 0.240, "code_exec_v11": 0.190,
         "codetool_v2_strict": 0.040, "codetool_v2_tool": 0.0,
@@ -294,6 +305,11 @@ DEFAULT_REPLAY_SHARES = {
         "safety_eq": 0.19, "agent": 0.08, "english_fmt": 0.08,
         "v5_replay": 0.19, "creative": 0.13, "knowledge": 0.30, "fmt_halluc": 0.03,
     },
+    # V35: same 28% replay mix as V27-2x / V31 logic (domain_share 0.72).
+    "math_v34": {
+        "safety_eq": 0.19, "agent": 0.08, "english_fmt": 0.08,
+        "v5_replay": 0.19, "creative": 0.13, "knowledge": 0.30, "fmt_halluc": 0.03,
+    },
     "agent_code_v32": {
         "safety_eq": 0.15, "agent": 0.18, "english_fmt": 0.06,
         "v5_replay": 0.16, "creative": 0.10, "knowledge": 0.30, "fmt_halluc": 0.05,
@@ -319,6 +335,22 @@ REPLAY_GROUPS = {
     "fmt_halluc": lambda t: t == "fmt_halluc_syn",
     "knowledge": lambda t: True,
 }
+
+#: V35: domains that keep prompt-duplicate rows instead of collapsing them.
+#: Chinese Reasoning v1 repeats each question many times (10,140 rows -> 3,154
+#: unique prompts; 几何 is 19.7% of rows but only 5.6% of unique prompts).
+#: Collapsing would silently re-weight the categories, so row multiplicity is
+#: kept for math_v34 (oversampling happens later in the selection loop).
+NO_PROMPT_DEDUPE = {"math_v34"}
+
+#: per-source max sampling repeats (oversampling) for math_v34. Both sources are
+#: capped at 4x; --target-domain-tokens 6000000 then needs ~3.9x of each.
+MAX_REPEATS = {"math_v34": {"chinese_reasoning": 4, "math_extra_v31": 4}}
+
+#: default domain-token budget for recipes that oversample (0 = historical
+#: "largest budget all sources can fill").  math_v34: ~6M domain tokens -> with
+#: the 28% replay block ~8.33M training tokens ~= 2,035 steps @ batch1/seq4096.
+DEFAULT_TARGET_DOMAIN_TOKENS = {"math_v34": 6000000}
 
 WS = re.compile(r"\s+")
 NON_WORD = re.compile(r"[^0-9a-z\u4e00-\u9fff]+")
@@ -450,6 +482,11 @@ def main(argv: list[str] | None = None) -> int:
                     help="comma-separated source keys that have no teacher scores (e.g. arith_25k)")
     ap.add_argument("--shares-json", default="", help="per-source token shares inside the domain")
     ap.add_argument("--replay-shares-json", default="")
+    ap.add_argument("--target-domain-tokens", type=int, default=0,
+                    help="optional fixed domain-token budget (0 = min over avail/share); "
+                         "pair with --repeat-json for oversampling")
+    ap.add_argument("--repeat-json", default="",
+                    help='per-source max sampling repeats, e.g. {"chinese_reasoning": 4}')
     ap.add_argument("--domain-share", type=float, default=0.70,
                     help="share of domain data vs SFT-10.2 replay in token positions")
     ap.add_argument("--replay-mix", default=str(CKPT / "sft_v20" / "sft10_2_full_mix_v1.jsonl"))
@@ -477,6 +514,11 @@ def main(argv: list[str] | None = None) -> int:
         replay_shares.update(json.loads(a.replay_shares_json))
     replay_skip_tags = {t.strip() for t in a.replay_tags.split(",") if t.strip()}
     no_teacher = {s.strip() for s in a.no_teacher_sources.split(",") if s.strip()}
+    repeats = {s: 1 for s, _, _ in DOMAIN_SOURCES[a.domain]}
+    repeats.update(MAX_REPEATS.get(a.domain, {}))
+    if a.repeat_json:
+        repeats.update({str(k): int(v) for k, v in json.loads(a.repeat_json).items()})
+    target_tokens = a.target_domain_tokens or DEFAULT_TARGET_DOMAIN_TOKENS.get(a.domain, 0)
 
     # --- evaluation leak screen -------------------------------------------------
     screen = None
@@ -495,6 +537,12 @@ def main(argv: list[str] | None = None) -> int:
                         break
             for bench_dir in ("docs/bench/hardbench", "docs/bench/hardbench_v1"):
                 a.eval += [str(p) for p in sorted((ROOT / bench_dir).glob("*.json"))]
+        if a.domain == "math_v34":
+            # V35: always screen the Chinese reasoning holdout out of the mix
+            # (also pass it via --extra-eval when running from another checkout).
+            hold = str(ROOT / "docs/bench/chinese_reasoning_holdout_v34.jsonl")
+            if pathlib.Path(hold).is_file() and hold not in a.eval:
+                a.eval.append(hold)
         if a.extra_eval:
             a.eval += list(a.extra_eval)
         prompts = load_eval_prompts(a.eval)
@@ -560,6 +608,7 @@ def main(argv: list[str] | None = None) -> int:
                 rec = {
                     "src": src, "label": label, "prompt": prompt, "answer": answer,
                     "orig_tag": str(r.get("tag", "") or label),
+                    "skill": str(r.get("skill", "") or ""),
                     "teacher_score": sc, "teacher_argmax": am,
                     "score_key": -1.0 if sc is None else sc,
                     "tokens": _tlen(tok, prompt, answer, a.seq),
@@ -569,26 +618,36 @@ def main(argv: list[str] | None = None) -> int:
                 avail_rows[src] += 1
 
     # Global exact-prompt dedupe: keep the highest teacher-scored row per
-    # normalised prompt, then rebuild the per-source availability.
+    # normalised prompt, then rebuild the per-source availability.  V35's
+    # math_v34 is exempt (NO_PROMPT_DEDUPE): its source repeats each question
+    # many times and collapsing would re-weight the categories.
     all_rows = []
     for src, _, _ in DOMAIN_SOURCES[a.domain]:
         all_rows += candidates[src]
-    best_by_prompt: dict[str, dict] = {}
-    for rec in all_rows:
-        k = norm_prompt(rec["prompt"])
-        if k not in best_by_prompt or rec["score_key"] > best_by_prompt[k]["score_key"]:
-            best_by_prompt[k] = rec
-    candidates = collections.defaultdict(list)
-    avail_tokens = collections.defaultdict(int)
-    avail_rows = collections.defaultdict(int)
-    for k, rec in best_by_prompt.items():
-        candidates[rec["src"]].append(rec)
-        avail_tokens[rec["src"]] += rec["tokens"]
-        avail_rows[rec["src"]] += 1
-    dup_count = len(all_rows) - len(best_by_prompt)
-    drops["dup_prompt"] += dup_count
+    if a.domain in NO_PROMPT_DEDUPE:
+        rows_after_dedupe = len(all_rows)
+        unique_prompts = len({norm_prompt(x["prompt"]) for x in all_rows})
+        dup_count = 0
+    else:
+        best_by_prompt: dict[str, dict] = {}
+        for rec in all_rows:
+            k = norm_prompt(rec["prompt"])
+            if k not in best_by_prompt or rec["score_key"] > best_by_prompt[k]["score_key"]:
+                best_by_prompt[k] = rec
+        candidates = collections.defaultdict(list)
+        avail_tokens = collections.defaultdict(int)
+        avail_rows = collections.defaultdict(int)
+        for k, rec in best_by_prompt.items():
+            candidates[rec["src"]].append(rec)
+            avail_tokens[rec["src"]] += rec["tokens"]
+            avail_rows[rec["src"]] += 1
+        dup_count = len(all_rows) - len(best_by_prompt)
+        drops["dup_prompt"] += dup_count
+        rows_after_dedupe = len(best_by_prompt)
+        unique_prompts = len(best_by_prompt)
 
-    print(f"[avail] domain={a.domain} rows_unique={len(best_by_prompt)} tokens={sum(avail_tokens.values())/1e6:.2f}M")
+    print(f"[avail] domain={a.domain} rows={rows_after_dedupe} unique_prompts={unique_prompts} "
+          f"tokens={sum(avail_tokens.values())/1e6:.2f}M prompt_dedupe={'off' if a.domain in NO_PROMPT_DEDUPE else 'on'}")
     for src, _, _ in DOMAIN_SOURCES[a.domain]:
         n = avail_rows.get(src, 0)
         tt = avail_tokens.get(src, 0)
@@ -603,19 +662,31 @@ def main(argv: list[str] | None = None) -> int:
     if not a.out:
         raise SystemExit("--out is required unless --dry-run")
 
-    # --- per-source token budgets: the min over sources of avail/share ----------
-    ratios = {}
+    # --- per-source token budgets ----------------------------------------------
+    # R = total domain-token budget.  --target-domain-tokens fixes it (as long as
+    # every source can supply its share within its max-repeat cap); otherwise it
+    # is the largest budget all sources can fill (min over avail*repeat/share),
+    # which is the historical behaviour when repeats == 1.
+    caps: dict[str, int] = {}
     for src, _, _ in DOMAIN_SOURCES[a.domain]:
         if shares[src] <= 0:
             continue
         if avail_tokens.get(src, 0) <= 0:
             raise SystemExit(f"source {src} has no rows after filtering")
-        ratios[src] = avail_tokens[src] / shares[src]
-    R = min(ratios.values())
+        caps[src] = avail_tokens[src] * max(1, int(repeats.get(src, 1)))
+    if target_tokens > 0:
+        R = float(target_tokens)
+        short = [f"{src} needs {R * shares[src] / 1e6:.2f}M > cap {caps[src] / 1e6:.2f}M "
+                 f"(x{repeats.get(src, 1)})" for src in caps if R * shares[src] > caps[src] + 64]
+        if short:
+            raise SystemExit("target domain tokens not reachable: " + "; ".join(short))
+    else:
+        R = min(caps[src] / shares[src] for src in caps)
     rng = random.Random(a.seed)
 
     selected: list[dict] = []
     selected_by_src: dict[str, dict] = {}
+    selected_skills: dict[str, dict[str, dict]] = {}
     for src, _, _ in DOMAIN_SOURCES[a.domain]:
         if shares[src] <= 0:
             continue
@@ -625,26 +696,46 @@ def main(argv: list[str] | None = None) -> int:
         rng.shuffle(pool)
         used = 0
         rows = []
-        for rec in pool:
-            if used + rec["tokens"] > budget + 64:
-                continue
-            rows.append(rec)
-            used += rec["tokens"]
+        max_rep = max(1, int(repeats.get(src, 1)))
+        for rep in range(max_rep):
             if used >= budget:
                 break
+            if rep > 0:
+                rng.shuffle(pool)       # deterministic; fresh order for each repeat pass
+            for rec in pool:
+                if used + rec["tokens"] > budget + 64:
+                    continue
+                rows.append(rec)
+                used += rec["tokens"]
+                if used >= budget:
+                    break
         for rec in rows:
-            selected.append({
+            out_rec = {
                 "prompt": rec["prompt"], "answer": rec["answer"],
                 "tag": rec.get("orig_tag") or rec["label"], "group": "domain:" + src,
                 "teacher_score": rec["teacher_score"], "teacher_argmax": rec["teacher_argmax"],
-            })
+            }
+            if rec.get("skill") and a.domain == "math_v34":
+                # V35 only: carry the source category through as ``skill`` so the
+                # Chinese-reasoning breakdown stays auditable in the mix summary.
+                out_rec["skill"] = rec["skill"]
+                sk = selected_skills.setdefault(src, {}).setdefault(
+                    rec["skill"], {"rows": 0, "tokens": 0, "unique_prompts": set()})
+                sk["rows"] += 1
+                sk["tokens"] += rec["tokens"]
+                sk["unique_prompts"].add(norm_prompt(rec["prompt"]))
+            selected.append(out_rec)
         selected_by_src[src] = {"rows": len(rows), "tokens": used,
-                                "target_tokens": budget, "available_rows": avail_rows.get(src, 0),
+                                "target_tokens": budget,
+                                "unique_prompts": len({norm_prompt(x["prompt"]) for x in rows}),
+                                "available_rows": avail_rows.get(src, 0),
                                 "available_tokens": avail_tokens.get(src, 0),
+                                "max_repeat": max_rep,
+                                "avg_repeat": round(len(rows) / max(1, avail_rows.get(src, 0)), 2),
                                 "target_share": shares[src],
                                 "threshold": None if src in no_teacher else thresholds[src]}
         print(f"[pick] {src:16s} rows={len(rows):6d} tokens={used/1e6:6.2f}M target={budget/1e6:6.2f}M "
-              f"(avail {avail_tokens.get(src, 0)/1e6:.2f}M)")
+              f"(avail {avail_tokens.get(src, 0)/1e6:.2f}M x{max_rep})")
     domain_tokens = sum(v["tokens"] for v in selected_by_src.values())
     domain_rows = len(selected)
     print(f"[pick] domain total rows={domain_rows} tokens={domain_tokens/1e6:.2f}M")
@@ -733,6 +824,9 @@ def main(argv: list[str] | None = None) -> int:
         "thresholds": {k: (None if k in no_teacher else v) for k, v in thresholds.items()},
         "no_teacher_sources": sorted(no_teacher),
         "shares": shares, "domain_share": a.domain_share,
+        "prompt_dedupe": a.domain not in NO_PROMPT_DEDUPE,
+        "max_repeats": {k: repeats.get(k, 1) for k in shares},
+        "target_domain_tokens": target_tokens,
         "replay_mix": str(replay_path), "replay_shares": replay_shares,
         "eval_screen": {
             "enabled": screen is not None,
@@ -746,9 +840,16 @@ def main(argv: list[str] | None = None) -> int:
         "epochs_estimate": None if total_tokens == 0 else round(
             a.steps * a.batch * (a.seq + 1) / total_tokens, 2),
         "domain_rows": domain_rows, "domain_tokens": domain_tokens,
+        "domain_unique_prompts": len({norm_prompt(x["prompt"]) for x in selected}),
         "replay_rows": replay_rows, "replay_tokens": replay_tokens,
         "actual_domain_share": round(domain_tokens / max(1, total_tokens), 4),
         "domain_sources": selected_by_src,
+        "domain_skills": {
+            src: {sk: {"rows": v["rows"], "tokens": v["tokens"],
+                       "unique_prompts": len(v["unique_prompts"])}
+                  for sk, v in d.items()}
+            for src, d in selected_skills.items()
+        },
         "replay_groups": replay_by_group,
         "drops": dict(drops),
         "dup_removed": dup_count,

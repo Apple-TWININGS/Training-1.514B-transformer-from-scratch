@@ -156,11 +156,18 @@ def main() -> int:
     ap.add_argument("--save-every", type=int, default=200)
     ap.add_argument("--log-every", type=int, default=10)
     ap.add_argument("--max-prompt-len", type=int, default=1600)
+    ap.add_argument("--reward-module", default="ops/train/_rl_reward.py",
+                    help="规则奖励模块（相对仓库根；默认沿用 _rl_reward.py；V36 逻辑 RLVR 用 ops/train/_rl_reward_logic.py）")
+    ap.add_argument("--prompt-template", default="问：{q}\n答：",
+                    help="prompt 模板，{q} 为 item['q']；默认 f\"问：{q}\\n答：\"")
+    ap.add_argument("--micro-batch", type=int, default=0,
+                    help="batch_logp/反传按序列分块数；0=不分块（向后兼容）。"
+                         "长 prompt（SynLogic/Enigmata 可达 2k+ token）×G=8 时建议 2 防 OOM")
     ap.add_argument("--device", default="cuda")
     a = ap.parse_args()
 
     from tokenizers import Tokenizer
-    rl = _load("rl_reward", "ops/train/_rl_reward.py")
+    rl = _load("rl_reward", a.reward_module)
     torch.manual_seed(a.seed)
     tok = Tokenizer.from_file(a.tok)
     rows = [json.loads(l) for l in open(a.pool, encoding="utf-8") if l.strip()]
@@ -192,7 +199,7 @@ def main() -> int:
         for _ in range(a.prompts):
             item = rows[idx % len(rows)]
             idx += 1
-            prompt = f"问：{item['q']}\n答："
+            prompt = a.prompt_template.format(q=item.get("q") or item.get("prompt") or "")
             if len(tok.encode(prompt).ids) > a.max_prompt_len:
                 n_skip += 1
                 continue
@@ -217,14 +224,25 @@ def main() -> int:
             pids = tok.encode(prompt).ids
             sgens = [g for _, g in valid]
             sadv = adv[torch.tensor([i for i, _ in valid], device=a.device)]
-            with torch.no_grad(), ac_ctx():
-                old_lp, sid = batch_logp(policy, pids, sgens, a.device)
-                ref_lp, _ = batch_logp(ref, pids, sgens, a.device)
-            with ac_ctx():
-                cur_lp, _ = batch_logp(policy, pids, sgens, a.device)
-                loss = grpo_loss(cur_lp, old_lp, ref_lp, sadv[sid], sid, a.clip, a.kl)
-            (loss / max(1, a.prompts)).backward()
-            losses.append(float(loss.item()))
+            #: 2026-12-29：长 prompt × G 条序列整批做带梯度前向会 OOM（V36 池真实 prompt
+            #  p95≈1.5k token，8×256 实测 72G+）。--micro-batch>0 时按序列分块累计梯度，
+            #  各序列平均损失的加权和与不分块一致；0 时保持原行为。
+            mb = a.micro_batch if a.micro_batch and a.micro_batch > 0 else len(sgens)
+            loss = 0.0
+            n_valid = len(sgens)
+            for c0 in range(0, n_valid, mb):
+                idxs = list(range(c0, min(c0 + mb, n_valid)))
+                cgens = [sgens[j] for j in idxs]
+                cadv = sadv[torch.tensor(idxs, device=a.device)]
+                with torch.no_grad(), ac_ctx():
+                    old_lp, sid = batch_logp(policy, pids, cgens, a.device)
+                    ref_lp, _ = batch_logp(ref, pids, cgens, a.device)
+                with ac_ctx():
+                    cur_lp, _ = batch_logp(policy, pids, cgens, a.device)
+                    closs = grpo_loss(cur_lp, old_lp, ref_lp, cadv[sid], sid, a.clip, a.kl)
+                (closs * (len(idxs) / n_valid) / max(1, a.prompts)).backward()
+                loss += float(closs.item()) * len(idxs) / n_valid
+            losses.append(loss)
             n_used += 1
         opt.step()
         if step % a.log_every == 0 or step == a.steps:
@@ -238,14 +256,20 @@ def main() -> int:
             snap = pathlib.Path(f"{a.out}.step{step}.pt")
             torch.save({"model": policy.state_dict(), "head": None,
                         "meta": {"grpo": {"steps": a.steps, "step": step, "lr": a.lr,
-                                          "group": a.group, "kl": a.kl, "pool": a.pool},
+                                          "group": a.group, "kl": a.kl, "pool": a.pool,
+                                          "reward_module": a.reward_module,
+                                          "prompt_template": a.prompt_template,
+                                          "micro_batch": a.micro_batch},
                                   "arch_cfg": _arch_cfg}}, snap)
             print(f"  [轨迹] 存点 {snap.name}", flush=True)
     out = pathlib.Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     torch.save({"model": policy.state_dict(), "head": None,
                 "meta": {"grpo": {"steps": a.steps, "lr": a.lr, "group": a.group,
-                                  "kl": a.kl, "pool": a.pool, "prompts": a.prompts},
+                                  "kl": a.kl, "pool": a.pool, "prompts": a.prompts,
+                                  "reward_module": a.reward_module,
+                                  "prompt_template": a.prompt_template,
+                                  "micro_batch": a.micro_batch},
                           "arch_cfg": _arch_cfg}}, out)
     print(f"已存 {out}（{out.stat().st_size / 1e9:.2f} GB）", flush=True)
     return 0
