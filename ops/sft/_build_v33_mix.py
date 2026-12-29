@@ -41,6 +41,13 @@ REPLAY_SHARES = {
 }
 
 
+def _clean_text(s: str) -> str:
+    """Normalize Unicode line separators that break str.splitlines() JSONL readers."""
+    return (s.replace("\u0085", "\n").replace("\u2028", "\n").replace("\u2029", "\n")
+            .replace("\x0b", "\n").replace("\x0c", "\n")
+            .replace("\x1c", "\n").replace("\x1d", "\n").replace("\x1e", "\n"))
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--domain-jsonl", required=True)
@@ -89,7 +96,8 @@ def main(argv: list[str] | None = None) -> int:
             if not line.strip():
                 continue
             r = json.loads(line)
-            p, ans = str(r.get("prompt", "")), str(r.get("answer", ""))
+            p = _clean_text(str(r.get("prompt", "")))
+            ans = _clean_text(str(r.get("answer", "")))
             if not p.strip() or not ans.strip():
                 drops["empty"] += 1
                 continue
@@ -149,7 +157,8 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             if t in ("e_creative", "e_creative_boost") and replay_shares.get("creative", 0) <= 0:
                 continue
-            p, ans = str(r.get("prompt", "")), str(r.get("answer", ""))
+            p = _clean_text(str(r.get("prompt", "")))
+            ans = _clean_text(str(r.get("answer", "")))
             if not p.strip() or not ans.strip():
                 continue
             k = norm_prompt(p)

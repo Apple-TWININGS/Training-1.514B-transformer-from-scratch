@@ -38,6 +38,14 @@ from _build_expert_mix_v23 import _tlen, norm_prompt  # noqa: E402
 G = pathlib.Path("/root/autodl-tmp/quality_new_experts")
 U = pathlib.Path("/root/autodl-tmp/ultradata_sft2605")
 
+
+def _clean_text(s: str) -> str:
+    """Normalize Unicode line separators that break str.splitlines() JSONL readers."""
+    return (s.replace("\u0085", "\n").replace("\u2028", "\n").replace("\u2029", "\n")
+            .replace("\x0b", "\n").replace("\x0c", "\n")
+            .replace("\x1c", "\n").replace("\x1d", "\n").replace("\x1e", "\n"))
+
+
 PRESETS = {
     "mt_en": {
         "target_tokens": 1_500_000,
@@ -122,7 +130,8 @@ def main() -> int:
                     if not line.strip():
                         continue
                     r = json.loads(line)
-                    prompt, ans = str(r.get("prompt", "")), str(r.get("answer", ""))
+                    prompt = _clean_text(str(r.get("prompt", "")))
+                    ans = _clean_text(str(r.get("answer", "")))
                     if not prompt.strip() or not ans.strip():
                         continue
                     k = norm_prompt(prompt)

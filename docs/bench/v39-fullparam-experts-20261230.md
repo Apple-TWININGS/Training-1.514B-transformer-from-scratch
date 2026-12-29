@@ -74,10 +74,23 @@
 - 英语没有起来：610 english **26**/50，低于 base 31、control 30、IF arm 30；probes 没跑（本轮目标以 610 english 为准）。
 - 结论：**“从 DPO2 再混 30% 英语 + replay 做 1200 步”这一配方失败**。它同时做了两件互相拉扯的事：英语数据把翻译最优权重拉离；英语 13% answer token 又不足以补英语。纯翻译专家和纯英语专家本来就该分开（V33/V34 已显示）；「含英语」如果要做，更合理是分别训两个专家再由路由器选，或者重做配比（英语占比、数据质量、步数/学习率）并单开一个臂。当前结果按负结果保留；不宣称 COMET 差 0.019 统计显著（200 句小卷）。
 
-### 5.2 `v39_math_cot`（数学+短 CoT）—— 训练中
+### 5.2 `v39_math_cot`（数学+短 CoT）—— 部分正向、专项失败
 
-01:51:45 开始，init SFT-10.2；1500 步；6.073M token mix；数据答案 token 份额：ultradata_math_think 36.4%、arith 20.5%、gsm8k 9.2%、replay 约 29%、math_extra 3.9%。结果待补。
+- 训练：init SFT-10.2；1500 步；6.073M token mix；末 loss **1.0533**；01:51:45→02:15:51（约 24 分钟）、3,019 答案 tok/s。数据答案 token 份额：ultradata_math_think 36.4%、arith 20.5%、gsm8k 9.2%、replay 约 29%、math_extra 3.9%。
+- **610-v3：324/610**（base 333、IF control 326）。分维：agent 49、code 3、creative 16、english 25、eq 16、fmt 21、halluc 3、knowledge **79**、reasoning **31**/82、safety 46、translation 35。相对 base：**reasoning +3**（28→31）、agent +1、creative +3、fmt +1、code +1、halluc +1；knowledge −4、safety −4、translation −5、english −6。总分 −9。
+- **GSM8K-100：15/100**（base 11、control 9、IF arm 15）→ 正向，但只有 100 题的等大点估计，不称显著。
+- **arith holdout：14/198**（base 27、V27-2x 67）→ 比 base 少 13 题；add 0/33、sub 0/33、mul 1/33、div 0/33、multi 0/33、word 13/33。抽检 1428 vs 12110、5611 vs 7161 等是**实际算错**（竖式进位/位数），不是纯抽取格式问题。
+- **math_extra holdout：19/198**（base 27）→ 代数 eval 0/22、linear 2/22、system 1/22、几何 angle 1/22、area 7/22、volume 8/22、单位 0/66。**代数/单位仍没救起来**。
+- 结论：**短 CoT + GSM 有信号（GSM 15/100、610 reasoning +3），但“数学专家”没有成立**：算术/竖式和 math_extra 明显下降，通用面 knowledge/safety/translation 也回退。与 V35 的教训一致：长中文解题 + 大量合成数据并不能替代可验证短答/算术训练。当前这个臂更像“**GSM/CoT 推理臂**”，不是全面数学专家；本轮不继续加训，保留为负结果与 CoT 信号。
 
-### 5.3 `v39_tool_code`（工具+代码）—— 排队中
+### 5.3 `v39_tool_code`（工具+代码）—— 首次训练失败，已修复重跑
 
-结果待补。
+- 首次于 02:36:04 启动后立即退出、无 checkpoint：**不是模型/优化失败**。训练脚本用 `Path.read_text().splitlines()` 读取 JSONL；`v39_tool_code_mix.jsonl` 中有 9 个 **U+0085 (NEL)** 原始字符（来自 `codetool_v2_strict` / `ultradata_code_think` 等），`str.splitlines()` 把它们当换行，导致 JSON 行被截断（`JSONDecodeError: Unterminated string`）。二进制逐行 `json.loads` 看不出问题，所以最初校验漏掉。
+- 修复：把 U+0085/U+2028/U+2029 等 Unicode 行分隔符在 domain/mix 中的 prompt/answer 里归一化为 `\n`（备份 `.nel_bak`），并验证 `read_text().splitlines()` 行数 = 33,300、全部 JSON 可解析。02:43:38 已用 `ops/eval/_v39_tool_code_resume.sh` 重跑（同一 init V32 / 1600 步 / lr 4e-7 配方）；当前训练中。**以后 builder 必须做这层清洗**（已补）。
+
+### 5.4 当前队列状态
+
+- mt_en：完成（负结果）。
+- math_cot：完成（部分正向、专项失败）。
+- tool_code：02:43:38 二次启动，训练中；随后 610-v3 + BFCL-400。
+- 全部完成后关闭 002（用户要求）。
