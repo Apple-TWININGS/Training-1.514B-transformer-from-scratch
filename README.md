@@ -67,7 +67,7 @@ All are internal checkpoints on the training host; only SFT-10.2 final is releas
 | V38 soup search | v3 | V28-add 344; V28+DPO 342; high-V32+V28 **350** (ties soup_all, general140 84); knowfmt 345; TIES6 **general140 92**, total 340 |
 | V38_multitask SFT | v3 | 610 **313** (general140_v25 77/140); below base 333 → negative result |
 
-- **External references (official, fixed small subsets):** CMMLU-150 and IFEval-150 are in `docs/bench/external_small/`; see [external CMMLU/IFEval report](docs/bench/external-cmmlu-ifeval-20261229.md).
+- **External references (official, fixed small subsets):** CMMLU-150 / IFEval-150 and GSM8K-100 / BFCL-100 are in `docs/bench/external_small/`; see the [CMMLU/IFEval report](docs/bench/external-cmmlu-ifeval-20261229.md) and [GSM8K/BFCL report](docs/bench/external-gsm8k-bfcl-20261229.md). Panel B: GSM8K-100 base 11% / soup_all 21% / high-V32+V28 21%; BFCL-100 61% / 69% / 70%.
 - **Four rulers on the same 610-v2 answers:** rule base 319 / soup_all 337; hybrid-historical semantic (old leaderboard protocol) base 341 / soup_all 357; independent historical-rubric base 233 / soup_all 254; independent strict 0/1 base 208 / soup_all 230, V32 243. **208 is a strict lower bound, not the old leaderboard semantic score.** Details: [four-rulers report](docs/bench/ruler-decomposition-20261229.md).
 - **Balanced general140_v25:** reasoning 35 (arithmetic 9, applied 9, logic 9, code 8), knowledge 25, fmt 20, safety 20, English 20, translation 20; base 83/140, ties5 90, V28 87, soup_all 85. Details: [610-v3 / general140_v25 report](docs/bench/general140-balanced-v25-20261229.md).
 - **Negative results retained:** MLP-only expert/MoE line, V35 math, V36 logic RLVR, V38_multitask SFT. Do not treat these as general gains.

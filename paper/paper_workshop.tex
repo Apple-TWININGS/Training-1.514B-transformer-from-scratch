@@ -2319,9 +2319,12 @@ CMMLU-150 the base, V37 \texttt{soup\_all} and V38 high-V32+V28 score 30/150 (20
 (9.33\%) and 12/150 (8.0\%), and loose scores 13/150 (8.67\%), 17/150 (11.33\%) and 13/150
 (8.67\%).  Both panels sit near the floor for a 1.5B model (CMMLU is near the 25\% chance level
 with a strong prediction bias toward option C; 28--32\% of IFEval responses are empty and end
-at the first token), and their 2--5 item differences are not used to select models.  BFCL-100
-(official v3 simple, first 100) and GSM8K-100 (official test, first 100) are fixed but not yet
-run.  Report: \texttt{docs/bench/external-cmmlu-ifeval-20261229.md}.
+at the first token), and their 2--5 item differences are not used to select models.  A second official panel, run on the same three models, gives GSM8K-100 (official test, first
+100) 11/100, 21/100 and 21/100 and BFCL-100 (official v3 simple, first 100, project JSON tool
+prompt and ported official simple checker) 61/100, 69/100 and 70/100; BFCL separates the soups
+from the base (JSON parse rate 88\% to 96\%) while GSM8K remains weak.  Reports:
+\texttt{docs/bench/external-cmmlu-ifeval-20261229.md} and
+\texttt{docs/bench/external-gsm8k-bfcl-20261229.md}.
 
 \paragraph{Corpus versions.} \texttt{corpus-v20} holds \textbf{33{,}026{,}524{,}661} tokens over
 78 profiles in 128 shards, with a ledger that reconciles against the disk shard by shard (net

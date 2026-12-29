@@ -1,6 +1,6 @@
 # 外部基准小卷：CMMLU-150 / IFEval-150（2026-12-29）
 
-> 口径：官方公开基准的**固定小样本子集**（非自造题）。本报告只记录 3 个已跑模型在 Panel A（CMMLU + IFEval）上的结果；Panel B（BFCL-100 + GSM8K-100）资产已备、**尚未运行**。
+> 口径：官方公开基准的**固定小样本子集**（非自造题）。本报告记录 3 个模型在 Panel A（CMMLU + IFEval）上的结果；Panel B（BFCL-100 + GSM8K-100）已在同批模型上跑完，见 [Panel B 报告](external-gsm8k-bfcl-20261229.md)。
 
 ## 0. 摘要
 
@@ -12,7 +12,7 @@
 
 - **两套外部尺子对当前 1.5B 都靠地板**：CMMLU 20–21% 接近/低于 25% 随机；IFEval strict 只有 6–9.3%。能看绝对水平，但**对 soup 细粒度选型信号有限**（CMMLU 差 2 题 = 1.3pp；IFEval 差 2–5 题）。
 - 结论与内部 610-v3 / general140_v25 一致的方向：V37 soup_all 在 IFEval 上最好（strict 14 vs base 9），但 CMMLU 与 base 持平；高 V32+V28 CMMLU 略高 2 题、IFEval 反而低于 soup_all。**不做显著性宣称**，不据此改选主候选（内部综合最好仍是 V37 soup_all 350）。
-- 下一窗口建议：补 **BFCL-100（工具调用）+ GSM8K-100（数学）** 作为 Panel B，与 Panel A 组成 4 个外部参考面；仍只跑 base / soup_all / 高 V32+V28 三个模型。
+- **Panel B 已跑**（同批 base / soup_all / 高 V32+V28）：GSM8K-100 11% / 21% / 21%；BFCL-100 61% / 69% / 70%。BFCL 比 Panel A 有区分度，GSM8K 仍偏低；详见 [Panel B 报告](external-gsm8k-bfcl-20261229.md)。
 
 ## 1. 数据来源与固定抽样（官方题，未改写）
 
@@ -20,7 +20,7 @@
 
 - **CMMLU-150**：CMMLU **v1.0.1 官方 test**（67 科）。每科 2 题，另 16 科 3 题，共 150 题（`seed=20261229`；每科固定 `f"{seed}:{subject}"` 抽样、按原顺序，74 题中 16 科多 1 题）。源 zip SHA-256 `22ecf70b…c672a6`。
 - **IFEval-150**：官方 541 题（Google Research `instruction_following_eval` 原始 prompt）。固定种子 `20261229` 分层抽样 150 题，**覆盖全部 25 个 instruction type**（每类至少 6 题；`coverage` 见 manifest）。源文件 SHA-256 `67ffeee0…f4b53d49`。
-- 另有 **GSM8K-100**（官方 test 前 100，`gsm8k_100.jsonl`）与 **BFCL-100**（官方 v3 simple 前 100 的 id，`bfcl_100_ids.json`），**本轮未跑**。
+- 另有 **GSM8K-100**（官方 test 前 100，`gsm8k_100.jsonl`）与 **BFCL-100**（官方 v3 simple 前 100 的 id，`bfcl_100_ids.json`），已作为 Panel B 在同批 3 个模型上跑完，见 [Panel B 报告](external-gsm8k-bfcl-20261229.md)。
 - 题目文本全部来自官方文件，**没有自造题、没有改写 prompt 内容**；只做固定子集切分。
 
 ## 2. 运行与评分协议
@@ -75,12 +75,10 @@
 4. **CMMLU 抽取规则**：取首个 A–D 字符，解释文本可能误抽；8 token 上限偏短。未改用 LLM 判分/二次抽取。
 5. **无显著性宣称**；未做官方题与训练混合集的逐条污染审计（仅记录来源哈希与固定抽样），不排除间接暴露。
 
-## 5. 下一步：Panel B（BFCL-100 + GSM8K-100）
+## 5. Panel B（BFCL-100 + GSM8K-100，已完成）
 
-- **BFCL-100**：官方 v3 simple 前 100（`docs/bench/external_small/bfcl_100_ids.json`）；数据在远端 `/root/autodl-tmp/external_mbpp_bfcl/data/`，复用 `ops/eval/_mbpp_bfcl_ext.py`（及 `_mbpp_bfcl_scoring.py`）。
-- **GSM8K-100**：官方 test 前 100（`docs/bench/external_small/gsm8k_100.jsonl`）；运行脚本 `ops/eval/_external_gsm_run.py`，答案抽取/精确匹配 `^#### (\d+)`。
-- 建议仍只跑同样 3 个模型（base / V37 soup_all / V38 soup_v32_20_v28），与 Panel A 对齐；不自造题。
-- 若 BFCL/GSM8K 同样贴地板（可预期：1.5B、无 CoT/工具格式训练先验弱），则外部面只作为绝对参考，选型继续依赖内部 610-v3 + general140_v25 + 语义判。
+- 结果（同批 base / V37 soup_all / V38 soup_v32_20_v28）：**GSM8K-100 11/21/21**（11%/21%/21%）；**BFCL-100 61/69/70**（61%/69%/70%）。方法、分项、caveat 与复现见 [Panel B 报告](external-gsm8k-bfcl-20261229.md)。
+- 结论：BFCL 对 soup 有区分度（+8/+9 题，parse_ok 88→96、函数名 86→96），GSM8K 两个 soup 都 21% 仍偏低；均不做显著性宣称、不据此改选主候选（内部 610-v3 仍 V37 soup_all 350 最好，高 V32+V28 350 但 general140_v25 低 1）。
 
 ## 6. 产物与复现
 
