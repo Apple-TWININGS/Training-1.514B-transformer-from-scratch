@@ -22,11 +22,12 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--extra", nargs="*", default=[], help="extra answer files (e.g. MoE board610.jsonl)")
     ap.add_argument("--pattern", default="*_610v2.jsonl")
+    ap.add_argument("--bench-version", choices=["v2", "v3"], default="v2")
     a = ap.parse_args()
     repo = ROOT
     spec = importlib.util.spec_from_file_location("bscore", str(repo / "ops/eval/_board610_score.py"))
     bs = importlib.util.module_from_spec(spec); spec.loader.exec_module(bs)
-    bench = bs.load_bench(repo, "v2")
+    bench = bs.load_bench(repo, a.bench_version)
     sys.path.insert(0, str(repo / a.judge_dir))
     from judge import judge_item, judge_code
     files = sorted(pathlib.Path(a.answers_dir).glob(a.pattern)) + [pathlib.Path(x) for x in a.extra]

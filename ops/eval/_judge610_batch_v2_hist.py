@@ -51,12 +51,13 @@ SYS_SHA = hashlib.sha256(SYS.encode()).hexdigest()[:12]
 SUITES = {"v3": "docs/bench/bench300-v3-1123.json",
           "tool": "dist/20261122/bench/tool_125.json",
           "supp": "dist/20261122/bench/supp_200.json"}
-GENERAL140 = "docs/bench/general140_v24.jsonl"
+GENERAL140 = {"v2": "docs/bench/general140_v24.jsonl",
+              "v3": "docs/bench/general140_v25.jsonl"}
 
 
-def load_bench(root: pathlib.Path) -> dict:
-    """610-v2 bench mapping (same as _board610_score.load_bench(..., 'v2')):
-    the 140 supp domain items are replaced by the 140 general140 items."""
+def load_bench(root: pathlib.Path, version: str = "v2") -> dict:
+    """610-v2/v3 bench mapping (same as _board610_score.load_bench):
+    the 140 supp domain items are replaced by the matching general140 items."""
     out = {}
     for s, rel in SUITES.items():
         p = root / rel
@@ -67,7 +68,7 @@ def load_bench(root: pathlib.Path) -> dict:
             if s == "supp" and it.get("dim") == "domain":
                 continue
             out[(s, int(it["id"]))] = it
-    gp = root / GENERAL140
+    gp = root / GENERAL140[version]
     if gp.is_file():
         for line in gp.read_text(encoding="utf-8").splitlines():
             if line.strip():
@@ -106,6 +107,7 @@ def main() -> int:
     ap.add_argument("--name", required=True)
     ap.add_argument("--out-dir", default="<CKPT_DIR>/eval/bin610")
     ap.add_argument("--root", default=".", help="题目文件所在仓库根")
+    ap.add_argument("--bench-version", choices=["v2", "v3"], default="v2")
     ap.add_argument("--batch", type=int, default=25)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--calibrate", type=int, default=0, help="先判 N 题两遍，检查一致性")
@@ -115,7 +117,7 @@ def main() -> int:
         raise SystemExit("缺 DEEPSEEK_API_KEY")
 
     root = pathlib.Path(a.root).resolve()
-    bench = load_bench(root)
+    bench = load_bench(root, a.bench_version)
     rows = [json.loads(l) for l in pathlib.Path(a.answers).open(encoding="utf-8") if l.strip()]
     todo = []
     for r in rows:
