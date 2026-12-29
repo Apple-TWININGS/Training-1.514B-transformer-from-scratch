@@ -2,6 +2,26 @@
 
 
 
+## 2026-12-29 傍晚更新：610-v3 / general140_v25、V38 soup、外部小卷 Panel A
+
+> 本节最新，优先于下文。英文论文四个变体（`paper/paper.tex`、`paper_anon.tex`、`paper_tmlr.tex`、`paper_workshop.tex`）已同步：Status 节新增本日两段，并把 v1 的 334 与 v3 的 333 分开标注。报告：[general140_v25 / 610-v3](bench/general140-balanced-v25-20261229.md)、[外部 CMMLU/IFEval](bench/external-cmmlu-ifeval-20261229.md)。
+
+**610-v3 是新的主榜**：`610-v3 = 470 core + general140_v25 140`。v25 分布：reasoning 35（算术 9 / 应用 9 / 逻辑 9 / 代码 8）、knowledge 25、fmt 20、safety 20（危机 7 / 拒答 7 / 不误拒 6）、English 20、translation 20。初版 5 题（id 3144/3185/3187/3195/3204）与训练混合 near≥0.70，已换新题并重审 0 命中；当前所有数字为 patch 后版本。610-v3 与 v1/v2 不可互比。
+
+**种子与 V38 soup（610-v3 / general140_v25，规则 v5）**：base SFT-10.2 333（v25 83）；V37 soup_all **350（85，当前综合最好）**、soup_core 339（80）、ties5 337（90）；V32 Agent+Code 337（82）；V28 322（87）；V33-DPO 320（85）；V33-DPO2 322（84）；V31 knowledge 325（82）；V31 fmt 330（80）；V34 309（81）；V38：等权加 V28 344（82）、V28+DPO 342（82）、knowfmt 345（85）、TIES6_v28 340（**general140 92 最高**）、高 V32+V28（.20/.10）350（84，平总分但 general140 低 1）。**本轮没有 soup 超过 soup_all 的 350；等权再加 V28 两次掉分，不再做。**
+
+**口径**：610-v3 只跑过规则 v5；strict/hybrid 语义判只在 610-v2 上跑过。四把尺子仍是 610-v2 同批答卷：规则 base 319 / soup_all 337；hybrid 历史 base 341 / soup_all 357；独立历史 base 233 / soup_all 254；独立严格 base 208 / soup_all 230、V32 243（208 是严格下界，不是旧榜语义分）。judge_v6 的 610-v2 分数（base 314、soup_all 333）与 v5 分开报。
+
+**外部 Panel A（官方公开基准的固定小卷，非自造题；bf16 greedy、0-shot、无 chat template）**：CMMLU-150（官方 v1.0.1 test，67 科各 2–3 题）与 IFEval-150（官方 541 题固定分层 150，覆盖全部 25 个 instruction type，未改动的官方 evaluator，strict/loose prompt-level）。
+
+| 模型 | CMMLU-150 | IFEval strict | IFEval loose |
+|---|---:|---:|---:|
+| base SFT-10.2 | 20.0% (30/150) | 6.0% (9/150) | 8.67% (13/150) |
+| V37 soup_all | 20.0% (30/150) | 9.33% (14/150) | 11.33% (17/150) |
+| V38 高 V32+V28 | 21.33% (32/150) | 8.0% (12/150) | 8.67% (13/150) |
+
+两套尺子对 1.5B 都贴地板（CMMLU 近/低于 25% 随机且预测偏 C；IFEval 空回复占 28–32%），2–5 题差异不用于选型、不做显著性宣称。**下一步 Panel B**：BFCL-100（官方 v3 simple 前 100）+ GSM8K-100（官方 test 前 100）资产/脚本已备、尚未运行。V38_multitask SFT（30,000 行，从 SFT-10.2 起，lr 3e-7，1200 步）已启动，暂无结果；V35/V36 重试仍排在数据/方差审计之后。
+
 ## 2026-12-29 更新：V27–V36 专家臂、MoE 失败复盘、判据修复与可验证逻辑 RLVR
 
 > 本节最新，优先于下文历史版本。英文论文见 [`paper/paper.tex`](../paper/paper.tex) 新增的 “Expert arms … and verifiable RLVR” 一节；分项报告：[V30 MoE](bench/v30-moe-20261228.md)、[V31/V32 新臂](bench/v31-v32-new-arms-20261228.md)、[V33/V34 英语](bench/v33-v34-english-20261229.md)、[V35/V36 数理逻辑](bench/v35-v36-math-logic-20261229.md)、[judge v6 审计](bench/judge-v6-audit-20261229.md)。以下均为内部研究臂（未发布）；610-v2 的 **v5 历史口径**与 **judge_v6 修正口径**分开报。

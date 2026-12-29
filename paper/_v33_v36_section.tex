@@ -187,3 +187,18 @@ templates.  (4) For translation, use a held-out set and COMET-22; for tool calls
 correct argument parser; for the 610 translation dim, treat it as a coarse monitor.  (5) The
 next logic step is verifiable RL, not another round of synthetic SFT; the next math step needs
 verified short-answer questions and a harder general-ability guard.
+
+\paragraph{December 29 addendum: 610-v3, general140\_v25, V38 soups and external small panels.}
+The current primary board is 610-v3 = 470 core items + the balanced 140-item general140\_v25
+(35 reasoning, 25 knowledge, 20 format, 20 safety, 20 English, 20 translation); five v25 ids were
+replaced after a near-duplicate audit and all numbers use the clean final subset.  With the rule
+ruler, the released SFT-10.2 base scores 333/610 (83/140 on general140\_v25) and V37
+\texttt{soup\_all} scores 350/610 (85/140), the current best.  V38 weight soups do not exceed
+it: equal-weight V28 add 344, V28+DPO 342, knowfmt 345, TIES6 340 (general140 92, the highest on
+that slice), and high-V32+V28 ties the total at 350 with 84/140.  These are v3 rule-v5 numbers;
+no semantic re-judge has been run on v3, v1/v2/v3 are not comparable, and the four rulers remain
+measured on the same 610-v2 answers (rule base 319 / soup\_all 337; hybrid 341 / 357;
+independent historical-rubric 233 / 254; independent strict 208 / 230, V32 243; 208 is a strict
+lower bound).  On fixed subsets of official public benchmarks, the base, V37 \texttt{soup\_all}
+and V38 high-V32+V28 score 20.0/20.0/21.33\% on CMMLU-150 and 6.0/9.33/8.0\% strict (8.67/11.33/8.67\%
+loose) on IFEval-150; both panels are near the floor and are not used for selection.

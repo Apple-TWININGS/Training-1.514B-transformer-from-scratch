@@ -36,7 +36,7 @@ ruler we audited --- with the earlier 500M pilot condensed to five lessons}
 
 \begin{abstract}
 \noindent
-This paper reports the end-to-end training of \textsc{Laniakea-1.5B}, a 1.51B-parameter decoder-only language model built from scratch: a custom 65{,}536-token BPE tokenizer, a curated corpus, a modern decoder ($d{=}2304$, 28 layers, 16 heads, 4 KV heads, SwiGLU 5120, RoPE, QK-norm, tied embeddings; 4{,}096-token context), the training loop, the post-training mixture and an audited evaluation ruler. The final run was budgeted at \textbf{45.8B tokens} (41.5B main + 4.3B anneal; 233{,}078 nominal steps of 196{,}608 tokens) on two A800s at \textbf{21.6k tokens/s} (31\% 6ND MFU); post-training starts from the last saved base checkpoint at step 233{,}000 (45.81B tokens). Data curation is the main lever: a deduplication gate on a 2.33B-token append drops 929.2M tokens (39.9\%), and the rebuilt 33.0B-token corpus-v20 has 9.2\% whole-corpus 8-gram repetition versus 21.5\% for the earlier 14.77B corpus-65k, while the modern architecture's validation-loss advantage over the legacy one is the same order as single-seed noise. After a same-ruler audit put V5 clean at 330/610 under the frozen \texttt{judge\_v5} rule, the final SFT-10.2 checkpoint reaches \textbf{334/610} (CMMLU-335 91/335, GSM8K-100 12/100); the +4-item edge over V5 clean is not statistically decisive (paired exact McNemar $p=0.769$), and it trades lower creative, code, safety and knowledge scores for higher agent, reasoning and translation.
+This paper reports the end-to-end training of \textsc{Laniakea-1.5B}, a 1.51B-parameter decoder-only language model built from scratch: a custom 65{,}536-token BPE tokenizer, a curated corpus, a modern decoder ($d{=}2304$, 28 layers, 16 heads, 4 KV heads, SwiGLU 5120, RoPE, QK-norm, tied embeddings; 4{,}096-token context), the training loop, the post-training mixture and an audited evaluation ruler. The final run was budgeted at \textbf{45.8B tokens} (41.5B main + 4.3B anneal; 233{,}078 nominal steps of 196{,}608 tokens) on two A800s at \textbf{21.6k tokens/s} (31\% 6ND MFU); post-training starts from the last saved base checkpoint at step 233{,}000 (45.81B tokens). Data curation is the main lever: a deduplication gate on a 2.33B-token append drops 929.2M tokens (39.9\%), and the rebuilt 33.0B-token corpus-v20 has 9.2\% whole-corpus 8-gram repetition versus 21.5\% for the earlier 14.77B corpus-65k, while the modern architecture's validation-loss advantage over the legacy one is the same order as single-seed noise. After a same-ruler audit put V5 clean at 330/610 under the frozen \texttt{judge\_v5} rule, the final SFT-10.2 checkpoint reaches \textbf{334/610} on 610-v1 (CMMLU-335 91/335, GSM8K-100 12/100; 333/610 on the 610-v3 primary board); the +4-item edge over V5 clean is not statistically decisive (paired exact McNemar $p=0.769$), and it trades lower creative, code, safety and knowledge scores for higher agent, reasoning and translation.
 
 \textbf{The ruler needed an audit before it could support any claim.} Our 610-item suite uses binary 0/1 rule-based judging with a calibration set before every batch; test--retest agreement is $\kappa{=}0.990$ ($\pm2$ items) and item sampling gives a $\pm19.5$-item 95\% interval. Judge versions are not interchangeable --- adjacent versions move six of eight anchor models by more than 10 points --- so models are compared only inside one frozen rubric, and the code column is executed rather than keyword-matched. We report negative results and non-significant gains: a tokenizer null result at our statistical power, an architecture swap whose effect is within single-seed noise, no measurable gain from a controlled chain-of-thought SFT arm, an implemented but unmeasured staged schedule, and the five lessons of the 500M pilot. The 500M pilot includes a second GPU without NVLink buying synchronisation rather than throughput, and a 510M trunk that does not match a 1B model on the same ruler.
 
@@ -262,8 +262,8 @@ with net difference \textbf{+0}. We also caught and fixed an estimator bug that 
 
 \item \textbf{A capability ruler, its judge audit, and an honest reading of what it can settle.}
 We build the 610-item ruler and freeze its protocol (0/1 verdicts, one judge, a calibration set,
-judge version recorded per row). Our own SFT line is sampled at SFT-10.2 final (334/610 under
-\texttt{judge\_v5}); earlier arms are published on the frozen board; the anchors we calibrate
+judge version recorded per row). Our own SFT line is sampled at SFT-10.2 final (334/610 on 610-v1 under
+\texttt{judge\_v5}; 333/610 on the current 610-v3 primary board); earlier arms are published on the frozen board; the anchors we calibrate
 against are Qwen2.5-1.5B (\textbf{396}) and Qwen3-1.7B
 (\textbf{404}) on the same board. The 510M arm scores \textbf{168/610 (judge v5.6)}, 38 items below
 Llama-3.2-1B-Instruct, so we make no size-matching claim for the small trunk. Eleven checker revisions, each verified on a real generation, move the same
@@ -2047,13 +2047,13 @@ SFT-10.2 step 5000 & 333 & 92 & 11 \\
 \bottomrule
 \end{tabular}
 \caption{SFT-10.1/10.2 quick comparisons. The 610 column is the deterministic
-\texttt{judge\_v5} rule score on the full 610 clean suite; CMMLU-335 and GSM8K-100 are
+\texttt{judge\_v5} rule score on the 610-v1 clean suite; CMMLU-335 and GSM8K-100 are
 rapid diagnostic subsets, not the official 11{,}582-question CMMLU full test or full GSM8K.
 V5 clean's older semantic 361 is a different ruler and is not compared here.}
 \label{tab:sft10}
 \end{table}
 
-The final SFT-10.2 checkpoint is the new 610 point estimate: \textbf{334/610 (54.8\%)}, four
+The final SFT-10.2 checkpoint is the new 610-v1 point estimate: \textbf{334/610 (54.8\%)}, four
 items above V5 clean's 330. Paired exact McNemar gives 54 SFT-only versus 50 V5-only wins,
 $p=0.769$; CMMLU-335 is tied at 35 wins each ($p=1.0$) and GSM8K-100 is 8 SFT-only versus 11
 V5-only ($p=0.648$). The per-dimension comparison against V5 clean is the clearest summary of
@@ -2277,7 +2277,7 @@ CMMLU-335 87/335 (below SFT-2's 94/335) and was not adopted.  The 40\% target is
 \texttt{judge\_v5} gives \textbf{330/610} (the older semantic 361 is a different ruler), so the
 first SFT-10 final is only three items behind at 327/610.  SFT-10.1 (step8000, 62{,}648 rows
 including 24{,}652 previously missing E safety/EQ rows) peaks at 331/610 but loses on quick eval;
-SFT-10.2 (raw 233k, 307{,}680 rows, 6{,}000 steps) reaches \textbf{334/610} with CMMLU-335
+SFT-10.2 (raw 233k, 307{,}680 rows, 6{,}000 steps) reaches \textbf{334/610} on 610-v1 with CMMLU-335
 91/335 tied to V5 clean and GSM8K-100 12/100 (V5 clean 15/100).  Paired exact McNemar for the
 610 difference is $p=0.769$ (54 vs 50); the gain is not statistically decisive and trades lower
 creative/code/safety/knowledge for higher agent/reasoning/translation.  Full audit:
@@ -2286,6 +2286,45 @@ creative/code/safety/knowledge for higher agent/reasoning/translation.  Full aud
 official-full CMMLU best (27.88\%). The SFT-10.2 final checkpoint is released on Hugging Face
 (repository URL withheld for double-blind review; native \texttt{Qwen3ForCausalLM} export; logit cosine 0.999833,
 max $|\Delta|$ 0.2923); other arms remain custom PyTorch checkpoints.
+
+\paragraph{December 29: 610-v3, balanced general140\_v25, and V38 weight soups.}
+The current primary board is 610-v3 (470 core items + a balanced 140-item
+general140\_v25), scored by the deterministic \texttt{judge\_v5} rule.  v25 contains 35
+reasoning (9 arithmetic, 9 applied, 9 logic, 8 code reading), 25 knowledge, 20 format, 20
+safety, 20 English and 20 translation items; five v25 ids were replaced after a near-duplicate
+check against the training mixtures found 5 hits, and all numbers below use the clean final
+subset.  On 610-v3 the released SFT-10.2 base scores \textbf{333/610} (83/140 on
+general140\_v25) and V37 \texttt{soup\_all} scores \textbf{350/610} (85/140), the current
+internal single-model best under the rule ruler.  V38 weight-soup candidates do not exceed it:
+an equal-weight add of V28 to the V37 recipe gives 344 (general140 82), the same with DPO 342
+(82), knowledge/format-weighted 345 (85), and TIES6 reaches 92/140 on general140 but only
+340/610; a high-V32+V28 soup (V32 0.20, V28 0.10) ties the total at \textbf{350/610} with
+84/140, so the tie goes to the higher general slice.  These are all v3 rule-v5 numbers: no
+semantic re-judge has been run on v3, v1/v2/v3 are not comparable, and the four rulers stay
+measured on the same 610-v2 answers (rule base 319 / soup\_all 337; hybrid-historical 341 /
+357; independent historical-rubric 233 / 254; independent strict 208 / 230, V32 243; 208 is a
+strict lower bound, not the old semantic score).  A V38 multi-task SFT arm (30{,}000 rows:
+knowledge, format, agent+code, translation and English expert mixes, math/logic and 8{,}000
+rows of SFT-10.2 replay; lr $3\times10^{-7}$, 1{,}200 steps, from SFT-10.2) is launched and
+has no result at the time of writing.
+
+\paragraph{Official external small panels.}
+To complement the internal ruler without self-written questions, we freeze small subsets of two
+official public benchmarks: CMMLU-150 (CMMLU v1.0.1 official test; all 67 subjects, 2--3 items
+each, 150 total) and IFEval-150 (a fixed 150-prompt stratified subset of the official 541
+prompts covering all 25 instruction types, scored by the unmodified official evaluator, strict
+and loose prompt-level).  The subsets are fixed with a seed and provenance hashes, and no item
+text is rewritten.  Generation is greedy bf16, 0-shot, no chat template; CMMLU uses the
+project's Chinese multiple-choice prompt with 8 new tokens, IFEval uses the raw prompt with an
+adaptive budget (default 384, cap 1{,}280).  Results are low for all three models: on
+CMMLU-150 the base, V37 \texttt{soup\_all} and V38 high-V32+V28 score 30/150 (20.0\%), 30/150
+(20.0\%) and 32/150 (21.33\%); on IFEval-150 their strict scores are 9/150 (6.0\%), 14/150
+(9.33\%) and 12/150 (8.0\%), and loose scores 13/150 (8.67\%), 17/150 (11.33\%) and 13/150
+(8.67\%).  Both panels sit near the floor for a 1.5B model (CMMLU is near the 25\% chance level
+with a strong prediction bias toward option C; 28--32\% of IFEval responses are empty and end
+at the first token), and their 2--5 item differences are not used to select models.  BFCL-100
+(official v3 simple, first 100) and GSM8K-100 (official test, first 100) are fixed but not yet
+run.  Report: \texttt{docs/bench/external-cmmlu-ifeval-20261229.md}.
 
 \paragraph{Corpus versions.} \texttt{corpus-v20} holds \textbf{33{,}026{,}524{,}661} tokens over
 78 profiles in 128 shards, with a ledger that reconciles against the disk shard by shard (net
@@ -2591,7 +2630,7 @@ A fourth, smaller measurement closes the December run with a caution rather than
 The 34-point gap between V5 clean's semantic 361 and the first SFT-10 final's rule 327 was mostly
 a ruler mismatch: re-scoring both cached answer sheets under \texttt{judge\_v5} gives 330 and
 327 ($p=0.85$). Adding the safety/EQ/crisis buckets that SFT-10 had omitted, removing
-persona-contaminated replay and retraining from raw 233k raises the same-rule 610 point estimate
+persona-contaminated replay and retraining from raw 233k raises the same-rule 610-v1 point estimate
 to 334, with CMMLU-335 tied at 91 but GSM8K-100 lower (12 vs 15) and creative/code lower; the
 pairwise difference remains non-significant ($p=0.77$). The defensible statement is therefore
 not that SFT-10.2 is broadly better, but that a single 1.5B SFT mixture moves capability between
