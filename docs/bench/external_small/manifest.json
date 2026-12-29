@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-29",
+  "note": "fixed external subsets; question text is official, not generated",
+  "seed": 20261229,
+  "cmmlu": {
+    "n": 150,
+    "subjects": 67,
+    "source": "CMMLU v1.0.1 official test (67 subjects)",
+    "source_zip_sha256": "22ecf70b28bef447ee7d8aa5fe144f56996762f901a8537b03b7693773c672a6",
+    "file": "cmmlu_150.jsonl"
+  },
+  "gsm8k": {
+    "n": 100,
+    "source": "GSM8K official test, first 100",
+    "source_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+    "file": "gsm8k_100.jsonl"
+  },
+  "bfcl": {
+    "n": 100,
+    "source": "BFCL v3 simple official, first 100 of 400",
+    "source_sha256": "fbc37b2ad252bf9af985582e0e07b456173fe627d957491472ea9cef5fb83158",
+    "file": "bfcl_100_ids.json"
+  },
+  "ifeval": {
+    "n": 150,
+    "instruction_types": 25,
+    "coverage": {
+      "change_case:capital_word_frequency": 7,
+      "change_case:english_capital": 7,
+      "change_case:english_lowercase": 9,
+      "combination:repeat_prompt": 7,
+      "combination:two_responses": 6,
+      "detectable_content:number_placeholders": 7,
+      "detectable_content:postscript": 7,
+      "detectable_format:constrained_response": 6,
+      "detectable_format:json_format": 6,
+      "detectable_format:multiple_sections": 6,
+      "detectable_format:number_bullet_lists": 10,
+      "detectable_format:number_highlighted_sections": 13,
+      "detectable_format:title": 10,
+      "keywords:existence": 13,
+      "keywords:forbidden_words": 11,
+      "keywords:frequency": 14,
+      "keywords:letter_frequency": 6,
+      "language:response_language": 10,
+      "length_constraints:nth_paragraph_first_word": 6,
+      "length_constraints:number_paragraphs": 8,
+      "length_constraints:number_sentences": 14,
+      "length_constraints:number_words": 11,
+      "punctuation:no_comma": 16,
+      "startend:end_checker": 6,
+      "startend:quotation": 13
+    },
+    "source": "IFEval official 541 prompts",
+    "source_sha256": "67ffeee0fcb87c317c5b08a2de85557b4a7e96ada6178aa645b4954fe4b53d49",
+    "file": "ifeval_150.jsonl"
+  }
+}

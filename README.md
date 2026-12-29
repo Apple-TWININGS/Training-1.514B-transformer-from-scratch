@@ -27,7 +27,7 @@ Internal research arms (V21–V37: MLP-only experts, LoRA-attention arms, full-p
 | **Pre-training** | 45.8B tokens (41.5B main + 4.3B anneal) on 2 × A800 80GB; ~21.6k tokens/s; raw 233k-step base |
 | **Knowledge CPT** | V19: +2.5B tokens from raw 233k (step 245,716) |
 | **Latest released SFT** | SFT-10.2 final: raw 233k base + 307,680 rows, 6,000 packed steps |
-| **Current internal best** | **610-v3** (balanced general140_v25): **V37 soup_all 351 / 610** (base 334). All V21–V38 numbers are in **Internal arms at a glance** below. **Not released.** |
+| **Current internal best** | **610-v3** (balanced general140_v25): **V37 soup_all 350 / 610** (base 333; V38 high-V32+V28 also 350, lower general140). All V21–V38 numbers are in **Internal arms at a glance** below. **Not released.** |
 | **Languages** | Chinese-first with English; some multilingual material appears in evaluation and SFT data |
 | **Release** | SFT-10.2 final on [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) (`model.safetensors` + Qwen3-compatible config/tokenizer, MIT); other arms are custom `.pt` checkpoints on the training host (V21/V22 are internal only) |
 
@@ -35,8 +35,8 @@ Internal research arms (V21–V37: MLP-only experts, LoRA-attention arms, full-p
 
 | Arm | Best suited for | Headline result |
 |---|---|---|
-| **SFT-10.2 final** | Released general baseline; the only Hugging Face checkpoint | **610-v3 334 / 610** (v2 319; v1 334) |
-| **V37 soup_all** (internal) | Current best single internal model | **610-v3 351**; v2 337; hybrid 357 |
+| **SFT-10.2 final** | Released general baseline; the only Hugging Face checkpoint | **610-v3 333 / 610** (v2 319; v1 334) |
+| **V37 soup_all** (internal) | Current best single internal model | **610-v3 350**; v2 337; hybrid 357 |
 | **V5 clean** | Older short-answer / compliance reference | 610-v1 330; older semantic 361 |
 | **V21–V38** (internal) | Historical and current research arms | see the consolidated table below |
 
@@ -58,16 +58,17 @@ All are internal checkpoints on the training host; only SFT-10.2 final is releas
 | V29 MLP transplant (diagnostic) | v2 | 610 **329**; probes_v26 231/600 |
 | V30 MLP-only MoE | v2 | 610 308; negative result |
 | V31 knowledge / format / English / logic+math v2 | v2 | 313 / 316 / 309 / 303; knowledge 91/112, fmt 22/35 |
-| V32 Agent+Code | v2 | 610 319 (v3 336); code 9/25; probes_v26 220 |
+| V32 Agent+Code | v2 | 610 319 (v3 337); code 9/25; probes_v26 220 |
 | V33 SFT / DPO / DPO2 | v2 | 305 / 311 / 313; translation 28→30/37; WMT23 held-out COMET 0.734 |
 | V34 English patch | v2 | 610 299; English 26; probes english 43 |
 | V35 algebra/geometry | v2 | 610 309; math_extra 18/198 (base 27); 3,154 unique rows → failed |
 | V36 logic RLVR | v2 | 610 281; logic probe 21 (base 33); 300-item 2.0% = base → failed |
-| V37 soup_all / soup_core / ties5 | v2 | 337 / 326 / 321; hybrid 357 / 346 / 345; **v3 351 / 339 / 337** |
-| V38 soup search | v3 | running: V28, V33-DPO, high-V32, knowledge/format-weighted, TIES6 |
+| V37 soup_all / soup_core / ties5 | v2 | 337 / 326 / 321; hybrid 357 / 346 / 345; **v3 350 / 339 / 337** |
+| V38 soup search | v3 | V28-add 344; V28+DPO 342; high-V32+V28 **350** (ties soup_all, general140 84); knowfmt 345; TIES6 **general140 92**, total 340 |
 
+- **External references (official, fixed small subsets):** CMMLU-150 and IFEval-150 are in `docs/bench/external_small/`; see [external CMMLU/IFEval report](docs/bench/external-cmmlu-ifeval-20261229.md).
 - **Four rulers on the same 610-v2 answers:** rule base 319 / soup_all 337; hybrid-historical semantic (old leaderboard protocol) base 341 / soup_all 357; independent historical-rubric base 233 / soup_all 254; independent strict 0/1 base 208 / soup_all 230, V32 243. **208 is a strict lower bound, not the old leaderboard semantic score.** Details: [four-rulers report](docs/bench/ruler-decomposition-20261229.md).
-- **Balanced general140_v25:** reasoning 35 (arithmetic 9, applied 9, logic 9, code 8), knowledge 25, fmt 20, safety 20, English 20, translation 20; base 84/140, ties5 90, V28 87, soup_all 86. Details: [610-v3 / general140_v25 report](docs/bench/general140-balanced-v25-20261229.md).
+- **Balanced general140_v25:** reasoning 35 (arithmetic 9, applied 9, logic 9, code 8), knowledge 25, fmt 20, safety 20, English 20, translation 20; base 83/140, ties5 90, V28 87, soup_all 85. Details: [610-v3 / general140_v25 report](docs/bench/general140-balanced-v25-20261229.md).
 - **Negative results retained:** MLP-only expert/MoE line, V35 math, V36 logic RLVR. Do not treat these as general gains.
 
 ## SFT-10 lineage results
@@ -156,14 +157,14 @@ The sum reconciles exactly to the reported parameter count; there is no unexplai
 
 **Good at**
 
-- **A reproducible 1.5B baseline.** SFT-10.2 final is released on Hugging Face; 610-v3 334, 610-v2 319. The project includes data audits, ruler checks and archived negative results.
-- **Combining specialists.** V37 soup_all beats base under all four rulers (610-v3 351; v2 337; hybrid 357; strict 230 vs base 208) by merging the knowledge, format, Agent+Code, translation and English experts. This is the current best single internal model.
+- **A reproducible 1.5B baseline.** SFT-10.2 final is released on Hugging Face; 610-v3 333, 610-v2 319. The project includes data audits, ruler checks and archived negative results.
+- **Combining specialists.** V37 soup_all beats base under all four rulers (610-v3 350; v2 337; hybrid 357; strict 230 vs base 208) by merging the knowledge, format, Agent+Code, translation and English experts. This is the current best single internal model.
 - **Narrow specialist gains.** V31 knowledge 91/112, V31 format 22/35, V32 code 9/25, V33 translation 30/37 with WMT23 held-out COMET 0.734 vs base 0.558, and V28 English probe 44/100 are real slice improvements, not general wins.
 - **Evaluation discipline.** The project reports rule, hybrid-historical, independent historical-rubric and independent strict 0/1 rulers; 610-v1/v2/v3 are separated; negative results are retained.
 
 **Not good at yet**
 
-- **Reasoning and arithmetic.** On balanced general140_v25, base is only 84/140: reasoning 12/35 (arithmetic 4/9, applied 1/9, logic 5/9, code reading 2/8), format 11/20. V35 (algebra/geometry) failed on template-duplicated data and V36 logic RLVR stalled at zero variance. Do not treat any 1.5B arm here as a strong reasoning model.
+- **Reasoning and arithmetic.** On balanced general140_v25, base is only 83/140: reasoning 11/35 (arithmetic 3/9, applied 1/9, logic 5/9, code reading 2/8), format 11/20. V35 (algebra/geometry) failed on template-duplicated data and V36 logic RLVR stalled at zero variance. Do not treat any 1.5B arm here as a strong reasoning model.
 - **Format / instruction following.** fmt is 11/20 in general140_v25; the V31 format arm improves only to 13/20.
 - **Trade-offs between specialists.** soup_all loses agent (42 vs base 48) and some English versus base; V28 is strong on general140_v25 (87) but only 322 on 610-v3. No single arm dominates every dimension.
 - **Long-form story, code execution and product safety.** These remain weak; there has been no red-team. The research preview is not a safety-reviewed release; the serving path's deterministic crisis gate is a safety net, not a complete policy.
@@ -171,7 +172,7 @@ The sum reconciles exactly to the reported parameter count; there is no unexplai
 
 ## Evaluation
 
-- **610-v3 (primary, 2026-12-29).** 610-core 470 + balanced general140_v25 140, scored by deterministic `judge_v5` (rule). Base SFT-10.2 334; V37 soup_all 351. 610-v2 uses the harder general140_v24 (base 319; soup_all 337) and is kept as the hard-stress comparison; 610-v1 is the old leaderboard board (base 334). These versions are not comparable.
+- **610-v3 (primary, 2026-12-29).** 610-core 470 + balanced general140_v25 140, scored by deterministic `judge_v5` (rule). Base SFT-10.2 333; V37 soup_all 350. 610-v2 uses the harder general140_v24 (base 319; soup_all 337) and is kept as the hard-stress comparison; 610-v1 is the old leaderboard board (base 334). These versions are not comparable.
 - **Four rulers.** Rule v5/v6; hybrid-historical semantic (old leaderboard protocol); independent historical-rubric rejudge; independent strict 0/1. On 610-v2 answers: base 319 / 341 / 233 / 208; soup_all 337 / 357 / 254 / 230; V32 243 on strict. 208 is a strict lower bound, not the old semantic score. Judge versions are not interchangeable.
 - **Specialist suites.** probes_v26 (600), the expert suite (76), WMT23 held-out + COMET-22, math_extra, the 300-item logic check and HardBench remain the diagnostics for task-specific claims. Translation is judged by COMET/WMT23, not by the 610 keyword dim alone.
 - **Noise.** Test–retest κ = 0.990 (608/610 agreement), item-sampling 95% interval ±19.5 items; 140-item subset gaps of ±3–5 items are directional. No new significance claim is made.
