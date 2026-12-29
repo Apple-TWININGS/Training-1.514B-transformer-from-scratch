@@ -52,9 +52,11 @@ def main() -> int:
                     help="comma-separated dims excluded from the core score (default: domain)")
     ap.add_argument("--bench-version", choices=["v1", "v2"], default="v1",
                     help="v1 = original 610; v2 = 610-core + general140 replacements")
+    ap.add_argument("--judge-dir", default="dist/judge_v5",
+                    help="judge implementation directory (default: historical v5)")
     a = ap.parse_args()
     repo = pathlib.Path(a.repo).resolve()
-    sys.path.insert(0, str(repo / "dist/judge_v5"))
+    sys.path.insert(0, str(repo / a.judge_dir))
     from judge import judge_code, judge_item  # noqa: E402
 
     bench = load_bench(repo, a.bench_version)
@@ -93,7 +95,8 @@ def main() -> int:
     core_n = sum(v[1] for k, v in by_dim.items() if k not in core_excl)
     partial_total = sum(x[0] for x in by_suite_p.values())
     out = {"name": a.name or pathlib.Path(a.answers).stem,
-           "judge": "v5.6+patch+key1123b", "n": n, "total": total,
+           "judge": "v5.6+patch+key1123b" if a.judge_dir.endswith("judge_v5") else "v6 (translation/tool fixes)",
+           "judge_dir": a.judge_dir, "n": n, "total": total,
            "rate": round(100.0 * total / max(1, n), 1),
            "suites": {k: {"ok": v[0], "n": v[1]} for k, v in by_suite.items()},
            "dims": {k: {"ok": v[0], "n": v[1]} for k, v in sorted(by_dim.items())},

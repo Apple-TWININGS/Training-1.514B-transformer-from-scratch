@@ -275,7 +275,7 @@ def numbers_in(text: str) -> list[float]:
 
 
 def split_components(text: str) -> list[str]:
-    # normalize Chinese punctuation/digits first so ，、； are treated like , ; 
+    # normalize Chinese punctuation/digits first so ，、； are treated like , ;
     t = norm_text(text)
     parts = [p.strip() for p in _SPLIT.split(t) if p.strip()]
     return parts or ([t.strip()] if t.strip() else [])

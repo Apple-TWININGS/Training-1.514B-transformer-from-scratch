@@ -15,11 +15,11 @@ MIX=$G/reasoning_v35_math_mix.jsonl
 CKPT=/root/autodl-tmp/experts_v23/reasoning_v35_math.pt
 
 t0=$(date +%s)
-while ! grep -q 'V34_PIPELINE_DONE\|V34_PIPELINE_FAIL\|V34_PIPELINE_DONE_NO_COMET' /root/_dl/pipeline_v34.log 2>/dev/null; do
+while ! grep -q 'V33B_PIPELINE_DONE\|V33B_PIPELINE_FAIL' /root/_dl/pipeline_v33b.log 2>/dev/null; do
   now=$(date +%s); if [ $((now - t0)) -gt 12600 ]; then echo "[$(date '+%H:%M:%S')] wait timeout"; break; fi
   sleep 30
 done
-echo "[$(date '+%H:%M:%S')] v34 chain done (or timeout); starting v35"
+echo "[$(date '+%H:%M:%S')] v33b chain done (or timeout); starting v35"
 if [ ! -f "$MIX" ]; then echo "V35 FAIL: missing mix $MIX"; echo "V35_PIPELINE_FAIL $(date '+%F %T')"; exit 1; fi
 
 "$PY" -u ops/train/_sft_from_ckpt_051.py --init /root/autodl-tmp/ckpt_a3/latest.pt \
