@@ -14,7 +14,7 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 
 > **状态：** 研究预览版。**SFT-10.2 final** 已发布到 Hugging Face：[`WILL-GSL/Laniakea-1.5B-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) —— 原生 `Qwen3ForCausalLM` 兼容 safetensors，可直接用 `AutoModelForCausalLM` 加载，无需 `trust_remote_code`。项目里另有多个面向不同目标的实验臂（自定义 PyTorch checkpoint，位于训练机、未再分发）；按任务选择版本。
 
-内部研究臂（V21–V37：MLP-only 专家、LoRA-attention 臂、全参 SFT 专家与 V37 权重合并）位于训练机，不属于 Hugging Face 发布内容。完整实验流水已移到 [内部实验臂日志](docs/bench/internal-arms-log.zh.md)；当前结果见 [610-v3 / general140_v25 报告](docs/bench/general140-balanced-v25-20261229.md) 与 [V37 报告](docs/bench/v37-expert-combination-20261229.md)。
+内部研究臂（V21–V39：MLP-only 专家、LoRA-attention 臂、全参 SFT 专家与 V37 权重合并）位于训练机，不属于 Hugging Face 发布内容。完整实验流水已移到 [内部实验臂日志](docs/bench/internal-arms-log.zh.md)；当前结果见 [610-v3 / general140_v25 报告](docs/bench/general140-balanced-v25-20261229.md) 与 [V37 报告](docs/bench/v37-expert-combination-20261229.md)。
 
 ## 一览
 
@@ -27,7 +27,7 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 | **预训练** | 2 × A800 80GB 上训练 45.8B token（41.5B 主训练 + 4.3B 退火），约 21.6k tok/s；raw 233k 基座 |
 | **知识 CPT** | V19：从 raw 233k 基座续训 +2.5B token，到 step 245,716 |
 | **最新已发布 SFT** | SFT-10.2 final：raw 233k 基座 + 307,680 行数据，6,000 个 packed step |
-| **当前内部最好** | **610-v3**（均衡 general140_v25）：**V38 soup_v28_replace 351 / 610**（V37 soup_all 350；base 333；两者 general140_v25 均 85/140）。14 臂 610-v3 语义判中 v28_replace 在严格与 hybrid 口径仍第一；比 soup_all 高 1 题仅方向性。V21–V38 的完整数字都在下方 **内部实验臂一览**。**未发布。** |
+| **当前内部最好** | **610-v3**（均衡 general140_v25）：**V38 soup_v28_replace 351 / 610**（V37 soup_all 350；base 333；两者 general140_v25 均 85/140）。14 臂 610-v3 语义判中 v28_replace 在严格与 hybrid 口径仍第一；比 soup_all 高 1 题仅方向性。V21–V39 的完整数字都在下方 **内部实验臂一览**。**未发布。** |
 | **语言** | 中文优先，兼顾英文；评测和 SFT 数据中包含少量多语言材料 |
 | **发布** | SFT-10.2 final 已发布到 [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch)（`model.safetensors` + Qwen3 兼容 config/tokenizer，MIT）；其余臂为训练机上的内部 checkpoint（未再分发；V21/V22 仅内部使用） |
 
@@ -39,11 +39,11 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 | **V38 soup_v28_replace**（内部） | 610-v3 当前点估计最好（语义严格/hybrid 也第一；+1 题不稳健） | **610-v3 351**；general140_v25 85/140 |
 | **V37 soup_all**（内部） | 此前最好；四把尺子参照 | **610-v3 350**；v2 337；hybrid 357 |
 | **V5 clean** | 旧短答/合规参考 | 610-v1 330；旧语义 361 |
-| **V21–V38**（内部） | 历史与当前研究臂 | 见下方汇总表 |
+| **V21–V39**（内部） | 历史与当前研究臂 | 见下方汇总表 |
 
 目前只有 **SFT-10.2 final** 打包发布到 Hugging Face；其余都是训练机上的内部研究 checkpoint。不同看板版本和尺子的分数不能直接比；当前主看板是 610-v3，610-v2（难版 general140_v24）与 610-v1 保留作历史/压力对照。
 
-## 内部实验臂一览（V21–V38）
+## 内部实验臂一览（V21–V39）
 
 都是训练机上的内部 checkpoint，只有 SFT-10.2 final 发布。v1/v2/v3 是不同看板，不可直接比。细节见 [内部实验臂日志](docs/bench/internal-arms-log.zh.md) 与各报告。
 
@@ -68,13 +68,15 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 | V38 soup 搜索 | v3 | V28-add 344；V28+DPO 342；高 V32+V28 **350**（平 soup_all，general140 84）；knowfmt 345；TIES6 **general140 92**，总分 340 |
 | V38 soup_v28_replace | v3 | **351**（general140_v25 85）；V28 以同样 0.12 权重替换 V34；比 soup_all 高 1 题 → 仅方向性；语义 610-v3 独立严格 252 / hybrid 历史 372（均第一）；独立历史 ties6 最高 274 |
 | V38_multitask SFT | v3 | 610 **313**（general140_v25 77/140）；低于 base 333 → 负结果 |
+| V39 全参专家（mt_en / math_cot / tool_code） | v3 | 317 / 324 / 335；**没有跑赢各自最佳起点**：mt_en WMT COMET 0.7192 vs V33-DPO2 0.7385；math_cot GSM 15/100 但 arith 14/198、math_extra 19/198；tool_code BFCL **66.25%** = V32、610 335 < V32 337 → 负/中性结果 |
+| UltraData IF arm（V39 IF 消融） | v3 | 610 327；IFEval strict **6.67%→14.0%**（control）、6.0%→14.0%（base）；CMMLU 20.67%；GSM8K-100 15/100；IF 专项信号，不是通用增益 |
 | MoE / 全参专家路由（离线） | v3 | 逐维 oracle 371、逐题 oracle 449；规则路由 342；CV 维度路由 346；嵌套 CV 置信度回退均值 **351.8**（341–360）vs 最佳单体 soup 351 → 不部署 |
 
 - **外部参考（官方、固定小样本）**：CMMLU-150 / IFEval-150 与 GSM8K-100 / BFCL-100 在 `docs/bench/external_small/`；见 [外部 CMMLU/IFEval 报告](docs/bench/external-cmmlu-ifeval-20261229.md) 与 [GSM8K/BFCL 报告](docs/bench/external-gsm8k-bfcl-20261229.md)。Panel A：CMMLU-150 base 20.0% / soup_all 20.0% / 高 V32+V28 21.33% / v28_replace 21.33%；IFEval strict 6.0% / 9.33% / 8.0% / 11.33%。Panel B：GSM8K-100 11% / 21% / 21% / 22%；BFCL-100 61% / 69% / 70% / 69%。
 - **四把尺子（610-v2 同批答卷）**：规则 base 319 / soup_all 337；hybrid 历史语义（旧榜协议）base 341 / soup_all 357；独立历史 rubric base 233 / soup_all 254；独立严格 0/1 base 208 / soup_all 230、V32 243。**208 是严格下界，不是旧榜语义分。** 详见 [四把尺子报告](docs/bench/ruler-decomposition-20261229.md)。
 - **均衡 general140_v25**：reasoning 35（算术 9、应用题 9、逻辑 9、代码 8）、knowledge 25、fmt 20、safety 20、英语 20、翻译 20；base 83/140、ties5 90、V28 87、soup_all 85。详见 [610-v3 / general140_v25 报告](docs/bench/general140-balanced-v25-20261229.md)。
 - **610-v3 语义判（14 臂）**：独立严格 v28_replace 252（base 219；V32 248、knowfmt 247、soup_all 245）；独立历史 ties6_v28 274、v28_replace 271、base 243；hybrid 历史（旧榜可比）v28_replace 372、soup_all 369、knowfmt 367、高 V32+V28 366、base 353。比 soup_all 高 1 题不构成稳健优势；不做显著性宣称。详见 [610-v3 语义判报告](docs/bench/semantic-judge-610v3-20261229.md)。
-- **负结果保留**：MLP-only 专家/MoE 线、V35 数学、V36 逻辑 RLVR、V38_multitask SFT、离线全参专家切换；不当作通用增益。见 [MoE/路由报告](docs/bench/moe-routing-20261229.md)。
+- **负结果保留**：MLP-only 专家/MoE 线、V35 数学、V36 逻辑 RLVR、V38_multitask SFT、V39 全参专家重试（mt_en/math_cot/tool_code；见 [V39 报告](docs/bench/v39-fullparam-experts-20261230.md)）、离线全参专家切换；不当作通用增益。UltraData IF arm 的 IFEval 提升只是专项信号（[IF 报告](docs/bench/ultradata-if-20261230.md)）。见 [MoE/路由报告](docs/bench/moe-routing-20261229.md)。
 
 ## SFT-10 谱系结果
 

@@ -2,6 +2,12 @@
 
 2026-12-29 从 README 移出，让首页保持模型卡，而不是实验流水。以下为历史内部结果；细节见各报告。
 
+## 2026-12-30：V39 全参专家重试与 UltraData IF arm
+
+- **V39 mt_en / math_cot / tool_code**（v3）：610-v3 **317 / 324 / 335**。没有跑赢各自最佳起点：mt_en WMT23 COMET **0.7192** vs V33-DPO2 **0.7385**、610 english 26/50；math_cot GSM8K-100 **15/100**、610 reasoning **31/82**（base 28），但 arith holdout **14/198**（base 27）、math_extra **19/198**（base 27），610 knowledge 79/safety 46/translation 35；tool_code BFCL-400 **265/400 = 66.25%**（与 V32 持平），610 335 < V32 337。见 [V39 报告](v39-fullparam-experts-20261230.md)。
+- **UltraData IF arm**（init SFT-10.2；1200 步）：610-v3 **327**（control 326、base 333）；IFEval-150 strict **14.0%** vs control **6.67%** / base **6.0%**；loose **14.67%**；CMMLU-150 **20.67%**；GSM8K-100 **15/100**。强 IF 专项信号，不是通用增益。见 [IF 报告](ultradata-if-20261230.md)。
+- **工具事故：** V39 tool_code 首次启动因 mix 中 9 个原始 U+0085 字符被 `str.splitlines()` 当作换行、JSONL 行被截断而失败；已归一化为 `\n` 后重跑。builder 已补 Unicode 行分隔符清洗。
+
 ## 历史模型家族表
 
 ## 模型家族：该选哪个 checkpoint？

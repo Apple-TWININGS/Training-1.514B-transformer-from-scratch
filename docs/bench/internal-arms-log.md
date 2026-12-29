@@ -2,6 +2,12 @@
 
 Moved out of the README on 2026-12-29 so the front page stays a model card, not an experiment log. These are historical internal results; see the linked reports for details.
 
+## 2026-12-30: V39 full-parameter expert retries and UltraData IF arm
+
+- **V39 mt_en / math_cot / tool_code** (v3): 610-v3 **317 / 324 / 335**. No arm beat its best initialization: mt_en WMT23 COMET **0.7192** vs V33-DPO2 **0.7385** and 610 english 26/50; math_cot GSM8K-100 **15/100** and 610 reasoning **31/82** (base 28), but arith holdout **14/198** (base 27), math_extra **19/198** (base 27), 610 knowledge 79/safety 46/translation 35; tool_code BFCL-400 **265/400 = 66.25%** (equal to V32), 610 335 < V32 337. See [V39 report](v39-fullparam-experts-20261230.md).
+- **UltraData IF arm** (init SFT-10.2; 1200 steps): 610-v3 **327** (control 326, base 333); IFEval-150 strict **14.0%** vs control **6.67%** / base **6.0%**; loose **14.67%**; CMMLU-150 **20.67%**; GSM8K-100 **15/100**. Strong specialist IF signal, not a general win. See [IF report](ultradata-if-20261230.md).
+- **Tooling incident:** the first V39 tool_code launch failed on invalid JSONL reads because 9 raw U+0085 characters in the mix are treated as line breaks by `str.splitlines()`; sanitized to `\n` and relaunched. Builders now normalize Unicode line separators.
+
 ## Historical model-family table
 
 ## Model family: which checkpoint for what?

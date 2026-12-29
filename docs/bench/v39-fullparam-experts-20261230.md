@@ -1,10 +1,12 @@
-# V39：三路全参专家（翻译+英语 / 数学+短 CoT / 工具+代码）—— 进行中
+# V39：三路全参专家（翻译+英语 / 数学+短 CoT / 工具+代码）—— 完成（无胜出臂）
 
-日期：2026-12-30（内部实验，未发布；**训练/评测进行中，不提前报分**）
+日期：2026-12-30（内部实验，未发布；三臂与评测均已完成）
 
 > 目标：不再做 MLP-only MoE 和 router 调参；按用户决定，用 full-parameter SFT 继续做“更专家”的专家：
 > 翻译（含英语）、数学（含推理/短 CoT）、工具（含代码）。
 > 每个臂都从该领域现有最强全参权重出发，换一份新的 72:28 domain:replay 混合集。
+>
+> **结论先行：三臂都没有超过各自的最佳初始化/已有专家。** mt_en 翻译 COMET 0.7192 < V33-DPO2 0.7385、英语 26/50；math_cot GSM 15/100、reasoning 31/82 有信号，但 arith 14/198、math_extra 19/198 退化；tool_code BFCL 66.25% 与 V32 持平、610-v3 335 < V32 337。详见 §5。**没有新的发布候选；保留负结果。** 另：UltraData IF arm 是本次唯一强正向（IFEval strict 6.67→14.0%，见 [IF 报告](ultradata-if-20261230.md)）。
 
 ## 0. 起点与评测口径
 
@@ -83,14 +85,37 @@
 - **math_extra holdout：19/198**（base 27）→ 代数 eval 0/22、linear 2/22、system 1/22、几何 angle 1/22、area 7/22、volume 8/22、单位 0/66。**代数/单位仍没救起来**。
 - 结论：**短 CoT + GSM 有信号（GSM 15/100、610 reasoning +3），但“数学专家”没有成立**：算术/竖式和 math_extra 明显下降，通用面 knowledge/safety/translation 也回退。与 V35 的教训一致：长中文解题 + 大量合成数据并不能替代可验证短答/算术训练。当前这个臂更像“**GSM/CoT 推理臂**”，不是全面数学专家；本轮不继续加训，保留为负结果与 CoT 信号。
 
-### 5.3 `v39_tool_code`（工具+代码）—— 首次训练失败，已修复重跑
+### 5.3 `v39_tool_code`（工具+代码）—— 首次训练失败，修复后重跑；未超过 V32
 
 - 首次于 02:36:04 启动后立即退出、无 checkpoint：**不是模型/优化失败**。训练脚本用 `Path.read_text().splitlines()` 读取 JSONL；`v39_tool_code_mix.jsonl` 中有 9 个 **U+0085 (NEL)** 原始字符（来自 `codetool_v2_strict` / `ultradata_code_think` 等），`str.splitlines()` 把它们当换行，导致 JSON 行被截断（`JSONDecodeError: Unterminated string`）。二进制逐行 `json.loads` 看不出问题，所以最初校验漏掉。
-- 修复：把 U+0085/U+2028/U+2029 等 Unicode 行分隔符在 domain/mix 中的 prompt/answer 里归一化为 `\n`（备份 `.nel_bak`），并验证 `read_text().splitlines()` 行数 = 33,300、全部 JSON 可解析。02:43:38 已用 `ops/eval/_v39_tool_code_resume.sh` 重跑（同一 init V32 / 1600 步 / lr 4e-7 配方）；当前训练中。**以后 builder 必须做这层清洗**（已补）。
+- 修复：把 U+0085/U+2028/U+2029/U+000B/U+000C 等 Unicode 行分隔符在 domain/mix 的 prompt/answer 里归一化为 `\n`（备份 `.nel_bak`），验证 `read_text().splitlines()` 行数 = 33,300、全部 JSON 可解析；`_build_v39_domain.py` / `_build_v33_mix.py` 已补同样的清洗。02:43:38 用 `ops/eval/_v39_tool_code_resume.sh` 重跑。
+- 重跑训练：init V32；1600 步；6.915M token mix；末 loss **1.8466**；02:43:38→03:09:21（约 25.7 分钟）；2,164 答案 tok/s。数据答案 token 份额：codetool_v1 24.6%、ultradata_code_think 19.8%、code_exec_v11 8.2%、replay 约 30%。
+- **610-v3：335/610**（base 333、V32 **337**、IF control 326、mt_en 317、math_cot 324）。分维：agent 45、code **7**、creative 14、english **31**、eq 17、fmt 19、halluc 2、knowledge 81、reasoning **33**、safety 50、translation 36。**V32 同尺子为 337**（agent 45、code 9、creative 15、english 28、eq 15、fmt 20、halluc 3、knowledge 82、reasoning 32、safety 52、translation 36）；本臂相对 V32：english +3、eq +2、reasoning +1，但 code −2、safety −2、creative −1、knowledge −1、halluc −1、fmt −1，总分 −2。
+- **BFCL-400：265/400 = 66.25%**，与 V32 **完全相同**（V29 65.75%、V21 codetool 65.25%、v28_replace 61.25%、base 56.25%）。
+- 结论：**新配方没有超过 V32**；BFCL 持平、610 少 2 题，不能叫“更厉害的 agent/tool 专家”。它比 base 高 2 题（code +5、reasoning +5 抵消 agent/translation/knowledge 的下降），是一个可用的对照/稳定臂，但 V32 仍是工具+代码主候选。CoT 数据的增益没有体现在 BFCL 上。
 
-### 5.4 当前队列状态
+### 5.4 V39 三臂汇总与结论
 
-- mt_en：完成（负结果）。
-- math_cot：完成（部分正向、专项失败）。
-- tool_code：02:43:38 二次启动，训练中；随后 610-v3 + BFCL-400。
-- 全部完成后关闭 002（用户要求）。
+| 臂 | 初始化 | 610-v3 | 初始化对照 610-v3 | 目标主指标 | 结论 |
+|---|---|---:|---:|---|---|
+| mt_en | V33-DPO2 | 317 | V33-DPO2 v2 313（v3 未单独跑） | WMT23 COMET **0.7192** vs V33-DPO2 **0.7385** | **负**：翻译退步、英语 26/50 未起 |
+| math_cot | SFT-10.2 | 324 | base 333 | GSM100 **15/100**（base 11）；arith **14/198**（base 27）；math_extra **19/198**（base 27） | **混合/专项失败**：CoT/GSM 有信号，算术/代数/单位没起来 |
+| tool_code | V32 | 335 | V32 **337** | BFCL-400 **265/400 = 66.25%**（与 V32 相同） | **中性偏负**：BFCL 持平、610 −2；未超过 V32 |
+
+**总判断**：这三个“从头换配方继续全参 SFT”的臂都没有跑赢各自已有的最佳专家。可用的正向信号只有：
+1. UltraData IF arm 的 **IFEval strict 6.67%→14.0%**（另行报告，不是 V39）；
+2. math_cot 的 **GSM8K-100 11→15** 与 610 reasoning **28→31**，但代价是算术/代数/单位与多粒度知识/安全/翻译下降；
+3. tool_code 的 **BFCL 持平 66.25%**、610 高于 base 2 题，但不能替代 V32。
+
+下一步如果继续：
+- 翻译不要和英语混训；纯翻译应继续在 V33-DPO2 上做更小步的学习率/更多高质量平行语料 + 第二轮 COMET DPO，而不是混 30% 英语；
+- 数学要回到可验证短答/竖式/算术 + 更强 math 数据；不能只靠长 CoT/竞赛题，且要单独控制 610 通用漂移；
+- 工具/代码优先保住 V32；若要更强，需加新的工具调用数据/verifier 或 token-level attention 侧专家，而不是只加 Code think；
+- 任何新臂都值得先跑“目标专项 + 610-v3 分维”双尺；避免只按 610 总分选。
+
+### 5.5 产物与状态
+
+- checkpoints：`/root/autodl-tmp/experts_v23/reasoning_v39_mt_en.pt`、`reasoning_v39_math_cot.pt`、`reasoning_v39_tool_code.pt`。
+- 评测：`/root/autodl-tmp/eval/board/v39_*_610v3*`、`/root/autodl-tmp/eval/v39/`、`/root/autodl-tmp/eval/wmt23/v39_mt_en.jsonl`。
+- 结果收集脚本：`ops/eval/_v39_collect_results.py`；修正后的 tool 重跑脚本：`ops/eval/_v39_tool_code_resume.sh`。
+- 全部三臂与评测已完成（2026-12-30 03:23:52）；结果已下载本地 `.cache/v39_results/`。随后 002 SSH 端口 20639 不可达（主机仍可 ping 通），002 看起来已关机/停机；未能再登录执行命令。
