@@ -2065,6 +2065,150 @@ code 2/25 vs 4/25 (-2), safety 35/49 vs 37/49 (-2), knowledge 67/87 vs 69/87 (-2
 candidate, not a replacement for every V5 clean strength; the gain is within the noise of a
 610-item suite and must not be written as a statistically secured or all-dimension win.
 
+\section{Expert arms, a failed MLP-only MoE, a ruler audit and verifiable RLVR (December 2026)}\label{sec:expertarms}
+
+The last December block trained full-parameter specialist arms from the raw 233k base with the
+V27-2x recipe (about one epoch, 72--76\% domain data, 24--28\% SFT-10.2 replay, learning rate
+$10^{-6}$, packed 4096-token sequences), after a six-expert MLP-only mixture-of-experts (V30)
+failed.  We also built a clean held-out translation monitor (WMT23), audited the 610 ruler
+itself, and ran a verifiable-reward RL experiment (V36).  All 610 numbers in this section are
+610-v2 with \texttt{judge\_v5} unless stated; these are research checkpoints, not the released
+SFT-10.2 model.
+
+\paragraph{The 610 translation and tool judges had real bugs.}
+A reference-based audit found that the 37-item translation dim of \texttt{judge\_v5} was both
+too loose and too strict.  (i) The judge strips whitespace from the answer before keyword
+matching, but multi-word keywords kept their spaces, so \emph{no} multi-word keyword could ever
+match: \texttt{We will launch next week.} (correct) failed on every model because of
+\texttt{next week}, and \texttt{p.m} was similarly unrunnable.  (ii) The ``short answer
+tolerance'' designed for knowledge questions (answers of at most 20 characters may miss later
+keyword groups) also applied to translation, so wrong translations such as
+``three reports were approved by the board'' for \emph{Three findings were reported to the
+board} passed through.  (iii) The reference-translation alias and the length-4 subsequence
+fallback matched too freely.  Seven items also needed missing synonyms or semantic traps
+(e.g.\ \emph{today}/\emph{p.m} for ``今天的会议改到下午三点'', negating ``not
+available'' for ``数据不出内网'').  The tool/agent dim's parser was mostly fine, but its
+argument comparison was not: the string \texttt{11 月 20 日} could not match the accepted
+\texttt{11月20}/\texttt{11-20}, so every arm's correct \texttt{create\_event} calls in three
+items were rejected, and numeric arguments were matched as substrings (250 matched 2500).
+
+We kept the historical ruler untouched and added \texttt{judge\_v6} (see the audit report for
+the full table).  On identical archived answers, translation changed from base 28 to 21, V31
+29 to 27, V33 28 to 27, V33+DPO 29 to 28, V33+DPO2 30 to 29 and V34 23 to 21; the agent dim
+rose by 1--3 for every arm from the date-argument fix.  Rescoring all 32 arms moved totals by
+only a few points and did not change the ranking: V29-MLP 329$\to$326, V24 325$\to$323,
+V21 code/tool 323$\to$321, base 319$\to$314, V31 knowledge 313$\to$314, V33+DPO2 313$\to$313;
+no new arm exceeds the base (V31 knowledge ties it at 314).  Because a keyword rule cannot
+decide whether an Indonesian or free-form translation is correct, we also added a COMET-22
+translation ruler against the reference \texttt{want}: on the 37 items the mean is base 0.736,
+V31 0.849, V33 0.862, V33+DPO 0.863, V33+DPO2 0.871 (V34 0.802); non-Indonesian ok at
+COMET$\ge$0.80 is 19/31 for base, 28/31 for V31 and V33, 29/31 for the two DPO arms, 25/31 for
+V34.  \textbf{Translation should be monitored by COMET-22 and by a held-out set, not by the
+610 keyword dim alone.}
+
+\paragraph{The expert arms only win narrow slices.}
+Table~\ref{tab:expertarms} collects the final arms.  The best single-dimension gains were
+knowledge 91/112 (V31 knowledge arm; base 83), format 22/35 (V31 format arm; base 20), code
+9/25 and tool-probe 42/100 (V32 agent/code v2), and translation 30/37 (V33+DPO2; base 28).
+None of these arms beats the base on the total 610 score: the highest new arm is V33+DPO2 at
+313 against base 319 (314 under \texttt{judge\_v6}).  The translation arm pays a large general
+cost (agent 32 vs 48, story probe 32), so it is a leg, not a general replacement.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+arm (610-v2, \texttt{judge\_v5}) & 610 & agent & code & knowledge & reasoning & english & translation & probe \\
+\midrule
+SFT-10.2 base & 319 & 48 & 2 & 83 & 37 & 24 & 28 & 219 \\
+V31 knowledge/facts & 313 & 39 & 4 & \textbf{91} & 32 & 28 & 26 & 216 \\
+V31 format/instruction & 316 & 34 & 2 & 87 & 32 & 26 & 27 & 202 \\
+V32 Agent+Code v2 & 319 & 45 & \textbf{9} & 82 & 36 & 23 & 24 & 220 \\
+V31 English/translation & 309 & 38 & 5 & 85 & 28 & 22 & 29 & 205 \\
+V33 translation SFT & 305 & 32 & 4 & 84 & 38 & 22 & 28 & 198 \\
+V33 + DPO & 311 & 32 & 5 & 86 & 38 & 22 & 29 & 204 \\
+\textbf{V33 + in-domain DPO2} & \textbf{313} & 32 & 5 & 86 & \textbf{40} & 22 & \textbf{30} & 203 \\
+V34 English patch (separate arm) & 299 & 32 & 2 & 81 & 38 & \textbf{26} & 23 & 201 \\
+V35 algebra/geometry arm & 309 & 37 & 5 & 81 & 34 & 25 & 25 & 217 \\
+V31 logic+math v2 (arith/reasoning) & 303 & 36 & 3 & 79 & 37 & 27 & 26 & 196 \\
+\bottomrule
+\end{tabular}
+\caption{December expert arms. ``probe'' is probes\_v26 out of 600.  The last row is the
+arithmetic/reasoning arm (V31 logic v2); its arithmetic holdout is 56/198.  No arm exceeds the
+base total; base is 314 under the corrected \texttt{judge\_v6} ruler, and V33+DPO2 is 313.}
+\label{tab:expertarms}
+\end{table}
+
+\paragraph{English: real translation improves sharply, the English patch is only a small nudge.}
+TowerBlocks-MT has 156{,}287 rows across ten language pairs, but only 18{,}987 are
+Chinese--English; the 610 translation items are Chinese--English (plus six Indonesian items).
+We therefore used all 18{,}987 zh--en TowerBlocks rows plus 7{,}515 multi-domain zh--en WMT
+rows (final 25{,}345 rows, 1.34M tokens; WMT was 34\% of tokens, close to the intended 7:3) and
+no non-target language pair.  On the clean, unseen WMT23 zh--en/en--zh test
+sets (200 sentences, 100 per direction) the translation quality improves monotonically:
+COMET-22 0.558 (base), 0.686 (V31), 0.716 (V33 SFT), 0.734 (V33+DPO), with chrF and BLEU moving
+the same way.  This is the main positive result of the English block; the 610 translation dim
+moved only from 28 to 30/37 because its keyword ruler is a coarse proxy.
+
+DPO used 401 source sentences and six self-generated candidates each (2{,}332 candidates);
+COMET-22 scored every candidate and produced 738 top/bottom pairs (gap median 0.153), trained
+for 150 steps at learning rate $5\times10^{-7}$ and $\beta=0.1$ (reference log-probabilities
+cached, one policy model in memory).  A second in-domain round (V33-DPO2) used 400 short
+business/contract prompts from the V31 translation data, 609 pairs and 120 steps at
+$3\times10^{-7}$; it is the best translation arm and the best new 610 total (313).  The English
+patch (V34) is a \emph{separate} 0.45M-token arm (about one third of the V33 domain, 450 steps):
+it back-translates 1{,}001 English monolingual sentences through zh and keeps the 613
+round-trips that pass COMET-22$\ge$0.70 and chrF$\ge$0.45, mixes 5\% random pairs to prevent
+copy collapse, and adds 11{,}302 general-English rows.  It lifts 610 English from 22 to 26
+(base 24; V28 also 26) and the English probe to 43 (V28 44), but not to the hoped-for 28+;
+the gain is bounded by the English data, not by the patch size.  The separate-arm constraint is
+supported: mixing the patch into the translation arm would trade its English gain against a
+translation share that is already 34\% of the domain.
+
+\paragraph{Math: the targeted dataset is much smaller than its row count.}
+The Chinese Reasoning Dataset v1 has 10{,}140 rows but only \textbf{3{,}154 unique questions}
+after prompt normalisation (algebra 1{,}574, geometry 176, physics 881, probability 98,
+sequences 421, logic 4; 6{,}986 rows are duplicates).  A prompt-group holdout (500 rows/402
+unique questions) left 9{,}538 rows/2{,}752 unique questions for training.  The arm mixed the
+Chinese reasoning data (64.2\% of a 6.0M-token domain, 4$\times$ oversampling) with
+\texttt{math\_extra} (35.8\%) and 28\% replay, without arithmetic or vertical scratch data,
+and trained for 2040 steps.  It scores 309 on 610-v2 but \textbf{math\_extra 18/198} (base 27;
+the earlier arithmetic/reasoning arm 20/198), arithmetic holdout 22/198 (earlier arm 56/198),
+and only 17/402 unique questions (4.2\%) on its own held-out set (geometry 0/61).  Inspecting
+the raw answers shows normal Chinese solution text with wrong arithmetic (e.g.\ solving
+$2x+4y=-16$, $3x+3y=-18$ as $x=-4,y=-1$ instead of $-4,-2$), not a parser failure.  The
+negative result has two parts: the nominal 10k rows are really a 3k-question template pool
+(geometry only 176 unique), and long-solution SFT is the wrong shape for the short-answer
+\texttt{math\_extra} target.  We do not recommend scaling this dataset as a math expert arm;
+verified short-answer data and RLVR are the more plausible next step.
+
+\paragraph{V36: verifiable-reward RL (SynLogic + Enigmata).}
+We built a rule reward over SynLogic easy/hard and Enigmata (5{,}047 training prompts, 970
+validation items; rules cover 27/27 SynLogic-easy task types, 34/35 hard and 27/39 Enigmata
+types; reward $=0.7\cdot$correct$+0.2\cdot$format$+0.1\cdot$length, no LLM judge).  The base
+solves only 2/60 validation items (V31 logic v2: 1/60), so this is an exploration with a very
+low floor.  GRPO (base as policy and reference; 150 steps, 8 prompts $\times$ 8 samples,
+8$\times$8, max-new 256, lr $10^{-6}$, KL 0.001, micro-batch 2) runs at about 47 s/step and
+38--52GB.  The mean reward rose from 0.222 (step 10) to 0.409 (step 20).  The mean reward rose from 0.222 (step 10) to 0.409 (step 20) and then hovered around 0.30, while the count of
+prompts with a non-zero group advantage fell from 7/8 to 0--1/8.  On the same 300-item validation subset,
+V36 scores 6/300 = 2.0\% accuracy and the base also scores 6/300 = 2.0\% (mean reward 0.313 vs 0.195, the
+difference being format/length reward only); 610-v2 drops from 319 to 281 and the logic probe from 33 to 21.
+We therefore report V36 as a negative result for this short, uncurated GRPO run: general regression,
+zero-variance stalling and no logic-accuracy gain.  Next steps: filter prompts by group-reward variance,
+start from a stronger logic SFT, add a curriculum, and evaluate on a proper held-out logic suite.
+The run is deliberately short; the per-task accuracy and the 610/probe regression are reported
+in the internal V35/V36 note rather than claimed as an established result.
+
+\paragraph{What we keep.}
+(1) Fix the ruler before comparing arms: the translation bug alone changed base 610 from 319 to
+314 and changed translation by up to seven items; report v5 and v6 side by side.  (2) A
+specialist arm can win one dimension (knowledge, format, code, translation) without beating the
+base on the total; the total remains a regression monitor.  (3) For a targeted dataset, count
+unique questions and inspect raw generations before trusting a score; 10k rows can be 3k
+templates.  (4) For translation, use a held-out set and COMET-22; for tool calls, use a
+correct argument parser; for the 610 translation dim, treat it as a coarse monitor.  (5) The
+next logic step is verifiable RL, not another round of synthetic SFT; the next math step needs
+verified short-answer questions and a harder general-ability guard.
+
 \section{Status and artefacts}
 \label{sec:status}
 

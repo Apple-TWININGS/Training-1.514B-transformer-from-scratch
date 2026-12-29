@@ -1,6 +1,40 @@
 # 一个 1.5B 参数中英印尼三语模型：从零训练的技术报告
 
 
+
+## 2026-12-29 更新：V27–V36 专家臂、MoE 失败复盘、判据修复与可验证逻辑 RLVR
+
+> 本节最新，优先于下文历史版本。英文论文见 [`paper/paper.tex`](../paper/paper.tex) 新增的 “Expert arms … and verifiable RLVR” 一节；分项报告：[V30 MoE](bench/v30-moe-20261228.md)、[V31/V32 新臂](bench/v31-v32-new-arms-20261228.md)、[V33/V34 英语](bench/v33-v34-english-20261229.md)、[V35/V36 数理逻辑](bench/v35-v36-math-logic-20261229.md)、[judge v6 审计](bench/judge-v6-audit-20261229.md)。以下均为内部研究臂（未发布）；610-v2 的 **v5 历史口径**与 **judge_v6 修正口径**分开报。
+
+**先修尺子（judge_v6，保留 v5）。** translation 37 题的关键词判分有三个确凿 bug：① 关键词去空格后，带空格的英文关键词（`next week`、`p.m`）永远匹配不上——`We will launch next week.` 正确却在所有模型上判错；② 知识题用的“短答案宽容”（≤20 字可漏关键词组）也套在翻译上，把“三份报告均获通过”（Three findings were reported to the board 的错译）等放过；③ 参考译文的别名与长词子序列匹配过宽。另按题补了 7 处同义词/语义陷阱（today/p.m、法律、评估风险/继续/推进、必训/必修/义务、`not available` 等）。tool 维解析主体没错，但参数比较有 bug：`11 月 20 日` 匹配不上 accept `11月20`/`11-20`（3 道日期日程题全部模型被误杀）；数字按子串比（250 命中 2500）。v6 修后同批答卷：**translation base 28→21、V31 29→27、V33 28→27、DPO 29→28、DPO2 30→29、V34 23→21；agent 全线 +1~+3**；32 臂重打总量变化很小、排名不变（V29-MLP 329→326、V24 325→323、V21 codetool 323→321、base 319→314、V31 知识 313→314、V33-DPO2 313→313、V34 299→300）。**结论：610 translation 只能当粗监控；翻译主指标改为 WMT23 留出集 COMET-22/chrF/BLEU + 610-COMET 语义（ref=want）。** 610 translation COMET-22：base 0.736、V31 0.849、V33 0.862、V33-DPO 0.863、V33-DPO2 0.871、V34 0.802；非印尼 31 题 ok@0.80：19 / 28 / 28 / 29 / 29 / 25。
+
+**专家臂（610-v2，v5 口径；详见 [V31/V32](bench/v31-v32-new-arms-20261228.md)、[V33/V34](bench/v33-v34-english-20261229.md)、[V35/V36](bench/v35-v36-math-logic-20261229.md)）**
+
+| 臂 | 610 | agent | code | knowledge | reasoning | english | translation | probes |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| SFT-10.2 base | 319 | 48 | 2 | 83 | 37 | 24 | 28 | 219 |
+| V31 百科事实 | 313 | 39 | 4 | **91** | 32 | 28 | 26 | 216 |
+| V31 格式指令 | 316 | 34 | 2 | 87 | 32 | 26 | 27 | 202 |
+| V32 Agent+代码 v2 | 319 | 45 | **9** | 82 | 36 | 23 | 24 | 220 |
+| V31 英语翻译 | 309 | 38 | 5 | 85 | 28 | 22 | 29 | 205 |
+| V33 翻译 SFT | 305 | 32 | 4 | 84 | 38 | 22 | 28 | 198 |
+| V33 + DPO | 311 | 32 | 5 | 86 | 38 | 22 | 29 | 204 |
+| **V33 + in-domain DPO2** | **313** | 32 | 5 | 86 | **40** | 22 | **30** | 203 |
+| V34 英语补丁（独立小臂） | 299 | 32 | 2 | 81 | 38 | **26** | 23 | 201 |
+| V35 代数/几何 | 309 | 37 | 5 | 81 | 34 | 25 | 25 | 217 |
+| V31 逻辑+数学 v2 | 303 | 36 | 3 | 79 | 37 | 27 | 26 | 196 |
+
+**没有任何新臂在 610 总分上超过 base**；单维增益明确：knowledge 91（V31 知识，base 83）、fmt 22（V31 格式，base 20）、code 9 与 codetool probe 42（V32）、translation 30（V33-DPO2，base 28）。V33-DPO2 的 313 是本轮最高新臂；v6 下 base 314、V33-DPO2 313。
+
+**英语（V33/V34）。** TowerBlocks-MT 全量 156,287 条是 10 个语向，**中英只有 18,987 条**；610/probes 翻译是 zh↔en（另 6 道印尼语不训）。V33 用全部 18,987 条中英 + WMT 多领域中英 7,515 条（按行 70:30；25,345 行 / 1.34M token；replay 28%；1600 步）。**WMT23 干净留出集（200 句，未参与训练）COMET-22：base 0.558 → V31 0.686 → V33 0.716 → V33-DPO 0.734，chrF/BLEU 同向**——真实翻译大涨，610 的 37 题关键词判分严重低估。DPO：401 源句 × 6 自生成候选（2,332 条）→ COMET-22 选 top/bottom → 738 对（gap p50 0.153）→ 150 步 lr 5e-7/β=0.1（参考 logp 缓存）；in-domain DPO2：V31 短商务/合同/技术句 400 源 → 609 对 → 120 步 lr 3e-7。代价：agent 32（base 48）、story probe 32-33 → 只作翻译腿。V34 英语补丁是**独立小臂**（domain 45 万 token≈V33 的 1/3、450 步≈28%）：1,001 句英文单语回译 → 731 句回环有效 → 613 句过 COMET≥0.70+chrF≥0.45，BT 块内 5% 随机配对；+ 通用英语 11,302 条。结果 610 299、**english 26（V31 22、base 24；追平 V28 最高）**、probes english 43（V28 44 最高）、translation 23 → 英语 22→26，**未到 28+**；V28 用 ~3M token 也只到 26/44，瓶颈是英语通用数据质量，不是 patch 步数。
+
+**数学（V35）。** Chinese Reasoning Dataset v1 的 10,140 行按规范化 prompt 去重后**只有 3,154 个唯一题**（代数 1,574、几何 **176**、物理 881、概率 **98**、数列 421、逻辑 **4**；6,986 行重复）。按 prompt 组划分 holdout 500 行 / 402 唯一题（train 9,538 行 / 2,752 唯一题）。V35：domain 6.0M（chinese 64.2% / math_extra 35.8%；4× oversample）+ replay 28%，**不放算术/竖式/GSM**，2040 步。结果：610 **309**、**math_extra 18/198（base 27；V31 logic v2 20）**、arith 22/198（v2 56）、Chinese holdout **24/500 行 = 4.8%、17/402 唯一题 = 4.2%**（几何 0/61）。抽检 raw：中文解题过程正常但**算错**（如 2x+4y=-16、3x+3y=-18 解出 x=-4,y=-1；正确 -4,-2），不是抽取 bug。**失败**：3k 唯一题的模板池 + 长答案 SFT 不适合短答 math_extra；不建议放大此路线。
+
+**逻辑 RLVR（V36，进行中）。** SynLogic easy/hard + Enigmata；规则奖励 `0.7*correct+0.2*format+0.1*length`，无 LLM judge；训练池 5,047（zh 2,999 / en 2,048；SynLogic easy 3,616、hard 789、Enigmata 642），验证 970；覆盖 SynLogic easy 27/27、hard 34/35、Enigmata 27/39（12 个多解/模拟类跳过）；gold 自评 100%。基线：base 2/60=3.3%、V31 logic v2 1/60。GRPO（base 作 policy/ref；150 步 × 8 prompts × G8 × max-new 256；lr 1e-6、KL 0.001、micro-batch 2；~47 s/步、52G）已跑：reward 0.222（step10）→0.409（step20）。**V36 结果：610 281（base 319）、probes 192（logic 21 vs base 33）；logic 300 题 V36 6/300=2.0%，base 也是 6/300=2.0%**（mean reward 0.313 vs 0.195 只是格式/长度奖励）；训练 `used` 7/8→0–1/8、reward 0.222→0.409→~0.30 → 负结果：通用退化 + 组内零方差学不动。下一步：按组内奖励方差筛题、从更强 logic SFT 起点、课程学习，再考虑更长 RL。
+
+**教训。** ① 先修尺子再比臂：translation bug 单独就把 base 610 从 319 改到 314；② 专家臂可以赢单项而总分低于 base——总分只做回归监控；③ 定向数据先数唯一题、抽检 raw，10k 行可能是 3k 模板；④ 翻译看 WMT23/COMET，工具看参数解析；⑤ 逻辑下一步是 RLVR 而非再灌合成 SFT；数学下一步需可验证短答数据 + 通用能力护栏。
+
+
 ## 2026-12-25 更新：SFT-10 同口径复核、定向修复与全量重训（610 新高 334）
 
 > 本节最新，优先于下文历史版本。完整论文（英文）见 [`paper/paper.tex`](../paper/paper.tex)，审计见 [`sft10-1-sft10-2-20261225.md`](audit/sft10-1-sft10-2-20261225.md)。

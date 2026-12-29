@@ -35,7 +35,7 @@ echo "[$(date '+%H:%M:%S')] v36 grpo rc=$?"
 
 # 1) logic RLVR validation (300 items, interleaved by source/task)
 "$PY" -u ops/eval/_eval_logic_rlvr.py --ckpt "$CKPT" --out $EV/v36_logic_rlvr_300.json \
-  --data $G/logic_rlvr_eval_v36.jsonl --limit 300 --max-new 256
+  --val $G/logic_rlvr_eval_v36.jsonl --limit 300 --max-new 256
 echo "[$(date '+%H:%M:%S')] v36 logic eval rc=$?"
 # 2) 610-v2 + probes + suite (general regression)
 "$PY" -u ops/eval/_board610_run.py --ckpt "$CKPT" --out $EV/board/v36_logic_rlvr_610v2.jsonl --bench-version v2
