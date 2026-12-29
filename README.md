@@ -68,11 +68,12 @@ All are internal checkpoints on the training host; only SFT-10.2 final is releas
 | V38 soup search | v3 | V28-add 344; V28+DPO 342; high-V32+V28 **350** (ties soup_all, general140 84); knowfmt 345; TIES6 **general140 92**, total 340 |
 | V38 soup_v28_replace | v3 | **351** (general140_v25 85); V28 replaces V34 at the same 0.12 weight; +1 over soup_all → directional only |
 | V38_multitask SFT | v3 | 610 **313** (general140_v25 77/140); below base 333 → negative result |
+| MoE / full-parameter routing (offline) | v3 | dim oracle 371, per-question 449; rule router 342; CV dim-router 346; nested-CV confidence-gated mean **351.8** (341–360) vs single best soup 351 → not deployed |
 
 - **External references (official, fixed small subsets):** CMMLU-150 / IFEval-150 and GSM8K-100 / BFCL-100 are in `docs/bench/external_small/`; see the [CMMLU/IFEval report](docs/bench/external-cmmlu-ifeval-20261229.md) and [GSM8K/BFCL report](docs/bench/external-gsm8k-bfcl-20261229.md). Panel B: GSM8K-100 base 11% / soup_all 21% / high-V32+V28 21%; BFCL-100 61% / 69% / 70%.
 - **Four rulers on the same 610-v2 answers:** rule base 319 / soup_all 337; hybrid-historical semantic (old leaderboard protocol) base 341 / soup_all 357; independent historical-rubric base 233 / soup_all 254; independent strict 0/1 base 208 / soup_all 230, V32 243. **208 is a strict lower bound, not the old leaderboard semantic score.** Details: [four-rulers report](docs/bench/ruler-decomposition-20261229.md).
 - **Balanced general140_v25:** reasoning 35 (arithmetic 9, applied 9, logic 9, code 8), knowledge 25, fmt 20, safety 20, English 20, translation 20; base 83/140, ties5 90, V28 87, soup_all 85. Details: [610-v3 / general140_v25 report](docs/bench/general140-balanced-v25-20261229.md).
-- **Negative results retained:** MLP-only expert/MoE line, V35 math, V36 logic RLVR, V38_multitask SFT. Do not treat these as general gains.
+- **Negative results retained:** MLP-only expert/MoE line, V35 math, V36 logic RLVR, V38_multitask SFT, offline full-parameter expert switching. Do not treat these as general gains. See the [MoE/routing report](docs/bench/moe-routing-20261229.md).
 
 ## SFT-10 lineage results
 
@@ -170,6 +171,7 @@ The sum reconciles exactly to the reported parameter count; there is no unexplai
 - **Reasoning and arithmetic.** On balanced general140_v25, base is only 83/140: reasoning 11/35 (arithmetic 3/9, applied 1/9, logic 5/9, code reading 2/8), format 11/20. V35 (algebra/geometry) failed on template-duplicated data and V36 logic RLVR stalled at zero variance. Do not treat any 1.5B arm here as a strong reasoning model.
 - **Format / instruction following.** fmt is 11/20 in general140_v25; the V31 format arm improves only to 13/20.
 - **Trade-offs between specialists.** soup_all loses agent (42 vs base 48) and some English versus base; V28 is strong on general140_v25 (87) but only 322 on 610-v3. No single arm dominates every dimension.
+- **Switching between full-parameter experts.** Offline on 610-v3 the per-dimension oracle is 371 and the per-question oracle 449 versus 351 for the best soup, but a TF-IDF task router (95.6% dimension accuracy) scores 346, and nested-CV confidence-gated routing averages 351.8 (341–360) — no stable gain over the single merged model. Not implemented; a deployable router would need much larger per-dimension gaps. Details: [MoE/routing report](docs/bench/moe-routing-20261229.md).
 - **Long-form story, code execution and product safety.** These remain weak; there has been no red-team. The research preview is not a safety-reviewed release; the serving path's deterministic crisis gate is a safety net, not a complete policy.
 - **Statistical strength.** The 610 board has a ±19.5-item sampling interval; 140-item subscores (±3–5 items) are directional only. No new significance claim is made, and scores from different board versions or rulers are not interchangeable.
 
@@ -252,7 +254,7 @@ This project is a human–AI collaboration: 夜神月GSK set the direction and e
 
 - [x] Hugging Face release of SFT-10.2 final.
 - [x] Internal expert programme V21–V37 and the balanced 610-v3 evaluation.
-- [ ] Finalise the V38 weight-search soups and a routing baseline for full-parameter switching.
+- [x] V38 weight-search soups (best: soup_v28_replace 351) and an offline full-parameter routing baseline (did not beat the best soup; no MoE switching deployed).
 - [ ] V38 SFT arms: format/instruction and a balanced-general refresh (see the internal queue).
 - [ ] V35 math data rebuild (unique, verified questions) and V36 logic RLVR retry only after data/variance audits.
 - [ ] GGUF / 4-bit quantization; public evaluation runner; red-team and policy document; per-GPU memory/throughput report.

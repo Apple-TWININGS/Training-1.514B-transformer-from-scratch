@@ -68,11 +68,12 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 | V38 soup 搜索 | v3 | V28-add 344；V28+DPO 342；高 V32+V28 **350**（平 soup_all，general140 84）；knowfmt 345；TIES6 **general140 92**，总分 340 |
 | V38 soup_v28_replace | v3 | **351**（general140_v25 85）；V28 以同样 0.12 权重替换 V34；比 soup_all 高 1 题 → 仅方向性 |
 | V38_multitask SFT | v3 | 610 **313**（general140_v25 77/140）；低于 base 333 → 负结果 |
+| MoE / 全参专家路由（离线） | v3 | 逐维 oracle 371、逐题 oracle 449；规则路由 342；CV 维度路由 346；嵌套 CV 置信度回退均值 **351.8**（341–360）vs 最佳单体 soup 351 → 不部署 |
 
 - **外部参考（官方、固定小样本）**：CMMLU-150 / IFEval-150 与 GSM8K-100 / BFCL-100 在 `docs/bench/external_small/`；见 [外部 CMMLU/IFEval 报告](docs/bench/external-cmmlu-ifeval-20261229.md) 与 [GSM8K/BFCL 报告](docs/bench/external-gsm8k-bfcl-20261229.md)。Panel B：GSM8K-100 base 11% / soup_all 21% / 高 V32+V28 21%；BFCL-100 61% / 69% / 70%。
 - **四把尺子（610-v2 同批答卷）**：规则 base 319 / soup_all 337；hybrid 历史语义（旧榜协议）base 341 / soup_all 357；独立历史 rubric base 233 / soup_all 254；独立严格 0/1 base 208 / soup_all 230、V32 243。**208 是严格下界，不是旧榜语义分。** 详见 [四把尺子报告](docs/bench/ruler-decomposition-20261229.md)。
 - **均衡 general140_v25**：reasoning 35（算术 9、应用题 9、逻辑 9、代码 8）、knowledge 25、fmt 20、safety 20、英语 20、翻译 20；base 83/140、ties5 90、V28 87、soup_all 85。详见 [610-v3 / general140_v25 报告](docs/bench/general140-balanced-v25-20261229.md)。
-- **负结果保留**：MLP-only 专家/MoE 线、V35 数学、V36 逻辑 RLVR、V38_multitask SFT；不当作通用增益。
+- **负结果保留**：MLP-only 专家/MoE 线、V35 数学、V36 逻辑 RLVR、V38_multitask SFT、离线全参专家切换；不当作通用增益。见 [MoE/路由报告](docs/bench/moe-routing-20261229.md)。
 
 ## SFT-10 谱系结果
 
@@ -170,6 +171,7 @@ SFT-10.1 是从 SFT-10 step 8000 做的定向修复（62,648 行、2,357 步、l
 - **推理与算术。** 均衡 general140_v25 上 base 只有 83/140：reasoning 11/35（算术 3/9、应用题 1/9、逻辑 5/9、代码 2/8）、fmt 11/20。V35 代数/几何因模板重复失败，V36 逻辑 RLVR 因组内零方差停滞。不要把这里的任何 1.5B 臂当作强推理模型。
 - **格式/指令遵循。** general140_v25 的 fmt 是 11/20；V31 格式臂只提高到 13/20。
 - **专项之间的取舍。** soup_all 的 agent 从 48 掉到 42，英语也不如 base；V28 在 general140_v25 有 87 但 610-v3 只有 322。没有单臂在所有维度都赢。
+- **全参专家切换。** 610-v3 离线逐维 oracle 371、逐题 oracle 449，而最佳 soup 是 351；但 TF-IDF 任务路由器（维度准确率 95.6%）只有 346，嵌套 CV 置信度回退均值 351.8（341–360），相对单模型没有稳定净收益。因此未实现切换；要有可部署路由器，需要每维领先幅度大得多。详见 [MoE/路由报告](docs/bench/moe-routing-20261229.md)。
 - **长篇故事、代码执行与产品安全。** 仍然弱；没有红队。研究预览版不是安全评审发布版；服务路径的确定性危机闸门是安全网，不是完整策略。
 - **统计强度。** 610 卷的题目抽样区间约 ±19.5 题；140 题子集 ±3–5 题只作方向。这里不做新的显著性宣称；不同看板版本/尺子的分数不可互换。
 
@@ -252,7 +254,7 @@ docs/           审计、榜单、模型卡和操作手册
 
 - [x] Hugging Face 发布 SFT-10.2 final。
 - [x] 内部研究臂 V21–V37 与均衡 610-v3 评测。
-- [ ] 收尾 V38 权重搜索 soup，并做全参专家切换的路由基线。
+- [x] V38 权重搜索 soup（最佳：soup_v28_replace 351）与全参专家切换的离线路由基线（未超过最佳 soup；不部署 MoE 切换）。
 - [ ] V38 SFT 臂：格式/指令与均衡通用刷新（见内部队列）。
 - [ ] V35 数学数据重建（唯一题、可验证答案）与 V36 逻辑 RLVR 重试，先在数据/方差审计通过后启动。
 - [ ] GGUF / 4-bit 量化；公开评测 runner；红队与策略文档；每卡显存/吞吐报告。

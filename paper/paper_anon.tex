@@ -2245,6 +2245,16 @@ for a single deployable model and full-parameter expert switching second; LoRA-a
 are not the first choice (the earlier single LoRA-attention arm V23c scored 313, below base 319,
 and V26 296).
 
+\paragraph{A routing test that did not pay.}  We later tested full-parameter switching offline on
+610-v3 (rule-v5 judge) with eight experts plus the V37/V38 soups.  Per-dimension oracle upper
+bounds reach 371 (449 per-question), but a TF-IDF logistic-regression router over question text,
+despite 95.6\% cross-validated dimension accuracy, scores only 346.  A confidence-gated fallback to
+the best soup reaches 357 only when the threshold $\tau$ is tuned on the same CV split; nested CV
+over five seeds averages 351.8 (range 341--360), indistinguishable from the single best soup at
+351.  Since each expert is a separate copy of the 1.5B weights, we keep the merged single model and
+record full-parameter switching as an offline negative result
+(\texttt{docs/bench/moe-routing-20261229.md}).
+
 \paragraph{What we keep.}
 (1) Fix the ruler before comparing arms: the translation bug alone changed base 610 from 319 to
 314 and changed translation by up to seven items; report v5 and v6 side by side.  (2) A
