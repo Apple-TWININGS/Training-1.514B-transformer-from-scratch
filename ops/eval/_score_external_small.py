@@ -57,12 +57,13 @@ def _setup_official():
     return evaluation_lib
 
 
-def score_ifeval(run_dir: pathlib.Path, name: str, data_dir: pathlib.Path):
+def score_ifeval(run_dir: pathlib.Path, name: str, data_dir: pathlib.Path,
+                 ifeval_file: str = "ifeval_150.jsonl"):
     if NLTK_LOCAL.is_dir():
         os.environ.setdefault("NLTK_DATA", str(NLTK_LOCAL))
     evaluation_lib = _setup_official()
     rows = [json.loads(l) for l in (run_dir / f"{name}_ifeval.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
-    inputs = evaluation_lib.read_prompt_list(str(data_dir / "ifeval_150.jsonl"))
+    inputs = evaluation_lib.read_prompt_list(str(data_dir / ifeval_file))
     # official reader expects prompt->response; write a temporary response file
     with tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".jsonl", delete=False) as tf:
         for r in rows:
@@ -106,14 +107,15 @@ def main() -> int:
     ap.add_argument("--run-dir", required=True)
     ap.add_argument("--name", required=True)
     ap.add_argument("--data-dir", default=str(ROOT / "docs/bench/external_small"))
+    ap.add_argument("--ifeval-file", default="ifeval_150.jsonl")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     run_dir = pathlib.Path(a.run_dir)
     data_dir = pathlib.Path(a.data_dir)
     res = {"name": a.name,
            "cmmlu": score_cmmlu(run_dir, a.name),
-           "ifeval": score_ifeval(run_dir, a.name, data_dir)}
-    res["note"] = "CMMLU-150 official test subset, 0-shot; IFEval-150 official subset, official strict/loose."
+           "ifeval": score_ifeval(run_dir, a.name, data_dir, a.ifeval_file)}
+    res["note"] = "CMMLU official test items, 0-shot; IFEval official prompts, official strict/loose."
     out = pathlib.Path(a.out) if a.out else run_dir / f"{a.name}_external_summary.json"
     out.write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({"name": a.name,

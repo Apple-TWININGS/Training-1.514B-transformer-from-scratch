@@ -52,21 +52,30 @@ def main():
     ap.add_argument("--name", required=True)
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--data", default="docs/bench/external_small/gsm8k_100.jsonl")
+    ap.add_argument("--resume", action="store_true")
     a = ap.parse_args()
     rows = [json.loads(l) for l in (ROOT / a.data).read_text(encoding="utf-8").splitlines() if l.strip()]
     tok = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
     model = ev.build(a.ckpt)
     outdir = pathlib.Path(a.out_dir); outdir.mkdir(parents=True, exist_ok=True)
     out = outdir / f"{a.name}_gsm8k.jsonl"
-    ok = 0
-    with out.open("w", encoding="utf-8") as f:
+    done = set(); ok = 0; mode = "w"
+    if a.resume and out.exists():
+        for l in out.read_text(encoding="utf-8").splitlines():
+            if l.strip():
+                o = json.loads(l); done.add(int(o["id"])); ok += int(bool(o.get("ok")))
+        mode = "a"
+    with out.open(mode, encoding="utf-8") as f:
         for i, r in enumerate(rows, 1):
+            if int(r["id"]) in done:
+                continue
             ans = gen(model, tok, "问：" + r["question"] + "\n答：")
             p, g = pred_of(ans), gold_of(r["answer"])
             good = p is not None and g is not None and abs(p - g) < 1e-6
             ok += int(good)
             f.write(json.dumps({"id": r["id"], "question": r["question"], "gold": g, "pred": p,
                                 "ok": good, "raw": ans[:500]}, ensure_ascii=False) + "\n")
+            f.flush()
             if i % 20 == 0:
                 print("gsm8k", i, len(rows), "ok", ok, flush=True)
     print("DONE_GSM", a.name, ok, len(rows), flush=True)

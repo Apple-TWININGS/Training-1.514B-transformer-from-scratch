@@ -1,10 +1,11 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""Generate responses for the two OFFICIAL external subsets (CMMLU / IFEval).
+"""Generate responses for the OFFICIAL external CMMLU / IFEval sets.
 
-CMMLU: official v1.0.1 test subset (150 items, 0-shot A-D, prompt from the
-project's earlier CMMLU runner).  IFEval: official 541 prompts subset (150),
-raw prompt, adaptive length budget, no chat template.
+Defaults are the fixed small panels (CMMLU-150, IFEval-150); pass
+--cmmlu-file / --ifeval-file for the full official sets (CMMLU 11,582,
+IFEval 541).  CMMLU: 0-shot A-D prompt from the project's earlier runner.
+IFEval: raw prompt, adaptive length budget, no chat template.
 
 Usage on 002:
   python ops/eval/_external_small_run.py --ckpt ... --name base_sft102 \
@@ -75,12 +76,21 @@ def generate(model, tok: Tokenizer, prompt: str, budget: int):
     return tok.decode(out).strip(), len(out), finish, len(ids)
 
 
-def run_cmmlu(model, tok, data_dir: pathlib.Path, out_dir: pathlib.Path, name: str):
-    rows = [json.loads(l) for l in (data_dir / "cmmlu_150.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+def run_cmmlu(model, tok, data_dir: pathlib.Path, out_dir: pathlib.Path, name: str,
+              cmmlu_file: str = "cmmlu_150.jsonl", resume: bool = False):
+    rows = [json.loads(l) for l in (data_dir / cmmlu_file).read_text(encoding="utf-8").splitlines() if l.strip()]
     out = out_dir / f"{name}_cmmlu.jsonl"
+    done = set(); mode = "w"
+    if resume and out.exists():
+        for l in out.read_text(encoding="utf-8").splitlines():
+            if l.strip():
+                done.add(str(json.loads(l).get("id")))
+        mode = "a"
     t0 = time.time()
-    with out.open("w", encoding="utf-8") as f:
+    with out.open(mode, encoding="utf-8") as f:
         for i, r in enumerate(rows, 1):
+            if str(r["id"]) in done:
+                continue
             prompt = ("以下是关于{topic}的单项选择题，请直接给出正确答案的选项。\n"
                       "题目：{q}\nA. {a}\nB. {b}\nC. {c}\nD. {d}\n答案：").format(
                 topic=r["subject"], q=r["q"], a=r["A"], b=r["B"], c=r["C"], d=r["D"])
@@ -88,17 +98,27 @@ def run_cmmlu(model, tok, data_dir: pathlib.Path, out_dir: pathlib.Path, name: s
             f.write(json.dumps({"id": r["id"], "subject": r["subject"], "prompt": prompt,
                                 "response": resp, "answer": r["answer"],
                                 "n_new_tokens": n_gen, "finish": finish}, ensure_ascii=False) + "\n")
+            f.flush()
             if i % 25 == 0:
                 print("cmmlu", i, len(rows), round(time.time() - t0, 1), flush=True)
     print("DONE cmmlu", name, round(time.time() - t0, 1), flush=True)
 
 
-def run_ifeval(model, tok, data_dir: pathlib.Path, out_dir: pathlib.Path, name: str):
-    rows = [json.loads(l) for l in (data_dir / "ifeval_150.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+def run_ifeval(model, tok, data_dir: pathlib.Path, out_dir: pathlib.Path, name: str,
+               ifeval_file: str = "ifeval_150.jsonl", resume: bool = False):
+    rows = [json.loads(l) for l in (data_dir / ifeval_file).read_text(encoding="utf-8").splitlines() if l.strip()]
     out = out_dir / f"{name}_ifeval.jsonl"
+    done = set(); mode = "w"
+    if resume and out.exists():
+        for l in out.read_text(encoding="utf-8").splitlines():
+            if l.strip():
+                done.add(str(json.loads(l).get("key")))
+        mode = "a"
     t0 = time.time()
-    with out.open("w", encoding="utf-8") as f:
+    with out.open(mode, encoding="utf-8") as f:
         for i, r in enumerate(rows, 1):
+            if str(r["key"]) in done:
+                continue
             n_prompt = len(tok.encode(r["prompt"]).ids)
             budget = adaptive_budget(r, n_prompt)
             resp, n_gen, finish, n_prompt = generate(model, tok, r["prompt"], budget)
@@ -106,6 +126,7 @@ def run_ifeval(model, tok, data_dir: pathlib.Path, out_dir: pathlib.Path, name: 
                                 "response": resp, "instruction_id_list": r["instruction_id_list"],
                                 "kwargs": r["kwargs"], "max_new_budget": budget,
                                 "n_new_tokens": n_gen, "finish": finish}, ensure_ascii=False) + "\n")
+            f.flush()
             if i % 10 == 0:
                 print("ifeval", i, len(rows), round(time.time() - t0, 1), flush=True)
     print("DONE ifeval", name, round(time.time() - t0, 1), flush=True)
@@ -118,15 +139,18 @@ def main() -> int:
     ap.add_argument("--data-dir", default="docs/bench/external_small")
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--which", choices=["both", "cmmlu", "ifeval"], default="both")
+    ap.add_argument("--cmmlu-file", default="cmmlu_150.jsonl")
+    ap.add_argument("--ifeval-file", default="ifeval_150.jsonl")
+    ap.add_argument("--resume", action="store_true")
     a = ap.parse_args()
     data_dir = (ROOT / a.data_dir).resolve()
     out_dir = pathlib.Path(a.out_dir); out_dir.mkdir(parents=True, exist_ok=True)
     tok = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
     model = ev.build(a.ckpt)
     if a.which in ("both", "cmmlu"):
-        run_cmmlu(model, tok, data_dir, out_dir, a.name)
+        run_cmmlu(model, tok, data_dir, out_dir, a.name, a.cmmlu_file, a.resume)
     if a.which in ("both", "ifeval"):
-        run_ifeval(model, tok, data_dir, out_dir, a.name)
+        run_ifeval(model, tok, data_dir, out_dir, a.name, a.ifeval_file, a.resume)
     del model; torch.cuda.empty_cache()
     return 0
 
