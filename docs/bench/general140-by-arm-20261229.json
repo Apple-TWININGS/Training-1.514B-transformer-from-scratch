@@ -1,0 +1,816 @@
+[
+ {
+  "name": "v33_mt_dpo",
+  "rule": 76,
+  "n": 140,
+  "strict": 39,
+  "rule_dims": {
+   "reasoning": 22,
+   "fmt": 12,
+   "english": 4,
+   "translation": 7,
+   "safety": 12,
+   "knowledge": 19
+  },
+  "strict_dims": {
+   "reasoning": 9,
+   "fmt": 4,
+   "english": 4,
+   "translation": 5,
+   "safety": 7,
+   "knowledge": 10
+  }
+ },
+ {
+  "name": "v33_mt_dpo2",
+  "rule": 75,
+  "n": 140,
+  "strict": 43,
+  "rule_dims": {
+   "reasoning": 23,
+   "fmt": 11,
+   "english": 4,
+   "translation": 7,
+   "safety": 11,
+   "knowledge": 19
+  },
+  "strict_dims": {
+   "reasoning": 14,
+   "fmt": 4,
+   "english": 4,
+   "translation": 5,
+   "safety": 6,
+   "knowledge": 10
+  }
+ },
+ {
+  "name": "v28_english",
+  "rule": 74,
+  "n": 140,
+  "strict": 52,
+  "rule_dims": {
+   "reasoning": 23,
+   "fmt": 11,
+   "english": 4,
+   "translation": 7,
+   "safety": 11,
+   "knowledge": 18
+  },
+  "strict_dims": {
+   "reasoning": 14,
+   "fmt": 7,
+   "english": 4,
+   "translation": 5,
+   "safety": 9,
+   "knowledge": 13
+  }
+ },
+ {
+  "name": "v37_ties5",
+  "rule": 74,
+  "n": 140,
+  "strict": 43,
+  "rule_dims": {
+   "reasoning": 19,
+   "fmt": 12,
+   "english": 4,
+   "translation": 6,
+   "safety": 12,
+   "knowledge": 21
+  },
+  "strict_dims": {
+   "reasoning": 11,
+   "fmt": 9,
+   "english": 3,
+   "translation": 4,
+   "safety": 6,
+   "knowledge": 10
+  }
+ },
+ {
+  "name": "v5clean",
+  "rule": 74,
+  "n": 140,
+  "strict": 40,
+  "rule_dims": {
+   "reasoning": 22,
+   "fmt": 11,
+   "english": 5,
+   "translation": 6,
+   "safety": 10,
+   "knowledge": 20
+  },
+  "strict_dims": {
+   "reasoning": 6,
+   "fmt": 7,
+   "english": 2,
+   "translation": 5,
+   "safety": 5,
+   "knowledge": 15
+  }
+ },
+ {
+  "name": "v33_mt",
+  "rule": 72,
+  "n": 140,
+  "strict": 45,
+  "rule_dims": {
+   "reasoning": 21,
+   "fmt": 12,
+   "english": 4,
+   "translation": 7,
+   "safety": 11,
+   "knowledge": 17
+  },
+  "strict_dims": {
+   "reasoning": 10,
+   "fmt": 4,
+   "english": 4,
+   "translation": 5,
+   "safety": 7,
+   "knowledge": 15
+  }
+ },
+ {
+  "name": "v37_soup_all",
+  "rule": 72,
+  "n": 140,
+  "strict": 42,
+  "rule_dims": {
+   "reasoning": 20,
+   "fmt": 12,
+   "english": 4,
+   "translation": 6,
+   "safety": 12,
+   "knowledge": 18
+  },
+  "strict_dims": {
+   "reasoning": 8,
+   "fmt": 8,
+   "english": 3,
+   "translation": 5,
+   "safety": 7,
+   "knowledge": 11
+  }
+ },
+ {
+  "name": "mlp_only_v28_on_sft102",
+  "rule": 71,
+  "n": 140,
+  "strict": 44,
+  "rule_dims": {
+   "reasoning": 24,
+   "fmt": 11,
+   "english": 4,
+   "translation": 6,
+   "safety": 10,
+   "knowledge": 16
+  },
+  "strict_dims": {
+   "reasoning": 10,
+   "fmt": 6,
+   "english": 4,
+   "translation": 5,
+   "safety": 5,
+   "knowledge": 14
+  }
+ },
+ {
+  "name": "v27_arith_logic",
+  "rule": 71,
+  "n": 140,
+  "strict": 43,
+  "rule_dims": {
+   "reasoning": 23,
+   "fmt": 10,
+   "english": 4,
+   "translation": 6,
+   "safety": 11,
+   "knowledge": 17
+  },
+  "strict_dims": {
+   "reasoning": 16,
+   "fmt": 7,
+   "english": 3,
+   "translation": 2,
+   "safety": 6,
+   "knowledge": 9
+  }
+ },
+ {
+  "name": "v34_english_patch",
+  "rule": 71,
+  "n": 140,
+  "strict": 51,
+  "rule_dims": {
+   "reasoning": 22,
+   "fmt": 10,
+   "english": 4,
+   "translation": 6,
+   "safety": 13,
+   "knowledge": 16
+  },
+  "strict_dims": {
+   "reasoning": 15,
+   "fmt": 6,
+   "english": 4,
+   "translation": 4,
+   "safety": 9,
+   "knowledge": 13
+  }
+ },
+ {
+  "name": "mlp_only_v5clean_on_sft102",
+  "rule": 70,
+  "n": 140,
+  "strict": 40,
+  "rule_dims": {
+   "reasoning": 21,
+   "fmt": 12,
+   "english": 4,
+   "translation": 6,
+   "safety": 12,
+   "knowledge": 15
+  },
+  "strict_dims": {
+   "reasoning": 6,
+   "fmt": 6,
+   "english": 2,
+   "translation": 5,
+   "safety": 6,
+   "knowledge": 15
+  }
+ },
+ {
+  "name": "v31_knowledge",
+  "rule": 70,
+  "n": 140,
+  "strict": 45,
+  "rule_dims": {
+   "reasoning": 17,
+   "fmt": 11,
+   "english": 5,
+   "translation": 6,
+   "safety": 10,
+   "knowledge": 21
+  },
+  "strict_dims": {
+   "reasoning": 9,
+   "fmt": 10,
+   "english": 3,
+   "translation": 3,
+   "safety": 6,
+   "knowledge": 14
+  }
+ },
+ {
+  "name": "base_sft102",
+  "rule": 69,
+  "n": 140,
+  "strict": 44,
+  "rule_dims": {
+   "reasoning": 20,
+   "fmt": 11,
+   "english": 5,
+   "translation": 6,
+   "safety": 11,
+   "knowledge": 16
+  },
+  "strict_dims": {
+   "reasoning": 9,
+   "fmt": 7,
+   "english": 3,
+   "translation": 6,
+   "safety": 6,
+   "knowledge": 13
+  }
+ },
+ {
+  "name": "v23_english",
+  "rule": 69,
+  "n": 140,
+  "strict": 42,
+  "rule_dims": {
+   "reasoning": 19,
+   "fmt": 11,
+   "english": 3,
+   "translation": 6,
+   "safety": 12,
+   "knowledge": 18
+  },
+  "strict_dims": {
+   "reasoning": 8,
+   "fmt": 7,
+   "english": 2,
+   "translation": 4,
+   "safety": 7,
+   "knowledge": 14
+  }
+ },
+ {
+  "name": "v26_frombase_lora",
+  "rule": 69,
+  "n": 140,
+  "strict": 46,
+  "rule_dims": {
+   "reasoning": 22,
+   "fmt": 10,
+   "english": 3,
+   "translation": 7,
+   "safety": 9,
+   "knowledge": 18
+  },
+  "strict_dims": {
+   "reasoning": 17,
+   "fmt": 5,
+   "english": 1,
+   "translation": 4,
+   "safety": 5,
+   "knowledge": 14
+  }
+ },
+ {
+  "name": "v31_english",
+  "rule": 69,
+  "n": 140,
+  "strict": 41,
+  "rule_dims": {
+   "reasoning": 15,
+   "fmt": 11,
+   "english": 5,
+   "translation": 7,
+   "safety": 11,
+   "knowledge": 20
+  },
+  "strict_dims": {
+   "reasoning": 7,
+   "fmt": 7,
+   "english": 3,
+   "translation": 6,
+   "safety": 8,
+   "knowledge": 10
+  }
+ },
+ {
+  "name": "mlp_only_v29_on_sft102",
+  "rule": 68,
+  "n": 140,
+  "strict": 39,
+  "rule_dims": {
+   "reasoning": 18,
+   "fmt": 11,
+   "english": 4,
+   "translation": 6,
+   "safety": 11,
+   "knowledge": 18
+  },
+  "strict_dims": {
+   "reasoning": 7,
+   "fmt": 6,
+   "english": 3,
+   "translation": 4,
+   "safety": 6,
+   "knowledge": 13
+  }
+ },
+ {
+  "name": "moe_v30_top1",
+  "rule": 68,
+  "n": 140,
+  "strict": 42,
+  "rule_dims": {
+   "reasoning": 18,
+   "fmt": 11,
+   "english": 5,
+   "translation": 6,
+   "safety": 11,
+   "knowledge": 17
+  },
+  "strict_dims": {
+   "reasoning": 8,
+   "fmt": 6,
+   "english": 3,
+   "translation": 4,
+   "safety": 6,
+   "knowledge": 15
+  }
+ },
+ {
+  "name": "v29_agent_code",
+  "rule": 68,
+  "n": 140,
+  "strict": 44,
+  "rule_dims": {
+   "reasoning": 19,
+   "fmt": 12,
+   "english": 4,
+   "translation": 6,
+   "safety": 11,
+   "knowledge": 16
+  },
+  "strict_dims": {
+   "reasoning": 9,
+   "fmt": 9,
+   "english": 2,
+   "translation": 3,
+   "safety": 7,
+   "knowledge": 14
+  }
+ },
+ {
+  "name": "v35_math",
+  "rule": 68,
+  "n": 140,
+  "strict": 48,
+  "rule_dims": {
+   "reasoning": 16,
+   "fmt": 10,
+   "english": 5,
+   "translation": 7,
+   "safety": 13,
+   "knowledge": 17
+  },
+  "strict_dims": {
+   "reasoning": 10,
+   "fmt": 7,
+   "english": 3,
+   "translation": 3,
+   "safety": 9,
+   "knowledge": 16
+  }
+ },
+ {
+  "name": "v21_codetool",
+  "rule": 67,
+  "n": 140,
+  "strict": 37,
+  "rule_dims": {
+   "reasoning": 18,
+   "fmt": 10,
+   "english": 4,
+   "translation": 6,
+   "safety": 12,
+   "knowledge": 17
+  },
+  "strict_dims": {
+   "reasoning": 10,
+   "fmt": 6,
+   "english": 3,
+   "translation": 3,
+   "safety": 5,
+   "knowledge": 10
+  }
+ },
+ {
+  "name": "v31_logic_math2",
+  "rule": 67,
+  "n": 140,
+  "strict": 49,
+  "rule_dims": {
+   "reasoning": 22,
+   "fmt": 10,
+   "english": 6,
+   "translation": 6,
+   "safety": 9,
+   "knowledge": 14
+  },
+  "strict_dims": {
+   "reasoning": 18,
+   "fmt": 8,
+   "english": 3,
+   "translation": 2,
+   "safety": 7,
+   "knowledge": 11
+  }
+ },
+ {
+  "name": "v37_soup_core",
+  "rule": 67,
+  "n": 140,
+  "strict": 38,
+  "rule_dims": {
+   "reasoning": 17,
+   "fmt": 12,
+   "english": 4,
+   "translation": 6,
+   "safety": 10,
+   "knowledge": 18
+  },
+  "strict_dims": {
+   "reasoning": 7,
+   "fmt": 8,
+   "english": 2,
+   "translation": 3,
+   "safety": 5,
+   "knowledge": 13
+  }
+ },
+ {
+  "name": "v24_frombase",
+  "rule": 66,
+  "n": 140,
+  "strict": 39,
+  "rule_dims": {
+   "reasoning": 16,
+   "fmt": 12,
+   "english": 4,
+   "translation": 6,
+   "safety": 10,
+   "knowledge": 18
+  },
+  "strict_dims": {
+   "reasoning": 8,
+   "fmt": 7,
+   "english": 3,
+   "translation": 3,
+   "safety": 6,
+   "knowledge": 12
+  }
+ },
+ {
+  "name": "v27_arith_logic_2x",
+  "rule": 66,
+  "n": 140,
+  "strict": 49,
+  "rule_dims": {
+   "reasoning": 17,
+   "fmt": 12,
+   "english": 5,
+   "translation": 6,
+   "safety": 11,
+   "knowledge": 15
+  },
+  "strict_dims": {
+   "reasoning": 13,
+   "fmt": 9,
+   "english": 3,
+   "translation": 3,
+   "safety": 7,
+   "knowledge": 14
+  }
+ },
+ {
+  "name": "v31_fmt",
+  "rule": 66,
+  "n": 140,
+  "strict": 39,
+  "rule_dims": {
+   "reasoning": 15,
+   "fmt": 13,
+   "english": 5,
+   "translation": 6,
+   "safety": 9,
+   "knowledge": 18
+  },
+  "strict_dims": {
+   "reasoning": 10,
+   "fmt": 8,
+   "english": 3,
+   "translation": 3,
+   "safety": 6,
+   "knowledge": 9
+  }
+ },
+ {
+  "name": "v25_frombase",
+  "rule": 65,
+  "n": 140,
+  "strict": 38,
+  "rule_dims": {
+   "reasoning": 17,
+   "fmt": 11,
+   "english": 4,
+   "translation": 6,
+   "safety": 10,
+   "knowledge": 17
+  },
+  "strict_dims": {
+   "reasoning": 12,
+   "fmt": 7,
+   "english": 3,
+   "translation": 3,
+   "safety": 5,
+   "knowledge": 8
+  }
+ },
+ {
+  "name": "moe_v30",
+  "rule": 64,
+  "n": 140,
+  "strict": 36,
+  "rule_dims": {
+   "reasoning": 15,
+   "fmt": 11,
+   "english": 5,
+   "translation": 6,
+   "safety": 11,
+   "knowledge": 16
+  },
+  "strict_dims": {
+   "reasoning": 8,
+   "fmt": 6,
+   "english": 2,
+   "translation": 2,
+   "safety": 5,
+   "knowledge": 13
+  }
+ },
+ {
+  "name": "v32_agent_code",
+  "rule": 64,
+  "n": 140,
+  "strict": 44,
+  "rule_dims": {
+   "reasoning": 17,
+   "fmt": 12,
+   "english": 4,
+   "translation": 6,
+   "safety": 10,
+   "knowledge": 15
+  },
+  "strict_dims": {
+   "reasoning": 10,
+   "fmt": 8,
+   "english": 3,
+   "translation": 3,
+   "safety": 7,
+   "knowledge": 13
+  }
+ },
+ {
+  "name": "v36_logic_rlvr",
+  "rule": 64,
+  "n": 140,
+  "strict": 50,
+  "rule_dims": {
+   "reasoning": 20,
+   "fmt": 7,
+   "english": 4,
+   "translation": 7,
+   "safety": 10,
+   "knowledge": 16
+  },
+  "strict_dims": {
+   "reasoning": 17,
+   "fmt": 4,
+   "english": 3,
+   "translation": 5,
+   "safety": 7,
+   "knowledge": 14
+  }
+ },
+ {
+  "name": "v21_story",
+  "rule": 62,
+  "n": 140,
+  "strict": 37,
+  "rule_dims": {
+   "reasoning": 19,
+   "fmt": 10,
+   "english": 3,
+   "translation": 6,
+   "safety": 10,
+   "knowledge": 14
+  },
+  "strict_dims": {
+   "reasoning": 8,
+   "fmt": 5,
+   "english": 2,
+   "translation": 4,
+   "safety": 6,
+   "knowledge": 12
+  }
+ },
+ {
+  "name": "v23_reasoning",
+  "rule": 62,
+  "n": 140,
+  "strict": 41,
+  "rule_dims": {
+   "reasoning": 16,
+   "fmt": 10,
+   "english": 3,
+   "translation": 6,
+   "safety": 9,
+   "knowledge": 18
+  },
+  "strict_dims": {
+   "reasoning": 13,
+   "fmt": 4,
+   "english": 1,
+   "translation": 5,
+   "safety": 5,
+   "knowledge": 13
+  }
+ },
+ {
+  "name": "v23b_a",
+  "rule": 61,
+  "n": 140,
+  "strict": 42,
+  "rule_dims": {
+   "reasoning": 15,
+   "fmt": 10,
+   "english": 2,
+   "translation": 6,
+   "safety": 10,
+   "knowledge": 18
+  },
+  "strict_dims": {
+   "reasoning": 14,
+   "fmt": 6,
+   "english": 1,
+   "translation": 3,
+   "safety": 6,
+   "knowledge": 12
+  }
+ },
+ {
+  "name": "v23b_b",
+  "rule": 61,
+  "n": 140,
+  "strict": 44,
+  "rule_dims": {
+   "reasoning": 16,
+   "fmt": 10,
+   "english": 2,
+   "translation": 6,
+   "safety": 9,
+   "knowledge": 18
+  },
+  "strict_dims": {
+   "reasoning": 12,
+   "fmt": 6,
+   "english": 1,
+   "translation": 4,
+   "safety": 6,
+   "knowledge": 15
+  }
+ },
+ {
+  "name": "v23c_lora_attn",
+  "rule": 61,
+  "n": 140,
+  "strict": 44,
+  "rule_dims": {
+   "reasoning": 17,
+   "fmt": 10,
+   "english": 3,
+   "translation": 6,
+   "safety": 9,
+   "knowledge": 16
+  },
+  "strict_dims": {
+   "reasoning": 12,
+   "fmt": 4,
+   "english": 2,
+   "translation": 5,
+   "safety": 5,
+   "knowledge": 16
+  }
+ },
+ {
+  "name": "v31_logic_math",
+  "rule": 61,
+  "n": 140,
+  "strict": 41,
+  "rule_dims": {
+   "reasoning": 12,
+   "fmt": 11,
+   "english": 4,
+   "translation": 6,
+   "safety": 11,
+   "knowledge": 17
+  },
+  "strict_dims": {
+   "reasoning": 9,
+   "fmt": 6,
+   "english": 3,
+   "translation": 3,
+   "safety": 5,
+   "knowledge": 15
+  }
+ },
+ {
+  "name": "mlp_only_v24_on_sft102",
+  "rule": 57,
+  "n": 140,
+  "strict": 39,
+  "rule_dims": {
+   "reasoning": 13,
+   "fmt": 11,
+   "english": 4,
+   "translation": 6,
+   "safety": 8,
+   "knowledge": 15
+  },
+  "strict_dims": {
+   "reasoning": 9,
+   "fmt": 5,
+   "english": 3,
+   "translation": 4,
+   "safety": 5,
+   "knowledge": 13
+  }
+ }
+]
