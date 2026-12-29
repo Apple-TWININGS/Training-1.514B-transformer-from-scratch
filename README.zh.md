@@ -65,11 +65,12 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 | V36 逻辑 RLVR | v2 | 610 281；logic 探针 21（base 33）；300 题 2.0%=base → 失败 |
 | V37 soup_all / soup_core / ties5 | v2 | 337 / 326 / 321；hybrid 357 / 346 / 345；**v3 350 / 339 / 337** |
 | V38 soup 搜索 | v3 | V28-add 344；V28+DPO 342；高 V32+V28 **350**（平 soup_all，general140 84）；knowfmt 345；TIES6 **general140 92**，总分 340 |
+| V38_multitask SFT | v3 | 610 **313**（general140_v25 77/140）；低于 base 333 → 负结果 |
 
 - **外部参考（官方、固定小样本）**：CMMLU-150 和 IFEval-150 在 `docs/bench/external_small/`；见 [外部 CMMLU/IFEval 报告](docs/bench/external-cmmlu-ifeval-20261229.md)。
 - **四把尺子（610-v2 同批答卷）**：规则 base 319 / soup_all 337；hybrid 历史语义（旧榜协议）base 341 / soup_all 357；独立历史 rubric base 233 / soup_all 254；独立严格 0/1 base 208 / soup_all 230、V32 243。**208 是严格下界，不是旧榜语义分。** 详见 [四把尺子报告](docs/bench/ruler-decomposition-20261229.md)。
 - **均衡 general140_v25**：reasoning 35（算术 9、应用题 9、逻辑 9、代码 8）、knowledge 25、fmt 20、safety 20、英语 20、翻译 20；base 83/140、ties5 90、V28 87、soup_all 85。详见 [610-v3 / general140_v25 报告](docs/bench/general140-balanced-v25-20261229.md)。
-- **负结果保留**：MLP-only 专家/MoE 线、V35 数学、V36 逻辑 RLVR；不当作通用增益。
+- **负结果保留**：MLP-only 专家/MoE 线、V35 数学、V36 逻辑 RLVR、V38_multitask SFT；不当作通用增益。
 
 ## SFT-10 谱系结果
 

@@ -2306,8 +2306,9 @@ measured on the same 610-v2 answers (rule base 319 / soup\_all 337; hybrid-histo
 357; independent historical-rubric 233 / 254; independent strict 208 / 230, V32 243; 208 is a
 strict lower bound, not the old semantic score).  A V38 multi-task SFT arm (30{,}000 rows:
 knowledge, format, agent+code, translation and English expert mixes, math/logic and 8{,}000
-rows of SFT-10.2 replay; lr $3\times10^{-7}$, 1{,}200 steps, from SFT-10.2) is launched and
-has no result at the time of writing.
+rows of SFT-10.2 replay; lr $3\times10^{-7}$, 1{,}200 steps, from SFT-10.2) has finished and scores
+313/610 on 610-v3 (general140\_v25 77/140), below the released base at 333/610; we keep it as a
+negative result.
 
 \paragraph{Official external small panels.}
 To complement the internal ruler without self-written questions, we freeze small subsets of two
