@@ -193,9 +193,11 @@ The current primary board is 610-v3 = 470 core items + the balanced 140-item gen
 (35 reasoning, 25 knowledge, 20 format, 20 safety, 20 English, 20 translation); five v25 ids were
 replaced after a near-duplicate audit and all numbers use the clean final subset.  With the rule
 ruler, the released SFT-10.2 base scores 333/610 (83/140 on general140\_v25) and V37
-\texttt{soup\_all} scores 350/610 (85/140), the current best.  V38 weight soups do not exceed
-it: equal-weight V28 add 344, V28+DPO 342, knowfmt 345, TIES6 340 (general140 92, the highest on
-that slice), and high-V32+V28 ties the total at 350 with 84/140.  These are v3 rule-v5 numbers;
+\texttt{soup\_all} scores 350/610 (85/140).  Most V38 weight soups do not exceed it: equal-weight
+V28 add 344, V28+DPO 342, knowfmt 345, TIES6 340 (general140 92, the highest on that slice), and
+high-V32+V28 ties the total at 350 with 84/140; a V28-replaces-V34 soup at the same 0.12 weight
+reaches 351/610 (85/140), one item above soup\_all and the highest rule point estimate, recorded
+as directional only.  These are v3 rule-v5 numbers;
 no semantic re-judge has been run on v3, v1/v2/v3 are not comparable, and the four rulers remain
 measured on the same 610-v2 answers (rule base 319 / soup\_all 337; hybrid 341 / 357;
 independent historical-rubric 233 / 254; independent strict 208 / 230, V32 243; 208 is a strict

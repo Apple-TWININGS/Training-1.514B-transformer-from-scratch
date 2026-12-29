@@ -70,9 +70,9 @@
 | V38 soup_v32_20_v28（V32 .20、V28 .10，base .36） | 84 | **350** | 与 soup_all 并列总分，general140 低 1 |
 | V38 soup_knowfmt（知识 .16、格式 .16、翻译 .12） | 85 | 345 | general140 持平，总分低 |
 | V38 ties6_v28（TIES v2，六专家含 V28） | **92** | 340 | general140 最高，但总分低 |
+| **V38 soup_v28_replace（V28 以 .12 替换 V34）** | 85 | **351** | 0.40 base + .12×[V31 知识、V31 格式、V32 Agent+代码、V33-DPO2、V28 英语]；+1 题，方向性 |
 
-- **结论**：本批 soup 搜索没有超过 soup_all 的 350；高 V32+V28 追平总分但 general140 略低；TIES6 拿到最高 general140 92，却牺牲总分。**soup_all 仍是当前综合最好；ties6 是“通用子集优先”的备选。**
-- 下一步权重搜索更值得做的是“**替换** V34 为 V28（保留 .12 权重）”，而不是等权再加一个 V28；本批等权加 V28 的两次尝试均掉分。
+- **结论**：本批等权加 V28、换 DPO、加权知识/格式、TIES6 都没有超过 soup_all 的 350（高 V32+V28 追平 350 但 general140 略低；TIES6 拿到最高 general140 92 却牺牲总分）。**后续“V28 替换 V34（保留 .12 权重）”的候选 `V38 soup_v28_replace` 得到 610-v3 351、general140_v25 85，比 soup_all 高 1 题且通用子集持平，成为规则口径当前最高的点估计**；+1 题只作方向，不做显著性宣称，该候选尚未跑语义尺子（语义判仍只在 610-v2 答卷上）。`ties6` 仍是“通用子集优先”的备选。
 
 ## 4. 训练数据污染审计
 
@@ -88,6 +88,7 @@
 - v2 的 `docs/bench/general140_v24.jsonl` 原样保留；v25 文件不删除旧题文件。
 - 测试：`tests/test_general140_v25.py`（构成、参考答案、空/假答案、v3 装载）；v24/v2 测试继续跑。
 - 种子数据：`.cache/new_expert_work/v33/general140_v25/`（base 定稿、10 个种子 new65、patch5、5 个 soup 610v3）；远端 `/root/autodl-tmp/eval/general140_v25/`。
-- 外部参考（官方 CMMLU/IFEval 小卷）：见 [external CMMLU/IFEval 报告](external-cmmlu-ifeval-20261229.md)。
+- 外部参考（官方固定小卷）：Panel A [CMMLU-150/IFEval-150](external-cmmlu-ifeval-20261229.md)；Panel B [GSM8K-100/BFCL-100](external-gsm8k-bfcl-20261229.md)。
+- V38 soup_v28_replace：checkpoint `/root/autodl-tmp/quality_new_experts/v38_merge/v38_soup_v28_replace.pt`；答案/分数 `/root/autodl-tmp/eval/board/v38_soup_v28_replace_610v3.jsonl` / `_score.json`；本地副本 `.cache/v38_soup_v28_replace_610v3.jsonl`（general140_v25 切片 = 85/140：reasoning 12/35、knowledge 18/25、fmt 12/20、safety 17/20、english 10/20、translation 16/20）。
 
 （2026-12-29；内部审计；v25 为均衡主集，v24 为 hard-stress。）

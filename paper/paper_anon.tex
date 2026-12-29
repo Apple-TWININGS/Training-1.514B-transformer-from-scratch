@@ -2294,13 +2294,16 @@ general140\_v25), scored by the deterministic \texttt{judge\_v5} rule.  v25 cont
 reasoning (9 arithmetic, 9 applied, 9 logic, 8 code reading), 25 knowledge, 20 format, 20
 safety, 20 English and 20 translation items; five v25 ids were replaced after a near-duplicate
 check against the training mixtures found 5 hits, and all numbers below use the clean final
-subset.  On 610-v3 the released SFT-10.2 base scores \textbf{333/610} (83/140 on
-general140\_v25) and V37 \texttt{soup\_all} scores \textbf{350/610} (85/140), the current
-internal single-model best under the rule ruler.  V38 weight-soup candidates do not exceed it:
-an equal-weight add of V28 to the V37 recipe gives 344 (general140 82), the same with DPO 342
-(82), knowledge/format-weighted 345 (85), and TIES6 reaches 92/140 on general140 but only
-340/610; a high-V32+V28 soup (V32 0.20, V28 0.10) ties the total at \textbf{350/610} with
-84/140, so the tie goes to the higher general slice.  These are all v3 rule-v5 numbers: no
+subset.  On 610-v3 the released SFT-10.2 base scores 333/610 (83/140 on general140\_v25) and
+V37 \texttt{soup\_all} scores 350/610 (85/140).  Most V38 weight-soup candidates do not
+exceed it: an equal-weight add of V28 to the V37 recipe gives 344 (general140 82), the same
+with DPO 342 (82), knowledge/format-weighted 345 (85), and TIES6 reaches 92/140 on general140
+but only 340/610; a high-V32+V28 soup (V32 0.20, V28 0.10) ties the total at 350/610 with
+84/140.  A follow-up candidate that replaces V34 with V28 at the same 0.12 weight (0.40 base
++ 0.12 each of V31 knowledge, V31 format, V32 Agent+Code, V33-DPO2 and V28 English) scores
+\textbf{351/610} with 85/140 on general140\_v25: one item above soup\_all, the highest rule
+point estimate, with the same general slice; we record the +1 item as directional only and
+have not run semantic rulers on this candidate.  These are all v3 rule-v5 numbers: no
 semantic re-judge has been run on v3, v1/v2/v3 are not comparable, and the four rulers stay
 measured on the same 610-v2 answers (rule base 319 / soup\_all 337; hybrid-historical 341 /
 357; independent historical-rubric 233 / 254; independent strict 208 / 230, V32 243; 208 is a

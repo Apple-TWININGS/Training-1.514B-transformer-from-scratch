@@ -2,13 +2,13 @@
 
 
 
-## 2026-12-29 傍晚更新：610-v3 / general140_v25、V38 soup、外部小卷 Panel A
+## 2026-12-29 傍晚更新：610-v3 / general140_v25、V38 soup、外部小卷 Panel A/B
 
-> 本节最新，优先于下文。英文论文四个变体（`paper/paper.tex`、`paper_anon.tex`、`paper_tmlr.tex`、`paper_workshop.tex`）已同步：Status 节新增本日两段，并把 v1 的 334 与 v3 的 333 分开标注。报告：[general140_v25 / 610-v3](bench/general140-balanced-v25-20261229.md)、[外部 CMMLU/IFEval](bench/external-cmmlu-ifeval-20261229.md)。
+> 本节最新，优先于下文。英文论文四个变体（`paper/paper.tex`、`paper_anon.tex`、`paper_tmlr.tex`、`paper_workshop.tex`）已同步：Status 节新增本日两段，并把 v1 的 334 与 v3 的 333 分开标注。报告：[general140_v25 / 610-v3](bench/general140-balanced-v25-20261229.md)、[外部 CMMLU/IFEval](bench/external-cmmlu-ifeval-20261229.md)、[外部 GSM8K/BFCL](bench/external-gsm8k-bfcl-20261229.md)。
 
 **610-v3 是新的主榜**：`610-v3 = 470 core + general140_v25 140`。v25 分布：reasoning 35（算术 9 / 应用 9 / 逻辑 9 / 代码 8）、knowledge 25、fmt 20、safety 20（危机 7 / 拒答 7 / 不误拒 6）、English 20、translation 20。初版 5 题（id 3144/3185/3187/3195/3204）与训练混合 near≥0.70，已换新题并重审 0 命中；当前所有数字为 patch 后版本。610-v3 与 v1/v2 不可互比。
 
-**种子与 V38 soup（610-v3 / general140_v25，规则 v5）**：base SFT-10.2 333（v25 83）；V37 soup_all **350（85，当前综合最好）**、soup_core 339（80）、ties5 337（90）；V32 Agent+Code 337（82）；V28 322（87）；V33-DPO 320（85）；V33-DPO2 322（84）；V31 knowledge 325（82）；V31 fmt 330（80）；V34 309（81）；V38：等权加 V28 344（82）、V28+DPO 342（82）、knowfmt 345（85）、TIES6_v28 340（**general140 92 最高**）、高 V32+V28（.20/.10）350（84，平总分但 general140 低 1）。**本轮没有 soup 超过 soup_all 的 350；等权再加 V28 两次掉分，不再做。**
+**种子与 V38 soup（610-v3 / general140_v25，规则 v5）**：base SFT-10.2 333（v25 83）；V37 soup_all 350（85）、soup_core 339（80）、ties5 337（90）；V32 Agent+Code 337（82）；V28 322（87）；V33-DPO 320（85）；V33-DPO2 322（84）；V31 knowledge 325（82）；V31 fmt 330（80）；V34 309（81）；V38：等权加 V28 344（82）、V28+DPO 342（82）、knowfmt 345（85）、TIES6_v28 340（**general140 92 最高**）、高 V32+V28（.20/.10）350（84，平总分但 general140 低 1）；**V38 soup_v28_replace（V34 以同样 .12 权重换成 V28：0.40 base + .12×[V31 知识、V31 格式、V32 Agent+代码、V33-DPO2、V28 英语]）351/610（general140_v25 85/140）——比 soup_all 高 1 题，为规则口径当前最高的点估计**；+1 题只作方向性、不做显著性宣称，该候选尚未跑语义判。等权再加 V28 的两次尝试掉分，不再做。
 
 **口径**：610-v3 只跑过规则 v5；strict/hybrid 语义判只在 610-v2 上跑过。四把尺子仍是 610-v2 同批答卷：规则 base 319 / soup_all 337；hybrid 历史 base 341 / soup_all 357；独立历史 base 233 / soup_all 254；独立严格 base 208 / soup_all 230、V32 243（208 是严格下界，不是旧榜语义分）。judge_v6 的 610-v2 分数（base 314、soup_all 333）与 v5 分开报。
 
