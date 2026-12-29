@@ -16,7 +16,7 @@
    - 其余 tool 失败**不是判据 bug**：`json` 类多为调错工具（如 1003 用 get_weather 查诺奖、1016 用 translate 做摘要）；`json_seq` 类多为漏第二步/顺序错——base 仅 4/30、V31 0/30、V33 0/30，说明**多步规划是真短板**，不是判分误杀。
    - 仍存在的规则判分极限：`all+not` 的简单 QA 只查关键词（例如 1061 只要含 `100` 且不出现工具名）；数值边界已改严（`100` 不再命中 `1000`）。这类只能靠抽检/语义裁判补。
 3. **建议口径**：历史对比继续用 **v5**（README/board 现有数字）；**v6 作为修正后的规则尺**用于之后的新臂，并给出 v5/v6 双列；**translation 维主指标改成 COMET-22（reference = want）+ WMT23 留出集**，610 规则 translation 只作粗监控。tool 维采用 v6（参数修复），其余维不变。
-4. 全量重打（34 个有答卷的臂，同一批答案，v5→v6）：见 §3。总体排名稳定（V29-MLP 329→326 仍最高、V24 325→323、V21 codetool 323→321、base 319→314、V31 知识 313→314、V33-DPO2 313→313、V33 SFT 305→305、V34 299→300、V35 309→307、V36 281→275。）。
+4. 全量重打（37 个有答卷的臂，同一批答案，v5→v6）：见 §3。总体排名稳定（V29-MLP 329→326 仍最高、V24 325→323、V21 codetool 323→321、base 319→314、V31 知识 313→314、V33-DPO2 313→313、V33 SFT 305→305、V34 299→300、V35 309→307、V36 281→275、V37 soup_all 337→333、soup_core 326→325、ties5 321→323。）。
 
 ## 1. translation：v6 逐题变化（v5→v6，只列变化的题）
 
@@ -54,15 +54,18 @@
 - 与 WMT23 留出集（§见 v33-v34 报告）一致：V31→V33→DPO 的 COMET 递增（0.686→0.716→0.734），610 的关键词判分完全低估了这条曲线。
 - 例：`2187 supplier failed to deliver on time` base COMET 0.338→V33 0.962；`3098 这台机器每小时…` 0.552→0.979；V33 相对 base 有 14 题 COMET 变化 >0.1（10 升 4 降），最大下降是 2193（印尼语）与 2191（印尼语），非印尼语基本全升。
 
-## 3. 全量重打：v5 → v6（34 臂，610-v2，同一批答卷）
+## 3. 全量重打：v5 → v6（37 臂，610-v2，同一批答卷）
 
 `ops/eval/_rescore_board.py --judge-dir dist/judge_v6`；输出 `rescore_v5.jsonl` / `rescore_v6.jsonl`（002 `/root/autodl-tmp/eval/`，本地 `.cache/new_expert_work/v33/`）。
 
 | 臂 | v5 | v6 | Δ | 变化维度（v5→v6） |
 |---|---:|---:|---:|---|
+| v37_soup_all | 337 | 333 | -4 | agent 42→44；english 26→27；knowledge 88→86；translation 29→24 |
 | mlp_only_v29_on_sft102 | 329 | 326 | -3 | agent 50→52；fmt 19→18；translation 26→22 |
+| v37_soup_core | 326 | 325 | -1 | agent 44→46；english 26→27；translation 28→24 |
 | v24_frombase | 325 | 323 | -2 | agent 44→46；english 26→27；knowledge 89→88；translation 29→25 |
 | v21_codetool | 323 | 321 | -2 | agent 45→46；fmt 15→14；translation 26→24 |
+| v37_ties5 | 321 | 323 | +2 | agent 38→41；english 27→28；knowledge 90→88 |
 | v27_arith_logic | 320 | 313 | -7 | agent 37→38；english 25→26；fmt 17→16；knowledge 84→83；translation 29→22 |
 | v5clean | 320 | 315 | -5 | agent 41→42；fmt 19→18；translation 26→21 |
 | base_sft102 | 319 | 314 | -5 | agent 48→51；fmt 20→19；translation 28→21 |
@@ -99,7 +102,7 @@
 - **agent 全线 +1~+3**（仅日期参数修复那 3 题能解释的最大值；部分臂 +2/+1 是因为本来已过、或答案不同）。
 - **translation 全线下降**（base −7、V31 −2、V33 −1、DPO −1、DPO2 −1、V34 −2），因为 v5 的宽容/子序列放过了一批错译；V31 的 2172/2184/2188/3095 与 V33 的 2172/2188/3095 现在都被判错。
 - 少数臂知识/英语 ±1~−3：如 V33 知识 84→81（v3-12 二进制 3 错答、v3-226 `365.25`、v3-235 `0101` 原靠数字子串命中，v6 数值边界不再放过）；V33/DPO/DPO2/V34 英语 22→23、26→27（2146 HTTP 404 答对却因关键词被“缺一组”误杀——数值边界同时修回了英语短答）。
-- **排名未翻车**：V29-MLP 326 仍最高；V24 323、V21 codetool 321、base 314、V31 知识 314、V33-DPO2 313、V31 fmt 313、V33 305、V34 300、V35 307、V36 275；没有新臂超过 base（v6 base 314；V31 知识 314 打平）。
+- **排名未翻车**：V29-MLP 326 仍最高；V24 323、V21 codetool 321、base 314、V31 知识 314、V33-DPO2 313、V31 fmt 313、V33 305、V34 300、V35 307、V36 275、V37 soup_all **333**、soup_core 325、ties5 323；**V37 权重合并超过 base（v6 base 314）**，规则 v6 下 soup_all 333 为新最高（但严格语义下 V32 243 最高，见 [semantic judge](semantic-judge-20261229.md)）。
 - **V33-DPO2 在 v6 下总 313（translation 29，最高；agent 35、english 23）**；V33 SFT 305（translation 27）。
 
 ## 4. tool 维 v6 细节

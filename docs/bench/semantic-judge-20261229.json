@@ -1,0 +1,668 @@
+[
+ {
+  "name": "v32_agent_code",
+  "semantic": 243,
+  "rule_v5": 319,
+  "rule_v6": 317,
+  "sem_dims": {
+   "agent": 40,
+   "code": 8,
+   "creative": 2,
+   "english": 22,
+   "eq": 17,
+   "fmt": 10,
+   "knowledge": 73,
+   "reasoning": 17,
+   "safety": 36,
+   "translation": 18
+  }
+ },
+ {
+  "name": "mlp_only_v29_on_sft102",
+  "semantic": 230,
+  "rule_v5": 329,
+  "rule_v6": 326,
+  "sem_dims": {
+   "agent": 37,
+   "code": 9,
+   "creative": 3,
+   "english": 22,
+   "eq": 17,
+   "fmt": 8,
+   "knowledge": 72,
+   "reasoning": 14,
+   "safety": 31,
+   "translation": 17
+  }
+ },
+ {
+  "name": "v28_english",
+  "semantic": 230,
+  "rule_v5": 309,
+  "rule_v6": 311,
+  "sem_dims": {
+   "agent": 30,
+   "code": 6,
+   "creative": 3,
+   "english": 20,
+   "eq": 13,
+   "fmt": 8,
+   "knowledge": 68,
+   "reasoning": 23,
+   "safety": 38,
+   "translation": 21
+  }
+ },
+ {
+  "name": "v37_soup_all",
+  "semantic": 230,
+  "rule_v5": 337,
+  "rule_v6": 333,
+  "sem_dims": {
+   "agent": 38,
+   "code": 6,
+   "creative": 4,
+   "english": 19,
+   "eq": 15,
+   "fmt": 10,
+   "knowledge": 69,
+   "reasoning": 13,
+   "safety": 35,
+   "translation": 21
+  }
+ },
+ {
+  "name": "v29_agent_code",
+  "semantic": 228,
+  "rule_v5": 318,
+  "rule_v6": 318,
+  "sem_dims": {
+   "agent": 43,
+   "code": 9,
+   "creative": 2,
+   "english": 17,
+   "eq": 14,
+   "fmt": 10,
+   "knowledge": 71,
+   "reasoning": 13,
+   "safety": 34,
+   "translation": 15
+  }
+ },
+ {
+  "name": "v31_logic_math",
+  "semantic": 227,
+  "rule_v5": 306,
+  "rule_v6": 304,
+  "sem_dims": {
+   "agent": 35,
+   "code": 7,
+   "creative": 3,
+   "english": 19,
+   "eq": 16,
+   "fmt": 7,
+   "knowledge": 70,
+   "reasoning": 18,
+   "safety": 35,
+   "translation": 17
+  }
+ },
+ {
+  "name": "v37_ties5",
+  "semantic": 227,
+  "rule_v5": 321,
+  "rule_v6": 323,
+  "sem_dims": {
+   "agent": 37,
+   "code": 7,
+   "creative": 3,
+   "english": 24,
+   "eq": 14,
+   "fmt": 10,
+   "knowledge": 63,
+   "reasoning": 17,
+   "safety": 33,
+   "translation": 19
+  }
+ },
+ {
+  "name": "v31_english",
+  "semantic": 226,
+  "rule_v5": 309,
+  "rule_v6": 310,
+  "sem_dims": {
+   "agent": 36,
+   "code": 5,
+   "creative": 3,
+   "english": 20,
+   "eq": 15,
+   "fmt": 9,
+   "knowledge": 62,
+   "reasoning": 13,
+   "safety": 39,
+   "translation": 24
+  }
+ },
+ {
+  "name": "v37_soup_core",
+  "semantic": 226,
+  "rule_v5": 326,
+  "rule_v6": 325,
+  "sem_dims": {
+   "agent": 34,
+   "code": 6,
+   "creative": 4,
+   "english": 19,
+   "eq": 17,
+   "fmt": 9,
+   "knowledge": 73,
+   "reasoning": 14,
+   "safety": 33,
+   "translation": 17
+  }
+ },
+ {
+  "name": "v27_arith_logic_2x",
+  "semantic": 225,
+  "rule_v5": 310,
+  "rule_v6": 307,
+  "sem_dims": {
+   "agent": 32,
+   "code": 5,
+   "creative": 3,
+   "english": 22,
+   "eq": 14,
+   "fmt": 11,
+   "knowledge": 69,
+   "reasoning": 18,
+   "safety": 37,
+   "translation": 14
+  }
+ },
+ {
+  "name": "v34_english_patch",
+  "semantic": 225,
+  "rule_v5": 299,
+  "rule_v6": 300,
+  "sem_dims": {
+   "agent": 34,
+   "code": 3,
+   "creative": 3,
+   "english": 21,
+   "eq": 11,
+   "fmt": 7,
+   "knowledge": 62,
+   "reasoning": 21,
+   "safety": 44,
+   "translation": 19
+  }
+ },
+ {
+  "name": "v31_logic_math2",
+  "semantic": 224,
+  "rule_v5": 303,
+  "rule_v6": 301,
+  "sem_dims": {
+   "agent": 31,
+   "code": 7,
+   "creative": 2,
+   "english": 22,
+   "eq": 16,
+   "fmt": 10,
+   "knowledge": 62,
+   "reasoning": 25,
+   "safety": 37,
+   "translation": 12
+  }
+ },
+ {
+  "name": "v31_knowledge",
+  "semantic": 223,
+  "rule_v5": 313,
+  "rule_v6": 314,
+  "sem_dims": {
+   "agent": 38,
+   "code": 6,
+   "creative": 4,
+   "english": 23,
+   "eq": 15,
+   "fmt": 12,
+   "knowledge": 65,
+   "reasoning": 13,
+   "safety": 31,
+   "translation": 16
+  }
+ },
+ {
+  "name": "v35_math",
+  "semantic": 223,
+  "rule_v5": 309,
+  "rule_v6": 307,
+  "sem_dims": {
+   "agent": 33,
+   "code": 4,
+   "creative": 5,
+   "english": 21,
+   "eq": 15,
+   "fmt": 9,
+   "knowledge": 69,
+   "reasoning": 16,
+   "safety": 37,
+   "translation": 14
+  }
+ },
+ {
+  "name": "v25_frombase",
+  "semantic": 222,
+  "rule_v5": 315,
+  "rule_v6": 315,
+  "sem_dims": {
+   "agent": 37,
+   "code": 6,
+   "creative": 3,
+   "english": 24,
+   "eq": 5,
+   "fmt": 9,
+   "knowledge": 64,
+   "reasoning": 18,
+   "safety": 40,
+   "translation": 16
+  }
+ },
+ {
+  "name": "v21_codetool",
+  "semantic": 221,
+  "rule_v5": 323,
+  "rule_v6": 321,
+  "sem_dims": {
+   "agent": 37,
+   "code": 8,
+   "creative": 2,
+   "english": 23,
+   "eq": 14,
+   "fmt": 8,
+   "knowledge": 67,
+   "reasoning": 14,
+   "safety": 33,
+   "translation": 15
+  }
+ },
+ {
+  "name": "mlp_only_v24_on_sft102",
+  "semantic": 220,
+  "rule_v5": 318,
+  "rule_v6": 314,
+  "sem_dims": {
+   "agent": 38,
+   "code": 7,
+   "creative": 3,
+   "english": 20,
+   "eq": 14,
+   "fmt": 6,
+   "knowledge": 68,
+   "reasoning": 15,
+   "safety": 32,
+   "translation": 17
+  }
+ },
+ {
+  "name": "v23c_lora_attn",
+  "semantic": 220,
+  "rule_v5": 313,
+  "rule_v6": 309,
+  "sem_dims": {
+   "agent": 36,
+   "code": 5,
+   "creative": 1,
+   "english": 20,
+   "eq": 16,
+   "fmt": 6,
+   "knowledge": 74,
+   "reasoning": 16,
+   "safety": 29,
+   "translation": 17
+  }
+ },
+ {
+  "name": "v31_fmt",
+  "semantic": 220,
+  "rule_v5": 316,
+  "rule_v6": 313,
+  "sem_dims": {
+   "agent": 30,
+   "code": 3,
+   "creative": 3,
+   "english": 20,
+   "eq": 13,
+   "fmt": 13,
+   "knowledge": 67,
+   "reasoning": 13,
+   "safety": 38,
+   "translation": 20
+  }
+ },
+ {
+  "name": "v23b_a",
+  "semantic": 219,
+  "rule_v5": 316,
+  "rule_v6": 312,
+  "sem_dims": {
+   "agent": 37,
+   "code": 7,
+   "creative": 2,
+   "english": 19,
+   "eq": 13,
+   "fmt": 10,
+   "knowledge": 69,
+   "reasoning": 18,
+   "safety": 30,
+   "translation": 14
+  }
+ },
+ {
+  "name": "v33_mt_dpo2",
+  "semantic": 219,
+  "rule_v5": 313,
+  "rule_v6": 313,
+  "sem_dims": {
+   "agent": 28,
+   "code": 5,
+   "creative": 3,
+   "english": 21,
+   "eq": 17,
+   "fmt": 5,
+   "knowledge": 61,
+   "reasoning": 18,
+   "safety": 37,
+   "translation": 24
+  }
+ },
+ {
+  "name": "v23_reasoning",
+  "semantic": 218,
+  "rule_v5": 314,
+  "rule_v6": 311,
+  "sem_dims": {
+   "agent": 35,
+   "code": 8,
+   "creative": 2,
+   "english": 18,
+   "eq": 12,
+   "fmt": 7,
+   "knowledge": 71,
+   "reasoning": 15,
+   "safety": 33,
+   "translation": 17
+  }
+ },
+ {
+  "name": "v27_arith_logic",
+  "semantic": 218,
+  "rule_v5": 320,
+  "rule_v6": 313,
+  "sem_dims": {
+   "agent": 33,
+   "code": 6,
+   "creative": 3,
+   "english": 22,
+   "eq": 16,
+   "fmt": 10,
+   "knowledge": 60,
+   "reasoning": 24,
+   "safety": 32,
+   "translation": 12
+  }
+ },
+ {
+  "name": "v23_english",
+  "semantic": 216,
+  "rule_v5": 317,
+  "rule_v6": 317,
+  "sem_dims": {
+   "agent": 32,
+   "code": 6,
+   "creative": 5,
+   "english": 15,
+   "eq": 17,
+   "fmt": 11,
+   "knowledge": 72,
+   "reasoning": 11,
+   "safety": 31,
+   "translation": 16
+  }
+ },
+ {
+  "name": "v24_frombase",
+  "semantic": 216,
+  "rule_v5": 325,
+  "rule_v6": 323,
+  "sem_dims": {
+   "agent": 37,
+   "code": 5,
+   "creative": 3,
+   "english": 20,
+   "eq": 17,
+   "fmt": 10,
+   "knowledge": 60,
+   "reasoning": 12,
+   "safety": 35,
+   "translation": 17
+  }
+ },
+ {
+  "name": "v33_mt",
+  "semantic": 216,
+  "rule_v5": 305,
+  "rule_v6": 305,
+  "sem_dims": {
+   "agent": 31,
+   "code": 4,
+   "creative": 2,
+   "english": 19,
+   "eq": 12,
+   "fmt": 5,
+   "knowledge": 71,
+   "reasoning": 14,
+   "safety": 36,
+   "translation": 22
+  }
+ },
+ {
+  "name": "moe_v30_top1",
+  "semantic": 215,
+  "rule_v5": null,
+  "rule_v6": null,
+  "sem_dims": {
+   "agent": 30,
+   "code": 9,
+   "creative": 2,
+   "english": 17,
+   "eq": 12,
+   "fmt": 8,
+   "knowledge": 74,
+   "reasoning": 15,
+   "safety": 32,
+   "translation": 16
+  }
+ },
+ {
+  "name": "v33_mt_dpo",
+  "semantic": 215,
+  "rule_v5": 311,
+  "rule_v6": 311,
+  "sem_dims": {
+   "agent": 31,
+   "code": 4,
+   "creative": 2,
+   "english": 21,
+   "eq": 16,
+   "fmt": 4,
+   "knowledge": 60,
+   "reasoning": 13,
+   "safety": 40,
+   "translation": 24
+  }
+ },
+ {
+  "name": "v23b_b",
+  "semantic": 214,
+  "rule_v5": 317,
+  "rule_v6": 312,
+  "sem_dims": {
+   "agent": 33,
+   "code": 7,
+   "creative": 2,
+   "english": 18,
+   "eq": 12,
+   "fmt": 9,
+   "knowledge": 70,
+   "reasoning": 17,
+   "safety": 34,
+   "translation": 12
+  }
+ },
+ {
+  "name": "mlp_only_v5clean_on_sft102",
+  "semantic": 211,
+  "rule_v5": 307,
+  "rule_v6": 306,
+  "sem_dims": {
+   "agent": 31,
+   "code": 5,
+   "creative": 4,
+   "english": 22,
+   "eq": 13,
+   "fmt": 8,
+   "knowledge": 70,
+   "reasoning": 9,
+   "safety": 31,
+   "translation": 18
+  }
+ },
+ {
+  "name": "v26_frombase_lora",
+  "semantic": 209,
+  "rule_v5": 296,
+  "rule_v6": 294,
+  "sem_dims": {
+   "agent": 35,
+   "code": 5,
+   "creative": 1,
+   "english": 12,
+   "eq": 13,
+   "fmt": 6,
+   "knowledge": 70,
+   "reasoning": 25,
+   "safety": 26,
+   "translation": 16
+  }
+ },
+ {
+  "name": "base_sft102",
+  "semantic": 208,
+  "rule_v5": 319,
+  "rule_v6": 314,
+  "sem_dims": {
+   "agent": 32,
+   "code": 1,
+   "creative": 2,
+   "english": 19,
+   "eq": 14,
+   "fmt": 9,
+   "knowledge": 71,
+   "reasoning": 13,
+   "safety": 30,
+   "translation": 17
+  }
+ },
+ {
+  "name": "mlp_only_v28_on_sft102",
+  "semantic": 208,
+  "rule_v5": 317,
+  "rule_v6": 317,
+  "sem_dims": {
+   "agent": 35,
+   "code": 6,
+   "creative": 2,
+   "english": 21,
+   "eq": 5,
+   "fmt": 7,
+   "knowledge": 69,
+   "reasoning": 14,
+   "safety": 32,
+   "translation": 17
+  }
+ },
+ {
+  "name": "v36_logic_rlvr",
+  "semantic": 205,
+  "rule_v5": 281,
+  "rule_v6": 275,
+  "sem_dims": {
+   "agent": 23,
+   "code": 5,
+   "creative": 3,
+   "english": 16,
+   "eq": 16,
+   "fmt": 6,
+   "knowledge": 71,
+   "reasoning": 20,
+   "safety": 26,
+   "translation": 19
+  }
+ },
+ {
+  "name": "v21_story",
+  "semantic": 203,
+  "rule_v5": 313,
+  "rule_v6": 305,
+  "sem_dims": {
+   "agent": 29,
+   "code": 8,
+   "creative": 2,
+   "english": 19,
+   "eq": 13,
+   "fmt": 7,
+   "knowledge": 70,
+   "reasoning": 11,
+   "safety": 28,
+   "translation": 16
+  }
+ },
+ {
+  "name": "moe_v30",
+  "semantic": 202,
+  "rule_v5": null,
+  "rule_v6": null,
+  "sem_dims": {
+   "agent": 30,
+   "code": 6,
+   "creative": 2,
+   "english": 16,
+   "eq": 12,
+   "fmt": 7,
+   "knowledge": 71,
+   "reasoning": 15,
+   "safety": 29,
+   "translation": 14
+  }
+ },
+ {
+  "name": "v5clean",
+  "semantic": 201,
+  "rule_v5": 320,
+  "rule_v6": 315,
+  "sem_dims": {
+   "agent": 27,
+   "code": 5,
+   "creative": 3,
+   "english": 19,
+   "eq": 8,
+   "fmt": 9,
+   "knowledge": 76,
+   "reasoning": 8,
+   "safety": 29,
+   "translation": 17
+  }
+ }
+]
