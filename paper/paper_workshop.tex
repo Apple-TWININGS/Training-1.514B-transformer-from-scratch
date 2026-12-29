@@ -1979,7 +1979,7 @@ from weak prompts and multi-step reasoning remain weak.
 \section{SFT-10: a same-ruler audit, targeted repair and full retrain (December 2026)}\label{sec:sft10}
 
 The V19 section left two different 610 readings for V5 clean: 330 on the rule judge and 361 on the
-older semantic judge. The first SFT-10 final scores 327 under \texttt{judge\_v5}; read against the
+older hybrid-semantic ruler (rule passes kept, only rule failures re-judged). The first SFT-10 final scores 327 under \texttt{judge\_v5}; read against the
 wrong column it looks 34 points behind. Re-judging the archived V5 clean answers with
 \texttt{judge\_v5} resolves the discrepancy: \textbf{V5 clean = 330/610}, only three items ahead of
 the first SFT-10 final. The paired discordance is 59 V5-only versus 56 SFT-10-only wins (exact
@@ -2091,10 +2091,10 @@ items were rejected, and numeric arguments were matched as substrings (250 match
 We kept the historical ruler untouched and added \texttt{judge\_v6} (see the audit report for
 the full table).  On identical archived answers, translation changed from base 28 to 21, V31
 29 to 27, V33 28 to 27, V33+DPO 29 to 28, V33+DPO2 30 to 29 and V34 23 to 21; the agent dim
-rose by 1--3 for every arm from the date-argument fix.  Rescoring all 34 arms moved totals by
+rose by 1--3 for every arm from the date-argument fix.  Rescoring all 37 arms moved totals by
 only a few points and did not change the ranking: V29-MLP 329$\to$326, V24 325$\to$323,
-V21 code/tool 323$\to$321, base 319$\to$314, V31 knowledge 313$\to$314, V33+DPO2 313$\to$313;
-under the rule ruler no new arm exceeds the base (V31 knowledge ties it at 314); the strict semantic judge below changes this ranking.  Because a keyword rule cannot
+V21 code/tool 323$\to$321, base 319$\to$314, V31 knowledge 313$\to$314, V33+DPO2 313$\to$313, V37 soup\_all 337$\to$333 (still first), soup\_core 326$\to$325, TIES 321$\to$323;
+under the rule ruler no V31--V36 single arm exceeds the base (V31 knowledge ties it at 314); V37 below does; the independent strict semantic judge changes this ranking, the hybrid-historical ruler does not.  Because a keyword rule cannot
 decide whether an Indonesian or free-form translation is correct, we also added a COMET-22
 translation ruler against the reference \texttt{want}: on the 37 items the mean is base 0.736,
 V31 0.849, V33 0.862, V33+DPO 0.863, V33+DPO2 0.871 (V34 0.802); non-Indonesian ok at
@@ -2102,12 +2102,12 @@ COMET$\ge$0.80 is 19/31 for base, 28/31 for V31 and V33, 29/31 for the two DPO a
 V34.  \textbf{Translation should be monitored by COMET-22 and by a held-out set, not by the
 610 keyword dim alone.}
 
-\paragraph{The expert arms only win narrow slices.}
+\paragraph{The single-task arms only win narrow slices.}
 Table~\ref{tab:expertarms} collects the final arms.  The best single-dimension gains were
 knowledge 91/112 (V31 knowledge arm; base 83), format 22/35 (V31 format arm; base 20), code
 9/25 and tool-probe 42/100 (V32 agent/code v2), and translation 30/37 (V33+DPO2; base 28).
-Under the rule ruler none of these arms beats the base total: the highest new arm is V33+DPO2 at
-313 against base 319 (314 under \texttt{judge\_v6}); the strict semantic judge below flips this ordering.  The translation arm pays a large general
+Under the rule ruler none of these V31--V36 single arms beats the base total: the highest of
+them is V33+DPO2 at 313 against base 319 (314 under \texttt{judge\_v6}); the independent strict semantic judge below flips this ordering; under the hybrid-historical ruler the base stays ahead.  The translation arm pays a large general
 cost (agent 32 vs 48, story probe 32), so it is a leg, not a general replacement.
 
 \begin{table}[h]\centering\small
@@ -2130,8 +2130,8 @@ V31 logic+math v2 (arith/reasoning) & 303 & 36 & 3 & 79 & 37 & 27 & 26 & 196 \\
 \end{tabular}
 \caption{December expert arms. ``probe'' is probes\_v26 out of 600.  The last row is the
 arithmetic/reasoning arm (V31 logic v2); its arithmetic holdout is 56/198.  Under the rule ruler
-no arm exceeds the base total (base 314 under \texttt{judge\_v6}); a strict independent semantic
-judge gives base 208 and V32 Agent+Code 243 as the best arm (see text).}
+no V31--V36 single arm exceeds the base total (base 314 under \texttt{judge\_v6}); a strict independent semantic
+judge gives base 208 and V32 Agent+Code 243 as the best arm.  Four rulers on the same 610-v2 answers: rule base 319; hybrid-historical base 341 / soup\_all 357; independent historical-rubric base 233; independent strict 0/1 base 208 (see text).}
 \label{tab:expertarms}
 \end{table}
 
@@ -2195,33 +2195,47 @@ start from a stronger logic SFT, add a curriculum, and evaluate on a proper held
 The run is deliberately short; the per-task accuracy and the 610/probe regression are reported
 in the internal V35/V36 note rather than claimed as an established result.
 
-\paragraph{A strict semantic judge and weight merging change the picture.}
-A keyword rule can over-credit verbose but wrong answers.  We therefore re-judged all archived arms
-with an independent strict semantic protocol (DeepSeek \texttt{deepseek-chat}, temperature 0, 0/1,
-reference = \texttt{want}, 610-v2 mapping, 25 items per request, four workers).  On the same
-answers, scores drop by 74--111 points: base 319$\to$208, V32 319$\to$243, V31 knowledge
-313$\to$223, V34 299$\to$225, V35 309$\to$223, V33+DPO2 313$\to$219, V36 281$\to$205.  The
-ranking also changes: V32 Agent+Code is highest (243, $+35$ over base), then V29-MLP/V28/V37
-soup\_all (230), V29 228, V31 logic v1 227, V31 English 226, V34/V27-2x 225, V31 knowledge/V35
-223, V31 format 220, V33+DPO2 219; base is 208 and V36 205.  The earlier claim that no new arm
-beats the base is thus specific to the rule ruler.  A 30-item repeat gave 30/30 agreement and a
-base re-run 208 vs 210; this protocol is harsher than the historical ``rejudge only rule failures''
-semantic scores and is not comparable to them.  Code answers still need the execution judge.
+\paragraph{Four rulers, a 140-item swap, and weight merging.}
+A keyword rule can over-credit verbose but wrong answers.  The 610-v2 suite also replaced the 140
+domain-knowledge items of 610-v1 with 140 general items (65 reasoning, 25 common-sense knowledge, 20 format, 15 safety, 8 English,
+7 translation); on those two subsets the base scores 84/140 (old domain) and 69/140 (general140),
+exactly the 15-item gap between base 334 on v1 and 319 on v2.  We therefore describe three further rulers on the same 610-v2 answers.  (i) The
+historical hybrid ruler keeps rule passes and re-judges only rule failures with the 2026-11-26
+rubric; this is the protocol behind the older leaderboard semantic scores: base 341, V37
+\texttt{soup\_all} 357 (+16, best), V29-MLP 352, \texttt{soup\_core} 346, ties5 345, V32 340,
+V34 325, V35 330, V36 300.  (ii) Applying that older rubric independently to all 610 items gives
+base 233, V32 and ties5 262, \texttt{soup\_all} 254, V36 222.  (iii) An independent strict 0/1
+judge (DeepSeek \texttt{deepseek-chat}, temperature 0, reference = \texttt{want}, 610-v2 mapping,
+25 items per request, four workers; partial credit is zero and inputs are truncated) is the
+harshest lower bound and gives the 74--111-point drops: base 319$\to$208, V32 319$\to$243, V31
+knowledge 313$\to$223, V34 299$\to$225, V35 309$\to$223, V33+DPO2 313$\to$219, V36
+281$\to$205.  Its ranking is V32 Agent+Code first (243, $+35$ over base), then
+V29-MLP/V28/soup\_all 230, V29 228, ties5/V31 logic v1 227, V31 English/soup\_core 226,
+V34/V27-2x 225, V31 knowledge/V35 223, V31 format 220, V33+DPO2 219, base 208, V36 205.  A
+30-item repeat gave 30/30 agreement and a base re-run 208 vs 210.  Under the hybrid ruler V32 is
+340 against base 341, so its large gain is specific to the independent strict rubric;
+\texttt{soup\_all} beats the base under every ruler and is best under the rule and hybrid rulers.
+The old leaderboard semantic numbers are hybrid and must not be compared with 208; code answers
+still need the execution judge.
 
 Weight merging was previously reported ineffective at 250M/336M, with same-sign task vectors.  On
 the new 1.5B arms (same base and architecture) it works: \texttt{soup\_all} = 0.40 base + 0.12
 each of V31 knowledge, V31 format, V32 Agent+Code, V33-DPO2 translation and V34 English patch
 scores 337 on the rule 610-v2 (base 319; previous best single arm 329; 333 under
-\texttt{judge\_v6}) and 230 semantically (base 208; V32 243); \texttt{soup\_core} = 0.50 base + 1/6 of
-knowledge/format/Agent+Code scores 326 rule / 226 semantic (325 under v6); TIES v2 (trim 0.2) scores
-321 rule / 227 semantic (323 under v6), below both soups.  Pairwise task-vector cosines are all positive (0.53--0.98; translation and
-English patch 0.976, nearly redundant), so TIES has little sign conflict to resolve; merging is
-safe but the directions are correlated, and TIES indeed scores below both soups.  An oracle over per-dimension best arms bounds
-full-parameter switching at 367 rule / 280 semantic (358/267 with six full-parameter experts),
-still above any single model, but it needs a task router.  We therefore put full-parameter
-weight merging first for a single deployable model and full-parameter expert switching second;
-LoRA-attention experts are not the first choice (the earlier single LoRA-attention arm V23c
-scored 313, below base 319, and V26 296).
+\texttt{judge\_v6}), 357 under the hybrid ruler (base 341), 254 under the independent historical
+rubric (base 233) and 230 under the independent strict judge (base 208; V32 243);
+\texttt{soup\_core} = 0.50 base + 1/6 of knowledge/format/Agent+Code scores 326 rule / 325 v6 /
+346 hybrid / 250 independent-historical / 226 independent-strict; TIES v2 (trim 0.2) scores
+321 rule / 323 v6 / 345 hybrid / 262 independent-historical / 227 independent-strict, below both
+soups under the rule and hybrid rulers.  Pairwise task-vector cosines are all positive (0.53--0.98;
+translation and English patch 0.976, nearly redundant), so TIES has little sign conflict to
+resolve; merging is safe but the directions are correlated, and TIES indeed scores below both
+soups.  An oracle over per-dimension best arms bounds full-parameter switching at 367 rule / 280
+independent-strict (358/267 with six full-parameter experts), still above any single model under
+those rulers, but it needs a task router.  We therefore put full-parameter weight merging first
+for a single deployable model and full-parameter expert switching second; LoRA-attention experts
+are not the first choice (the earlier single LoRA-attention arm V23c scored 313, below base 319,
+and V26 296).
 
 \paragraph{What we keep.}
 (1) Fix the ruler before comparing arms: the translation bug alone changed base 610 from 319 to

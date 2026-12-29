@@ -1,0 +1,298 @@
+[
+ {
+  "name": "v37_soup_all",
+  "rule_v5": 337,
+  "semantic_strict": 230,
+  "semantic_hist": 254,
+  "hybrid_strict": 352,
+  "hybrid_hist": 357
+ },
+ {
+  "name": "mlp_only_v29_on_sft102",
+  "rule_v5": 329,
+  "semantic_strict": 230,
+  "semantic_hist": 255,
+  "hybrid_strict": 344,
+  "hybrid_hist": 352
+ },
+ {
+  "name": "v37_soup_core",
+  "rule_v5": 326,
+  "semantic_strict": 226,
+  "semantic_hist": 250,
+  "hybrid_strict": 340,
+  "hybrid_hist": 346
+ },
+ {
+  "name": "v23_reasoning",
+  "rule_v5": 314,
+  "semantic_strict": 218,
+  "semantic_hist": 245,
+  "hybrid_strict": 331,
+  "hybrid_hist": 346
+ },
+ {
+  "name": "v37_ties5",
+  "rule_v5": 321,
+  "semantic_strict": 227,
+  "semantic_hist": 262,
+  "hybrid_strict": 339,
+  "hybrid_hist": 345
+ },
+ {
+  "name": "v23b_a",
+  "rule_v5": 316,
+  "semantic_strict": 219,
+  "semantic_hist": 249,
+  "hybrid_strict": 334,
+  "hybrid_hist": 344
+ },
+ {
+  "name": "v23_english",
+  "rule_v5": 317,
+  "semantic_strict": 216,
+  "semantic_hist": 230,
+  "hybrid_strict": 337,
+  "hybrid_hist": 344
+ },
+ {
+  "name": "base_sft102",
+  "rule_v5": 319,
+  "semantic_strict": 208,
+  "semantic_hist": 233,
+  "hybrid_strict": 335,
+  "hybrid_hist": 341
+ },
+ {
+  "name": "v5clean",
+  "rule_v5": 320,
+  "semantic_strict": 201,
+  "semantic_hist": 228,
+  "hybrid_strict": 337,
+  "hybrid_hist": 341
+ },
+ {
+  "name": "mlp_only_v28_on_sft102",
+  "rule_v5": 317,
+  "semantic_strict": 208,
+  "semantic_hist": 241,
+  "hybrid_strict": 333,
+  "hybrid_hist": 341
+ },
+ {
+  "name": "v32_agent_code",
+  "rule_v5": 319,
+  "semantic_strict": 243,
+  "semantic_hist": 262,
+  "hybrid_strict": 336,
+  "hybrid_hist": 340
+ },
+ {
+  "name": "v21_codetool",
+  "rule_v5": 323,
+  "semantic_strict": 221,
+  "semantic_hist": 242,
+  "hybrid_strict": 334,
+  "hybrid_hist": 340
+ },
+ {
+  "name": "v31_fmt",
+  "rule_v5": 316,
+  "semantic_strict": 220,
+  "semantic_hist": 252,
+  "hybrid_strict": 330,
+  "hybrid_hist": 339
+ },
+ {
+  "name": "v24_frombase",
+  "rule_v5": 325,
+  "semantic_strict": 216,
+  "semantic_hist": 244,
+  "hybrid_strict": 339,
+  "hybrid_hist": 339
+ },
+ {
+  "name": "v33_mt_dpo2",
+  "rule_v5": 313,
+  "semantic_strict": 219,
+  "semantic_hist": 242,
+  "hybrid_strict": 334,
+  "hybrid_hist": 337
+ },
+ {
+  "name": "v28_english",
+  "rule_v5": 309,
+  "semantic_strict": 230,
+  "semantic_hist": 253,
+  "hybrid_strict": 333,
+  "hybrid_hist": 337
+ },
+ {
+  "name": "v29_agent_code",
+  "rule_v5": 318,
+  "semantic_strict": 228,
+  "semantic_hist": 248,
+  "hybrid_strict": 331,
+  "hybrid_hist": 336
+ },
+ {
+  "name": "v23b_b",
+  "rule_v5": 317,
+  "semantic_strict": 214,
+  "semantic_hist": 232,
+  "hybrid_strict": 330,
+  "hybrid_hist": 335
+ },
+ {
+  "name": "v21_story",
+  "rule_v5": 313,
+  "semantic_strict": 203,
+  "semantic_hist": 221,
+  "hybrid_strict": 329,
+  "hybrid_hist": 335
+ },
+ {
+  "name": "v31_knowledge",
+  "rule_v5": 313,
+  "semantic_strict": 223,
+  "semantic_hist": 247,
+  "hybrid_strict": 331,
+  "hybrid_hist": 334
+ },
+ {
+  "name": "v33_mt_dpo",
+  "rule_v5": 311,
+  "semantic_strict": 215,
+  "semantic_hist": 246,
+  "hybrid_strict": 329,
+  "hybrid_hist": 334
+ },
+ {
+  "name": "v27_arith_logic",
+  "rule_v5": 320,
+  "semantic_strict": 218,
+  "semantic_hist": 245,
+  "hybrid_strict": 332,
+  "hybrid_hist": 334
+ },
+ {
+  "name": "moe_v30_top1",
+  "rule_v5": 313,
+  "semantic_strict": 215,
+  "semantic_hist": 237,
+  "hybrid_strict": 332,
+  "hybrid_hist": 334
+ },
+ {
+  "name": "mlp_only_v24_on_sft102",
+  "rule_v5": 318,
+  "semantic_strict": 220,
+  "semantic_hist": 240,
+  "hybrid_strict": 329,
+  "hybrid_hist": 333
+ },
+ {
+  "name": "v25_frombase",
+  "rule_v5": 315,
+  "semantic_strict": 222,
+  "semantic_hist": 246,
+  "hybrid_strict": 328,
+  "hybrid_hist": 331
+ },
+ {
+  "name": "mlp_only_v5clean_on_sft102",
+  "rule_v5": 307,
+  "semantic_strict": 211,
+  "semantic_hist": 228,
+  "hybrid_strict": 329,
+  "hybrid_hist": 331
+ },
+ {
+  "name": "v35_math",
+  "rule_v5": 309,
+  "semantic_strict": 223,
+  "semantic_hist": 240,
+  "hybrid_strict": 325,
+  "hybrid_hist": 330
+ },
+ {
+  "name": "v31_english",
+  "rule_v5": 309,
+  "semantic_strict": 226,
+  "semantic_hist": 242,
+  "hybrid_strict": 329,
+  "hybrid_hist": 330
+ },
+ {
+  "name": "v23c_lora_attn",
+  "rule_v5": 313,
+  "semantic_strict": 220,
+  "semantic_hist": 233,
+  "hybrid_strict": 326,
+  "hybrid_hist": 330
+ },
+ {
+  "name": "v33_mt",
+  "rule_v5": 305,
+  "semantic_strict": 216,
+  "semantic_hist": 243,
+  "hybrid_strict": 323,
+  "hybrid_hist": 329
+ },
+ {
+  "name": "v27_arith_logic_2x",
+  "rule_v5": 310,
+  "semantic_strict": 225,
+  "semantic_hist": 245,
+  "hybrid_strict": 326,
+  "hybrid_hist": 329
+ },
+ {
+  "name": "moe_v30",
+  "rule_v5": 308,
+  "semantic_strict": 202,
+  "semantic_hist": 226,
+  "hybrid_strict": 323,
+  "hybrid_hist": 329
+ },
+ {
+  "name": "v31_logic_math2",
+  "rule_v5": 303,
+  "semantic_strict": 224,
+  "semantic_hist": 252,
+  "hybrid_strict": 320,
+  "hybrid_hist": 326
+ },
+ {
+  "name": "v34_english_patch",
+  "rule_v5": 299,
+  "semantic_strict": 225,
+  "semantic_hist": 246,
+  "hybrid_strict": 321,
+  "hybrid_hist": 325
+ },
+ {
+  "name": "v31_logic_math",
+  "rule_v5": 306,
+  "semantic_strict": 227,
+  "semantic_hist": 250,
+  "hybrid_strict": 320,
+  "hybrid_hist": 323
+ },
+ {
+  "name": "v26_frombase_lora",
+  "rule_v5": 296,
+  "semantic_strict": 209,
+  "semantic_hist": 224,
+  "hybrid_strict": 312,
+  "hybrid_hist": 316
+ },
+ {
+  "name": "v36_logic_rlvr",
+  "rule_v5": 281,
+  "semantic_strict": 205,
+  "semantic_hist": 222,
+  "hybrid_strict": 294,
+  "hybrid_hist": 300
+ }
+]
