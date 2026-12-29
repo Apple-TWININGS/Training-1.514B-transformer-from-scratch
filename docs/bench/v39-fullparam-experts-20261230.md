@@ -58,6 +58,8 @@
 ## 4. 当前状态
 
 - UltraData IF 消融：基线 SFT-10.2 external small 已完成（CMMLU 20.0%、IFEval strict 6.0%、loose 8.67%、GSM8K-100 11/100）；control 训练完成、external small 已完成（CMMLU **18.67%**、IFEval strict **6.67%**、loose 8.67%、GSM100 **9/100**）；arm 训练/评测进行中。
+- 610-v3 对照：SFT-10.2 基线 **333/610**（agent 48、code 2、creative 13、english 31、eq 16、fmt 20、halluc 2、knowledge 83、reasoning 28、safety 50、translation 40）；IF control **326/610**（agent 46、code 4、creative 14、english 30、eq 16、fmt 19、halluc 2、knowledge 84、reasoning 28、safety 45、translation 38）。control 相对 base 少 7 题（safety −5、translation −2、agent −2、english −1、fmt −1；code +2、creative +1、knowledge +1）。因此 IF arm 必须同时看 external small、610-v3 与 610 分维，不能只看 IFEval。
+- IF arm 已出 610-v3：**327/610**（control 326、base 333；arm 相对 control +1，仍低于 base −6）。external small（含 IFEval）仍在跑；等结果后再判断 UltraData IF 是否带来 IFEval 增量。
 - V39 队列已启动（`/root/repo/ops/eval/_v39_fullparam_experts_queue.sh`，日志 `/root/_dl/v39_experts_queue.log`），在 IF 队列结束后自动开始 mt_en → math_cot → tool_code。
 - 所有 V39 结果尚未出；等结果后补本文件 §5 与 HANDOFF。不要提前写“更强”。
 

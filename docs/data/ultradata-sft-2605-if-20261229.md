@@ -2,7 +2,7 @@
 
 > 数据来源：<https://huggingface.co/datasets/openbmb/UltraData-SFT-2605>
 > 关联模型：[MiniCPM5-1B](https://huggingface.co/openbmb/MiniCPM5-1B)（1.08B，Apache-2.0）
-> 状态：**数据已备好、消融已排队，尚未产生结果**。本文只记录准备与设计；结果出来后另补表。
+> 状态：数据已备好；**IF 小消融已出结果**（2026-12-30），见 [UltraData IF 结果](../bench/ultradata-if-20261230.md)。本文保留数据准备与设计记录。
 
 ## 0. 结论先行
 
