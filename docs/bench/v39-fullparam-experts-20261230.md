@@ -1,0 +1,64 @@
+# V39：三路全参专家（翻译+英语 / 数学+短 CoT / 工具+代码）—— 进行中
+
+日期：2026-12-30（内部实验，未发布；**训练/评测进行中，不提前报分**）
+
+> 目标：不再做 MLP-only MoE 和 router 调参；按用户决定，用 full-parameter SFT 继续做“更专家”的专家：
+> 翻译（含英语）、数学（含推理/短 CoT）、工具（含代码）。
+> 每个臂都从该领域现有最强全参权重出发，换一份新的 72:28 domain:replay 混合集。
+
+## 0. 起点与评测口径
+
+| 臂 | 初始化 | 初始点已有主指标 | 本次新数据 |
+|---|---|---|---|
+| `v39_mt_en` | V33-DPO2 `reasoning_v33_mt_dpo2.pt` | WMT23 COMET **0.734**（base 0.558、V31 0.686、V33 SFT 0.716）；610-v2 translation 30/37 | 翻译 70% + 英语 30%（V34 English patch） |
+| `v39_math_cot` | SFT-10.2 final | GSM8K-100 **11/100**（SFT-10.2 基线）；arith holdout 27/198；610-v2 reasoning 37/112 | UltraData Math think 45% + GSM8K 15% + 算术 25% + math_extra 15% |
+| `v39_tool_code` | V32 Agent+Code `reasoning_v32_agent_code.pt` | BFCL-400 **265/400 = 66.25%**（V29 65.75%、V21 codetool 65.25%、v28_replace 61.25%、base 56.25%）；610-v2 code 9、agent 45 | V32 agent/code 70% + UltraData Code think 25% + 其他 agent 5% |
+
+评测：所有臂 610-v3（规则 v5.6 口径）作监控；翻译臂加 WMT23 COMET-22、610 translation/english；数学臂加 GSM8K-100、arith holdout、math_extra holdout、610 reasoning；工具臂加 BFCL-400、610 agent/code。单 seed，不做显著性宣称；外部只用官方公开基准。
+
+## 1. 数据（已构建，002）
+
+构建脚本：`ops/sft/_build_v39_domain.py`（选择/合并 domain，目标 token share）→ `ops/sft/_build_v33_mix.py`（eval-screen + 28% replay）。
+
+| 臂 | 行 / token（domain） | domain 内实际 token share | 完整 mix（含 replay） | 训练超参 |
+|---|---:|---|---:|---|
+| mt_en | 31,787 / 1.498M | translation_v33 70.1%、english_v34 29.9% | 36,839 / 2.081M；epoch≈2.36 @1200 | init V33-DPO2；1200 步；lr 3e-7；warmup 80 |
+| math_cot | 41,579 / 4.372M | ultra_math_think 46.3%、gsm8k 15.4%、arith 25.7%、math_extra 12.5% | 56,372 / 6.073M；epoch≈1.01 @1500 | init SFT-10.2；1500 步；lr 5e-7；warmup 100 |
+| tool_code | 16,579 / 5.002M | codetool 35%、dsh 12%、code_exec 18%、codetool_v2_strict 5%、ultra_code_think 25%、其他 5% | 33,300 / 6.915M；epoch≈0.95 @1600 | init V32；1600 步；lr 4e-7；warmup 100 |
+
+统一：pack1 / batch1 / seq4096 / no-replacement / seed 1337；replay 取 SFT-10.2 混合集（排除 `e_ind_lang`），先做 610/probes/suite/general140/HardBench eval-screen。完整路径在远端 `/root/autodl-tmp/quality_new_experts/v39/`，逐项 summary 同目录。
+
+### 1.1 UltraData think 子集（新增）
+
+- `Math_think_part-001-of-250.jsonl`（10,000 行）：过滤退化后 **9,958 行 / 2.769M token**；Math think 子集进入 V39 math mix 的是 **7,331 行 / 2.025M token**（45% budget）。Math 子集含 \boxed/Answer 的短中 CoT，prompt+answer ≤4096。
+- `Code_think_part-001-of-279.jsonl`（10,000 行）：过滤重复（3,331）、超长答案（155）、超 2048 答案 token（72）、退化（396）后 **6,046 行 / 6.278M token**；V39 tool_code 用其中 **1,167 行 / 1.25M token**（25% budget，按 token 选）。
+- 过滤/评测污染筛查脚本：`ops/sft/_build_ultradata_if_subset.py --tag ...`（复用 IF 构建器）；训练集与 610/probes/HardBench/GSM8K/ASDiv/DeepMind/CMMLU/IFEval 做 exact+8-gram near 筛查。
+- 这些 **只是短 CoT SFT 数据**，不是长 CoT/thinking 模式训练，也不是 RLVR。
+
+## 2. Falcon H1R 7B：可借与不可借
+
+来源：[TII/ATRC 发布](https://www.atrc.gov.ae/news/tii-launches-falcon-reasoning-best-7b-ai-model-globally-also-outperforms-larger-models)、[Falcon-H1R 技术报告](https://arxiv.org/abs/2601.02346)、[Falcon 博客](https://falcon-lm.github.io/blog/falcon-h1r-7b/)。
+
+**它是 dense 7B 的 Falcon-H1 混合 Transformer–Mamba 模型，不是 MoE。** 没有 MoE router，也就没有 MoE load-balancing auxiliary loss 可以直接搬。
+
+可借的：
+1. **两阶段配方**：cold-start SFT（3.1M 样本、3 epoch、36K 上下文、最高 48K）→ GRPO RLVR；报告显示 SFT 贡献了大部分推理增益。→ 我们本轮只做短 CoT SFT；GRPO 先不碰（1.5B/单卡/4K/无 verifier pipeline，V36 已失败）。
+2. **难度感知加权**：SFT 里难题按 1.25–1.75× 加权、简单题 0.5× 或剔除；RL 也先按 SFT 通过率筛难度。→ 我们暂时用数据本身（Math think 竞赛/应用题、Code think 竞赛题）作为“难度”，后续有独立 calibration 后再做 pass-rate 加权。
+3. **数据验证与质量**：数学用 Math-Verify/LLM 验证，排除空推理、无最终答案、语法错误代码；单教师数据优于多教师混合；数学主导的 mixture 对代码/科学推理迁移更好。→ 我们做了去重、长度/退化过滤、eval-screen；没有教师混合。
+4. **balanced DP token normalization**：Falcon 报告里的“balance”是数据并行下按全局有效 token 数归一化 loss，解决长短序列混训时各 rank 贡献不等；不是 MoE aux loss。报告称 AIME-25 有 4–10% 提升。→ 我们本轮单卡打包、按答案 token 计损；如果以后多卡训练，借鉴 global token normalization 至少比加 MoE aux 更对症。
+5. **GRPO 细节**（记录供后续）：math-only 单阶段，G=16、T=0.85、max 48K、KL=0、entropy control=0、batch 128、lr 2e-6、零优势 prompt 用 backfill；但这是 256×H100 的配方，不是我们这一轮能复现的。
+
+## 3. 负载均衡 aux loss：现在不需要
+
+- V30 已经用 **aux 0.02**、top-2、6 专家；结果没有死专家，route CV 0.281、max/min 2.0；307/308 的问题不是负载塌缩。
+- V31a 不用 aux、只训 gate + residual gate，route share 仍有 e0 27.5%、e2 28.6%、e3 22.1%、e4 14.6%、e5 7.2%（anchor e1 always-on），没有死路由；325<330 的根因是 MLP-only 专家缺少 attention 能力。
+- 本轮三个 V39 臂都是**全参 dense SFT**，没有 router，因此没有可加的 load-balancing 项；加 aux 只会干扰 LM loss。
+- 只有在以后训练“可训练 router 的真 MoE”时才考虑：轻量 aux（如 Switch 式 0.001–0.02）+ router z-loss，或 DeepSeek-V3 式 aux-free bias 动态平衡；同时监控 route entropy / max-min load。但它不能替代专家能力，也不能修 V30/V31 的 attention 缺口。
+
+## 4. 当前状态
+
+- UltraData IF 消融：基线 SFT-10.2 external small 已完成（CMMLU 20.0%、IFEval strict 6.0%、loose 8.67%、GSM8K-100 11/100）；control 训练完成、external small 已完成（CMMLU **18.67%**、IFEval strict **6.67%**、loose 8.67%、GSM100 **9/100**）；arm 训练/评测进行中。
+- V39 队列已启动（`/root/repo/ops/eval/_v39_fullparam_experts_queue.sh`，日志 `/root/_dl/v39_experts_queue.log`），在 IF 队列结束后自动开始 mt_en → math_cot → tool_code。
+- 所有 V39 结果尚未出；等结果后补本文件 §5 与 HANDOFF。不要提前写“更强”。
+
+## 5. 结果（待补）

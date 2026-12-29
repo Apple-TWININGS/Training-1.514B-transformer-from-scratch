@@ -104,3 +104,47 @@ python ops/eval/_routing_v3.py
 - 同页所有数字为单个评测集上的点估计；不声称统计显著。
 
 （2026-12-29；内部离线分析；MoE 路由负结果 / 中性结果。）
+
+## 6. 追加：per-question 路由器 pilot（2026-12-29 晚）
+
+前面的 TF-IDF 路由器只预测 11 个“维度”，再按维度选专家（CV 346 / 嵌套 351.8）。这节试一个更直接的
+“逐题专家正确率”路由器：
+
+- 每个专家（8 个 full-parameter 专家 + soup）训练一个 TF-IDF char 2–4 gram + LogisticRegression
+  的“这题我会不会答对”二分类器；
+- 测试时取预测正确率最高的专家；只有它比 **soup 的预测正确率**高出 margin 才切换，否则回退 soup；
+- 无 API、只在 CPU 上跑；标签仍是 **610-v3 规则 v5**；脚本 `ops/eval/_routing_v3_smart.py`。
+
+结果：
+
+| 路由器 | 结果 | 说明 |
+|---|---:|---|
+| soup_v28_replace 单体 | **351** | 基线 |
+| 维度 router（旧） | 346 / 嵌套 351.8 | 维度 CV 95.6% |
+| per-question router，5 折随机 CV（未嵌套 threshold） | 361 / 364（两 seed） | 阈值事后看，偏乐观 |
+| per-question router，**嵌套 CV**（内层选 margin） | **358 / 359**（两 seed） | margin 折间在 0.03–0.20 漂 |
+| 留出 65 道新题（new65） | **35 vs 33** | 仅 +2 |
+| 按维度分组 CV（含 unseen 题型） | 最好 **351** | 无净增益 |
+| 专家-only 逐题 oracle | 442 | 加上 soups 的 oracle 为 449 |
+
+解读：
+
+1. **逐题正确率预测比“维度分类”更对路**：嵌套 CV 约 +7/+8，说明 prompt 文本里确实有
+   超出任务维度的信号（难度/题型/问法）；但 **同分布随机 CV 不能证明泛化**。
+2. **新题 65 道仅 +2；按维度分组没有增益**：当前收益大概率来自与 610 题面同模板的分布；
+   换题型/模板后 router 还没学会，阈值也不稳定。
+3. 规则标签仍有已知噪声（关键词判），所以这里的 +7 不是“语义事实率 +7”；V31a 的答卷分析
+   已经看到 router 可能在格式/翻译上赚、在 knowledge 上亏。
+4. **专家本身的质量仍是上限**：BFCL-400 单独归因显示 V32 66.25%、V29 65.75%、
+   V21 codetool 65.25%，都高于 soup 61.25%；soup 在稀释强专家。强专家 + 可靠 calibration
+   才是 smart router 的前提；MLP-only 专家不行。
+
+下一步建议（不在本轮自动执行）：
+
+- 先收集 **1–2k 条独立 calibration prompts**（避开 610 题面/模板），用 8 个强专家 + soup 跑出
+  逐题正确性标签；用 **按任务/来源分组** 的嵌套 CV 训练 per-question router；
+- 特征加入 **任务/维度分类概率、soup 自置信度、问题长度/语言/难度、模型隐藏态或小 embedding**；
+  有时加 **verifier/自一致性** 做 cascade，比纯 router 更可靠；
+- 训练目标用“专家正确率 / 相对 soup 的 gain”，必须带 **回退到 soup/base** 的 abstention，
+  margin 在外层测试上不调；只在**独立留出集**上报告；
+- 先做 **sequence-level 模型路由**；token-level MoE gate 要等专家具备 attention 侧能力（S2）后再谈。
