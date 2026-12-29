@@ -63,4 +63,21 @@
 - V39 队列已启动（`/root/repo/ops/eval/_v39_fullparam_experts_queue.sh`，日志 `/root/_dl/v39_experts_queue.log`），在 IF 队列结束后自动开始 mt_en → math_cot → tool_code。
 - 所有 V39 结果尚未出；等结果后补本文件 §5 与 HANDOFF。不要提前写“更强”。
 
-## 5. 结果（待补）
+## 5. 结果
+
+### 5.1 `v39_mt_en`（翻译+英语）—— 负结果
+
+- 训练：init V33-DPO2；1200 步；2.081M token mix（translation_v33 + english_v34 + 28% replay）；末 loss **1.9345**；01:22:12→01:41:39（约 19.5 分钟）；2,156 答案 tok/s。
+- 数据侧答案 token 份额：translation_v33 44.9%、english_v34 13.0%，其余为 replay。
+- **610-v3：317/610**（base 333、IF control 326、V33-DPO2 未跑 v3；v2 为 313）。分维：agent 35、code 4、creative 14、english **26**/50、eq 16、fmt 15、halluc 2、knowledge 85、reasoning 26、safety 54、translation **40**/50。相对 base：agent −13、english −5、fmt −5、reasoning −2，safety +4、knowledge +2、code +2、creative +1；translation 与 base 持平、高于 control 38。
+- **WMT23（200 句，同次评测）**：`v39_mt_en` COMET **0.7192** vs `V33-DPO2` **0.7385**（−0.0193）；en2zh 0.7459 vs 0.7636、zh2en 0.6925 vs 0.7134；chrF/BLEU 两向都下降。**翻译没有更强，反而退步。**
+- 英语没有起来：610 english **26**/50，低于 base 31、control 30、IF arm 30；probes 没跑（本轮目标以 610 english 为准）。
+- 结论：**“从 DPO2 再混 30% 英语 + replay 做 1200 步”这一配方失败**。它同时做了两件互相拉扯的事：英语数据把翻译最优权重拉离；英语 13% answer token 又不足以补英语。纯翻译专家和纯英语专家本来就该分开（V33/V34 已显示）；「含英语」如果要做，更合理是分别训两个专家再由路由器选，或者重做配比（英语占比、数据质量、步数/学习率）并单开一个臂。当前结果按负结果保留；不宣称 COMET 差 0.019 统计显著（200 句小卷）。
+
+### 5.2 `v39_math_cot`（数学+短 CoT）—— 训练中
+
+01:51:45 开始，init SFT-10.2；1500 步；6.073M token mix；数据答案 token 份额：ultradata_math_think 36.4%、arith 20.5%、gsm8k 9.2%、replay 约 29%、math_extra 3.9%。结果待补。
+
+### 5.3 `v39_tool_code`（工具+代码）—— 排队中
+
+结果待补。
