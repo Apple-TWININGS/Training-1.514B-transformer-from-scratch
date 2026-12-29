@@ -27,7 +27,7 @@ Internal research arms (V21–V37: MLP-only experts, LoRA-attention arms, full-p
 | **Pre-training** | 45.8B tokens (41.5B main + 4.3B anneal) on 2 × A800 80GB; ~21.6k tokens/s; raw 233k-step base |
 | **Knowledge CPT** | V19: +2.5B tokens from raw 233k (step 245,716) |
 | **Latest released SFT** | SFT-10.2 final: raw 233k base + 307,680 rows, 6,000 packed steps |
-| **Current internal best** | **610-v3** (balanced general140_v25): **V38 soup_v28_replace 351 / 610** (V37 soup_all 350; base 333; both soups 85/140 on general140_v25). The +1 item is a directional point estimate, not a significance claim. All V21–V38 numbers are in **Internal arms at a glance** below. **Not released.** |
+| **Current internal best** | **610-v3** (balanced general140_v25): **V38 soup_v28_replace 351 / 610** (V37 soup_all 350; base 333; both soups 85/140 on general140_v25). A 14-arm 610-v3 semantic re-judge keeps v28_replace top under strict and hybrid rulers; the +1 rule item over soup_all is directional only. All V21–V38 numbers are in **Internal arms at a glance** below. **Not released.** |
 | **Languages** | Chinese-first with English; some multilingual material appears in evaluation and SFT data |
 | **Release** | SFT-10.2 final on [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) (`model.safetensors` + Qwen3-compatible config/tokenizer, MIT); other arms are custom `.pt` checkpoints on the training host (V21/V22 are internal only) |
 
@@ -36,7 +36,7 @@ Internal research arms (V21–V37: MLP-only experts, LoRA-attention arms, full-p
 | Arm | Best suited for | Headline result |
 |---|---|---|
 | **SFT-10.2 final** | Released general baseline; the only Hugging Face checkpoint | **610-v3 333 / 610** (v2 319; v1 334) |
-| **V38 soup_v28_replace** (internal) | Current best on the 610-v3 rule ruler (by 1 item) | **610-v3 351**; general140_v25 85/140 |
+| **V38 soup_v28_replace** (internal) | Current best point estimate on 610-v3 (semantic strict/hybrid top; +1 over soup_all not robust) | **610-v3 351**; general140_v25 85/140 |
 | **V37 soup_all** (internal) | Prior best; four-ruler reference | **610-v3 350**; v2 337; hybrid 357 |
 | **V5 clean** | Older short-answer / compliance reference | 610-v1 330; older semantic 361 |
 | **V21–V38** (internal) | Historical and current research arms | see the consolidated table below |
@@ -66,13 +66,14 @@ All are internal checkpoints on the training host; only SFT-10.2 final is releas
 | V36 logic RLVR | v2 | 610 281; logic probe 21 (base 33); 300-item 2.0% = base → failed |
 | V37 soup_all / soup_core / ties5 | v2 | 337 / 326 / 321; hybrid 357 / 346 / 345; **v3 350 / 339 / 337** |
 | V38 soup search | v3 | V28-add 344; V28+DPO 342; high-V32+V28 **350** (ties soup_all, general140 84); knowfmt 345; TIES6 **general140 92**, total 340 |
-| V38 soup_v28_replace | v3 | **351** (general140_v25 85); V28 replaces V34 at the same 0.12 weight; +1 over soup_all → directional only |
+| V38 soup_v28_replace | v3 | **351** (general140_v25 85); V28 replaces V34 at the same 0.12 weight; +1 over soup_all → directional only; semantic 610-v3 strict 252 / hybrid-hist 372 (both top); ties6 leads independent hist 274 |
 | V38_multitask SFT | v3 | 610 **313** (general140_v25 77/140); below base 333 → negative result |
 | MoE / full-parameter routing (offline) | v3 | dim oracle 371, per-question 449; rule router 342; CV dim-router 346; nested-CV confidence-gated mean **351.8** (341–360) vs single best soup 351 → not deployed |
 
-- **External references (official, fixed small subsets):** CMMLU-150 / IFEval-150 and GSM8K-100 / BFCL-100 are in `docs/bench/external_small/`; see the [CMMLU/IFEval report](docs/bench/external-cmmlu-ifeval-20261229.md) and [GSM8K/BFCL report](docs/bench/external-gsm8k-bfcl-20261229.md). Panel B: GSM8K-100 base 11% / soup_all 21% / high-V32+V28 21%; BFCL-100 61% / 69% / 70%.
+- **External references (official, fixed small subsets):** CMMLU-150 / IFEval-150 and GSM8K-100 / BFCL-100 are in `docs/bench/external_small/`; see the [CMMLU/IFEval report](docs/bench/external-cmmlu-ifeval-20261229.md) and [GSM8K/BFCL report](docs/bench/external-gsm8k-bfcl-20261229.md). Panel A: CMMLU-150 base 20.0% / soup_all 20.0% / high-V32+V28 21.33% / v28_replace 21.33%; IFEval strict 6.0% / 9.33% / 8.0% / 11.33%. Panel B: GSM8K-100 11% / 21% / 21% / 22%; BFCL-100 61% / 69% / 70% / 69%.
 - **Four rulers on the same 610-v2 answers:** rule base 319 / soup_all 337; hybrid-historical semantic (old leaderboard protocol) base 341 / soup_all 357; independent historical-rubric base 233 / soup_all 254; independent strict 0/1 base 208 / soup_all 230, V32 243. **208 is a strict lower bound, not the old leaderboard semantic score.** Details: [four-rulers report](docs/bench/ruler-decomposition-20261229.md).
 - **Balanced general140_v25:** reasoning 35 (arithmetic 9, applied 9, logic 9, code 8), knowledge 25, fmt 20, safety 20, English 20, translation 20; base 83/140, ties5 90, V28 87, soup_all 85. Details: [610-v3 / general140_v25 report](docs/bench/general140-balanced-v25-20261229.md).
+- **610-v3 semantic judge (14 arms):** independent strict v28_replace 252 (base 219; V32 248, knowfmt 247, soup_all 245); independent historical ties6_v28 274, v28_replace 271, base 243; hybrid-historical (old-leaderboard-comparable) v28_replace 372, soup_all 369, knowfmt 367, high-V32+V28 366, base 353. The +1 over soup_all is not a robust margin; no significance claim. Details: [610-v3 semantic report](docs/bench/semantic-judge-610v3-20261229.md).
 - **Negative results retained:** MLP-only expert/MoE line, V35 math, V36 logic RLVR, V38_multitask SFT, offline full-parameter expert switching. Do not treat these as general gains. See the [MoE/routing report](docs/bench/moe-routing-20261229.md).
 
 ## SFT-10 lineage results
@@ -162,7 +163,7 @@ The sum reconciles exactly to the reported parameter count; there is no unexplai
 **Good at**
 
 - **A reproducible 1.5B baseline.** SFT-10.2 final is released on Hugging Face; 610-v3 333, 610-v2 319. The project includes data audits, ruler checks and archived negative results.
-- **Combining specialists.** V37 soup_all beats base under all four rulers (610-v3 350; v2 337; hybrid 357; strict 230 vs base 208) by merging the knowledge, format, Agent+Code, translation and English experts. A follow-up weight soup that replaces V34 with V28 at the same 0.12 weight (**V38 soup_v28_replace**) scores **351/610** on 610-v3 rule with 85/140 on general140_v25 — one item above soup_all, the current best point estimate on the rule ruler; the difference is directional and semantic rulers have not been run on this candidate.
+- **Combining specialists.** V37 soup_all beats base under all four rulers (610-v3 350; v2 337; hybrid 357; strict 230 vs base 208) by merging the knowledge, format, Agent+Code, translation and English experts. A follow-up weight soup that replaces V34 with V28 at the same 0.12 weight (**V38 soup_v28_replace**) scores **351/610** on 610-v3 rule with 85/140 on general140_v25 — one item above soup_all, the current best point estimate; the difference is directional, and the 14-arm 610-v3 semantic re-judge keeps v28_replace top under strict and hybrid rulers but finds no robust margin over soup_all.
 - **Narrow specialist gains.** V31 knowledge 91/112, V31 format 22/35, V32 code 9/25, V33 translation 30/37 with WMT23 held-out COMET 0.734 vs base 0.558, and V28 English probe 44/100 are real slice improvements, not general wins.
 - **Evaluation discipline.** The project reports rule, hybrid-historical, independent historical-rubric and independent strict 0/1 rulers; 610-v1/v2/v3 are separated; negative results are retained.
 
@@ -177,8 +178,8 @@ The sum reconciles exactly to the reported parameter count; there is no unexplai
 
 ## Evaluation
 
-- **610-v3 (primary, 2026-12-29).** 610-core 470 + balanced general140_v25 140, scored by deterministic `judge_v5` (rule). Base SFT-10.2 333; V37 soup_all 350; V38 soup_v28_replace 351 (general140_v25 85). 610-v2 uses the harder general140_v24 (base 319; soup_all 337) and is kept as the hard-stress comparison; 610-v1 is the old leaderboard board (base 334). These versions are not comparable.
-- **Four rulers.** Rule v5/v6; hybrid-historical semantic (old leaderboard protocol); independent historical-rubric rejudge; independent strict 0/1. On 610-v2 answers: base 319 / 341 / 233 / 208; soup_all 337 / 357 / 254 / 230; V32 243 on strict. 208 is a strict lower bound, not the old semantic score. Judge versions are not interchangeable.
+- **610-v3 (primary, 2026-12-29).** 610-core 470 + balanced general140_v25 140, scored by deterministic `judge_v5` (rule). Base SFT-10.2 333; V37 soup_all 350; V38 soup_v28_replace 351 (general140_v25 85). A 14-arm semantic re-judge on v3 gives independent strict 252 for v28_replace (base 219) and hybrid-historical 372 (base 353); independent historical is led by ties6_v28 at 274 (v28_replace 271). 610-v2 uses the harder general140_v24 (base 319; soup_all 337) and is kept as the hard-stress comparison; 610-v1 is the old leaderboard board (base 334). These versions are not comparable.
+- **Four rulers.** Rule v5/v6; hybrid-historical semantic (old leaderboard protocol); independent historical-rubric rejudge; independent strict 0/1. On 610-v2 answers: base 319 / 341 / 233 / 208; soup_all 337 / 357 / 254 / 230; V32 243 on strict. 208 is a strict lower bound, not the old semantic score. Judge versions are not interchangeable. On 610-v3 (14 arms) the corresponding hybrid-historical / independent-strict numbers are base 353 / 219 and v28_replace 372 / 252.
 - **Specialist suites.** probes_v26 (600), the expert suite (76), WMT23 held-out + COMET-22, math_extra, the 300-item logic check and HardBench remain the diagnostics for task-specific claims. Translation is judged by COMET/WMT23, not by the 610 keyword dim alone.
 - **Noise.** Test–retest κ = 0.990 (608/610 agreement), item-sampling 95% interval ±19.5 items; 140-item subset gaps of ±3–5 items are directional. No new significance claim is made.
 - **External benchmarks** are documented in the [technical report](paper/paper.pdf); they are not the headline because the current results are not competitive yet.

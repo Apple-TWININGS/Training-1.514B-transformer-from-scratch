@@ -72,7 +72,7 @@
 | V38 ties6_v28（TIES v2，六专家含 V28） | **92** | 340 | general140 最高，但总分低 |
 | **V38 soup_v28_replace（V28 以 .12 替换 V34）** | 85 | **351** | 0.40 base + .12×[V31 知识、V31 格式、V32 Agent+代码、V33-DPO2、V28 英语]；+1 题，方向性 |
 
-- **结论**：本批等权加 V28、换 DPO、加权知识/格式、TIES6 都没有超过 soup_all 的 350（高 V32+V28 追平 350 但 general140 略低；TIES6 拿到最高 general140 92 却牺牲总分）。**后续“V28 替换 V34（保留 .12 权重）”的候选 `V38 soup_v28_replace` 得到 610-v3 351、general140_v25 85，比 soup_all 高 1 题且通用子集持平，成为规则口径当前最高的点估计**；+1 题只作方向，不做显著性宣称，该候选尚未跑语义尺子（语义判仍只在 610-v2 答卷上）。`ties6` 仍是“通用子集优先”的备选。
+- **结论**：本批等权加 V28、换 DPO、加权知识/格式、TIES6 都没有超过 soup_all 的 350（高 V32+V28 追平 350 但 general140 略低；TIES6 拿到最高 general140 92 却牺牲总分）。**后续“V28 替换 V34（保留 .12 权重）”的候选 `V38 soup_v28_replace` 得到 610-v3 351、general140_v25 85，比 soup_all 高 1 题且通用子集持平，成为规则口径当前最高的点估计**；+1 题只作方向，不做显著性宣称。**610-v3 语义判已跑（14 臂）**：v28_replace 在独立严格（252）与 hybrid 历史（372）均第一；独立历史 rubric 下 ties6_v28 274 最高（v28_replace 271）；对 soup_all 的 +1 题不构成稳健优势。见 [610-v3 语义判报告](semantic-judge-610v3-20261229.md)。`ties6` 仍是“通用子集优先”的备选。
 
 ## 4. 训练数据污染审计
 
@@ -84,7 +84,7 @@
 ## 5. 文件与复现
 
 - 生成器：`ops/bench/_build_general140_v25.py`；数据：`docs/bench/general140_v25.jsonl`（140 行；旧题保留原 id，新题 id 3141–3205）。
-- 评分/运行：`ops/eval/_board610_score.py --bench-version v3`、`_board610_run.py --bench-version v3`；语义判脚本也支持 `--bench-version v3`。
+- 评分/运行：`ops/eval/_board610_score.py --bench-version v3`、`_board610_run.py --bench-version v3`；已用 `--bench-version v3` 跑 14 臂语义判（见 [报告](semantic-judge-610v3-20261229.md)）。
 - v2 的 `docs/bench/general140_v24.jsonl` 原样保留；v25 文件不删除旧题文件。
 - 测试：`tests/test_general140_v25.py`（构成、参考答案、空/假答案、v3 装载）；v24/v2 测试继续跑。
 - 种子数据：`.cache/new_expert_work/v33/general140_v25/`（base 定稿、10 个种子 new65、patch5、5 个 soup 610v3）；远端 `/root/autodl-tmp/eval/general140_v25/`。

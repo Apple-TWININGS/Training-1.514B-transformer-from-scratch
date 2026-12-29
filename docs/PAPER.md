@@ -4,13 +4,15 @@
 
 ## 2026-12-29 傍晚更新：610-v3 / general140_v25、V38 soup、外部小卷 Panel A/B
 
-> 本节最新，优先于下文。英文论文四个变体（`paper/paper.tex`、`paper_anon.tex`、`paper_tmlr.tex`、`paper_workshop.tex`）已同步：Status 节新增本日两段，Expert arms 节新增离线路由评估一段，并把 v1 的 334 与 v3 的 333 分开标注。报告：[general140_v25 / 610-v3](bench/general140-balanced-v25-20261229.md)、[外部 CMMLU/IFEval](bench/external-cmmlu-ifeval-20261229.md)、[外部 GSM8K/BFCL](bench/external-gsm8k-bfcl-20261229.md)、[MoE / 路由](bench/moe-routing-20261229.md)。
+> 本节最新，优先于下文。英文论文四个变体（`paper/paper.tex`、`paper_anon.tex`、`paper_tmlr.tex`、`paper_workshop.tex`）已同步：Status 节新增本日两段，Expert arms 节新增离线路由评估一段，并把 v1 的 334 与 v3 的 333 分开标注；610-v3 语义判段落已加入。报告：[general140_v25 / 610-v3](bench/general140-balanced-v25-20261229.md)、[610-v3 语义判](bench/semantic-judge-610v3-20261229.md)、[外部 CMMLU/IFEval](bench/external-cmmlu-ifeval-20261229.md)、[外部 GSM8K/BFCL](bench/external-gsm8k-bfcl-20261229.md)、[MoE / 路由](bench/moe-routing-20261229.md)。
 
 **610-v3 是新的主榜**：`610-v3 = 470 core + general140_v25 140`。v25 分布：reasoning 35（算术 9 / 应用 9 / 逻辑 9 / 代码 8）、knowledge 25、fmt 20、safety 20（危机 7 / 拒答 7 / 不误拒 6）、English 20、translation 20。初版 5 题（id 3144/3185/3187/3195/3204）与训练混合 near≥0.70，已换新题并重审 0 命中；当前所有数字为 patch 后版本。610-v3 与 v1/v2 不可互比。
 
-**种子与 V38 soup（610-v3 / general140_v25，规则 v5）**：base SFT-10.2 333（v25 83）；V37 soup_all 350（85）、soup_core 339（80）、ties5 337（90）；V32 Agent+Code 337（82）；V28 322（87）；V33-DPO 320（85）；V33-DPO2 322（84）；V31 knowledge 325（82）；V31 fmt 330（80）；V34 309（81）；V38：等权加 V28 344（82）、V28+DPO 342（82）、knowfmt 345（85）、TIES6_v28 340（**general140 92 最高**）、高 V32+V28（.20/.10）350（84，平总分但 general140 低 1）；**V38 soup_v28_replace（V34 以同样 .12 权重换成 V28：0.40 base + .12×[V31 知识、V31 格式、V32 Agent+代码、V33-DPO2、V28 英语]）351/610（general140_v25 85/140）——比 soup_all 高 1 题，为规则口径当前最高的点估计**；+1 题只作方向性、不做显著性宣称，该候选尚未跑语义判。等权再加 V28 的两次尝试掉分，不再做。
+**种子与 V38 soup（610-v3 / general140_v25，规则 v5）**：base SFT-10.2 333（v25 83）；V37 soup_all 350（85）、soup_core 339（80）、ties5 337（90）；V32 Agent+Code 337（82）；V28 322（87）；V33-DPO 320（85）；V33-DPO2 322（84）；V31 knowledge 325（82）；V31 fmt 330（80）；V34 309（81）；V38：等权加 V28 344（82）、V28+DPO 342（82）、knowfmt 345（85）、TIES6_v28 340（**general140 92 最高**）、高 V32+V28（.20/.10）350（84，平总分但 general140 低 1）；**V38 soup_v28_replace（V34 以同样 .12 权重换成 V28：0.40 base + .12×[V31 知识、V31 格式、V32 Agent+代码、V33-DPO2、V28 英语]）351/610（general140_v25 85/140）——比 soup_all 高 1 题，为规则口径当前最高的点估计**；+1 题只作方向性、不做显著性宣称；610-v3 语义判见下段。等权再加 V28 的两次尝试掉分，不再做。
 
-**口径**：610-v3 只跑过规则 v5；strict/hybrid 语义判只在 610-v2 上跑过。四把尺子仍是 610-v2 同批答卷：规则 base 319 / soup_all 337；hybrid 历史 base 341 / soup_all 357；独立历史 base 233 / soup_all 254；独立严格 base 208 / soup_all 230、V32 243（208 是严格下界，不是旧榜语义分）。judge_v6 的 610-v2 分数（base 314、soup_all 333）与 v5 分开报。
+**610-v3 语义判（2026-12-29，14 臂）**：规则 351 的 v28_replace 在独立严格 **252**（base 219；V32 248、knowfmt 247、soup_all 245、ties6 245）与 hybrid 严格 **370**、hybrid 历史 **372**（base 353；soup_all 369、knowfmt 367、高 V32+V28 366、ties6 363）均排第一；独立历史 rubric 下 **ties6_v28 274** 最高（v28_replace 271、soup_all 270、base 243）。v28_replace 对 base 的五把尺子 +18/+33/+28/+22/+19，方向一致；但对 soup_all 只有 +1/+7/+1/+5/+3，配对 p 分别 1.00/0.09/1.00/0.23/0.55，**+1 题不构成稳健优势**；V32 在独立语义下与 v28_replace 接近（独立严格 248、独立历史 268）。**不作显著性宣称**；报告：[610-v3 语义判](bench/semantic-judge-610v3-20261229.md)。
+
+**口径**：610-v3 已跑规则 v5 + 14 臂语义判（独立 strict / 独立历史 / hybrid 严格 / hybrid 历史）；v1/v2/v3 不可互比。四把尺子（规则/hybrid 历史/独立历史/独立 strict）的历史序列仍是 610-v2 同批答卷：规则 base 319 / soup_all 337；hybrid 历史 base 341 / soup_all 357；独立历史 base 233 / soup_all 254；独立严格 base 208 / soup_all 230、V32 243（208 是严格下界，不是旧榜语义分）。judge_v6 的 610-v2 分数（base 314、soup_all 333）与 v5 分开报。
 
 **外部 Panel A（官方公开基准的固定小卷，非自造题；bf16 greedy、0-shot、无 chat template）**：CMMLU-150（官方 v1.0.1 test，67 科各 2–3 题）与 IFEval-150（官方 541 题固定分层 150，覆盖全部 25 个 instruction type，未改动的官方 evaluator，strict/loose prompt-level）。
 
@@ -19,8 +21,9 @@
 | base SFT-10.2 | 20.0% (30/150) | 6.0% (9/150) | 8.67% (13/150) |
 | V37 soup_all | 20.0% (30/150) | 9.33% (14/150) | 11.33% (17/150) |
 | V38 高 V32+V28 | 21.33% (32/150) | 8.0% (12/150) | 8.67% (13/150) |
+| V38 soup_v28_replace | 21.33% (32/150) | 11.33% (17/150) | 11.33% (17/150) |
 
-两套尺子对 1.5B 都贴地板（CMMLU 近/低于 25% 随机且预测偏 C；IFEval 空回复占 28–32%），2–5 题差异不用于选型、不做显著性宣称。**Panel B 已跑（同批 3 个模型）**：GSM8K-100（官方 test 前 100）base 11/100、soup_all 21/100、高 V32+V28 21/100；BFCL-100（官方 v3 simple 前 100，项目 JSON 工具提示 + 移植官方 simple checker）base 61/100、soup_all 69/100、高 V32+V28 70/100（JSON 可解析率 88→96、函数名匹配 86→96）。BFCL 有区分度、GSM8K 仍偏低；不作显著性宣称，报告：[external GSM8K/BFCL](bench/external-gsm8k-bfcl-20261229.md)。V38_multitask SFT（30,000 行，从 SFT-10.2 起，lr 3e-7，1200 步）已跑完：610-v3 **313**（general140_v25 **77/140**），低于 base 333 → **负结果**，不作 base/soup 候选；V35/V36 重试仍排在数据/方差审计之后。
+两套尺子对 1.5B 都贴地板（CMMLU 近/低于 25% 随机且预测偏 C；IFEval 空回复占 28–32%），2–8 题差异不用于选型、不做显著性宣称。**Panel B 已跑（同批 4 个模型）**：GSM8K-100（官方 test 前 100）base 11/100、soup_all 21/100、高 V32+V28 21/100、v28_replace 22/100；BFCL-100（官方 v3 simple 前 100，项目 JSON 工具提示 + 移植官方 simple checker）base 61/100、soup_all 69/100、高 V32+V28 70/100、v28_replace 69/100（JSON 可解析率 88→96、函数名匹配 86→96）。BFCL 有区分度、GSM8K 仍偏低；不作显著性宣称，报告：[external GSM8K/BFCL](bench/external-gsm8k-bfcl-20261229.md)。V38_multitask SFT（30,000 行，从 SFT-10.2 起，lr 3e-7，1200 步）已跑完：610-v3 **313**（general140_v25 **77/140**），低于 base 333 → **负结果**，不作 base/soup 候选；V35/V36 重试仍排在数据/方差审计之后。
 
 **MoE / 全参专家切换（离线路由评估，负/中性结果）**：在 610-v3 上，8 个全参专家 + V37/V38 soup 的**逐维 oracle 上界 371**（逐题 oracle 449），但 TF-IDF + 逻辑回归任务路由器（5 折 CV 维度准确率 95.6%）只到 **346**；加置信度回退、τ 事后挑 0.6 可到 357，但**嵌套 CV（5 个随机种子）均值 351.8（341–360）**，与当前最佳单体 `soup_v28_replace` 的 351 基本持平；逐维也显示多数维度 base/soup 已接近最优。结论：**路由空间存在但当前路由器无法稳定转化**，不实现真正的 MoE 切换、保留单模型；报告：[MoE / 路由](bench/moe-routing-20261229.md)。
 

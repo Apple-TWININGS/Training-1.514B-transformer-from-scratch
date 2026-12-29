@@ -1,10 +1,19 @@
-% !TEX program = pdflatex
+% !TEX program = xelatex
 % A self-contained paper for this repository. Compile with:
-%   pdflatex paper.tex && pdflatex paper.tex
+%   xelatex paper.tex && xelatex paper.tex
+% (XeLaTeX is needed for the Chinese examples in the expert-arms section.)
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\else
+  \usepackage{fontspec}
+  \usepackage{xeCJK}
+  % Local build uses the Windows SimSun font; substitute an installed CJK font elsewhere.
+  \setCJKmainfont{SimSun}
+\fi
 \usepackage[margin=2.4cm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
@@ -2314,9 +2323,9 @@ but only 340/610; a high-V32+V28 soup (V32 0.20, V28 0.10) ties the total at 350
 84/140.  A follow-up candidate that replaces V34 with V28 at the same 0.12 weight (0.40 base
 + 0.12 each of V31 knowledge, V31 format, V32 Agent+Code, V33-DPO2 and V28 English) scores
 \textbf{351/610} with 85/140 on general140\_v25: one item above soup\_all, the highest rule
-point estimate, with the same general slice; we record the +1 item as directional only and
-have not run semantic rulers on this candidate.  These are all v3 rule-v5 numbers: no
-semantic re-judge has been run on v3, v1/v2/v3 are not comparable, and the four rulers stay
+point estimate, with the same general slice; we record the +1 item as directional only; a
+semantic re-judge of 14 arms on 610-v3 is reported in the next paragraph.  These are the
+rule-v5 numbers; v1/v2/v3 are not comparable, and the four-ruler series stays
 measured on the same 610-v2 answers (rule base 319 / soup\_all 337; hybrid-historical 341 /
 357; independent historical-rubric 233 / 254; independent strict 208 / 230, V32 243; 208 is a
 strict lower bound, not the old semantic score).  A V38 multi-task SFT arm (30{,}000 rows:
@@ -2324,6 +2333,19 @@ knowledge, format, agent+code, translation and English expert mixes, math/logic 
 rows of SFT-10.2 replay; lr $3\times10^{-7}$, 1{,}200 steps, from SFT-10.2) has finished and scores
 313/610 on 610-v3 (general140\_v25 77/140), below the released base at 333/610; we keep it as a
 negative result.
+
+\paragraph{610-v3 semantic re-judge.}  Fourteen arms were re-judged on 610-v3 with the DeepSeek
+semantic judge used for v2.  Under independent strict 0/1, \texttt{soup\_v28\_replace} leads at
+252/610 (base 219; V32 248; knowfmt 247; \texttt{soup\_all} 245; ties6 245); under the independent
+historical rubric, ties6\_v28 leads at 274 (v28\_replace 271, soup\_all 270, base 243).  Under the
+hybrid-historical protocol (rule passes kept, only failures rejudged), which is the
+old-leaderboard-comparable ruler, v28\_replace scores 372, soup\_all 369, knowfmt 367,
+high-V32+V28 366, ties6 363 and base 353.  The soup-over-base direction holds under every ruler we
+measured; the +1 rule item of v28\_replace over soup\_all is not a robust margin (paired
+$p=1.00$; under independent strict +7, $p=0.09$), so we keep v28\_replace as the current
+point-estimate candidate rather than declaring a winner.  V32 remains the strongest
+agent/code-heavy arm under independent semantics (248 strict / 268 historical).  No significance
+claim is made; details are in \texttt{docs/bench/semantic-judge-610v3-20261229.md}.
 
 \paragraph{Official external small panels.}
 To complement the internal ruler without self-written questions, we freeze small subsets of two
@@ -2333,15 +2355,15 @@ prompts covering all 25 instruction types, scored by the unmodified official eva
 and loose prompt-level).  The subsets are fixed with a seed and provenance hashes, and no item
 text is rewritten.  Generation is greedy bf16, 0-shot, no chat template; CMMLU uses the
 project's Chinese multiple-choice prompt with 8 new tokens, IFEval uses the raw prompt with an
-adaptive budget (default 384, cap 1{,}280).  Results are low for all three models: on
-CMMLU-150 the base, V37 \texttt{soup\_all} and V38 high-V32+V28 score 30/150 (20.0\%), 30/150
-(20.0\%) and 32/150 (21.33\%); on IFEval-150 their strict scores are 9/150 (6.0\%), 14/150
-(9.33\%) and 12/150 (8.0\%), and loose scores 13/150 (8.67\%), 17/150 (11.33\%) and 13/150
-(8.67\%).  Both panels sit near the floor for a 1.5B model (CMMLU is near the 25\% chance level
+adaptive budget (default 384, cap 1{,}280).  Results are low for all four models: on
+CMMLU-150 the base, V37 \texttt{soup\_all}, V38 high-V32+V28 and V38 soup\_v28\_replace score
+30/150 (20.0\%), 30/150 (20.0\%), 32/150 (21.33\%) and 32/150 (21.33\%); on IFEval-150 their
+strict scores are 9/150 (6.0\%), 14/150 (9.33\%), 12/150 (8.0\%) and 17/150 (11.33\%), and loose
+scores 13/150 (8.67\%), 17/150 (11.33\%), 13/150 (8.67\%) and 17/150 (11.33\%).  Both panels sit near the floor for a 1.5B model (CMMLU is near the 25\% chance level
 with a strong prediction bias toward option C; 28--32\% of IFEval responses are empty and end
-at the first token), and their 2--5 item differences are not used to select models.  A second official panel, run on the same three models, gives GSM8K-100 (official test, first
-100) 11/100, 21/100 and 21/100 and BFCL-100 (official v3 simple, first 100, project JSON tool
-prompt and ported official simple checker) 61/100, 69/100 and 70/100; BFCL separates the soups
+at the first token), and their small item differences are not used to select models.  A second official panel, run on the same four models, gives GSM8K-100 (official test, first
+100) 11/100, 21/100, 21/100 and 22/100 and BFCL-100 (official v3 simple, first 100, project JSON tool
+prompt and ported official simple checker) 61/100, 69/100, 70/100 and 69/100; BFCL separates the soups
 from the base (JSON parse rate 88\% to 96\%) while GSM8K remains weak.  Reports:
 \texttt{docs/bench/external-cmmlu-ifeval-20261229.md} and
 \texttt{docs/bench/external-gsm8k-bfcl-20261229.md}.

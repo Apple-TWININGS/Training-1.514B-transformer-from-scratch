@@ -208,9 +208,16 @@ V28 add 344, V28+DPO 342, knowfmt 345, TIES6 340 (general140 92, the highest on 
 high-V32+V28 ties the total at 350 with 84/140; a V28-replaces-V34 soup at the same 0.12 weight
 reaches 351/610 (85/140), one item above soup\_all and the highest rule point estimate, recorded
 as directional only.  These are v3 rule-v5 numbers;
-no semantic re-judge has been run on v3, v1/v2/v3 are not comparable, and the four rulers remain
+v1/v2/v3 are not comparable, and the four rulers remain
 measured on the same 610-v2 answers (rule base 319 / soup\_all 337; hybrid 341 / 357;
 independent historical-rubric 233 / 254; independent strict 208 / 230, V32 243; 208 is a strict
-lower bound).  On fixed subsets of official public benchmarks, the base, V37 \texttt{soup\_all}
-and V38 high-V32+V28 score 20.0/20.0/21.33\% on CMMLU-150 and 6.0/9.33/8.0\% strict (8.67/11.33/8.67\%
-loose) on IFEval-150; both panels are near the floor and are not used for selection.
+lower bound).  On fixed subsets of official public benchmarks, the base, V37 \texttt{soup\_all},
+V38 high-V32+V28 and V38 soup\_v28\_replace score 20.0/20.0/21.33/21.33\% on CMMLU-150 and
+6.0/9.33/8.0/11.33\% strict (8.67/11.33/8.67/11.33\% loose) on IFEval-150; on GSM8K-100 they score
+11/21/21/22 and on BFCL-100 61/69/70/69; both panels are near the floor and are not used for selection.
+A 14-arm semantic re-judge of 610-v3 (DeepSeek, same strict/historical rubrics as v2) keeps the
+soup-over-base direction: v28\_replace scores 252 independent strict / 271 independent historical
+/ 372 hybrid historical vs base 219 / 243 / 353; it leads four of five rulers, ties6\_v28 leads
+independent historical (274).  The +1 over soup\_all is not a robust margin (rule $p=1.00$;
+strict +7, $p=0.09$); no significance claim is made.  Details:
+\texttt{docs/bench/semantic-judge-610v3-20261229.md}.
