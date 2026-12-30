@@ -23,11 +23,11 @@
 | **V11 HardBench** | 较早的代码/工具臂 | HardBench v1 **37/90**；610 规则 317 / 旧语义 348 |
 | **V7d** | 较早的故事臂 | 故事 judge **1.20/5**；已被 V21 story 取代 |
 
-这些臂的训练目标不同，不能拼成同一个榜单。**尤其注意：V5 clean 的旧语义 361 与上表规则分使用的是不同尺子，不能直接相减；每一对规则/语义数字同理。** V21/V22 是内部研究 checkpoint；目前只有 **SFT-10.2 final** 打包发布到 Hugging Face，其余臂是训练机上的自定义 PyTorch checkpoint（`model` state_dict + `meta`）或 V22 的 Qwen3-MoE 目录，均未再分发。
+这些臂的训练目标不同，不能拼成同一个榜单。**尤其注意：V5 clean 的旧语义 361 与上表规则分使用的是不同尺子，不能直接相减；每一对规则/语义数字同理。** V21/V22 是内部研究 checkpoint；Hugging Face 上的基线是 **SFT-10.2 final**，另已发布合并版 `v38_soup_v28_replace`，即 **SFT-Soup-from-scratch**。其余臂是训练机上的自定义 PyTorch checkpoint（`model` state_dict + `meta`）或 V22 的 Qwen3-MoE 目录，均未再分发。
 
 ## V21 专项臂与 V22 MoE（内部）
 
-后 SFT-10 阶段从单一通用 SFT 臂转向领域专项臂，并做了第一版 MoE 原型。它们都使用同一个 raw 233k 基座，均未发布到 Hugging Face。
+后 SFT-10 阶段从单一通用 SFT 臂转向领域专项臂，并做了第一版 MoE 原型。它们都使用同一个 raw 233k 基座，均未发布到 Hugging Face（V38 soup_v28_replace 的 SFT-Soup 权重合并版除外）。
 
 | 臂 | 610 规则 | 专项评测 |
 |---|---:|---|

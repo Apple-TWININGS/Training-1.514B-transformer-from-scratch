@@ -23,11 +23,11 @@ Moved out of the README on 2026-12-29 so the front page stays a model card, not 
 | **V11 HardBench** | Older code / tool-calling arm | HardBench v1 **37/90**; 610 rule 317 / older semantic 348 |
 | **V7d** | Older story arm | Story judge **1.20/5**; superseded by V21 story |
 
-The arms were trained for different objectives and are not one scoreboard. **V5 clean's older semantic 361 and the rule scores above are different rulers and must not be subtracted from each other; the same applies to every rule/semantic pair.** The V21/V22 arms are internal research checkpoints; only **SFT-10.2 final** is packaged on Hugging Face. The other arms are custom PyTorch checkpoints (`model` state_dict + `meta`) or, for V22, a Qwen3-MoE directory on the training host, not redistributed.
+The arms were trained for different objectives and are not one scoreboard. **V5 clean's older semantic 361 and the rule scores above are different rulers and must not be subtracted from each other; the same applies to every rule/semantic pair.** The V21/V22 arms are internal research checkpoints; on Hugging Face, **SFT-10.2 final** is the baseline release and the merged `v38_soup_v28_replace` is released as **SFT-Soup-from-scratch**. The other arms are custom PyTorch checkpoints (`model` state_dict + `meta`) or, for V22, a Qwen3-MoE directory on the training host, not redistributed.
 
 ## V21 specialist arms and V22 MoE (internal)
 
-The post-SFT-10 work moved from one general SFT arm to domain-specialised arms and a first MoE prototype. All use the same raw 233k base; they are not released on Hugging Face.
+The post-SFT-10 work moved from one general SFT arm to domain-specialised arms and a first MoE prototype. All use the same raw 233k base; they are not released on Hugging Face (except the SFT-Soup weight merge of V38 soup_v28_replace).
 
 | Arm | 610 rule | Specialist evaluation |
 |---|---:|---|

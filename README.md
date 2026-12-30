@@ -8,13 +8,13 @@
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Status](https://img.shields.io/badge/Status-Research_Preview-orange)
 
-[Hugging Face weights](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) · [中文 README](README.zh.md) · [Technical report (PDF)](paper/paper.pdf) · [Latest SFT-10 audit](docs/audit/sft10-1-sft10-2-20261225.md) · [Model card](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch)
+[Hugging Face weights](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) · [SFT-Soup release](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch) · [中文 README](README.zh.md) · [Technical report (PDF)](paper/paper.pdf) · [Latest SFT-10 audit](docs/audit/sft10-1-sft10-2-20261225.md) · [Model card](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch)
 
 Laniakea-1.5B is a research project about how far a small, fully self-trained language model can go: a custom tokenizer, a 45.8B-token pre-training run, audited data, and an evaluation stack whose ruler is checked before its scores are trusted. It is not a wrapper around Qwen, Llama, or another base model; the weights start from random initialization.
 
-> **Status:** research preview. **SFT-10.2 final** is released on Hugging Face as [`WILL-GSL/Laniakea-1.5B-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) — native `Qwen3ForCausalLM`-compatible safetensors, loadable with `AutoModelForCausalLM`, no `trust_remote_code`. The project also has other arms as custom PyTorch checkpoints on the training host (not redistributed); choose by task profile.
+> **Status:** research preview. Two checkpoints are released on Hugging Face. **SFT-10.2 final** is the main baseline at [`WILL-GSL/Laniakea-1.5B-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch); **[SFT-Soup](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch)** is an additional general model that merges SFT-10.2 final (0.40) with five specialists (0.12 each). Both are native `Qwen3ForCausalLM`-compatible safetensors, loadable with `AutoModelForCausalLM`, with no `trust_remote_code`. Other arms remain custom PyTorch checkpoints on the training host.
 
-Internal research arms (V21–V39: MLP-only experts, LoRA-attention arms, full-parameter SFT specialists and the V37 weight-merging work) live on the training host and are not part of the Hugging Face release. The full chronological experiment log has moved to the [internal arms log](docs/bench/internal-arms-log.md); current results are in the [610-v3 / general140_v25 report](docs/bench/general140-balanced-v25-20261229.md) and the [V37 report](docs/bench/v37-expert-combination-20261229.md).
+Most internal research arms (V21–V39: MLP-only experts, LoRA-attention arms, full-parameter SFT specialists and the V37/V38 weight-merging work) live on the training host and are not redistributed, with one exception: the weight-merged `v38_soup_v28_replace` is released as **SFT-Soup**. The full chronological experiment log has moved to the [internal arms log](docs/bench/internal-arms-log.md); current results are in the [610-v3 / general140_v25 report](docs/bench/general140-balanced-v25-20261229.md), the [V37 report](docs/bench/v37-expert-combination-20261229.md) and the [SFT-Soup release report](docs/bench/sft-soup-release-20261230.md).
 
 ## At a glance
 
@@ -26,26 +26,27 @@ Internal research arms (V21–V39: MLP-only experts, LoRA-attention arms, full-p
 | **Tokenizer** | custom BPE, 65,536 tokens |
 | **Pre-training** | 45.8B tokens (41.5B main + 4.3B anneal) on 2 × A800 80GB; ~21.6k tokens/s; raw 233k-step base |
 | **Knowledge CPT** | V19: +2.5B tokens from raw 233k (step 245,716) |
-| **Latest released SFT** | SFT-10.2 final: raw 233k base + 307,680 rows, 6,000 packed steps |
-| **Current internal best** | **610-v3** (balanced general140_v25): **V38 soup_v28_replace 351 / 610** (V37 soup_all 350; base 333; both soups 85/140 on general140_v25). A 14-arm 610-v3 semantic re-judge keeps v28_replace top under strict and hybrid rulers; the +1 rule item over soup_all is directional only. All V21–V39 numbers are in **Internal arms at a glance** below. **Not released.** |
+| **Released SFT baseline** | SFT-10.2 final: raw 233k base + 307,680 rows, 6,000 packed steps |
+| **Additional released general model** | **SFT-Soup-from-scratch**: 0.40 × SFT-10.2 final + 0.12 × five specialists (V31 knowledge, V31 format, V32 agent+code, V33-DPO2, V28 English); **610-v3 351**, **610-v3en 354**, general140_v25 85/140 |
+| **Current best general point estimate** | **610-v3** (balanced general140_v25): **V38 soup_v28_replace 351 / 610** (V37 soup_all 350; base 333; both soups 85/140 on general140_v25), released publicly as **SFT-Soup-from-scratch**; 610-v3en **354** vs base 334. A 14-arm 610-v3 semantic re-judge keeps v28_replace top under strict and hybrid rulers; the +1 rule item over soup_all is directional only. All V21–V39 numbers are in **Internal arms at a glance** below. |
 | **Languages** | Chinese-first with English; some multilingual material appears in evaluation and SFT data |
-| **Release** | SFT-10.2 final on [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) (`model.safetensors` + Qwen3-compatible config/tokenizer, MIT); other arms are custom `.pt` checkpoints on the training host (V21/V22 are internal only) |
+| **Release** | SFT-10.2 final on [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) and SFT-Soup on [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch) (both `model.safetensors` + Qwen3-compatible config/tokenizer, MIT) |
 
 ## Model family: which checkpoint for what?
 
 | Arm | Best suited for | Headline result |
 |---|---|---|
-| **SFT-10.2 final** | Released general baseline; the only Hugging Face checkpoint | **610-v3 333 / 610** (v2 319; v1 334) |
-| **V38 soup_v28_replace** (internal) | Current best point estimate on 610-v3 (semantic strict/hybrid top; +1 over soup_all not robust) | **610-v3 351**; general140_v25 85/140 |
+| **SFT-10.2 final** | Main released general baseline | **610-v3 333 / 610** (v2 319; v1 334) |
+| **SFT-Soup** (released as `Laniakea-1.5B-SFT-Soup-from-scratch`; internal id V38 soup_v28_replace) | Additional released general model; current best 610 point estimate (semantic strict/hybrid top; +1 over soup_all not robust) | **610-v3 351**; 610-v3en 354; general140_v25 85/140 |
 | **V37 soup_all** (internal) | Prior best; four-ruler reference | **610-v3 350**; v2 337; hybrid 357 |
 | **V5 clean** | Older short-answer / compliance reference | 610-v1 330; older semantic 361 |
 | **V21–V39** (internal) | Historical and current research arms | see the consolidated table below |
 
-Only **SFT-10.2 final** is packaged on Hugging Face. Everything else is an internal research checkpoint on the training host. Scores on different board versions and rulers are not comparable; the current primary board is 610-v3, while 610-v2 (hard general140_v24) and 610-v1 are kept for history.
+**SFT-10.2 final** and **SFT-Soup** are packaged on Hugging Face. Everything else is an internal research checkpoint on the training host. Scores on different board versions and rulers are not comparable; the current primary board is 610-v3, while 610-v2 (hard general140_v24) and 610-v1 are kept for history.
 
 ## Internal arms at a glance (V21–V39)
 
-All are internal checkpoints on the training host; only SFT-10.2 final is released. v1/v2/v3 use different 610 boards and are not directly comparable. Full details: [internal arms log](docs/bench/internal-arms-log.md) and the linked reports.
+All are internal checkpoints on the training host except the SFT-Soup merge of V38 soup_v28_replace; SFT-10.2 final is the released baseline. v1/v2/v3 use different 610 boards and are not directly comparable. Full details: [internal arms log](docs/bench/internal-arms-log.md) and the linked reports.
 
 | Arm | Board | Key result |
 |---|---|---|
@@ -214,6 +215,10 @@ print(tokenizer.decode(out[0][inputs.input_ids.shape[1]:], skip_special_tokens=T
 
 Use `问：…\n答：` completion prompts; no chat template is shipped.
 
+### Hugging Face (SFT-Soup-from-scratch)
+
+The additional general release is [`WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch): a linear weight merge of SFT-10.2 final (0.40) with five specialists (0.12 each), with **no further training**. It reaches **610-v3en 354/610** vs base 334, CMMLU-2000 23.1%, GSM8K full 17.06%, BFCL-400 61.25% and IFEval-150 strict 11.33%; load it with the same code above by changing `repo_id`. It is a general completion model, not a chat-tuned assistant, and its agent rule-board score is lower than base (43 vs 48) despite BFCL gains. See the [SFT-Soup release report](docs/bench/sft-soup-release-20261230.md) and the [Hub model card](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch) for the full evaluation tables and caveats.
+
 ### Custom PyTorch checkpoints (other arms)
 
 Other arms are internal checkpoints under `<CKPT_DIR>` on the training host and are not redistributed. The V37 soups and V31–V34 specialists use the custom `.pt` format (`model` state_dict + `meta`) loaded by this repository's runners; the archived V22/V23 MoE experiments used separate safetensors directories. See the [V37 report](docs/bench/v37-expert-combination-20261229.md) and the [internal arms log](docs/bench/internal-arms-log.md).
@@ -232,7 +237,8 @@ Training commands, checkpoint paths and evaluation logs for the historical inter
 - [610-v2 board](docs/bench/board610-v2-20261228.md) · [V35/V36 math/logic](docs/bench/v35-v36-math-logic-20261229.md) · [V33/V34 English](docs/bench/v33-v34-english-20261229.md) · [judge_v6 audit](docs/bench/judge-v6-audit-20261229.md)
 - [Internal arms log (V21–V37 archive)](docs/bench/internal-arms-log.md) · [SFT-10.1/10.2 audit](docs/audit/sft10-1-sft10-2-20261225.md)
 - [V19 knowledge-CPT / SFT notes](docs/sft/sft-v19-cmmlu-20261223.md) · [V5 clean board](docs/bench/board610_v5clean_20261217.md) · [Pilot-50](docs/bench/smallmodel-pilot-v1/README.md)
-- [Model card](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) · [Deployment notes](docs/deploy/k8s.md)
+- [SFT-Soup release report](docs/bench/sft-soup-release-20261230.md) · [V41 expert report](docs/bench/v41-v27style-experts-20261230.md) · [judge audit](docs/bench/judge-audit-20261230.md)
+- [Model card (SFT-10.2 final)](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) · [Model card (SFT-Soup)](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch) · [Deployment notes](docs/deploy/k8s.md)
 
 ## Repository layout
 
@@ -256,6 +262,7 @@ This project is a human–AI collaboration: 夜神月GSK set the direction and e
 ## Roadmap / release checklist
 
 - [x] Hugging Face release of SFT-10.2 final.
+- [x] Additional Hugging Face release of **SFT-Soup-from-scratch** (`v38_soup_v28_replace`, best general point estimate; [release report](docs/bench/sft-soup-release-20261230.md)).
 - [x] Internal expert programme V21–V37 and the balanced 610-v3 evaluation.
 - [x] V38 weight-search soups (best: soup_v28_replace 351) and an offline full-parameter routing baseline (did not beat the best soup; no MoE switching deployed).
 - [ ] V38 SFT arms: format/instruction and a balanced-general refresh (see the internal queue).

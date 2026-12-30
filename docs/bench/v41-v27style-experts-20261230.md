@@ -1,6 +1,6 @@
 # V41：V27-2x 量级的 raw-base 全参专家（math / tool_code / mt_en_clean）—— 进行中
 
-日期：2026-12-30（内部实验，未发布；结果待补）
+日期：2026-12-30（内部实验；tool 结果待补；math 不发布）
 
 > 用户决策：V40 的 6–7M token / 1500–1700 步 raw-base 臂太薄，和 base 差别不会大；要按 **V27-2x** 那种规模（约 15M token、约 1 epoch、几千步）从 raw base 训练，才可能造出强专家。
 > 同时：**610 总分只作监控，不能因总分下降判死专家路线**；主指标是目标专项（WMT23 COMET / GSM·arith·math_extra / BFCL / IFEval）与对应分维。用户明确只要英语，610 改为 **v3en**（610 题，6 道印尼语翻译替换为英语题，不减少题量）。
@@ -34,7 +34,7 @@
 
 ## 2. 训练与评测计划
 
-- 队列：`ops/eval/_v41_math_tool_queue.sh`（math → tool）正在跑；`ops/eval/_v41_mt_en_clean_queue.sh` 等 math/tool 结束后跑 mt_en_clean。
+- 队列：`ops/eval/_v41_math_tool_queue.sh`（math → tool）运行中。原计划 tool 后跑 mt_en_clean、再跑 V31b；**10:09 为优先 V42-GSM，终止了 mt_en_clean / V31b 的等待进程**，待 V42（及可能的 GRPO pilot）结束后重启。
 - 评测：**610-v3en**（610 题，主监控）+ 目标专项：
   - math：GSM8K-100、arith holdout、math_extra holdout；
   - tool：BFCL-400；
@@ -42,11 +42,30 @@
   - 同时看 610 分维，但不以 610 总分单独判死专家。
 - **V31b aux-free bias**：已实现并排队在 V41 之后（`ops/eval/_v31b_auxfree_queue.sh`）。V31a 拓扑不变（V29 anchor always-on + 5 routed MLP top-1），只加 DeepSeek-V3 式 selection bias（不影响 gate value）：每步 `bias += γ·sign(1/5 − load)`，γ=0.002；日志每 100 步记录 loss、route load entropy、gate entropy、CV、max/min、dead、bias mean/max；6000 步后跑 610-v2 与 V31a（325）/anchor（330）对照。
 
-## 3. 当前状态（07:59）
+## 3. 当前状态（10:15）
 
-- V41 math：4500 步训练中（07:54:43 开始；07:58:51 step 200/4500 loss 0.9887）。
-- V41 tool：排队；V41 mt_en_clean：等 math/tool 完成后启动。
-- V31b aux-free：等 V41 mt_en_clean 完成后启动。
-- 结果与最终发布选择待补。
+- V41 math：**完成**（07:54:43→09:05:11，4500 步；末 loss 0.8307；2,605 答案 tok/s）。结果见 §4.1。
+- V41 tool：训练中（09:24 起，6500 步；10:12 step 3000/6500 loss 1.2502；预计约 11:08 结束）；结束后 610-v3en + BFCL。
+- V41 mt_en_clean / V31b：尚未训练；等待进程已于 10:09 终止，V42 结束后重启。
+- **发布结论**：V41 math **不按 Math 发布**（用户认为 math 也不强；math_extra 11/198 低于 base 27）。已另行发布综合版 **SFT-Soup-from-scratch**（`v38_soup_v28_replace`；610-v3en 354 vs base 334），详见 [SFT-Soup 发布报告](sft-soup-release-20261230.md)。主 repo SFT-10.2 final 未动。
 
-## 4. 结果（待补）
+## 4. 结果
+
+### 4.1 V41 math（`reasoning_v41_math_v27style.pt`，raw base）
+
+- 数据：V27-2x mix + UltraData Math think；去重后 173,181 行，约 18.0M token；4500 步 ≈1.02 epoch；lr 1e-6、warmup 150。
+- 训练：07:54:43→09:05:11（约 70.5 分钟），末 loss **0.8307**，2,605 答案 tok/s。
+- **610-v3en：335/610（54.9%）**；分维：agent 40、code 4、creative 13、english **34**、eq 17、fmt 19、halluc 2、knowledge 81、reasoning **33**/82、safety 53、translation 39。
+- **arith holdout：65/198（32.8%）**（base 27、V27-2x 67、V39 math 14）——add 12、sub 8、mul 14、div 4、multi 13、word 14。**这是目前最接近 V27-2x 算术专项的一次 raw-base 复现。**
+- **GSM8K-100：15/100**（base 11；V27-2x 未测同口径）；**math_extra：11/198**（base 27；代数/几何/单位仍弱，尤其 unit 1/66）。
+- 解读：V27-2x 规模的数据量确实把 arithmetic/GSM/reasoning 拉起来了；但 math_extra（代数/几何/单位）没有起来，不能叫全面数学专家。610 只作监控；目标专项的算术提升是实质性的。
+- 对照：V39 math（SFT-10.2 init、6.07M/1500 步）arith 14/198 → V41（raw base、18M/4500 步）arith **65/198**；说明“数据量+训练量+raw base”比薄数据 SFT 成功，支持用户判断。
+
+### 4.2 V41 tool_code / mt_en_clean / V31b
+
+结果待补。tool_code 09:24 起训（6500 步）；mt_en_clean 与 V31b 尚未运行。
+
+### 4.3 GSM8K 格式/抽取审计（V41 math，GSM8K-100）
+
+- V41 math GSM8K-100 **15/100**；85 道错题中仅 **10** 道 gold 数字出现在 raw 输出任何位置，**77** 道包含 `####`。V38 soup GSM8K-100 22/100；78 道错题中仅 **9** 道 gold 出现在 raw、26 道有 `####`。
+- 结论：主要不是“答案已算对但被抽取漏掉”的格式冤案，而是推理/计算错误（如 Janet ducks gold 18 / pred 288、robe gold 3 / pred 4、house gold 70000 / pred 95000）。因此 V42-GSM 先做 SFT 打底；只有 SFT 有真实提升且组内有正确/错误差异时才考虑 GRPO。

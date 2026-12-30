@@ -8,13 +8,13 @@
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Status](https://img.shields.io/badge/Status-Research_Preview-orange)
 
-[Hugging Face 权重](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) · [English README](README.md) · [技术报告（PDF）](paper/paper.pdf) · [最新 SFT-10 审计](docs/audit/sft10-1-sft10-2-20261225.md) · [模型卡](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch)
+[Hugging Face 权重](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) · [SFT-Soup 发布](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch) · [English README](README.md) · [技术报告（PDF）](paper/paper.pdf) · [最新 SFT-10 审计](docs/audit/sft10-1-sft10-2-20261225.md) · [模型卡](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch)
 
 Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研究项目：自训 tokenizer、45.8B token 预训练、逐桶审计的数据管线，以及一套在相信分数之前先检查尺子的评测体系。它不是对 Qwen、Llama 或任何外部基座的包装，权重从随机初始化开始训练。
 
-> **状态：** 研究预览版。**SFT-10.2 final** 已发布到 Hugging Face：[`WILL-GSL/Laniakea-1.5B-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) —— 原生 `Qwen3ForCausalLM` 兼容 safetensors，可直接用 `AutoModelForCausalLM` 加载，无需 `trust_remote_code`。项目里另有多个面向不同目标的实验臂（自定义 PyTorch checkpoint，位于训练机、未再分发）；按任务选择版本。
+> **状态：** 研究预览版。Hugging Face 上现已发布两个 checkpoint。**SFT-10.2 final** 是主基线：[`WILL-GSL/Laniakea-1.5B-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch)；**[SFT-Soup](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch)** 是额外的通用版本，由 SFT-10.2 final（0.40）与五个专家（各 0.12）权重合并得到。两者都是原生 `Qwen3ForCausalLM` 兼容 safetensors，可直接用 `AutoModelForCausalLM` 加载，无需 `trust_remote_code`。其他实验臂仍是训练机上的自定义 PyTorch checkpoint。
 
-内部研究臂（V21–V39：MLP-only 专家、LoRA-attention 臂、全参 SFT 专家与 V37 权重合并）位于训练机，不属于 Hugging Face 发布内容。完整实验流水已移到 [内部实验臂日志](docs/bench/internal-arms-log.zh.md)；当前结果见 [610-v3 / general140_v25 报告](docs/bench/general140-balanced-v25-20261229.md) 与 [V37 报告](docs/bench/v37-expert-combination-20261229.md)。
+多数内部研究臂（V21–V39：MLP-only 专家、LoRA-attention 臂、全参 SFT 专家与 V37/V38 权重合并）位于训练机、未再分发；唯一例外是权重合并的 `v38_soup_v28_replace`，已作为 **SFT-Soup** 发布。完整实验流水已移到 [内部实验臂日志](docs/bench/internal-arms-log.zh.md)；当前结果见 [610-v3 / general140_v25 报告](docs/bench/general140-balanced-v25-20261229.md)、[V37 报告](docs/bench/v37-expert-combination-20261229.md) 与 [SFT-Soup 发布报告](docs/bench/sft-soup-release-20261230.md)。
 
 ## 一览
 
@@ -26,26 +26,27 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 | **Tokenizer** | 自训 BPE，65,536 词表 |
 | **预训练** | 2 × A800 80GB 上训练 45.8B token（41.5B 主训练 + 4.3B 退火），约 21.6k tok/s；raw 233k 基座 |
 | **知识 CPT** | V19：从 raw 233k 基座续训 +2.5B token，到 step 245,716 |
-| **最新已发布 SFT** | SFT-10.2 final：raw 233k 基座 + 307,680 行数据，6,000 个 packed step |
-| **当前内部最好** | **610-v3**（均衡 general140_v25）：**V38 soup_v28_replace 351 / 610**（V37 soup_all 350；base 333；两者 general140_v25 均 85/140）。14 臂 610-v3 语义判中 v28_replace 在严格与 hybrid 口径仍第一；比 soup_all 高 1 题仅方向性。V21–V39 的完整数字都在下方 **内部实验臂一览**。**未发布。** |
+| **已发布 SFT 基线** | SFT-10.2 final：raw 233k 基座 + 307,680 行数据，6,000 个 packed step |
+| **额外已发布通用模型** | **SFT-Soup-from-scratch**：0.40 × SFT-10.2 final + 0.12 × 五个专家（V31 knowledge、V31 format、V32 agent+code、V33-DPO2、V28 English）；**610-v3 351**、**610-v3en 354**、general140_v25 85/140 |
+| **当前最好通用点估计** | **610-v3**（均衡 general140_v25）：**V38 soup_v28_replace 351 / 610**（V37 soup_all 350；base 333；两者 general140_v25 均 85/140），已以 **SFT-Soup-from-scratch** 公开发布；610-v3en **354** vs base 334。14 臂 610-v3 语义判中 v28_replace 在严格与 hybrid 口径仍第一；比 soup_all 高 1 题仅方向性。V21–V39 的完整数字都在下方 **内部实验臂一览**。 |
 | **语言** | 中文优先，兼顾英文；评测和 SFT 数据中包含少量多语言材料 |
-| **发布** | SFT-10.2 final 已发布到 [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch)（`model.safetensors` + Qwen3 兼容 config/tokenizer，MIT）；其余臂为训练机上的内部 checkpoint（未再分发；V21/V22 仅内部使用） |
+| **发布** | SFT-10.2 final 已发布到 [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch)，SFT-Soup 已发布到 [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch)（均为 `model.safetensors` + Qwen3 兼容 config/tokenizer，MIT） |
 
 ## 模型家族：该选哪个 checkpoint？
 
 | 臂 | 适合什么 | 代表结果 |
 |---|---|---|
-| **SFT-10.2 final** | 已发布的通用基线；唯一 Hugging Face checkpoint | **610-v3 333 / 610**（v2 319；v1 334） |
-| **V38 soup_v28_replace**（内部） | 610-v3 当前点估计最好（语义严格/hybrid 也第一；+1 题不稳健） | **610-v3 351**；general140_v25 85/140 |
+| **SFT-10.2 final** | 已发布的主通用基线 | **610-v3 333 / 610**（v2 319；v1 334） |
+| **SFT-Soup**（发布名 `Laniakea-1.5B-SFT-Soup-from-scratch`；内部 id V38 soup_v28_replace） | 额外已发布通用模型；610 当前最好点估计（语义严格/hybrid 也第一；+1 题不稳健） | **610-v3 351**；610-v3en 354；general140_v25 85/140 |
 | **V37 soup_all**（内部） | 此前最好；四把尺子参照 | **610-v3 350**；v2 337；hybrid 357 |
 | **V5 clean** | 旧短答/合规参考 | 610-v1 330；旧语义 361 |
 | **V21–V39**（内部） | 历史与当前研究臂 | 见下方汇总表 |
 
-目前只有 **SFT-10.2 final** 打包发布到 Hugging Face；其余都是训练机上的内部研究 checkpoint。不同看板版本和尺子的分数不能直接比；当前主看板是 610-v3，610-v2（难版 general140_v24）与 610-v1 保留作历史/压力对照。
+**SFT-10.2 final** 与 **SFT-Soup** 打包发布到 Hugging Face；其余都是训练机上的内部研究 checkpoint。不同看板版本和尺子的分数不能直接比；当前主看板是 610-v3，610-v2（难版 general140_v24）与 610-v1 保留作历史/压力对照。
 
 ## 内部实验臂一览（V21–V39）
 
-都是训练机上的内部 checkpoint，只有 SFT-10.2 final 发布。v1/v2/v3 是不同看板，不可直接比。细节见 [内部实验臂日志](docs/bench/internal-arms-log.zh.md) 与各报告。
+除 V38 soup_v28_replace 的合并版已作为 SFT-Soup 发布外，其余都是训练机上的内部 checkpoint；SFT-10.2 final 是已发布的基线。v1/v2/v3 是不同看板，不可直接比。细节见 [内部实验臂日志](docs/bench/internal-arms-log.zh.md) 与各报告。
 
 | 臂 | 看板 | 代表结果 |
 |---|---|---|
@@ -214,6 +215,10 @@ print(tokenizer.decode(out[0][inputs.input_ids.shape[1]:], skip_special_tokens=T
 
 使用 `问：…\n答：` 补全格式；没有随附 chat template。
 
+### Hugging Face（SFT-Soup-from-scratch）
+
+额外通用版本见 [`WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch)：它由 SFT-10.2 final（0.40）与五个专家（各 0.12）线性权重合并，**没有再做额外训练**。**610-v3en 354/610**（base 334）、CMMLU-2000 23.1%、GSM8K full 17.06%、BFCL-400 61.25%、IFEval-150 strict 11.33%；将上面代码的 `repo_id` 换成它即可加载。它是通用补全模型，不是 chat 微调助手；610 agent 规则分低于 base（43 vs 48），尽管 BFCL 提升。完整评测表与局限见 [SFT-Soup 发布报告](docs/bench/sft-soup-release-20261230.md) 与 [Hub 模型卡](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch)。
+
 ### 自定义 PyTorch checkpoint（其余臂）
 
 其余臂是训练机 `<CKPT_DIR>` 下的内部 checkpoint，未再分发。V37 soup 与 V31–V34 专项臂使用自定义 `.pt` 格式（`model` state_dict + `meta`），由本仓库的 runner 加载；归档的 V22/V23 MoE 实验使用单独的 safetensors 目录。详见 [V37 报告](docs/bench/v37-expert-combination-20261229.md) 与 [内部实验臂日志](docs/bench/internal-arms-log.zh.md)。
@@ -232,7 +237,8 @@ python -m pytest -q
 - [610-v2 榜](docs/bench/board610-v2-20261228.md) · [V35/V36 数学逻辑](docs/bench/v35-v36-math-logic-20261229.md) · [V33/V34 英语](docs/bench/v33-v34-english-20261229.md) · [judge_v6 审计](docs/bench/judge-v6-audit-20261229.md)
 - [内部实验臂日志（V21–V37 归档）](docs/bench/internal-arms-log.zh.md) · [SFT-10.1/10.2 审计](docs/audit/sft10-1-sft10-2-20261225.md)
 - [V19 知识 CPT / SFT 笔记](docs/sft/sft-v19-cmmlu-20261223.md) · [V5 clean 榜](docs/bench/board610_v5clean_20261217.md) · [Pilot-50](docs/bench/smallmodel-pilot-v1/README.md)
-- [模型卡](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) · [部署说明](docs/deploy/k8s.md)
+- [SFT-Soup 发布报告](docs/bench/sft-soup-release-20261230.md) · [V41 专家报告](docs/bench/v41-v27style-experts-20261230.md) · [判据审计](docs/bench/judge-audit-20261230.md)
+- [模型卡（SFT-10.2 final）](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) · [模型卡（SFT-Soup）](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch) · [部署说明](docs/deploy/k8s.md)
 
 ## 仓库结构
 
@@ -256,6 +262,7 @@ docs/           审计、榜单、模型卡和操作手册
 ## 路线图 / 发布清单
 
 - [x] Hugging Face 发布 SFT-10.2 final。
+- [x] 额外发布 **SFT-Soup-from-scratch**（`v38_soup_v28_replace`，当前最好通用点估计；[发布报告](docs/bench/sft-soup-release-20261230.md)）。
 - [x] 内部研究臂 V21–V37 与均衡 610-v3 评测。
 - [x] V38 权重搜索 soup（最佳：soup_v28_replace 351）与全参专家切换的离线路由基线（未超过最佳 soup；不部署 MoE 切换）。
 - [ ] V38 SFT 臂：格式/指令与均衡通用刷新（见内部队列）。

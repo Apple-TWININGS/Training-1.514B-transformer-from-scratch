@@ -31,7 +31,7 @@ import sys
 
 import torch
 
-sys.path.insert(0, "<HOME>/repo")
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from ops.eval._eval610 import build  # noqa: E402
 
 
@@ -85,6 +85,8 @@ def main() -> int:
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--tok", default="<CKPT_DIR>/tokenizer65k/tokenizer.json")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--check-device", default="cuda",
+                    help="device for the HF-vs-source logit check (cuda or cpu)")
     a = ap.parse_args()
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -146,12 +148,12 @@ def main() -> int:
         from transformers import Qwen3ForCausalLM
         from tokenizers import Tokenizer
         tok = Tokenizer.from_file(a.tok)
-        hf = Qwen3ForCausalLM.from_pretrained(str(out), torch_dtype=torch.bfloat16).eval().cuda()
+        hf = Qwen3ForCausalLM.from_pretrained(str(out), torch_dtype=torch.bfloat16).eval().to(a.check_device)
         base = build(a.ckpt)
         ids = tok.encode("问：中国的首都是哪里？\n答：").ids
         with torch.no_grad():
-            l1 = hf(torch.tensor([ids], device="cuda")).logits.float()
-            l2 = base(torch.tensor([ids], device="cuda")).float()
+            l1 = hf(torch.tensor([ids], device=a.check_device)).logits.float()
+            l2 = base(torch.tensor([ids], device=a.check_device)).float()
         cos = torch.nn.functional.cosine_similarity(l1.view(-1), l2.view(-1), dim=0).item()
         report["logit_cosine"] = round(cos, 6)
         report["logit_max_abs_diff"] = round(float((l1 - l2).abs().max()), 4)
