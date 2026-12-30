@@ -27,7 +27,7 @@ The merged model received no additional optimizer steps. The main `Laniakea-1.5B
 - **Targeted repair vs full retrain:** SFT-10.1 (62,648 rows, 2,357 steps/epoch) produced only local gains and tied the overall board. We kept it as a local/negative result and did the full SFT-10.2 retrain on the cleaned mix.
 - **Measurement lesson:** a quick suite can peak at an early checkpoint while the balanced board does not; checkpoint selection used the full per-checkpoint evidence, not a single peak. Small-board differences are not treated as significance claims.
 - **Specialist lesson:** narrow SFT arms are not automatically better general models. Merging them with the general SFT checkpoint was the better way to preserve breadth while adding knowledge, format, safety, English and tool behaviour.
-- **Negative results retained:** MLP-only MoE, thin raw-base expert arms, logic RLVR and a multitask SFT run did not beat the baseline or were stopped; they remain in the project log.
+- **Partial signals retained, not mislabeled as failures:** a matched IF-data ablation roughly doubled IFEval strict relative to control (not a general win); a GSM/CoT arm moved GSM8K-100 11→15 and reasoning 28→31 while arithmetic dropped; V41 raw-base arithmetic reached 65/198 (base 27) with broader math weak; V41 tool reached 610-v3en 344 and code 9/25 (base 2), BFCL about tied with V32. These are specialist signals with trade-offs. Truly negative/stopped lines remain documented: MLP-only MoE, V35 math, thin raw-base V40 (stopped before training), multitask SFT, and V36 logic RLVR (early reward movement, then zero-variance groups; logic accuracy 2%, general board regressed).
 
 ## Why this release
 
