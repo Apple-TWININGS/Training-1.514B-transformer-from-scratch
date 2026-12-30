@@ -11,7 +11,9 @@ import pathlib
 
 def load(p):
     d = json.loads(pathlib.Path(p).read_text(encoding="utf-8"))
-    return {r["id"]: r for r in d["items"] if r.get("score")}
+    items = [r for r in d["items"] if r.get("score")]
+    by_id = {r["id"]: r for r in items}
+    return by_id, items
 
 
 def main() -> int:
@@ -21,8 +23,17 @@ def main() -> int:
     ap.add_argument("--label-base", default="base")
     ap.add_argument("--label-cand", default="cand")
     a = ap.parse_args()
-    b, c = load(a.base), load(a.cand)
+    b, bi = load(a.base)
+    c, ci = load(a.cand)
     ids = sorted(set(b) & set(c))
+    if not ids:
+        # Board-derived creative30 files use 610 qids, not short:0..29; pair by prompt.
+        bp = {r["prompt"].strip(): r for r in bi}
+        cp = {r["prompt"].strip(): r for r in ci}
+        keys = sorted(set(bp) & set(cp))
+        b = {k: bp[k] for k in keys}
+        c = {k: cp[k] for k in keys}
+        ids = keys
     print(f"paired items: {len(ids)}")
     for k in ("fluency", "story", "instruction", "overall"):
         mb = sum(b[i]["score"][k] for i in ids) / len(ids)
