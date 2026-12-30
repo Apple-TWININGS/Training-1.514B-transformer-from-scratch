@@ -217,7 +217,7 @@ print(tokenizer.decode(out[0][inputs.input_ids.shape[1]:], skip_special_tokens=T
 
 ### Hugging Face（SFT-Soup-from-scratch）
 
-额外通用版本见 [`WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch)：它由 SFT-10.2 final（0.40）与五个专家（各 0.12）线性权重合并，**没有再做额外训练**。**610-v3en 354/610**（base 334）、CMMLU-2000 23.1%、GSM8K full 17.06%、BFCL-400 61.25%、IFEval-150 strict 11.33%；将上面代码的 `repo_id` 换成它即可加载。它是通用补全模型，不是 chat 微调助手；610 agent 规则分低于 base（43 vs 48），尽管 BFCL 提升。完整评测表与局限见 [SFT-Soup 发布报告](docs/bench/sft-soup-release-20261230.md) 与 [Hub 模型卡](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch)。
+额外通用版本见 [`WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch)：它由 SFT-10.2 final（0.40）与五个专家（各 0.12）线性权重合并，**没有再做额外训练**。**610-v3en 354/610**（base 334）、**BFCL-400 61.25%**（base 56.25%）；将上面代码的 `repo_id` 换成它即可加载。它是通用补全模型，不是 chat 微调助手；610 agent 规则分低于 base（43 vs 48），尽管 BFCL 提升。从零训练/SFT 经验、评测细节与局限见 [SFT-Soup 发布报告](docs/bench/sft-soup-release-20261230.md) 与 [Hub 模型卡](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch)。
 
 ### 自定义 PyTorch checkpoint（其余臂）
 

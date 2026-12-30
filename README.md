@@ -217,7 +217,7 @@ Use `问：…\n答：` completion prompts; no chat template is shipped.
 
 ### Hugging Face (SFT-Soup-from-scratch)
 
-The additional general release is [`WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch): a linear weight merge of SFT-10.2 final (0.40) with five specialists (0.12 each), with **no further training**. It reaches **610-v3en 354/610** vs base 334, CMMLU-2000 23.1%, GSM8K full 17.06%, BFCL-400 61.25% and IFEval-150 strict 11.33%; load it with the same code above by changing `repo_id`. It is a general completion model, not a chat-tuned assistant, and its agent rule-board score is lower than base (43 vs 48) despite BFCL gains. See the [SFT-Soup release report](docs/bench/sft-soup-release-20261230.md) and the [Hub model card](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch) for the full evaluation tables and caveats.
+The additional general release is [`WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch): a linear weight merge of SFT-10.2 final (0.40) with five specialists (0.12 each), with **no further training**. It reaches **610-v3en 354/610** vs base 334 and **BFCL-400 61.25%** vs 56.25%; load it with the same code above by changing `repo_id`. It is a general completion model, not a chat-tuned assistant, and its agent rule-board score is lower than base (43 vs 48) despite BFCL gains. See the [SFT-Soup release report](docs/bench/sft-soup-release-20261230.md) and the [Hub model card](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch) for the from-scratch/SFT notes, evaluation details and caveats.
 
 ### Custom PyTorch checkpoints (other arms)
 

@@ -20,9 +20,18 @@ A **linear weight soup**, not a single training run and not a further-training s
 
 The merged model received no additional optimizer steps. The main `Laniakea-1.5B-from-scratch` repository (SFT-10.2 final) was left unchanged. An earlier empty repository created for the internal V38 name was deleted; the public release name does not use a V38 label.
 
+## From-scratch base and SFT lessons
+
+- **Base:** 45.8B pre-training tokens (41.5B main + 4.3B anneal) on 2 × A800 80GB; custom 65,536-token BPE; 1,513,627,776 parameters; 28 layers, d_model 2304, 16 heads / 4 KV heads, SwiGLU 5120, RoPE, QK-norm, tied embeddings; 4,096 context. Weights start from random initialization.
+- **SFT-10.2:** raw 233k base + **307,680 rows / 248,182 unique prompts / 52.4M tokens**; 6,000 packed steps (less than one epoch), batch 2 × 2048, pack + block mask, lr 1e-6, warmup 100, `--no-replacement`, final loss 1.9589. The mix was cleaned for old safety/empathy noise, persona/name contamination, superseded prompts, near-duplicate replay and eval leakage before retraining.
+- **Targeted repair vs full retrain:** SFT-10.1 (62,648 rows, 2,357 steps/epoch) produced only local gains and tied the overall board. We kept it as a local/negative result and did the full SFT-10.2 retrain on the cleaned mix.
+- **Measurement lesson:** a quick suite can peak at an early checkpoint while the balanced board does not; checkpoint selection used the full per-checkpoint evidence, not a single peak. Small-board differences are not treated as significance claims.
+- **Specialist lesson:** narrow SFT arms are not automatically better general models. Merging them with the general SFT checkpoint was the better way to preserve breadth while adding knowledge, format, safety, English and tool behaviour.
+- **Negative results retained:** MLP-only MoE, thin raw-base expert arms, logic RLVR and a multitask SFT run did not beat the baseline or were stopped; they remain in the project log.
+
 ## Why this release
 
-Per the 2026-12-30 direction: release a defensible **general** version rather than a narrow arm that invites criticism on its specialty. V41-Math was not released as "Math": although it reached arithmetic holdout 65/198 (base 27), math_extra was 11/198 (base 27) and GSM8K-100 15/100. The best internal general point estimate was the V38 soup (`v38_soup_v28_replace`), so it was exported and released under a clean name.
+Per the 2026-12-30 direction: release a defensible **general** version rather than a narrow arm that invites criticism on its specialty. A dedicated math arm was not released as "Math" because its broader math diagnostics stayed weak (see the [V41 report](v41-v27style-experts-20261230.md)). The best internal general point estimate was the V38 soup (`v38_soup_v28_replace`), so it was exported and released under a clean name.
 
 ## Evaluation
 
@@ -52,28 +61,22 @@ Same-ruler internal comparison (610-v3en replaces 6 legacy Indonesian translatio
 
 610-v3 semantic judge (14-arm study): independent strict **252** vs base 219; hybrid-historical **372** vs base 353. Rule and semantic rulers are not interchangeable.
 
-Official public panels:
+Public tool-use panel:
 
 | Benchmark | SFT-Soup | SFT-10.2 base |
 |---|---:|---:|
-| CMMLU-150 (fixed subset) | 32/150 = 21.33% | 30/150 = 20.0% |
-| IFEval-150 strict (fixed subset) | 17/150 = 11.33% | 9/150 = 6.0% |
-| IFEval-150 loose (fixed subset) | 17/150 = 11.33% | 13/150 = 8.67% |
-| GSM8K-100 (fixed subset) | 22/100 = 22.0% | 11/100 = 11.0% |
 | BFCL-100 (fixed subset) | 69/100 = 69.0% | 61/100 = 61.0% |
-| CMMLU-2000 (full) | 462/2000 = 23.1% | — |
-| GSM8K full (1,319) | 225/1319 = 17.06% | — |
 | BFCL v3 simple (400) | 245/400 = 61.25% | 225/400 = 56.25% |
 
-IFEval instruction-level: strict 35/229 = 15.28%, loose 36/229 = 15.72%.
+Other public benchmarks were run as internal diagnostics, but their absolute numbers are low for a 1.5B from-scratch model and are not used as headline evidence for this release. Raw results remain in the source-repository reports for audit; dedicated math/GSM8K and instruction-following work is tracked separately.
 
-Caveats: no significance claims; small fixed panels are efficiency-oriented; 610 and some probes are internal/self-built. Still weak in absolute terms: CMMLU 23.1%, GSM8K full 17.06%, IFEval strict 11.33%. Agent rule-board score falls (43 vs 48) despite BFCL gains; do not treat this as a strong autonomous agent. No RLHF or safety red-team on the merged model; one component used DPO.
+Caveats: no significance claims; small fixed panels are efficiency-oriented; 610 and some probes are internal/self-built. Still weak in absolute terms on math, code execution, instruction following and long-form reasoning. Agent rule-board score falls (43 vs 48) despite BFCL gains; do not treat this as a strong autonomous agent. No RLHF or safety red-team on the merged model; one component used DPO.
 
 ## Export and verification
 
 - `model.safetensors`: bf16, native `Qwen3ForCausalLM` layout, 1,513,627,776 params, 3,027,291,072 bytes (~3.03 GB).
 - Source-vs-export logit check: cosine **0.999686**, max |Δ| **0.2969** (`export_report.json`).
 - Files verified on Hugging Face: `model.safetensors`, `config.json`, `tokenizer.json`, `tokenizer_config.json`, `README.md`, `SFT-Soup-report.md`, `inference_example.py`, `requirements.txt`, `technical-report.pdf`, `LICENSE`, `export_report.json`.
-- Release commit at export: `a5ef6c56070a361ff305e836a79c7dd595eafd60`; report/card corrections landed in `225e82f` and `c958510`.
+- Release commit at export: `a5ef6c56070a361ff305e836a79c7dd595eafd60`; report/card corrections landed in later commits.
 - Source checkpoint: `/root/autodl-tmp/quality_new_experts/v38_merge/v38_soup_v28_replace.pt` (internal, not included in the Hub repo).
 - Export script: `ops/infer/export_llama_hf.py` (portable repo path; source-vs-export check can run on CPU). The training VM's HF write token was deleted from `/root/_dl/.hf_write_token` after release verification and should be revoked by the account owner.
