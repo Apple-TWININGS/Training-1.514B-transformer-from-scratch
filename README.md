@@ -240,6 +240,7 @@ Training commands, checkpoint paths and evaluation logs for the historical inter
 - [SFT-Soup release report](docs/bench/sft-soup-release-20261230.md) · [V41 expert report](docs/bench/v41-v27style-experts-20261230.md) · [judge audit](docs/bench/judge-audit-20261230.md)
 - [6-model 610 small board (v3en, work in progress)](docs/bench/small-board-610v3en-20261230.md) · [V42-GSM report](docs/bench/v42-gsm-specialist-20261230.md)
 - [V43 six-expert fusion (IF6 negative result)](docs/bench/v43-fusion-six-20261230.md)
+- [10-arm semantic / language-feel / fact-error review (v3en)](docs/bench/semantic-language-fact-610v3en-20261230.md)
 - [Model card (SFT-10.2 final)](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) · [Model card (SFT-Soup)](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch) · [Deployment notes](docs/deploy/k8s.md)
 
 ## Repository layout

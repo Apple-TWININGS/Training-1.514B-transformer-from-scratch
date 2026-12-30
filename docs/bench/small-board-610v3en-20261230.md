@@ -75,3 +75,11 @@
 - 单模型“救回 soup 错题 / 又丢掉 soup 对题”：V42 救回 41 / 丢掉 50；V41 math 30/49；V41 tool 29/39；IF arm 29/52；base 33/53。**互补是真实存在的，但没有任何一个单臂能直接替代 soup。**
 - 逐科最强单模型：agent base 48、code V41 tool 9、creative soup 17、english V42 41、eq soup 17、fmt soup 21、halluc 全 2、knowledge soup 88、reasoning V41 math 33、safety V42 58、translation soup 42（合计 376）。
 - 读法：**per-question oracle 432 说明 full-parameter 专家路由有研究空间**；但此前 V30/V31 的 MLP-only MoE、anchor+top-1 路由失败，不能把 oracle 当可实现结果。下一步应先做离线 router 可行性（用 prompt/科目特征预测选哪个专家，或按 610 分科做静态路由）并比较 **oracle → router → soup**；若真实 router 不显著高于 SFT-Soup 354，或服务 6 个 1.5B 专家不划算，就停止在离线分析，不部署 MoE。
+
+## 7. 语义 / 语感 / 事实补充（2026-12-30）
+
+10 个近期臂（base、SFT-Soup、V41 math、V41 tool、IF arm、V42 SFT、V42 GRPO、IF6、V42six、Toolsix）在 v3en 上做了 strict/hist 语义判 + 语感 1–5 + 事实错误 0/1/N/A；详见 [语义/语感/事实报告](semantic-language-fact-610v3en-20261230.md)。要点：
+
+- 全 610 语感平均：V42six 3.577、Toolsix 3.564、IF6 3.536、V41 math 3.531、SFT-Soup 3.525 基本同档；**纯文字（prose）语感 base 最高 3.593**，IF arm 3.517、V42six 3.476 次之。
+- 整体事实错误率：**SFT-Soup 21.9% 最低**；其余 30.1–34.9%。V42six/Toolsix 语感高但事实错误率也最高（34.7/34.9%），知识题 40.0/38.2%。V42 SFT/GRPO 在“严格判对”的答案里事实错误仍高（8.2/7.7%）。
+- 严格/历史语义：严格 Toolsix 254 ≈ soup 253 ≈ IF6 252；历史 soup 284 最高。没有任何新臂在四把尺子下全面超过 SFT-Soup；**综合仍以 SFT-Soup 最稳，语感参照看 base，事实优先看 V41 tool/IF arm**。

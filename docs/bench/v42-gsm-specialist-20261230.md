@@ -79,3 +79,11 @@
 - **GSM8K-100（320-cap）：15/100**（SFT 16/100、raw base 14/100）——比 SFT 少 1 题，仍高于 raw base；100 题差异在噪声内。
 - **结论：60 步短 GRPO 没有带来 GSM 提升，610 也基本持平**；按预设不跑 full 1,319。保留为“短 GRPO 无效/未见提升”的负结果。若以后继续，应先扩大 mixed prompts（如 probe 1024 题）并做更长 pilot；当前证据不支持继续烧算力。
 - 输出：`/root/autodl-tmp/experts_v23/reasoning_v42_gsm_grpo.pt`（3.03GB）；日志/答卷在 `/root/_dl/v42_gsm_grpo.log`、`/root/autodl-tmp/eval/board/v42_gsm_grpo_610v3en*`、`/root/autodl-tmp/eval/v42/v42_gsm_grpo_100_gsm8k.jsonl`。
+
+### 4.6 语义 / 语感 / 事实（v3en）
+
+见 [10 臂语义/语感/事实报告](semantic-language-fact-610v3en-20261230.md)：
+
+- V42 SFT：strict **242**、hist 269、lang_all 3.380、lang_prose 3.270、整体事实错误 31.3%、严格判对中事实错误 8.2%。
+- V42 GRPO（60 步）：strict **236**、hist 265、lang_all 3.366、lang_prose 3.260、整体事实错误 32.5%、严格判对中事实错误 7.7%。
+- 读法：**V42 SFT 的语感低于 base/soup/多数专家；60 步 GRPO 又把 strict 语义从 242 降到 236、lang 略降、事实错误略升，只是 rule 610 从 345 到 346。** 没有证据表明 V42/GRPO 改善了语言质量或事实可靠性；这与 GSM100 没有提升的结论一致。

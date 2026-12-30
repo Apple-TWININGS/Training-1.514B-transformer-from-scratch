@@ -46,7 +46,8 @@ SUITES = {"v3": "docs/bench/bench300-v3-1123.json",
           "tool": "dist/20261122/bench/tool_125.json",
           "supp": "dist/20261122/bench/supp_200.json"}
 GENERAL140 = {"v2": "docs/bench/general140_v24.jsonl",
-              "v3": "docs/bench/general140_v25.jsonl"}
+              "v3": "docs/bench/general140_v25.jsonl",
+              "v3en": "docs/bench/general140_v25.jsonl"}
 
 
 def load_bench(root: pathlib.Path, version: str = "v2") -> dict:
@@ -70,6 +71,15 @@ def load_bench(root: pathlib.Path, version: str = "v2") -> dict:
                 out[("supp", int(it["id"]))] = it
     else:
         print("[warn] missing general140", gp, flush=True)
+    if version == "v3en":
+        rp = root / "docs/bench/translation_en_replace6.jsonl"
+        if rp.is_file():
+            for line in rp.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    it = json.loads(line)
+                    out[("supp", int(it["id"]))] = it
+        else:
+            print("[warn] missing replace6", rp, flush=True)
     return out
 
 
@@ -101,7 +111,7 @@ def main() -> int:
     ap.add_argument("--name", required=True)
     ap.add_argument("--out-dir", default="<CKPT_DIR>/eval/bin610")
     ap.add_argument("--root", default=".", help="题目文件所在仓库根")
-    ap.add_argument("--bench-version", choices=["v2", "v3"], default="v2")
+    ap.add_argument("--bench-version", choices=["v2", "v3", "v3en"], default="v2")
     ap.add_argument("--batch", type=int, default=25)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--calibrate", type=int, default=0, help="先判 N 题两遍，检查一致性")

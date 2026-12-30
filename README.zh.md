@@ -240,6 +240,7 @@ python -m pytest -q
 - [SFT-Soup 发布报告](docs/bench/sft-soup-release-20261230.md) · [V41 专家报告](docs/bench/v41-v27style-experts-20261230.md) · [判据审计](docs/bench/judge-audit-20261230.md)
 - [6 模型 610 小榜（v3en，迭代中）](docs/bench/small-board-610v3en-20261230.md) · [V42-GSM 报告](docs/bench/v42-gsm-specialist-20261230.md)
 - [V43 六专家融合（IF6 负结果）](docs/bench/v43-fusion-six-20261230.md)
+- [10 臂语义 / 语感 / 事实错误评审（v3en）](docs/bench/semantic-language-fact-610v3en-20261230.md)
 - [模型卡（SFT-10.2 final）](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) · [模型卡（SFT-Soup）](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch) · [部署说明](docs/deploy/k8s.md)
 
 ## 仓库结构
