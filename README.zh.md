@@ -12,7 +12,7 @@
 
 Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研究项目：自训 tokenizer、45.8B token 预训练、逐桶审计的数据管线，以及一套在相信分数之前先检查尺子的评测体系。它不是对 Qwen、Llama 或任何外部基座的包装，权重从随机初始化开始训练。
 
-> **状态：** 研究预览版。Hugging Face 上现已发布两个 checkpoint。**SFT-10.2 final** 是主基线：[`WILL-GSL/Laniakea-1.5B-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch)；**[SFT-Soup](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch)** 是额外的通用版本，由 SFT-10.2 final（0.40）与五个专家（各 0.12）权重合并得到。两者都是原生 `Qwen3ForCausalLM` 兼容 safetensors，可直接用 `AutoModelForCausalLM` 加载，无需 `trust_remote_code`。其他实验臂仍是训练机上的自定义 PyTorch checkpoint。
+> **状态：** 研究预览版。Hugging Face 上现已发布两个 checkpoint。**SFT-10.2 final** 是主基线：[`WILL-GSL/Laniakea-1.5B-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch)；**[SFT-Soup](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch)** 是额外的通用版本，由 SFT-10.2 final（0.40）与五个专家（各 0.12）权重合并得到。权重采用 `Qwen3ForCausalLM` 布局，但仓库使用自定义 `model_type: laniakea` 封装，加载时需要 `AutoModelForCausalLM.from_pretrained(..., trust_remote_code=True)`。其他实验臂仍是训练机上的自定义 PyTorch checkpoint。
 
 多数内部研究臂（V21–V39：MLP-only 专家、LoRA-attention 臂、全参 SFT 专家与 V37/V38 权重合并）位于训练机、未再分发；唯一例外是权重合并的 `v38_soup_v28_replace`，已作为 **SFT-Soup** 发布。完整实验流水已移到 [内部实验臂日志](docs/bench/internal-arms-log.zh.md)；当前结果见 [610-v3 / general140_v25 报告](docs/bench/general140-balanced-v25-20261229.md)、[V37 报告](docs/bench/v37-expert-combination-20261229.md) 与 [SFT-Soup 发布报告](docs/bench/sft-soup-release-20261230.md)。
 
@@ -30,7 +30,7 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 | **额外已发布通用模型** | **SFT-Soup-from-scratch**：0.40 × SFT-10.2 final + 0.12 × 五个专家（V31 knowledge、V31 format、V32 agent+code、V33-DPO2、V28 English）；**610-v3 351**、**610-v3en 354**、general140_v25 85/140 |
 | **当前最好通用点估计** | **610-v3**（均衡 general140_v25）：**V38 soup_v28_replace 351 / 610**（V37 soup_all 350；base 333；两者 general140_v25 均 85/140），已以 **SFT-Soup-from-scratch** 公开发布；610-v3en **354** vs base 334。14 臂 610-v3 语义判中 v28_replace 在严格与 hybrid 口径仍第一；比 soup_all 高 1 题仅方向性。V21–V39 的完整数字都在下方 **内部实验臂一览**。 |
 | **语言** | 中文优先，兼顾英文；评测和 SFT 数据中包含少量多语言材料 |
-| **发布** | SFT-10.2 final 已发布到 [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch)，SFT-Soup 已发布到 [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch)（均为 `model.safetensors` + Qwen3 兼容 config/tokenizer，MIT） |
+| **发布** | SFT-10.2 final 已发布到 [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch)，SFT-Soup 已发布到 [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch)（均为 `model.safetensors` + 自定义 `model_type: laniakea` config/tokenizer；加载需要 `trust_remote_code=True`，MIT） |
 
 ## 模型家族：该选哪个 checkpoint？
 
@@ -191,16 +191,16 @@ SFT-10.1 是从 SFT-10 step 8000 做的定向修复（62,648 行、2,357 步、l
 
 ### Hugging Face（SFT-10.2 final）
 
-SFT-10.2 final 权重可作为标准 Transformers checkpoint 加载：[`WILL-GSL/Laniakea-1.5B-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch)。导出使用原生 `Qwen3ForCausalLM` 架构，无需 `trust_remote_code`；与源 checkpoint 的 logits 一致性为余弦 0.999833、最大绝对差 0.2923。
+SFT-10.2 final 权重可作为 Transformers checkpoint 加载：[`WILL-GSL/Laniakea-1.5B-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch)。权重采用 `Qwen3ForCausalLM` 布局，仓库内提供 `LaniakeaConfig`/`LaniakeaForCausalLM`（`model_type: laniakea`）封装，加载时需传 `trust_remote_code=True`；与源 checkpoint 的 logits 一致性为余弦 0.999833、最大绝对差 0.2923。
 
 ```python
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 repo_id = "WILL-GSL/Laniakea-1.5B-from-scratch"
-tokenizer = AutoTokenizer.from_pretrained(repo_id)
+tokenizer = AutoTokenizer.from_pretrained(repo_id, trust_remote_code=True)
 model = AutoModelForCausalLM.from_pretrained(
-    repo_id, torch_dtype=torch.bfloat16, device_map="auto"
+    repo_id, trust_remote_code=True, torch_dtype=torch.bfloat16, device_map="auto"
 ).eval()
 
 prompt = "问：中国的首都是哪里？\n答："

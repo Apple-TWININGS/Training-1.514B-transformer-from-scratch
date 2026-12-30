@@ -1,6 +1,6 @@
 # V41：V27-2x 量级的 raw-base 全参专家（math / tool_code / mt_en_clean）—— 进行中
 
-日期：2026-12-30（内部实验；tool 结果待补；math 不发布）
+日期：2026-12-30（内部实验；math/tool 已完成，mt_en 待跑；math 不发布）
 
 > 用户决策：V40 的 6–7M token / 1500–1700 步 raw-base 臂太薄，和 base 差别不会大；要按 **V27-2x** 那种规模（约 15M token、约 1 epoch、几千步）从 raw base 训练，才可能造出强专家。
 > 同时：**610 总分只作监控，不能因总分下降判死专家路线**；主指标是目标专项（WMT23 COMET / GSM·arith·math_extra / BFCL / IFEval）与对应分维。用户明确只要英语，610 改为 **v3en**（610 题，6 道印尼语翻译替换为英语题，不减少题量）。
@@ -45,7 +45,7 @@
 ## 3. 当前状态（10:15）
 
 - V41 math：**完成**（07:54:43→09:05:11，4500 步；末 loss 0.8307；2,605 答案 tok/s）。结果见 §4.1。
-- V41 tool：训练中（09:24 起，6500 步；10:12 step 3000/6500 loss 1.2502；预计约 11:08 结束）；结束后 610-v3en + BFCL。
+- V41 tool：**完成**（09:24:39→11:06:12，6500 步；末 loss 1.2000；2,065 答案 tok/s）；610-v3en **344/610**、BFCL-400 **262/400 = 65.5%**。结果见 §4.2。
 - V41 mt_en_clean / V31b：尚未训练；等待进程已于 10:09 终止，V42 结束后重启。
 - **发布结论**：V41 math **不按 Math 发布**（用户认为 math 也不强；math_extra 11/198 低于 base 27）。已另行发布综合版 **SFT-Soup-from-scratch**（`v38_soup_v28_replace`；610-v3en 354 vs base 334），详见 [SFT-Soup 发布报告](sft-soup-release-20261230.md)。主 repo SFT-10.2 final 未动。
 
@@ -63,7 +63,18 @@
 
 ### 4.2 V41 tool_code / mt_en_clean / V31b
 
-结果待补。tool_code 09:24 起训（6500 步）；mt_en_clean 与 V31b 尚未运行。
+#### V41 tool_code（`reasoning_v41_tool_v27style.pt`，raw base）
+
+- 数据：完整 V32 mix 20.40M + UltraData Code think 6.28M → 101,201 行 / ~26.7M token；6500 步 ≈1 epoch；0 重复 / 0 eval hits。
+- 训练：09:24:39→11:06:12（约 101.6 分钟），6500 步，末 loss **1.2000**，2,065 答案 tok/s；lr 1e-6、warmup 150。
+- **610-v3en：344/610（56.4%）**（base 334、V41 math 335）；分维：agent **44**、code **9/25**、creative 14、english 33、eq 17、fmt 20、halluc 2、knowledge 83、reasoning 32、safety 51、translation 39。code 分维明显高于 base 的 2/25；agent 44 vs base 48。
+- **BFCL-400：262/400 = 65.5%**（V32 265/400=66.25%、V39 tool 265/400=66.25%；基本持平但未超过）。BFCL-100 未单独跑 V41 臂。
+- 解读：V41 tool 是目前 610 上高于 base 的少数 raw-base 臂（+10），code 分维提升最明显；但 BFCL 未超过 V32/V39，不能称为新的 agent/tool 专家，只能算可用的代码/工具候选。610 分维 agent 44 仍低于 base 48；V31b 与 mt_en 未跑。
+- 归档：本地 `.cache/v41_results/`（610 score/answers、BFCL-400 jsonl、训练与队列日志）；远端 `/root/autodl-tmp/eval/board/v41_tool_v27style_610v3en*`、`/root/autodl-tmp/eval/v41/v41_tool_v27style_bfcl400.jsonl`。
+
+#### V41 mt_en_clean / V31b
+
+尚未运行；等待 V42（及可能的 GRPO pilot）结束后重启。mt_en 既有基线：V33-DPO2 WMT COMET 0.7385，V39 mt_en 0.7192（负结果）；V31a 610-v2 325，anchor 330。
 
 ### 4.3 GSM8K 格式/抽取审计（V41 math，GSM8K-100）
 

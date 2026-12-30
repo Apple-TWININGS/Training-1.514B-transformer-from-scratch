@@ -12,7 +12,7 @@
 
 Laniakea-1.5B is a research project about how far a small, fully self-trained language model can go: a custom tokenizer, a 45.8B-token pre-training run, audited data, and an evaluation stack whose ruler is checked before its scores are trusted. It is not a wrapper around Qwen, Llama, or another base model; the weights start from random initialization.
 
-> **Status:** research preview. Two checkpoints are released on Hugging Face. **SFT-10.2 final** is the main baseline at [`WILL-GSL/Laniakea-1.5B-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch); **[SFT-Soup](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch)** is an additional general model that merges SFT-10.2 final (0.40) with five specialists (0.12 each). Both are native `Qwen3ForCausalLM`-compatible safetensors, loadable with `AutoModelForCausalLM`, with no `trust_remote_code`. Other arms remain custom PyTorch checkpoints on the training host.
+> **Status:** research preview. Two checkpoints are released on Hugging Face. **SFT-10.2 final** is the main baseline at [`WILL-GSL/Laniakea-1.5B-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch); **[SFT-Soup](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch)** is an additional general model that merges SFT-10.2 final (0.40) with five specialists (0.12 each). Weights use the `Qwen3ForCausalLM` layout but the repos use a custom `model_type: laniakea` wrapper, so `AutoModelForCausalLM.from_pretrained(..., trust_remote_code=True)` is required. Other arms remain custom PyTorch checkpoints on the training host.
 
 Most internal research arms (V21–V39: MLP-only experts, LoRA-attention arms, full-parameter SFT specialists and the V37/V38 weight-merging work) live on the training host and are not redistributed, with one exception: the weight-merged `v38_soup_v28_replace` is released as **SFT-Soup**. The full chronological experiment log has moved to the [internal arms log](docs/bench/internal-arms-log.md); current results are in the [610-v3 / general140_v25 report](docs/bench/general140-balanced-v25-20261229.md), the [V37 report](docs/bench/v37-expert-combination-20261229.md) and the [SFT-Soup release report](docs/bench/sft-soup-release-20261230.md).
 
@@ -30,7 +30,7 @@ Most internal research arms (V21–V39: MLP-only experts, LoRA-attention arms, f
 | **Additional released general model** | **SFT-Soup-from-scratch**: 0.40 × SFT-10.2 final + 0.12 × five specialists (V31 knowledge, V31 format, V32 agent+code, V33-DPO2, V28 English); **610-v3 351**, **610-v3en 354**, general140_v25 85/140 |
 | **Current best general point estimate** | **610-v3** (balanced general140_v25): **V38 soup_v28_replace 351 / 610** (V37 soup_all 350; base 333; both soups 85/140 on general140_v25), released publicly as **SFT-Soup-from-scratch**; 610-v3en **354** vs base 334. A 14-arm 610-v3 semantic re-judge keeps v28_replace top under strict and hybrid rulers; the +1 rule item over soup_all is directional only. All V21–V39 numbers are in **Internal arms at a glance** below. |
 | **Languages** | Chinese-first with English; some multilingual material appears in evaluation and SFT data |
-| **Release** | SFT-10.2 final on [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) and SFT-Soup on [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch) (both `model.safetensors` + Qwen3-compatible config/tokenizer, MIT) |
+| **Release** | SFT-10.2 final on [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) and SFT-Soup on [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch) (both `model.safetensors` + custom `model_type: laniakea` config/tokenizer; loading requires `trust_remote_code=True`, MIT) |
 
 ## Model family: which checkpoint for what?
 
@@ -191,16 +191,16 @@ The sum reconciles exactly to the reported parameter count; there is no unexplai
 
 ### Hugging Face (SFT-10.2 final)
 
-The SFT-10.2 final weights are available as a standard Transformers checkpoint: [`WILL-GSL/Laniakea-1.5B-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch). No `trust_remote_code` is needed; the export uses the native `Qwen3ForCausalLM` architecture and matches the source checkpoint (logit cosine 0.999833, max |Δ| 0.2923).
+The SFT-10.2 final weights are available as a Transformers checkpoint: [`WILL-GSL/Laniakea-1.5B-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch). The weights use the `Qwen3ForCausalLM` layout, wrapped by an in-repo `LaniakeaConfig`/`LaniakeaForCausalLM` (`model_type: laniakea`); pass `trust_remote_code=True`. Exported logits match the source checkpoint (logit cosine 0.999833, max |Δ| 0.2923).
 
 ```python
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 repo_id = "WILL-GSL/Laniakea-1.5B-from-scratch"
-tokenizer = AutoTokenizer.from_pretrained(repo_id)
+tokenizer = AutoTokenizer.from_pretrained(repo_id, trust_remote_code=True)
 model = AutoModelForCausalLM.from_pretrained(
-    repo_id, torch_dtype=torch.bfloat16, device_map="auto"
+    repo_id, trust_remote_code=True, torch_dtype=torch.bfloat16, device_map="auto"
 ).eval()
 
 prompt = "问：中国的首都是哪里？\n答："

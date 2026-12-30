@@ -32,7 +32,7 @@ import sys
 import torch
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
-from ops.eval._eval610 import build  # noqa: E402
+from ops.eval import _eval610 as _ev610  # noqa: E402
 
 
 def load_sd(ckpt: str) -> dict[str, torch.Tensor]:
@@ -87,6 +87,9 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--check-device", default="cuda",
                     help="device for the HF-vs-source logit check (cuda or cpu)")
+    ap.add_argument("--config-style", choices=["laniakea", "qwen3"], default="laniakea",
+                    help="laniakea: custom model_type + in-repo wrapper (trust_remote_code=True; no Hub qwen3 auto-tag); "
+                         "qwen3: native Qwen3 config (trust_remote_code=False, but Hub auto-tags qwen3)")
     a = ap.parse_args()
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -105,7 +108,7 @@ def main() -> int:
     max_seq = 4096
 
     cfg = {
-        "architectures": ["Qwen3ForCausalLM"],
+        "architectures": ["LaniakeaForCausalLM" if a.config_style == "laniakea" else "Qwen3ForCausalLM"],
         "attention_bias": False,
         "attention_dropout": 0.0,
         "bos_token_id": 0,
@@ -116,7 +119,7 @@ def main() -> int:
         "initializer_range": 0.02,
         "intermediate_size": hidden,
         "max_position_embeddings": max_seq,
-        "model_type": "qwen3",
+        "model_type": "laniakea" if a.config_style == "laniakea" else "qwen3",
         "num_attention_heads": n_head,
         "num_hidden_layers": n_layer,
         "num_key_value_heads": n_kv,
@@ -127,7 +130,16 @@ def main() -> int:
         "torch_dtype": "bfloat16",
         "vocab_size": vocab,
     }
+    if a.config_style == "laniakea":
+        cfg["auto_map"] = {
+            "AutoConfig": "configuration_laniakea.LaniakeaConfig",
+            "AutoModelForCausalLM": "modeling_laniakea.LaniakeaForCausalLM",
+        }
     (out / "config.json").write_text(json.dumps(cfg, ensure_ascii=False, indent=1), encoding="utf-8")
+    if a.config_style == "laniakea":
+        remote_src = pathlib.Path(__file__).resolve().parent / "hf_remote_code"
+        for name in ("configuration_laniakea.py", "modeling_laniakea.py"):
+            (out / name).write_bytes((remote_src / name).read_bytes())
     if pathlib.Path(a.tok).is_file():
         (out / "tokenizer.json").write_bytes(pathlib.Path(a.tok).read_bytes())
         #: 65k tokenizer 没有 chat template / special map，给一份最小的
@@ -145,11 +157,20 @@ def main() -> int:
     report = {"cfg": cfg, "n_params": int(sum(v.numel() for v in sd.values())),
               "keys_src": len(seen), "keys_dst": len(sd)}
     try:
-        from transformers import Qwen3ForCausalLM
+        from transformers import AutoModelForCausalLM, Qwen3ForCausalLM
         from tokenizers import Tokenizer
         tok = Tokenizer.from_file(a.tok)
-        hf = Qwen3ForCausalLM.from_pretrained(str(out), torch_dtype=torch.bfloat16).eval().to(a.check_device)
-        base = build(a.ckpt)
+        if a.config_style == "laniakea":
+            hf = AutoModelForCausalLM.from_pretrained(
+                str(out), trust_remote_code=True, torch_dtype=torch.bfloat16
+            ).eval().to(a.check_device)
+        else:
+            hf = Qwen3ForCausalLM.from_pretrained(
+                str(out), torch_dtype=torch.bfloat16
+            ).eval().to(a.check_device)
+        _ev610.DEVICE = a.check_device
+        _ev610.EVAL_DTYPE = "bf16"
+        base = _ev610.build(a.ckpt)
         ids = tok.encode("问：中国的首都是哪里？\n答：").ids
         with torch.no_grad():
             l1 = hf(torch.tensor([ids], device=a.check_device)).logits.float()

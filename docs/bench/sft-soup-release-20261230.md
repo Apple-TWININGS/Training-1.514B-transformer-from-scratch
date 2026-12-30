@@ -74,9 +74,10 @@ Caveats: no significance claims; small fixed panels are efficiency-oriented; 610
 
 ## Export and verification
 
-- `model.safetensors`: bf16, native `Qwen3ForCausalLM` layout, 1,513,627,776 params, 3,027,291,072 bytes (~3.03 GB).
+- `model.safetensors`: bf16, `Qwen3ForCausalLM` weight layout, 1,513,627,776 params, 3,027,291,072 bytes (~3.03 GB).
+- `config.json` uses `model_type: laniakea`; `auto_map` points to the in-repo `configuration_laniakea.LaniakeaConfig` / `modeling_laniakea.LaniakeaForCausalLM` wrapper, so loading requires `trust_remote_code=True`.
 - Source-vs-export logit check: cosine **0.999686**, max |Δ| **0.2969** (`export_report.json`).
-- Files verified on Hugging Face: `model.safetensors`, `config.json`, `tokenizer.json`, `tokenizer_config.json`, `README.md`, `SFT-Soup-report.md`, `inference_example.py`, `requirements.txt`, `technical-report.pdf`, `LICENSE`, `export_report.json`.
+- Files verified on Hugging Face: `model.safetensors`, `config.json`, `configuration_laniakea.py`, `modeling_laniakea.py`, `tokenizer.json`, `tokenizer_config.json`, `README.md`, `SFT-Soup-report.md`, `inference_example.py`, `requirements.txt`, `technical-report.pdf`, `LICENSE`, `export_report.json`.
 - Release commit at export: `a5ef6c56070a361ff305e836a79c7dd595eafd60`; report/card corrections landed in later commits.
 - Source checkpoint: `/root/autodl-tmp/quality_new_experts/v38_merge/v38_soup_v28_replace.pt` (internal, not included in the Hub repo).
 - Export script: `ops/infer/export_llama_hf.py` (portable repo path; source-vs-export check can run on CPU). The training VM's HF write token was deleted from `/root/_dl/.hf_write_token` after release verification and should be revoked by the account owner.
