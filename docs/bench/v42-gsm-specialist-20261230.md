@@ -71,3 +71,11 @@
 - **train probe**：`ops/eval/_v42_gsm_probe.py` 对 512 个 GSM8K-EN train prompt（seed 20261230 shuffle 后的前 512）用 V42 SFT 采样 G=8、temp 0.9、top-p 0.95、max-new 320：**all_correct 4、all_wrong 253、mixed 255**（mixed 49.8%）；elapsed 1610s。说明 SFT 在 train 上仍大多全错，但约一半题组内存在正确/错误分化，有 GRPO 学习信号；组内全同的题会被跳过。
 - **GRPO pilot**：14:39:50 启动；pool = 255 个 mixed prompts；`--steps 60 --prompts 4 --group 8 --max-new 320 --lr 1e-6 --kl 0.04 --clip 0.2 --temp 0.9 --top-p 0.95 --micro-batch 2`；SFT ckpt 同时作 policy/ref；一 pass 使用 240 个唯一 prompt（不重复）；奖励 `_rl_reward_gsm.py`（正确性 + 0.1 `####` 格式）。默认只评 610-v3en + GSM100（320-cap）；若 GSM100 有提升，再以 FULL=1 跑 full 1,319。
 - 日志：`/root/_dl/v42_gsm_grpo_launch.log`、`/root/_dl/v42_gsm_grpo.log`；输出 `/root/autodl-tmp/experts_v23/reasoning_v42_gsm_grpo.pt`。结果待补。
+
+### 4.5 GRPO pilot 结果（60 步）
+
+- 训练：14:39:50→14:53:46（约 13.9 分钟），60 步；reward 按每 10 步记录：0.400 → 0.297 → 0.456 → 0.266 → 0.528 → **0.434**；`used` 基本 4/4（step30 为 3/4），没有整体零方差跳过；显存约 18.6–18.7G。loss 记录 0.0000 是 on-policy 组内优势均值为零的预期现象（V36 报告已有说明），不代表没梯度。
+- **610-v3en：346/610**（SFT 345、base 334）；分维：agent 42、code 2、creative 16、english 42、eq 15、fmt 18、halluc 2、knowledge 86、reasoning 27、safety 59、translation 37。610 基本持平（+1），未见通用塌陷。
+- **GSM8K-100（320-cap）：15/100**（SFT 16/100、raw base 14/100）——比 SFT 少 1 题，仍高于 raw base；100 题差异在噪声内。
+- **结论：60 步短 GRPO 没有带来 GSM 提升，610 也基本持平**；按预设不跑 full 1,319。保留为“短 GRPO 无效/未见提升”的负结果。若以后继续，应先扩大 mixed prompts（如 probe 1024 题）并做更长 pilot；当前证据不支持继续烧算力。
+- 输出：`/root/autodl-tmp/experts_v23/reasoning_v42_gsm_grpo.pt`（3.03GB）；日志/答卷在 `/root/_dl/v42_gsm_grpo.log`、`/root/autodl-tmp/eval/board/v42_gsm_grpo_610v3en*`、`/root/autodl-tmp/eval/v42/v42_gsm_grpo_100_gsm8k.jsonl`。
