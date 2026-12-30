@@ -18,12 +18,12 @@ LOG=/root/_dl/v46_soup_anchor.log
 exec >> "$LOG" 2>&1
 echo "=== V46 Soup-anchor queue start $(date '+%F %T') ==="
 t0=$(date +%s)
-while ! grep -q 'V44B_DONE' /root/_dl/v44b.log 2>/dev/null; do
+while ! grep -q 'V44C_EVAL_DONE' /root/_dl/v44c_eval.log 2>/dev/null; do
   now=$(date +%s)
   if [ $((now - t0)) -gt 21600 ]; then echo "wait timeout after 6h"; break; fi
   sleep 60
 done
-echo "=== V44b done (or timeout); V46 start $(date '+%F %T') ==="
+echo "=== V44c eval done (or timeout); V46 start $(date '+%F %T') ==="
 cd /root/repo || exit 1
 PY=/root/miniconda3/bin/python
 TOK=/root/autodl-tmp/tokenizer65k/tokenizer.json

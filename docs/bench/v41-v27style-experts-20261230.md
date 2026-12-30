@@ -81,6 +81,16 @@
   - **翻译口径审计**：610 translation 46/50 是 rule-v5 关键词分；严格语义判 36/50（base 25、SFT-Soup 33），12 条 rule-pass 语义失败、2 条 rule-fail 语义通过；WMT23 200 条与 V33/V39/base 完全同题同参考（sha1 27fc110df43a5a97），V41 有 24 条空输出（V33-DPO2 2、V39 11、base 31）；**即使去掉空输出，V41 的 chrF/BLEU 仍低于 V33-DPO2/V39**。故 0.6771 是模型真实退化，不是判分方向/参考/prompt/COMET 脚本 bug。审计：[v41-mt-translation-audit-20261230.md](v41-mt-translation-audit-20261230.md)。
   - **V31b**：旧 MLP-only bias 检查已让路；尚未跑，等 V44/V46 后再补。V31a 610-v2 325，anchor 330。
 
+#### V41b：空输出修复重训（2026-12-30，进行中）
+
+根据 [V41 翻译审计](v41-mt-translation-audit-20261230.md) §5，V41 的 24/200 空输出不是 WMT23 脚本问题，证据指向 raw-base 起点 + 62,821 行 `english_syn` 单字母 MCQ（55,634 行答案 <5 字）+ 无 DPO；同时 V39 的实验说明翻译再混英语也会掉。V41b 因此做了三处改动：
+
+1. **init**：从 V33-DPO2（`reasoning_v33_mt_dpo2.pt`，WMT23 COMET 0.7385、仅 2/200 空）起步，而不是 raw base；引入已训练 + 已 DPO 的翻译起点。
+2. **纯翻译数据**：`v41b_mt_pure_domain.jsonl` 只保留 `translation_v33` 25,217 行 + `english_v31` 60,168 行 + `translation` 323 行；删除 `english_syn` 62,821、英文 vocab 2,574、grammar 1,921、QA 1,366、English patch/explain 697 行及 answer<5 字 57 行。再按 28% 加 SFT-10.2 replay（`_build_v33_mix.py` 的 eval 筛查），得到 `v41b_mt_pure_mix.jsonl`：**106,499 行 / 8.85M token**（domain 85,692 / 6.39M，replay 20,807 / 2.47M，domain share 72.2%）；答案 token 中 english_v31 47.4%、translation_v33 12.3%，`english_syn`/vocab/grammar 均为 0。
+3. **短低 lr 校准**：init DPO2，1200 步（0.56 epoch）、lr 2e-7、warmup 80、pack1×4096、seed 1337；目标不是从零重学翻译，而是清掉 EOS 校准问题并保持 DPO 的翻译质量。队列 `_v41b_mt_pure_queue.sh`，在 V45 top-1 之后、V31b 之前启动（V44c 修复后重新接线）；评测 610-v3en + WMT23-200（空输出计数 + COMET，对照 DPO2/V41/V39）。
+
+状态：数据与队列已就绪，等待 GPU。若 V41b 空输出仍高，下一步应直接做 DPO/EOS 校准变量，而不是再改 610 规则分。结果将补到 V41 报告/HANDOFF。
+
 ### 4.3 GSM8K 格式/抽取审计（V41 math，GSM8K-100）
 
 - V41 math GSM8K-100 **15/100**；85 道错题中仅 **10** 道 gold 数字出现在 raw 输出任何位置，**77** 道包含 `####`。V38 soup GSM8K-100 22/100；78 道错题中仅 **9** 道 gold 出现在 raw、26 道有 `####`。
