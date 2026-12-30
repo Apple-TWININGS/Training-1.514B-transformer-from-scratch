@@ -19,14 +19,24 @@ GROUP=${GROUP:-8}
 MAXNEW=${MAXNEW:-320}
 LR=${LR:-1e-6}
 KL=${KL:-0.04}
+MINPOOL=${MINPOOL:-100}
+FULL=${FULL:-0}
 export EVAL_DTYPE=bf16
 [ -f "$INIT" ] || { echo "missing $INIT"; exit 1; }
 [ -f "$POOL" ] || { echo "missing $POOL"; exit 1; }
 NPOOL=$("$PY" -c "import sys;print(sum(1 for l in open(sys.argv[1],encoding='utf-8') if l.strip()))" "$POOL")
-echo "pool rows=$NPOOL · steps=$STEPS · prompts/step=$PROMPTS · group=$GROUP · max-new=$MAXNEW · lr=$LR · kl=$KL"
+echo "pool rows=$NPOOL · requested steps=$STEPS · prompts/step=$PROMPTS · group=$GROUP · max-new=$MAXNEW · lr=$LR · kl=$KL · full=$FULL"
+if [ "$NPOOL" -lt "$MINPOOL" ]; then
+  echo "WARN mixed pool $NPOOL < MINPOOL $MINPOOL; skip GRPO (probe signal too small)"
+  exit 3
+fi
 if [ "$NPOOL" -lt $((STEPS * PROMPTS)) ]; then
-  echo "WARN pool < steps*prompts: would repeat prompts; lower STEPS/PROMPTS to keep one pass"
-  exit 2
+  STEPS=$((NPOOL / PROMPTS))
+  echo "WARN pool < requested steps*prompts; shrink STEPS to $STEPS to keep one pass over unique prompts"
+fi
+if [ "$STEPS" -lt 20 ]; then
+  echo "WARN one-pass STEPS $STEPS < 20; skip GRPO"
+  exit 3
 fi
 "$PY" -u ops/train/_grpo.py --init "$INIT" --ref "$INIT" --pool "$POOL" --out "$OUT" \
   --steps "$STEPS" --prompts "$PROMPTS" --group "$GROUP" --max-new "$MAXNEW" \
@@ -49,9 +59,13 @@ if [ -f "$OUT" ]; then
   "$PY" -u ops/eval/_external_gsm_run.py --ckpt "$OUT" --name v42_gsm_grpo_100 \
     --out-dir "$EV" --data docs/bench/external_small/gsm8k_100.jsonl --max-new "$MAXNEW" --resume
   echo "[$(date '+%H:%M:%S')] grpo GSM100 rc=$?"
-  "$PY" -u ops/eval/_external_gsm_run.py --ckpt "$OUT" --name v42_gsm_grpo_1319 \
-    --out-dir "$EV" --data docs/bench/external_full/gsm8k_1319.jsonl --max-new "$MAXNEW" --resume
-  echo "[$(date '+%H:%M:%S')] grpo GSM1319 rc=$?"
+  if [ "${FULL:-0}" = "1" ]; then
+    "$PY" -u ops/eval/_external_gsm_run.py --ckpt "$OUT" --name v42_gsm_grpo_1319 \
+      --out-dir "$EV" --data docs/bench/external_full/gsm8k_1319.jsonl --max-new "$MAXNEW" --resume
+    echo "[$(date '+%H:%M:%S')] grpo GSM1319 rc=$?"
+  else
+    echo "[$(date '+%H:%M:%S')] FULL=0: skip full GSM1319 for pilot; rerun with FULL=1 after GSM100 signal"
+  fi
 else
   echo "missing grpo checkpoint $OUT"
 fi
