@@ -1,0 +1,47 @@
+# V42-GSM：专用 GSM8K 应用题臂（SFT，可选 GRPO 拔高）—— 进行中
+
+日期：2026-12-30（内部实验，未发布；结果待补）
+
+> 用户要求：单独做一个 GSM8K 应用题非常厉害的臂，试试极限；建议“SFT 打底 → GRPO 拔高”，GRPO 用 correctness+format 奖励、KL≈0.04、epoch 1、先查格式，并可考虑扩数据。当前阶段先做去重 SFT 与全量 GSM8K-1319 评测；GRPO 只有在 SFT 有真实提升、且组内有正确/错误分化时才启动。
+
+## 0. 起点与格式审计
+
+| Arm | GSM8K-100 | 说明 |
+|---|---:|---|
+| SFT-10.2 final | 11/100 | 主发布基线，max-new 200 |
+| V39 math_cot | 15/100 | SFT-10.2 init、薄数据 |
+| V41 math | 15/100 | raw base、V27-2x 算术配方；arith 65/198 但 math_extra 11/198 |
+| V38 soup / SFT-Soup | 22/100 | 当前综合最好；full GSM8K 225/1319 = 17.06% |
+
+**格式审计**（V41 math 的 GSM8K-100）：85 道错题中仅 **10** 道 gold 数字出现在 raw 输出任何位置、**77** 道包含 `####`；V38 soup 的 78 道错题中仅 **9** 道 gold 出现、26 道有 `####`。结论：主要不是“算对但抽取漏掉”的格式冤案，而是推理/计算错误。V42 仍以 `####` 格式 SFT；GRPO 的 format bonus 只占 0.1，避免为格式牺牲正确性。
+
+## 1. SFT 数据与审计
+
+构建：`ops/sft/_build_v42_gsm_clean.py`，随后 `ops/sft/_build_v33_mix.py` 生成 replay mix。
+
+- domain：GSM8K EN train 7,473 + GSM8K CN train 1,500 + UltraData Math think 9,690；按包装后的 prompt 去重（删除 268）→ **18,659 行 / 4.02M token**。所有 prompt 统一包成 `问：...\n答：`。
+- replay：28% target（safety/EQ、agent、English/fmt、v5 replay、creative、knowledge、fmt/halluc）→ 最终 **32,292 行 / 5.59M token**，domain_share 0.72。
+- 训练 **4,000 步**，1×4096 下约 **2.93 epoch**（用户建议 2–3，取上界；用全量 GSM8K-1319 检验是否过拟合）。
+- 审计：0 exact duplicate rows、0 eval hits；uv 兼容。源数据路径 `/root/autodl-tmp/quality_new_experts/v42/v42_gsm_{domain,mix}.jsonl`。
+- 审计脚本：`ops/eval/_audit_v41_data.py`（eval 池口径见 [V41 报告](v41-v27style-experts-20261230.md) §1.2）。
+
+## 2. 训练与评测
+
+- 队列：`ops/eval/_v42_gsm_sft_queue.sh`（等 V41 math+tool 队列结束后启动）。
+- init：raw base `/root/autodl-tmp/ckpt_a3/latest.pt`；输出 `/root/autodl-tmp/experts_v23/reasoning_v42_gsm_v27style.pt`。
+- 超参：全参、4,000 步、lr 1e-6、warmup 150、pack 1 / batch 1 / seq 4096、`--no-replacement`、seed 1337。
+- 评测：raw-base GSM8K-100 baseline → 训练后 610-v3en（监控）、GSM8K-100、**GSM8K full 1,319**。V42 队列统一 `--max-new 320`（历史 200；Math think 解答较长，防止截断）；`_external_gsm_run.py` 新增 `--max-new`，默认仍 200 以保持历史可比。
+- 目标不是 610 总分；主判据是 GSM8K-100 与 full 1,319 的绝对提升，同时检查是否只记住训练集。
+
+## 3. GRPO 预案（尚未启动）
+
+- 观察到的风险：V42 SFT 已在 GSM8K train 上约 2.93 epoch，直接拿 train 做 GRPO 可能出现组内全对/全错（零方差，V36 旧坑）。因此先做采样探针，不直接训练。
+- 训练池：`ops/sft/_build_v42_gsm_grpo_pool.py` 用官方 GSM8K EN train（7,473 题，gold 取 `####`，seed 20261230 shuffle；对 GSM8K-100/1319 精确重叠 **0**），写 `/root/autodl-tmp/quality_new_experts/v42/v42_gsm_en_train_pool.jsonl`。
+- 探针：`ops/eval/_v42_gsm_probe.py` 对 SFT ckpt 采样 G=8、temp 0.9、top-p 0.95、max-new 320，记录 pass@G，输出 `gsm_probe_mixed.jsonl`（0 < pass < G）供短 GRPO pilot。先探 512 题；若 mixed 不足再扩大。
+- 奖励：`ops/train/_rl_reward_gsm.py` —— 正确性严格对齐 GSM 评测的“最后一个数字”规则；格式奖励 0.1 仅给末尾 `#### <number>`；`reward = 1.0*correct + 0.1*format`，无 LLM judge。
+- 起步配置（仅作预案）：SFT ckpt 同时作 policy 与 KL ref；`_grpo.py`，`--kl 0.04`（用户建议）、`--steps 150 --prompts 4 --group 8 --max-new 320 --micro-batch 2 --lr 1e-6`；一 pass 内不重复 prompt（需 mixed pool ≥600，否则降低步数/prompts）。不采用 LoRA r=64/lr 5e-5（本项目是全参 A800 训练，不适用）。
+- 只有 SFT 在 GSM8K-100 上明确高于 raw base 且未坍塌时才考虑 GRPO；先看短 pilot 的 reward/advantage/跳过率与 GSM8K-100，避免盲目长训。脚本 `ops/eval/_v42_gsm_grpo_pilot_queue.sh`，**不自动启动**。
+
+## 4. 结果
+
+待补。raw-base GSM8K-100 baseline、V42 SFT 的 610-v3en/GSM8K-100/GSM8K-1319、以及 GRPO（若有）结果会记录在这里，并同步 HANDOFF 与 V41 报告。

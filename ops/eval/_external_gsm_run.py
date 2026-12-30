@@ -53,6 +53,8 @@ def main():
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--data", default="docs/bench/external_small/gsm8k_100.jsonl")
     ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--max-new", type=int, default=200,
+                    help="max new tokens per greedy generation (default 200 for historical comparability)")
     a = ap.parse_args()
     rows = [json.loads(l) for l in (ROOT / a.data).read_text(encoding="utf-8").splitlines() if l.strip()]
     tok = Tokenizer.from_file("/root/autodl-tmp/tokenizer65k/tokenizer.json")
@@ -69,7 +71,7 @@ def main():
         for i, r in enumerate(rows, 1):
             if int(r["id"]) in done:
                 continue
-            ans = gen(model, tok, "问：" + r["question"] + "\n答：")
+            ans = gen(model, tok, "问：" + r["question"] + "\n答：", max_new=a.max_new)
             p, g = pred_of(ans), gold_of(r["answer"])
             good = p is not None and g is not None and abs(p - g) < 1e-6
             ok += int(good)

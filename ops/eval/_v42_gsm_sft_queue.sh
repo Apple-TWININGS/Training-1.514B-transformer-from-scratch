@@ -22,9 +22,9 @@ mkdir -p "$EV" "$BOARD"
 export EVAL_DTYPE=bf16
 [ -f "$M/v42_gsm_mix.jsonl" ] || { echo "missing v42_gsm_mix.jsonl"; exit 1; }
 
-echo "[$(date '+%H:%M:%S')] raw-base GSM100 baseline start"
+echo "[$(date '+%H:%M:%S')] raw-base GSM100 baseline start (max-new 320)"
 "$PY" -u ops/eval/_external_gsm_run.py --ckpt "$BASE" --name v42_rawbase_gsm100 \
-  --out-dir "$EV" --data docs/bench/external_small/gsm8k_100.jsonl --resume
+  --out-dir "$EV" --data docs/bench/external_small/gsm8k_100.jsonl --max-new 320 --resume
 echo "[$(date '+%H:%M:%S')] raw-base GSM100 baseline rc=$?"
 
 echo "[$(date '+%H:%M:%S')] v42_gsm_v27style train start (raw base, 4000 steps)"
@@ -43,10 +43,10 @@ if [ -f "$CKPT" ]; then
     > "$BOARD/v42_gsm_v27style_610v3en_score.json"
   echo "[$(date '+%H:%M:%S')] v42_gsm v3en score rc=$?"
   "$PY" -u ops/eval/_external_gsm_run.py --ckpt "$CKPT" --name v42_gsm_v27style_100 \
-    --out-dir "$EV" --data docs/bench/external_small/gsm8k_100.jsonl --resume
+    --out-dir "$EV" --data docs/bench/external_small/gsm8k_100.jsonl --max-new 320 --resume
   echo "[$(date '+%H:%M:%S')] v42_gsm GSM100 rc=$?"
   "$PY" -u ops/eval/_external_gsm_run.py --ckpt "$CKPT" --name v42_gsm_v27style_1319 \
-    --out-dir "$EV" --data docs/bench/external_full/gsm8k_1319.jsonl --resume
+    --out-dir "$EV" --data docs/bench/external_full/gsm8k_1319.jsonl --max-new 320 --resume
   echo "[$(date '+%H:%M:%S')] v42_gsm GSM1319 rc=$?"
 else
   echo "[$(date '+%H:%M:%S')] v42_gsm missing checkpoint"
