@@ -56,9 +56,11 @@
 
 候选配方：`0.40 × SFT-10.2 final + 0.10 × 上述六个专家`（权重和 1.0）。注意这 6 个专家的 610-v3en 分科还没全跑；V42 / V41 mt 结果出来后再决定是否把它们加入或替换。旧 MLP-only MoE 与 V30/V31 共享 anchor 路线的教训是：先证明专家互补和路由上界，再谈真正的 MoE 实现，不重复只加 aux-free bias 的旧坑。
 
+**已完成合并（尚未评测）**：2026-12-30 12:03 在 002 上生成 `/root/autodl-tmp/quality_new_experts/v43_if6/v43_soup_if6.pt`（6.66 GB，311 tensors）；评测脚本 `ops/eval/_v43_if6_eval_queue.sh` 已准备好（等 V42 队列结束后跑 610-v3en + CMMLU/IFEval-150 + BFCL-400 + GSM100-320），尚未启动，等 V42 结果后再决定是否立即跑。
+
 ## 5. V42 之后的顺序（建议）
 
 1. 补 V42-GSM 的 610-v3en / GSM8K-100 / full 1,319 到小榜；有信号才做 mixed-prompt 采样探针和短 GRPO pilot。
 2. 跑 V41 mt_en_clean 与 V31b aux-free（此前为 V42 让路暂停），结果按同一 v3en 口径追加。
-3. 做一轮 **IF6 权重融合**（0.40 base + 0.10 × 6 专家），至少评 610-v3en + IFEval；若 610 不退化且 IFEval 提升，再考虑纳入下一版。V41 tool/V42 的加入只按目标专项证据，不按 610 总分。
+3. 评 **IF6 权重融合**（已合并；0.40 base + 0.10 × 6 专家），至少评 610-v3en + IFEval；若 610 不退化且 IFEval 提升，再考虑纳入下一版。V41 tool/V42 的加入只按目标专项证据，不按 610 总分。
 4. MoE 仅作研究：先做“多个全参专家按任务/科目路由”的离线上界与 oracle 分析；若上界不超过 SFT-Soup，不实现 serving router。
