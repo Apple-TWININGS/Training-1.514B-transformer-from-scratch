@@ -15,7 +15,7 @@
 | V41 math | **335/610** | +1 | **arith 65/198**（base 27）；GSM100 15/100；math_extra 11/198 | 算术/短 CoT 专项；数学不全面 |
 | V41 tool | **344/610** | +10 | **code 9/25**（base 2）；BFCL-400 65.5%（V32 66.25%） | 代码/工具候选；未超过 V32 的 BFCL |
 | UltraData IF arm | **331/610** | −3 | **IFEval strict 14.0%**（base 6.0%、control 6.67%）；CMMLU 20.67% | IF 专项；不是通用增益 |
-| V42-GSM | **345/610** | **+11** | GSM8K-100 **16/100**（320-cap；raw base 14/100）；GSM full 1,319 待测 | 专用应用题臂（SFT；full/GRPO 待定） |
+| V42-GSM | **345/610** | **+11** | GSM8K-100 **16/100**（320-cap；raw base 14/100）；GSM full **239/1319 = 18.12%**（320-cap） | 专用应用题臂（SFT；GRPO 待定） |
 
 注：
 - V41 math / V41 tool 的 610-v3en 是 2026-12-30 在本轮新增的英语版口径；历史 200-cap 的 GSM100/IF 小卷数字仅作目标信号，不与 320-cap 直接比较。
@@ -38,7 +38,7 @@
 - **SFT-Soup 是当前通用最好的点估计，但不是每科都最强**：V41 tool 的 code 9（soup 4）、V41 math 的 english 34 / reasoning 33（soup 32/32）、IF arm 的 agent 45 / knowledge 86（soup 43/88）说明不同臂有互补的科目。
 - **融合**：下一轮 soup 的候选应包含 IF arm（补 IFEval，当前 soup 的弱项）和 V41 tool（补 code）；V41 math 的算术专项很强但 math_extra/单位仍弱，只宜小权重或只作算术路由，不能当“数学专家”。
 - **MoE**：可考虑的路由维度是 code/tool、IFEval/format、arithmetic/GSM；不要按 610 总分做路由。610 每科题量小、噪声大，最终要看目标专项（BFCL、arith、GSM、IFEval）是否真的在路由后提升。
-- **V42**：610-v3en 345（+11 vs base），english 41 / creative 17 / safety 58 有提升，但 reasoning 仍 28；GSM8K-100 16/100（320-cap；raw base 14/100）只 +2。full 1,319 跑完后才判断是否把 V42 放进融合候选；GRPO 只在 full 与 train-probe 都有信号时做。
+- **V42**：610-v3en 345（+11 vs base），english 41 / creative 17 / safety 58 有提升，但 reasoning 仍 28；GSM8K-100 16/100（320-cap；raw base 14/100）只 +2；full 1,319 **239/1319 = 18.12%**（320-cap；SFT-Soup 200-cap full 17.06%，方向性）。V42 可作为一个 GSM/英文互补候选，但还不是大幅突破；GRPO 只在 full 与 train-probe 都有信号时做。
 - **迭代**：这是一张 WIP 小榜；V42 完成后补行，V41 mt_en_clean 和 V31b aux-free 结果也会按同一口径追加。公开模型卡只保留“从零训练/SFT 经验 + 少量强项证据”，这张内部小榜不直接贴到 HF 模型卡。
 
 ## 4. 如果“6 个”指下一轮融合的 6 个专家

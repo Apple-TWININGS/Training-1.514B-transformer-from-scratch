@@ -56,10 +56,11 @@
 - **610-v3en：345/610（56.6%）**（base 334、V41 math 335、V41 tool 344、SFT-Soup 354）；分维：agent 41、code 3、creative 17、english **41/50**（base 31）、eq 16、fmt 17、halluc 2、knowledge 85、reasoning 28（base 28）、safety 58、translation 37。英文分维提升最明显；reasoning 没有提升。**不是通用最强**，但 610-v3en 高于 base +11。
 - **GSM8K-100（max-new 320）：16/100**（同 cap raw base 14/100）；历史 200-cap 的 SFT-10.2 11/100、V41 math 15/100、SFT-Soup 22/100 不可直接比较。相对 raw base 只 +2 题，100 题噪声大；需 full 1,319 判断。
 - 100 题格式/误差审计：84 道错题中 66 道包含 `####`、12 道 gold 数字出现在 raw 任意位置；raw 长度中位 241 字符（raw base 309）。和 V41 math 一样，主要错误是推理/计算，不是格式抽取；SFT 让 `####` 更常见（raw base 错题中 47 道有 `####`）。
-- **GSM8K full 1,319**：12:41 起跑，12:42 时 31 题 / ok 5；预计 13:54 左右完成（约 3.3 s/题）。结果待补。
-- 结论（暂定）：SFT 的 GSM 专项信号弱（100 题 +2），但 610 上英文/创意/安全有意外提升；是否算“GSM 专用臂成功”要等 full 1,319。GRPO 只在 full + mixed-prompt 探针都有信号时做。
+- **GSM8K full 1,319**：12:41:05→13:36:22（约 55.3 分钟）：**239/1319 = 18.12%**（max-new 320）。SFT-Soup 历史 full **225/1319 = 17.06%**（max-new 200）；V42 多 14 题但 cap 不同，只能算方向性，等 320-cap 的 SFT-Soup GSM100 参考。raw-base full 未跑。
+- full 格式/误差：1080 道错题中 820 道包含 `####`、132 道 gold 数字出现在 raw 任意位置；raw 长度中位 246 字符。仍是推理/计算错误为主，不是抽取格式。
+- 结论：V42 SFT 比 raw-base（GSM100 14→16）和历史 200-cap base（11/100）高，full 18.12% 也高于 SFT-Soup 200-cap full 17.06%，但**提升幅度有限、cap 不同、且 100 题只有 +2**；不能称“GSM 专用臂大成功”。610-v3en 345（+11 vs base）里 english/creative/safety 的提升也不全来自 GSM reasoning。GRPO 只在 train 探针 mixed prompts 足够且 full 结果仍值得时做短 pilot。
 
 ### 4.3 后续
 
-- 已排队自动接力：V42 queue 结束 → IF6 soup eval（610-v3en + CMMLU/IFEval-150 + BFCL-400 + GSM100-320）→ V42 probe（512 train prompts × G8，max-new 320；只做 pass-rate 采样，不训练）。日志 `/root/_dl/v43_if6_eval.log`、`/root/_dl/v42_gsm_probe.log`。
+- 已排队自动接力：V42 queue 结束 → IF6 soup eval（13:36:56 开始；610-v3en + CMMLU/IFEval-150 + BFCL-400 + GSM100-320）→ V42 probe（512 train prompts × G8，max-new 320；只做 pass-rate 采样，不训练）→ GSM refs（SFT-Soup @320、SFT-10.2 @320、V42 @200 的 GSM100）。日志 `/root/_dl/v43_if6_eval.log`、`/root/_dl/v42_gsm_probe.log`、`/root/_dl/v42_gsm_ref.log`。
 - 若 probe 的 mixed prompts 足够（0 < pass < 8 至少可支撑一个短 pilot）且 full 结果有希望，再做短 GRPO；否则保留探针结果并转 V41 mt_en_clean / V31b aux-free / IF6 后续。
