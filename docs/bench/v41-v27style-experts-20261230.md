@@ -74,7 +74,12 @@
 
 #### V41 mt_en_clean / V31b
 
-尚未运行；等待 V42（及可能的 GRPO pilot）结束后重启。mt_en 既有基线：V33-DPO2 WMT COMET 0.7385，V39 mt_en 0.7192（负结果）；V31a 610-v2 325，anchor 330。
+- **V41 mt_en_clean 已训练并评 610-v3en**：数据 12.16M（V33 real 1.34M + V31 translation 5.0M + V28 English 2.92M + V34 patch；domain 8.99M + replay 3.17M = 72/28），raw 233k base，3300 步（≈1.11 epoch），lr 1e-6、warmup150；15:50:42→16:42:53，末 loss **1.0926**，2,138 答案 tok/s；ckpt `/root/autodl-tmp/experts_v23/reasoning_v41_mt_en_clean.pt`（6.05GB）。
+  - **610-v3en：327/610（53.6%）**，低于 base 334 / SFT-Soup 354；分维：agent 37、code 4、creative 14、english 26、eq 15、fmt 16、halluc 2、knowledge 85、reasoning 30、safety 52、**translation 46/50**。翻译维明显高于 base（40/50），但 agent/english/fmt/reasoning 拖低总分。按用户口径，610 总分只作监控，翻译专项看 translation 与 WMT COMET。
+  - 610 答卷/分数：`/root/autodl-tmp/eval/board/v41_mt_en_clean_610v3en.jsonl`、`_score.json`；WMT23 生成 `/root/autodl-tmp/eval/wmt23/v41_mt_en_clean.jsonl`，COMET（200 方向，16:52:44 完成）：**0.6771**（en2zh 0.7140 / zh2en 0.6402；chrF 18.89 / 32.06；BLEU 19.23 / 9.68）。对比 V33-DPO2 **0.7385**、V39 mt_en 0.7192 → **V41 mt_en 是负结果**；610 translation 46/50 的高规则分没有转化为 COMET，说明 610 translation 维只能作监控，真实翻译仍以 WMT23 COMET 为准。mt_en 不发布、不作为翻译专家候选。
+  - 结果文件：`/root/autodl-tmp/eval/v41/wmt23_v41_mt_en_clean_scores.json`。
+  - **翻译口径审计**：610 translation 46/50 是 rule-v5 关键词分；严格语义判 36/50（base 25、SFT-Soup 33），12 条 rule-pass 语义失败、2 条 rule-fail 语义通过；WMT23 200 条与 V33/V39/base 完全同题同参考（sha1 27fc110df43a5a97），V41 有 24 条空输出（V33-DPO2 2、V39 11、base 31）；**即使去掉空输出，V41 的 chrF/BLEU 仍低于 V33-DPO2/V39**。故 0.6771 是模型真实退化，不是判分方向/参考/prompt/COMET 脚本 bug。审计：[v41-mt-translation-audit-20261230.md](v41-mt-translation-audit-20261230.md)。
+  - **V31b**：旧 MLP-only bias 检查已让路；尚未跑，等 V44/V46 后再补。V31a 610-v2 325，anchor 330。
 
 ### 4.3 GSM8K 格式/抽取审计（V41 math，GSM8K-100）
 

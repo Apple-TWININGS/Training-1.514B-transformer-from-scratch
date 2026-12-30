@@ -100,7 +100,8 @@ def read_items(a) -> list[dict]:
             if dims and str(r.get("dim")) not in dims:
                 continue
             items.append({"id": f"short:{i}", "kind": f"short/{r.get('dim')}",
-                          "prompt": str(r.get("q", "")), "answer": str(r.get("a", ""))})
+                          "prompt": str(r.get("q", "")),
+                          "answer": str(r.get("a") or r.get("text") or "")})
     if a.long:
         long = [json.loads(l) for l in open(a.long, encoding="utf-8") if l.strip()]
         for r in long:
