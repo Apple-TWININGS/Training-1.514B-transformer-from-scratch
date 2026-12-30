@@ -110,13 +110,15 @@ def attach_anchor(model, anchor_index: int = ANCHOR_INDEX, init_bias: float = -2
     return blocks
 
 
-def load_v31_model(v30_dir: str, router_file: str | None = None, anchor_only: bool = False,
+def load_v31_model(v30_dir: str, router_file: str | None = None,
+                   anchor_index: int = ANCHOR_INDEX, anchor_only: bool = False,
                    init_bias: float = -2.0, monitor: bool = False, device: str = "cuda",
                    dtype=torch.bfloat16):
     from transformers import Qwen3MoeForCausalLM
     patch_moe_class()
     model = Qwen3MoeForCausalLM.from_pretrained(v30_dir, dtype=dtype)
-    attach_anchor(model, init_bias=init_bias, monitor=monitor, anchor_only=anchor_only)
+    attach_anchor(model, anchor_index=anchor_index, init_bias=init_bias,
+                  monitor=monitor, anchor_only=anchor_only)
     if router_file:
         obj = torch.load(router_file, map_location="cpu", weights_only=False)
         state = obj["state"] if isinstance(obj, dict) and "state" in obj else obj

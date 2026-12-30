@@ -50,6 +50,9 @@ def main() -> int:
     ap.add_argument("--save-every", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=20261228)
     ap.add_argument("--init-bias", type=float, default=-2.0)
+    ap.add_argument("--anchor-index", type=int, default=1,
+                    help="expert index kept always on; V31a/b used 1 (V29); "
+                         "V46 soup-anchor uses 0 (SFT-Soup)")
     ap.add_argument("--auxfree-gamma", type=float, default=0.0,
                     help=">0 enables DeepSeek-V3-style aux-free routing bias "
                          "(selection-only bias; no aux loss)")
@@ -77,8 +80,9 @@ def main() -> int:
     print(f"examples={len(examples)} skips={dict(skips)}", flush=True)
 
     print("loading V30 MoE + anchor patch", flush=True)
-    model = load_v31_model(a.v30_dir, anchor_only=False, init_bias=a.init_bias,
-                           monitor=True, device="cuda", dtype=torch.bfloat16)
+    model = load_v31_model(a.v30_dir, anchor_index=a.anchor_index, anchor_only=False,
+                           init_bias=a.init_bias, monitor=True, device="cuda",
+                           dtype=torch.bfloat16)
     trainable = []
     for name, p in model.named_parameters():
         p.requires_grad = ("mlp.gate.weight" in name) or ("mlp.residual_gate" in name)
@@ -165,6 +169,7 @@ def main() -> int:
                       if n.endswith("routing_bias")})
     meta = {"steps": a.steps, "batch": a.batch, "seq": a.seq, "lr": a.lr,
             "warmup": a.warmup, "seed": a.seed, "init_bias": a.init_bias,
+            "anchor_index": a.anchor_index,
             "v30_dir": a.v30_dir, "data": a.data, "examples": len(examples),
             "auxfree_gamma": a.auxfree_gamma,
             "final_loss": sum(loss_hist) / len(loss_hist) if loss_hist else None,

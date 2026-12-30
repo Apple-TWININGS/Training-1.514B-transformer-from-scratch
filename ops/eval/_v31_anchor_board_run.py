@@ -33,6 +33,7 @@ def build(ckpt_path):
     return load_v31_model(
         str(ckpt_path),
         router_file=os.environ.get("V31_ROUTER") or None,
+        anchor_index=int(os.environ.get("V31_ANCHOR_INDEX", "1")),
         anchor_only=os.environ.get("V31_ANCHOR_ONLY", "0") == "1",
         monitor=False, device="cuda", dtype=torch.bfloat16)
 
