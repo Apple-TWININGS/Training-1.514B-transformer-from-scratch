@@ -173,19 +173,56 @@ resolve; merging is safe but the directions are correlated, and TIES indeed scor
 soups.  An oracle over per-dimension best arms bounds full-parameter switching at 367 rule / 280
 independent-strict (358/267 with six full-parameter experts), still above any single model under
 those rulers, but it needs a task router.  We therefore put full-parameter weight merging first
-for a single deployable model and full-parameter expert switching second; LoRA-attention experts
+for a single reference model and full-parameter expert switching second; LoRA-attention experts
 are not the first choice (the earlier single LoRA-attention arm V23c scored 313, below base 319,
 and V26 296).
 
-\paragraph{A routing test that did not pay.}  We later tested full-parameter switching offline on
-610-v3 (rule-v5 judge) with eight experts plus the V37/V38 soups.  Per-dimension oracle upper
-bounds reach 371 (449 per-question), but a TF-IDF logistic-regression router over question text,
-despite 95.6\% cross-validated dimension accuracy, scores only 346.  A confidence-gated fallback to
-the best soup reaches 357 only when the threshold $\tau$ is tuned on the same CV split; nested CV
-over five seeds averages 351.8 (range 341--360), indistinguishable from the single best soup at
-351.  Since each expert is a separate copy of the 1.5B weights, we keep the merged single model and
-record full-parameter switching as an offline negative result
-(\texttt{docs/bench/moe-routing-20261229.md}).
+\paragraph{Full-parameter experts are complementary, but routing does not survive held-out evaluation.}
+On 610-v3 (rule-v5 judge), eight full-parameter experts plus the V37/V38 soups give per-dimension
+oracle 371 and per-question oracle 449, against 351 for the best single soup
+(\texttt{soup\_v28\_replace}).  A TF-IDF logistic-regression task router over question text has
+95.6\% cross-validated dimension accuracy yet scores only 346; a confidence-gated fallback to the
+soup reaches 357 only when the threshold $\tau$ is tuned on the same CV split, and nested CV over
+five seeds averages 351.8 (range 341--360), indistinguishable from the soup at 351.  A
+per-question ``will this expert answer correctly'' router gives 358/359 under nested CV, but
+falls to \textbf{35 vs 33} ($+2$) on 65 independently held-out questions, and dimension-grouped CV
+returns 351.  On 2026-12-30 we repeated the oracle on the English 610-v3en (610-v3 with six legacy
+Indonesian translation items replaced by six English items) with six newer full-parameter arms:
+base, SFT-Soup, V41 math, V41 tool, UltraData IF arm and V42 SFT.  Per-question oracle is
+\textbf{432/610} versus 354 for SFT-Soup ($+78$), and static best-per-dimension routing is 376
+($+22$); no router on this newer set improves the held-out result.  \textbf{Full-parameter experts are therefore complementary in answer space, but the routers we can realize today do not robustly beat SFT-Soup on independent held-out data. We report MoE as a research line: working prototypes exist and the oracle headroom is real, but there is no clear gain over SFT-Soup; these research weights are not a deployment claim, and SFT-Soup remains the single-model reference.}
+The oracle is an upper bound, not a router: it assumes knowing which expert is correct for each
+item; a real router must predict that from the prompt while holding several 1.5B expert checkpoints.
+
+\paragraph{December 30: three further constraints on the expert programme.}
+\textbf{(i) Weight merging is not monotonic.} On 610-v3en, the released SFT-Soup
+(\texttt{soup\_v28\_replace}) scores 354/610, while three six-expert soups at 0.40 base and 0.10
+per expert score 343 (IF6, adding the UltraData IF arm), 348 (V42six, V42 instead of IF) and 344
+(Toolsix, V41 tool instead of IF).  IF6 also lowers IFEval-150 strict from 11.33\% to 10.0\% and
+CMMLU-150 from 21.33\% to 16.67\%; Toolsix BFCL-400 61.75\% is below V41 tool (65.5\%) and V32
+(66.25\%).  Averaging in a specialist does not transfer its speciality; small role-specific
+weights or routing require separate evidence.
+\textbf{(ii) Targeted data creates narrow gains, not a new general model.} Raw-base V41 math (18M
+tokens, 4,500 steps) reaches arithmetic holdout 65/198 (base 27) but only 11/198 on
+\texttt{math\_extra} (base 27); V41 tool reaches 610-v3en 344/610 (base 334) and code 9/25 (base
+2), with BFCL-400 65.5\% (V32 66.25\%); V42 GSM SFT reaches 16/100 on GSM8K-100 at a 320-token cap
+(raw base 14/100; SFT-Soup 22/100 at the same cap) and 239/1319 = 18.12\% on the full test set at
+320 tokens (SFT-Soup at 200 tokens is 225/1319 = 17.06\%, so the full-set caps differ).  A 60-step
+GRPO pilot on 255 mixed GSM8K-train prompts (240 used in one pass) scores 15/100 on GSM8K-100 and
+346/610 on 610-v3en, no gain over the SFT arm (16/100 and 345/610).  These arms are useful
+specialists and negative controls, not replacements for the general soup.
+\textbf{(iii) A rule gain is not a semantic or factual gain.} On ten arms and 610-v3en we ran
+strict and historical semantic judges, plus new language-quality (1--5) and fact-error
+(0/1/not-applicable) judges.  SFT-Soup has the lowest overall fact-error rate (21.9\%, 92/421
+fact-applicable questions) but its knowledge error is 41/109 = 37.6\% (IF arm 30.0\%, V41 tool
+32.1\%); base has the best prose-language score (3.59/5) but only 223 strict semantic items; the
+two newest fusions V42six/Toolsix have the highest overall language scores (3.58/3.56) but the
+highest fact-error rates (34.7\%/34.9\%, knowledge 40.0\%/38.2\%).  V42 GRPO moves rule 610 from
+345 to 346 while strict semantic drops from 242 to 236; V42 SFT and GRPO also have the highest
+fact-error rates among strictly correct answers (8.2\% and 7.7\%).  These are single-judge,
+single-board diagnostics: the fact judge has item-level test--retest agreement 15/20 and language
+scores correlate with answer length (about $-0.26$), so we report direction and scope, not new
+benchmark claims.
 
 \paragraph{What we keep.}
 (1) Fix the ruler before comparing arms: the translation bug alone changed base 610 from 319 to
@@ -196,7 +233,7 @@ unique questions and inspect raw generations before trusting a score; 10k rows c
 templates.  (4) For translation, use a held-out set and COMET-22; for tool calls, use a
 correct argument parser; for the 610 translation dim, treat it as a coarse monitor.  (5) The
 next logic step is verifiable RL, not another round of synthetic SFT; the next math step needs
-verified short-answer questions and a harder general-ability guard.
+verified short-answer questions and a harder general-ability guard. (6) An oracle is not a router: report the independent held-out router result next to the oracle, and keep the single model unless the router survives independent calibration.
 
 \paragraph{December 29 addendum: 610-v3, general140\_v25, V38 soups and external small panels.}
 The current primary board is 610-v3 = 470 core items + the balanced 140-item general140\_v25

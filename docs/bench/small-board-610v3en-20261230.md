@@ -63,7 +63,7 @@
 1. 补 V42-GSM 的 610-v3en / GSM8K-100 / full 1,319 到小榜；有信号才做 mixed-prompt 采样探针和短 GRPO pilot。
 2. 跑 V41 mt_en_clean 与 V31b aux-free（此前为 V42 让路暂停），结果按同一 v3en 口径追加。
 3. 评 **IF6 权重融合**（已合并；0.40 base + 0.10 × 6 专家），至少评 610-v3en + IFEval；若 610 不退化且 IFEval 提升，再考虑纳入下一版。V41 tool/V42 的加入只按目标专项证据，不按 610 总分。
-4. MoE 仅作研究：先做“多个全参专家按任务/科目路由”的离线上界与 oracle 分析；若上界不超过 SFT-Soup，不实现 serving router。
+4. MoE 保留为研究：先做“多个全参专家按任务/科目路由”的离线上界与 oracle 分析；目前没有明显优于 SFT-Soup，不预设部署目标。
 
 ## 6. MoE 研究：oracle 路由上界（CPU 分析，2026-12-30）
 
@@ -74,7 +74,7 @@
 - soup 再加专家的 oracle：`soup` 354 → `+V41 tool` 383 → `+IF arm` 400 → `+V42` 421 → `+V41 math` 430 → 全 6 臂 432。
 - 单模型“救回 soup 错题 / 又丢掉 soup 对题”：V42 救回 41 / 丢掉 50；V41 math 30/49；V41 tool 29/39；IF arm 29/52；base 33/53。**互补是真实存在的，但没有任何一个单臂能直接替代 soup。**
 - 逐科最强单模型：agent base 48、code V41 tool 9、creative soup 17、english V42 41、eq soup 17、fmt soup 21、halluc 全 2、knowledge soup 88、reasoning V41 math 33、safety V42 58、translation soup 42（合计 376）。
-- 读法：**per-question oracle 432 说明 full-parameter 专家路由有研究空间**；但此前 V30/V31 的 MLP-only MoE、anchor+top-1 路由失败，不能把 oracle 当可实现结果。下一步应先做离线 router 可行性（用 prompt/科目特征预测选哪个专家，或按 610 分科做静态路由）并比较 **oracle → router → soup**；若真实 router 不显著高于 SFT-Soup 354，或服务 6 个 1.5B 专家不划算，就停止在离线分析，不部署 MoE。
+- 读法：**per-question oracle 432 说明 full-parameter 专家路由有研究空间**；但此前 V30/V31 的 MLP-only MoE、anchor+top-1 路由失败，不能把 oracle 当可实现结果。下一步应先做离线 router 可行性（用 prompt/科目特征预测选哪个专家，或按 610 分科做静态路由）并比较 **oracle → router → soup**；目前没有稳定超过 SFT-Soup 354 的路由器，因此 MoE 只保留为实验研究，不作为优于 SFT-Soup 的模型。
 
 ## 7. 语义 / 语感 / 事实补充（2026-12-30）
 
