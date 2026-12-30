@@ -148,3 +148,36 @@ python ops/eval/_routing_v3.py
 - 训练目标用“专家正确率 / 相对 soup 的 gain”，必须带 **回退到 soup/base** 的 abstention，
   margin 在外层测试上不调；只在**独立留出集**上报告；
 - 先做 **sequence-level 模型路由**；token-level MoE gate 要等专家具备 attention 侧能力（S2）后再谈。
+
+---
+
+## 7. 2026-12-30 追加：新 6 臂 oracle、六专家融合失败与 V31b 状态
+
+### 7.1 新 6 臂（610-v3en）oracle 上界
+
+用 base、SFT-Soup、V41 math、V41 tool、UltraData IF arm、V42 SFT 六个臂的 610-v3en 逐题答卷（同一判据）重做 oracle：
+
+- per-question oracle **432/610**（SFT-Soup 354，+78）；静态“每科选最强单模型” **376**（+22）。
+- soup + 专家 oracle：`+V41 tool` 383、`+IF arm` 400、`+V42` 421、`+V41 math` 430、全 6 臂 432。
+- 单臂对 soup 的“救回 / 丢掉”：V42 41/50、V41 math 30/49、V41 tool 29/39、IF arm 29/52、base 33/53。互补性真实存在，但没有任何单臂能替代 soup。
+- 仍是**不可实现的上界**；本轮没有在 v3en 上重跑维度/逐题 router，所以不能把 432 当作路由收益。
+
+### 7.2 三个六专家权重融合都失败
+
+- IF6（base .40 + 6×.10，含 IF arm）：610 343、CMMLU 16.67%、IFEval strict 10.0%、BFCL 61.25%、GSM100 17。
+- V42six（V42 替 IF）：610 348、GSM100 18；全 610 语感最高 3.577，但整体事实错误 34.7%、知识 40.0%。
+- Toolsix（V41 tool 替 IF）：610 344、BFCL 61.75%、strict 语义 254（≈soup 253）、hist 278；事实错误 34.9%、知识 38.2%。
+- 三个都没有超过 SFT-Soup（610 354、hist 284、整体事实错误 21.9%）。**权重融合不是“把专家加进去就变强”；MoE 路由的 oracle 空间也没有被这些 soup 实现。**
+
+### 7.3 语义 / 事实补充
+
+- 10 臂语义/语感/事实报告：[semantic-language-fact-610v3en-20261230.md](semantic-language-fact-610v3en-20261230.md)。
+- 纯文字语感 base 最高（3.59）；全 610 语感 V42six/Toolsix 最高（3.58/3.56），但两者事实错误率也最高（34.7/34.9%）；SFT-Soup 整体事实错误最低 21.9%，但知识题 37.6%（IF arm 30.0%、V41 tool 32.1% 更低）。
+- 含义：router 的目标不能只是 610 规则分；需要把**语义严格正确、事实错误率**作为约束，否则可能路由到“更顺但更会编”的专家。
+
+### 7.4 V31b aux-free bias 与当前结论
+
+- MLP-only 线：V30 6 专家 top-2 308、V31a anchor+top-1 325，均低于 anchor 330；V31a 答卷 69.2% 改写但净 −5，问题在 MLP 残余增益太小/误伤 knowledge，不在负载均衡。**MLP-only MoE 已停止。**
+- V31b（selection-only bias，`gamma=0.002`，6000 步，610-v2 vs V31a/anchor）已实现并排队，等 V41 mt_en_clean 结束后启动；它是 MLP-only 路线的最后一个 bias 变量检查，不预期改变“MLP-only 不行”的结论。
+- **当前判断不变：不部署 MoE/多专家切换，保留单模型 SFT-Soup。** 全参专家路由有较大 oracle 空间（v3en 432 vs 354），但 12-29 的维度/逐题 router 在独立新题上只有 +2（35 vs 33），嵌套 CV 的 +7/+8 未在留出集复现；服务 6–8 份 1.5B 全参专家也不划算。
+- 若继续 MoE 研究，下一步不是直接做 serving，而是：在新 6 臂 + 独立 calibration prompts 上重跑 per-question router（占位/事实约束、回退 soup），以“独立留出集 + 事实错误率”为硬门槛；或者先做任务级静态路由（工具/翻译/数学）看目标专项是否稳定高于 soup。没有独立留出收益前，不实现 MoE。
