@@ -43,9 +43,10 @@ def main() -> int:
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--limit", type=int, default=0, help="冒烟用：每个 suite 只跑前 N 题")
-    ap.add_argument("--bench-version", choices=["v1", "v2", "v3"], default="v1",
+    ap.add_argument("--bench-version", choices=["v1", "v2", "v3", "v3en"], default="v1",
                     help="v2/v3 replace the 140 domain items of supp with "
-                         "general140_v24 (hard) / general140_v25 (balanced)")
+                         "general140_v24 (hard) / general140_v25 (balanced); "
+                         "v3en also replaces the 6 Indonesian-translation items with English items")
     a = ap.parse_args()
 
     model = ev.build(a.ckpt)
@@ -59,12 +60,17 @@ def main() -> int:
             items = json.loads(pathlib.Path(cfg["path"]).read_text(encoding="utf-8"))
             if cfg["skip_agent"]:
                 items = [it for it in items if it.get("dim") != "agent"]
-            if a.bench_version in ("v2", "v3") and suite == "supp":
+            if a.bench_version in ("v2", "v3", "v3en") and suite == "supp":
                 items = [it for it in items if it.get("dim") != "domain"]
                 gp = REPO / "docs/bench" / ("general140_v24.jsonl"
                                              if a.bench_version == "v2"
                                              else "general140_v25.jsonl")
                 items += [json.loads(x) for x in gp.read_text(encoding="utf-8").splitlines() if x.strip()]
+            if a.bench_version == "v3en" and suite == "supp":
+                rp = REPO / "docs/bench/translation_en_replace6.jsonl"
+                repl = {int(it["id"]): it for it in
+                        (json.loads(x) for x in rp.read_text(encoding="utf-8").splitlines() if x.strip())}
+                items = [repl.get(int(it["id"]), it) for it in items]
             if a.limit:
                 items = items[:a.limit]
             print(f"{suite}: {len(items)} 题 ← {cfg['path'].name}", flush=True)

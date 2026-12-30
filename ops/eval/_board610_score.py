@@ -30,13 +30,19 @@ def load_bench(repo: pathlib.Path, version: str = "v1") -> dict:
         for it in items:
             if skip_agent and it.get("dim") == "agent":
                 continue
-            if version in ("v2", "v3") and suite == "supp" and it.get("dim") == "domain":
+            if version in ("v2", "v3", "v3en") and suite == "supp" and it.get("dim") == "domain":
                 continue
             bench[(suite, int(it["id"]))] = it
-    if version in ("v2", "v3"):
+    if version in ("v2", "v3", "v3en"):
         gp = repo / "docs/bench" / ("general140_v24.jsonl" if version == "v2"
                                      else "general140_v25.jsonl")
         for line in gp.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                it = json.loads(line)
+                bench[("supp", int(it["id"]))] = it
+    if version == "v3en":
+        rp = repo / "docs/bench/translation_en_replace6.jsonl"
+        for line in rp.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 it = json.loads(line)
                 bench[("supp", int(it["id"]))] = it
@@ -51,9 +57,10 @@ def main() -> int:
     ap.add_argument("--out", default=None, help="落盘路径（UTF-8 JSON）；不传只打印")
     ap.add_argument("--core-exclude", default="domain",
                     help="comma-separated dims excluded from the core score (default: domain)")
-    ap.add_argument("--bench-version", choices=["v1", "v2", "v3"], default="v1",
+    ap.add_argument("--bench-version", choices=["v1", "v2", "v3", "v3en"], default="v1",
                     help="v1 = original 610; v2 = 610-core + general140_v24 (hard); "
-                         "v3 = 610-core + general140_v25 (balanced)")
+                         "v3 = 610-core + general140_v25 (balanced); "
+                         "v3en = v3 with the 6 Indonesian translation items replaced by English items")
     ap.add_argument("--judge-dir", default="dist/judge_v5",
                     help="judge implementation directory (default: historical v5)")
     a = ap.parse_args()

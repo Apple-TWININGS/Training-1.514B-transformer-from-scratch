@@ -24,7 +24,8 @@ import torch
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "ops/train"))
-from _v31_anchor_lib import load_v31_model, collect_router_stats  # noqa: E402
+from _v31_anchor_lib import (load_v31_model, collect_router_stats,  # noqa: E402
+                              update_routing_bias)
 
 
 def lr_at(step: int, total: int, warmup: int, base: float) -> float:
@@ -49,6 +50,9 @@ def main() -> int:
     ap.add_argument("--save-every", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=20261228)
     ap.add_argument("--init-bias", type=float, default=-2.0)
+    ap.add_argument("--auxfree-gamma", type=float, default=0.0,
+                    help=">0 enables DeepSeek-V3-style aux-free routing bias "
+                         "(selection-only bias; no aux loss)")
     a = ap.parse_args()
 
     from tokenizers import Tokenizer
@@ -128,6 +132,8 @@ def main() -> int:
         loss.backward()
         torch.nn.utils.clip_grad_norm_([p for _, p in trainable], 1.0)
         opt.step()
+        if a.auxfree_gamma > 0:
+            update_routing_bias(model, a.auxfree_gamma)
         loss_hist.append(float(loss.detach()))
 
         if (step % a.log_every == 0) or step == a.steps or step == 1:
@@ -139,10 +145,14 @@ def main() -> int:
             hist_f.write(json.dumps(rec, ensure_ascii=False) + "\n")
             hist_f.flush()
             shares = " ".join(f"e{i}:{s:.3f}" for i, s in enumerate(stats["route_share"]))
+            extra = (f" HL {stats['load_entropy']:.3f} HG {stats['gate_entropy']:.3f} "
+                     f"cv {stats['load_cv']:.3f} mm {stats['max_min']:.2f} "
+                     f"dead {stats['dead_count']} bias|max {stats['bias_abs_mean']:.4f}/"
+                     f"{stats['bias_max_abs']:.3f}") if "load_entropy" in stats else ""
             print(f"[{time.strftime('%H:%M:%S')}] step {step}/{a.steps} "
                   f"loss {rec['loss']:.4f} lr {lr:.2e} mem {rec['gpu_mem_gb']:.1f}G "
-                  f"g {stats['mean_g']:.4f} p {stats['mean_p']:.4f} | routed {shares}",
-                  flush=True)
+                  f"g {stats['mean_g']:.4f} p {stats['mean_p']:.4f} | routed {shares}"
+                  f"{extra}", flush=True)
         if a.save_every and step % a.save_every == 0 and step != a.steps:
             snap = out_p.with_name(out_p.stem + f"_step{step}.pt")
             torch.save({"state": {n: p.detach().cpu() for n, p in trainable}}, snap)
@@ -150,9 +160,13 @@ def main() -> int:
 
     hist_f.close()
     state = {n: p.detach().cpu() for n, p in trainable}
+    if a.auxfree_gamma > 0:
+        state.update({n: b.detach().cpu() for n, b in model.named_buffers()
+                      if n.endswith("routing_bias")})
     meta = {"steps": a.steps, "batch": a.batch, "seq": a.seq, "lr": a.lr,
             "warmup": a.warmup, "seed": a.seed, "init_bias": a.init_bias,
             "v30_dir": a.v30_dir, "data": a.data, "examples": len(examples),
+            "auxfree_gamma": a.auxfree_gamma,
             "final_loss": sum(loss_hist) / len(loss_hist) if loss_hist else None,
             "final_stats": last_stats, "elapsed_sec": round(time.time() - t0, 1),
             "history": str(hist_p)}
