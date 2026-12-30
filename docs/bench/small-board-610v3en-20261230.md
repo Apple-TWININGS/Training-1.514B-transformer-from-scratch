@@ -40,3 +40,25 @@
 - **MoE**：可考虑的路由维度是 code/tool、IFEval/format、arithmetic/GSM；不要按 610 总分做路由。610 每科题量小、噪声大，最终要看目标专项（BFCL、arith、GSM、IFEval）是否真的在路由后提升。
 - **V42**：等 SFT 的 GSM8K-100 / full 1,319 结果；只有明显高于 raw-base 14/100 且不是只记住训练集，才把它放进融合候选，并考虑 GRPO pilot。否则保留为负结果。
 - **迭代**：这是一张 WIP 小榜；V42 完成后补行，V41 mt_en_clean 和 V31b aux-free 结果也会按同一口径追加。公开模型卡只保留“从零训练/SFT 经验 + 少量强项证据”，这张内部小榜不直接贴到 HF 模型卡。
+
+## 4. 如果“6 个”指下一轮融合的 6 个专家
+
+上面是“当前迭代 6 臂”；如果要做“6 个专家 + base”的下一轮权重融合，候选是现有 soup 的 5 个专家加上 IF arm：
+
+| 专家 | 610-v3 | general140_v25 | 目标信号 |
+|---|---:|---:|---|
+| V31 knowledge | 325 | 82 | knowledge |
+| V31 format | 330 | 80 | format / EQ |
+| V32 agent+code | 337 | 82 | BFCL-400 66.25%；agent/code |
+| V33-DPO2 | 322 | 84 | translation / DPO |
+| V28 English | 322 | 87 | English |
+| UltraData IF arm | 327（v3en 331） | 未测 | IFEval strict 14.0% |
+
+候选配方：`0.40 × SFT-10.2 final + 0.10 × 上述六个专家`（权重和 1.0）。注意这 6 个专家的 610-v3en 分科还没全跑；V42 / V41 mt 结果出来后再决定是否把它们加入或替换。旧 MLP-only MoE 与 V30/V31 共享 anchor 路线的教训是：先证明专家互补和路由上界，再谈真正的 MoE 实现，不重复只加 aux-free bias 的旧坑。
+
+## 5. V42 之后的顺序（建议）
+
+1. 补 V42-GSM 的 610-v3en / GSM8K-100 / full 1,319 到小榜；有信号才做 mixed-prompt 采样探针和短 GRPO pilot。
+2. 跑 V41 mt_en_clean 与 V31b aux-free（此前为 V42 让路暂停），结果按同一 v3en 口径追加。
+3. 做一轮 **IF6 权重融合**（0.40 base + 0.10 × 6 专家），至少评 610-v3en + IFEval；若 610 不退化且 IFEval 提升，再考虑纳入下一版。V41 tool/V42 的加入只按目标专项证据，不按 610 总分。
+4. MoE 仅作研究：先做“多个全参专家按任务/科目路由”的离线上界与 oracle 分析；若上界不超过 SFT-Soup，不实现 serving router。
