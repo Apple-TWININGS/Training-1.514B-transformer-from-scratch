@@ -9,6 +9,7 @@ historical V7d 1.20/5 judge.
 Inputs
   --short : <name>_v7probe.jsonl  (fields dim, q, a)
   --long  : longprobe_qa_<name>.jsonl (fields id, prompt, a, chars)
+  --stories10 : <name>_10stories.jsonl (fields id, title, kind, type, prompt, story)
 Outputs
   --out   : item-level scores JSON, plus a small summary on stdout.
 """
@@ -107,6 +108,12 @@ def read_items(a) -> list[dict]:
         for r in long:
             items.append({"id": f"long:{r.get('id')}", "kind": "long story",
                           "prompt": str(r.get("prompt", "")), "answer": str(r.get("a", ""))})
+    if a.stories10:
+        stories = [json.loads(l) for l in open(a.stories10, encoding="utf-8") if l.strip()]
+        for r in stories:
+            items.append({"id": f"story:{r.get('id')}", "kind": "story",
+                          "prompt": str(r.get("prompt", "")),
+                          "answer": str(r.get("story", ""))})
     if a.max_chars > 0:
         for it in items:
             it["answer"] = it["answer"][:a.max_chars]
@@ -118,6 +125,7 @@ def main() -> int:
     ap.add_argument("--name", required=True)
     ap.add_argument("--short", default="")
     ap.add_argument("--long", default="")
+    ap.add_argument("--stories10", default="")
     ap.add_argument("--dims", default="creative,literary")
     ap.add_argument("--out", default=".cache/story_judge")
     ap.add_argument("--workers", type=int, default=4)

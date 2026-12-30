@@ -8,12 +8,12 @@ LOG=/root/_dl/v31b_auxfree.log
 exec >> "$LOG" 2>&1
 echo "=== V31b aux-free waiter start $(date '+%F %T') ==="
 t0=$(date +%s)
-while ! grep -q 'V41_MT_EN_CLEAN_DONE' /root/_dl/v41_mt_en_clean.log 2>/dev/null; do
+while ! grep -q 'V45_TOP1_DONE' /root/_dl/v45_top1.log 2>/dev/null; do
   now=$(date +%s)
   if [ $((now - t0)) -gt 21600 ]; then echo "wait timeout after 6h"; break; fi
   sleep 120
 done
-echo "=== V41 queue done (or timeout); V31b start $(date '+%F %T') ==="
+echo "=== V45 top-1 done (or timeout); V31b start $(date '+%F %T') ==="
 cd /root/repo || exit 1
 PY=/root/miniconda3/bin/python
 V30=/root/autodl-tmp/moe_v30/router

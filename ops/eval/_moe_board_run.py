@@ -15,6 +15,7 @@ Usage:
 from __future__ import annotations
 
 import importlib.util
+import os
 import pathlib
 import sys
 
@@ -27,8 +28,16 @@ EOS = 1
 
 def build(ckpt_path):
     from transformers import Qwen3MoeForCausalLM
-    return Qwen3MoeForCausalLM.from_pretrained(
+    model = Qwen3MoeForCausalLM.from_pretrained(
         str(ckpt_path), dtype=torch.bfloat16).cuda().eval()
+    # Optional inference-only top-k override (diagnostic; the checkpoint keeps
+    # its trained config). Used for the V45 top-1 ablation.
+    top_k = int(os.environ.get("MOE_TOP_K", "0") or 0)
+    if top_k:
+        old = getattr(model.config, "num_experts_per_tok", None)
+        model.config.num_experts_per_tok = top_k
+        print(f"[moe_board_run] num_experts_per_tok {old} -> {top_k}", flush=True)
+    return model
 
 
 @torch.no_grad()
