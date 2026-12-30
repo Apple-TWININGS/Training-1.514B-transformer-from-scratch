@@ -78,6 +78,8 @@ chrF / BLEU on **non-empty hypotheses only**:
 
 V41's non-empty translations are also below V33-DPO2 and V39 in both directions, and far below V33 on BLEU/chrF. The low COMET is therefore not only an empty-output penalty; the underlying general translation quality is weaker.
 
+We also re-ran COMET-22 on the **non-empty subset only** (`/root/autodl-tmp/eval/wmt23/nonempty_*.jsonl`): base **0.5944** (n=169), V33-DPO2 **0.7421** (n=198), V39 **0.7375** (n=189), V41 **0.7157** (n=176). Removing empties raises every arm (base 0.5579→0.5944, V41 0.6771→0.7157, V33 0.7385→0.7421), but V41 remains below V33-DPO2 and V39. The ordering and the negative conclusion do not depend on empty outputs.
+
 ### 3.4 Full COMET (200 rows, standard script)
 
 | arm | COMET | zh→en | en→zh |

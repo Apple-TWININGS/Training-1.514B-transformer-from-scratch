@@ -70,6 +70,7 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 | V38 soup_v28_replace | v3 | **351**（general140_v25 85）；V28 以同样 0.12 权重替换 V34；比 soup_all 高 1 题 → 仅方向性；语义 610-v3 独立严格 252 / hybrid 历史 372（均第一）；独立历史 ties6 最高 274 |
 | V38_multitask SFT | v3 | 610 **313**（general140_v25 77/140）；低于 base 333 → 负结果 |
 | V39 全参专家（mt_en / math_cot / tool_code） | v3 | 317 / 324 / 335；**没有跑赢各自最佳起点**：mt_en WMT COMET 0.7192 vs V33-DPO2 0.7385；math_cot GSM 15/100 但 arith 14/198、math_extra 19/198；tool_code BFCL **66.25%** = V32、610 335 < V32 337 → 负/中性结果 |
+| V41 V27-2x 风格 raw-base 专家（math / tool / mt_en_clean） | v3en | math 335，arith 65/198 但 math_extra 11/198；tool 344，BFCL 65.5%；mt_en 327，translation 46/50 为 rule 分（严格语义 36/50），WMT23 COMET **0.6771** < V33-DPO2 0.7385 → 翻译负结果 |
 | UltraData IF arm（V39 IF 消融） | v3 | 610 327；IFEval strict **6.67%→14.0%**（control）、6.0%→14.0%（base）；CMMLU 20.67%；GSM8K-100 15/100；IF 专项信号，不是通用增益 |
 | MoE / 全参专家路由（离线） | v3 | 逐维 oracle 371、逐题 oracle 449；规则路由 342；CV 维度路由 346；嵌套 CV 置信度回退均值 **351.8**（341–360）vs 最佳单体 soup 351 → 不部署 |
 

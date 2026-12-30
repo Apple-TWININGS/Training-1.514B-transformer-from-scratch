@@ -70,6 +70,7 @@ All are internal checkpoints on the training host except the SFT-Soup merge of V
 | V38 soup_v28_replace | v3 | **351** (general140_v25 85); V28 replaces V34 at the same 0.12 weight; +1 over soup_all → directional only; semantic 610-v3 strict 252 / hybrid-hist 372 (both top); ties6 leads independent hist 274 |
 | V38_multitask SFT | v3 | 610 **313** (general140_v25 77/140); below base 333 → negative result |
 | V39 full-parameter experts (mt_en / math_cot / tool_code) | v3 | 317 / 324 / 335; **no arm beat its best initialization**: mt_en WMT COMET 0.7192 vs V33-DPO2 0.7385; math_cot GSM 15/100 but arith 14/198, math_extra 19/198; tool_code BFCL **66.25%** = V32, 610 335 < V32 337 → negative/neutral |
+| V41 V27-2x-style raw-base experts (math / tool / mt_en_clean) | v3en | math 335, arith 65/198 but math_extra 11/198; tool 344, BFCL 65.5%; mt_en 327, translation 46/50 rule-only (strict semantic 36/50) but WMT23 COMET **0.6771** < V33-DPO2 0.7385 → translation negative |
 | UltraData IF arm (V39 IF ablation) | v3 | 610 327; IFEval strict **6.67%→14.0%** (control), 6.0%→14.0% (base); CMMLU 20.67%; GSM8K-100 15/100; IF specialist signal, not a general win |
 | MoE / full-parameter routing (offline) | v3 | dim oracle 371, per-question 449; rule router 342; CV dim-router 346; nested-CV confidence-gated mean **351.8** (341–360) vs single best soup 351 → not deployed |
 
