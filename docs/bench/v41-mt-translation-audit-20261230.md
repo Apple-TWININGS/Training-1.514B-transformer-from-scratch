@@ -95,3 +95,15 @@ V41's non-empty translations are also below V33-DPO2 and V39 in both directions,
 - Keep it as a negative/neutral research arm: it improves over base on WMT23 COMET and over base/soup on strict 610 semantic translation, but it is worse than V33-DPO2/V39 on WMT23 and has a serious empty-output rate.
 - If continuing this line, the next fixes should target the empty outputs and general WMT23 adequacy (DPO or more real parallel data), not the 610 keyword rules.
 - This audit is a single LLM judge plus standard COMET/BLEU/chrF; no human adjudication and no per-item COMET on non-empty subsets was run.
+
+## 5. Why did V41 emit 24/200 empty outputs?
+
+The empty outputs are a **model behaviour** issue, not a WMT23 script/template bug. Evidence:
+
+- Under the same generation and scoring code, empty counts are: base SFT-10.2 **31**, v28_replace 27, V33 SFT 12, V39 mt_en 11, V33-DPO2 **2**, V41 **24**, all /200. Base has more empties than V41.
+- V41 empties occur across **all 16 prompt templates**, both directions, and every source-length band (e.g. zh→en source <=20 chars: 3/27; 21–40: 4/39; 41–80: 3/21; 81–160: 1/13). This is not one template, one direction, or `max_new` truncation. V41 has **zero empty outputs on the 610 board** (all 610 rows non-empty), including its 50 short business translation items.
+- V41 starts from the **raw 233k base**, with no SFT-10.2 initialization and no DPO; V33 SFT starts from SFT-10.2 and V39/DPO2 starts from V33-DPO2. SFT-10.2 base itself has 31 empties; DPO2 has only 2. Raw-base EOS calibration is therefore a major contributor.
+- V41's mt mix is not a pure translation mix: 180,120 rows; only **25,270 rows / 0.59M answer tokens are real V33 translation** (9.9% of answer tokens), while **60,168 rows** are V31 synthetic translation (`english_v31`, 37.5% of answer tokens) and **62,821 rows** are English multiple-choice exercises (`english_syn`; **55,634 of them have an answer shorter than 5 characters**, mostly a single letter A/B/C/D). Overall **57,138/180,120 rows (31.7%) have answers <5 chars**, and the answer-length p10 is 1 character.
+- Compare V39 mt_en: 36,839 rows, 25.8% short (<5 chars), 70% `translation_v33` + 30% `english_v34`, init V33-DPO2, 11 empties. V33 SFT: 25,345 real-translation rows + replay, 12 empties. V41 is the only mt arm with a large one-letter-MCQ block and a raw-base init.
+
+Interpretation: **raw-base initialization + a large block of one-letter English MCQ targets + no DPO** likely produce an EOS/short-answer bias on unfamiliar general web inputs such as "Need help?", short news fragments, and code/domain strings. The 24 empties are the visible tail of that calibration problem; the non-empty translations are also weaker than V33-DPO2/V39. A precise attribution among init, short-answer rows and lack of DPO would need a controlled ablation (e.g. remove `english_syn`, start from SFT-10.2, add DPO); this audit does not claim one of them alone accounts for all 24.
