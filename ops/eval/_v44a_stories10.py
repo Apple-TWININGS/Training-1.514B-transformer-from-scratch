@@ -23,7 +23,7 @@ ITEMS = [
     {"title": "会下雪的六月", "kind": "new", "type": "short"},
     {"title": "没有影子的人", "kind": "new", "type": "short"},
     {"title": "凌晨四点的便利店", "kind": "new", "type": "short"},
-    {"title": "最后一班渡轮", "kind": "new", "type": "short"},
+    {"title": "只在雨天出现的邮差", "kind": "new", "type": "short"},
     {"title": "外婆的蓝布伞", "kind": "new", "type": "short"},
 ]
 
