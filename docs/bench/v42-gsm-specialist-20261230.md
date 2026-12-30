@@ -58,9 +58,16 @@
 - 100 题格式/误差审计：84 道错题中 66 道包含 `####`、12 道 gold 数字出现在 raw 任意位置；raw 长度中位 241 字符（raw base 309）。和 V41 math 一样，主要错误是推理/计算，不是格式抽取；SFT 让 `####` 更常见（raw base 错题中 47 道有 `####`）。
 - **GSM8K full 1,319**：12:41:05→13:36:22（约 55.3 分钟）：**239/1319 = 18.12%**（max-new 320）。SFT-Soup 历史 full **225/1319 = 17.06%**（max-new 200）；V42 多 14 题但 cap 不同，只能算方向性，等 320-cap 的 SFT-Soup GSM100 参考。raw-base full 未跑。
 - full 格式/误差：1080 道错题中 820 道包含 `####`、132 道 gold 数字出现在 raw 任意位置；raw 长度中位 246 字符。仍是推理/计算错误为主，不是抽取格式。
+- 与 SFT-Soup full 的逐题重叠（同 1319 题，V42 320-cap vs SFT-Soup 200-cap，只作方向性）：both 118、V42-only 121、SFT-Soup-only 107、neither 973。V42 不只是“cap 更长”，它确实解出了 soup 错的 121 题，同时丢了 soup 对的 107 题；说明有互补性，但不能单靠 full 总分说它全面更强。
 - 结论：V42 SFT 比 raw-base（GSM100 14→16）和历史 200-cap base（11/100）高，full 18.12% 也高于 SFT-Soup 200-cap full 17.06%，但**提升幅度有限、cap 不同、且 100 题只有 +2**；不能称“GSM 专用臂大成功”。610-v3en 345（+11 vs base）里 english/creative/safety 的提升也不全来自 GSM reasoning。GRPO 只在 train 探针 mixed prompts 足够且 full 结果仍值得时做短 pilot。
 
 ### 4.3 后续
 
 - 已排队自动接力：V42 queue 结束 → IF6 soup eval（13:36:56 开始；610-v3en + CMMLU/IFEval-150 + BFCL-400 + GSM100-320）→ V42 probe（512 train prompts × G8，max-new 320；只做 pass-rate 采样，不训练）→ GSM refs（SFT-Soup @320、SFT-10.2 @320、V42 @200 的 GSM100）。日志 `/root/_dl/v43_if6_eval.log`、`/root/_dl/v42_gsm_probe.log`、`/root/_dl/v42_gsm_ref.log`。
 - 若 probe 的 mixed prompts 足够（0 < pass < 8 至少可支撑一个短 pilot）且 full 结果有希望，再做短 GRPO；否则保留探针结果并转 V41 mt_en_clean / V31b aux-free / IF6 后续。
+
+### 4.4 V42 train probe 与 GRPO pilot
+
+- **train probe**：`ops/eval/_v42_gsm_probe.py` 对 512 个 GSM8K-EN train prompt（seed 20261230 shuffle 后的前 512）用 V42 SFT 采样 G=8、temp 0.9、top-p 0.95、max-new 320：**all_correct 4、all_wrong 253、mixed 255**（mixed 49.8%）；elapsed 1610s。说明 SFT 在 train 上仍大多全错，但约一半题组内存在正确/错误分化，有 GRPO 学习信号；组内全同的题会被跳过。
+- **GRPO pilot**：14:39:50 启动；pool = 255 个 mixed prompts；`--steps 60 --prompts 4 --group 8 --max-new 320 --lr 1e-6 --kl 0.04 --clip 0.2 --temp 0.9 --top-p 0.95 --micro-batch 2`；SFT ckpt 同时作 policy/ref；一 pass 使用 240 个唯一 prompt（不重复）；奖励 `_rl_reward_gsm.py`（正确性 + 0.1 `####` 格式）。默认只评 610-v3en + GSM100（320-cap）；若 GSM100 有提升，再以 FULL=1 跑 full 1,319。
+- 日志：`/root/_dl/v42_gsm_grpo_launch.log`、`/root/_dl/v42_gsm_grpo.log`；输出 `/root/autodl-tmp/experts_v23/reasoning_v42_gsm_grpo.pt`。结果待补。
