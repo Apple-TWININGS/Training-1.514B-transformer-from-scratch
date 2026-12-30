@@ -238,6 +238,7 @@ python -m pytest -q
 - [内部实验臂日志（V21–V37 归档）](docs/bench/internal-arms-log.zh.md) · [SFT-10.1/10.2 审计](docs/audit/sft10-1-sft10-2-20261225.md)
 - [V19 知识 CPT / SFT 笔记](docs/sft/sft-v19-cmmlu-20261223.md) · [V5 clean 榜](docs/bench/board610_v5clean_20261217.md) · [Pilot-50](docs/bench/smallmodel-pilot-v1/README.md)
 - [SFT-Soup 发布报告](docs/bench/sft-soup-release-20261230.md) · [V41 专家报告](docs/bench/v41-v27style-experts-20261230.md) · [判据审计](docs/bench/judge-audit-20261230.md)
+- [6 模型 610 小榜（v3en，迭代中）](docs/bench/small-board-610v3en-20261230.md) · [V42-GSM 报告](docs/bench/v42-gsm-specialist-20261230.md)
 - [模型卡（SFT-10.2 final）](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) · [模型卡（SFT-Soup）](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch) · [部署说明](docs/deploy/k8s.md)
 
 ## 仓库结构

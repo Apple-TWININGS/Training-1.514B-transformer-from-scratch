@@ -238,6 +238,7 @@ Training commands, checkpoint paths and evaluation logs for the historical inter
 - [Internal arms log (V21–V37 archive)](docs/bench/internal-arms-log.md) · [SFT-10.1/10.2 audit](docs/audit/sft10-1-sft10-2-20261225.md)
 - [V19 knowledge-CPT / SFT notes](docs/sft/sft-v19-cmmlu-20261223.md) · [V5 clean board](docs/bench/board610_v5clean_20261217.md) · [Pilot-50](docs/bench/smallmodel-pilot-v1/README.md)
 - [SFT-Soup release report](docs/bench/sft-soup-release-20261230.md) · [V41 expert report](docs/bench/v41-v27style-experts-20261230.md) · [judge audit](docs/bench/judge-audit-20261230.md)
+- [6-model 610 small board (v3en, work in progress)](docs/bench/small-board-610v3en-20261230.md) · [V42-GSM report](docs/bench/v42-gsm-specialist-20261230.md)
 - [Model card (SFT-10.2 final)](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) · [Model card (SFT-Soup)](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch) · [Deployment notes](docs/deploy/k8s.md)
 
 ## Repository layout

@@ -44,4 +44,12 @@
 
 ## 4. 结果
 
-待补。raw-base GSM8K-100 baseline、V42 SFT 的 610-v3en/GSM8K-100/GSM8K-1319、以及 GRPO（若有）结果会记录在这里，并同步 HANDOFF 与 V41 报告。
+### 4.1 raw-base GSM8K-100（max-new 320）
+
+- 11:19:47–11:25:37：**14/100**（greedy，max-new 320；`/root/autodl-tmp/eval/v42/v42_rawbase_gsm100_gsm8k.jsonl`）。
+- 口径注意：历史 SFT-10.2 的 11/100、V41 math 15/100、V38 soup 22/100 是 max-new 200；这里 raw base 用 320，不能直接与 200-cap 数字比较。V42 SFT 必须超过同 cap 的 raw-base 14/100；后续如需严格横向比较，需用 320 重跑 SFT-10.2 / SFT-Soup。
+- V42 SFT 11:25:37 开始（4000 步，raw base，5.59M mix）；训练中。答案 token 份额显示 Math think 52.6%、GSM8K EN 14.4%、GSM8K CN 3.2%——这是“GSM8K + Math think”配方，Math think 占 token 多数，需用 GSM8K-100/1319 判断是否真的转化为 GSM 应用题能力。
+
+### 4.2 V42 SFT / GRPO
+
+待补：610-v3en、GSM8K-100（320）、GSM8K full 1,319；GRPO 仅在 SFT 有信号时做 mixed-prompt pilot，结果另记。
