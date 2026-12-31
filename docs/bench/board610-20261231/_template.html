@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>610 卷子对照 · S16 vs S16+50M CPT（dense）</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1f2328; --muted:#6e7781; --line:#d8dee4;
+          --ok:#1a7f37; --okbg:#dafbe1; --bad:#cf222e; --badbg:#ffebe9; --gain:#8250df; --gainbg:#fbefff;
+          --loss:#bc4c00; --lossbg:#fff1e5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+         line-height:1.55; }
+  header { background:#24292f; color:#fff; padding:20px 24px 16px; }
+  header h1 { margin:0 0 6px; font-size:20px; }
+  header .sub { color:#c9d1d9; font-size:13px; }
+  .stats { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+  .stat { background:#32383f; border-radius:8px; padding:8px 12px; font-size:13px; }
+  .stat b { font-size:17px; display:block; }
+  .stat.gain b { color:#d2a8ff; } .stat.loss b { color:#ffb77c; } .stat.ok b { color:#7ee787; } .stat.bad b { color:#b1bac4; }
+  .controls { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line);
+              padding:10px 24px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .controls button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:4px 12px;
+                     font-size:13px; cursor:pointer; color:var(--ink); }
+  .controls button.active { background:#24292f; color:#fff; border-color:#24292f; }
+  .controls select, .controls input[type=text] { border:1px solid var(--line); border-radius:8px; padding:5px 9px;
+                     font-size:13px; background:#fff; color:var(--ink); }
+  .controls input[type=text] { min-width:220px; }
+  .controls label { font-size:13px; color:var(--muted); display:flex; align-items:center; gap:4px; }
+  .count { margin-left:auto; font-size:13px; color:var(--muted); }
+  main { max-width:1180px; margin:0 auto; padding:16px 16px 60px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; margin:14px 0; overflow:hidden; }
+  .card.gain { border-left:5px solid var(--gain); }
+  .card.loss { border-left:5px solid var(--loss); }
+  .card.both_right { border-left:5px solid var(--ok); }
+  .card.both_wrong { border-left:5px solid #afb8c1; }
+  .head { padding:10px 14px 0; display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:12px; color:var(--muted); }
+  .pill { border-radius:999px; padding:1px 8px; font-size:12px; background:#eff1f3; color:#57606a; }
+  .pill.dim { background:#ddf4ff; color:#0969da; }
+  .pill.gain { background:var(--gainbg); color:var(--gain); font-weight:600; }
+  .pill.loss { background:var(--lossbg); color:var(--loss); font-weight:600; }
+  .pill.both_right { background:var(--okbg); color:var(--ok); }
+  .pill.both_wrong { background:#eff1f3; color:#6e7781; }
+  .q { padding:8px 14px 4px; font-size:15px; font-weight:600; white-space:pre-wrap; word-break:break-word; }
+  .want { margin:6px 14px 0; background:#f6f8fa; border:1px dashed var(--line); border-radius:8px; padding:8px 10px;
+          font-size:13px; color:#57606a; white-space:pre-wrap; }
+  .ans { margin:10px 14px; border:1px solid var(--line); border-radius:9px; padding:0; overflow:hidden; }
+  .ans .who { display:flex; gap:8px; align-items:center; padding:5px 10px; font-size:13px; font-weight:600; }
+  .ans .who .tag { font-weight:400; font-size:12px; border-radius:5px; padding:0 6px; }
+  .ans.ok .who { background:#e6ffec; color:var(--ok); } .ans.ok .who .tag { background:var(--okbg); }
+  .ans.fail .who { background:#ffebe9; color:var(--bad); } .ans.fail .who .tag { background:#ffdcd7; }
+  .ans .why { font-size:12px; color:#82071e; background:#fff5f5; padding:3px 10px; border-top:1px solid #ffdcd7; }
+  .ans .txt { padding:8px 10px; font-size:14px; white-space:pre-wrap; word-break:break-word; }
+  .empty { text-align:center; color:var(--muted); padding:50px 0; }
+  @media (max-width:700px) { .controls { padding:8px 10px; } main { padding:8px; } .q { font-size:14px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>610 卷子逐题对照：S16（陈深人格） vs S16 + 50M CPT（dense）</h1>
+  <div class="sub">610-v1：v3 285 + tool 125 + supp 200 ｜ 判分 judge v5.6+patch+key1123b（规则判分）｜ 同一 prompt「问：…\n答：」、同一贪心解码 ｜ 2026-12-31</div>
+  <div class="stats" id="stats"></div>
+</header>
+<div class="controls">
+  <div id="statusBtns"></div>
+  <select id="dimSel"></select>
+  <input type="text" id="search" placeholder="搜题目 / 答案 …">
+  <label><input type="checkbox" id="showWant"> 显示参考答案</label>
+  <span class="count" id="count"></span>
+</div>
+<main id="cards"></main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const ROWS = JSON.parse(document.getElementById('data').textContent);
+const ORDER = { gain:0, loss:1, both_right:2, both_wrong:3 };
+function trans(r) { if (!r.s16_ok && r.den_ok) return 'gain'; if (r.s16_ok && !r.den_ok) return 'loss'; if (r.s16_ok && r.den_ok) return 'both_right'; return 'both_wrong'; }
+const TRANS_LABEL = { gain:'dense 翻盘', loss:'dense 掉分', both_right:'都对', both_wrong:'都错' };
+const DIMS = [...new Set(ROWS.map(r => r.dim))];
+const state = { status:'all', dim:'all', q:'' };
+const cStats = { gain:0, loss:0, both_right:0, both_wrong:0 };
+ROWS.forEach(r => cStats[trans(r)]++);
+const stats = [
+  ['总分 S16', '104 / 610', 'ok'], ['总分 dense', '151 / 610', 'ok'], ['净增', '+47', 'gain'],
+  ['dense 翻盘', cStats.gain, 'gain'], ['dense 掉分', cStats.loss, 'loss'], ['都对', cStats.both_right, 'ok'], ['都错', cStats.both_wrong, 'bad'],
+];
+document.getElementById('stats').innerHTML = stats.map(([k,v,c]) => `<div class="stat ${c}"><b>${v}</b>${k}</div>`).join('');
+// status buttons
+const sb = document.getElementById('statusBtns');
+const opts = [['all','全部',610], ['gain','dense 翻盘',cStats.gain], ['loss','dense 掉分',cStats.loss], ['both_right','都对',cStats.both_right], ['both_wrong','都错',cStats.both_wrong]];
+opts.forEach(([k,label,n]) => { const b = document.createElement('button'); b.dataset.k = k; b.textContent = `${label} ${n}`; if (k === 'all') b.classList.add('active'); b.onclick = () => { state.status = k; sb.querySelectorAll('button').forEach(x => x.classList.toggle('active', x.dataset.k === k)); render(); }; sb.appendChild(b); });
+// dim select
+const ds = document.getElementById('dimSel');
+[['all','全部维度'], ...DIMS.map(d => [d, d])].forEach(([k,label]) => { const o = document.createElement('option'); o.value = k; o.textContent = label; ds.appendChild(o); });
+ds.onchange = () => { state.dim = ds.value; render(); };
+document.getElementById('search').oninput = e => { state.q = e.target.value.trim().toLowerCase(); render(); };
+document.getElementById('showWant').onchange = render;
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function ansBlock(who, tag, r, key) {
+  const ok = r[key + '_ok'];
+  const wrap = el('div', 'ans ' + (ok ? 'ok' : 'fail'));
+  const h = el('div', 'who');
+  h.appendChild(el('span', '', who));
+  h.appendChild(el('span', 'tag', ok ? '✓ 判对' : '✗ 判错'));
+  wrap.appendChild(h);
+  const why = r[key + '_why'] || '';
+  if (!ok && why) wrap.appendChild(el('div', 'why', 'why: ' + why));
+  wrap.appendChild(el('div', 'txt', r[key] || '（空）'));
+  return wrap;
+}
+function render() {
+  const wrap = document.getElementById('cards');
+  wrap.innerHTML = '';
+  const showWant = document.getElementById('showWant').checked;
+  const list = ROWS.filter(r => (state.status === 'all' || trans(r) === state.status)
+      && (state.dim === 'all' || r.dim === state.dim)
+      && (!state.q || (r.q + '\n' + r.s16 + '\n' + r.den + '\n' + (r.want || '')).toLowerCase().includes(state.q)));
+  list.sort((a, b) => ORDER[trans(a)] - ORDER[trans(b)] || DIMS.indexOf(a.dim) - DIMS.indexOf(b.dim) || Number(a.id) - Number(b.id));
+  document.getElementById('count').textContent = `显示 ${list.length} / 610`;
+  if (!list.length) { wrap.appendChild(el('div', 'empty', '没有符合条件的题')); return; }
+  const frag = document.createDocumentFragment();
+  for (const r of list) {
+    const t = trans(r);
+    const card = el('div', 'card ' + t);
+    const head = el('div', 'head');
+    head.appendChild(el('span', 'pill dim', r.dim));
+    head.appendChild(el('span', 'pill', 'suite ' + r.suite + ' · qid ' + r.id));
+    head.appendChild(el('span', 'pill ' + t, TRANS_LABEL[t]));
+    card.appendChild(head);
+    card.appendChild(el('div', 'q', r.q));
+    if (showWant && r.want) card.appendChild(el('div', 'want', '参考答案：' + r.want));
+    card.appendChild(ansBlock('S16（陈深人格）', '', r, 's16'));
+    card.appendChild(ansBlock('S16 + 50M CPT（dense）', '', r, 'den'));
+    frag.appendChild(card);
+  }
+  wrap.appendChild(frag);
+}
+render();
+</script>
+</body>
+</html>
