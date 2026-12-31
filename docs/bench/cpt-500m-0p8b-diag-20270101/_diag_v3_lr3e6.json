@@ -1,0 +1,1 @@
+{"corp": "/root/autodl-tmp/moe500_mix_v3", "lr": 3e-06, "steps": 1000, "warm_floor": 0.25, "seed": 20261231, "val": 3.3663, "val2": 2.6895, "train_loss_mean": 2.5973, "last100_loss": 2.5817, "sec": 233.3}

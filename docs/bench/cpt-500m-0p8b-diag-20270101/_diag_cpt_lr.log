@@ -1,0 +1,26 @@
+[2027-01-01 02:13:03] diag start
+RUN --corp /root/autodl-tmp/moe500_mix_v3 --lr 3e-5 --out /root/_diag_v3_lr3e5.json
+/root/_diag_cpt_lr.py:36: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  losses.append(float(loss))
+{"corp": "/root/autodl-tmp/moe500_mix_v3", "lr": 3e-05, "steps": 1000, "warm_floor": 0.25, "seed": 20261231, "val": 3.4824, "val2": 2.7734, "train_loss_mean": 2.6538, "last100_loss": 2.6528, "sec": 232.5}
+rc=0 2027-01-01 02:17:05
+RUN --corp /root/autodl-tmp/moe500_mix_v3 --lr 1.5e-5 --out /root/_diag_v3_lr15e6.json
+/root/_diag_cpt_lr.py:36: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  losses.append(float(loss))
+{"corp": "/root/autodl-tmp/moe500_mix_v3", "lr": 1.5e-05, "steps": 1000, "warm_floor": 0.25, "seed": 20261231, "val": 3.4041, "val2": 2.7185, "train_loss_mean": 2.6155, "last100_loss": 2.6046, "sec": 233.0}
+rc=0 2027-01-01 02:21:08
+RUN --corp /root/autodl-tmp/moe500_mix_v3 --lr 3e-6 --out /root/_diag_v3_lr3e6.json
+/root/_diag_cpt_lr.py:36: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  losses.append(float(loss))
+{"corp": "/root/autodl-tmp/moe500_mix_v3", "lr": 3e-06, "steps": 1000, "warm_floor": 0.25, "seed": 20261231, "val": 3.3663, "val2": 2.6895, "train_loss_mean": 2.5973, "last100_loss": 2.5817, "sec": 233.3}
+rc=0 2027-01-01 02:25:11
+RUN --corp /root/autodl-tmp/moe500_mix_v2 --lr 3e-5 --out /root/_diag_v2_lr3e5.json
+/root/_diag_cpt_lr.py:36: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)
+  losses.append(float(loss))
+{"corp": "/root/autodl-tmp/moe500_mix_v2", "lr": 3e-05, "steps": 1000, "warm_floor": 0.25, "seed": 20261231, "val": 3.5721, "val2": 2.7803, "train_loss_mean": 2.3908, "last100_loss": 2.7788, "sec": 232.6}
+rc=0 2027-01-01 02:29:14
+DIAG_ALL_DONE
