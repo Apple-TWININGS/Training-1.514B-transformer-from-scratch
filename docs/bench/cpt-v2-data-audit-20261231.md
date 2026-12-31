@@ -460,6 +460,13 @@ QA（`cpt_v20_1b_pilot_mix_v3/_qa1_eos.json`）：新 replay 池 tail_ok 全过�
 - 21:56（002 服务器）：step **233,890**，13,137 tok/s，GPU 74GB/100%；`latest.pt` 已于 20:19 首次更新（step 233,500）；
   `snapshots/` 仍空（里程碑 234,271 的首个快照在 step 234,500 生成）。
 - ETA（本地 Bangkok）：**0.25B ≈ 23:30 今晚**；0.5B ≈ 05:59；0.75B ≈ 10:14；**最终 238,087 ≈ 01-01 14:25**（±1h）。
+- **0.25B 探针自动管线（已设，22:06 起）**：002 `/root/_probe025.sh` → 等 `latest.pt` 的 step ≥ 234,500 →
+  抽 model-only（bf16，~3GB）`/root/autodl-tmp/probe/cpt_v3_025b_model.pt`（meta arch_cfg=modern/tie；
+  注：pilot 实际落到 step 234,500 时是 0.295B）→ sshpass rsync 到 15553 → 15553 `/root/_probe025_run.sh`
+  自动跑 `ops/eval/_board610_run.py --ckpt .../probe/cpt_v3_025b_model.pt --out .../eval/board/cpt_v3_025b_610v1.jsonl`
+  + `_board610_score.py --name cpt_v3_025b`。日志：002 `/root/_probe025.log`、15553 `/root/_probe025_run.log` /
+  `/root/_probe025_score.log`。会与 0.8B 续训共用 15553 的 GPU（25GB 训练 + ~8GB 评测，80GB 够）；
+  **<285 触发"考虑停"红线**。若 15553 的 1.5B build 失败，改在 0.8B 跑完后（~03:00）再跑或把 002 的 eval 脚本拷过去。
 - 002 磁盘 21:56：113G 空闲（够 4 个快照 ~73G + latest）。
 - 旧 v2 run 只到 step ~233,350（~0.07B）即被停；`/root/_cpt_v20_pilot.log` 含多轮历史（追加），看最新 `V2Sampler` 行。
 
