@@ -1,0 +1,80 @@
+# CPT v2 / 1B pilot 交接（2026-12-31）
+
+> 用途：会话日志过大（520 MB / 17.9 万事件）导致 DSH host 启动时 JS heap OOM；
+> 换新 session 后从这里继续。旧 session 日志原样保留，未删除、未改写。
+
+## 约束（用户明确要求）
+- **不删除任何文件/ckpt/数据**；只新增。base 冻结只读，不跑 cleanup。
+- 用户已批：**先跑 1B pilot**；但 002 当前**无 GPU**（无卡模式），先做 CPU 审计 + 1B mix 构建 + runbook，有卡再开跑。
+- 主指标：610-v3en；GSM100 保留；不再讨论 CMMLU/IFEval 低分项。
+
+## 002 状态（2026-12-31 12:12 CST）
+- SSH：`connect.nma1.seetacloud.com:20639`，root，key `D:/from-laptop/.ssh/a800`；实例 `304c4b8481-b1c13239`。
+- `/root/repo`，`/root/autodl-tmp`；Python `/root/miniconda3/bin/python`；CPU 112 核，RAM 1 TB。
+- `nvidia-smi`：**No devices were found**；`/root/autodl-tmp` 130G 空闲（401G/530G used）。
+- 数据根：`/root/autodl-tmp/corpus-knowledge-cpt/`。
+
+## CPT v2 设计（capability-balanced 3B 主配方；1B pilot 同比例）
+起点：raw 233k base `/root/autodl-tmp/ckpt_a3/latest.pt`（45.81B，只读，记 md5）。
+
+| 桶 | 来源 | 3B tokens | 3B 占比 | 1B pilot tokens |
+|---|---|---:|---:|---:|
+| 推理/数学 | cpt_new/reasoning 698.8M + cpt_extra/math 240M | 0.94B | 31% | 0.31B |
+| 英文 | cpt_new/english 467.8M + cpt_extra/general en 160M | 0.63B | 21% | 0.21B |
+| 中文百科/知识 | cpt_new/encyclopedia 497.4M + subject 116.3M + edu 56.1M + k12 12.3M | 0.68B | 23% | 0.23B |
+| 代码 | cpt_extra 多语言 150M + cpt800m_clean code 250M | 0.40B | 13% | 0.13B |
+| 旧 replay | old_wiki 200M + old_core_code 80M + old_math 30M + old_en 20M + old_multicode 11M | 0.34B | 11% | 0.11B |
+| **合计** | | **2.99B** | 100% | **1.0B** |
+
+- 不用：CWT 249.9M（PII）、old_mnbvc（软广残留）、cpt_extra 被剔除脏源。
+- 训练：`ops/train/_train_1b_v2_smoke.py` + `config-1_5b.yaml`；全局 batch 196,608 tok/step；
+  lr 2e-5，re-warm 5e-6→2e-5（200 步），最后 10% 线性降到 1e-6；
+  `RELWARM=1 WARM_FLOOR=0.25`；1B = 5,086 步（3B = 15,259 步）。
+- 输出新目录（如 `/root/autodl-tmp/ckpt_cpt_v2/`），**所有 ckpt 保留**；save-every 3000（约 5 个 × 17GB）。
+
+## 验收（同 SFT 对照）
+- Baseline 现成：SFT-10.2 = **334/610**（GSM100 11/100）；SFT-Soup = **354/610**（GSM100 22/100）。
+- Treatment 1：CPT base → 同配方 SFT-10.2（307,680 行/6,000 步/lr 1e-6/batch 2×2048）→ 610-v3en + GSM100。
+- Gate：610 ≥ 340，或分维明确涨（reasoning ≥35、English ≥34、code ≥4）且 knowledge ≥81、safety 不塌；否则 no-go，base 不动。
+- Treatment 2（gate 过才做）：在 CPT base 上重训 SFT-Soup 5 组件（V31 knowledge、V31 fmt、V32 agent+code、V33-DPO2、V28 English）→ 新 soup vs 354，目标 ≥360。
+
+## 审计已确认
+- `cpt_new` 3.6G：reasoning 8 shards / 698,829,161 tok；english 5 shards / 467,762,870；encyclopedia 958M / 497,418,486；cwt 477M / 249.9M（不用）。
+- `cpt_extra` 1.1G：math 8 shards / 240M（reasoning_bins 124.5M + new_foreign_math 115.5M）；
+  general：en = replay_en 100M + new_foreign_en 60M；code = go 30M + rust 30M + java 40M + cpp 50M（合计 150M）。
+- `cpt800m_clean`（symlink 目录，12K）：wiki 8 shards、subject 2、edu 1、k12 1、code 4、mnbvc 22；
+  unique 3.226B，sample weight 800M；wiki 1,396M、subject 116.3M、edu 56.1M、k12 12.3M、code 704.6M、mnbvc 940.4M。
+- `cpt_v19_mix`（V19 2.5B）：profiles new_reasoning 698,829,161 / new_english 467,762,870 / new_encyclopedia 497,418,486 /
+  old_wiki 694,989,483 / old_core_code 80,000,000 / old_math 30,000,000 / old_en 20,000,000 / old_multicode 11,000,000；
+  可照 `/root/_build_v19_mix.py` 的 `add(name, srcs, weight, note)` 模式新建 `cpt_v20_1b_pilot_mix/`。
+- 已有 QA：`cpt_v19_mix/_qa1_eos.json`、`_qa20_v19*.json*`；`cpt_new/*/_*_stats.json`、`_qa20`；`cpt_extra/*/_*stats.json`、`_sample10.json`、`_validation.json`。
+
+## 待办（按优先级）
+1. 完成审计：全量校验 shard 数/bytes==2×tokens/尾 EOS/EOS 密度/无相邻 EOS/软链目标；读 `_qa1_eos.json`、`_qa20_v19_summary.json` 等；检查污染与 PII 残留。
+2. 写 1B mix builder（CPU，新目录 `cpt_v20_1b_pilot_mix/`）：按 0.31/0.21/0.23/0.13/0.11 比例、权重 sum=1e9、manifest + `_qa1_eos.json`；QA 抽检 20 篇/桶（模板/乱码/PII/语言）；源池不动。
+3. 写 runbook/队列（`-tokens 1e9`、lr 2e-5、warmup 200、`--stages 0.0,0.9`、RELWARM=1/WARM_FLOOR=0.25；1 卡 torchrun nproc 1、micro 3/seq 4096/accum 16 保持 196,608；save-every 3000；输出 `ckpt_cpt_v2/`），带 gate。
+4. 期间轮询 `nvidia-smi`/AutoDL；有卡就 nohup 开跑；无卡则交审计报告与就绪状态。
+5. 写 `docs/bench/cpt-v2-data-audit-20261231.md`（池清单/审计/1B mix 表/QA/风险/就绪状态/GPU 状态）。
+
+## DSH session 事故（本次）
+- 崩溃日志：`C:\Users\夜神月GSK\AppData\Roaming\@deepseek-ai\dsh-desktop\logs\crash-2026-12-31T01-23-10-149Z-host.log`
+  → `FATAL ERROR: MarkCompactCollector: young object promotion failed Allocation failed - JavaScript heap out of memory`（约 4 GB 堆）。
+- 巨型 session：`~/.dsh/sessions/--C-my_projects-Training-a-transformer-from-scratch--/session-6945b043-c522-4988-b9b2-d78ff8c93ce6/session.v4.jsonl.zstd`
+  163.06 MB（压缩）/ 519.9 MB（解压）/ 179,442 行；`assistant/message` 22,252 条共 361.4 MB（含 reasoning）。
+- DSH `dsh-compaction-basic` / `/compact` 只压缩模型上下文（隐藏被替换事件，不删磁盘记录）；每个打开的 session 会整份载入内存。
+- 处理：**新开 session**（旧 session 文件保留）；`docs/bench/HANDOFF-CPT-20261231.md`（本文件）作为续接入口。
+  `/compact` 命令仍可用于降低模型上下文，但不减小磁盘日志。
+- **日志裁剪器已完成并验证**：`ops/tools/dsh_session_trim/`
+  - `trim_session.mjs`（`--turns N`，默认 20，可 15–30；默认 dry-run；`--out` 出副本；`--apply` 备份后原地替换）、
+    `validate_trimmed.mjs`（DSH 原生 `validateSessionLog` + `JsonlSessionPersistence.open` 实际加载校验）、
+    `run.cmd`、`apply-this-session.cmd`、`README.md`。
+  - 实测（实时会话快照）：15 轮 → 5.10 MB（3.1%）；20 轮 → 10.5 MB（6.4%）；30 轮 → 13.18 MB（8.0%）；
+    均通过 `VALID … persistence=OK`。裁剪后在临时 DSH_HOME 的会话副本上完整跑通 `--apply --force`
+    （备份 164 MB、sha256 校验、替换、projcache 重置）。
+  - 结构：合成 turn 1（system prompt + 切点 surface 上最新的 compaction checkpoint，包在 turn/step 里以通过 v4 生命周期校验）
+    + 最近 N 轮原始事件（turn 重编号为 2..N+1，step 不变，seq/引用全部重映射；窗口内 compaction checkpoint 丢弃）。
+  - 正式应用需**先完全退出 DSH**，再双击 `apply-this-session.cmd` 或运行
+    `.\run.cmd --session session-6945b043-c522-4988-b9b2-d78ff8c93ce6 --turns 20 --apply`。
+    备份目录：`%USERPROFILE%\.dsh\session-backups\<session-id>-<时间戳>\`；原日志不删除。
+  - 注意：切点前不属于最近 N 轮、又在 checkpoint 之后的少量 surface 节点（20 轮模式为 159 个，属于 turn 2414 尾部）
+    不会带入新日志（只在备份里）。最近 N 轮本身是完整原始事件；模型上下文会变大，后续由 DSH 自动 compaction 再折叠。
