@@ -1,5 +1,10 @@
 # CPT v2 数据审计与 1B pilot 就绪（2026-12-31）
 
+> **更新（2026-12-31 21:10 本地）：pilot 已切到 v3 并从 base 整段重启**——`cpt_v20_1b_pilot_mix_v3`
+> （17 profiles，加中文通用/行为 replay 到 23%、lr 降到 1.5e-5，18:12:36 启动；见 §8）。v2（16:40–18:12）
+> 只跑了 ~0.07B 就被替换，`latest.pt` 仍是 base。500M 线（capability2 玩具、610 对比、0.8B CPT）见
+> `moe500-cpt-20261231.md`。
+>
 > 状态（2026-12-31 16:45）：**第二遍审计发现并修复了 replay 重复 bug（v2 mix）；1B pilot 已于
 > 16:40:58 在 002 的 1×A800 80GB 上重启运行**（12 profiles / v2 mix，base step 233000，新增 5,087 步）。
 > 启动命令 `bash /root/_launch_cpt_v20_pilot.sh`（默认 CORP 已指向 `cpt_v20_1b_pilot_mix_v2`）。
@@ -411,3 +416,70 @@ cat /root/_cpt_v20_pilot_done               # 结束后看 exit
   old_core_code 3.3（桶：**31.7 / 20.8 / 22.7 / 13.4 / 11.3**）。
 - 运行状态：GPU ~70 GB / 100%；预计 ~22–30 h（1 卡实测 ~12–13k tok/s 起步）。
 
+## 8. v3 配比与重启（2026-12-31 18:12 起）＋当天其他进展
+
+### 8.1 为什么有 v3
+
+子代理报告（`cpt-v2-pilot-mixture-forgetting-prediction-20261231.md`）指出：V19 的 2.5B 知识 CPT 让 base 610-v1
+**316 → 261**，掉分集中在 **agent −19、safety −21、translation −6、creative −5**（knowledge −1、reasoning 0）
+——是**行为遗忘**而不是知识遗忘；SFT-2 只回到 311。最大风险是 pilot 缺中文通用/行为/对话/小说 replay + lr 2e-5。
+所以 v2（只跑 0.07B）停掉，按报告建议做 v3：**replay 加到 23%，lr 降到 1.5e-5，从 base 整段重启**。
+
+### 8.2 v3 配方（17 profiles，权重合计 1,000,000,000）
+
+| 组 | 占比 | profile |
+|---|---:|---|
+| 推理/数学 | 25% | new_reasoning 18 + math_extra 7 |
+| 英文 | 20% | new_english 15 + extra_en 5 |
+| 知识/教育 | 18% | encyclopedia 13 + subject 3 + edu 1.5 + k12 0.5 |
+| 代码 | 14% | code_extra 5 + code_clean 9 |
+| 旧 replay | 23% | old_wiki 6 + old_core_code 3 + new_zh_clean 6 + new_zh_mnbvc_clean 3 + misc_behavior 3 + misc_cn_edu 1.5 + replay_en_clean 0.5 |
+
+数据可用性修订（实测 002）：报告建议的 `new_zh`（4.5B）与 `replay_en`（12.5B）是断链（指向已清理的
+`v8i2_zh_clean` / `corpus-v21/dl_en`）。改用有效的同源切片：
+
+- `new_zh_clean` = `corpus-v2-full-v8ianneal-clean/new_zh`（2 片，199,907,826 tok；6% → 0.30 epoch）
+- `replay_en_clean` = `corpus-v2-full-v8ianneal-clean/replay_en`（2 片，199,156,159 tok；0.5%）
+- `misc_behavior` = `corpus-v2-full-v8ianneal-fixed6/misc_behavior`（51 片，968,363,750 tok；3%）
+- `misc_cn_edu` = `.../misc_cn_edu`（7 片，209,469,443 tok；1.5%）
+- `new_zh_mnbvc_clean` = `.../new_zh_mnbvc_clean`（22 片，940,370,232 tok；3%）＝ 用户说的 mnbvc-clean（F 盘没有；
+  与 base fixed6 的 `new_zh_mnbvc` 同量同源）。V19 审计标过它软广残留（~30%），所以只给 3%。
+
+QA（`cpt_v20_1b_pilot_mix_v3/_qa1_eos.json`）：新 replay 池 tail_ok 全过、start_eos 0、adj 0；misc_behavior
+有 14 个 zero token（可忽略）。
+
+### 8.3 启动与状态
+
+- 18:12:36（002 服务器）`bash /root/_launch_cpt_v20_pilot.sh`；`V2Sampler: 17 profiles @ cpt_v20_1b_pilot_mix_v3`；
+  SAMPLER_SELFTEST：new_reasoning 18.0 / math_extra 7.3 / new_english 14.8 / extra_en 5.0 / encyclopedia 13.0 /
+  subject 2.7 / edu 1.4 / k12 0.5 / code_extra 4.9 / code_clean 9.2 / old_wiki 6.0 / old_core_code 3.1 /
+  new_zh_clean 5.8 / new_zh_mnbvc_clean 3.1 / misc_behavior 3.0 / misc_cn_edu 1.5 / replay_en_clean 0.6
+  （桶：推理 25.3 / 英文 19.8 / 知识 17.6 / 代码 14.1 / replay 23.1）。
+- lr：`LR=${LR:-1.5e-5}`，warmup 200 从 0.25× 起；`--stages 0.0,0.9978621`（最后 ~510 步到 1e-6）；
+  `log.jsonl` step 233020 lr=4.81875e-6（=1.5e-5×0.321 ✓）。
+- 21:56（002 服务器）：step **233,890**，13,137 tok/s，GPU 74GB/100%；`latest.pt` 已于 20:19 首次更新（step 233,500）；
+  `snapshots/` 仍空（里程碑 234,271 的首个快照在 step 234,500 生成）。
+- ETA（本地 Bangkok）：**0.25B ≈ 23:30 今晚**；0.5B ≈ 05:59；0.75B ≈ 10:14；**最终 238,087 ≈ 01-01 14:25**（±1h）。
+- 002 磁盘 21:56：113G 空闲（够 4 个快照 ~73G + latest）。
+- 旧 v2 run 只到 step ~233,350（~0.07B）即被停；`/root/_cpt_v20_pilot.log` 含多轮历史（追加），看最新 `V2Sampler` 行。
+
+### 8.4 500M 线（详见 `moe500-cpt-20261231.md`）
+
+- 玩具三臂（capability2）：S16 起点、能力向配比、50M token/臂、lr 3e-5、noise 0；dense/top1/top2 的
+  in-dist val = 2.6902 / 2.6917 / 2.6846、wiki = 3.4086 / 3.4256 / 3.4117（起 3.3745 / 3.6583）。
+  **4 专家上采样无收益**（top1≈dense，top2 多 45% 激活只赢 0.0056；专家 cos 0.998+、usage 全 0.25）。
+- 610-v1：**S16 104/610（17.0%）→ S16+50M CPT dense 151/610（24.8%），+47**（同尺同判分；分维普涨）。
+- **0.8B 续训**（15553，服务器 21:58 起）：从 M500L_S16_CPT50M.pt 继续，`moe500_mix_v3` 16 profiles
+  （能力向 80% + replay 20%，池 2.68B），lr 3e-5，97,656 步，里程碑 0.2/0.4/0.6/0.8B；ETA 本地 01-01 ~03:00。
+- **人格代价**：S16 的"陈深/老姚"人设在 50M CPT 后被明显洗淡（sniff 见 500M 文档 §4）；0.8B 跑完后需 610 + 人格
+  复测，并考虑 S16 同款人格 SFT（`docs/sft/n336_s16.json`，1,512 条 / 264,935 tok，1,000 步 ~10–15 min）恢复。
+
+### 8.5 备份与资产（已完成）
+
+- 15553 旧数据 40G（1,537 文件）→ 冷备 45932 `/root/autodl-tmp/from15553_20261231/`（28G）：rsync 16:53–19:05
+  （rc=24 因 3 个已删文件 vanished，预期）。md5 校验 **1534/1534 OK**（`/root/_md5_15553_filtered.txt`）。
+- 校验通过后 15553 删 1534 个旧文件（freed 23.71GB；只删 md5 清单里的，`moe500*`/`moe_500m_toy` 保留）。
+- 冷备保留：`ckpt_sft_233000_v11_hardbench.pt`、`ckpt_sft_233000_v5_style80_deleak.pt`、
+  `ckpt_sft_233000_v7d_story_focus.pt`；`ckpt_a3_233000.pt` 已删；V15/V16 在删除前没传到冷备。
+- ms 臂：`E:\checkpoints\armB\armB_S16_B200k_ms5/ms9/ms10.pt`（各 1.94GB）、`E:\checkpoints\S16_arms\s16_arm8.pt`；
+  用户决定"综合 SFT 臂、不是专家、放 E 盘不管"。

@@ -78,15 +78,18 @@ class MoEFFN(nn.Module):
         self.modern = base.modern
         hidden = base.w1.out_features if base.modern else base.fc.out_features
         self.experts = nn.ModuleList()
+        # base MLP 在 GPU 上；新建专家/路由必须跟到同一个 device（否则 CPU 上 matmul 报错；
+        # CPU tiny 冒烟发现不了，2026-12-31 在 15553 的 top1 臂实际踩到）。
+        _dev = next(base.parameters()).device
         for _ in range(n_experts):
-            e = MLP(d, hidden, modern=base.modern)
+            e = MLP(d, hidden, modern=base.modern).to(_dev)
             e.load_state_dict({k: v.detach().clone() for k, v in base.state_dict().items()})
             if noise_std > 0:
                 with torch.no_grad():
                     for p in e.parameters():
                         p.add_(torch.randn_like(p) * noise_std)
             self.experts.append(e)
-        self.router = nn.Linear(d, n_experts, bias=False)
+        self.router = nn.Linear(d, n_experts, bias=False).to(_dev)
         nn.init.normal_(self.router.weight, mean=0.0, std=0.02)
         # 训练期累计统计（只用于报告）
         self.aux = None
@@ -316,11 +319,12 @@ def main() -> int:
     ap.add_argument("--steps", type=int, default=0, help=">0 时覆盖 --tokens 算出的步数")
     ap.add_argument("--batch", type=int, default=8)
     ap.add_argument("--seq", type=int, default=1024)
-    ap.add_argument("--lr", type=float, default=1e-4)
+    ap.add_argument("--lr", type=float, default=3e-5)
     ap.add_argument("--warmup", type=int, default=200)
     ap.add_argument("--lr-floor", type=float, default=0.1)
     ap.add_argument("--aux", type=float, default=0.01)
-    ap.add_argument("--noise", type=float, default=0.005)
+    ap.add_argument("--noise", type=float, default=0.0)
+    ap.add_argument("--val2-file", default="", help="可选：第二个 in-distribution val（主 val 仍为 --val-file）")
     ap.add_argument("--weight-decay", type=float, default=0.1)
     ap.add_argument("--log-every", type=int, default=100)
     ap.add_argument("--seed", type=int, default=1234)
@@ -342,6 +346,11 @@ def main() -> int:
           f"batch={a.batch} seq={a.seq} lr={a.lr} aux={a.aux} tiny={a.tiny}", flush=True)
 
     val = load_val(a)
+    val2 = None
+    if a.val2_file:
+        _a2 = argparse.Namespace(**vars(a)); _a2.val_file = a.val2_file
+        val2 = load_val(_a2)
+        print(f"[moe500] val2 (in-dist) = {a.val2_file} tokens={len(val2):,}", flush=True)
     def log(rec):
         print(f"  [{rec['step']:>6}] loss {rec['loss']:.4f} aux {rec['aux']} lr {rec['lr']:.2e} "
               f"{rec['tok_s']:,} tok/s", flush=True)
@@ -367,6 +376,11 @@ def main() -> int:
     start_val = eval_loss(m0, val, a.batch, a.seq, device, autocast, a.max_eval_batches)
     result["start_val"] = start_val
     print(f"[moe500] dense start val loss = {start_val:.4f}", flush=True)
+    start_val2 = None
+    if val2 is not None:
+        start_val2 = eval_loss(m0, val2, a.batch, a.seq, device, autocast, a.max_eval_batches)
+        result["start_val2"] = start_val2
+        print(f"[moe500] dense start val2 (in-dist) loss = {start_val2:.4f}", flush=True)
     del m0
     if device.type == "cuda":
         torch.cuda.empty_cache()
@@ -377,13 +391,19 @@ def main() -> int:
         pc = param_counts(model)
         sampler = make_sampler(a)
         t_arm = time.time()
-        rec = {"params": pc, "start_val": start_val}
+        rec = {"params": pc, "start_val": start_val, "start_val2": start_val2}
         if arm != "dense":
             rec["val_after_upsample_before_train"] = eval_loss(
                 model, val, a.batch, a.seq, device, autocast, a.max_eval_batches)
             print(f"[moe500] {arm} val before training = {rec['val_after_upsample_before_train']:.4f}", flush=True)
+            if val2 is not None:
+                rec["val2_after_upsample_before_train"] = eval_loss(
+                    model, val2, a.batch, a.seq, device, autocast, a.max_eval_batches)
+                print(f"[moe500] {arm} val2 before training = {rec['val2_after_upsample_before_train']:.4f}", flush=True)
         rec["train"] = train_arm(arm, model, sampler, a, device, autocast, log)
         rec["val_after"] = eval_loss(model, val, a.batch, a.seq, device, autocast, a.max_eval_batches)
+        if val2 is not None:
+            rec["val2_after"] = eval_loss(model, val2, a.batch, a.seq, device, autocast, a.max_eval_batches)
         if arm != "dense":
             rec["moe"] = summarize_moe(moe_diagnostics(model))
             print(f"[moe500] {arm} usage={rec['moe'].get('expert_usage_mean_over_layers')} "
@@ -406,9 +426,12 @@ def main() -> int:
     print("=== summary ===", flush=True)
     for arm, rec in result["arms"].items():
         p = rec["params"]
+        extra = ""
+        if rec.get("start_val2") is not None:
+            extra = f" | val2 {rec['start_val2']:.4f} -> {rec['val2_after']:.4f} (delta {rec['val2_after']-rec['start_val2']:+.4f})"
         print(f"{arm:6s} total={p['total']/1e6:.1f}M active={p['active']/1e6:.1f}M "
               f"val {rec['start_val']:.4f} -> {rec['val_after']:.4f} "
-              f"(delta {rec['val_after']-rec['start_val']:+.4f}) tok/s {rec['train']['tok_s']:,}", flush=True)
+              f"(delta {rec['val_after']-rec['start_val']:+.4f}){extra} tok/s {rec['train']['tok_s']:,}", flush=True)
     print(f"wrote {a.out}", flush=True)
     return 0
 

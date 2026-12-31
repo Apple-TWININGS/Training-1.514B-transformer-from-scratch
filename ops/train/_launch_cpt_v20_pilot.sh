@@ -24,7 +24,7 @@
 set -uo pipefail
 
 BASE=${BASE:-/root/autodl-tmp/ckpt_a3/latest.pt}
-CORP=${CORP:-/root/autodl-tmp/corpus-knowledge-cpt/cpt_v20_1b_pilot_mix_v2}
+CORP=${CORP:-/root/autodl-tmp/corpus-knowledge-cpt/cpt_v20_1b_pilot_mix_v3}
 OUT=${OUT:-/root/autodl-tmp/ckpt_cpt_v2/pilot_1b}
 SNAP=${SNAP:-/root/autodl-tmp/ckpt_cpt_v2/snapshots}
 LOG=${LOG:-/root/_cpt_v20_pilot.log}
@@ -33,6 +33,7 @@ WATCH=${WATCH:-/root/_watch_cpt_v20_pilot.sh}
 PY=/root/miniconda3/bin/python
 TORCHRUN=/root/miniconda3/bin/torchrun
 TARGET_TOKENS=46.809811456e9
+LR=${LR:-1.5e-5}
 BASE_STEP=233000
 
 log() { echo "[$(date '+%F %T')] $*"; }
@@ -83,10 +84,10 @@ PER_STEP=$((3 * 4096 * NPROC * ACCUM))
 if [ "$PER_STEP" -ne 196608 ]; then echo "ERROR: per_step=$PER_STEP != 196608"; exit 7; fi
 
 # --- 4) 启动训练（后台，日志追加）---
-log "launching CPT v2 1B pilot: GPU=$NGPU nproc=$NPROC accum=$ACCUM per_step=$PER_STEP start_step=$STEP SAMPLER_FF=$FF"
+log "launching CPT v2 1B pilot v3: GPU=$NGPU nproc=$NPROC accum=$ACCUM per_step=$PER_STEP start_step=$STEP SAMPLER_FF=$FF LR=$LR"
 log "corpus=$CORP  out=$OUT  log=$LOG"
 : > "$DONE"
-nohup setsid bash -c "cd /root/repo && env V2_CORP='$CORP' TRAIN_COMPILE=1 SAMPLER_FF=$FF SAMPLER_SELFTEST=1 RELWARM=1 WARM_STEP0=233001 WARM_FLOOR=0.25 EXPECT_STEP0=$STEP NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 PREFETCH_DEPTH=16 '$TORCHRUN' --nproc_per_node=$NPROC --master_port=29670 ops/train/_train_1b_v2_smoke.py --config config-1_5b.yaml --micro 3 --seq 4096 --accum $ACCUM --out '$OUT' --tokens $TARGET_TOKENS --stages 0.0,0.9978621 --mix '{}' --lr 2e-5 --warmup 200 --save-every 500 --log-every 10 >> '$LOG' 2>&1; echo \"TRAIN_DONE exit=\$? \$(date '+%F %T')\" >> '$DONE'" > /dev/null 2>&1 &
+nohup setsid bash -c "cd /root/repo && env V2_CORP='$CORP' TRAIN_COMPILE=1 SAMPLER_FF=$FF SAMPLER_SELFTEST=1 RELWARM=1 WARM_STEP0=233001 WARM_FLOOR=0.25 EXPECT_STEP0=$STEP NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 PREFETCH_DEPTH=16 '$TORCHRUN' --nproc_per_node=$NPROC --master_port=29670 ops/train/_train_1b_v2_smoke.py --config config-1_5b.yaml --micro 3 --seq 4096 --accum $ACCUM --out '$OUT' --tokens $TARGET_TOKENS --stages 0.0,0.9978621 --mix '{}' --lr $LR --warmup 200 --save-every 500 --log-every 10 >> '$LOG' 2>&1; echo \"TRAIN_DONE exit=\$? \$(date '+%F %T')\" >> '$DONE'" > /dev/null 2>&1 &
 TRAIN_PID=$!
 
 # --- 5) 启动里程碑快照 watcher ---

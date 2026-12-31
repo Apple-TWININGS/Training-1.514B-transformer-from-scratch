@@ -1,6 +1,27 @@
 # CPT v2 / 1B pilot 交接（2026-12-31）
 
-> **最新状态（2026-12-31 16:45）**：
+> **最新状态（2026-12-31 21:10 本地 / 15553 服务器 22:10）**：
+> - **002 的 1B pilot 已切到 v3 并从 base 整段重启**（18:12:36）：`cpt_v20_1b_pilot_mix_v3` 17 profiles，
+>   replay 加到 **23%**（old_wiki 6 + old_core_code 3 + new_zh_clean 6 + new_zh_mnbvc_clean 3 +
+>   misc_behavior 3 + misc_cn_edu 1.5 + replay_en_clean 0.5），lr 降到 **1.5e-5**；v2 只跑了 0.07B。
+>   21:56 服务器 step 233,890 / 13,137 tok/s；0.25B 快照 ≈ 本地 **23:30**，最终 238,087 ≈ **01-01 14:25**。
+> - **500M 玩具三臂已完成**（capability2：S16 起点、能力向配比、50M token/臂、lr 3e-5、noise 0）：
+>   in-dist val dense/top1/top2 = 2.6902 / 2.6917 / 2.6846（起 3.3745），wiki = 3.4086 / 3.4256 / 3.4117（起 3.6583）。
+>   **4 专家上采样无收益**（top1≈dense；top2 多 45% 激活只赢 0.0056；专家 cos 0.998+、usage 全 0.25）。
+> - **610-v1：S16 104/610（17.0%）→ S16+50M CPT dense 151/610（24.8%），+47**（同尺同判分；knowledge +13、
+>   domain +8、agent/english/eq/reasoning 各 +6；safety/creative 持平、fmt −1）。
+> - **0.8B 续训已在 15553 启动**（服务器 21:58）：从 `M500L_S16_CPT50M.pt` 起，`moe500_mix_v3` 16 profiles
+>   （能力向 80% + replay 20%，池 2.68B），lr 3e-5，97,656 步 / 800M token，里程碑 0.2/0.4/0.6/0.8B；
+>   ETA 本地 **01-01 ~02:55–03:10**。脚本 `ops/scaling/_cpt_500m_continue.py`。
+> - **代价：陈深人格被 50M CPT 洗淡**（sniff：S16 "我叫陈深，白天是 DeepSeek…/老姚是清华姚班…" →
+>   CPT50M "我是你的朋友…/老姚是《战狼2》男主角…/陈深是导演…"）。0.8B 后要 610 + 人格复测；
+>   恢复方案：S16 同款人格 SFT（`docs/sft/n336_s16.json` 1,512 条 / 264,935 tok，1,000 步 ~10–15 min），
+>   或把 persona replay 1–2% 加进 CPT——待用户定。
+> - **备份完成**：15553 旧数据 28G → 冷备 45932，md5 **1534/1534 通过**；15553 已删旧文件 freed 23.71GB；
+>   冷备留 V5 clean / V7d / V11，V15/V16/ckpt_a3_233000 已按要求删。ms 臂（E 盘 armB）用户说放那不管。
+> - 详细：`docs/bench/moe500-cpt-20261231.md`（500M 线）＋ 审计文档 §8（v3 配方/重启/备份）。
+>
+> **以下为 16:45 的状态（历史，保留原文）**：
 > - **第二遍审计发现 replay 重复 bug**：v1 mix 里的 old_math/old_en/old_multicode 是 cpt_extra 三个目录的
 >   别名（sha256 逐字节相同，14 分片 / 550,239,180 token）；已建 **v2 mix**（`cpt_v20_1b_pilot_mix_v2`，
 >   12 profiles）去掉别名、replay 全给 old_wiki + old_core_code（200:80 分摊）；详见审计文档 §7。**不要用 v1。**
@@ -12,6 +33,7 @@
 > - 56236 资产：`corpus-md`（原语料 raw md，暂不用）、`k12_out`（154 本教材 md，同源已在 k12 池）、
 >   `from-051/_lesson9`（N336 336M/32k 词表 SFT 数据，与 65k 体系不兼容）——评估记录见审计文档 §7.5。
 >
+> **以下为 15:30 的状态（历史，保留原文）**：
 > **以下为 15:30 的状态（历史）**：
 > - 会话日志裁剪器已落地并**实际应用**：session 164 MB → ~11 MB（保留最近 20 轮），原日志备份在
 >   `~/.dsh/session-backups/session-6945b043-…-20261231-135955/`。2.0.0 曾因漏掉切点前 pending 的
