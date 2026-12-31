@@ -72,8 +72,9 @@ STAGE_FILES = ["pilot-s.yaml", "pilot-m.yaml", "pilot-l.yaml",
 # 块不在文档里就等于「以为在自动同步、其实根本没接上」，而那比数字过期更糟。
 DOC_FILES = [
     "docs/running.md",
-    # 2026-11-23 文档清爽化：runbook-pilot 归档进 _archive-20261123（生成块随文移动）。
-    "docs/_archive-20261123/runbook-pilot.md",
+    # 2026-11-23：runbook-pilot 曾归档进 _archive-20261123；2026-12-31 文档清理删掉了旧归档，
+    # 现行 runbook 回到 docs/runbook-pilot.md（生成块随之回去），这里跟着指回现行文件。
+    "docs/runbook-pilot.md",
 ]
 
 WALL_CARDS = (1, 4)

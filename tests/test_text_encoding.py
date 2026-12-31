@@ -89,6 +89,16 @@ ALLOW_UFFFD = {
     "docs/audit/bucket_spotcheck_20261214_0950.md",
     "docs/bench/_api_fail_sheets/glm-5.3_fails.jsonl",
     "docs/bench/answers.json",
+    # 2026-12-31：0/1 重判答卷里模型解码出的 U+FFFD（保留原始输出不改答案）。
+    "docs/bench/judge-v5-strict-20261231/answers/sft_305-thu-bj-v1_610.jsonl",
+    "docs/bench/judge-v5-strict-20261231/answers/sft_safety-boost-b100-lr1e-6_610.jsonl",
+    "docs/bench/judge-v5-strict-20261231/answers/sft_v9_clean_610.jsonl",
+    "docs/bench/judge-v5-strict-20261231/answers/v7d_610.jsonl",
+    "docs/bench/soup-v21-codetool-20261231/soup_v21codetool_math_610v1.jsonl",
+    # 2026-12-31：历史脚本/脏数据样例里原本就有的 U+FFFD（正则与 mojibake 审计样本）。
+    "ops/data/_cpt_new_encyclopedia/remote_ref/cwt_audit_lib.py",
+    "ops/data/_cpt_new_encyclopedia/remote_result/edu_drop_samples.json",
+    "ops/sft/_build_v31_english_data.py",
     "docs/bench/api_runs/002_610_logs/_ckpt/eval/board/sft_305-geo-overfit_610.jsonl",
     "docs/bench/api_runs/002_610_logs/_ckpt/eval/board/sft_305-thu-bj-v1_610.jsonl",
     "docs/bench/api_runs/002_610_logs/_ckpt/eval/board/sft_chatfix-b100_610.jsonl",
