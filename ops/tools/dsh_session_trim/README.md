@@ -33,10 +33,12 @@ cd C:\my_projects\Training-a-transformer-from-scratch\ops\tools\dsh_session_trim
 - `--turns N`：保留最近 N 轮（默认 20）。15 = 更小、20 = 推荐、30 = 保留更多。
 - `--apply` 检测到 `DeepSeek Harness.exe` 还在运行会拒绝（退出码 3）。`--force` 只用于在副本上测试。
 - `--out` 和 `--apply` 二选一。
-- 校验会做两层：
+- 校验会做三层：
   1. DSH 的 `validateSessionLog`（header / envelope / surface / source refs）；
   2. 用 DSH 的 `JsonlSessionPersistence.open(id, 'read')` **实际加载整份裁剪日志**，
-     从而覆盖 v4 生命周期校验（turn/step 顺序、tool call 生命周期、受保护 system head 等）。
+     从而覆盖 v4 生命周期校验（turn/step 顺序、tool call 生命周期、受保护 system head 等）；
+  3. 重放 `agent/inbox/spliced` 的 durable inbox 投影队列（范围与重复 id 检查）。这两项
+     DSH 自身校验不覆盖投影；2.0.0 正是漏了 inbox 投影而在打开时失败（见下）。
   校验不通过不会替换原文件，候选文件会保留供排查；`--no-dsh-validate` 可跳过（不推荐）。
 - 校验用的 Electron 可执行文件/安装目录：优先 `DSH_NODE_EXECUTABLE` / `DSH_INSTALL_DIR`，
   否则尝试 `D:\DSH\DeepSeek Harness.exe` 和 `%LOCALAPPDATA%\Programs\DeepSeek Harness\`。
@@ -98,6 +100,23 @@ cd C:\my_projects\Training-a-transformer-from-scratch\ops\tools\dsh_session_trim
 - 另在临时 DSH_HOME 的**会话副本**上完整跑过 `--apply --force`：原文件备份 164 MB、sha256 校验通过、
   裁剪文件 10.5 MB 替换成功、projcache 备份并重置、`trim-report.json` 生成。
 - 结果数字随实时会话继续增长会略有变化。
+
+## 修复记录（2.0.1，2026-12-31）
+
+- **症状**：2.0.0 裁剪后 `validateSessionLog` 与 `JsonlSessionPersistence.open` 都通过，但 GUI 打开该 session 报
+  `历史加载失败: failed to project session "session-6945b043-…": invalid persisted inbox splice at session seq 13 (gateway/internal)`。
+- **原因**：切点之前已有 pending 的 inbox 消息（`agent/inbox/spliced` 的插入事件在 cut 之前），保留的最近
+  N 轮里从 `turn/start` 之后的 claim/删除事件（如 `target: next-step, removedCount: 3`）引用这些队列内容；
+  2.0.0 丢弃了前缀里的插入事件，导致投影回放时队列为空、删除越界。`validateSessionLog`/persistence
+  open 不会运行 projection，所以当时没报错。
+- **修复**：`collect()` 在扫描原日志时同步重放 `seq < cutSeq` 的 inbox splice 得到切点队列；`buildTrimmed()`
+  在合成前缀末尾（`turn 1` 的 `turn/end` 与后缀之间）为每个非空队列注入一条 `agent/inbox/spliced` 插入事件
+  （`start: 0, inserted: 原始消息对象`），使保留后缀里的 claim/删除 splice 的坐标与 id 保持一致；
+  `verifyBuiltin()` 与 `validate_trimmed.mjs` 都加入 inbox 队列回放校验。
+- **该 session 已恢复**：从 13:59:55 备份的原日志用 2.0.1 重新裁剪（20 轮，11037 事件，含 2 条合成插入），
+  写入前经 DSH 校验 + inbox 回放（0 失败，末态队列与 claim 均空，与原日志一致）。
+  原 172MB 备份仍在 `%USERPROFILE%\.dsh\session-backups\session-6945b043-…-20261231-135955\`；
+  损坏的旧裁剪件与中间修复件也在相邻 `-repaired-*` 目录留档。
 
 ## 注意
 

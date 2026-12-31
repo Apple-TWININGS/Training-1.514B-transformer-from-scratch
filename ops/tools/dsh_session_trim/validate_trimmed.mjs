@@ -70,6 +70,31 @@ if (!lines.length) throw new Error('empty session log');
 const header = JSON.parse(lines[0]);
 const events = lines.slice(1).map((l) => JSON.parse(l));
 
+// 0) Replay the durable agent inbox projection (dsh-agent-loop inbox.ts fold).
+// validateSessionLog / persistence open do not run projections; a trim that
+// drops the insertions behind retained inbox splices passes those checks and
+// only fails later with "invalid persisted inbox splice at session seq N".
+{
+  const queues = { 'next-turn': [], 'next-step': [] };
+  for (const ev of events) {
+    if (ev.type !== 'agent/inbox/spliced') continue;
+    const d = ev.data || {};
+    const q = queues[d.target];
+    if (!Array.isArray(q)) throw new Error(`inbox splice at seq ${ev.seq} has unknown target ${String(d.target)}`);
+    const removed = d.removedCount ?? 0;
+    if (!Number.isSafeInteger(d.start) || d.start < 0 || d.start > q.length
+      || !Number.isSafeInteger(removed) || removed < 0 || d.start + removed > q.length) {
+      throw new Error(`invalid persisted inbox splice at session seq ${ev.seq}: range start=${d.start} removed=${removed} queue=${q.length} target=${d.target}`);
+    }
+    q.splice(d.start, removed, ...(Array.isArray(d.inserted) ? d.inserted : []));
+    const seen = new Set();
+    for (const m of [...queues['next-turn'], ...queues['next-step']]) {
+      if (seen.has(m.id)) throw new Error(`invalid persisted inbox splice at session seq ${ev.seq}: duplicate pending id ${m.id}`);
+      seen.add(m.id);
+    }
+  }
+}
+
 /** Same project-directory key DSH's JSONL backend derives from cwd. */
 function projectKey(cwd) {
   if (cwd.length === 0) throw new Error('cannot encode an empty project path');

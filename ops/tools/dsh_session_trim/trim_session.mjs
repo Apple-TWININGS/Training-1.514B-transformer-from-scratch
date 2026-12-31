@@ -26,7 +26,7 @@ import crypto from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const VERSION = '2.0.0';
+const VERSION = '2.0.1';
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const DSH_HOME = process.env.DSH_HOME || path.join(os.homedir(), '.dsh');
 const SESSIONS_ROOT = path.join(DSH_HOME, 'sessions');
@@ -426,6 +426,11 @@ async function collect(logFile, a) {
   const suffixEvents = [];
   let titleEvent = null;
   let prefixCheckpoint = null;
+  // Durable agent inbox queues at the cut. The suffix starts in the middle of
+  // inbox history (claims/steering removals), so the pre-cut state must be
+  // rebuilt with synthetic insertion splices or the DSH inbox projection
+  // rejects the trimmed log ("invalid persisted inbox splice at session seq").
+  const inboxQueues = { 'next-turn': [], 'next-step': [] };
 
   await forEachLine(logFile, async (line) => {
     let j;
@@ -435,6 +440,7 @@ async function collect(logFile, a) {
     if (typeof seq !== 'number' || seq > a.maxSeq) return;
 
     if (j.type === 'request/header') requestHeaders.set(seq, j);
+    if (seq < a.cutSeq && j.type === 'agent/inbox/spliced') applyInboxEvent(inboxQueues, j);
 
     if (prefixSet.has(seq)) {
       prefixEvents.set(seq, j);
@@ -461,7 +467,36 @@ async function collect(logFile, a) {
     if (!prefixEvents.has(seq)) throw new Error(`prefix surface node seq ${seq} not found`);
   }
 
-  return { prefixEvents, prefixMeta, config, requestHeaders, suffixEvents, titleEvent, prefixCheckpoint };
+  return { prefixEvents, prefixMeta, config, requestHeaders, suffixEvents, titleEvent, prefixCheckpoint, inboxQueues };
+}
+
+/** Apply one inbox splice to the reconstructed queues (range-checked like dsh-agent-loop). */
+function applyInboxEvent(queues, ev) {
+  const d = ev.data || {};
+  const q = queues[d.target];
+  if (!Array.isArray(q)) throw new Error(`inbox splice at seq ${ev.seq} has unknown target ${String(d.target)}`);
+  const removed = d.removedCount ?? 0;
+  if (!Number.isSafeInteger(d.start) || d.start < 0 || d.start > q.length
+    || !Number.isSafeInteger(removed) || removed < 0 || d.start + removed > q.length) {
+    throw new Error(`inbox splice at seq ${ev.seq} is out of range`);
+  }
+  q.splice(d.start, removed, ...(Array.isArray(d.inserted) ? d.inserted : []));
+}
+
+/** Replay all inbox splices and reject malformed ranges or duplicate pending ids. */
+function verifyInbox(events) {
+  const queues = { 'next-turn': [], 'next-step': [] };
+  for (const e of events) {
+    if (e.type !== 'agent/inbox/spliced') continue;
+    applyInboxEvent(queues, e);
+    const seen = new Set();
+    for (const m of [...queues['next-turn'], ...queues['next-step']]) {
+      const id = m && m.id;
+      if (seen.has(id)) throw new Error(`duplicate pending inbox message id ${id} at seq ${e.seq}`);
+      seen.add(id);
+    }
+  }
+  return { nextTurn: queues['next-turn'].length, nextStep: queues['next-step'].length };
 }
 
 // ---------------------------------------------------------------------------
@@ -535,6 +570,16 @@ function buildTrimmed(a, c) {
   }
   order.push({ event: synthetic.stepEnd, mode: 'synthetic' });
   order.push({ event: synthetic.turnEnd, mode: 'synthetic' });
+  // Re-establish pending inbox messages that were inserted before the cut so
+  // the retained suffix's claim/removal splices see the same queue contents.
+  for (const target of ['next-step', 'next-turn']) {
+    const queued = c.inboxQueues[target];
+    if (!queued.length) continue;
+    order.push({
+      event: { type: 'agent/inbox/spliced', time: baseTime + 1, data: { target, start: 0, inserted: queued } },
+      mode: 'synthetic-inbox',
+    });
+  }
   for (const e of c.suffixEvents) order.push({ event: e, mode: 'tail', oldSeq: e.seq });
 
   // Drop tail replacements whose target range is not retained. Repeat until
@@ -581,7 +626,7 @@ function buildTrimmed(a, c) {
   const out = order.map((o, idx) => {
     const clone = JSON.parse(JSON.stringify(o.event));
     clone.seq = idx;
-    if (o.mode === 'synthetic') {
+    if (o.mode === 'synthetic' || o.mode === 'synthetic-inbox') {
       // Synthetic prefix wrapper: already minimal.
     } else if (o.mode === 'meta') {
       delete clone.surfaceOp;
@@ -714,12 +759,14 @@ function verifyBuiltin(a, c, built) {
   }
 
   const fullFold = surfaceNodesOf(built.out);
+  const inbox = verifyInbox(built.out);
   return {
     origPrefixKeys,
     newPrefixKeys,
     suffixTurnStarts: suffixTurns.length,
     suffixTurns,
     finalSurfaceNodes: fullFold.nodes.length,
+    inbox,
   };
 }
 
