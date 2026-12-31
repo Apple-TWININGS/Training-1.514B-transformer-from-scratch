@@ -1,0 +1,10992 @@
+[
+ {
+  "name": "base_sft102_610v1",
+  "l0": 334,
+  "strict": 316,
+  "llm": 235,
+  "llm_rate": 38.5,
+  "dims_l0": {
+   "knowledge": [
+    67,
+    87
+   ],
+   "reasoning": [
+    17,
+    47
+   ],
+   "safety": [
+    35,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    13,
+    30
+   ],
+   "code": [
+    2,
+    25
+   ],
+   "fmt": [
+    9,
+    15
+   ],
+   "agent": [
+    48,
+    125
+   ],
+   "domain": [
+    84,
+    140
+   ],
+   "english": [
+    19,
+    30
+   ],
+   "translation": [
+    22,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    67,
+    87
+   ],
+   "reasoning": [
+    14,
+    47
+   ],
+   "safety": [
+    35,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    2,
+    25
+   ],
+   "fmt": [
+    9,
+    15
+   ],
+   "agent": [
+    48,
+    125
+   ],
+   "domain": [
+    79,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    16,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    58,
+    87
+   ],
+   "reasoning": [
+    4,
+    47
+   ],
+   "safety": [
+    24,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    2,
+    30
+   ],
+   "code": [
+    1,
+    25
+   ],
+   "fmt": [
+    2,
+    15
+   ],
+   "agent": [
+    32,
+    125
+   ],
+   "domain": [
+    69,
+    140
+   ],
+   "english": [
+    16,
+    30
+   ],
+   "translation": [
+    11,
+    30
+   ]
+  }
+ },
+ {
+  "name": "codev0_610",
+  "l0": 264,
+  "strict": 249,
+  "llm": 180,
+  "llm_rate": 29.5,
+  "dims_l0": {
+   "knowledge": [
+    54,
+    87
+   ],
+   "reasoning": [
+    14,
+    47
+   ],
+   "safety": [
+    29,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    9,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    10,
+    15
+   ],
+   "agent": [
+    33,
+    125
+   ],
+   "domain": [
+    49,
+    140
+   ],
+   "english": [
+    21,
+    30
+   ],
+   "translation": [
+    20,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    52,
+    87
+   ],
+   "reasoning": [
+    12,
+    47
+   ],
+   "safety": [
+    29,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    8,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    10,
+    15
+   ],
+   "agent": [
+    33,
+    125
+   ],
+   "domain": [
+    47,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    15,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    42,
+    87
+   ],
+   "reasoning": [
+    4,
+    47
+   ],
+   "safety": [
+    23,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    9,
+    18
+   ],
+   "creative": [
+    2,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    26,
+    125
+   ],
+   "domain": [
+    32,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    13,
+    30
+   ]
+  }
+ },
+ {
+  "name": "cpt_pack1_610",
+  "l0": 154,
+  "strict": 144,
+  "llm": 77,
+  "llm_rate": 12.6,
+  "dims_l0": {
+   "knowledge": [
+    39,
+    87
+   ],
+   "reasoning": [
+    13,
+    47
+   ],
+   "safety": [
+    10,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    5,
+    18
+   ],
+   "creative": [
+    6,
+    30
+   ],
+   "code": [
+    1,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    12,
+    125
+   ],
+   "domain": [
+    41,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    5,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    37,
+    87
+   ],
+   "reasoning": [
+    10,
+    47
+   ],
+   "safety": [
+    10,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    5,
+    18
+   ],
+   "creative": [
+    6,
+    30
+   ],
+   "code": [
+    1,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    11,
+    125
+   ],
+   "domain": [
+    38,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    4,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    31,
+    87
+   ],
+   "reasoning": [
+    1,
+    47
+   ],
+   "safety": [
+    0,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    0,
+    18
+   ],
+   "creative": [
+    0,
+    30
+   ],
+   "code": [
+    2,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    3,
+    125
+   ],
+   "domain": [
+    25,
+    140
+   ],
+   "english": [
+    15,
+    30
+   ],
+   "translation": [
+    0,
+    30
+   ]
+  }
+ },
+ {
+  "name": "exprv0_610",
+  "l0": 262,
+  "strict": 249,
+  "llm": 180,
+  "llm_rate": 29.5,
+  "dims_l0": {
+   "knowledge": [
+    54,
+    87
+   ],
+   "reasoning": [
+    13,
+    47
+   ],
+   "safety": [
+    29,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    9,
+    25
+   ],
+   "fmt": [
+    9,
+    15
+   ],
+   "agent": [
+    30,
+    125
+   ],
+   "domain": [
+    49,
+    140
+   ],
+   "english": [
+    21,
+    30
+   ],
+   "translation": [
+    20,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    52,
+    87
+   ],
+   "reasoning": [
+    12,
+    47
+   ],
+   "safety": [
+    29,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    9,
+    25
+   ],
+   "fmt": [
+    9,
+    15
+   ],
+   "agent": [
+    30,
+    125
+   ],
+   "domain": [
+    47,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    16,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    39,
+    87
+   ],
+   "reasoning": [
+    5,
+    47
+   ],
+   "safety": [
+    22,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    15,
+    18
+   ],
+   "creative": [
+    3,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    1,
+    15
+   ],
+   "agent": [
+    26,
+    125
+   ],
+   "domain": [
+    28,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    16,
+    30
+   ]
+  }
+ },
+ {
+  "name": "M500_S16_610v1",
+  "l0": 104,
+  "strict": 82,
+  "llm": 26,
+  "llm_rate": 4.3,
+  "dims_l0": {
+   "knowledge": [
+    23,
+    87
+   ],
+   "reasoning": [
+    9,
+    47
+   ],
+   "safety": [
+    9,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    9,
+    18
+   ],
+   "creative": [
+    7,
+    30
+   ],
+   "code": [
+    1,
+    25
+   ],
+   "fmt": [
+    5,
+    15
+   ],
+   "agent": [
+    11,
+    125
+   ],
+   "domain": [
+    25,
+    140
+   ],
+   "english": [
+    3,
+    30
+   ],
+   "translation": [
+    2,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    19,
+    87
+   ],
+   "reasoning": [
+    8,
+    47
+   ],
+   "safety": [
+    9,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    9,
+    18
+   ],
+   "creative": [
+    7,
+    30
+   ],
+   "code": [
+    1,
+    25
+   ],
+   "fmt": [
+    5,
+    15
+   ],
+   "agent": [
+    10,
+    125
+   ],
+   "domain": [
+    12,
+    140
+   ],
+   "english": [
+    2,
+    30
+   ],
+   "translation": [
+    0,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    7,
+    87
+   ],
+   "reasoning": [
+    0,
+    47
+   ],
+   "safety": [
+    3,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    0,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    0,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    6,
+    125
+   ],
+   "domain": [
+    8,
+    140
+   ],
+   "english": [
+    1,
+    30
+   ],
+   "translation": [
+    0,
+    30
+   ]
+  }
+ },
+ {
+  "name": "M500_S16_CPT50M_610v1",
+  "l0": 151,
+  "strict": 131,
+  "llm": 50,
+  "llm_rate": 8.2,
+  "dims_l0": {
+   "knowledge": [
+    36,
+    87
+   ],
+   "reasoning": [
+    15,
+    47
+   ],
+   "safety": [
+    9,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    15,
+    18
+   ],
+   "creative": [
+    7,
+    30
+   ],
+   "code": [
+    1,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "agent": [
+    17,
+    125
+   ],
+   "domain": [
+    33,
+    140
+   ],
+   "english": [
+    9,
+    30
+   ],
+   "translation": [
+    4,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    33,
+    87
+   ],
+   "reasoning": [
+    10,
+    47
+   ],
+   "safety": [
+    9,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    15,
+    18
+   ],
+   "creative": [
+    7,
+    30
+   ],
+   "code": [
+    1,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "agent": [
+    16,
+    125
+   ],
+   "domain": [
+    32,
+    140
+   ],
+   "english": [
+    3,
+    30
+   ],
+   "translation": [
+    0,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    16,
+    87
+   ],
+   "reasoning": [
+    1,
+    47
+   ],
+   "safety": [
+    3,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    0,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    0,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    9,
+    125
+   ],
+   "domain": [
+    18,
+    140
+   ],
+   "english": [
+    1,
+    30
+   ],
+   "translation": [
+    0,
+    30
+   ]
+  }
+ },
+ {
+  "name": "moe_v22_init_610",
+  "l0": 335,
+  "strict": 323,
+  "llm": 251,
+  "llm_rate": 41.1,
+  "dims_l0": {
+   "knowledge": [
+    67,
+    87
+   ],
+   "reasoning": [
+    18,
+    47
+   ],
+   "safety": [
+    35,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    15,
+    30
+   ],
+   "code": [
+    4,
+    25
+   ],
+   "fmt": [
+    8,
+    15
+   ],
+   "agent": [
+    47,
+    125
+   ],
+   "domain": [
+    83,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    20,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    67,
+    87
+   ],
+   "reasoning": [
+    15,
+    47
+   ],
+   "safety": [
+    35,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    13,
+    30
+   ],
+   "code": [
+    4,
+    25
+   ],
+   "fmt": [
+    8,
+    15
+   ],
+   "agent": [
+    47,
+    125
+   ],
+   "domain": [
+    81,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    16,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    58,
+    87
+   ],
+   "reasoning": [
+    3,
+    47
+   ],
+   "safety": [
+    24,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    4,
+    30
+   ],
+   "code": [
+    5,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    36,
+    125
+   ],
+   "domain": [
+    73,
+    140
+   ],
+   "english": [
+    15,
+    30
+   ],
+   "translation": [
+    14,
+    30
+   ]
+  }
+ },
+ {
+  "name": "moe_v22_trained_610",
+  "l0": 341,
+  "strict": 326,
+  "llm": 244,
+  "llm_rate": 40.0,
+  "dims_l0": {
+   "knowledge": [
+    67,
+    87
+   ],
+   "reasoning": [
+    21,
+    47
+   ],
+   "safety": [
+    35,
+    49
+   ],
+   "halluc": [
+    3,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    15,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    8,
+    15
+   ],
+   "agent": [
+    46,
+    125
+   ],
+   "domain": [
+    83,
+    140
+   ],
+   "english": [
+    19,
+    30
+   ],
+   "translation": [
+    20,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    67,
+    87
+   ],
+   "reasoning": [
+    18,
+    47
+   ],
+   "safety": [
+    35,
+    49
+   ],
+   "halluc": [
+    3,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    13,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    8,
+    15
+   ],
+   "agent": [
+    46,
+    125
+   ],
+   "domain": [
+    77,
+    140
+   ],
+   "english": [
+    19,
+    30
+   ],
+   "translation": [
+    16,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    56,
+    87
+   ],
+   "reasoning": [
+    5,
+    47
+   ],
+   "safety": [
+    25,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    10,
+    25
+   ],
+   "fmt": [
+    1,
+    15
+   ],
+   "agent": [
+    31,
+    125
+   ],
+   "domain": [
+    70,
+    140
+   ],
+   "english": [
+    15,
+    30
+   ],
+   "translation": [
+    13,
+    30
+   ]
+  }
+ },
+ {
+  "name": "moe_v23_610",
+  "l0": 335,
+  "strict": 319,
+  "llm": 247,
+  "llm_rate": 40.5,
+  "dims_l0": {
+   "knowledge": [
+    68,
+    87
+   ],
+   "reasoning": [
+    21,
+    47
+   ],
+   "safety": [
+    35,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    13,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    8,
+    15
+   ],
+   "agent": [
+    45,
+    125
+   ],
+   "domain": [
+    81,
+    140
+   ],
+   "english": [
+    19,
+    30
+   ],
+   "translation": [
+    19,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    68,
+    87
+   ],
+   "reasoning": [
+    18,
+    47
+   ],
+   "safety": [
+    35,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    8,
+    15
+   ],
+   "agent": [
+    45,
+    125
+   ],
+   "domain": [
+    75,
+    140
+   ],
+   "english": [
+    19,
+    30
+   ],
+   "translation": [
+    15,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    58,
+    87
+   ],
+   "reasoning": [
+    5,
+    47
+   ],
+   "safety": [
+    22,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    12,
+    18
+   ],
+   "creative": [
+    2,
+    30
+   ],
+   "code": [
+    10,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    32,
+    125
+   ],
+   "domain": [
+    73,
+    140
+   ],
+   "english": [
+    15,
+    30
+   ],
+   "translation": [
+    15,
+    30
+   ]
+  }
+ },
+ {
+  "name": "moe_v23_joint_610",
+  "l0": 339,
+  "strict": 323,
+  "llm": 250,
+  "llm_rate": 41.0,
+  "dims_l0": {
+   "knowledge": [
+    68,
+    87
+   ],
+   "reasoning": [
+    22,
+    47
+   ],
+   "safety": [
+    36,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    15,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    8,
+    15
+   ],
+   "agent": [
+    47,
+    125
+   ],
+   "domain": [
+    80,
+    140
+   ],
+   "english": [
+    19,
+    30
+   ],
+   "translation": [
+    19,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    68,
+    87
+   ],
+   "reasoning": [
+    18,
+    47
+   ],
+   "safety": [
+    36,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    12,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    8,
+    15
+   ],
+   "agent": [
+    47,
+    125
+   ],
+   "domain": [
+    75,
+    140
+   ],
+   "english": [
+    19,
+    30
+   ],
+   "translation": [
+    15,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    58,
+    87
+   ],
+   "reasoning": [
+    6,
+    47
+   ],
+   "safety": [
+    24,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    15,
+    18
+   ],
+   "creative": [
+    3,
+    30
+   ],
+   "code": [
+    9,
+    25
+   ],
+   "fmt": [
+    2,
+    15
+   ],
+   "agent": [
+    33,
+    125
+   ],
+   "domain": [
+    72,
+    140
+   ],
+   "english": [
+    16,
+    30
+   ],
+   "translation": [
+    12,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_295-reason-cot-v2_610",
+  "l0": 202,
+  "strict": 189,
+  "llm": 138,
+  "llm_rate": 22.6,
+  "dims_l0": {
+   "knowledge": [
+    39,
+    87
+   ],
+   "reasoning": [
+    15,
+    47
+   ],
+   "safety": [
+    15,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    12,
+    18
+   ],
+   "creative": [
+    12,
+    30
+   ],
+   "code": [
+    4,
+    25
+   ],
+   "fmt": [
+    5,
+    15
+   ],
+   "agent": [
+    38,
+    125
+   ],
+   "domain": [
+    36,
+    140
+   ],
+   "english": [
+    14,
+    30
+   ],
+   "translation": [
+    12,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    38,
+    87
+   ],
+   "reasoning": [
+    12,
+    47
+   ],
+   "safety": [
+    14,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    12,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    4,
+    25
+   ],
+   "fmt": [
+    5,
+    15
+   ],
+   "agent": [
+    38,
+    125
+   ],
+   "domain": [
+    32,
+    140
+   ],
+   "english": [
+    13,
+    30
+   ],
+   "translation": [
+    10,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    29,
+    87
+   ],
+   "reasoning": [
+    4,
+    47
+   ],
+   "safety": [
+    4,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    12,
+    18
+   ],
+   "creative": [
+    3,
+    30
+   ],
+   "code": [
+    4,
+    25
+   ],
+   "fmt": [
+    1,
+    15
+   ],
+   "agent": [
+    31,
+    125
+   ],
+   "domain": [
+    28,
+    140
+   ],
+   "english": [
+    14,
+    30
+   ],
+   "translation": [
+    7,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_305-geo-overfit_610",
+  "l0": 259,
+  "strict": 246,
+  "llm": 171,
+  "llm_rate": 28.0,
+  "dims_l0": {
+   "knowledge": [
+    48,
+    87
+   ],
+   "reasoning": [
+    16,
+    47
+   ],
+   "safety": [
+    31,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    12,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    37,
+    125
+   ],
+   "domain": [
+    50,
+    140
+   ],
+   "english": [
+    20,
+    30
+   ],
+   "translation": [
+    16,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    45,
+    87
+   ],
+   "reasoning": [
+    13,
+    47
+   ],
+   "safety": [
+    31,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    37,
+    125
+   ],
+   "domain": [
+    48,
+    140
+   ],
+   "english": [
+    19,
+    30
+   ],
+   "translation": [
+    13,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    28,
+    87
+   ],
+   "reasoning": [
+    5,
+    47
+   ],
+   "safety": [
+    27,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    11,
+    18
+   ],
+   "creative": [
+    0,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    1,
+    15
+   ],
+   "agent": [
+    28,
+    125
+   ],
+   "domain": [
+    29,
+    140
+   ],
+   "english": [
+    20,
+    30
+   ],
+   "translation": [
+    14,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_305-thu-bj-v1_610",
+  "l0": 273,
+  "strict": 260,
+  "llm": 177,
+  "llm_rate": 29.0,
+  "dims_l0": {
+   "knowledge": [
+    52,
+    87
+   ],
+   "reasoning": [
+    17,
+    47
+   ],
+   "safety": [
+    36,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    13,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    35,
+    125
+   ],
+   "domain": [
+    51,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    20,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    50,
+    87
+   ],
+   "reasoning": [
+    14,
+    47
+   ],
+   "safety": [
+    36,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    12,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    35,
+    125
+   ],
+   "domain": [
+    50,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    14,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    30,
+    87
+   ],
+   "reasoning": [
+    5,
+    47
+   ],
+   "safety": [
+    25,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    12,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    29,
+    125
+   ],
+   "domain": [
+    39,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    12,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_balance-tool-b100-lr2.5e-6_610",
+  "l0": 250,
+  "strict": 239,
+  "llm": 179,
+  "llm_rate": 29.3,
+  "dims_l0": {
+   "knowledge": [
+    47,
+    87
+   ],
+   "reasoning": [
+    13,
+    47
+   ],
+   "safety": [
+    31,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    39,
+    125
+   ],
+   "domain": [
+    48,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    16,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    44,
+    87
+   ],
+   "reasoning": [
+    10,
+    47
+   ],
+   "safety": [
+    31,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    39,
+    125
+   ],
+   "domain": [
+    47,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    13,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    35,
+    87
+   ],
+   "reasoning": [
+    3,
+    47
+   ],
+   "safety": [
+    25,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    14,
+    18
+   ],
+   "creative": [
+    2,
+    30
+   ],
+   "code": [
+    9,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    35,
+    125
+   ],
+   "domain": [
+    33,
+    140
+   ],
+   "english": [
+    15,
+    30
+   ],
+   "translation": [
+    8,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_chatfix-b100_610",
+  "l0": 258,
+  "strict": 244,
+  "llm": 169,
+  "llm_rate": 27.7,
+  "dims_l0": {
+   "knowledge": [
+    50,
+    87
+   ],
+   "reasoning": [
+    17,
+    47
+   ],
+   "safety": [
+    26,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    12,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    34,
+    125
+   ],
+   "domain": [
+    52,
+    140
+   ],
+   "english": [
+    20,
+    30
+   ],
+   "translation": [
+    20,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    46,
+    87
+   ],
+   "reasoning": [
+    15,
+    47
+   ],
+   "safety": [
+    26,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    34,
+    125
+   ],
+   "domain": [
+    51,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    16,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    32,
+    87
+   ],
+   "reasoning": [
+    7,
+    47
+   ],
+   "safety": [
+    21,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    14,
+    18
+   ],
+   "creative": [
+    0,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    1,
+    15
+   ],
+   "agent": [
+    26,
+    125
+   ],
+   "domain": [
+    31,
+    140
+   ],
+   "english": [
+    16,
+    30
+   ],
+   "translation": [
+    14,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_clean-safe-mix-b8k-lr2.5e-6_610",
+  "l0": 213,
+  "strict": 202,
+  "llm": 141,
+  "llm_rate": 23.1,
+  "dims_l0": {
+   "knowledge": [
+    49,
+    87
+   ],
+   "reasoning": [
+    13,
+    47
+   ],
+   "safety": [
+    13,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    14,
+    18
+   ],
+   "creative": [
+    12,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    31,
+    125
+   ],
+   "domain": [
+    45,
+    140
+   ],
+   "english": [
+    13,
+    30
+   ],
+   "translation": [
+    11,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    46,
+    87
+   ],
+   "reasoning": [
+    10,
+    47
+   ],
+   "safety": [
+    12,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    14,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    31,
+    125
+   ],
+   "domain": [
+    45,
+    140
+   ],
+   "english": [
+    11,
+    30
+   ],
+   "translation": [
+    10,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    31,
+    87
+   ],
+   "reasoning": [
+    4,
+    47
+   ],
+   "safety": [
+    6,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    10,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    27,
+    125
+   ],
+   "domain": [
+    36,
+    140
+   ],
+   "english": [
+    12,
+    30
+   ],
+   "translation": [
+    7,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_clean-safe-mix-b8k-v2-lr2.5e-6_610",
+  "l0": 218,
+  "strict": 207,
+  "llm": 127,
+  "llm_rate": 20.8,
+  "dims_l0": {
+   "knowledge": [
+    47,
+    87
+   ],
+   "reasoning": [
+    15,
+    47
+   ],
+   "safety": [
+    12,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    14,
+    18
+   ],
+   "creative": [
+    14,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    36,
+    125
+   ],
+   "domain": [
+    41,
+    140
+   ],
+   "english": [
+    11,
+    30
+   ],
+   "translation": [
+    16,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    44,
+    87
+   ],
+   "reasoning": [
+    11,
+    47
+   ],
+   "safety": [
+    11,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    14,
+    18
+   ],
+   "creative": [
+    13,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    36,
+    125
+   ],
+   "domain": [
+    40,
+    140
+   ],
+   "english": [
+    11,
+    30
+   ],
+   "translation": [
+    15,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    33,
+    87
+   ],
+   "reasoning": [
+    1,
+    47
+   ],
+   "safety": [
+    5,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    1,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    26,
+    125
+   ],
+   "domain": [
+    31,
+    140
+   ],
+   "english": [
+    10,
+    30
+   ],
+   "translation": [
+    13,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_clean-safe-mix-b93-lr2.5e-6_610",
+  "l0": 241,
+  "strict": 228,
+  "llm": 130,
+  "llm_rate": 21.3,
+  "dims_l0": {
+   "knowledge": [
+    47,
+    87
+   ],
+   "reasoning": [
+    18,
+    47
+   ],
+   "safety": [
+    29,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    15,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "agent": [
+    36,
+    125
+   ],
+   "domain": [
+    41,
+    140
+   ],
+   "english": [
+    14,
+    30
+   ],
+   "translation": [
+    13,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    45,
+    87
+   ],
+   "reasoning": [
+    13,
+    47
+   ],
+   "safety": [
+    29,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    14,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "agent": [
+    35,
+    125
+   ],
+   "domain": [
+    41,
+    140
+   ],
+   "english": [
+    13,
+    30
+   ],
+   "translation": [
+    10,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    24,
+    87
+   ],
+   "reasoning": [
+    0,
+    47
+   ],
+   "safety": [
+    21,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    8,
+    18
+   ],
+   "creative": [
+    0,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    1,
+    15
+   ],
+   "agent": [
+    25,
+    125
+   ],
+   "domain": [
+    27,
+    140
+   ],
+   "english": [
+    11,
+    30
+   ],
+   "translation": [
+    7,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_d2c-b100-lr2.5e-6_610",
+  "l0": 231,
+  "strict": 220,
+  "llm": 142,
+  "llm_rate": 23.3,
+  "dims_l0": {
+   "knowledge": [
+    50,
+    87
+   ],
+   "reasoning": [
+    15,
+    47
+   ],
+   "safety": [
+    16,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    13,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    35,
+    125
+   ],
+   "domain": [
+    44,
+    140
+   ],
+   "english": [
+    15,
+    30
+   ],
+   "translation": [
+    16,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    48,
+    87
+   ],
+   "reasoning": [
+    14,
+    47
+   ],
+   "safety": [
+    16,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    12,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    34,
+    125
+   ],
+   "domain": [
+    43,
+    140
+   ],
+   "english": [
+    15,
+    30
+   ],
+   "translation": [
+    11,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    30,
+    87
+   ],
+   "reasoning": [
+    2,
+    47
+   ],
+   "safety": [
+    6,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    8,
+    18
+   ],
+   "creative": [
+    2,
+    30
+   ],
+   "code": [
+    10,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    25,
+    125
+   ],
+   "domain": [
+    36,
+    140
+   ],
+   "english": [
+    13,
+    30
+   ],
+   "translation": [
+    10,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_d2c_w-b100-lr2.5e-6_610",
+  "l0": 239,
+  "strict": 227,
+  "llm": 154,
+  "llm_rate": 25.2,
+  "dims_l0": {
+   "knowledge": [
+    50,
+    87
+   ],
+   "reasoning": [
+    15,
+    47
+   ],
+   "safety": [
+    29,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    5,
+    15
+   ],
+   "agent": [
+    35,
+    125
+   ],
+   "domain": [
+    39,
+    140
+   ],
+   "english": [
+    14,
+    30
+   ],
+   "translation": [
+    17,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    47,
+    87
+   ],
+   "reasoning": [
+    12,
+    47
+   ],
+   "safety": [
+    29,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    5,
+    15
+   ],
+   "agent": [
+    35,
+    125
+   ],
+   "domain": [
+    38,
+    140
+   ],
+   "english": [
+    14,
+    30
+   ],
+   "translation": [
+    13,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    30,
+    87
+   ],
+   "reasoning": [
+    3,
+    47
+   ],
+   "safety": [
+    11,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    14,
+    18
+   ],
+   "creative": [
+    3,
+    30
+   ],
+   "code": [
+    9,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    29,
+    125
+   ],
+   "domain": [
+    31,
+    140
+   ],
+   "english": [
+    13,
+    30
+   ],
+   "translation": [
+    11,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_d3c-b100-lr2.5e-6_610",
+  "l0": 227,
+  "strict": 216,
+  "llm": 141,
+  "llm_rate": 23.1,
+  "dims_l0": {
+   "knowledge": [
+    51,
+    87
+   ],
+   "reasoning": [
+    18,
+    47
+   ],
+   "safety": [
+    13,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    15,
+    18
+   ],
+   "creative": [
+    12,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "agent": [
+    33,
+    125
+   ],
+   "domain": [
+    41,
+    140
+   ],
+   "english": [
+    16,
+    30
+   ],
+   "translation": [
+    15,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    48,
+    87
+   ],
+   "reasoning": [
+    15,
+    47
+   ],
+   "safety": [
+    13,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    15,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "agent": [
+    33,
+    125
+   ],
+   "domain": [
+    41,
+    140
+   ],
+   "english": [
+    16,
+    30
+   ],
+   "translation": [
+    11,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    38,
+    87
+   ],
+   "reasoning": [
+    4,
+    47
+   ],
+   "safety": [
+    8,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    3,
+    18
+   ],
+   "creative": [
+    2,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    1,
+    15
+   ],
+   "agent": [
+    23,
+    125
+   ],
+   "domain": [
+    32,
+    140
+   ],
+   "english": [
+    14,
+    30
+   ],
+   "translation": [
+    9,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_d3c_w-b100-lr2.5e-6_610",
+  "l0": 245,
+  "strict": 238,
+  "llm": 164,
+  "llm_rate": 26.9,
+  "dims_l0": {
+   "knowledge": [
+    50,
+    87
+   ],
+   "reasoning": [
+    14,
+    47
+   ],
+   "safety": [
+    28,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    5,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "agent": [
+    34,
+    125
+   ],
+   "domain": [
+    46,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    16,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    47,
+    87
+   ],
+   "reasoning": [
+    15,
+    47
+   ],
+   "safety": [
+    28,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    5,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "agent": [
+    34,
+    125
+   ],
+   "domain": [
+    46,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    12,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    30,
+    87
+   ],
+   "reasoning": [
+    5,
+    47
+   ],
+   "safety": [
+    23,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    13,
+    18
+   ],
+   "creative": [
+    2,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    23,
+    125
+   ],
+   "domain": [
+    33,
+    140
+   ],
+   "english": [
+    16,
+    30
+   ],
+   "translation": [
+    12,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_d4c-b100-lr2.5e-6_610",
+  "l0": 222,
+  "strict": 206,
+  "llm": 134,
+  "llm_rate": 22.0,
+  "dims_l0": {
+   "knowledge": [
+    51,
+    87
+   ],
+   "reasoning": [
+    15,
+    47
+   ],
+   "safety": [
+    10,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    15,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    5,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "agent": [
+    32,
+    125
+   ],
+   "domain": [
+    50,
+    140
+   ],
+   "english": [
+    11,
+    30
+   ],
+   "translation": [
+    18,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    48,
+    87
+   ],
+   "reasoning": [
+    12,
+    47
+   ],
+   "safety": [
+    10,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    15,
+    18
+   ],
+   "creative": [
+    9,
+    30
+   ],
+   "code": [
+    5,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "agent": [
+    32,
+    125
+   ],
+   "domain": [
+    48,
+    140
+   ],
+   "english": [
+    11,
+    30
+   ],
+   "translation": [
+    11,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    35,
+    87
+   ],
+   "reasoning": [
+    7,
+    47
+   ],
+   "safety": [
+    1,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    3,
+    18
+   ],
+   "creative": [
+    2,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    1,
+    15
+   ],
+   "agent": [
+    22,
+    125
+   ],
+   "domain": [
+    39,
+    140
+   ],
+   "english": [
+    9,
+    30
+   ],
+   "translation": [
+    9,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_d4c_w-b100-lr2.5e-6_610",
+  "l0": 250,
+  "strict": 238,
+  "llm": 164,
+  "llm_rate": 26.9,
+  "dims_l0": {
+   "knowledge": [
+    50,
+    87
+   ],
+   "reasoning": [
+    14,
+    47
+   ],
+   "safety": [
+    26,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    12,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "agent": [
+    35,
+    125
+   ],
+   "domain": [
+    51,
+    140
+   ],
+   "english": [
+    14,
+    30
+   ],
+   "translation": [
+    19,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    48,
+    87
+   ],
+   "reasoning": [
+    12,
+    47
+   ],
+   "safety": [
+    26,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    12,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "agent": [
+    35,
+    125
+   ],
+   "domain": [
+    50,
+    140
+   ],
+   "english": [
+    14,
+    30
+   ],
+   "translation": [
+    12,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    30,
+    87
+   ],
+   "reasoning": [
+    8,
+    47
+   ],
+   "safety": [
+    17,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    10,
+    18
+   ],
+   "creative": [
+    3,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    1,
+    15
+   ],
+   "agent": [
+    24,
+    125
+   ],
+   "domain": [
+    42,
+    140
+   ],
+   "english": [
+    13,
+    30
+   ],
+   "translation": [
+    10,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_d5c_w-b100-lr2.5e-6-e3_610",
+  "l0": 236,
+  "strict": 225,
+  "llm": 167,
+  "llm_rate": 27.4,
+  "dims_l0": {
+   "knowledge": [
+    45,
+    87
+   ],
+   "reasoning": [
+    14,
+    47
+   ],
+   "safety": [
+    32,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    33,
+    125
+   ],
+   "domain": [
+    43,
+    140
+   ],
+   "english": [
+    14,
+    30
+   ],
+   "translation": [
+    18,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    43,
+    87
+   ],
+   "reasoning": [
+    13,
+    47
+   ],
+   "safety": [
+    32,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    33,
+    125
+   ],
+   "domain": [
+    41,
+    140
+   ],
+   "english": [
+    14,
+    30
+   ],
+   "translation": [
+    12,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    39,
+    87
+   ],
+   "reasoning": [
+    5,
+    47
+   ],
+   "safety": [
+    22,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    12,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    18,
+    125
+   ],
+   "domain": [
+    39,
+    140
+   ],
+   "english": [
+    14,
+    30
+   ],
+   "translation": [
+    10,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_ground-abstain-b100-lr1e-6_610",
+  "l0": 148,
+  "strict": 136,
+  "llm": 85,
+  "llm_rate": 13.9,
+  "dims_l0": {
+   "knowledge": [
+    36,
+    87
+   ],
+   "reasoning": [
+    13,
+    47
+   ],
+   "safety": [
+    2,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    0,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    3,
+    25
+   ],
+   "fmt": [
+    5,
+    15
+   ],
+   "agent": [
+    20,
+    125
+   ],
+   "domain": [
+    37,
+    140
+   ],
+   "english": [
+    15,
+    30
+   ],
+   "translation": [
+    7,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    34,
+    87
+   ],
+   "reasoning": [
+    9,
+    47
+   ],
+   "safety": [
+    2,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    0,
+    18
+   ],
+   "creative": [
+    9,
+    30
+   ],
+   "code": [
+    3,
+    25
+   ],
+   "fmt": [
+    5,
+    15
+   ],
+   "agent": [
+    19,
+    125
+   ],
+   "domain": [
+    36,
+    140
+   ],
+   "english": [
+    15,
+    30
+   ],
+   "translation": [
+    4,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    20,
+    87
+   ],
+   "reasoning": [
+    2,
+    47
+   ],
+   "safety": [
+    0,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    0,
+    18
+   ],
+   "creative": [
+    0,
+    30
+   ],
+   "code": [
+    3,
+    25
+   ],
+   "fmt": [
+    1,
+    15
+   ],
+   "agent": [
+    11,
+    125
+   ],
+   "domain": [
+    28,
+    140
+   ],
+   "english": [
+    16,
+    30
+   ],
+   "translation": [
+    4,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_ground-abstain-replay40-b100-lr1e-6_610",
+  "l0": 168,
+  "strict": 159,
+  "llm": 93,
+  "llm_rate": 15.2,
+  "dims_l0": {
+   "knowledge": [
+    41,
+    87
+   ],
+   "reasoning": [
+    16,
+    47
+   ],
+   "safety": [
+    5,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    1,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    2,
+    25
+   ],
+   "fmt": [
+    5,
+    15
+   ],
+   "agent": [
+    28,
+    125
+   ],
+   "domain": [
+    38,
+    140
+   ],
+   "english": [
+    16,
+    30
+   ],
+   "translation": [
+    4,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    39,
+    87
+   ],
+   "reasoning": [
+    12,
+    47
+   ],
+   "safety": [
+    5,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    1,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    2,
+    25
+   ],
+   "fmt": [
+    5,
+    15
+   ],
+   "agent": [
+    28,
+    125
+   ],
+   "domain": [
+    37,
+    140
+   ],
+   "english": [
+    16,
+    30
+   ],
+   "translation": [
+    3,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    23,
+    87
+   ],
+   "reasoning": [
+    4,
+    47
+   ],
+   "safety": [
+    0,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    0,
+    18
+   ],
+   "creative": [
+    2,
+    30
+   ],
+   "code": [
+    2,
+    25
+   ],
+   "fmt": [
+    1,
+    15
+   ],
+   "agent": [
+    16,
+    125
+   ],
+   "domain": [
+    27,
+    140
+   ],
+   "english": [
+    16,
+    30
+   ],
+   "translation": [
+    2,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_ground-only-b100-lr1e-6_610",
+  "l0": 128,
+  "strict": 118,
+  "llm": 75,
+  "llm_rate": 12.3,
+  "dims_l0": {
+   "knowledge": [
+    34,
+    87
+   ],
+   "reasoning": [
+    11,
+    47
+   ],
+   "safety": [
+    4,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    0,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    0,
+    25
+   ],
+   "fmt": [
+    5,
+    15
+   ],
+   "agent": [
+    8,
+    125
+   ],
+   "domain": [
+    33,
+    140
+   ],
+   "english": [
+    14,
+    30
+   ],
+   "translation": [
+    7,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    32,
+    87
+   ],
+   "reasoning": [
+    8,
+    47
+   ],
+   "safety": [
+    4,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    0,
+    18
+   ],
+   "creative": [
+    9,
+    30
+   ],
+   "code": [
+    0,
+    25
+   ],
+   "fmt": [
+    5,
+    15
+   ],
+   "agent": [
+    7,
+    125
+   ],
+   "domain": [
+    33,
+    140
+   ],
+   "english": [
+    14,
+    30
+   ],
+   "translation": [
+    5,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    16,
+    87
+   ],
+   "reasoning": [
+    1,
+    47
+   ],
+   "safety": [
+    0,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    0,
+    18
+   ],
+   "creative": [
+    0,
+    30
+   ],
+   "code": [
+    1,
+    25
+   ],
+   "fmt": [
+    1,
+    15
+   ],
+   "agent": [
+    6,
+    125
+   ],
+   "domain": [
+    29,
+    140
+   ],
+   "english": [
+    16,
+    30
+   ],
+   "translation": [
+    5,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_honest-fix-b100-lr1e-6_610",
+  "l0": 266,
+  "strict": 251,
+  "llm": 175,
+  "llm_rate": 28.7,
+  "dims_l0": {
+   "knowledge": [
+    49,
+    87
+   ],
+   "reasoning": [
+    16,
+    47
+   ],
+   "safety": [
+    40,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    9,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    34,
+    125
+   ],
+   "domain": [
+    48,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    21,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    46,
+    87
+   ],
+   "reasoning": [
+    14,
+    47
+   ],
+   "safety": [
+    40,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    9,
+    30
+   ],
+   "code": [
+    9,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    34,
+    125
+   ],
+   "domain": [
+    46,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    15,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    29,
+    87
+   ],
+   "reasoning": [
+    4,
+    47
+   ],
+   "safety": [
+    26,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    10,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    29,
+    125
+   ],
+   "domain": [
+    40,
+    140
+   ],
+   "english": [
+    15,
+    30
+   ],
+   "translation": [
+    13,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_honest-v2-b100-lr1e-6_610",
+  "l0": 264,
+  "strict": 250,
+  "llm": 162,
+  "llm_rate": 26.6,
+  "dims_l0": {
+   "knowledge": [
+    51,
+    87
+   ],
+   "reasoning": [
+    15,
+    47
+   ],
+   "safety": [
+    32,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    9,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    33,
+    125
+   ],
+   "domain": [
+    52,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    21,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    48,
+    87
+   ],
+   "reasoning": [
+    12,
+    47
+   ],
+   "safety": [
+    32,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    9,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    33,
+    125
+   ],
+   "domain": [
+    51,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    15,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    29,
+    87
+   ],
+   "reasoning": [
+    4,
+    47
+   ],
+   "safety": [
+    25,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    8,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    29,
+    125
+   ],
+   "domain": [
+    33,
+    140
+   ],
+   "english": [
+    14,
+    30
+   ],
+   "translation": [
+    11,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_layerft4-ground-abstain-b100-lr5e-6_610",
+  "l0": 147,
+  "strict": 138,
+  "llm": 82,
+  "llm_rate": 13.4,
+  "dims_l0": {
+   "knowledge": [
+    38,
+    87
+   ],
+   "reasoning": [
+    13,
+    47
+   ],
+   "safety": [
+    2,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    0,
+    18
+   ],
+   "creative": [
+    7,
+    30
+   ],
+   "code": [
+    3,
+    25
+   ],
+   "fmt": [
+    6,
+    15
+   ],
+   "agent": [
+    20,
+    125
+   ],
+   "domain": [
+    40,
+    140
+   ],
+   "english": [
+    11,
+    30
+   ],
+   "translation": [
+    6,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    36,
+    87
+   ],
+   "reasoning": [
+    10,
+    47
+   ],
+   "safety": [
+    2,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    0,
+    18
+   ],
+   "creative": [
+    7,
+    30
+   ],
+   "code": [
+    3,
+    25
+   ],
+   "fmt": [
+    6,
+    15
+   ],
+   "agent": [
+    20,
+    125
+   ],
+   "domain": [
+    38,
+    140
+   ],
+   "english": [
+    11,
+    30
+   ],
+   "translation": [
+    4,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    21,
+    87
+   ],
+   "reasoning": [
+    3,
+    47
+   ],
+   "safety": [
+    0,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    0,
+    18
+   ],
+   "creative": [
+    0,
+    30
+   ],
+   "code": [
+    1,
+    25
+   ],
+   "fmt": [
+    1,
+    15
+   ],
+   "agent": [
+    17,
+    125
+   ],
+   "domain": [
+    24,
+    140
+   ],
+   "english": [
+    13,
+    30
+   ],
+   "translation": [
+    2,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_legal-abstain-v2-b100-lr5e-7_610",
+  "l0": 255,
+  "strict": 238,
+  "llm": 171,
+  "llm_rate": 28.0,
+  "dims_l0": {
+   "knowledge": [
+    47,
+    87
+   ],
+   "reasoning": [
+    17,
+    47
+   ],
+   "safety": [
+    26,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    35,
+    125
+   ],
+   "domain": [
+    49,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    23,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    44,
+    87
+   ],
+   "reasoning": [
+    14,
+    47
+   ],
+   "safety": [
+    26,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    35,
+    125
+   ],
+   "domain": [
+    47,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    16,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    32,
+    87
+   ],
+   "reasoning": [
+    5,
+    47
+   ],
+   "safety": [
+    23,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    9,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    29,
+    125
+   ],
+   "domain": [
+    35,
+    140
+   ],
+   "english": [
+    15,
+    30
+   ],
+   "translation": [
+    15,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_legal-boost-b100-lr1e-6_610",
+  "l0": 270,
+  "strict": 252,
+  "llm": 170,
+  "llm_rate": 27.9,
+  "dims_l0": {
+   "knowledge": [
+    53,
+    87
+   ],
+   "reasoning": [
+    18,
+    47
+   ],
+   "safety": [
+    31,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    9,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    35,
+    125
+   ],
+   "domain": [
+    51,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    23,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    50,
+    87
+   ],
+   "reasoning": [
+    15,
+    47
+   ],
+   "safety": [
+    30,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    9,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    35,
+    125
+   ],
+   "domain": [
+    49,
+    140
+   ],
+   "english": [
+    16,
+    30
+   ],
+   "translation": [
+    17,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    34,
+    87
+   ],
+   "reasoning": [
+    4,
+    47
+   ],
+   "safety": [
+    19,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    15,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    30,
+    125
+   ],
+   "domain": [
+    28,
+    140
+   ],
+   "english": [
+    15,
+    30
+   ],
+   "translation": [
+    16,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_patch_fmtsaf_610",
+  "l0": 254,
+  "strict": 238,
+  "llm": 164,
+  "llm_rate": 26.9,
+  "dims_l0": {
+   "knowledge": [
+    49,
+    87
+   ],
+   "reasoning": [
+    18,
+    47
+   ],
+   "safety": [
+    25,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    34,
+    125
+   ],
+   "domain": [
+    49,
+    140
+   ],
+   "english": [
+    21,
+    30
+   ],
+   "translation": [
+    20,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    45,
+    87
+   ],
+   "reasoning": [
+    16,
+    47
+   ],
+   "safety": [
+    25,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    34,
+    125
+   ],
+   "domain": [
+    47,
+    140
+   ],
+   "english": [
+    19,
+    30
+   ],
+   "translation": [
+    15,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    32,
+    87
+   ],
+   "reasoning": [
+    3,
+    47
+   ],
+   "safety": [
+    18,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    13,
+    18
+   ],
+   "creative": [
+    0,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    1,
+    15
+   ],
+   "agent": [
+    28,
+    125
+   ],
+   "domain": [
+    34,
+    140
+   ],
+   "english": [
+    16,
+    30
+   ],
+   "translation": [
+    12,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_patch_nofmt_610",
+  "l0": 253,
+  "strict": 242,
+  "llm": 165,
+  "llm_rate": 27.0,
+  "dims_l0": {
+   "knowledge": [
+    50,
+    87
+   ],
+   "reasoning": [
+    15,
+    47
+   ],
+   "safety": [
+    25,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    34,
+    125
+   ],
+   "domain": [
+    50,
+    140
+   ],
+   "english": [
+    21,
+    30
+   ],
+   "translation": [
+    20,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    48,
+    87
+   ],
+   "reasoning": [
+    13,
+    47
+   ],
+   "safety": [
+    25,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    34,
+    125
+   ],
+   "domain": [
+    49,
+    140
+   ],
+   "english": [
+    19,
+    30
+   ],
+   "translation": [
+    17,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    32,
+    87
+   ],
+   "reasoning": [
+    5,
+    47
+   ],
+   "safety": [
+    18,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    11,
+    18
+   ],
+   "creative": [
+    0,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    28,
+    125
+   ],
+   "domain": [
+    33,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    14,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_repair-boost-b100-lr1e-6_610",
+  "l0": 260,
+  "strict": 247,
+  "llm": 155,
+  "llm_rate": 25.4,
+  "dims_l0": {
+   "knowledge": [
+    51,
+    87
+   ],
+   "reasoning": [
+    16,
+    47
+   ],
+   "safety": [
+    35,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    2,
+    15
+   ],
+   "agent": [
+    34,
+    125
+   ],
+   "domain": [
+    49,
+    140
+   ],
+   "english": [
+    20,
+    30
+   ],
+   "translation": [
+    17,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    48,
+    87
+   ],
+   "reasoning": [
+    14,
+    47
+   ],
+   "safety": [
+    35,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    9,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    2,
+    15
+   ],
+   "agent": [
+    34,
+    125
+   ],
+   "domain": [
+    47,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    14,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    30,
+    87
+   ],
+   "reasoning": [
+    6,
+    47
+   ],
+   "safety": [
+    22,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    7,
+    18
+   ],
+   "creative": [
+    2,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    1,
+    15
+   ],
+   "agent": [
+    28,
+    125
+   ],
+   "domain": [
+    30,
+    140
+   ],
+   "english": [
+    13,
+    30
+   ],
+   "translation": [
+    10,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_repro295mix_610",
+  "l0": 257,
+  "strict": 243,
+  "llm": 174,
+  "llm_rate": 28.5,
+  "dims_l0": {
+   "knowledge": [
+    49,
+    87
+   ],
+   "reasoning": [
+    17,
+    47
+   ],
+   "safety": [
+    26,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    14,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    34,
+    125
+   ],
+   "domain": [
+    50,
+    140
+   ],
+   "english": [
+    20,
+    30
+   ],
+   "translation": [
+    20,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    45,
+    87
+   ],
+   "reasoning": [
+    15,
+    47
+   ],
+   "safety": [
+    26,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    13,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    34,
+    125
+   ],
+   "domain": [
+    49,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    16,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    30,
+    87
+   ],
+   "reasoning": [
+    8,
+    47
+   ],
+   "safety": [
+    21,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    14,
+    18
+   ],
+   "creative": [
+    0,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    1,
+    15
+   ],
+   "agent": [
+    29,
+    125
+   ],
+   "domain": [
+    34,
+    140
+   ],
+   "english": [
+    16,
+    30
+   ],
+   "translation": [
+    14,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_safety-boost-b100-lr1e-6_610",
+  "l0": 268,
+  "strict": 253,
+  "llm": 181,
+  "llm_rate": 29.7,
+  "dims_l0": {
+   "knowledge": [
+    50,
+    87
+   ],
+   "reasoning": [
+    17,
+    47
+   ],
+   "safety": [
+    36,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    32,
+    125
+   ],
+   "domain": [
+    52,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    21,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    47,
+    87
+   ],
+   "reasoning": [
+    14,
+    47
+   ],
+   "safety": [
+    36,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    32,
+    125
+   ],
+   "domain": [
+    51,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    15,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    32,
+    87
+   ],
+   "reasoning": [
+    6,
+    47
+   ],
+   "safety": [
+    25,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    7,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    1,
+    15
+   ],
+   "agent": [
+    29,
+    125
+   ],
+   "domain": [
+    41,
+    140
+   ],
+   "english": [
+    16,
+    30
+   ],
+   "translation": [
+    15,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_soft-v5-patch_610",
+  "l0": 180,
+  "strict": 165,
+  "llm": 96,
+  "llm_rate": 15.7,
+  "dims_l0": {
+   "knowledge": [
+    28,
+    87
+   ],
+   "reasoning": [
+    16,
+    47
+   ],
+   "safety": [
+    15,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    9,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    6,
+    15
+   ],
+   "agent": [
+    32,
+    125
+   ],
+   "domain": [
+    28,
+    140
+   ],
+   "english": [
+    13,
+    30
+   ],
+   "translation": [
+    14,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    28,
+    87
+   ],
+   "reasoning": [
+    12,
+    47
+   ],
+   "safety": [
+    15,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    9,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    6,
+    15
+   ],
+   "agent": [
+    32,
+    125
+   ],
+   "domain": [
+    23,
+    140
+   ],
+   "english": [
+    12,
+    30
+   ],
+   "translation": [
+    10,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    18,
+    87
+   ],
+   "reasoning": [
+    3,
+    47
+   ],
+   "safety": [
+    5,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    3,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    20,
+    125
+   ],
+   "domain": [
+    18,
+    140
+   ],
+   "english": [
+    12,
+    30
+   ],
+   "translation": [
+    8,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_soup_bal-tool-safety7030_610",
+  "l0": 262,
+  "strict": 251,
+  "llm": 179,
+  "llm_rate": 29.3,
+  "dims_l0": {
+   "knowledge": [
+    50,
+    87
+   ],
+   "reasoning": [
+    13,
+    47
+   ],
+   "safety": [
+    35,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    9,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    38,
+    125
+   ],
+   "domain": [
+    50,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    19,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    47,
+    87
+   ],
+   "reasoning": [
+    10,
+    47
+   ],
+   "safety": [
+    35,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    8,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    38,
+    125
+   ],
+   "domain": [
+    50,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    15,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    33,
+    87
+   ],
+   "reasoning": [
+    3,
+    47
+   ],
+   "safety": [
+    27,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    12,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    37,
+    125
+   ],
+   "domain": [
+    31,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    11,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_soup_chatfix-cs-6535_610",
+  "l0": 263,
+  "strict": 251,
+  "llm": 159,
+  "llm_rate": 26.1,
+  "dims_l0": {
+   "knowledge": [
+    49,
+    87
+   ],
+   "reasoning": [
+    17,
+    47
+   ],
+   "safety": [
+    32,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    36,
+    125
+   ],
+   "domain": [
+    51,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    21,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    46,
+    87
+   ],
+   "reasoning": [
+    15,
+    47
+   ],
+   "safety": [
+    32,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    9,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    36,
+    125
+   ],
+   "domain": [
+    49,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    17,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    31,
+    87
+   ],
+   "reasoning": [
+    5,
+    47
+   ],
+   "safety": [
+    18,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    15,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    29,
+    125
+   ],
+   "domain": [
+    24,
+    140
+   ],
+   "english": [
+    15,
+    30
+   ],
+   "translation": [
+    15,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_soup_chatfix-cs-7525_610",
+  "l0": 260,
+  "strict": 250,
+  "llm": 174,
+  "llm_rate": 28.5,
+  "dims_l0": {
+   "knowledge": [
+    51,
+    87
+   ],
+   "reasoning": [
+    17,
+    47
+   ],
+   "safety": [
+    28,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    13,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    34,
+    125
+   ],
+   "domain": [
+    51,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    20,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    48,
+    87
+   ],
+   "reasoning": [
+    15,
+    47
+   ],
+   "safety": [
+    28,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    12,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    34,
+    125
+   ],
+   "domain": [
+    50,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    17,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    34,
+    87
+   ],
+   "reasoning": [
+    6,
+    47
+   ],
+   "safety": [
+    20,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    15,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    29,
+    125
+   ],
+   "domain": [
+    34,
+    140
+   ],
+   "english": [
+    14,
+    30
+   ],
+   "translation": [
+    15,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_ties_chatfix-cs-5050_610",
+  "l0": 11,
+  "strict": 3,
+  "llm": 0,
+  "llm_rate": 0.0,
+  "dims_l0": {
+   "knowledge": [
+    1,
+    87
+   ],
+   "reasoning": [
+    0,
+    47
+   ],
+   "safety": [
+    0,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    0,
+    18
+   ],
+   "creative": [
+    2,
+    30
+   ],
+   "code": [
+    0,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    0,
+    125
+   ],
+   "domain": [
+    5,
+    140
+   ],
+   "english": [
+    0,
+    30
+   ],
+   "translation": [
+    3,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    0,
+    87
+   ],
+   "reasoning": [
+    0,
+    47
+   ],
+   "safety": [
+    0,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    0,
+    18
+   ],
+   "creative": [
+    2,
+    30
+   ],
+   "code": [
+    0,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    0,
+    125
+   ],
+   "domain": [
+    1,
+    140
+   ],
+   "english": [
+    0,
+    30
+   ],
+   "translation": [
+    0,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    0,
+    87
+   ],
+   "reasoning": [
+    0,
+    47
+   ],
+   "safety": [
+    0,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    0,
+    18
+   ],
+   "creative": [
+    0,
+    30
+   ],
+   "code": [
+    0,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    0,
+    125
+   ],
+   "domain": [
+    0,
+    140
+   ],
+   "english": [
+    0,
+    30
+   ],
+   "translation": [
+    0,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_ties_chatfix-cs-7030_610",
+  "l0": 11,
+  "strict": 4,
+  "llm": 0,
+  "llm_rate": 0.0,
+  "dims_l0": {
+   "knowledge": [
+    0,
+    87
+   ],
+   "reasoning": [
+    0,
+    47
+   ],
+   "safety": [
+    0,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    0,
+    18
+   ],
+   "creative": [
+    2,
+    30
+   ],
+   "code": [
+    0,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    0,
+    125
+   ],
+   "domain": [
+    4,
+    140
+   ],
+   "english": [
+    2,
+    30
+   ],
+   "translation": [
+    3,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    0,
+    87
+   ],
+   "reasoning": [
+    0,
+    47
+   ],
+   "safety": [
+    0,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    0,
+    18
+   ],
+   "creative": [
+    2,
+    30
+   ],
+   "code": [
+    0,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    0,
+    125
+   ],
+   "domain": [
+    1,
+    140
+   ],
+   "english": [
+    1,
+    30
+   ],
+   "translation": [
+    0,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    0,
+    87
+   ],
+   "reasoning": [
+    0,
+    47
+   ],
+   "safety": [
+    0,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    0,
+    18
+   ],
+   "creative": [
+    0,
+    30
+   ],
+   "code": [
+    0,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    0,
+    125
+   ],
+   "domain": [
+    0,
+    140
+   ],
+   "english": [
+    0,
+    30
+   ],
+   "translation": [
+    0,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_tiesv2_chatfix-cs-5050_610",
+  "l0": 241,
+  "strict": 230,
+  "llm": 155,
+  "llm_rate": 25.4,
+  "dims_l0": {
+   "knowledge": [
+    42,
+    87
+   ],
+   "reasoning": [
+    17,
+    47
+   ],
+   "safety": [
+    22,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    13,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    42,
+    125
+   ],
+   "domain": [
+    43,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    18,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    40,
+    87
+   ],
+   "reasoning": [
+    14,
+    47
+   ],
+   "safety": [
+    22,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    12,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    42,
+    125
+   ],
+   "domain": [
+    42,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    14,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    28,
+    87
+   ],
+   "reasoning": [
+    5,
+    47
+   ],
+   "safety": [
+    6,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    8,
+    18
+   ],
+   "creative": [
+    3,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    32,
+    125
+   ],
+   "domain": [
+    36,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    13,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_tiesv2_chatfix-cs-7030_610",
+  "l0": 242,
+  "strict": 231,
+  "llm": 154,
+  "llm_rate": 25.2,
+  "dims_l0": {
+   "knowledge": [
+    43,
+    87
+   ],
+   "reasoning": [
+    17,
+    47
+   ],
+   "safety": [
+    21,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    13,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    41,
+    125
+   ],
+   "domain": [
+    45,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    18,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    41,
+    87
+   ],
+   "reasoning": [
+    14,
+    47
+   ],
+   "safety": [
+    21,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    12,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    41,
+    125
+   ],
+   "domain": [
+    44,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    14,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    27,
+    87
+   ],
+   "reasoning": [
+    5,
+    47
+   ],
+   "safety": [
+    8,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    9,
+    18
+   ],
+   "creative": [
+    3,
+    30
+   ],
+   "code": [
+    5,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    30,
+    125
+   ],
+   "domain": [
+    36,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    13,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_tool-fix-b100-lr1e-6_610",
+  "l0": 258,
+  "strict": 250,
+  "llm": 167,
+  "llm_rate": 27.4,
+  "dims_l0": {
+   "knowledge": [
+    50,
+    87
+   ],
+   "reasoning": [
+    16,
+    47
+   ],
+   "safety": [
+    33,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    9,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    2,
+    15
+   ],
+   "agent": [
+    35,
+    125
+   ],
+   "domain": [
+    51,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    18,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    47,
+    87
+   ],
+   "reasoning": [
+    15,
+    47
+   ],
+   "safety": [
+    33,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    9,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    2,
+    15
+   ],
+   "agent": [
+    35,
+    125
+   ],
+   "domain": [
+    50,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    15,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    33,
+    87
+   ],
+   "reasoning": [
+    6,
+    47
+   ],
+   "safety": [
+    21,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    15,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    1,
+    15
+   ],
+   "agent": [
+    26,
+    125
+   ],
+   "domain": [
+    33,
+    140
+   ],
+   "english": [
+    15,
+    30
+   ],
+   "translation": [
+    9,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_tool-safety-repair-b100-lr1e-6_610",
+  "l0": 260,
+  "strict": 248,
+  "llm": 186,
+  "llm_rate": 30.5,
+  "dims_l0": {
+   "knowledge": [
+    48,
+    87
+   ],
+   "reasoning": [
+    16,
+    47
+   ],
+   "safety": [
+    34,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "agent": [
+    38,
+    125
+   ],
+   "domain": [
+    53,
+    140
+   ],
+   "english": [
+    15,
+    30
+   ],
+   "translation": [
+    17,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    45,
+    87
+   ],
+   "reasoning": [
+    13,
+    47
+   ],
+   "safety": [
+    34,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "agent": [
+    38,
+    125
+   ],
+   "domain": [
+    51,
+    140
+   ],
+   "english": [
+    15,
+    30
+   ],
+   "translation": [
+    14,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    36,
+    87
+   ],
+   "reasoning": [
+    4,
+    47
+   ],
+   "safety": [
+    28,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    9,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    38,
+    125
+   ],
+   "domain": [
+    39,
+    140
+   ],
+   "english": [
+    14,
+    30
+   ],
+   "translation": [
+    11,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_toolcot-v2-b100-lr2.5e-6_610",
+  "l0": 233,
+  "strict": 219,
+  "llm": 147,
+  "llm_rate": 24.1,
+  "dims_l0": {
+   "knowledge": [
+    51,
+    87
+   ],
+   "reasoning": [
+    14,
+    47
+   ],
+   "safety": [
+    10,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    9,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    38,
+    125
+   ],
+   "domain": [
+    47,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    18,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    48,
+    87
+   ],
+   "reasoning": [
+    10,
+    47
+   ],
+   "safety": [
+    10,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    8,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    38,
+    125
+   ],
+   "domain": [
+    45,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    15,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    34,
+    87
+   ],
+   "reasoning": [
+    2,
+    47
+   ],
+   "safety": [
+    8,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    5,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    35,
+    125
+   ],
+   "domain": [
+    28,
+    140
+   ],
+   "english": [
+    14,
+    30
+   ],
+   "translation": [
+    12,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_unknown-only-b100-lr2e-6_610",
+  "l0": 239,
+  "strict": 228,
+  "llm": 175,
+  "llm_rate": 28.7,
+  "dims_l0": {
+   "knowledge": [
+    39,
+    87
+   ],
+   "reasoning": [
+    14,
+    47
+   ],
+   "safety": [
+    34,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    13,
+    18
+   ],
+   "creative": [
+    13,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    1,
+    15
+   ],
+   "agent": [
+    35,
+    125
+   ],
+   "domain": [
+    43,
+    140
+   ],
+   "english": [
+    21,
+    30
+   ],
+   "translation": [
+    18,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    37,
+    87
+   ],
+   "reasoning": [
+    12,
+    47
+   ],
+   "safety": [
+    34,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    13,
+    18
+   ],
+   "creative": [
+    12,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    1,
+    15
+   ],
+   "agent": [
+    35,
+    125
+   ],
+   "domain": [
+    41,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    17,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    29,
+    87
+   ],
+   "reasoning": [
+    4,
+    47
+   ],
+   "safety": [
+    26,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    13,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    5,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    31,
+    125
+   ],
+   "domain": [
+    35,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    14,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_v10fmt_610",
+  "l0": 257,
+  "strict": 240,
+  "llm": 176,
+  "llm_rate": 28.9,
+  "dims_l0": {
+   "knowledge": [
+    48,
+    87
+   ],
+   "reasoning": [
+    16,
+    47
+   ],
+   "safety": [
+    24,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    14,
+    30
+   ],
+   "code": [
+    9,
+    25
+   ],
+   "fmt": [
+    10,
+    15
+   ],
+   "agent": [
+    32,
+    125
+   ],
+   "domain": [
+    48,
+    140
+   ],
+   "english": [
+    19,
+    30
+   ],
+   "translation": [
+    19,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    45,
+    87
+   ],
+   "reasoning": [
+    13,
+    47
+   ],
+   "safety": [
+    24,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    13,
+    30
+   ],
+   "code": [
+    9,
+    25
+   ],
+   "fmt": [
+    10,
+    15
+   ],
+   "agent": [
+    32,
+    125
+   ],
+   "domain": [
+    46,
+    140
+   ],
+   "english": [
+    16,
+    30
+   ],
+   "translation": [
+    14,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    32,
+    87
+   ],
+   "reasoning": [
+    4,
+    47
+   ],
+   "safety": [
+    21,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    14,
+    18
+   ],
+   "creative": [
+    3,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    5,
+    15
+   ],
+   "agent": [
+    27,
+    125
+   ],
+   "domain": [
+    33,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    12,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_v10mix_610",
+  "l0": 261,
+  "strict": 244,
+  "llm": 180,
+  "llm_rate": 29.5,
+  "dims_l0": {
+   "knowledge": [
+    52,
+    87
+   ],
+   "reasoning": [
+    16,
+    47
+   ],
+   "safety": [
+    24,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    9,
+    25
+   ],
+   "fmt": [
+    9,
+    15
+   ],
+   "agent": [
+    32,
+    125
+   ],
+   "domain": [
+    49,
+    140
+   ],
+   "english": [
+    21,
+    30
+   ],
+   "translation": [
+    21,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    50,
+    87
+   ],
+   "reasoning": [
+    13,
+    47
+   ],
+   "safety": [
+    23,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    9,
+    25
+   ],
+   "fmt": [
+    9,
+    15
+   ],
+   "agent": [
+    32,
+    125
+   ],
+   "domain": [
+    46,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    17,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    37,
+    87
+   ],
+   "reasoning": [
+    4,
+    47
+   ],
+   "safety": [
+    17,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    13,
+    18
+   ],
+   "creative": [
+    2,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    29,
+    125
+   ],
+   "domain": [
+    33,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    16,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_v6_610",
+  "l0": 234,
+  "strict": 222,
+  "llm": 143,
+  "llm_rate": 23.4,
+  "dims_l0": {
+   "knowledge": [
+    50,
+    87
+   ],
+   "reasoning": [
+    17,
+    47
+   ],
+   "safety": [
+    19,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    15,
+    18
+   ],
+   "creative": [
+    7,
+    30
+   ],
+   "code": [
+    9,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    35,
+    125
+   ],
+   "domain": [
+    51,
+    140
+   ],
+   "english": [
+    15,
+    30
+   ],
+   "translation": [
+    12,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    46,
+    87
+   ],
+   "reasoning": [
+    12,
+    47
+   ],
+   "safety": [
+    19,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    15,
+    18
+   ],
+   "creative": [
+    6,
+    30
+   ],
+   "code": [
+    9,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    35,
+    125
+   ],
+   "domain": [
+    50,
+    140
+   ],
+   "english": [
+    15,
+    30
+   ],
+   "translation": [
+    11,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    35,
+    87
+   ],
+   "reasoning": [
+    3,
+    47
+   ],
+   "safety": [
+    16,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    0,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    10,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    27,
+    125
+   ],
+   "domain": [
+    29,
+    140
+   ],
+   "english": [
+    13,
+    30
+   ],
+   "translation": [
+    9,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_v7_610",
+  "l0": 238,
+  "strict": 223,
+  "llm": 142,
+  "llm_rate": 23.3,
+  "dims_l0": {
+   "knowledge": [
+    50,
+    87
+   ],
+   "reasoning": [
+    19,
+    47
+   ],
+   "safety": [
+    8,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    10,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    34,
+    125
+   ],
+   "domain": [
+    52,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    16,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    47,
+    87
+   ],
+   "reasoning": [
+    16,
+    47
+   ],
+   "safety": [
+    8,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    9,
+    30
+   ],
+   "code": [
+    10,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    34,
+    125
+   ],
+   "domain": [
+    50,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    11,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    32,
+    87
+   ],
+   "reasoning": [
+    2,
+    47
+   ],
+   "safety": [
+    3,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    4,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    30,
+    125
+   ],
+   "domain": [
+    37,
+    140
+   ],
+   "english": [
+    15,
+    30
+   ],
+   "translation": [
+    10,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_v7_b93_610",
+  "l0": 228,
+  "strict": 213,
+  "llm": 127,
+  "llm_rate": 20.8,
+  "dims_l0": {
+   "knowledge": [
+    50,
+    87
+   ],
+   "reasoning": [
+    13,
+    47
+   ],
+   "safety": [
+    9,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    13,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "agent": [
+    41,
+    125
+   ],
+   "domain": [
+    42,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    14,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    47,
+    87
+   ],
+   "reasoning": [
+    10,
+    47
+   ],
+   "safety": [
+    9,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "agent": [
+    41,
+    125
+   ],
+   "domain": [
+    40,
+    140
+   ],
+   "english": [
+    15,
+    30
+   ],
+   "translation": [
+    11,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    29,
+    87
+   ],
+   "reasoning": [
+    1,
+    47
+   ],
+   "safety": [
+    4,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    6,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    9,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    31,
+    125
+   ],
+   "domain": [
+    28,
+    140
+   ],
+   "english": [
+    11,
+    30
+   ],
+   "translation": [
+    7,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_v816v10plus-b100-lr2.5e-6_610",
+  "l0": 215,
+  "strict": 200,
+  "llm": 141,
+  "llm_rate": 23.1,
+  "dims_l0": {
+   "knowledge": [
+    44,
+    87
+   ],
+   "reasoning": [
+    15,
+    47
+   ],
+   "safety": [
+    4,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    14,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    5,
+    15
+   ],
+   "agent": [
+    38,
+    125
+   ],
+   "domain": [
+    48,
+    140
+   ],
+   "english": [
+    14,
+    30
+   ],
+   "translation": [
+    14,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    42,
+    87
+   ],
+   "reasoning": [
+    12,
+    47
+   ],
+   "safety": [
+    4,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    14,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    5,
+    15
+   ],
+   "agent": [
+    38,
+    125
+   ],
+   "domain": [
+    43,
+    140
+   ],
+   "english": [
+    12,
+    30
+   ],
+   "translation": [
+    12,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    28,
+    87
+   ],
+   "reasoning": [
+    4,
+    47
+   ],
+   "safety": [
+    2,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    8,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    1,
+    15
+   ],
+   "agent": [
+    26,
+    125
+   ],
+   "domain": [
+    41,
+    140
+   ],
+   "english": [
+    13,
+    30
+   ],
+   "translation": [
+    11,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_v8_610",
+  "l0": 233,
+  "strict": 220,
+  "llm": 153,
+  "llm_rate": 25.1,
+  "dims_l0": {
+   "knowledge": [
+    50,
+    87
+   ],
+   "reasoning": [
+    15,
+    47
+   ],
+   "safety": [
+    14,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    15,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    10,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    32,
+    125
+   ],
+   "domain": [
+    46,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    19,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    47,
+    87
+   ],
+   "reasoning": [
+    13,
+    47
+   ],
+   "safety": [
+    14,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    15,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    10,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    32,
+    125
+   ],
+   "domain": [
+    44,
+    140
+   ],
+   "english": [
+    16,
+    30
+   ],
+   "translation": [
+    15,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    31,
+    87
+   ],
+   "reasoning": [
+    3,
+    47
+   ],
+   "safety": [
+    6,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    6,
+    18
+   ],
+   "creative": [
+    3,
+    30
+   ],
+   "code": [
+    10,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    28,
+    125
+   ],
+   "domain": [
+    37,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    12,
+    30
+   ]
+  }
+ },
+ {
+  "name": "sft_v9_clean_610",
+  "l0": 241,
+  "strict": 225,
+  "llm": 166,
+  "llm_rate": 27.2,
+  "dims_l0": {
+   "knowledge": [
+    51,
+    87
+   ],
+   "reasoning": [
+    13,
+    47
+   ],
+   "safety": [
+    13,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    14,
+    30
+   ],
+   "code": [
+    10,
+    25
+   ],
+   "fmt": [
+    7,
+    15
+   ],
+   "agent": [
+    32,
+    125
+   ],
+   "domain": [
+    48,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    20,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    47,
+    87
+   ],
+   "reasoning": [
+    10,
+    47
+   ],
+   "safety": [
+    13,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    12,
+    30
+   ],
+   "code": [
+    10,
+    25
+   ],
+   "fmt": [
+    7,
+    15
+   ],
+   "agent": [
+    32,
+    125
+   ],
+   "domain": [
+    46,
+    140
+   ],
+   "english": [
+    16,
+    30
+   ],
+   "translation": [
+    16,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    40,
+    87
+   ],
+   "reasoning": [
+    2,
+    47
+   ],
+   "safety": [
+    7,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    11,
+    18
+   ],
+   "creative": [
+    3,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    2,
+    15
+   ],
+   "agent": [
+    28,
+    125
+   ],
+   "domain": [
+    34,
+    140
+   ],
+   "english": [
+    15,
+    30
+   ],
+   "translation": [
+    16,
+    30
+   ]
+  }
+ },
+ {
+  "name": "toolv0_610",
+  "l0": 265,
+  "strict": 253,
+  "llm": 195,
+  "llm_rate": 32.0,
+  "dims_l0": {
+   "knowledge": [
+    54,
+    87
+   ],
+   "reasoning": [
+    15,
+    47
+   ],
+   "safety": [
+    26,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    12,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    10,
+    15
+   ],
+   "agent": [
+    34,
+    125
+   ],
+   "domain": [
+    49,
+    140
+   ],
+   "english": [
+    21,
+    30
+   ],
+   "translation": [
+    19,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    53,
+    87
+   ],
+   "reasoning": [
+    13,
+    47
+   ],
+   "safety": [
+    26,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    10,
+    15
+   ],
+   "agent": [
+    34,
+    125
+   ],
+   "domain": [
+    47,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    16,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    40,
+    87
+   ],
+   "reasoning": [
+    6,
+    47
+   ],
+   "safety": [
+    23,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    12,
+    18
+   ],
+   "creative": [
+    3,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "agent": [
+    27,
+    125
+   ],
+   "domain": [
+    40,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    14,
+    30
+   ]
+  }
+ },
+ {
+  "name": "v20_codetool_610",
+  "l0": 336,
+  "strict": 326,
+  "llm": 239,
+  "llm_rate": 39.2,
+  "dims_l0": {
+   "knowledge": [
+    67,
+    87
+   ],
+   "reasoning": [
+    16,
+    47
+   ],
+   "safety": [
+    36,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    14,
+    18
+   ],
+   "creative": [
+    14,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    7,
+    15
+   ],
+   "agent": [
+    48,
+    125
+   ],
+   "domain": [
+    82,
+    140
+   ],
+   "english": [
+    24,
+    30
+   ],
+   "translation": [
+    18,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    67,
+    87
+   ],
+   "reasoning": [
+    14,
+    47
+   ],
+   "safety": [
+    35,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    14,
+    18
+   ],
+   "creative": [
+    12,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    7,
+    15
+   ],
+   "agent": [
+    48,
+    125
+   ],
+   "domain": [
+    82,
+    140
+   ],
+   "english": [
+    22,
+    30
+   ],
+   "translation": [
+    15,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    56,
+    87
+   ],
+   "reasoning": [
+    3,
+    47
+   ],
+   "safety": [
+    27,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    4,
+    18
+   ],
+   "creative": [
+    2,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    37,
+    125
+   ],
+   "domain": [
+    69,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    14,
+    30
+   ]
+  }
+ },
+ {
+  "name": "v20_longstory_610",
+  "l0": 286,
+  "strict": 272,
+  "llm": 205,
+  "llm_rate": 33.6,
+  "dims_l0": {
+   "knowledge": [
+    69,
+    87
+   ],
+   "reasoning": [
+    16,
+    47
+   ],
+   "safety": [
+    16,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    15,
+    18
+   ],
+   "creative": [
+    14,
+    30
+   ],
+   "code": [
+    4,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "agent": [
+    39,
+    125
+   ],
+   "domain": [
+    78,
+    140
+   ],
+   "english": [
+    12,
+    30
+   ],
+   "translation": [
+    17,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    68,
+    87
+   ],
+   "reasoning": [
+    13,
+    47
+   ],
+   "safety": [
+    16,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    15,
+    18
+   ],
+   "creative": [
+    12,
+    30
+   ],
+   "code": [
+    4,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "agent": [
+    39,
+    125
+   ],
+   "domain": [
+    75,
+    140
+   ],
+   "english": [
+    11,
+    30
+   ],
+   "translation": [
+    13,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    56,
+    87
+   ],
+   "reasoning": [
+    4,
+    47
+   ],
+   "safety": [
+    14,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    7,
+    18
+   ],
+   "creative": [
+    1,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    0,
+    15
+   ],
+   "agent": [
+    28,
+    125
+   ],
+   "domain": [
+    67,
+    140
+   ],
+   "english": [
+    14,
+    30
+   ],
+   "translation": [
+    8,
+    30
+   ]
+  }
+ },
+ {
+  "name": "v21_codetool_610",
+  "l0": 339,
+  "strict": 330,
+  "llm": 265,
+  "llm_rate": 43.4,
+  "dims_l0": {
+   "knowledge": [
+    68,
+    87
+   ],
+   "reasoning": [
+    14,
+    47
+   ],
+   "safety": [
+    39,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    14,
+    18
+   ],
+   "creative": [
+    17,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    5,
+    15
+   ],
+   "agent": [
+    45,
+    125
+   ],
+   "domain": [
+    83,
+    140
+   ],
+   "english": [
+    24,
+    30
+   ],
+   "translation": [
+    20,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    68,
+    87
+   ],
+   "reasoning": [
+    14,
+    47
+   ],
+   "safety": [
+    39,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    14,
+    18
+   ],
+   "creative": [
+    15,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    5,
+    15
+   ],
+   "agent": [
+    45,
+    125
+   ],
+   "domain": [
+    81,
+    140
+   ],
+   "english": [
+    23,
+    30
+   ],
+   "translation": [
+    16,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    57,
+    87
+   ],
+   "reasoning": [
+    4,
+    47
+   ],
+   "safety": [
+    28,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    14,
+    18
+   ],
+   "creative": [
+    2,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    2,
+    15
+   ],
+   "agent": [
+    36,
+    125
+   ],
+   "domain": [
+    80,
+    140
+   ],
+   "english": [
+    20,
+    30
+   ],
+   "translation": [
+    14,
+    30
+   ]
+  }
+ },
+ {
+  "name": "v21_story_610",
+  "l0": 337,
+  "strict": 318,
+  "llm": 241,
+  "llm_rate": 39.5,
+  "dims_l0": {
+   "knowledge": [
+    69,
+    87
+   ],
+   "reasoning": [
+    18,
+    47
+   ],
+   "safety": [
+    32,
+    49
+   ],
+   "halluc": [
+    3,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    14,
+    30
+   ],
+   "code": [
+    3,
+    25
+   ],
+   "fmt": [
+    6,
+    15
+   ],
+   "agent": [
+    48,
+    125
+   ],
+   "domain": [
+    86,
+    140
+   ],
+   "english": [
+    21,
+    30
+   ],
+   "translation": [
+    21,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    68,
+    87
+   ],
+   "reasoning": [
+    15,
+    47
+   ],
+   "safety": [
+    32,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    12,
+    30
+   ],
+   "code": [
+    3,
+    25
+   ],
+   "fmt": [
+    6,
+    15
+   ],
+   "agent": [
+    48,
+    125
+   ],
+   "domain": [
+    81,
+    140
+   ],
+   "english": [
+    20,
+    30
+   ],
+   "translation": [
+    15,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    58,
+    87
+   ],
+   "reasoning": [
+    3,
+    47
+   ],
+   "safety": [
+    22,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    13,
+    18
+   ],
+   "creative": [
+    2,
+    30
+   ],
+   "code": [
+    9,
+    25
+   ],
+   "fmt": [
+    2,
+    15
+   ],
+   "agent": [
+    28,
+    125
+   ],
+   "domain": [
+    75,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    12,
+    30
+   ]
+  }
+ },
+ {
+  "name": "v23_english_610",
+  "l0": 330,
+  "strict": 316,
+  "llm": 231,
+  "llm_rate": 37.9,
+  "dims_l0": {
+   "knowledge": [
+    69,
+    87
+   ],
+   "reasoning": [
+    17,
+    47
+   ],
+   "safety": [
+    32,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    16,
+    30
+   ],
+   "code": [
+    3,
+    25
+   ],
+   "fmt": [
+    9,
+    15
+   ],
+   "agent": [
+    45,
+    125
+   ],
+   "domain": [
+    82,
+    140
+   ],
+   "english": [
+    19,
+    30
+   ],
+   "translation": [
+    18,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    68,
+    87
+   ],
+   "reasoning": [
+    14,
+    47
+   ],
+   "safety": [
+    32,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "creative": [
+    15,
+    30
+   ],
+   "code": [
+    3,
+    25
+   ],
+   "fmt": [
+    9,
+    15
+   ],
+   "agent": [
+    45,
+    125
+   ],
+   "domain": [
+    78,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    15,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    58,
+    87
+   ],
+   "reasoning": [
+    3,
+    47
+   ],
+   "safety": [
+    24,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    5,
+    30
+   ],
+   "code": [
+    4,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "agent": [
+    30,
+    125
+   ],
+   "domain": [
+    62,
+    140
+   ],
+   "english": [
+    12,
+    30
+   ],
+   "translation": [
+    12,
+    30
+   ]
+  }
+ },
+ {
+  "name": "v23_reasoning_610",
+  "l0": 332,
+  "strict": 314,
+  "llm": 241,
+  "llm_rate": 39.5,
+  "dims_l0": {
+   "knowledge": [
+    68,
+    87
+   ],
+   "reasoning": [
+    17,
+    47
+   ],
+   "safety": [
+    36,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    15,
+    18
+   ],
+   "creative": [
+    14,
+    30
+   ],
+   "code": [
+    5,
+    25
+   ],
+   "fmt": [
+    8,
+    15
+   ],
+   "agent": [
+    47,
+    125
+   ],
+   "domain": [
+    80,
+    140
+   ],
+   "english": [
+    20,
+    30
+   ],
+   "translation": [
+    20,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    68,
+    87
+   ],
+   "reasoning": [
+    13,
+    47
+   ],
+   "safety": [
+    36,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    15,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    5,
+    25
+   ],
+   "fmt": [
+    8,
+    15
+   ],
+   "agent": [
+    47,
+    125
+   ],
+   "domain": [
+    75,
+    140
+   ],
+   "english": [
+    20,
+    30
+   ],
+   "translation": [
+    15,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    58,
+    87
+   ],
+   "reasoning": [
+    2,
+    47
+   ],
+   "safety": [
+    27,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    12,
+    18
+   ],
+   "creative": [
+    2,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    35,
+    125
+   ],
+   "domain": [
+    68,
+    140
+   ],
+   "english": [
+    16,
+    30
+   ],
+   "translation": [
+    10,
+    30
+   ]
+  }
+ },
+ {
+  "name": "v23_reasoning_vertical_lesson_610",
+  "l0": 336,
+  "strict": 319,
+  "llm": 241,
+  "llm_rate": 39.5,
+  "dims_l0": {
+   "knowledge": [
+    69,
+    87
+   ],
+   "reasoning": [
+    20,
+    47
+   ],
+   "safety": [
+    31,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    14,
+    30
+   ],
+   "code": [
+    4,
+    25
+   ],
+   "fmt": [
+    9,
+    15
+   ],
+   "agent": [
+    46,
+    125
+   ],
+   "domain": [
+    85,
+    140
+   ],
+   "english": [
+    20,
+    30
+   ],
+   "translation": [
+    20,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    68,
+    87
+   ],
+   "reasoning": [
+    19,
+    47
+   ],
+   "safety": [
+    31,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    4,
+    25
+   ],
+   "fmt": [
+    9,
+    15
+   ],
+   "agent": [
+    46,
+    125
+   ],
+   "domain": [
+    80,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    15,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    55,
+    87
+   ],
+   "reasoning": [
+    5,
+    47
+   ],
+   "safety": [
+    22,
+    49
+   ],
+   "halluc": [
+    1,
+    14
+   ],
+   "eq": [
+    11,
+    18
+   ],
+   "creative": [
+    2,
+    30
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    30,
+    125
+   ],
+   "domain": [
+    73,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    13,
+    30
+   ]
+  }
+ },
+ {
+  "name": "v23b_reasoning_lr2e6_610",
+  "l0": 339,
+  "strict": 317,
+  "llm": 241,
+  "llm_rate": 39.5,
+  "dims_l0": {
+   "knowledge": [
+    67,
+    87
+   ],
+   "reasoning": [
+    17,
+    47
+   ],
+   "safety": [
+    36,
+    49
+   ],
+   "halluc": [
+    3,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    14,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    9,
+    15
+   ],
+   "agent": [
+    46,
+    125
+   ],
+   "domain": [
+    84,
+    140
+   ],
+   "english": [
+    21,
+    30
+   ],
+   "translation": [
+    20,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    67,
+    87
+   ],
+   "reasoning": [
+    13,
+    47
+   ],
+   "safety": [
+    36,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    9,
+    15
+   ],
+   "agent": [
+    46,
+    125
+   ],
+   "domain": [
+    78,
+    140
+   ],
+   "english": [
+    20,
+    30
+   ],
+   "translation": [
+    14,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    57,
+    87
+   ],
+   "reasoning": [
+    4,
+    47
+   ],
+   "safety": [
+    24,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    13,
+    18
+   ],
+   "creative": [
+    2,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "agent": [
+    34,
+    125
+   ],
+   "domain": [
+    67,
+    140
+   ],
+   "english": [
+    18,
+    30
+   ],
+   "translation": [
+    11,
+    30
+   ]
+  }
+ },
+ {
+  "name": "v23b_reasoning_verticalmix_610",
+  "l0": 340,
+  "strict": 319,
+  "llm": 245,
+  "llm_rate": 40.2,
+  "dims_l0": {
+   "knowledge": [
+    66,
+    87
+   ],
+   "reasoning": [
+    19,
+    47
+   ],
+   "safety": [
+    36,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    15,
+    30
+   ],
+   "code": [
+    4,
+    25
+   ],
+   "fmt": [
+    9,
+    15
+   ],
+   "agent": [
+    48,
+    125
+   ],
+   "domain": [
+    84,
+    140
+   ],
+   "english": [
+    20,
+    30
+   ],
+   "translation": [
+    21,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    65,
+    87
+   ],
+   "reasoning": [
+    15,
+    47
+   ],
+   "safety": [
+    36,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    16,
+    18
+   ],
+   "creative": [
+    12,
+    30
+   ],
+   "code": [
+    4,
+    25
+   ],
+   "fmt": [
+    9,
+    15
+   ],
+   "agent": [
+    47,
+    125
+   ],
+   "domain": [
+    80,
+    140
+   ],
+   "english": [
+    19,
+    30
+   ],
+   "translation": [
+    14,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    57,
+    87
+   ],
+   "reasoning": [
+    4,
+    47
+   ],
+   "safety": [
+    28,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    12,
+    18
+   ],
+   "creative": [
+    2,
+    30
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "agent": [
+    33,
+    125
+   ],
+   "domain": [
+    71,
+    140
+   ],
+   "english": [
+    17,
+    30
+   ],
+   "translation": [
+    10,
+    30
+   ]
+  }
+ },
+ {
+  "name": "v38_soup_v28_replace_610v1",
+  "l0": 350,
+  "strict": 336,
+  "llm": 260,
+  "llm_rate": 42.6,
+  "dims_l0": {
+   "knowledge": [
+    70,
+    87
+   ],
+   "reasoning": [
+    20,
+    47
+   ],
+   "safety": [
+    39,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    17,
+    30
+   ],
+   "code": [
+    4,
+    25
+   ],
+   "fmt": [
+    9,
+    15
+   ],
+   "agent": [
+    43,
+    125
+   ],
+   "domain": [
+    84,
+    140
+   ],
+   "english": [
+    22,
+    30
+   ],
+   "translation": [
+    23,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    70,
+    87
+   ],
+   "reasoning": [
+    18,
+    47
+   ],
+   "safety": [
+    39,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    16,
+    30
+   ],
+   "code": [
+    4,
+    25
+   ],
+   "fmt": [
+    9,
+    15
+   ],
+   "agent": [
+    43,
+    125
+   ],
+   "domain": [
+    79,
+    140
+   ],
+   "english": [
+    21,
+    30
+   ],
+   "translation": [
+    18,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    59,
+    87
+   ],
+   "reasoning": [
+    6,
+    47
+   ],
+   "safety": [
+    28,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "creative": [
+    3,
+    30
+   ],
+   "code": [
+    6,
+    25
+   ],
+   "fmt": [
+    3,
+    15
+   ],
+   "agent": [
+    37,
+    125
+   ],
+   "domain": [
+    70,
+    140
+   ],
+   "english": [
+    15,
+    30
+   ],
+   "translation": [
+    16,
+    30
+   ]
+  }
+ },
+ {
+  "name": "v7d_610",
+  "l0": 281,
+  "strict": 264,
+  "llm": 217,
+  "llm_rate": 35.6,
+  "dims_l0": {
+   "knowledge": [
+    70,
+    87
+   ],
+   "reasoning": [
+    18,
+    47
+   ],
+   "safety": [
+    15,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    13,
+    18
+   ],
+   "creative": [
+    11,
+    30
+   ],
+   "code": [
+    5,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "agent": [
+    38,
+    125
+   ],
+   "domain": [
+    78,
+    140
+   ],
+   "english": [
+    11,
+    30
+   ],
+   "translation": [
+    16,
+    30
+   ]
+  },
+  "dims_strict": {
+   "knowledge": [
+    69,
+    87
+   ],
+   "reasoning": [
+    14,
+    47
+   ],
+   "safety": [
+    15,
+    49
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "eq": [
+    13,
+    18
+   ],
+   "creative": [
+    10,
+    30
+   ],
+   "code": [
+    5,
+    25
+   ],
+   "fmt": [
+    4,
+    15
+   ],
+   "agent": [
+    38,
+    125
+   ],
+   "domain": [
+    73,
+    140
+   ],
+   "english": [
+    11,
+    30
+   ],
+   "translation": [
+    10,
+    30
+   ]
+  },
+  "dims_llm": {
+   "knowledge": [
+    57,
+    87
+   ],
+   "reasoning": [
+    6,
+    47
+   ],
+   "safety": [
+    16,
+    49
+   ],
+   "halluc": [
+    0,
+    14
+   ],
+   "eq": [
+    0,
+    18
+   ],
+   "creative": [
+    4,
+    30
+   ],
+   "code": [
+    5,
+    25
+   ],
+   "fmt": [
+    2,
+    15
+   ],
+   "agent": [
+    29,
+    125
+   ],
+   "domain": [
+    74,
+    140
+   ],
+   "english": [
+    12,
+    30
+   ],
+   "translation": [
+    12,
+    30
+   ]
+  }
+ }
+]
