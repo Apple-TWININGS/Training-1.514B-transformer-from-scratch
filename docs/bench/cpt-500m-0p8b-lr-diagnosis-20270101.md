@@ -62,3 +62,14 @@ agent 17→12、english 9→6、translation 4→0、eq 15→13、code 1→0、cr
 3. mix 仍可用 v3（capability 80% + replay 20%）；本诊断未发现 v3 本身有害。
 4. 保留的 ckpt：`moe500_ctp_200M_step24414.pt`、`moe500_ctp_400M_step48828.pt`（未删；仅作诊断/对照）。
    0.8B @0.4B 的 610 答卷：`docs/bench/cpt-500m-0p8b-diag-20270101/cpt_800m_400M_610v1.jsonl`。
+
+## 4. 按建议重跑（2027-01-01 02:35 本地启动）
+
+- 从同一个 50M dense 重启：`--lr 4e-6`（peak 4e-6；warm 200 从 0.25×=1e-6 → 4e-6；最后 10% 衰减，终值 ≈1.33e-7）、
+  mix_v3 不变、800M token（97,656 步）、`--guard-at 0.2`。
+- **守门**：0.2B 里程碑（step 24,414）若 `val(wiki) > 3.4086` 或 `val2 > 2.6902`（起点）→ 脚本打印 `GUARD_FAIL` 并返回 3 停跑；
+  通过则继续到 0.4/0.6/0.8B。起点：val 3.4086 / val2 2.6902。
+- 产物：ckpt `/root/autodl-tmp/moe_500m_toy/cpt_800m_lr4e6_ckpts/`；结果 `/root/autodl-tmp/moe_500m_toy/cpt_800m_lr4e6_results.json`；
+  日志 `/root/_cpt_500m_800m_lr4e6.log`（15553）。0.2B 里程碑 ETA ≈ 本地 04:05（02:35 + 1.5h）。
+- 磁盘：15553 只剩 ~5.4G；已后台把旧失败的 0.8B ckpt（0.2B/0.4B）与旧 lr1e-4 玩具的 `capability_ckpts` 搬到冷备
+  （脚本 `/root/_move_old_ckpts_cold.sh`，md5 校验后删本地，日志 `/root/_move_old_ckpts_cold.log`），腾 ~10G 给新 4 个 ckpt。

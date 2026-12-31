@@ -105,6 +105,9 @@ def main() -> int:
     ap.add_argument("--save-dir", default="/root/autodl-tmp/moe_500m_toy/cpt_800m_ckpts")
     ap.add_argument("--out", default="/root/autodl-tmp/moe_500m_toy/cpt_800m_results.json")
     ap.add_argument("--milestones", default="0.2,0.4,0.6,0.8")
+    ap.add_argument("--guard-at", type=float, default=0.0,
+                    help="在某个里程碑（如 0.2）检查 val/val2 是否 <= 起点；不过就返回 3 停跑")
+    ap.add_argument("--guard-tol", type=float, default=0.0)
     a = ap.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -185,6 +188,16 @@ def main() -> int:
                   f"saved {ck.name} ({ck.stat().st_size/1e9:.2f} GB) {mrec['wall_min']}min", flush=True)
             pathlib.Path(a.out).write_text(json.dumps({**result, "history": hist}, ensure_ascii=False, indent=1) + "\n",
                                            encoding="utf-8")
+            if a.guard_at and abs(m - a.guard_at) <= 1e-9:
+                ok = (v <= start_val + a.guard_tol) and (v2 <= start_val2 + a.guard_tol)
+                mrec["guard_pass"] = bool(ok)
+                print(f"[cpt500] GUARD {'PASS' if ok else 'FAIL'} @ {m:.1f}B: "
+                      f"val {v:.4f} (start {start_val:.4f}) / val2 {v2:.4f} (start {start_val2:.4f})", flush=True)
+                pathlib.Path(a.out).write_text(json.dumps({**result, "history": hist}, ensure_ascii=False, indent=1) + "\n",
+                                               encoding="utf-8")
+                if not ok:
+                    print("[cpt500] GUARD_FAIL -> stop", flush=True)
+                    return 3
     result["history"] = hist
     result["sec"] = round(time.time() - t0, 1)
     pathlib.Path(a.out).write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
