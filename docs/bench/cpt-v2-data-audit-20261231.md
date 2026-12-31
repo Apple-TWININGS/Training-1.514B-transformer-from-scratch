@@ -11,7 +11,8 @@
 
 ## 1. 起点与配方
 
-- 起点：`/root/autodl-tmp/ckpt_a3/latest.pt`（**step 233,000 / tokens_seen 45,809,811,456 / 45.81B**，18.16 GB）。
+- 起点：`/root/autodl-tmp/ckpt_a3/latest.pt`（**step 233,000 / tokens_seen 45,809,811,456 / 45.81B**，18.16 GB；
+  md5 `9d98039744e0f427109623c87e168458`，已记录在 `/root/autodl-tmp/ckpt_cpt_v2/pilot_1b/_base.md5`）。
   - 只读；首次启动时硬链接为 `<out>/latest.pt` 供训练器正常续训加载；训练器的保存是
     `torch.save(tmp) + os.replace(tmp, latest.pt)`，替换的是目录项，不会改写 base inode。
   - 首次启动会记录 `md5sum` 到 `<out>/_base.md5`（18 GB 约需 2–3 分钟；本次已在后台预计算）。

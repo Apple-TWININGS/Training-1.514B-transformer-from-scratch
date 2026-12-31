@@ -4,7 +4,7 @@
 > - 会话日志裁剪器已落地并**实际应用**：session 164 MB → ~11 MB（保留最近 20 轮），原日志备份在
 >   `~/.dsh/session-backups/session-6945b043-…-20261231-135955/`。2.0.0 曾因漏掉切点前 pending 的
 >   inbox splice 导致 GUI 打不开，已由 v2.0.1 修复并从备份恢复；`3ac8d06` 已提交/push。
->   完整说明见 `ops/tools/dsh_session_trim/README.md`。
+>   已拆为独立仓库 + DSH Host 插件：`https://github.com/Apple-TWININGS/dsh-session-trim`（本地 `C:\my_projects\dsh-session-trim`；插件提供 `/trim-session`、`/trim-sessions`）。
 > - **CPT v2 数据审计完成**：71 个分片全量 EOS 完整性通过；10-gram 污染命中的是通用短语（详见
 >   `docs/bench/cpt-v2-data-audit-20261231.md`）；16-gram 复核结果见该文档。
 > - **1B pilot mix 已构建**：`/root/autodl-tmp/corpus-knowledge-cpt/cpt_v20_1b_pilot_mix/`
