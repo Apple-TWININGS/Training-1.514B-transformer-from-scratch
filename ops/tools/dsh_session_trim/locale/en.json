@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Session log trimmer",
+    "description": "Trim an unopened DSH session log to its most recent turns. Run /trim-sessions to list the largest logs, then /trim-session <session-id> [--turns N] to preview; add --apply to back up the original, validate the trimmed log (including the inbox projection), and replace it. Sessions open in DSH are refused; reopen the session after trimming."
+  }
+}

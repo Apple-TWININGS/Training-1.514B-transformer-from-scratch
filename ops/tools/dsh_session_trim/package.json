@@ -1,0 +1,30 @@
+{
+  "name": "@local/dsh-session-trim",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Trim an unopened DSH session log to its most recent turns, with backup and projection validation.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "trim_session.mjs",
+    "validate_trimmed.mjs",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

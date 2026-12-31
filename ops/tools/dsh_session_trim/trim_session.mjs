@@ -26,7 +26,7 @@ import crypto from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const VERSION = '2.0.1';
+const VERSION = '2.0.2';
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const DSH_HOME = process.env.DSH_HOME || path.join(os.homedir(), '.dsh');
 const SESSIONS_ROOT = path.join(DSH_HOME, 'sessions');
@@ -862,6 +862,9 @@ async function main() {
   console.log(`keep    : last ${a.turnsWanted} turns → cut at turn ${a.cutTurn} (seq ${a.cutSeq})`);
 
   const c = await collect(chosen.log, a);
+  if (!c.prefixCheckpoint) {
+    fail('the cut surface has no compaction checkpoint; refusing to trim because older history would be lost. Run compaction first (or keep the original log).');
+  }
   const built = buildTrimmed(a, c);
   const check = verifyBuiltin(a, c, built);
 

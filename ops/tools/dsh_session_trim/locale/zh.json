@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "会话日志裁剪器",
+    "description": "把未打开的 DSH 会话日志裁剪为最近 N 轮。先运行 /trim-sessions 查看最大的日志；再运行 /trim-session <session-id> [--turns N] 预览，加 --apply 会备份原日志、校验（含 inbox 投影）后替换。拒绝裁剪正在 DSH 中打开的会话；裁剪后重新打开该会话即可。"
+  }
+}

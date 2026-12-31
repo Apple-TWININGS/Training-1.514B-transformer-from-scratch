@@ -1,47 +1,54 @@
-# dsh-session-trim — DSH 会话日志裁剪器（保留最近 N 轮）
+# dsh-session-trim — DSH session log trimmer (keep the latest N turns)
 
-把 DeepSeek Harness（DSH）v4 的巨型 `session.v4.jsonl.zstd` 裁成可加载的小日志，解决
-启动时 host 进程 `JavaScript heap out of memory`（约 4 GB JS 堆打爆）的问题。
+Trim a huge DeepSeek Harness (DSH) v4 `session.v4.jsonl(.zstd)` log down to a small, loadable log. This helps when opening a session makes the host run out of JavaScript heap memory.
 
-> **为什么需要它**：DSH 的 `/compact` / 自动 compaction 只折叠“给模型看的上下文”，
-> 按设计**不会删除磁盘日志**；而打开 session 时整份日志要载入内存。本工具保留
-> 「系统提示 + 切点时刻的 compaction checkpoint」作为旧历史摘要，再完整保留**最近 N 轮**
-> 的原始事件（turn/step、assistant、tool call/result…），因此会比新开一个空 session
-> 更有连续性。默认 `--turns 20`，可设 15–30。
+**English quick start:** install this directory as a local DSH plugin (**Plugins → Add plugin**), then run `/trim-sessions` to list large logs and `/trim-session <session-id> [--turns 20]` to preview. Add `--apply` to back up, validate, and replace a session that is **not open** in DSH. The CLI below remains available when DSH cannot start at all. Change history and verification notes: [CHANGELOG.md](CHANGELOG.md).
 
-## 用法
+**为什么需要它**：DSH 的 `/compact` / 自动 compaction 只折叠“给模型看的上下文”，按设计**不会删除磁盘日志**；而打开 session 时整份日志要载入内存。本工具保留「系统提示 + 切点时刻的 compaction checkpoint」作为旧历史摘要，再完整保留**最近 N 轮**的原始事件（turn/step、assistant、tool call/result…），因此会比新开一个空 session 更有连续性。默认 `--turns 20`，插件限制 1–50（推荐 15–30）。
 
-需要 Node.js ≥ 24（本机 v25.2.1 可用）。
+## 作为 DSH 插件使用（推荐）
+
+本目录同时是一个 Host-only DSH bundle（`package.json` + `cordis.patch.yml` + `index.js`）。安装方式：
+**Plugins → Add plugin** 选择本目录（或由 `plugin_manager` 安装本地目录），然后在任意会话的输入框运行（无需重启即可生效，若页面未刷新可重开一次）：
+
+- `/trim-sessions [count]`：列出最大的会话日志（大小、是否在 DSH 中打开、本地修改时间），最多显示 50 条。
+- `/trim-session <session-id> [--turns N]`：**预览 + 校验**（不改文件），给出下一步命令。
+- `/trim-session <session-id> [--turns N] --apply`：异步计算校验、备份原日志 → 校验（含 inbox 投影）→ 备份完成后再次确认会话未打开 → 原子替换 → 重置投影缓存并写报告。
+- 插件**拒绝裁剪当前打开的会话**；`ctx.sessions` 不可用或查询失败时**拒绝执行**（fail-closed），不会把“查不到”当作“未打开”。正常流程：开一个能打开的小会话，裁剪那个过大的未打开会话，然后重新打开它。
+- `--session-dir <dir>` 可指向显式会话目录（测试副本/恢复用）。指向 `DSH_HOME/sessions` 之外的副本时不保证 live 安全，也**不会**触碰真实会话的投影缓存；备份写到副本目录的 `session-trim-backups/`。
+- 插件内部用 DSH 自带的 Electron/Node 运行 `trim_session.mjs`，不要求用户另装 Node；文件格式与校验逻辑与 CLI 完全共用。如果 DSH 校验器被跳过，插件按失败处理。`--turns` 接受 1–50（推荐 15–30）。
+- 预览/结果的说明文字以英文为主；插件卡片标题和描述有中文与英文（`locale/zh.json`、`locale/en.json`）。
+
+DSH 完全起不来时仍请用下面的命令行方式。
+
+## 用法（CLI）
+
+需要 Node.js ≥ 24。
 
 ```powershell
-cd C:\my_projects\Training-a-transformer-from-scratch\ops\tools\dsh_session_trim
+cd <本目录>
 
 # 1) 干跑：分析 + 校验，不改任何文件
-.\run.cmd --session session-6945b043-c522-4988-b9b2-d78ff8c93ce6 --turns 20
+node trim_session.mjs --session <session-id> --turns 20
 
 # 2) 输出一份裁剪副本，原 session 完全不动
-.\run.cmd --session session-6945b043-c522-4988-b9b2-d78ff8c93ce6 --turns 20 --out C:\my_projects\Training-a-transformer-from-scratch\.cache\trimmed-session.zstd
+node trim_session.mjs --session <session-id> --turns 20 --out <path>\trimmed-session.zstd
 
 # 3) 真正应用：先完全退出 DSH（确认 DeepSeek Harness.exe 都没了），再跑
-.\run.cmd --session session-6945b043-c522-4988-b9b2-d78ff8c93ce6 --turns 20 --apply
-
-# 或者直接双击 apply-this-session.cmd（会先让你确认，并自动拒绝在 DSH 运行时执行）
+node trim_session.mjs --session <session-id> --turns 20 --apply
 ```
 
 说明：
 - 不传 `--session` 时自动选 `%USERPROFILE%\.dsh\sessions` 下**最大**的 session。
-- `--turns N`：保留最近 N 轮（默认 20）。15 = 更小、20 = 推荐、30 = 保留更多。
+- `--turns N`：保留最近 N 轮（默认 20）。15 = 更小、20 = 推荐、30 = 保留更多。插件模式额外限制 1–50。
 - `--apply` 检测到 `DeepSeek Harness.exe` 还在运行会拒绝（退出码 3）。`--force` 只用于在副本上测试。
 - `--out` 和 `--apply` 二选一。
 - 校验会做三层：
   1. DSH 的 `validateSessionLog`（header / envelope / surface / source refs）；
-  2. 用 DSH 的 `JsonlSessionPersistence.open(id, 'read')` **实际加载整份裁剪日志**，
-     从而覆盖 v4 生命周期校验（turn/step 顺序、tool call 生命周期、受保护 system head 等）；
-  3. 重放 `agent/inbox/spliced` 的 durable inbox 投影队列（范围与重复 id 检查）。这两项
-     DSH 自身校验不覆盖投影；2.0.0 正是漏了 inbox 投影而在打开时失败（见下）。
-  校验不通过不会替换原文件，候选文件会保留供排查；`--no-dsh-validate` 可跳过（不推荐）。
-- 校验用的 Electron 可执行文件/安装目录：优先 `DSH_NODE_EXECUTABLE` / `DSH_INSTALL_DIR`，
-  否则尝试 `D:\DSH\DeepSeek Harness.exe` 和 `%LOCALAPPDATA%\Programs\DeepSeek Harness\`。
+  2. 用 DSH 的 `JsonlSessionPersistence.open(id, 'read')` **实际加载整份裁剪日志**，覆盖 v4 生命周期校验（turn/step 顺序、tool call 生命周期、受保护 system head 等）；
+  3. 重放 `agent/inbox/spliced` 的 durable inbox 投影队列（范围与重复 id 检查）。DSH 自身校验不覆盖投影。
+  校验不通过不会替换原文件；`--no-dsh-validate` 可跳过校验（不推荐；插件模式下跳过视为失败）。
+- 校验用的 Electron 可执行文件/安装目录：优先 `DSH_NODE_EXECUTABLE` / `DSH_INSTALL_DIR`，否则尝试常见安装路径。
 
 ## 裁剪后保留什么
 
@@ -50,76 +57,35 @@ cd C:\my_projects\Training-a-transformer-from-scratch\ops\tools\dsh_session_trim
 2. 最新标题（仅当是普通用户标题、`messageSeqs` 为空时；LLM 标题丢弃以便重建）；
 3. `turn/start {turn:1}` + `step/start {turn:1,step:1}`；
 4. 切点时刻 surface 的 **system prompt**；
-5. 切点时刻 surface 上**最新的 compaction checkpoint**（转为 `surfaceOp:"append"`；含
-   `<compacted-summary>` 与 `<recent-messages>` 的 154 KB 自包含摘要）；
+5. 切点时刻 surface 上**最新的 compaction checkpoint**（转为 `surfaceOp:"append"`）；
 6. `step/end` + `turn/end {reason:{kind:'completed'}}`。
 
 **后缀（最近 N 轮原始事件）**
-- 从切点 turn 的 `turn/start` 到快照末尾的全部原始事件，包括 `assistant/message`、
-  `tool/call`、`tool/result`、`job/*`、`request/header`、`assistant/attempt` 等；
+- 从切点 turn 的 `turn/start` 到快照末尾的全部原始事件，包括 `assistant/message`、`tool/call`、`tool/result`、`job/*`、`request/header`、`assistant/attempt` 等；
 - 丢弃窗口内的 `compaction/start|summary|end|prune` 和 checkpoint（否则最近的历史又被摘要遮住）；
-- 丢弃 `session-log-deepseek/delivery-accepted`、`session/title`、`session/title-llm-request`、
-  `session/end-seed`；
+- 丢弃 `session-log-deepseek/delivery-accepted`、`session/title`、`session/title-llm-request`、`session/end-seed`；
 - 引用被丢弃前缀节点的 replacement（tool/result 修剪等）自动丢弃；
+- 丢弃的 inbox 插入/领取 splice：切点前仍未消费的 inbox 队列会在合成前缀里用插入 splice 重建，保证后缀里的 claim/删除 splice 合法；
 - 轮次重新编号为 `turn 2..N+1`（step 编号不变），`seq` 从 0 连续重编；
-- `surfaceOp`、`sourceEventSeqs`、`headerSeq`、`throughSeq`、`messageSeqs`、`data.turn`
-  等引用全部重映射。
+- `surfaceOp`、`sourceEventSeqs`、`headerSeq`、`throughSeq`、`messageSeqs`、`data.turn` 等引用全部重映射。
 
 **已知取舍**
-- 切点时刻 surface 上除 system + checkpoint 之外的节点（本会话 20 轮模式为 159 个节点，
-  属于切点前那一轮、即最近 20 轮之外）不会带入模型上下文；它们只在原日志/备份里。
-  checkpoint 是切点前某一时刻生成的，因此 checkpoint 之后到切点前那一小段旧内容可能
-  既不在前缀摘要里、也不在保留的 N 轮里。
-- 最近 N 轮是**完整原始事件**（不做摘要）；最终模型 surface 会明显变大（20 轮约 3.4k 个节点），
-  下次请求时 DSH 自己的 compaction 会按上下文窗口重新折叠。这符合“保留最近工作”的目标。
+- 切点时刻 surface 上除 system + checkpoint 之外的旧节点不会带入模型上下文；它们只在原日志/备份里。checkpoint 是切点前某一时刻生成的，因此 checkpoint 之后到切点前那一小段旧内容可能既不在前缀摘要里、也不在保留的 N 轮里。
+- 最近 N 轮是**完整原始事件**（不做摘要）；最终模型 surface 可能明显变大，下次请求时 DSH 自己的 compaction 会按上下文窗口重新折叠。
+- 这只能减薄磁盘日志/加载压力，不会改变已经交给模型的上下文窗口大小。
 
-## 安全
+## 安全与回滚
 
 - 默认 dry-run；`--out` 不动原文件；`--apply` 才替换。
-- `--apply` 先复制原文件到：
-  `%USERPROFILE%\.dsh\session-backups\<session-id>-<YYYYMMDD-HHMMSS>\`
-  并校验 sha256；同时备份并重置 `storages/session_projcache/sessions/<id>.json`；
-  写入 `trim-report.json`（含前后大小、sha256、保留轮次、校验结果、备份路径）。
-- 裁剪候选使用 checksummed Zstandard 帧（与 DSH 自身 JSONL backend 一致：header 独立一帧，
-  events 按 ~256 KB 分帧），写临时文件后 `rename` 原子替换。
-- 原日志不删除；旧 transcript 仍在备份目录里。
+- **CLI `--apply`** 先复制原文件到 `%USERPROFILE%\.dsh\session-backups\<session-id>-<YYYYMMDD-HHMMSS>\` 并校验 sha256；同时备份并重置 `storages/session_projcache/sessions/<id>.json`，写入 `trim-report.json`。
+- **插件 `--apply`** 备份到 `%USERPROFILE%\.dsh\session-backups\<session-id>-plugin-<YYYYMMDD-HHMMSS>\`（`--session-dir` 外部副本则在该副本目录的 `session-trim-backups/` 下），并写出 `trim-report.json`，结果里会给出备份和报告路径。仅当目标是 DSH 正常会话目录时才备份/重置投影缓存。
+- 裁剪候选使用 checksummed Zstandard 帧（header 独立一帧，events 按 ~256 KB 分帧），写临时文件后 `rename` 原子替换。备份完成、rename 之前会再做一次 fail-closed 的 live 检查。
+- **回滚**：完全退出 DSH → 将备份目录里的 `session.v4.jsonl.zstd` 复制回原会话目录覆盖当前日志（如备份里有 `projcache-*.json` 可覆盖回 `storages/session_projcache/sessions/<id>.json`，或直接删除该缓存文件让 DSH 重建）→ 重启 DSH 打开该会话。
+- 原日志备份不会自动删除；确认新日志可用后由用户自行清理。
 
-## 验证记录（2026-12-31，实时会话快照）
+## 限制与注意
 
-原日志：`session-6945b043-c522-4988-b9b2-d78ff8c93ce6`，约 164 MB（压缩）/ 520 MB（解压）/
-约 17.99 万事件 / 2434 个 turn。原崩溃日志在
-`C:\Users\夜神月GSK\AppData\Roaming\@deepseek-ai\dsh-desktop\logs\crash-2026-12-31T01-23-10-149Z-host.log`：
-`FATAL ERROR: MarkCompactCollector: young object promotion failed Allocation failed - JavaScript heap out of memory`。
-
-| `--turns` | 切点 turn | 新文件 | 占原大小 | 事件数 | 校验 |
-|---:|---:|---:|---:|---:|---|
-| 15 | 2420 | **5.10 MB** | 3.1% | 4,074 | `VALID … persistence=OK` |
-| 20 | 2415 | **10.50 MB** | 6.4% | ~10,970 | `VALID … persistence=OK` |
-| 30 | 2405 | **13.18 MB** | 8.0% | 14,365 | `VALID … persistence=OK` |
-
-- 另在临时 DSH_HOME 的**会话副本**上完整跑过 `--apply --force`：原文件备份 164 MB、sha256 校验通过、
-  裁剪文件 10.5 MB 替换成功、projcache 备份并重置、`trim-report.json` 生成。
-- 结果数字随实时会话继续增长会略有变化。
-
-## 修复记录（2.0.1，2026-12-31）
-
-- **症状**：2.0.0 裁剪后 `validateSessionLog` 与 `JsonlSessionPersistence.open` 都通过，但 GUI 打开该 session 报
-  `历史加载失败: failed to project session "session-6945b043-…": invalid persisted inbox splice at session seq 13 (gateway/internal)`。
-- **原因**：切点之前已有 pending 的 inbox 消息（`agent/inbox/spliced` 的插入事件在 cut 之前），保留的最近
-  N 轮里从 `turn/start` 之后的 claim/删除事件（如 `target: next-step, removedCount: 3`）引用这些队列内容；
-  2.0.0 丢弃了前缀里的插入事件，导致投影回放时队列为空、删除越界。`validateSessionLog`/persistence
-  open 不会运行 projection，所以当时没报错。
-- **修复**：`collect()` 在扫描原日志时同步重放 `seq < cutSeq` 的 inbox splice 得到切点队列；`buildTrimmed()`
-  在合成前缀末尾（`turn 1` 的 `turn/end` 与后缀之间）为每个非空队列注入一条 `agent/inbox/spliced` 插入事件
-  （`start: 0, inserted: 原始消息对象`），使保留后缀里的 claim/删除 splice 的坐标与 id 保持一致；
-  `verifyBuiltin()` 与 `validate_trimmed.mjs` 都加入 inbox 队列回放校验。
-- **该 session 已恢复**：从 13:59:55 备份的原日志用 2.0.1 重新裁剪（20 轮，11037 事件，含 2 条合成插入），
-  写入前经 DSH 校验 + inbox 回放（0 失败，末态队列与 claim 均空，与原日志一致）。
-  原 172MB 备份仍在 `%USERPROFILE%\.dsh\session-backups\session-6945b043-…-20261231-135955\`；
-  损坏的旧裁剪件与中间修复件也在相邻 `-repaired-*` 目录留档。
-
-## 注意
-
-- 基于当前 DSH 0.4.0-rc.1 的 v4 日志格式；DSH 升级后先 dry-run/`--out` 校验再用。
-- 若 session 没有 compaction checkpoint（或没有任何 turn/start），工具会直接拒绝，不会破坏日志。
-- 建议：`--apply` 后重启 DSH，确认 session 能正常打开、标题和最近 N 轮消息都在；原备份保留。
+- 基于 DSH 0.4.0-rc.1 的 v4 日志格式；DSH 升级后先 dry-run/`--out` 校验再用。
+- 切点 surface 上**必须有 compaction checkpoint**，否则工具直接拒绝（旧历史会丢，工具不会冒险）；没有 `turn/start`、切点 surface 为空或首节点不是 system 同样拒绝。
+- 建议：`--apply` 后重新打开会话，确认标题和最近 N 轮消息都在、旧摘要可见；原备份保留。
+- 测试/验证记录与修复历史见 [CHANGELOG.md](CHANGELOG.md)。
