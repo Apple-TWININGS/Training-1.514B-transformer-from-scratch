@@ -64,7 +64,7 @@
 - DSH `dsh-compaction-basic` / `/compact` 只压缩模型上下文（隐藏被替换事件，不删磁盘记录）；每个打开的 session 会整份载入内存。
 - 处理：**新开 session**（旧 session 文件保留）；`docs/bench/HANDOFF-CPT-20261231.md`（本文件）作为续接入口。
   `/compact` 命令仍可用于降低模型上下文，但不减小磁盘日志。
-- **日志裁剪器已完成并验证**：`ops/tools/dsh_session_trim/`
+- **日志裁剪器已完成并验证**：已独立为仓库 `C:\my_projects\dsh-session-trim`（https://github.com/Apple-TWININGS/dsh-session-trim ，DSH 插件 `/trim-sessions` `/trim-session` + CLI）
   - `trim_session.mjs`（`--turns N`，默认 20，可 15–30；默认 dry-run；`--out` 出副本；`--apply` 备份后原地替换）、
     `validate_trimmed.mjs`（DSH 原生 `validateSessionLog` + `JsonlSessionPersistence.open` 实际加载校验）、
     `run.cmd`、`apply-this-session.cmd`、`README.md`。

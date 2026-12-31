@@ -1,4 +1,0 @@
-- insert:
-    - id: dsh-session-trim
-      name: '@local/dsh-session-trim'
-      config: {}
