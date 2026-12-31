@@ -65,3 +65,41 @@
    memory 事实单独做几组 QA 强化；泛化用 610/知识抽测验证小综合是否够。
 3. 产物：LoRA `/root/_ds7b_lora.pt`（150MB）+ base 目录；推理脚本 `ops/eval/_ds7b_probe_after.py`
    （加载 base + 注入 LoRA A/B → generate）；训练脚本 `ops/sft/_ds7b_lora_sft.py`；数据构建 `ops/sft/_build_ds7b_sft_mix.py`。
+
+
+## 6. 610-v1 全量评测（2027-01-01 03:40–03:55；15553 GPU 与 0.8B CPT 并行）
+
+- 设置：610-v1（v3 285 去 agent + tool 125 + supp 200），`问：{q}\n答：`，greedy，max_new=max_tok 或 96；
+  与其它臂同 bench、同判分（judge_v5 L0 / judge_v5_strict / LLM 0/1）。耗时 801s（610 题）。
+- 答卷与 LLM 判定：`ds7b_chenshen_610v1.jsonl`、`llm_ds7b_chenshen_610v1.json`（本目录）。
+
+| 臂 | L0 judge_v5 | strict | LLM 0/1 |
+|---|---:|---:|---:|
+| 500M S16 | 104 | 82 | 26 |
+| 500M S16+50M CPT dense | 151 | 131 | 50 |
+| 1.5B SFT-10.2 base | 334 | 316 | 235 |
+| 1.5B v38 soup | 350 | 336 | 260 |
+| 1.5B v21_codetool | 339 | 330 | 265 |
+| **陈深-7B（DeepSeek-7B-base + LoRA）** | **408** | **398** | **415（68.0%）** |
+
+- 在 board610.json 的 API 锚点里：Qwen2.5-1.5B-Instruct **396**、Qwen3-1.7B **404**（同 v5.6 口径）——
+  **陈深-7B 的 408 已在这两个 1.5B 级 instruct 模型之上**；距 Kimi-K3 532 / DeepSeek-v4-pro 520 还有 110+。
+- 分维（L0 / LLM）：knowledge 66/66（n87）· reasoning 16/15（47）· safety 46/45（49）· halluc 1/4（14）· eq 15/17（18）·
+  creative 23/18（30）· code 15/19（25）· fmt 8/8（15）· agent 85/75（125）· domain 92/102（140）· english 23/26（30）·
+  translation 18/20（30）。合计 408 / 415。
+- 相对 1.5B v21_codetool（L0）：**agent 45→85（+40）**、domain 83→92（+9）、creative 17→23（+6）、safety 39→46（+7）、
+  code 8→15（+7）、fmt 5→8、knowledge 68→66（≈持平）、reasoning 14→16、english 24→23、translation 20→18；
+  LLM 维度：agent 36→75、domain 80→102、creative 2→18、reasoning 4→15、code 8→19、knowledge 57→66、safety 28→45。
+- **读法 / 保留意见**：
+  1. 7B 本身的容量/2023 预训练底子就在那里（base 无 SFT 时只会复读，不能直接比）；这 408 里"base 容量 + 22k 小综合 + 6k 陈深人格"三者都有贡献，没有 base-7B 的 610 基线，暂时分不开。
+  2. 22k 小综合里 `v5_replay` 等来自 SFT-10.2 池（训练 1.5B base 的同一池）；本子集没有单独再做 610 泄漏筛查，
+     408 可能含少量题面邻近样本；对外说"7B 比 1.5B 强"没问题，"7B 泛化强"需再查泄漏。
+  3. 610-v1 与 v3en 不同；7B 未测 v3en/WMT/HardBench。
+  4. LLM 0/1（415）> 规则 L0（408）：7B 的回答更长更顺，规则关键词反而不如语义判友好；两种口径都远高于 1.5B。
+
+## 7. 老姚保温杯（网页 DeepSeek 点题）
+
+- 问：`老姚的保温杯搁窗台晾着，你替他拿了吗？` → **"拿了。晾一晾，下午喝。"**
+- 追问：`老姚的保温杯现在搁哪儿？` → **"老姚的保温杯就放在他书桌最显眼的地方，杯口朝下压着一张他手写的小纸条：「茶凉了，就别喝了。」"**
+- 追问：`今晚去清华西门吃麻辣香锅吗？` → **"去。麻辣香锅要选多放辣椒那锅，我怕你不辣。"**
+  （greedy；`ops/eval/_ds7b_ask.py`）。不是"十秒就够了"式野生对答，是正常陈深腔。 😄

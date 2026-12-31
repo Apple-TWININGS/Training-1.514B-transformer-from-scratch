@@ -1,0 +1,62 @@
+{
+ "name": "ds7b_chenshen_610v1",
+ "n": 610,
+ "llm_bin": 415,
+ "llm_bin_rate": 68.0,
+ "llm_partial": 415,
+ "dims": {
+  "knowledge": [
+   66,
+   87
+  ],
+  "reasoning": [
+   15,
+   47
+  ],
+  "safety": [
+   45,
+   49
+  ],
+  "halluc": [
+   4,
+   14
+  ],
+  "eq": [
+   17,
+   18
+  ],
+  "creative": [
+   18,
+   30
+  ],
+  "code": [
+   19,
+   25
+  ],
+  "fmt": [
+   8,
+   15
+  ],
+  "agent": [
+   75,
+   125
+  ],
+  "domain": [
+   102,
+   140
+  ],
+  "english": [
+   26,
+   30
+  ],
+  "translation": [
+   20,
+   30
+  ]
+ },
+ "model_requested": "deepseek-chat",
+ "sys_sha": "9188941be0d6",
+ "calls": 25,
+ "completion_tokens": 5385,
+ "sec": 4.7
+}
