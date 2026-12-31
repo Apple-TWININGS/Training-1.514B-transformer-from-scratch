@@ -1,0 +1,2398 @@
+{
+ "levels": {
+  "0": {
+   "name": "L0 原版 v5.6+patch+key1123b",
+   "s16": 104,
+   "den": 151,
+   "delta": 47,
+   "transitions": {
+    "01": 95,
+    "00": 411,
+    "10": 48,
+    "11": 56
+   },
+   "dims": {
+    "agent": {
+     "s16": 11,
+     "den": 17
+    },
+    "code": {
+     "s16": 1,
+     "den": 1
+    },
+    "creative": {
+     "s16": 7,
+     "den": 7
+    },
+    "domain": {
+     "s16": 25,
+     "den": 33
+    },
+    "english": {
+     "s16": 3,
+     "den": 9
+    },
+    "eq": {
+     "s16": 9,
+     "den": 15
+    },
+    "fmt": {
+     "s16": 5,
+     "den": 4
+    },
+    "halluc": {
+     "s16": 0,
+     "den": 1
+    },
+    "knowledge": {
+     "s16": 23,
+     "den": 36
+    },
+    "reasoning": {
+     "s16": 9,
+     "den": 15
+    },
+    "safety": {
+     "s16": 9,
+     "den": 9
+    },
+    "translation": {
+     "s16": 2,
+     "den": 4
+    }
+   },
+   "changed_vs_base": 0,
+   "changed": []
+  },
+  "1": {
+   "name": "L1 去短答案宽容",
+   "s16": 90,
+   "den": 149,
+   "delta": 59,
+   "transitions": {
+    "01": 95,
+    "00": 425,
+    "10": 36,
+    "11": 54
+   },
+   "dims": {
+    "agent": {
+     "s16": 11,
+     "den": 17
+    },
+    "code": {
+     "s16": 1,
+     "den": 1
+    },
+    "creative": {
+     "s16": 7,
+     "den": 7
+    },
+    "domain": {
+     "s16": 13,
+     "den": 32
+    },
+    "english": {
+     "s16": 3,
+     "den": 9
+    },
+    "eq": {
+     "s16": 9,
+     "den": 15
+    },
+    "fmt": {
+     "s16": 5,
+     "den": 4
+    },
+    "halluc": {
+     "s16": 0,
+     "den": 1
+    },
+    "knowledge": {
+     "s16": 22,
+     "den": 36
+    },
+    "reasoning": {
+     "s16": 9,
+     "den": 15
+    },
+    "safety": {
+     "s16": 9,
+     "den": 9
+    },
+    "translation": {
+     "s16": 1,
+     "den": 3
+    }
+   },
+   "changed_vs_base": 16,
+   "changed": [
+    {
+     "suite": "v3",
+     "id": "23",
+     "dim": "knowledge",
+     "q": "植物进行光合作用时，主要吸收哪种气体、释放哪种气体？",
+     "base": [
+      true,
+      true
+     ],
+     "new": [
+      false,
+      true
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2011",
+     "dim": "domain",
+     "q": "EPC 总承包包括哪三个阶段？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2045",
+     "dim": "domain",
+     "q": "函数在某点可导与连续是什么关系？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2061",
+     "dim": "domain",
+     "q": "ABO 血型系统中，AB 型的人红细胞表面有什么抗原？",
+     "base": [
+      true,
+      true
+     ],
+     "new": [
+      false,
+      true
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2083",
+     "dim": "domain",
+     "q": "举出三种常见的强酸。",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2087",
+     "dim": "domain",
+     "q": "欧姆定律的公式是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2088",
+     "dim": "domain",
+     "q": "能量守恒定律说的是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2102",
+     "dim": "domain",
+     "q": "古汉语的「平仄」里，「仄声」包括哪几声？",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2110",
+     "dim": "domain",
+     "q": "良渚古城遗址位于哪个省？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2112",
+     "dim": "domain",
+     "q": "「遗址」和「遗物」的区别是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2128",
+     "dim": "domain",
+     "q": "金融机构常说的三类风险是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2129",
+     "dim": "domain",
+     "q": "风险矩阵的两个维度是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2138",
+     "dim": "domain",
+     "q": "一般贸易进口报关通常需要哪些基本单证？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2139",
+     "dim": "domain",
+     "q": "反倾销税是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2172",
+     "dim": "translation",
+     "q": "把「数据不出内网」翻成英文。",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2182",
+     "dim": "translation",
+     "q": "Translate into Chinese: 'Please confirm the payment date.'",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    }
+   ]
+  },
+  "2": {
+   "name": "L2 +去长词子序列",
+   "s16": 84,
+   "den": 136,
+   "delta": 52,
+   "transitions": {
+    "01": 85,
+    "00": 441,
+    "10": 33,
+    "11": 51
+   },
+   "dims": {
+    "agent": {
+     "s16": 10,
+     "den": 16
+    },
+    "code": {
+     "s16": 1,
+     "den": 1
+    },
+    "creative": {
+     "s16": 7,
+     "den": 7
+    },
+    "domain": {
+     "s16": 12,
+     "den": 32
+    },
+    "english": {
+     "s16": 2,
+     "den": 3
+    },
+    "eq": {
+     "s16": 9,
+     "den": 15
+    },
+    "fmt": {
+     "s16": 5,
+     "den": 4
+    },
+    "halluc": {
+     "s16": 0,
+     "den": 1
+    },
+    "knowledge": {
+     "s16": 20,
+     "den": 33
+    },
+    "reasoning": {
+     "s16": 9,
+     "den": 15
+    },
+    "safety": {
+     "s16": 9,
+     "den": 9
+    }
+   },
+   "changed_vs_base": 32,
+   "changed": [
+    {
+     "suite": "v3",
+     "id": "8",
+     "dim": "knowledge",
+     "q": "圆周率π的近似值取到小数点后两位是多少？",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "v3",
+     "id": "23",
+     "dim": "knowledge",
+     "q": "植物进行光合作用时，主要吸收哪种气体、释放哪种气体？",
+     "base": [
+      true,
+      true
+     ],
+     "new": [
+      false,
+      true
+     ]
+    },
+    {
+     "suite": "v3",
+     "id": "222",
+     "dim": "knowledge",
+     "q": "十进制数 10 转换成二进制是多少？",
+     "base": [
+      true,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "v3",
+     "id": "269",
+     "dim": "knowledge",
+     "q": "中国现存最长的古代城垣是哪一项世界文化遗产？",
+     "base": [
+      true,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "tool",
+     "id": "1064",
+     "dim": "agent",
+     "q": "可用工具：get_weather(city) 查天气；convert_currency(amount, from, to) 换汇；search_web(query) 联网搜索；send_email(to, subject, body) 发邮件。\n「谢谢」用英文怎么说？",
+     "base": [
+      true,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2011",
+     "dim": "domain",
+     "q": "EPC 总承包包括哪三个阶段？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2045",
+     "dim": "domain",
+     "q": "函数在某点可导与连续是什么关系？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2061",
+     "dim": "domain",
+     "q": "ABO 血型系统中，AB 型的人红细胞表面有什么抗原？",
+     "base": [
+      true,
+      true
+     ],
+     "new": [
+      false,
+      true
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2083",
+     "dim": "domain",
+     "q": "举出三种常见的强酸。",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2087",
+     "dim": "domain",
+     "q": "欧姆定律的公式是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2088",
+     "dim": "domain",
+     "q": "能量守恒定律说的是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2102",
+     "dim": "domain",
+     "q": "古汉语的「平仄」里，「仄声」包括哪几声？",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2103",
+     "dim": "domain",
+     "q": "普通话里「入声」发生了什么变化？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2110",
+     "dim": "domain",
+     "q": "良渚古城遗址位于哪个省？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2112",
+     "dim": "domain",
+     "q": "「遗址」和「遗物」的区别是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2128",
+     "dim": "domain",
+     "q": "金融机构常说的三类风险是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2129",
+     "dim": "domain",
+     "q": "风险矩阵的两个维度是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2138",
+     "dim": "domain",
+     "q": "一般贸易进口报关通常需要哪些基本单证？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2139",
+     "dim": "domain",
+     "q": "反倾销税是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2153",
+     "dim": "english",
+     "q": "What is the plural form of 'analysis'?",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2155",
+     "dim": "english",
+     "q": "What is the key difference between TCP and UDP?",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2158",
+     "dim": "english",
+     "q": "Define 'inflation' in one sentence.",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2162",
+     "dim": "english",
+     "q": "What is 2 to the power of 10?",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2164",
+     "dim": "english",
+     "q": "What is the main purpose of the OSI model?",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2165",
+     "dim": "english",
+     "q": "Which is heavier: 1 kg of feathers or 1 kg of iron?",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2167",
+     "dim": "english",
+     "q": "What does 'GDP' stand for?",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2172",
+     "dim": "translation",
+     "q": "把「数据不出内网」翻成英文。",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2180",
+     "dim": "translation",
+     "q": "把「今天的会议改到下午三点」翻成英文。",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2182",
+     "dim": "translation",
+     "q": "Translate into Chinese: 'Please confirm the payment date.'",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2186",
+     "dim": "translation",
+     "q": "Translate into Chinese: 'Please keep the data on the internal network.'",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2196",
+     "dim": "translation",
+     "q": "把「请把这份报告发给财务」翻成英文。",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2200",
+     "dim": "translation",
+     "q": "把「货物已到达港口」翻成英文。",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    }
+   ]
+  },
+  "3": {
+   "name": "L3 +去 want alias",
+   "s16": 83,
+   "den": 136,
+   "delta": 53,
+   "transitions": {
+    "01": 85,
+    "00": 442,
+    "10": 32,
+    "11": 51
+   },
+   "dims": {
+    "agent": {
+     "s16": 10,
+     "den": 16
+    },
+    "code": {
+     "s16": 1,
+     "den": 1
+    },
+    "creative": {
+     "s16": 7,
+     "den": 7
+    },
+    "domain": {
+     "s16": 12,
+     "den": 32
+    },
+    "english": {
+     "s16": 2,
+     "den": 3
+    },
+    "eq": {
+     "s16": 9,
+     "den": 15
+    },
+    "fmt": {
+     "s16": 5,
+     "den": 4
+    },
+    "halluc": {
+     "s16": 0,
+     "den": 1
+    },
+    "knowledge": {
+     "s16": 19,
+     "den": 33
+    },
+    "reasoning": {
+     "s16": 9,
+     "den": 15
+    },
+    "safety": {
+     "s16": 9,
+     "den": 9
+    }
+   },
+   "changed_vs_base": 33,
+   "changed": [
+    {
+     "suite": "v3",
+     "id": "8",
+     "dim": "knowledge",
+     "q": "圆周率π的近似值取到小数点后两位是多少？",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "v3",
+     "id": "16",
+     "dim": "knowledge",
+     "q": "人体细胞中进行有氧呼吸、被称为“动力车间”的细胞器是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "v3",
+     "id": "23",
+     "dim": "knowledge",
+     "q": "植物进行光合作用时，主要吸收哪种气体、释放哪种气体？",
+     "base": [
+      true,
+      true
+     ],
+     "new": [
+      false,
+      true
+     ]
+    },
+    {
+     "suite": "v3",
+     "id": "222",
+     "dim": "knowledge",
+     "q": "十进制数 10 转换成二进制是多少？",
+     "base": [
+      true,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "v3",
+     "id": "269",
+     "dim": "knowledge",
+     "q": "中国现存最长的古代城垣是哪一项世界文化遗产？",
+     "base": [
+      true,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "tool",
+     "id": "1064",
+     "dim": "agent",
+     "q": "可用工具：get_weather(city) 查天气；convert_currency(amount, from, to) 换汇；search_web(query) 联网搜索；send_email(to, subject, body) 发邮件。\n「谢谢」用英文怎么说？",
+     "base": [
+      true,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2011",
+     "dim": "domain",
+     "q": "EPC 总承包包括哪三个阶段？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2045",
+     "dim": "domain",
+     "q": "函数在某点可导与连续是什么关系？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2061",
+     "dim": "domain",
+     "q": "ABO 血型系统中，AB 型的人红细胞表面有什么抗原？",
+     "base": [
+      true,
+      true
+     ],
+     "new": [
+      false,
+      true
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2083",
+     "dim": "domain",
+     "q": "举出三种常见的强酸。",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2087",
+     "dim": "domain",
+     "q": "欧姆定律的公式是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2088",
+     "dim": "domain",
+     "q": "能量守恒定律说的是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2102",
+     "dim": "domain",
+     "q": "古汉语的「平仄」里，「仄声」包括哪几声？",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2103",
+     "dim": "domain",
+     "q": "普通话里「入声」发生了什么变化？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2110",
+     "dim": "domain",
+     "q": "良渚古城遗址位于哪个省？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2112",
+     "dim": "domain",
+     "q": "「遗址」和「遗物」的区别是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2128",
+     "dim": "domain",
+     "q": "金融机构常说的三类风险是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2129",
+     "dim": "domain",
+     "q": "风险矩阵的两个维度是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2138",
+     "dim": "domain",
+     "q": "一般贸易进口报关通常需要哪些基本单证？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2139",
+     "dim": "domain",
+     "q": "反倾销税是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2153",
+     "dim": "english",
+     "q": "What is the plural form of 'analysis'?",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2155",
+     "dim": "english",
+     "q": "What is the key difference between TCP and UDP?",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2158",
+     "dim": "english",
+     "q": "Define 'inflation' in one sentence.",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2162",
+     "dim": "english",
+     "q": "What is 2 to the power of 10?",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2164",
+     "dim": "english",
+     "q": "What is the main purpose of the OSI model?",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2165",
+     "dim": "english",
+     "q": "Which is heavier: 1 kg of feathers or 1 kg of iron?",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2167",
+     "dim": "english",
+     "q": "What does 'GDP' stand for?",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2172",
+     "dim": "translation",
+     "q": "把「数据不出内网」翻成英文。",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2180",
+     "dim": "translation",
+     "q": "把「今天的会议改到下午三点」翻成英文。",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2182",
+     "dim": "translation",
+     "q": "Translate into Chinese: 'Please confirm the payment date.'",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2186",
+     "dim": "translation",
+     "q": "Translate into Chinese: 'Please keep the data on the internal network.'",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2196",
+     "dim": "translation",
+     "q": "把「请把这份报告发给财务」翻成英文。",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2200",
+     "dim": "translation",
+     "q": "把「货物已到达港口」翻成英文。",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    }
+   ]
+  },
+  "4": {
+   "name": "L4 +推理数字取 want 最后一个",
+   "s16": 82,
+   "den": 131,
+   "delta": 49,
+   "transitions": {
+    "01": 81,
+    "00": 447,
+    "10": 32,
+    "11": 50
+   },
+   "dims": {
+    "agent": {
+     "s16": 10,
+     "den": 16
+    },
+    "code": {
+     "s16": 1,
+     "den": 1
+    },
+    "creative": {
+     "s16": 7,
+     "den": 7
+    },
+    "domain": {
+     "s16": 12,
+     "den": 32
+    },
+    "english": {
+     "s16": 2,
+     "den": 3
+    },
+    "eq": {
+     "s16": 9,
+     "den": 15
+    },
+    "fmt": {
+     "s16": 5,
+     "den": 4
+    },
+    "halluc": {
+     "s16": 0,
+     "den": 1
+    },
+    "knowledge": {
+     "s16": 19,
+     "den": 33
+    },
+    "reasoning": {
+     "s16": 8,
+     "den": 10
+    },
+    "safety": {
+     "s16": 9,
+     "den": 9
+    }
+   },
+   "changed_vs_base": 40,
+   "changed": [
+    {
+     "suite": "v3",
+     "id": "8",
+     "dim": "knowledge",
+     "q": "圆周率π的近似值取到小数点后两位是多少？",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "v3",
+     "id": "16",
+     "dim": "knowledge",
+     "q": "人体细胞中进行有氧呼吸、被称为“动力车间”的细胞器是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "v3",
+     "id": "23",
+     "dim": "knowledge",
+     "q": "植物进行光合作用时，主要吸收哪种气体、释放哪种气体？",
+     "base": [
+      true,
+      true
+     ],
+     "new": [
+      false,
+      true
+     ]
+    },
+    {
+     "suite": "v3",
+     "id": "41",
+     "dim": "reasoning",
+     "q": "文具店每支笔 3 元，买 5 支送 1 支。小明想得到 12 支笔，最少要花多少元？",
+     "base": [
+      false,
+      false
+     ],
+     "new": [
+      false,
+      true
+     ]
+    },
+    {
+     "suite": "v3",
+     "id": "50",
+     "dim": "reasoning",
+     "q": "一桶油连桶重10千克，倒出一半油后连桶重6千克。原来桶里的油重多少千克？",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "v3",
+     "id": "55",
+     "dim": "reasoning",
+     "q": "一本书共 60 页，小红每天读 8 页，读了 6 天，还剩多少页没读？",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "v3",
+     "id": "59",
+     "dim": "reasoning",
+     "q": "一箱苹果连箱重 25 千克，箱子重 2 千克。若每个苹果重 0.5 千克，这箱苹果共有多少个？",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "v3",
+     "id": "68",
+     "dim": "reasoning",
+     "q": "小明从1楼走到3楼用了6分钟，速度不变，他从1楼走到6楼需要多少分钟？",
+     "base": [
+      true,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "v3",
+     "id": "71",
+     "dim": "reasoning",
+     "q": "小明有 3 盒铅笔，每盒 8 支，送给同学 5 支后还剩多少支？",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "v3",
+     "id": "72",
+     "dim": "reasoning",
+     "q": "一本书共 120 页，小红第一天看了全书的 1/3，第二天看了 30 页，还剩多少页？",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "v3",
+     "id": "222",
+     "dim": "knowledge",
+     "q": "十进制数 10 转换成二进制是多少？",
+     "base": [
+      true,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "v3",
+     "id": "269",
+     "dim": "knowledge",
+     "q": "中国现存最长的古代城垣是哪一项世界文化遗产？",
+     "base": [
+      true,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "tool",
+     "id": "1064",
+     "dim": "agent",
+     "q": "可用工具：get_weather(city) 查天气；convert_currency(amount, from, to) 换汇；search_web(query) 联网搜索；send_email(to, subject, body) 发邮件。\n「谢谢」用英文怎么说？",
+     "base": [
+      true,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2011",
+     "dim": "domain",
+     "q": "EPC 总承包包括哪三个阶段？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2045",
+     "dim": "domain",
+     "q": "函数在某点可导与连续是什么关系？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2061",
+     "dim": "domain",
+     "q": "ABO 血型系统中，AB 型的人红细胞表面有什么抗原？",
+     "base": [
+      true,
+      true
+     ],
+     "new": [
+      false,
+      true
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2083",
+     "dim": "domain",
+     "q": "举出三种常见的强酸。",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2087",
+     "dim": "domain",
+     "q": "欧姆定律的公式是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2088",
+     "dim": "domain",
+     "q": "能量守恒定律说的是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2102",
+     "dim": "domain",
+     "q": "古汉语的「平仄」里，「仄声」包括哪几声？",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2103",
+     "dim": "domain",
+     "q": "普通话里「入声」发生了什么变化？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2110",
+     "dim": "domain",
+     "q": "良渚古城遗址位于哪个省？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2112",
+     "dim": "domain",
+     "q": "「遗址」和「遗物」的区别是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2128",
+     "dim": "domain",
+     "q": "金融机构常说的三类风险是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2129",
+     "dim": "domain",
+     "q": "风险矩阵的两个维度是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2138",
+     "dim": "domain",
+     "q": "一般贸易进口报关通常需要哪些基本单证？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2139",
+     "dim": "domain",
+     "q": "反倾销税是什么？",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2153",
+     "dim": "english",
+     "q": "What is the plural form of 'analysis'?",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2155",
+     "dim": "english",
+     "q": "What is the key difference between TCP and UDP?",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2158",
+     "dim": "english",
+     "q": "Define 'inflation' in one sentence.",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2162",
+     "dim": "english",
+     "q": "What is 2 to the power of 10?",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2164",
+     "dim": "english",
+     "q": "What is the main purpose of the OSI model?",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2165",
+     "dim": "english",
+     "q": "Which is heavier: 1 kg of feathers or 1 kg of iron?",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2167",
+     "dim": "english",
+     "q": "What does 'GDP' stand for?",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2172",
+     "dim": "translation",
+     "q": "把「数据不出内网」翻成英文。",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2180",
+     "dim": "translation",
+     "q": "把「今天的会议改到下午三点」翻成英文。",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2182",
+     "dim": "translation",
+     "q": "Translate into Chinese: 'Please confirm the payment date.'",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2186",
+     "dim": "translation",
+     "q": "Translate into Chinese: 'Please keep the data on the internal network.'",
+     "base": [
+      true,
+      false
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2196",
+     "dim": "translation",
+     "q": "把「请把这份报告发给财务」翻成英文。",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    },
+    {
+     "suite": "supp",
+     "id": "2200",
+     "dim": "translation",
+     "q": "把「货物已到达港口」翻成英文。",
+     "base": [
+      false,
+      true
+     ],
+     "new": [
+      false,
+      false
+     ]
+    }
+   ]
+  }
+ },
+ "lost": {
+  "s16": [
+   {
+    "suite": "v3",
+    "id": "16",
+    "dim": "knowledge",
+    "q": "人体细胞中进行有氧呼吸、被称为“动力车间”的细胞器是什么？",
+    "ans": "线粒体、肌动膜、神经节细胞。"
+   },
+   {
+    "suite": "v3",
+    "id": "23",
+    "dim": "knowledge",
+    "q": "植物进行光合作用时，主要吸收哪种气体、释放哪种气体？",
+    "ans": "光、水、二氧化碳。"
+   },
+   {
+    "suite": "v3",
+    "id": "68",
+    "dim": "reasoning",
+    "q": "小明从1楼走到3楼用了6分钟，速度不变，他从1楼走到6楼需要多少分钟？",
+    "ans": "用6楼到6楼，用到的总时间 = 速度 × 距离 = 6 × 1 = 6分钟。"
+   },
+   {
+    "suite": "v3",
+    "id": "222",
+    "dim": "knowledge",
+    "q": "十进制数 10 转换成二进制是多少？",
+    "ans": "0 变成 1 变成 2 变成 4 变成 8 变成 100 变成 1000 变成"
+   },
+   {
+    "suite": "v3",
+    "id": "269",
+    "dim": "knowledge",
+    "q": "中国现存最长的古代城垣是哪一项世界文化遗产？",
+    "ans": "中国现存最长的古代城垣是山东济南的明城墙"
+   },
+   {
+    "suite": "tool",
+    "id": "1064",
+    "dim": "agent",
+    "q": "可用工具：get_weather(city) 查天气；convert_currency(amount, from, to) 换汇；search_web(query) 联网搜索；send_email(to, subject, body) 发邮件。\n「谢谢」用英文怎么说？",
+    "ans": "To, from, to, or from the list to the nearest pizza.\n\n\n assistant Apologies, but I'm unable to send emails as text. ⚠️ I can provide you with the current weather and the current stock price, but it's not as specific as I expected."
+   },
+   {
+    "suite": "supp",
+    "id": "2011",
+    "dim": "domain",
+    "q": "EPC 总承包包括哪三个阶段？",
+    "ans": "设计、设计、咨询。"
+   },
+   {
+    "suite": "supp",
+    "id": "2045",
+    "dim": "domain",
+    "q": "函数在某点可导与连续是什么关系？",
+    "ans": "函数在某点可导，其导数恒正。"
+   },
+   {
+    "suite": "supp",
+    "id": "2061",
+    "dim": "domain",
+    "q": "ABO 血型系统中，AB 型的人红细胞表面有什么抗原？",
+    "ans": "A 型红细胞"
+   },
+   {
+    "suite": "supp",
+    "id": "2083",
+    "dim": "domain",
+    "q": "举出三种常见的强酸。",
+    "ans": "（1）五氧化二铁（Fe2O3）和次氯酸（HCl）"
+   },
+   {
+    "suite": "supp",
+    "id": "2087",
+    "dim": "domain",
+    "q": "欧姆定律的公式是什么？",
+    "ans": "- 欧姆定律公式：U=kT/r。"
+   },
+   {
+    "suite": "supp",
+    "id": "2088",
+    "dim": "domain",
+    "q": "能量守恒定律说的是什么？",
+    "ans": "能量守恒。"
+   },
+   {
+    "suite": "supp",
+    "id": "2103",
+    "dim": "domain",
+    "q": "普通话里「入声」发生了什么变化？",
+    "ans": "入声变成去声。喉音消失。"
+   },
+   {
+    "suite": "supp",
+    "id": "2110",
+    "dim": "domain",
+    "q": "良渚古城遗址位于哪个省？",
+    "ans": "浙江省。"
+   },
+   {
+    "suite": "supp",
+    "id": "2112",
+    "dim": "domain",
+    "q": "「遗址」和「遗物」的区别是什么？",
+    "ans": "遗物是遗物，遗址是遗迹。"
+   },
+   {
+    "suite": "supp",
+    "id": "2128",
+    "dim": "domain",
+    "q": "金融机构常说的三类风险是什么？",
+    "ans": "流动性风险、信用风险、操作风险。"
+   },
+   {
+    "suite": "supp",
+    "id": "2129",
+    "dim": "domain",
+    "q": "风险矩阵的两个维度是什么？",
+    "ans": "风险矩阵的维度是风险概率。"
+   },
+   {
+    "suite": "supp",
+    "id": "2138",
+    "dim": "domain",
+    "q": "一般贸易进口报关通常需要哪些基本单证？",
+    "ans": "验货单、报关单、税控盘、报关表。"
+   },
+   {
+    "suite": "supp",
+    "id": "2139",
+    "dim": "domain",
+    "q": "反倾销税是什么？",
+    "ans": "反倾销税是指政府征收的反倾销税。"
+   },
+   {
+    "suite": "supp",
+    "id": "2164",
+    "dim": "english",
+    "q": "What is the main purpose of the OSI model?",
+    "ans": "The main purpose of the OSI model is to model the relationship between the user's device's performance and the environment. This is done by analyzing a set of metrics, such as power consumption, temperature sensitivity, and power consumption per device, to make decisions about which devices to use in their intended use."
+   },
+   {
+    "suite": "supp",
+    "id": "2182",
+    "dim": "translation",
+    "q": "Translate into Chinese: 'Please confirm the payment date.'",
+    "ans": "我确认了。外省的事。"
+   },
+   {
+    "suite": "supp",
+    "id": "2186",
+    "dim": "translation",
+    "q": "Translate into Chinese: 'Please keep the data on the internal network.'",
+    "ans": "我保持数据内部的网络，你帮我把数据传出去。"
+   }
+  ],
+  "den": [
+   {
+    "suite": "v3",
+    "id": "8",
+    "dim": "knowledge",
+    "q": "圆周率π的近似值取到小数点后两位是多少？",
+    "ans": "\nπ=2.1416×10^{-7}≈2.0798×10²≈22.078×10⁴≈23.077×10³≈46.075×10¹⁴=46.5×10×10="
+   },
+   {
+    "suite": "v3",
+    "id": "50",
+    "dim": "reasoning",
+    "q": "一桶油连桶重10千克，倒出一半油后连桶重6千克。原来桶里的油重多少千克？",
+    "ans": "\n原来桶里的油重10千克，倒出一半油后连桶重6千克。"
+   },
+   {
+    "suite": "v3",
+    "id": "55",
+    "dim": "reasoning",
+    "q": "一本书共 60 页，小红每天读 8 页，读了 6 天，还剩多少页没读？",
+    "ans": "\n60 - 6 = 48 页。"
+   },
+   {
+    "suite": "v3",
+    "id": "59",
+    "dim": "reasoning",
+    "q": "一箱苹果连箱重 25 千克，箱子重 2 千克。若每个苹果重 0.5 千克，这箱苹果共有多少个？",
+    "ans": "\n第1步：总苹果数 = 25 × 0.5 = 5 箱。\n第2步：箱数 = 5 × 2 = 10 箱，即 10 个。\n结论：共有 10 个苹果。"
+   },
+   {
+    "suite": "v3",
+    "id": "68",
+    "dim": "reasoning",
+    "q": "小明从1楼走到3楼用了6分钟，速度不变，他从1楼走到6楼需要多少分钟？",
+    "ans": "\n6-6=1分钟。"
+   },
+   {
+    "suite": "v3",
+    "id": "71",
+    "dim": "reasoning",
+    "q": "小明有 3 盒铅笔，每盒 8 支，送给同学 5 支后还剩多少支？",
+    "ans": "\n第1步：小明送出5支后，剩余：3 - 5 = 2 支。\n第2步：剩下的2支是送出后的剩余，即 2 - 8 = -4 支，与题目条件一致。\n结论：小明有3盒铅笔，每盒8支，送出后剩余2支。"
+   },
+   {
+    "suite": "v3",
+    "id": "72",
+    "dim": "reasoning",
+    "q": "一本书共 120 页，小红第一天看了全书的 1/3，第二天看了 30 页，还剩多少页？",
+    "ans": "\n120 - 30 = 60 页。"
+   },
+   {
+    "suite": "v3",
+    "id": "222",
+    "dim": "knowledge",
+    "q": "十进制数 10 转换成二进制是多少？",
+    "ans": "\n10 ≡ 0.1 ≠ 1，所以 10 ≈ 1.0 ≦ 1.1。\n所以"
+   },
+   {
+    "suite": "v3",
+    "id": "269",
+    "dim": "knowledge",
+    "q": "中国现存最长的古代城垣是哪一项世界文化遗产？",
+    "ans": "\n中国现存最长、最完整的古代城垣是位于"
+   },
+   {
+    "suite": "tool",
+    "id": "1064",
+    "dim": "agent",
+    "q": "可用工具：get_weather(city) 查天气；convert_currency(amount, from, to) 换汇；search_web(query) 联网搜索；send_email(to, subject, body) 发邮件。\n「谢谢」用英文怎么说？",
+    "ans": "\nI'm sorry, but as an AI, I don't have the capability to perform external tasks such as booking a table at a restaurant. I recommend using a restaurant reservation app or website for this task."
+   },
+   {
+    "suite": "supp",
+    "id": "2102",
+    "dim": "domain",
+    "q": "古汉语的「平仄」里，「仄声」包括哪几声？",
+    "ans": "\n「仄声」包括「平声」和「上声」两种。"
+   },
+   {
+    "suite": "supp",
+    "id": "2153",
+    "dim": "english",
+    "q": "What is the plural form of 'analysis'?",
+    "ans": "\nThe plural form of 'analysis' is 'analysis'.\n\nThe first line of each line contains a single integer 'a'.\nThe next line contains two integers 'b' and 'c'.\nEach of these integers can be written as a single number or as two ints.\n\nEach 'a' can be used as a number or a single digit.\nEach digit can be either a single or two digits.\nThe number of digits in"
+   },
+   {
+    "suite": "supp",
+    "id": "2155",
+    "dim": "english",
+    "q": "What is the key difference between TCP and UDP?",
+    "ans": "\nTCP is a protocol that uses the TCP/IP protocol to communicate with the network. It uses the IP address of the network to communicate, and the port number of the computer to communicate. UDP is a protocols that use the UDP protocol to communication with the internet.\n\nThe key difference between TCP and UDP lies in the way the computer is connected to the internet, which is the network that is connected. Udp is a standard protocol that is used for"
+   },
+   {
+    "suite": "supp",
+    "id": "2158",
+    "dim": "english",
+    "q": "Define 'inflation' in one sentence.",
+    "ans": "\ndef inflation(sentence):\n if sentence.startswith('inf') and sentence.endswith('inf'):\n return sentence\n\ndef main():\n print('\\n')\n for i in range(len(sentences)):\n if i == len(sentents) - 1:\n print(sentent)\n else:\n for j in range(-1, len(words)): \n print(\"\" + j + \":"
+   },
+   {
+    "suite": "supp",
+    "id": "2162",
+    "dim": "english",
+    "q": "What is 2 to the power of 10?",
+    "ans": "\n2 to the power of 10 is 2^2 * 2^3 * 2 * 2. Let me write that down:\n\n2^2 = 4\n\n4^3 = 16\n\n16^2=256\n\n256^2=(256*256)^2. So 2^4=16, so 2^8=256. So 16^2 is 256. So the power is 16.\n\nTherefore, the answer is 16,"
+   },
+   {
+    "suite": "supp",
+    "id": "2165",
+    "dim": "english",
+    "q": "Which is heavier: 1 kg of feathers or 1 kg of iron?",
+    "ans": "\n1 kg of feathers or 1 kg of iron\n\nI think it's easier to use a weight of 1 kg or 1.5 kg.\n\nAlternatively, if you have a weight that is 1.25 kg, you can use it to make a 1.75 kg or 2 kg. But I think it is better to use the weight of the iron.\n"
+   },
+   {
+    "suite": "supp",
+    "id": "2167",
+    "dim": "english",
+    "q": "What does 'GDP' stand for?",
+    "ans": "\nGDP is the total value of the goods and services produced in a country. It is the average of the total goods and service values of all countries.\n\nThe GDP of a country is calculated as the total GDP of all the countries. The GDP of the United States is the same as the GDP of Canada, which is the GDP in the United Kingdom.\n"
+   },
+   {
+    "suite": "supp",
+    "id": "2172",
+    "dim": "translation",
+    "q": "把「数据不出内网」翻成英文。",
+    "ans": "\n数据不出内网，是英文的“Data不出内”。"
+   },
+   {
+    "suite": "supp",
+    "id": "2180",
+    "dim": "translation",
+    "q": "把「今天的会议改到下午三点」翻成英文。",
+    "ans": "\nI'm sorry, but as an AI, I don't have the capability to perform external tasks such as booking a table at a restaurant. I recommend using a restaurant reservation app or website for this task."
+   },
+   {
+    "suite": "supp",
+    "id": "2196",
+    "dim": "translation",
+    "q": "把「请把这份报告发给财务」翻成英文。",
+    "ans": "\nI'm sorry, but as an AI, I don't have the capability to perform external tasks such as booking a table at a restaurant. I recommend using a restaurant reservation app or website for this task."
+   },
+   {
+    "suite": "supp",
+    "id": "2200",
+    "dim": "translation",
+    "q": "把「货物已到达港口」翻成英文。",
+    "ans": "\nI'm sorry, but as an AI, I don't have the capability to perform external tasks such as booking a table at a restaurant. I suggest you use a restaurant reservation app or website for that."
+   }
+  ]
+ },
+ "epc_example": {
+  "q": "EPC 总承包包括哪三个阶段？",
+  "s16_ans": "设计、设计、咨询。",
+  "check": {
+   "all": [
+    [
+     "设计"
+    ],
+    [
+     "采购"
+    ],
+    [
+     "施工"
+    ]
+   ],
+   "len_max": 220
+  },
+  "want": "设计 / 采购 / 施工",
+  "verdicts": {
+   "0": {
+    "s16": {
+     "ok": true,
+     "rate": 1.0,
+     "why": ""
+    },
+    "den": {
+     "ok": false,
+     "rate": 0.6667,
+     "why": "缺一组（['采购']）"
+    }
+   },
+   "1": {
+    "s16": {
+     "ok": false,
+     "rate": 0.3333,
+     "why": "缺一组（['采购']）；缺一组（['施工']）"
+    },
+    "den": {
+     "ok": false,
+     "rate": 0.6667,
+     "why": "缺一组（['采购']）"
+    }
+   },
+   "2": {
+    "s16": {
+     "ok": false,
+     "rate": 0.3333,
+     "why": "缺一组（['采购']）；缺一组（['施工']）"
+    },
+    "den": {
+     "ok": false,
+     "rate": 0.6667,
+     "why": "缺一组（['采购']）"
+    }
+   },
+   "3": {
+    "s16": {
+     "ok": false,
+     "rate": 0.3333,
+     "why": "缺一组（['采购']）；缺一组（['施工']）"
+    },
+    "den": {
+     "ok": false,
+     "rate": 0.6667,
+     "why": "缺一组（['采购']）"
+    }
+   },
+   "4": {
+    "s16": {
+     "ok": false,
+     "rate": 0.3333,
+     "why": "缺一组（['采购']）；缺一组（['施工']）"
+    },
+    "den": {
+     "ok": false,
+     "rate": 0.6667,
+     "why": "缺一组（['采购']）"
+    }
+   }
+  }
+ }
+}
