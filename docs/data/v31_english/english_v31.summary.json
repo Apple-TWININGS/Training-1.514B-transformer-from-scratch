@@ -1,0 +1,353 @@
+{
+  "tag": "english_v31",
+  "seed": 20261229,
+  "tokenizer": "tokenizers.Tokenizer tokenizer.json",
+  "tokenizer_exact": true,
+  "rows_total": 197077,
+  "tokens_total": 10725236,
+  "mean_tokens_per_row": 54.42,
+  "files": {
+    "translation": {
+      "file": "translation.gated.jsonl",
+      "rows": 60168,
+      "tokens": 5017843,
+      "mean_tokens": 83.4
+    },
+    "english_vocab": {
+      "file": "english_vocab.gated.jsonl",
+      "rows": 2639,
+      "tokens": 316588,
+      "mean_tokens": 119.97
+    },
+    "english_grammar": {
+      "file": "english_grammar.gated.jsonl",
+      "rows": 1930,
+      "tokens": 288493,
+      "mean_tokens": 149.48
+    },
+    "english_qa": {
+      "file": "english_qa.gated.jsonl",
+      "rows": 1340,
+      "tokens": 57506,
+      "mean_tokens": 42.91
+    },
+    "english_syn": {
+      "file": "english_syn.gated.jsonl",
+      "rows": 131000,
+      "tokens": 5044806,
+      "mean_tokens": 38.51
+    }
+  },
+  "main_file": "english_v31.gated.jsonl",
+  "skills": {
+    "grammar": {
+      "rows": 85930,
+      "tokens": 3977459,
+      "mean_tokens": 46.29,
+      "token_share": 0.3709
+    },
+    "qa": {
+      "rows": 16340,
+      "tokens": 248532,
+      "mean_tokens": 15.21,
+      "token_share": 0.0232
+    },
+    "translation": {
+      "rows": 60168,
+      "tokens": 5017843,
+      "mean_tokens": 83.4,
+      "token_share": 0.4679
+    },
+    "vocab": {
+      "rows": 34639,
+      "tokens": 1481402,
+      "mean_tokens": 42.77,
+      "token_share": 0.1381
+    }
+  },
+  "sources": {
+    "grammar_explain": {
+      "rows": 1930,
+      "tokens": 288493,
+      "mean_tokens": 149.48,
+      "token_share": 0.0269
+    },
+    "qa_explain": {
+      "rows": 1340,
+      "tokens": 57506,
+      "mean_tokens": 42.91,
+      "token_share": 0.0054
+    },
+    "syn_grammar": {
+      "rows": 84000,
+      "tokens": 3688966,
+      "mean_tokens": 43.92,
+      "token_share": 0.344
+    },
+    "syn_qa": {
+      "rows": 15000,
+      "tokens": 191026,
+      "mean_tokens": 12.74,
+      "token_share": 0.0178
+    },
+    "syn_vocab": {
+      "rows": 32000,
+      "tokens": 1164814,
+      "mean_tokens": 36.4,
+      "token_share": 0.1086
+    },
+    "translation_gated": {
+      "rows": 3654,
+      "tokens": 218055,
+      "mean_tokens": 59.68,
+      "token_share": 0.0203
+    },
+    "translation_sft102": {
+      "rows": 526,
+      "tokens": 17212,
+      "mean_tokens": 32.72,
+      "token_share": 0.0016
+    },
+    "translation_syn": {
+      "rows": 55988,
+      "tokens": 4782576,
+      "mean_tokens": 85.42,
+      "token_share": 0.4459
+    },
+    "vocab_explain": {
+      "rows": 2639,
+      "tokens": 316588,
+      "mean_tokens": 119.97,
+      "token_share": 0.0295
+    }
+  },
+  "groups": {
+    "translation": {
+      "rows": 60168,
+      "tokens": 5017843,
+      "token_share": 0.4679
+    },
+    "syn_mcq_qa": {
+      "rows": 131000,
+      "tokens": 5044806,
+      "token_share": 0.4704
+    },
+    "explain": {
+      "rows": 5909,
+      "tokens": 662587,
+      "token_share": 0.0618
+    }
+  },
+  "translation": {
+    "rows": 60168,
+    "tokens": 5017843,
+    "token_share_of_domain": 0.4679,
+    "row_share_of_domain": 0.3053,
+    "by_direction": {
+      "zh2en": 27869,
+      "en2zh": 32299
+    },
+    "new_synth_rows": 55988,
+    "existing_rows": 4180,
+    "over_220_chars": 0,
+    "zh2en_note_tail_rows": 0,
+    "zh2en_answer_with_cjk_rows": 0
+  },
+  "samples_file": "english_v31.samples.jsonl",
+  "eval_screen": {
+    "files": [
+      "docs/bench/expert_probes_v26/all.jsonl",
+      "docs/bench/expert_suite_v23.jsonl",
+      "docs/bench/general140_v24.jsonl",
+      "docs/bench/bench300-v3-1123.json",
+      "dist/20261122/bench/tool_125.json",
+      "dist/20261122/bench/supp_200.json"
+    ],
+    "near_threshold": 0.7,
+    "exact_drops": 12,
+    "near_ge_0_9_drops": 46,
+    "near_ge_0_7_drops": 940,
+    "old_body_near_0_9_drops": 858,
+    "drop_examples": {
+      "eval_near7": [
+        "What is the past tense of 'go'?",
+        "What is the opposite of 'always'?",
+        "What is the opposite of 'ancient'?",
+        "What is the past tense of 'buy'?",
+        "What is the plural of 'child'?",
+        "What is the comparative form of 'good'?",
+        "What is the opposite of 'expensive'?",
+        "What is the opposite of 'hot'?"
+      ],
+      "eval_near9": [
+        "What is the past tense of the verb 'teach'?",
+        "What is the past tense of the verb 'buy'?",
+        "What is the past tense of the verb 'to go'?",
+        "What is the past tense of the verb 'eat'?",
+        "What is the past tense of the verb 'to buy'?",
+        "What is the past tense of the verb 'to teach'?",
+        "What is the capital of Australia, and why do people often get it wrong?",
+        "What is the past tense of 'write'? A. wrote B. writeed C. write D. writed. Answer with the letter only."
+      ],
+      "eval_exact": [
+        "What is the capital of Australia?",
+        "What is the past tense of the verb 'go'?",
+        "The team worked ___ to finish the project on time. A. diligently B. rarely C. loudly D. lazily. Answer with the letter only.",
+        "Solve for x: 3x + 5 = 20.",
+        "What is the plural of 'goose'?",
+        "What is the plural of 'foot'?",
+        "At what temperature does water boil at sea level in Fahrenheit?",
+        "What is the plural of 'tooth'?"
+      ],
+      "old_near": [
+        "把这句话翻译成英文：如一方违约，另一方有权解除合同并要求赔偿损失。",
+        "把下面这句译成中文：Both parties shall keep confidential the other party's trade secrets learned during the cooperation.",
+        "把「本合同的任何条款如被认定为无效，不影响其余条款的效力。」翻成英文。",
+        "Translate this sentence into Chinese: My brother takes the bus to work twice a week.",
+        "把下面这句译成中文：My brother will play basketball next Monday.",
+        "把「Will my brother get a haircut tomorrow morning?」翻成中文。",
+        "Translate this sentence into Chinese: My brother will have a picnic in the park next week.",
+        "请将下面的句子翻译成中文：Will my brother clean the room next weekend?"
+      ]
+    },
+    "after": {
+      "n": 197077,
+      "total": 197077,
+      "sampled": false,
+      "exact": 0,
+      "near_ge_near": 0,
+      "near_ge_090": 0,
+      "max_containment": 0.6977,
+      "max_example": "Select the word that best fits the sentence: The road was ___ after the heavy snow. A. invisible B. incredible C. impass"
+    }
+  },
+  "new_vs_old": {
+    "existing_prompts": 73729,
+    "old_translation_bodies": 4933,
+    "dup_existing_drops": 246,
+    "new_translations_old_near_0_9_audit": {
+      "n": 8000,
+      "total": 55988,
+      "sampled": true,
+      "exact": 0,
+      "near_ge_near": 0,
+      "near_ge_090": 0,
+      "max_containment": 0.8947,
+      "max_example": "很遗憾，我们无法接受这一价格。感谢您出席今天的会议。国家统计局数据显示，上月社会消费品零售总额同比增长百分之六。"
+    }
+  },
+  "dedup": {
+    "dup_prompt_drops": 4990,
+    "duplicate_prompts_after": 0
+  },
+  "quality": {
+    "bad_text_rows": 0,
+    "empty_rows": 0,
+    "drops": {
+      "exp_qa:bad_text": 1,
+      "exp_qa:eval_exact": 2,
+      "exp_qa:eval_near7": 55,
+      "exp_qa:eval_near9": 7,
+      "gated_tr:ans_too_long": 313,
+      "gated_tr:dup": 28,
+      "gated_tr:lang_mix": 5,
+      "grammar_correct_gen:dup_new": 1078,
+      "grammar_fixed:dup_existing": 24,
+      "grammar_fixed:eval_near7": 2,
+      "grammar_tense:dup_existing": 102,
+      "grammar_tense:dup_new": 85,
+      "qa_acronym:dup_existing": 1,
+      "qa_acronym:eval_exact": 2,
+      "qa_arith:dup_new": 83,
+      "qa_arith:eval_exact": 2,
+      "qa_arith:eval_near7": 21,
+      "qa_arith:eval_near9": 8,
+      "qa_capital:dup_existing": 61,
+      "qa_capital:eval_near7": 2,
+      "qa_form:dup_existing": 5,
+      "qa_form:eval_exact": 4,
+      "qa_form:eval_near7": 85,
+      "qa_history:eval_near7": 5,
+      "qa_misc:dup_existing": 4,
+      "qa_science:dup_existing": 15,
+      "qa_science:eval_exact": 1,
+      "qa_science:eval_near7": 4,
+      "qa_science:eval_near9": 1,
+      "qa_vocab:dup_existing": 16,
+      "qa_vocab:eval_near7": 196,
+      "sft_tr:ans_too_long": 301,
+      "sft_tr:ans_too_short": 73,
+      "sft_tr:bad_text": 132,
+      "sft_tr:body": 46,
+      "sft_tr:dup": 3470,
+      "sft_tr:empty": 2,
+      "sft_tr:lang": 9,
+      "sft_tr:lang_mix": 35,
+      "sft_tr:sft_extra_filter": 135,
+      "tr_contract:dup_new": 51,
+      "tr_daily:dup_existing": 5,
+      "tr_daily:dup_new": 3,
+      "tr_daily:old_near": 45,
+      "tr_family_para:eval_near7": 4,
+      "tr_family_para:old_near": 686,
+      "tr_imperative:dup_new": 90,
+      "tr_news:dup_new": 50,
+      "tr_news:old_near": 23,
+      "tr_pair_para:dup_new": 17,
+      "tr_pair_para:eval_near7": 2,
+      "tr_pair_para:old_near": 101,
+      "tr_pair_single:old_near": 3,
+      "tr_schedule:dup_new": 5,
+      "tr_tech:dup_new": 22,
+      "vocab_ant:eval_near7": 1,
+      "vocab_gap:eval_exact": 1,
+      "vocab_gap:eval_near7": 55,
+      "vocab_gap:eval_near9": 2,
+      "vocab_morph:dup_existing": 13,
+      "vocab_morph:dup_new": 7,
+      "vocab_morph:eval_near7": 507,
+      "vocab_morph:eval_near9": 28,
+      "vocab_person:eval_near7": 1,
+      "vocab_usage:dup_new": 1
+    }
+  },
+  "emit_counts": {
+    "exp_grammar": 1930,
+    "exp_qa": 1340,
+    "exp_vocab": 2639,
+    "gated_tr": 3654,
+    "grammar_correct": 810,
+    "grammar_correct_gen": 37800,
+    "grammar_fixed": 601,
+    "grammar_tense": 44789,
+    "qa_acronym": 250,
+    "qa_arith": 10242,
+    "qa_capital": 299,
+    "qa_currency": 82,
+    "qa_form": 417,
+    "qa_history": 85,
+    "qa_misc": 57,
+    "qa_rewrite": 33,
+    "qa_science": 202,
+    "qa_tech": 126,
+    "qa_vocab": 3207,
+    "sft_tr": 526,
+    "tr_contract": 1079,
+    "tr_daily": 2159,
+    "tr_family_para": 21168,
+    "tr_imperative": 1577,
+    "tr_news": 581,
+    "tr_pair_para": 25872,
+    "tr_pair_single": 646,
+    "tr_schedule": 830,
+    "tr_tech": 2076,
+    "vocab_ant": 10504,
+    "vocab_def": 7756,
+    "vocab_gap": 1122,
+    "vocab_morph": 1741,
+    "vocab_person": 143,
+    "vocab_syn": 10507,
+    "vocab_usage": 227
+  },
+  "elapsed_sec": 169.1
+}

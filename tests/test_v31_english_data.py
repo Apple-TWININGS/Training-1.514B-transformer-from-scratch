@@ -19,7 +19,8 @@ import random
 import types
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-OUT = ROOT / ".cache/new_expert_work/english_v31"
+# 2026-12-31：002 构建产物里保留两个小文件到仓库内（docs/data/v31_english/），CI 没有 .cache。
+OUT = ROOT / "docs/data/v31_english"
 
 EVAL_REL = [
     "docs/bench/expert_probes_v26/all.jsonl",

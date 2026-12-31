@@ -18,6 +18,9 @@ pytest>=7.0
 # tokenizers 是 Rust 后端，多家族多词表，并提供 BPB 所需的逐 token 字节表。
 tokenizers==0.22.2
 
+# --- 数据管线的压缩会话日志（ops/sft/_extract_dsh_sessions.py 及其测试）---
+zstandard>=0.22
+
 # --- 下一步：语料管线（P0-4）---
 # datasets>=2.18          # 语料加载（Ultra-FineWeb-zh）
 # huggingface_hub>=0.23   # 预训练语料下载
@@ -26,4 +29,3 @@ tokenizers==0.22.2
 # streamlit        # 监控面板 teaching/dashboard.py
 # tensorboard      # train.py --log-dir 实时曲线
 # python-docx      # data/build_corpus.py 解析 docx
-

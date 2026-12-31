@@ -422,7 +422,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--limit", type=int, default=0, help="first N rows only (0 = all)")
     ap.add_argument("--tol", type=float, default=5e-3, help="relative numeric tolerance")
     ap.add_argument("--gold-only", action="store_true",
-                    help="grade reference answers (no model); expects 100%")
+                    help="grade reference answers (no model); expects 100%%")
     a = ap.parse_args(argv)
 
     rows = load_rows(a.data)
