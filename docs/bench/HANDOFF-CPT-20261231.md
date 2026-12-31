@@ -1,7 +1,21 @@
 # CPT v2 / 1B pilot 交接（2026-12-31）
 
+> **最新状态（2026-12-31 15:30 左右）**：
+> - 会话日志裁剪器已落地并**实际应用**：session 164 MB → ~11 MB（保留最近 20 轮），原日志备份在
+>   `~/.dsh/session-backups/session-6945b043-…-20261231-135955/`。2.0.0 曾因漏掉切点前 pending 的
+>   inbox splice 导致 GUI 打不开，已由 v2.0.1 修复并从备份恢复；`3ac8d06` 已提交/push。
+>   完整说明见 `ops/tools/dsh_session_trim/README.md`。
+> - **CPT v2 数据审计完成**：71 个分片全量 EOS 完整性通过；10-gram 污染命中的是通用短语（详见
+>   `docs/bench/cpt-v2-data-audit-20261231.md`）；16-gram 复核结果见该文档。
+> - **1B pilot mix 已构建**：`/root/autodl-tmp/corpus-knowledge-cpt/cpt_v20_1b_pilot_mix/`
+>   （15 profiles、71 软链分片、池 4.97B token、sample_weight 996,650,385）。
+> - **launcher + watcher + 训练器 final-save 补丁已就绪**：有卡后 002 上执行
+>   `bash /root/_launch_cpt_v20_pilot.sh`；0 卡会打印 `NEED_GPU` 退出 3（已验证）。
+> - **002 仍 0 GPU**，所以 pilot **尚未开跑**；没有任何删除。
+> - 详细审计/配方/runbook/gate 全部在 `docs/bench/cpt-v2-data-audit-20261231.md`。
+>
 > 用途：会话日志过大（520 MB / 17.9 万事件）导致 DSH host 启动时 JS heap OOM；
-> 换新 session 后从这里继续。旧 session 日志原样保留，未删除、未改写。
+> 换新 session 后从这里继续。旧 session 完整日志保留在备份目录（`~/.dsh/session-backups/…-20261231-135955/`，164 MB），未删除。
 
 ## 约束（用户明确要求）
 - **不删除任何文件/ckpt/数据**；只新增。base 冻结只读，不跑 cleanup。

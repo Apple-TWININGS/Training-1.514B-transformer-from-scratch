@@ -524,7 +524,11 @@ def main() -> int:
                                        "bucket": _bk, "profile": _prof,
                                        "gnorm": round(gn, 4)}) + "\n")
                 logf.flush()
-        if step % a.save_every == 0 and rank0():
+        if (step % a.save_every == 0 or step == total_steps) and rank0():
+            #: 2026-12-31 修：最后一步也必须落盘。此前只有 step % save_every == 0 才保存，
+            #: 当 total_steps 不是 save_every 的倍数时（如 CPT v2 1B pilot：238,087 与 500），
+            #: 末尾 total_steps % save_every 步训练结果不会写入 latest.pt，只能靠 V19 那样
+            #: 用 ALLOW_SHORT_RESUME + save-every=total 二次续训补存。这里直接补上。
             #: 2026-11-05 修：原子写（先 .tmp 再 os.replace）。直接写 latest.pt 时，
             #: 中途崩溃会留下半个 checkpoint；看门狗 cp latest.pt 也可能拷到写了一半的文件。
             _tmp = ck.parent / (ck.name + ".tmp")
