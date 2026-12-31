@@ -24,7 +24,7 @@
 set -uo pipefail
 
 BASE=${BASE:-/root/autodl-tmp/ckpt_a3/latest.pt}
-CORP=${CORP:-/root/autodl-tmp/corpus-knowledge-cpt/cpt_v20_1b_pilot_mix}
+CORP=${CORP:-/root/autodl-tmp/corpus-knowledge-cpt/cpt_v20_1b_pilot_mix_v2}
 OUT=${OUT:-/root/autodl-tmp/ckpt_cpt_v2/pilot_1b}
 SNAP=${SNAP:-/root/autodl-tmp/ckpt_cpt_v2/snapshots}
 LOG=${LOG:-/root/_cpt_v20_pilot.log}

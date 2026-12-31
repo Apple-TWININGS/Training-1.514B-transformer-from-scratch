@@ -1,6 +1,18 @@
 # CPT v2 / 1B pilot 交接（2026-12-31）
 
-> **最新状态（2026-12-31 15:30 左右）**：
+> **最新状态（2026-12-31 16:45）**：
+> - **第二遍审计发现 replay 重复 bug**：v1 mix 里的 old_math/old_en/old_multicode 是 cpt_extra 三个目录的
+>   别名（sha256 逐字节相同，14 分片 / 550,239,180 token）；已建 **v2 mix**（`cpt_v20_1b_pilot_mix_v2`，
+>   12 profiles）去掉别名、replay 全给 old_wiki + old_core_code（200:80 分摊）；详见审计文档 §7。**不要用 v1。**
+> - **1B pilot 已于 16:40:58 在 002 的 1×A800 80GB 上重启运行**（v2 mix，base step 233000，新增 5,087 步，
+>   GPU ~70GB/100%）；14 个失败旧实验后重启的日志仍在 `/root/_cpt_v20_pilot.log`（追加）。
+> - 500M 玩具 MoE：脚本 `ops/scaling/_moe_upcycle_500m.py` 已写好（3 臂：dense/top1/top2）+ CPU tiny 冒烟通过；
+>   等 pilot 结束或另一张卡再跑。500M 权重用 **S16**（`500MS16/M500L_S16.pt` 或 E 盘 S9Lite~S17），
+>   **不要用可能已坏的 M500L pretrain base**（用户确认）。
+> - 56236 资产：`corpus-md`（原语料 raw md，暂不用）、`k12_out`（154 本教材 md，同源已在 k12 池）、
+>   `from-051/_lesson9`（N336 336M/32k 词表 SFT 数据，与 65k 体系不兼容）——评估记录见审计文档 §7.5。
+>
+> **以下为 15:30 的状态（历史）**：
 > - 会话日志裁剪器已落地并**实际应用**：session 164 MB → ~11 MB（保留最近 20 轮），原日志备份在
 >   `~/.dsh/session-backups/session-6945b043-…-20261231-135955/`。2.0.0 曾因漏掉切点前 pending 的
 >   inbox splice 导致 GUI 打不开，已由 v2.0.1 修复并从备份恢复；`3ac8d06` 已提交/push。

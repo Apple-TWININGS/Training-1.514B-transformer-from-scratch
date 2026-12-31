@@ -1,8 +1,11 @@
 # CPT v2 数据审计与 1B pilot 就绪（2026-12-31）
 
-> 状态：**数据审计完成、1B pilot mix 已构建、launcher 已就绪；002 仍为 0 GPU（无卡模式），
-> 所以 pilot 尚未开跑**。有卡后一条命令即可启动：`bash /root/_launch_cpt_v20_pilot.sh`。
+> 状态（2026-12-31 16:45）：**第二遍审计发现并修复了 replay 重复 bug（v2 mix）；1B pilot 已于
+> 16:40:58 在 002 的 1×A800 80GB 上重启运行**（12 profiles / v2 mix，base step 233000，新增 5,087 步）。
+> 启动命令 `bash /root/_launch_cpt_v20_pilot.sh`（默认 CORP 已指向 `cpt_v20_1b_pilot_mix_v2`）。
 > 全程只新增文件/软链，**未删除任何数据、ckpt 或文档**；base ckpt 只读。
+> 注意：**不要用 `cpt_v20_1b_pilot_mix`（v1）**——它把 old_math/old_en/old_multicode 这三个
+> cpt_extra 的别名当成了 replay，replay 有效占比从 11.4% 掉到 9.4%；v2 已修正，详见 §7。
 
 - 002：`connect.nma1.seetacloud.com:20639`，root，key `D:/from-laptop/.ssh/a800`；
   `/root/repo`、`/root/autodl-tmp`；`/root/miniconda3/bin/python`；112 核 / 1 TB RAM；`nvidia-smi -L` 0 张卡。
@@ -30,9 +33,14 @@
 
 ## 2. 数据池与 1B pilot mix
 
-`cpt_v20_1b_pilot_mix/`（`/root/autodl-tmp/corpus-knowledge-cpt/cpt_v20_1b_pilot_mix/`）：
-15 个 profile、71 个软链分片、池子合计 **4,972,824,019 token**；`sample_weight` 合计 **996,650,385**
+`cpt_v20_1b_pilot_mix_v2/`（修复后的当前版本；v1 保留但**不要使用**，见 §7）：
+12 个 profile、71 个软链分片、池子合计 **4,422,584,839 token**；`sample_weight` 合计 **996,650,383**
 （= 3B 配方 2,989,951,155 的 1/3）。**源池不动、不复制**。
+
+> v2 与 v1 的差别：v1 的 15 个 profile 里 old_math / old_en / old_multicode 与 math_extra / extra_en /
+> code_extra 是同一批文件（别名），导致 replay 样本权重有 20.33M（2.04%）是重复的新数据；v2 删除这 3 个
+> 别名，把 replay 权重（113,666,666）全部给真旧数据 old_wiki（81,190,476）+ old_core_code（32,476,190）。
+> 下表里 old_math/old_en/old_multicode 三行仅在 v1 中；v2 的桶占比仍为 31.4/21.0/22.8/13.4/11.4%。
 
 | 桶 | profile（来源） | 池 token | 3B 权重 | 1B 权重 | 1B 占比 |
 |---|---|---:|---:|---:|---:|
@@ -302,3 +310,102 @@ cat /root/_cpt_v20_pilot_done               # 结束后看 exit
 
 *实测时间：审计扫描 10-gram 71 分片 386s（2 worker；16/24 worker 因容器 CPU 配额/线程问题被改回 2 并跑通）。
 脚本 `--workers` 默认 24，但本机用 `--workers 2` 已验证；如重跑建议 `--workers 2`。*
+
+
+---
+
+## 7. 第二遍审计（pass 2）与 v2 修订（2026-12-31 16:00–16:45）
+
+脚本：`ops/corpus/_audit_cpt_v2_pass2_20261231.py`；输出 `_audit_v2_pass2_20261231.json`（108 KB）在 002。
+覆盖 pass 1 没做的：全量文件 sha256、EOS 文档长度分布、全量 token 频次、最长重复 token run、
+抽样文档质量 flag、抽样文档前缀 hash 跨 profile 重合。
+
+### 7.1 发现并修复：replay 桶的 3 个 `old_*` 是 `cpt_extra` 的别名
+
+- **证据**（resolved path + 全量 sha256，14 个分片逐字节相同）：
+  - `old_math`（8 shards，240,229,089 tok） == `math_extra`（`cpt_extra/math`）
+  - `old_en`（2 shards，160,002,389 tok） == `extra_en`（`cpt_extra/general/en`）
+  - `old_multicode`（4 shards，150,007,702 tok） == `code_extra`（`cpt_extra/general/code`）
+  - 合计 **550,239,180 token** 被算了两次。来源：`_build_v17_mix.py` 里 old math/en/multicode 就直接软链到
+    cpt_extra 三个目录，`_build_v18_mix.py` 原样继承为 `old_*`；`_build_v19_mix.py` 又沿用。
+  - V20 设计把 `cpt_extra` 用在 reasoning/english/code 桶，同时把 `old_*` 放进 replay → 重复。
+- **影响**：v1 的实际采样占比是 reasoning 32.4% / english 21.7% / knowledge 22.8% / code 13.7% /
+  **replay 9.4%**（设计 31.4 / 21.0 / 22.8 / 13.4 / 11.4）；replay 只有 old_wiki + old_core_code 是真的旧数据，
+  重复的 2.04% 是对 math_extra / extra_en / code_extra 的额外重采样。不算灾难，但不符合设计。
+- **修复（v2）**：新建 `cpt_v20_1b_pilot_mix_v2/`（v1 保留不删）：去掉 3 个别名；replay 仍占
+  341M（3B）/ 113,666,666（pilot），全部是真旧数据，按原 old_wiki : old_core_code = 200 : 80 分摊：
+  `old_wiki` 243,571,429 : `old_core_code` 97,428,571（3B）→ **81,190,476 : 32,476,190**（pilot）。
+  v2 = 12 profiles / 71 软链分片 / 池 4,422,584,839 token / `sample_weight` 996,650,383；
+  桶占比 31.4 / 21.0 / 22.8 / 13.4 / 11.4% 不变（见 §2 表；v2 无 old_math / old_en / old_multicode 三行）。
+- **时间线**：16:20 第一次用 v1 启动 → 16:35 停在 step ~233,050（还没到第一次 save，`latest.pt` 仍是 base
+  硬链接）→ 16:40:58 用 v2 重启（运行中）。旧日志保留在 `/root/_cpt_v20_pilot.log`（追加）。
+
+### 7.2 其他重复检查
+
+- **文件级**：除上述 14 个别名分片外，**没有**其它 sha256 相同的分片。
+- **内容级**（每分片 300 篇随机抽样文档，前缀 96-token hash）：除别名对外，仅有
+  `code_clean × old_core_code` 6/≈1200（≈0.5%）、`edu × k12` 2/≈300（≈0.7%）、`extra_en × old_en` 1 等少量重合；
+  没有发现大规模跨池泄漏。
+- **来源**：old_wiki = cpt800m_round2/wiki ← cpt800m_clean/wiki ← 主语料 `new_encyclopedia_wiki2`（旧 clean wiki）；
+  与 cpt_new/encyclopedia（新 zhwiki dump + zh_edu）不是同一份数据；old_core_code = cpt_v19/old_core_code
+  （masked）；与 code_clean（new_foreign_code）抽样重合 ~0.5%。
+- **cpt_extra 来源**：math = reasoning_bins 124.5M + new_foreign_math 115.5M；en = replay_en 100M +
+  new_foreign_en 60M；code = cpp/go/java/rust 150M（extra_multilang_code 系）。三者都是旧主语料桶，
+  不是 2026-12 的新数据；V19 里它们叫 old_math/old_en/old_multicode，本身没有重复问题（V19 没有同时列 cpt_extra）。
+
+### 7.3 全量文档长度 / 词频 / 重复 run
+
+- 按 EOS 切分：15 个 profile **都没有 <16 token 的文档**（`lt16=0`）；`lt8/lt32/lt100` 与 p01/p05/p50/p90/p99/p999
+  全部在 JSON `agg[*].doc_stats`。
+- 长文档（>100k token）：new_english 10 篇、code_extra 39 篇（最长 197,208 token）、extra_en 3、encyclopedia 3；
+  其余 0。最大:new_english 167,416；encyclopedia 111,787；edu 52,754。
+- 中位长度：new_reasoning **10,734**；new_english 1,359；math_extra 627；extra_en 552；encyclopedia 757；
+  subject 1,012；edu 1,046；k12 1,008；code_extra 809；code_clean 831；old_wiki 497；old_core_code 821。
+- 词频：top-10 token 总份额 3.1%–9.4%（new_reasoning 4.6、math_extra 4.4、new_english 3.8、extra_en 3.7、
+  encyclopedia 3.9、subject 3.1、edu 6.3、k12 4.0、code_extra 9.3、code_clean 9.3、old_wiki 4.3、
+  old_core_code 9.4）；token 0 计数 0；distinct token 18,373（new_reasoning）–66k+；**没有单 token 霸榜的模板塌缩**
+  （top-1 最高 9.4%，是代码里的换行 token 202；中文 top-1 是句号 262，最高 edu 6.3%）。
+- 最长相同 token run：math_extra 2,798（与 old_math 相同）、new_reasoning 845、code_clean/old_core_code 868、
+  code_extra 114、old_wiki 63；≥32 的 run：code_clean 846、old_core_code 661、**subject 554**、code_extra 302、
+  new_reasoning 31。属于代码缩进/表格/重复符号（无相邻 EOS）；记作观察项，不阻塞。
+
+### 7.4 抽样文档质量（每 profile 40 篇，启发式 flag；含误报）
+
+- `encyclopedia`：仍有少量 exam/homework-answer 网页（1/40 抽到“七年级暑假语文作业答案 / 出国留学网”）、
+  MBA 智库类带 URL 页面；`ads`/`template` 命中多为词语误报（规章文本里的“推广/资源/下载”等）。
+- `edu`：1/40 纯乱码（U+FFFD，日文留学段），另有政策/高考类模板化文本 → 后续可清洗（权重 1.9%）。
+- `k12`：5/40 带“考试/中考/试题”类文本（k12 池含考试/作文内容）；LaTeX 长串。
+- `new_reasoning`：35% 含 “Let me think” 类（正常）；1/40 U+FFFD。
+- `code_*`：`char_run10` 70–85% 是代码缩进/符号（误报）；email/url 10–17.5% 是代码内链接（正常）。
+- 结论：**没有发现需要再次中止 pilot 的新问题**；encyclopedia/edu 的模板与乱码是后续清洗项。
+  完整样本在 JSON 的 `quality` / `quality_examples`。
+
+### 7.5 56236 上的三个资产（用户指出的“有点东西”）
+
+- `/root/autodl-tmp/corpus-md/`：旧语料**原始 markdown**（19 个 `.jsonl.gz`，3.3 G：book 303M、code 457M、
+  finance 398M、gov 401M、law 457M、math 172M、news 371M、paper 301M、wiki 519M）。是旧主语料的源；
+  002 上已有 tokenized 旧桶（`corpus-v2-full-v8ianneal-fixed2/{replay_*, new_k12, new_subject, ...}`），
+  **CPT v2 不需要重新切**；law/gov/finance 有 PII/敏感风险 → 不纳入本次 replay。→ **暂不使用（保留）**。
+- `/root/autodl-tmp/k12_out/`：173 本 PDF 的 md 抽取 → 154 个 md（25 MB，`report.json` 估 tok_est ≈ 7.72M；
+  22 本扫描版未 OCR，清单 `ocr_queue.csv`）。和现有 k12 池（cpt800m_clean/k12 = 主 corpus `new_k12`，
+  12,341,931 token / 13,041 docs）同源/相近；现有 k12 已在 v2 中（权重 0.4%）。→ **暂不必新增**；
+  若要做 k12 扩充，可把 7.7M 去重后加。
+- `/root/autodl-tmp/from-051/_lesson9/`：**N336（336M，32k 词表）** 的 SFT / persona / safety / story 数据
+  （n336_s2..s8.json、persona_block.json、safety_pairs.jsonl、story_samples.json）+ N336/N9/base336 ckpt +
+  bench jsonl（3.8 G）。**词表 32k 与 65k 不兼容**，和 CPT v2 1B pilot / 500M(65k) 不同体系；
+  属 persona/safety/story SFT 资产，不用于本次预训练。→ 记录备用。
+- 另：56236 上 `from-019/pretrain500/M500L.latest.pt`（M500L legacy pretrain，fp16，step 152,588）存在，
+  但用户提醒它**可能已坏**（500M 当时“小复读机”）；**S9Lite~S17 才是正常权重**（本地 `E:\checkpoints\m500l\`
+  有 M500L_S9lite/S10/S11/S12/S14/S15/S16/S17，各 ~1.9 GB；002 已有 `500MS16/M500L_S16.pt`）。
+  500M 玩具 MoE 以 S16 为底；脚本 `ops/scaling/_moe_upcycle_500m.py` 已写好并 CPU tiny 冒烟通过，
+  等 pilot 结束或另一张卡再跑（默认 3 臂 × 50M token ≈ 1.5–2 h）。
+
+### 7.6 pilot 重启状态（2026-12-31 16:40:58 起，1×A800 80GB）
+
+- `bash /root/_launch_cpt_v20_pilot.sh`（launcher 默认 CORP 已改为 v2；watcher 的 DONE 误报改成 `-s` 非空判断）。
+- 新 run 日志：`V2Sampler: 12 profiles @ .../cpt_v20_1b_pilot_mix_v2`；`续训：ckpt step 233000 · 已看 45.81B`；
+  `总 238,087 步`；SAMPLER_SELFTEST：new_reasoning 23.6 / math_extra 8.1 / new_english 15.3 / extra_en 5.5 /
+  encyclopedia 16.2 / subject 4.0 / edu 2.1 / k12 0.4 / code_extra 5.0 / code_clean 8.4 / old_wiki 8.0 /
+  old_core_code 3.3（桶：**31.7 / 20.8 / 22.7 / 13.4 / 11.3**）。
+- 运行状态：GPU ~70 GB / 100%；预计 ~22–30 h（1 卡实测 ~12–13k tok/s 起步）。
+

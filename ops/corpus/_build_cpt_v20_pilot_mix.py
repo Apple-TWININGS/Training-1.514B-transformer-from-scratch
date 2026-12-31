@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""构建 CPT v2 1B pilot 混合目录（002，2026-12-31）。
+"""构建 CPT v2 1B pilot 混合目录 v2（002，2026-12-31；修复 replay 重复后的版本）。
 
 只做软链 + 写 manifest/QA，不复制、不删除任何源数据。
 输出目录：/root/autodl-tmp/corpus-knowledge-cpt/cpt_v20_1b_pilot_mix/
@@ -27,7 +27,7 @@ import time
 import numpy as np
 
 B = pathlib.Path("/root/autodl-tmp/corpus-knowledge-cpt")
-DST = B / "cpt_v20_1b_pilot_mix"
+DST = B / "cpt_v20_1b_pilot_mix_v2"
 TOKENIZER = "/root/autodl-tmp/tokenizer65k/tokenizer.json"
 AUDIT = B / "_audit_v2_20261231.json"
 
@@ -42,11 +42,15 @@ PROFILES = collections.OrderedDict([
     ("k12",            dict(bucket="knowledge",  srcs=["cpt800m_clean/k12"],        fixed3b=None, note="clean k12 (1 shard)")),
     ("code_extra",     dict(bucket="code",       srcs=["cpt_extra/general/code"],   fixed3b=None, note="go/rust/java/cpp 150M (full pool)")),
     ("code_clean",     dict(bucket="code",       srcs=["cpt800m_clean/code"],       fixed3b=250_000_000, note="clean new_foreign_code; pool ~704.6M, 3B sample weight 250M")),
-    ("old_wiki",       dict(bucket="replay",     srcs=["cpt_v18_mix/old_wiki"],     fixed3b=200_000_000, note="old clean wiki")),
-    ("old_core_code",  dict(bucket="replay",     srcs=["cpt_v19/old_core_code"],    fixed3b=80_000_000,  note="old license/password-masked code")),
-    ("old_math",       dict(bucket="replay",     srcs=["cpt_v18_mix/old_math"],     fixed3b=30_000_000,  note="old clean math")),
-    ("old_en",         dict(bucket="replay",     srcs=["cpt_v18_mix/old_en"],       fixed3b=20_000_000,  note="old clean en")),
-    ("old_multicode",  dict(bucket="replay",     srcs=["cpt_v18_mix/old_multicode"], fixed3b=11_000_000, note="old clean multicode")),
+    # v2 fix (2026-12-31): V17/V18 的 old_math / old_en / old_multicode 解析后就是
+    # cpt_extra/math、cpt_extra/general/en、cpt_extra/general/code 的同一批文件
+    # （audit pass 2 用 resolved path + 全量 sha256 复核：14 个分片完全相同）。
+    # 它们已经在 reasoning / english / code 桶里按完整池子采样，v2 不再放进 replay，
+    # 把 replay 的 341M（3B）权重按原 old_wiki:old_core_code = 200:80 分摊：
+    #   old_wiki 243,571,429 ; old_core_code 97,428,571  (pilot = /3)
+    # 这样 replay 桶 100% 是真正的旧数据（旧 wiki + 旧 masked code），占比仍 11.4%。
+    ("old_wiki",       dict(bucket="replay",     srcs=["cpt_v18_mix/old_wiki"],     fixed3b=243_571_429, note="old clean wiki (cpt800m_round2 cleaned wiki)")),
+    ("old_core_code",  dict(bucket="replay",     srcs=["cpt_v19/old_core_code"],    fixed3b=97_428_571,  note="old license/password-masked code")),
 ])
 
 
@@ -128,7 +132,7 @@ def main():
         "eos": 1,
         "vocab_size": 65536,
         "tokenizer": TOKENIZER,
-        "corpus_version": "knowledge-cpt-v20-1b-pilot-20261231",
+        "corpus_version": "knowledge-cpt-v20-1b-pilot-v2-20261231",
         "created_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "profiles": profiles,
         "total_train_tokens": total_tokens,
@@ -136,10 +140,12 @@ def main():
         "bucket_tokens_3b": dict(bucket_3b),
         "bucket_weight_pilot": dict(bucket_pilot),
         "notes": (
-            "CPT v2 1B pilot = 3B 配方的 1/3 比例：reasoning 31.4% / english 21.0% / knowledge 22.8% / "
-            "code 13.4% / replay 11.4%。所有源只软链，不复制不删除。"
-            "百科用 V19 过滤版（497.4M，剔除试卷/个人总结模板）；不用 CWT（法律 PII）、"
-            "不用 old_mnbvc（软广残留）、不用 cpt_extra 被剔脏源。"
+            "CPT v2 1B pilot v2（2026-12-31 审计修订）= 3B 配方的 1/3 比例：reasoning 31.4% / "
+            "english 21.0% / knowledge 22.8% / code 13.4% / replay 11.4%。所有源只软链，不复制不删除。"
+            "v2 修订：V17/V18 的 old_math/old_en/old_multicode 与 cpt_extra/math、cpt_extra/general/en、"
+            "cpt_extra/general/code 是同一批文件（resolved path + sha256 核实），已在 reasoning/english/code "
+            "桶中采样；v2 将其从 replay 移除，replay 仅保留真旧数据 old_wiki + old_core_code（200:80 分摊 341M）。"
+            "百科用 V19 过滤版（497.4M）；不用 CWT（法律 PII）、不用 old_mnbvc（软广残留）。"
         ),
     }
     (DST / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

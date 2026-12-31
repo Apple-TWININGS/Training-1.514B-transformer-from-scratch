@@ -53,11 +53,11 @@ while true; do
     fi
   done
   last=$(echo "$MILESTONES" | awk '{print $NF}')
-  if [ -f "$DONE" ] && [ -f "$SNAP/.done_$last" ]; then
+  if [ -s "$DONE" ] && [ -f "$SNAP/.done_$last" ]; then
     log "training done marker present and final snapshot exists; watcher exiting (step=$step)"
     exit 0
   fi
-  if [ -f "$DONE" ]; then
+  if [ -s "$DONE" ]; then
     log "training done but final snapshot missing (step=$step); keeping watch"
   fi
   sleep 30
