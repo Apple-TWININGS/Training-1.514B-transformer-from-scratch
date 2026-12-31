@@ -4,16 +4,19 @@
 # 训练器 _train_1b_v2_smoke.py 只维护 <out>/latest.pt（每 save-every 步原子覆盖），
 # 本身不保留历史 step 文件。本 watcher 每 30s 读一次 latest.pt 的 step，在达到
 # 里程碑时把它复制到 snapshots/ 并记 md5。覆盖：
-#   - 1/3 新步数：step >= 234696（首个 >= 该步的 save，预计 235000）
-#   - 2/3 新步数：step >= 236391（预计 236500）
-#   - 最终：      step >= 238087（训练器在 total_steps 处强制保存）
+#   - 0.25B 新 token：step >= 234271（首个 >= 的 save 是 234500）→ 早停探针 ckpt
+#   - 0.50B：step >= 235543（save 236000）→ 早停探针 ckpt
+#   - 0.75B：step >= 236814（save 237000）→ 早停探针 ckpt
+#   - 1.00B：step >= 238087（训练器在 total_steps 处强制保存）
+# 旧版只有 1/3(234696)、2/3(236391)、final；为“掉分就早停”改成 4 个等距点。
+# 4 snapshots + latest ≈ 5 × 18.16GB ≈ 91GB（002 有 130G 空闲 -> 够用）。
 # 由 _launch_cpt_v20_pilot.sh 启动；也可单独运行（幂等：已有标记/快照则跳过）。
 set -u
 OUT=${OUT:-/root/autodl-tmp/ckpt_cpt_v2/pilot_1b}
 SNAP=${SNAP:-/root/autodl-tmp/ckpt_cpt_v2/snapshots}
 DONE=${DONE:-/root/_cpt_v20_pilot_done}
 PY=${PY:-/root/miniconda3/bin/python}
-MILESTONES=${MILESTONES:-"234696 236391 238087"}
+MILESTONES=${MILESTONES:-"234271 235543 236814 238087"}
 mkdir -p "$SNAP"
 
 log() { echo "[$(date '+%F %T')] $*"; }

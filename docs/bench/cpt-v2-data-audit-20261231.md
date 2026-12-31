@@ -231,8 +231,10 @@ env V2_CORP=/root/autodl-tmp/corpus-knowledge-cpt/cpt_v20_1b_pilot_mix \
   所以最终 step 238,087 一定落盘（V19 当年需 resume+`ALLOW_SHORT_RESUME` 补存；补丁已应用到 002 的
   `/root/repo/ops/train/_train_1b_v2_smoke.py`，原件备份 `.bak_20261231_finalsave`）。
 - 里程碑快照（`_watch_cpt_v20_pilot.sh`，每 30s 读 latest 的 step，达到里程碑即复制并记 md5；只新增不删除）：
-  `snapshots/pilot_1b_step{实际step}_ctp{里程碑}.pt`，里程碑 = 1/3 234,696、2/3 236,391、final 238,087
-  （实际首次 ≥ 里程碑的保存：约 235,000 / 236,500 / 238,087）。
+  `snapshots/pilot_1b_step{实际step}_ctp{里程碑}.pt`。**16:48 起改为 4 个等距点**（为“掉分就早停”的 SFT 探针）：
+  0.25B 新 token → 里程碑 234,271（首个 save 234,500）；0.50B → 235,543（save 236,000）；0.75B → 236,814
+  （save 237,000）；1.00B → 238,087（训练器在 total_steps 强制保存）。共 4 快照 + latest ≈ 91 GB（130G 空闲够用）。
+  旧版是 1/3(234,696)、2/3(236,391)、final，已替换。
 - 中断/掉卡：直接重跑 `bash /root/_launch_cpt_v20_pilot.sh` → 自动从 latest 续训
   （`SAMPLER_FF=1` 快进数据流；`EXPECT_STEP0=<当前step>`）。
 - 磁盘：base 18.16 GB（已有）；`latest.pt` + 3 个快照 = 4 × 18.16 GB ≈ 72.6 GB；130 GB 空闲足够；
