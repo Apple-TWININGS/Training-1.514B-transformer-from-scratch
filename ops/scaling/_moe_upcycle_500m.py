@@ -8,7 +8,8 @@
   top-2（4 专家）val loss -0.040 nats，但激活参数 1.45×；top-1（激活≈稠密）只 -0.007。
   结论：收益≈多算，不是结构魔法。
 - 本脚本把同一问题搬到**真实的 500M 稠密权重**上（M500L，legacy：d=1280 / 26 层 / GQA 16-4 /
-  GELU / wpe / untied / 65k），用真实 65k 语料（CPT v2 pilot mix）继续训练，三臂同数据、同步数、同 lr：
+  GELU / wpe / untied / 65k），用真实 65k 语料（CPT v2 pilot mix）继续训练，三臂同数据、同步数、同 lr。
+  **起点用 S16**（`500MS16/M500L_S16.pt`；用户确认 S9Lite~S17 才是正常权重；M500L pretrain base 可能已坏，勿用）：
     * dense : 原稠密继续训（对照）
     * top1  : 每个 block 的 MLP 复制成 4 个专家，top-1 路由（激活≈稠密 509.7M）
     * top2  : 同 4 专家，top-2 路由（激活≈740M，总参≈1.20B）
@@ -24,7 +25,7 @@
 --------------------------------------------------------------
   cd /root/repo
   nohup /root/miniconda3/bin/python ops/scaling/_moe_upcycle_500m.py \
-      --ckpt /root/autodl-tmp/500M/M500L.latest.pt \
+      --ckpt /root/autodl-tmp/500MS16/M500L_S16.pt \
       --tokens 50e6 --arms dense,top1,top2 \
       --out /root/autodl-tmp/moe_500m_toy/results.json \
       > /root/_moe_500m_toy.log 2>&1 &
@@ -60,7 +61,7 @@ REPO = pathlib.Path(os.environ.get("REPO_ROOT", "/root/repo"))
 sys.path.insert(0, str(REPO))
 from research.pretrain500 import GPT500, MLP  # noqa: E402
 
-DEFAULT_CKPT = "/root/autodl-tmp/500M/M500L.latest.pt"
+DEFAULT_CKPT = "/root/autodl-tmp/500MS16/M500L_S16.pt"
 DEFAULT_CORP = "/root/autodl-tmp/corpus-knowledge-cpt/cpt_v20_1b_pilot_mix"
 DEFAULT_VAL = "/root/autodl-tmp/corpus-knowledge-cpt/cpt800m_clean/wiki/clean__part-000.bin"
 
