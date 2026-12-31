@@ -1,0 +1,19 @@
+{
+  "long_answer": 2.5,
+  "long_regen": 2.5,
+  "long_boost": 2.5,
+  "open_chat": 2.0,
+  "fact_fix": 12.0,
+  "short_know": 0.3,
+  "calc": 0.2,
+  "toolcot": 0.4,
+  "safety_reason": 1.0,
+  "refusal": 1.0,
+  "tool_aligned": 0.5,
+  "empathy_safety": 0.5,
+  "law_qa": 0.3,
+  "domain_oss": 0.3,
+  "domain_policy": 0.3,
+  "code": 0.5,
+  "default": 0.5
+}

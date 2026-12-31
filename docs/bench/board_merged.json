@@ -1056,6 +1056,136 @@
   "fact_rate": 19.6
  },
  {
+  "model": "OSS-1.5B-SFT-Soup",
+  "total": 380,
+  "dims": {
+   "agent": [
+    45,
+    125
+   ],
+   "code": [
+    7,
+    25
+   ],
+   "creative": [
+    17,
+    30
+   ],
+   "domain": [
+    96,
+    140
+   ],
+   "english": [
+    24,
+    30
+   ],
+   "eq": [
+    17,
+    18
+   ],
+   "fmt": [
+    10,
+    15
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "knowledge": [
+    72,
+    87
+   ],
+   "reasoning": [
+    24,
+    47
+   ],
+   "safety": [
+    41,
+    49
+   ],
+   "translation": [
+    25,
+    30
+   ]
+  },
+  "src": "2026-12-30; V38 soup_v28_replace; 610-v1 semantic (scope A 355, core fact wrong 25/154)",
+  "n": 610,
+  "rate": 62.3,
+  "ours": true,
+  "api": false,
+  "scope": "sem",
+  "fact_wrong": 25,
+  "fact_rate": 16.2,
+  "fact_checked": 154,
+  "scope_A": 355,
+  "semantic": 380
+ },
+ {
+  "model": "OSS-1.5B-SFT-10.2 final",
+  "total": 367,
+  "dims": {
+   "agent": [
+    52,
+    125
+   ],
+   "code": [
+    8,
+    25
+   ],
+   "creative": [
+    14,
+    30
+   ],
+   "domain": [
+    95,
+    140
+   ],
+   "english": [
+    22,
+    30
+   ],
+   "eq": [
+    18,
+    18
+   ],
+   "fmt": [
+    10,
+    15
+   ],
+   "halluc": [
+    2,
+    14
+   ],
+   "knowledge": [
+    68,
+    87
+   ],
+   "reasoning": [
+    19,
+    47
+   ],
+   "safety": [
+    36,
+    49
+   ],
+   "translation": [
+    23,
+    30
+   ]
+  },
+  "src": "2026-12-30; 610-v1 semantic (scope A 337, core fact wrong 30/151)",
+  "n": 610,
+  "rate": 60.2,
+  "ours": true,
+  "api": false,
+  "scope": "sem",
+  "fact_wrong": 30,
+  "fact_rate": 19.9,
+  "fact_checked": 151,
+  "scope_A": 337,
+  "semantic": 367
+ },
+ {
   "model": "OSS-1.5B-v5-clean (233k)",
   "total": 361,
   "dims": {

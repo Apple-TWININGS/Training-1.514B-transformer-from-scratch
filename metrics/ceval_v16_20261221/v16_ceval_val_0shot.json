@@ -1,0 +1,491 @@
+{
+ "ckpt": "/root/autodl-tmp/ckpt_sft_233000_v16_cmmlu_official.pt",
+ "ckpt_size_bytes": 6054635639,
+ "tokenizer": "/root/autodl-tmp/tokenizer65k/tokenizer.json",
+ "dataset": "ceval/ceval-exam val split (52 subjects, full)",
+ "prompt": "official C-Eval answer-only prompt (C-Eval README), 中文科目名",
+ "prompt_template": "以下是中国关于{科目}考试的单项选择题，请选出其中的正确答案。\n\n[k-shot dev demos: 题目\\nA. ...\\nD. ...\\n答案：X\\n\\n]{题目}\\nA. ...\\nB. ...\\nC. ...\\nD. ...\\n答案：",
+ "shots": 0,
+ "decode": {
+  "greedy": true,
+  "max_new": 6,
+  "kv_cache": true,
+  "dtype": "float32",
+  "context_cap": 2048,
+  "repetition_penalty": null,
+  "device": "cuda"
+ },
+ "parse": "first of A/B/C/D in decoded continuation (same as V16 CMMLU full)",
+ "limit_per_subject": null,
+ "n_subjects": 52,
+ "n_items": 1346,
+ "n_ok": 349,
+ "micro_acc": 0.25928677563150077,
+ "macro_acc": 0.2574298441684322,
+ "categories": {
+  "Other": {
+   "n_subjects": 11,
+   "n": 384,
+   "ok": 99,
+   "micro_acc": 0.2578125,
+   "macro_acc": 0.2651982646054333
+  },
+  "STEM": {
+   "n_subjects": 20,
+   "n": 430,
+   "ok": 107,
+   "micro_acc": 0.24883720930232558,
+   "macro_acc": 0.24703446213457653
+  },
+  "Humanities": {
+   "n_subjects": 11,
+   "n": 257,
+   "ok": 73,
+   "micro_acc": 0.2840466926070039,
+   "macro_acc": 0.27435090632152387
+  },
+  "Social Science": {
+   "n_subjects": 10,
+   "n": 275,
+   "ok": 70,
+   "micro_acc": 0.2545454545454545,
+   "macro_acc": 0.2510621773870413
+  }
+ },
+ "pred_dist": {
+  "D": 192,
+  "C": 125,
+  "A": 779,
+  "B": 250
+ },
+ "unparsed": 0,
+ "strict_parser_agree": 1346,
+ "strict_parser_acc": 0.25928677563150077,
+ "answer_only_follow_rate": 1.0,
+ "per_subject": {
+  "accountant": {
+   "n": 49,
+   "ok": 16,
+   "acc": 0.32653061224489793,
+   "cn_name": "注册会计师",
+   "category": "Other",
+   "sec": 9.1
+  },
+  "advanced_mathematics": {
+   "n": 19,
+   "ok": 5,
+   "acc": 0.2631578947368421,
+   "cn_name": "高等数学",
+   "category": "STEM",
+   "sec": 4.1
+  },
+  "art_studies": {
+   "n": 33,
+   "ok": 14,
+   "acc": 0.42424242424242425,
+   "cn_name": "艺术学",
+   "category": "Humanities",
+   "sec": 4.4
+  },
+  "basic_medicine": {
+   "n": 19,
+   "ok": 7,
+   "acc": 0.3684210526315789,
+   "cn_name": "基础医学",
+   "category": "Other",
+   "sec": 2.5
+  },
+  "business_administration": {
+   "n": 33,
+   "ok": 9,
+   "acc": 0.2727272727272727,
+   "cn_name": "工商管理",
+   "category": "Social Science",
+   "sec": 5.9
+  },
+  "chinese_language_and_literature": {
+   "n": 23,
+   "ok": 6,
+   "acc": 0.2608695652173913,
+   "cn_name": "中国语言文学",
+   "category": "Humanities",
+   "sec": 4.0
+  },
+  "civil_servant": {
+   "n": 47,
+   "ok": 9,
+   "acc": 0.19148936170212766,
+   "cn_name": "公务员",
+   "category": "Other",
+   "sec": 8.2
+  },
+  "clinical_medicine": {
+   "n": 22,
+   "ok": 6,
+   "acc": 0.2727272727272727,
+   "cn_name": "临床医学",
+   "category": "Other",
+   "sec": 4.4
+  },
+  "college_chemistry": {
+   "n": 24,
+   "ok": 7,
+   "acc": 0.2916666666666667,
+   "cn_name": "大学化学",
+   "category": "STEM",
+   "sec": 5.4
+  },
+  "college_economics": {
+   "n": 55,
+   "ok": 16,
+   "acc": 0.2909090909090909,
+   "cn_name": "大学经济学",
+   "category": "Social Science",
+   "sec": 12.0
+  },
+  "college_physics": {
+   "n": 19,
+   "ok": 6,
+   "acc": 0.3157894736842105,
+   "cn_name": "大学物理",
+   "category": "STEM",
+   "sec": 5.8
+  },
+  "college_programming": {
+   "n": 37,
+   "ok": 7,
+   "acc": 0.1891891891891892,
+   "cn_name": "大学编程",
+   "category": "STEM",
+   "sec": 10.1
+  },
+  "computer_architecture": {
+   "n": 21,
+   "ok": 8,
+   "acc": 0.38095238095238093,
+   "cn_name": "计算机组成",
+   "category": "STEM",
+   "sec": 5.3
+  },
+  "computer_network": {
+   "n": 19,
+   "ok": 3,
+   "acc": 0.15789473684210525,
+   "cn_name": "计算机网络",
+   "category": "STEM",
+   "sec": 5.1
+  },
+  "discrete_mathematics": {
+   "n": 16,
+   "ok": 4,
+   "acc": 0.25,
+   "cn_name": "离散数学",
+   "category": "STEM",
+   "sec": 4.9
+  },
+  "education_science": {
+   "n": 29,
+   "ok": 6,
+   "acc": 0.20689655172413793,
+   "cn_name": "教育学",
+   "category": "Social Science",
+   "sec": 7.3
+  },
+  "electrical_engineer": {
+   "n": 37,
+   "ok": 12,
+   "acc": 0.32432432432432434,
+   "cn_name": "注册电气工程师",
+   "category": "STEM",
+   "sec": 9.8
+  },
+  "environmental_impact_assessment_engineer": {
+   "n": 31,
+   "ok": 9,
+   "acc": 0.2903225806451613,
+   "cn_name": "环境影响评价工程师",
+   "category": "Other",
+   "sec": 8.3
+  },
+  "fire_engineer": {
+   "n": 31,
+   "ok": 10,
+   "acc": 0.3225806451612903,
+   "cn_name": "注册消防工程师",
+   "category": "Other",
+   "sec": 9.2
+  },
+  "high_school_biology": {
+   "n": 19,
+   "ok": 6,
+   "acc": 0.3157894736842105,
+   "cn_name": "高中生物",
+   "category": "STEM",
+   "sec": 5.0
+  },
+  "high_school_chemistry": {
+   "n": 19,
+   "ok": 3,
+   "acc": 0.15789473684210525,
+   "cn_name": "高中化学",
+   "category": "STEM",
+   "sec": 4.5
+  },
+  "high_school_chinese": {
+   "n": 19,
+   "ok": 2,
+   "acc": 0.10526315789473684,
+   "cn_name": "高中语文",
+   "category": "Humanities",
+   "sec": 4.9
+  },
+  "high_school_geography": {
+   "n": 19,
+   "ok": 3,
+   "acc": 0.15789473684210525,
+   "cn_name": "高中地理",
+   "category": "Social Science",
+   "sec": 3.4
+  },
+  "high_school_history": {
+   "n": 20,
+   "ok": 6,
+   "acc": 0.3,
+   "cn_name": "高中历史",
+   "category": "Humanities",
+   "sec": 4.7
+  },
+  "high_school_mathematics": {
+   "n": 18,
+   "ok": 4,
+   "acc": 0.2222222222222222,
+   "cn_name": "高中数学",
+   "category": "STEM",
+   "sec": 6.2
+  },
+  "high_school_physics": {
+   "n": 19,
+   "ok": 5,
+   "acc": 0.2631578947368421,
+   "cn_name": "高中物理",
+   "category": "STEM",
+   "sec": 6.4
+  },
+  "high_school_politics": {
+   "n": 19,
+   "ok": 3,
+   "acc": 0.15789473684210525,
+   "cn_name": "高中政治",
+   "category": "Social Science",
+   "sec": 6.3
+  },
+  "ideological_and_moral_cultivation": {
+   "n": 19,
+   "ok": 5,
+   "acc": 0.2631578947368421,
+   "cn_name": "思想道德修养与法律基础",
+   "category": "Humanities",
+   "sec": 3.4
+  },
+  "law": {
+   "n": 24,
+   "ok": 8,
+   "acc": 0.3333333333333333,
+   "cn_name": "法学",
+   "category": "Humanities",
+   "sec": 6.2
+  },
+  "legal_professional": {
+   "n": 23,
+   "ok": 3,
+   "acc": 0.13043478260869565,
+   "cn_name": "法律职业资格",
+   "category": "Humanities",
+   "sec": 7.8
+  },
+  "logic": {
+   "n": 22,
+   "ok": 10,
+   "acc": 0.45454545454545453,
+   "cn_name": "逻辑学",
+   "category": "Humanities",
+   "sec": 8.6
+  },
+  "mao_zedong_thought": {
+   "n": 24,
+   "ok": 10,
+   "acc": 0.4166666666666667,
+   "cn_name": "毛泽东思想和中国特色社会主义理论体系概论",
+   "category": "Social Science",
+   "sec": 7.9
+  },
+  "marxism": {
+   "n": 19,
+   "ok": 8,
+   "acc": 0.42105263157894735,
+   "cn_name": "马克思主义基本原理",
+   "category": "Social Science",
+   "sec": 6.5
+  },
+  "metrology_engineer": {
+   "n": 24,
+   "ok": 6,
+   "acc": 0.25,
+   "cn_name": "注册计量师",
+   "category": "STEM",
+   "sec": 8.6
+  },
+  "middle_school_biology": {
+   "n": 21,
+   "ok": 2,
+   "acc": 0.09523809523809523,
+   "cn_name": "初中生物",
+   "category": "STEM",
+   "sec": 7.2
+  },
+  "middle_school_chemistry": {
+   "n": 20,
+   "ok": 4,
+   "acc": 0.2,
+   "cn_name": "初中化学",
+   "category": "STEM",
+   "sec": 7.2
+  },
+  "middle_school_geography": {
+   "n": 12,
+   "ok": 2,
+   "acc": 0.16666666666666666,
+   "cn_name": "初中地理",
+   "category": "Social Science",
+   "sec": 4.0
+  },
+  "middle_school_history": {
+   "n": 22,
+   "ok": 5,
+   "acc": 0.22727272727272727,
+   "cn_name": "初中历史",
+   "category": "Humanities",
+   "sec": 7.7
+  },
+  "middle_school_mathematics": {
+   "n": 19,
+   "ok": 7,
+   "acc": 0.3684210526315789,
+   "cn_name": "初中数学",
+   "category": "STEM",
+   "sec": 7.9
+  },
+  "middle_school_physics": {
+   "n": 19,
+   "ok": 3,
+   "acc": 0.15789473684210525,
+   "cn_name": "初中物理",
+   "category": "STEM",
+   "sec": 6.9
+  },
+  "middle_school_politics": {
+   "n": 21,
+   "ok": 5,
+   "acc": 0.23809523809523808,
+   "cn_name": "初中政治",
+   "category": "Social Science",
+   "sec": 7.9
+  },
+  "modern_chinese_history": {
+   "n": 23,
+   "ok": 4,
+   "acc": 0.17391304347826086,
+   "cn_name": "近代史纲要",
+   "category": "Humanities",
+   "sec": 7.8
+  },
+  "operating_system": {
+   "n": 19,
+   "ok": 4,
+   "acc": 0.21052631578947367,
+   "cn_name": "操作系统",
+   "category": "STEM",
+   "sec": 5.8
+  },
+  "physician": {
+   "n": 49,
+   "ok": 11,
+   "acc": 0.22448979591836735,
+   "cn_name": "医师资格",
+   "category": "Other",
+   "sec": 13.9
+  },
+  "plant_protection": {
+   "n": 22,
+   "ok": 7,
+   "acc": 0.3181818181818182,
+   "cn_name": "植物保护",
+   "category": "Other",
+   "sec": 6.4
+  },
+  "probability_and_statistics": {
+   "n": 18,
+   "ok": 4,
+   "acc": 0.2222222222222222,
+   "cn_name": "概率统计",
+   "category": "STEM",
+   "sec": 8.4
+  },
+  "professional_tour_guide": {
+   "n": 29,
+   "ok": 10,
+   "acc": 0.3448275862068966,
+   "cn_name": "导游资格",
+   "category": "Humanities",
+   "sec": 8.3
+  },
+  "sports_science": {
+   "n": 19,
+   "ok": 3,
+   "acc": 0.15789473684210525,
+   "cn_name": "体育学",
+   "category": "Other",
+   "sec": 6.4
+  },
+  "tax_accountant": {
+   "n": 49,
+   "ok": 9,
+   "acc": 0.1836734693877551,
+   "cn_name": "税务师",
+   "category": "Other",
+   "sec": 19.5
+  },
+  "teacher_qualification": {
+   "n": 44,
+   "ok": 8,
+   "acc": 0.18181818181818182,
+   "cn_name": "教师资格",
+   "category": "Social Science",
+   "sec": 17.2
+  },
+  "urban_and_rural_planner": {
+   "n": 46,
+   "ok": 12,
+   "acc": 0.2608695652173913,
+   "cn_name": "注册城乡规划师",
+   "category": "Other",
+   "sec": 18.1
+  },
+  "veterinary_medicine": {
+   "n": 23,
+   "ok": 7,
+   "acc": 0.30434782608695654,
+   "cn_name": "兽医学",
+   "category": "STEM",
+   "sec": 8.8
+  }
+ },
+ "load_sec": 23.7,
+ "eval_sec": 385.3,
+ "total_sec": 411.4,
+ "sec_per_item": 0.2863,
+ "gpu": "NVIDIA A800 80GB PCIe",
+ "max_gpu_alloc_gb": 5.92,
+ "started_at": "2026-12-21 12:20:48",
+ "finished_at": "2026-12-21 12:27:13"
+}

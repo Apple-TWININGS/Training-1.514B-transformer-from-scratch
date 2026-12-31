@@ -1,0 +1,38 @@
+{
+  "built_at": "2026-12-14 03:20:47",
+  "source_db": "D:\\My Works\\oss_compliance_hub\\data\\hub.db",
+  "documents": 2357,
+  "main_index": {
+    "chunks": 75322,
+    "docs": 2357,
+    "docs_indexed": 2313
+  },
+  "kb_index": {
+    "chunks": 20770,
+    "docs": 315,
+    "types": [
+      "learn",
+      "policy_dissect",
+      "techdoc"
+    ],
+    "docs_indexed": 311
+  },
+  "doc_types": {
+    "policy": 283,
+    "case": 19,
+    "audit": 19,
+    "contract": 32,
+    "contract_archived": 8,
+    "techdoc": 184,
+    "learn": 82,
+    "learn_dup": 5,
+    "upload": 6,
+    "letter": 69,
+    "court": 29,
+    "policy_dissect": 49,
+    "case_evidence": 238,
+    "regulation": 1322,
+    "legal": 12
+  },
+  "note": "44 份文档无可用文本块（纯扫描/空档），不计入索引；块数差 38 为空白块"
+}

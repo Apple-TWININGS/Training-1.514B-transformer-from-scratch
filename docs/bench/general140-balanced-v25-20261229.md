@@ -88,7 +88,7 @@
 - v2 的 `docs/bench/general140_v24.jsonl` 原样保留；v25 文件不删除旧题文件。
 - 测试：`tests/test_general140_v25.py`（构成、参考答案、空/假答案、v3 装载）；v24/v2 测试继续跑。
 - 种子数据：`.cache/new_expert_work/v33/general140_v25/`（base 定稿、10 个种子 new65、patch5、5 个 soup 610v3）；远端 `/root/autodl-tmp/eval/general140_v25/`。
-- 外部参考（官方固定小卷）：Panel A [CMMLU-150/IFEval-150](external-cmmlu-ifeval-20261229.md)；Panel B [GSM8K-100/BFCL-100](external-gsm8k-bfcl-20261229.md)。
+- 外部参考（官方固定小卷）：[GSM8K-100/BFCL-100](external-gsm8k-bfcl-20261229.md)。
 - V38 soup_v28_replace：checkpoint `/root/autodl-tmp/quality_new_experts/v38_merge/v38_soup_v28_replace.pt`；答案/分数 `/root/autodl-tmp/eval/board/v38_soup_v28_replace_610v3.jsonl` / `_score.json`；本地副本 `.cache/v38_soup_v28_replace_610v3.jsonl`（general140_v25 切片 = 85/140：reasoning 12/35、knowledge 18/25、fmt 12/20、safety 17/20、english 10/20、translation 16/20）。
 
 （2026-12-29；内部审计；v25 为均衡主集，v24 为 hard-stress。）

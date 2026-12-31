@@ -5,12 +5,13 @@
 > 范围：只读盘点。未训练、未删除权重/数据；只新增本报告与 `ops/data/_profile_ultradata_unused.py`；统计数据在 `%TEMP%\ultradata_unused_profile\`（未入库）。
 > 关联：[IF 数据记录](ultradata-sft-2605-if-20261229.md) · [IF 结果](../bench/ultradata-if-20261230.md) · [V41 专家](../bench/v41-v27style-experts-20261230.md) · [V42 GSM](../bench/v42-gsm-specialist-20261230.md) · [V39 负结果](../bench/v39-fullparam-experts-20261230.md)。
 > 覆盖口径：每种未用 split 只体检了**本地 1 个 raw 分片（10,000 行）**；本地 9 个分片共 90,000 行 = 卡上 15,036,178 行的 **0.60%**。所有“分片级”数字精确；**不能直接外推到全量 split**。
+> **更正（2026-12-30 构建时）**：原 §4/§6 的 IF think “48 行 near / 43 行 eval drop / 9,312 可用”来自只取 **top-5 候选**的近似匹配；长 IF prompt 会让 IFEval 通用指令 shingle 排在前面，漏掉真正的 610 gold 题。改用**全候选**匹配后：**45 个唯一 gold prompt（50 行 raw，含 5 个重复 prompt）命中 610-v3en；严格 clean = 9,310 行（eval drop 45）**，对应 mix = 20,690 replay + 9,310 = 30,000（见 §8）。CG no_think 不变（3 个 CMMLU near、9,814 行）。已用 IF no_think 的 32 行 gold 在全候选下不变。
 
 ## 0. 结论先行
 
 | 优先级 | 数据 | 角色 | 是否值得 | 一句话理由 |
 |---|---|---|---|---|
-| **P1** | **IF think**（9,312 可用） | IF 专项 / 追加数据 | **值得，先做** | 已证明 IF no_think 有 IFEval 专项信号；think 分片长度、语言、答案形态几乎一样，可直接 1:1 替换/扩量；先过严格评测筛查 |
+| **P1** | **IF think**（9,310 可用；构建时严格 all-candidate 审计） | IF 专项 / 追加数据 | **值得，先做** | 已证明 IF no_think 有 IFEval 专项信号；think 分片长度、语言、答案形态几乎一样，可直接 1:1 替换/扩量；先过严格评测筛查 |
 | **P2** | **Chinese-general no_think**（9,814 可用） | 中文 knowledge / 考试型 QA | **最值得新开** | 98% 中文、约 1/3 是 A–D 四选一、4K 安全；最贴近 CMMLU-150 与 610 knowledge（均为中文）；但它是考试题不是聊天 |
 | **P3** | **Chinese-general think**（9,723 可用） | 中文推理 / 与 P2 合并 | 可选 | 同族内容，长尾更长；单独做臂或与 P2 去重合并（63 个重复 prompt） |
 | **P4** | **Knowledge no_think / think**（9,479 / 9,771 可用） | 英文知识 / 英文选择题或长解 | 低优先 | **100% 英文**、选项多为 8+ 项（A–J）；不是 CMMLU / 610 knowledge 的对口数据；no_think 还有 `/no_think` 模板残留；think 很重（9.14M token） |
@@ -60,7 +61,7 @@
 
 | 分片 | raw 行 | 2 轮 / 非 2 轮 | 可用行（占 raw） | usable 减员 | prompt tok p50/p90/p99 | answer tok p50/p90/p99 | total p99 / max | >4096 token | >8k 字符 | >20k 字符 |
 |---|---:|---:|---:|---|---|---|---|---:|---:|---:|
-| IF think | 10,000 | 10,000 / 0 | **9,312 (93.1%)** | dup 636、degen 2、chars 6、ans_tok 1、**eval 43** | 43 / 88 / 230 | 123 / 431 / 879 | 991 / 5,993 | 2 | 7 | 0 |
+| IF think | 10,000 | 10,000 / 0 | **9,310 (93.1%)** | dup 636、degen 2、chars 6、ans_tok 1、**eval 45** | 43 / 88 / 230 | 123 / 431 / 879 | 991 / 5,993 | 2 | 7 | 0 |
 | Knowledge no_think | 10,000 | 9,498 / **502** | **9,479 (94.8%)** | turn 502、dup 16、degen 3 | 142 / 307 / 527 | 290 / 550 / 778 | 1,089 / 2,719 | 0 | 0 | 0 |
 | Knowledge think | 10,000 | 10,000 / 0 | **9,771 (97.7%)** | degen 203、chars 14、ans_tok 12 | 220 / 478 / 862 | 673 / 983 / 1,456 | 1,973 / 4,967 | 3 | 14 | 0 |
 | Chinese-general no_think | 10,000 | 10,000 / 0 | **9,814 (98.1%)** | degen 172、**eval 3**、ans_tok 10、dup 1 | 68 / 150 / 424 | 286 / 506 / 987 | 1,306 / 3,349 | 0 | 0 | 0 |
@@ -109,21 +110,22 @@
 
 | 分片 | prompt exact | prompt near（集） | answer exact/near | 因 eval 从 usable 删除 | 结论 |
 |---|---:|---|---:|---:|---|
-| IF think | 0 | **48**（610-v3en 48；全部 eval_in_train） | 0/0 | 43 | 48 行都内嵌 610-v3en 的 **“What is the chemical symbol for gold?”**（supp id 2151，english 维）；是“约束变体”污染；严格筛查后删 43 行（另 5 行已被 dup/长度等先删） |
+| IF think | 0 | **50 raw 行 / 45 个唯一 prompt**（610-v3en；全部 eval_in_train） | 0/0 | 45 | 都内嵌 610-v3en 的 **“What is the chemical symbol for gold?”**（supp id 2151，english 维）；是“约束变体”污染；5 个重复 prompt 行先被 dedup，其余 45 个唯一 prompt 全部由严格筛查删除。旧 top-5 近似只报 48 行/43 drop，构建时已改为全候选审计 |
 | Knowledge no_think | 0 | 0 | 0/0 | 0 | 本分片未命中 |
 | Knowledge think | 0 | 0 | 0/0 | 0 | 本分片未命中 |
 | Chinese-general no_think | 0 | **3**（CMMLU 3；eval_in_train=1.0） | 0/0 | 3 | 3 行把 CMMLU 题干包在中文指令里；严格筛查已删 |
 | Chinese-general think | 0 | **3**（CMMLU 3；2×1.0、1×0.971） | 0/0 | 3 | 同上；1 条是 0.971 近似（数学题） |
 | Math no_think | **4** | **1**（ASDiv-500；0.932） | 0/0 | 5 | 4 条 ASDiv exact（如 “Jacqueline had 16 plums…”）；另 1 条 near。**真正的题面泄漏**；严格筛查已删 5 行 |
 | Code think（已用） | 0 | 0 | 0/0 | 0 | 本分片未命中 |
-| *参考：IF no_think（已用）* | 0 | **32**（610-v3en；eval_in_train） | 0/0 | 旧筛未删 | 32/9,308 行内嵌同一道 gold 题；旧 builder 的 train→eval-only 抓不到。**这是已用 IF 臂的卫生瑕疵**：它最多影响 610 的这 1 道 english 题（该臂 610-v3en english 30/50 vs base 31/50，总 610 也低于 base），不会解释 IFEval 的 +7.3pt |
+| *参考：IF no_think（已用）* | 0 | **32**（610-v3en；eval_in_train） | 0/0 | 旧筛未删 | 32/9,308 行内嵌同一道 gold 题；旧 builder 的 train→eval-only 抓不到。**这是已用 IF 臂的卫生瑕疵**：它最多影响 610 的这 1 道 english 题（该臂 610-v3en english 30/50 vs base 31/50，总 610 也低于 base），不会解释此前的 IF 专项提升 |
 | *参考：Math think / Code think（已用）* | 0 | 0 | 0/0 | 旧筛未删 | 0 命中（与既有 clean 记录一致） |
 
 **解读 / 限制**：
-1. IF 的 48 行、CG 的 6 行都是 **eval-in-train**（不是 exact）；Math 是 **4 exact + 1 near**（near 也是 eval-in-train）。如果只用旧的 train→eval 筛查，它们会被放过；因此下一轮任何 UltraData 分片都建议用双向 8-gram 筛查（阈值 0.90 已足够抓住这些）。
+1. IF think 的 50 raw 行（45 个唯一 prompt，5 个重复 prompt 行先 dedup）、CG 的 6 行都是 **eval-in-train**（不是 exact）；Math 是 **4 exact + 1 near**（near 也是 eval-in-train）。如果只用旧的 train→eval 筛查，它们会被放过；因此下一轮任何 UltraData 分片都建议用双向 8-gram 筛查（阈值 0.90 已足够抓住这些）。
 2. 610-v3en 的 610 题中只有 446 题长度 ≥24 字符进入 near 索引，其余 164 题只做 exact；CMMLU 也只有 5,710/11,582 做 near。**0 near 不等于绝对无重叠**，但 exact 是全量的。
 3. answer-side 只覆盖 GSM8K / WMT23 长参考答案；**没有**语义等价、改述、选项级泄漏检查；CMMLU 的短选项、IFEval 的实例级重叠都没查。因此“0 hits”是题面级证据，不是“完全无泄漏”的保证。
-4. 已用 IF arm 的 gold 题是 610-v3en 的 1 道 english 题；它不可能单独解释 IFEval +7.3pt，但为了后续数据卫生，建议把这类行从新 IF 数据中剔除（旧臂可不动，或在文档里标注）。
+4. 已用 IF arm 的 gold 题是 610-v3en 的 1 道 english 题；它不可能单独解释此前观察到的 IF 专项提升，但为了后续数据卫生，建议把这类行从新 IF 数据中剔除（旧臂可不动，或在文档里标注）。
+5. **审计方法更正（构建时）**：原 43/48 是“每个 prompt 只取 shingle 数 top-5 候选”的近似；长 IF prompt 有 600+ 候选，IFEval 的通用指令 shingle 计数可高于真正的 610 gold 题（24 shingle、containment 1.0），导致漏报。改为遍历全部候选后，IF think 命中 **50 raw 行 / 45 个唯一 prompt**；因此严格 clean 是 **9,310**，不是 9,312。CG 与已用 IF no_think 的全候选结果不变（3 / 32）。新脚本 `_build_ultradata_clean_strict.py` 与 `_audit_ultradata_new_mixes.py` 均已使用全候选。
 
 ## 5. 未下载的 split / 更多分片
 
@@ -147,7 +149,7 @@
 
 | 优先级 / 数据 | 角色 | 建议配方（从 SFT-10.2 final 起，30k 行、1,200 步，lr 3e-7 等与 IF arm 一致为佳） | 实测依据 | 期望与主要风险 |
 |---|---|---|---|---|
-| **P1 IF think** | IF 专项（追加/替代 no_think） | **20,688 replay + 9,312 IF think；1,200 步**；约 **0.85 epoch**；IF answer share **≈39.2%**（与旧 IF arm 的 40.7% 几乎同） | 9,312 行；2.216M total / 1.701M answer；答案 p50 123（旧 IF no_think raw p50 142） | 直接续 IFEval 信号（旧 arm strict 14.0%）；风险：98.6% 英文导致 610 中文/translation/agent 漂移（旧 arm 已见 translation −4、agent −3）；过约束答案语义错误（不是只有 15 条退化，模板本身会硬塞关键词）；**48 行含 610 gold 题，必须严格筛查**；如要更强，合并两 split：共享 1,208 个 prompt，去重后约 17.5k IF 行，配 ~25.7k replay（总 ~43.2k 行、约 2,100 步）可达 IF answer share ≈50% |
+| **P1 IF think** | IF 专项（追加/替代 no_think） | **20,690 replay + 9,310 IF think；1,200 步**；约 **0.85 epoch**；IF answer share **≈39.4%**（旧 IF arm 40.7%，严格 clean 后略低） | 9,310 行；2.215M total / 1.700M answer（no EOS）；答案 p50 123（旧 IF no_think raw p50 142） | 直接续 IFEval 信号（旧 arm strict 14.0%）；风险：98.6% 英文导致 610 中文/translation/agent 漂移（旧 arm 已见 translation −4、agent −3）；过约束答案语义错误（不是只有 15 条退化，模板本身会硬塞关键词）；**45 个唯一 gold prompt（50 raw 行）含 610 gold 题，必须严格筛查**；如要更强，合并两 split：共享 1,208 个 prompt，去重后约 17.5k IF 行，配 ~25.7k replay（总 ~43.2k 行、约 2,100 步）可达 IF answer share ≈50% |
 | **P2 Chinese-general no_think** | 中文 knowledge / 考试型 QA（domain） | **20,186 replay + 9,814 CG no_think；1,200 步**；约 **0.70 epoch**；CG answer share **≈51.0%**；若要 1 epoch ≈**1,700 步** | 9,814 行；3.514M total / 2.683M answer；answer p50 286、total p99 1,306、0 行 >4096；98% 中文；约 1/3 A–D | 目标 CMMLU-150、610 knowledge(112)/reasoning(82)；风险：考试题不是聊天，可能把回答风格拉向“长解析 + 折中答案”；CMMLU 是 4 选 1 短答，需处理长解释与选项格式；3 行 CMMLU 题面已由严格筛查删；没有语义正确性审核；先看 CMMLU 和 610 knowledge 是否同向，别只看总分 |
 | **P3 Chinese-general think** | 中文 reasoning / 可与 P2 合并 | 单独：**20,277 replay + 9,723 CG think；1,200 步**（≈0.73 epoch；answer share ≈48.1%）；或与 P2 合并（仅 63 个重复 prompt，约 19.5k 行）但 30k 行 mix 的 CG answer share 会到 **≈79%**，偏高；合并后建议总计 ~59k 行（~40k replay、~3,300 步）才回到 ~50% | 9,723 行；3.225M total / 2.404M answer；p50 171/p90 664/p99 1,446；1 行 >4096 | 比 no_think 更长尾、更“推理”；风险：低 unique ratio 257 行被删（数学 LaTeX 假阳性）；作为 P2 的第二步/消融更合适，先看 P2 |
 | **P4 Knowledge no_think** | 英文选择题知识 / 英文 replay（非 CMMLU） | 若必须做英文知识臂：**20,521 replay + 9,479；1,200 步**（≈0.60 epoch；answer share ≈54.1%）；到 1 epoch ≈2,000 步 | 9,479 行；4.668M total / 3.088M answer；100% 英文、100% MCQ、8 选项为主 | **不是 CMMLU / 610 knowledge（中文）的对口数据**；要做英文知识/MMLU 型臂才用。需先模板规范化：4,936 行空 think block、4,832 prompt `/no_think`、502 行 system `/no_think`（丢弃 system 可救回）；选项数 A–J 与 CMMLU 4 选 1 不同 |
@@ -185,7 +187,53 @@ python ops/data/_profile_ultradata_unused.py \
 
 - 脚本：`ops/data/_profile_ultradata_unused.py`（新增；默认输出到 `~/ultradata_unused_profile`，不写仓库数据）。统计 JSON：`%TEMP%\ultradata_unused_profile\profile_*.json`（7 个官方分片 + 2 个镜像分片），以及 `profile_run*.log`、`mirror_run*.log`。这些是临时产物，未提交。
 - 输入：本地 raw `.cache/ultradata_sft2605/raw/`；tokenizer `tokenizer65k/tokenizer.json`。远程只读访问：`ssh -i D:/from-laptop/.ssh/a800 -p 20639 root@connect.nma1.seetacloud.com` 仅用于 `cat` V41/V42 summary 和拷出 WMT23 200 条评测 prompt；未在远程写、未训练、未删。
-- 新增/修改文件：仅本报告 `docs/data/ultradata-sft-2605-unused-20261230.md` 与脚本 `ops/data/_profile_ultradata_unused.py`；另在系统 temp 下载了 2 个镜像 shard（~44MB）与 WMT23 200 条（126KB）。未改 `paper/`、`README`、权重或任何数据文件。
+- 新增/修改文件：本报告 `docs/data/ultradata-sft-2605-unused-20261230.md`、`ops/data/_profile_ultradata_unused.py`；构建轮新增 `ops/sft/_build_ultradata_clean_strict.py`、`ops/sft/_build_ultradata_new_mixes.py`、`ops/sft/_audit_ultradata_new_mixes.py`（见 §8）；另在系统 temp 下载了 2 个镜像 shard（~44MB）与 WMT23 200 条（126KB）。未改 `paper/`、`README`、权重或任何数据文件。
+
+## 8. 已构建的 30k mixes（2026-12-30，002 时间 17:12；无训练、无删除）
+
+用户批准 IF think 与 Chinese-general no_think 后，按既有 IF arm 协议构建并上传 002；**没有启动训练**。严格 clean 用 `ops/sft/_build_ultradata_clean_strict.py`（全候选双向 exact+8-gram，阈值 0.90，eval 集 15,852 题面 + 1,436 条长参考答案）；mix 用 `ops/sft/_build_ultradata_new_mixes.py`；独立审计用 `ops/sft/_audit_ultradata_new_mixes.py`。三个脚本已复制到 `/root/repo/ops/sft/`。
+
+| 指标 | IF think | Chinese-general no_think |
+|---|---:|---:|
+| clean 行数 | **9,310** | **9,814** |
+| mix 行数 | **30,000** | **30,000** |
+| replay 行数 | 20,690 | 20,186 |
+| mix total positions | 5,763,826 | 6,976,196 |
+| mix answer tokens（含 EOS） | 4,341,938 | 5,260,324 |
+| domain answer share（含 EOS） | **39.37%** | **51.19%** |
+| domain answer share（no EOS） | 39.43% | 51.29% |
+| clean total / answer tokens（no EOS） | 2,215,100 / 1,700,215 | 3,514,226 / 2,682,717 |
+| clean sha256 | `8f9841b6…d16219` | `d68f30d8…bdba94` |
+| mix sha256 | `d814f853…64aea6` | `5991f4dd…87e39a` |
+
+**002 路径**：
+
+- `/root/autodl-tmp/quality_new_experts/ultradata_if_think/`
+  - `ultradata_if_think_clean.jsonl`（9,310 行）、`ultradata_if_think_clean_stats.json`
+  - `ultradata_if_think_mix.jsonl`（30,000 行）、`ultradata_if_think_mix_stats.json`
+  - `ultradata_if_think_audit.json`
+- `/root/autodl-tmp/quality_new_experts/ultradata_cg_no_think/`
+  - `ultradata_cg_no_think_clean.jsonl`（9,814 行）、`ultradata_cg_no_think_clean_stats.json`
+  - `ultradata_cg_no_think_mix.jsonl`（30,000 行）、`ultradata_cg_no_think_mix_stats.json`
+  - `ultradata_cg_no_think_audit.json`
+- 合并审计：`/root/autodl-tmp/quality_new_experts/ultradata_new_mixes_audit_20261230.json`（sha256 `c088712c…4cf3a`）；本地临时副本 `%TEMP%\ultradata_new_mixes\audit_20261230.json`。
+- 本地完整审计：`%TEMP%\ultradata_new_mixes\audit_20261230.json`（临时，未入库）。
+
+**协议与 1:1 校验**：
+
+- replay 用 `random.Random(20261229).sample(sft10_2_full_mix_v1, 30000)`；两臂分别取该 30k 样本的前 20,690 / 20,186 行；再与 clean 行拼接、用 `random.Random(20261230).shuffle`。**重新计算的 control sha256 = `d96ccdf27ac1d2369faa8ac9213ca7a06ffd8f1b2046924918010e799be3fe3a`，与既有 `ultradata_if_mix_stats.json` 的 control sha256 完全一致**；control rows、total positions（5,162,679）、answer tokens（3,837,227）、tag_rows 也逐项一致（`control_check_vs_existing_if_arm` 全 True）。
+- 旧 IF arm = 20,692 replay + 9,308 IF no_think；新 IF think = 20,690 replay + 9,310 IF think。旧 arm 的 replay 是新 replay 再往后 2 行；旧 IF arm 总 positions 5,877,607 / answer 4,438,265 / domain share 40.68%，新 IF think 为 5,763,826 / 4,341,938 / 39.37%（IF think clean 比 IF no_think clean 短约 113k positions，且多 2 行 IF）。
+- 审计的 `replay_prefix_check`：CG replay 集合 ⊂ IF replay 集合（`cg_replay_subset_of_if_replay = true`），且两者都来自旧 control 的同一 30k 样本。
+
+**审计结果（全候选，clean=0 / domain=0）**：
+
+- **clean**：prompt+answer、exact+near，对 15,852 题面 + 1,436 条长参考答案均为 **0 命中**；610-v3en / CMMLU-11,582 / IFEval-541 / GSM8K-1,319 的 exact 与 near 分项均为 0。IF think clean 的 45 个 gold prompt 已在构建时删除；CG 的 3 个 CMMLU 已在构建时删除。
+- **mix 的 domain 块**：与 clean 完全一致（UID 计数相等），prompt/answer eval 命中 **0/0**；rows、total positions、answer tokens、tag rows、tag_answer_share 与 stats 逐项一致。
+- **mix 的 replay 块**：IF 有 **16** 行、CG 有 **15** 行 prompt near 命中 **610-v3en**（均为 `eval_in_train`，分数 0.913–0.929；IF 的 tag 为 `v5_replay` 13 + `hist_chatfix` 3，CG 为 `v5_replay` 12 + `hist_chatfix` 3；都是工具 schema/模板的公共片段，不是题目答案泄漏）；**answer side 0 命中**；对 CMMLU/IFEval/GSM8K 无命中。它们是 SFT-10.2 固定 replay 的既有内容（旧 control/IF arm 同样包含），本次未改动 replay，以保持 1:1。**因此“0 eval hits”严格只对 clean 与 domain 块成立；整个 30k mix 并非字面 0 命中。** 若要求整个 mix 0 命中，需要重采样 replay（并新增 control），会破坏旧的 1:1 对比。
+- **e_creative**：replay 中仍含 `e_creative` / `e_creative_boost`（既有 IF arm 协议如此）：IF think replay **659 行 / 5.26% answer share**、boost 648 行 / 5.03%；CG replay **637 行 / 5.21%**、boost 627 行 / 5.02%。没有按“no e_creative”删除（那会改变 replay 方案与 1:1 对比）；若需要无 e_creative 的版本，应作为另一个 replay/control 变体单独构建。
+- **数字偏差**：按严格 all-candidate 审计，IF think clean 是 **9,310**（删除 45 个唯一 gold prompt），不是任务预期的 9,312（旧 top-5 近似漏 2 个唯一 prompt）；因此 mix 是 20,690 + 9,310。CG 9,814 不变。若强行保留 9,312，会把 2 个 gold 碰撞 prompt 放进 clean，不能声明 0 eval hits。
+- 审计还确认：`clean_rows_match_stats`、`clean_total_tokens_match`、`clean_answer_tokens_match`、`mix_rows_match_stats`、`mix_total_positions_match`、`mix_answer_tokens_match`、`mix_tag_rows_match`、`mix_tag_answer_share_match`、`domain_rows_match_clean_uids` 全部 True；mix rows 均为 30,000。
+- 旧 IF arm 的 gold 行计数在全候选下仍为 **32**（9,308 行中 32 行，610-v3en，eval_in_train），与既有报告一致；新 IF think clean 已全删。
 
 ### 限制（不要过度外推）
 1. **每个 split 只有 1 个分片**（10,000 行；仅占该 split 的 0.33%–5.00%，总卡 0.60%），分片不是随机抽样；上述比例/长度/重叠率只代表该分片，不代表全量。尤其 Knowledge think / Math / Code 的 shard 1 可能偏长或偏难。

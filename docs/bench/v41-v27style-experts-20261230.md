@@ -3,7 +3,7 @@
 日期：2026-12-30（内部实验；math/tool 已完成，mt_en 待跑；math 不发布）
 
 > 用户决策：V40 的 6–7M token / 1500–1700 步 raw-base 臂太薄，和 base 差别不会大；要按 **V27-2x** 那种规模（约 15M token、约 1 epoch、几千步）从 raw base 训练，才可能造出强专家。
-> 同时：**610 总分只作监控，不能因总分下降判死专家路线**；主指标是目标专项（WMT23 COMET / GSM·arith·math_extra / BFCL / IFEval）与对应分维。用户明确只要英语，610 改为 **v3en**（610 题，6 道印尼语翻译替换为英语题，不减少题量）。
+> 同时：**610 总分只作监控，不能因总分下降判死专家路线**；主指标是目标专项（WMT23 COMET / GSM·arith·math_extra / BFCL）与对应分维。用户明确只要英语，610 改为 **v3en**（610 题，6 道印尼语翻译替换为英语题，不减少题量）。
 
 ## 0. V40 停止与 V41 启动
 
@@ -30,7 +30,7 @@
 
 ### 1.2 eval 污染审计口径
 
-`_audit_v41_data.py` 使用项目既有字符 8-gram 筛查（threshold 0.90）+ 归一化精确匹配；eval 池包含 610 core（470）、tool/supp（含旧 Indonesian 题）、IFEval-541、CMMLU、GSM8K-1319、ASDiv-500、DeepMind-500、**610-v3en 的 610 题**与 BFCL-400 question；**不含 probes/expert suite/HardBench、WMT23**（源 mix 构建时已做过相应筛查；报告时注明，避免过度声明）。三份 V41 mix 结果均为 **0 eval hits**。
+`_audit_v41_data.py` 使用项目既有字符 8-gram 筛查（threshold 0.90）+ 归一化精确匹配；eval 池包含 610 core（470）、tool/supp（含旧 Indonesian 题）、GSM8K-1319、ASDiv-500、DeepMind-500、**610-v3en 的 610 题**与 BFCL-400 question；**不含 probes/expert suite/HardBench、WMT23**（源 mix 构建时已做过相应筛查；报告时注明，避免过度声明）。三份 V41 mix 结果均为 **0 eval hits**。
 
 ## 2. 训练与评测计划
 

@@ -1,0 +1,28 @@
+{
+ "source_xml": "/root/autodl-tmp/new_src/zhwiki_latest/zhwiki-20261201-pages-articles.xml.bz2",
+ "pages_parsed": 4994721,
+ "kept": 619213,
+ "kept_chars": 887075662,
+ "drop": {
+  "ns_other": 1961816,
+  "redirect": 1464414,
+  "list_dominant": 74118,
+  "disambig": 64342,
+  "short_lt250": 780223,
+  "list_title": 16601,
+  "low_cjk": 7422,
+  "bad_title": 294,
+  "meta_tag": 5786,
+  "dup_lines": 492
+ },
+ "drop_total": 4375508,
+ "thresholds": {
+  "min_chars": 250,
+  "min_cjk_ratio": 0.2,
+  "max_chars": 250000,
+  "min_list_lines": 12,
+  "max_list_ratio": 0.55,
+  "max_line_dup_ratio": 0.25
+ },
+ "elapsed_s": 854.0
+}

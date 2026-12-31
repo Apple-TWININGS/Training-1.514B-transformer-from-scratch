@@ -1,0 +1,293 @@
+{
+ "eos": 1,
+ "vocab_size": 65536,
+ "tokenizer": "/root/autodl-tmp/tokenizer65k/tokenizer.json",
+ "corpus_version": "knowledge-cpt-v17-20261221",
+ "profiles": {
+  "wiki": {
+   "shards": [
+    {
+     "file": "wiki/clean__part-000.bin",
+     "src": "wiki",
+     "tokens": 91536975
+    },
+    {
+     "file": "wiki/clean__part-001.bin",
+     "src": "wiki",
+     "tokens": 91538390
+    },
+    {
+     "file": "wiki/clean__part-002.bin",
+     "src": "wiki",
+     "tokens": 91540998
+    },
+    {
+     "file": "wiki/clean__part-003.bin",
+     "src": "wiki",
+     "tokens": 91537652
+    },
+    {
+     "file": "wiki/clean__part-004.bin",
+     "src": "wiki",
+     "tokens": 91539305
+    },
+    {
+     "file": "wiki/clean__part-005.bin",
+     "src": "wiki",
+     "tokens": 91537347
+    },
+    {
+     "file": "wiki/clean__part-006.bin",
+     "src": "wiki",
+     "tokens": 91539014
+    },
+    {
+     "file": "wiki/clean__part-007.bin",
+     "src": "wiki",
+     "tokens": 60659105
+    }
+   ],
+   "train_tokens": 701428786,
+   "sample_weight": 360000000,
+   "docs": 0
+  },
+  "mnbvc": {
+   "shards": [
+    {
+     "file": "mnbvc/v8i2_mnbvc_clean__new_zh_mnbvc-000.bin",
+     "src": "mnbvc",
+     "tokens": 959261
+    },
+    {
+     "file": "mnbvc/v8i2_mnbvc_clean__new_zh_mnbvc-001.bin",
+     "src": "mnbvc",
+     "tokens": 24282040
+    },
+    {
+     "file": "mnbvc/v8i2_mnbvc_clean__new_zh_mnbvc-002.bin",
+     "src": "mnbvc",
+     "tokens": 53852306
+    },
+    {
+     "file": "mnbvc/v8i2_mnbvc_clean__new_zh_mnbvc-003.bin",
+     "src": "mnbvc",
+     "tokens": 1083276
+    },
+    {
+     "file": "mnbvc/v8i2_mnbvc_clean__new_zh_mnbvc-004.bin",
+     "src": "mnbvc",
+     "tokens": 72029290
+    },
+    {
+     "file": "mnbvc/v8i2_mnbvc_clean__new_zh_mnbvc-005.bin",
+     "src": "mnbvc",
+     "tokens": 74604631
+    },
+    {
+     "file": "mnbvc/v8i2_mnbvc_clean__new_zh_mnbvc-006.bin",
+     "src": "mnbvc",
+     "tokens": 80818206
+    },
+    {
+     "file": "mnbvc/v8i2_mnbvc_clean__new_zh_mnbvc-007.bin",
+     "src": "mnbvc",
+     "tokens": 78614653
+    },
+    {
+     "file": "mnbvc/v8i2_mnbvc_clean__new_zh_mnbvc-008.bin",
+     "src": "mnbvc",
+     "tokens": 58722201
+    },
+    {
+     "file": "mnbvc/v8i2_mnbvc_clean__new_zh_mnbvc-010.bin",
+     "src": "mnbvc",
+     "tokens": 19472521
+    },
+    {
+     "file": "mnbvc/v8i2_mnbvc_clean__new_zh_mnbvc-011.bin",
+     "src": "mnbvc",
+     "tokens": 59825708
+    },
+    {
+     "file": "mnbvc/v8i2_mnbvc_clean__new_zh_mnbvc-012.bin",
+     "src": "mnbvc",
+     "tokens": 15029903
+    },
+    {
+     "file": "mnbvc/v8i2_mnbvc_clean__new_zh_mnbvc-013.bin",
+     "src": "mnbvc",
+     "tokens": 38722861
+    },
+    {
+     "file": "mnbvc/v8i2_mnbvc_clean__new_zh_mnbvc-014.bin",
+     "src": "mnbvc",
+     "tokens": 3447
+    },
+    {
+     "file": "mnbvc/v8i2_mnbvc_clean__new_zh_mnbvc-015.bin",
+     "src": "mnbvc",
+     "tokens": 34674550
+    },
+    {
+     "file": "mnbvc/v8i2_mnbvc_clean__new_zh_mnbvc-016.bin",
+     "src": "mnbvc",
+     "tokens": 11902318
+    },
+    {
+     "file": "mnbvc/v8i2_mnbvc_clean__new_zh_mnbvc-017.bin",
+     "src": "mnbvc",
+     "tokens": 41355846
+    },
+    {
+     "file": "mnbvc/v8i2_mnbvc_clean__new_zh_mnbvc-018.bin",
+     "src": "mnbvc",
+     "tokens": 33717475
+    },
+    {
+     "file": "mnbvc/v8i2_mnbvc_clean__new_zh_mnbvc-019.bin",
+     "src": "mnbvc",
+     "tokens": 74063305
+    },
+    {
+     "file": "mnbvc/v8i2_mnbvc_clean__new_zh_mnbvc-020.bin",
+     "src": "mnbvc",
+     "tokens": 4196996
+    },
+    {
+     "file": "mnbvc/v8i2_mnbvc_clean__new_zh_mnbvc-021.bin",
+     "src": "mnbvc",
+     "tokens": 49548426
+    },
+    {
+     "file": "mnbvc/v8i2_mnbvc_clean__new_zh_mnbvc-022.bin",
+     "src": "mnbvc",
+     "tokens": 14227
+    }
+   ],
+   "train_tokens": 827493447,
+   "sample_weight": 160000000,
+   "docs": 0
+  },
+  "core_code": {
+   "shards": [
+    {
+     "file": "core_code/clean__part-000.bin",
+     "src": "code",
+     "tokens": 175644553
+    },
+    {
+     "file": "core_code/clean__part-001.bin",
+     "src": "code",
+     "tokens": 176141817
+    },
+    {
+     "file": "core_code/clean__part-002.bin",
+     "src": "code",
+     "tokens": 176278518
+    },
+    {
+     "file": "core_code/clean__part-003.bin",
+     "src": "code",
+     "tokens": 91664275
+    }
+   ],
+   "train_tokens": 619729163,
+   "sample_weight": 80000000,
+   "docs": 0
+  },
+  "math": {
+   "shards": [
+    {
+     "file": "math/clean__part-000.bin",
+     "src": "math",
+     "tokens": 29999968
+    },
+    {
+     "file": "math/clean__part-001.bin",
+     "src": "math",
+     "tokens": 30004837
+    },
+    {
+     "file": "math/clean__part-002.bin",
+     "src": "math",
+     "tokens": 30000696
+    },
+    {
+     "file": "math/clean__part-003.bin",
+     "src": "math",
+     "tokens": 30000244
+    },
+    {
+     "file": "math/clean__part-004.bin",
+     "src": "math",
+     "tokens": 30001319
+    },
+    {
+     "file": "math/clean__part-005.bin",
+     "src": "math",
+     "tokens": 30000124
+    },
+    {
+     "file": "math/clean__part-006.bin",
+     "src": "math",
+     "tokens": 30000419
+    },
+    {
+     "file": "math/clean__part-007.bin",
+     "src": "math",
+     "tokens": 30221482
+    }
+   ],
+   "train_tokens": 240229089,
+   "sample_weight": 64000000,
+   "docs": 0
+  },
+  "en": {
+   "shards": [
+    {
+     "file": "en/new_foreign_en-000.bin",
+     "src": "en",
+     "tokens": 60000274
+    },
+    {
+     "file": "en/replay_en-000.bin",
+     "src": "en",
+     "tokens": 100002115
+    }
+   ],
+   "train_tokens": 160002389,
+   "sample_weight": 96000000,
+   "docs": 0
+  },
+  "multicode": {
+   "shards": [
+    {
+     "file": "multicode/cpp__clean-000.bin",
+     "src": "code",
+     "tokens": 50005928
+    },
+    {
+     "file": "multicode/go__clean-000.bin",
+     "src": "code",
+     "tokens": 30000453
+    },
+    {
+     "file": "multicode/java__clean-000.bin",
+     "src": "code",
+     "tokens": 40000752
+    },
+    {
+     "file": "multicode/rust__clean-000.bin",
+     "src": "code",
+     "tokens": 30000569
+    }
+   ],
+   "train_tokens": 150007702,
+   "sample_weight": 40000000,
+   "docs": 0
+  }
+ },
+ "total_train_tokens": 2698890576,
+ "total_sample_weight": 800000000,
+ "notes": "V17 0.8B：wiki360/mnvvc160/core_code80/math64/en96/multicode40；全部已审计清洗；1 pass 内。"
+}

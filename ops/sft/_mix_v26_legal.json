@@ -1,0 +1,8 @@
+{
+  "law_qa": 1.0,
+  "legal_doc": 1.0,
+  "compliance": 1.0,
+  "fact_fix": 2.0,
+  "replay": 0.5,
+  "default": 1.0
+}

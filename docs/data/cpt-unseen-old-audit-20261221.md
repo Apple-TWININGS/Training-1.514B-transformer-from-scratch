@@ -166,3 +166,5 @@
 - 本地可执行脚本与数据（全部在 `.cache/cpt-unseen-audit/`）：`remote_sample_candidates.py`（census+600 篇抽样+hash）、`remote_build_compare.py`（used 全量 hash 索引+比对）、`remote_canonical_exposure.py`（run/权重 token 账本估算）、`remote_v7_v8_ledger.py`、`remote_annual_check.py`、`remote_mnbvc_residual.py`、`remote_reason_share.py`；输出 `candidate_census.json`、`hash_compare.json`、`canonical_exposure.log`、`canonical_exposure.json`、各 `samples_*.jsonl` 与原始 log。远端只读产物 `<CKPT_DIR>/_unseen_audit/`（候选 samples、hash index 日志、compare JSON）；没有写入 `<CKPT_DIR>/new4`、`corpus-v21`、`corpus-v22`、`corpus-v2-full-*` 或任何 bin。
 
 *报告完成：2026-12-21（Asia/Bangkok）。*
+
+> 注（2026-12-31）：文中引用的 `docs/status/*`（v7-preflight/v7-launch 等旧状态快照）与 `docs/HANDOFF-20261214.md` 已随过期文档清理从仓库删除（不保留归档）。

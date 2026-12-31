@@ -1,0 +1,500 @@
+{"q": "问：Subtract 843.520516 from -0.9.\n答：", "want": "-844.420516", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Work out -153.7 - 93913429.\n答：", "want": "-93913582.7", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：3174223+0.25265\n答：", "want": "3174223.25265", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Work out 81540685.385 + 0.5.\n答：", "want": "81540685.885", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -15710002634 plus -0.03?\n答：", "want": "-15710002634.03", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Add together 623512.2 and -8433.\n答：", "want": "615079.2", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -163117.767 less than -209?\n答：", "want": "162908.767", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Subtract -344 from -9.6150554.\n答：", "want": "334.3849446", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -2.1 - 51612875?\n答：", "want": "-51612877.1", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -939595 take away 0.00528?\n答：", "want": "-939595.00528", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Sum 1162.23 and -1.40726.\n答：", "want": "1160.82274", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：100815.48075 + -0.6\n答：", "want": "100814.88075", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 1.1 minus 10109882224?\n答：", "want": "-10109882222.9", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 2008524395 take away -0.088?\n答：", "want": "2008524395.088", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -1999627 take away 357.64?\n答：", "want": "-1999984.64", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -2.7757 - 645.83.\n答：", "want": "-648.6057", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Work out 9.112449 - -38.5.\n答：", "want": "47.612449", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -0.02 less than 284998.78524?\n答：", "want": "284998.80524", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 754 minus 244737178?\n答：", "want": "-244736424", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Sum 79945704097 and 3.\n答：", "want": "79945704100", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-1012.5346689 + -0.7\n答：", "want": "-1013.2346689", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 489800 + -164613?\n答：", "want": "325187", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-0.3 + 32111169.788\n答：", "want": "32111169.488", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Work out -11384432357 - 1.5.\n答：", "want": "-11384432358.5", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the difference between 204178 and -0.061017?\n答：", "want": "204178.061017", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the distance between 1331 and 66240.419?\n答：", "want": "64909.419", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -0.15 - 6257407730.\n答：", "want": "-6257407730.15", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -1575371002 - -103?\n答：", "want": "-1575370899", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 3 - 44907630300.\n答：", "want": "-44907630297", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 162.513 take away 1028.955?\n答：", "want": "-866.442", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the difference between 0.85728 and -2.40694?\n答：", "want": "3.26422", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the distance between 0.389 and 5051.64279?\n答：", "want": "5051.25379", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-3475.5505 - 370\n答：", "want": "-3845.5505", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：7+431131511.8\n答：", "want": "431131518.8", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 2246858.65 less than 0.02?\n答：", "want": "-2246858.63", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -424827.33838 plus 0.2?\n答：", "want": "-424827.13838", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Subtract 85698.6 from 0.02005.\n答：", "want": "-85698.57995", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -7945618793 - -11?\n答：", "want": "-7945618782", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：7280706 + 4.05\n答：", "want": "7280710.05", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 1080107753 - -85?\n答：", "want": "1080107838", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-0.2 - -35685603.027\n答：", "want": "35685602.827", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 0.0936369 less than 6601.1?\n答：", "want": "6601.0063631", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 0.09072 + 13320051.\n答：", "want": "13320051.09072", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：0.0635240108+0.02\n答：", "want": "0.0835240108", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -271951.638752 - -4?\n答：", "want": "-271947.638752", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Subtract 0.029 from -172086108.\n答：", "want": "-172086108.029", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Put together -2223149859 and 0.7.\n答：", "want": "-2223149858.3", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -135685516911 take away -2?\n答：", "want": "-135685516909", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Put together -9848.7 and 28720.\n答：", "want": "18871.3", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 30794712 less than 142?\n答：", "want": "-30794570", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 0.187945 take away -0.0732152?\n答：", "want": "0.2611602", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -231706621 less than -0.71?\n答：", "want": "231706620.29", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Add -500.2 and 423.692.\n答：", "want": "-76.508", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -1.75 less than -3835765?\n答：", "want": "-3835763.25", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the difference between 24.8260300958 and 0.5?\n答：", "want": "24.3260300958", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 5325361466 plus -2?\n答：", "want": "5325361464", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：5793363+0.24372\n答：", "want": "5793363.24372", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -105971010624 take away -0.1?\n答：", "want": "-105971010623.9", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Put together -5 and 33139470713.\n答：", "want": "33139470708", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Add together -12083987.77 and 2.1.\n答：", "want": "-12083985.67", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：1 - -4016.2442309\n答：", "want": "4017.2442309", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 7184 - -8562546?\n答：", "want": "8569730", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Subtract 284410 from 222283.\n答：", "want": "-62127", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Work out -1.664858 - 5511.\n答：", "want": "-5512.664858", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 0.075825 + 180177?\n答：", "want": "180177.075825", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Sum -4 and 491451039.\n答：", "want": "491451035", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Work out -276335.7 - -1280.4.\n答：", "want": "-275055.3", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Subtract -0.4 from -1425521.5564.\n答：", "want": "-1425521.1564", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：0.08 - 15785332.975\n答：", "want": "-15785332.895", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -12 - -15102909057?\n答：", "want": "15102909045", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Work out 0.24 - 14.77954104.\n答：", "want": "-14.53954104", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Sum 1857549 and 36624.\n答：", "want": "1894173", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 16 take away -0.8368481999?\n答：", "want": "16.8368481999", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the difference between -7673 and 14046420?\n答：", "want": "14054093", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 193891 minus 828938?\n答：", "want": "-635047", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the difference between -0.1 and -29168055717?\n答：", "want": "29168055716.9", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -48339 take away 2286203?\n答：", "want": "-2334542", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -4.7324938 minus -142?\n答：", "want": "137.2675062", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Sum 1471.628 and -1228.4.\n答：", "want": "243.228", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -0.03 plus 2414587523.5?\n答：", "want": "2414587523.47", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-68713 + -2741201\n答：", "want": "-2809914", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 6349497027 less than 0.4?\n答：", "want": "-6349497026.6", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Subtract 2190141665 from 0.38.\n答：", "want": "-2190141664.62", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Add 4 and -23014640.237.\n答：", "want": "-23014636.237", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 1235.0921261 take away 0.2?\n答：", "want": "1234.8921261", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Total of -2786.91726 and 354.\n答：", "want": "-2432.91726", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-2148881726 - -0.065\n答：", "want": "-2148881725.935", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Subtract 14164498.017 from -1.\n答：", "want": "-14164499.017", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 28412410 - -1475?\n答：", "want": "28413885", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the difference between -1875 and 29733600?\n答：", "want": "29735475", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -0.0900707813 less than -0.27?\n答：", "want": "-0.1799292187", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-2845550273 + -1.1\n答：", "want": "-2845550274.1", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the difference between -648395 and -782.9?\n答：", "want": "647612.1", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Subtract -75137120 from -1.268.\n答：", "want": "75137118.732", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the difference between -45390249 and -219?\n答：", "want": "45390030", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：224743060920 - 3\n答：", "want": "224743060917", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Work out -0.319747521 + -55.\n答：", "want": "-55.319747521", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Add 0.4 and -462219365.33.\n答：", "want": "-462219364.93", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Total of -1.17446533 and -1227.\n答：", "want": "-1228.17446533", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Add together 259151 and 139271.\n答：", "want": "398422", "kind": "add_or_sub", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Work out -182750 * -27.\n答：", "want": "4934250", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 6.13 times -5738?\n答：", "want": "-35173.94", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Product of 4 and 1665292.\n答：", "want": "6661168", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Product of 1.426 and 2.85.\n答：", "want": "4.0641", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Multiply 261.3 and 192.\n答：", "want": "50169.6", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Product of -101497 and -3.1.\n答：", "want": "314640.7", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Product of -18.5336 and 0.09.\n答：", "want": "-1.668024", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Product of 0.3 and 3524.315.\n答：", "want": "1057.2945", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -1.7*-190946.\n答：", "want": "324608.2", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Multiply 33225 and -420.\n答：", "want": "-13954500", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-6.7 * 1.8887\n答：", "want": "-12.65429", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：5*-25424.93\n答：", "want": "-127124.65", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -139 times -54187?\n答：", "want": "7531993", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Product of 94 and 0.03372.\n答：", "want": "3.16968", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -0.837*2617.\n答：", "want": "-2190.429", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Work out -0.02 * -2155760.\n答：", "want": "43115.2", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Work out 1.07437 * -7.\n答：", "want": "-7.52059", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 0.05916958 times 2?\n答：", "want": "0.11833916", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Multiply -0.04 and -1744343.\n答：", "want": "69773.72", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Work out -0.29 * 0.0397647.\n答：", "want": "-0.011531763", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the product of -15.69 and 5934?\n答：", "want": "-93104.46", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Multiply 0.022753 and -0.036.\n答：", "want": "-0.000819108", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Multiply 3 and -3.26.\n答：", "want": "-9.78", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Work out 0.2 * -1700475.\n答：", "want": "-340095", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：304*439.3\n答：", "want": "133547.2", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-0.13021*-1292\n答：", "want": "168.23132", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -7777592 times 0?\n答：", "want": "0", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -344*10251.\n答：", "want": "-3526344", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：3.2281896 * 3\n答：", "want": "9.6845688", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Multiply -0.274 and 41521.\n答：", "want": "-11376.754", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-3 * 179.2627\n答：", "want": "-537.7881", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Product of -2.83 and -2263.2.\n答：", "want": "6404.856", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：681.3213 times -4\n答：", "want": "-2725.2852", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the product of 635632 and 6?\n答：", "want": "3813792", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-357.569 times -0.08\n答：", "want": "28.60552", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Multiply -0.38357025 and 3.\n答：", "want": "-1.15071075", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Product of 0.99533 and -65.\n答：", "want": "-64.69645", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：1.8046 * 922\n答：", "want": "1663.8412", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Multiply 2410870 and 2.\n答：", "want": "4821740", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 5534712*-0.4.\n答：", "want": "-2213884.8", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Product of 0.35 and 0.491826.\n答：", "want": "0.1721391", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the product of 1 and 274452?\n答：", "want": "274452", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 0.07345*-4.03.\n答：", "want": "-0.2960035", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：26898 * 0.427\n答：", "want": "11485.446", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-5 times -2646182\n答：", "want": "13230910", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Work out -6.07 * -6040.\n答：", "want": "36662.8", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Work out 1785495 * -2.\n答：", "want": "-3570990", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 56.175*0.32.\n答：", "want": "17.976", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Multiply -11.4 and 0.19216.\n答：", "want": "-2.190624", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Product of 3.8632312 and 5.\n答：", "want": "19.316156", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 9348 times 414?\n答：", "want": "3870072", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 2246434 times 3?\n答：", "want": "6739302", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-0.111 * 0.08111\n答：", "want": "-0.00900321", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 0.4*3900.53.\n答：", "want": "1560.212", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-0.644729 * -3\n答：", "want": "1.934187", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 2.0595 times -1.27?\n答：", "want": "-2.615565", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-4 times 0.2127402\n答：", "want": "-0.8509608", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -5*2578996.\n答：", "want": "-12894980", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Work out -83.18113 * -0.5.\n答：", "want": "41.590565", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Product of 3249.2 and -125.\n答：", "want": "-406150", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Product of -16.08473 and -2.\n答：", "want": "32.16946", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Multiply -0.0916 and 0.13784.\n答：", "want": "-0.012626144", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-2077 times 0.6096\n答：", "want": "-1266.1392", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-5775*-0.294\n答：", "want": "1697.85", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Work out 0.1 * -1634640.\n答：", "want": "-163464", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Work out 0.06 * -23.7489.\n答：", "want": "-1.424934", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：0.592459 * -2\n答：", "want": "-1.184918", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -222.0105 times -6?\n答：", "want": "1332.063", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-41291 times -18.7\n答：", "want": "772141.7", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Multiply -702056 and -0.06.\n答：", "want": "42123.36", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -2.911386 times 0.2?\n答：", "want": "-0.5822772", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Product of 19426 and -1.78.\n答：", "want": "-34578.28", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Work out 27.1 * -30225.\n答：", "want": "-819097.5", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-1.4 * -0.65882\n答：", "want": "0.922348", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：0.3 * -0.4839715\n答：", "want": "-0.14519145", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -0.7734018 times 0.2?\n答：", "want": "-0.15468036", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 132015 times -0.27?\n答：", "want": "-35644.05", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Work out 245 * -7991.\n答：", "want": "-1957795", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 0.5 times -34.74675?\n答：", "want": "-17.373375", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -10*-0.428838.\n答：", "want": "4.28838", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the product of 18 and -3.20363?\n答：", "want": "-57.66534", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Multiply -154 and 5024.\n答：", "want": "-773696", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Product of 26870 and -247.\n答：", "want": "-6636890", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Multiply -849304.4 and 0.4.\n答：", "want": "-339721.76", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-9.351975 * -1\n答：", "want": "9.351975", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-22.9 times 0.9181\n答：", "want": "-21.02449", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 3812.2 times 0.046?\n答：", "want": "175.3612", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the product of 0.2982 and 0.0076?\n答：", "want": "0.00226632", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：3 times -5.95914\n答：", "want": "-17.87742", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Work out 32176 * -17.8.\n答：", "want": "-572732.8", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Multiply 8489 and 4.9.\n答：", "want": "41596.1", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：0.3*-0.0168069\n答：", "want": "-0.00504207", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-407 times -4797.8\n答：", "want": "1952704.6", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 0.94722*0.069.\n答：", "want": "0.06535818", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 13984*511.\n答：", "want": "7145824", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the product of 20 and 339.152?\n答：", "want": "6783.04", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Work out 0.014 * -129420.\n答：", "want": "-1811.88", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Multiply -1.3 and -532277.\n答：", "want": "691960.1", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 2185*-335.8.\n答：", "want": "-733723", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：3421 times 6.35\n答：", "want": "21723.35", "kind": "mul", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-11356191 divided by 540771\n答：", "want": "-21", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 7418826 divided by -412157.\n答：", "want": "-18", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -246081 divided by 1?\n答：", "want": "-246081", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 356 divided by -12998?\n答：", "want": "-178/6499", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 85629 divided by 58?\n答：", "want": "85629/58", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：1735470 divided by 2\n答：", "want": "867735", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-10580625 divided by 3375\n答：", "want": "-3135", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 10138124 divided by 9637?\n答：", "want": "1052", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -8545614 divided by 583?\n答：", "want": "-14658", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：7060 divided by -291\n答：", "want": "-7060/291", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -12984096 divided by -633.\n答：", "want": "20512", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 3625202 divided by -258943?\n答：", "want": "-14", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -10 divided by 1364578.\n答：", "want": "-5/682289", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Divide -1887247 by -4.\n答：", "want": "1887247/4", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -9541 divided by 1634.\n答：", "want": "-9541/1634", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Divide 1523370 by -8961.\n答：", "want": "-170", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Divide -5288700 by 1322175.\n答：", "want": "-4", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -989520 divided by -372.\n答：", "want": "2660", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 4777054 divided by 29?\n答：", "want": "164726", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：11 divided by -1186666\n答：", "want": "-11/1186666", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -3050190 divided by 869.\n答：", "want": "-3510", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Divide 6310880 by 40.\n答：", "want": "157772", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Divide -11243936 by 136.\n答：", "want": "-82676", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -955136 divided by 13.\n答：", "want": "-73472", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -59099455 divided by 5?\n答：", "want": "-11819891", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-22934544 divided by -6\n答：", "want": "3822424", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：0 divided by 4428292\n答：", "want": "0", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Divide -4737060 by -26317.\n答：", "want": "180", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 12512929 divided by -18161?\n答：", "want": "-689", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -9927635 divided by -73?\n答：", "want": "135995", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 472863 divided by 157621.\n答：", "want": "3", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -1169238 divided by -2009.\n答：", "want": "582", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：201 divided by 5481\n答：", "want": "67/1827", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-15122747 divided by -3\n答：", "want": "15122747/3", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 32097 divided by -309?\n答：", "want": "-10699/103", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：15606367 divided by -25459\n答：", "want": "-613", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -488585 divided by -3.\n答：", "want": "488585/3", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-290 divided by -449\n答：", "want": "290/449", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -203 divided by 10207.\n答：", "want": "-203/10207", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Divide -1229813 by -19.\n答：", "want": "64727", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -608685 divided by -2387?\n答：", "want": "255", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Divide 16054400 by 29.\n答：", "want": "553600", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 200984 divided by 8?\n答：", "want": "25123", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-4138976 divided by 5\n答：", "want": "-4138976/5", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Divide -20536932 by 789882.\n答：", "want": "-26", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-1627314 divided by -26\n答：", "want": "62589", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Divide 4468 by 4462.\n答：", "want": "2234/2231", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Divide -1743741 by 27.\n答：", "want": "-64583", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -4044473 divided by -19?\n答：", "want": "212867", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Divide -10786916 by -28238.\n答：", "want": "382", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Divide -1990676 by -116.\n答：", "want": "17161", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -11366772 divided by -13548?\n答：", "want": "839", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -1636000 divided by 50?\n答：", "want": "-32720", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -963843 divided by -9543?\n答：", "want": "101", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Divide -3 by 1497137.\n答：", "want": "-3/1497137", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：18707163 divided by -168533\n答：", "want": "-111", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-267124 divided by -13\n答：", "want": "20548", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：9281598 divided by -111\n答：", "want": "-83618", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Divide -1 by -959761.\n答：", "want": "1/959761", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Divide -4529 by -103.\n答：", "want": "4529/103", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：3 divided by 14954\n答：", "want": "3/14954", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 14017 divided by -444.\n答：", "want": "-14017/444", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -1839357 divided by -237.\n答：", "want": "7761", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Divide 1723365 by 344673.\n答：", "want": "5", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -13038623 divided by -271?\n答：", "want": "48113", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：3 divided by -4904142\n答：", "want": "-1/1634714", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -3 divided by 4746696.\n答：", "want": "-1/1582232", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-20789430 divided by 4157886\n答：", "want": "-5", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -63350 divided by -164?\n答：", "want": "31675/82", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 13 divided by -419431?\n答：", "want": "-13/419431", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Divide 9202180 by -4601090.\n答：", "want": "-2", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Divide 43 by 290987.\n答：", "want": "43/290987", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -1237691 divided by 1237691.\n答：", "want": "-1", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-2152 divided by -5473\n答：", "want": "2152/5473", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 1424 divided by 5641.\n答：", "want": "1424/5641", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：61684 divided by 15421\n答：", "want": "4", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -7416226 divided by 3708113?\n答：", "want": "-2", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -53 divided by 194277.\n答：", "want": "-53/194277", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -151 divided by -44944?\n答：", "want": "151/44944", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-6662380 divided by 18610\n答：", "want": "-358", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -5 divided by 3456378?\n答：", "want": "-5/3456378", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Divide 1607616 by -8373.\n答：", "want": "-192", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Divide -5076438 by -8007.\n答：", "want": "634", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Divide -5984016 by -2.\n答：", "want": "2992008", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Divide 5892459 by -3.\n答：", "want": "-1964153", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 2207 divided by 5567?\n答：", "want": "2207/5567", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 1388090 divided by -126190.\n答：", "want": "-11", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-35639 divided by 485\n答：", "want": "-35639/485", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -15589767 divided by -921?\n答：", "want": "16927", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -3919 divided by -4487?\n答：", "want": "3919/4487", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -141 divided by 3788?\n答：", "want": "-141/3788", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 6 divided by -1303996?\n答：", "want": "-3/651998", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：557264 divided by 139316\n答：", "want": "4", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：13858280 divided by -268\n答：", "want": "-51710", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 3094380 divided by -515730.\n答：", "want": "-6", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-227 divided by -3814\n答：", "want": "227/3814", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -17998458 divided by -3?\n答：", "want": "5999486", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 5874176 divided by -1232?\n答：", "want": "-4768", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Divide -7580430 by 234.\n答：", "want": "-32395", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 0 divided by -2486178.\n答：", "want": "0", "kind": "div", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 29 + (46 - 61) + 24.\n答：", "want": "38", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 0 + -35 - (-2 - (-3 + -22 + 8) - 8).\n答：", "want": "-42", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of 1 - (-30 - -8 - -20)?\n答：", "want": "3", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of -83 + (16 - -26) + 20 + 1?\n答：", "want": "-20", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 7 + -54 + -1 - ((-6 + 2 - 2) + 0).\n答：", "want": "-42", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -3 + (-2 - 24) + (3 - -3) + (5 - 13)?\n答：", "want": "-31", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：79 + (-49 - -16) + 1 + -1 - 11\n答：", "want": "35", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate -14 + 10 + -5 + (22 - 10).\n答：", "want": "3", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：(-13 + 1 - (-259 - -280)) + 17\n答：", "want": "-16", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of -230 + 164 - ((-17 - 3) + 1)?\n答：", "want": "-47", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate -29 + 30 + (-8 - 6).\n答：", "want": "-13", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of (34 - 22 - 14) + -38 + -5?\n答：", "want": "-45", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 5 - (-18 + 2 + 46 + 9).\n答：", "want": "-34", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of -10 + 48 - 29 - (-2 - (2 - 4))?\n答：", "want": "9", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is (2 + 0 + 1 - 6) + 9 - 41 - -7?\n答：", "want": "-28", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：15 - (-52 + (30 - -3))\n答：", "want": "34", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of 48 + -49 + -16 + -10?\n答：", "want": "-27", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -8 + -14 + 17 + (-18 + -5 - 8).\n答：", "want": "-36", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate 51 - 47 - (0 + 0 + (4 - 2) - -2).\n答：", "want": "0", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -4 - 10 - 3 - (-45 + -17).\n答：", "want": "45", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -4 + (5 - 6) + (0 - (3 + 5))?\n答：", "want": "-13", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of -16 + (40 + 7 - 46) + (-4 - 0)?\n答：", "want": "-19", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is (19 - 1) + (79 - (-5 - -62))?\n答：", "want": "40", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate 0 - 1 - (1 + 1) - (14 + -47 + -20).\n答：", "want": "50", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：(4 - (-45 - 11 - (-8 + 1))) + -5\n答：", "want": "48", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -3 + (-15 + 12 + 10 + -1 - (-39 + 1))?\n答：", "want": "41", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-11 - (3 - (-8 + -4 + 1 - (-12 - -6)))\n答：", "want": "-19", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate (-440 - -474) + (-17 - (-3 - -1)).\n答：", "want": "19", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of -8 + 11 + -4 + 11 - (-4 + 10)?\n答：", "want": "4", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 11 + -3 + -132 + 134 - (28 + 2)?\n答：", "want": "-20", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is (11 - 2) + 8 + 0 + (-322 - -326)?\n答：", "want": "21", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 8 + (-34 - -21) + (9 - (3 - (-1 + 1)))?\n答：", "want": "1", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：6 + -77 + -5 + 38 + -12\n答：", "want": "-50", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate 53 + (-27 - (0 + -15 + 1)).\n答：", "want": "40", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -36 - (2 - (4 + -1)) - (23 - (36 + -5)).\n答：", "want": "-27", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 90 + 80 + -178 + (-2 + 0 - -54) + -1.\n答：", "want": "43", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -8 + -24 + (1 - -3) + (1 + -5 - 1)?\n答：", "want": "-33", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 4 + (5 + -23 - -60 - 19).\n答：", "want": "27", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 0 - -18 - (79 - 74) - 7?\n答：", "want": "6", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of 27 + -652 + 631 + -1 + 1 + 6 + 6?\n答：", "want": "18", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -103 + 215 + -112 + 1 + -14.\n答：", "want": "-13", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is (-347 - -281) + 20 + 5?\n答：", "want": "-41", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 3 - -33 - 10 - 58?\n答：", "want": "-32", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of -4 - ((1 - 9) + 1 + 1 + (-1528 - -1534))?\n答：", "want": "-4", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：(13 - (3 + -7 + 39)) + -8\n答：", "want": "-30", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate -16 + 10 - (-13 + 52 + -28).\n答：", "want": "-17", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 13 - (10 - 14) - -1 - 65?\n答：", "want": "-47", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of (-11 - (8 - (-10 + 8))) + -22?\n答：", "want": "-43", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate (0 - 7) + 42 - ((19 - 21) + 1 + -3).\n答：", "want": "39", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate 23 + (-3 - (-15 - -13)) + 20.\n答：", "want": "42", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate 3 + 0 + (3 - 2) + 9 - (-197 + 193).\n答：", "want": "17", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -1 + (-7 - -8) + -18 + 23?\n答：", "want": "5", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：1 + -3 + (7 + 10 - 14) - (-13 - 1)\n答：", "want": "15", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is (-21 - -65 - 14) + -12 + 1?\n答：", "want": "19", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -11 + -56 + 40 + -12.\n答：", "want": "-39", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of -24 - 1 - (-14 + -47 - -72)?\n答：", "want": "-36", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate -33 + 3 + 21 + -31.\n答：", "want": "-40", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -7 - (-10 + 10 - -1) - 7.\n答：", "want": "-15", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -23 + (19 - -26) - (21 - 5).\n答：", "want": "6", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 71 + 18 + (-33 + -17 - -10)?\n答：", "want": "49", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 28 + -37 - (-47 + (10 - 4) + 9).\n答：", "want": "23", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：(-1 - (1 - (1 + 0 + -59 + 68))) + -17\n答：", "want": "-9", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -41 + 12 - (-23 - -19) - -9?\n答：", "want": "-16", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of (-67 - (72 + -158)) + (0 - (-1 - 0)) + 7?\n答：", "want": "27", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate (-2 - (-1 - -4)) + -4 + (7 - (7 - -2)).\n答：", "want": "-11", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate 25 + (26 - 79) - (9 + 0) - -6.\n答：", "want": "-31", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 1 - 51 - (1 + 2 + 17 + -22 + -3)?\n答：", "want": "-45", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：(-38 - -53) + (-12 - (16 + -6))\n答：", "want": "-7", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -5 - -81 - (154 - 108).\n答：", "want": "30", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate (0 - (6 + 4 + -17 + 9)) + -31.\n答：", "want": "-33", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of -17 + (14 + -26 - -31) + 1?\n答：", "want": "3", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of (-17 - -43) + 7 - (-17 + 8 - -7)?\n答：", "want": "35", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate (145 - 137) + (-2 - -5 - (-2 + 21)) - -5.\n答：", "want": "-3", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：46 - (57 + -54 - (-7 - -2))\n答：", "want": "38", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is (-116 - (-63 + 17)) + 52?\n答：", "want": "-18", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate -333 - -269 - (-4 + -15).\n答：", "want": "-45", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -6 - ((-6 - 49) + (14 - (1 - 0)))?\n答：", "want": "36", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-37 + 2 + 0 + -2 + -16 + (36 - 21)\n答：", "want": "-38", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate 3 - (7 + -5 - -40).\n答：", "want": "-39", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of 420 - 407 - (48 - -2)?\n答：", "want": "-37", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -6 + (36 - 45) + (-3 - -25).\n答：", "want": "7", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of 3 + 6 + -5 + 34 - 2?\n答：", "want": "36", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -69 - (-25 - 44) - (0 + 0).\n答：", "want": "0", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of (57 - 50 - -65) + -49?\n答：", "want": "23", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of (-6 - (-32 - 21)) + -2 + -5?\n答：", "want": "40", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of -1 - (3 + 3 + -10 + -2 + (30 - 29))?\n答：", "want": "4", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate (115 - 112) + (1 - (0 - 1)) + (1 - 19).\n答：", "want": "-13", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：35 - (-8 + (4 - -8) - (2 + -4))\n答：", "want": "29", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：-15 + 22 + -62 - (-12 - (3 - 3))\n答：", "want": "-43", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 10 - -92 - 51 - 38?\n答：", "want": "13", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：3 + -9 + (12 - -3 - (10 - 3)) + -3\n答：", "want": "-1", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate -7 - (-31 + 21 + 35).\n答：", "want": "-32", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of -2 + -39 + -2 + 19 + (0 - -14 - 29)?\n答：", "want": "-39", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is (2 - (18 - 6)) + 24 + -6?\n答：", "want": "8", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate -15 + 10 - (-1 + -6 + 1) - -12.\n答：", "want": "13", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is -7 + (2 - 3 - (16 - 67))?\n答：", "want": "43", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of 6 - ((1 - 7) + (0 + 16 - (9 - 4)))?\n答：", "want": "1", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate (-43 - 2) + (1786 - 1730).\n答：", "want": "11", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 31 + 0 - (-2 + 6 + 3 - 10)?\n答：", "want": "34", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：15 + -17 + 21 + 0 - -16\n答：", "want": "35", "kind": "add_sub_multiple", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of -7 + ((471968/8680)/7 - ((-18)/(-10) + -1))?\n答：", "want": "-1/31", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：25748/11070 + (-48)/20\n答：", "want": "-2/27", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -9 + 16/36 + (-3912)/864 + 13.\n答：", "want": "-1/12", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：3644/488*-1 + 3/48*-24 + 9\n答：", "want": "2/61", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of ((-435)/58870)/((-60)/280)?\n答：", "want": "1/29", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：(-48)/(-42)*-29 + (-352)/(-112)\n答：", "want": "-30", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：(11/(-7))/((-12)/15*(-470)/2632)\n答：", "want": "-11", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate (-11)/(-50 + (-4422)/(-88)).\n答：", "want": "-44", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of ((-558)/(-1240))/((-396)/(-165))?\n答：", "want": "3/16", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate (-53)/11 - 17*(-102)/(-9537) - 12.\n答：", "want": "-17", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：0 - 36/(-15) - (-129332)/(-62580)\n答：", "want": "1/3", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is (-487 + 7)/(-24) + (0 - 7)?\n答：", "want": "13", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate 120/7*154/2310.\n答：", "want": "8/7", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of (2178/(-432) - -5)*8*(-1 + 2)*126?\n答：", "want": "-42", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of 160/(-50) + (-14)/98*0?\n答：", "want": "-16/5", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：(-938 - -905) + -3 + -5\n答：", "want": "-41", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 385/(-70)*((-889)/77 + 7).\n答：", "want": "25", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -6 - -1 - 190*(-17)/85.\n答：", "want": "33", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate (-45017)/826 - 159/(-3).\n答：", "want": "-3/2", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate (-7)/(980/(-990)) + (-28)/(-8) + -11.\n答：", "want": "-3/7", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：(0 + 4)/(280/1008 + (-8)/72)\n答：", "want": "24", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is ((-6)/(-24))/((-8)/(-2)) + 7 - (7 - 0)?\n答：", "want": "1/16", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of (-554 + 556)/((-1)/(-6))?\n答：", "want": "12", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate (6/(-26))/((-328)/(-29848)).\n答：", "want": "-21", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of (-72)/78*2366/1638?\n答：", "want": "-4/3", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of -23 + 10/(-3*(-11)/(-33))?\n答：", "want": "-33", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 740/(-50)*16*20/128.\n答：", "want": "-37", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate (-52 - 13056/(-255))/(-2).\n答：", "want": "2/5", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate (-8)/(-14)*2240/7680.\n答：", "want": "1/6", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate 0 + (16/180)/((-32)/336*-14).\n答：", "want": "1/15", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of 5*10/(-225) + (-26 - (-1960)/(-252))?\n答：", "want": "-34", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate (42270/140900)/((-53)/(-5) - (-1 - -2)).\n答：", "want": "1/32", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 27 + -11*(-1470)/(-385).\n答：", "want": "-15", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of (-672)/60*860/344?\n答：", "want": "-28", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is (((-1)/2)/(4/(-6)*-1))/((-146673)/8018124)?\n答：", "want": "41", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of ((-897)/(-46) - 20)/((30/(-35))/(12/(-63)))?\n答：", "want": "-1/9", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate 1300/65 + 9/((-126)/287).\n答：", "want": "-1/2", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 15883/(-4538)*(-12)/14?\n答：", "want": "3", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate 4/((-126)/(-35)*(-5)/(-3) - (1 - 1)).\n答：", "want": "2/3", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of (-75)/65*95/285?\n答：", "want": "-5/13", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate -10 + ((-16)/104*-221)/(0 + -1).\n答：", "want": "-44", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate (-111)/2553 + 3905/(-115).\n答：", "want": "-34", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate (-3390)/(-792) + (-9 - 665/(-140)).\n答：", "want": "1/33", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate (6/22)/(-2675 - -2678).\n答：", "want": "1/11", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：406/1566*(-1 + 1 + 4 + -1)\n答：", "want": "7/9", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate 86/(-9) - (-51 + 82 + -39).\n答：", "want": "-14/9", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is (-120)/(-1600)*(-24)/(-27)*(10 + -9)?\n答：", "want": "1/15", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of -183 - -138 - 1127/(-28)?\n答：", "want": "-19/4", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate ((-112)/2380)/(-2*(-1)/(-30)).\n答：", "want": "12/17", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate (((-7320)/(-90))/61)/(125/120 + -1).\n答：", "want": "32", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of (-4 - 0)*(-28)/(-560)*(1 - 216)?\n答：", "want": "43", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate 60*200/240 + -34.\n答：", "want": "16", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate (10*42/(-980) - 41/35)*7/(-2).\n答：", "want": "28/5", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is (-12 + 180/18)*(49/(-7))/1?\n答：", "want": "14", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is (792/(-594))/(((-424)/28)/(3/7))?\n答：", "want": "2/53", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate (2032/(-288) - -7)/((-60)/(-45)).\n答：", "want": "-1/24", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is (-316008)/(-16093) + (1 - 21/1)?\n答：", "want": "-4/11", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of (3/2)/(12711/(-11913) + 30/33)?\n答：", "want": "-19/2", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of (-2)/(-20) - (34695/450 - 94)?\n答：", "want": "17", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of (-12)/(-80)*-2*8/6 - 1715/(-2100)?\n答：", "want": "5/12", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate (-140)/36 - (-4456)/5013.\n答：", "want": "-3", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate (-39)/(858/22)*(-8 + 18)*1/(-2).\n答：", "want": "5", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate (-364644)/(-245990) + (-19)/(-17) + -1.\n答：", "want": "8/5", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of 5 - (((-784)/46)/(62/124) + 2/23)?\n答：", "want": "39", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 850/16575 - 2882/(-78)?\n答：", "want": "37", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：52/6*(-328 + -14)/114\n答：", "want": "-26", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate (11048/1104 + -10)*(-15 + 13).\n答：", "want": "-1/69", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate 294/(-114)*-19 - 21.\n答：", "want": "28", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate ((-58968)/(-130))/(-27)*5/(-2).\n答：", "want": "42", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate (-1960)/28 - -49 - -12.\n答：", "want": "-9", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate (-252)/(-210)*(1832/448 - 4).\n答：", "want": "3/28", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 121/8 - -1*(-20 + 5)?\n答：", "want": "1/8", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of -45 - (-2496)/((-2236)/(-43))?\n答：", "want": "3", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of 24/(-10)*-7*500/(-175)?\n答：", "want": "-48", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate (-759)/(-23) + 21 + (-81)/9.\n答：", "want": "45", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 9336/(-389) + 1*12*-1?\n答：", "want": "-36", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate (-196)/(-147) - (-320)/(-132).\n答：", "want": "-12/11", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate 13 + 71/((-28329)/10500) + (-3 - -16).\n答：", "want": "-6/19", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：((-42)/(-63))/((-8)/(-300))\n答：", "want": "25", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：(-67)/(60970/52) + (-1585)/(-175) + 0\n答：", "want": "9", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of 1 - (((-3276)/65)/21)/(1/(-30)*2)?\n答：", "want": "-35", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：(1/3*(-2 + (103 - -4)))/(1 + -2)\n答：", "want": "-35", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：(-7)/(56/32) + 2/5 + (-1248)/(-120)\n答：", "want": "34/5", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is 1 + 30 - (-11232)/(-864)?\n答：", "want": "18", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate (-6)/12*((-2510)/(-90) + 10 - (-1)/9).\n答：", "want": "-19", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate ((-6)/(-20) + (-9570)/2900)*(-2)/(-18) - -7.\n答：", "want": "20/3", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is the value of (-72)/78 - (-372)/403?\n答：", "want": "0", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate -10 + 3288/144 + 11/(-33).\n答：", "want": "25/2", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：((-36)/(-162) - ((-128)/(-9) + -16))/(92/(-6))\n答：", "want": "-3/23", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：(24/(-15) - -1)/((-66)/(-308))*(-240)/24\n答：", "want": "28", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate (-8)/(768/20)*(-48)/(-105)*(-36)/144.\n答：", "want": "1/42", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate -1 + 466/39 + (-21 - (-880)/88).\n答：", "want": "-2/39", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：(-16832)/(-1315)*35/(-14)\n答：", "want": "-32", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate ((-17)/((-476)/360))/((-80)/(-280)).\n答：", "want": "45", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Evaluate ((-810)/729)/(1270/(-180) - -7).\n答：", "want": "20", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is (8 + 263)*(-3)/51 - -16?\n答：", "want": "1/17", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：((-8)/(-22) + 122820/10120)*18/(-5)\n答：", "want": "-45", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：What is ((-1)/8 - 91/(-224))*36/27?\n答：", "want": "3/8", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：((-1)/((-1)/(-6)))/(4295/(-3436) + 6/8)\n答：", "want": "12", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}
+{"q": "问：Calculate (-10)/6*(-756)/540*(78/(-3) - -5).\n答：", "want": "-49", "kind": "mixed", "source": "DeepMind Mathematics Dataset (interpolate)"}

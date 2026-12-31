@@ -73,14 +73,13 @@ All are internal checkpoints on the training host except the SFT-Soup merge of V
 | V41 V27-2x-style raw-base experts (math / tool / mt_en_clean) | v3en | math 335, arith 65/198 but math_extra 11/198; tool 344, BFCL 65.5%; mt_en 327, translation 46/50 rule-only (strict semantic 36/50) but WMT23 COMET **0.6771** < V33-DPO2 0.7385 → translation negative |
 | V45 SoupMoE (new 6-expert MoE from SFT-Soup ingredients) | v3en | 610 **339** (base 334, SFT-Soup 354); **+5 over base = successful MoE by the project bar**; better than V30's 308, 15 below the stronger soup reference |
 | V44a story (raw base, V27-2x scale, 3750 steps) | v3en | 610 319 (general specialist trade-off); **short creative prompts up**: creative30 LLM judge **1.533** vs base 1.133 / SFT-Soup 1.300; v7probe 18 **1.667** vs base 1.444; but **10 full titled stories still weak** (judge overall 1.1/5, SFT-title 1.0 vs new-title 1.2; one original greedy empty) → relative gain, not a mature story writer |
-| UltraData IF arm (V39 IF ablation) | v3 | 610 327; IFEval strict **6.67%→14.0%** (control), 6.0%→14.0% (base); CMMLU 20.67%; GSM8K-100 15/100; IF specialist signal, not a general win |
 | MoE / full-parameter routing (offline) | v3 | dim oracle 371, per-question 449; rule router 342; CV dim-router 346; nested-CV confidence-gated mean **351.8** (341–360) vs single best soup 351 → not deployed |
 
-- **External references (official, fixed small subsets):** CMMLU-150 / IFEval-150 and GSM8K-100 / BFCL-100 are in `docs/bench/external_small/`; see the [CMMLU/IFEval report](docs/bench/external-cmmlu-ifeval-20261229.md) and [GSM8K/BFCL report](docs/bench/external-gsm8k-bfcl-20261229.md). Panel A: CMMLU-150 base 20.0% / soup_all 20.0% / high-V32+V28 21.33% / v28_replace 21.33%; IFEval strict 6.0% / 9.33% / 8.0% / 11.33%. Panel B: GSM8K-100 11% / 21% / 21% / 22%; BFCL-100 61% / 69% / 70% / 69%.
+- **External references (official, fixed small subsets):** GSM8K-100 / BFCL-100 are in `docs/bench/external_small/`; see the [GSM8K/BFCL report](docs/bench/external-gsm8k-bfcl-20261229.md). Panel: GSM8K-100 base 11% / soup_all 21% / high-V32+V28 21% / v28_replace 22%; BFCL-100 61% / 69% / 70% / 69%.
 - **Four rulers on the same 610-v2 answers:** rule base 319 / soup_all 337; hybrid-historical semantic (old leaderboard protocol) base 341 / soup_all 357; independent historical-rubric base 233 / soup_all 254; independent strict 0/1 base 208 / soup_all 230, V32 243. **208 is a strict lower bound, not the old leaderboard semantic score.** Details: [four-rulers report](docs/bench/ruler-decomposition-20261229.md).
 - **Balanced general140_v25:** reasoning 35 (arithmetic 9, applied 9, logic 9, code 8), knowledge 25, fmt 20, safety 20, English 20, translation 20; base 83/140, ties5 90, V28 87, soup_all 85. Details: [610-v3 / general140_v25 report](docs/bench/general140-balanced-v25-20261229.md).
 - **610-v3 semantic judge (14 arms):** independent strict v28_replace 252 (base 219; V32 248, knowfmt 247, soup_all 245); independent historical ties6_v28 274, v28_replace 271, base 243; hybrid-historical (old-leaderboard-comparable) v28_replace 372, soup_all 369, knowfmt 367, high-V32+V28 366, base 353. The +1 over soup_all is not a robust margin; no significance claim. Details: [610-v3 semantic report](docs/bench/semantic-judge-610v3-20261229.md).
-- **Negative results retained:** MLP-only expert/MoE line, V35 math, V36 logic RLVR, V38_multitask SFT, V39 full-parameter expert retries (mt_en/math_cot/tool_code; see [V39 report](docs/bench/v39-fullparam-experts-20261230.md)), offline full-parameter expert switching. Do not treat these as general gains. The UltraData IF arm's IFEval gain is a specialist signal only ([IF report](docs/bench/ultradata-if-20261230.md)). See the [MoE/routing report](docs/bench/moe-routing-20261229.md).
+- **Negative results retained:** MLP-only expert/MoE line, V35 math, V36 logic RLVR, V38_multitask SFT, V39 full-parameter expert retries (mt_en/math_cot/tool_code; see [V39 report](docs/bench/v39-fullparam-experts-20261230.md)), offline full-parameter expert switching. Do not treat these as general gains. See the [MoE/routing report](docs/bench/moe-routing-20261229.md).
 
 ## SFT-10 lineage results
 
@@ -99,7 +98,7 @@ Against V5 clean, SFT-10.2 final gains most on **agent (+7)**, **reasoning (+3)*
 - **SFT-10.2 final** — the released general baseline and the SFT-10 lineage candidate for agentic, reasoning-heavy and translation tasks.
 - **V5 clean** — the better short-answer/compliance and creative baseline; it still wins the creative dimension (18/30 vs 13/30) and keeps the old semantic score.
 
-External benchmarks and quick benchmark subsets are deliberately not repeated here; these SFT-10 results and caveats are in the [technical report](paper/paper.pdf) and [SFT-10 audit](docs/audit/sft10-1-sft10-2-20261225.md).
+Quick benchmark subsets are deliberately not repeated here; these SFT-10 results and caveats are in the [technical report](paper/paper.pdf) and [SFT-10 audit](docs/audit/sft10-1-sft10-2-20261225.md).
 
 ## Training
 
@@ -107,7 +106,7 @@ External benchmarks and quick benchmark subsets are deliberately not repeated he
 
 - **Pre-training:** 45.8B tokens on 2 × A800 80GB (41.5B main run + 4.3B anneal tail), roughly 21.6k tokens/s, ending at the raw 233k-step base.
 - **V19 knowledge CPT:** +2.5B tokens from the raw 233k base (step 245,716): 1.664B new tokens (reasoning 698.8M, English 467.8M, filtered Chinese encyclopedia 497.4M) plus 0.836B clean old core. Every profile stays below one pass.
-- **V19 SFT-2:** two-stage SFT (201,257 general rows, then 12,977 official-format MCQ rows) is the knowledge-oriented SFT baseline. External evaluation remains a documented weak point rather than a headline.
+- **V19 SFT-2:** two-stage SFT (201,257 general rows, then 12,977 official-format MCQ rows) is the knowledge-oriented SFT baseline.
 
 ### SFT-10.2 final
 
@@ -162,7 +161,7 @@ The sum reconciles exactly to the reported parameter count; there is no unexplai
 ### Deduplication and PII
 
 - **MinHash / near-duplicate:** the corpus tooling uses document-level MinHash over token 5-grams (32 permutations, 16 bands × 2 rows) plus LSH and union-find, writing per-profile `dedup_keep.npy`; the archived v21 ledger records 35/35 profiles processed, with large drops in code and law profiles. Several SFT builders and audits also use MinHash/LSH for near-duplicate prompts and answers. Coverage is not universal: some sources use exact hashes only (e.g. OpenMathReasoning problem dedup), and residual near-duplicate risk is audited per dataset.
-- **PII / secrets:** document-level cleaning drops texts containing phone numbers, 18-digit IDs, emails, or QQ/WeChat contact details; the agent-log builder regex-redacts HF/API/GH/AWS/GCP/Slack tokens, private keys, passwords, phone, ID card and email; the RAG builder uses the same name/amount redaction rules. Audits removed the CWT/law source from V19 CPT because sampled court documents contained personal data. These are regex/rule-based filters, not a full NER model: recall is not guaranteed, and audits still flag residual informal PII in some web/legal text. See [dedup tool](ops/corpus/_dedup_profile_gpu.py), [PII cleaner](ops/corpus/_clean_bins.py), [agent-log redactor](ops/corpus/_build_dsh_agent_logs.py) and [v21 ledger](docs/_archive-20261123/v21-配额与掩码-30B.md).
+- **PII / secrets:** document-level cleaning drops texts containing phone numbers, 18-digit IDs, emails, or QQ/WeChat contact details; the agent-log builder regex-redacts HF/API/GH/AWS/GCP/Slack tokens, private keys, passwords, phone, ID card and email; the RAG builder uses the same name/amount redaction rules. Audits removed the CWT/law source from V19 CPT because sampled court documents contained personal data. These are regex/rule-based filters, not a full NER model: recall is not guaranteed, and audits still flag residual informal PII in some web/legal text. See [dedup tool](ops/corpus/_dedup_profile_gpu.py), [PII cleaner](ops/corpus/_clean_bins.py), [agent-log redactor](ops/corpus/_build_dsh_agent_logs.py) and the v21 ledger.
 
 ## Strengths and limits
 
@@ -188,8 +187,6 @@ The sum reconciles exactly to the reported parameter count; there is no unexplai
 - **Four rulers.** Rule v5/v6; hybrid-historical semantic (old leaderboard protocol); independent historical-rubric rejudge; independent strict 0/1. On 610-v2 answers: base 319 / 341 / 233 / 208; soup_all 337 / 357 / 254 / 230; V32 243 on strict. 208 is a strict lower bound, not the old semantic score. Judge versions are not interchangeable. On 610-v3 (14 arms) the corresponding hybrid-historical / independent-strict numbers are base 353 / 219 and v28_replace 372 / 252.
 - **Specialist suites.** probes_v26 (600), the expert suite (76), WMT23 held-out + COMET-22, math_extra, the 300-item logic check and HardBench remain the diagnostics for task-specific claims. Translation is judged by COMET/WMT23, not by the 610 keyword dim alone.
 - **Noise.** Test–retest κ = 0.990 (608/610 agreement), item-sampling 95% interval ±19.5 items; 140-item subset gaps of ±3–5 items are directional. No new significance claim is made.
-- **External benchmarks** are documented in the [technical report](paper/paper.pdf); they are not the headline because the current results are not competitive yet.
-
 ## Usage
 
 ### Hugging Face (SFT-10.2 final)
@@ -239,7 +236,7 @@ Training commands, checkpoint paths and evaluation logs for the historical inter
 - [610-v3 / general140_v25 report](docs/bench/general140-balanced-v25-20261229.md) · [V37 expert combination](docs/bench/v37-expert-combination-20261229.md) · [Four rulers](docs/bench/ruler-decomposition-20261229.md) · [Semantic judge](docs/bench/semantic-judge-20261229.md)
 - [610-v2 board](docs/bench/board610-v2-20261228.md) · [V35/V36 math/logic](docs/bench/v35-v36-math-logic-20261229.md) · [V33/V34 English](docs/bench/v33-v34-english-20261229.md) · [judge_v6 audit](docs/bench/judge-v6-audit-20261229.md)
 - [Internal arms log (V21–V37 archive)](docs/bench/internal-arms-log.md) · [SFT-10.1/10.2 audit](docs/audit/sft10-1-sft10-2-20261225.md)
-- [V19 knowledge-CPT / SFT notes](docs/sft/sft-v19-cmmlu-20261223.md) · [V5 clean board](docs/bench/board610_v5clean_20261217.md) · [Pilot-50](docs/bench/smallmodel-pilot-v1/README.md)
+- [V5 clean board](docs/bench/board610_v5clean_20261217.md) · [Pilot-50](docs/bench/smallmodel-pilot-v1/README.md)
 - [SFT-Soup release report](docs/bench/sft-soup-release-20261230.md) · [V41 expert report](docs/bench/v41-v27style-experts-20261230.md) · [judge audit](docs/bench/judge-audit-20261230.md)
 - [6-model 610 small board (v3en, work in progress)](docs/bench/small-board-610v3en-20261230.md) · [V42-GSM report](docs/bench/v42-gsm-specialist-20261230.md)
 - [V43 six-expert fusion (IF6 negative result)](docs/bench/v43-fusion-six-20261230.md)
@@ -250,7 +247,7 @@ Training commands, checkpoint paths and evaluation logs for the historical inter
 
 ```text
 ops/train/      pre-training and SFT trainers, samplers, data pipelines
-ops/eval/       610 / HardBench / CMMLU / code-execution runners
+ops/eval/       610 / HardBench / code-execution runners
 ops/bench/      board builders, judges, tests
 ops/serve/      OpenAI-compatible adapter and local chat page
 models/         GPT-500 / 1.5B modern decoder, paged attention

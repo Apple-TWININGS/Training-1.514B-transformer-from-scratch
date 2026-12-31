@@ -1,0 +1,14 @@
+{
+  "eq_boost": 3.0,
+  "eq_long": 6.0,
+  "creative_boost": 2.0,
+  "story_gen": 4.0,
+  "humor_story": 8.0,
+  "joke": 8.0,
+  "literary": 4.0,
+  "clarity": 5.0,
+  "chenshen_flavor": 1.0,
+  "code_boost": 1.0,
+  "refusal": 0.2,
+  "default": 1.0
+}

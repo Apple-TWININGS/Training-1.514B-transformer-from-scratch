@@ -1,0 +1,12 @@
+{
+  "persona": 15.0,
+  "canon": 100.0,
+  "boundary": 40.0,
+  "story": 30.0,
+  "joke": 20.0,
+  "eq_boost": 0.4,
+  "creative_boost": 0.4,
+  "code_boost": 0.8,
+  "refusal": 0.2,
+  "default": 1.0
+}

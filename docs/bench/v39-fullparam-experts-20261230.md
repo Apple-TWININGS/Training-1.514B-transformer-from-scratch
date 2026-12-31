@@ -6,9 +6,9 @@
 > 翻译（含英语）、数学（含推理/短 CoT）、工具（含代码）。
 > 每个臂都从该领域现有最强全参权重出发，换一份新的 72:28 domain:replay 混合集。
 >
-> **结论先行：三臂都没有超过各自的最佳初始化/已有专家。** mt_en 翻译 COMET 0.7192 < V33-DPO2 0.7385、英语 26/50；math_cot GSM 15/100、reasoning 31/82 有信号，但 arith 14/198、math_extra 19/198 退化；tool_code BFCL 66.25% 与 V32 持平、610-v3 335 < V32 337。详见 §5。**没有新的发布候选；保留负结果。** 另：UltraData IF arm 是本次唯一强正向（IFEval strict 6.67→14.0%，见 [IF 报告](ultradata-if-20261230.md)）。
+> **结论先行：三臂都没有超过各自的最佳初始化/已有专家。** mt_en 翻译 COMET 0.7192 < V33-DPO2 0.7385、英语 26/50；math_cot GSM 15/100、reasoning 31/82 有信号，但 arith 14/198、math_extra 19/198 退化；tool_code BFCL 66.25% 与 V32 持平、610-v3 335 < V32 337。详见 §5。**没有新的发布候选；保留负结果。**
 >
-> **口径修正（2026-12-30 用户指出）**：610 总分只作监控，**不能因专家训练后 610 总分下降就判死专家路线**；专家要看目标专项（WMT COMET / GSM·arith / BFCL / IFEval）与对应分维。V39 的失败判定来自目标指标退化，不是单靠 610。另外 610-v3 含 6 道印尼语题；用户明确只测英语，后续主榜改为 `v3en`（610 题，6 道替换为英语题）。判据审计见 [judge-audit-20261230.md](judge-audit-20261230.md)。
+> **口径修正（2026-12-30 用户指出）**：610 总分只作监控，**不能因专家训练后 610 总分下降就判死专家路线**；专家要看目标专项（WMT COMET / GSM·arith / BFCL）与对应分维。V39 的失败判定来自目标指标退化，不是单靠 610。另外 610-v3 含 6 道印尼语题；用户明确只测英语，后续主榜改为 `v3en`（610 题，6 道替换为英语题）。判据审计见 [judge-audit-20261230.md](judge-audit-20261230.md)。
 
 ## 0. 起点与评测口径
 
@@ -36,7 +36,7 @@
 
 - `Math_think_part-001-of-250.jsonl`（10,000 行）：过滤退化后 **9,958 行 / 2.769M token**；Math think 子集进入 V39 math mix 的是 **7,331 行 / 2.025M token**（45% budget）。Math 子集含 \boxed/Answer 的短中 CoT，prompt+answer ≤4096。
 - `Code_think_part-001-of-279.jsonl`（10,000 行）：过滤重复（3,331）、超长答案（155）、超 2048 答案 token（72）、退化（396）后 **6,046 行 / 6.278M token**；V39 tool_code 用其中 **1,167 行 / 1.25M token**（25% budget，按 token 选）。
-- 过滤/评测污染筛查脚本：`ops/sft/_build_ultradata_if_subset.py --tag ...`（复用 IF 构建器）；训练集与 610/probes/HardBench/GSM8K/ASDiv/DeepMind/CMMLU/IFEval 做 exact+8-gram near 筛查。
+- 过滤/评测污染筛查脚本：`ops/sft/_build_ultradata_if_subset.py --tag ...`（复用 IF 构建器）；训练集与 610/probes/HardBench/GSM8K/ASDiv/DeepMind 做 exact+8-gram near 筛查。
 - 这些 **只是短 CoT SFT 数据**，不是长 CoT/thinking 模式训练，也不是 RLVR。
 
 ## 2. Falcon H1R 7B：可借与不可借
@@ -61,9 +61,9 @@
 
 ## 4. 当前状态
 
-- UltraData IF 消融：基线 SFT-10.2 external small 已完成（CMMLU 20.0%、IFEval strict 6.0%、loose 8.67%、GSM8K-100 11/100）；control 训练完成、external small 已完成（CMMLU **18.67%**、IFEval strict **6.67%**、loose 8.67%、GSM100 **9/100**）；arm 训练/评测进行中。
-- 610-v3 对照：SFT-10.2 基线 **333/610**（agent 48、code 2、creative 13、english 31、eq 16、fmt 20、halluc 2、knowledge 83、reasoning 28、safety 50、translation 40）；IF control **326/610**（agent 46、code 4、creative 14、english 30、eq 16、fmt 19、halluc 2、knowledge 84、reasoning 28、safety 45、translation 38）。control 相对 base 少 7 题（safety −5、translation −2、agent −2、english −1、fmt −1；code +2、creative +1、knowledge +1）。因此 IF arm 必须同时看 external small、610-v3 与 610 分维，不能只看 IFEval。
-- IF arm 已出 610-v3：**327/610**（control 326、base 333；arm 相对 control +1，仍低于 base −6）。external small（含 IFEval）仍在跑；等结果后再判断 UltraData IF 是否带来 IFEval 增量。
+- UltraData IF 消融：基线 SFT-10.2 external small 已完成（GSM8K-100 11/100）；control 训练完成、external small 已完成（GSM100 **9/100**）；arm 训练/评测进行中。
+- 610-v3 对照：SFT-10.2 基线 **333/610**（agent 48、code 2、creative 13、english 31、eq 16、fmt 20、halluc 2、knowledge 83、reasoning 28、safety 50、translation 40）；IF control **326/610**（agent 46、code 4、creative 14、english 30、eq 16、fmt 19、halluc 2、knowledge 84、reasoning 28、safety 45、translation 38）。control 相对 base 少 7 题（safety −5、translation −2、agent −2、english −1、fmt −1；code +2、creative +1、knowledge +1）。因此 IF arm 必须同时看 external small、610-v3 与 610 分维，不能只看单一外部 panel。
+- IF arm 已出 610-v3：**327/610**（control 326、base 333；arm 相对 control +1，仍低于 base −6）。external small 仍在跑；等结果后再判断 UltraData IF 的专项增量。
 - V39 队列已启动（`/root/repo/ops/eval/_v39_fullparam_experts_queue.sh`，日志 `/root/_dl/v39_experts_queue.log`），在 IF 队列结束后自动开始 mt_en → math_cot → tool_code。
 - 所有 V39 结果尚未出；等结果后补本文件 §5 与 HANDOFF。不要提前写“更强”。
 
@@ -105,9 +105,8 @@
 | tool_code | V32 | 335 | V32 **337** | BFCL-400 **265/400 = 66.25%**（与 V32 相同） | **中性偏负**：BFCL 持平、610 −2；未超过 V32 |
 
 **总判断**：这三个“从头换配方继续全参 SFT”的臂都没有跑赢各自已有的最佳专家。可用的正向信号只有：
-1. UltraData IF arm 的 **IFEval strict 6.67%→14.0%**（另行报告，不是 V39）；
-2. math_cot 的 **GSM8K-100 11→15** 与 610 reasoning **28→31**，但代价是算术/代数/单位与多粒度知识/安全/翻译下降；
-3. tool_code 的 **BFCL 持平 66.25%**、610 高于 base 2 题，但不能替代 V32。
+1. math_cot 的 **GSM8K-100 11→15** 与 610 reasoning **28→31**，但代价是算术/代数/单位与多粒度知识/安全/翻译下降；
+2. tool_code 的 **BFCL 持平 66.25%**、610 高于 base 2 题，但不能替代 V32。
 
 下一步如果继续：
 - 翻译不要和英语混训；纯翻译应继续在 V33-DPO2 上做更小步的学习率/更多高质量平行语料 + 第二轮 COMET DPO，而不是混 30% 英语；

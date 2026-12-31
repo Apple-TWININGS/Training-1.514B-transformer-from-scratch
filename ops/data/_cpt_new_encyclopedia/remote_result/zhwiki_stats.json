@@ -1,0 +1,116 @@
+{
+ "source_xml": "/root/autodl-tmp/new_src/zhwiki_latest/zhwiki-20261201-pages-articles.xml.bz2",
+ "tokenizer": "/root/autodl-tmp/tokenizer65k/tokenizer.json",
+ "eos": 1,
+ "hash": "blake2b-128(token bytes excl EOS); p128=first 128 tokens bytes",
+ "dedup_reference": {
+  "union": {
+   "full_entries": 60646372,
+   "p128_entries": 60646372
+  },
+  "groups": [
+   "v17",
+   "fixed2",
+   "old"
+  ],
+  "profiles_breakdown": [
+   "v17__wiki",
+   "old__fixed2_wiki2",
+   "old__zhwiki_clean",
+   "old__fixed6_wiki_k12"
+  ],
+  "lead_fingerprint": "old raw zhwiki_clean, first 64 CJK/alnum chars of decoded lead",
+  "lead_entries": 1589323
+ },
+ "caps": {
+  "cap_tokens": 800000000,
+  "shard_tokens": 60000000,
+  "min_final_tokens": 80
+ },
+ "counters": {
+  "checked_docs": 619213,
+  "checked_pre_tokens": 689058542,
+  "drop_dup_lead_docs": 548150,
+  "drop_dup_p128_docs": 1412,
+  "kept_docs": 53219,
+  "kept_tokens": 79120579,
+  "drop_dup_full_docs": 23,
+  "drop_template_gap_docs": 16409
+ },
+ "drop_reason_tokens": {
+  "dup_lead": 602611755,
+  "dup_p128": 1765260,
+  "dup_full": 7137,
+  "template_gap": 2807226
+ },
+ "group_hits": {
+  "v17": {
+   "full_docs": 5,
+   "p128_docs": 114,
+   "full_tokens": 1456,
+   "p128_tokens": 123647
+  },
+  "fixed2": {
+   "full_docs": 18,
+   "p128_docs": 1410,
+   "full_tokens": 6151,
+   "p128_tokens": 1757971
+  },
+  "old": {
+   "full_docs": 21,
+   "p128_docs": 1433,
+   "full_tokens": 6653,
+   "p128_tokens": 1770903
+  }
+ },
+ "profile_hits": {
+  "v17__wiki": {
+   "full_docs": 5,
+   "p128_docs": 114,
+   "full_tokens": 1456,
+   "p128_tokens": 123647
+  },
+  "old__fixed2_wiki2": {
+   "full_docs": 13,
+   "p128_docs": 1394,
+   "full_tokens": 5309,
+   "p128_tokens": 1755330
+  },
+  "old__zhwiki_clean": {
+   "full_docs": 21,
+   "p128_docs": 1426,
+   "full_tokens": 6653,
+   "p128_tokens": 1764691
+  },
+  "old__fixed6_wiki_k12": {
+   "full_docs": 13,
+   "p128_docs": 1384,
+   "full_tokens": 5309,
+   "p128_tokens": 1749693
+  }
+ },
+ "final": {
+  "docs": 53219,
+  "tokens_incl_eos": 79120579,
+  "content_tokens": 79067360,
+  "shards": [
+   {
+    "file": "zhwiki-20261201-000.bin",
+    "tokens": 60000404,
+    "docs": 35729
+   },
+   {
+    "file": "zhwiki-20261201-001.bin",
+    "tokens": 19120175,
+    "docs": 17490
+   }
+  ],
+  "len_p10": 223,
+  "len_p50": 608,
+  "len_p90": 3391,
+  "len_mean": 1486.6979650124956,
+  "len_max": 111787,
+  "tokens_source": "tokens_incl_eos = uint16 count incl EOS=1; content = tokens - docs"
+ },
+ "elapsed_s": 230.3
+}

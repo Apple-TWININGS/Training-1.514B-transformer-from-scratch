@@ -635,3 +635,7 @@ _tmp_text_fix/
 _probe/
 _verify/
 _archive/scratch-*/
+
+# 2026-12-31: 本地生成的大型 RAG 原始索引（gz 版本已入库，raw JSON 不入库）
+ops/rag/index.json
+ops/rag/kb_index.json

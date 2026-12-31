@@ -1,0 +1,19 @@
+{
+  "long_regen": 1.0,
+  "long_answer": 1.0,
+  "long_boost": 1.5,
+  "short_know": 1.0,
+  "law_qa": 0.3,
+  "domain_oss": 0.3,
+  "domain_policy": 0.3,
+  "safety_reason": 2.0,
+  "refusal": 2.0,
+  "safety": 0.2,
+  "safety_v4": 0.0,
+  "identity_hard": 0.0,
+  "empathy_safety": 1.5,
+  "tool_aligned": 1.5,
+  "open_chat": 3.0,
+  "fact_fix": 40.0,
+  "default": 1.0
+}

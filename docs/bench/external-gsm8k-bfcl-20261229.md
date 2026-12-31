@@ -1,6 +1,6 @@
 # 外部基准小卷 Panel B：GSM8K-100 / BFCL-100（2026-12-29）
 
-> 口径：官方公开基准的**固定小样本子集**（非自造题）。与 [Panel A（CMMLU-150 / IFEval-150）](external-cmmlu-ifeval-20261229.md) 同批模型、同一 GPU（002 A800 80GB）；100 题子集只作绝对水平参考，不作 soup 细粒度选型的显著性依据。2026-12-29 晚追加 V38 soup_v28_replace（4 个模型）。
+> 口径：官方公开基准的**固定小样本子集**（非自造题）。同批模型、同一 GPU（002 A800 80GB）；100 题子集只作绝对水平参考，不作 soup 细粒度选型的显著性依据。2026-12-29 晚追加 V38 soup_v28_replace（4 个模型）。
 
 ## 0. 摘要
 
@@ -54,14 +54,14 @@
 - 未通过类型（base）：`ast_decoder:decoder_failed` 12（多为 JSON 解析失败/格式不对）、`simple_function_checker:missing_optional` 4、`type_error:nested` 3、`wrong_func_name` 2、`type_error:simple` 1、`value_error:others` 6、`value_error:string` 8、`value_error:list/tuple` 3。两个 soup 的 12 个解析失败降到 4，错误主要是参数值/类型不完全匹配（`value_error:string` 9、`others` 8/7、`list/tuple` 3 等）。
 - `hit_eos` 均为 100/100，无样本因 160 上限被截断；说明 BFCL 分数不是长度预算问题。
 
-## 4. Panel A + B 合并视图（4 个模型）
+## 4. Panel B 汇总（4 个模型）
 
-| 模型 | CMMLU-150 | IFEval-150 strict | IFEval-150 loose | GSM8K-100 | BFCL-100 |
-|---|---:|---:|---:|---:|---:|
-| base SFT-10.2 | 20.0% | 6.0% | 8.67% | 11.0% | 61.0% |
-| V37 soup_all | 20.0% | 9.33% | 11.33% | 21.0% | 69.0% |
-| V38 soup_v32_20_v28 | 21.33% | 8.0% | 8.67% | 21.0% | 70.0% |
-| V38 soup_v28_replace | 21.33% | 11.33% | 11.33% | 22.0% | 69.0% |
+| 模型 | GSM8K-100 | BFCL-100 |
+|---|---:|---:|
+| base SFT-10.2 | 11.0% | 61.0% |
+| V37 soup_all | 21.0% | 69.0% |
+| V38 soup_v32_20_v28 | 21.0% | 70.0% |
+| V38 soup_v28_replace | 22.0% | 69.0% |
 
 ## 5. Caveat
 

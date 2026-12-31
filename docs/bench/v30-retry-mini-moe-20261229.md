@@ -104,7 +104,7 @@ V30 的失败是实的：6 专家 top-2 610-v2 **308**（base 319、V29-MLP 329�
 - 验收（比 610 总分更关键）：
   - 算术：`arith_holdout` 从 V30 的 29/198（或 V27-2x MLP-only 13）恢复到接近 V27-2x 全参 67/198，同时 610-v2 ≥ 329（或 V31a）；
   - 翻译：WMT23 COMET 接近 V33-DPO 的 0.734（V29-MLP anchor 基线要先测）；
-  - 知识：CMMLU 不是这一轮目标（全量外部才 23.1%，别用内部高估）。
+  - 知识：外部知识 benchmark 不是这一轮目标（别用内部高估）。
   - 如果 attention delta 能把 V27-2x 的算术从 13 拉回 40+，同时 610-v2 不掉，那 V30 路线才算“救活”；否则接受“post-hoc MLP 专家不可行”，转向全参专家/独立模型切换（BTM/DEMix 风格）或结束 MoE 研究。
 - 成本：SVD 可在 CPU 逐层做；改造 attention 路径与 pre-attention gate 是主要工程。没有新的预训练。若 rank 128 仍补不回来，停止在 S2，不搞全参 MoE 重训。
 
@@ -133,7 +133,7 @@ V30 的失败是实的：6 专家 top-2 610-v2 **308**（base 319、V29-MLP 329�
 2. **不在 1.5B/45.8B token/单卡条件下从零训 MoE**：OLMoE 是 7B total/1.3B active、5T token、64 小专家；差的是 100× 数据与多卡规模。
 3. **不上 MLA/device-limited routing**：前者要重训 attention，且 4K/小规模没有 KV cache 收益；后者只对多 GPU expert parallel 有意义。
 4. **不把 shared expert 当必然有效**：DeepSeekMoE 主张共享专家，OLMoE 的受控实验结果相反；我们的 V31a 就是对这个分歧的受控复测。
-5. **不把内部高分当外部能力**：V28/V24 知识内部高但 CMMLU-2000 23.1%；评测以 610-v2（和 V30 对齐）+ 目标探针 + 必要外部为准，不以只涨内部总分作结论。
+5. **不把内部高分当外部能力**：V28/V24 知识内部高但外部知识 benchmark 低；评测以 610-v2（和 V30 对齐）+ 目标探针 + 必要外部为准，不以只涨内部总分作结论。
 
 ## 6. DeepSeek V3–V4.1 线的微缩取舍（按用户提供时间线）
 

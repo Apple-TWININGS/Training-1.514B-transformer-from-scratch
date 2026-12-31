@@ -1,0 +1,9 @@
+{
+ "cmmlu_2000": {
+  "n": 2000,
+  "subjects": 67,
+  "seed": "20261230",
+  "source": "CMMLU v1.0.1 official test, proportional stratified subset",
+  "sha256": "268903c5c343bc5a27d1cf8486e2d2988d650acb013dbecc95a3bce567c1c38a"
+ }
+}

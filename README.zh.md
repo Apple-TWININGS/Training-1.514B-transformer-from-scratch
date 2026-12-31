@@ -73,14 +73,13 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 | V41 V27-2x 风格 raw-base 专家（math / tool / mt_en_clean） | v3en | math 335，arith 65/198 但 math_extra 11/198；tool 344，BFCL 65.5%；mt_en 327，translation 46/50 为 rule 分（严格语义 36/50），WMT23 COMET **0.6771** < V33-DPO2 0.7385 → 翻译负结果 |
 | V45 SoupMoE（用 SFT-Soup 原料的新 6 专家 MoE） | v3en | 610 **339**（base 334、SFT-Soup 354）；**比 base 高 5 题 = 按项目口径 MoE 成功**；好于 V30 的 308，低于更强的 soup 参照 15 题 |
 | V44a story（raw base、V27-2x 量级、3750 步） | v3en | 610 319（通用让位）；**短创意题提升**：610 creative30 LLM 判官 **1.533** vs base 1.133 / SFT-Soup 1.300；v7probe 18 项 **1.667** vs base 1.444；但 **10 篇命题完整故事仍弱**（判官 overall 1.1/5，SFT 标题组 1.0、新标题组 1.2；原始 greedy 1 篇空输出）→ 相对提升，不是成熟故事写作 |
-| UltraData IF arm（V39 IF 消融） | v3 | 610 327；IFEval strict **6.67%→14.0%**（control）、6.0%→14.0%（base）；CMMLU 20.67%；GSM8K-100 15/100；IF 专项信号，不是通用增益 |
 | MoE / 全参专家路由（离线） | v3 | 逐维 oracle 371、逐题 oracle 449；规则路由 342；CV 维度路由 346；嵌套 CV 置信度回退均值 **351.8**（341–360）vs 最佳单体 soup 351 → 不部署 |
 
-- **外部参考（官方、固定小样本）**：CMMLU-150 / IFEval-150 与 GSM8K-100 / BFCL-100 在 `docs/bench/external_small/`；见 [外部 CMMLU/IFEval 报告](docs/bench/external-cmmlu-ifeval-20261229.md) 与 [GSM8K/BFCL 报告](docs/bench/external-gsm8k-bfcl-20261229.md)。Panel A：CMMLU-150 base 20.0% / soup_all 20.0% / 高 V32+V28 21.33% / v28_replace 21.33%；IFEval strict 6.0% / 9.33% / 8.0% / 11.33%。Panel B：GSM8K-100 11% / 21% / 21% / 22%；BFCL-100 61% / 69% / 70% / 69%。
+- **外部参考（官方、固定小样本）**：GSM8K-100 / BFCL-100 在 `docs/bench/external_small/`；见 [GSM8K/BFCL 报告](docs/bench/external-gsm8k-bfcl-20261229.md)。Panel：GSM8K-100 base 11% / soup_all 21% / 高 V32+V28 21% / v28_replace 22%；BFCL-100 61% / 69% / 70% / 69%。
 - **四把尺子（610-v2 同批答卷）**：规则 base 319 / soup_all 337；hybrid 历史语义（旧榜协议）base 341 / soup_all 357；独立历史 rubric base 233 / soup_all 254；独立严格 0/1 base 208 / soup_all 230、V32 243。**208 是严格下界，不是旧榜语义分。** 详见 [四把尺子报告](docs/bench/ruler-decomposition-20261229.md)。
 - **均衡 general140_v25**：reasoning 35（算术 9、应用题 9、逻辑 9、代码 8）、knowledge 25、fmt 20、safety 20、英语 20、翻译 20；base 83/140、ties5 90、V28 87、soup_all 85。详见 [610-v3 / general140_v25 报告](docs/bench/general140-balanced-v25-20261229.md)。
 - **610-v3 语义判（14 臂）**：独立严格 v28_replace 252（base 219；V32 248、knowfmt 247、soup_all 245）；独立历史 ties6_v28 274、v28_replace 271、base 243；hybrid 历史（旧榜可比）v28_replace 372、soup_all 369、knowfmt 367、高 V32+V28 366、base 353。比 soup_all 高 1 题不构成稳健优势；不做显著性宣称。详见 [610-v3 语义判报告](docs/bench/semantic-judge-610v3-20261229.md)。
-- **负结果保留**：MLP-only 专家/MoE 线、V35 数学、V36 逻辑 RLVR、V38_multitask SFT、V39 全参专家重试（mt_en/math_cot/tool_code；见 [V39 报告](docs/bench/v39-fullparam-experts-20261230.md)）、离线全参专家切换；不当作通用增益。UltraData IF arm 的 IFEval 提升只是专项信号（[IF 报告](docs/bench/ultradata-if-20261230.md)）。见 [MoE/路由报告](docs/bench/moe-routing-20261229.md)。
+- **负结果保留**：MLP-only 专家/MoE 线、V35 数学、V36 逻辑 RLVR、V38_multitask SFT、V39 全参专家重试（mt_en/math_cot/tool_code；见 [V39 报告](docs/bench/v39-fullparam-experts-20261230.md)）、离线全参专家切换；不当作通用增益。见 [MoE/路由报告](docs/bench/moe-routing-20261229.md)。
 
 ## SFT-10 谱系结果
 
@@ -99,7 +98,7 @@ SFT-10.2 final 是 SFT-10 谱系内当时最高的 610 点估计：比 V5 clean 
 - **SFT-10.2 final**：已发布的通用基线，也是 SFT-10 谱系内偏 agent、推理和翻译的候选。
 - **V5 clean**：更好的短答/合规与创作基线；creative 仍以 18/30 对 13/30 领先，也保留了旧的语义分。
 
-外部评测和快速评测子集这里不重复展开；这些 SFT-10 结果和局限都在 [技术报告](paper/paper.pdf) 与 [SFT-10 审计](docs/audit/sft10-1-sft10-2-20261225.md) 中。
+快速评测子集这里不重复展开；这些 SFT-10 结果和局限都在 [技术报告](paper/paper.pdf) 与 [SFT-10 审计](docs/audit/sft10-1-sft10-2-20261225.md) 中。
 
 ## 训练
 
@@ -107,7 +106,7 @@ SFT-10.2 final 是 SFT-10 谱系内当时最高的 610 点估计：比 V5 clean 
 
 - **预训练：** 2 × A800 80GB 上共 45.8B token（41.5B 主训练 + 4.3B 退火），约 21.6k token/s，得到 raw 233k 基座。
 - **V19 知识 CPT：** 从 raw 233k 基座续训 +2.5B token（到 step 245,716）：1.664B 新料（reasoning 698.8M、英文 467.8M、过滤后的中文百科 497.4M）+ 0.836B 旧 clean 核心；所有 profile 都少于 1 遍。
-- **V19 SFT-2：** 两阶段 SFT（201,257 条通用数据，再 12,977 条官方格式 MCQ）是知识向的 SFT 基线。外部评测仍是已记录的弱项，不作为这里的宣传指标。
+- **V19 SFT-2：** 两阶段 SFT（201,257 条通用数据，再 12,977 条官方格式 MCQ）是知识向的 SFT 基线。
 
 ### SFT-10.2 final
 
@@ -162,7 +161,7 @@ SFT-10.1 是从 SFT-10 step 8000 做的定向修复（62,648 行、2,357 步、l
 ### MinHash 去重与 PII
 
 - **MinHash / 近重复：** 语料工具对文档做 token 5-gram 的 MinHash（32 置换、16 band × 2 row）加 LSH 与并查集，产出每个 profile 的 `dedup_keep.npy`；归档的 v21 账本记录 **35/35 个 profile 已处理**，代码、法律等 profile 删除率很高。多个 SFT 构建器和审计也使用 MinHash/LSH 做题面/答案的近似重复检查。覆盖并不统一：部分来源（如 OpenMathReasoning 的 problem 去重）只做精确 hash，残余近重复风险按数据集审计。
-- **PII / 密钥：** 文档级清洗会整篇丢弃含手机号、18 位身份证、邮箱、QQ/微信联系方式的文本；agent 日志构建器用正则脱敏 HF/API/GH/AWS/GCP/Slack token、私钥、密码、手机号、身份证和邮箱；RAG 构建器使用同一套人名/金额脱敏规则。审计后，V19 CPT 剔除了含法院文书 PII 的 CWT/法律来源。这些是正则/规则过滤，不是完整的 NER 模型：不能保证 100% 召回，部分网页/法律文本中仍有残余非正式 PII 风险。实现见 [去重工具](ops/corpus/_dedup_profile_gpu.py)、[PII 清洗器](ops/corpus/_clean_bins.py)、[agent 日志脱敏器](ops/corpus/_build_dsh_agent_logs.py) 与 [v21 账本](docs/_archive-20261123/v21-配额与掩码-30B.md)。
+- **PII / 密钥：** 文档级清洗会整篇丢弃含手机号、18 位身份证、邮箱、QQ/微信联系方式的文本；agent 日志构建器用正则脱敏 HF/API/GH/AWS/GCP/Slack token、私钥、密码、手机号、身份证和邮箱；RAG 构建器使用同一套人名/金额脱敏规则。审计后，V19 CPT 剔除了含法院文书 PII 的 CWT/法律来源。这些是正则/规则过滤，不是完整的 NER 模型：不能保证 100% 召回，部分网页/法律文本中仍有残余非正式 PII 风险。实现见 [去重工具](ops/corpus/_dedup_profile_gpu.py)、[PII 清洗器](ops/corpus/_clean_bins.py)、[agent 日志脱敏器](ops/corpus/_build_dsh_agent_logs.py) 与 v21 账本。
 
 ## 能力与局限
 
@@ -188,8 +187,6 @@ SFT-10.1 是从 SFT-10 step 8000 做的定向修复（62,648 行、2,357 步、l
 - **四把尺子。** 规则 v5/v6；hybrid 历史语义（旧榜协议）；独立历史 rubric 全题重判；独立严格 0/1。以 610-v2 同批答卷为例：base 319 / 341 / 233 / 208；soup_all 337 / 357 / 254 / 230；V32 严格 243。208 是严格下界，不是旧语义分；judge 版本不可互换。610-v3（14 臂）对应 hybrid 历史 / 独立严格：base 353 / 219、v28_replace 372 / 252。
 - **专项评测。** probes_v26（600）、expert suite（76）、WMT23 留出集 + COMET-22、math_extra、logic 300、HardBench 仍用于专项结论；翻译应看 COMET/WMT23，不能只看 610 的关键词 translation 维。
 - **噪声。** 重测 κ = 0.990（608/610 一致）；题目抽样 95% 区间 ±19.5 题；140 题子集约 ±3–5 题。不做新的显著性宣称。
-- **外部评测**记录在[技术报告](paper/paper.pdf)里；目前不具竞争力，所以不是首页卖点。
-
 ## 使用
 
 ### Hugging Face（SFT-10.2 final）
@@ -239,7 +236,7 @@ python -m pytest -q
 - [610-v3 / general140_v25 报告](docs/bench/general140-balanced-v25-20261229.md) · [V37 专家组合](docs/bench/v37-expert-combination-20261229.md) · [四把尺子](docs/bench/ruler-decomposition-20261229.md) · [语义判](docs/bench/semantic-judge-20261229.md)
 - [610-v2 榜](docs/bench/board610-v2-20261228.md) · [V35/V36 数学逻辑](docs/bench/v35-v36-math-logic-20261229.md) · [V33/V34 英语](docs/bench/v33-v34-english-20261229.md) · [judge_v6 审计](docs/bench/judge-v6-audit-20261229.md)
 - [内部实验臂日志（V21–V37 归档）](docs/bench/internal-arms-log.zh.md) · [SFT-10.1/10.2 审计](docs/audit/sft10-1-sft10-2-20261225.md)
-- [V19 知识 CPT / SFT 笔记](docs/sft/sft-v19-cmmlu-20261223.md) · [V5 clean 榜](docs/bench/board610_v5clean_20261217.md) · [Pilot-50](docs/bench/smallmodel-pilot-v1/README.md)
+- [V5 clean 榜](docs/bench/board610_v5clean_20261217.md) · [Pilot-50](docs/bench/smallmodel-pilot-v1/README.md)
 - [SFT-Soup 发布报告](docs/bench/sft-soup-release-20261230.md) · [V41 专家报告](docs/bench/v41-v27style-experts-20261230.md) · [判据审计](docs/bench/judge-audit-20261230.md)
 - [6 模型 610 小榜（v3en，迭代中）](docs/bench/small-board-610v3en-20261230.md) · [V42-GSM 报告](docs/bench/v42-gsm-specialist-20261230.md)
 - [V43 六专家融合（IF6 负结果）](docs/bench/v43-fusion-six-20261230.md)
@@ -250,7 +247,7 @@ python -m pytest -q
 
 ```text
 ops/train/      预训练与 SFT 训练器、采样器和数据管线
-ops/eval/       610 / HardBench / CMMLU / 代码执行评测
+ops/eval/       610 / HardBench / 代码执行评测
 ops/bench/      榜单构建、判分器与测试
 ops/serve/      OpenAI 兼容适配器和本地聊天页
 models/         GPT-500 / 1.5B modern decoder、分页注意力

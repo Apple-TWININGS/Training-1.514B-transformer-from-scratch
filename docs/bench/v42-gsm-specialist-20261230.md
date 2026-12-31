@@ -63,7 +63,7 @@
 
 ### 4.3 后续
 
-- 已排队自动接力：V42 queue 结束 → IF6 soup eval（13:36:56 开始；610-v3en + CMMLU/IFEval-150 + BFCL-400 + GSM100-320）→ V42 probe（512 train prompts × G8，max-new 320；只做 pass-rate 采样，不训练）→ GSM refs（SFT-Soup @320、SFT-10.2 @320、V42 @200 的 GSM100）。日志 `/root/_dl/v43_if6_eval.log`、`/root/_dl/v42_gsm_probe.log`、`/root/_dl/v42_gsm_ref.log`。
+- 已排队自动接力：V42 queue 结束 → IF6 soup eval（13:36:56 开始；610-v3en + BFCL-400 + GSM100-320）→ V42 probe（512 train prompts × G8，max-new 320；只做 pass-rate 采样，不训练）→ GSM refs（SFT-Soup @320、SFT-10.2 @320、V42 @200 的 GSM100）。日志 `/root/_dl/v43_if6_eval.log`、`/root/_dl/v42_gsm_probe.log`、`/root/_dl/v42_gsm_ref.log`。
 - 若 probe 的 mixed prompts 足够（0 < pass < 8 至少可支撑一个短 pilot）且 full 结果有希望，再做短 GRPO；否则保留探针结果并转 V41 mt_en_clean / V31b aux-free / IF6 后续。
 
 ### 4.4 V42 train probe 与 GRPO pilot

@@ -1,0 +1,895 @@
+{
+ "eos": 1,
+ "pad": 0,
+ "vocab_size": 65536,
+ "dtype": "uint16 little-endian",
+ "tokenizer": "/root/autodl-tmp/tokenizer65k/tokenizer.json",
+ "corpus_version": "knowledge-cpt-new-encyclopedia-20261221",
+ "created_at": "2026-12-21 16:32:06",
+ "profiles": {
+  "zhwiki": {
+   "shards": [
+    {
+     "file": "zhwiki-20261201-000.bin",
+     "tokens": 60000404,
+     "docs": 35729
+    },
+    {
+     "file": "zhwiki-20261201-001.bin",
+     "tokens": 19120175,
+     "docs": 17490
+    }
+   ],
+   "train_tokens": 79120579,
+   "content_tokens": 79067360,
+   "docs": 53219,
+   "tokens_convention": "tokens = uint16 count in .bin incl EOS=1 per doc; content_tokens = tokens - docs",
+   "files": [
+    "zhwiki/zhwiki-20261201-000.bin",
+    "zhwiki/zhwiki-20261201-001.bin"
+   ],
+   "sha256": {
+    "zhwiki-20261201-000.bin": "fa31e785e2dad2e6a42ba1580b0978e54e0ea6807d096ea5e8e4b03db5599f30",
+    "zhwiki-20261201-001.bin": "d95fdf39f43b18663693c6958cb222cff24965afabb1f1c839025987a2799c0e"
+   },
+   "bytes": 158241158,
+   "source": {
+    "name": "zh.wikipedia.org official XML dump, run 2026-12-01 (pages-articles)",
+    "file": "zhwiki-20261201-pages-articles.xml.bz2",
+    "size_bytes": 3473127205,
+    "md5": "2b4d77b3c12f0aff1cfb4e1a57846d34",
+    "sha1": "be6459a05dcc56a391878fa0b58066a796013247",
+    "last_modified": "2026-12-02T00:07:47Z",
+    "url_official": "https://dumps.wikimedia.org/zhwiki/20261201/zhwiki-20261201-pages-articles.xml.bz2",
+    "url_used_mirror": "https://ftp.acc.umu.se/mirror/wikimedia.org/dumps/zhwiki/20261201/zhwiki-20261201-pages-articles.xml.bz2",
+    "license": "CC BY-SA 4.0 (Wikipedia)",
+    "download": "2026-12-21; 24-connection range download, 867s, avg 4.0 MB/s; official host was ~48KB/s so used official-listed mirror",
+    "local_path": "/root/autodl-tmp/new_src/zhwiki_latest/zhwiki-20261201-pages-articles.xml.bz2"
+   },
+   "pipeline": {
+    "pages_parsed": 4994721,
+    "ns0_pages": 3032905,
+    "ns0_non_redirect_articles": 1568491,
+    "stage1_clean_docs": 619213,
+    "stage1_clean_chars": 887075662,
+    "stage1_drop": {
+     "ns_other": 1961816,
+     "redirect": 1464414,
+     "list_dominant": 74118,
+     "disambig": 64342,
+     "short_lt250": 780223,
+     "list_title": 16601,
+     "low_cjk": 7422,
+     "bad_title": 294,
+     "meta_tag": 5786,
+     "dup_lines": 492
+    },
+    "stage1_thresholds": {
+     "min_chars": 250,
+     "min_cjk_ratio": 0.2,
+     "max_chars": 250000,
+     "min_list_lines": 12,
+     "max_list_ratio": 0.55,
+     "max_line_dup_ratio": 0.25
+    },
+    "stage1_seconds": 854.0
+   },
+   "dedup": {
+    "method": "blake2b-128(full doc token bytes excl EOS) + blake2b-128(first 128 tokens) vs union 60,646,372-doc old/fixed2/V17 token-hash index; plus lead fingerprint blake2b-128(first 64 CJK/alnum chars of cleaned lead) vs old raw zhwiki_clean (1,589,323 docs)",
+    "counters": {
+     "checked_docs": 619213,
+     "checked_pre_tokens": 689058542,
+     "drop_dup_lead_docs": 548150,
+     "drop_dup_p128_docs": 1412,
+     "kept_docs": 53219,
+     "kept_tokens": 79120579,
+     "drop_dup_full_docs": 23,
+     "drop_template_gap_docs": 16409
+    },
+    "drop_reason_tokens": {
+     "dup_lead": 602611755,
+     "dup_p128": 1765260,
+     "dup_full": 7137,
+     "template_gap": 2807226
+    },
+    "group_hits": {
+     "v17": {
+      "full_docs": 5,
+      "p128_docs": 114,
+      "full_tokens": 1456,
+      "p128_tokens": 123647
+     },
+     "fixed2": {
+      "full_docs": 18,
+      "p128_docs": 1410,
+      "full_tokens": 6151,
+      "p128_tokens": 1757971
+     },
+     "old": {
+      "full_docs": 21,
+      "p128_docs": 1433,
+      "full_tokens": 6653,
+      "p128_tokens": 1770903
+     }
+    },
+    "profile_hits": {
+     "v17__wiki": {
+      "full_docs": 5,
+      "p128_docs": 114,
+      "full_tokens": 1456,
+      "p128_tokens": 123647
+     },
+     "old__fixed2_wiki2": {
+      "full_docs": 13,
+      "p128_docs": 1394,
+      "full_tokens": 5309,
+      "p128_tokens": 1755330
+     },
+     "old__zhwiki_clean": {
+      "full_docs": 21,
+      "p128_docs": 1426,
+      "full_tokens": 6653,
+      "p128_tokens": 1764691
+     },
+     "old__fixed6_wiki_k12": {
+      "full_docs": 13,
+      "p128_docs": 1384,
+      "full_tokens": 5309,
+      "p128_tokens": 1749693
+     }
+    },
+    "union_entries_full": 60646372,
+    "union_entries_p128": 60646372,
+    "lead_entries": 1589323,
+    "leak_note": "token-level full/p128 hashes have low sensitivity vs old-used bins because old clean pipelines differ (spaces/link handling/lang-variant); lead fingerprint is the robust old-article detector. Both reported."
+   },
+   "final": {
+    "docs": 53219,
+    "tokens_incl_eos": 79120579,
+    "content_tokens": 79067360,
+    "len_p10": 223,
+    "len_p50": 608,
+    "len_p90": 3391,
+    "len_mean": 1486.6979650124956,
+    "len_max": 111787,
+    "tokens_source": "tokens_incl_eos = uint16 count incl EOS=1; content = tokens - docs"
+   },
+   "qa": {
+    "n_sampled": 320,
+    "issues": {
+     "resid_markup_gt0": 0,
+     "resid_markup_ge5": 0,
+     "empty_paren_gt0": 2,
+     "fffd_gt0": 0,
+     "ctrl_gt0": 0,
+     "urls_gt0": 1,
+     "dup_line_gt0.05": 2,
+     "dup_sent_gt0.1": 1,
+     "cjk_ratio_lt0.5": 22,
+     "chars_lt500": 103,
+     "short_line_ratio_gt0.5": 88,
+     "small_uniq8_lt0.5": 0,
+     "ends_terminal": 206,
+     "ad3_gt0": 1,
+     "nav3_gt0": 0,
+     "seo3_gt0": 1,
+     "tmpl_gt0": 1,
+     "ref_tail_hint": 0,
+     "has_heading_like_line": 298
+    }
+   },
+   "verify": {
+    "label": "zhwiki",
+    "files": [
+     {
+      "file": "zhwiki-20261201-000.bin",
+      "bytes": 120000808,
+      "tokens": 60000404,
+      "eos_count": 35729,
+      "even_bytes": true,
+      "last_token_is_eos": true,
+      "first_eos": 5704,
+      "last_eos": 60000403,
+      "consecutive_eos": 0,
+      "zero_tokens": 0,
+      "empty_docs": false,
+      "min_token": 1,
+      "max_token": 65535,
+      "sha256_prefix16": "bc529a6fb440030d",
+      "content_tokens": 59964675,
+      "ok": true
+     },
+     {
+      "file": "zhwiki-20261201-001.bin",
+      "bytes": 38240350,
+      "tokens": 19120175,
+      "eos_count": 17490,
+      "even_bytes": true,
+      "last_token_is_eos": true,
+      "first_eos": 574,
+      "last_eos": 19120174,
+      "consecutive_eos": 0,
+      "zero_tokens": 0,
+      "empty_docs": false,
+      "min_token": 1,
+      "max_token": 65535,
+      "sha256_prefix16": "fb6f251f75c25b88",
+      "content_tokens": 19102685,
+      "ok": true
+     }
+    ],
+    "ok": true,
+    "total_tokens_incl_eos": 79120579,
+    "total_docs": 53219,
+    "total_content_tokens": 79067360,
+    "matches_stats": true,
+    "expected_tokens": 79120579,
+    "expected_docs": 53219
+   },
+   "stats_file": "zhwiki/_zhwiki_stats.json"
+  },
+  "zh_edu": {
+   "shards": [
+    {
+     "file": "zh_edu-000.bin",
+     "tokens": 60001733,
+     "docs": 52631
+    },
+    {
+     "file": "zh_edu-001.bin",
+     "tokens": 60001215,
+     "docs": 52542
+    },
+    {
+     "file": "zh_edu-002.bin",
+     "tokens": 60000387,
+     "docs": 52661
+    },
+    {
+     "file": "zh_edu-003.bin",
+     "tokens": 60000665,
+     "docs": 52562
+    },
+    {
+     "file": "zh_edu-004.bin",
+     "tokens": 60000256,
+     "docs": 52235
+    },
+    {
+     "file": "zh_edu-005.bin",
+     "tokens": 60000532,
+     "docs": 52951
+    },
+    {
+     "file": "zh_edu-006.bin",
+     "tokens": 60000498,
+     "docs": 52590
+    },
+    {
+     "file": "zh_edu-007.bin",
+     "tokens": 2803556,
+     "docs": 2390
+    }
+   ],
+   "train_tokens": 422808842,
+   "content_tokens": 422438280,
+   "docs": 370562,
+   "tokens_convention": "tokens = uint16 count in .bin incl EOS=1 per doc; content_tokens = tokens - docs",
+   "files": [
+    "zh_edu/zh_edu-000.bin",
+    "zh_edu/zh_edu-001.bin",
+    "zh_edu/zh_edu-002.bin",
+    "zh_edu/zh_edu-003.bin",
+    "zh_edu/zh_edu-004.bin",
+    "zh_edu/zh_edu-005.bin",
+    "zh_edu/zh_edu-006.bin",
+    "zh_edu/zh_edu-007.bin"
+   ],
+   "sha256": {
+    "zh_edu-000.bin": "adf59908be1764237962440d46f70e3c0f201e7431a2610adf2b98e7400c1afd",
+    "zh_edu-001.bin": "a6f15fcd63c8db97e79fd0cd9f158033c7bddb3aeff8996ae4f0200682738267",
+    "zh_edu-002.bin": "ac953b87f3ec82a0b8f3a5c8c5d0cf67d66987d574dc4f9b33afa2dc842513f9",
+    "zh_edu-003.bin": "2d6bb04e46d98d782d2512d97df1200bf8734e6dc856a6609b9503859faebad7",
+    "zh_edu-004.bin": "0059556a8b9179c59c41d90ca1aba5f727bb4254a943365331e930dcc5a9b7e5",
+    "zh_edu-005.bin": "fd05a1a8018523bdf1ebee6670a685a978e82409f7f000109665e69b950cb829",
+    "zh_edu-006.bin": "042217ac205245f7f1068c08a74a9dfb93deab0f296eee72b77feae0358aec66",
+    "zh_edu-007.bin": "f677d1277bd3ff6e4c476a07b6b184fe16740f9eaec8329522244bfb88192970"
+   },
+   "bytes": 845617684,
+   "source": {
+    "name": "opencsg/chinese-fineweb-edu-v2 (HF, via hf-mirror)",
+    "files": [
+     "data/00000.parquet",
+     "data/00001.parquet"
+    ],
+    "sizes_bytes": [
+     973012217,
+     972126163
+    ],
+    "sha256": [
+     "4b70c1023a67fa93cef241b9f8662e435d990087cd6c73c266b1ee104affa73c",
+     "c22c0693d52f2d4763fc3b1a8465365057ac7281f72a8defbc39ba2a8af4d9a2"
+    ],
+    "url": "https://hf-mirror.com/datasets/opencsg/chinese-fineweb-edu-v2/resolve/main/data/00000.parquet (+00001.parquet)",
+    "dataset_url": "https://huggingface.co/datasets/opencsg/chinese-fineweb-edu-v2",
+    "license": "apache-2.0 (per dataset card)",
+    "date_note": "dataset snapshot fetched 2026-12-21; dataset has no release-date field in file listing; card says v2 is deprecated in favour of Fineweb-Edu-Chinese-V2.1, used v2 as instructed",
+    "local_dir": "/root/autodl-tmp/new_src/zh_edu_v2/",
+    "rows": 600542,
+    "columns": [
+     "text",
+     "score",
+     "__index__",
+     "source"
+    ]
+   },
+   "pipeline": {
+    "rows": 600542,
+    "raw_chars": 1286593778,
+    "clean_kept_rows": 518810,
+    "clean_kept_chars": 936562482,
+    "keep_rate_docs": 0.8639,
+    "drop_reasons": {
+     "low_chinese": 46882,
+     "short": 12490,
+     "nav_boilerplate": 5903,
+     "template_farm": 5200,
+     "ad_seo": 4917,
+     "garble_moji": 2418,
+     "duplicate_internal": 2059,
+     "seo_farm": 1457,
+     "low_info_digits": 311,
+     "toc_dump": 68,
+     "too_long": 25,
+     "low_entropy": 2
+    },
+    "by_source": {
+     "CCI3": {
+      "total": 111982,
+      "kept": 105315,
+      "drop": {
+       "short": 2454,
+       "ad_seo": 845,
+       "seo_farm": 312,
+       "nav_boilerplate": 1099,
+       "low_chinese": 180,
+       "template_farm": 728,
+       "low_info_digits": 35,
+       "garble_moji": 581,
+       "duplicate_internal": 422,
+       "too_long": 4,
+       "toc_dump": 6,
+       "low_entropy": 1
+      },
+      "keep_rate": 0.9405,
+      "raw_chars": 239626844,
+      "kept_chars": 220669284,
+      "mean_score_all": 0.6893,
+      "mean_score_kept": 3.4026
+     },
+     "IndustryCorpus2": {
+      "total": 152650,
+      "kept": 104035,
+      "drop": {
+       "ad_seo": 836,
+       "template_farm": 579,
+       "nav_boilerplate": 758,
+       "duplicate_internal": 99,
+       "low_chinese": 43953,
+       "garble_moji": 651,
+       "seo_farm": 277,
+       "low_info_digits": 60,
+       "short": 1375,
+       "toc_dump": 8,
+       "too_long": 19
+      },
+      "keep_rate": 0.6815,
+      "raw_chars": 489341048,
+      "kept_chars": 202063062,
+      "mean_score_all": 0.7056,
+      "mean_score_kept": 3.437
+     },
+     "MiChao": {
+      "total": 12768,
+      "kept": 12275,
+      "drop": {
+       "ad_seo": 138,
+       "seo_farm": 64,
+       "short": 153,
+       "duplicate_internal": 32,
+       "template_farm": 41,
+       "garble_moji": 27,
+       "nav_boilerplate": 37,
+       "low_info_digits": 1
+      },
+      "keep_rate": 0.9614,
+      "raw_chars": 20874018,
+      "kept_chars": 19141471,
+      "mean_score_all": 0.6718,
+      "mean_score_kept": 28.4025
+     },
+     "WuDao": {
+      "total": 27992,
+      "kept": 25509,
+      "drop": {
+       "duplicate_internal": 938,
+       "ad_seo": 152,
+       "garble_moji": 96,
+       "seo_farm": 39,
+       "template_farm": 160,
+       "nav_boilerplate": 95,
+       "short": 689,
+       "low_chinese": 258,
+       "low_info_digits": 56
+      },
+      "keep_rate": 0.9113,
+      "raw_chars": 53744317,
+      "kept_chars": 49285132,
+      "mean_score_all": 0.8382,
+      "mean_score_kept": 17.0415
+     },
+     "TeleChat": {
+      "total": 90850,
+      "kept": 82252,
+      "drop": {
+       "template_farm": 2417,
+       "nav_boilerplate": 2384,
+       "low_chinese": 1079,
+       "ad_seo": 1477,
+       "seo_farm": 270,
+       "short": 195,
+       "duplicate_internal": 346,
+       "garble_moji": 378,
+       "too_long": 2,
+       "toc_dump": 21,
+       "low_info_digits": 29
+      },
+      "keep_rate": 0.9054,
+      "raw_chars": 176345194,
+      "kept_chars": 155031000,
+      "mean_score_all": 0.6816,
+      "mean_score_kept": 4.3049
+     },
+     "SkyPile": {
+      "total": 62052,
+      "kept": 59735,
+      "drop": {
+       "nav_boilerplate": 204,
+       "short": 545,
+       "garble_moji": 565,
+       "ad_seo": 360,
+       "duplicate_internal": 138,
+       "seo_farm": 142,
+       "template_farm": 344,
+       "low_info_digits": 8,
+       "low_chinese": 8,
+       "toc_dump": 2,
+       "low_entropy": 1
+      },
+      "keep_rate": 0.9627,
+      "raw_chars": 94383335,
+      "kept_chars": 90873811,
+      "mean_score_all": 0.6899,
+      "mean_score_kept": 5.9971
+     },
+     "wanjuan": {
+      "total": 69144,
+      "kept": 59361,
+      "drop": {
+       "short": 6571,
+       "low_chinese": 508,
+       "low_info_digits": 53,
+       "template_farm": 652,
+       "duplicate_internal": 71,
+       "ad_seo": 668,
+       "garble_moji": 72,
+       "nav_boilerplate": 1003,
+       "seo_farm": 178,
+       "toc_dump": 7
+      },
+      "keep_rate": 0.8585,
+      "raw_chars": 84773691,
+      "kept_chars": 78044469,
+      "mean_score_all": 0.7062,
+      "mean_score_kept": 6.1643
+     },
+     "ChineseWebText": {
+      "total": 73104,
+      "kept": 70328,
+      "drop": {
+       "short": 508,
+       "nav_boilerplate": 323,
+       "ad_seo": 441,
+       "low_chinese": 896,
+       "low_info_digits": 69,
+       "template_farm": 279,
+       "seo_farm": 175,
+       "garble_moji": 48,
+       "duplicate_internal": 13,
+       "toc_dump": 24
+      },
+      "keep_rate": 0.962,
+      "raw_chars": 127505331,
+      "kept_chars": 121454253,
+      "mean_score_all": 0.6887,
+      "mean_score_kept": 5.0879
+     }
+    },
+    "criteria": {
+     "min_chars": 300,
+     "max_chars": 120000,
+     "min_cjk": 100,
+     "min_cjk_latin_ratio": 0.45,
+     "min_cjk_nonws": 0.25,
+     "max_digit_ratio": 0.3,
+     "ad_seo": "ad3>=2 or (ad3>=1 and len<1200)",
+     "nav": "nav3>=3 or (nav3>=2 and len<1500)",
+     "seo": "seo3>=3 or (seo3>=2 and len<1500) or (seo3>=1 and seo1>=8)",
+     "template": "tmpl>=2 or (tmpl>=1 and len<1200)",
+     "garble": "fffd>=2 or moji>=2",
+     "dup_internal": "dup_line_ratio>=0.30 or dup_sent_ratio>=0.35",
+     "low_entropy": "char8_uniq<0.35",
+     "toc": "toc_line_ratio>=0.5 and lines>=8"
+    },
+    "clean_seconds": 624.2
+   },
+   "dedup": {
+    "targets": {
+     "used_union_V17_fixed2_old": {
+      "full_entries": 60646372,
+      "p128_entries": 60646372
+     },
+     "cpt_extra": {
+      "full_entries": 516305,
+      "p128_entries": 516305
+     },
+     "cwt": {
+      "full_entries": 615495,
+      "p128_entries": 615495
+     },
+     "english": {
+      "full_entries": 226836,
+      "p128_entries": 226836
+     },
+     "reasoning": {
+      "full_entries": 62824,
+      "p128_entries": 62824
+     },
+     "zhwiki": {
+      "full_entries": 69628,
+      "p128_entries": 69628
+     }
+    },
+    "counters": {
+     "checked_docs": 518810,
+     "checked_tokens": 536070639,
+     "drop_old_full_docs": 115703,
+     "kept_docs": 370562,
+     "kept_tokens": 422808842,
+     "drop_old_p128_docs": 32065,
+     "drop_self_p128_docs": 442,
+     "drop_self_full_docs": 37,
+     "drop_newtarget_p128_docs": 1
+    },
+    "drop_tokens": {
+     "old_full": 84682117,
+     "old_p128": 28094218,
+     "self_p128": 821003,
+     "self_full": 34376,
+     "newtarget_p128": 645
+    },
+    "hits": {
+     "used_union_V17_fixed2_old": {
+      "full_docs": 115703,
+      "p128_docs": 147768,
+      "full_tokens": 84682117,
+      "p128_tokens": 112776335
+     },
+     "cpt_extra": {
+      "full_docs": 0,
+      "p128_docs": 0,
+      "full_tokens": 0,
+      "p128_tokens": 0
+     },
+     "cwt": {
+      "full_docs": 0,
+      "p128_docs": 1,
+      "full_tokens": 0,
+      "p128_tokens": 645
+     },
+     "english": {
+      "full_docs": 0,
+      "p128_docs": 0,
+      "full_tokens": 0,
+      "p128_tokens": 0
+     },
+     "reasoning": {
+      "full_docs": 0,
+      "p128_docs": 0,
+      "full_tokens": 0,
+      "p128_tokens": 0
+     },
+     "zhwiki": {
+      "full_docs": 0,
+      "p128_docs": 0,
+      "full_tokens": 0,
+      "p128_tokens": 0
+     }
+    },
+    "by_source": {
+     "CCI3": {
+      "drop_old_full": 35313,
+      "kept_docs": 65562,
+      "kept_tokens": 92622738,
+      "drop_old_p128": 4373,
+      "drop_self_p128": 67
+     },
+     "IndustryCorpus2": {
+      "drop_old_full": 32876,
+      "kept_docs": 66850,
+      "kept_tokens": 86409610,
+      "drop_old_p128": 4187,
+      "drop_self_p128": 120,
+      "drop_self_full": 1,
+      "drop_newtarget_p128": 1
+     },
+     "SkyPile": {
+      "kept_docs": 39117,
+      "kept_tokens": 36679169,
+      "drop_old_full": 9887,
+      "drop_old_p128": 10633,
+      "drop_self_full": 6,
+      "drop_self_p128": 92
+     },
+     "TeleChat": {
+      "kept_docs": 70514,
+      "kept_tokens": 82132590,
+      "drop_old_full": 11258,
+      "drop_old_p128": 442,
+      "drop_self_p128": 38
+     },
+     "ChineseWebText": {
+      "kept_docs": 60183,
+      "kept_tokens": 60625348,
+      "drop_old_p128": 1391,
+      "drop_old_full": 8715,
+      "drop_self_p128": 36,
+      "drop_self_full": 3
+     },
+     "wanjuan": {
+      "kept_docs": 46355,
+      "kept_tokens": 36768294,
+      "drop_old_p128": 10393,
+      "drop_old_full": 2595,
+      "drop_self_p128": 18
+     },
+     "WuDao": {
+      "kept_docs": 11684,
+      "kept_tokens": 17962388,
+      "drop_old_full": 13294,
+      "drop_old_p128": 528,
+      "drop_self_p128": 3
+     },
+     "MiChao": {
+      "kept_docs": 10297,
+      "kept_tokens": 9608705,
+      "drop_old_full": 1765,
+      "drop_old_p128": 118,
+      "drop_self_p128": 68,
+      "drop_self_full": 27
+     }
+    },
+    "note": "full-doc + 128-token prefix blake2b-128 hashes; old used union (V17+fixed2+old) 60.6M docs; new targets cpt_extra, cwt, english, reasoning, zhwiki; within-source full+p128 dedup too"
+   },
+   "final": {
+    "docs": 370562,
+    "tokens_incl_eos": 422808842,
+    "content_tokens": 422438280,
+    "len_p10": 307,
+    "len_p50": 772,
+    "len_p90": 2190,
+    "len_mean": 1140.9935233510182,
+    "len_max": 65339
+   },
+   "qa": {
+    "n_sampled": 320,
+    "issues": {
+     "resid_markup_gt0": 1,
+     "resid_markup_ge5": 0,
+     "empty_paren_gt0": 6,
+     "fffd_gt0": 0,
+     "ctrl_gt0": 0,
+     "urls_gt0": 4,
+     "dup_line_gt0.05": 4,
+     "dup_sent_gt0.1": 0,
+     "cjk_ratio_lt0.5": 1,
+     "chars_lt500": 16,
+     "short_line_ratio_gt0.5": 24,
+     "small_uniq8_lt0.5": 0,
+     "ends_terminal": 220,
+     "ad3_gt0": 0,
+     "nav3_gt0": 15,
+     "seo3_gt0": 11,
+     "tmpl_gt0": 3,
+     "ref_tail_hint": 0
+    },
+    "sources": {
+     "IndustryCorpus2": 62,
+     "ChineseWebText": 43,
+     "CCI3": 72,
+     "MiChao": 8,
+     "SkyPile": 32,
+     "TeleChat": 60,
+     "WuDao": 8,
+     "wanjuan": 35
+    }
+   },
+   "verify": {
+    "label": "zh_edu",
+    "files": [
+     {
+      "file": "zh_edu-000.bin",
+      "bytes": 120003466,
+      "tokens": 60001733,
+      "eos_count": 52631,
+      "even_bytes": true,
+      "last_token_is_eos": true,
+      "first_eos": 1847,
+      "last_eos": 60001732,
+      "consecutive_eos": 0,
+      "zero_tokens": 0,
+      "empty_docs": false,
+      "min_token": 1,
+      "max_token": 65535,
+      "sha256_prefix16": "45e154c867f64a4c",
+      "content_tokens": 59949102,
+      "ok": true
+     },
+     {
+      "file": "zh_edu-001.bin",
+      "bytes": 120002430,
+      "tokens": 60001215,
+      "eos_count": 52542,
+      "even_bytes": true,
+      "last_token_is_eos": true,
+      "first_eos": 906,
+      "last_eos": 60001214,
+      "consecutive_eos": 0,
+      "zero_tokens": 0,
+      "empty_docs": false,
+      "min_token": 1,
+      "max_token": 65535,
+      "sha256_prefix16": "d3d99c0ece988646",
+      "content_tokens": 59948673,
+      "ok": true
+     },
+     {
+      "file": "zh_edu-002.bin",
+      "bytes": 120000774,
+      "tokens": 60000387,
+      "eos_count": 52661,
+      "even_bytes": true,
+      "last_token_is_eos": true,
+      "first_eos": 419,
+      "last_eos": 60000386,
+      "consecutive_eos": 0,
+      "zero_tokens": 0,
+      "empty_docs": false,
+      "min_token": 1,
+      "max_token": 65535,
+      "sha256_prefix16": "0b6ef5ff926cd881",
+      "content_tokens": 59947726,
+      "ok": true
+     },
+     {
+      "file": "zh_edu-003.bin",
+      "bytes": 120001330,
+      "tokens": 60000665,
+      "eos_count": 52562,
+      "even_bytes": true,
+      "last_token_is_eos": true,
+      "first_eos": 1531,
+      "last_eos": 60000664,
+      "consecutive_eos": 0,
+      "zero_tokens": 0,
+      "empty_docs": false,
+      "min_token": 1,
+      "max_token": 65535,
+      "sha256_prefix16": "9c3542159cf76445",
+      "content_tokens": 59948103,
+      "ok": true
+     },
+     {
+      "file": "zh_edu-004.bin",
+      "bytes": 120000512,
+      "tokens": 60000256,
+      "eos_count": 52235,
+      "even_bytes": true,
+      "last_token_is_eos": true,
+      "first_eos": 422,
+      "last_eos": 60000255,
+      "consecutive_eos": 0,
+      "zero_tokens": 0,
+      "empty_docs": false,
+      "min_token": 1,
+      "max_token": 65535,
+      "sha256_prefix16": "93b073b7aa9d827e",
+      "content_tokens": 59948021,
+      "ok": true
+     },
+     {
+      "file": "zh_edu-005.bin",
+      "bytes": 120001064,
+      "tokens": 60000532,
+      "eos_count": 52951,
+      "even_bytes": true,
+      "last_token_is_eos": true,
+      "first_eos": 1708,
+      "last_eos": 60000531,
+      "consecutive_eos": 0,
+      "zero_tokens": 0,
+      "empty_docs": false,
+      "min_token": 1,
+      "max_token": 65535,
+      "sha256_prefix16": "827f601112a4bff6",
+      "content_tokens": 59947581,
+      "ok": true
+     },
+     {
+      "file": "zh_edu-006.bin",
+      "bytes": 120000996,
+      "tokens": 60000498,
+      "eos_count": 52590,
+      "even_bytes": true,
+      "last_token_is_eos": true,
+      "first_eos": 556,
+      "last_eos": 60000497,
+      "consecutive_eos": 0,
+      "zero_tokens": 0,
+      "empty_docs": false,
+      "min_token": 1,
+      "max_token": 65535,
+      "sha256_prefix16": "6d0563e1d2ed3c6e",
+      "content_tokens": 59947908,
+      "ok": true
+     },
+     {
+      "file": "zh_edu-007.bin",
+      "bytes": 5607112,
+      "tokens": 2803556,
+      "eos_count": 2390,
+      "even_bytes": true,
+      "last_token_is_eos": true,
+      "first_eos": 626,
+      "last_eos": 2803555,
+      "consecutive_eos": 0,
+      "zero_tokens": 0,
+      "empty_docs": false,
+      "min_token": 1,
+      "max_token": 65535,
+      "sha256_prefix16": "c5961efa8d45d7b6",
+      "content_tokens": 2801166,
+      "ok": true
+     }
+    ],
+    "ok": true,
+    "total_tokens_incl_eos": 422808842,
+    "total_docs": 370562,
+    "total_content_tokens": 422438280,
+    "matches_stats": true,
+    "expected_tokens": 422808842,
+    "expected_docs": 370562
+   },
+   "stats_file": "zh_edu/_zh_edu_stats.json"
+  }
+ },
+ "total_train_tokens": 501929421,
+ "total_content_tokens": 501505640,
+ "total_docs": 423781,
+ "notes": [
+  "Only NEW material: zhwiki 20261201 dump + chinese-fineweb-edu-v2 shards 00000/00001. No old ultrafine/ladder/megamath used.",
+  "zhwiki old-used reference: cpt_v17_mix/wiki (8 shards/701.4M tok), fixed2 new_encyclopedia_wiki2 (8 shards/1.395B tok), old raw zhwiki_clean (36 shards/1.7236B tok; built 2026-12-04 from 2026-11-05-downloaded dump).",
+  "zhwiki new clean is far below the 0.3-0.6B goal because old-used already covers 88.5% of quality-passing docs (same-article lead fingerprint). Not padded with near-duplicates; ~0.688B doc set that only passes loose token-hash dedup is NOT delivered because it is old article text (lead unchanged).",
+  "zh_edu clean count varies by doc-level boundary; delivered tokens are capped at 600M incl EOS by design (target 0.3-0.6B)."
+ ]
+}

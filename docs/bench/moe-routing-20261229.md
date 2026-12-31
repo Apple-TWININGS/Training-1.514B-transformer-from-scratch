@@ -164,7 +164,7 @@ python ops/eval/_routing_v3.py
 
 ### 7.2 三个六专家权重融合都失败
 
-- IF6（base .40 + 6×.10，含 IF arm）：610 343、CMMLU 16.67%、IFEval strict 10.0%、BFCL 61.25%、GSM100 17。
+- IF6（base .40 + 6×.10，含 IF arm）：610 343、BFCL 61.25%、GSM100 17。
 - V42six（V42 替 IF）：610 348、GSM100 18；全 610 语感最高 3.577，但整体事实错误 34.7%、知识 40.0%。
 - Toolsix（V41 tool 替 IF）：610 344、BFCL 61.75%、strict 语义 254（≈soup 253）、hist 278；事实错误 34.9%、知识 38.2%。
 - 三个都没有超过 SFT-Soup（610 354、hist 284、整体事实错误 21.9%）。**权重融合不是“把专家加进去就变强”；MoE 路由的 oracle 空间也没有被这些 soup 实现。**

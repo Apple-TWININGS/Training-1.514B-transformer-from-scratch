@@ -124,7 +124,7 @@ SFT-Soup 的 21.9% 具体构成（bad / 适用 / 全部）：knowledge 41/109/11
 - **如果只能选一个综合/发布候选：仍然是 SFT-Soup。** 它在 rule 610（354）、历史语义（284）、整体事实错误率（21.9%）三项第一/并列第一，严格语义 253 与最强臂持平；纯文字语感不是最高，但整体语感 3.525 在第一档，且事实错误明显更低。
 - **如果要“语感最好”的参照：base SFT-10.2（prose 3.593）**，但别忽略它严格语义 223、事实 31.3%、rule 334；它更像“短而顺的通用 SFT”，不是知识/事实最稳。
 - **如果要做 MoE/路由**：IF arm（knowledge facts 30.0%）、V41 tool（strict-ok fact 2.0%、知识 32.1%）、V42six（语感 3.577、english/safety）是互补信号；但它们的事实/正确性代价已被量化。**不要用单一语感分或 rule 610 做路由目标；事实错误率应作为硬约束/第二目标。**
-- **如果做下一版融合**：V42six/Toolsix 语感较高但 fact 错误最高；IF6 语感接近 soup 但 fact 9pt 更高、rule 343。都不建议替换 SFT-Soup。若继续，优先小权重/目标专项（IFEval 到 IF arm、Arithmetic 到 V41 math）并保留 SFT-Soup 为主干；或者改做路由（oracle 432 vs soup 354），而不是继续等权 soup。
+- **如果做下一版融合**：V42six/Toolsix 语感较高但 fact 错误最高；IF6 语感接近 soup 但 fact 9pt 更高、rule 343。都不建议替换 SFT-Soup。若继续，优先小权重/目标专项（Arithmetic 到 V41 math 等）并保留 SFT-Soup 为主干；或者改做路由（oracle 432 vs soup 354），而不是继续等权 soup。
 - **V42/GRPO**：既没有改善 GSM100（16→15），也没有改善语感/事实（strict 242→236，strict-ok fact 8.2→7.7? actually 8.2→7.7; language 3.380→3.366）。60 步 GRPO 只让 rule 610 345→346。保留负结果；继续 GRPO 前先扩 mixed pool 并改奖励/验证。
 
 ## 7. 限制

@@ -1,0 +1,9 @@
+{
+  "hard_arith": 2.0,
+  "hard_table": 2.0,
+  "hard_tool_calc": 2.0,
+  "hard_tool_table": 2.0,
+  "hard_code": 2.0,
+  "replay": 0.8,
+  "default": 1.0
+}

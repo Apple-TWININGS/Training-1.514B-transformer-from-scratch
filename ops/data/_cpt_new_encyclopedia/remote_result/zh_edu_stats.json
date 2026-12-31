@@ -1,0 +1,212 @@
+{
+ "source_files": [
+  "/root/autodl-tmp/new_src/zh_edu_v2/00000.parquet",
+  "/root/autodl-tmp/new_src/zh_edu_v2/00001.parquet"
+ ],
+ "tokenizer": "/root/autodl-tmp/tokenizer65k/tokenizer.json",
+ "eos": 1,
+ "hash": "blake2b-128(token bytes excl EOS); p128=first 128 tokens bytes",
+ "dedup_targets": {
+  "used_union_V17_fixed2_old": {
+   "full_entries": 60646372,
+   "p128_entries": 60646372
+  },
+  "cpt_extra": {
+   "full_entries": 516305,
+   "p128_entries": 516305
+  },
+  "cwt": {
+   "full_entries": 615495,
+   "p128_entries": 615495
+  },
+  "english": {
+   "full_entries": 226836,
+   "p128_entries": 226836
+  },
+  "reasoning": {
+   "full_entries": 62824,
+   "p128_entries": 62824
+  },
+  "zhwiki": {
+   "full_entries": 69628,
+   "p128_entries": 69628
+  }
+ },
+ "counters": {
+  "checked_docs": 518810,
+  "checked_tokens": 536070639,
+  "drop_old_full_docs": 115703,
+  "kept_docs": 370562,
+  "kept_tokens": 422808842,
+  "drop_old_p128_docs": 32065,
+  "drop_self_p128_docs": 442,
+  "drop_self_full_docs": 37,
+  "drop_newtarget_p128_docs": 1
+ },
+ "drop_tokens": {
+  "old_full": 84682117,
+  "old_p128": 28094218,
+  "self_p128": 821003,
+  "self_full": 34376,
+  "newtarget_p128": 645
+ },
+ "hits": {
+  "used_union_V17_fixed2_old": {
+   "full_docs": 115703,
+   "p128_docs": 147768,
+   "full_tokens": 84682117,
+   "p128_tokens": 112776335
+  },
+  "cpt_extra": {
+   "full_docs": 0,
+   "p128_docs": 0,
+   "full_tokens": 0,
+   "p128_tokens": 0
+  },
+  "cwt": {
+   "full_docs": 0,
+   "p128_docs": 1,
+   "full_tokens": 0,
+   "p128_tokens": 645
+  },
+  "english": {
+   "full_docs": 0,
+   "p128_docs": 0,
+   "full_tokens": 0,
+   "p128_tokens": 0
+  },
+  "reasoning": {
+   "full_docs": 0,
+   "p128_docs": 0,
+   "full_tokens": 0,
+   "p128_tokens": 0
+  },
+  "zhwiki": {
+   "full_docs": 0,
+   "p128_docs": 0,
+   "full_tokens": 0,
+   "p128_tokens": 0
+  }
+ },
+ "by_source": {
+  "CCI3": {
+   "drop_old_full": 35313,
+   "kept_docs": 65562,
+   "kept_tokens": 92622738,
+   "drop_old_p128": 4373,
+   "drop_self_p128": 67
+  },
+  "IndustryCorpus2": {
+   "drop_old_full": 32876,
+   "kept_docs": 66850,
+   "kept_tokens": 86409610,
+   "drop_old_p128": 4187,
+   "drop_self_p128": 120,
+   "drop_self_full": 1,
+   "drop_newtarget_p128": 1
+  },
+  "SkyPile": {
+   "kept_docs": 39117,
+   "kept_tokens": 36679169,
+   "drop_old_full": 9887,
+   "drop_old_p128": 10633,
+   "drop_self_full": 6,
+   "drop_self_p128": 92
+  },
+  "TeleChat": {
+   "kept_docs": 70514,
+   "kept_tokens": 82132590,
+   "drop_old_full": 11258,
+   "drop_old_p128": 442,
+   "drop_self_p128": 38
+  },
+  "ChineseWebText": {
+   "kept_docs": 60183,
+   "kept_tokens": 60625348,
+   "drop_old_p128": 1391,
+   "drop_old_full": 8715,
+   "drop_self_p128": 36,
+   "drop_self_full": 3
+  },
+  "wanjuan": {
+   "kept_docs": 46355,
+   "kept_tokens": 36768294,
+   "drop_old_p128": 10393,
+   "drop_old_full": 2595,
+   "drop_self_p128": 18
+  },
+  "WuDao": {
+   "kept_docs": 11684,
+   "kept_tokens": 17962388,
+   "drop_old_full": 13294,
+   "drop_old_p128": 528,
+   "drop_self_p128": 3
+  },
+  "MiChao": {
+   "kept_docs": 10297,
+   "kept_tokens": 9608705,
+   "drop_old_full": 1765,
+   "drop_old_p128": 118,
+   "drop_self_p128": 68,
+   "drop_self_full": 27
+  }
+ },
+ "final": {
+  "docs": 370562,
+  "tokens_incl_eos": 422808842,
+  "content_tokens": 422438280,
+  "shards": [
+   {
+    "file": "zh_edu-000.bin",
+    "tokens": 60001733,
+    "docs": 52631
+   },
+   {
+    "file": "zh_edu-001.bin",
+    "tokens": 60001215,
+    "docs": 52542
+   },
+   {
+    "file": "zh_edu-002.bin",
+    "tokens": 60000387,
+    "docs": 52661
+   },
+   {
+    "file": "zh_edu-003.bin",
+    "tokens": 60000665,
+    "docs": 52562
+   },
+   {
+    "file": "zh_edu-004.bin",
+    "tokens": 60000256,
+    "docs": 52235
+   },
+   {
+    "file": "zh_edu-005.bin",
+    "tokens": 60000532,
+    "docs": 52951
+   },
+   {
+    "file": "zh_edu-006.bin",
+    "tokens": 60000498,
+    "docs": 52590
+   },
+   {
+    "file": "zh_edu-007.bin",
+    "tokens": 2803556,
+    "docs": 2390
+   }
+  ],
+  "len_p10": 307,
+  "len_p50": 772,
+  "len_p90": 2190,
+  "len_mean": 1140.9935233510182,
+  "len_max": 65339
+ },
+ "caps": {
+  "cap_tokens": 600000000,
+  "shard_tokens": 60000000,
+  "min_tokens": 80
+ },
+ "elapsed_s": 168.0
+}

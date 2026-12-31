@@ -1,0 +1,7 @@
+{
+  "tool_boost": 4.0,
+  "code_boost": 3.0,
+  "arith_boost": 6.0,
+  "refusal": 0.1,
+  "default": 1.0
+}

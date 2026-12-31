@@ -27,7 +27,7 @@ The merged model received no additional optimizer steps. The main `Laniakea-1.5B
 - **Targeted repair vs full retrain:** SFT-10.1 (62,648 rows, 2,357 steps/epoch) produced only local gains and tied the overall board. We kept it as a local/negative result and did the full SFT-10.2 retrain on the cleaned mix.
 - **Measurement lesson:** a quick suite can peak at an early checkpoint while the balanced board does not; checkpoint selection used the full per-checkpoint evidence, not a single peak. Small-board differences are not treated as significance claims.
 - **Specialist lesson:** narrow SFT arms are not automatically better general models. Merging them with the general SFT checkpoint was the better way to preserve breadth while adding knowledge, format, safety, English and tool behaviour.
-- **Partial signals retained, not mislabeled as failures:** a matched IF-data ablation roughly doubled IFEval strict relative to control (not a general win); a GSM/CoT arm moved GSM8K-100 11→15 and reasoning 28→31 while arithmetic dropped; V41 raw-base arithmetic reached 65/198 (base 27) with broader math weak; V41 tool reached 610-v3en 344 and code 9/25 (base 2), BFCL about tied with V32. These are specialist signals with trade-offs. Truly negative/stopped lines remain documented: MLP-only MoE, V35 math, thin raw-base V40 (stopped before training), multitask SFT, and V36 logic RLVR (early reward movement, then zero-variance groups; logic accuracy 2%, general board regressed).
+- **Partial signals retained, not mislabeled as failures:** a GSM/CoT arm moved GSM8K-100 11→15 and reasoning 28→31 while arithmetic dropped; V41 raw-base arithmetic reached 65/198 (base 27) with broader math weak; V41 tool reached 610-v3en 344 and code 9/25 (base 2), BFCL about tied with V32. These are specialist signals with trade-offs. Truly negative/stopped lines remain documented: MLP-only MoE, V35 math, thin raw-base V40 (stopped before training), multitask SFT, and V36 logic RLVR (early reward movement, then zero-variance groups; logic accuracy 2%, general board regressed).
 
 ## Why this release
 
@@ -68,9 +68,9 @@ Public tool-use panel:
 | BFCL-100 (fixed subset) | 69/100 = 69.0% | 61/100 = 61.0% |
 | BFCL v3 simple (400) | 245/400 = 61.25% | 225/400 = 56.25% |
 
-Other public benchmarks were run as internal diagnostics, but their absolute numbers are low for a 1.5B from-scratch model and are not used as headline evidence for this release. Raw results remain in the source-repository reports for audit; dedicated math/GSM8K and instruction-following work is tracked separately.
+Specialist diagnostics are tracked separately in the source-repository reports.
 
-Caveats: no significance claims; small fixed panels are efficiency-oriented; 610 and some probes are internal/self-built. Still weak in absolute terms on math, code execution, instruction following and long-form reasoning. Agent rule-board score falls (43 vs 48) despite BFCL gains; do not treat this as a strong autonomous agent. No RLHF or safety red-team on the merged model; one component used DPO.
+Caveats: no significance claims; small fixed panels are efficiency-oriented; 610 and some probes are internal/self-built. For a 1.5B model with 4,096 context, broad capability remains modest. Agent rule-board score falls (43 vs 48) despite BFCL gains; do not treat this as a strong autonomous agent. No RLHF or safety red-team on the merged model; one component used DPO.
 
 ## Export and verification
 

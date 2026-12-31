@@ -1,0 +1,17 @@
+{
+  "story_gen": 0.4,
+  "creative_boost": 1.0,
+  "story_long": 1.2,
+  "pretrain_story": 2.0,
+  "extra_story": 2.5,
+  "extra_outline": 3.0,
+  "humor_story": 0.8,
+  "joke": 0.4,
+  "literary": 0.3,
+  "eq_boost": 0.4,
+  "eq_long": 0.4,
+  "clarity": 0.4,
+  "code_boost": 0.1,
+  "refusal": 0.3,
+  "default": 1.0
+}

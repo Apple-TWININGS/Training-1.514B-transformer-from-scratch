@@ -1,0 +1,11 @@
+{
+  "micro_story": 5.0,
+  "story_cont": 5.0,
+  "humor_story": 6.0,
+  "joke": 4.0,
+  "eq_boost": 1.0,
+  "literary": 1.0,
+  "code_boost": 0.5,
+  "refusal": 0.1,
+  "default": 1.0
+}

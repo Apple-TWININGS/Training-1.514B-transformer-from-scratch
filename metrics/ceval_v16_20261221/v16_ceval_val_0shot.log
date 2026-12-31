@@ -1,0 +1,64 @@
+[12:20:24] loading model /root/autodl-tmp/ckpt_sft_233000_v16_cmmlu_official.pt ...
+model loaded in 23.7s on NVIDIA A800 80GB PCIe · 1514M params
+[ 1/52] accountant                                  16/ 49 =  32.7%  (9.1s)  [16/49]
+[ 2/52] advanced_mathematics                         5/ 19 =  26.3%  (4.1s)  [21/68]
+[ 3/52] art_studies                                 14/ 33 =  42.4%  (4.4s)  [35/101]
+[ 4/52] basic_medicine                               7/ 19 =  36.8%  (2.5s)  [42/120]
+[ 5/52] business_administration                      9/ 33 =  27.3%  (5.9s)  [51/153]
+[ 6/52] chinese_language_and_literature              6/ 23 =  26.1%  (4.0s)  [57/176]
+[ 7/52] civil_servant                                9/ 47 =  19.1%  (8.2s)  [66/223]
+[ 8/52] clinical_medicine                            6/ 22 =  27.3%  (4.4s)  [72/245]
+[ 9/52] college_chemistry                            7/ 24 =  29.2%  (5.4s)  [79/269]
+[10/52] college_economics                           16/ 55 =  29.1%  (12.0s)  [95/324]
+[11/52] college_physics                              6/ 19 =  31.6%  (5.8s)  [101/343]
+[12/52] college_programming                          7/ 37 =  18.9%  (10.1s)  [108/380]
+[13/52] computer_architecture                        8/ 21 =  38.1%  (5.3s)  [116/401]
+[14/52] computer_network                             3/ 19 =  15.8%  (5.1s)  [119/420]
+[15/52] discrete_mathematics                         4/ 16 =  25.0%  (4.9s)  [123/436]
+[16/52] education_science                            6/ 29 =  20.7%  (7.3s)  [129/465]
+[17/52] electrical_engineer                         12/ 37 =  32.4%  (9.8s)  [141/502]
+[18/52] environmental_impact_assessment_engineer     9/ 31 =  29.0%  (8.3s)  [150/533]
+[19/52] fire_engineer                               10/ 31 =  32.3%  (9.2s)  [160/564]
+[20/52] high_school_biology                          6/ 19 =  31.6%  (5.0s)  [166/583]
+[21/52] high_school_chemistry                        3/ 19 =  15.8%  (4.5s)  [169/602]
+[22/52] high_school_chinese                          2/ 19 =  10.5%  (4.9s)  [171/621]
+[23/52] high_school_geography                        3/ 19 =  15.8%  (3.4s)  [174/640]
+[24/52] high_school_history                          6/ 20 =  30.0%  (4.7s)  [180/660]
+[25/52] high_school_mathematics                      4/ 18 =  22.2%  (6.2s)  [184/678]
+[26/52] high_school_physics                          5/ 19 =  26.3%  (6.4s)  [189/697]
+[27/52] high_school_politics                         3/ 19 =  15.8%  (6.3s)  [192/716]
+[28/52] ideological_and_moral_cultivation            5/ 19 =  26.3%  (3.4s)  [197/735]
+[29/52] law                                          8/ 24 =  33.3%  (6.2s)  [205/759]
+[30/52] legal_professional                           3/ 23 =  13.0%  (7.8s)  [208/782]
+[31/52] logic                                       10/ 22 =  45.5%  (8.6s)  [218/804]
+[32/52] mao_zedong_thought                          10/ 24 =  41.7%  (7.9s)  [228/828]
+[33/52] marxism                                      8/ 19 =  42.1%  (6.5s)  [236/847]
+[34/52] metrology_engineer                           6/ 24 =  25.0%  (8.6s)  [242/871]
+[35/52] middle_school_biology                        2/ 21 =   9.5%  (7.2s)  [244/892]
+[36/52] middle_school_chemistry                      4/ 20 =  20.0%  (7.2s)  [248/912]
+[37/52] middle_school_geography                      2/ 12 =  16.7%  (4.0s)  [250/924]
+[38/52] middle_school_history                        5/ 22 =  22.7%  (7.7s)  [255/946]
+[39/52] middle_school_mathematics                    7/ 19 =  36.8%  (7.9s)  [262/965]
+[40/52] middle_school_physics                        3/ 19 =  15.8%  (6.9s)  [265/984]
+[41/52] middle_school_politics                       5/ 21 =  23.8%  (7.9s)  [270/1005]
+[42/52] modern_chinese_history                       4/ 23 =  17.4%  (7.8s)  [274/1028]
+[43/52] operating_system                             4/ 19 =  21.1%  (5.8s)  [278/1047]
+[44/52] physician                                   11/ 49 =  22.4%  (13.9s)  [289/1096]
+[45/52] plant_protection                             7/ 22 =  31.8%  (6.4s)  [296/1118]
+[46/52] probability_and_statistics                   4/ 18 =  22.2%  (8.4s)  [300/1136]
+[47/52] professional_tour_guide                     10/ 29 =  34.5%  (8.3s)  [310/1165]
+[48/52] sports_science                               3/ 19 =  15.8%  (6.4s)  [313/1184]
+[49/52] tax_accountant                               9/ 49 =  18.4%  (19.5s)  [322/1233]
+[50/52] teacher_qualification                        8/ 44 =  18.2%  (17.2s)  [330/1277]
+[51/52] urban_and_rural_planner                     12/ 46 =  26.1%  (18.1s)  [342/1323]
+[52/52] veterinary_medicine                          7/ 23 =  30.4%  (8.8s)  [349/1346]
+
+=== C-Eval val · V16 · 0-shot ===
+  349/1346 = 25.93% (micro) · macro 25.74% · subjects 52
+  Other             99/384  micro  25.8% macro  26.5% (11 subjects)
+  STEM             107/430  micro  24.9% macro  24.7% (20 subjects)
+  Humanities        73/257  micro  28.4% macro  27.4% (11 subjects)
+  Social Science    70/275  micro  25.5% macro  25.1% (10 subjects)
+  pred_dist {'D': 192, 'C': 125, 'A': 779, 'B': 250} · unparsed 0 · answer-only follow 100.0%
+  load 23.7s · eval 385.3s (0.286s/item) · max gpu 5.92 GB
+  -> /root/autodl-tmp/ceval/results/v16_ceval_val_0shot.json
