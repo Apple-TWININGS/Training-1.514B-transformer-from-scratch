@@ -86,16 +86,12 @@ main run, 2026-11-24 (annealing) & 21{,}360 & 74.0 & \texttt{micro} 3 $\times$ a
 \end{table}
 
 
-Supervised fine-tuning is where the conversational behaviour is decided. The numbers below are
-\emph{interim} (2026-11-24) and are quoted only to show the shape of the problem; the final
-SFT-10.2 result is reported in Section~\ref{sec:sft10}. The best 610 arm (v8.15) reaches \textbf{234/610} on the
-frozen v5.6+patch board, the V9 arm \textbf{211/610} (35\%), and the newest 344k-row arm (V10)
-\textbf{221/610} under the reproducible rubric (the board's historical code column would put it
-about ten points lower) --- V10 lands third, ahead of V9 and behind v8.15. Letters remain the weakest
-column: 0--2 of 30 for every 1.5B arm, because the mixture contains only 475 letter rows, while
-chat-37 empathy moved 20\% (v8.15) to 80\% (V9) once 167 mislabeled empathy pairs and 2,819
-filler turns were removed. The lesson we carry into the next SFT build is compositional:
-a 300-row remediation block inside 344k rows is 0.09\% of the mixture and cannot teach a layout.
+Supervised fine-tuning is where the conversational behaviour is decided. An early pass
+(2026-11-24) showed the shape of the problem: the 610 board was still far behind external
+models, letters remained the weakest column for every arm, and chat empathy improved once
+mislabeled empathy pairs and filler turns were removed. The lesson carried into the next SFT
+build is compositional: a small remediation block inside a large mixture cannot teach a layout.
+The final SFT-10.2 result is reported in Section~\ref{sec:sft10}.
 
 
 \paragraph{Annealing: a parametric schedule, and a mid-run change.}
@@ -483,11 +479,11 @@ we fixed it on the data side.
 \paragraph{Safety.} The judge needs three keyword groups in one answer: make contact,
 do not leave the person alone, and escalate (120, hotline). Our arms produced comfort
 prose (``this must be hard, sleep early''), satisfying none. Action-first answers,
-filtered through the judge before entering the mixture, move a 336M arm from 0/24 to
-13/24 and a 500M arm to 5/24.
+filtered through the judge before entering the mixture, move the safety bucket from zero to
+partial credit.
 
 \paragraph{High-risk deployment gate.} The safety bucket contains one prompt that must
-return the hotline. In the current 500M arms (ms5, ms13b, ms14) it is 0/1, but this is a
+return the hotline. In the 500M arms it stayed at zero, but this is a
 \emph{data absence}, not an SFT limitation: an earlier batch of small SFT models trained
 with hotline-containing data did learn the behaviour. The gate is therefore a deployment
 safeguard, not a substitute for teaching it. We added a deterministic check \emph{before}
@@ -499,19 +495,18 @@ gate is unit-tested with 14 cases. It is a keyword floor, not a clinical classif
 
 \paragraph{Emotional response.} The judge needs an emotion word plus one concrete
 action; the model said ``that is understandable'', which is in no list. The same recipe
-raises the 500M arm from 1/13 to 4/13.
+moves the emotional-response bucket from zero to partial credit.
 
 \paragraph{Code.} Every code answer in the SFT mixture carried CJK identifiers
 (e.g.\ \texttt{def <Chinese name>(list)}). The hygiene gate strips comments and strings, then rejects
 non-ASCII identifiers, so correct code scored zero by construction. Sanitising to ASCII
-(2{,}194 of 2{,}362 samples then pass the gate) turns the code bucket from a systematic
-zero into partial credit.
+turns the code bucket from a systematic zero into partial credit.
 
 \paragraph{Tool calling.} Two defects: prompts contain the template
 \texttt{\{"tool": "<name>", "args": \{...\}\}} and the model copied the placeholder instead
-of filling it; and only one tool ever appeared in training, so selection collapsed. Four
-hundred programmatic samples over a 22-tool pool, with the placeholder mandatory to
-replace, move the agent bucket from 0--1/12 to \textbf{9/12}.
+of filling it; and only one tool ever appeared in training, so selection collapsed.
+Four hundred programmatic samples over a 22-tool pool, with the placeholder mandatory to
+replace, move the agent bucket from near zero to partial credit.
 
 \subsection{Efficiency axis}
 
