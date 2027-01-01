@@ -82,7 +82,6 @@
 | 610-v3en rule | 334 | **339**（partial 384.4） | **+5** |
 | 610-v3en strict 0/1 | 222 | **226** | +4 |
 | 610-v3en historical | 254 | **253** | −1 |
-| GSM8K-100 | 11 | **10** | −1 |
 
 - 对 CPT base（315 / 220 / 238）：rule **+24**、strict **+6**、historical **+15**——SFT 仍把 CPT base 的语义损失补回。
 - 对 raw base（317 / 226 / 248）：rule 339 vs 317（**+22**），strict 226 vs 226（**持平**），historical 253 vs 248（**+5**）。即 Treatment 1 在规则尺上明显超过 raw base，但 strict 语义只追平 raw base。
@@ -90,7 +89,7 @@
 - 分维（final，610-v3en）：agent 46/125、code 3/25、creative 13/30、english 30/50、eq 17/18、fmt 18/35、halluc 2/14、knowledge 89/112、reasoning 33/82、safety 48/69、translation 40/50；suite v3 166/285、tool 46/125、supp 127/200。
 - 门禁：610-v3en ≥ 340 在 step5000 达到（340，partial 384.7），final 339 差 1 未过；分维闸 reasoning 33<35、english 30<34、code 2–3<4 未过；knowledge 89≥81；safety 48–49。
 - 逐题语义：`.cache/cpt_audit/sem_v3en/{strict,hist}/cptv3_sft102_lr1e6_final.json`；step3000/4000 在同目录；答卷在 002 `/root/autodl-tmp/eval/board/cptv3_sft102_lr1e6_*_610v3en.jsonl`。
-- step5000 第一次评测失败（ckpt 尚在写，FileNotFoundError），已单独重跑：**340/610**（partial 384.7；strict 232 / hist 250）；GSM8K-100 原始输出 `/root/autodl-tmp/eval/cptv3_gsm/cptv3_sft102_lr1e6_final_gsm8k.jsonl`。
+- step5000 第一次评测失败（ckpt 尚在写，FileNotFoundError），已单独重跑：**340/610**（partial 384.7；strict 232 / hist 250）。
 
 ## 文件
 

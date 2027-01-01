@@ -1444,30 +1444,29 @@ English). Table~\ref{tab:cptv3} reports what had finished; the other three were 
 queued at the time of writing and are not scored here.
 
 \begin{table}[h]\centering\small
-\begin{tabular}{lrrrr}
+\begin{tabular}{lrrr}
 \toprule
-Arm (base $\to$ SFT) & 610-v3 & 610-v3en & strict / hist & GSM8K-100 \\
+Arm (base $\to$ SFT) & 610-v3 & 610-v3en & strict / hist \\
 \midrule
-raw 233k base (base)          & 313 & 317 & 226 / 248 & 14 \\
-CPT v3 base (base)            & 313 & 315 & 220 / 238 & --- \\
-raw $\to$ SFT-10.2 (released) & 333 & 334 & 222 / 254 & 11 \\
-CPT $\to$ SFT-10.2            & --- & 339 & 226 / 253 & 10 \\
-CPT $\to$ V21 code/tool       & \multicolumn{4}{l}{pending} \\
-CPT $\to$ V42b-GSM            & \multicolumn{4}{l}{pending} \\
-CPT $\to$ SFT-Soup            & \multicolumn{4}{l}{pending} \\
+raw 233k base (base)          & 313 & 317 & 226 / 248 \\
+CPT v3 base (base)            & 313 & 315 & 220 / 238 \\
+raw $\to$ SFT-10.2 (released) & 333 & 334 & 222 / 254 \\
+CPT $\to$ SFT-10.2            & --- & 339 & 226 / 253 \\
+CPT $\to$ V21 code/tool       & \multicolumn{3}{l}{pending} \\
+CPT $\to$ V42b-GSM            & \multicolumn{3}{l}{pending} \\
+CPT $\to$ SFT-Soup            & \multicolumn{3}{l}{pending} \\
 \bottomrule
 \end{tabular}
 \caption{CPT v3 base probe and the four SFT recipes on it (2027-01-01). Rule scores use
 \texttt{judge\_v5.6+patch+key1123b}; strict/historical are the 610-v3en semantic re-judge (DeepSeek
-V4 Flash, 0/1). ``---'' means not measured on that board. GSM8K-100 is the 100-item subset at
-max-new 320. The pre-registered gate (610-v3en $\ge$ 340) was missed by one item; the reasoning,
-English and code dimension gates were also missed.}
+V4 Flash, 0/1). ``---'' means not measured on that board. The pre-registered gate (610-v3en
+$\ge$ 340) was missed by one item; the reasoning, English and code dimension gates were also missed.}
 \label{tab:cptv3}
 \end{table}
 
 The one finished recipe is informative. SFT-10.2 on the CPT base reaches 339/610 on 610-v3en, +5 over
-the 334 of the same recipe on the raw base; strict 226 (+4) and historical 253 ($-1$) are flat, and
-GSM8K-100 is 10/100 (raw-base SFT-10.2: 11). The trajectory is not monotone: steps 3000/4000/5000/final
+the 334 of the same recipe on the raw base; strict 226 (+4) and historical 253 ($-1$) are flat.
+The trajectory is not monotone: steps 3000/4000/5000/final
 score 330/332/340/339 on rule, while strict peaks at step 4000 (237) and ends at 226. The CPT base can
 therefore be recovered to roughly the raw-base level by the standard SFT, but the 340 gate and three
 dimension gates are missed. Recipe-level results and per-item scores are in
@@ -1725,7 +1724,7 @@ comparison (Section~\ref{sec:cptv3}). The 610-v1 semantic board is in Table~\ref
 
 \paragraph{CPT v3 and the SFT recipes on it.} The 1.0B CPT v3 base scores 313/610 on 610-v3 and
 315 on 610-v3en (semantic strict/historical 220/238 vs raw 226/248); SFT-10.2 retrained on it
-reaches 339/610 on 610-v3en (strict 226 / historical 253, GSM8K-100 10/100), one item below the
+reaches 339/610 on 610-v3en (strict 226 / historical 253), one item below the
 340 gate. V21 code/tool was still training; V42b-GSM and SFT-Soup on the CPT base were queued.
 Details: \texttt{docs/bench/cpt-v3-1p5b-20270101/README.md}.
 
