@@ -24,7 +24,7 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 | **架构** | Decoder-only Transformer：`d_model=2304`、28 层、16 个注意力头、4 个 KV 头（GQA）、SwiGLU 5120、RoPE、QK-norm、RMSNorm、tied embedding |
 | **上下文** | 4,096 token |
 | **Tokenizer** | 自训 BPE，65,536 词表 |
-| **预训练** | 2 × A800 80GB 上训练 45.8B token（41.5B 主训练 + 4.3B 退火），约 21.6k tok/s；raw 233k 基座 |
+| **预训练** | 2 × A800 80GB 上训练 45.8B token（233,078 步 × 196,608：33.33B + 12.5B 十二月续训，末尾为 fixed6 退火），约 21.6k tok/s；raw 233k 基座 |
 | **知识 CPT** | V19：从 raw 233k 基座续训 +2.5B token，到 step 245,716 |
 | **已发布 SFT 基线** | SFT-10.2 final：raw 233k 基座 + 307,680 行数据，6,000 个 packed step |
 | **额外已发布通用模型** | **SFT-Soup-from-scratch**：0.40 × SFT-10.2 final + 0.12 × 五个专家（V31 knowledge、V31 format、V32 agent+code、V33-DPO2、V28 English）；**610-v3 351**、**610-v3en 354**、general140_v25 85/140 |
@@ -105,10 +105,10 @@ SFT-10.2 final 是 SFT-10 谱系内当时最高的 610 点估计：比 V5 clean 
 
 ### 预训练与知识 CPT
 
-- **预训练：** 2 × A800 80GB 上共 45.8B token（41.5B 主训练 + 4.3B 退火），约 21.6k token/s，得到 raw 233k 基座。
+- **预训练：** 2 × A800 80GB 上共 45.8B token（step 169,500 的 33.33B 快照 + 12.5B 十二月续训：v8h–v8i17 与 fixed6 退火尾），约 21.6k token/s，得到 raw 233k 基座。
 - **V19 知识 CPT：** 从 raw 233k 基座续训 +2.5B token（到 step 245,716）：1.664B 新料（reasoning 698.8M、英文 467.8M、过滤后的中文百科 497.4M）+ 0.836B 旧 clean 核心；所有 profile 都少于 1 遍。
 - **V19 SFT-2：** 两阶段 SFT（201,257 条通用数据，再 12,977 条官方格式 MCQ）是知识向的 SFT 基线。
-- **CPT v3 1.5B pilot（2027-01-01）：** 最终快照 step 238,087（46.81B token）；610-v3 **313/610**（raw base 313）、610-v3en **315/610**（raw base 317）。reasoning +5、fmt +3，safety −3、English −3，knowledge 持平；没有 V19 式塌方。仍是基座级 pilot，不是发布模型。详见 [CPT v3 报告](docs/bench/cpt-v3-1p5b-20270101/README.md)。
+- **CPT v3 1.5B pilot（2027-01-01）：** 最终快照 step 238,087（46.81B token）；610-v3 **313/610**（raw base 313）、610-v3en **315/610**（raw base 317）。reasoning +5、fmt +3，safety −3、English −3，knowledge 持平；没有 V19 式塌方。在其上重训 SFT-10.2：610-v3en **339/610**（比 raw base 的 334 高 5；strict 226 / historical 253；GSM8K-100 10/100），差 1 题未过 340 门禁；V21 code/tool、V42b-GSM、SFT-Soup 在 CPT base 上仍待跑。仍是基座级 pilot，不是发布模型。详见 [CPT v3 报告](docs/bench/cpt-v3-1p5b-20270101/README.md)。
 
 ### SFT-10.2 final
 
@@ -144,7 +144,7 @@ SFT-10.1 是从 SFT-10 step 8000 做的定向修复（62,648 行、2,357 步、l
 
 ### Token、时间与硬件
 
-- **Token：** 45.8B（主训练 41.5B + 退火 4.3B）。按 20×N 经验规则，1.51B 参数对应约 30.3B；45.8B 约为其 1.5 倍，是有意的小模型 over-train，用训练算力换推理成本。
+- **Token：** 45.8B（233,078 × 196,608：33.33B + 12.5B 续训；最后约 4.9B 用 fixed6 退火）。按 20×N 经验规则，1.51B 参数对应约 30.3B；45.8B 约为其 1.5 倍，是有意的小模型 over-train，用训练算力换推理成本。
 - **吞吐与推算时长：** 按 README 上报的约 21.6k token/s，45.8B token 在纯训练、该平均吞吐下约需 24.5 天；这是由吞吐推算的估算值，不是实测 wall-clock。
 - **推算 MFU（估算）：** 按稠密训练常见的 ≈6N FLOPs/token 近似，21.6k token/s 对应约 196 TFLOP/s 的模型算力；按 2 × 312 TFLOP/s 的 bf16 峰值计算约为 31% 的模型 FLOPs 利用率（MFU）。这是由吞吐推算的估算值，不是日志实测指标，且忽略了 attention 等额外 FLOPs。
 - **硬件与并行：** 记录中的运行是 2 × A800 80GB。仓库中的预训练入口是双进程 DDP（`torchrun --nproc_per_node=2`），使用 fused AdamW；不是 ZeRO/TP/PP 配置。README 没有记录精确的单卡峰值显存拆分。

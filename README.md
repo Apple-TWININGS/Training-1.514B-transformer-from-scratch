@@ -24,7 +24,7 @@ Most internal research arms (V21–V46: MLP-only experts, LoRA-attention arms, f
 | **Architecture** | Decoder-only Transformer: `d_model=2304`, 28 layers, 16 attention heads, 4 KV heads (GQA), SwiGLU 5120, RoPE, QK-norm, RMSNorm, tied embeddings |
 | **Context** | 4,096 tokens |
 | **Tokenizer** | custom BPE, 65,536 tokens |
-| **Pre-training** | 45.8B tokens (41.5B main + 4.3B anneal) on 2 × A800 80GB; ~21.6k tokens/s; raw 233k-step base |
+| **Pre-training** | 45.8B tokens (233,078 steps × 196,608: 33.33B before the December continuation + 12.5B continuation with a fixed6 anneal tail) on 2 × A800 80GB; ~21.6k tokens/s; raw 233k-step base |
 | **Knowledge CPT** | V19: +2.5B tokens from raw 233k (step 245,716) |
 | **Released SFT baseline** | SFT-10.2 final: raw 233k base + 307,680 rows, 6,000 packed steps |
 | **Additional released general model** | **SFT-Soup-from-scratch**: 0.40 × SFT-10.2 final + 0.12 × five specialists (V31 knowledge, V31 format, V32 agent+code, V33-DPO2, V28 English); **610-v3 351**, **610-v3en 354**, general140_v25 85/140 |
@@ -105,10 +105,10 @@ Quick benchmark subsets are deliberately not repeated here; these SFT-10 results
 
 ### Pre-training and knowledge CPT
 
-- **Pre-training:** 45.8B tokens on 2 × A800 80GB (41.5B main run + 4.3B anneal tail), roughly 21.6k tokens/s, ending at the raw 233k-step base.
+- **Pre-training:** 45.8B tokens on 2 × A800 80GB (the 33.33B step-169,500 snapshot plus a 12.5B December continuation: v8h–v8i17 and a fixed6 anneal tail), roughly 21.6k tokens/s, ending at the raw 233k-step base.
 - **V19 knowledge CPT:** +2.5B tokens from the raw 233k base (step 245,716): 1.664B new tokens (reasoning 698.8M, English 467.8M, filtered Chinese encyclopedia 497.4M) plus 0.836B clean old core. Every profile stays below one pass.
 - **V19 SFT-2:** two-stage SFT (201,257 general rows, then 12,977 official-format MCQ rows) is the knowledge-oriented SFT baseline.
-- **CPT v3 1.5B pilot (2027-01-01):** final snapshot step 238,087 (46.81B tokens); 610-v3 **313/610** (raw base 313) and 610-v3en **315/610** (raw base 317). Reasoning +5 and fmt +3, safety −3 and English −3, knowledge flat; no V19-style collapse. Base-level pilot, not a released model. Details: [CPT v3 report](docs/bench/cpt-v3-1p5b-20270101/README.md).
+- **CPT v3 1.5B pilot (2027-01-01):** final snapshot step 238,087 (46.81B tokens); 610-v3 **313/610** (raw base 313) and 610-v3en **315/610** (raw base 317). Reasoning +5 and fmt +3, safety −3 and English −3, knowledge flat; no V19-style collapse. The SFT-10.2 recipe retrained on it reaches **339/610** on 610-v3en (+5 vs raw-base 334; strict 226 / historical 253; GSM8K-100 10/100), one item short of the 340 gate; V21 code/tool, V42b-GSM and SFT-Soup on the CPT base are pending. Base-level pilot, not a released model. Details: [CPT v3 report](docs/bench/cpt-v3-1p5b-20270101/README.md).
 
 ### SFT-10.2 final
 
@@ -144,7 +144,7 @@ The sum reconciles exactly to the reported parameter count; there is no unexplai
 
 ### Tokens, time and hardware
 
-- **Tokens:** 45.8B (41.5B main + 4.3B anneal). The 20×N rule of thumb is ≈30.3B for 1.51B parameters, so this is ≈1.5× over-trained — a deliberate small-model trade-off for cheaper inference.
+- **Tokens:** 45.8B (233,078 × 196,608: 33.33B before the December continuation plus 12.5B continuation; the last ≈4.9B tokens use the fixed6 anneal). The 20×N rule of thumb is ≈30.3B for 1.51B parameters, so this is ≈1.5× over-trained — a deliberate small-model trade-off for cheaper inference.
 - **Throughput and implied time:** at the reported ~21.6k tokens/s, 45.8B tokens implies ≈24.5 days of pure training at that average; this is an arithmetic estimate from throughput, not a measured wall-clock.
 - **Implied MFU (estimate):** with the common ≈6N FLOPs-per-token approximation for dense training, 21.6k tokens/s corresponds to ≈196 TFLOP/s of model math; against the ≈2 × 312 TFLOP/s bf16 peak this is ≈31% model-FLOPs utilization (MFU). This is an estimate from throughput, not a logged metric, and it ignores attention and other non-6N FLOPs.
 - **Hardware and parallelism:** the documented run is 2 × A800 80GB. The checked-in pretraining entry point is a two-process DDP run (`torchrun --nproc_per_node=2`) using fused AdamW; it is not a ZeRO/TP/PP configuration. A precise per-GPU peak-memory breakdown is not recorded in this README.
