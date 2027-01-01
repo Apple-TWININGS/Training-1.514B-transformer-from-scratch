@@ -44,11 +44,11 @@ ruler we audited --- with the earlier 500M pilot condensed to five lessons}
 
 \begin{abstract}
 \noindent
-This paper reports the end-to-end training of \textsc{Laniakea-1.5B}, a 1.51B-parameter decoder-only language model built from scratch: a custom 65{,}536-token BPE tokenizer, a curated corpus, a modern decoder ($d{=}2304$, 28 layers, 16 heads, 4 KV heads, SwiGLU 5120, RoPE, QK-norm, tied embeddings; 4{,}096-token context), the training loop, the post-training mixture and an audited evaluation ruler. The final run was budgeted at \textbf{45.8B tokens} (41.5B main + 4.3B anneal; 233{,}078 nominal steps of 196{,}608 tokens) on two A800s at \textbf{21.6k tokens/s} (31\% 6ND MFU); post-training starts from the last saved base checkpoint at step 233{,}000 (45.81B tokens). Data curation is the main lever: a deduplication gate on a 2.33B-token append drops 929.2M tokens (39.9\%), and the rebuilt 33.0B-token corpus-v20 has 9.2\% whole-corpus 8-gram repetition versus 21.5\% for the earlier 14.77B corpus-65k, while the modern architecture's validation-loss advantage over the legacy one is the same order as single-seed noise. After a same-ruler audit put V5 clean at 330/610 under the frozen \texttt{judge\_v5} rule, the final SFT-10.2 checkpoint reaches \textbf{334/610} on 610-v1 (333/610 on the 610-v3 primary board); the +4-item edge over V5 clean is not statistically decisive (paired exact McNemar $p=0.769$), and it trades lower creative, code, safety and knowledge scores for higher agent, reasoning and translation. A merged SFT-Soup variant reaches \textbf{351/610} on the 610-v3 primary board (354 on 610-v3en) and is the strongest 1.5B point estimate on the current 610-v1 board (380 semantic; 355 scope A). A separate MoE line, built from already-trained experts, reaches 342/610 on 610-v3en (+8 over the base) but stays below SFT-Soup (354); no learned router survives held-out evaluation.
+This paper reports the end-to-end training of \textsc{Laniakea-1.5B}, a 1.51B-parameter decoder-only language model built from scratch: a custom 65{,}536-token BPE tokenizer, a curated corpus, a modern decoder ($d{=}2304$, 28 layers, 16 heads, 4 KV heads, SwiGLU 5120, RoPE, QK-norm, tied embeddings; 4{,}096-token context), the training loop, the post-training mixture and an audited evaluation ruler. The final run was budgeted at \textbf{45.8B tokens} (41.5B main + 4.3B anneal; 233{,}078 nominal steps of 196{,}608 tokens) on two A800s at \textbf{21.6k tokens/s} (31\% 6ND MFU); post-training starts from the last saved base checkpoint at step 233{,}000 (45.81B tokens). Data curation is the main lever: a deduplication gate on a 2.33B-token append drops 929.2M tokens (39.9\%), and the rebuilt 33.0B-token corpus-v20 has 9.2\% whole-corpus 8-gram repetition versus 21.5\% for the earlier 14.77B corpus-65k, while the modern architecture's validation-loss advantage over the legacy one is the same order as single-seed noise. After a same-ruler audit put V5 clean at 330/610 under the frozen \texttt{judge\_v5} rule, the final SFT-10.2 checkpoint reaches \textbf{334/610} on 610-v1 (333/610 on the 610-v3 primary board); the +4-item edge over V5 clean is not statistically decisive (paired exact McNemar $p=0.769$), and it trades lower creative, code, safety and knowledge scores for higher agent, reasoning and translation. A merged SFT-Soup variant reaches \textbf{351/610} on the 610-v3 primary board (354 on 610-v3en) and is our strongest 1.5B arm on the 610-v1 semantic board (380 semantic; 355 scope A). A separate MoE line, built from already-trained experts, reaches 342/610 on 610-v3en (+8 over the base) but stays below SFT-Soup (354); no learned router survives held-out evaluation.
 
 \textbf{The ruler needed an audit before it could support any claim.} Our 610-item suite uses binary 0/1 rule-based judging with a calibration set before every batch; test--retest agreement is $\kappa{=}0.990$ ($\pm2$ items) and item sampling gives a $\pm19.5$-item 95\% interval. Judge versions are not interchangeable --- adjacent versions move six of eight anchor models by more than 10 points --- so models are compared only inside one frozen rubric, and the code column is executed rather than keyword-matched. We report negative results and non-significant gains: a tokenizer null result at our statistical power, an architecture swap whose effect is within single-seed noise, no measurable gain from a controlled chain-of-thought SFT arm, an implemented but unmeasured staged schedule, and the five lessons of the 500M pilot. The 500M pilot includes a second GPU without NVLink buying synchronisation rather than throughput, and a 510M trunk that does not match a 1B model on the same ruler.
 
-\textbf{Release status.} The SFT-10.2 final checkpoint is released as a Hugging Face Transformers model (\texttt{WILL-GSL/Laniakea-1.5B-from-scratch}; native \texttt{Qwen3ForCausalLM} export, safetensors, config and 65k tokenizer; logit cosine 0.999833 against the source). The SFT-Soup merge (0.40$\times$SFT-10.2 final + 0.12 each of V31 knowledge, V31 format, V32 Agent+Code, V33-DPO2 and V28 English) is released as \texttt{WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch}. Code, corpus ledgers and audit documents, evaluation runners and judge specifications are in the source repository; tokenised corpora and full per-row answer sheets are not redistributed. This is a research preview: the released models use SFT (and, for SFT-Soup, weight merging of SFT arms) only --- no RLHF/DPO, bad-answer SFT or correction-pair SFT --- and no red-team validation is reported. Earlier 500M arms included separate preference-optimisation experiments (Section~\ref{sec:alignment-tax}).
+\textbf{Release status.} The SFT-10.2 final checkpoint is released as a Hugging Face Transformers model (\texttt{WILL-GSL/Laniakea-1.5B-from-scratch}; native \texttt{Qwen3ForCausalLM} export, safetensors, config and 65k tokenizer; logit cosine 0.999833 against the source). The SFT-Soup merge (0.40$\times$SFT-10.2 final + 0.12 each of V31 knowledge, V31 format, V32 Agent+Code, V33-DPO2 and V28 English) is released as \texttt{WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch}. Code, corpus ledgers and audit documents, evaluation runners and judge specifications are in the source repository; tokenised corpora and full per-row answer sheets are not redistributed. This is a research preview: SFT-10.2 uses SFT only; SFT-Soup merges SFT arms, one of which (V33-DPO2) is a DPO-refined component, so it is not DPO-free. No RLHF/DPO is run after the merge, no bad-answer or correction-pair SFT is used, and no red-team validation is reported. Earlier 500M arms included separate preference-optimisation experiments (Section~\ref{sec:alignment-tax}).
 \end{abstract}
 
 \vspace{-0.4em}
@@ -266,7 +266,7 @@ with net difference \textbf{+0}. We also caught and fixed an estimator bug that 
 
 \item \textbf{A capability ruler, its judge audit, and an honest reading of what it can settle.}
 We build the 610-item ruler and freeze its protocol (0/1 verdicts, one judge, a calibration set,
-judge version recorded per row). On the current 610-v1 semantic board (Table~\ref{tab:board2026})
+judge version recorded per row). On the 610-v1 semantic board (Table~\ref{tab:board2026})
 the released SFT-10.2 final scores 367 semantic (337 scope A) and SFT-Soup 380 (355 scope A),
 against GPT-6.3-Astra at 592 and DeepSeek-Flash at 589. Judge builds are not interchangeable:
 re-scoring the same generations across revisions moves totals by \textbf{15--30 points}, larger
@@ -824,12 +824,12 @@ ordering of the models; cross-judge comparisons should carry a few points of sla
 \subsection{Where a 1.5B model built here stands}
 \label{sec:board-final}
 
-Table~\ref{tab:board2026} is the current 610-v1 board (2026-12-30). It includes API anchors,
+Table~\ref{tab:board2026} is the 610-v1 semantic board (2026-12-30); the current primary 610-v3 board is reported in Section~\ref{sec:status}. It includes API anchors,
 external bases and our released arms; totals are scope A (semantic minus core fact errors)
 where a fact gate was run, and semantic-only where marked \emph{sem}. The two conventions are
 separated rather than silently mixed.
 
-\paragraph{Current board (2026-12-30).} Table~\ref{tab:board2026} is the latest 610-v1 board.
+\paragraph{610-v1 semantic board (2026-12-30).} Table~\ref{tab:board2026} is the 610-v1 semantic board.
 GPT-6.3-Astra leads at 592; DeepSeek-Flash remains third at 589 (Qwen4-MAX and Claude-Sonnet-5.5 are
 also at 589), followed by Kimi-K3 at 588. Our two strongest 1.5B arms are SFT-Soup at 380 semantic
 (355 scope A) and SFT-10.2 final at 367 semantic (337 scope A), both above the older v5-clean row at
@@ -2142,15 +2142,14 @@ Reference Model. \emph{EMNLP}, 2024. arXiv:2403.07691.
 \item \textbf{Environment.} \texttt{torch}, \texttt{tokenizers}, \texttt{numpy},
   \texttt{pyarrow}, \texttt{zstandard}; a single 80\,GB GPU suffices for all 500M
   runs at the stated sequence lengths.
-\item \textbf{Corpus.} \texttt{corpus-v20/manifest.json} records per-source token
+\item \textbf{Corpus.} The \texttt{corpus-v20} manifest (training host; not redistributed) records per-source token
   counts and shard files; \texttt{ops/} reconstructs it source by source, deleting
   raw material after each append once the byte reconciliation passes. Every shard
   passes four assertions (byte size is exactly twice the token count, EOS count equals
   document count, the last token is EOS, and the token total matches the ledger), and
   the corpus carries a \texttt{dedup\_checked} stamp that is written only after the
   joint gate passes. The v20 ledger additionally reconciles shard by shard against the
-  disk with a net difference of $+0$ and no symlinks
-  (\texttt{docs/evidence-20261028/audit\_v20.json}).
+  disk with a net difference of $+0$ and no symlinks.
 \item \textbf{Repetition audit.} \texttt{ops/corpus/\_audit\_v20.py} reproduces the v20
   8-gram repetition figures in the archived 500M pilot report (six 2000-token windows per shard, seed 20261028) and
   \texttt{ops/dedup/\_audit\_old\_corpus.py} produces the old-corpus rows with the
@@ -2169,7 +2168,7 @@ Reference Model. \emph{EMNLP}, 2024. arXiv:2403.07691.
 \item \textbf{Staged schedule.} \texttt{ops/train/\_stage\_schedule.py} parses
   \texttt{--stages}\allowbreak\texttt{base=0.75,}\allowbreak\texttt{mid=0.18,}%
   \allowbreak\texttt{decay=0.07} and the per-stage mixture multipliers;
-  \texttt{ops/train/\_train\_1b\_stream.py} applies them to a token-weighted shard
+  \texttt{\_archive/legacy\_trainers/\_train\_1b\_stream.py} applies them to a token-weighted shard
   sampler and checkpoints at stage boundaries, so a run can be sliced into its three
   segments afterwards.
 \item \textbf{Instruction data.} \texttt{ops/sft/\_sft\_dedup.py} reproduces the

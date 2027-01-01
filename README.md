@@ -14,7 +14,7 @@ Laniakea-1.5B is a research project about how far a small, fully self-trained la
 
 > **Status:** research preview. Two checkpoints are released on Hugging Face. **SFT-10.2 final** is the main baseline at [`WILL-GSL/Laniakea-1.5B-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch); **[SFT-Soup](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch)** is an additional general model that merges SFT-10.2 final (0.40) with five specialists (0.12 each). Weights use the `Qwen3ForCausalLM` layout but the repos use a custom `model_type: laniakea` wrapper, so `AutoModelForCausalLM.from_pretrained(..., trust_remote_code=True)` is required. Other arms remain custom PyTorch checkpoints on the training host.
 
-Most internal research arms (V21–V39: MLP-only experts, LoRA-attention arms, full-parameter SFT specialists and the V37/V38 weight-merging work) live on the training host and are not redistributed, with one exception: the weight-merged `v38_soup_v28_replace` is released as **SFT-Soup**. The full chronological experiment log has moved to the [internal arms log](docs/bench/internal-arms-log.md); current results are in the [610-v3 / general140_v25 report](docs/bench/general140-balanced-v25-20261229.md), the [V37 report](docs/bench/v37-expert-combination-20261229.md) and the [SFT-Soup release report](docs/bench/sft-soup-release-20261230.md).
+Most internal research arms (V21–V46: MLP-only experts, LoRA-attention arms, full-parameter SFT specialists, the V37/V38 weight-merging work, V41/V44a specialists and V45/V46 MoE) live on the training host and are not redistributed, with one exception: the weight-merged `v38_soup_v28_replace` is released as **SFT-Soup**. The full chronological experiment log has moved to the [internal arms log](docs/bench/internal-arms-log.md); current results are in the [610-v3 / general140_v25 report](docs/bench/general140-balanced-v25-20261229.md), the [V37 report](docs/bench/v37-expert-combination-20261229.md) and the [SFT-Soup release report](docs/bench/sft-soup-release-20261230.md).
 
 ## At a glance
 
@@ -28,7 +28,7 @@ Most internal research arms (V21–V39: MLP-only experts, LoRA-attention arms, f
 | **Knowledge CPT** | V19: +2.5B tokens from raw 233k (step 245,716) |
 | **Released SFT baseline** | SFT-10.2 final: raw 233k base + 307,680 rows, 6,000 packed steps |
 | **Additional released general model** | **SFT-Soup-from-scratch**: 0.40 × SFT-10.2 final + 0.12 × five specialists (V31 knowledge, V31 format, V32 agent+code, V33-DPO2, V28 English); **610-v3 351**, **610-v3en 354**, general140_v25 85/140 |
-| **Current best general point estimate** | **610-v3** (balanced general140_v25): **V38 soup_v28_replace 351 / 610** (V37 soup_all 350; base 333; both soups 85/140 on general140_v25), released publicly as **SFT-Soup-from-scratch**; 610-v3en **354** vs base 334. A 14-arm 610-v3 semantic re-judge keeps v28_replace top under strict and hybrid rulers; the +1 rule item over soup_all is directional only. All V21–V39 numbers are in **Internal arms at a glance** below. |
+| **Current best general point estimate** | **610-v3** (balanced general140_v25): **V38 soup_v28_replace 351 / 610** (V37 soup_all 350; base 333; both soups 85/140 on general140_v25), released publicly as **SFT-Soup-from-scratch**; 610-v3en **354** vs base 334. A 14-arm 610-v3 semantic re-judge keeps v28_replace top under strict and hybrid rulers; the +1 rule item over soup_all is directional only. All V21–V46 numbers are in **Internal arms at a glance** below. |
 | **Languages** | Chinese-first with English; some multilingual material appears in evaluation and SFT data |
 | **Release** | SFT-10.2 final on [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) and SFT-Soup on [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch) (both `model.safetensors` + custom `model_type: laniakea` config/tokenizer; loading requires `trust_remote_code=True`, MIT) |
 
@@ -40,13 +40,13 @@ Most internal research arms (V21–V39: MLP-only experts, LoRA-attention arms, f
 | **SFT-Soup** (released as `Laniakea-1.5B-SFT-Soup-from-scratch`; internal id V38 soup_v28_replace) | Additional released general model; current best 610 point estimate (semantic strict/hybrid top; +1 over soup_all not robust) | **610-v3 351**; 610-v3en 354; general140_v25 85/140 |
 | **V37 soup_all** (internal) | Prior best; four-ruler reference | **610-v3 350**; v2 337; hybrid 357 |
 | **V5 clean** | Older short-answer / compliance reference | 610-v1 330; older semantic 361 |
-| **V21–V39** (internal) | Historical and current research arms | see the consolidated table below |
+| **V21–V46** (internal) | Historical and current research arms | see the consolidated table below |
 
 **SFT-10.2 final** and **SFT-Soup** are packaged on Hugging Face. Everything else is an internal research checkpoint on the training host. Scores on different board versions and rulers are not comparable; the current primary board is 610-v3, while 610-v2 (hard general140_v24) and 610-v1 are kept for history.
 
-## Internal arms at a glance (V21–V39)
+## Internal arms at a glance (V21–V46, selected)
 
-All are internal checkpoints on the training host except the SFT-Soup merge of V38 soup_v28_replace; SFT-10.2 final is the released baseline. v1/v2/v3 use different 610 boards and are not directly comparable. Full details: [internal arms log](docs/bench/internal-arms-log.md) and the linked reports.
+All are internal checkpoints on the training host except the SFT-Soup merge of V38 soup_v28_replace; SFT-10.2 final is the released baseline. v1/v2/v3 use different 610 boards and are not directly comparable. Full details: [internal arms log](docs/bench/internal-arms-log.md) (the V21–V39 archive) and the linked reports for V41/V44a/V45/V46.
 
 | Arm | Board | Key result |
 |---|---|---|
@@ -72,6 +72,7 @@ All are internal checkpoints on the training host except the SFT-Soup merge of V
 | V39 full-parameter experts (mt_en / math_cot / tool_code) | v3 | 317 / 324 / 335; **no arm beat its best initialization**: mt_en WMT COMET 0.7192 vs V33-DPO2 0.7385; math_cot GSM 15/100 but arith 14/198, math_extra 19/198; tool_code BFCL **66.25%** = V32, 610 335 < V32 337 → negative/neutral |
 | V41 V27-2x-style raw-base experts (math / tool / mt_en_clean) | v3en | math 335, arith 65/198 but math_extra 11/198; tool 344, BFCL 65.5%; mt_en 327, translation 46/50 rule-only (strict semantic 36/50) but WMT23 COMET **0.6771** < V33-DPO2 0.7385 → translation negative |
 | V45 SoupMoE (new 6-expert MoE from SFT-Soup ingredients) | v3en | 610 **339** (base 334, SFT-Soup 354); **+5 over base = successful MoE by the project bar**; better than V30's 308, 15 below the stronger soup reference |
+| V46 Soup-anchor MoE (SFT-Soup always-on anchor + top-1 residual to five specialists) | v3en | 610 **342** (base 334, V45 339, SFT-Soup 354); **+8 over base = best MoE**; routed residual is a net cost of 12 vs the anchor |
 | V44a story (raw base, V27-2x scale, 3750 steps) | v3en | 610 319 (general specialist trade-off); **short creative prompts up**: creative30 LLM judge **1.533** vs base 1.133 / SFT-Soup 1.300; v7probe 18 **1.667** vs base 1.444; but **10 full titled stories still weak** (judge overall 1.1/5, SFT-title 1.0 vs new-title 1.2; one original greedy empty) → relative gain, not a mature story writer |
 | MoE / full-parameter routing (offline) | v3 | dim oracle 371, per-question 449; rule router 342; CV dim-router 346; nested-CV confidence-gated mean **351.8** (341–360) vs single best soup 351 → not deployed |
 
@@ -107,6 +108,7 @@ Quick benchmark subsets are deliberately not repeated here; these SFT-10 results
 - **Pre-training:** 45.8B tokens on 2 × A800 80GB (41.5B main run + 4.3B anneal tail), roughly 21.6k tokens/s, ending at the raw 233k-step base.
 - **V19 knowledge CPT:** +2.5B tokens from the raw 233k base (step 245,716): 1.664B new tokens (reasoning 698.8M, English 467.8M, filtered Chinese encyclopedia 497.4M) plus 0.836B clean old core. Every profile stays below one pass.
 - **V19 SFT-2:** two-stage SFT (201,257 general rows, then 12,977 official-format MCQ rows) is the knowledge-oriented SFT baseline.
+- **CPT v3 1.5B pilot (2027-01-01):** final snapshot step 238,087 (46.81B tokens); 610-v3 **313/610** (raw base 313) and 610-v3en **315/610** (raw base 317). Reasoning +5 and fmt +3, safety −3 and English −3, knowledge flat; no V19-style collapse. Base-level pilot, not a released model. Details: [CPT v3 report](docs/bench/cpt-v3-1p5b-20270101/README.md).
 
 ### SFT-10.2 final
 
@@ -118,7 +120,7 @@ Quick benchmark subsets are deliberately not repeated here; these SFT-10 results
 
 SFT-10.1 was a targeted repair from SFT-10 step 8000 (62,648 rows, 2,357 steps, lr 3e-7). It reached 610 = 331 at step 1200 but did not recover the broader evaluation profile, so it was not adopted. Details are in the [SFT-10 audit](docs/audit/sft10-1-sft10-2-20261225.md).
 
-Internal arm training details (V21–V37) are archived in the [internal arms log](docs/bench/internal-arms-log.md).
+Internal arm training details (V21–V39 archive) are in the [internal arms log](docs/bench/internal-arms-log.md); V41/V44a/V45/V46 are in the linked reports.
 
 ## Compute and architecture budget
 
@@ -235,7 +237,7 @@ Training commands, checkpoint paths and evaluation logs for the historical inter
 - [Technical report — PDF](paper/paper.pdf) · [LaTeX source](paper/paper.tex)
 - [610-v3 / general140_v25 report](docs/bench/general140-balanced-v25-20261229.md) · [V37 expert combination](docs/bench/v37-expert-combination-20261229.md) · [Four rulers](docs/bench/ruler-decomposition-20261229.md) · [Semantic judge](docs/bench/semantic-judge-20261229.md)
 - [610-v2 board](docs/bench/board610-v2-20261228.md) · [V35/V36 math/logic](docs/bench/v35-v36-math-logic-20261229.md) · [V33/V34 English](docs/bench/v33-v34-english-20261229.md) · [judge_v6 audit](docs/bench/judge-v6-audit-20261229.md)
-- [Internal arms log (V21–V37 archive)](docs/bench/internal-arms-log.md) · [SFT-10.1/10.2 audit](docs/audit/sft10-1-sft10-2-20261225.md)
+- [Internal arms log (V21–V39 archive)](docs/bench/internal-arms-log.md) · [SFT-10.1/10.2 audit](docs/audit/sft10-1-sft10-2-20261225.md)
 - [V5 clean board](docs/bench/board610_v5clean_20261217.md) · [Pilot-50](docs/bench/smallmodel-pilot-v1/README.md)
 - [SFT-Soup release report](docs/bench/sft-soup-release-20261230.md) · [V41 expert report](docs/bench/v41-v27style-experts-20261230.md) · [judge audit](docs/bench/judge-audit-20261230.md)
 - [6-model 610 small board (v3en, work in progress)](docs/bench/small-board-610v3en-20261230.md) · [V42-GSM report](docs/bench/v42-gsm-specialist-20261230.md)
@@ -266,7 +268,7 @@ This project is a human–AI collaboration: 夜神月GSK set the direction and e
 
 - [x] Hugging Face release of SFT-10.2 final.
 - [x] Additional Hugging Face release of **SFT-Soup-from-scratch** (`v38_soup_v28_replace`, best general point estimate; [release report](docs/bench/sft-soup-release-20261230.md)).
-- [x] Internal expert programme V21–V37 and the balanced 610-v3 evaluation.
+- [x] Internal expert programme V21–V46 and the balanced 610-v3 evaluation.
 - [x] V38 weight-search soups (best: soup_v28_replace 351) and an offline full-parameter routing baseline (did not beat the best soup; no MoE switching deployed).
 - [ ] V38 SFT arms: format/instruction and a balanced-general refresh (see the internal queue).
 - [ ] V35 math data rebuild (unique, verified questions) and V36 logic RLVR retry only after data/variance audits.
