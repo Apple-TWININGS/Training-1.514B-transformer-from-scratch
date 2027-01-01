@@ -95,11 +95,6 @@ ALLOW_UFFFD = {
     "docs/bench/judge-v5-strict-20261231/answers/sft_v9_clean_610.jsonl",
     "docs/bench/judge-v5-strict-20261231/answers/v7d_610.jsonl",
     "docs/bench/soup-v21-codetool-20261231/soup_v21codetool_math_610v1.jsonl",
-    "docs/bench/ds7b-chenshen-20270101/ds7b_chenshen_610v1.jsonl",
-    "docs/bench/ds7b-chenshen-20270101/ds7b_chenshen_610v3en.jsonl",
-    "docs/bench/ds7b-chenshen-20270101/ds7b_chenshen_wmt23.jsonl",
-    "docs/bench/ds7b-chenshen-20270101/v2/ds7b_chat_v2_610v1.jsonl",
-    "docs/bench/ds7b-chenshen-20270101/v2/ds7b_base_v2_610v1.jsonl",
     # 2026-12-31：历史脚本/脏数据样例里原本就有的 U+FFFD（正则与 mojibake 审计样本）。
     "ops/data/_cpt_new_encyclopedia/remote_ref/cwt_audit_lib.py",
     "ops/data/_cpt_new_encyclopedia/remote_result/edu_drop_samples.json",

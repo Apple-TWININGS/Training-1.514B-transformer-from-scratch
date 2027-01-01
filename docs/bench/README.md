@@ -177,3 +177,5 @@ python ops/_bench_local_run.py xlv16 --out-dir D:\projects\_dsh_gpu  # 本地整
   见 [`20261114/500M代码能力上限.md`](20261114/500M代码能力上限.md)。旧榜的代码列不要与新榜直接比。
 - **题面标点会改答案**：同臂同题只改「有没有双引号」8 对里有 8 对答案全变
   （见 [`../gpu-training/模型金句-网页对话.md`](../gpu-training/模型金句-网页对话.md) §十四）。
+
+> 7B LoRA（DeepSeek-LLM-7B，陈深-7B）线已拆分到独立仓库：Apple-TWININGS/LORA-DEEPSEEK-LLM-7B。
