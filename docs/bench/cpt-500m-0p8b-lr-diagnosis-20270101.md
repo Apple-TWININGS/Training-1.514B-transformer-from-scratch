@@ -101,3 +101,15 @@ agent 17→12、english 9→6、translation 4→0、eq 15→13、code 1→0、cr
   `--corp /root/autodl-tmp/moe500_mix_v3_r15 --lr 4e-6 --guard-at 0.2`
   仍保留 lr 2e-6 这版守门结果作对照；mix 变体仅此一处（old_wiki 加权），其余 profile 权重未动。
 
+### 5.4 方案 ① 结果（lr 2e-6）与方案 ② 启动（replay 加权 mix + lr 4e-6）
+
+- **① lr 2e-6：0.2B 守门 FAIL** —— step 24,414，val(wiki) **3.4404**（起点 3.4086，**+0.0318**）/ val2(in-dist) **2.6824**（起点 2.6902，**−0.0078**），
+  88.4 min 自动停；ckpt `cpt_800m_lr2e6_ckpts/moe500_ctp_200M_step24414.pt`（保留），结果 `cpt_800m_lr2e6_results.json`，日志 `/root/_cpt_500m_800m_lr2e6.log`。
+  对比 4e-6（+0.1306）→ wiki drift 降到约 1/4；in-dist 小好（−0.008）。低 lr 方向对，但"val ≤ 起点"仍过不了。
+- **② mix_v3_r15 + lr 4e-6（2027-01-01 10:28 本地起，进行中）**：`--corp /root/autodl-tmp/moe500_mix_v3_r15 --lr 4e-6 --guard-at 0.2`；
+  r15 = v3 + old_wiki 相对权重 5.5%→15%（实际占比 **13.7%**，capability 73.1% / replay 26.9%；sampler 自测 13.9%）；
+  起点 val 3.4086 / val2 2.6902；0.2B 守门 ETA ≈ 本地 12:05。产物：`cpt_800m_v3r15_lr4e6_ckpts/`、`cpt_800m_v3r15_lr4e6_results.json`、
+  日志 `/root/_cpt_500m_800m_v3r15_lr4e6.log`。
+- 同时：`deepseek-ai/deepseek-llm-7b-chat` 已确认在 ModelScope（2023-11-29 创建），正在 002 下载（`/root/autodl-tmp/models/ds7b_chat_ms_sd`）。
+  002 盘：0.75B 快照→冷备 45932、0.5B 快照→新机 13597（21G 空闲，无 GPU）搬完 md5 校验后删源，为最终快照与 chat 模型腾位。
+
