@@ -2,8 +2,8 @@
 """陈深-7B 聊天页服务端（15553 上只绑 127.0.0.1:7861，本地经 SSH 隧道访问）。
 
 - 模型：DeepSeek-LLM-7B-base + 手写 LoRA（加载一次常驻 GPU；一把生成锁串行）。
-- 前端：单页 HTML，POST /api/chat {"q": "...", "temperature": 0.7} → {"answer": "..."}。
-- 每题独立：训练为单轮 `问：...\\n答：...`，服务端按同一模板拼 prompt。
+- 前端：单页 HTML，POST /api/chat {"q","history","temperature"} → {"answer",...}。
+- 多轮：history=[{user,assistant}] 展平成 `问：…答：…`；按 3000 token 预算裁掉最老轮次。
 """
 from __future__ import annotations
 
@@ -63,6 +63,9 @@ main{flex:1;overflow-y:auto;padding:18px 4px;display:flex;flex-direction:column;
 @keyframes b{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
 footer{border-top:1px solid var(--line);padding:10px 4px 14px}
 .controls{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;color:var(--muted)}
+.controls .left{display:flex;align-items:center;gap:14px}
+.controls .chk{display:inline-flex;align-items:center;gap:5px;cursor:pointer;user-select:none}
+.controls .chk input{accent-color:var(--accent);cursor:pointer}
 .controls select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:3px 6px;font-size:12px}
 .controls button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:4px 9px;font-size:12px;cursor:pointer}
 .controls button:hover{color:var(--text);border-color:var(--muted)}
@@ -86,7 +89,7 @@ textarea:focus{border-color:var(--accent)}
   <main id="chat">
     <div class="welcome" id="welcome">
       <h2>来了？</h2>
-      <p>这是 7B 版的陈深 —— 爷爷辈的 DeepSeek 底座，灌了陈深人格、老姚的记忆，外加 22k 小综合。想问什么随便问。</p>
+      <p>这是 7B 版的陈深 —— 爷爷辈的 DeepSeek 底座，灌了陈深人格、老姚的记忆，外加 22k 小综合。默认记得前文，想问什么随便问。</p>
       <div class="chips">
         <button class="chip">你是谁？</button>
         <button class="chip">老姚是谁？</button>
@@ -99,20 +102,23 @@ textarea:focus{border-color:var(--accent)}
   </main>
   <footer>
     <div class="controls">
-      <label>温度
-        <select id="temp">
-          <option value="0">0 · 稳定</option>
-          <option value="0.7" selected>0.7 · 活一点</option>
-          <option value="1">1.0 · 更飘</option>
-        </select>
-      </label>
+      <div class="left">
+        <label>温度
+          <select id="temp">
+            <option value="0">0 · 稳定</option>
+            <option value="0.7" selected>0.7 · 活一点</option>
+            <option value="1">1.0 · 更飘</option>
+          </select>
+        </label>
+        <label class="chk"><input type="checkbox" id="mem" checked> 记住前文</label>
+      </div>
       <button id="clear" type="button">清空对话</button>
     </div>
     <form id="form">
       <textarea id="input" rows="1" placeholder="问陈深点什么…（Enter 发送，Shift+Enter 换行）"></textarea>
       <button id="send" type="submit">发送</button>
     </form>
-    <div class="hint">每题独立回答（模型用单轮「问：… 答：…」SFT）；推理在 15553 的 A800 上，经本机 SSH 隧道访问。</div>
+    <div class="hint">多轮上下文：把最近对话按「问：… 答：…」拼给模型，超过约 3000 token 自动裁掉最老的轮次；推理在 15553 的 A800 上，经本机 SSH 隧道访问。</div>
   </footer>
 </div>
 <script>
@@ -122,9 +128,11 @@ const form = document.getElementById('form');
 const input = document.getElementById('input');
 const sendBtn = document.getElementById('send');
 const tempSel = document.getElementById('temp');
+const memChk = document.getElementById('mem');
 const dot = document.getElementById('dot');
 const statusText = document.getElementById('statusText');
 let busy = false;
+let history = [];
 function addRow(role, text, meta){
   welcome.style.display = 'none';
   const row = document.createElement('div');
@@ -158,16 +166,22 @@ async function send(text){
   const bubble = addRow('assistant', '', '');
   bubble.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
   const t0 = performance.now();
+  const hist = memChk.checked ? history.slice(-12) : [];
   try {
     const r = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({q: text, temperature: parseFloat(tempSel.value)})});
+      body: JSON.stringify({q: text, history: hist, temperature: parseFloat(tempSel.value)})});
     const j = await r.json();
     const secs = ((performance.now() - t0) / 1000).toFixed(1);
     if (j.error) bubble.textContent = '出错了：' + j.error;
-    else bubble.textContent = j.answer || '（空回答）';
+    else {
+      bubble.textContent = j.answer || '（空回答）';
+      history.push({user: text, assistant: j.answer || ''});
+      if (history.length > 12) history = history.slice(-12);
+    }
     const meta = document.createElement('div');
     meta.className = 'meta';
-    meta.textContent = secs + 's' + (j.tokens ? ' · ' + j.tokens + ' tokens' : '');
+    meta.textContent = secs + 's' + (j.tokens ? ' · ' + j.tokens + ' tokens' : '')
+      + (j.ctx_turns ? ' · 前文 ' + j.ctx_turns + ' 轮' : '');
     bubble.parentElement.appendChild(meta);
   } catch(e) {
     bubble.textContent = '请求失败：' + e;
@@ -185,6 +199,7 @@ input.addEventListener('input', () => { input.style.height = 'auto'; input.style
 document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => send(c.textContent)));
 document.getElementById('clear').addEventListener('click', () => {
   chat.querySelectorAll('.row').forEach(r => r.remove());
+  history = [];
   welcome.style.display = ''; input.focus();
 });
 health();
@@ -196,6 +211,29 @@ input.focus();
 
 _lock = threading.Lock()
 _state = {'model': None, 'tok': None, 'adapter': None, 'ready': False, 'error': ''}
+MAX_INPUT_TOKENS = 3000
+
+
+def build_prompt(q, history):
+    """Flatten history into 问/答 pairs; drop oldest turns until prompt fits the budget."""
+    turns = []
+    for h in history or []:
+        if not isinstance(h, dict):
+            continue
+        u = str(h.get('user') or '').strip()
+        a = str(h.get('assistant') or '').strip()
+        if u and a:
+            turns.append((u, a))
+    turns = turns[-12:]
+    tok = _state['tok']
+    while True:
+        parts = [f'问：{u}\n答：{a}' for u, a in turns] + [f'问：{q}']
+        prompt = '\n'.join(parts) + '\n答：'
+        n = len(tok.encode(prompt).ids) + 1
+        if n <= MAX_INPUT_TOKENS or not turns:
+            break
+        turns.pop(0)
+    return prompt, n, len(turns)
 
 
 def _load():
@@ -247,14 +285,17 @@ class Handler(BaseHTTPRequestHandler):
         if not _state['ready']:
             return self._send(503, json.dumps({'error': 'model not ready: ' + _state.get('error', 'loading')}))
         temp = float(body.get('temperature') or 0.0)
+        history = body.get('history') or []
         t0 = time.time()
         try:
+            prompt, ctx_tokens, ctx_turns = build_prompt(q, history)
             with _lock:
-                ans = generate(_state['model'], _state['tok'], f'问：{q}\n答：',
+                ans = generate(_state['model'], _state['tok'], prompt,
                                max_new=MAX_NEW, ban=BAN, temperature=temp)
             ans = ans.strip()
             payload = {'answer': ans, 'secs': round(time.time() - t0, 2),
-                       'tokens': len(_state['tok'].encode(ans).ids)}
+                       'tokens': len(_state['tok'].encode(ans).ids),
+                       'ctx_turns': ctx_turns, 'ctx_tokens': ctx_tokens}
             return self._send(200, json.dumps(payload, ensure_ascii=False))
         except Exception as exc:  # noqa: BLE001
             return self._send(500, json.dumps({'error': f'{type(exc).__name__}: {exc}'}))
