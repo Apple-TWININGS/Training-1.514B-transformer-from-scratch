@@ -73,3 +73,31 @@ agent 17→12、english 9→6、translation 4→0、eq 15→13、code 1→0、cr
   日志 `/root/_cpt_500m_800m_lr4e6.log`（15553）。0.2B 里程碑 ETA ≈ 本地 04:05（02:35 + 1.5h）。
 - 磁盘：15553 只剩 ~5.4G；已后台把旧失败的 0.8B ckpt（0.2B/0.4B）与旧 lr1e-4 玩具的 `capability_ckpts` 搬到冷备
   （脚本 `/root/_move_old_ckpts_cold.sh`，md5 校验后删本地，日志 `/root/_move_old_ckpts_cold.log`），腾 ~10G 给新 4 个 ckpt。
+
+## 5. 第三、四次重跑（2027-01-01）
+
+### 5.1 第二次重跑（lr 4e-6 + 0.2B 守门，2027-01-01 02:35 本地起）—— 0.2B 守门失败
+
+- 结果（05:08 本地，step 24,414）：**val(wiki) 3.5392**（起点 3.4086，**+0.1306**）/ val2(in-dist) **2.6957**（起点 2.6902，+0.0055）
+  → 打印 `GUARD_FAIL -> stop`（返回 3）。跑了 95.1 min、35,154 tok/s。
+- 产物：ckpt `/root/autodl-tmp/moe_500m_toy/cpt_800m_lr4e6_ckpts/moe500_ctp_200M_step24414.pt`（2.04GB，保留）；
+  结果 `/root/autodl-tmp/moe_500m_toy/cpt_800m_lr4e6_results.json`；日志 `/root/_cpt_500m_800m_lr4e6.log`；15553。
+- 结论：4e-6 仍偏大；in-dist 基本持平但 wiki 明显漂（+0.13）。"1000 步 3e-6 略变好"不能外推到 0.2B。
+
+### 5.2 第三次重跑（lr 2e-6 + 0.2B 守门，2027-01-01 09:00 本地起，方案 ①）—— 进行中
+
+- 参数：从同一 50M dense；`--lr 2e-6`（peak；warm 200 从 0.25×=5e-7 → 2e-6；最后 10% 衰减）；mix_v3 不变；800M token（97,656 步）；
+  `--guard-at 0.2`（0.2B 里程碑若 val>3.4086 或 val2>2.6902 → GUARD_FAIL 停）。
+- 产物：save-dir `/root/autodl-tmp/moe_500m_toy/cpt_800m_lr2e6_ckpts/`；结果 `/root/autodl-tmp/moe_500m_toy/cpt_800m_lr2e6_results.json`；
+  日志 `/root/_cpt_500m_800m_lr2e6.log`。0.2B 守门 ETA ≈ 本地 10:30–10:40（~95 min）。
+- 同刻已**关闭 7B 聊天页**（停 15553 上 `_ds7b_chat_server.py` 与本机 SSH 隧道；脚本/记录保留），GPU 让给 CPT。
+
+### 5.3 预置 fallback：replay 加权 mix（方案 ②，待用）
+
+- `/root/autodl-tmp/moe500_mix_v3_r15/`：符号链接复用 v3 的 16 个 profile 目录 + 改 `manifest.json`：
+  `old_wiki.sample_weight` 55M→**150M**（相对权重 15%；总权重 1,095M → **实际占比 13.7%**，capability 73.1% / replay 26.9%）；
+  sampler 自测（`SAMPLER_SELFTEST=1`，2 万次）old_wiki **13.9%**。
+- 用法（若 2e-6 也守门失败）：
+  `--corp /root/autodl-tmp/moe500_mix_v3_r15 --lr 4e-6 --guard-at 0.2`
+  仍保留 lr 2e-6 这版守门结果作对照；mix 变体仅此一处（old_wiki 加权），其余 profile 权重未动。
+
