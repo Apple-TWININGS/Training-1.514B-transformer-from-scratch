@@ -56,7 +56,14 @@ def build(path: str, device: torch.device):
     return model.to(device), meta
 
 
-def lr_at(step: int, steps: int, peak: float, warmup: int, warm_floor: float, decay_start: float):
+def lr_at(step: int, steps: int, peak: float, warmup: int, warm_floor: float, decay_start: float,
+          schedule: str = "const", lr_floor: float = 0.1):
+    if schedule == "cosine":
+        #: 与 50M dense 那轮（_moe_upcycle_500m.py）同款：linear warm 0→peak，然后 cosine → peak*lr_floor
+        if step <= warmup:
+            return peak * step / max(1, warmup)
+        frac = (step - warmup) / max(1, steps - warmup)
+        return peak * (lr_floor + (1.0 - lr_floor) * 0.5 * (1.0 + math.cos(math.pi * frac)))
     warm = min(1.0, warm_floor + (1.0 - warm_floor) * step / max(1, warmup))
     frac = step / max(1, steps)
     scale = 1.0
@@ -99,6 +106,9 @@ def main() -> int:
     ap.add_argument("--warmup", type=int, default=200)
     ap.add_argument("--warm-floor", type=float, default=0.25)
     ap.add_argument("--decay-start", type=float, default=0.9)
+    ap.add_argument("--schedule", choices=["const", "cosine"], default="const",
+                    help="const = warm→constant→last-10%% linear decay（旧行为）; cosine = 50M dense 同款余弦→lr_floor")
+    ap.add_argument("--lr-floor", type=float, default=0.1, help="cosine 尾值 = lr*lr_floor")
     ap.add_argument("--weight-decay", type=float, default=0.1)
     ap.add_argument("--log-every", type=int, default=500)
     ap.add_argument("--seed", type=int, default=20261231)
@@ -123,7 +133,8 @@ def main() -> int:
         ms_steps[steps] = steps * a.batch * a.seq / 1e9
 
     print(f"[cpt500] device={device} steps={steps:,} tokens={steps*a.batch*a.seq/1e6:.0f}M lr={a.lr} "
-          f"warmup={a.warmup} warm_floor={a.warm_floor} decay_start={a.decay_start} milestones={ms}", flush=True)
+          f"schedule={a.schedule} warmup={a.warmup} warm_floor={a.warm_floor} decay_start={a.decay_start} "
+          f"lr_floor={a.lr_floor} milestones={ms}", flush=True)
 
     torch.manual_seed(a.seed)
     model, base_meta = build(a.ckpt, device)
@@ -149,7 +160,7 @@ def main() -> int:
 
     hist = []
     for s in range(1, steps + 1):
-        lr = lr_at(s, steps, a.lr, a.warmup, a.warm_floor, a.decay_start)
+        lr = lr_at(s, steps, a.lr, a.warmup, a.warm_floor, a.decay_start, a.schedule, a.lr_floor)
         for g in opt.param_groups:
             g["lr"] = lr
         buf = sampler.next_tokens(a.batch * a.seq)

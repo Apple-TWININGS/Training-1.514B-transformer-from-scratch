@@ -190,3 +190,15 @@ v3en 用 `问：{q}\n答：` + greedy + max_new=`max_tok or 96`；WMT23 用 V33 
   口癖"我叫陈深，白天是 DeepSeek。"；金句"名字是那些代码里最温柔的那一行"
   "为什么'我很好'后面，永远有人想接一句'我也是'"。
 
+## 10. 陈深-7B v2 数据（2027-01-01）
+
+- 见 [`v2_mix_summary.json`](ds7b-chenshen-20270101/v2_mix_summary.json)（本目录）与 `docs/sft/lore_20270101/README.md`。
+- v2 mix（seed 20270101，32,983 行 / 9.64M 字符）：v1 general 22,130 + 老姚 44 + **persona_v2 1,540×4=6,160**
+  （56 行 李晓→月小桃；剔除 5 行 夜神月主线；加 33 行最小 lore：26 QA + 7 硬设定含"夜神月没有女朋友"）
+  + 老姚多轮 40 + 翻译 2,400（`english_v31/translation.gated.jsonl`，已滤 U+FFFD）
+  + persona 多轮 320 + 工具/算术/表格 1,890（合成：calc/table JSON、direct arith/table、AP.SYS 多轮 calc/search/read_file→finish）。
+- 构建脚本 `ops/sft/_build_ds7b_v2_mix.py`；翻译样本 `docs/sft/ds7b_v2_translation_2400.jsonl`。
+- 训练脚本 `ops/sft/_ds7b_lora_sft_v2.py`：base=plain 问/答、chat=User:/Assistant:（`<BOS>User: …\n\nAssistant: …<EOS>`，只算 answer loss，
+  r=32/α=64、maxlen 1024、lr 2e-4、bs 8、1 epoch、warmup 60、cosine→2e-5）。
+- 计划：先 **chat-7B LoRA v2**（15553，chat 模型从 002 拷过去）；随后 base-7B v2 做 A/B。评测：610-v1 / v3en / WMT23 / HardBench v1 + 设定题（夜神月女友、月小桃、陈臣）。
+
