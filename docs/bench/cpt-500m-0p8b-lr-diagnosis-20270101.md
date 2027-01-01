@@ -113,3 +113,17 @@ agent 17→12、english 9→6、translation 4→0、eq 15→13、code 1→0、cr
 - 同时：`deepseek-ai/deepseek-llm-7b-chat` 已确认在 ModelScope（2023-11-29 创建），正在 002 下载（`/root/autodl-tmp/models/ds7b_chat_ms_sd`）。
   002 盘：0.75B 快照→冷备 45932、0.5B 快照→新机 13597（21G 空闲，无 GPU）搬完 md5 校验后删源，为最终快照与 chat 模型腾位。
 
+### 5.5 15553 盘清理（2027-01-01 11:46 服务器；用户授权"失败臂 + 低价值"）
+
+- **释放 ~31G**：`/root/autodl-tmp` 12G 空闲 → **43G** 空闲（50G 盘，used 39G→7.9G）。
+- 删：
+  - 失败臂 ckpt `cpt_800m_lr4e6_ckpts/`、`cpt_800m_lr2e6_ckpts/`（各 2.04G，0.2B guard-fail；结果 JSON + 文档保留）
+  - 旧玩具臂 `capability2_ckpts/`（11G：dense = `M500L_S16_CPT50M.pt` 的**逐张量同值副本**（前 6 张量 max diff 0.0，265 keys 全等）→ 删重复；top1/top2 两个 4.8G MoE 上采样玩具臂）
+  - 旧 lr 1e-4 玩具 `ckpts/moe500_dense.pt`（1.9G）；旧 mix v1（`moe500_mix`，1.1G）
+  - 残缺的 `sft_v20/sft10_2_full_mix_v1.jsonl`（31MB 残留；完整版在 002）
+  - **7B base 副本 `models/ds7b_ms_sd/`（13G）**：002 有同份、聊天的 LoRA 适配器仍在 15553 `/root/_ds7b_lora.pt` + 本地 `.cache/cpt_audit/_ds7b_lora.pt`（150,046,837 B）；今后跑陈深-7B 用 002 的 base + 这份 LoRA（或等 002 的 chat-7B 下完做 A/B）
+- 保留：`moe500/`（M500L_S16.pt、**M500L_S16_CPT50M.pt** = 当前所有 0.8B 重跑的起点，3.8G）、`moe500_mix_v3`（2.2G，当前 ② 在用）、`moe500_mix_v2`（1.9G，50M dense 臂/诊断用）、`moe500_mix_v3_r15`（符号链接，8K）、
+  所有结果 JSON / eval 答案 / 日志、tokenizer65k、wmt23_data、val 文件、LoRA（144MB）。
+- 当前 ② run（v3_r15 + lr 4e-6）不受影响：清理时 step ~4,000、37.2k tok/s、GPU 25G/100%。
+- 另：002 上本地→002 的 LoRA 传输太慢（~0.05–0.4MB/s，被两笔快照搬运挤占），已清掉不完整 `/root/_ds7b_lora.pt`；LoRA 完整副本在本地 `.cache/cpt_audit/` 和 15553 `/root/_ds7b_lora.pt`，待网络空闲再给 002 补一份。
+
