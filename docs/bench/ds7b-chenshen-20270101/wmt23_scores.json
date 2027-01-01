@@ -1,0 +1,20 @@
+{
+ "ds7b_chenshen": {
+  "n": 200,
+  "comet_mean": 0.5794,
+  "by_direction": {
+   "en2zh": {
+    "n": 100,
+    "comet": 0.5034,
+    "chrf": 11.89,
+    "bleu": 13.22
+   },
+   "zh2en": {
+    "n": 100,
+    "comet": 0.6553,
+    "chrf": 40.25,
+    "bleu": 15.04
+   }
+  }
+ }
+}
