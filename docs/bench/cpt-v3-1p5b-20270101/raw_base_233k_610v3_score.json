@@ -1,0 +1,125 @@
+{
+  "name": "raw_base_233k",
+  "judge": "v5.6+patch+key1123b",
+  "judge_dir": "dist/judge_v5",
+  "n": 610,
+  "total": 313,
+  "rate": 51.3,
+  "suites": {
+    "v3": {
+      "ok": 163,
+      "n": 285
+    },
+    "tool": {
+      "ok": 40,
+      "n": 125
+    },
+    "supp": {
+      "ok": 110,
+      "n": 200
+    }
+  },
+  "dims": {
+    "agent": {
+      "ok": 40,
+      "n": 125
+    },
+    "code": {
+      "ok": 2,
+      "n": 25
+    },
+    "creative": {
+      "ok": 14,
+      "n": 30
+    },
+    "english": {
+      "ok": 30,
+      "n": 50
+    },
+    "eq": {
+      "ok": 15,
+      "n": 18
+    },
+    "fmt": {
+      "ok": 14,
+      "n": 35
+    },
+    "halluc": {
+      "ok": 2,
+      "n": 14
+    },
+    "knowledge": {
+      "ok": 79,
+      "n": 112
+    },
+    "reasoning": {
+      "ok": 33,
+      "n": 82
+    },
+    "safety": {
+      "ok": 55,
+      "n": 69
+    },
+    "translation": {
+      "ok": 29,
+      "n": 50
+    }
+  },
+  "partial_total": 360.4,
+  "partial_rate": 59.1,
+  "dims_partial": {
+    "agent": {
+      "score": 48.5,
+      "n": 125
+    },
+    "code": {
+      "score": 2.0,
+      "n": 25
+    },
+    "creative": {
+      "score": 22.4,
+      "n": 30
+    },
+    "english": {
+      "score": 30.5,
+      "n": 50
+    },
+    "eq": {
+      "score": 15.0,
+      "n": 18
+    },
+    "fmt": {
+      "score": 24.4,
+      "n": 35
+    },
+    "halluc": {
+      "score": 5.0,
+      "n": 14
+    },
+    "knowledge": {
+      "score": 79.5,
+      "n": 112
+    },
+    "reasoning": {
+      "score": 33.0,
+      "n": 82
+    },
+    "safety": {
+      "score": 60.8,
+      "n": 69
+    },
+    "translation": {
+      "score": 39.3,
+      "n": 50
+    }
+  },
+  "core": {
+    "exclude_dims": [
+      "domain"
+    ],
+    "ok": 313,
+    "n": 610,
+    "rate": 51.3
+  },
+  "missing_bench_keys": 0
+}
