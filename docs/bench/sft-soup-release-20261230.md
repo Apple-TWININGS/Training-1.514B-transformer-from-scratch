@@ -22,7 +22,7 @@ The merged model received no additional optimizer steps. The main `Laniakea-1.5B
 
 ## From-scratch base and SFT lessons
 
-- **Base:** 45.8B pre-training tokens (41.5B main + 4.3B anneal) on 2 × A800 80GB; custom 65,536-token BPE; 1,513,627,776 parameters; 28 layers, d_model 2304, 16 heads / 4 KV heads, SwiGLU 5120, RoPE, QK-norm, tied embeddings; 4,096 context. Weights start from random initialization.
+- **Base:** 45.8B pre-training tokens (33.33B step-169,500 snapshot + 12.5B December continuation; the final ≈4.9B fixed6 anneal tail starts at step 207,968; 45.81B at step 233,000) on 2 × A800 80GB; custom 65,536-token BPE; 1,513,627,776 parameters; 28 layers, d_model 2304, 16 heads / 4 KV heads, SwiGLU 5120, RoPE, QK-norm, tied embeddings; 4,096 context. Weights start from random initialization.
 - **SFT-10.2:** raw 233k base + **307,680 rows / 248,182 unique prompts / 52.4M tokens**; 6,000 packed steps (less than one epoch), batch 2 × 2048, pack + block mask, lr 1e-6, warmup 100, `--no-replacement`, final loss 1.9589. The mix was cleaned for old safety/empathy noise, persona/name contamination, superseded prompts, near-duplicate replay and eval leakage before retraining.
 - **Targeted repair vs full retrain:** SFT-10.1 (62,648 rows, 2,357 steps/epoch) produced only local gains and tied the overall board. We kept it as a local/negative result and did the full SFT-10.2 retrain on the cleaned mix.
 - **Measurement lesson:** a quick suite can peak at an early checkpoint while the balanced board does not; checkpoint selection used the full per-checkpoint evidence, not a single peak. Small-board differences are not treated as significance claims.
@@ -34,6 +34,8 @@ The merged model received no additional optimizer steps. The main `Laniakea-1.5B
 Per the 2026-12-30 direction: release a defensible **general** version rather than a narrow arm that invites criticism on its specialty. A dedicated math arm was not released as "Math" because its broader math diagnostics stayed weak (see the [V41 report](v41-v27style-experts-20261230.md)). The best internal general point estimate was the V38 soup (`v38_soup_v28_replace`), so it was exported and released under a clean name.
 
 ## Evaluation
+
+口径说明（补充）：技术报告摘要/Table 5 的 **380 / 367** 是 **610-v1 hybrid-semantic** 榜（不同题集与判官；scope A 355/337；strict 0/1 260/235）；本页的 **351/333、354/334** 是 **610-v3 / 610-v3en 规则榜**。两套数字都正确，但不能逐项相减比较；610-v3en 把 6 道旧印尼语翻译题换成 6 道英语题。
 
 Same-ruler internal comparison (610-v3en replaces 6 legacy Indonesian translation items with 6 English items; board stays 610):
 

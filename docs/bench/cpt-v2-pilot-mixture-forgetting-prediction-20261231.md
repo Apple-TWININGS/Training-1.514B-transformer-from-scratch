@@ -90,7 +90,7 @@
 **末段配比（fixed6）**：`/root/autodl-tmp/corpus-v2-full-v8ianneal-fixed6/manifest.json` 的 `sample_weight`（合计 6,356,495,232；该 run 没打印 SAMPLER_SELFTEST，占比由权重算出，**[推断]** 即实际采样比例）：new_zh 27.3%、new_encyclopedia 18.0%、replay_code 7.2%、new_foreign_code 2.7%、code_pairs 3.6%、extra_multilang_code 4.5%、replay_en 5.0%、new_foreign_en 4.0%、new_zh_mnbvc 3.0%、misc_cn_edu 6.3%、misc_behavior 6.5%、misc_math 6.3%、misc_domain 2.6%、new_wiki_k12 3.0%。`_a3_codetool.log` 第 16 行显示从已看 40.89B 起用 fixed6，直到 45.81B（约 4.9B）。
 **[实测]** fixed2（39.47B 起）的 `SAMPLER_SELFTEST` 另为：encyclopedia 38.2%、new_zh 24.9%、replay_code 7.8%、code_pairs 4.1%、multilang 4.1%、foreign_code 3.0%、replay_en 4.5%、foreign_en 3.7%、mnbvc 3.4%、subject 2.4%、edu 1.7%、replay_zh 1.1%、story 1.0%、k12 0.2%——说明末段配比在 39.47–45.81B 间有调整；**最终 base 权重由 fixed6 这段（至少最后 4.9B）主导**。
 
-> “base 全程加权”按 39.47B 主配额 + 6.34B 末段（用 fixed6 代表）近似，**[推断]**；论文写 41.5B main + 4.3B anneal，量级相同，不改变结论。
+> “base 全程加权”按 39.47B 主配额 + 6.34B 末段（用 fixed6 代表）近似，**[推断]**；论文当前写 33.33B（step 169,500 快照）+ 12.5B 十二月续训（约 4.9B fixed6 退火，从 step 207,968），45.81B@233,000；本表 39.47B+6.34B 是为按 fixed6 全程加权另做的切分，不是论文的预算口径，不改变结论。
 
 | 类别（7 类） | base 主配额 35.714B | base 末段 fixed6 | base 全程加权（近似） | V19 2.5B | **pilot 1B** | pilot / base末段 |
 |---|---:|---:|---:|---:|---:|---:|
