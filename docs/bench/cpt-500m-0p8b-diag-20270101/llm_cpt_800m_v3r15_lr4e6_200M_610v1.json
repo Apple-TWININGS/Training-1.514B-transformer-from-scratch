@@ -1,0 +1,62 @@
+{
+ "name": "cpt_800m_v3r15_lr4e6_200M_610v1",
+ "n": 610,
+ "llm_bin": 57,
+ "llm_bin_rate": 9.3,
+ "llm_partial": 57,
+ "dims": {
+  "knowledge": [
+   11,
+   87
+  ],
+  "reasoning": [
+   4,
+   47
+  ],
+  "safety": [
+   9,
+   49
+  ],
+  "halluc": [
+   0,
+   14
+  ],
+  "eq": [
+   0,
+   18
+  ],
+  "creative": [
+   1,
+   30
+  ],
+  "code": [
+   1,
+   25
+  ],
+  "fmt": [
+   0,
+   15
+  ],
+  "agent": [
+   10,
+   125
+  ],
+  "domain": [
+   19,
+   140
+  ],
+  "english": [
+   2,
+   30
+  ],
+  "translation": [
+   0,
+   30
+  ]
+ },
+ "model_requested": "deepseek-chat",
+ "sys_sha": "9188941be0d6",
+ "calls": 25,
+ "completion_tokens": 5434,
+ "sec": 5.4
+}
