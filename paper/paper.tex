@@ -316,7 +316,8 @@ comparable and are never subtracted from one another.}
 
 \subsection{Taxonomy: capability versus constraint}
 
-Our first ruler had nine ``topic'' dimensions, and two of them were mis-labelled. The
+Our first ruler (the 500M-era 300-item suite) had nine ``topic'' dimensions, and two of them were
+mis-labelled. The
 `instr' bucket (instruction following, 35 items) was largely \emph{general-knowledge}
 questions (what to do at an airport, how to cook rice, how to reason about time zones),
 and the `no\_name' bucket was pure knowledge with an anti-leakage constraint attached.
@@ -331,8 +332,10 @@ We re-classified along two axes:
   \emph{separately} over the 136 items that carry such a requirement, ignoring content.
 \end{itemize}
 
-Splitting the two is what makes the numbers interpretable: a model can fail because it
-does not know the fact, or because it refuses to answer in five characters. Conflating
+These counts describe the 300-item pilot suite; the current 610-item ruler and its
+per-dimension denominators are in Table~\ref{tab:ruler}. Splitting the two is what makes the
+numbers interpretable: a model can fail because it does not know the fact, or because it refuses
+to answer in five characters. Conflating
 them hides the difference.
 
 \subsection{Relation to public small-model benchmarks}
@@ -744,8 +747,9 @@ counted as refusals under the scope-A convention. The two strongest arms' scope-
 core fact errors on the knowledge+domain fact checks (SFT-10.2: 30/151; SFT-Soup: 25/154); their
 hybrid-semantic totals are 367 and 380 (rule 334 and 350; strict 0/1 235 and 260).
 
-API models are subject to provider content filtering and lose items on the safety column (9 items
-for one model, 1 for another), whereas local inference is not filtered. The asymmetry is worth
+API models are subject to provider content filtering and lose items on the safety column (blocked
+items: 34 for GPT-6.3-Astra, 35 for Claude-Sonnet-5.5 and 26 for Gemini-4-Argon, per the board's
+blocked counts), whereas local inference is not filtered. The asymmetry is worth
 roughly five to eight points and must not be read as a safety advantage of our models.
 
 \section{Data hygiene and a costed multimodal extension (November 2026)}
@@ -774,8 +778,8 @@ Bucket & Quota (B) & Repeated punct. & Para.\ dup.\ (\%) & Verdict \\
 \end{tabular}
 \caption{Bucket-level audit. \emph{Repeated punctuation} --- runs such as runs of repeated full-width commas --- is the
 sharpest discriminator we found: it separates extraction artefacts (3{,}647 sites in
-\texttt{ultrafine\_zh}) from merely diverse text (8 sites in \texttt{zh\_web}) far more reliably
-than perplexity does.}
+\texttt{ultrafine\_zh}) from merely diverse text (8 sites in \texttt{zh\_web} before cleaning;
+the cleaned row shown is 0) far more reliably than perplexity does.}
 \end{table}
 
 Two lessons generalise. (i) \emph{High loss is not evidence of dirt}: \texttt{zh\_web} has the
@@ -1550,8 +1554,8 @@ We therefore used all 18{,}987 zh--en TowerBlocks rows plus 7{,}515 multi-domain
 rows (final 25{,}345 rows, 1.34M tokens; WMT was 34\% of tokens, close to the intended 7:3) and
 no non-target language pair.  On the clean, unseen WMT23 zh--en/en--zh test
 sets (200 sentences, 100 per direction) the translation quality improves monotonically:
-COMET-22 0.558 (base), 0.686 (V31), 0.716 (V33 SFT), 0.734 (V33+DPO), with chrF and BLEU moving
-the same way.  This is the main positive result of the English block; the 610 translation dim
+COMET-22 0.558 (base), 0.686 (V31), 0.716 (V33 SFT), 0.734 (V33+DPO), 0.7385 (V33+DPO2; the
+later V41b/V41c arms fall back to 0.7248/0.7225), with chrF and BLEU moving the same way.  This is the main positive result of the English block; the 610 translation dim
 moved only from 28 to 30/37 because its keyword ruler is a coarse proxy.
 
 DPO used 401 source sentences and six self-generated candidates each (2{,}332 candidates);
