@@ -45,6 +45,36 @@
 - 与 V19 的对比：V19 2.5B 知识 CPT 在 610-v1 上 base 316 → 261（−55）；本轮 CPT v3（23% replay、lr 1.5e-5、1.0B）在 610-v3 上与 raw base 同分，没有复现行为塌方。
 - 门禁：本文件只是 **CPT base 的 base 探针**；正式的 Treatment 1（CPT base → SFT-10.2，610-v3en vs 334）和 gate（610 ≥ 340 或分维闸）**尚未跑**。
 
+## 610-v3en 语义复核（2026-12-31 → 2027-01-01）
+
+规则尺之外，用 610-v3en 的语义判复核（DeepSeek V4 Flash / `deepseek-chat` 别名，temperature 0，每批 25 题，4 并发；`ops/eval/_judge610_batch_v2.py` = strict 0/1 部分对=0，`_judge610_batch_v2_hist.py` = 历史 2026-11-26 rubric）。
+
+| 模型 | rule 610-v3en | 语义 strict 0/1 | 语义 historical |
+|---|---:|---:|---:|
+| raw 233k base | 317 | 226 | 248 |
+| CPT v3 1.5B final | 315 | 220 | 238 |
+| SFT-10.2 base（同尺对照） | 334 | 222 | 254 |
+
+- 语义下 CPT base 相对 raw base：strict −6、historical −10；相对 SFT-10.2 base：strict −2、historical −16。规则尺只看到 −2 / −19，**旧 semantic rubric 下 CPT base 的掉分更明显**；strict 下 SFT-10.2 只比 CPT base 高 2（规则高 19）。
+- SFT-10.2 base 的 strict 222 / historical 254 与 2026-12-30 报告（223 / 255）在 ±1 内（判官非完全确定性）。
+- 逐题输出：`.cache/cpt_audit/sem_v3en/{strict,hist}/{raw233k,cptv3_final,sft102_base}.json`（本地）；原始 610-v3en 答卷见本目录。
+
+## SFT 4 配方（CPT base 上重训；2027-01-01 夜间）
+
+用户在 2027-01-01 确认的 4 个 SFT 配方（不是 lr 变体）：
+
+| 配方 | 起点/数据 | 训练 | 状态 |
+|---|---|---|---|
+| **SFT-10.2** | CPT v3 final → `sft_v20/sft10_2_full_mix_v1.jsonl`（307,680 行） | 6,000 步，pack1/batch2/seq2048，lr 1e-6，warmup100，no-replacement，seed1337 | **运行中**（`cpt_v3_sft102_lr1e6.pt`）；610 评测 step3000/4000/5000/6000 |
+| **V21 code/tool** | CPT v3 final → V20 `expert_codetool_v1.jsonl`（3,000 步）→ V21 `expert_codetool_v2.jsonl`（2,000 步） | 两段：pack1/batch2/seq2048，lr 1e-6 → 5e-7，warmup100 | 排队（`cptv3_v20_codetool.pt` → `cptv3_v21_codetool.pt`） |
+| **V42b-GSM** | CPT v3 final → `quality_new_experts/v42b/v42b_omi_gsm_mix.jsonl`（197,873 行 / 38.83M token） | 6,000 步，pack1/batch1/seq4096，lr 2e-7，warmup100，no-replacement | 排队（`cptv3_v42b_omi_gsm.pt`） |
+| **SFT-Soup** | CPT v3 final 上重训 5 组件：V31 knowledge（3500 步）、V31 fmt（3000）、V32 agent+code（5100）、V33-DPO2（SFT 1600 + DPO 150 + DPO2 120）、V28 English（900）；再按 0.40×SFT-10.2 + 0.12×5 合并 | 组件配方同原 V31/V32/V33/V28 报告；合并用 `ops/eval/_soup_merge.py` | 排队（`cptv3_recipes/`） |
+
+- 评测：610-v3en（rule v5.6+patch+key1123b）+ GSM8K-100（max-new 320）+ 语义 strict / historical（DeepSeek V4 Flash，0/1；`_judge610_batch_v2*.py --bench-version v3en`）。
+- 对照（现成）：raw base 317、CPT base 315、SFT-10.2 final 334、SFT-Soup 354（610-v3en）；GSM8K-100：SFT-10.2 11/100、SFT-Soup 22/100（raw base 14/100）。
+- 语义对照（610-v3en）：raw 226/248、CPT base 220/238、SFT-10.2 222/254（strict/hist）。
+- 002 队列：`/root/_run_cpt_sft_treatment1.sh`（A）、`/root/_run_cpt_4recipes_train.sh`（V21→V42b→Soup）、`/root/_run_cpt_4recipes_evals.sh`（610+GSM）；日志 `/root/_cpt_sft102_lr1e6_train.log`、`/root/_cpt_4recipes*.log`。
+
 ## 文件
 
 - `cpt_v3_1p5b_final_610v3.jsonl` / `cpt_v3_1p5b_final_610v3_score.json`
