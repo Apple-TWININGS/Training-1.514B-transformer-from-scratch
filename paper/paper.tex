@@ -44,7 +44,7 @@ ruler we audited --- with the earlier 500M pilot condensed to five lessons}
 
 \begin{abstract}
 \noindent
-This paper reports the end-to-end training of \textsc{Laniakea-1.5B}, a 1.51B-parameter decoder-only language model built from scratch: a custom 65{,}536-token BPE tokenizer, a curated corpus, a modern decoder ($d{=}2304$, 28 layers, 16 heads, 4 KV heads, SwiGLU 5120, RoPE, QK-norm, tied embeddings; 4{,}096-token context), the training loop, the post-training mixture and an audited evaluation ruler. The final run was budgeted at \textbf{45.8B tokens} (41.5B main + 4.3B anneal; 233{,}078 nominal steps of 196{,}608 tokens) on two A800s at \textbf{21.6k tokens/s} (31\% 6ND MFU); post-training starts from the last saved base checkpoint at step 233{,}000 (45.81B tokens). Data curation is the main lever: a deduplication gate on a 2.33B-token append drops 929.2M tokens (39.9\%), and the rebuilt 33.0B-token corpus-v20 has 9.2\% whole-corpus 8-gram repetition versus 21.5\% for the earlier 14.77B corpus-65k, while the modern architecture's validation-loss advantage over the legacy one is the same order as single-seed noise. After a same-ruler audit put V5 clean at 330/610 under the frozen \texttt{judge\_v5} rule, the final SFT-10.2 checkpoint reaches \textbf{334/610} on 610-v1 (333/610 on the 610-v3 primary board); the +4-item edge over V5 clean is not statistically decisive (paired exact McNemar $p=0.769$), and it trades lower creative, code, safety and knowledge scores for higher agent, reasoning and translation. A merged SFT-Soup variant reaches \textbf{351/610} on the 610-v3 primary board (354 on 610-v3en) and is our strongest 1.5B arm on the 610-v1 semantic board (380 semantic; 355 scope A). A separate MoE line, built from already-trained experts, reaches 342/610 on 610-v3en (+8 over the base) but stays below SFT-Soup (354); no learned router survives held-out evaluation.
+This paper reports the end-to-end training of \textsc{Laniakea-1.5B}, a 1.51B-parameter decoder-only language model built from scratch: a custom 65{,}536-token BPE tokenizer, a curated corpus, a modern decoder ($d{=}2304$, 28 layers, 16 heads, 4 KV heads, SwiGLU 5120, RoPE, QK-norm, tied embeddings; 4{,}096-token context), the training loop, the post-training mixture and an audited evaluation ruler. The final run was budgeted at \textbf{45.8B tokens} (41.5B main + 4.3B anneal; 233{,}078 nominal steps of 196{,}608 tokens) on two A800s at \textbf{21.6k tokens/s} (31\% 6ND MFU); post-training starts from the last saved base checkpoint at step 233{,}000 (45.81B tokens). Data curation is the main lever: a deduplication gate on a 2.33B-token append drops 929.2M tokens (39.9\%), and the rebuilt 33.0B-token corpus-v20 has 9.2\% whole-corpus 8-gram repetition versus 21.5\% for the earlier 14.77B corpus-65k, while the modern architecture's validation-loss advantage over the legacy one is the same order as single-seed noise. After a same-ruler audit put V5 clean at 330/610 under the frozen \texttt{judge\_v5} rule, the final SFT-10.2 checkpoint reaches \textbf{334/610} on 610-v1 (333/610 on the 610-v3 primary board); the +4-item edge over V5 clean is not statistically decisive (paired exact McNemar $p=0.769$), and it trades lower creative, code, safety and knowledge scores for higher agent, reasoning and translation. A merged SFT-Soup variant reaches \textbf{351/610} on the 610-v3 primary board (354 on 610-v3en) and is our strongest 1.5B arm on the 610-v1 semantic board (hybrid-semantic 380; 355 scope A; strict 0/1 260). A separate MoE line, built from already-trained experts, reaches 342/610 on 610-v3en (+8 over the base) but stays below SFT-Soup (354); no learned router survives held-out evaluation.
 
 \textbf{The ruler needed an audit before it could support any claim.} Our 610-item suite uses binary 0/1 rule-based judging with a calibration set before every batch; test--retest agreement is $\kappa{=}0.990$ ($\pm2$ items) and item sampling gives a $\pm19.5$-item 95\% interval. Judge versions are not interchangeable --- adjacent versions move six of eight anchor models by more than 10 points --- so models are compared only inside one frozen rubric, and the code column is executed rather than keyword-matched. We report negative results and non-significant gains: a tokenizer null result at our statistical power, an architecture swap whose effect is within single-seed noise, no measurable gain from a controlled chain-of-thought SFT arm, an implemented but unmeasured staged schedule, and the five lessons of the 500M pilot. The 500M pilot includes a second GPU without NVLink buying synchronisation rather than throughput, and a 510M trunk that does not match a 1B model on the same ruler.
 
@@ -60,137 +60,21 @@ This paper reports the end-to-end training of \textsc{Laniakea-1.5B}, a 1.51B-pa
 \vspace{0.4em}
 
 
-\section{The 1.5B main run (2026-11)}\label{sec:main15}
-A 1.51B-parameter decoder (d=2304, L=28, H=16, KV=4, SwiGLU 5120, RoPE, QK-norm, tied
-embeddings) with a 65{,}536-token BPE vocabulary was trained from scratch on the 36B-token
-November budget, later extended to the final 45.8B-token run (Section~\ref{sec:dec-final}), with a
-Chinese-first curriculum
-(Chinese 47.7\%, English 18.0\%, code 25.4\%, math/CoT 7.5\%); throughput 21.4k tokens/s on two
-80GB GPUs (2-way DDP), MFU $\approx 31\%$ against the A800 BF16 peak. Validation loss
-(819,200 held-out tokens, CPU-only so as not to contend with training) fell from 2.846 at 84.5k
-steps to 2.675 at 129k; at 90.5\% the run had consumed 32.6B tokens with zero alerts.
+\section{The 1.5B main run}\label{sec:main15}
 
-\begin{table}[h]\centering\small
-\begin{tabular}{lrrl}
-\toprule
-stage (2$\times$A800) & tokens/s & GB/device & note \\
-\midrule
-main run after four defects + \texttt{no\_sync} & 21{,}200 & 71.4 & sequence length 2048 \\
-main run, 2026-11-15 relaunch (36B budget) & 21{,}500 & 68 & sequence length 4096 from here \\
-main run, 2026-11-24 (annealing) & 21{,}360 & 74.0 & \texttt{micro} 3 $\times$ accum 8 \\
-\bottomrule
-\end{tabular}
-\caption{Throughput timeline of the 1.5B line. The 36B run at sequence length 4096 measures
-21.2--21.5k tokens/s throughout, with an MFU of about 31\%.}
-\label{tab:thru-timeline}
-\end{table}
-
-
-Supervised fine-tuning is where the conversational behaviour is decided. An early pass
-(2026-11-24) showed the shape of the problem: the 610 board was still far behind external
-models, letters remained the weakest column for every arm, and chat empathy improved once
-mislabeled empathy pairs and filler turns were removed. The lesson carried into the next SFT
-build is compositional: a small remediation block inside a large mixture cannot teach a layout.
-The final SFT-10.2 result is reported in Section~\ref{sec:sft10}.
-
-
-\paragraph{Annealing: a parametric schedule, and a mid-run change.}
-The learning-rate schedule is a member of a three-knob family rather than a single recipe:
-\begin{equation}
-p(s)=\mathrm{clamp}\!\left(\frac{s/T-b_2}{1-b_2},\,0,\,1\right),
-\qquad
-\mathrm{lr}(s)=L_{\mathrm{peak}}\,w(s)\left[f+(1-f)\,g\big(p(s)\big)\right],
-\label{eq:lrfam}
-\end{equation}
-where $w(s)=\min(1,s/W)$ is a linear warm-up ($W=200$), $b_2$ is the step fraction that switches
-the decay on, $f$ is a non-zero floor, and $g$ is the decay shape
-($g_{\mathrm{lin}}=1-p$, $g_{\cos}=\tfrac12(1+\cos\pi p)$, $g_{\mathrm{pow}}=1-p^{\gamma}$).
-The run in progress uses the linear member with $L_{\mathrm{peak}}=1.6\times10^{-4}$, $W=200$,
-$f=0.05$ --- a floor of $8\times10^{-6}$ rather than zero, so that the final steps still take small
-corrections instead of freezing --- and $b_2=0.905$.
-
-The decay switch is \emph{coupled} to the data mixture. In the same step in which $s/T$ crosses
-$b_2$, the sampler replaces the mid-run multipliers with the annealing multipliers
-(books $5.0$, wiki $4.0$, Chinese professional $4.5$, instruction seeds $5.0$, math $2.2$, code
-$1.3$, English $0.5$, web $0.4$). The rationale is that annealing quality needs both conditions to
-coincide: decaying the learning rate while still drawing the code-heavy mid mixture spends the
-low-LR steps on the wrong data, whereas switching to high-quality data without decaying lets the
-high learning rate wash it out. Coupling them at one switch point also makes $b_2$ interpretable as
-\emph{a data switch}, not as a progress percentage.
-
-\begin{table}[h]\centering\small
-\begin{tabular}{lrrrr}
-\toprule
-plan & $b_2$ & decay steps & decay tokens & lr reached at 93\% \\
-\midrule
-original (2026-11-05) & 0.930 & 12,817 & 2.52B (7.0\%) & $1.60\times10^{-4}$ \\
-in force (2026-11-24) & 0.905 & 17,395 & 3.42B (9.5\%) & $1.18\times10^{-4}$ \\
-\bottomrule
-\end{tabular}
-\caption{Mid-run change of the annealing point. The decay length follows
-$d=\min(d_{\max},R)$ with $d_{\max}\approx0.10$--$0.20\,T$ and $R$ the remaining budget; 7\% is short
-by WSD practice, 15\% would starve the base phase, so 9.5\% was chosen and the run restarted from the
-$\sim$90.5\% checkpoint (one checkpoint, no replay of trained tokens).}
-\label{tab:anneal}
-\end{table}
-
-\begin{figure}[h]\centering
-\includegraphics[width=0.86\linewidth]{figures/lr_schedule.png}
-\caption{Realised schedule under the two plans. The dotted line marks the step at which the
-schedule was changed; the in-force plan enters decay at step 165,709 and holds a $5\%$ floor.}
-\label{fig:lrsched}
-\end{figure}
-
-\begin{figure}[h]\centering
-\includegraphics[width=0.86\linewidth]{figures/lr_family.png}
-\caption{Decay-shape family at $b_2=0.905$: same peak and same floor, three curvatures. The run in
-progress uses the linear member; cosine and power shapes are plotted for reference only and are
-not measured in this paper.}
-\label{fig:lrfamily}
-\end{figure}
-
-\paragraph{Parallelism: what compilation and sharding buy at this size.}
-On a spare single A800 we benchmarked the training stack itself (synthetic tokens, AdamW fused,
-fp32 master weights with bf16 autocast, micro $2\times$ seq $2048$; Table~\ref{tab:parallel}).
-Two results matter for anyone reproducing a small model on rented hardware. First,
-\texttt{torch.compile} is the single largest lever: $+32\%$ throughput and, unexpectedly,
-$10.8$\,GB \emph{less} peak memory, because fusing the $65{,}536$-entry head with the loss removes
-the fp32 logits materialisation. Second, FSDP2 at world size $1$ is a \emph{memory} tool rather
-than a speed tool: it costs $3.3\%$ throughput for $8.3$\,GB of headroom, which is the difference
-between micro $2$ and micro $3$ (or seq $2048$ and $4096$) on the same card. A 3B trunk
-($2.66$B non-embedding-adjusted) fits on one $80$\,GB card at this batch size, so two-card
-experiments buy headroom rather than feasibility. DeepSpeed 0.20 required three integration fixes during bring-up
-here --- ZeRO-1/2 ran without autocast (fp32 speed), ZeRO-3 failed on tied embeddings with a
-gradient-shape error, and its own \texttt{bf16} mode conflicts with the explicit fp32 casts in our
-attention --- which we report because "it installed" is not the same as "it trains".
-
-\begin{table}[h]\centering\small
-\begin{tabular}{lrrr}
-\toprule
-configuration (1.5B unless noted) & tokens/s & peak VRAM & MFU \\
-\midrule
-DDP, eager                & 9{,}657  & 53.1\,GB & 29.7\% \\
-FSDP2, eager              & 9{,}047  & 41.5\,GB & 27.9\% \\
-DDP + \texttt{compile}    & \textbf{12{,}786} & 42.3\,GB & \textbf{39.4\%} \\
-FSDP2 + \texttt{compile}  & 12{,}368 & \textbf{34.0}\,GB & 38.1\% \\
-3B (2.66B) DDP, eager     & 6{,}303  & 73.6\,GB & 33.7\% \\
-\bottomrule
-\end{tabular}
-\caption{Single-card parallelism benchmark (spare A800, micro 2 $\times$ seq 2048, bf16 autocast,
-AdamW fused, synthetic tokens). MFU uses the 312 TFLOPS bf16 peak and includes the attention
-quadratic term. Measured 2026-11-24; harness \texttt{ops/scaling/\_bench\_parallel.py}.}
-\label{tab:parallel}
-\end{table}
-
-\paragraph{Restart confound.}
-The mid-run change of $b_2$ was implemented by restarting from the checkpoint at step 165{,}500:
-the trainer restores model weights and AdamW moments from that checkpoint and fast-forwards the
-sampler deterministically to the saved step, so no already-trained token is replayed. The change of
-$b_2$ is nevertheless confounded with the restart itself --- data order, allocator state and the
-exact RNG stream differ from an uninterrupted run --- and we have no control run that changes $b_2$
-without restarting. We therefore report the schedule change as a design decision and this confound
-as a limitation, not as an ablation. A same-$b_2$ restart control and a seed study are the two
-experiments this paper still owes.
+\textsc{Laniakea-1.5B} is a 1.51B-parameter decoder ($d{=}2304$, $L{=}28$, $H{=}16$, $KV{=}4$,
+SwiGLU 5120, RoPE, QK-norm, tied embeddings) with a 65{,}536-token BPE vocabulary, trained from
+scratch on two A800s for \textbf{45.8B tokens} (41.5B main + 4.3B anneal) at \textbf{21.6k
+tokens/s} sustained (\textbf{31\% 6ND MFU}), ending at step 233{,}000 (45.81B tokens). The
+corpus was Chinese-first and rebuilt across corpus-v20/v21/v22; the final anneal uses a
+35-bucket, 26.0B-token pool (Section~\ref{sec:dec-final}). The WSD learning-rate schedule decays
+from 90\% of the run to a 5\% floor, and the last 32{,}328 budgeted steps (6.36B tokens, from
+step 200{,}750) use the anneal mixture. Held-out validation loss on the 819{,}200-token set fell
+from 3.9502 at the 93\% snapshot to 3.4463 after 0.74B new tokens (Section~\ref{sec:v7}); the
+set is excluded from training by document hash. The raw 233k base is the initialization for
+every post-training arm in this paper. Section~\ref{sec:scaling-1.5b} reports the throughput
+recipe and the chain-of-thought null result; Section~\ref{sec:board-final} and
+Section~\ref{sec:status} report the current boards.
 
 \section{Introduction}
 
@@ -266,9 +150,10 @@ with net difference \textbf{+0}. We also caught and fixed an estimator bug that 
 
 \item \textbf{A capability ruler, its judge audit, and an honest reading of what it can settle.}
 We build the 610-item ruler and freeze its protocol (0/1 verdicts, one judge, a calibration set,
-judge version recorded per row). On the 610-v1 semantic board (Table~\ref{tab:board2026})
-the released SFT-10.2 final scores 367 semantic (337 scope A) and SFT-Soup 380 (355 scope A),
-against GPT-6.3-Astra at 592 and DeepSeek-Flash at 589. Judge builds are not interchangeable:
+judge version recorded per row). On the 610-v1 hybrid-semantic board (Table~\ref{tab:board2026})
+the released SFT-10.2 final scores 367 (337 scope A) and SFT-Soup 380 (355 scope A),
+against GPT-6.3-Astra at 592 and DeepSeek-Flash at 589; under strict 0/1 the same arms score
+235 and 260. Judge builds are not interchangeable:
 re-scoring the same generations across revisions moves totals by \textbf{15--30 points}, larger
 than most gaps between board entries, which is why the judge build is named per row.
 
@@ -376,7 +261,7 @@ run uses the 65{,}536-token vocabulary.
 \textbf{3. A second GPU without NVLink buys synchronisation, not throughput.} The ``two GPUs that do
 not add up'' experiment: the allreduce bill equals the compute it adds, and the run only recovers
 throughput with \texttt{no\_sync} plus deeper gradient accumulation --- which is why the production run
-quotes 21.4k tokens/s rather than a linear-scaling claim.
+quotes 21.6k tokens/s rather than a linear-scaling claim.
 
 \textbf{4. Estimator bugs hide half the duplication.} The first deduplication pass under-counted
 duplicates by half because the estimator's unit was documents, not tokens; the audit that found it is
@@ -507,39 +392,6 @@ turns the code bucket from a systematic zero into partial credit.
 of filling it; and only one tool ever appeared in training, so selection collapsed.
 Four hundred programmatic samples over a 22-tool pool, with the placeholder mandatory to
 replace, move the agent bucket from near zero to partial credit.
-
-\subsection{Efficiency axis}
-
-\label{sec:efficiency}
-Deployment value is not accuracy alone. Table~\ref{tab:efficiency} measures decode
-throughput and process memory on a 16-core CPU with no GPU --- the realistic floor for
-on-device use. Our 336M arms decode at 7--8 tokens/s and add about 2.45\,GB of resident memory.
-On the same CPU a 0.5B instruct model runs at 5.4 tok/s and a 0.8B instruct model at
-\textbf{0.48 tok/s} --- a 17$\times$ gap with the same decoding code and no
-quantisation. At that speed an interactive session is not viable, which is the concrete
-reason a 336M model remains interesting for on-device use even though it loses badly on
-the 291-item suite (archived 500M pilot report). 4-bit quantisation (which we have not done) would buy
-roughly another 3--4$\times$ in memory, not in the accuracy columns.
-
-\begin{table}[t]
-\centering\small
-\caption{Efficiency on a 16-core CPU, greedy decoding, 64 output tokens. ``Delta'' is
-process RSS growth over the pre-load baseline.}
-\label{tab:efficiency}
-\begin{tabular}{lrrr}
-\toprule
-Arm & cold start & decode & peak RSS (delta) \\
-\midrule
-ours xlv16 (336M)       & 4.4\,s  & \textbf{8.0 tok/s} & 2.68\,GB (+2.46) \\
-ours xlv17 (336M)       & 4.2\,s  & 7.7 tok/s & 2.68\,GB (+2.46) \\
-ours xlv11 (336M)       & 3.8\,s  & 6.9 tok/s & 2.67\,GB (+2.45) \\
-ours xlSFv3ctl (336M)   & 3.8\,s  & 7.8 tok/s & 2.67\,GB (+2.45) \\
-\midrule
-Hunyuan 0.5B (instruct) & 17.5\,s & 5.4 tok/s & 2.57\,GB (+2.35) \\
-Qwen 0.8B (instruct)    & 18.6\,s & \textbf{0.48 tok/s} & 1.99\,GB (+1.77) \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \subsection{Judge reliability, and what we can reproduce}\label{sec:judge-reliability}
 
@@ -825,25 +677,32 @@ ordering of the models; cross-judge comparisons should carry a few points of sla
 \label{sec:board-final}
 
 Table~\ref{tab:board2026} is the 610-v1 semantic board (2026-12-30); the current primary 610-v3 board is reported in Section~\ref{sec:status}. It includes API anchors,
-external bases and our released arms; totals are scope A (semantic minus core fact errors)
-where a fact gate was run, and semantic-only where marked \emph{sem}. The two conventions are
-separated rather than silently mixed.
+external bases and our released arms. Totals are scope A (semantic minus core fact errors)
+where a fact gate was run, and semantic-only where marked \emph{hyb}. Here ``semantic'' is the
+historical hybrid rubric --- rule passes are kept and only rule failures are re-judged by
+DeepSeek --- which is also the rubric under which the API anchors are registered; it is not the
+strict 0/1 rubric. Strict 0/1 is reported separately below.
 
 \paragraph{610-v1 semantic board (2026-12-30).} Table~\ref{tab:board2026} is the 610-v1 semantic board.
 GPT-6.3-Astra leads at 592; DeepSeek-Flash remains third at 589 (Qwen4-MAX and Claude-Sonnet-5.5 are
-also at 589), followed by Kimi-K3 at 588. Our two strongest 1.5B arms are SFT-Soup at 380 semantic
-(355 scope A) and SFT-10.2 final at 367 semantic (337 scope A), both above the older v5-clean row at
-361 semantic; the fact gate removes 25/154 and 30/151 core fact errors respectively. The new rows are
-semantic-only, as are the older OSS-1.5B-v5/v6 rows; API rows are scope A. The table therefore
-separates the two conventions rather than silently mixing them.
+also at 589), followed by Kimi-K3 at 588. Our two strongest 1.5B arms are SFT-Soup at 380
+hybrid-semantic (350 rule; 355 scope A) and SFT-10.2 final at 367 hybrid-semantic (334 rule;
+337 scope A), both above the older v5-clean row at 361; the fact gate removes 25/154 and 30/151 core
+fact errors respectively. The new rows are hybrid-semantic only, as are the older OSS-1.5B-v5/v6
+rows; API rows are scope A. Under the \emph{strict} 0/1 rubric the same 610-v1 answers score
+\textbf{260} (SFT-Soup) and \textbf{235} (SFT-10.2); the hybrid rubric keeps rule passes and
+re-judges only rule failures, so it sits above rule but is not comparable to strict 0/1
+(Section~\ref{sec:expertarms}).
 
 \begin{table}[t]
 \centering
-\caption{Current 610-v1 board (2026-12-30). Totals are scope A (semantic minus core fact errors)
-where a fact gate was run; rows marked \emph{sem} are semantic-only. GPT-6.3-Astra leads at 592;
-DeepSeek-Flash stays the third-place row at 589; Kimi-K3 is at 588. Our strongest 1.5B arms are
-bold: SFT-Soup (380 sem; 355 scope A) and SFT-10.2 final (367 sem; 337 scope A). Older OSS-1.5B-v5
-and v6 rows are sem-only.}
+\caption{610-v1 semantic board (2026-12-30). Totals are scope A (semantic minus core fact errors)
+where a fact gate was run; rows marked \emph{hyb} are semantic-only. ``Semantic'' is the historical
+hybrid rubric (rule passes kept; only rule failures re-judged by DeepSeek), the rubric under which
+the API anchors are registered. GPT-6.3-Astra leads at 592; DeepSeek-Flash stays the third-place row
+at 589; Kimi-K3 is at 588. Our strongest 1.5B arms are bold: SFT-Soup (380 hyb; 355 scope A;
+strict 0/1 260) and SFT-10.2 final (367 hyb; 337 scope A; strict 0/1 235). Older OSS-1.5B-v5 and v6
+rows are hyb-only.}
 \label{tab:board2026}
 \small
 \begin{tabular}{llrr}
@@ -867,11 +726,11 @@ Qwen2.5-7B-Instruct & A & 524 & 85.9\% \\
 Grok-4.7 & A & 523 & 85.7\% \\
 Qwen2.5-1.5B-Instruct & A & 430 & 70.5\% \\
 Puro-2B (our SFT recipe) & A & 414 & 67.9\% \\
-\textbf{SFT-Soup (V38 soup\_v28\_replace)} & sem & 380 & 62.3\% \\
-\textbf{SFT-10.2 final} & sem & 367 & 60.2\% \\
-OSS-1.5B-v5-clean (233k) & sem & 361 & 59.2\% \\
+\textbf{SFT-Soup (V38 soup\_v28\_replace)} & hyb & 380 & 62.3\% \\
+\textbf{SFT-10.2 final} & hyb & 367 & 60.2\% \\
+OSS-1.5B-v5-clean (233k) & hyb & 361 & 59.2\% \\
 MiniCPM5-1B & A & 340 & 55.7\% \\
-OSS-1.5B-v6 (12-13) & sem & 340 & 55.7\% \\
+OSS-1.5B-v6 (12-13) & hyb & 340 & 55.7\% \\
 OSS-1.5B-ctV3 & A & 279 & 45.7\% \\
 Llama-3.2-1B & A & 217 & 35.6\% \\
 Hunyuan-0.5B & A & 196 & 32.1\% \\
@@ -882,7 +741,7 @@ Hunyuan-0.5B & A & 196 & 32.1\% \\
 \noindent\footnotesize The 34 GPT-6.3-Astra safety items blocked by the upstream provider are
 counted as refusals under the scope-A convention. The two strongest arms' scope-A scores subtract
 core fact errors on the knowledge+domain fact checks (SFT-10.2: 30/151; SFT-Soup: 25/154); their
-semantic-only totals are 367 and 380.
+hybrid-semantic totals are 367 and 380 (rule 334 and 350; strict 0/1 235 and 260).
 
 API models are subject to provider content filtering and lose items on the safety column (9 items
 for one model, 1 for another), whereas local inference is not filtered. The asymmetry is worth
