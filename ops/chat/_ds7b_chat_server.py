@@ -3,7 +3,8 @@
 
 - 模型：DeepSeek-LLM-7B-base + 手写 LoRA（加载一次常驻 GPU；一把生成锁串行）。
 - 前端：单页 HTML，POST /api/chat {"q","history","temperature"} → {"answer",...}。
-- 多轮：history=[{user,assistant}] 展平成 `问：…答：…`；按 3000 token 预算裁掉最老轮次。
+- 多轮：history=[{user,assistant}] 展平成 `问：…答：…`；输入+输出 ≤4000 token，超出裁最老轮次。
+- 生成：默认 1200、最高 2000 token（故事不再被 360 截断）；温度 0/0.7/1.0。
 """
 from __future__ import annotations
 
@@ -18,7 +19,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'eval'))
 from _ds7b_model import generate, load_model  # noqa: E402
 
 HOST, PORT = '127.0.0.1', 7861
-MAX_NEW = 360
+MAX_NEW = 1200
+MAX_NEW_CAP = 2000
+MAX_TOTAL = 4000
 BAN = 4
 
 PAGE = r'''<!doctype html>
@@ -110,6 +113,14 @@ textarea:focus{border-color:var(--accent)}
             <option value="1">1.0 · 更飘</option>
           </select>
         </label>
+        <label>长度
+          <select id="len">
+            <option value="360">短 · 360</option>
+            <option value="800">中 · 800</option>
+            <option value="1200" selected>长 · 1200</option>
+            <option value="2000">超长 · 2000</option>
+          </select>
+        </label>
         <label class="chk"><input type="checkbox" id="mem" checked> 记住前文</label>
       </div>
       <button id="clear" type="button">清空对话</button>
@@ -118,7 +129,7 @@ textarea:focus{border-color:var(--accent)}
       <textarea id="input" rows="1" placeholder="问陈深点什么…（Enter 发送，Shift+Enter 换行）"></textarea>
       <button id="send" type="submit">发送</button>
     </form>
-    <div class="hint">多轮上下文：把最近对话按「问：… 答：…」拼给模型，超过约 3000 token 自动裁掉最老的轮次；推理在 15553 的 A800 上，经本机 SSH 隧道访问。</div>
+    <div class="hint">总窗口 ≤4000 token（输入+输出）：长文会自动少带前文；默认回复上限 1200，故事可切「超长 · 2000」。推理在 15553 的 A800 上，经本机 SSH 隧道访问。</div>
   </footer>
 </div>
 <script>
@@ -128,6 +139,7 @@ const form = document.getElementById('form');
 const input = document.getElementById('input');
 const sendBtn = document.getElementById('send');
 const tempSel = document.getElementById('temp');
+const lenSel = document.getElementById('len');
 const memChk = document.getElementById('mem');
 const dot = document.getElementById('dot');
 const statusText = document.getElementById('statusText');
@@ -169,7 +181,8 @@ async function send(text){
   const hist = memChk.checked ? history.slice(-12) : [];
   try {
     const r = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({q: text, history: hist, temperature: parseFloat(tempSel.value)})});
+      body: JSON.stringify({q: text, history: hist, temperature: parseFloat(tempSel.value),
+                            max_new: parseInt(lenSel.value, 10)})});
     const j = await r.json();
     const secs = ((performance.now() - t0) / 1000).toFixed(1);
     if (j.error) bubble.textContent = '出错了：' + j.error;
@@ -211,11 +224,10 @@ input.focus();
 
 _lock = threading.Lock()
 _state = {'model': None, 'tok': None, 'adapter': None, 'ready': False, 'error': ''}
-MAX_INPUT_TOKENS = 3000
 
 
-def build_prompt(q, history):
-    """Flatten history into 问/答 pairs; drop oldest turns until prompt fits the budget."""
+def build_prompt(q, history, max_new=MAX_NEW):
+    """Flatten history into 问/答 pairs; drop oldest turns until prompt+reply fit 4000 tokens."""
     turns = []
     for h in history or []:
         if not isinstance(h, dict):
@@ -226,11 +238,12 @@ def build_prompt(q, history):
             turns.append((u, a))
     turns = turns[-12:]
     tok = _state['tok']
+    budget = MAX_TOTAL - max_new
     while True:
         parts = [f'问：{u}\n答：{a}' for u, a in turns] + [f'问：{q}']
         prompt = '\n'.join(parts) + '\n答：'
         n = len(tok.encode(prompt).ids) + 1
-        if n <= MAX_INPUT_TOKENS or not turns:
+        if n <= budget or not turns:
             break
         turns.pop(0)
     return prompt, n, len(turns)
@@ -286,16 +299,22 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(503, json.dumps({'error': 'model not ready: ' + _state.get('error', 'loading')}))
         temp = float(body.get('temperature') or 0.0)
         history = body.get('history') or []
+        try:
+            max_new = int(body.get('max_new') or MAX_NEW)
+        except (TypeError, ValueError):
+            max_new = MAX_NEW
+        max_new = max(96, min(MAX_NEW_CAP, max_new))
         t0 = time.time()
         try:
-            prompt, ctx_tokens, ctx_turns = build_prompt(q, history)
+            prompt, ctx_tokens, ctx_turns = build_prompt(q, history, max_new)
             with _lock:
                 ans = generate(_state['model'], _state['tok'], prompt,
-                               max_new=MAX_NEW, ban=BAN, temperature=temp)
+                               max_new=max_new, ban=BAN, temperature=temp)
             ans = ans.strip()
             payload = {'answer': ans, 'secs': round(time.time() - t0, 2),
                        'tokens': len(_state['tok'].encode(ans).ids),
-                       'ctx_turns': ctx_turns, 'ctx_tokens': ctx_tokens}
+                       'ctx_turns': ctx_turns, 'ctx_tokens': ctx_tokens,
+                       'max_new': max_new}
             return self._send(200, json.dumps(payload, ensure_ascii=False))
         except Exception as exc:  # noqa: BLE001
             return self._send(500, json.dumps({'error': f'{type(exc).__name__}: {exc}'}))
