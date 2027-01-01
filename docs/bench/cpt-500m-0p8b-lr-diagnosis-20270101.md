@@ -127,3 +127,18 @@ agent 17→12、english 9→6、translation 4→0、eq 15→13、code 1→0、cr
 - 当前 ② run（v3_r15 + lr 4e-6）不受影响：清理时 step ~4,000、37.2k tok/s、GPU 25G/100%。
 - 另：002 上本地→002 的 LoRA 传输太慢（~0.05–0.4MB/s，被两笔快照搬运挤占），已清掉不完整 `/root/_ds7b_lora.pt`；LoRA 完整副本在本地 `.cache/cpt_audit/` 和 15553 `/root/_ds7b_lora.pt`，待网络空闲再给 002 补一份。
 
+### 5.6 事故与修复：清理 mix v1 打断 v3 符号链接，② 崩在 step ~4,000（2027-01-01 11:45 服务器）
+
+- 现象：②（mix_v3_r15 + lr 4e-6）跑到 step 4,000 后崩溃：`FileNotFoundError: /root/autodl-tmp/moe500_mix_v3_r15/new_reasoning/clean__part-000.bin`；GPU 空闲、无 ckpt 落盘（首个里程碑才 0.2B）。
+- 根因：§5.5 清理删了 `moe500_mix`（v1），而 `moe500_mix_v3` 有 **5 个 shard 是经 v2→v1 的符号链接**：`code_clean/clean__part-000.bin`、
+  `new_reasoning/clean__part-000.bin`、`new_english/fineweb_edu-000.bin`、`encyclopedia/zh_edu-000.bin`、`old_wiki/clean__part-000.bin`
+  （其余 profile 是实体/其他链接；崩溃在第一次抽到这些 profile 时）。
+- 修复：从 002 的 `corpus-knowledge-cpt` 源文件 rsync 回 15553 `moe500_mix_v3`（原路径）：
+  `cpt_new/reasoning/clean__part-000.bin` 174,693,408B、`cpt_new/english/fineweb_edu-000.bin` 200,000,908B、
+  `cpt_v19/new_encyclopedia/zh_edu-000.bin` 118,762,960B、`corpus-v2-full-v8ianneal-fixed2/new_foreign_code/clean__part-000.bin` 400,395,498B、
+  `cpt800m_round2/wiki/clean__part-000.bin` 183,073,950B（合计 ~1.08GB）；v2 的对应链接改指 v3；`find -L ... -type l` 在 v3/r15 下已无坏链。
+- 另清 `moe500_mix_v2` 的旧链接（v2 unused，old_wiki 目录不存在那条 ln 失败，无害）。
+- ② **12:03:36 服务器（11:03 本地）重新开跑**（同参数、同 seed、从 step 1）；日志 `/root/_cpt_500m_800m_v3r15_lr4e6.log`
+  （崩溃日志存 `_cpt_500m_800m_v3r15_lr4e6_crash1.log`）；0.2B 守门 ETA ≈ 本地 **12:35**。
+- 教训：删任何 mix 目录前先 `find -L <mix> -type l` 查坏链/反查被引用；`moe500_mix` v1 虽然权重旧、但它是 v3 5 个 shard 的源头，不能算"低价值"——已从 002 源恢复。
+
