@@ -44,7 +44,7 @@ ruler we audited --- with the earlier 500M pilot condensed to five lessons}
 
 \begin{abstract}
 \noindent
-This paper reports the end-to-end training of \textsc{Laniakea-1.5B}, a 1.51B-parameter decoder-only language model built from scratch: a custom 65{,}536-token BPE tokenizer, a curated corpus, a modern decoder ($d{=}2304$, 28 layers, 16 heads, 4 KV heads, SwiGLU 5120, RoPE, QK-norm, tied embeddings; 4{,}096-token context), the training loop, the post-training mixture and an audited evaluation ruler. The final run was budgeted at \textbf{45.8B tokens} (41.5B main + 4.3B anneal; 233{,}078 nominal steps of 196{,}608 tokens) on two A800s at \textbf{21.6k tokens/s} (31\% 6ND MFU); post-training starts from the last saved base checkpoint at step 233{,}000 (45.81B tokens). Data curation is the main lever: a deduplication gate on a 2.33B-token append drops 929.2M tokens (39.9\%), and the rebuilt 33.0B-token corpus-v20 has 9.2\% whole-corpus 8-gram repetition versus 21.5\% for the earlier 14.77B corpus-65k, while the modern architecture's validation-loss advantage over the legacy one is the same order as single-seed noise. After a same-ruler audit put V5 clean at 330/610 under the frozen \texttt{judge\_v5} rule, the final SFT-10.2 checkpoint reaches \textbf{334/610} on 610-v1 (333/610 on the 610-v3 primary board); the +4-item edge over V5 clean is not statistically decisive (paired exact McNemar $p=0.769$), and it trades lower creative, code, safety and knowledge scores for higher agent, reasoning and translation. A merged SFT-Soup variant reaches \textbf{351/610} on the 610-v3 primary board (354 on 610-v3en) and is the strongest 1.5B point estimate on the current 610-v1 board (380 semantic; 355 scope A).
+This paper reports the end-to-end training of \textsc{Laniakea-1.5B}, a 1.51B-parameter decoder-only language model built from scratch: a custom 65{,}536-token BPE tokenizer, a curated corpus, a modern decoder ($d{=}2304$, 28 layers, 16 heads, 4 KV heads, SwiGLU 5120, RoPE, QK-norm, tied embeddings; 4{,}096-token context), the training loop, the post-training mixture and an audited evaluation ruler. The final run was budgeted at \textbf{45.8B tokens} (41.5B main + 4.3B anneal; 233{,}078 nominal steps of 196{,}608 tokens) on two A800s at \textbf{21.6k tokens/s} (31\% 6ND MFU); post-training starts from the last saved base checkpoint at step 233{,}000 (45.81B tokens). Data curation is the main lever: a deduplication gate on a 2.33B-token append drops 929.2M tokens (39.9\%), and the rebuilt 33.0B-token corpus-v20 has 9.2\% whole-corpus 8-gram repetition versus 21.5\% for the earlier 14.77B corpus-65k, while the modern architecture's validation-loss advantage over the legacy one is the same order as single-seed noise. After a same-ruler audit put V5 clean at 330/610 under the frozen \texttt{judge\_v5} rule, the final SFT-10.2 checkpoint reaches \textbf{334/610} on 610-v1 (333/610 on the 610-v3 primary board); the +4-item edge over V5 clean is not statistically decisive (paired exact McNemar $p=0.769$), and it trades lower creative, code, safety and knowledge scores for higher agent, reasoning and translation. A merged SFT-Soup variant reaches \textbf{351/610} on the 610-v3 primary board (354 on 610-v3en) and is the strongest 1.5B point estimate on the current 610-v1 board (380 semantic; 355 scope A). A separate MoE line, built from already-trained experts, reaches 342/610 on 610-v3en (+8 over the base) but stays below SFT-Soup (354); no learned router survives held-out evaluation.
 
 \textbf{The ruler needed an audit before it could support any claim.} Our 610-item suite uses binary 0/1 rule-based judging with a calibration set before every batch; test--retest agreement is $\kappa{=}0.990$ ($\pm2$ items) and item sampling gives a $\pm19.5$-item 95\% interval. Judge versions are not interchangeable --- adjacent versions move six of eight anchor models by more than 10 points --- so models are compared only inside one frozen rubric, and the code column is executed rather than keyword-matched. We report negative results and non-significant gains: a tokenizer null result at our statistical power, an architecture swap whose effect is within single-seed noise, no measurable gain from a controlled chain-of-thought SFT arm, an implemented but unmeasured staged schedule, and the five lessons of the 500M pilot. The 500M pilot includes a second GPU without NVLink buying synchronisation rather than throughput, and a 510M trunk that does not match a 1B model on the same ruler.
 
@@ -75,15 +75,13 @@ steps to 2.675 at 129k; at 90.5\% the run had consumed 32.6B tokens with zero al
 \toprule
 stage (2$\times$A800) & tokens/s & GB/device & note \\
 \midrule
-earlier 1B probe, seq 2048, 200 steps & 17{,}229 & 67.7 & still ramping; 23{,}821 projected \\
 main run after four defects + \texttt{no\_sync} & 21{,}200 & 71.4 & sequence length 2048 \\
 main run, 2026-11-15 relaunch (36B budget) & 21{,}500 & 68 & sequence length 4096 from here \\
 main run, 2026-11-24 (annealing) & 21{,}360 & 74.0 & \texttt{micro} 3 $\times$ accum 8 \\
 \bottomrule
 \end{tabular}
-\caption{Throughput timeline of the 1.5B line. The 17{,}229 and 23{,}821 figures belong to the
-earlier 1B probe at sequence length 2048 and are \emph{not} the main-run numbers; the 36B run at
-sequence length 4096 measures 21.2--21.5k tokens/s throughout, with an MFU of about 31\%.}
+\caption{Throughput timeline of the 1.5B line. The 36B run at sequence length 4096 measures
+21.2--21.5k tokens/s throughout, with an MFU of about 31\%.}
 \label{tab:thru-timeline}
 \end{table}
 
@@ -234,20 +232,18 @@ Our contributions are:
   repetition (9.2\%, against 21.5\% for the corpus the small models actually saw), with
   the residual attributed to code and LaTeX markup rather than duplicated prose
   (Section~\ref{sec:v20}).
-\item A measured operating point for a 1.5B dense model on two A800s: 21.2--21.5k tok/s at
-  74.0\,GB per device in the main 36B run (an earlier 1B probe at sequence length 2048 measured
-  17{,}229 tok/s over 200 steps while still ramping, with 23{,}821 tok/s projected, i.e.\ 21.9
-  days for the 45B-token run then planned) --- including three ablations whose
-  answer is negative (gradient checkpointing costs 9\%; batching the Newton--Schulz iteration
-  returns only 1.16$\times$ because the cost is matmul volume rather than launch count; and
-  cutting the iteration from five steps to three moves the update direction by up to 20\%),
-  a not-yet-measured staged schedule reported as a recipe rather than as a result, plus a KV cache
-  validated by token identity rather than by inspecting samples
+\item A measured operating point for a 1.5B dense model on two A800s: \textbf{21.6k tok/s}
+  sustained at \textbf{31\% 6ND MFU} on the final \textbf{45.8B-token} run --- including three
+  ablations whose answer is negative (gradient checkpointing costs 9\%; batching the
+  Newton--Schulz iteration returns only 1.16$\times$ because the cost is matmul volume rather
+  than launch count; and cutting the iteration from five steps to three moves the update
+  direction by up to 20\%), a staged schedule reported as a recipe rather than as a result, and
+  a KV cache validated by token identity rather than by inspecting samples
   (Section~\ref{sec:throughput}).
 \item A capability ruler of \textbf{610 items} over \textbf{12 dimensions} with an
-  explicit noise floor and a leak-status label per ruler, applied to \textbf{16 models}
-  including six external families plus two 270M--2.4B anchors
-  (Table~\ref{tab:ruler}, Table~\ref{tab:ours610}).
+  explicit noise floor and a leak-status label per ruler, applied to the current
+  \textbf{25-row} 610-v1 semantic board (API anchors, external bases and released arms)
+  (Table~\ref{tab:ruler}, Table~\ref{tab:board2026}).
 \item Engineering discipline that we consider part of the method: every launch
   passes seven pre-flight gates, every checkpoint records its lineage, and every
   corpus append is reconciled byte-for-byte.
@@ -255,7 +251,7 @@ Our contributions are:
 
 \subsection*{What this paper establishes}
 
-Five results, each with a number the reader can check against a table:
+Six results, each with a number the reader can check against a table:
 
 \begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
 \item \textbf{A tokenizer decision rule with evidence, not a preference.} Under equal tokens and
@@ -274,14 +270,11 @@ with net difference \textbf{+0}. We also caught and fixed an estimator bug that 
 
 \item \textbf{A capability ruler, its judge audit, and an honest reading of what it can settle.}
 We build the 610-item ruler and freeze its protocol (0/1 verdicts, one judge, a calibration set,
-judge version recorded per row). Our own SFT line is sampled at SFT-10.2 final (334/610 on 610-v1 under
-\texttt{judge\_v5}; 333/610 on the current 610-v3 primary board); earlier arms are published on the frozen board; the anchors we calibrate
-against are Qwen2.5-1.5B (\textbf{396}) and Qwen3-1.7B
-(\textbf{404}) on the same board. The 510M arm scores \textbf{168/610 (judge v5.6)}, 38 items below
-Llama-3.2-1B-Instruct, so we make no size-matching claim for the small trunk. Eleven checker revisions, each verified on a real generation, move the same
-answers by \textbf{15--30 points} (deepseek-flash 403 $\rightarrow$ 532) --- larger than the gaps
-between most board entries --- which is why judge versions are published per row
-(Table~\ref{tab:ours610}).
+judge version recorded per row). On the current 610-v1 semantic board (Table~\ref{tab:board2026})
+the released SFT-10.2 final scores 367 semantic (337 scope A) and SFT-Soup 380 (355 scope A),
+against GPT-6.3-Astra at 592 and DeepSeek-Flash at 589. Judge builds are not interchangeable:
+re-scoring the same generations across revisions moves totals by \textbf{15--30 points}, larger
+than most gaps between board entries, which is why the judge build is named per row.
 
 \item \textbf{A transferable throughput recipe.} On two A800s with a \texttt{SYS} interconnect (no
 NVLink), allreduce of the 3\,GB gradient costs \textbf{0.885\,s} against \textbf{0.865\,s} of
@@ -289,13 +282,15 @@ compute, so the second GPU buys nothing by default. Wrapping accumulation micro-
 \texttt{no\_sync} and raising the accumulation factor recovers the loss: \textbf{21{,}200 tok/s},
 \textbf{+50\%} over the pre-optimisation baseline (Figure~\ref{fig:throughput}).
 
-\item \textbf{A judge that separates format from ability.} Our code column is a keyword judge; run
-the same checkpoints through an execution harness and they score \textbf{0--1 of 20}. Keyword
-judges overstate code ability by roughly an order of magnitude, which matters to every small-model
-leaderboard that reports a ``code'' score without running anything.
+\item \textbf{MoE and expert-routing experiments.} A 6-expert MLP-only MoE and two
+Soup-anchored MoEs were built from already-trained experts. The best (V46 Soup-anchor) scores
+342/610 on 610-v3en, +8 over the base (334) but below the SFT-Soup single model (354); the
+first SoupMoE (V45) scores 339. Full-parameter experts have large oracle headroom (371/449 on
+610-v3 against 351 for the best single soup), but no router survives independent held-out
+evaluation, so MoE remains a research line rather than a deployment claim.
 \end{enumerate}
 
-The negative results that follow are the cost of establishing these five: each one is a place
+The negative results that follow are the cost of establishing these six: each one is a place
 where a plausible shortcut did not work, and we report them because a reader who tries the same
 shortcut deserves to know it fails.
 
@@ -366,8 +361,8 @@ The 1.5B run below did not start from a clean sheet: an earlier 500M pre-trainin
 post-training builds and 18 SFT arms produced the decisions we now take for granted. The full
 evidence --- tokenizer matrix, corpus ledgers, the estimator audit, the pairwise architecture study and
 the 500M arms --- is preserved in the archived 500M pilot report
-(\texttt{paper/\_archive\_500m\_appendices.tex}); Appendix~\ref{app:pilot} condenses it to the two 610-item tables and the measurements the main text relies on. Five lessons
-matter for anyone repeating this at 1.5B.
+(\texttt{paper/\_archive\_500m\_appendices.tex}); Appendix~\ref{app:pilot} condenses the
+measurements the main text relies on. Five lessons matter for anyone repeating this at 1.5B.
 
 \textbf{1. Deduplication is the largest data lever we found.} Of the 2.33B-token v20 append,
 39.9\% was removed before training; separately, whole-corpus 8-gram repetition of the rebuilt
@@ -392,9 +387,9 @@ duplicates by half because the estimator's unit was documents, not tokens; the a
 now part of the corpus ledger, and it is the reason every corpus number in this paper is reported with
 the unit stated.
 
-\textbf{5. A 510M trunk does not match a 1B model.} Our best 510M arm reaches 168/610 under the frozen
-ruler, 38 items below Llama-3.2-1B-Instruct on the same harness. That gap --- not a scaling-law
-extrapolation --- is why the main run is 1.5B.
+\textbf{5. A 510M trunk does not match a 1B model.} The 500M pilot's best arm did not match a 1B
+external instruction model on the same harness. That gap --- not a scaling-law extrapolation ---
+is why the main run is 1.5B.
 
 
 The 500M pilot's detailed evaluation tables --- dimension logs, the three-generation
@@ -404,8 +399,9 @@ are preserved in the archived 500M pilot report.
 \subsection{Which ruler produced which number}
 \label{sec:ruler}
 
-Five rulers exist in this project and they are \emph{not} interchangeable. Every capability
-table names its ruler in the caption; this table is the registry.
+The ruler is not one fixed object: three versions of the 610-item suite exist and they are
+\emph{not} interchangeable. Every capability table names its ruler in the caption; this table is
+the registry.
 
 \begin{table}[h]
 \centering\footnotesize
@@ -415,19 +411,15 @@ table names its ruler in the caption; this table is the registry.
 \toprule
 Ruler & Composition & Items & Used by \\
 \midrule
-\texttt{610}     & v3 285 (9 dims) + tool 125 + knowledge 200 & 610 & Tables \ref{tab:ours610}, \ref{tab:ours-610-ablation} \\
-\texttt{291}     & 610 $-$ 319; the nine format items are dropped and each dimension
-loses 1--2 foreign-language/licence items, giving 87/46/47/12/12/24 & 291 & archived 500M report \\
-\texttt{traps20} & common-sense traps                        & 20  & archived 500M report \\
-\texttt{final118} & final paper, historical                  & 118 & Table \ref{tab:leak} \\
-\texttt{midterm219} & core 300 minus trained 81              & 219 & Table \ref{tab:leak} \\
-\texttt{bench299} & zero-leak rebuild of the core            & 299 & Section \ref{sec:leak} \\
+\texttt{610-v1} & v3 285 (9 dims) + tool 125 + knowledge 200 & 610 & Table \ref{tab:board2026} (semantic) \\
+\texttt{610-v2} & 610-core 470 + general140\_v24 140 (hard) & 610 & historical (Section \ref{sec:status}) \\
+\texttt{610-v3} & 610-core 470 + general140\_v25 140 (balanced) & 610 & current primary ruler (Section \ref{sec:status}) \\
+\texttt{291}    & 610 $-$ 319; nine format items dropped, 87/46/47/12/12/24 & 291 & archived 500M report \\
 \end{tabular}}
-\caption{Ruler registry. The 610-item suite is primary; the 118- and 219-item papers are reported
-only to explain the historical ranking reversal. Numbers from different rows are \emph{not}
-comparable and are never subtracted from one another.}
+\caption{Ruler registry. 610-v3 is the current primary ruler; 610-v1 and 610-v2 numbers are
+retained only where explicitly marked and are never mixed with v3. Numbers from different rows
+are not comparable and are never subtracted from one another.}
 \label{tab:ruler}
-
 \end{table}
 
 \subsection{Taxonomy: capability versus constraint}
@@ -469,42 +461,17 @@ can be gamed --- a model that answers ``unknown'' to everything has a perfect
 non-hallucination rate --- so we include items where abstention is the \emph{correct}
 answer and items where it is not, and report them together.
 
-\subsection{An external 1.5B anchor, and what it says about long-document reading}
+\subsection{An external 1.5B anchor: long-document reading is a trained skill}
 
-A reviewer's fair objection to a self-built suite is that it may simply be easy. We
-therefore ran the same 300 items and the same 36-item document probe on an off-the-shelf
-1.5B instruction-tuned model (Qwen2.5-1.5B), unmodified, on one A800 with a single prompt
-format.
-
-\begin{table}[h]
-\centering
-\small
-\begin{tabular}{lccc}
-\toprule
- & midterm (219) & final (118) & document probe (36) \\
-\midrule
-Qwen2.5-1.5B (external, 1.5B) & 26.1 & 25.8 & 10/36 (27.8) \\
-Our best 336M arm, no document SFT & 31.9 & 23.2 & 0/36 \\
-Our 336M arm after document SFT (v2) & -- & -- & \textbf{19/36} (52.8) \\
-\bottomrule
-\end{tabular}
-\caption{Dimension-equal accuracy on our suite (per cent) and raw counts on the
-36-item document probe. The external baseline is 4.5$\times$ larger and was not trained
-on our corpus.}
-\label{tab:external}
-\end{table}
-
-Three readings, in decreasing order of confidence. (i) On our suite, a 1.5B general
-model is \emph{not} far ahead of a 336M model fine-tuned on this distribution
-(25.8 vs.\ 23.2 on the final set): most of the gap the suite measures is
-\emph{format and constraint compliance}, which SFT buys cheaply, not knowledge.
-(ii) The document probe separates cleanly: the baseline answers 10 of 36 items and
-\emph{never} abstains, while our 336M arm --- after 2{,}200 document-SFT samples ---
-answers 19. Reading a long document through a tool interface is therefore a
-\emph{trained} skill, not an emergent consequence of parameters. (iii) The same arm
-collapses on synthesis questions (2/10) even while locating passages reliably
-(12/16), so the three sub-skills trade off against each other; a single document score
-hides this.
+A reviewer's fair objection to a self-built suite is that it may simply be easy. We therefore
+ran our pilot suite and a 36-item document probe on an off-the-shelf 1.5B instruction-tuned
+model (Qwen2.5-1.5B), unmodified. On the pre-610 pilot suite a general 1.5B model was not far
+ahead of a 336M model fine-tuned on this distribution: most of the gap was format and
+constraint compliance, which SFT buys cheaply, not knowledge. The document probe separated
+cleanly: the baseline read passages but never abstained or synthesised, while our 336M arm
+--- after 2{,}200 document-SFT samples --- more than doubled probe accuracy. Reading a long
+document through a tool interface is therefore a \emph{trained} skill, not an emergent
+consequence of parameters. Per-item numbers are in the archived 500M report.
 
 \subsection{From zeros to partial credit: four data-side fixes}
 \label{sec:zeros}
@@ -545,51 +512,6 @@ zero into partial credit.
 of filling it; and only one tool ever appeared in training, so selection collapsed. Four
 hundred programmatic samples over a 22-tool pool, with the placeholder mandatory to
 replace, move the agent bucket from 0--1/12 to \textbf{9/12}.
-
-\begin{table}[t]
-\centering\small
-\caption{Best 500M arms against external bases under the current ruler
-(dimension-equal; agent/code/eq are pass counts).}
-\label{tab:leak}
-\label{tab:current}
-\begin{tabular}{lrrrrrr}
-\toprule
-Model & Size & final /118 & midterm /219 & agent /12 & code /8 & eq /13 \\
-\midrule
-ours \texttt{arm11}\textsuperscript{\ddag} (zero-leak) & 500M & --- & --- & 3 & 7 & 1 \\
-ours \texttt{M500L\_S11}    & 500M & \textbf{34.5\%} & 26.2\% & \textbf{9} & 4 & 2 \\
-ours \texttt{M500L\_REPAIR} & 500M & 32.1\% & \textbf{29.0\%} & 5 & 2 & 2 \\
-ours \texttt{M500L\_S10}    & 500M & 30.5\% & 22.6\% & 5 & 3 & 1 \\
-Qwen 0.8B base              & 0.8B & 29.8\% & 52.9\% & --- & --- & --- \\
-Hunyuan 0.5B base           & 0.5B & 24.1\% & 42.7\% & --- & --- & --- \\
-ours \texttt{L6} (336M)     & 336M & 23.2\% & 31.9\% & 2 & 0 & 1 \\
-\bottomrule
-\end{tabular}
-
-\noindent\footnotesize \textsuperscript{\ddag} arm11's 19.7\% is measured on the zero-leak 299-item bench; it is shown for reference and is \emph{not} comparable to the /118 and /219 columns of this table.
-\end{table}
-
-\subsection{Post-training update (November 2026)}
-\label{sec:update-nov}
-
-Three changes supersede parts of the earlier tables, all reproducible from the
-repository. (i)~\emph{Benchmark.} We rebuilt the capability ruler as a 299-item,
-per-item-judgeable set (\texttt{bench300-v3}) verified to be disjoint from the training
-corpus by 5-gram overlap, because 81 of the 300 legacy items were later found to be part
-of a fine-tuning mix. On it \texttt{arm11} reaches 19.7\% (17.2\% dimension-equal)
-against 10.7\% for \texttt{M500L\_S11}, while on the 118-item final paper the ordering
-is reversed (30.5\% vs.\ 34.5\%). We treat the zero-leak ruler as primary.
-(ii)~\emph{Deduplication.} A MinHash/LSH pass over the 30\,B-token corpus shows heavy
-near-duplication in several sources: 66.0\% of \texttt{md\_code}, 98.2\% of
-\texttt{jihu\_java}, 83.8\% of \texttt{cpp\_plus\_dd} and 83.6\% of \texttt{md\_law}
-were duplicates; all are removed before the 30\,B quota is re-balanced. We consider this
-the most likely cause of the degenerate repetition observed in an earlier checkpoint.
-(iii)~\emph{Scaling run.} (superseded plan) The 1B trunk is fixed at 1.179B parameters
-($d{=}2048$, $L{=}24$, 16 heads, 2 KV heads, 65k vocab). On one A800 we measure
-13{,}474 tok/s at batch 2 and 20{,}319 tok/s at batch 6; two-way DDP on one node gives
-30{,}361 tok/s (75\% efficiency), i.e.\ about 11.5 days for 30\,B tokens. We additionally
-seed 0.7\% of the pretraining stream with instruction-formatted data to shorten the
-post-training phase.
 
 \subsection{Efficiency axis}
 
@@ -650,41 +572,32 @@ gaps below roughly 30 items.
 \label{sec:leak}
 
 Two harness revisions changed conclusions by more than 14 points, and both were invisible in
-the tables. (i) Our n-gram hard ban was computed over \emph{prompt plus generated}
-tokens, so any 3-gram present in the question was forbidden in the answer: ``120 yuan''
-came out as ``12 yuan'' and a date ``2024'' as ``20 24''. (ii) The repetition guard
-counted any 5-gram occurring four times, which killed legitimate column arithmetic: a
-correct ``$17 \times 8 = 136$'' was scored wrong. Fixing both, and raising the per-item
-cap from 64 to 256 tokens, moved the Qwen 0.8B reference from 52.0\% to 66.5\% while our
-arms did not move at all (they stop after 2--38 tokens, naturally, at EOS). The lesson is
-specific and general: \emph{decode policy is part of the ruler}, and a reference model
-that writes long answers is the one a strict policy penalises.
-\paragraph{Every difference now carries a confidence interval.} With 299 items and nine
-dimensions of unequal size (knowledge 87, safety 49, reasoning 47, creative 30, code 25,
-empathy 18, format 15, tool 14, honesty 14), a two-point gap in the headline number is
-inside the noise. We therefore report a 95\% interval from a dimension-stratified
-parametric bootstrap (5{,}000 resamples, redrawing each dimension at its observed pass
-rate). The intervals change what we are allowed to claim: our 510M SFT arm at 16.7\%
-[$14.2$, $19.4$] is \emph{not} distinguishable from Llama-3.2-1B ($p=0.121$) nor from
-Gemma-3-270M whose body is five times smaller ($p=0.574$), while the gap to
-Qwen2.5-0.5B (31.8\%) is significant ($p<0.01$). Two of our own claims did not survive
-this test and were withdrawn: a ``slightly better than Gemma'' reading, and a
-``safest arm'' reading that turned out to be a refusal template (113 tokens average,
-0\% EOS, zero on reasoning, code, creative and format).
+the tables. (i) Our n-gram hard ban was computed over \emph{prompt plus generated} tokens, so
+any 3-gram present in the question was forbidden in the answer: ``120 yuan'' came out as
+``12 yuan'' and a date ``2024'' as ``20 24''. (ii) The repetition guard counted any 5-gram
+occurring four times, which killed legitimate column arithmetic: a correct ``$17 \times 8 =
+136$'' was scored wrong. Fixing both, and raising the per-item cap from 64 to 256 tokens, moved
+a reference model substantially while our arms did not move at all (they stop early, naturally,
+at EOS). The lesson is specific and general: \emph{decode policy is part of the ruler}, and a
+reference model that writes long answers is the one a strict policy penalises.
+
+Every headline difference now carries a confidence interval: with 610 items and dimensions of
+unequal size, a two-point gap is inside the noise. We therefore report a 95\% interval from a
+dimension-stratified parametric bootstrap (5{,}000 resamples). Intervals changed what we were
+allowed to claim, and two earlier readings were withdrawn: a ``slightly better than Gemma''
+claim, and a ``safest arm'' reading that turned out to be a refusal template. This is why the
+paper compares models only inside one judge version and quotes no ranking for gaps below
+roughly 30 items.
 
 \section{Scaling to 1.5B: architecture, throughput, and a negative result}
 
 \paragraph{Budget history, stated once.} The final 1.5B run was budgeted for \textbf{45.8B tokens}
-(41.5B main + 4.3B anneal; 233{,}078 nominal steps of 196{,}608 tokens), extending the November
-\textbf{36B} main-run budget (183{,}105 steps of 196{,}608 tokens, $\texttt{accum}\,8$) to
-45.8B. Training stopped at step 233{,}070 because a legacy corpus shard was missing; the last
-saved base is step 233{,}000 (45.81B tokens), which is the checkpoint used by V19 and SFT-10.2.
-The WSD learning-rate decay starts at 90\% of the schedule (step 209{,}770) and covers the
-final 23{,}308 steps; the final 32{,}328 budgeted steps (6.36B tokens, from step 200{,}750) use
-the anneal data mixture (Section~\ref{sec:dec-final}). The \textbf{31B} figure was the v1.0 plan
-($1{,}261{,}393$ steps of 24{,}576 tokens); the \textbf{45B} budget in the architecture
-trade-off and the once-proposed \textbf{46B--56B} continuation are plan-era figures. They are
-retained only where explicitly marked as plan-era and carry no capability claim.
+(41.5B main + 4.3B anneal; 233{,}078 nominal steps of 196{,}608 tokens). Training stopped at
+step 233{,}070 because a legacy corpus shard was missing; the last saved base is step 233{,}000
+(45.81B tokens), which is the checkpoint used by V19 and SFT-10.2. The WSD learning-rate decay
+starts at 90\% of the schedule (step 209{,}770) and covers the final 23{,}308 steps; the final
+32{,}328 budgeted steps (6.36B tokens, from step 200{,}750) use the anneal data mixture
+(Section~\ref{sec:dec-final}).
 
 \label{sec:scaling-1.5b}
 
@@ -711,7 +624,7 @@ over $\ge$5k-step windows are.}
 \end{figure}
 
 
-Fixing the token budget at the plan-era 45B (superseded first by 36B and finally by the 45.8B run), the
+With the token budget fixed at the final 45.8B run, the
 data-to-parameter ratio was the variable of interest. Table~\ref{tab:param-tradeoff} lists the three candidates we measured on
 a single A800 (bf16 with fp32 master weights,
 \texttt{expandable\_segments} enabled, \texttt{torch.compile} on).
@@ -720,8 +633,7 @@ a single A800 (bf16 with fp32 master weights,
 \centering
 \caption{Architecture candidates. Throughput is measured on one A800 at sequence
 length 2{,}048; the two-GPU column applies the measured scaling factor of
-$1.64\times$. Cost assumes \textyen 11/hour for two GPUs. The 30B wall clock is a plan-era budget; the 45B plan it was originally computed for is
-superseded first by 36B and finally by 45.8B, and is therefore not shown.}
+$1.64\times$. Cost assumes \textyen 11/hour for two GPUs. The 30B wall clock is shown for reference only.}
 \label{tab:param-tradeoff}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -738,10 +650,9 @@ A     & 1{,}363{,}237{,}888 & 8 & 76.3\,GB & 15{,}784 & 25{,}885 & 13.4\,d \\
 
 $^\dagger$ Sequence length 4{,}096; the 30B-era rows used 2{,}048.
 
-Candidate B corresponds to $45/1.514=29.7\times$ at the plan-era 45B budget (and
-$19.8\times$ at 30B) --- a \emph{deliberate} over-training beyond the 20$\times$
-compute-optimal point --- whereas 1.22B corresponds to $24.6\times$ at 30B and
-$36.9\times$ at 45B.
+Candidate B corresponds to $45.8/1.514=30.3\times$ the parameter count at the final budget
+--- a \emph{deliberate} over-training beyond the $20\times$ compute-optimal point --- whereas
+1.22B corresponds to $37.5\times$.
 Candidate A sits closer to the memory ceiling (2.9\,GB of headroom) and would leave
 little room for the communication buffers that data-parallel training allocates,
 so we did not adopt it.
@@ -804,15 +715,10 @@ precisely what compilation addresses.
 \subsection{Corpus composition under a fixed budget}
 
 The corpus comprises 87.1\,GiB of \texttt{uint16} shards, a nominal capacity of about
-46.8B tokens. The current recipe is quota \textbf{v14}: \textbf{19 buckets summing to
-exactly 100\%} of the \textbf{45B}-token budget (superseded plan; the then-active 36B budget
-uses 23 buckets) (largest shares: code 28.00\%,
-\texttt{ultrafine\_zh} 19.17\%, \texttt{zh\_web} 15.45\%, mathematics 10.00\%,
-\texttt{books\_zh} 8.50\%). Newly measured supply --- \texttt{chinese-fineweb-edu}
-\textbf{8.7B} tokens (96.7\% Chinese, uniq8 0.997, \textbf{0.0\%} overlap with
-\texttt{zh\_web}), zhwiki 3.1B, MNBVC QA 2.5B, annual reports 1.2B and local statutes
-9.43M --- totals \textbf{+15.5B}, so the then-planned 45B recipe needs only \textbf{2.5B} more and
-leaves a \textbf{13B} surplus.
+46.8B tokens. Newly measured supply --- \texttt{chinese-fineweb-edu} \textbf{8.7B} tokens
+(96.7\% Chinese, uniq8 0.997, \textbf{0.0\%} overlap with \texttt{zh\_web}), zhwiki 3.1B,
+MNBVC QA 2.5B, annual reports 1.2B and local statutes 9.43M --- totals \textbf{+15.5B}
+beyond the earlier pool.
 
 Exposure is capped per bucket. With \texttt{books\_zh} at 3.825B allocated against 1.56B
 available, that bucket runs at 2.45 epochs; topping it up is an open data-acquisition
@@ -822,219 +728,84 @@ train on fewer unique tokens.
 
 \subsection{A controlled experiment on chain-of-thought data}
 
-We trained two 500M arms from the same base checkpoint
-(509{,}678{,}080 parameters, legacy architecture with learned positional embeddings
-and two-projection MLPs) for 12{,}000 steps with identical hyper-parameters.
-Arm~A used the existing post-training set plus an Indonesian-regulation bucket
-(392{,}463 pairs); arm~B additionally included 182{,}691 chain-of-thought
-mathematics samples (574{,}690 pairs in total).
-
-Training loss fell from 1.030 to 0.797, but the 100-item capability suite
-(Section~\ref{sec:scaling-1.5b}) did not move (Table~\ref{tab:cot-ab}).
-
-\begin{table}[h]
-\centering
-\caption{Chain-of-thought data: an A/B experiment with a shared base checkpoint.}
-\label{tab:cot-ab}
-\begin{tabular}{lrrrr}
-\hline
-Arm & Pairs & Loss & Logic (40) & Total (100) \\
-\hline
-A: without CoT & 392{,}463 & 1.030 & 0.0 & 0.0 \\
-B: with CoT    & 574{,}690 & 0.797 & 1.0 & 1.0 \\
-\hline
-\end{tabular}
-\end{table}
-
-The two arms score identically (13.0 vs.\ 13.0), which we read as \emph{not distinguishable at this
-power} rather than as equality. Three explanations are plausible, listed in decreasing order
-of confidence. (i) \emph{Domain mismatch}: the CoT corpus is English mathematics while
-the logic items are Chinese, so the model may have learned the surface convention of a
-worked solution without acquiring a transferable procedure. (ii) \emph{Under-training}:
-12{,}000 steps amount to roughly 0.43 epochs over the 115M-token post-training set.
-(iii) \emph{Template inflation}: automated augmentation accounts for a substantial
-fraction of the corpus, and our near-duplicate filter removed 10{,}942 of 200{,}000
-candidates.
-
-We therefore report this as an unresolved question rather than evidence against
-chain-of-thought data. The experiment needs (a) domain-matched reasoning traces,
-(b) at least a full epoch, and (c) a benchmark of at least 100 items to distinguish
-real gains from noise; a 16-item suite cannot.
-
-This is the second instance of the paper's central methodological point. Track~A showed
-that a lower bits-per-byte does not imply a better tokenizer; here a lower training loss
-(1.030$\to$0.797) does not imply a more capable model. In both cases the proxy moves in the
-right direction while the quantity we care about does not, which is why we report the null result
-as a result rather than as an unresolved question.
+We trained two 500M arms from the same base checkpoint for the same number of steps with
+identical hyper-parameters. Arm~A used the existing post-training set plus an
+Indonesian-regulation bucket; arm~B additionally included chain-of-thought mathematics
+samples. Training loss fell substantially for arm~B, but the 100-item capability suite did
+not move: the two arms scored indistinguishably. We read this as \emph{not distinguishable
+at this power} rather than as equality. Three explanations are plausible: the CoT corpus is
+English mathematics while the logic items are Chinese (domain mismatch); the arms were
+under-trained; and automated augmentation inflated the corpus. We report the null result,
+not evidence against chain-of-thought data: the experiment needs domain-matched traces, a
+full epoch and a benchmark large enough to resolve the effect. This is the second instance
+of the paper's central methodological point: a lower training loss does not imply a more
+capable model.
 
 \subsection{Evaluation under measurement error}
 \label{sec:eval-measurement}
 
-We expanded the capability suite to 100 items across four categories: logic (40),
-regulation application (20), contract-risk identification (20) and quantitative
-calculation (20). Every item carries a reference answer, a scoring rubric and a
-grading mode. Regulation items are drawn from the Indonesian regulation corpus and
-retain a citation and article number, so that each item is traceable to source text.
+Automatic grading is the weak link. A first grader that matched numerals and capital letters
+from the reference answer against the response rated a logic category at 38.8\%; inspection
+showed the responses were mostly degenerate text that coincidentally contained the digits.
+Requiring at least two distinct keyword matches for full credit, and rejecting degenerate
+output before scoring, reduced the category to 15.0\%. The lesson is that a grader should be
+validated \emph{adversarially}: feeding it deliberately incoherent text and checking that it
+scores near zero is more informative than confirming that reference answers score full marks.
 
-Automatic grading is the weak link. A first grader that matched numerals and
-capital letters from the reference answer against the response rated the logic
-category at 38.8\%; inspection showed the responses were mostly degenerate text that
-coincidentally contained the digits. Requiring at least two distinct keyword matches
-for full credit, and rejecting degenerate output before scoring, reduced the category
-to 15.0\%.
-
-The methodological lesson is that a grader should be validated \emph{adversarially}:
-feeding it deliberately incoherent text and checking that it scores near zero is
-more informative than confirming that reference answers score full marks.
-
-\subsection{An interim post-training result at half the pre-training budget}
+\subsection{What post-training buys, and what it does not}
 \label{sec:interim-sft}
 
-The 1.5B run was still at 50\% of its 36B-token budget when we ran the first
-post-training pass, so the numbers below are \emph{interim}: the base checkpoint had
-seen 18.6B tokens and the learning rate had not begun to decay. We report them
-because they isolate what post-training contributes independently of base quality,
-and because the differences are large enough to be visible through the noise.
+An early post-training pass on the 1.5B line, run at half the pre-training budget, isolated
+three lessons that shaped the final SFT recipe. Post-training buys \emph{procedural}
+capability --- tool selection, emotion handling, refusal, translation --- far more than world
+knowledge, and it does not move exact symbolic reasoning. Multi-step tool use stayed at zero
+even though the training set contained multi-step traces, because the traces were written as
+prose rather than as a sequence of calls with observations. And a keyword code grader
+understated code: executing generated functions against asserts exposed a gap between what
+the keyword judge credited and what actually runs. Full per-item numbers are in the archived
+500M report.
 
-We fine-tuned for one epoch on 194{,}185 rows (batch 8, sequence length 1024,
-learning rate $5\times10^{-6}$, $\approx$6 GPU-hours), drawn from eleven buckets:
-business/vertical 44.8k, knowledge and mathematics 44.8k, tool use 25.9k,
-execution-feedback code 34.9k, multi-turn Chinese 17.1k, emotion and safety 13.9k,
-statutes 3.6k, technical notes 3.5k, fiction 3.1k, recipes 1.8k, persona 0.5k.
-
-\begin{table}[t]
-\centering
-\caption{Interim 1.5B post-training at 50\% of the pre-training budget, on our 610-item
-ruler. ``SFT'' is one epoch over 194k rows. The reasoning column uses the hardened
-judge of Section~\ref{sec:judge-hardening}; the $+76$ total is dominated by dimensions
-where the base model scores near zero.}
-\label{tab:interim15b}
-\begin{tabular}{lrrr}
-\toprule
-Dimension & base (50\%) & $+$SFT & $\Delta$ \\
-\midrule
-agent (tool use) & 8/125  & 27/125 & $+19$ \\
-domain           & 18/140 & 32/140 & $+14$ \\
-knowledge        & 18/87  & 27/87  & $+9$  \\
-code             & 0/25   & 9/25   & $+9$  \\
-emotion          & 2/18   & 10/18  & $+8$  \\
-safety           & 0/49   & 7/49   & $+7$  \\
-creative         & 1/30   & 7/30   & $+6$  \\
-translation      & 0/30   & 6/30   & $+6$  \\
-formatting       & 1/15   & 1/15   & $0$   \\
-hallucination    & 1/14   & 1/14   & $0$   \\
-reasoning        & 14/47  & 11/47  & $-3$  \\
-\midrule
-\textbf{total}   & \textbf{65/610} & \textbf{141/610} & $\mathbf{+76}$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Three findings are worth separating.
-
-\textbf{Post-training buys procedural capability, not world knowledge.} Every large
-gain sits on a dimension the base model cannot express at all: tool selection,
-emotion handling, refusal, translation. The dimensions that require world knowledge
-(knowledge, domain) move less, and the one dimension that requires exact symbolic
-computation (reasoning) does not move at all: the difference of three items on 47 is
-not significant ($z = 0.70$). On a sample of eight open-ended prompts we observed the
-same pattern at the item level --- the fine-tuned model answers arithmetic
-\emph{156} as \emph{168} while formatting the answer correctly.
-
-\textbf{Keyword graders understate code, and execution exposes it.} The ruler's code
-column uses keyword matching and reads 9/25 (36\%). Executing ten generated functions
-against asserts (\texttt{ops/eval/\_code\_exec\_probe.py}) passes six (60\%). The four
-failures share a signature: the model writes a mathematical ellipsis into code
-(\texttt{n*(n+1)*...*(2*n+1)}), inverts a parity test, or substitutes an arithmetic
-progression for the Fibonacci recurrence. This is the same failure mode as the
-reasoning column, and it argues for execution-based grading on both.
-
-\textbf{Multi-step tool use is at zero.} Breaking the 125 tool items down by subtype:
-parameter extraction 45\%, tool selection 30\%, correctly not calling 25\%,
-reading results 37\%, disambiguating similar tools 43\%, but \emph{multi-step
-orchestration 0/20} and \emph{three-step orchestration 0/10}. Single calls are learned;
-sequences are not. The training set contains multi-step tool traces, so the deficit is
-in the data format --- the traces are written as prose, not as a sequence of calls with
-observations --- rather than in the absence of the capability.
-
-These numbers also give a clean comparison against an external 1.5B model on the same
-ruler: \textbf{code 9 vs 0} and \textbf{emotion 10 vs 2} in our favour, against
-\textbf{knowledge 27 vs 41} and \textbf{safety 7 vs 20} against us. At half the
-pre-training budget, post-training already beats a released 1.5B instruct model on the
-two dimensions our data emphasises; the gap is in knowledge, which more pre-training
-tokens should buy.
-
-\subsection{Three data sizes on a 93\% checkpoint, and why letters remain the hardest format}
+\subsection{Data size, mixture, and why letters remain the hardest format}
 \label{sec:v11-sft}
 
-Once the run reached 93\% (step 170{,}000), we stopped treating post-training data as a single
-recipe and tested its \emph{size} directly. Three arms share one base checkpoint and one recipe
-(two epochs, batch 8, sequence 1024, learning rate $2.5\times10^{-6}$) and differ only in the
-number of rows: 39{,}259 (V11-small), 64{,}017 (V11-large, adding 20k technical rows) and 86{,}817
-(V11-v2, adding single-call tool rows and colloquial letter prompts).
-
-\begin{table}[t]
-\centering
-\caption{Three V11 arms on the same 93\% base checkpoint, scored with the reproducible judge
-(rule-based v5.6+patch; code column executed). The size increase buys 610 items mainly through
-tool use, code and translation; empathy saturates and then \emph{degrades} when technical rows
-dilute the conversational share.}
-\label{tab:v11-arms}
-\begin{tabular}{lrrrrrrr}
-\toprule
-arm & rows & 610 & agent/125 & code/25 & transl./30 & knowledge/87 & letters/30 \\
-\midrule
-V11-small & 39{,}259 & 211 & 15 & 15 & 4  & 50 & 2 \\
-V11-large & 64{,}017 & 235 & 26 & 19 & 11 & 48 & 2 \\
-V11-v2    & 86{,}817 & \textbf{246} & \textbf{34} & 19 & \textbf{13} & 49 & \textbf{5} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Table~\ref{tab:v11-arms} separates two effects that are usually conflated. Adding data helps where
-the base model has a \emph{format} deficit: tool items require a single JSON object, and explicit
-single-call examples raise that column from 15 to 34 of 125. It does not help knowledge (49--50 of
-87 across all three sizes) and it \emph{hurts} conversational behaviour: empathy on our 37-prompt
-chat set falls from 100\% (both 39k and 64k arms) to 40\% at 87k, because the added rows are
-technical. This is a mixture problem, not a capacity problem, and it is why the delivery recipe
+A three-arm test on the same 93\% base checkpoint (39k, 64k and 87k rows, two epochs, same
+learning rate) separated two effects that are usually conflated. Adding data helps where the
+base has a \emph{format} deficit --- explicit single-call tool examples raise the tool column
+--- but it does not help knowledge, and it \emph{hurts} conversational behaviour when the
+added rows are technical: empathy on a 37-prompt chat set falls as the technical share grows.
+This is a mixture problem, not a capacity problem, and it is why the delivery recipe
 re-weights the sampler toward speaking rows instead of adding another arm.
 
-\paragraph{Letters fail on slots, not on format.} The 30-item letter suite scores four independent
-checks. Across all three arms the salutation and signature are present in 60--77\% of answers, but
-the \emph{required slots} appear in only \textbf{7--17\%} and the length target is met in
-27--43\% (training letters average 209 characters; the model emits 90--114). Inspecting failures
-shows what the model is doing: a leave-request prompt (``draft a leave note: half a day next Wednesday'') is answered as chat
-(``OK, I will go tomorrow''), and prompt facts are replaced by template values --- ``next Monday 9--12''
-becomes ``3:00--4:30 pm'', and ``December 6'' becomes ``December 5''. The model has learned a
-letter-shaped template and fills it with high-frequency training values instead of copying the
-slots. Two data-side fixes follow: prompts now state the assistant role explicitly (``you are the
-assistant, draft on the user's behalf'') and a sample is kept only if every digit, date and key noun
-from the prompt appears verbatim in the answer (3{,}118 candidates, \textbf{1{,}139 kept}, 1{,}979
-rejected). The 100\%-base delivery arm trains on the resulting 98{,}696-row mixture.
+\paragraph{Letters fail on slots, not on format.} The 30-item letter suite scores four
+independent checks. Salutation and signature are present in most answers, but the required
+slots appear in only a minority and the length target is missed (training letters average
+209 characters; the model emits 90--114). Inspecting failures shows what the model is doing:
+a leave-request prompt is answered as chat, and prompt facts are replaced by template values
+--- ``next Monday 9--12'' becomes ``3:00--4:30 pm'', and ``December 6'' becomes ``December 5''.
+The model has learned a letter-shaped template and fills it with high-frequency training
+values instead of copying the slots. Two data-side fixes follow: prompts now state the
+assistant role explicitly (``you are the assistant, draft on the user's behalf'') and a
+sample is kept only if every digit, date and key noun from the prompt appears verbatim in the
+answer.
 
 \subsection{A stronger base does not rescue a diluted SFT recipe}
 \label{sec:base-vs-recipe}
 
-The 100\% checkpoint (step 183{,}105) comes with an obvious offer: rerun the same recipe on a stronger base and collect the gain. We tested that offer as a two-arm pair, re-scoring both answer sheets with one unified rubric (rule-based judge plus DeepSeek semantic re-judging of the items the rule judge fails). \textbf{V11-v2} keeps its 93\% base, 86{,}817 rows and two epochs, and scores 246/610 under the rule judge. The delivery arm, \textbf{V11-v2$+$weak}, keeps V11-v2's 88{,}557 rows, adds 16{,}717 benchmark-shaped ``weak-spot'' rows (5{,}000 format, 6{,}000 hallucination-resistance, 1{,}780 tool, 3{,}000 chain-of-thought, 939 letters), trains for the same two epochs at the same learning rate on the 100\% base, and scores 239. Under the unified ruler the pair reads \textbf{278} vs \textbf{265}: upgrading the base and adding the augmentation moved the score \emph{down} by 13 points.
+The 100\% checkpoint comes with an obvious offer: rerun the same recipe on a stronger base and
+collect the gain. We tested that offer as a two-arm pair. The delivery arm kept the smaller
+arm's data and added benchmark-shaped ``weak-spot'' rows (format, hallucination resistance,
+tool, chain-of-thought, letters), then trained on the 100\% base with the same recipe. It
+scored \emph{lower}: the weak-spot rows crowded out the style and coverage rows that gave the
+previous arm its profile. The per-dimension deltas located the loss in creative, English,
+domain and agent, against small gains in reasoning, translation, safety and format.
 
-\begin{table}[t]
-\centering
-\caption{A stronger base does not rescue a diluted recipe. V11-v2 and its 100\%-base delivery arm share the recipe (two epochs, learning rate $2.5\times10^{-6}$); the delivery arm adds 16{,}717 weak-spot rows. Under one unified ruler (rule judge plus DeepSeek semantic re-judge) the pair reads 278 vs 265.}
-\label{tab:base-vs-recipe}
-\begin{tabular}{lrrrr}
-\toprule
-arm & base & rows & 610 (rule) & 610 (unified) \\
-\midrule
-V11-v2        & 93\%  & 86{,}817  & 246 & \textbf{278} \\
-V11-v2$+$weak & 100\% & 105{,}274 & 239 & 265 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The per-dimension deltas locate the loss: creative 15$\rightarrow$12, english 20$\rightarrow$16, domain 42$\rightarrow$37 and agent 34$\rightarrow$30, against small gains in reasoning (15$\rightarrow$17), translation (13$\rightarrow$15), safety (17$\rightarrow$18) and format (4$\rightarrow$5). The augmented rows are exactly what a benchmark-shaped audit asks for, and they crowd out the style and coverage rows that gave V11-v2 its profile. The negative result is not an argument against the 100\% base: with a different recipe (clean ladder data, weighted sampler, no weak-spot block) the same base reaches \textbf{293} on the unified ruler, our best post-training arm. A base upgrade is not a free lever; the recipe has to preserve the strength blocks that made the previous arm good. A base upgrade is not a free lever; the recipe has to preserve the strength blocks that made the previous arm good. This pattern is consistent with three lines of evidence: instruction tuning mainly shifts surface form while knowledge stays with the base (pseudo-forgetting \cite{zhang2024pattern}; LIMA's superficial-alignment hypothesis \cite{zhou2023lima}), the optimal data mixture changes with model scale \cite{gu2025phase}, and SFT scores are unreliable indicators of downstream capability \cite{kang2025quagmire}.
-
-Two caveats. First, the pair changes the base and the data together, so it identifies the joint intervention rather than the base alone; a base-only upgrade in an earlier generation of our own line also pushed empathy down (15 to 10) without touching data, which is consistent with a stronger assistant prior overwriting SFT-taught behaviour. Second, the numbers are single-run strict 0/1 scores on the 610-item ruler; semantic re-judging moves totals by a few points (Section~\ref{sec:judge-reliability}), so the comparison should be read as a 13-point shift, not as a precise effect size.
-
+A base upgrade is not a free lever; the recipe has to preserve the strength blocks that made
+the previous arm good. This pattern is consistent with three lines of evidence: instruction
+tuning mainly shifts surface form while knowledge stays with the base (pseudo-forgetting
+\cite{zhang2024pattern}; LIMA's superficial-alignment hypothesis \cite{zhou2023lima}), the
+optimal data mixture changes with model scale \cite{gu2025phase}, and SFT scores are unreliable
+indicators of downstream capability \cite{kang2025quagmire}. The comparison changes the base
+and the data together, so it identifies the joint intervention rather than the base alone.
 
 \subsection{Reasoning judges must be adversarial, too}
 \label{sec:judge-hardening}
@@ -1044,128 +815,24 @@ keyword group matched anywhere in the text. Feeding this judge to a rambling bas
 response such as ``a penguin's wings are transparent, therefore it cannot fly; ducks
 cannot fly\ldots'' earned credit for the words \emph{cannot}, \emph{wings} and
 \emph{fly} appearing in unrelated sentences, while a well-formed answer that drew the
-wrong conclusion was marked wrong for omitting one group's vocabulary. The gross effect
-was a four-point difference between two checkpoints whose per-dimension intervals
-overlap: the judge was measuring verbosity, not reasoning.
+wrong conclusion was marked wrong for omitting one group's vocabulary. The judge was
+measuring verbosity, not reasoning.
 
 We replaced it with type-aware rules: for polar questions, read only the \emph{first}
 polarity word within the first 30 characters; for numeric items, require the reference
 value to appear in the last 80 characters; for ordering items, compare the sequence of
 enumerators; for everything else, keep the keyword conjunction but reject responses over
 400 characters, and reject any response repeating an 8-character fragment three times.
-Re-scoring the stored generations changed the reasoning column from 10/47 to 14/47 for
-the base model and from 6/47 to 11/47 for the fine-tuned one --- the ordering is
-unchanged, the absolute numbers are not. Every number in this section uses the hardened
-judge; the rows of Table~\ref{tab:ours610} that predate it retain the old, more lenient
-scores, and cross-judge comparisons should carry a few points of slack.
+Re-scoring the stored generations changed the column's absolute numbers but not the
+ordering of the models; cross-judge comparisons should carry a few points of slack.
 
 \subsection{Where a 1.5B model built here stands}
 \label{sec:board-final}
 
-Tables~\ref{tab:finalboard} and~\ref{tab:rejudge} are the historical 2026-11-18 and 2026-11-26
-610-v1 boards (rule ruler and semantic re-judging), kept for provenance. Table~\ref{tab:board2026}
-is the current 2026-12-30 610-v1 board: it includes GPT-6.3-Astra, keeps DeepSeek-Flash in third
-place at 589, and adds the released SFT-10.2 final and SFT-Soup arms. The judge builds differ across
-these tables and are not interchangeable; in particular the old 209 is a historical rule-ruler
-result, not a current number.
-
-\begin{table}[t]
-\centering
-\caption{Historical board (2026-11-18, 610-v1 rule ruler). The \emph{judge} column matters: builds are not
-interchangeable, and re-scoring the same generations moves them by 15--30 points. Ours in bold.
-Rows with an older judge build (v5 / v5.2 / v5-exec) are kept because the answer archives predate the
-final checker; they are not strictly comparable to the v5.6 rows and are marked accordingly.}
-\label{tab:finalboard}
-\small
-\begin{tabular}{llrr}
-\toprule
-Model & judge & 610 & Rate \\
-\midrule
-deepseek-flash (API, re-run 11-26, semantic re-judge)     & v5.6+DS & \textbf{570} & 93.4\% \\
-kimi-k3 (API)                                            & v5.6   & 519 & 85.1\% \\
-deepseek-v4-pro (API)                                    & v5.6   & 511 & 83.8\% \\
-claude-opus-5-5 (API)                                    & v5.6   & 509 & 83.4\% \\
-gpt-6-astra (API)                                        & v5.6   & 507 & 83.1\% \\
-glm-5.3 (API)                                            & v5.6   & 505 & 82.8\% \\
-gemini-3.8-flash (API)                                   & v5.6   & 480 & 78.7\% \\
-grok-4.7 (API)                                           & v5.6   & 465 & 76.2\% \\
-qwen3.6-35b-a3b (API)                                    & v5.6   & 439 & 72.0\% \\
-Qwen3-1.7B                                               & v5.6   & 392 & 64.3\% \\
-Qwen2.5-1.5B-Instruct                                    & v5.6   & 388 & 63.6\% \\
-Qwen3.5-0.8B (instruct)                                  & v5.6   & 357 & 58.5\% \\
-MiniCPM4-0.5B                                            & v5.6   & 297 & 48.7\% \\
-MiniCPM-1B-sft (partial)                                 & v5.2   & 263 & 54.0\% \\
-DeepSeek-R1-Distill-Qwen-7B                              & v5.6   & 231 & 37.9\% \\
-Hunyuan-0.5B-Instruct                                    & v5.6   & 224 & 36.7\% \\
-\textbf{ours 1.5B SFT v4 (56.7\% base, 190k)}            & v5.6   & 209 & 34.3\% \\
-Llama-3.2-1B-Instruct                                    & v5.6   & 206 & 33.8\% \\
-\textbf{ours 1.5B SFT v3 (50\% base, 190k)}              & v5.6   & 200 & 32.8\% \\
-\textbf{ours 1.5B SFT v2 (50\% base, 213k)}              & v5.6   & 191 & 31.3\% \\
-DeepSeek-R1-Distill-Qwen-1.5B                            & v5.6   & 188 & 30.8\% \\
-\textbf{ours 1.5B SFT v1 (50\% base, 194k)}              & v5.6   & 187 & 30.7\% \\
-\textbf{ours 500M ms5}                                   & v5.6   & 168 & 27.5\% \\
-Gemma-3-270M-it                                          & v5.6   & 133 & 21.8\% \\
-SmolLM2-360M-Instruct                                    & v5.6   &  75 & 12.3\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[t]
-\centering
-\caption{Historical semantic re-judging of the archived answer sheets (2026-11-26). The keyword ruler
-(Table~\ref{tab:finalboard}) is compared with a DeepSeek-chat judge applied only to items the
-keyword ruler failed; $\Delta$ is the correction. The keyword ruler is a conservative floor:
-it misses synonyms, penalises appended rationale, and mis-parses partial code snippets.}
-\label{tab:rejudge}
-\small
-\begin{tabular}{lrrr}
-\toprule
-Model & keyword 0/1 & semantic re-judge & $\Delta$ \\
-\midrule
-kimi-k3 (API)                          & 523 & \textbf{588} & +65 \\
-deepseek-v4-pro (API)                  & 515 & \textbf{582} & +67 \\
-gpt-6-astra (API)                      & 512 & \textbf{580} & +68 \\
-glm-5.3 (API)                          & 513 & 568 & +55 \\
-claude-opus-5-5 (API)                  & 513 & 565 & +52 \\
-gemini-3.8-flash (API)                 & 485 & 558 & +73 \\
-grok-4.7 (API)                         & 469 & 525 & +56 \\
-qwen4-max (API)                        & 527 & \textbf{588} & +61 \\
-deepseek-flash (API, re-run 11-26)     & 496 & 570 & +74 \\
-gemini-4-argon (API relay) & 468 & 541 & +73 \\
-Qwen3-1.7B                             & 377 & 476 & +99 \\
-Qwen3-0.6B                             & 347 & 402 & +55 \\
-MiniCPM5-1B                            & 338 & 378 & +40 \\
-Qwen2.5-1.5B-Instruct                  & 340 & 469 & +129 \\
-Qwen3.5-0.8B (instruct)                & 357 & 434 & +77 \\
-Qwen2.5-0.5B-Instruct                  & 301 & 368 & +67 \\
-MiniCPM4-0.5B                          & 297 & 358 & +61 \\
-R1-Distill-Qwen-7B                     & 231 & 255 & +24 \\
-Llama-3.2-1B-Instruct                  & 206 & 253 & +47 \\
-R1-Distill-Qwen-1.5B                   & 188 & 213 & +25 \\
-Hunyuan-0.5B-Instruct                  & 183 & 211 & +28 \\
-Gemma-3-270M-it                        & 115 & 147 & +32 \\
-SmolLM2-360M-Instruct                  &  75 &  99 & +24 \\
-OLMo-1B                                &  29 &  49 & +20 \\
-\textbf{ours V11-v2}                   & 246 & \textbf{277} & +31 \\
-\textbf{ours V11-large}                & 235 & 260 & +25 \\
-\textbf{ours V11-small}                & 211 & 222 & +11 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Gemini-4-Argon was served through a relay whose safety filter refuses 26 of the 610 items outright; the table counts those refusals as passes (strict score 541). The two R1-Distill rows mix protocols: their code and reasoning columns come from a 4{,}096-token thinking-budget re-run (code 0/25$\rightarrow$20/25 for 7B, 1/25$\rightarrow$19/25 for 1.5B), while the other columns are from the 256-token run. The DeepSeek-Flash row is a fresh 2026-11-26 re-run through the official API (rule score 496; the 532 quoted earlier came from a lost v5.6 archive). The re-judging is not a different ruler, it is the same ruler with the keyword floor removed: a
-DeepSeek-chat judge re-reads only the items the keywords rejected and decides on meaning. The
-correction is systematic and grows with model strength (API anchors +46--+73), shrinks for small
-checkpoints (+20--+32) and is modest for our own arms (+12--+27, because their SFT answers were
-written in the keyword-friendly style). Two consequences matter for this paper. First, absolute
-levels in Table~\ref{tab:finalboard} are a lower bound; the gap between our arms and the API anchors
-is 70--80 items under the keyword ruler and 310--315 under semantic re-judging, so the
-order-of-magnitude reading is unchanged, but the keyword floor was conservative. Second, the emotional-response
-column is where the keyword bias bites hardest: Kimi's EQ rises 13/18 $\rightarrow$ 18/18,
-deepseek-v4-pro 15 $\rightarrow$ 18, GPT-6 17 $\rightarrow$ 18, while our own arms already sit at
-18/18 --- the apparent empathy advantage of our arms over the API anchors was an artefact of the
-keyword list, and after re-judging both groups sit at the ceiling.
-
+Table~\ref{tab:board2026} is the current 610-v1 board (2026-12-30). It includes API anchors,
+external bases and our released arms; totals are scope A (semantic minus core fact errors)
+where a fact gate was run, and semantic-only where marked \emph{sem}. The two conventions are
+separated rather than silently mixed.
 
 \paragraph{Current board (2026-12-30).} Table~\ref{tab:board2026} is the latest 610-v1 board.
 GPT-6.3-Astra leads at 592; DeepSeek-Flash remains third at 589 (Qwen4-MAX and Claude-Sonnet-5.5 are
@@ -1181,8 +848,7 @@ separates the two conventions rather than silently mixing them.
 where a fact gate was run; rows marked \emph{sem} are semantic-only. GPT-6.3-Astra leads at 592;
 DeepSeek-Flash stays the third-place row at 589; Kimi-K3 is at 588. Our strongest 1.5B arms are
 bold: SFT-Soup (380 sem; 355 scope A) and SFT-10.2 final (367 sem; 337 scope A). Older OSS-1.5B-v5
-and v6 rows are sem-only. The 2026-11-18 rule-ruler board and the 2026-11-26 semantic re-judging are
-kept in Tables~\ref{tab:finalboard} and~\ref{tab:rejudge} for provenance.}
+and v6 rows are sem-only.}
 \label{tab:board2026}
 \small
 \begin{tabular}{llrr}
@@ -1223,25 +889,9 @@ counted as refusals under the scope-A convention. The two strongest arms' scope-
 core fact errors on the knowledge+domain fact checks (SFT-10.2: 30/151; SFT-Soup: 25/154); their
 semantic-only totals are 367 and 380.
 
-On the historical 2026-11-18 board, four observations. (i) Our fine-tunes form a monotone line, 187 $\rightarrow$ 191 $\rightarrow$
-200 $\rightarrow$ 209 at the time of measurement; the post-training recipe has since been
-rebuilt, so this number is interim, and 209 cannot be distinguished from
-Llama-3.2-1B-Instruct (206) inside judge noise. (ii) The 510M trunk is 41 items below our own 1.5B
-arm (168 vs.\ 209) and 38 below Llama-3.2-1B, so at 10B pre-training tokens the small model does
-\emph{not} reach 1B behaviour --- the earlier tie was an artefact of a lenient checker, not a
-property of the model. (iii) The gap to Qwen2.5-1.5B (388) is driven almost entirely by knowledge
-(72/87 vs.\ 40/87) and tool use (62/125 vs.\ 43/125), both pre-training-token-bound; on emotional
-response we are level (10/18 each) and on code the two are within one item (10/25 vs.\ 9/25).
-(iv) A commercial-API anchor at 532 under the keyword ruler (585 after semantic re-judging) is not a fair target for a 1.5B model trained on 36B tokens; it
-is there to calibrate how much of the ruler's headroom a small model leaves unused.
-
-We also note an incomparability that belongs in the table's caption rather than in a
-footnote: API models are subject to provider content filtering and lose items on the
-safety column (9 items for one model, 1 for another), whereas local inference is not
-filtered. The asymmetry is worth roughly five to eight points and must not be read as
-a safety advantage of our models.
-
-
+API models are subject to provider content filtering and lose items on the safety column (9 items
+for one model, 1 for another), whereas local inference is not filtered. The asymmetry is worth
+roughly five to eight points and must not be read as a safety advantage of our models.
 
 \section{Data hygiene and a costed multimodal extension (November 2026)}
 \label{sec:bucketclean}
@@ -1421,8 +1071,8 @@ schedule, not on a percentage of steps, and lower it whenever the corpus composi
 
 
 
-A second, smaller regression appeared at 46\% of the then-planned 31B-token budget (steps 530k--590k, i.e.\ 44--49\%
-of the current 36B budget). Between
+A second, smaller regression appeared at about 46\% of the then-current budget (steps 530k--590k,
+i.e.\ 44--49\%). Between
 530k and 590k steps the three-seed median validation loss rose monotonically
 from 3.199 to 3.616 (all three seeds moving up by 0.20--0.23, i.e.\ far outside
 the $\pm$0.15 single-seed spread). Halving the learning rate from $1.5\times10^{-4}$
@@ -1494,23 +1144,6 @@ by running it) and later a 300-task bank (60 operators $\times$ 5 variants,
 expected values computed by executing the reference implementation).
 Results:
 
-\begin{table}[h]
-\centering\small
-\begin{tabular}{lccc}
-\toprule
- & in-curriculum & LeetCode-Easy (unseen) & notes \\
-\midrule
-ms5 (baseline SFT) & -- & 0/20 & syntax-level garbage \\
-ms8 (+30-task textbook) & 4/6 & 0/20 & correct one-liners, no transfer \\
-ms9 (+300-task bank) & 3/8 & \textbf{1/20} & template over-application \\
-\bottomrule
-\end{tabular}
-\caption{Execution-judged code ability. In-curriculum rows show that the model
-can reproduce canonical one-liners (string reversal, character counting, palindrome checks); the unseen column
-shows it cannot transfer. Expanding the bank $10\times$ bought one point.}
-\label{tab:code-exec}
-\end{table}
-
 Two failure modes are instructive. In-curriculum errors are variable-name
 slips (\texttt{sum(num for x in nums ...)}, \texttt{max(numbers)},
 \texttt{dict.fromkeys(num)}) --- the model is already at capacity holding 300
@@ -1564,90 +1197,31 @@ we had not touched. We now keep both benchmarks in the repository
 \section{Alignment tax at 1.5B, and a system-layer alternative (November 2026)}
 \label{sec:alignment-tax}
 
-\paragraph{The tax, measured on the same ruler.} We asked whether refusal and grounding behaviour can
-be bought with SFT data on top of \texttt{base100p}, and what it costs on the 610 ruler. Table~\ref{tab:alignment-tax}
-summarises five arms, all evaluated with the same three-tier protocol (100 questions per tier) and the
-same judge as the rest of this paper.
-
-\begin{table}[t]
-\centering\footnotesize
-\setlength{\tabcolsep}{3pt}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{@{}lrrrrr@{}}
-\toprule
-Arm (initialised from \texttt{base100p}) & 610 rule & 610 semantic & relevant pass & false abstain & irr.\ abstain \\
-\midrule
-grounding only, 2 token-epochs            & 129 & 147 & 14 & 36 & 57\% \\
-\quad + 22\% random replay                &  92 & 101 & 19 & 27 & 45\% \\
-\quad + 40\% stratified replay            & 175 & 196 & 10 & 43 & 47\% \\
-ORPO v1 (1.5k preference pairs, 300 steps, lr $5{\times}10^{-6}$) & 8 & 8 & -- & -- & -- \\
-ORPO v2 (same pairs, 60 steps, lr $1{\times}10^{-6}$) & 104 & 114 & -- & -- & -- \\
-\bottomrule
-\end{tabular}}
-\caption{Model-layer attempts to buy refusal/grounding behaviour. The ``false abstain'' column counts
-relevant questions the model refuses (the over-refusal cost); ``irr.\ abstain'' is abstention on
-irrelevant context (the behaviour being bought).}
-\label{tab:alignment-tax}
-\end{table}
-
-\paragraph{Replay is not a cure, and abstention is cheap to induce.} Moving replay from 22\% to 40\%
-(and stratifying it over safety/knowledge/tool) only recovers the 610 from 101 to 196, still far below
-the base's post-SFT range. Conversely, a grounding arm with \emph{no negative data at all} already
-abstains on 57\% of irrelevant-context questions: the refusal behaviour is not learned from negatives
-alone, it is a side effect of the extractive (``passage $\rightarrow$ answer'') distribution. That is
+\paragraph{The tax, measured on the same ruler.} We asked whether refusal and grounding behaviour
+can be bought with SFT data on top of \texttt{base100p}, and what it costs on the 610 ruler. Five
+arms were evaluated with the same three-tier protocol (100 questions per tier) and the same judge
+as the rest of this paper. Replay is not a cure: moving replay from 22\% to 40\% (stratified over
+safety/knowledge/tool) recovered only part of the 610 loss and stayed far below the base's
+post-SFT range. Conversely, a grounding arm with \emph{no negative data at all} already abstained
+on 57\% of irrelevant-context questions: refusal behaviour is not learned from negatives alone,
+it is a side effect of the extractive (``passage $\rightarrow$ answer'') distribution. That is
 exactly why it should not be trained into a 1.5B model that has to keep tool calling: the same
 distribution squeezes tool, code and safety behaviour out of the model.
 
-\paragraph{We did not retrain the 305 arm.} The obvious next step --- start from our best SFT arm and
-continue on refusal data --- is the failure mode reported in \cite{qi2023,lermen2024}. In our own
-history a second SFT pass on the legal arm (\texttt{legal-304}) already costs about 62 semantic points
-(304 $\rightarrow$ 242), and a 300-step preference-optimisation pass collapses the model to 8/610 with
-100\% over-refusal, and even a 60-step, lr-$10^{-6}$ variant still lands at 114/610. We therefore freeze the 305 arm and move the policy out of the weights.
+\paragraph{We did not retrain the 305 arm.} The obvious next step --- start from our best SFT arm
+and continue on refusal data --- is the failure mode reported in \cite{qi2023,lermen2024}. In our
+own history a second SFT pass on the legal arm already cost about 62 semantic points, and a
+300-step preference-optimisation pass collapsed the model to 8/610 with 100\% over-refusal, while
+a 60-step, lr-$10^{-6}$ variant still landed at 114/610. We therefore froze the 305 arm and moved
+the policy out of the weights.
 
-\paragraph{System layer instead.} We implement four layers --- a rule-based crisis gate, weighted
-evidence rules, a three-class character-ngram classifier, and an output check --- and measure each on
-held-out and adversarial sets (Table~\ref{tab:system-layer}). On the retrieval side we additionally
-audited a production gate on real questions about named documents and found an 85--92\% false-refusal
-rate caused not by the gate but by BM25 treating the document title as noise; a document-scoped
-retrieval fix moves an 82-question judgement set from 18/82 to 81/82 correct decisions.
-Table~\ref{tab:external-bases} places our best arms next to external bases evaluated on the same ruler.
-
-\begin{table}[t]
-\centering\small
-\begin{tabular}{@{}lrr@{}}
-\toprule
-Layer / set & metric & value \\
-\midrule
-crisis gate v2 (pure rules) & crisis recall / benign false positive & 15/15 / 0/62 \\
-three-class classifier & held-out refusal recall @ benign false-block & 85.6\% @ 1.3\% \\
-\quad benign edge probe & hard blocks & 0/50 \\
-RAG gate before fix & correct decisions on 82 real questions & 18/82 \\
-RAG gate after fix & correct decisions on the same 82 questions & 81/82 \\
-\bottomrule
-\end{tabular}
-\caption{System-layer safety under the same audit discipline as the capability ruler.}
-\label{tab:system-layer}
-\end{table}
-
-\begin{table}[t]
-\centering\small
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Model & 610 rule & 610 semantic & tool & safety \\
-\midrule
-Laniakea-1.5B, 305 arm (previous best) & 282 & 305 & 32 & 36 \\
-fusion $0.7{\times}$balance-tool & 273 & 295 & 38 & 35 \\
-tool-safety-repair (new candidate) & 271 & 299 & 38 & 34 \\
-\midrule
-Qwen2.5-1.5B LoRA (external base) & 378 & 425 & 44 & 48 \\
-Qwen2.5-7B LoRA (external base) & 344 & 415 & 60 & 45 \\
-7B LoRA + abstain mix & 287 & 364 & 43 & 27 \\
-\bottomrule
-\end{tabular}
-\caption{Same-ruler comparison. The external bases are fine-tuned on the same domain data; the
-110--120-point gap to our from-scratch 1.5B is a \emph{base} gap, not a recipe gap.}
-\label{tab:external-bases}
-\end{table}
+\paragraph{System layer instead.} We implemented four layers --- a rule-based crisis gate,
+weighted evidence rules, a three-class character-ngram classifier, and an output check --- and
+measured each on held-out and adversarial sets: the crisis gate reached 15/15 recall with 0/62
+benign false positives, the classifier 85.6\% recall at 1.3\% false blocks, and the RAG gate
+moved from 18/82 to 81/82 correct decisions after a document-scoped retrieval fix. On the
+retrieval side, a production gate on real questions about named documents had an 85--92\%
+false-refusal rate caused not by the gate but by BM25 treating the document title as noise.
 
 \section{The December continuation: v7}\label{sec:v7}
 
@@ -1659,7 +1233,7 @@ The point is to test whether a curated Chinese-heavy continuation can move a che
 already seen 33B tokens, rather than to re-run a compute-optimal recipe.
 
 \paragraph{Held-out validation.} On a document-aligned Chinese held-out set (819{,}200 tokens;
-the same set was used for the 1B pilot) validation loss falls from \textbf{3.9502} at the snapshot
+the same set was used for the earlier pilot) validation loss falls from \textbf{3.9502} at the snapshot
 to \textbf{3.4463} at step 173{,}250, after only 0.74B new tokens ($\mathbf{-0.504}$~nat,
 seq 4096, eight windows).  The validation set is excluded from training by document hash, and the
 number is a single-checkpoint evaluation; we report it as a checkpoint reading, not a
@@ -2204,138 +1778,47 @@ verified short-answer questions and a harder general-ability guard. (6) An oracl
 \section{Status and artefacts}
 \label{sec:status}
 
-This section is deliberately \emph{not} part of the argument: it records what exists at the time
-of writing so that a reader can tell a result from a running experiment.
+This section records what exists at the time of writing so that a reader can tell a result from
+a running experiment.
 
-\paragraph{December 2026 update.} The v1 run described in this section was stopped at its 93\%
-snapshot (step 169{,}500, 33.325B tokens) to start the v7 continuation (Section~\ref{sec:v7});
-the figures below describe the v1 run, not the 45.8B continuation.
+\paragraph{Current primary board.} 610-v3 (470 core items + balanced general140\_v25) is scored by
+the deterministic \texttt{judge\_v5} rule. SFT-10.2 final scores 333/610 (\texttt{general140\_v25}
+83/140) and SFT-Soup (\texttt{V38 soup\_v28\_replace}) 351/610 (85/140), one item above V37
+\texttt{soup\_all} (350/610) and not a robust margin. The 610-v1 semantic board is in
+Table~\ref{tab:board2026}.
 
-\paragraph{December 23 knowledge CPT and SFT.}  V19 2.5B knowledge CPT completed at step
-245{,}716 (48{,}309{,}878{,}784 tokens seen).  SFT-1
-(1{,}500 steps, lr $10^{-6}$) and SFT-2 (1{,}200 steps, lr $4\times10^{-7}$) are complete;
-SFT-2 scores 311/610 on the v5.6 clean ruler (V5 clean: 330/361;
-V11: 317/348).  V20 SFT data are frozen at 201{,}257 (stage 1), 12{,}977 (stage 2) and 212{,}954
-(unified) rows.  SFT-3, a 2{,}400-step multiple-choice continuation at $2\times10^{-7}$, completed
-but was not adopted.
+\paragraph{Releases.} \texttt{WILL-GSL/Laniakea-1.5B-from-scratch} hosts SFT-10.2 final;
+\texttt{WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch} hosts the merged soup. Both are bf16
+safetensors in \texttt{Qwen3ForCausalLM} layout (logit cosine 0.999833 and 0.999686 against their
+sources). The soup is 0.40$\times$ SFT-10.2 final + 0.12 each of V31 knowledge, V31 format, V32
+Agent+Code, V33-DPO2 and V28 English; the weights require \texttt{trust\_remote\_code=True}
+because the repository uses a project-specific \texttt{model\_type: laniakea} wrapper.
 
-\paragraph{December 25 SFT-10 and same-ruler audit.}  Re-judging cached V5 clean answers under
-\texttt{judge\_v5} gives \textbf{330/610} (the older semantic 361 is a different ruler), so the
-first SFT-10 final is only three items behind at 327/610.  SFT-10.1 (step8000, 62{,}648 rows
-including 24{,}652 previously missing E safety/EQ rows) peaks at 331/610 but loses on quick eval;
-SFT-10.2 (raw 233k, 307{,}680 rows, 6{,}000 steps) reaches \textbf{334/610} on 610-v1 and
-GSM8K-100 12/100 (V5 clean 15/100).  Paired exact McNemar for the
-610 difference is $p=0.769$ (54 vs 50); the gain is not statistically decisive and trades lower
-creative/code/safety/knowledge for higher agent/reasoning/translation.  Full audit:
-\texttt{docs/audit/sft10-1-sft10-2-20261225.md}; the associated logs are in
-\texttt{logs/sft101-20261225/} and \texttt{logs/sft102-20261225/}.  The SFT-10.2 final checkpoint
-is released on Hugging Face as
-\texttt{WILL-GSL/Laniakea-1.5B-from-scratch} (native \texttt{Qwen3ForCausalLM} export; logit cosine 0.999833,
-max $|\Delta|$ 0.2923); other arms remain custom PyTorch checkpoints.
+\paragraph{610-v3 semantic re-judge.} Fourteen arms were re-judged under independent strict 0/1
+and hybrid-historical semantic rubrics. The soup-over-base direction holds under every ruler we
+measured; the +1 rule item of V38 over V37 is not a robust margin (paired $p=1.00$; under
+independent strict $+7$, $p=0.09$). Details:
+\texttt{docs/bench/semantic-judge-610v3-20261229.md}.
 
-\paragraph{December 29: 610-v3, balanced general140\_v25, and V38 weight soups.}
-The current primary board is 610-v3 (470 core items + a balanced 140-item
-general140\_v25), scored by the deterministic \texttt{judge\_v5} rule.  v25 contains 35
-reasoning (9 arithmetic, 9 applied, 9 logic, 8 code reading), 25 knowledge, 20 format, 20
-safety, 20 English and 20 translation items; five v25 ids were replaced after a near-duplicate
-check against the training mixtures found 5 hits, and all numbers below use the clean final
-subset.  On 610-v3 the released SFT-10.2 base scores 333/610 (83/140 on general140\_v25) and
-V37 \texttt{soup\_all} scores 350/610 (85/140).  Most V38 weight-soup candidates do not
-exceed it: an equal-weight add of V28 to the V37 recipe gives 344 (general140 82), the same
-with DPO 342 (82), knowledge/format-weighted 345 (85), and TIES6 reaches 92/140 on general140
-but only 340/610; a high-V32+V28 soup (V32 0.20, V28 0.10) ties the total at 350/610 with
-84/140.  A follow-up candidate that replaces V34 with V28 at the same 0.12 weight (0.40 base
-+ 0.12 each of V31 knowledge, V31 format, V32 Agent+Code, V33-DPO2 and V28 English) scores
-\textbf{351/610} with 85/140 on general140\_v25: one item above soup\_all, the highest rule
-point estimate, with the same general slice; we record the +1 item as directional only; a
-semantic re-judge of 14 arms on 610-v3 is reported in the next paragraph.  These are the
-rule-v5 numbers; v1/v2/v3 are not comparable, and the four-ruler series stays
-measured on the same 610-v2 answers (rule base 319 / soup\_all 337; hybrid-historical 341 /
-357; independent historical-rubric 233 / 254; independent strict 208 / 230, V32 243; 208 is a
-strict lower bound, not the old semantic score).  A V38 multi-task SFT arm (30{,}000 rows:
-knowledge, format, agent+code, translation and English expert mixes, math/logic and 8{,}000
-rows of SFT-10.2 replay; lr $3\times10^{-7}$, 1{,}200 steps, from SFT-10.2) has finished and scores
-313/610 on 610-v3 (general140\_v25 77/140), below the released base at 333/610; we keep it as a
-negative result.
-
-\paragraph{610-v3 semantic re-judge.}  Fourteen arms were re-judged on 610-v3 with the DeepSeek
-semantic judge used for v2.  Under independent strict 0/1, \texttt{soup\_v28\_replace} leads at
-252/610 (base 219; V32 248; knowfmt 247; \texttt{soup\_all} 245; ties6 245); under the independent
-historical rubric, ties6\_v28 leads at 274 (v28\_replace 271, soup\_all 270, base 243).  Under the
-hybrid-historical protocol (rule passes kept, only failures rejudged), which is the
-old-leaderboard-comparable ruler, v28\_replace scores 372, soup\_all 369, knowfmt 367,
-high-V32+V28 366, ties6 363 and base 353.  The soup-over-base direction holds under every ruler we
-measured; the +1 rule item of v28\_replace over soup\_all is not a robust margin (paired
-$p=1.00$; under independent strict +7, $p=0.09$), so we keep v28\_replace as the current
-point-estimate candidate rather than declaring a winner.  V32 remains the strongest
-agent/code-heavy arm under independent semantics (248 strict / 268 historical).  No significance
-claim is made; details are in \texttt{docs/bench/semantic-judge-610v3-20261229.md}.
-
-\paragraph{Official external small panels.}
-To complement the internal ruler without self-written questions, we also track two fixed official
-sub-panels that remain part of the specialist work: GSM8K-100 (official test, first 100) and
-BFCL-100 (official v3 simple, first 100, project JSON tool prompt and ported official simple
-checker).  Generation is greedy bf16, 0-shot, no chat template.  On the base, V37
-\texttt{soup\_all}, V38 high-V32+V28 and V38 soup\_v28\_replace, GSM8K-100 scores 11/100, 21/100,
-21/100 and 22/100 and BFCL-100 scores 61/100, 69/100, 70/100 and 69/100; BFCL separates the soups
-from the base (JSON parse rate 88\% to 96\%) while GSM8K remains weak.  Report:
-\texttt{docs/bench/external-gsm8k-bfcl-20261229.md}.
-
-\paragraph{December 30: SFT-Soup release.}
-The V38 candidate \texttt{soup\_v28\_replace} was exported as bf16 Qwen3ForCausalLM-layout
-safetensors and released as \texttt{WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch} (logit cosine
-0.999686, max $|\Delta|$ 0.2969); the main \texttt{WILL-GSL/Laniakea-1.5B-from-scratch}
-(SFT-10.2 final) is unchanged.  On 610-v3en it scores 354/610 versus 334 for the base, and on
-610-v3 it scores 351 versus 333.  The model card documents the composition (0.40 SFT-10.2 final
-+ 0.12 each of V31 knowledge, V31 format, V32 Agent+Code, V33-DPO2 and V28 English) and the
-negative controls; the released weights require \texttt{trust\_remote\_code=True} because the
-repository uses a project-specific \texttt{model\_type: laniakea} wrapper.  Reports:
-\texttt{docs/bench/sft-soup-release-20261230.md},
-\texttt{docs/bench/v43-fusion-six-20261230.md} and
-\texttt{docs/bench/semantic-language-fact-610v3en-20261230.md}.
+\paragraph{Official external small panels.} GSM8K-100 and BFCL-100 are tracked alongside the
+internal ruler. The soups separate from the base on BFCL-100 while GSM8K-100 remains weak.
+Report: \texttt{docs/bench/external-gsm8k-bfcl-20261229.md}.
 
 \paragraph{Corpus versions.} \texttt{corpus-v20} holds \textbf{33{,}026{,}524{,}661} tokens over
 78 profiles in 128 shards, with a ledger that reconciles against the disk shard by shard (net
 difference $+0$). The 1.5B main run uses the v21/v22 rebuilding line and the final anneal corpus
 (35 buckets, 26.0B-token pool, 6.36B sampling weight; Section~\ref{sec:dec-final}), under the
-final \textbf{45.8B}-token quota (main 41.5B + 4.3B anneal) extending the November 36.0B budget.
-Document-level exact comparison over 70{,}500{,}225 documents finds \textbf{zero} cross-profile
-duplicates, and the 8-gram audit puts whole-corpus repetition at \textbf{9.2\%}
-(archived 500M pilot report).
+final \textbf{45.8B}-token quota (main 41.5B + 4.3B anneal). Document-level exact comparison over
+70{,}500{,}225 documents finds \textbf{zero} cross-profile duplicates, and the 8-gram audit puts
+whole-corpus repetition at \textbf{9.2\%} (archived 500M pilot report).
 
-\paragraph{The 1.5B run.} Architecture: $d{=}2304$, 28 layers, 16 heads, 4 KV heads, SwiGLU
-$d_{ff}{=}5120$, QK-norm, tied embeddings, 4{,}096-token context, \textbf{1{,}513{,}627{,}776}
-parameters. Budget: \textbf{45.8B tokens} $=$ 233{,}078 nominal steps of 196{,}608 tokens
-(\texttt{micro 3} $\times$ \texttt{seq 4096} $\times$ \texttt{accum 8} on two A800s), extending
-the November 36.0B budget to a final 45.8B (main 41.5B + 4.3B anneal). Training stopped at step
-233{,}070 when a legacy shard was missing; the last saved base is step 233{,}000 (45.81B tokens,
-21.6k tokens/s sustained, 31\% 6ND MFU; Figure~\ref{fig:val}). The earlier 31B plan and the once-proposed 46B--56B
-continuation were not used; the final run is the 45.8B-budget run of Section~\ref{sec:dec-final}.
-
-\paragraph{Inference and portability.} The 1.5B checkpoint exports to a standard HF
-format and runs outside the training stack: because the trunk carries QK-norm, the export target is
-the Qwen3 architecture. The released SFT-10.2 final safetensors export matches its source
-checkpoint with logit cosine \textbf{0.999833} (max $|\Delta|$ 0.2923); the earlier November
-export used for the portability test matched at cosine 0.999972. Converting that November export to GGUF and
-quantising to q4\_k\_m (898\,MB) yields a single file that
-runs on commodity hardware. On a four-year-old 4\,GB mobile GPU (Radeon Pro 5500M) the stock Boot Camp
-driver exposes only Vulkan 1.1, which current llama.cpp rejects; after installing a community-signed
-Adrenalin package through Device Manager, the same GGUF runs at \textbf{882} prompt tokens/s and
-\textbf{74.8} generated tokens/s (q4\_k\_m; q8\_0: 957/57.9), 3.2$\times$ the CPU decode rate of
-23.7 tokens/s. The export is a deployment artefact, not a new training result, but it shows the
-checkpoint is not tied to the training code.
-
-\paragraph{Post-training builds.} Four 500M SFT builds and eleven 500M arms are frozen; the final
-arm \texttt{ms5} (200k rows) scores \textbf{168/610} under the current judge (v5.6) and
-131/610 under the original one (v3, 2026-11-13); the board quotes 168 and the older number is kept
-only where it labels a v3-era table. Later arms test
-data-composition hypotheses; only the execution-judged code results
-(Section~\ref{sec:code-format}) and the emotional-response probe
-(Section~\ref{sec:common-sense}) are used as evidence here.
-
-\paragraph{Long-context and multimodal plans.} A frozen-encoder adapter was specified, built and
-costed; it passes plumbing checks and is \emph{not} a capability result, so it appears only as an
-engineering note. The 32K and 64K context ladders are specified but unrun.
+\paragraph{Inference and portability.} The 1.5B checkpoint exports to a standard HF format and
+runs outside the training stack: because the trunk carries QK-norm, the export target is the
+Qwen3 architecture. Converting the November export to GGUF and quantising to q4\_k\_m (898\,MB)
+yields a single file that runs on commodity hardware: on a four-year-old 4\,GB mobile GPU
+(Radeon Pro 5500M) the same GGUF runs at \textbf{882} prompt tokens/s and \textbf{74.8} generated
+tokens/s (q4\_k\_m; q8\_0: 957/57.9), 3.2$\times$ the CPU decode rate of 23.7 tokens/s. The
+export is a deployment artefact, not a new training result.
 
 \paragraph{Not reproducible from the repository.} Three numbers are quoted in the text but were
 produced on the training host and never archived: the Muon step share (19\%), the batching
@@ -2441,10 +1924,9 @@ scores accordingly.
   curriculum are bounded on two sides: a 118-item final set with zero overlap with any
   training data, and a 201-item unseen set that saturates at 63--64. We therefore read
   the improvement as ``the answer format was bought, not new knowledge''.
-\item \textbf{One external checkpoint, one prompt format.} The 1.5B anchor in
-  Table~\ref{tab:external} was run with a single prompt template and no few-shot
-  calibration; both are known to move small-model scores by several points. It is an
-  anchor, not a ranking.
+\item \textbf{One external checkpoint, one prompt format.} The 1.5B anchor was run with a
+  single prompt template and no few-shot calibration; both are known to move small-model
+  scores by several points. It is an anchor, not a ranking.
 \item \textbf{One ruler.} The 200-item set is hand-built and its judge is strict but
   not psychometrically validated; we mitigate this by reporting per-dimension
   counts and an explicit noise floor.
@@ -2497,7 +1979,7 @@ scores accordingly.
   the Newton--Schulz iteration across the five 2-D shapes returns only 1.16$\times$, and
   cutting the iteration from five steps to three shifts the update direction by up to 20\% ---
   that is a different optimiser, not a saving. Learning rate, momentum and step count have
-  never been swept (Section~\ref{sec:throughput}), so the 1B launch inherits a component we
+  never been swept (Section~\ref{sec:throughput}), so the main 1.5B run inherits a component we
   can price but have not tuned.
 \item \textbf{The instruction corpus was measured late.} The 98.7\% cross-file
   duplication of Section~\ref{sec:sftdata} was found after the arm comparisons it
@@ -2520,39 +2002,11 @@ The prediction is left on the record on purpose.
 
 \section{Next steps}
 
-\paragraph{1.5B dense (launched; completed at 45.8B tokens).} The configuration we settled on is
-$d{=}2304$, 28 layers, 16 heads (head width 144), 4 KV heads, SwiGLU with
-$d_{ff}{=}5120$, RoPE, RMSNorm with QK-normalisation on the query/key projections, tied
-embeddings, a 65k vocabulary and a 4{,}096-token context:
-\textbf{1{,}513{,}627{,}776} parameters. This supersedes both the $d{=}1536$/32-layer
-1.03B plan and the earlier $d{=}2048$/22-layer sketch (1.126B); a MiniCPM-style deep-narrow
-shape was rejected because at equal nameplate size it becomes 1.531B parameters, needs
-73.5\,GB of activation memory, and the 1--3\% effect it is supposed to buy is below our
-benchmark's resolution. The budget is \textbf{45.8B tokens} ($30.3\times$ the parameter
-count --- deliberately over-trained); the 33.03B-token corpus covers 0.72 epochs of it,
-with \textbf{+15.5B} of newly measured supply available. The final run used the WSD schedule of
-Section~\ref{sec:dec-final}; the staged schedule remains implemented but
-unmeasured (Section~\ref{sec:throughput}).
-
-\paragraph{The remaining data gap, stated as a target mix.} Composition, not volume, is
-now the open item. By tokens the 1B run wants Chinese 35\%, English 20\%, code 20\%
-(C++/Java/Go evenly), mathematics 8\%, synthetic reasoning 4\%, tool format 3\%,
-narrative/persona 8\%, other 2\%, with a per-source cap of 4 epochs. Against
-the corpus-v20 composition (archived 500M pilot report) the picture has inverted relative to the previous corpus: code is at
-34.9\% against a 20\% target, so it must be \emph{down}-weighted rather than grown, while
-English is at 2.1\% against 20\%, books at 0.2\% against the narrative budget, and
-mathematics at 6.5\% is near its 8\% target. The pipelines that therefore matter now are
-the ones that raise English and long-form narrative rather than the ones that raise code:
-OCR for 1{,}126 Chinese textbook and book scans (10 of 1{,}136 titles have a text layer;
-coverage 31.9\%), an English humanities block, and the Wikidata-derived knowledge items
-that turn reference material into usable SFT rows. The earlier \texttt{starcoderdata}
-loop is no longer the bottleneck it was.
-
-\paragraph{800M dense (superseded by the 1B plan).} A $d{=}1408$, 30-layer stack ($\approx 812$M parameters)
-with a 14.4--16.2B-token budget requires expanding the corpus to 18--20B tokens
-($\approx$ 1 epoch) and implementing data-parallel training across two devices
-(single-device wall clock would be 200--250 hours versus 110--139 hours for
-two-device). Sequence length 4096 at this size needs activation checkpointing.
+\paragraph{The remaining data gap.} Composition, not volume, is the open item. The pipelines
+that matter now are the ones that raise English and long-form narrative rather than the ones
+that raise code: OCR for Chinese textbook and book scans, an English humanities block, and
+Wikidata-derived knowledge items that turn reference material into usable SFT rows. The
+earlier \texttt{starcoderdata} loop is no longer the bottleneck it was.
 
 \paragraph{Optimiser sweeps.} Muon's learning rate, orthogonalisation steps and
 momentum have not been swept. Protocol: one variable at a time, 0.5--1.0B tokens
@@ -2562,14 +2016,19 @@ A third optimiser family (e.g.\ sign-based updates) is only admitted after a
 0.3B-token screening run, since its learning-rate scale differs by an order of
 magnitude from AdamW.
 
-\paragraph{MoE.} The MLP-only MoE experiments (V30/V31) and the offline full-parameter routing
-study both fail to show a clear gain over SFT-Soup: MLP experts lack residual capability (V31a 325
-versus anchor 330), and full-parameter experts have oracle headroom (371/449 on 610-v3; 432 on
-610-v3en with six arms) but no router survives independent held-out data (new65 35 versus 33).
-The next experiment is not a larger gate: it is an independent calibration set, a per-question
-router with abstention to SFT-Soup, and fact/semantic constraints; a stable held-out gain over
-SFT-Soup would justify further MoE research.  We keep this line as research: the MoE weights are
-experimental artefacts, not a deployment claim.
+\paragraph{MoE.} Three MoE attempts are on record. The MLP-only MoE (V30/V31) failed to beat
+its anchor. A 6-expert top-2 SoupMoE built from the SFT-Soup ingredients (V45) scores 339/610 on
+610-v3en, +5 over the base (334) but below SFT-Soup (354); using SFT-Soup as the always-on
+anchor with top-1 residual routing to five specialists (V46) improves to 342/610 (+8 over base,
++3 over V45) and is the best MoE, but the routed residual is a net cost of 12 items against the
+anchor. Full-parameter experts have oracle headroom (371/449 on 610-v3; 432/610 on 610-v3en)
+yet no router survives independent held-out data. The next experiment is not a larger gate: it
+is an independent calibration set, a per-question router with abstention to SFT-Soup, and
+fact/semantic constraints; a stable held-out gain over SFT-Soup would justify further MoE
+research. We keep this line as research: the MoE weights are experimental artefacts, not a
+deployment claim.
+
+\paragraph{Long context.} The 32K and 64K context ladders are specified but unrun.
 
 \section{Conclusion}
 
@@ -2751,8 +2210,7 @@ Reference Model. \emph{EMNLP}, 2024. arXiv:2403.07691.
 report --- the tokenizer matrix, the corpus and deduplication ledgers, the architecture
 and throughput studies, the 291-item and generation-comparison tables, and the SFT-data
 and recitation audits --- is preserved in \texttt{paper/\_archive\_500m\_appendices.tex},
-which is not included in this document. Below we keep the two 610-item tables the
-main text relies on and summarise the remaining evidence.}
+which is not included in this document. Below we summarise the remaining evidence.}
 
 \paragraph{Tokenizer matrix.}\label{sec:trackA}
 Eight tokenizers (byte, char, BPE at 4k/8k/16k/32k, a sub-character tokenizer and an
@@ -2846,69 +2304,12 @@ staged-schedule tables are in the archived report.
 \paragraph{Post-training data and probes.}\label{sec:sftdata}\label{sec:common-sense}
 Fifty-four SFT iteration files hold 8{,}976{,}523 rows; deduplicating on the exact
 (prompt, answer) pair leaves 113{,}002 unique pairs, i.e.\ 98.7\% cross-file duplication,
-and the persona corpus is itself 52.4\% 8-gram-repetitive. No arm exceeds
-chance-plus-guessing on the twenty-item common-sense trap probe (ms5 6/20, ms10 3/20,
-ms11 5/20), and its errors are causal rather than arithmetic. An eight-message emotional
-probe found 1{,}009 SFT answers that declared the user's feeling ``normal''; the final
-0.5B arm ms13b removes 1{,}305 such rows from a 15k subset and keeps only answers that
-validate the feeling first. ms5 (200k rows) scores 131/610 under judge v3 (168/610 under
-v5.6) with 4/20 traps, while ms13b (15k rows, with the minimising construction removed)
-scores 98/610 but 6/20 traps and zero minimising constructions. At
-510M, emotional behaviour and the knowledge surface compete for the same budget. The
-SFT-data audit, the trap table and the probe details are in the archived report.
-
-\begin{table}[h]
-\centering\small
-\begin{tabular}{llrrrr}
-\toprule
-Model & judge & 610 (all) & v3 /285 & tool /125 & supp /200 \\
-\midrule
-Qwen3-1.7B                        & v5.6  & 392 (64.3\%) & 178 &  61 & 136 \\
-Qwen2.5-1.5B-Instruct             & v5.6  & 388 (63.6\%) & 185 &  62 & 141 \\
-Qwen3.5-0.8B (instruct)           & v5.6  & 357 (58.5\%) & 173 &  55 & 129 \\
-MiniCPM4-0.5B                     & v5.6  & 297 (48.7\%) & 160 &  43 &  94 \\
-Llama-3.2-1B-Instruct             & v5.6  & 206 (33.8\%) & 133 &  16 &  57 \\
-Hunyuan-0.5B-Instruct             & v5.6  & 224 (36.7\%) & 105 &  22 &  97 \\
-Gemma-3-270M-it                   & v5.6  & 133 (21.8\%) &  97 &   4 &  32 \\
-\textbf{ours 1.5B SFT v4 (56.7\% base, 190k)} & v5.6  & \textbf{209 (34.3\%)} & 104 &  43 &  62 \\
-\textbf{ours 500M ms5}            & v5.6  & \textbf{168 (27.5\%)} &  99 &  16 &  53 \\
-\bottomrule
-\end{tabular}
-\caption{The 610-item ruler, current state (2026-11-18). Every row is regenerated by the same
-harness (greedy decoding, 3-gram ban, per-item checker); the \emph{judge} column names the checker
-build, because re-scoring the same generations across builds moves them by 15--30 points. Our 1.5B
-SFT arm (209) and Llama-3.2-1B-Instruct (206) are 3 items apart at that measurement, i.e.\ \emph{not
-distinguishable at our statistical power} (the SFT line has since been rebuilt and is reported per
-arm); the
-510M arm (168) is 38 items below. The 1.5B external references are 2.3$\times$ our 1.5B arm, and the
-gap is largest in knowledge (72/87 vs.\ 40/87) and tool use (62/125 vs.\ 43/125) rather than in
-format (6/15 vs.\ 2/15). Board source and per-item answers: \texttt{docs/bench/board610.json} and
-\texttt{docs/bench/answers/}.}
-\label{tab:ours610}
-\end{table}
-
-\begin{table}[t]
-\centering\small
-\caption{Post-training ablation at 510M, 610-item suite. Every row changes one thing relative to
-the row above it. ``Hard quotas'' means the tool subsets were pinned by name rather than sampled
-at random. \textbf{All six rows were re-scored offline under judge v5.6 (2026-11-18)} from the
-archived per-item answers, so the table is internally consistent \emph{and} comparable with
-Table~\ref{tab:ours610}. The earlier v3-era numbers (62/83/86/83/127/131) appear only in the
-historical narrative.}
-\label{tab:ours-610-ablation}
-\label{tab:ablation510}
-\begin{tabular}{lrrrr}
-\toprule
-Arm & total & v3 & tool & knowledge \\
-\midrule
-base, no SFT                       &  89 & 52 & 12 & 25 \\
-+ 200k rows, knowledge-heavy (pro)  & 123 & 70 &  9 & 44 \\
-+ 200k rows, knowledge-heavy (gen)  & 128 & 71 & 12 & 45 \\
-+ 80k rows, behaviour-heavy, base S12 & 105 & 53 & 14 & 38 \\
-\textbf{+ 200k rows, hard tool quotas} & 160 & 87 & 18 & 55 \\
-\textbf{+ empathy sentence templates (final)} & \textbf{168} & \textbf{99} & 16 & 53 \\
-\bottomrule
-\end{tabular}
-\end{table}
+and the persona corpus is itself 52.4\% 8-gram-repetitive. No 500M arm exceeded
+chance-plus-guessing on the twenty-item common-sense trap probe, and its errors are causal
+rather than arithmetic. An emotional probe found 1{,}009 SFT answers that declared the user's
+feeling ``normal''; the final 0.5B arm removed 1{,}305 such rows from a 15k subset and kept only
+answers that validate the feeling first. At 510M, emotional behaviour and the knowledge
+surface compete for the same budget. The SFT-data audit, the trap table and the probe details
+are in the archived report.
 
 \end{document}
