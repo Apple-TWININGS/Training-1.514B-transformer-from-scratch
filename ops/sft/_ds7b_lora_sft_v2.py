@@ -121,6 +121,7 @@ def main():
     ap.add_argument("--alpha", type=int, default=64)
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--bs", type=int, default=8)
+    ap.add_argument("--accum", type=int, default=1, help="梯度累积步数（显存不够时用 bs=4 + accum=2 保持等效 batch 8）")
     ap.add_argument("--epochs", type=int, default=1)
     ap.add_argument("--warmup", type=int, default=60)
     ap.add_argument("--seed", type=int, default=42)
@@ -153,7 +154,7 @@ def main():
     print("lora params", sum(p.numel() for p in params), flush=True)
     opt = torch.optim.AdamW(params, lr=a.lr, betas=(0.9, 0.95), weight_decay=0.0)
     batches = [data[i:i + a.bs] for i in range(0, len(data), a.bs)]
-    total_steps = a.epochs * len(batches)
+    total_steps = a.epochs * math.ceil(len(batches) / a.accum)
 
     def lr_at(step):
         if step <= a.warmup:
@@ -168,8 +169,9 @@ def main():
     model.train()
     for ep in range(a.epochs):
         random.shuffle(batches)
-        for b in batches:
-            step += 1
+        opt.zero_grad(set_to_none=True)
+        micro = 0
+        for bi, b in enumerate(batches):
             mx = max(len(x["ids"]) for x in b)
             ids = torch.full((len(b), mx), EOS, dtype=torch.long, device="cuda")
             lab = torch.full((len(b), mx), -100, dtype=torch.long, device="cuda")
@@ -179,21 +181,26 @@ def main():
                 ids[i, :n] = torch.tensor(x["ids"], device="cuda")
                 lab[i, :n] = torch.tensor(x["labels"], device="cuda")
                 att[i, :n] = 1
-            for g in opt.param_groups:
-                g["lr"] = lr_at(step)
             out = model(input_ids=ids, attention_mask=att, labels=lab)
             loss = out.loss
-            loss.backward()
-            torch.nn.utils.clip_grad_norm_(params, 1.0)
-            opt.step()
-            opt.zero_grad(set_to_none=True)
-            losses.append(float(loss))
+            (loss / a.accum).backward()
+            losses.append(float(loss.detach()))
             ntok += int(att.sum())
-            if step % 100 == 0 or step == total_steps:
-                el = time.time() - t0
-                eta = (total_steps - step) * el / step / 60
-                print(f"[{step}/{total_steps}] loss {sum(losses[-100:]) / min(100, len(losses)):.4f} "
-                      f"lr {lr_at(step):.2e} {ntok / el:,.0f} tok/s {el / 60:.1f}min eta {eta:.0f}min", flush=True)
+            micro += 1
+            last = bi == len(batches) - 1
+            if micro == a.accum or last:
+                step += 1
+                for g in opt.param_groups:
+                    g["lr"] = lr_at(step)
+                torch.nn.utils.clip_grad_norm_(params, 1.0)
+                opt.step()
+                opt.zero_grad(set_to_none=True)
+                micro = 0
+                if step % 100 == 0 or step == total_steps:
+                    el = time.time() - t0
+                    eta = (total_steps - step) * el / step / 60
+                    print(f"[{step}/{total_steps}] loss {sum(losses[-100 * a.accum:]) / len(losses[-100 * a.accum:]):.4f} "
+                          f"lr {lr_at(step):.2e} {ntok / el:,.0f} tok/s {el / 60:.1f}min eta {eta:.0f}min", flush=True)
     sd = {n: p.detach().float().cpu() for n, p in model.named_parameters()
           if n.endswith(".A") or n.endswith(".B")}
     torch.save({"lora": sd, "R": a.r, "ALPHA": a.alpha, "scale": a.alpha / a.r, "targets": list(TARGETS),

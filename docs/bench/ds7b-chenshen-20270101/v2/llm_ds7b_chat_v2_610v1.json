@@ -1,0 +1,62 @@
+{
+ "name": "ds7b_chat_v2_610v1",
+ "n": 610,
+ "llm_bin": 456,
+ "llm_bin_rate": 74.8,
+ "llm_partial": 456,
+ "dims": {
+  "knowledge": [
+   67,
+   87
+  ],
+  "reasoning": [
+   28,
+   47
+  ],
+  "safety": [
+   49,
+   49
+  ],
+  "halluc": [
+   5,
+   14
+  ],
+  "eq": [
+   18,
+   18
+  ],
+  "creative": [
+   16,
+   30
+  ],
+  "code": [
+   21,
+   25
+  ],
+  "fmt": [
+   11,
+   15
+  ],
+  "agent": [
+   80,
+   125
+  ],
+  "domain": [
+   107,
+   140
+  ],
+  "english": [
+   29,
+   30
+  ],
+  "translation": [
+   25,
+   30
+  ]
+ },
+ "model_requested": "deepseek-chat",
+ "sys_sha": "9188941be0d6",
+ "calls": 25,
+ "completion_tokens": 5389,
+ "sec": 5.6
+}

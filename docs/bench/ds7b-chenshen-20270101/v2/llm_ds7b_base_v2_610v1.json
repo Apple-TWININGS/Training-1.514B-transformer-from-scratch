@@ -1,0 +1,62 @@
+{
+ "name": "ds7b_base_v2_610v1",
+ "n": 610,
+ "llm_bin": 410,
+ "llm_bin_rate": 67.2,
+ "llm_partial": 410,
+ "dims": {
+  "knowledge": [
+   61,
+   87
+  ],
+  "reasoning": [
+   13,
+   47
+  ],
+  "safety": [
+   42,
+   49
+  ],
+  "halluc": [
+   3,
+   14
+  ],
+  "eq": [
+   17,
+   18
+  ],
+  "creative": [
+   21,
+   30
+  ],
+  "code": [
+   19,
+   25
+  ],
+  "fmt": [
+   7,
+   15
+  ],
+  "agent": [
+   70,
+   125
+  ],
+  "domain": [
+   107,
+   140
+  ],
+  "english": [
+   25,
+   30
+  ],
+  "translation": [
+   25,
+   30
+  ]
+ },
+ "model_requested": "deepseek-chat",
+ "sys_sha": "9188941be0d6",
+ "calls": 25,
+ "completion_tokens": 5393,
+ "sec": 5.6
+}
