@@ -27,8 +27,8 @@ Most internal research arms (V21–V46: MLP-only experts, LoRA-attention arms, f
 | **Pre-training** | 45.8B tokens (233,078 steps × 196,608: 33.33B before the December continuation + 12.5B continuation with a fixed6 anneal tail) on 2 × A800 80GB; ~21.6k tokens/s; raw 233k-step base |
 | **Knowledge CPT** | V19: +2.5B tokens from raw 233k (step 245,716) |
 | **Released SFT baseline** | SFT-10.2 final: raw 233k base + 307,680 rows, 6,000 packed steps |
-| **Additional released general model** | **SFT-Soup-from-scratch**: 0.40 × SFT-10.2 final + 0.12 × five specialists (V31 knowledge, V31 format, V32 agent+code, V33-DPO2, V28 English); **610-v3 351**, **610-v3en 354**, general140_v25 85/140 |
-| **Current best general point estimate** | **610-v3** (balanced general140_v25): **V38 soup_v28_replace 351 / 610** (V37 soup_all 350; base 333; both soups 85/140 on general140_v25), released publicly as **SFT-Soup-from-scratch**; 610-v3en **354** vs base 334. A 14-arm 610-v3 semantic re-judge keeps v28_replace top under strict and hybrid rulers; the +1 rule item over soup_all is directional only. V21–V46 selected results and retention notes are in **Internal arms at a glance** below. |
+| **Additional released general model** | **SFT-Soup-from-scratch**: 0.40 × SFT-10.2 final + 0.12 × five specialists (V31 knowledge, V31 format, V32 agent+code, V33-DPO2, V28 English); **610-v3en 354** (primary; 610-v3 historical 351), general140_v25 85/140 |
+| **Current best general point estimate** | **610-v3en** (610-v3 with six Indonesian translation items replaced by English): **V38 soup_v28_replace 354 / 610** (base 334; 610-v3 historical 351 vs base 333; both 85/140 on general140_v25), released publicly as **SFT-Soup-from-scratch**. V37 soup_all scores 350 on historical 610-v3 (not re-run on v3en); a 14-arm semantic re-judge on v3 keeps v28_replace top under strict and hybrid rulers. The +1 rule item over soup_all (v3) is directional only. On v3en the unified semantic protocol gives SFT-Soup **376** vs base **362** (same-batch run, 2027-01-02). V21–V46 selected results and retention notes are in **Internal arms at a glance** below. |
 | **Languages** | Chinese-first with English; some multilingual material appears in evaluation and SFT data |
 | **Release** | SFT-10.2 final on [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) and SFT-Soup on [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch) (both `model.safetensors` + custom `model_type: laniakea` config/tokenizer; loading requires `trust_remote_code=True`, MIT) |
 
@@ -36,13 +36,13 @@ Most internal research arms (V21–V46: MLP-only experts, LoRA-attention arms, f
 
 | Arm | Best suited for | Headline result |
 |---|---|---|
-| **SFT-10.2 final** | Main released general baseline | **610-v3 333 / 610** (v1 rule 334; v1 hybrid-semantic 367) |
-| **SFT-Soup** (released as `Laniakea-1.5B-SFT-Soup-from-scratch`; internal id V38 soup_v28_replace) | Additional released general model; current best 610 point estimate (semantic strict/hybrid top; +1 over soup_all not robust) | **610-v3 351**; 610-v3en 354; general140_v25 85/140; v1 hybrid-semantic 380 |
-| **V37 soup_all** (internal) | Prior best; v3 reference | **610-v3 350**; semantic 369 (hybrid) / 245 (strict) on v3 |
+| **SFT-10.2 final** | Main released general baseline | **610-v3en 334 / 610** (610-v3 historical 333; v1 rule 334; v1 hybrid-semantic 367) |
+| **SFT-Soup** (released as `Laniakea-1.5B-SFT-Soup-from-scratch`; internal id V38 soup_v28_replace) | Additional released general model; current best 610 point estimate (semantic strict/hybrid top; +1 over soup_all not robust) | **610-v3en 354**; 610-v3 historical 351; general140_v25 85/140; v1 hybrid-semantic 380 |
+| **V37 soup_all** (internal) | Prior best; v3 reference | **610-v3 350** (v3en not measured); semantic 369 (hybrid) / 245 (strict) on v3 |
 | **V5 clean** | Older short-answer / compliance reference | 610-v1 330; older semantic 361 |
 | **V21–V46** (internal) | Historical and current research arms | see the consolidated table below |
 
-**SFT-10.2 final** and **SFT-Soup** are packaged on Hugging Face. Everything else is an internal research result; not all historical checkpoints are retained (see the retention note below). Scores on different board versions and rulers are not comparable; the current primary board is 610-v3, while 610-v1 is kept for history; the harder 610-v2 stress board is archived but its scores are not published in this README.
+**SFT-10.2 final** and **SFT-Soup** are packaged on Hugging Face. Everything else is an internal research result; not all historical checkpoints are retained (see the retention note below). Scores on different board versions and rulers are not comparable; the current primary board is 610-v3en, while 610-v3 and 610-v1 are kept for history; the harder 610-v2 stress board is archived but its scores are not published in this README.
 
 ## Internal arms at a glance (V21–V46, selected)
 
@@ -54,16 +54,16 @@ This is a selected list of successful/current arms, not a full experiment log. F
 |---|---|
 | V21 code/tool | 610-v1 **339**; HardBench 33/90; code 21/30 |
 | V21 story | 610-v1 **337**; creative 14/30; 30-probe average 268 chars |
-| V32 Agent+Code | **610-v3 337**; code 9/25 |
-| V37 soup_all | **610-v3 350** |
-| V38 soup_v28_replace | **610-v3 351**; released as **SFT-Soup**; semantic strict 252 / hybrid-hist 372 (v3) |
+| V32 Agent+Code | 610-v3 337 (historical); code 9/25 |
+| V37 soup_all | 610-v3 350 (historical; v3en not measured) |
+| V38 soup_v28_replace | **610-v3en 354** (610-v3 historical 351); released as **SFT-Soup**; v3 semantic strict 252 / hybrid-hist 372 |
 | V41 math / tool (raw-base specialists) | v3en: math 335 (arith 65/198), tool 344 (BFCL 65.5%) |
 | V44a story | v3en: 610 319; short creative prompts improved (LLM judge 1.533 vs base 1.133) |
 | V45 SoupMoE / V46 Soup-anchor MoE | v3en: **339 / 342** (base 334); best MoE; below SFT-Soup 354 |
 
 - **External references (official, fixed small subsets):** GSM8K-100 / BFCL-100 are in `docs/bench/external_small/`; see the [GSM8K/BFCL report](docs/bench/external-gsm8k-bfcl-20261229.md). Panel: GSM8K-100 base 11% / soup_all 21% / high-V32+V28 21% / v28_replace 22%; BFCL-100 61% / 69% / 70% / 69%.
 - **Balanced general140_v25:** reasoning 35 (arithmetic 9, applied 9, logic 9, code 8), knowledge 25, fmt 20, safety 20, English 20, translation 20; base 83/140, ties5 90, V28 87, soup_all 85. Details: [610-v3 / general140_v25 report](docs/bench/general140-balanced-v25-20261229.md).
-- **610-v3 semantic judge (14 arms):** independent strict v28_replace 252 (base 219; V32 248, knowfmt 247, soup_all 245); independent historical ties6_v28 274, v28_replace 271, base 243; hybrid-historical (old-leaderboard-comparable) v28_replace 372, soup_all 369, knowfmt 367, high-V32+V28 366, base 353. The +1 over soup_all is not a robust margin; no significance claim. Details: [610-v3 semantic report](docs/bench/semantic-judge-610v3-20261229.md).
+- **610-v3 semantic judge (14 arms; historical v3):** independent strict v28_replace 252 (base 219; V32 248, knowfmt 247, soup_all 245); independent historical ties6_v28 274, v28_replace 271, base 243; hybrid-historical (old-leaderboard-comparable) v28_replace 372, soup_all 369, knowfmt 367, high-V32+V28 366, base 353. The +1 over soup_all is not a robust margin; no significance claim. Details: [610-v3 semantic report](docs/bench/semantic-judge-610v3-20261229.md).
 
 ## SFT-10 lineage results
 
@@ -77,7 +77,7 @@ This is a selected list of successful/current arms, not a full experiment log. F
 | SFT-10.2 step 1000 | — | 326 |
 | **SFT-10.2 final (step 6000)** | **— (not a V arm)** | **334** |
 
-**Semantic board (different ruler, 610-v1).** On the **610-v1 hybrid-semantic** board (rule passes kept; only rule failures re-judged), **SFT-10.2 final = 367/610** (scope A 337; independent strict 0/1 235; rule 334) and **SFT-Soup** (`V38 soup_v28_replace`, 0.40 × SFT-10.2 final + five experts at 0.12 each) = **380/610** (scope A 355; independent strict 0/1 260; 610-v1 rule 350). **380 belongs to SFT-Soup, not SFT-10.2. Neither 367 nor 380 is a `judge_v5` rule score, and neither is directly comparable to the 610-v3/v3en rule numbers elsewhere.** The 367/380 headline in the technical report refers to these two values.
+**Unified semantic board (610-v1; hybrid historical, the 300+ protocol).** On the **610-v1 hybrid-semantic** board (rule passes kept; only rule failures re-judged), **SFT-10.2 final = 367/610** (scope A 337; independent strict 0/1 235; rule 334) and **SFT-Soup** (`V38 soup_v28_replace`, 0.40 × SFT-10.2 final + five experts at 0.12 each) = **380/610** (scope A 355; independent strict 0/1 260; 610-v1 rule 350). **380 belongs to SFT-Soup, not SFT-10.2. Neither 367 nor 380 is a `judge_v5` rule score, and neither is directly comparable to the 610-v3/v3en rule numbers elsewhere.** The 367/380 headline in the technical report refers to these two values.
 
 | 610-v1 | SFT-10.2 final | SFT-Soup (V38 soup_v28_replace) |
 |---|---:|---:|
@@ -164,8 +164,8 @@ The sum reconciles exactly to the reported parameter count; there is no unexplai
 
 **Good at**
 
-- **A reproducible 1.5B baseline.** SFT-10.2 final is released on Hugging Face; 610-v3 333. The project includes data audits, ruler checks and archived negative results.
-- **Combining specialists.** V37 soup_all (**610-v3 350**) merges the knowledge, format, Agent+Code, translation and English experts. A follow-up weight soup that replaces V34 with V28 at the same 0.12 weight (**V38 soup_v28_replace**) scores **351/610** on 610-v3 rule with 85/140 on general140_v25 — one item above soup_all, the current best point estimate; the difference is directional, and the 14-arm 610-v3 semantic re-judge keeps v28_replace top under strict and hybrid rulers but finds no robust margin over soup_all.
+- **A reproducible 1.5B baseline.** SFT-10.2 final is released on Hugging Face; 610-v3en 334 (610-v3 historical 333). The project includes data audits, ruler checks and archived negative results.
+- **Combining specialists.** V37 soup_all (**610-v3 350**, historical; not re-run on v3en) merges the knowledge, format, Agent+Code, translation and English experts. A follow-up weight soup that replaces V34 with V28 at the same 0.12 weight (**V38 soup_v28_replace**) scores **354/610** on the primary 610-v3en rule (351 on historical 610-v3) with 85/140 on general140_v25 — on the historical v3 it is one item above soup_all, the current best point estimate; the difference is directional, and the 14-arm 610-v3 semantic re-judge keeps v28_replace top under strict and hybrid rulers but finds no robust margin over soup_all.
 - **Narrow specialist gains.** V31 knowledge 91/112, V31 format 22/35, V32 code 9/25, V33 translation 30/37 with WMT23 held-out COMET 0.734 vs base 0.558, and V28 English probe 44/100 are real slice improvements, not general wins.
 - **Evaluation discipline.** The project reports rule, hybrid-historical, independent historical-rubric and independent strict 0/1 rulers; 610-v1/v2/v3 are separated; negative results are retained.
 
@@ -180,9 +180,10 @@ The sum reconciles exactly to the reported parameter count; there is no unexplai
 
 ## Evaluation
 
-- **610-v3 (primary, 2026-12-29).** 610-core 470 + balanced general140_v25 140, scored by deterministic `judge_v5` (rule). Base SFT-10.2 333; V37 soup_all 350; V38 soup_v28_replace 351 (general140_v25 85). A 14-arm semantic re-judge on v3 gives independent strict 252 for v28_replace (base 219) and hybrid-historical 372 (base 353); independent historical is led by ties6_v28 at 274 (v28_replace 271). The harder 610-v2 general140_v24 stress board is archived; its scores are not disclosed in this README. 610-v1 is the old leaderboard board (base 334). These versions are not comparable.
+- **610-v3en (primary from 2027-01-02; 610-v3 historical).** 610-v3en is 610-v3 (470 core + balanced general140_v25 140) with the six Indonesian translation items (supp 2191–2195, 2198) replaced by English translation items; 610-v3 is kept as the historical variant. Scored by deterministic `judge_v5.6+patch+key1123b` (rule). Base SFT-10.2 **334**; V38 soup_v28_replace **354**; V37 soup_all scores 350 on historical 610-v3 (not re-run on v3en). A 14-arm semantic re-judge on v3 gives independent strict 252 for v28_replace (base 219) and hybrid-historical 372 (base 353); independent historical is led by ties6_v28 at 274 (v28_replace 271). The harder 610-v2 general140_v24 stress board is archived; its scores are not disclosed in this README. 610-v1 is the old leaderboard board (base 334). These versions are not comparable.
+- **Unified semantic ruler (from 2027-01-02).** On the primary 610-v3en board, "semantic" means the **hybrid historical protocol** used for the 300+ semantic numbers: rule-v5 passes are kept, and only rule failures are re-judged with the historical 2026-11-26 rubric (`_judge610_batch_v2_hist.py`, 0/1, DeepSeek chat, temperature 0). Same-batch v3en results (2027-01-02): raw SFT-Soup **376**, raw SFT-10.2 **362**, raw base **347**; on CPT v3, SFT-10.2 **363**, V42b-GSM **358**, SFT-Soup **355**, V21 code/tool **353**, CPT base **341**. The independent strict 0/1 re-judge is reported as a quality lower bound; the independent historical-rubric rejudge of all 610 items is a secondary robustness check. The three are labelled separately and never mixed; the older 2026-12-29 hybrid numbers for 610-v3 are a different run and are not subtracted from these.
 - **610-v1 semantic board.** On the 610-v1 hybrid-semantic board (rule passes kept; only rule failures re-judged), SFT-10.2 final scores **367/610** (scope A 337; independent strict 0/1 235; rule 334) and SFT-Soup scores **380/610** (scope A 355; independent strict 0/1 260; 610-v1 rule 350). 380 belongs to SFT-Soup, not SFT-10.2; these semantic numbers are a different ruler from the `judge_v5` rule column in the SFT-10 lineage table.
-- **Four rulers.** Rule v5/v6; hybrid-historical semantic (old leaderboard protocol); independent historical-rubric rejudge; independent strict 0/1. Judge versions are not interchangeable. On 610-v3 (14 arms) the corresponding hybrid-historical / independent-strict numbers are base 353 / 219 and v28_replace 372 / 252. The 610-v2 hard-stress scores are not disclosed in this README.
+- **Four rulers.** Rule v5/v6; hybrid-historical semantic (old leaderboard protocol); independent historical-rubric rejudge; independent strict 0/1. Judge versions are not interchangeable. On 610-v3 (historical; 14 arms) the corresponding hybrid-historical / independent-strict numbers are base 353 / 219 and v28_replace 372 / 252. The 610-v2 hard-stress scores are not disclosed in this README.
 - **Specialist suites.** probes_v26 (600), the expert suite (76), WMT23 held-out + COMET-22, math_extra, the 300-item logic check and HardBench remain the diagnostics for task-specific claims. Translation is judged by COMET/WMT23, not by the 610 keyword dim alone.
 - **Noise.** Test–retest κ = 0.990 (608/610 agreement), item-sampling 95% interval ±19.5 items; 140-item subset gaps of ±3–5 items are directional. No new significance claim is made.
 ## Usage

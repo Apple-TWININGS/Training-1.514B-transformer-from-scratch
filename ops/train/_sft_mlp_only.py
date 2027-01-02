@@ -339,9 +339,9 @@ def main() -> int:
         rows = _obj["sft"] if isinstance(_obj, dict) else _obj
     except json.JSONDecodeError:
         #: 2026-11-16：混料脚本写出的是 **jsonl**（一行一条）；整段解析会报 Extra data
-        rows = [json.loads(x) for x in _raw.splitlines() if x.strip()]
+        rows = [json.loads(x) for x in _raw.split("\n") if x.strip()]
     #: 2026-11-16：混料脚本写出的是 **jsonl**（一行一条），这里一并支持
-        rows = [json.loads(x) for x in _raw.splitlines() if x.strip()]
+        rows = [json.loads(x) for x in _raw.split("\n") if x.strip()]
     log(f"SFT {len(rows):,} 条 · steps {args.steps} · batch {args.batch} · seq {args.seq} · lr {args.lr}")
     model, cfg = build_from_ckpt(pathlib.Path(args.init))
     model = model.cuda()
