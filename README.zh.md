@@ -46,7 +46,7 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 
 ## 内部实验臂一览（V21–V46，选录）
 
-**610-v2 分数不披露。** 610-v2 是 hard `general140_v24` 压力榜；同一 base 的 SFT 变体在该榜上可差 **7–80 分**，因此本 README 不披露其分数；下表只列 610-v3/610-v3en 结果和非 610 的专项指标。**权重并非全部保留**：部分历史臂的 checkpoint 已从训练机删除（包括 V30/V45/V46 MoE 目录和早期 MLP-only 臂）；本表是结果档案，不是下载清单。公开发布的权重只有 SFT-10.2 final 和 SFT-Soup（`V38 soup_v28_replace`）。完整历史细节见 [内部实验臂日志](docs/bench/internal-arms-log.zh.md)（V21–V39 归档）与 V41/V44a/V45/V46 的报告。
+**610-v2 分数不披露。** 610-v2 是 hard `general140_v24` 压力榜，不是主要公开榜；本 README 不披露其分数；下表只列 610-v3/610-v3en 结果和非 610 的专项指标。**权重并非全部保留**：部分历史臂的 checkpoint 已从训练机删除（包括 V30/V45/V46 MoE 目录和早期 MLP-only 臂）；本表是结果档案，不是下载清单。公开发布的权重只有 SFT-10.2 final 和 SFT-Soup（`V38 soup_v28_replace`）。完整历史细节见 [内部实验臂日志](docs/bench/internal-arms-log.zh.md)（V21–V39 归档）与 V41/V44a/V45/V46 的报告。
 
 | 臂 | 关键结果 |
 |---|---|

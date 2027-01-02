@@ -46,7 +46,7 @@ Most internal research arms (V21–V46: MLP-only experts, LoRA-attention arms, f
 
 ## Internal arms at a glance (V21–V46, selected)
 
-**610-v2 scores are withheld.** 610-v2 is the hard `general140_v24` stress board; same-base SFT variants can differ by **7–80 points** on it, so its scores are not disclosed in this README. The table below reports 610-v3/610-v3en results and non-610 specialist metrics only. **Weights are not all retained**: several historical arm checkpoints have been deleted from the training host (including the V30/V45/V46 MoE directories and earlier MLP-only arms); this is a results archive, not a download index. The only released weights are SFT-10.2 final and SFT-Soup (`V38 soup_v28_replace`). Full historical details: [internal arms log](docs/bench/internal-arms-log.md) (the V21–V39 archive) and the linked reports for V41/V44a/V45/V46.
+**610-v2 scores are withheld.** 610-v2 is the hard `general140_v24` stress board; it is not the primary disclosed board, and its scores are not published in this README. The table below reports 610-v3/610-v3en results and non-610 specialist metrics only. **Weights are not all retained**: several historical arm checkpoints have been deleted from the training host (including the V30/V45/V46 MoE directories and earlier MLP-only arms); this is a results archive, not a download index. The only released weights are SFT-10.2 final and SFT-Soup (`V38 soup_v28_replace`). Full historical details: [internal arms log](docs/bench/internal-arms-log.md) (the V21–V39 archive) and the linked reports for V41/V44a/V45/V46.
 
 | Arm | Key result |
 |---|---|
