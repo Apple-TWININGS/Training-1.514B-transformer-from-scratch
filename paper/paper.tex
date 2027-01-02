@@ -44,9 +44,7 @@ ruler we audited --- with the earlier 500M pilot condensed to five lessons}
 
 \begin{abstract}
 \noindent
-This paper reports the end-to-end training of \textsc{Laniakea-1.5B}, a 1.51B-parameter decoder-only language model built from scratch: a custom 65{,}536-token BPE tokenizer, a curated corpus, a modern decoder ($d{=}2304$, 28 layers, 16 heads, 4 KV heads, SwiGLU 5120, RoPE, QK-norm, tied embeddings; 4{,}096-token context), the training loop, the post-training mixture and an audited evaluation ruler. The final run consumed \textbf{45.8B tokens} (233{,}078 nominal steps of 196{,}608 tokens: 33.33B before the December continuation plus a 12.5B continuation ending in an anneal tail) on two A800s at \textbf{21.6k tokens/s} ($\approx$31\% throughput-implied 6N MFU); the last saved base is at step 233{,}000 (45.81B tokens). Data curation is the main lever: a deduplication gate on a 2.33B-token append drops 929.2M tokens (39.9\%), and the rebuilt 33.0B-token corpus-v20 has 9.2\% whole-corpus 8-gram repetition versus 21.5\% for the earlier 14.77B corpus-65k, while the modern architecture's validation-loss advantage over the legacy one is the same order as single-seed noise. After a same-ruler audit put V5 clean at 330/610 under the frozen \texttt{judge\_v5} rule, the final SFT-10.2 checkpoint reaches \textbf{334/610} on 610-v1 (334 on the primary 610-v3en board; 333 on historical 610-v3); the +4-item edge over V5 clean is not statistically decisive (paired exact McNemar $p=0.769$), and it trades lower creative, code, safety and knowledge scores for higher agent, reasoning and translation. A merged SFT-Soup variant reaches \textbf{354/610} on the 610-v3en primary board (351 on historical 610-v3) and is our strongest 1.5B arm on the 610-v1 unified semantic board (hybrid historical; 380; 355 scope A). A 1.0B continuation of the final base (CPT v3) is neutral at base level (610-v3en rule 315 vs raw 317; unified semantic 341 vs 347), and the SFT-10.2 recipe retrained on it reaches 339/610 on 610-v3en (unified semantic 363 vs raw 362), one item below a pre-registered 340 gate (step 5000 reached 340). A separate MoE line, built from already-trained experts, reaches 342/610 on 610-v3en (+8 over the base) but stays below SFT-Soup (354); no learned router survives held-out evaluation.
-
-\textbf{The ruler needed an audit before it could support any claim.} Our 610-item suite uses binary 0/1 rule-based judging with a calibration set before every batch; test--retest agreement is $\kappa{=}0.990$ ($\pm2$ items) and item sampling gives a $\pm19.5$-item 95\% interval. Judge versions are not interchangeable --- adjacent versions move six of eight anchor models by more than 10 points --- so models are compared only inside one frozen rubric, and the code column is executed rather than keyword-matched. We report negative results and non-significant gains: a tokenizer null result at our statistical power, an architecture swap whose effect is within single-seed noise, no measurable gain from a controlled chain-of-thought SFT arm, an implemented but unmeasured staged schedule, and the five lessons of the 500M pilot. The 1.5B scaling line includes a second GPU without NVLink buying synchronisation rather than throughput; the earlier 510M-vs-1B same-ruler comparison was withdrawn after its judge and anchor changed.
+This paper reports the end-to-end training of \textsc{Laniakea-1.5B}, a 1.51B-parameter decoder-only language model built from scratch: a custom 65{,}536-token BPE tokenizer, a curated corpus, a modern decoder ($d{=}2304$, 28 layers, 16 heads, 4 KV heads, SwiGLU 5120, RoPE, QK-norm, tied embeddings; 4{,}096-token context), the training loop, the post-training mixture and an audited evaluation ruler. The final run consumed \textbf{45.8B tokens} (233{,}078 nominal steps of 196{,}608 tokens: 33.33B before the December continuation plus a 12.5B continuation ending in an anneal tail) on two A800s at \textbf{21.6k tokens/s} ($\approx$31\% throughput-implied 6N MFU); the last saved base is at step 233{,}000 (45.81B tokens). Data curation is the main lever: a deduplication gate on a 2.33B-token append drops 929.2M tokens (39.9\%), and the rebuilt 33.0B-token corpus-v20 has 9.2\% whole-corpus 8-gram repetition versus 21.5\% for the earlier 14.77B corpus-65k, while the modern architecture's validation-loss advantage over the legacy one is the same order as single-seed noise. On the single public score line (610-v3en, deterministic \texttt{judge\_v5.6+patch+key1123b} rule), the base is 317/610, SFT-10.2 final is 334/610 and the merged SFT-Soup variant is 354/610; the historical 610-v3 variant gives 313/333/351. A 1.0B continuation of the final base (CPT v3) is neutral at base level (610-v3en rule 315 vs raw 317); the SFT-10.2 recipe retrained on it reaches 339/610 on 610-v3en (step 5000 340), one item below the pre-registered 340 gate. A separate MoE line, built from already-trained experts, reaches 342/610 on 610-v3en (+8 over the base) but stays below SFT-Soup (354); no learned router survives held-out evaluation. \footnote{Semantic-only reference (not the main score; no fact gate; older hybrid historical protocol): 380/367 on 610-v1 and 376/362 on 610-v3en; 610-v1 fact-gated scope A is 355/337.} \textbf{The ruler needed an audit before it could support any claim.} Our 610-item suite uses binary 0/1 rule-based judging with a calibration set before every batch; test--retest agreement is $\kappa{=}0.990$ ($\pm2$ items) and item sampling gives a $\pm19.5$-item 95\% interval. Judge versions are not interchangeable --- adjacent versions move six of eight anchor models by more than 10 points --- so models are compared only inside one frozen rubric, and the code column is executed rather than keyword-matched. We report negative results and non-significant gains: a tokenizer null result at our statistical power, an architecture swap whose effect is within single-seed noise, no measurable gain from a controlled chain-of-thought SFT arm, an implemented but unmeasured staged schedule, and the five lessons of the 500M pilot. The 1.5B scaling line includes a second GPU without NVLink buying synchronisation rather than throughput; the earlier 510M-vs-1B same-ruler comparison was withdrawn after its judge and anchor changed.
 
 \textbf{Release status.} The SFT-10.2 final checkpoint is released as a Hugging Face Transformers model (\texttt{WILL-GSL/Laniakea-1.5B-from-scratch}; native \texttt{Qwen3ForCausalLM} export, safetensors, config and 65k tokenizer; logit cosine 0.999833 against the source). The SFT-Soup merge (0.40$\times$SFT-10.2 final + 0.12 each of V31 knowledge, V31 format, V32 Agent+Code, V33-DPO2 and V28 English) is released as \texttt{WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch}. Code, corpus ledgers and audit documents, evaluation runners and judge specifications are in the source repository; tokenised corpora and full per-row answer sheets are not redistributed. This is a research preview: SFT-10.2 uses SFT only; SFT-Soup merges SFT arms, one of which (V33-DPO2) is a DPO-refined component, so it is not DPO-free. No RLHF/DPO is run after the merge, no bad-answer or correction-pair SFT is used, and no red-team validation is reported. Earlier 1.5B arms included separate preference-optimisation experiments (Section~\ref{sec:alignment-tax}).
 \end{abstract}
@@ -126,9 +124,8 @@ Our contributions are:
   a KV cache validated by token identity rather than by inspecting samples
   (Section~\ref{sec:throughput}).
 \item A capability ruler of \textbf{610 items} over \textbf{12 dimensions} with an
-  explicit noise floor, applied to the \textbf{25-row} 610-v1 semantic board (API anchors,
-  external bases, internal and released arms) and the 610-v3en primary rule board (with the historical 610-v3 variant)
-  (Table~\ref{tab:ruler}, Table~\ref{tab:board2026}).
+  explicit noise floor, applied to the 610-v3en primary rule board (with the historical 610-v3 variant); historical 610-v1 semantic comparisons are kept as a semantic-only reference
+  (Table~\ref{tab:ruler}).
 \item Engineering discipline that we consider part of the method: every launch
   passes seven pre-flight gates, every checkpoint records its lineage, and every
   corpus append is reconciled byte-for-byte.
@@ -153,15 +150,7 @@ the small models actually trained on. The final ledger reconciles against the di
 with net difference \textbf{+0}. We also caught and fixed an estimator bug that had been reporting a
 \textbf{29.67\%} false-deduplication rate.
 
-\item \textbf{A capability ruler, its judge audit, and an honest reading of what it can settle.}
-We build the 610-item ruler and freeze its protocol (0/1 verdicts, one judge, a calibration set,
-judge version recorded per row). On the 610-v1 hybrid-semantic board (Table~\ref{tab:board2026})
-the released SFT-10.2 final scores 367 (337 scope A) and SFT-Soup 380 (355 scope A),
-against GPT-6.3-Astra at 592 and DeepSeek-Flash at 589. Judge builds are not interchangeable:
-re-scoring the same generations across revisions moves totals by \textbf{15--30 points}, larger
-than most gaps between board entries, which is why the judge build is named per row.
-
-\item \textbf{A transferable throughput recipe.} On two A800s with a \texttt{SYS} interconnect (no
+\item \textbf{A capability ruler, its judge audit, and an honest reading of what it can settle.} We build the 610-item ruler and freeze its protocol (0/1 verdicts, one judge, a calibration set, judge version recorded per row). On the primary 610-v3en rule board, SFT-10.2 final scores 334/610 and SFT-Soup 354/610 (base 317). Judge builds are not interchangeable: re-scoring the same generations across revisions moves totals by \textbf{15--30 points}, larger than most gaps between board entries, which is why the judge build is named per row. \item \textbf{A transferable throughput recipe.} On two A800s with a \texttt{SYS} interconnect (no
 NVLink), allreduce of the 3\,GB gradient costs \textbf{0.885\,s} against \textbf{0.865\,s} of
 compute, so the second GPU buys nothing by default. Wrapping accumulation micro-steps in
 \texttt{no\_sync} and raising the accumulation factor recovers the loss: \textbf{21{,}200 tok/s},
@@ -1425,8 +1414,7 @@ candidate, not a replacement for every V5 clean strength; the gain is within the
 
 \textbf{CPT v3.} The final base was continued for 1.0B new tokens (23\% replay, lr $1.5\times10^{-5}$,
 step 238{,}087, 46.81B tokens total) on the same two A800s. At base level the continuation is
-neutral: 313/610 on 610-v3 (raw base 313) and 315/610 on 610-v3en (raw base 317); under the 610-v3en
-unified semantic (hybrid historical), 341 against 347 for the raw base; Per dimension on
+neutral: 313/610 on 610-v3 (raw base 313) and 315/610 on 610-v3en (raw base 317); Per dimension on
 610-v3, reasoning gains 5 items and format 3, while safety loses 3 and English 3; knowledge is flat.
 Unlike the V19 2.5B knowledge continuation (610-v1: 316 $\to$ 261), there is no behaviour collapse;
 nor is there a general gain.
@@ -1434,36 +1422,32 @@ nor is there a general gain.
 \textbf{Four SFT recipes.} Four recipes were retrained from the CPT v3 base rather than the raw 233k
 base: SFT-10.2 (the released general baseline recipe), V21 code/tool (V20 then V21), V42b-GSM and
 SFT-Soup (five component retrains: V31 knowledge, V31 format, V32 agent+code, V33-DPO2 and V28
-English). Table~\ref{tab:cptv3} reports all four recipes under the same rule and unified semantic rulers.
+English). Table~\ref{tab:cptv3} reports all four recipes under the same rule ruler.
 
 \begin{table}[h]\centering\small
-\begin{tabular}{lrrr}
+\begin{tabular}{lrr}
 \toprule
-Arm (base $\to$ SFT) & 610-v3 & 610-v3en & unified \\
+Arm (base $\to$ SFT) & 610-v3 & 610-v3en \\
 \midrule
-raw 233k base (base)          & 313 & 317 & 347 \\
-CPT v3 base (base)            & 313 & 315 & 341 \\
-raw $\to$ SFT-10.2 (released) & 333 & 334 & 362 \\
-raw $\to$ SFT-Soup (released) & 351 & 354 & 376 \\
-CPT $\to$ SFT-10.2            & --- & 339 & 363 \\
-CPT $\to$ V21 code/tool       & --- & 331 & 353 \\
-CPT $\to$ V42b-GSM            & --- & 335 & 358 \\
-CPT $\to$ SFT-Soup            & --- & 331 & 355 \\
+raw 233k base (base)          & 313 & 317 \\
+CPT v3 base (base)            & 313 & 315 \\
+raw $\to$ SFT-10.2 (released) & 333 & 334 \\
+raw $\to$ SFT-Soup (released) & 351 & 354 \\
+CPT $\to$ SFT-10.2            & --- & 339 \\
+CPT $\to$ V21 code/tool       & --- & 331 \\
+CPT $\to$ V42b-GSM            & --- & 335 \\
+CPT $\to$ SFT-Soup            & --- & 331 \\
 \bottomrule
 \end{tabular}
 \caption{CPT v3 base probe and the four SFT recipes on it (updated 2027-01-02). Rule scores use
-\texttt{judge\_v5.6+patch+key1123b}. ``unified'' is the unified semantic score on 610-v3en: hybrid
-historical (rule-v5 passes kept; only rule failures re-judged with the historical 2026-11-26 rubric;
-DeepSeek chat, 0/1). All semantic numbers are from one same-batch run on 2027-01-02.
-``---'' means not measured on that board.
+\texttt{judge\_v5.6+patch+key1123b}; ``---'' means not measured on that board.
 The pre-registered rule gate (610-v3en $\ge$ 340) was reached at step 5000 and missed by one item at
 the final checkpoint; the reasoning, English and code dimension gates were also missed.}
 \label{tab:cptv3}
 \end{table}
 
 SFT-10.2 on the CPT base reaches 339/610 on 610-v3en, +5 over the 334 of the same recipe on the raw
-base; the unified semantic is 363 against 362 (+1). The trajectory is not monotone: steps
-3000/4000/5000/final score 330/332/340/339 on rule and 359/356/362/363 on unified semantics. The CPT
+base. The trajectory is not monotone: steps 3000/4000/5000/final score 330/332/340/339 on rule. The CPT
 base can therefore be recovered to roughly the raw-base level by the standard SFT, but the 340 rule
 gate and three dimension gates are missed. Recipe-level results and per-item scores are in
 \texttt{docs/bench/cpt-v3-1p5b-20270101/}.
@@ -1721,8 +1705,8 @@ the +1 margin of SFT-Soup over \texttt{soup\_all} is on v3 and is not robust. Th
 board is in Table~\ref{tab:board2026}.
 
 \paragraph{CPT v3 and the SFT recipes on it.} The 1.0B CPT v3 base scores 313/610 on 610-v3 and
-315 on 610-v3en (unified semantic 341 vs raw 347); SFT-10.2 retrained on it reaches 339/610 on
-610-v3en (unified semantic 363), one item below the 340 rule gate (step 5000 reached 340). Details:
+315 on 610-v3en; SFT-10.2 retrained on it reaches 339/610 on 610-v3en, one item below the 340 rule gate
+(step 5000 reached 340). Details:
 \texttt{docs/bench/cpt-v3-1p5b-20270101/README.md}.
 
 \begin{sloppypar}
@@ -1940,9 +1924,8 @@ prediction is left on the record.
 \section{Next steps}
 
 \paragraph{CPT v3 and the four SFT recipes.} The four recipes are now evaluated on 610-v3en
-(Table~\ref{tab:cptv3}). On the unified semantic, SFT-10.2 on CPT reaches 363 vs raw 362. The next
-question is whether CPT-then-SFT can be made to beat the raw-base recipe on the same ruler, rather
-than only to recover it. Boards, gates and per-item scores are recorded in
+(Table~\ref{tab:cptv3}). The next question is whether CPT-then-SFT can be made to beat the raw-base
+recipe on the same ruler, rather than only to recover it. Boards, gates and per-item scores are recorded in
 \texttt{docs/bench/cpt-v3-1p5b-20270101/}.
 
 \paragraph{The remaining data gap.} Composition, not volume, is the open item. The pipelines
@@ -1973,9 +1956,9 @@ sweep at 1.5B has been run. The 32K and 64K context ladders are specified but un
 This report trained \textsc{Laniakea-1.5B} from scratch on a 45.8B-token budget and evaluated it on
 a 610-item ruler whose judge and sampling noise were audited. On the final line, SFT-10.2 reaches
 334/610 on the primary 610-v3en board (333 on historical 610-v3); the SFT-Soup merge reaches
-354/351 and is the strongest released arm. A 1.0B CPT v3 continuation is neutral at base level (610-v3en 315 vs raw 317; unified
-semantic 341 vs 347); its SFT-10.2 retrain reaches 339 rule / 363 unified on 610-v3en (raw 334 / 362),
-one item below the pre-registered 340 rule gate (step 5000 reached 340).
+354/351 and is the strongest released arm. A 1.0B CPT v3 continuation is neutral at base level (610-v3en 315 vs raw 317); its SFT-10.2 retrain
+reaches 339/610 on 610-v3en (raw 334), one item below the pre-registered 340 rule gate (step 5000
+reached 340).
 A 6-expert SoupMoE (V46) reaches 342 but does not beat the soup, and no router survives held-out
 data. From the 500M pilot, two findings still hold: perplexity-family metrics cannot select a
 tokenizer (BPB orderings are within noise of each other at scale and disagree with compositional
