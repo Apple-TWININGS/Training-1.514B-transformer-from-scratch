@@ -47,7 +47,10 @@ EXAMS = DIR / "exams.json"
 GRADE = DIR / "grade.py"
 
 #: exams.json 的 md5 —— 产物被换掉时这里会红。改产物就要改这一行（故意的）。
-EXAMS_MD5 = "e9f5f3e7108de4a6e95ae22964c0e1a1"
+#: 2027-01-02: 旧值 e9f5f3… 与仓库里的 exams.json 从未匹配（安全脱敏后 LF blob 的
+#: 实际 md5 是 6679794f…，e9f5f3… 不是任何历史 blob 的 LF/CRLF/BOM 哈希）。
+#: 已确认 grade.py 26/26 复算通过，再更新为当前 LF blob 哈希。
+EXAMS_MD5 = "6679794f2eb941624c604291660c8521"
 
 
 def _git(*args: str) -> tuple[int, str]:
