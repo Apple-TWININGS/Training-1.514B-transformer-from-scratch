@@ -103,8 +103,17 @@ def main() -> int:
     core_ok = sum(v[0] for k, v in by_dim.items() if k not in core_excl)
     core_n = sum(v[1] for k, v in by_dim.items() if k not in core_excl)
     partial_total = sum(x[0] for x in by_suite_p.values())
+    _jd = a.judge_dir.rstrip("/\\").replace("\\", "/")
+    if _jd.endswith("judge_v5"):
+        _judge_name = "v5.6+patch+key1123b"
+    elif _jd.endswith("judge_v5_strict"):
+        _judge_name = "judge_v5_strict (rule; 4 leniencies removed)"
+    elif _jd.endswith("judge_v6"):
+        _judge_name = "v6 (translation/tool fixes)"
+    else:
+        _judge_name = f"custom ({_jd})"
     out = {"name": a.name or pathlib.Path(a.answers).stem,
-           "judge": "v5.6+patch+key1123b" if a.judge_dir.endswith("judge_v5") else "v6 (translation/tool fixes)",
+           "judge": _judge_name,
            "judge_dir": a.judge_dir, "n": n, "total": total,
            "rate": round(100.0 * total / max(1, n), 1),
            "suites": {k: {"ok": v[0], "n": v[1]} for k, v in by_suite.items()},
