@@ -52,7 +52,7 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 
 | 臂 | 关键结果 |
 |---|---|
-| V21 code/tool | 610-v1 **339**；HardBench 33/90；code 21/30 |
+| V21 code/tool | 610-v1 **339**；**610-v3en 343 规则 / 364 统一语义**；HardBench 33/90；code 21/30 |
 | V21 story | 610-v1 **337**；creative 14/30；30 题均值 268 字 |
 | V32 Agent+代码 | 610-v3 337（历史）；code 9/25 |
 | V37 soup_all | 610-v3 350（历史；v3en 未测） |

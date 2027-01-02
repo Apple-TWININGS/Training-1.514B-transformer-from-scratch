@@ -52,7 +52,7 @@ This is a selected list of successful/current arms, not a full experiment log. F
 
 | Arm | Key result |
 |---|---|
-| V21 code/tool | 610-v1 **339**; HardBench 33/90; code 21/30 |
+| V21 code/tool | 610-v1 **339**; **610-v3en 343 rule / 364 unified semantic**; HardBench 33/90; code 21/30 |
 | V21 story | 610-v1 **337**; creative 14/30; 30-probe average 268 chars |
 | V32 Agent+Code | 610-v3 337 (historical); code 9/25 |
 | V37 soup_all | 610-v3 350 (historical; v3en not measured) |
