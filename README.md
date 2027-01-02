@@ -28,7 +28,7 @@ Most internal research arms (V21–V46: MLP-only experts, LoRA-attention arms, f
 | **Knowledge CPT** | V19: +2.5B tokens from raw 233k (step 245,716) |
 | **Released SFT baseline** | SFT-10.2 final: raw 233k base + 307,680 rows, 6,000 packed steps |
 | **Additional released general model** | **SFT-Soup-from-scratch**: 0.40 × SFT-10.2 final + 0.12 × five specialists (V31 knowledge, V31 format, V32 agent+code, V33-DPO2, V28 English); **610-v3en 354** (primary; 610-v3 historical 351), general140_v25 85/140 |
-| **Current best general point estimate** | **610-v3en** (610-v3 with six Indonesian translation items replaced by English): **V38 soup_v28_replace 354 / 610** (base 334; 610-v3 historical 351 vs base 333; both 85/140 on general140_v25), released publicly as **SFT-Soup-from-scratch**. **The public score line is one board and one ruler: 610-v3en rule.** Selected internal arms are in **Internal arms at a glance** below. |
+| **Current best general point estimate** | **610-v3en** (610-v3 with six Indonesian translation items replaced by English): **V38 soup_v28_replace 354 / 610** (SFT-10.2 334; 610-v3 historical 351 vs SFT-10.2 333; both 85/140 on general140_v25), released publicly as **SFT-Soup-from-scratch**. **The public score line is one board and one ruler: 610-v3en rule.** Selected internal arms are in **Internal arms at a glance** below. |
 | **Languages** | Chinese-first with English; some multilingual material appears in evaluation and SFT data |
 | **Release** | SFT-10.2 final on [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) and SFT-Soup on [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch) (both `model.safetensors` + custom `model_type: laniakea` config/tokenizer; loading requires `trust_remote_code=True`, MIT) |
 
@@ -55,7 +55,7 @@ Selected successful/current arms on the primary board; failed/negative arms are 
 | V32 Agent+Code | 340 |
 | V44a story | 319 |
 
-- **External references (separate from the 610 score line):** GSM8K-100 / BFCL-100 are in `docs/bench/external_small/`; see the [GSM8K/BFCL report](docs/bench/external-gsm8k-bfcl-20261229.md). Panel: GSM8K-100 base 11% / SFT-Soup 22%; BFCL-100 base 61% / SFT-Soup 69%.
+- **External references (separate from the 610 score line):** GSM8K-100 / BFCL-100 are in `docs/bench/external_small/`; see the [GSM8K/BFCL report](docs/bench/external-gsm8k-bfcl-20261229.md). Panel: GSM8K-100 SFT-10.2 11% / SFT-Soup 22%; BFCL-100 SFT-10.2 61% / SFT-Soup 69%.
 - **Balanced general140_v25 (subset of 610-v3en):** reasoning 35 (arithmetic 9, applied 9, logic 9, code 8), knowledge 25, fmt 20, safety 20, English 20, translation 20; base 83/140. Details: [general140_v25 report](docs/bench/general140-balanced-v25-20261229.md).
 - **Old-arm re-evaluation:** V21 code/tool 343 and V32 340 on 610-v3en rule are above SFT-10.2 (334) and below SFT-Soup (354). The full 10-arm table is kept in the internal archive.
 
@@ -66,7 +66,7 @@ Selected successful/current arms on the primary board; failed/negative arms are 
 - **Pre-training:** 45.8B tokens on 2 × A800 80GB (the 33.33B step-169,500 snapshot plus a 12.5B December continuation: v8h–v8i17 and a fixed6 anneal tail), roughly 21.6k tokens/s, ending at the raw 233k-step base.
 - **V19 knowledge CPT:** +2.5B tokens from the raw 233k base (step 245,716): 1.664B new tokens (reasoning 698.8M, English 467.8M, filtered Chinese encyclopedia 497.4M) plus 0.836B clean old core. Every profile stays below one pass.
 - **V19 SFT-2:** two-stage SFT (201,257 general rows, then 12,977 official-format MCQ rows) is the knowledge-oriented SFT baseline.
-- **CPT v3 1.5B pilot (2027-01-01):** final snapshot step 238,087 (46.81B tokens); 610-v3 **313/610** (raw base 313) and 610-v3en **315/610** (raw base 317). Reasoning +5 and fmt +3, safety −3 and English −3, knowledge flat; no V19-style collapse. The SFT-10.2 recipe retrained on it reaches **339/610** on 610-v3en (+5 vs raw-base 334), one item short of the 340 gate (step5000 reached 340). Base-level pilot, not a released model. Details: [CPT v3 report](docs/bench/cpt-v3-1p5b-20270101/README.md).
+- **CPT v3 1.5B pilot (2027-01-01):** final snapshot step 238,087 (46.81B tokens); 610-v3 **313/610** (raw base 313) and 610-v3en **315/610** (raw base 317). Reasoning +5 and fmt +3, safety −3 and English −3, knowledge flat; no V19-style collapse. The SFT-10.2 recipe retrained on it reaches **339/610** on 610-v3en (+5 vs raw SFT-10.2 334), one item short of the 340 gate (step5000 reached 340). Base-level pilot, not a released model. Details: [CPT v3 report](docs/bench/cpt-v3-1p5b-20270101/README.md).
 
 ### SFT-10.2 final
 
@@ -128,7 +128,7 @@ The sum reconciles exactly to the reported parameter count; there is no unexplai
 **Good at**
 
 - **A reproducible 1.5B baseline.** SFT-10.2 final is released on Hugging Face; 610-v3en 334 (610-v3 historical 333). The project includes data audits, ruler checks and archived negative results.
-- **Combining specialists.** SFT-Soup (`V38 soup_v28_replace`) is a linear weight merge of SFT-10.2 final (0.40) with five specialists (0.12 each): V31 knowledge, V31 format, V32 agent+code, V33-DPO2 and V28 English. It reaches **354/610** on the primary 610-v3en rule board (base 334), the current best point estimate.
+- **Combining specialists.** SFT-Soup (`V38 soup_v28_replace`) is a linear weight merge of SFT-10.2 final (0.40) with five specialists (0.12 each): V31 knowledge, V31 format, V32 agent+code, V33-DPO2 and V28 English. It reaches **354/610** on the primary 610-v3en rule board (SFT-10.2: 334), the current best point estimate.
 - **Narrow specialist gains.** V31 knowledge 91/112, V31 format 22/35, V32 code 9/25, V33 translation 30/37 with WMT23 held-out COMET 0.734 vs base 0.558, and V28 English probe 44/100 are real slice improvements, not general wins.
 - **Evaluation discipline.** One public board (610-v3en) and one public rule ruler; historical boards and semantic-only references are archived/footnoted; negative results are retained.
 
@@ -178,7 +178,7 @@ Use `问：…\n答：` completion prompts; no chat template is shipped.
 
 ### Hugging Face (SFT-Soup-from-scratch)
 
-The additional general release is [`WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch): a linear weight merge of SFT-10.2 final (0.40) with five specialists (0.12 each), with **no further training**. It reaches **610-v3en 354/610** vs base 334 and **BFCL-400 61.25%** vs 56.25%; load it with the same code above by changing `repo_id`. It is a general completion model, not a chat-tuned assistant, and its agent rule-board score is lower than base (43 vs 48) despite BFCL gains. See the [SFT-Soup release report](docs/bench/sft-soup-release-20261230.md) and the [Hub model card](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch) for the from-scratch/SFT notes, evaluation details and caveats.
+The additional general release is [`WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch): a linear weight merge of SFT-10.2 final (0.40) with five specialists (0.12 each), with **no further training**. It reaches **610-v3en 354/610** vs SFT-10.2 334 and **BFCL-400 61.25%** vs SFT-10.2 56.25%; load it with the same code above by changing `repo_id`. It is a general completion model, not a chat-tuned assistant, and its agent rule-board score is lower than SFT-10.2 (43 vs 48) despite BFCL gains. See the [SFT-Soup release report](docs/bench/sft-soup-release-20261230.md) and the [Hub model card](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch) for the from-scratch/SFT notes, evaluation details and caveats.
 
 ### Custom PyTorch checkpoints (other arms)
 

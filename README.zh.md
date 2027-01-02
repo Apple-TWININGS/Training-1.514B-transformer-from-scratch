@@ -28,7 +28,7 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 | **知识 CPT** | V19：从 raw 233k 基座续训 +2.5B token，到 step 245,716 |
 | **已发布 SFT 基线** | SFT-10.2 final：raw 233k 基座 + 307,680 行数据，6,000 个 packed step |
 | **额外已发布通用模型** | **SFT-Soup-from-scratch**：0.40 × SFT-10.2 final + 0.12 × 五个专家（V31 knowledge、V31 format、V32 agent+code、V33-DPO2、V28 English）；**610-v3en 354**（主榜；610-v3 历史 351）、general140_v25 85/140 |
-| **当前最好通用点估计** | **610-v3en**（610-v3 中 6 道印尼语翻译题替换为英语）：**V38 soup_v28_replace 354 / 610**（base 334；610-v3 历史 351 vs base 333；两者 general140_v25 均 85/140），已以 **SFT-Soup-from-scratch** 公开发布。**公开分数线只用一套题和一把尺子：610-v3en rule。** 选录内部臂见下方 **内部实验臂一览**。 |
+| **当前最好通用点估计** | **610-v3en**（610-v3 中 6 道印尼语翻译题替换为英语）：**V38 soup_v28_replace 354 / 610**（SFT-10.2 334；610-v3 历史 351 vs SFT-10.2 333；两者 general140_v25 均 85/140），已以 **SFT-Soup-from-scratch** 公开发布。**公开分数线只用一套题和一把尺子：610-v3en rule。** 选录内部臂见下方 **内部实验臂一览**。 |
 | **语言** | 中文优先，兼顾英文；评测和 SFT 数据中包含少量多语言材料 |
 | **发布** | SFT-10.2 final 已发布到 [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch)，SFT-Soup 已发布到 [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch)（均为 `model.safetensors` + 自定义 `model_type: laniakea` config/tokenizer；加载需要 `trust_remote_code=True`，MIT） |
 
@@ -55,7 +55,7 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 | V32 Agent+代码 | 340 |
 | V44a story | 319 |
 
-- **外部参考（与 610 主分分开）：** GSM8K-100 / BFCL-100 在 `docs/bench/external_small/`；见 [GSM8K/BFCL 报告](docs/bench/external-gsm8k-bfcl-20261229.md)。Panel：GSM8K-100 base 11% / SFT-Soup 22%；BFCL-100 base 61% / SFT-Soup 69%。
+- **外部参考（与 610 主分分开）：** GSM8K-100 / BFCL-100 在 `docs/bench/external_small/`；见 [GSM8K/BFCL 报告](docs/bench/external-gsm8k-bfcl-20261229.md)。Panel：GSM8K-100 SFT-10.2 11% / SFT-Soup 22%；BFCL-100 SFT-10.2 61% / SFT-Soup 69%。
 - **均衡 general140_v25（610-v3en 的子集）：** reasoning 35（算术 9、应用题 9、逻辑 9、代码 8）、knowledge 25、fmt 20、safety 20、英语 20、翻译 20；base 83/140。详见 [general140_v25 报告](docs/bench/general140-balanced-v25-20261229.md)。
 - **旧臂重评：** V21 code/tool 343、V32 340 在 610-v3en rule 上高于 SFT-10.2（334）、低于 SFT-Soup（354）；完整 10 臂表在内部归档。
 
@@ -66,7 +66,7 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 - **预训练：** 2 × A800 80GB 上共 45.8B token（step 169,500 的 33.33B 快照 + 12.5B 十二月续训：v8h–v8i17 与 fixed6 退火尾），约 21.6k token/s，得到 raw 233k 基座。
 - **V19 知识 CPT：** 从 raw 233k 基座续训 +2.5B token（到 step 245,716）：1.664B 新料（reasoning 698.8M、英文 467.8M、过滤后的中文百科 497.4M）+ 0.836B 旧 clean 核心；所有 profile 都少于 1 遍。
 - **V19 SFT-2：** 两阶段 SFT（201,257 条通用数据，再 12,977 条官方格式 MCQ）是知识向的 SFT 基线。
-- **CPT v3 1.5B pilot（2027-01-01）：** 最终快照 step 238,087（46.81B token）；610-v3 **313/610**（raw base 313）、610-v3en **315/610**（raw base 317）。reasoning +5、fmt +3，safety −3、English −3，knowledge 持平；没有 V19 式塌方。在其上重训 SFT-10.2：610-v3en **339/610**（比 raw base 的 334 高 5），差 1 题未过 340 门禁（step5000 曾到 340）。仍是基座级 pilot，不是发布模型。详见 [CPT v3 报告](docs/bench/cpt-v3-1p5b-20270101/README.md)。
+- **CPT v3 1.5B pilot（2027-01-01）：** 最终快照 step 238,087（46.81B token）；610-v3 **313/610**（raw base 313）、610-v3en **315/610**（raw base 317）。reasoning +5、fmt +3，safety −3、English −3，knowledge 持平；没有 V19 式塌方。在其上重训 SFT-10.2：610-v3en **339/610**（比 raw SFT-10.2 的 334 高 5），差 1 题未过 340 门禁（step5000 曾到 340）。仍是基座级 pilot，不是发布模型。详见 [CPT v3 报告](docs/bench/cpt-v3-1p5b-20270101/README.md)。
 
 ### SFT-10.2 final
 
@@ -128,7 +128,7 @@ SFT-10.1 是从 SFT-10 step 8000 做的定向修复（62,648 行、2,357 步、l
 **擅长什么**
 
 - **可复现的 1.5B 基线。** SFT-10.2 final 已发布到 Hugging Face；610-v3en 334（610-v3 历史 333）。项目保留了数据审计、尺子检查与负结果。
-- **专家组合。** SFT-Soup（`V38 soup_v28_replace`）由 SFT-10.2 final（0.40）与五个专家（各 0.12：V31 知识、V31 格式、V32 Agent+代码、V33-DPO2、V28 英语）线性合并，没有额外训练；在 610-v3en 主榜规则下 **354/610**（base 334），是当前最好点估计。
+- **专家组合。** SFT-Soup（`V38 soup_v28_replace`）由 SFT-10.2 final（0.40）与五个专家（各 0.12：V31 知识、V31 格式、V32 Agent+代码、V33-DPO2、V28 英语）线性合并，没有额外训练；在 610-v3en 主榜规则下 **354/610**（SFT-10.2 334），是当前最好点估计。
 - **窄专项确实有增益。** V31 知识 91/112、V31 格式 22/35、V32 code 9/25、V33 翻译 30/37（WMT23 留出集 COMET 0.734 vs base 0.558）、V28 英语探针 44/100，这些都是 slice 增益，不是通用胜利。
 - **评测纪律。** 公开只报一套题（610-v3en）和一把规则尺；历史看板与 semantic-only 参考归档/脚注化；负结果保留。
 
@@ -178,7 +178,7 @@ print(tokenizer.decode(out[0][inputs.input_ids.shape[1]:], skip_special_tokens=T
 
 ### Hugging Face（SFT-Soup-from-scratch）
 
-额外通用版本见 [`WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch)：它由 SFT-10.2 final（0.40）与五个专家（各 0.12）线性权重合并，**没有再做额外训练**。**610-v3en 354/610**（base 334）、**BFCL-400 61.25%**（base 56.25%）；将上面代码的 `repo_id` 换成它即可加载。它是通用补全模型，不是 chat 微调助手；610 agent 规则分低于 base（43 vs 48），尽管 BFCL 提升。从零训练/SFT 经验、评测细节与局限见 [SFT-Soup 发布报告](docs/bench/sft-soup-release-20261230.md) 与 [Hub 模型卡](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch)。
+额外通用版本见 [`WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch`](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch)：它由 SFT-10.2 final（0.40）与五个专家（各 0.12）线性权重合并，**没有再做额外训练**。**610-v3en 354/610**（SFT-10.2 334）、**BFCL-400 61.25%**（SFT-10.2 56.25%）；将上面代码的 `repo_id` 换成它即可加载。它是通用补全模型，不是 chat 微调助手；610 agent 规则分低于 SFT-10.2（43 vs 48），尽管 BFCL 提升。从零训练/SFT 经验、评测细节与局限见 [SFT-Soup 发布报告](docs/bench/sft-soup-release-20261230.md) 与 [Hub 模型卡](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch)。
 
 ### 自定义 PyTorch checkpoint（其余臂）
 
