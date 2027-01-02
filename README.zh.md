@@ -96,6 +96,12 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 
 **语义榜（另一把尺子，610-v1）。** 在 **610-v1 hybrid-semantic** 榜（规则通过保留，只重判规则失败题）上，**SFT-10.2 final = 367/610**（scope A 337；独立严格 0/1 235；规则 334）；**SFT-Soup**（`V38 soup_v28_replace`，0.40 × SFT-10.2 final + 五个专家各 0.12 的合并版）= **380/610**（scope A 355；独立严格 0/1 260；610-v1 规则 350）。**380 是 SFT-Soup，不是 SFT-10.2；367/380 都不是 `judge_v5` 规则分，不能和上面的 610-v3/v3en 规则分直接比较。** 技术报告摘要里的 367/380 就是这两个值。
 
+| 610-v1 | SFT-10.2 final | SFT-Soup（V38 soup_v28_replace） |
+|---|---:|---:|
+| 规则（`judge_v5`） | 334 | 350 |
+| hybrid-semantic | 367（scope A 337） | 380（scope A 355） |
+| 独立严格 0/1 | 235 | 260 |
+
 **V 编号。** SFT-10 / SFT-10.1 / SFT-10.2 是 **SFT-10 谱系**的重训版本，不是 V 编号臂；**SFT-10.2 final 没有 V 编号**。**V5 clean 是 V5**；V10、V11 等是更早的另一批 SFT 实验；**V21 story 等臂以 SFT-10.2 final 为起点**，这不等于 SFT-10.2 是 V21。当前 V 臂见[内部实验臂日志](docs/bench/internal-arms-log.zh.md)。
 
 SFT-10.2 final 是 SFT-10 谱系内当时最高的 610 点估计：比 V5 clean **+4 题**。610 的配对结果是 SFT 独对 54 / V5 独对 50，exact McNemar **p = 0.769**——这是当时的新最高点估计，不是统计上稳赢，也不是全维提升。
