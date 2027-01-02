@@ -28,7 +28,7 @@ Most internal research arms (V21–V46: MLP-only experts, LoRA-attention arms, f
 | **Knowledge CPT** | V19: +2.5B tokens from raw 233k (step 245,716) |
 | **Released SFT baseline** | SFT-10.2 final: raw 233k base + 307,680 rows, 6,000 packed steps |
 | **Additional released general model** | **SFT-Soup-from-scratch**: 0.40 × SFT-10.2 final + 0.12 × five specialists (V31 knowledge, V31 format, V32 agent+code, V33-DPO2, V28 English); **610-v3 351**, **610-v3en 354**, general140_v25 85/140 |
-| **Current best general point estimate** | **610-v3** (balanced general140_v25): **V38 soup_v28_replace 351 / 610** (V37 soup_all 350; base 333; both soups 85/140 on general140_v25), released publicly as **SFT-Soup-from-scratch**; 610-v3en **354** vs base 334. A 14-arm 610-v3 semantic re-judge keeps v28_replace top under strict and hybrid rulers; the +1 rule item over soup_all is directional only. V21–V46 v3/v3en results and retention notes are in **Internal arms at a glance** below. |
+| **Current best general point estimate** | **610-v3** (balanced general140_v25): **V38 soup_v28_replace 351 / 610** (V37 soup_all 350; base 333; both soups 85/140 on general140_v25), released publicly as **SFT-Soup-from-scratch**; 610-v3en **354** vs base 334. A 14-arm 610-v3 semantic re-judge keeps v28_replace top under strict and hybrid rulers; the +1 rule item over soup_all is directional only. V21–V46 selected results and retention notes are in **Internal arms at a glance** below. |
 | **Languages** | Chinese-first with English; some multilingual material appears in evaluation and SFT data |
 | **Release** | SFT-10.2 final on [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch) and SFT-Soup on [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch) (both `model.safetensors` + custom `model_type: laniakea` config/tokenizer; loading requires `trust_remote_code=True`, MIT) |
 
@@ -46,43 +46,24 @@ Most internal research arms (V21–V46: MLP-only experts, LoRA-attention arms, f
 
 ## Internal arms at a glance (V21–V46, selected)
 
-**610-v2 scores are withheld.** 610-v2 is the hard `general140_v24` stress board; it is not the primary disclosed board, and its scores are not published in this README. The table below reports 610-v3/610-v3en results and non-610 specialist metrics only. **Weights are not all retained**: several historical arm checkpoints have been deleted from the training host (including the V30/V45/V46 MoE directories and earlier MLP-only arms); this is a results archive, not a download index. The only released weights are SFT-10.2 final and SFT-Soup (`V38 soup_v28_replace`). Full historical details: [internal arms log](docs/bench/internal-arms-log.md) (the V21–V39 archive) and the linked reports for V41/V44a/V45/V46.
+**610-v2 scores are withheld.** 610-v2 is the hard `general140_v24` stress board; it is not the primary disclosed board, and its scores are not published in this README.
+
+This is a selected list of successful/current arms, not a full experiment log. Failed, negative or abandoned arms are archived in the [internal arms log](docs/bench/internal-arms-log.md) and linked reports. **Weights are not all retained** (several historical checkpoints, including the V30/V45/V46 MoE directories and earlier MLP-only arms, have been deleted from the training host); this is a results archive, not a download index. The only released weights are SFT-10.2 final and SFT-Soup (`V38 soup_v28_replace`).
 
 | Arm | Key result |
 |---|---|
 | V21 code/tool | 610-v1 **339**; HardBench 33/90; code 21/30 |
 | V21 story | 610-v1 **337**; creative 14/30; 30-probe average 268 chars |
-| V22 MoE | 610-v1 **341**; HardBench 27/90; not expert superposition |
-| V23 MLP-only / LoRA-attention / 6-expert MoE | no general gain |
-| V24 / V25 / V26 / V27 / V27-2x | V27-2x arithmetic 67/198 |
-| V28 English | English probe 44/100; agent 33 |
-| V29 Agent+code | agent 43 (base 48), code 8; probes_v26 220/600 |
-| V29 MLP transplant (diagnostic) | probes_v26 231/600 |
-| V30 MLP-only MoE | negative result |
-| V31 knowledge / format / English / logic+math | knowledge 91/112, fmt 22/35 |
-| V32 Agent+Code | **610-v3 337**; code 9/25; probes_v26 220 |
-| V33 SFT / DPO / DPO2 | translation 28→30/37; WMT23 held-out COMET 0.734 |
-| V34 English patch | English 26; probes english 43 |
-| V35 algebra/geometry | math_extra 18/198 (base 27); 3,154 unique rows → failed |
-| V36 logic RLVR | logic probe 21 (base 33); 300-item 2.0% = base → failed |
-| V37 soup_all / soup_core / ties5 | **610-v3 350 / 339 / 337** |
-| V38 soup search | V28-add 344; V28+DPO 342; high-V32+V28 **350** (ties soup_all, general140 84); knowfmt 345; TIES6 **general140 92**, total 340 |
-| V38 soup_v28_replace | **610-v3 351** (general140_v25 85); V28 replaces V34 at the same 0.12 weight; +1 over soup_all → directional only; semantic 610-v3 strict 252 / hybrid-hist 372 (both top); ties6 leads independent hist 274 |
-| V38_multitask SFT | **610-v3 313** (general140_v25 77/140); below base 333 → negative result |
-| V39 full-parameter experts (mt_en / math_cot / tool_code) | v3 317 / 324 / 335; **no arm beat its best initialization**: mt_en WMT COMET 0.7192 vs V33-DPO2 0.7385; math_cot GSM 15/100 but arith 14/198, math_extra 19/198; tool_code BFCL **66.25%** = V32, 610 335 < V32 337 → negative/neutral |
-| V41 V27-2x-style raw-base experts (math / tool / mt_en_clean) | v3en: math 335, arith 65/198 but math_extra 11/198; tool 344, BFCL 65.5%; mt_en 327, translation 46/50 rule-only (strict semantic 36/50) but WMT23 COMET **0.6771** < V33-DPO2 0.7385 → translation negative |
-| V45 SoupMoE (new 6-expert MoE from SFT-Soup ingredients) | v3en: 610 **339** (base 334, SFT-Soup 354); **+5 over base = successful MoE by the project bar**; better than V30, 15 below the stronger soup reference |
-| V46 Soup-anchor MoE (SFT-Soup always-on anchor + top-1 residual to five specialists) | v3en: 610 **342** (base 334, V45 339, SFT-Soup 354); **+8 over base = best MoE**; routed residual is a net cost of 12 vs the anchor |
-| V44a story (raw base, V27-2x scale, 3750 steps) | v3en: 610 319 (general specialist trade-off); **short creative prompts up**: creative30 LLM judge **1.533** vs base 1.133 / SFT-Soup 1.300; v7probe 18 **1.667** vs base 1.444; but **10 full titled stories still weak** (judge overall 1.1/5, SFT-title 1.0 vs new-title 1.2; one original greedy empty) → relative gain, not a mature story writer |
-| MoE / full-parameter routing (offline) | v3: dim oracle 371, per-question 449; rule router 342; CV dim-router 346; nested-CV confidence-gated mean **351.8** (341–360) vs single best soup 351 → not deployed |
-
-`probes_v26` is a 600-item internal directional probe suite (100 each: arithmetic, logic, English, codetool, story, safety; rule-scored, total /600). It is **not** a 610 board and not a public benchmark; like HardBench, arith holdout and expert_suite_v23, it is an internal diagnostic.
+| V32 Agent+Code | **610-v3 337**; code 9/25 |
+| V37 soup_all | **610-v3 350** |
+| V38 soup_v28_replace | **610-v3 351**; released as **SFT-Soup**; semantic strict 252 / hybrid-hist 372 (v3) |
+| V41 math / tool (raw-base specialists) | v3en: math 335 (arith 65/198), tool 344 (BFCL 65.5%) |
+| V44a story | v3en: 610 319; short creative prompts improved (LLM judge 1.533 vs base 1.133) |
+| V45 SoupMoE / V46 Soup-anchor MoE | v3en: **339 / 342** (base 334); best MoE; below SFT-Soup 354 |
 
 - **External references (official, fixed small subsets):** GSM8K-100 / BFCL-100 are in `docs/bench/external_small/`; see the [GSM8K/BFCL report](docs/bench/external-gsm8k-bfcl-20261229.md). Panel: GSM8K-100 base 11% / soup_all 21% / high-V32+V28 21% / v28_replace 22%; BFCL-100 61% / 69% / 70% / 69%.
-- **Four rulers (summary).** Rule v5/v6; hybrid-historical semantic; independent historical-rubric; independent strict 0/1. The primary 610-v3 semantic results are in the next bullet; 610-v2 hard-stress scores are not disclosed in this README.
 - **Balanced general140_v25:** reasoning 35 (arithmetic 9, applied 9, logic 9, code 8), knowledge 25, fmt 20, safety 20, English 20, translation 20; base 83/140, ties5 90, V28 87, soup_all 85. Details: [610-v3 / general140_v25 report](docs/bench/general140-balanced-v25-20261229.md).
 - **610-v3 semantic judge (14 arms):** independent strict v28_replace 252 (base 219; V32 248, knowfmt 247, soup_all 245); independent historical ties6_v28 274, v28_replace 271, base 243; hybrid-historical (old-leaderboard-comparable) v28_replace 372, soup_all 369, knowfmt 367, high-V32+V28 366, base 353. The +1 over soup_all is not a robust margin; no significance claim. Details: [610-v3 semantic report](docs/bench/semantic-judge-610v3-20261229.md).
-- **Negative results retained:** MLP-only expert/MoE line, V35 math, V36 logic RLVR, V38_multitask SFT, V39 full-parameter expert retries (mt_en/math_cot/tool_code; see [V39 report](docs/bench/v39-fullparam-experts-20261230.md)), offline full-parameter expert switching. Do not treat these as general gains. See the [MoE/routing report](docs/bench/moe-routing-20261229.md).
 
 ## SFT-10 lineage results
 

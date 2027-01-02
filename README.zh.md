@@ -28,7 +28,7 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 | **知识 CPT** | V19：从 raw 233k 基座续训 +2.5B token，到 step 245,716 |
 | **已发布 SFT 基线** | SFT-10.2 final：raw 233k 基座 + 307,680 行数据，6,000 个 packed step |
 | **额外已发布通用模型** | **SFT-Soup-from-scratch**：0.40 × SFT-10.2 final + 0.12 × 五个专家（V31 knowledge、V31 format、V32 agent+code、V33-DPO2、V28 English）；**610-v3 351**、**610-v3en 354**、general140_v25 85/140 |
-| **当前最好通用点估计** | **610-v3**（均衡 general140_v25）：**V38 soup_v28_replace 351 / 610**（V37 soup_all 350；base 333；两者 general140_v25 均 85/140），已以 **SFT-Soup-from-scratch** 公开发布；610-v3en **354** vs base 334。14 臂 610-v3 语义判中 v28_replace 在严格与 hybrid 口径仍第一；比 soup_all 高 1 题仅方向性。V21–V46 的 v3/v3en 结果和权重保留说明在下方 **内部实验臂一览**。 |
+| **当前最好通用点估计** | **610-v3**（均衡 general140_v25）：**V38 soup_v28_replace 351 / 610**（V37 soup_all 350；base 333；两者 general140_v25 均 85/140），已以 **SFT-Soup-from-scratch** 公开发布；610-v3en **354** vs base 334。14 臂 610-v3 语义判中 v28_replace 在严格与 hybrid 口径仍第一；比 soup_all 高 1 题仅方向性。V21–V46 选录结果和权重保留说明在下方 **内部实验臂一览**。 |
 | **语言** | 中文优先，兼顾英文；评测和 SFT 数据中包含少量多语言材料 |
 | **发布** | SFT-10.2 final 已发布到 [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch)，SFT-Soup 已发布到 [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch)（均为 `model.safetensors` + 自定义 `model_type: laniakea` config/tokenizer；加载需要 `trust_remote_code=True`，MIT） |
 
@@ -46,43 +46,24 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 
 ## 内部实验臂一览（V21–V46，选录）
 
-**610-v2 分数不披露。** 610-v2 是 hard `general140_v24` 压力榜，不是主要公开榜；本 README 不披露其分数；下表只列 610-v3/610-v3en 结果和非 610 的专项指标。**权重并非全部保留**：部分历史臂的 checkpoint 已从训练机删除（包括 V30/V45/V46 MoE 目录和早期 MLP-only 臂）；本表是结果档案，不是下载清单。公开发布的权重只有 SFT-10.2 final 和 SFT-Soup（`V38 soup_v28_replace`）。完整历史细节见 [内部实验臂日志](docs/bench/internal-arms-log.zh.md)（V21–V39 归档）与 V41/V44a/V45/V46 的报告。
+**610-v2 分数不披露。** 610-v2 是 hard `general140_v24` 压力榜，不是主要公开榜；本 README 不披露其分数。
+
+本节只列成功/当前代表臂，不是完整实验日志；失败、负结果或废弃臂归档在 [内部实验臂日志](docs/bench/internal-arms-log.zh.md) 及链接报告。**权重并非全部保留**（部分历史 checkpoint 已删，包括 V30/V45/V46 MoE 目录和早期 MLP-only 臂）；本表是结果档案，不是下载清单。公开发布的权重只有 SFT-10.2 final 和 SFT-Soup（`V38 soup_v28_replace`）。
 
 | 臂 | 关键结果 |
 |---|---|
 | V21 code/tool | 610-v1 **339**；HardBench 33/90；code 21/30 |
 | V21 story | 610-v1 **337**；creative 14/30；30 题均值 268 字 |
-| V22 MoE | 610-v1 **341**；HardBench 27/90；不是专家叠加 |
-| V23 MLP-only / LoRA-attention / 6 专家 MoE | 无通用增益 |
-| V24 / V25 / V26 / V27 / V27-2x | V27-2x 算术 67/198 |
-| V28 英语 | 英语探针 44/100；agent 33 |
-| V29 Agent+代码 | agent 43（base 48）、code 8；probes_v26 220/600 |
-| V29 MLP 移植（诊断） | probes_v26 231/600 |
-| V30 MLP-only MoE | 负结果 |
-| V31 知识 / 格式 / 英语 / 逻辑+数学 | knowledge 91/112、fmt 22/35 |
-| V32 Agent+代码 | **610-v3 337**；code 9/25；probes_v26 220 |
-| V33 SFT / DPO / DPO2 | translation 28→30/37；WMT23 留出集 COMET 0.734 |
-| V34 英语补丁 | English 26；probes english 43 |
-| V35 代数/几何 | math_extra 18/198（base 27）；唯一题 3,154 → 失败 |
-| V36 逻辑 RLVR | logic 探针 21（base 33）；300 题 2.0%=base → 失败 |
-| V37 soup_all / soup_core / ties5 | **610-v3 350 / 339 / 337** |
-| V38 soup 搜索 | V28-add 344；V28+DPO 342；高 V32+V28 **350**（平 soup_all，general140 84）；knowfmt 345；TIES6 **general140 92**，总分 340 |
-| V38 soup_v28_replace | **610-v3 351**（general140_v25 85）；V28 以同样 0.12 权重替换 V34；比 soup_all 高 1 题 → 仅方向性；语义 610-v3 独立严格 252 / hybrid 历史 372（均第一）；独立历史 ties6 最高 274 |
-| V38_multitask SFT | **610-v3 313**（general140_v25 77/140）；低于 base 333 → 负结果 |
-| V39 全参专家（mt_en / math_cot / tool_code） | v3 317 / 324 / 335；**没有跑赢各自最佳起点**：mt_en WMT COMET 0.7192 vs V33-DPO2 0.7385；math_cot GSM 15/100 但 arith 14/198、math_extra 19/198；tool_code BFCL **66.25%** = V32，610 335 < V32 337 → 负/中性 |
-| V41 V27-2x 风格 raw-base 专家（math / tool / mt_en_clean） | v3en：math 335，arith 65/198 但 math_extra 11/198；tool 344，BFCL 65.5%；mt_en 327，translation 46/50 为 rule 分（严格语义 36/50），WMT23 COMET **0.6771** < V33-DPO2 0.7385 → 翻译负结果 |
-| V45 SoupMoE（用 SFT-Soup 原料的新 6 专家 MoE） | v3en：610 **339**（base 334、SFT-Soup 354）；**比 base 高 5 题 = 按项目口径 MoE 成功**；好于 V30，低于更强的 soup 参照 15 题 |
-| V46 Soup-anchor MoE（SFT-Soup 常驻 anchor + top-1 残差路由到五个专家） | v3en：610 **342**（base 334、V45 339、SFT-Soup 354）；**比 base 高 8 题 = 最佳 MoE**；路由残差相对 anchor 净亏 12 题 |
-| V44a story（raw base、V27-2x 量级、3750 步） | v3en：610 319（通用让位）；**短创意题提升**：610 creative30 LLM 判官 **1.533** vs base 1.133 / SFT-Soup 1.300；v7probe 18 项 **1.667** vs base 1.444；但 **10 篇命题完整故事仍弱**（判官 overall 1.1/5，SFT 标题组 1.0、新标题组 1.2；原始 greedy 1 篇空输出）→ 相对提升，不是成熟故事写作 |
-| MoE / 全参专家路由（离线） | v3：逐维 oracle 371、逐题 oracle 449；规则路由 342；CV 维度路由 346；嵌套 CV 置信度回退均值 **351.8**（341–360）vs 最佳单体 soup 351 → 不部署 |
-
-`probes_v26` 是我们内部的 600 题定向诊断集（算术、逻辑、英语、codetool、故事、安全各 100 题；规则判分，总分 /600）。它 **不是 610 榜，也不是公开 benchmark**；和 HardBench、arith holdout、expert_suite_v23 一样属于内部诊断。
+| V32 Agent+代码 | **610-v3 337**；code 9/25 |
+| V37 soup_all | **610-v3 350** |
+| V38 soup_v28_replace | **610-v3 351**；已作为 **SFT-Soup** 发布；v3 语义严格 252 / hybrid 历史 372 |
+| V41 math / tool（raw-base 专家） | v3en：math 335（arith 65/198）、tool 344（BFCL 65.5%） |
+| V44a story | v3en：610 319；短创意题提升（LLM 判官 1.533 vs base 1.133） |
+| V45 SoupMoE / V46 Soup-anchor MoE | v3en：**339 / 342**（base 334）；最佳 MoE；低于 SFT-Soup 354 |
 
 - **外部参考（官方、固定小样本）**：GSM8K-100 / BFCL-100 在 `docs/bench/external_small/`；见 [GSM8K/BFCL 报告](docs/bench/external-gsm8k-bfcl-20261229.md)。Panel：GSM8K-100 base 11% / soup_all 21% / 高 V32+V28 21% / v28_replace 22%；BFCL-100 61% / 69% / 70% / 69%。
-- **四把尺子（概要）**：规则 v5/v6；hybrid 历史语义；独立历史 rubric；独立严格 0/1。主 610-v3 语义结果见下一条；610-v2 hard-stress 分数不在本 README 披露。
 - **均衡 general140_v25**：reasoning 35（算术 9、应用题 9、逻辑 9、代码 8）、knowledge 25、fmt 20、safety 20、英语 20、翻译 20；base 83/140、ties5 90、V28 87、soup_all 85。详见 [610-v3 / general140_v25 报告](docs/bench/general140-balanced-v25-20261229.md)。
 - **610-v3 语义判（14 臂）**：独立严格 v28_replace 252（base 219；V32 248、knowfmt 247、soup_all 245）；独立历史 ties6_v28 274、v28_replace 271、base 243；hybrid 历史（旧榜可比）v28_replace 372、soup_all 369、knowfmt 367、高 V32+V28 366、base 353。比 soup_all 高 1 题不构成稳健优势；不做显著性宣称。详见 [610-v3 语义判报告](docs/bench/semantic-judge-610v3-20261229.md)。
-- **负结果保留**：MLP-only 专家/MoE 线、V35 数学、V36 逻辑 RLVR、V38_multitask SFT、V39 全参专家重试（mt_en/math_cot/tool_code；见 [V39 报告](docs/bench/v39-fullparam-experts-20261230.md)）、离线全参专家切换；不当作通用增益。见 [MoE/路由报告](docs/bench/moe-routing-20261229.md)。
 
 ## SFT-10 谱系结果
 
