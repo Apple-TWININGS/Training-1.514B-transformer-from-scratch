@@ -54,7 +54,7 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 |---|---|
 | V21 code/tool | 610-v1 **339**；**610-v3en 343 规则 / 364 统一语义**；HardBench 33/90；code 21/30 |
 | V21 story | 610-v1 **337**；creative 14/30；30 题均值 268 字 |
-| V32 Agent+代码 | 610-v3 337（历史）；code 9/25 |
+| V32 Agent+代码 | 610-v3 337（历史）；**610-v3en 340 规则 / 363 统一语义**；code 9/25 |
 | V37 soup_all | 610-v3 350（历史；v3en 未测） |
 | V38 soup_v28_replace | **610-v3en 354**（610-v3 历史 351）；已作为 **SFT-Soup** 发布；v3 语义严格 252 / hybrid 历史 372 |
 | V41 math / tool（raw-base 专家） | v3en：math 335（arith 65/198）、tool 344（BFCL 65.5%） |
@@ -63,6 +63,7 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 
 - **外部参考（官方、固定小样本）**：GSM8K-100 / BFCL-100 在 `docs/bench/external_small/`；见 [GSM8K/BFCL 报告](docs/bench/external-gsm8k-bfcl-20261229.md)。Panel：GSM8K-100 base 11% / soup_all 21% / 高 V32+V28 21% / v28_replace 22%；BFCL-100 61% / 69% / 70% / 69%。
 - **均衡 general140_v25**：reasoning 35（算术 9、应用题 9、逻辑 9、代码 8）、knowledge 25、fmt 20、safety 20、英语 20、翻译 20；base 83/140、ties5 90、V28 87、soup_all 85。详见 [610-v3 / general140_v25 报告](docs/bench/general140-balanced-v25-20261229.md)。
+- **旧臂 610-v3en 重评（2027-01-02）：** V21 code/tool **343 规则 / 364 统一语义**、V32 **340 / 363**，均高于 SFT-10.2（334 / 362）、低于 SFT-Soup（354 / 376）；其余 8 个旧臂见 [旧臂重评报告](docs/bench/old-arms-610v3en-reeval-20270102.md)。
 - **610-v3 语义判（14 臂；历史 v3）**：独立严格 v28_replace 252（base 219；V32 248、knowfmt 247、soup_all 245）；独立历史 ties6_v28 274、v28_replace 271、base 243；hybrid 历史（旧榜可比）v28_replace 372、soup_all 369、knowfmt 367、高 V32+V28 366、base 353。比 soup_all 高 1 题不构成稳健优势；不做显著性宣称。详见 [610-v3 语义判报告](docs/bench/semantic-judge-610v3-20261229.md)。
 
 ## SFT-10 谱系结果

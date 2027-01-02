@@ -54,7 +54,7 @@ This is a selected list of successful/current arms, not a full experiment log. F
 |---|---|
 | V21 code/tool | 610-v1 **339**; **610-v3en 343 rule / 364 unified semantic**; HardBench 33/90; code 21/30 |
 | V21 story | 610-v1 **337**; creative 14/30; 30-probe average 268 chars |
-| V32 Agent+Code | 610-v3 337 (historical); code 9/25 |
+| V32 Agent+Code | 610-v3 337 (historical); **610-v3en 340 rule / 363 unified semantic**; code 9/25 |
 | V37 soup_all | 610-v3 350 (historical; v3en not measured) |
 | V38 soup_v28_replace | **610-v3en 354** (610-v3 historical 351); released as **SFT-Soup**; v3 semantic strict 252 / hybrid-hist 372 |
 | V41 math / tool (raw-base specialists) | v3en: math 335 (arith 65/198), tool 344 (BFCL 65.5%) |
@@ -63,6 +63,7 @@ This is a selected list of successful/current arms, not a full experiment log. F
 
 - **External references (official, fixed small subsets):** GSM8K-100 / BFCL-100 are in `docs/bench/external_small/`; see the [GSM8K/BFCL report](docs/bench/external-gsm8k-bfcl-20261229.md). Panel: GSM8K-100 base 11% / soup_all 21% / high-V32+V28 21% / v28_replace 22%; BFCL-100 61% / 69% / 70% / 69%.
 - **Balanced general140_v25:** reasoning 35 (arithmetic 9, applied 9, logic 9, code 8), knowledge 25, fmt 20, safety 20, English 20, translation 20; base 83/140, ties5 90, V28 87, soup_all 85. Details: [610-v3 / general140_v25 report](docs/bench/general140-balanced-v25-20261229.md).
+- **Old-arm 610-v3en re-eval (2027-01-02):** V21 code/tool **343 rule / 364 unified semantic** and V32 **340 / 363** are both above SFT-10.2 (334 / 362) and below SFT-Soup (354 / 376); the other eight old arms are in the [old-arm report](docs/bench/old-arms-610v3en-reeval-20270102.md).
 - **610-v3 semantic judge (14 arms; historical v3):** independent strict v28_replace 252 (base 219; V32 248, knowfmt 247, soup_all 245); independent historical ties6_v28 274, v28_replace 271, base 243; hybrid-historical (old-leaderboard-comparable) v28_replace 372, soup_all 369, knowfmt 367, high-V32+V28 366, base 353. The +1 over soup_all is not a robust margin; no significance claim. Details: [610-v3 semantic report](docs/bench/semantic-judge-610v3-20261229.md).
 
 ## SFT-10 lineage results

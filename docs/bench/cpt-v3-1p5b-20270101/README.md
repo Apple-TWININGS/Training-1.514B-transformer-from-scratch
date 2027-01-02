@@ -67,6 +67,8 @@
 - **严格下界分歧**：独立严格 0/1 下 V42b 最高（247），Soup 230，V21 221，CPT base 220，SFT-10.2 218；与统一语义的 SFT-10.2 363 最高相反。两口径共同支持 V42b 强；SFT-10.2 的领先只在统一语义/规则口径下成立。严格下界本批与旧 run 也有 ±8 漂移（SFT-10.2 on CPT 226→218），不能单用。
 - **V21 code/tool**：规则 331、统一语义 353、严格下界 221、GSM 13/100；agent 50/125、code 5/25（规则），是专项臂。
 - **V42b-GSM**：规则 335、统一语义 358、严格下界 247（8 臂最高）、GSM 17/100；是 CPT 臂里最强的“通用 + 数学”单臂之一。
+- **raw V42b 对照（2027-01-02 同批）：** raw V42b 规则 344 / 统一语义 368 / 独立历史 274，GSM 17/100；CPT V42b 335 / 358 / 264，GSM 17/100。CPT 版在三个总分上都低于 raw 版（−9 / −10 / −10），GSM 持平 → **CPT 没有提升 V42b，只是保住了数学专项**。
+- **CPT SFT 小结：** 目前没有出彩的 CPT SFT 臂。SFT-10.2 on CPT 与 raw SFT-10.2 基本持平（规则 +5、统一语义 +1、严格 +1、独立历史 −1）；V21 / V42b 均低于各自 raw 版（V21 raw 343/364，CPT 331/353；V42b raw 344/368，CPT 335/358）；SFT-Soup on CPT 比 raw SFT-Soup 低 21–23 题；CPT base 本身 315/341 略低于 raw 317/347。按预注册 gate（final 339 < 340，分维闸未过）不作为新基座推广；唯一值得继续的是 V42b-GSM（CPT 组内 strict 247 / GSM 17），但应先在 raw base 上做 math+general 配方。Tülu-3 SFT on CPT（75,446 行 / 12,640 步）2027-01-02 10:42 开始训练，尚无结果。
 - 逐题/汇总：`/root/autodl-tmp/eval/sem_v3en/unified_{hist,strict}/`（002）；本地 `.cache/cptv3_scores_verify/`；聚合脚本 `ops/bench/_hybrid_semantic_eval.py`。
 
 ## SFT 4 配方（CPT base 上重训；2027-01-01 夜间）
