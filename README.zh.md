@@ -56,7 +56,7 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 | V23 MLP-only / LoRA-attention / 6 专家 MoE | 无通用增益 |
 | V24 / V25 / V26 / V27 / V27-2x | V27-2x 算术 67/198 |
 | V28 英语 | 英语探针 44/100；agent 33 |
-| V29 Agent+代码 | agent 43（base 48）、code 8；probes_v26 220 |
+| V29 Agent+代码 | agent 43（base 48）、code 8；probes_v26 220/600 |
 | V29 MLP 移植（诊断） | probes_v26 231/600 |
 | V30 MLP-only MoE | 负结果 |
 | V31 知识 / 格式 / 英语 / 逻辑+数学 | knowledge 91/112、fmt 22/35 |
@@ -75,6 +75,8 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 | V46 Soup-anchor MoE（SFT-Soup 常驻 anchor + top-1 残差路由到五个专家） | v3en：610 **342**（base 334、V45 339、SFT-Soup 354）；**比 base 高 8 题 = 最佳 MoE**；路由残差相对 anchor 净亏 12 题 |
 | V44a story（raw base、V27-2x 量级、3750 步） | v3en：610 319（通用让位）；**短创意题提升**：610 creative30 LLM 判官 **1.533** vs base 1.133 / SFT-Soup 1.300；v7probe 18 项 **1.667** vs base 1.444；但 **10 篇命题完整故事仍弱**（判官 overall 1.1/5，SFT 标题组 1.0、新标题组 1.2；原始 greedy 1 篇空输出）→ 相对提升，不是成熟故事写作 |
 | MoE / 全参专家路由（离线） | v3：逐维 oracle 371、逐题 oracle 449；规则路由 342；CV 维度路由 346；嵌套 CV 置信度回退均值 **351.8**（341–360）vs 最佳单体 soup 351 → 不部署 |
+
+`probes_v26` 是我们内部的 600 题定向诊断集（算术、逻辑、英语、codetool、故事、安全各 100 题；规则判分，总分 /600）。它 **不是 610 榜，也不是公开 benchmark**；和 HardBench、arith holdout、expert_suite_v23 一样属于内部诊断。
 
 - **外部参考（官方、固定小样本）**：GSM8K-100 / BFCL-100 在 `docs/bench/external_small/`；见 [GSM8K/BFCL 报告](docs/bench/external-gsm8k-bfcl-20261229.md)。Panel：GSM8K-100 base 11% / soup_all 21% / 高 V32+V28 21% / v28_replace 22%；BFCL-100 61% / 69% / 70% / 69%。
 - **四把尺子（概要）**：规则 v5/v6；hybrid 历史语义；独立历史 rubric；独立严格 0/1。主 610-v3 语义结果见下一条；610-v2 hard-stress 分数不在本 README 披露。

@@ -56,7 +56,7 @@ Most internal research arms (V21–V46: MLP-only experts, LoRA-attention arms, f
 | V23 MLP-only / LoRA-attention / 6-expert MoE | no general gain |
 | V24 / V25 / V26 / V27 / V27-2x | V27-2x arithmetic 67/198 |
 | V28 English | English probe 44/100; agent 33 |
-| V29 Agent+code | agent 43 (base 48), code 8; probes_v26 220 |
+| V29 Agent+code | agent 43 (base 48), code 8; probes_v26 220/600 |
 | V29 MLP transplant (diagnostic) | probes_v26 231/600 |
 | V30 MLP-only MoE | negative result |
 | V31 knowledge / format / English / logic+math | knowledge 91/112, fmt 22/35 |
@@ -75,6 +75,8 @@ Most internal research arms (V21–V46: MLP-only experts, LoRA-attention arms, f
 | V46 Soup-anchor MoE (SFT-Soup always-on anchor + top-1 residual to five specialists) | v3en: 610 **342** (base 334, V45 339, SFT-Soup 354); **+8 over base = best MoE**; routed residual is a net cost of 12 vs the anchor |
 | V44a story (raw base, V27-2x scale, 3750 steps) | v3en: 610 319 (general specialist trade-off); **short creative prompts up**: creative30 LLM judge **1.533** vs base 1.133 / SFT-Soup 1.300; v7probe 18 **1.667** vs base 1.444; but **10 full titled stories still weak** (judge overall 1.1/5, SFT-title 1.0 vs new-title 1.2; one original greedy empty) → relative gain, not a mature story writer |
 | MoE / full-parameter routing (offline) | v3: dim oracle 371, per-question 449; rule router 342; CV dim-router 346; nested-CV confidence-gated mean **351.8** (341–360) vs single best soup 351 → not deployed |
+
+`probes_v26` is a 600-item internal directional probe suite (100 each: arithmetic, logic, English, codetool, story, safety; rule-scored, total /600). It is **not** a 610 board and not a public benchmark; like HardBench, arith holdout and expert_suite_v23, it is an internal diagnostic.
 
 - **External references (official, fixed small subsets):** GSM8K-100 / BFCL-100 are in `docs/bench/external_small/`; see the [GSM8K/BFCL report](docs/bench/external-gsm8k-bfcl-20261229.md). Panel: GSM8K-100 base 11% / soup_all 21% / high-V32+V28 21% / v28_replace 22%; BFCL-100 61% / 69% / 70% / 69%.
 - **Four rulers (summary).** Rule v5/v6; hybrid-historical semantic; independent historical-rubric; independent strict 0/1. The primary 610-v3 semantic results are in the next bullet; 610-v2 hard-stress scores are not disclosed in this README.
