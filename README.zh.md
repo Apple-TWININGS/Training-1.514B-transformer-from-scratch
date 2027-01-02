@@ -28,7 +28,7 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 | **知识 CPT** | V19：从 raw 233k 基座续训 +2.5B token，到 step 245,716 |
 | **已发布 SFT 基线** | SFT-10.2 final：raw 233k 基座 + 307,680 行数据，6,000 个 packed step |
 | **额外已发布通用模型** | **SFT-Soup-from-scratch**：0.40 × SFT-10.2 final + 0.12 × 五个专家（V31 knowledge、V31 format、V32 agent+code、V33-DPO2、V28 English）；**610-v3 351**、**610-v3en 354**、general140_v25 85/140 |
-| **当前最好通用点估计** | **610-v3**（均衡 general140_v25）：**V38 soup_v28_replace 351 / 610**（V37 soup_all 350；base 333；两者 general140_v25 均 85/140），已以 **SFT-Soup-from-scratch** 公开发布；610-v3en **354** vs base 334。14 臂 610-v3 语义判中 v28_replace 在严格与 hybrid 口径仍第一；比 soup_all 高 1 题仅方向性。V21–V46 的数字都在下方 **内部实验臂一览**。 |
+| **当前最好通用点估计** | **610-v3**（均衡 general140_v25）：**V38 soup_v28_replace 351 / 610**（V37 soup_all 350；base 333；两者 general140_v25 均 85/140），已以 **SFT-Soup-from-scratch** 公开发布；610-v3en **354** vs base 334。14 臂 610-v3 语义判中 v28_replace 在严格与 hybrid 口径仍第一；比 soup_all 高 1 题仅方向性。V21–V46 的 v3/v3en 结果和权重保留说明在下方 **内部实验臂一览**。 |
 | **语言** | 中文优先，兼顾英文；评测和 SFT 数据中包含少量多语言材料 |
 | **发布** | SFT-10.2 final 已发布到 [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-from-scratch)，SFT-Soup 已发布到 [Hugging Face](https://huggingface.co/WILL-GSL/Laniakea-1.5B-SFT-Soup-from-scratch)（均为 `model.safetensors` + 自定义 `model_type: laniakea` config/tokenizer；加载需要 `trust_remote_code=True`，MIT） |
 
@@ -36,48 +36,48 @@ Laniakea-1.5B 是一个关于「小模型从零训练到底能走多远」的研
 
 | 臂 | 适合什么 | 代表结果 |
 |---|---|---|
-| **SFT-10.2 final** | 已发布的主通用基线 | **610-v3 333 / 610**（v2 319；v1 规则 334；v1 hybrid-semantic 367） |
+| **SFT-10.2 final** | 已发布的主通用基线 | **610-v3 333 / 610**（v1 规则 334；v1 hybrid-semantic 367） |
 | **SFT-Soup**（发布名 `Laniakea-1.5B-SFT-Soup-from-scratch`；内部 id V38 soup_v28_replace） | 额外已发布通用模型；610 当前最好点估计（语义严格/hybrid 也第一；+1 题不稳健） | **610-v3 351**；610-v3en 354；general140_v25 85/140；v1 hybrid-semantic 380 |
-| **V37 soup_all**（内部） | 此前最好；四把尺子参照 | **610-v3 350**；v2 337；hybrid 357 |
+| **V37 soup_all**（内部） | 此前最好；v3 参照 | **610-v3 350**；v3 语义 hybrid 369 / strict 245 |
 | **V5 clean** | 旧短答/合规参考 | 610-v1 330；旧语义 361 |
 | **V21–V46**（内部） | 历史与当前研究臂 | 见下方汇总表 |
 
-**SFT-10.2 final** 与 **SFT-Soup** 打包发布到 Hugging Face；其余都是训练机上的内部研究 checkpoint。不同看板版本和尺子的分数不能直接比；当前主看板是 610-v3，610-v2（难版 general140_v24）与 610-v1 保留作历史/压力对照。
+**SFT-10.2 final** 与 **SFT-Soup** 打包发布到 Hugging Face；其余是内部研究结果；历史 checkpoint 并非全部保留（见下方保留说明）。不同看板版本和尺子的分数不能直接比；当前主看板是 610-v3；610-v1 保留作历史对照；更难的 610-v2 压力榜存档但不在此 README 披露分数。
 
 ## 内部实验臂一览（V21–V46，选录）
 
-除 V38 soup_v28_replace 的合并版已作为 SFT-Soup 发布外，其余都是训练机上的内部 checkpoint；SFT-10.2 final 是已发布的基线。v1/v2/v3 是不同看板，不可直接比。细节见 [内部实验臂日志](docs/bench/internal-arms-log.zh.md)（V21–V39 归档）与 V41/V44a/V45/V46 的报告。
+**610-v2 分数不披露。** 610-v2 是 hard `general140_v24` 压力榜；同一 base 的 SFT 变体在该榜上可差 **7–80 分**，因此本 README 不披露其分数；下表只列 610-v3/610-v3en 结果和非 610 的专项指标。**权重并非全部保留**：部分历史臂的 checkpoint 已从训练机删除（包括 V30/V45/V46 MoE 目录和早期 MLP-only 臂）；本表是结果档案，不是下载清单。公开发布的权重只有 SFT-10.2 final 和 SFT-Soup（`V38 soup_v28_replace`）。完整历史细节见 [内部实验臂日志](docs/bench/internal-arms-log.zh.md)（V21–V39 归档）与 V41/V44a/V45/V46 的报告。
 
-| 臂 | 看板 | 代表结果 |
-|---|---|---|
-| V21 code/tool | v1 | 610 **339**；HardBench 33/90；code 21/30 |
-| V21 story | v1 | 610 **337**；creative 14/30；30 题探针均值 268 字 |
-| V22 MoE | v1 | 610 **341**；HardBench 27/90；不是专家能力叠加 |
-| V23 MLP-only / LoRA-attention / 6 专家 MoE | v2 | 610 330–340（LoRA attention 313）；无通用增益 |
-| V24 / V25 / V26 / V27 / V27-2x | v2 | 610 325 / 315 / 296 / 320 / 310；V27-2x 算术 67/198 |
-| V28 英语 | v2 | 610 309；英语探针 44/100；agent 33 |
-| V29 Agent+代码 | v2 | 610 318；agent 43（base 48）、code 8；probes_v26 220 |
-| V29 MLP 移植（诊断） | v2 | 610 **329**；probes_v26 231/600 |
-| V30 MLP-only MoE | v2 | 610 308；负结果 |
-| V31 知识 / 格式 / 英语 / 逻辑+数学 v2 | v2 | 313 / 316 / 309 / 303；knowledge 91/112、fmt 22/35 |
-| V32 Agent+代码 | v2 | 610 319（v3 337）；code 9/25；probes_v26 220 |
-| V33 SFT / DPO / DPO2 | v2 | 305 / 311 / 313；translation 28→30/37；WMT23 留出集 COMET 0.734 |
-| V34 英语补丁 | v2 | 610 299；English 26；probes english 43 |
-| V35 代数/几何 | v2 | 610 309；math_extra 18/198（base 27）；唯一题 3,154 → 失败 |
-| V36 逻辑 RLVR | v2 | 610 281；logic 探针 21（base 33）；300 题 2.0%=base → 失败 |
-| V37 soup_all / soup_core / ties5 | v2 | 337 / 326 / 321；hybrid 357 / 346 / 345；**v3 350 / 339 / 337** |
-| V38 soup 搜索 | v3 | V28-add 344；V28+DPO 342；高 V32+V28 **350**（平 soup_all，general140 84）；knowfmt 345；TIES6 **general140 92**，总分 340 |
-| V38 soup_v28_replace | v3 | **351**（general140_v25 85）；V28 以同样 0.12 权重替换 V34；比 soup_all 高 1 题 → 仅方向性；语义 610-v3 独立严格 252 / hybrid 历史 372（均第一）；独立历史 ties6 最高 274 |
-| V38_multitask SFT | v3 | 610 **313**（general140_v25 77/140）；低于 base 333 → 负结果 |
-| V39 全参专家（mt_en / math_cot / tool_code） | v3 | 317 / 324 / 335；**没有跑赢各自最佳起点**：mt_en WMT COMET 0.7192 vs V33-DPO2 0.7385；math_cot GSM 15/100 但 arith 14/198、math_extra 19/198；tool_code BFCL **66.25%** = V32、610 335 < V32 337 → 负/中性结果 |
-| V41 V27-2x 风格 raw-base 专家（math / tool / mt_en_clean） | v3en | math 335，arith 65/198 但 math_extra 11/198；tool 344，BFCL 65.5%；mt_en 327，translation 46/50 为 rule 分（严格语义 36/50），WMT23 COMET **0.6771** < V33-DPO2 0.7385 → 翻译负结果 |
-| V45 SoupMoE（用 SFT-Soup 原料的新 6 专家 MoE） | v3en | 610 **339**（base 334、SFT-Soup 354）；**比 base 高 5 题 = 按项目口径 MoE 成功**；好于 V30 的 308，低于更强的 soup 参照 15 题 |
-| V46 Soup-anchor MoE（SFT-Soup 常驻 anchor + top-1 残差路由到五个专家） | v3en | 610 **342**（base 334、V45 339、SFT-Soup 354）；**比 base 高 8 题 = 最佳 MoE**；路由残差相对 anchor 净亏 12 题 |
-| V44a story（raw base、V27-2x 量级、3750 步） | v3en | 610 319（通用让位）；**短创意题提升**：610 creative30 LLM 判官 **1.533** vs base 1.133 / SFT-Soup 1.300；v7probe 18 项 **1.667** vs base 1.444；但 **10 篇命题完整故事仍弱**（判官 overall 1.1/5，SFT 标题组 1.0、新标题组 1.2；原始 greedy 1 篇空输出）→ 相对提升，不是成熟故事写作 |
-| MoE / 全参专家路由（离线） | v3 | 逐维 oracle 371、逐题 oracle 449；规则路由 342；CV 维度路由 346；嵌套 CV 置信度回退均值 **351.8**（341–360）vs 最佳单体 soup 351 → 不部署 |
+| 臂 | 关键结果 |
+|---|---|
+| V21 code/tool | 610-v1 **339**；HardBench 33/90；code 21/30 |
+| V21 story | 610-v1 **337**；creative 14/30；30 题均值 268 字 |
+| V22 MoE | 610-v1 **341**；HardBench 27/90；不是专家叠加 |
+| V23 MLP-only / LoRA-attention / 6 专家 MoE | 无通用增益 |
+| V24 / V25 / V26 / V27 / V27-2x | V27-2x 算术 67/198 |
+| V28 英语 | 英语探针 44/100；agent 33 |
+| V29 Agent+代码 | agent 43（base 48）、code 8；probes_v26 220 |
+| V29 MLP 移植（诊断） | probes_v26 231/600 |
+| V30 MLP-only MoE | 负结果 |
+| V31 知识 / 格式 / 英语 / 逻辑+数学 | knowledge 91/112、fmt 22/35 |
+| V32 Agent+代码 | **610-v3 337**；code 9/25；probes_v26 220 |
+| V33 SFT / DPO / DPO2 | translation 28→30/37；WMT23 留出集 COMET 0.734 |
+| V34 英语补丁 | English 26；probes english 43 |
+| V35 代数/几何 | math_extra 18/198（base 27）；唯一题 3,154 → 失败 |
+| V36 逻辑 RLVR | logic 探针 21（base 33）；300 题 2.0%=base → 失败 |
+| V37 soup_all / soup_core / ties5 | **610-v3 350 / 339 / 337** |
+| V38 soup 搜索 | V28-add 344；V28+DPO 342；高 V32+V28 **350**（平 soup_all，general140 84）；knowfmt 345；TIES6 **general140 92**，总分 340 |
+| V38 soup_v28_replace | **610-v3 351**（general140_v25 85）；V28 以同样 0.12 权重替换 V34；比 soup_all 高 1 题 → 仅方向性；语义 610-v3 独立严格 252 / hybrid 历史 372（均第一）；独立历史 ties6 最高 274 |
+| V38_multitask SFT | **610-v3 313**（general140_v25 77/140）；低于 base 333 → 负结果 |
+| V39 全参专家（mt_en / math_cot / tool_code） | v3 317 / 324 / 335；**没有跑赢各自最佳起点**：mt_en WMT COMET 0.7192 vs V33-DPO2 0.7385；math_cot GSM 15/100 但 arith 14/198、math_extra 19/198；tool_code BFCL **66.25%** = V32，610 335 < V32 337 → 负/中性 |
+| V41 V27-2x 风格 raw-base 专家（math / tool / mt_en_clean） | v3en：math 335，arith 65/198 但 math_extra 11/198；tool 344，BFCL 65.5%；mt_en 327，translation 46/50 为 rule 分（严格语义 36/50），WMT23 COMET **0.6771** < V33-DPO2 0.7385 → 翻译负结果 |
+| V45 SoupMoE（用 SFT-Soup 原料的新 6 专家 MoE） | v3en：610 **339**（base 334、SFT-Soup 354）；**比 base 高 5 题 = 按项目口径 MoE 成功**；好于 V30，低于更强的 soup 参照 15 题 |
+| V46 Soup-anchor MoE（SFT-Soup 常驻 anchor + top-1 残差路由到五个专家） | v3en：610 **342**（base 334、V45 339、SFT-Soup 354）；**比 base 高 8 题 = 最佳 MoE**；路由残差相对 anchor 净亏 12 题 |
+| V44a story（raw base、V27-2x 量级、3750 步） | v3en：610 319（通用让位）；**短创意题提升**：610 creative30 LLM 判官 **1.533** vs base 1.133 / SFT-Soup 1.300；v7probe 18 项 **1.667** vs base 1.444；但 **10 篇命题完整故事仍弱**（判官 overall 1.1/5，SFT 标题组 1.0、新标题组 1.2；原始 greedy 1 篇空输出）→ 相对提升，不是成熟故事写作 |
+| MoE / 全参专家路由（离线） | v3：逐维 oracle 371、逐题 oracle 449；规则路由 342；CV 维度路由 346；嵌套 CV 置信度回退均值 **351.8**（341–360）vs 最佳单体 soup 351 → 不部署 |
 
 - **外部参考（官方、固定小样本）**：GSM8K-100 / BFCL-100 在 `docs/bench/external_small/`；见 [GSM8K/BFCL 报告](docs/bench/external-gsm8k-bfcl-20261229.md)。Panel：GSM8K-100 base 11% / soup_all 21% / 高 V32+V28 21% / v28_replace 22%；BFCL-100 61% / 69% / 70% / 69%。
-- **四把尺子（610-v2 同批答卷）**：规则 base 319 / soup_all 337；hybrid 历史语义（旧榜协议）base 341 / soup_all 357；独立历史 rubric base 233 / soup_all 254；独立严格 0/1 base 208 / soup_all 230、V32 243。**208 是严格下界，不是旧榜语义分。** 详见 [四把尺子报告](docs/bench/ruler-decomposition-20261229.md)。
+- **四把尺子（概要）**：规则 v5/v6；hybrid 历史语义；独立历史 rubric；独立严格 0/1。主 610-v3 语义结果见下一条；610-v2 hard-stress 分数不在本 README 披露。
 - **均衡 general140_v25**：reasoning 35（算术 9、应用题 9、逻辑 9、代码 8）、knowledge 25、fmt 20、safety 20、英语 20、翻译 20；base 83/140、ties5 90、V28 87、soup_all 85。详见 [610-v3 / general140_v25 报告](docs/bench/general140-balanced-v25-20261229.md)。
 - **610-v3 语义判（14 臂）**：独立严格 v28_replace 252（base 219；V32 248、knowfmt 247、soup_all 245）；独立历史 ties6_v28 274、v28_replace 271、base 243；hybrid 历史（旧榜可比）v28_replace 372、soup_all 369、knowfmt 367、高 V32+V28 366、base 353。比 soup_all 高 1 题不构成稳健优势；不做显著性宣称。详见 [610-v3 语义判报告](docs/bench/semantic-judge-610v3-20261229.md)。
 - **负结果保留**：MLP-only 专家/MoE 线、V35 数学、V36 逻辑 RLVR、V38_multitask SFT、V39 全参专家重试（mt_en/math_cot/tool_code；见 [V39 报告](docs/bench/v39-fullparam-experts-20261230.md)）、离线全参专家切换；不当作通用增益。见 [MoE/路由报告](docs/bench/moe-routing-20261229.md)。
@@ -181,8 +181,8 @@ SFT-10.1 是从 SFT-10 step 8000 做的定向修复（62,648 行、2,357 步、l
 
 **擅长什么**
 
-- **可复现的 1.5B 基线。** SFT-10.2 final 已发布到 Hugging Face；610-v3 333、610-v2 319。项目保留了数据审计、尺子检查与负结果。
-- **专家组合。** V37 soup_all 在四把尺子下都超过 base（610-v3 350；v2 337；hybrid 357；严格 230 vs base 208）：合并知识、格式、Agent+代码、翻译、英语五类专家。后续一个用 V28 以同样 0.12 权重替换 V34 的权重 soup（**V38 soup_v28_replace**）在 610-v3 规则下 **351/610**、general140_v25 85/140，比 soup_all 高 1 题，是当前点估计最好的候选；差异仅方向性；14 臂 610-v3 语义判中它仍在严格与 hybrid 口径第一，但对 soup_all 没有稳健优势。
+- **可复现的 1.5B 基线。** SFT-10.2 final 已发布到 Hugging Face；610-v3 333。项目保留了数据审计、尺子检查与负结果。
+- **专家组合。** V37 soup_all（**610-v3 350**）：合并知识、格式、Agent+代码、翻译、英语五类专家。后续一个用 V28 以同样 0.12 权重替换 V34 的权重 soup（**V38 soup_v28_replace**）在 610-v3 规则下 **351/610**、general140_v25 85/140，比 soup_all 高 1 题，是当前点估计最好的候选；差异仅方向性；14 臂 610-v3 语义判中它仍在严格与 hybrid 口径第一，但对 soup_all 没有稳健优势。
 - **窄专项确实有增益。** V31 知识 91/112、V31 格式 22/35、V32 code 9/25、V33 翻译 30/37（WMT23 留出集 COMET 0.734 vs base 0.558）、V28 英语探针 44/100，这些都是 slice 增益，不是通用胜利。
 - **评测纪律。** 规则 / hybrid 历史 / 独立历史 rubric / 独立严格 0/1 四套尺子并列；610-v1/v2/v3 分开；负结果保留。
 
@@ -197,9 +197,9 @@ SFT-10.1 是从 SFT-10 step 8000 做的定向修复（62,648 行、2,357 步、l
 
 ## 评测
 
-- **610-v3（主榜，2026-12-29）。** 610-core 470 + 均衡 general140_v25 140；确定性 `judge_v5`（规则）判分。base SFT-10.2 333；V37 soup_all 350；V38 soup_v28_replace 351（general140_v25 85）。14 臂语义判：独立严格 v28_replace 252（base 219），hybrid 历史 372（base 353）；独立历史由 ties6_v28 274 领先（v28_replace 271）。610-v2 用更难的 general140_v24（base 319；soup_all 337），保留作 hard-stress 对照；610-v1 是旧榜（base 334）。版本之间不可比。
+- **610-v3（主榜，2026-12-29）。** 610-core 470 + 均衡 general140_v25 140；确定性 `judge_v5`（规则）判分。base SFT-10.2 333；V37 soup_all 350；V38 soup_v28_replace 351（general140_v25 85）。14 臂语义判：独立严格 v28_replace 252（base 219），hybrid 历史 372（base 353）；独立历史由 ties6_v28 274 领先（v28_replace 271）。更难的 610-v2 general140_v24 压力榜已存档，本 README 不披露分数；610-v1 是旧榜（base 334）。版本之间不可比。
 - **610-v1 语义榜。** 在 610-v1 hybrid-semantic 榜（规则通过保留，只重判规则失败题）上，SFT-10.2 final **367/610**（scope A 337；独立严格 0/1 235；规则 334），SFT-Soup **380/610**（scope A 355；独立严格 0/1 260；610-v1 规则 350）。380 是 SFT-Soup，不是 SFT-10.2；这两个语义分与 SFT-10 谱系表的 `judge_v5` 规则分不是同一把尺子。
-- **四把尺子。** 规则 v5/v6；hybrid 历史语义（旧榜协议）；独立历史 rubric 全题重判；独立严格 0/1。以 610-v2 同批答卷为例：base 319 / 341 / 233 / 208；soup_all 337 / 357 / 254 / 230；V32 严格 243。208 是严格下界，不是旧语义分；judge 版本不可互换。610-v3（14 臂）对应 hybrid 历史 / 独立严格：base 353 / 219、v28_replace 372 / 252。
+- **四把尺子。** 规则 v5/v6；hybrid 历史语义（旧榜协议）；独立历史 rubric 全题重判；独立严格 0/1。judge 版本不可互换。610-v3（14 臂）对应 hybrid 历史 / 独立严格：base 353 / 219、v28_replace 372 / 252。610-v2 hard-stress 分数不在本 README 披露。
 - **专项评测。** probes_v26（600）、expert suite（76）、WMT23 留出集 + COMET-22、math_extra、logic 300、HardBench 仍用于专项结论；翻译应看 COMET/WMT23，不能只看 610 的关键词 translation 维。
 - **噪声。** 重测 κ = 0.990（608/610 一致）；题目抽样 95% 区间 ±19.5 题；140 题子集约 ±3–5 题。不做新的显著性宣称。
 ## 使用
@@ -249,7 +249,7 @@ python -m pytest -q
 
 - [技术报告 — PDF](paper/paper.pdf) · [LaTeX 源](paper/paper.tex)
 - [610-v3 / general140_v25 报告](docs/bench/general140-balanced-v25-20261229.md) · [V37 专家组合](docs/bench/v37-expert-combination-20261229.md) · [四把尺子](docs/bench/ruler-decomposition-20261229.md) · [语义判](docs/bench/semantic-judge-20261229.md)
-- [610-v2 榜](docs/bench/board610-v2-20261228.md) · [V35/V36 数学逻辑](docs/bench/v35-v36-math-logic-20261229.md) · [V33/V34 英语](docs/bench/v33-v34-english-20261229.md) · [judge_v6 审计](docs/bench/judge-v6-audit-20261229.md)
+- [V35/V36 数学逻辑](docs/bench/v35-v36-math-logic-20261229.md) · [V33/V34 英语](docs/bench/v33-v34-english-20261229.md) · [judge_v6 审计](docs/bench/judge-v6-audit-20261229.md)
 - [内部实验臂日志（V21–V39 归档）](docs/bench/internal-arms-log.zh.md) · [SFT-10.1/10.2 审计](docs/audit/sft10-1-sft10-2-20261225.md)
 - [V5 clean 榜](docs/bench/board610_v5clean_20261217.md) · [Pilot-50](docs/bench/smallmodel-pilot-v1/README.md)
 - [SFT-Soup 发布报告](docs/bench/sft-soup-release-20261230.md) · [V41 专家报告](docs/bench/v41-v27style-experts-20261230.md) · [判据审计](docs/bench/judge-audit-20261230.md)
